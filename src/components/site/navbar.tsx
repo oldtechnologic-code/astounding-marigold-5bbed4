@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
 import { Menu, X, Car, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
+import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 522 000 000";
 
@@ -16,7 +17,8 @@ const NAV_LINKS = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function Navbar() {
+export function Navbar({ agency }: { agency?: Agency }) {
+  const phone = agency?.phone || PHONE;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -91,11 +93,11 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <a
-            href={`tel:${PHONE}`}
+            href={`tel:${phone}`}
             className="flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-navy"
           >
             <Phone className="h-4 w-4" />
-            {PHONE}
+            {phone}
           </a>
           <Link
             href="/vehicules"

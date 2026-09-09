@@ -80,6 +80,12 @@ export async function POST(req: Request) {
         { status: 409 }
       );
     }
+    if (e?.code === "BLACKLISTED") {
+      return NextResponse.json(
+        { error: e.message, code: "BLACKLISTED" },
+        { status: 403 }
+      );
+    }
     return NextResponse.json(
       { error: e?.message || "Une erreur est survenue" },
       { status: 500 }

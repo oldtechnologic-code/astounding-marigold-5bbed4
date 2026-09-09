@@ -291,6 +291,25 @@ export async function checkAvailability(
   endDate: Date
 ): Promise<boolean> {
   if (endDate.getTime() <= startDate.getTime()) return false;
+
+  // Vérifier que le véhicule est réellement louable (pas en maintenance / hors service)
+  let vehicleBlocked = false;
+  try {
+    const v = await qOne<any>(`SELECT status FROM "Vehicle" WHERE id = $1`, [vehicleId]);
+    if (v && (v.status === "maintenance" || v.status === "out_of_service")) {
+      vehicleBlocked = true;
+    }
+  } catch { /* DB down → seed */ }
+
+  // Repli seed : vérifier le statut du véhicule si base injoignable
+  if (!vehicleBlocked) {
+    const seedVeh = vehiclesSeed.find((v) => v.id === vehicleId);
+    if (seedVeh && (seedVeh.status === "maintenance" || seedVeh.status === "out_of_service")) {
+      vehicleBlocked = true;
+    }
+  }
+  if (vehicleBlocked) return false;
+
   try {
     const row = await qOne<{ c: string }>(
       `SELECT COUNT(*)::int AS c FROM "Reservation"
@@ -363,9 +382,38 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
   const client = await findOrCreateClient(input);
   if (!client) throw new Error("Impossible d'identifier le client");
 
+  // 3bis) Refuser si le client est blacklisté
+  const blacklisted = await isClientBlacklisted({ id: client.id, cin: input.cin, phone: input.phone });
+  if (blacklisted) {
+    const err = new Error("Ce client est inscrit sur la liste noire de l'agence.");
+    (err as any).code = "BLACKLISTED";
+    throw err;
+  }
+
   // 4) Enregistrer la réservation + notification
   const reservation = await persistReservation(input, vehicle, client, pricing);
   return reservation;
+}
+
+/** Vérifie si un client (par id/CIN/téléphone) est blacklisté. */
+async function isClientBlacklisted(
+  ref: { id?: string; cin?: string; phone?: string }
+): Promise<boolean> {
+  try {
+    const row = await qOne<{ blacklisted: boolean }>(
+      `SELECT blacklisted FROM "Client"
+       WHERE (($1 IS NOT NULL AND id = $1)
+          OR ($2 IS NOT NULL AND cin = $2)
+          OR ($3 IS NOT NULL AND phone = $3))
+         AND blacklisted = true
+       LIMIT 1`,
+      [ref.id ?? null, ref.cin ?? null, ref.phone ?? null]
+    );
+    return !!row;
+  } catch {
+    // Repli démo (aucun client blacklisté en seed)
+    return false;
+  }
 }
 
 async function findOrCreateClient(
@@ -456,6 +504,33 @@ function mapClient(r: any): PublicClient {
   };
 }
 
+function safeParseJson(raw: string | null): Record<string, any> | null {
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
+// --- Détection de colonnes additives sur Reservation (ex: pickupLocation) ---
+let _resColCache = new Map<string, boolean>();
+async function reservationColExists(col: string): Promise<boolean> {
+  if (_resColCache.has(col)) return _resColCache.get(col)!;
+  try {
+    const r = await qOne<any>(
+      `SELECT 1 AS ok FROM information_schema.columns WHERE table_name='Reservation' AND column_name=$1 LIMIT 1`,
+      [col]
+    );
+    _resColCache.set(col, !!r);
+    return !!r;
+  } catch {
+    _resColCache.set(col, false);
+    return false;
+  }
+}
+
 async function persistReservation(
   input: BookingInput,
   vehicle: PublicVehicle,
@@ -465,34 +540,68 @@ async function persistReservation(
   try {
     // Référence robuste et unique (compteur + retry)
     const reference = `RES-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+    // --- Encodage des métadonnées non-persistées dans `options` (JSON) ---
+    // Votre table Reservation n'a pas de colonnes pickupLocation/dropoffLocation.
+    // On les encode dans le champ `options` existant (JSON) pour que l'app
+    // puisse les lire. Si un jour les colonnes existent, on les écrit directement.
+    const rawOptions = safeParseJson(input.options ?? null);
+    const enrichedOptions = {
+      ...(rawOptions ?? {}),
+      pickupLocation: input.pickupLocation ?? null,
+      dropoffLocation: input.dropoffLocation ?? null,
+      licenseNumber: input.licenseNumber ?? null,
+      licenseCountry: input.licenseCountry ?? null,
+      nationality: input.nationality ?? null,
+      source: "website",
+    };
+    const optionsJson = JSON.stringify(enrichedOptions);
+
+    // Détection colonne pickupLocation/dropoffLocation (additives optionnelles)
+    const hasPickupCol = await reservationColExists("pickupLocation");
+    const hasDropoffCol = await reservationColExists("dropoffLocation");
+
+    const insertCols = [
+      "reference", "\"vehicleId\"", "\"clientId\"", "\"startDate\"", "\"endDate\"",
+      "\"dailyPriceHT\"", "days", "\"subtotalHT\"", "\"tvaRate\"", "\"tvaAmount\"", "\"totalTTC\"",
+      "\"depositAmount\"", "status", "\"paymentStatus\"", "options",
+    ];
+    const insertVals = [
+      "$1","$2","$3","$4","$5","$6","$7","$8","$9","$10","$11","$12","'pending'","'unpaid'","$13",
+    ];
+    const params: any[] = [
+      reference,
+      vehicle.id,
+      client.id,
+      new Date(input.startDate),
+      new Date(input.endDate),
+      pricing.dailyPriceHT,
+      pricing.days,
+      pricing.subtotalHT,
+      pricing.tvaRate,
+      pricing.tvaAmount,
+      pricing.totalTTC,
+      pricing.depositAmount,
+      optionsJson,
+    ];
+    let colIdx = 14;
+    if (hasPickupCol) { insertCols.push("\"pickupLocation\""); insertVals.push(`$${colIdx++}`); params.push(input.pickupLocation ?? null); }
+    if (hasDropoffCol) { insertCols.push("\"dropoffLocation\""); insertVals.push(`$${colIdx++}`); params.push(input.dropoffLocation ?? null); }
+
     const row = await qOne<any>(
       `INSERT INTO "Reservation"
-        (reference, "vehicleId", "clientId", "startDate", "endDate",
-         "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
-         "depositAmount", status, "paymentStatus", options)
-       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'pending','unpaid',$13)
+        (${insertCols.join(", ")})
+       VALUES (${insertVals.join(", ")})
        RETURNING id, reference, "vehicleId", "clientId", "startDate", "endDate",
                  "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
                  "depositAmount", status, "paymentStatus", options, "createdAt"`,
-      [
-        reference,
-        vehicle.id,
-        client.id,
-        new Date(input.startDate),
-        new Date(input.endDate),
-        pricing.dailyPriceHT,
-        pricing.days,
-        pricing.subtotalHT,
-        pricing.tvaRate,
-        pricing.tvaAmount,
-        pricing.totalTTC,
-        pricing.depositAmount,
-        input.options ?? null,
-      ]
+      params
     );
     const reservation = mapReservation(row);
     reservation.vehicle = vehicle;
     reservation.client = client;
+    reservation.pickupLocation = input.pickupLocation ?? null;
+    reservation.dropoffLocation = input.dropoffLocation ?? null;
     // Notifications (in-app + email/WhatsApp si configurés)
     await notifyNewReservation({
       type: "reservation_new",
@@ -512,6 +621,15 @@ async function persistReservation(
     return reservation;
   } catch {
     // Repli démo : persister en mémoire (préview hors-ligne)
+    const demoOptionsJson = JSON.stringify({
+      ...(safeParseJson(input.options ?? null) ?? {}),
+      pickupLocation: input.pickupLocation ?? null,
+      dropoffLocation: input.dropoffLocation ?? null,
+      licenseNumber: input.licenseNumber ?? null,
+      licenseCountry: input.licenseCountry ?? null,
+      nationality: input.nationality ?? null,
+      source: "website",
+    });
     const reservation: PublicReservation = {
       id: `demo-res-${Date.now()}`,
       reference: nextDemoReference(),
@@ -528,7 +646,7 @@ async function persistReservation(
       depositAmount: pricing.depositAmount,
       status: "pending",
       paymentStatus: "unpaid",
-      options: input.options ?? null,
+      options: demoOptionsJson,
       pickupLocation: input.pickupLocation ?? null,
       dropoffLocation: input.dropoffLocation ?? null,
       createdAt: new Date(),
@@ -550,6 +668,15 @@ async function persistReservation(
 }
 
 function mapReservation(r: any): PublicReservation {
+  // La base n'a pas de colonnes pickupLocation/dropoffLocation → ils sont
+  // encodés dans le JSON `options`. On les extrait pour l'affichage public.
+  let pickup = r.pickupLocation ?? null;
+  let dropoff = r.dropoffLocation ?? null;
+  const parsedOptions = safeParseJson(r.options ?? null);
+  if (parsedOptions) {
+    pickup = pickup ?? parsedOptions.pickupLocation ?? null;
+    dropoff = dropoff ?? parsedOptions.dropoffLocation ?? null;
+  }
   return {
     id: r.id,
     reference: r.reference,
@@ -567,8 +694,8 @@ function mapReservation(r: any): PublicReservation {
     status: r.status,
     paymentStatus: r.paymentStatus,
     options: r.options ?? null,
-    pickupLocation: r.pickupLocation ?? null,
-    dropoffLocation: r.dropoffLocation ?? null,
+    pickupLocation: pickup,
+    dropoffLocation: dropoff,
     createdAt: r.createdAt,
     vehicle: null,
     client: null,

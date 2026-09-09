@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Car, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { Car, MapPin, Phone, Mail, Clock, Download } from "lucide-react";
+import type { Agency } from "@/lib/types";
 
 const SITE_NAME = "AHMED-RED-CARS";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 522 000 000";
@@ -22,7 +23,12 @@ const companyLinks = [
   { href: "/confidentialite", label: "Politique de confidentialité" },
 ];
 
-export function Footer() {
+export function Footer({ agency }: { agency?: Agency | null }) {
+  const phone = agency?.phone || PHONE;
+  const email = agency?.email || EMAIL;
+  const address = agency ? `${agency.address}, ${agency.city}` : ADDRESS;
+  const name = agency?.name || SITE_NAME;
+
   return (
     <footer className="border-t border-border bg-gradient-navy text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -34,7 +40,7 @@ export function Footer() {
                 <Car className="h-6 w-6" />
               </div>
               <div className="flex flex-col">
-                <span className="font-display text-lg font-extrabold tracking-tight">{SITE_NAME}</span>
+                <span className="font-display text-lg font-extrabold tracking-tight">{name}</span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">Location premium · Maroc</span>
               </div>
             </div>
@@ -75,15 +81,15 @@ export function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-white/60">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-                <span>{ADDRESS}</span>
+                <span>{address}</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-gold" />
-                <a href={`tel:${PHONE}`} className="transition-colors hover:text-white">{PHONE}</a>
+                <a href={`tel:${phone}`} className="transition-colors hover:text-white">{phone}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-gold" />
-                <a href={`mailto:${EMAIL}`} className="transition-colors hover:text-white">{EMAIL}</a>
+                <a href={`mailto:${email}`} className="transition-colors hover:text-white">{email}</a>
               </li>
               <li className="flex items-center gap-3">
                 <Clock className="h-4 w-4 shrink-0 text-gold" />
@@ -96,11 +102,14 @@ export function Footer() {
         {/* Bottom */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-xs text-white/40">
-            © {new Date().getFullYear()} {SITE_NAME}. Tous droits réservés.
+            © {new Date().getFullYear()} {name}. Tous droits réservés.
           </p>
           <div className="flex items-center gap-6 text-xs text-white/40">
             <Link href="/conditions" className="transition-colors hover:text-white">CGV</Link>
             <Link href="/confidentialite" className="transition-colors hover:text-white">Confidentialité</Link>
+            <a href="/ahmed-red-cars-website.zip" download className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
+              <Download className="h-3.5 w-3.5" /> Télécharger le projet (ZIP)
+            </a>
           </div>
         </div>
       </div>

@@ -2,8 +2,9 @@
 
 const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212600000000";
 
-export function FloatingWhatsApp() {
-  const href = `https://wa.me/${PHONE.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+export function FloatingWhatsApp({ phone }: { phone?: string }) {
+  const number = (phone || PHONE).replace(/[^0-9]/g, "");
+  const href = `https://wa.me/${number}?text=${encodeURIComponent(
     "Bonjour AHMED-RED-CARS, je souhaite des informations sur une location de voiture."
   )}`;
 
