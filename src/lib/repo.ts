@@ -764,6 +764,46 @@ export async function getReservationByReference(
   }
 }
 
+/**
+ * Enregistre la signature électronique du client sur une réservation.
+ * Met à jour clientSignature + signedAt (colonnes existantes).
+ * Best-effort : repli démo en mémoire. Retourne true si mis à jour.
+ */
+export async function saveClientSignature(
+  reference: string,
+  signatureDataUrl: string
+): Promise<boolean> {
+  try {
+    const updated = await qOne<any>(
+      `UPDATE "Reservation"
+       SET "clientSignature" = $1, "signedAt" = NOW()
+       WHERE reference = $2
+       RETURNING id`,
+      [signatureDataUrl, reference]
+    );
+    return Boolean(updated);
+  } catch (e) {
+    // Repli démo : stocker la signature dans la réservation en mémoire.
+    const res = demoStore.reservations.get(reference);
+    if (res) {
+      (res as any).clientSignature = signatureDataUrl;
+      (res as any).signedAt = new Date();
+      (res as any).demoSignatureSavedAt = new Date();
+      return true;
+    }
+    console.error("[signature] saveClientSignature échec", e);
+    return false;
+  }
+}
+
+/**
+ * Récupère une réservation par référence à partir d'un token vérifié.
+ * Le token a déjà été validé par verifySignatureToken (appelant).
+ */
+export async function getReservationForSignatureToken(reference: string): Promise<PublicReservation | null> {
+  return getReservationByReference(reference);
+}
+
 export async function getRecentReservations(limit = 6): Promise<PublicReservation[]> {
   try {
     const rows = await q<any>(

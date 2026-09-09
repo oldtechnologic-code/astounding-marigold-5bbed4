@@ -298,6 +298,26 @@ export interface Dictionary {
     viewFleet: string;
     backHome: string;
   };
+  signature: {
+    title: string;
+    lead: string;
+    contractTitle: string;
+    signHere: string;
+    signBtn: string;
+    signing: string;
+    signed: string;
+    signedDesc: string;
+    error: string;
+    invalid: string;
+    reference: string;
+    vehicle: string;
+    period: string;
+    total: string;
+    deposit: string;
+    termsTitle: string;
+    termsText: string;
+    back: string;
+  };
 }
 
 export const fr: Dictionary = {
@@ -666,6 +686,26 @@ export const fr: Dictionary = {
     viewFleet: "Voir la flotte",
     backHome: "Retour à l'accueil",
   },
+  signature: {
+    title: "Signature du contrat",
+    lead: "Consultez le résumé de votre location puis signez électroniquement le contrat. Aucun compte ni application n'est nécessaire.",
+    contractTitle: "Contrat de location",
+    signHere: "✍️ Signez ici avec le doigt, un stylet ou la souris",
+    signBtn: "Signer le contrat",
+    signing: "Enregistrement…",
+    signed: "Contrat signé ✓",
+    signedDesc: "Merci ! Votre signature a bien été enregistrée. Vous pouvez fermer cette page.",
+    error: "Une erreur est survenue. Réessayez.",
+    invalid: "Ce lien de signature est invalide ou a expiré.",
+    reference: "Référence",
+    vehicle: "Véhicule",
+    period: "Période",
+    total: "Total TTC",
+    deposit: "Caution",
+    termsTitle: "Conditions de location",
+    termsText: "En signant, le locataire reconnaît avoir pris possession du véhicule en bon état, s'engage à le restituer à la date convenue et accepte les conditions générales de location d'AHMED-RED-CARS, régies par le droit marocain.",
+    back: "Retour",
+  },
 };
 
 export const ar: Dictionary = {
@@ -1019,6 +1059,26 @@ export const ar: Dictionary = {
     detailsUnavailable: "التفاصيل غير متوفرة. إذا أُنشئ هذا الطلب للتو، فحدّث الصفحة.",
     viewFleet: "عرض الأسطول",
     backHome: "العودة إلى الرئيسية",
+  },
+  signature: {
+    title: "توقيع العقد",
+    lead: "اطّلع على ملخص كرائك ثم وقّع العقد إلكترونيًا. لا حاجة لأي حساب أو تطبيق.",
+    contractTitle: "عقد الكراء",
+    signHere: "✍️ وقّع هنا بالإصبع أو القلم أو الفأرة",
+    signBtn: "توقيع العقد",
+    signing: "جارٍ الحفظ…",
+    signed: "تم توقيع العقد ✓",
+    signedDesc: "شكرًا! تم تسجيل توقيعك. يمكنك الآن إغلاق هذه الصفحة.",
+    error: "حدث خطأ. أعد المحاولة.",
+    invalid: "رابط التوقيع هذا غير صالح أو انتهت صلاحيته.",
+    reference: "المرجع",
+    vehicle: "السيارة",
+    period: "الفترة",
+    total: "المجموع شامل الضريبة",
+    deposit: "الضمان",
+    termsTitle: "شروط الكراء",
+    termsText: "بتوقيعه، يقرّ المستأجر بأنه تسلّم السيارة في حالة جيدة، ويلتزم بإرجاعها في الموعد المحدد، ويقبل الشروط العامة لكراء AHMED-RED-CARS الخاضعة للقانون المغربي.",
+    back: "رجوع",
   },
 };
 

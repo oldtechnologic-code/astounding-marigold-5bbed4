@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createReservation } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
-import { sendReservationConfirmation } from "@/lib/email";
+import { sendReservationConfirmation, sendContractSigningLink } from "@/lib/email";
+import { signatureUrl } from "@/lib/signature-token";
 
 const schema = z.object({
   vehicleId: z.string().min(1),
@@ -73,12 +74,18 @@ export async function POST(req: Request) {
       message: d.message,
     });
 
-    // Email transactionnel de confirmation au client (best-effort).
+    // Emails transactionnels au client (best-effort) :
+    // confirmation + lien sécurisé de signature du contrat.
     // Un échec d'envoi ne doit jamais invalider la réservation.
     try {
       await sendReservationConfirmation(reservation);
     } catch (e) {
       console.error("[reservations] confirmation email échoué", e);
+    }
+    try {
+      await sendContractSigningLink(reservation, signatureUrl(reservation.reference));
+    } catch (e) {
+      console.error("[reservations] signature link email échoué", e);
     }
 
     return NextResponse.json({ ok: true, reservation }, { status: 201 });

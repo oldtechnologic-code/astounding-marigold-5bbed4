@@ -227,6 +227,63 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
   return sendTransactionalEmail({ to, subject, html, text });
 }
 
+/**
+ * Email envoyé au CLIENT avec le lien sécurisé de signature du contrat.
+ * @param res      réservation
+ * @param link     URL publique de signature (générée via signatureUrl)
+ */
+export async function sendContractSigningLink(res: PublicReservation, link: string): Promise<boolean> {
+  const client = res.client;
+  const to = client?.email;
+  if (!to) {
+    console.log(`[email] Signature ${res.reference} : pas d'email client, envoi ignoré.`);
+    return false;
+  }
+  const v = res.vehicle;
+  const vehicleLabel = v ? `${v.brand} ${v.model}` : "votre véhicule";
+  const name = client ? `${client.firstName} ${client.lastName}` : "Client";
+
+  const subject = `Signez votre contrat de location ${res.reference}`;
+  const text = [
+    `Bonjour ${name},`,
+    ``,
+    `Votre contrat de location ${vehicleLabel} (référence ${res.reference}) est prêt.`,
+    `Cliquez sur le lien ci-dessous pour le consulter et le signer électroniquement :`,
+    ``,
+    link,
+    ``,
+    `Période : du ${formatDate(res.startDate)} au ${formatDate(res.endDate)} (${res.days} jour${res.days > 1 ? "s" : ""}).`,
+    `Total TTC : ${formatMAD(res.totalTTC)}.`,
+  ].join("\n");
+
+  const html = layout(subject, `
+    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${name},</h1>
+    <p style="margin:0 0 20px;color:#c8c8cf;line-height:1.6;">
+      Votre contrat de location <strong style="color:#ff4d57;">${vehicleLabel}</strong>
+      (référence <strong>${res.reference}</strong>) est prêt à être signé.
+    </p>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+      ${row("Véhicule", `<strong style="color:#fff;">${vehicleLabel}</strong>`)}
+      ${row("Période", `${formatDate(res.startDate)} → ${formatDate(res.endDate)} (${res.days} j)`)}
+      ${row("Total TTC", formatMAD(res.totalTTC))}
+      ${res.pickupLocation ? row("Prise en charge", res.pickupLocation) : ""}
+    </table>
+    <p style="margin:26px 0 0;color:#c8c8cf;line-height:1.6;">
+      Vous pouvez signer directement depuis votre téléphone, sans compte ni application.
+    </p>
+    <p style="margin:22px 0 0;">
+      <a href="${link}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#ff2a36,#c8121e);color:#ffffff;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">
+        ✍️ Signer le contrat
+      </a>
+    </p>
+    <p style="margin:20px 0 0;font-size:12px;color:#9a9aa2;">
+      Ce lien est personnel et sécurisé. Si vous n'êtes pas à l'origine de cette demande, ignorez cet email.
+    </p>
+  `);
+
+  return sendTransactionalEmail({ to, subject, html, text });
+}
+
 /** Vérifie si l'email transactionnel est configuré (utile pour logs / health). */
 export function isEmailConfigured(): boolean {
   return Boolean(process.env.RESEND_API_KEY);
