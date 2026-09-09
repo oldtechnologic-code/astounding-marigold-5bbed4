@@ -180,6 +180,27 @@ ajoutez ces variables Vercel **dans le projet site** :
 > canal de notification externe est inactif. La notification **in-app** (table `Notification`)
 > est toujours tentée.
 
+### Emails transactionnels (confirmation client + rappel)
+
+En plus de la notification **agence**, le site envoie deux emails au **client** :
+
+1. **Confirmation de réservation** — déclenchée immédiatement après la création d'une
+   réservation (`POST /api/public/reservations`). HTML aux couleurs de la marque : référence,
+   véhicule, dates, lieux, détail prix (HT / TVA / TTC / caution).
+2. **Rappel avant location** — via la route `GET /api/cron/reminders`, qui envoie un rappel
+   aux réservations dont le début est dans les 48 h.
+
+Tous deux sont **best-effort** : un échec d'envoi ne bloque jamais la réservation.
+
+| Variable | Rôle |
+|---|---|
+| `RESEND_API_KEY` | Clé API **Resend** — sans elle, les emails sont **journalisés** mais non envoyés |
+| `RESEND_FROM` | Expéditeur, ex. `AHMED-RED-CARS <no-reply@votre-domaine.ma>` (optionnel) |
+| `CRON_SECRET` | Secret protégeant `/api/cron/reminders` (transmis via `?secret=`) |
+
+Le `vercel.json` fourni planifie le cron toutes les jours à 08h00. En Vercel, `$CRON_SECRET`
+est injecté dans la variable `CRON_SECRET` de l'environnement (aucune valeur en dur).
+
 ---
 
 ## 7. Paiement en ligne (optionnel — architecture prête, non branchée)

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createReservation } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { sendReservationConfirmation } from "@/lib/email";
 
 const schema = z.object({
   vehicleId: z.string().min(1),
@@ -71,6 +72,14 @@ export async function POST(req: Request) {
       options: d.options?.length ? JSON.stringify(d.options) : null,
       message: d.message,
     });
+
+    // Email transactionnel de confirmation au client (best-effort).
+    // Un échec d'envoi ne doit jamais invalider la réservation.
+    try {
+      await sendReservationConfirmation(reservation);
+    } catch (e) {
+      console.error("[reservations] confirmation email échoué", e);
+    }
 
     return NextResponse.json({ ok: true, reservation }, { status: 201 });
   } catch (e: any) {

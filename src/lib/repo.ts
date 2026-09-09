@@ -784,3 +784,51 @@ export async function getRecentReservations(limit = 6): Promise<PublicReservatio
     return [...demoStore.reservations.values()].slice(0, limit);
   }
 }
+
+/**
+ * Réservations dont la date de début tombe dans la fenêtre donnée (en heures),
+ * pour l'envoi d'emails de rappel. Repli démo → réservations en mémoire.
+ */
+export async function getUpcomingReservations(
+  withinHours = 48,
+  statuses: string[] = ["pending", "confirmed"]
+): Promise<PublicReservation[]> {
+  try {
+    const rows = await q<any>(
+      `SELECT id, reference, "vehicleId", "clientId", "startDate", "endDate",
+              "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
+              "depositAmount", status, "paymentStatus", options, "createdAt"
+       FROM "Reservation"
+       WHERE "startDate" BETWEEN NOW() AND NOW() + ($1 || ' hours')::interval
+         AND status = ANY($2)
+       ORDER BY "startDate" ASC`,
+      [`${withinHours}`, statuses]
+    );
+    const out: PublicReservation[] = [];
+    for (const r of rows) {
+      const res = mapReservation(r);
+      res.vehicle = await getVehicleById(r.vehicleId);
+      try {
+        const cli = await qOne<any>(
+          `SELECT id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
+                  address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
+                  nationality, "kycStatus"
+           FROM "Client" WHERE id = $1`,
+          [r.clientId]
+        );
+        if (cli) res.client = mapClient(cli);
+      } catch { /* silencieux */ }
+      out.push(res);
+    }
+    return out;
+  } catch {
+    const cutoff = Date.now() + withinHours * 3600_000;
+    const now = Date.now();
+    return [...demoStore.reservations.values()].filter(
+      (r) => {
+        const t = new Date(r.startDate).getTime();
+        return t >= now && t <= cutoff;
+      }
+    );
+  }
+}
