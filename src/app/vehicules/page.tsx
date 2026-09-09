@@ -11,6 +11,10 @@ export const metadata: Metadata = buildMetadata({
   path: "/vehicules",
 });
 
+// Revalidation 60s : la flotte reflète la base en continu (nouveaux véhicules,
+// changement de catégorie/prix) sans redéploiement.
+export const revalidate = 60;
+
 export default async function FleetPage() {
   const [vehicles, categories] = await Promise.all([
     getVehicles({ includeUnavailable: true }),

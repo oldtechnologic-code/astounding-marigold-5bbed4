@@ -6,6 +6,11 @@ import { VehicleCard } from "@/components/site/vehicle-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 
+// Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
+// véhicules / prix apparaissent sans redéploiement). En production le site
+// lit la vraie base Supabase ; en préview hors-ligne il utilise le seed.
+export const revalidate = 60;
+
 export default async function HomePage() {
   const vehicles = await getVehicles({ includeUnavailable: true });
   const popular = vehicles.filter((v) => ["available", "reserved"].includes(v.status)).slice(0, 3);
