@@ -20,6 +20,7 @@ application de gestion (même base Supabase), ce qui est **cohérent**, et ce qu
 | **Traçabilité** | Écrit dans `AuditLog` → visible dans le module Audit de l'app |
 | **Coordonnées** | Navbar/Footer/Contact/WhatsApp lisent `AgencySettings` |
 | **Descriptions** | Colonne `description` si présente, sinon générées |
+| **Options tarifées** | Catalogue `VehicleOption` (prix HT/j). Calcul `optionsHT` + `totalHT` ; la colonne `Reservation.subtotalHT` stocke `totalHT` (location + options) et les détails sont encodés dans `options` (JSON) |
 
 ---
 
@@ -29,6 +30,12 @@ application de gestion (même base Supabase), ce qui est **cohérent**, et ce qu
    dédiées. Le site les encode dans le champ **`options` (JSON)** :
    ```json
    {
+     "ids": ["gps", "additional_driver"],
+     "options": [
+       { "id": "gps", "label": "GPS / navigation", "pricePerDayHT": 40, "days": 5, "totalHT": 200 },
+       { "id": "additional_driver", "label": "Conducteur additionnel", "pricePerDayHT": 50, "days": 5, "totalHT": 250 }
+     ],
+     "optionsHT": 450,
      "pickupLocation": "...",
      "dropoffLocation": "...",
      "licenseNumber": "...",
@@ -37,7 +44,8 @@ application de gestion (même base Supabase), ce qui est **cohérent**, et ce qu
      "source": "website"
    }
    ```
-   → L'app reste **inchangée** et peut lire `options` (déjà affiché dans les vues).
+   → L'app reste **inchangée** et peut lire `options` (déjà affiché dans les vues). Les champs
+   `ids` / `options` / `optionsHT` sont **additifs** (rétrocompatibles).
 
 2. **Disponibilité** : un véhicule en `maintenance` / `out_of_service` n'est **plus réservable**.
 
@@ -103,6 +111,30 @@ CREATE INDEX IF NOT EXISTS "idx_reservation_vehicle_dates"
 
 > Si vous ajoutez les colonnes `pickupLocation`/`dropoffLocation`, le site les **écrit directement**
 > (détection automatique en production) en plus du JSON `options` (rétrocompatible).
+
+---
+
+## 💳 Paiement en ligne — architecture (planifiée, à brancher)
+
+Le site est **prêt architecturalement** à encaisser des acomptes, mais **aucun paiement réel n'est
+branché** (aucun secret, aucun provider n'est codé). Ce qui est déjà en place et cohérent avec l'app :
+
+- `Reservation.paymentStatus` (déjà utilisé : `unpaid` / `paid` / `refunded`) → source de vérité du paiement.
+- `Reservation.depositAmount` + `totalTTC` → montants à encaisser (acompte ou total).
+- Le site crée toujours la réservation en **`pending` / `unpaid`** puis notifie l'agence (email/WhatsApp via `notifyNewReservation`).
+
+**Architecture cible (à implémenter plus tard, côté site) :**
+
+1. Après création de la réservation, générer un **lien de paiement** (`/paiement/[reference]`) géré par
+   un provider agréé au Maroc (ex. CMI / Paymee / Stripe selon votre convention).
+2. Le provider notifie un **webhook** (`/api/webhooks/paiement`) qui **valide la signature** et met à jour
+   `Reservation.paymentStatus` (et `Invoice` si vous émettez des factures).
+3. Ne **confirmer** la réservation (statut `confirmed`) qu'après paiement **ou** après validation manuelle
+   de l'agence (curseur configurable).
+4. Garder l'**anti-double-réservation** actuel (le verrou reste tant que la réservation est `pending`).
+
+> Aucun provider n'est branché aujourd'hui (pas de clé, pas de faux paiement). L'application reste
+> l'unique lieu de validation du paiement tant que cette architecture n'est pas activée.
 
 ---
 
