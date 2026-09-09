@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import { getVehicles, getCategories } from "@/lib/repo";
+import { FleetExplorer } from "@/components/site/fleet-explorer";
+import { PageHeader } from "@/components/site/page-header";
+import { buildMetadata } from "@/lib/seo";
+
+export const metadata: Metadata = buildMetadata({
+  title: "Nos véhicules à louer",
+  description:
+    "Découvrez la flotte AHMED-RED-CARS : citadines, berlines, SUV, utilitaires et véhicules premium. Filtrez par catégorie, carburant, transmission et prix.",
+  path: "/vehicules",
+});
+
+export default async function FleetPage() {
+  const [vehicles, categories] = await Promise.all([
+    getVehicles({ includeUnavailable: true }),
+    getCategories(),
+  ]);
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="La flotte"
+        title="Nos véhicules"
+        description="Choisissez le véhicule adapté à vos besoins. Tarifs transparents avec TVA 20% incluse."
+      />
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <FleetExplorer vehicles={vehicles} categories={categories} />
+      </div>
+    </>
+  );
+}

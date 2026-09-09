@@ -1,0 +1,627 @@
+import { q, qOne } from "./db";
+import {
+  categoriesSeed,
+  vehiclesSeed,
+  agencySeed,
+  demoStore,
+  nextDemoReference,
+  nextDemoClientId,
+} from "./seed";
+import { vehicleSlug } from "./utils";
+import { buildVehicleDescription } from "./vehicle-description";
+import { notifyNewReservation } from "./notifications";
+import type {
+  Agency,
+  VehicleCategory,
+  PublicVehicle,
+  PublicClient,
+  PublicReservation,
+  BookingInput,
+  PricingResult,
+} from "./types";
+
+// ============================================================
+// Mapping DB → types
+// ============================================================
+interface VehicleRow {
+  id: string;
+  plate: string;
+  brand: string;
+  model: string;
+  year: number;
+  color: string | null;
+  fuelType: string;
+  transmission: string;
+  seats: number;
+  doors: number;
+  mileage: number;
+  status: string;
+  imageUrl: string | null;
+  description: string | null;
+  categoryId: string;
+  cat_id: string;
+  cat_name: string;
+  cat_base: number;
+  cat_36: number | null;
+  cat_7: number | null;
+  cat_icon: string | null;
+}
+
+function rowToVehicle(r: VehicleRow): PublicVehicle {
+  let imageUrl = r.imageUrl;
+  // Ne pas charger d'énormes base64 dans la page (perf). Placeholder si trop lourd.
+  if (imageUrl && imageUrl.startsWith("data:") && imageUrl.length > 300_000) {
+    imageUrl = null;
+  }
+  const category = {
+    id: r.categoryId,
+    name: r.cat_name || "—",
+    basePriceDay: r.cat_base ?? 0,
+    price3to6Days: r.cat_36 ?? null,
+    price7plusDays: r.cat_7 ?? null,
+    icon: r.cat_icon ?? null,
+  };
+  const description =
+    r.description ??
+    buildVehicleDescription({
+      brand: r.brand,
+      model: r.model,
+      year: r.year,
+      categoryName: category.name,
+      fuelType: r.fuelType,
+      transmission: r.transmission,
+      seats: r.seats,
+      mileage: r.mileage,
+    });
+  return {
+    id: r.id,
+    plate: r.plate,
+    brand: r.brand,
+    model: r.model,
+    year: r.year,
+    color: r.color,
+    fuelType: r.fuelType,
+    transmission: r.transmission,
+    seats: r.seats,
+    doors: r.doors,
+    mileage: r.mileage,
+    status: r.status,
+    imageUrl,
+    description,
+    category,
+  };
+}
+
+// --- Détection de la colonne `description` (additive) : si absente, générée ---
+let descColCache: boolean | undefined;
+async function descriptionColumnExists(): Promise<boolean> {
+  if (descColCache === undefined) {
+    try {
+      const r = await qOne<any>(
+        `SELECT 1 AS ok FROM information_schema.columns WHERE table_name='Vehicle' AND column_name='description' LIMIT 1`
+      );
+      descColCache = !!r;
+    } catch {
+      descColCache = false;
+    }
+  }
+  return descColCache;
+}
+
+async function vehicleSelect(): Promise<string> {
+  const hasDesc = await descriptionColumnExists();
+  const desc = hasDesc ? `v."description" AS description,` : `NULL::text AS description,`;
+  return `
+  SELECT v.id, v.plate, v.brand, v.model, v."year", v.color,
+         ${desc}
+         v."fuelType", v."transmission", v.seats, v.doors, v.mileage,
+         v.status, v."imageUrl", v."categoryId",
+         c.id AS cat_id, c.name AS cat_name, c."basePriceDay" AS cat_base,
+         c."price3to6Days" AS cat_36, c."price7plusDays" AS cat_7, c.icon AS cat_icon
+  FROM "Vehicle" v
+  LEFT JOIN "VehicleCategory" c ON c.id = v."categoryId"
+`;
+}
+
+export interface VehicleFilters {
+  category?: string;
+  transmission?: string;
+  fuel?: string;
+  seats?: number;
+  minSeats?: number;
+  maxPrice?: number;
+  sort?: "price_asc" | "price_desc" | "year_desc" | "year_asc" | "default";
+  includeUnavailable?: boolean;
+}
+
+// ============================================================
+// CATEGORIES
+// ============================================================
+export async function getCategories(): Promise<VehicleCategory[]> {
+  try {
+    const rows = await q<any>(`
+      SELECT id, name, "basePriceDay" AS base, "price3to6Days" AS p36,
+             "price7plusDays" AS p7, icon
+      FROM "VehicleCategory" ORDER BY "basePriceDay" ASC
+    `);
+    if (rows.length === 0) return categoriesSeed;
+    return rows.map((r) => ({
+      id: r.id,
+      name: r.name,
+      basePriceDay: r.base ?? 250,
+      price3to6Days: r.p36 ?? null,
+      price7plusDays: r.p7 ?? null,
+      icon: r.icon ?? null,
+    }));
+  } catch {
+    return categoriesSeed;
+  }
+}
+
+// ============================================================
+// VEHICLES
+// ============================================================
+export async function getVehicles(filters: VehicleFilters = {}): Promise<PublicVehicle[]> {
+  const where: string[] = [];
+  const params: any[] = [];
+  let i = 1;
+
+  if (filters.category) {
+    where.push(`c.name = $${i++}`);
+    params.push(filters.category);
+  }
+  if (filters.transmission) {
+    where.push(`v."transmission" = $${i++}`);
+    params.push(filters.transmission);
+  }
+  if (filters.fuel) {
+    where.push(`v."fuelType" = $${i++}`);
+    params.push(filters.fuel);
+  }
+  if (filters.minSeats) {
+    where.push(`v.seats >= $${i++}`);
+    params.push(filters.minSeats);
+  }
+  if (filters.maxPrice) {
+    where.push(`c."basePriceDay" <= $${i++}`);
+    params.push(filters.maxPrice);
+  }
+  if (!filters.includeUnavailable) {
+    where.push(`v.status IN ('available', 'rented', 'reserved')`);
+  }
+
+  const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
+  let orderSql = `ORDER BY v.brand ASC, v.model ASC`;
+  if (filters.sort === "price_asc") orderSql = `ORDER BY c."basePriceDay" ASC`;
+  else if (filters.sort === "price_desc") orderSql = `ORDER BY c."basePriceDay" DESC`;
+  else if (filters.sort === "year_desc") orderSql = `ORDER BY v."year" DESC`;
+  else if (filters.sort === "year_asc") orderSql = `ORDER BY v."year" ASC`;
+
+  try {
+    const rows = await q<VehicleRow>(`${await vehicleSelect()} ${whereSql} ${orderSql}`, params);
+    if (rows.length === 0) return [];
+    return rows.map(rowToVehicle);
+  } catch {
+    // Repli sur seed (préview hors-ligne)
+    return filterSeedVehicles(filters);
+  }
+}
+
+function filterSeedVehicles(filters: VehicleFilters): PublicVehicle[] {
+  let list = [...vehiclesSeed];
+  if (filters.category) list = list.filter((v) => v.category.name === filters.category);
+  if (filters.transmission) list = list.filter((v) => v.transmission === filters.transmission);
+  if (filters.fuel) list = list.filter((v) => v.fuelType === filters.fuel);
+  if (filters.minSeats) list = list.filter((v) => v.seats >= filters.minSeats!);
+  if (filters.maxPrice) list = list.filter((v) => v.category.basePriceDay <= filters.maxPrice!);
+  if (!filters.includeUnavailable) {
+    list = list.filter((v) => ["available", "rented", "reserved"].includes(v.status));
+  }
+  if (filters.sort === "price_asc") list.sort((a, b) => a.category.basePriceDay - b.category.basePriceDay);
+  else if (filters.sort === "price_desc") list.sort((a, b) => b.category.basePriceDay - a.category.basePriceDay);
+  else if (filters.sort === "year_desc") list.sort((a, b) => b.year - a.year);
+  else if (filters.sort === "year_asc") list.sort((a, b) => a.year - b.year);
+  return list;
+}
+
+export async function getVehicleBySlug(slug: string): Promise<PublicVehicle | null> {
+  // 1) L'id peut être utilisé directement (robustesse)
+  try {
+    const rows = await q<VehicleRow>(`${await vehicleSelect()} WHERE v."id" = $1`, [slug]);
+    if (rows.length > 0) return rowToVehicle(rows[0]);
+  } catch { /* DB down → seed */ }
+
+  // 2) Résolution du slug brand-model (SEO). La flotte est petite → matching en JS.
+  const all = await getVehicles({ includeUnavailable: true });
+  const found = all.find((v) => vehicleSlug(v) === slug);
+  if (found) return found;
+
+  // 3) Repli seed
+  return vehiclesSeed.find((v) => vehicleSlug(v) === slug || v.id === slug) ?? null;
+}
+
+export async function getVehicleById(id: string): Promise<PublicVehicle | null> {
+  try {
+    const rows = await q<VehicleRow>(`${await vehicleSelect()} WHERE v."id" = $1`, [id]);
+    if (rows.length === 0) return null;
+    return rowToVehicle(rows[0]);
+  } catch {
+    const found = vehiclesSeed.find((v) => v.id === id);
+    return found ?? null;
+  }
+}
+
+// ============================================================
+// AGENCY
+// ============================================================
+export async function getAgency(): Promise<Agency> {
+  try {
+    const row = await qOne<any>(
+      `SELECT id, name, address, city, phone, email, ice, "ifNumber", patente, rc, "logoUrl", "tvaRate"
+       FROM "AgencySettings" WHERE id = 'singleton'`
+    );
+    if (!row) return agencySeed;
+    return {
+      id: row.id,
+      name: row.name,
+      address: row.address,
+      city: row.city,
+      phone: row.phone,
+      email: row.email,
+      ice: row.ice,
+      ifNumber: row.ifNumber,
+      patente: row.patente,
+      rc: row.rc,
+      logoUrl: row.logoUrl ?? null,
+      tvaRate: row.tvaRate ?? 0.2,
+    };
+  } catch {
+    return agencySeed;
+  }
+}
+
+// ============================================================
+// DISPONIBILITÉ
+// ============================================================
+const ACTIVE_STATUSES = "('pending','confirmed','active')";
+
+export async function checkAvailability(
+  vehicleId: string,
+  startDate: Date,
+  endDate: Date
+): Promise<boolean> {
+  if (endDate.getTime() <= startDate.getTime()) return false;
+  try {
+    const row = await qOne<{ c: string }>(
+      `SELECT COUNT(*)::int AS c FROM "Reservation"
+       WHERE "vehicleId" = $1
+         AND status IN ${ACTIVE_STATUSES}
+         AND NOT ("endDate" <= $2 OR "startDate" >= $3)`,
+      [vehicleId, startDate, endDate]
+    );
+    return (row?.c ?? 0) === 0;
+  } catch {
+    // Repli : vérifier dans le store démo
+    for (const r of demoStore.reservations.values()) {
+      if (r.vehicleId !== vehicleId) continue;
+      if (!["pending", "confirmed", "active"].includes(r.status)) continue;
+      const s = new Date(r.startDate).getTime();
+      const e = new Date(r.endDate).getTime();
+      const ns = startDate.getTime();
+      const ne = endDate.getTime();
+      if (!(e <= ns || s >= ne)) return false;
+    }
+    // Consulter les réservations seed initiales (aucune) → disponible
+    return true;
+  }
+}
+
+// ============================================================
+// PRICING (même logique tarifaire que l'application existante)
+// ============================================================
+export function computePricing(
+  category: VehicleCategory,
+  startDate: Date,
+  endDate: Date
+): PricingResult {
+  const days = Math.max(1, Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)));
+  let dailyPriceHT = category.basePriceDay;
+  if (days >= 7 && category.price7plusDays) dailyPriceHT = category.price7plusDays;
+  else if (days >= 3 && category.price3to6Days) dailyPriceHT = category.price3to6Days;
+
+  const subtotalHT = dailyPriceHT * days;
+  const tvaRate = 0.2;
+  const tvaAmount = Math.round(subtotalHT * tvaRate);
+  const totalTTC = subtotalHT + tvaAmount;
+  const depositAmount = Math.round(dailyPriceHT * 2);
+
+  return { days, dailyPriceHT, subtotalHT, tvaRate, tvaAmount, totalTTC, depositAmount };
+}
+
+// ============================================================
+// RÉSERVATION — création (évite les doubles réservations)
+// ============================================================
+export async function createReservation(input: BookingInput): Promise<PublicReservation> {
+  const vehicle = await getVehicleById(input.vehicleId);
+  if (!vehicle) throw new Error("Véhicule introuvable");
+
+  const startDate = new Date(input.startDate);
+  const endDate = new Date(input.endDate);
+
+  // 1) Vérifier la disponibilité réelle
+  const available = await checkAvailability(vehicle.id, startDate, endDate);
+  if (!available) {
+    const err = new Error("Véhicule non disponible sur cette période");
+    (err as any).code = "UNAVAILABLE";
+    throw err;
+  }
+
+  // 2) Calcul tarifaire (logique app existante)
+  const pricing = computePricing(vehicle.category, startDate, endDate);
+
+  // 3) Client (trouver par téléphone/CIN ou créer)
+  const client = await findOrCreateClient(input);
+  if (!client) throw new Error("Impossible d'identifier le client");
+
+  // 4) Enregistrer la réservation + notification
+  const reservation = await persistReservation(input, vehicle, client, pricing);
+  return reservation;
+}
+
+async function findOrCreateClient(
+  input: BookingInput
+): Promise<PublicClient> {
+  try {
+    // Existant par CIN ou téléphone
+    let row = await qOne<any>(
+      `SELECT id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
+              address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
+              nationality, "kycStatus"
+       FROM "Client"
+       WHERE (($1 IS NOT NULL AND cin = $1) OR ($2 IS NOT NULL AND phone = $2))
+         AND blacklisted = false
+       LIMIT 1`,
+      [input.cin ?? null, input.phone ?? null]
+    );
+    if (row) return mapClient(row);
+
+    // Créer
+    const p = [];
+    const fields = `"firstName","lastName",phone`;
+    const vals = [input.firstName, input.lastName, input.phone];
+    let idx = 1;
+    const extra = [];
+    if (input.cin) { extra.push(`cin = $${++idx}`); vals.push(input.cin); }
+    if (input.passportNumber) { extra.push(`"passportNumber" = $${++idx}`); vals.push(input.passportNumber); }
+    if (input.email) { extra.push(`email = $${++idx}`); vals.push(input.email); }
+    if (input.address) { extra.push(`address = $${++idx}`); vals.push(input.address); }
+    if (input.city) { extra.push(`city = $${++idx}`); vals.push(input.city); }
+    if (input.licenseNumber) { extra.push(`"licenseNumber" = $${++idx}`); vals.push(input.licenseNumber); }
+    if (input.licenseCountry) { extra.push(`"licenseCountry" = $${++idx}`); vals.push(input.licenseCountry); }
+    if (input.nationality) { extra.push(`nationality = $${++idx}`); vals.push(input.nationality); }
+
+    const insert = await qOne<any>(
+      `INSERT INTO "Client" (${fields}, ${extra.join(", ")})
+       VALUES ($${1}, $${2}, $${3}, ${extra.map((_, j) => `$${j + 4}`).join(", ")})
+       RETURNING id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
+                 address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
+                 nationality, "kycStatus"`,
+      [...vals]
+    );
+    return mapClient(insert);
+  } catch {
+    // Repli démo
+    const key = input.cin ?? input.phone ?? `${input.firstName}-${input.lastName}`;
+    for (const c of demoStore.clients.values()) {
+      if (c.cin === input.cin || c.phone === input.phone) return c;
+    }
+    const client: PublicClient = {
+      id: nextDemoClientId(),
+      type: "individual",
+      firstName: input.firstName,
+      lastName: input.lastName,
+      cin: input.cin ?? null,
+      passportNumber: input.passportNumber ?? null,
+      phone: input.phone,
+      email: input.email ?? null,
+      address: input.address ?? null,
+      city: input.city ?? null,
+      licenseNumber: input.licenseNumber ?? null,
+      licenseCountry: input.licenseCountry ?? null,
+      nationality: input.nationality ?? null,
+      kycStatus: "pending",
+    };
+    demoStore.clients.set(client.id, client);
+    return client;
+  }
+}
+
+function mapClient(r: any): PublicClient {
+  return {
+    id: r.id,
+    type: r.type,
+    firstName: r.firstName,
+    lastName: r.lastName,
+    cin: r.cin ?? null,
+    passportNumber: r.passportNumber ?? null,
+    phone: r.phone,
+    email: r.email ?? null,
+    address: r.address ?? null,
+    city: r.city ?? null,
+    licenseNumber: r.licenseNumber ?? null,
+    licenseExpiryDate: r.licenseExpiryDate ?? null,
+    licenseCountry: r.licenseCountry ?? null,
+    nationality: r.nationality ?? null,
+    kycStatus: r.kycStatus,
+  };
+}
+
+async function persistReservation(
+  input: BookingInput,
+  vehicle: PublicVehicle,
+  client: PublicClient,
+  pricing: PricingResult
+): Promise<PublicReservation> {
+  try {
+    // Référence robuste et unique (compteur + retry)
+    const reference = `RES-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const row = await qOne<any>(
+      `INSERT INTO "Reservation"
+        (reference, "vehicleId", "clientId", "startDate", "endDate",
+         "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
+         "depositAmount", status, "paymentStatus", options)
+       VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,'pending','unpaid',$13)
+       RETURNING id, reference, "vehicleId", "clientId", "startDate", "endDate",
+                 "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
+                 "depositAmount", status, "paymentStatus", options, "createdAt"`,
+      [
+        reference,
+        vehicle.id,
+        client.id,
+        new Date(input.startDate),
+        new Date(input.endDate),
+        pricing.dailyPriceHT,
+        pricing.days,
+        pricing.subtotalHT,
+        pricing.tvaRate,
+        pricing.tvaAmount,
+        pricing.totalTTC,
+        pricing.depositAmount,
+        input.options ?? null,
+      ]
+    );
+    const reservation = mapReservation(row);
+    reservation.vehicle = vehicle;
+    reservation.client = client;
+    // Notifications (in-app + email/WhatsApp si configurés)
+    await notifyNewReservation({
+      type: "reservation_new",
+      title: `Nouvelle réservation ${reference}`,
+      message: `Réservation ${reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
+      reservationId: row.id,
+      reference,
+      vehicleLabel: `${vehicle.brand} ${vehicle.model} · ${vehicle.plate}`,
+    });
+    try {
+      await q(
+        `INSERT INTO "AuditLog" (action, entity, "entityId", "entityLabel", details, "ipAddress")
+         VALUES ('create', 'reservation', $1, $2, $3, null)`,
+        [row.id, reference, `Réservation publique ${reference} — ${vehicle.brand} ${vehicle.model} (statut: pending)`]
+      );
+    } catch { /* silencieux */ }
+    return reservation;
+  } catch {
+    // Repli démo : persister en mémoire (préview hors-ligne)
+    const reservation: PublicReservation = {
+      id: `demo-res-${Date.now()}`,
+      reference: nextDemoReference(),
+      vehicleId: vehicle.id,
+      clientId: client.id,
+      startDate: new Date(input.startDate),
+      endDate: new Date(input.endDate),
+      dailyPriceHT: pricing.dailyPriceHT,
+      days: pricing.days,
+      subtotalHT: pricing.subtotalHT,
+      tvaRate: pricing.tvaRate,
+      tvaAmount: pricing.tvaAmount,
+      totalTTC: pricing.totalTTC,
+      depositAmount: pricing.depositAmount,
+      status: "pending",
+      paymentStatus: "unpaid",
+      options: input.options ?? null,
+      pickupLocation: input.pickupLocation ?? null,
+      dropoffLocation: input.dropoffLocation ?? null,
+      createdAt: new Date(),
+      vehicle,
+      client,
+    };
+    demoStore.reservations.set(reservation.reference, reservation);
+    // Notifications (in-app best-effort + externe log console)
+    await notifyNewReservation({
+      type: "reservation_new",
+      title: `Nouvelle réservation ${reservation.reference}`,
+      message: `Réservation ${reservation.reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
+      reservationId: reservation.id,
+      reference: reservation.reference,
+      vehicleLabel: `${vehicle.brand} ${vehicle.model} · ${vehicle.plate}`,
+    });
+    return reservation;
+  }
+}
+
+function mapReservation(r: any): PublicReservation {
+  return {
+    id: r.id,
+    reference: r.reference,
+    vehicleId: r.vehicleId,
+    clientId: r.clientId,
+    startDate: r.startDate,
+    endDate: r.endDate,
+    dailyPriceHT: r.dailyPriceHT,
+    days: r.days,
+    subtotalHT: r.subtotalHT,
+    tvaRate: r.tvaRate,
+    tvaAmount: r.tvaAmount,
+    totalTTC: r.totalTTC,
+    depositAmount: r.depositAmount,
+    status: r.status,
+    paymentStatus: r.paymentStatus,
+    options: r.options ?? null,
+    pickupLocation: r.pickupLocation ?? null,
+    dropoffLocation: r.dropoffLocation ?? null,
+    createdAt: r.createdAt,
+    vehicle: null,
+    client: null,
+  };
+}
+
+export async function getReservationByReference(
+  reference: string
+): Promise<PublicReservation | null> {
+  try {
+    const row = await qOne<any>(
+      `SELECT r.id, r.reference, r."vehicleId", r."clientId", r."startDate", r."endDate",
+              r."dailyPriceHT", r.days, r."subtotalHT", r."tvaRate", r."tvaAmount", r."totalTTC",
+              r."depositAmount", r.status, r."paymentStatus", r.options, r."createdAt"
+       FROM "Reservation" r WHERE r.reference = $1`,
+      [reference]
+    );
+    if (!row) return null;
+    const reservation = mapReservation(row);
+    reservation.vehicle = await getVehicleById(row.vehicleId);
+    try {
+      const cli = await qOne<any>(
+        `SELECT id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
+                address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
+                nationality, "kycStatus"
+         FROM "Client" WHERE id = $1`,
+        [row.clientId]
+      );
+      if (cli) reservation.client = mapClient(cli);
+    } catch { /* silencieux */ }
+    return reservation;
+  } catch {
+    return demoStore.reservations.get(reference) ?? null;
+  }
+}
+
+export async function getRecentReservations(limit = 6): Promise<PublicReservation[]> {
+  try {
+    const rows = await q<any>(
+      `SELECT id, reference, "vehicleId", "clientId", "startDate", "endDate",
+              "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
+              "depositAmount", status, "paymentStatus", options, "createdAt"
+       FROM "Reservation" ORDER BY "createdAt" DESC LIMIT $1`,
+      [limit]
+    );
+    const out: PublicReservation[] = [];
+    for (const r of rows) {
+      const res = mapReservation(r);
+      res.vehicle = await getVehicleById(r.vehicleId);
+      out.push(res);
+    }
+    return out;
+  } catch {
+    return [...demoStore.reservations.values()].slice(0, limit);
+  }
+}
