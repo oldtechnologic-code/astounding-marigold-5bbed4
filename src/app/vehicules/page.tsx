@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getVehicles, getCategories } from "@/lib/repo";
 import { FleetExplorer } from "@/components/site/fleet-explorer";
-import { PageHeader } from "@/components/site/page-header";
+import { ClientPageHeader } from "@/components/site/client-page-header";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
@@ -23,11 +23,7 @@ export default async function FleetPage() {
 
   return (
     <>
-      <PageHeader
-        eyebrow="La flotte"
-        title="Nos véhicules"
-        description="Choisissez le véhicule adapté à vos besoins. Tarifs transparents avec TVA 20% incluse."
-      />
+      <ClientPageHeader page="fleet" />
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <FleetExplorer vehicles={vehicles} categories={categories} />
       </div>

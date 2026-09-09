@@ -1,19 +1,20 @@
 "use client";
 
+import { useI18n } from "@/components/site/i18n-provider";
+
 const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
 export function FloatingWhatsApp({ phone }: { phone?: string }) {
+  const { t } = useI18n();
   const number = (phone || PHONE).replace(/[^0-9]/g, "");
-  const href = `https://wa.me/${number}?text=${encodeURIComponent(
-    "Bonjour AHMED-RED-CARS, je souhaite des informations sur une location de voiture."
-  )}`;
+  const href = `https://wa.me/${number}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
 
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Nous contacter sur WhatsApp"
+      aria-label={t.common.a11yWhatsapp}
       className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-[#25D366] to-[#128C7E] text-white shadow-xl shadow-black/40 ring-2 ring-white/10 transition-transform hover:scale-110"
     >
       <svg viewBox="0 0 32 32" className="h-7 w-7 fill-current" aria-hidden="true">

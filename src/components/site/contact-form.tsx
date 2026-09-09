@@ -4,8 +4,10 @@ import { useState } from "react";
 import { Send, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea, FieldLabel } from "@/components/ui/input";
+import { useI18n } from "@/components/site/i18n-provider";
 
 export function ContactForm() {
+  const { t } = useI18n();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -41,8 +43,8 @@ export function ContactForm() {
     return (
       <div className="rounded-3xl border border-emerald-500/25 bg-emerald-500/10 p-10 text-center">
         <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
-        <h3 className="mt-4 font-display text-xl font-bold text-navy">Message envoyé !</h3>
-        <p className="mt-2 text-sm text-muted-foreground">Merci {name}. Nous vous répondrons rapidement.</p>
+        <h3 className="mt-4 font-display text-xl font-bold text-white">{t.contact.form.sent}</h3>
+        <p className="mt-2 text-sm text-muted-foreground">{t.contact.form.sentDesc.replace("{name}", name)}</p>
       </div>
     );
   }
@@ -51,31 +53,31 @@ export function ContactForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <FieldLabel>Nom complet *</FieldLabel>
-          <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder="Votre nom" />
+          <FieldLabel>{t.contact.form.name}</FieldLabel>
+          <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder={t.contact.form.namePh} />
         </div>
         <div>
-          <FieldLabel>Email *</FieldLabel>
-          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder="vous@email.com" />
+          <FieldLabel>{t.contact.form.email}</FieldLabel>
+          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder={t.contact.form.emailPh} />
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <FieldLabel>Téléphone</FieldLabel>
-          <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+212 6…" />
+          <FieldLabel>{t.contact.form.phone}</FieldLabel>
+          <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t.contact.form.phonePh} />
         </div>
         <div>
-          <FieldLabel>Sujet</FieldLabel>
-          <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Objet de votre message" />
+          <FieldLabel>{t.contact.form.subject}</FieldLabel>
+          <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t.contact.form.subjectPh} />
         </div>
       </div>
       <div>
-        <FieldLabel>Message *</FieldLabel>
-        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} required placeholder="Décrivez votre demande…" />
+        <FieldLabel>{t.contact.form.message}</FieldLabel>
+        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} required placeholder={t.contact.form.messagePh} />
       </div>
-      {error && <p className="text-sm font-medium text-red-600">{error}</p>}
+      {error && <p className="text-sm font-medium text-[#ff5a63]">{t.contact.form.error}</p>}
       <Button type="submit" variant="red" size="lg" disabled={loading}>
-        <Send className="h-4 w-4" /> {loading ? "Envoi…" : "Envoyer le message"}
+        <Send className="h-4 w-4" /> {loading ? t.contact.form.sending : t.contact.form.send}
       </Button>
     </form>
   );

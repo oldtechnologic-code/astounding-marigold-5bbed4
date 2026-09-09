@@ -2,26 +2,32 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Menu, X, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/site/i18n-provider";
+import { LangSwitcher } from "@/components/site/lang-switcher";
 import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
-const NAV_LINKS = [
-  { href: "/", label: "Accueil" },
-  { href: "/vehicules", label: "Nos véhicules" },
-  { href: "/services", label: "Services" },
-  { href: "/a-propos", label: "À propos" },
-  { href: "/contact", label: "Contact" },
-];
-
 export function Navbar({ agency }: { agency?: Agency }) {
+  const { t } = useI18n();
   const phone = agency?.phone || PHONE;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+
+  const NAV_LINKS = useMemo(
+    () => [
+      { href: "/", label: t.nav.home },
+      { href: "/vehicules", label: t.nav.fleet },
+      { href: "/services", label: t.nav.services },
+      { href: "/a-propos", label: t.nav.about },
+      { href: "/contact", label: t.nav.contact },
+    ],
+    [t]
+  );
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -44,7 +50,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
         scrolled ? "bg-black/75 backdrop-blur-xl border-b border-border shadow-lg shadow-black/40" : "bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/arc-logo.png" alt="AHMED-RED-CARS" className="h-12 w-12 rounded-xl object-cover shadow-lg shadow-black/40" />
@@ -63,7 +69,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
                 scrolled ? "text-muted-foreground" : "text-white/60"
               )}
             >
-              Location premium · Maroc
+              {t.common.locationPremium}
             </span>
           </div>
         </Link>
@@ -91,9 +97,11 @@ export function Navbar({ agency }: { agency?: Agency }) {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <LangSwitcher />
           <a
             href={`tel:${phone}`}
             className="flex items-center gap-2 text-sm font-semibold text-muted-foreground transition-colors hover:text-navy"
+            dir="ltr"
           >
             <Phone className="h-4 w-4" />
             {phone}
@@ -102,7 +110,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
             href="/vehicules"
             className="inline-flex h-9 items-center justify-center gap-2 rounded-full bg-gradient-red px-5 text-sm font-semibold text-white shadow-lg shadow-red-600/20 transition-all hover:opacity-95"
           >
-            Réserver
+            {t.nav.book}
           </Link>
         </div>
 
@@ -113,7 +121,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
             scrolled ? "text-navy" : "text-white"
           )}
           onClick={() => setOpen((v) => !v)}
-          aria-label="Menu"
+          aria-label={t.common.a11yMenu}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -122,6 +130,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
       {/* Mobile menu */}
       {open && (
         <div className="border-t border-border bg-[#0a0a0d] shadow-xl lg:hidden">
+          <div className="border-b border-border px-4 py-3">
+            <LangSwitcher />
+          </div>
           <nav className="flex flex-col gap-1 p-4">
             {NAV_LINKS.map((l) => (
               <Link
@@ -139,7 +150,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               href="/vehicules"
               className="mt-2 inline-flex h-14 w-full items-center justify-center rounded-full bg-gradient-red text-base font-semibold text-white transition-all hover:opacity-95"
             >
-              Réserver un véhicule
+              {t.nav.book}
             </Link>
           </nav>
         </div>

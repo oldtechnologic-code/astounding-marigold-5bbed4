@@ -3,6 +3,7 @@ import "./globals.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
+import { I18nProvider } from "@/components/site/i18n-provider";
 import { getAgency } from "@/lib/repo";
 
 const siteName = "AHMED-RED-CARS";
@@ -52,14 +53,16 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const agency = await getAgency();
   return (
-    <html lang="fr" suppressHydrationWarning>
+    <html lang="fr" dir="ltr" suppressHydrationWarning>
       <body className="font-sans antialiased">
-        <div className="flex min-h-screen flex-col">
-          <Navbar agency={agency} />
-          <main className="flex-1">{children}</main>
-          <Footer agency={agency} />
-          <FloatingWhatsApp phone={agency.phone} />
-        </div>
+        <I18nProvider>
+          <div className="flex min-h-screen flex-col">
+            <Navbar agency={agency} />
+            <main className="flex-1">{children}</main>
+            <Footer agency={agency} />
+            <FloatingWhatsApp phone={agency.phone} />
+          </div>
+        </I18nProvider>
       </body>
     </html>
   );

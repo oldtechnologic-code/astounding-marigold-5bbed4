@@ -4,15 +4,16 @@ import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { formatSlug, cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
-import { pickupLocations, vehicleOptions } from "@/lib/content";
+import { vehicleOptions } from "@/lib/content";
+import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Input, Select, FieldLabel } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
-function optionLabel(id: string): string {
+function optionLabel(id: string, t: any): string {
   const opt = vehicleOptions.find((o) => o.id === id);
-  return opt ? opt.label : id;
+  return t?.booking?.optionLabels?.[id] ?? (opt ? opt.label : id);
 }
 
 // ---------- Petit utilitaire local (client-safe) ----------
@@ -38,14 +39,16 @@ function toDateInput(d: Date): string {
 // FORMULAIRE RAPIDE — hero (recherche → page réservation)
 // ============================================================
 export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
+  const { t } = useI18n();
   const router = useRouter();
+  const locations = t.booking.pickupLocations;
   const [vehicleId, setVehicleId] = useState(vehicles[0]?.id || "");
   const [startDate, setStartDate] = useState(toDateInput(new Date()));
   const [endDate, setEndDate] = useState(toDateInput(addDays(new Date(), 2)));
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("09:00");
-  const [pickup, setPickup] = useState(pickupLocations[0]);
-  const [dropoff, setDropoff] = useState(pickupLocations[0]);
+  const [pickup, setPickup] = useState(locations[0]);
+  const [dropoff, setDropoff] = useState(locations[0]);
 
   const vehicle = vehicles.find((v) => v.id === vehicleId) || vehicles[0];
 
@@ -68,44 +71,44 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="lg:col-span-3">
-          <FieldLabel className="text-navy">Véhicule</FieldLabel>
+          <FieldLabel className="text-navy">{t.booking.vehicle}</FieldLabel>
           <Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)}>
             {vehicles.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.brand} {v.model} · {v.category.name} · {formatMAD(v.category.basePriceDay)}/j
+                {v.brand} {v.model} · {v.category.name} · {formatMAD(v.category.basePriceDay)}{t.common.jul}
               </option>
             ))}
           </Select>
         </div>
 
         <div>
-          <FieldLabel>Départ</FieldLabel>
+          <FieldLabel>{t.booking.depart}</FieldLabel>
           <Input type="date" value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} />
         </div>
         <div>
-          <FieldLabel>Heure départ</FieldLabel>
+          <FieldLabel>{t.booking.startHour}</FieldLabel>
           <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
         </div>
         <div>
-          <FieldLabel>Retour</FieldLabel>
+          <FieldLabel>{t.booking.returnDate}</FieldLabel>
           <Input type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} />
         </div>
         <div>
-          <FieldLabel>Heure retour</FieldLabel>
+          <FieldLabel>{t.booking.endHour}</FieldLabel>
           <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
         </div>
         <div>
-          <FieldLabel>Lieu de prise en charge</FieldLabel>
+          <FieldLabel>{t.booking.pickup}</FieldLabel>
           <Select value={pickup} onChange={(e) => setPickup(e.target.value)}>
-            {pickupLocations.map((l) => (
+            {locations.map((l) => (
               <option key={l} value={l}>{l}</option>
             ))}
           </Select>
         </div>
         <div>
-          <FieldLabel>Lieu de restitution</FieldLabel>
+          <FieldLabel>{t.booking.dropoff}</FieldLabel>
           <Select value={dropoff} onChange={(e) => setDropoff(e.target.value)}>
-            {pickupLocations.map((l) => (
+            {locations.map((l) => (
               <option key={l} value={l}>{l}</option>
             ))}
           </Select>
@@ -113,7 +116,7 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
       </div>
 
       <Button type="submit" variant="red" size="lg" className="mt-4 w-full">
-        Rechercher le tarif & réserver
+        {t.common.discoverFleet} & {t.nav.book}
       </Button>
     </form>
   );
@@ -129,13 +132,15 @@ export function BookingForm({
   vehicle: PublicVehicle;
   preset?: { start?: string; end?: string; pickup?: string; dropoff?: string };
 }) {
+  const { t } = useI18n();
   const router = useRouter();
+  const locations = t.booking.pickupLocations;
   const [startDate, setStartDate] = useState(toDateInput(new Date()));
   const [endDate, setEndDate] = useState(toDateInput(addDays(new Date(), 2)));
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("09:00");
-  const [pickup, setPickup] = useState(preset?.pickup || pickupLocations[0]);
-  const [dropoff, setDropoff] = useState(preset?.dropoff || pickupLocations[0]);
+  const [pickup, setPickup] = useState(preset?.pickup || (t.booking.pickupLocations[0] ?? ""));
+  const [dropoff, setDropoff] = useState(preset?.dropoff || (t.booking.pickupLocations[0] ?? ""));
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -205,13 +210,12 @@ export function BookingForm({
   const toggleOption = (o: string) => {
     setOptions((prev) => (prev.includes(o) ? prev.filter((x) => x !== o) : [...prev, o]));
   };
-  void optionLabel;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     if (!datesValid) {
-      setError("La date de retour doit être après la date de départ.");
+      setError(t.booking.errorDates);
       return;
     }
     setSubmitting(true);
@@ -259,36 +263,36 @@ export function BookingForm({
     <form onSubmit={handleSubmit} className="space-y-8">
       {/* Étape 1 : période */}
       <section>
-        <StepLabel n={1} title="Période de location" />
+        <StepLabel n={1} title={t.booking.period} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <FieldLabel>Date de départ</FieldLabel>
+            <FieldLabel>{t.booking.startDate}</FieldLabel>
             <Input type="date" value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} />
           </div>
           <div>
-            <FieldLabel>Heure de départ</FieldLabel>
+            <FieldLabel>{t.booking.startTime}</FieldLabel>
             <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
           </div>
           <div>
-            <FieldLabel>Date de retour</FieldLabel>
+            <FieldLabel>{t.booking.endDate}</FieldLabel>
             <Input type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} />
           </div>
           <div>
-            <FieldLabel>Heure de retour</FieldLabel>
+            <FieldLabel>{t.booking.endTime}</FieldLabel>
             <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
           </div>
         </div>
         <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel>Lieu de prise en charge</FieldLabel>
+            <FieldLabel>{t.booking.pickup}</FieldLabel>
             <Select value={pickup} onChange={(e) => setPickup(e.target.value)}>
-              {pickupLocations.map((l) => <option key={l} value={l}>{l}</option>)}
+              {locations.map((l) => <option key={l} value={l}>{l}</option>)}
             </Select>
           </div>
           <div>
-            <FieldLabel>Lieu de restitution</FieldLabel>
+            <FieldLabel>{t.booking.dropoff}</FieldLabel>
             <Select value={dropoff} onChange={(e) => setDropoff(e.target.value)}>
-              {pickupLocations.map((l) => <option key={l} value={l}>{l}</option>)}
+              {locations.map((l) => <option key={l} value={l}>{l}</option>)}
             </Select>
           </div>
         </div>
@@ -298,35 +302,35 @@ export function BookingForm({
           {checking ? (
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#ff2a36] border-t-transparent" />
-              Vérification de la disponibilité…
+              {t.booking.checkAvail}
             </div>
           ) : available === false ? (
-            <div className="flex items-center gap-2 text-sm font-semibold text-red-600">
-              <Badge tone="red">Non disponible</Badge> Ce véhicule est déjà réservé sur cette période.
+            <div className="flex items-center gap-2 text-sm font-semibold text-red-400">
+              <Badge tone="red">{t.booking.unavailable}</Badge> {t.booking.unavailableMsg}
             </div>
           ) : price ? (
             <div className="space-y-2 text-sm">
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div><div className="text-muted-foreground">Durée</div><div className="font-semibold">{price.days} jour{price.days > 1 ? "s" : ""}</div></div>
-                <div><div className="text-muted-foreground">Véhicule HT</div><div className="font-semibold">{formatMAD(price.subtotalHT)}</div></div>
-                <div><div className="text-muted-foreground">Options HT</div><div className="font-semibold">{formatMAD(price.optionsHT)}</div></div>
-                <div><div className="text-muted-foreground">TVA 20%</div><div className="font-semibold">{formatMAD(price.tvaAmount)}</div></div>
+                <div><div className="text-muted-foreground">{t.booking.duration}</div><div className="font-semibold">{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</div></div>
+                <div><div className="text-muted-foreground">{t.booking.vehicleHT}</div><div className="font-semibold">{formatMAD(price.subtotalHT)}</div></div>
+                <div><div className="text-muted-foreground">{t.booking.optionsHT}</div><div className="font-semibold">{formatMAD(price.optionsHT)}</div></div>
+                <div><div className="text-muted-foreground">{t.booking.tva}</div><div className="font-semibold">{formatMAD(price.tvaAmount)}</div></div>
               </div>
               {options.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {options.map((o) => (
                     <span key={o} className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-muted-foreground border border-[#ff2a36]/20">
-                      {optionLabel(o)}
+                      {optionLabel(o, t)}
                     </span>
                   ))}
                 </div>
               )}
               <div className="flex items-center justify-between rounded-xl bg-white/5 border border-[#ff2a36]/20 px-4 py-3">
-                <span className="font-semibold">Total TTC</span>
+                <span className="font-semibold">{t.booking.totalTTC}</span>
                 <span className="font-display text-xl font-extrabold text-[#ff2a36]">{formatMAD(price.totalTTC)}</span>
               </div>
               <div className="text-xs text-muted-foreground">
-                Caution estimée : {formatMAD(price.depositAmount)} (rendue au retour)
+                {t.booking.estimatedDeposit} : {formatMAD(price.depositAmount)} {t.booking.returned}
               </div>
             </div>
           ) : null}
@@ -335,7 +339,7 @@ export function BookingForm({
 
       {/* Étape 2 : options */}
       <section>
-        <StepLabel n={2} title="Options" optional />
+        <StepLabel n={2} title={t.booking.options} optional />
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {vehicleOptions.map((o) => (
             <button
@@ -349,9 +353,9 @@ export function BookingForm({
                   : "border-border bg-card text-muted-foreground hover:border-[#ff2a36]/40"
               )}
             >
-              <span>{o.label}</span>
+              <span>{optionLabel(o.id, t)}</span>
               <span className={cn("text-xs", options.includes(o.id) ? "text-white/70" : "text-muted-foreground")}>
-                +{formatMAD(o.pricePerDayHT)}/j
+                +{formatMAD(o.pricePerDayHT)}{t.common.jul}
               </span>
             </button>
           ))}
@@ -360,55 +364,55 @@ export function BookingForm({
 
       {/* Étape 3 : informations client */}
       <section>
-        <StepLabel n={3} title="Vos informations" />
+        <StepLabel n={3} title={t.booking.yourInfo} />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div>
-            <FieldLabel>Prénom *</FieldLabel>
+            <FieldLabel>{t.booking.firstName}</FieldLabel>
             <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} required placeholder="Youssef" />
           </div>
           <div>
-            <FieldLabel>Nom *</FieldLabel>
+            <FieldLabel>{t.booking.lastName}</FieldLabel>
             <Input value={lastName} onChange={(e) => setLastName(e.target.value)} required placeholder="El Amrani" />
           </div>
           <div>
-            <FieldLabel>Téléphone *</FieldLabel>
+            <FieldLabel>{t.booking.phone}</FieldLabel>
             <Input value={phone} onChange={(e) => setPhone(e.target.value)} required placeholder="+212 6 61 23 45 67" />
           </div>
           <div>
-            <FieldLabel>Email</FieldLabel>
+            <FieldLabel>{t.booking.email}</FieldLabel>
             <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@email.com" />
           </div>
           <div>
-            <FieldLabel>CIN</FieldLabel>
-            <Input value={cin} onChange={(e) => setCin(e.target.value)} placeholder="N° CIN (Maroc)" />
+            <FieldLabel>{t.booking.cin}</FieldLabel>
+            <Input value={cin} onChange={(e) => setCin(e.target.value)} placeholder={t.booking.cinPh} />
           </div>
           <div>
-            <FieldLabel>Passeport</FieldLabel>
-            <Input value={passport} onChange={(e) => setPassport(e.target.value)} placeholder="N° passeport (étranger)" />
+            <FieldLabel>{t.booking.passport}</FieldLabel>
+            <Input value={passport} onChange={(e) => setPassport(e.target.value)} placeholder={t.booking.passportPh} />
           </div>
           <div>
-            <FieldLabel>N° permis</FieldLabel>
-            <Input value={license} onChange={(e) => setLicense(e.target.value)} placeholder="N° de permis" />
+            <FieldLabel>{t.booking.license}</FieldLabel>
+            <Input value={license} onChange={(e) => setLicense(e.target.value)} placeholder={t.booking.licensePh} />
           </div>
           <div>
-            <FieldLabel>Pays du permis</FieldLabel>
+            <FieldLabel>{t.booking.licenseCountry}</FieldLabel>
             <Input value={licenseCountry} onChange={(e) => setLicenseCountry(e.target.value)} />
           </div>
           <div>
-            <FieldLabel>Nationalité</FieldLabel>
+            <FieldLabel>{t.booking.nationality}</FieldLabel>
             <Input value={nationality} onChange={(e) => setNationality(e.target.value)} />
           </div>
           <div>
-            <FieldLabel>Ville</FieldLabel>
-            <Input value={city} onChange={(e) => setCity(e.target.value)} placeholder="Casablanca" />
+            <FieldLabel>{t.booking.city}</FieldLabel>
+            <Input value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.booking.cityPh} />
           </div>
           <div className="sm:col-span-2">
-            <FieldLabel>Adresse</FieldLabel>
-            <Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Rue, n°…" />
+            <FieldLabel>{t.booking.address}</FieldLabel>
+            <Input value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t.booking.addressPh} />
           </div>
           <div className="sm:col-span-2">
-            <FieldLabel>Message (optionnel)</FieldLabel>
-            <Input value={message} onChange={(e) => setMessage(e.target.value)} placeholder="Précisions, demandes particulières…" />
+            <FieldLabel>{t.booking.message}</FieldLabel>
+            <Input value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} />
           </div>
         </div>
       </section>
@@ -426,16 +430,17 @@ export function BookingForm({
         disabled={submitting || available === false}
         className="w-full"
       >
-        {submitting ? "Envoi de la demande…" : available === false ? "Non disponible" : "Confirmer la réservation"}
+        {submitting ? t.booking.sending : available === false ? t.booking.unavailable : t.booking.confirm}
       </Button>
       {available === false && (
-        <p className="text-center text-sm text-muted-foreground">Modifiez vos dates ou choisissez un autre véhicule.</p>
+        <p className="text-center text-sm text-muted-foreground">{t.booking.unavailableMsg}</p>
       )}
     </form>
   );
 }
 
 function StepLabel({ n, title, optional }: { n: number; title: string; optional?: boolean }) {
+  const { t } = useI18n();
   return (
     <div className="mb-4 flex items-center gap-3">
       <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-navy font-display text-sm font-bold text-white">
@@ -443,7 +448,7 @@ function StepLabel({ n, title, optional }: { n: number; title: string; optional?
       </span>
       <div>
         <h3 className="font-display text-lg font-bold text-navy">{title}</h3>
-        {optional && <p className="text-xs text-muted-foreground">Facultatif</p>}
+        {optional && <p className="text-xs text-muted-foreground">{t.booking.optional}</p>}
       </div>
     </div>
   );

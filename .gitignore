@@ -30,3 +30,6 @@ yarn-error.log*
 
 # Build/download artefacts
 *.zip
+
+# TypeScript incremental build
+*.tsbuildinfo

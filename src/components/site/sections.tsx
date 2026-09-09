@@ -1,14 +1,51 @@
+"use client";
+
 import Link from "next/link";
-import { ChevronDown, Star, PhoneCall } from "lucide-react";
-import { advantages, services, bookingProcess, testimonials, faqItems } from "@/lib/content";
+import { ArrowRight, ChevronDown, Star, PhoneCall } from "lucide-react";
+import { advantages, services, bookingProcess } from "@/lib/content";
 import { VehicleSearchForm } from "@/components/site/booking-form";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/site/i18n-provider";
+import { VehicleCard } from "@/components/site/vehicle-card";
 import type { PublicVehicle } from "@/lib/types";
+
+// ===================== FLEET PREVIEW (populaires) =====================
+export function FleetPreview({ vehicles }: { vehicles: PublicVehicle[] }) {
+  const { t } = useI18n();
+  const popular = vehicles.filter((v) => ["available", "reserved"].includes(v.status)).slice(0, 3);
+  return (
+    <section className="py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <SectionHeading
+            align="left"
+            eyebrow={t.advantages.eyebrow}
+            title={t.common.fleetPreviewTitle}
+            description={t.common.fleetPreviewDesc}
+          />
+          <Link href="/vehicules" className="mb-2 inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-[#ff2a36]">
+            {t.nav.fleet} <ArrowRight className="rtl-flip h-4 w-4" />
+          </Link>
+        </div>
+        {popular.length > 0 ? (
+          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {popular.map((v) => (
+              <VehicleCard key={v.id} vehicle={v} />
+            ))}
+          </div>
+        ) : (
+          <p className="mt-12 text-center text-muted-foreground">{t.common.noVehicle}</p>
+        )}
+      </div>
+    </section>
+  );
+}
 
 // ===================== HERO =====================
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
+  const { t } = useI18n();
   return (
     <section className="relative overflow-hidden bg-hero">
       {/* Image Mustang supercar en fond avec dégradé sombre à gauche pour la lisibilité */}
@@ -32,21 +69,23 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
           <div>
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-gold backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-              Agence de location premium · Maroc
+              {t.hero.badge}
             </p>
             <h1 className="text-balance font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-[3.4rem]">
-              Louez votre voiture avec <span className="text-gradient-gold neon-red">élégance</span> et <span className="text-gradient-gold neon-red">sérénité</span>
+              {t.hero.title1}
+              <span className="text-gradient-gold neon-red">{t.hero.title2}</span>
+              {t.hero.title3}
+              <span className="text-gradient-gold neon-red">{t.hero.title4}</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">
-              Découvrez notre flotte récente et réservez en ligne votre véhicule idéal. Tarifs
-              transparents, TVA 20% incluse et un service haut de gamme à Casablanca, Rabat et partout au Maroc.
+              {t.hero.subtitle}
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <Link href="/vehicules">
-                <Button size="lg" variant="red">Découvrir la flotte</Button>
+                <Button size="lg" variant="red">{t.common.discoverFleet}</Button>
               </Link>
               <a href="tel:+212661412759" className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-white">
-                <PhoneCall className="h-5 w-5 text-gold" /> +212 661 412759
+                <PhoneCall className="h-5 w-5 text-gold" /> <span dir="ltr">+212 661 412759</span>
               </a>
             </div>
           </div>
@@ -62,11 +101,12 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
 
 // ===================== STATS =====================
 export function StatsBar() {
+  const { t } = useI18n();
   const stats = [
-    { value: "14+", label: "Véhicules récents" },
-    { value: "6", label: "Catégories de véhicules" },
-    { value: "20%", label: "TVA incluse" },
-    { value: "7j/7", label: "Support client" },
+    { value: "14+", label: t.stats.vehicles },
+    { value: "6", label: t.stats.categories },
+    { value: "20%", label: t.stats.tva },
+    { value: "7j/7", label: t.stats.support },
   ];
   return (
     <div className="relative z-10 mx-auto -mt-12 max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -84,24 +124,28 @@ export function StatsBar() {
 
 // ===================== ADVANTAGES =====================
 export function AdvantagesSection() {
+  const { t } = useI18n();
   return (
     <section className="py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Pourquoi nous choisir"
-          title="Une expérience de location haut de gamme"
-          description="Nous mettons l'accent sur la transparence, la qualité et la simplicité pour que votre location soit une expérience sans stress."
+          eyebrow={t.advantages.eyebrow}
+          title={t.advantages.title}
+          description={t.advantages.desc}
         />
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {advantages.map((a) => (
-            <div key={a.title} className="card-hover rounded-3xl border border-border bg-card p-7">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-soft text-navy">
-                <a.icon className="h-6 w-6" />
+          {t.advantages.items.map((a, idx) => {
+            const Icon = advantages[idx]?.icon;
+            return (
+              <div key={idx} className="card-hover rounded-3xl border border-border bg-card p-7">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-soft text-navy">
+                  {Icon && <Icon className="h-6 w-6" />}
+                </div>
+                <h3 className="mt-5 font-display text-lg font-bold text-navy">{a.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.desc}</p>
               </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-navy">{a.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{a.desc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -110,24 +154,28 @@ export function AdvantagesSection() {
 
 // ===================== SERVICES =====================
 export function ServicesSection() {
+  const { t } = useI18n();
   return (
     <section className="bg-[#0a0a0e] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Nos services"
-          title="Tout pour votre mobilité"
-          description="Des services pensés pour les particuliers comme pour les professionnels, partout au Maroc."
+          eyebrow={t.services.eyebrow}
+          title={t.services.title}
+          description={t.services.desc}
         />
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
-            <div key={s.title} className="rounded-3xl border border-border bg-background p-7 transition-colors hover:border-[#ff2a36]/50">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-navy text-white">
-                <s.icon className="h-6 w-6" />
+          {t.services.items.map((s, idx) => {
+            const Icon = services[idx]?.icon;
+            return (
+              <div key={idx} className="rounded-3xl border border-border bg-background p-7 transition-colors hover:border-[#ff2a36]/50">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-navy text-white">
+                  {Icon && <Icon className="h-6 w-6" />}
+                </div>
+                <h3 className="mt-5 font-display text-lg font-bold text-navy">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
               </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-navy">{s.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
@@ -136,21 +184,22 @@ export function ServicesSection() {
 
 // ===================== PROCESS =====================
 export function ProcessSection() {
+  const { t } = useI18n();
   return (
     <section className="py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Comment ça marche"
-          title="Réservation en 4 étapes"
-          description="Réservez votre véhicule en quelques minutes, directement en ligne."
+          eyebrow={t.process.eyebrow}
+          title={t.process.title}
+          description={t.process.desc}
         />
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {bookingProcess.map((p, i) => (
-            <div key={p.step} className="relative rounded-3xl border border-border bg-card p-7">
-              <span className="font-display text-5xl font-extrabold text-[#ff2a36]/30">{p.step}</span>
+          {t.process.steps.map((p, i) => (
+            <div key={i} className="relative rounded-3xl border border-border bg-card p-7">
+              <span className="font-display text-5xl font-extrabold text-[#ff2a36]/30">{bookingProcess[i]?.step}</span>
               <h3 className="mt-3 font-display text-lg font-bold text-navy">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
-              {i < bookingProcess.length - 1 && (
+              {i < t.process.steps.length - 1 && (
                 <span className="absolute right-0 top-1/2 hidden -translate-y-1/2 text-[#ff2a36] lg:block">→</span>
               )}
             </div>
@@ -163,30 +212,31 @@ export function ProcessSection() {
 
 // ===================== TESTIMONIALS =====================
 export function TestimonialsSection() {
+  const { t } = useI18n();
   return (
     <section className="bg-[#0a0a0e] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Témoignages"
-          title="Ils nous ont fait confiance"
-          description="La satisfaction de nos clients est notre meilleure publicité."
+          eyebrow={t.testimonials.eyebrow}
+          title={t.testimonials.title}
+          description={t.testimonials.desc}
         />
         <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {testimonials.map((t) => (
-            <div key={t.name} className="card-hover rounded-3xl border border-border bg-background p-8">
+          {t.testimonials.items.map((tm, idx) => (
+            <div key={idx} className="card-hover rounded-3xl border border-border bg-background p-8">
               <div className="flex gap-1">
-                {Array.from({ length: t.rating }).map((_, i) => (
+                {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />
                 ))}
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">“{t.quote}”</p>
+              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">“{tm.quote}”</p>
               <div className="mt-6 flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-navy font-display font-bold text-white">
-                  {t.name.split(" ").map((w) => w[0]).join("")}
+                  {tm.name.split(" ").map((w) => w[0]).join("")}
                 </div>
                 <div>
-                  <div className="text-sm font-semibold text-navy">{t.name}</div>
-                  <div className="text-xs text-muted-foreground">{t.role}</div>
+                  <div className="text-sm font-semibold text-navy">{tm.name}</div>
+                  <div className="text-xs text-muted-foreground">{tm.role}</div>
                 </div>
               </div>
             </div>
@@ -199,17 +249,18 @@ export function TestimonialsSection() {
 
 // ===================== FAQ =====================
 export function FaqSection() {
+  const { t } = useI18n();
   return (
     <section className="py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="FAQ"
-          title="Questions fréquentes"
-          description="Les réponses aux questions les plus courantes."
+          eyebrow={t.faq.eyebrow}
+          title={t.faq.title}
+          description={t.faq.desc}
         />
         <div className="mt-12 space-y-4">
-          {faqItems.map((f) => (
-            <details key={f.q} className="group rounded-2xl border border-border bg-card p-5">
+          {t.faq.items.map((f, idx) => (
+            <details key={idx} className="group rounded-2xl border border-border bg-card p-5">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-navy">
                 {f.q}
                 <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
@@ -225,18 +276,19 @@ export function FaqSection() {
 
 // ===================== FINAL CTA =====================
 export function FinalCta() {
+  const { t } = useI18n();
   return (
     <section className="px-4 pb-24 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl overflow-hidden rounded-[2.5rem] bg-hero px-8 py-16 text-center sm:px-16">
-        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold">Prêt à prendre la route ?</p>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-gold">{t.finalCta.eyebrow}</p>
         <h2 className="text-balance font-display text-3xl font-extrabold text-white sm:text-4xl">
-          Réservez dès maintenant votre véhicule idéal
+          {t.finalCta.title}
         </h2>
         <p className="mx-auto mt-4 max-w-xl text-white/70">
-          Choisissez parmi notre flotte récente et profitez d'un tarif transparent avec TVA 20% incluse.
+          {t.finalCta.desc}
         </p>
         <Link href="/vehicules" className="mt-8 inline-block">
-          <Button size="lg" variant="red">Voir la flotte & réserver</Button>
+          <Button size="lg" variant="red">{t.finalCta.cta}</Button>
         </Link>
       </div>
     </section>
@@ -245,35 +297,35 @@ export function FinalCta() {
 
 // ===================== CONTACT =====================
 export function ContactSection() {
+  const { t } = useI18n();
   return (
     <section className="bg-[#0a0a0e] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="Contact"
-          title="Nous sommes à votre écoute"
-          description="Une question ? Un besoin spécifique ? Contactez-nous, nous répondons rapidement."
+          eyebrow={t.contact.eyebrow}
+          title={t.contact.title}
+          description={t.contact.desc}
         />
         <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-2">
           <div className="rounded-3xl border border-border bg-background p-8">
-            <h3 className="font-display text-lg font-bold text-navy">Nos coordonnées</h3>
+            <h3 className="font-display text-lg font-bold text-navy">{t.contact.coordinates}</h3>
             <div className="mt-6 space-y-5 text-sm">
-              <p className="flex items-start gap-3"><span className="font-semibold text-navy">Adresse :</span> 12 Bd Mohammed V, Casablanca</p>
-              <p className="flex items-center gap-3"><span className="font-semibold text-navy">Téléphone :</span> +212 661 412759</p>
-              <p className="flex items-center gap-3"><span className="font-semibold text-navy">Email :</span> contact@ahmed-red-cars.ma</p>
-              <p className="flex items-center gap-3"><span className="font-semibold text-navy">Horaires :</span> Lun – Dim, 8h – 20h</p>
+              <p className="flex items-start gap-3"><span className="font-semibold text-navy">{t.contact.address} :</span> 12 Bd Mohammed V, Casablanca</p>
+              <p className="flex items-center gap-3"><span className="font-semibold text-navy">{t.contact.phone} :</span> <span dir="ltr">+212 661 412759</span></p>
+              <p className="flex items-center gap-3"><span className="font-semibold text-navy">{t.contact.email} :</span> contact@ahmed-red-cars.ma</p>
+              <p className="flex items-center gap-3"><span className="font-semibold text-navy">{t.contact.hours} :</span> 8h – 20h</p>
             </div>
             <Link href="/contact" className="mt-8 inline-block">
-              <Button variant="secondary">Envoyer un message</Button>
+              <Button variant="secondary">{t.contact.send}</Button>
             </Link>
           </div>
           <div className="rounded-3xl border border-border bg-gradient-navy p-8 text-white">
-            <h3 className="font-display text-lg font-bold">Livraison & prise en charge</h3>
+            <h3 className="font-display text-lg font-bold">{t.contact.deliveryTitle}</h3>
             <p className="mt-3 text-sm leading-relaxed text-white/70">
-              Nous livrons votre véhicule à l'aéroport, à votre hôtel ou à votre domicile à Casablanca,
-              Rabat et dans les grandes villes, selon disponibilité.
+              {t.contact.deliveryDesc}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
-              {["Aéroport Mohammed V", "Aéroport Rabat-Salé", "Centre-ville Casablanca", "Centre-ville Rabat", "Gare Casa-Voyageurs"].map((l) => (
+              {t.contact.zones.map((l) => (
                 <span key={l} className="rounded-full bg-white/10 px-3 py-1 text-xs">{l}</span>
               ))}
             </div>
