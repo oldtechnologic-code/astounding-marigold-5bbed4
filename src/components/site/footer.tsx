@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Car, MapPin, Phone, Mail, Clock, Download } from "lucide-react";
+import { Car, MapPin, Phone, Mail, Clock } from "lucide-react";
 import type { Agency } from "@/lib/types";
 
 const SITE_NAME = "AHMED-RED-CARS";
@@ -107,9 +107,6 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           <div className="flex items-center gap-6 text-xs text-white/40">
             <Link href="/conditions" className="transition-colors hover:text-white">CGV</Link>
             <Link href="/confidentialite" className="transition-colors hover:text-white">Confidentialité</Link>
-            <a href="/ahmed-red-cars-website.zip" download className="inline-flex items-center gap-1.5 transition-colors hover:text-white">
-              <Download className="h-3.5 w-3.5" /> Télécharger le projet (ZIP)
-            </a>
           </div>
         </div>
       </div>
