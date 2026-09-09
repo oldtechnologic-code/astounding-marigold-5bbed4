@@ -48,19 +48,20 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   return (
     <section className="relative overflow-hidden bg-hero">
-      {/* Image Mustang supercar en fond avec dégradé sombre à gauche pour la lisibilité */}
+      {/* Image supercar en fond — plein cadre, opacité légère pour rester bien visible */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/hero-forest.jpg"
-        alt="Mustang supercar premium AHMED-RED-CARS"
+        src="/hero-gtr.jpg"
+        alt="Supercar GTR premium AHMED-RED-CARS à coucher de soleil"
         className="absolute inset-0 h-full w-full object-cover object-center"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050506] via-[#050506]/80 to-[#050506]/25" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/70" />
+      {/* Voiles très légers — lisibilité du texte sans masquer l'image */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050506]/60 via-[#050506]/25 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050506]/70 via-transparent to-[#050506]/15" />
 
-      {/* Halos néon */}
-      <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_72%_55%,rgba(255,42,54,0.28),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(255,42,54,0.18),transparent_40%)]" />
+      {/* Halos néon (légers) */}
+      <div className="absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_72%_55%,rgba(255,42,54,0.25),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(255,42,54,0.15),transparent_40%)]" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/70 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/40 to-transparent" />
 
