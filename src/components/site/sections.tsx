@@ -11,9 +11,22 @@ import type { PublicVehicle } from "@/lib/types";
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   return (
     <section className="relative overflow-hidden bg-hero">
-      <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_70%_25%,#ff2a36_0,transparent_42%),radial-gradient(circle_at_15%_85%,#ff2a36_0,transparent_40%)]" />
+      {/* Image supercar en fond (droite) avec dégradé sombre à gauche pour la lisibilité */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero-supercar.jpg"
+        alt="Supercar premium AHMED-RED-CARS"
+        className="absolute inset-0 h-full w-full object-cover object-right"
+        fetchPriority="high"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050506] via-[#050506]/82 to-[#050506]/40" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/70" />
+
+      {/* Halos néon */}
+      <div className="absolute inset-0 opacity-40 [background-image:radial-gradient(circle_at_72%_55%,rgba(255,42,54,0.28),transparent_45%),radial-gradient(circle_at_90%_20%,rgba(255,42,54,0.18),transparent_40%)]" />
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/70 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/40 to-transparent" />
+
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-36 sm:px-6 lg:px-8 lg:pt-44">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
