@@ -112,6 +112,8 @@ export interface Dictionary {
     deliveryTitle: string;
     deliveryDesc: string;
     zones: string[];
+    whatsappQr: string;
+    whatsappScan: string;
     send: string;
     form: {
       name: string;
@@ -428,6 +430,8 @@ export const fr: Dictionary = {
     deliveryTitle: "Livraison & prise en charge",
     deliveryDesc: "Nous livrons votre véhicule à l'aéroport, à votre hôtel ou à votre domicile à Casablanca, Rabat et dans les grandes villes, selon disponibilité.",
     zones: ["Aéroport Mohammed V", "Aéroport Rabat-Salé", "Centre-ville Casablanca", "Centre-ville Rabat", "Gare Casa-Voyageurs", "Gare de Rabat"],
+    whatsappQr: "WhatsApp",
+    whatsappScan: "Scannez le code pour discuter avec nous sur WhatsApp, ou appelez-nous directement.",
     send: "Envoyer un message",
     form: {
       name: "Nom complet *",
@@ -778,6 +782,8 @@ export const ar: Dictionary = {
     deliveryTitle: "التوصيل والاستلام",
     deliveryDesc: "نوصل سيارتك إلى المطار أو الفندق أو المنزل في الدار البيضاء والرباط والمدن الكبرى حسب التوفر.",
     zones: ["مطار محمد الخامس", "مطار الرباط-سلا", "وسط الدار البيضاء", "وسط الرباط", "محطة القطار كازا-فواياجور", "محطة الرباط"],
+    whatsappQr: "واتساب",
+    whatsappScan: "امسح الرمز للدردشة معنا عبر واتساب، أو اتصل بنا مباشرة.",
     send: "أرسل رسالة",
     form: {
       name: "الاسم الكامل *",

@@ -3,7 +3,7 @@
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Segoe UI", system-ui, -apple-system, ui-sans-serif, Roboto, Arial, sans-serif;
-  --font-arabic: "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", "Geeza Pro", "Simplified Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", "Geeza Pro", "Simplified Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* === Thème RED NEON + BLACK (luxe sport) === */
   --color-navy: #f4f4f6;

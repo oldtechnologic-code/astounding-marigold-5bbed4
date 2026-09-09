@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
+import { WhatsAppQr } from "@/components/site/whatsapp-qr";
 import type { Agency } from "@/lib/types";
 
 const SITE_NAME = "AHMED-RED-CARS";
@@ -44,6 +45,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
               {t.hero.subtitle}
             </p>
+            <div className="mt-5 max-w-xs">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/80">{t.contact.whatsappQr}</p>
+              <WhatsAppQr size={96} className="mt-3" />
+            </div>
           </div>
 
           <div>

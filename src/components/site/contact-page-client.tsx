@@ -3,6 +3,7 @@
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { ContactForm } from "@/components/site/contact-form";
+import { WhatsAppQr } from "@/components/site/whatsapp-qr";
 
 export function ContactPageClient() {
   const { t } = useI18n();
@@ -44,6 +45,23 @@ export function ContactPageClient() {
               {t.contact.zones.map((l) => (
                 <span key={l} className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">{l}</span>
               ))}
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-border bg-gradient-navy p-8 text-white">
+            <h3 className="font-display text-lg font-bold">{t.contact.whatsappQr}</h3>
+            <div className="mt-4 flex items-center gap-5">
+              <WhatsAppQr />
+              <div className="text-sm text-white/70">
+                <a
+                  href={`https://wa.me/212661412759`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-black transition-transform hover:scale-105"
+                >
+                  +212 661 412759
+                </a>
+              </div>
             </div>
           </div>
         </div>
