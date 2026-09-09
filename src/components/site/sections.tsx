@@ -11,15 +11,15 @@ import type { PublicVehicle } from "@/lib/types";
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   return (
     <section className="relative overflow-hidden bg-hero">
-      {/* Image supercar en fond (droite) avec dégradé sombre à gauche pour la lisibilité */}
+      {/* Image Mustang supercar en fond avec dégradé sombre à gauche pour la lisibilité */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/hero-supercar.jpg"
-        alt="Supercar premium AHMED-RED-CARS"
-        className="absolute inset-0 h-full w-full object-cover object-right"
+        src="/hero-forest.jpg"
+        alt="Mustang supercar premium AHMED-RED-CARS"
+        className="absolute inset-0 h-full w-full object-cover object-center"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050506] via-[#050506]/82 to-[#050506]/40" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#050506] via-[#050506]/80 to-[#050506]/25" />
       <div className="absolute inset-0 bg-gradient-to-t from-[#050506] via-transparent to-[#050506]/70" />
 
       {/* Halos néon */}
