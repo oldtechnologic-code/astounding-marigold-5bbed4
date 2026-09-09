@@ -1,9 +1,12 @@
 "use client";
 
-import { MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { ContactForm } from "@/components/site/contact-form";
 import { WhatsAppQr } from "@/components/site/whatsapp-qr";
+import { GoogleMapEmbed } from "@/components/site/google-map-embed";
+
+const ADDRESS = "12 Bd Mohammed V, Casablanca, Maroc";
 
 export function ContactPageClient() {
   const { t } = useI18n();
@@ -22,7 +25,7 @@ export function ContactPageClient() {
             <div className="mt-6 space-y-5 text-sm">
               <p className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gold" />
-                <span>12 Bd Mohammed V, Casablanca, Maroc</span>
+                <span>{ADDRESS}</span>
               </p>
               <p className="flex items-center gap-3">
                 <Phone className="h-5 w-5 shrink-0 text-gold" />
@@ -36,6 +39,24 @@ export function ContactPageClient() {
                 <Clock className="h-5 w-5 shrink-0 text-gold" />
                 <span>8h – 20h</span>
               </p>
+            </div>
+          </div>
+
+          <div className="rounded-3xl border border-border bg-gradient-navy p-8 text-white">
+            <div className="flex items-center justify-between">
+              <h3 className="font-display text-lg font-bold">{t.contact.mapTitle}</h3>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ADDRESS)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 transition-colors hover:text-white"
+              >
+                {t.contact.openInMaps}
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+            <div className="mt-4">
+              <GoogleMapEmbed query={ADDRESS} height={240} />
             </div>
           </div>
 

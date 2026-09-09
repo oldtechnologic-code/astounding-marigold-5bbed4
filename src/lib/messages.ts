@@ -114,6 +114,8 @@ export interface Dictionary {
     zones: string[];
     whatsappQr: string;
     whatsappScan: string;
+    mapTitle: string;
+    openInMaps: string;
     send: string;
     form: {
       name: string;
@@ -432,6 +434,8 @@ export const fr: Dictionary = {
     zones: ["Aéroport Mohammed V", "Aéroport Rabat-Salé", "Centre-ville Casablanca", "Centre-ville Rabat", "Gare Casa-Voyageurs", "Gare de Rabat"],
     whatsappQr: "WhatsApp",
     whatsappScan: "Scannez le code pour discuter avec nous sur WhatsApp, ou appelez-nous directement.",
+    mapTitle: "Où nous trouver",
+    openInMaps: "Ouvrir dans Google Maps",
     send: "Envoyer un message",
     form: {
       name: "Nom complet *",
@@ -784,6 +788,8 @@ export const ar: Dictionary = {
     zones: ["مطار محمد الخامس", "مطار الرباط-سلا", "وسط الدار البيضاء", "وسط الرباط", "محطة القطار كازا-فواياجور", "محطة الرباط"],
     whatsappQr: "واتساب",
     whatsappScan: "امسح الرمز للدردشة معنا عبر واتساب، أو اتصل بنا مباشرة.",
+    mapTitle: "أين تجدنا",
+    openInMaps: "افتح في خرائط جوجل",
     send: "أرسل رسالة",
     form: {
       name: "الاسم الكامل *",
