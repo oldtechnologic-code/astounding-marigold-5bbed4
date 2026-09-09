@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 type Tone = "green" | "amber" | "red" | "blue" | "gray" | "violet" | "gold";
 
 const tones: Record<Tone, string> = {
-  green: "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200",
-  amber: "bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200",
-  red: "bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-200",
-  blue: "bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200",
-  gray: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-200",
-  violet: "bg-violet-100 text-violet-800 dark:bg-violet-900/40 dark:text-violet-200",
-  gold: "bg-gold-soft text-[#4a4038]",
+  green: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/20",
+  amber: "bg-amber-500/15 text-amber-300 border border-amber-500/20",
+  red: "bg-[#ff2a36]/15 text-[#ff5a63] border border-[#ff2a36]/25",
+  blue: "bg-blue-500/15 text-blue-300 border border-blue-500/20",
+  gray: "bg-zinc-500/15 text-zinc-300 border border-zinc-500/20",
+  violet: "bg-violet-500/15 text-violet-300 border border-violet-500/20",
+  gold: "bg-gold-soft text-[#ff6b72] border border-[#ff2a36]/25",
 };
 
 export function Badge({

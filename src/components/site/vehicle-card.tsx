@@ -56,7 +56,7 @@ export function VehicleImage({
         />
       ) : (
         <div className="relative flex h-full w-full items-center justify-center bg-gradient-navy">
-          <div className="absolute inset-0 opacity-[0.12] [background-image:radial-gradient(circle_at_20%_20%,#b8a99a_0,transparent_50%),radial-gradient(circle_at_80%_60%,#c0262a_0,transparent_45%)]" />
+          <div className="absolute inset-0 opacity-[0.16] [background-image:radial-gradient(circle_at_20%_20%,#ff2a36_0,transparent_50%),radial-gradient(circle_at_80%_60%,#ff2a36_0,transparent_45%)]" />
           <div className="relative flex flex-col items-center gap-2 text-white/85">
             <Fuel className="h-10 w-10 opacity-40" />
             <span className="font-display text-2xl font-extrabold tracking-wide">
@@ -91,6 +91,7 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
           </span>
           <span className="text-xs text-white/70">/ jour HT</span>
         </div>
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/70 to-transparent" />
       </div>
 
       <div className="flex flex-1 flex-col p-5">
@@ -107,19 +108,19 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
 
         <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-muted-foreground">
           <div className="flex items-center gap-1.5">
-            <Fuel className="h-3.5 w-3.5 text-[#b8a99a]" />
+            <Fuel className="h-3.5 w-3.5 text-[#ff2a36]" />
             <span>{FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Settings2 className="h-3.5 w-3.5 text-[#b8a99a]" />
+            <Settings2 className="h-3.5 w-3.5 text-[#ff2a36]" />
             <span>{TRANS_LABEL[vehicle.transmission] || vehicle.transmission}</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Users className="h-3.5 w-3.5 text-[#b8a99a]" />
+            <Users className="h-3.5 w-3.5 text-[#ff2a36]" />
             <span>{vehicle.seats} places</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <DoorOpen className="h-3.5 w-3.5 text-[#b8a99a]" />
+            <DoorOpen className="h-3.5 w-3.5 text-[#ff2a36]" />
             <span>{vehicle.doors} portes</span>
           </div>
         </div>
@@ -128,7 +129,7 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
           <span className="text-xs text-muted-foreground">Kilométrage : {formatNumber(vehicle.mileage)} km</span>
           <Link
             href={href}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-colors hover:text-[#c0262a]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy transition-colors hover:text-[#ff2a36]"
           >
             {bookable ? "Réserver" : "Voir détails"}
             <ArrowRight className="h-4 w-4" />

@@ -4,26 +4,27 @@
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Segoe UI", system-ui, -apple-system, ui-sans-serif, Roboto, Arial, sans-serif;
 
-  --color-navy: #0f172a;
-  --color-navy-light: #1e293b;
-  --color-gold: #b8a99a;
-  --color-gold-light: #c9bdb0;
-  --color-gold-soft: #e5ddd3;
-  --color-brand-red: #c0262a;
-  --color-brand-red-dark: #9b1c20;
+  /* === Thème RED NEON + BLACK (luxe sport) === */
+  --color-navy: #f4f4f6;
+  --color-navy-light: #1a1a1f;
+  --color-gold: #ff2a36;
+  --color-gold-light: #ff4d57;
+  --color-gold-soft: rgba(255, 42, 54, 0.12);
+  --color-brand-red: #ff2a36;
+  --color-brand-red-dark: #c8121e;
 
-  --color-background: #fbfaf7;
-  --color-foreground: #0f172a;
+  --color-background: #060608;
+  --color-foreground: #f4f4f6;
 
-  --color-card: #ffffff;
-  --color-card-foreground: #0f172a;
+  --color-card: #0d0d11;
+  --color-card-foreground: #f4f4f6;
 
-  --color-muted: #f0eef0;
-  --color-muted-foreground: #6b7280;
+  --color-muted: #17171c;
+  --color-muted-foreground: #9a9aa2;
 
-  --color-border: #e7e2d6;
-  --color-input: #e7e2d6;
-  --color-ring: #b8a99a;
+  --color-border: rgba(255, 42, 54, 0.16);
+  --color-input: rgba(255, 42, 54, 0.18);
+  --color-ring: #ff2a36;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -62,8 +63,8 @@
   }
 
   ::selection {
-    background: rgba(184, 169, 154, 0.3);
-    color: #0f172a;
+    background: rgba(255, 42, 54, 0.35);
+    color: #ffffff;
   }
 
   ::-webkit-scrollbar {
@@ -74,42 +75,48 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background-color: #b8a99a;
+    background-color: #ff2a36;
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background-color: #0f172a;
+    background-color: #ff4d57;
     background-clip: padding-box;
   }
 }
 
 @layer utilities {
-  /* === Dégradés premium === */
+  /* === Dégradés premium red/black === */
   .bg-hero {
     background:
-      radial-gradient(1100px 600px at 80% -10%, rgba(184, 169, 154, 0.22), transparent 60%),
-      radial-gradient(800px 500px at 10% 110%, rgba(192, 38, 42, 0.12), transparent 60%),
-      linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0b1220 100%);
+      radial-gradient(1100px 620px at 80% -10%, rgba(255, 42, 54, 0.30), transparent 60%),
+      radial-gradient(900px 520px at 12% 110%, rgba(255, 42, 54, 0.16), transparent 60%),
+      linear-gradient(160deg, #050506 0%, #0c0c11 55%, #040405 100%);
   }
   .bg-gradient-navy {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    background: linear-gradient(135deg, #0a0a0d 0%, #15151b 100%);
   }
   .bg-gradient-gold {
-    background: linear-gradient(135deg, #b8a99a 0%, #c9bdb0 100%);
+    background: linear-gradient(135deg, #ff2a36 0%, #c8121e 100%);
   }
   .bg-gradient-red {
-    background: linear-gradient(135deg, #c0262a 0%, #9b1c20 100%);
+    background: linear-gradient(135deg, #ff2a36 0%, #c8121e 100%);
   }
   .text-gradient-gold {
-    background: linear-gradient(135deg, #b8a99a 0%, #e0c9a8 100%);
+    background: linear-gradient(135deg, #ff2a36 0%, #ff8590 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
   }
   .glow-gold {
-    box-shadow: 0 0 0 1px rgba(184, 169, 154, 0.2), 0 20px 50px -10px rgba(11, 18, 32, 0.5);
+    box-shadow: 0 0 0 1px rgba(255, 42, 54, 0.25), 0 0 34px -6px rgba(255, 42, 54, 0.35), 0 20px 50px -10px rgba(0, 0, 0, 0.6);
+  }
+  .glow-red {
+    box-shadow: 0 0 0 1px rgba(255, 42, 54, 0.30), 0 0 30px -4px rgba(255, 42, 54, 0.45), 0 20px 50px -10px rgba(0, 0, 0, 0.6);
+  }
+  .neon-red {
+    text-shadow: 0 0 12px rgba(255, 42, 54, 0.6), 0 0 30px rgba(255, 42, 54, 0.35);
   }
 
   /* === Effets === */
@@ -118,11 +125,12 @@
   }
   .card-hover:hover {
     transform: translateY(-4px);
-    box-shadow: 0 24px 60px -24px rgba(11, 18, 32, 0.35);
+    border-color: rgba(255, 42, 54, 0.4);
+    box-shadow: 0 0 0 1px rgba(255, 42, 54, 0.28), 0 0 36px -6px rgba(255, 42, 54, 0.4), 0 24px 60px -24px rgba(0, 0, 0, 0.7);
   }
 
   .hero-blob {
-    filter: drop-shadow(0 30px 60px rgba(11, 18, 32, 0.5));
+    filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.6));
   }
 
   .hide-scrollbar::-webkit-scrollbar {

@@ -30,7 +30,7 @@ export default async function HomePage() {
               title="Notre flotte à la une"
               description="Une sélection de nos véhicules les plus demandés."
             />
-            <Link href="/vehicules" className="mb-2 inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-[#c0262a]">
+            <Link href="/vehicules" className="mb-2 inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-[#ff2a36]">
               Toute la flotte <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

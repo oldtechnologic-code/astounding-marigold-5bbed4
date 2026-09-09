@@ -113,7 +113,7 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {specs.map((s) => (
                   <div key={s.label} className="flex items-center gap-3 rounded-2xl border border-border bg-background p-3">
-                    <s.icon className="h-5 w-5 text-[#b8a99a]" />
+                    <s.icon className="h-5 w-5 text-[#ff2a36]" />
                     <div>
                       <div className="text-xs text-muted-foreground">{s.label}</div>
                       <div className="text-sm font-semibold text-navy">{s.value}</div>
@@ -122,11 +122,11 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
                 ))}
               </div>
 
-              <div className="mt-6 rounded-2xl border border-border bg-background p-5">
+              <div className="mt-6 rounded-2xl border border-[#ff2a36]/20 bg-background p-5">
                 <div className="flex items-end justify-between">
                   <div>
                     <div className="text-xs text-muted-foreground">Tarif à partir de</div>
-                    <div className="font-display text-3xl font-extrabold text-navy">{formatMAD(vehicle.category.basePriceDay)}</div>
+                    <div className="font-display text-3xl font-extrabold text-[#ff2a36] neon-red">{formatMAD(vehicle.category.basePriceDay)}</div>
                     <div className="text-xs text-muted-foreground">/ jour HT · TVA 20%</div>
                   </div>
                   <div className="text-right text-xs text-muted-foreground">
@@ -145,7 +145,7 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
 
             <div className="mt-6 rounded-3xl border border-border bg-card p-7">
               <h3 className="flex items-center gap-2 font-display text-lg font-bold text-navy">
-                <ShieldCheck className="h-5 w-5 text-[#b8a99a]" /> Conditions de location
+                <ShieldCheck className="h-5 w-5 text-[#ff2a36]" /> Conditions de location
               </h3>
               <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
                 <li className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> CIN ou passeport + permis de conduire valide</li>

@@ -5,13 +5,13 @@ type Variant = "primary" | "secondary" | "outline" | "ghost" | "gold" | "red" | 
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-gradient-navy text-white hover:opacity-95 shadow-lg shadow-navy/20",
-  secondary: "bg-white text-navy border border-border hover:bg-muted",
+  primary: "bg-gradient-navy text-white hover:opacity-95 shadow-lg shadow-black/40 border border-white/10",
+  secondary: "bg-card text-foreground border border-border hover:bg-muted",
   outline: "border border-white/30 text-white hover:bg-white/10",
-  ghost: "text-navy hover:bg-muted",
-  gold: "bg-gradient-gold text-navy hover:opacity-95 shadow-lg shadow-gold/20",
-  red: "bg-gradient-red text-white hover:opacity-95 shadow-lg shadow-red-600/20",
-  white: "bg-white text-navy hover:bg-gray-100 shadow-lg",
+  ghost: "text-foreground hover:bg-muted",
+  gold: "bg-gradient-red text-white hover:opacity-95 shadow-lg shadow-[#ff2a36]/30 glow-red",
+  red: "bg-gradient-red text-white hover:opacity-95 shadow-lg shadow-[#ff2a36]/30 glow-red",
+  white: "bg-white text-[#0a0a0d] hover:bg-gray-200 shadow-lg",
 };
 
 const sizes: Record<Size, string> = {

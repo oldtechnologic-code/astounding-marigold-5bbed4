@@ -11,7 +11,9 @@ import type { PublicVehicle } from "@/lib/types";
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   return (
     <section className="relative overflow-hidden bg-hero">
-      <div className="absolute inset-0 opacity-20 [background-image:radial-gradient(circle_at_70%_30%,#b8a99a_0,transparent_40%),radial-gradient(circle_at_20%_80%,#c0262a_0,transparent_45%)]" />
+      <div className="absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_70%_25%,#ff2a36_0,transparent_42%),radial-gradient(circle_at_15%_85%,#ff2a36_0,transparent_40%)]" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-[#ff2a36]/40 to-transparent" />
       <div className="relative mx-auto max-w-7xl px-4 pb-24 pt-36 sm:px-6 lg:px-8 lg:pt-44">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
           <div>
@@ -20,7 +22,7 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
               Agence de location premium · Maroc
             </p>
             <h1 className="text-balance font-display text-4xl font-extrabold leading-tight text-white sm:text-5xl lg:text-[3.4rem]">
-              Louez votre voiture avec <span className="text-gradient-gold">élégance</span> et <span className="text-gradient-gold">sérénité</span>
+              Louez votre voiture avec <span className="text-gradient-gold neon-red">élégance</span> et <span className="text-gradient-gold neon-red">sérénité</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/70">
               Découvrez notre flotte récente et réservez en ligne votre véhicule idéal. Tarifs
@@ -30,8 +32,8 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
               <Link href="/vehicules">
                 <Button size="lg" variant="red">Découvrir la flotte</Button>
               </Link>
-              <a href="tel:+212522000000" className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-white">
-                <PhoneCall className="h-5 w-5 text-gold" /> +212 522 000 000
+              <a href="tel:+212661412759" className="inline-flex items-center gap-2 text-white/80 transition-colors hover:text-white">
+                <PhoneCall className="h-5 w-5 text-gold" /> +212 661 412759
               </a>
             </div>
           </div>
@@ -55,7 +57,7 @@ export function StatsBar() {
   ];
   return (
     <div className="relative z-10 mx-auto -mt-12 max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 gap-6 rounded-3xl border border-border bg-white p-8 shadow-xl sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-6 rounded-3xl border border-border bg-card p-8 shadow-xl shadow-black/40 backdrop-blur sm:grid-cols-4">
         {stats.map((s) => (
           <div key={s.label} className="text-center">
             <div className="font-display text-3xl font-extrabold text-navy">{s.value}</div>
@@ -96,7 +98,7 @@ export function AdvantagesSection() {
 // ===================== SERVICES =====================
 export function ServicesSection() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-[#0a0a0e] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Nos services"
@@ -105,7 +107,7 @@ export function ServicesSection() {
         />
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s) => (
-            <div key={s.title} className="rounded-3xl border border-border bg-background p-7 transition-colors hover:border-[#b8a99a]/50">
+            <div key={s.title} className="rounded-3xl border border-border bg-background p-7 transition-colors hover:border-[#ff2a36]/50">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-navy text-white">
                 <s.icon className="h-6 w-6" />
               </div>
@@ -132,11 +134,11 @@ export function ProcessSection() {
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {bookingProcess.map((p, i) => (
             <div key={p.step} className="relative rounded-3xl border border-border bg-card p-7">
-              <span className="font-display text-5xl font-extrabold text-[#b8a99a]/30">{p.step}</span>
+              <span className="font-display text-5xl font-extrabold text-[#ff2a36]/30">{p.step}</span>
               <h3 className="mt-3 font-display text-lg font-bold text-navy">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
               {i < bookingProcess.length - 1 && (
-                <span className="absolute right-0 top-1/2 hidden -translate-y-1/2 text-[#b8a99a] lg:block">→</span>
+                <span className="absolute right-0 top-1/2 hidden -translate-y-1/2 text-[#ff2a36] lg:block">→</span>
               )}
             </div>
           ))}
@@ -149,7 +151,7 @@ export function ProcessSection() {
 // ===================== TESTIMONIALS =====================
 export function TestimonialsSection() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-[#0a0a0e] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Témoignages"
@@ -231,7 +233,7 @@ export function FinalCta() {
 // ===================== CONTACT =====================
 export function ContactSection() {
   return (
-    <section className="bg-white py-24">
+    <section className="bg-[#0a0a0e] py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow="Contact"
@@ -243,7 +245,7 @@ export function ContactSection() {
             <h3 className="font-display text-lg font-bold text-navy">Nos coordonnées</h3>
             <div className="mt-6 space-y-5 text-sm">
               <p className="flex items-start gap-3"><span className="font-semibold text-navy">Adresse :</span> 12 Bd Mohammed V, Casablanca</p>
-              <p className="flex items-center gap-3"><span className="font-semibold text-navy">Téléphone :</span> +212 522 000 000</p>
+              <p className="flex items-center gap-3"><span className="font-semibold text-navy">Téléphone :</span> +212 661 412759</p>
               <p className="flex items-center gap-3"><span className="font-semibold text-navy">Email :</span> contact@ahmed-red-cars.ma</p>
               <p className="flex items-center gap-3"><span className="font-semibold text-navy">Horaires :</span> Lun – Dim, 8h – 20h</p>
             </div>

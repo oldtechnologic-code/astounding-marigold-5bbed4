@@ -26,10 +26,10 @@ export default async function ConfirmationPage({ params }: { params: Params }) {
   return (
     <section className="bg-hero">
       <div className="mx-auto max-w-3xl px-4 pb-24 pt-36 sm:px-6 lg:px-8">
-        <div className="rounded-[2rem] border border-white/10 bg-white/95 p-8 shadow-2xl backdrop-blur sm:p-12">
+        <div className="rounded-[2rem] border border-[#ff2a36]/20 bg-[#0b0b0f] p-8 shadow-2xl shadow-black/50 backdrop-blur sm:p-12">
           <div className="flex flex-col items-center text-center">
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100">
-              <CheckCircle2 className="h-11 w-11 text-emerald-600" />
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 border border-emerald-500/30 shadow-[0_0_30px_-6px_rgba(16,185,129,0.5)]">
+              <CheckCircle2 className="h-11 w-11 text-emerald-400" />
             </div>
             <h1 className="mt-6 font-display text-3xl font-extrabold text-navy">Demande enregistrée !</h1>
             <p className="mt-3 max-w-md text-muted-foreground">
@@ -74,8 +74,8 @@ export default async function ConfirmationPage({ params }: { params: Params }) {
 
               <div className="rounded-2xl border border-border bg-background p-5 text-sm text-muted-foreground">
                 <p className="flex items-center gap-2">
-                  <Phone className="h-4 w-4 text-[#b8a99a]" />
-                  Pour toute question, contactez-nous au <span className="font-semibold text-navy">+212 522 000 000</span> ou
+                  <Phone className="h-4 w-4 text-[#ff2a36]" />
+                  Pour toute question, contactez-nous au <span className="font-semibold text-navy">+212 661 412759</span> ou
                   sur WhatsApp en citant votre référence.
                 </p>
               </div>
@@ -103,7 +103,7 @@ export default async function ConfirmationPage({ params }: { params: Params }) {
 function Fact({ icon: Icon, label, value }: { icon: typeof Car; label: string; value: string }) {
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-border p-4">
-      <Icon className="h-5 w-5 shrink-0 text-[#b8a99a]" />
+      <Icon className="h-5 w-5 shrink-0 text-[#ff2a36]" />
       <div>
         <div className="text-xs text-muted-foreground">{label}</div>
         <div className="text-sm font-semibold text-navy">{value}</div>

@@ -58,7 +58,7 @@ export function FleetExplorer({ vehicles, categories }: { vehicles: PublicVehicl
       <div className="rounded-3xl border border-border bg-card p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Filter className="h-5 w-5 text-[#b8a99a]" />
+            <Filter className="h-5 w-5 text-[#ff2a36]" />
             <span className="font-display font-bold text-navy">Filtres</span>
             {hasFilters && (
               <button onClick={reset} className="ml-2 text-xs font-medium text-muted-foreground underline hover:text-navy">
@@ -142,7 +142,7 @@ export function FleetExplorer({ vehicles, categories }: { vehicles: PublicVehicl
         <div className="mt-12 rounded-3xl border border-dashed border-border bg-card p-16 text-center">
           <p className="font-display text-lg font-bold text-navy">Aucun véhicule ne correspond à vos critères</p>
           <p className="mt-2 text-sm text-muted-foreground">Essayez d'ajuster vos filtres.</p>
-          <button onClick={reset} className="mt-6 text-sm font-semibold text-[#c0262a] underline">
+          <button onClick={reset} className="mt-6 text-sm font-semibold text-[#ff2a36] underline">
             Réinitialiser les filtres
           </button>
         </div>

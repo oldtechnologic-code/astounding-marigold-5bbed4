@@ -37,13 +37,13 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-[#0a0a0e] py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Processus" title="Comment réserver" />
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {bookingProcess.map((p) => (
               <div key={p.step} className="rounded-3xl border border-border bg-background p-7">
-                <span className="font-display text-5xl font-extrabold text-[#b8a99a]/30">{p.step}</span>
+                <span className="font-display text-5xl font-extrabold text-[#ff2a36]/30">{p.step}</span>
                 <h3 className="mt-3 font-display text-lg font-bold text-navy">{p.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.desc}</p>
               </div>

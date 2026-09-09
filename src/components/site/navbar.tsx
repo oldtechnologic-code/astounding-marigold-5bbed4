@@ -3,11 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, Car, Phone } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Agency } from "@/lib/types";
 
-const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 522 000 000";
+const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
@@ -41,14 +41,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
-        scrolled ? "bg-white/90 backdrop-blur-xl shadow-sm" : "bg-transparent"
+        scrolled ? "bg-black/75 backdrop-blur-xl border-b border-border shadow-lg shadow-black/40" : "bg-transparent"
       )}
     >
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-navy text-white shadow-lg">
-            <Car className="h-6 w-6" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/arc-logo.png" alt="AHMED-RED-CARS" className="h-12 w-12 rounded-xl object-cover shadow-lg shadow-black/40" />
           <div className="flex flex-col leading-none">
             <span
               className={cn(
@@ -122,7 +121,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-border bg-white shadow-xl lg:hidden">
+        <div className="border-t border-border bg-[#0a0a0d] shadow-xl lg:hidden">
           <nav className="flex flex-col gap-1 p-4">
             {NAV_LINKS.map((l) => (
               <Link

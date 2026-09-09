@@ -39,8 +39,8 @@ export function ContactForm() {
 
   if (sent) {
     return (
-      <div className="rounded-3xl border border-emerald-200 bg-emerald-50 p-10 text-center">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+      <div className="rounded-3xl border border-emerald-500/25 bg-emerald-500/10 p-10 text-center">
+        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-400" />
         <h3 className="mt-4 font-display text-xl font-bold text-navy">Message envoyé !</h3>
         <p className="mt-2 text-sm text-muted-foreground">Merci {name}. Nous vous répondrons rapidement.</p>
       </div>

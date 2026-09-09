@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { Car, MapPin, Phone, Mail, Clock } from "lucide-react";
+import { MapPin, Phone, Mail, Clock } from "lucide-react";
 import type { Agency } from "@/lib/types";
 
 const SITE_NAME = "AHMED-RED-CARS";
-const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 522 000 000";
+const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ahmed-red-cars.ma";
 const ADDRESS = process.env.NEXT_PUBLIC_ADDRESS || "12 Bd Mohammed V, Casablanca";
 
@@ -30,15 +30,14 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   const name = agency?.name || SITE_NAME;
 
   return (
-    <footer className="border-t border-border bg-gradient-navy text-white">
+    <footer className="border-t border-[#ff2a36]/20 bg-gradient-navy text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         {/* Top */}
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 text-white">
-                <Car className="h-6 w-6" />
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/arc-logo.png" alt="AHMED-RED-CARS" className="h-12 w-12 rounded-xl object-cover shadow-lg shadow-black/40" />
               <div className="flex flex-col">
                 <span className="font-display text-lg font-extrabold tracking-tight">{name}</span>
                 <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">Location premium · Maroc</span>

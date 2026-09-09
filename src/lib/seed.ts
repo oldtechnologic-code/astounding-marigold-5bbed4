@@ -100,7 +100,7 @@ export const agencySeed: Agency = {
   name: "AHMED-RED-CARS",
   address: "12 Bd Mohammed V",
   city: "Rabat-Salé",
-  phone: "+212 522 000 000",
+  phone: "+212 661 412759",
   email: "contact@ahmed-red-cars.ma",
   ice: "00245789000047",
   ifNumber: "40245789",

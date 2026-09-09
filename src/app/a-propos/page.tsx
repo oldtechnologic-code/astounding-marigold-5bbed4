@@ -53,7 +53,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-white py-20">
+      <section className="bg-[#0a0a0e] py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow="Nos engagements" title="Pourquoi nous choisir" />
           <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">

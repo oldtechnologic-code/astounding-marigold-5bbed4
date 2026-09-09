@@ -64,7 +64,7 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-3xl border border-white/10 bg-white/95 p-4 shadow-2xl backdrop-blur-xl sm:p-6"
+      className="rounded-3xl border border-[#ff2a36]/20 bg-black/50 p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <div className="lg:col-span-3">
@@ -297,7 +297,7 @@ export function BookingForm({
         <div className="mt-5 rounded-2xl border border-border bg-muted p-5">
           {checking ? (
             <div className="flex items-center gap-3 text-sm text-muted-foreground">
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#b8a99a] border-t-transparent" />
+              <span className="h-4 w-4 animate-spin rounded-full border-2 border-[#ff2a36] border-t-transparent" />
               Vérification de la disponibilité…
             </div>
           ) : available === false ? (
@@ -315,15 +315,15 @@ export function BookingForm({
               {options.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {options.map((o) => (
-                    <span key={o} className="rounded-full bg-white px-2.5 py-0.5 text-xs text-muted-foreground">
+                    <span key={o} className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs text-muted-foreground border border-[#ff2a36]/20">
                       {optionLabel(o)}
                     </span>
                   ))}
                 </div>
               )}
-              <div className="flex items-center justify-between rounded-xl bg-white px-4 py-3">
+              <div className="flex items-center justify-between rounded-xl bg-white/5 border border-[#ff2a36]/20 px-4 py-3">
                 <span className="font-semibold">Total TTC</span>
-                <span className="font-display text-xl font-extrabold text-navy">{formatMAD(price.totalTTC)}</span>
+                <span className="font-display text-xl font-extrabold text-[#ff2a36]">{formatMAD(price.totalTTC)}</span>
               </div>
               <div className="text-xs text-muted-foreground">
                 Caution estimée : {formatMAD(price.depositAmount)} (rendue au retour)
@@ -345,8 +345,8 @@ export function BookingForm({
               className={cn(
                 "flex items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-colors",
                 options.includes(o.id)
-                  ? "border-navy bg-navy text-white"
-                  : "border-border bg-white text-muted-foreground hover:border-navy/40"
+                  ? "border-[#ff2a36] bg-[#ff2a36] text-white shadow-lg shadow-[#ff2a36]/30 glow-red"
+                  : "border-border bg-card text-muted-foreground hover:border-[#ff2a36]/40"
               )}
             >
               <span>{o.label}</span>
@@ -414,7 +414,7 @@ export function BookingForm({
       </section>
 
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 p-4 text-sm font-medium text-red-700">
+        <div className="rounded-2xl border border-[#ff2a36]/30 bg-[#ff2a36]/10 p-4 text-sm font-medium text-[#ff5a63]">
           {error}
         </div>
       )}

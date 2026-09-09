@@ -21,13 +21,13 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]",
-            tone === "light" ? "text-gold" : "text-[#b8a99a]"
+            tone === "light" ? "text-gold" : "text-[#ff2a36]"
           )}
         >
-          <span className={cn("h-px w-6", tone === "light" ? "bg-gold" : "bg-[#b8a99a]")} />
+          <span className={cn("h-px w-6", tone === "light" ? "bg-gold" : "bg-[#ff2a36]")} />
           {eyebrow}
           {align === "center" && (
-            <span className={cn("h-px w-6", tone === "light" ? "bg-gold" : "bg-[#b8a99a]")} />
+            <span className={cn("h-px w-6", tone === "light" ? "bg-gold" : "bg-[#ff2a36]")} />
           )}
         </p>
       )}
