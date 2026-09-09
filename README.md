@@ -6,6 +6,10 @@ l'application de gestion — **sans rien modifier** à celle-ci.
 
 > 100% custom UI/UX (pas de template). Next.js 15 (App Router), React 19, Tailwind CSS v4,
 > `pg` (node-postgres) vers PostgreSQL/Supabase. Mobile-first, SEO local Maroc, animations douces.
+>
+> 🎨 **Thème** : design system « **Red Neon + Black** » (luxe sport) — fonds noirs profonds,
+> accents rouge néon, logo ARC, badges et boutons lumineux. Toutes les couleurs sont centralisées
+> dans `src/app/globals.css` (tokens Tailwind `@theme`).
 
 ---
 
