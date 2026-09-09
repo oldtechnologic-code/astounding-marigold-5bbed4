@@ -51,9 +51,9 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
       {/* Image supercar en fond — plein cadre, opacité légère pour rester bien visible */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/hero-gtr.jpg"
+        src="/hero-gtr-home.jpg"
         alt="Supercar GTR premium AHMED-RED-CARS à coucher de soleil"
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_45%]"
         fetchPriority="high"
       />
       {/* Voiles très légers — lisibilité du texte sans masquer l'image */}
