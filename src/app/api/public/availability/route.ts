@@ -38,8 +38,13 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "La date de retour doit être après le départ" }, { status: 400 });
   }
 
+  const options = (searchParams.get("options") || "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   const available = await checkAvailability(vehicle.id, start, end);
-  const pricing = computePricing(vehicle.category, start, end);
+  const pricing = computePricing(vehicle.category, start, end, options);
 
   return NextResponse.json({
     available,

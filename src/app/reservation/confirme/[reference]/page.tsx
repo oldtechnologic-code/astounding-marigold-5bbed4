@@ -4,6 +4,7 @@ import { CheckCircle2, Calendar, MapPin, Car, Euro, Clock, Phone } from "lucide-
 import { getReservationByReference } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
 import { formatMAD, formatDateShort } from "@/lib/format";
+import { vehicleOptions } from "@/lib/content";
 import { Button } from "@/components/ui/button";
 
 type Params = Promise<{ reference: string }>;
@@ -69,6 +70,8 @@ export default async function ConfirmationPage({ params }: { params: Params }) {
                 <Fact icon={Euro} label="Total TTC" value={formatMAD(reservation.totalTTC)} />
               </div>
 
+              <PricingDetail reservation={reservation} />
+
               <div className="rounded-2xl border border-border bg-background p-5 text-sm text-muted-foreground">
                 <p className="flex items-center gap-2">
                   <Phone className="h-4 w-4 text-[#b8a99a]" />
@@ -104,6 +107,76 @@ function Fact({ icon: Icon, label, value }: { icon: typeof Car; label: string; v
       <div>
         <div className="text-xs text-muted-foreground">{label}</div>
         <div className="text-sm font-semibold text-navy">{value}</div>
+      </div>
+    </div>
+  );
+}
+
+/** Lit les options sélectionnées depuis le JSON `options` de la réservation. */
+function parseSelectedOptions(optionsRaw: string | null): { id: string; label: string; totalHT: number }[] {
+  if (!optionsRaw) return [];
+  try {
+    const parsed = JSON.parse(optionsRaw);
+    if (parsed?.options && Array.isArray(parsed.options)) {
+      return parsed.options.map((o: any) => ({
+        id: o.id,
+        label: o.label,
+        totalHT: o.totalHT ?? 0,
+      }));
+    }
+    if (Array.isArray(parsed.ids)) {
+      return parsed.ids
+        .map((id: any) => {
+          const opt = vehicleOptions.find((o) => o.id === id);
+          return opt ? { id, label: opt.label, totalHT: 0 } : null;
+        })
+        .filter(Boolean) as { id: string; label: string; totalHT: number }[];
+    }
+  } catch {
+    /* ignore */
+  }
+  return [];
+}
+
+function PricingDetail({ reservation }: { reservation: any }) {
+  const selected = parseSelectedOptions(reservation.options);
+  const optionsHT = (() => {
+    try {
+      const parsed = JSON.parse(reservation.options || "{}");
+      return typeof parsed.optionsHT === "number" ? parsed.optionsHT : 0;
+    } catch {
+      return 0;
+    }
+  })();
+  const vehicleHT = reservation.subtotalHT - optionsHT;
+
+  return (
+    <div className="rounded-2xl border border-border bg-background p-5 text-sm">
+      <div className="flex justify-between py-1">
+        <span className="text-muted-foreground">Véhicule ({reservation.days} j)</span>
+        <span className="font-semibold text-navy">{formatMAD(vehicleHT)}</span>
+      </div>
+      {selected.length > 0 && (
+        <>
+          {selected.map((o) => (
+            <div key={o.id} className="flex justify-between py-1">
+              <span className="text-muted-foreground">{o.label}</span>
+              <span className="font-medium text-navy">{formatMAD(o.totalHT)}</span>
+            </div>
+          ))}
+          <div className="flex justify-between py-1 border-t border-border/60">
+            <span className="text-muted-foreground">Options (HT)</span>
+            <span className="font-medium text-navy">{formatMAD(optionsHT)}</span>
+          </div>
+        </>
+      )}
+      <div className="flex justify-between py-1">
+        <span className="text-muted-foreground">TVA 20%</span>
+        <span className="font-medium text-navy">{formatMAD(reservation.tvaAmount)}</span>
+      </div>
+      <div className="flex justify-between py-2 border-t border-border">
+        <span className="font-semibold text-navy">Total TTC</span>
+        <span className="font-display text-lg font-extrabold text-navy">{formatMAD(reservation.totalTTC)}</span>
       </div>
     </div>
   );

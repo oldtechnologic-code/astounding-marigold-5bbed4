@@ -10,6 +10,7 @@ import {
 import { vehicleSlug } from "./utils";
 import { buildVehicleDescription } from "./vehicle-description";
 import { notifyNewReservation } from "./notifications";
+import { computeOptionsTotal, describeOptions } from "./options";
 import type {
   Agency,
   VehicleCategory,
@@ -341,7 +342,8 @@ export async function checkAvailability(
 export function computePricing(
   category: VehicleCategory,
   startDate: Date,
-  endDate: Date
+  endDate: Date,
+  optionsIds: string[] = []
 ): PricingResult {
   const days = Math.max(1, Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)));
   let dailyPriceHT = category.basePriceDay;
@@ -349,17 +351,37 @@ export function computePricing(
   else if (days >= 3 && category.price3to6Days) dailyPriceHT = category.price3to6Days;
 
   const subtotalHT = dailyPriceHT * days;
+  const optionsHT = computeOptionsTotal(optionsIds, days);
+  const totalHT = subtotalHT + optionsHT;
   const tvaRate = 0.2;
-  const tvaAmount = Math.round(subtotalHT * tvaRate);
-  const totalTTC = subtotalHT + tvaAmount;
+  const tvaAmount = Math.round(totalHT * tvaRate);
+  const totalTTC = totalHT + tvaAmount;
   const depositAmount = Math.round(dailyPriceHT * 2);
 
-  return { days, dailyPriceHT, subtotalHT, tvaRate, tvaAmount, totalTTC, depositAmount };
+  return { days, dailyPriceHT, subtotalHT, optionsHT, totalHT, tvaRate, tvaAmount, totalTTC, depositAmount };
 }
 
 // ============================================================
 // RÉSERVATION — création (évite les doubles réservations)
 // ============================================================
+/** Extrait la liste d'ids d'options depuis le champ `options` (string JSON ou tableau). */
+function parseOptionsIds(options: string | null | undefined): string[] {
+  if (!options) return [];
+  try {
+    const parsed = JSON.parse(options);
+    if (Array.isArray(parsed)) {
+      // Peut être un tableau d'objets {id} ou de strings
+      return parsed
+        .map((x) => (typeof x === "string" ? x : x?.id))
+        .filter(Boolean) as string[];
+    }
+    if (Array.isArray(parsed.ids)) return parsed.ids.filter(Boolean) as string[];
+  } catch {
+    // options est peut-être une simple string JSON d'ids
+  }
+  return [];
+}
+
 export async function createReservation(input: BookingInput): Promise<PublicReservation> {
   const vehicle = await getVehicleById(input.vehicleId);
   if (!vehicle) throw new Error("Véhicule introuvable");
@@ -375,8 +397,9 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
     throw err;
   }
 
-  // 2) Calcul tarifaire (logique app existante)
-  const pricing = computePricing(vehicle.category, startDate, endDate);
+  // 2) Calcul tarifaire (logique app existante) + options
+  const optionsIds = parseOptionsIds(input.options);
+  const pricing = computePricing(vehicle.category, startDate, endDate, optionsIds);
 
   // 3) Client (trouver par téléphone/CIN ou créer)
   const client = await findOrCreateClient(input);
@@ -391,7 +414,7 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
   }
 
   // 4) Enregistrer la réservation + notification
-  const reservation = await persistReservation(input, vehicle, client, pricing);
+  const reservation = await persistReservation(input, vehicle, client, pricing, optionsIds);
   return reservation;
 }
 
@@ -535,7 +558,8 @@ async function persistReservation(
   input: BookingInput,
   vehicle: PublicVehicle,
   client: PublicClient,
-  pricing: PricingResult
+  pricing: PricingResult,
+  optionsIds: string[]
 ): Promise<PublicReservation> {
   try {
     // Référence robuste et unique (compteur + retry)
@@ -546,8 +570,12 @@ async function persistReservation(
     // On les encode dans le champ `options` existant (JSON) pour que l'app
     // puisse les lire. Si un jour les colonnes existent, on les écrit directement.
     const rawOptions = safeParseJson(input.options ?? null);
+    const optionDetails = describeOptions(optionsIds, pricing.days);
     const enrichedOptions = {
       ...(rawOptions ?? {}),
+      ids: optionsIds,
+      options: optionDetails,
+      optionsHT: pricing.optionsHT,
       pickupLocation: input.pickupLocation ?? null,
       dropoffLocation: input.dropoffLocation ?? null,
       licenseNumber: input.licenseNumber ?? null,
@@ -577,7 +605,7 @@ async function persistReservation(
       new Date(input.endDate),
       pricing.dailyPriceHT,
       pricing.days,
-      pricing.subtotalHT,
+      pricing.totalHT, // subtotalHT en base = total HT (location + options) pour cohérence
       pricing.tvaRate,
       pricing.tvaAmount,
       pricing.totalTTC,
@@ -621,8 +649,12 @@ async function persistReservation(
     return reservation;
   } catch {
     // Repli démo : persister en mémoire (préview hors-ligne)
+    const demoOptionDetails = describeOptions(optionsIds, pricing.days);
     const demoOptionsJson = JSON.stringify({
       ...(safeParseJson(input.options ?? null) ?? {}),
+      ids: optionsIds,
+      options: demoOptionDetails,
+      optionsHT: pricing.optionsHT,
       pickupLocation: input.pickupLocation ?? null,
       dropoffLocation: input.dropoffLocation ?? null,
       licenseNumber: input.licenseNumber ?? null,
@@ -639,7 +671,7 @@ async function persistReservation(
       endDate: new Date(input.endDate),
       dailyPriceHT: pricing.dailyPriceHT,
       days: pricing.days,
-      subtotalHT: pricing.subtotalHT,
+      subtotalHT: pricing.totalHT,
       tvaRate: pricing.tvaRate,
       tvaAmount: pricing.tvaAmount,
       totalTTC: pricing.totalTTC,

@@ -10,6 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, FieldLabel } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 
+function optionLabel(id: string): string {
+  const opt = vehicleOptions.find((o) => o.id === id);
+  return opt ? opt.label : id;
+}
+
 // ---------- Petit utilitaire local (client-safe) ----------
 function slug(vehicle: PublicVehicle) {
   return formatSlug(vehicle.brand, vehicle.model);
@@ -175,10 +180,11 @@ export function BookingForm({
     if (!vehicle) return;
     let cancelled = false;
     setChecking(true);
+    const opts = options.join(",");
     const timer = setTimeout(async () => {
       try {
         const res = await fetch(
-          `/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}`
+          `/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}&options=${encodeURIComponent(opts)}`
         );
         if (res.ok) {
           const data = await res.json();
@@ -194,11 +200,12 @@ export function BookingForm({
       }
     }, 300);
     return () => { cancelled = true; clearTimeout(timer); };
-  }, [vehicle, startISO, endISO]);
+  }, [vehicle, startISO, endISO, options]);
 
   const toggleOption = (o: string) => {
     setOptions((prev) => (prev.includes(o) ? prev.filter((x) => x !== o) : [...prev, o]));
   };
+  void optionLabel;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -298,16 +305,27 @@ export function BookingForm({
               <Badge tone="red">Non disponible</Badge> Ce véhicule est déjà réservé sur cette période.
             </div>
           ) : price ? (
-            <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-              <div><div className="text-muted-foreground">Durée</div><div className="font-semibold">{price.days} jour{price.days > 1 ? "s" : ""}</div></div>
-              <div><div className="text-muted-foreground">Tarif / jour HT</div><div className="font-semibold">{formatMAD(price.dailyPriceHT)}</div></div>
-              <div><div className="text-muted-foreground">Sous-total HT</div><div className="font-semibold">{formatMAD(price.subtotalHT)}</div></div>
-              <div><div className="text-muted-foreground">TVA 20%</div><div className="font-semibold">{formatMAD(price.tvaAmount)}</div></div>
-              <div className="col-span-2 mt-2 flex items-center justify-between rounded-xl bg-white px-4 py-3 sm:col-span-4">
+            <div className="space-y-2 text-sm">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div><div className="text-muted-foreground">Durée</div><div className="font-semibold">{price.days} jour{price.days > 1 ? "s" : ""}</div></div>
+                <div><div className="text-muted-foreground">Véhicule HT</div><div className="font-semibold">{formatMAD(price.subtotalHT)}</div></div>
+                <div><div className="text-muted-foreground">Options HT</div><div className="font-semibold">{formatMAD(price.optionsHT)}</div></div>
+                <div><div className="text-muted-foreground">TVA 20%</div><div className="font-semibold">{formatMAD(price.tvaAmount)}</div></div>
+              </div>
+              {options.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {options.map((o) => (
+                    <span key={o} className="rounded-full bg-white px-2.5 py-0.5 text-xs text-muted-foreground">
+                      {optionLabel(o)}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <div className="flex items-center justify-between rounded-xl bg-white px-4 py-3">
                 <span className="font-semibold">Total TTC</span>
                 <span className="font-display text-xl font-extrabold text-navy">{formatMAD(price.totalTTC)}</span>
               </div>
-              <div className="col-span-2 mt-1 text-xs text-muted-foreground sm:col-span-4">
+              <div className="text-xs text-muted-foreground">
                 Caution estimée : {formatMAD(price.depositAmount)} (rendue au retour)
               </div>
             </div>
@@ -318,20 +336,23 @@ export function BookingForm({
       {/* Étape 2 : options */}
       <section>
         <StepLabel n={2} title="Options" optional />
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
           {vehicleOptions.map((o) => (
             <button
               type="button"
-              key={o}
-              onClick={() => toggleOption(o)}
+              key={o.id}
+              onClick={() => toggleOption(o.id)}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
-                options.includes(o)
+                "flex items-center justify-between rounded-2xl border px-4 py-3 text-left text-sm font-medium transition-colors",
+                options.includes(o.id)
                   ? "border-navy bg-navy text-white"
                   : "border-border bg-white text-muted-foreground hover:border-navy/40"
               )}
             >
-              {o}
+              <span>{o.label}</span>
+              <span className={cn("text-xs", options.includes(o.id) ? "text-white/70" : "text-muted-foreground")}>
+                +{formatMAD(o.pricePerDayHT)}/j
+              </span>
             </button>
           ))}
         </div>

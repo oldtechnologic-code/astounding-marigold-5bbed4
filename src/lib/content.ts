@@ -128,10 +128,20 @@ export const pickupLocations = [
   "Gare de Rabat",
 ];
 
-export const vehicleOptions = [
-  "Conducteur additionnel",
-  "Siège bébé",
-  "GPS / navigation",
-  "Kilométrage illimité",
-  "Assurance tous risques",
+// =========== Options tarifées (catalogue) ===========
+export interface VehicleOption {
+  id: string;
+  label: string;
+  pricePerDayHT: number; // MAD HT / jour
+  description?: string;
+}
+
+export const vehicleOptions: VehicleOption[] = [
+  { id: "gps", label: "GPS / navigation", pricePerDayHT: 40, description: "Système de navigation intégré" },
+  { id: "baby_seat", label: "Siège bébé", pricePerDayHT: 30, description: "Siège bébé sécurisé homologué" },
+  { id: "additional_driver", label: "Conducteur additionnel", pricePerDayHT: 50, description: "Un second conducteur autorisé" },
+  { id: "unlimited_km", label: "Kilométrage illimité", pricePerDayHT: 60, description: "Aucune limite de kilométrage" },
+  { id: "full_insurance", label: "Assurance tous risques", pricePerDayHT: 120, description: "Franchise réduite, couverture étendue" },
+  { id: "airport_pickup", label: "Prise en charge aéroport", pricePerDayHT: 25, description: "Récupération du véhicule à l'aéroport" },
+  { id: "roof_box", label: "Coffre de toit", pricePerDayHT: 45, description: "Espace de chargement additionnel" },
 ];

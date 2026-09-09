@@ -107,8 +107,18 @@ export interface PricingResult {
   days: number;
   dailyPriceHT: number;
   subtotalHT: number;
+  optionsHT: number;
+  totalHT: number;
   tvaRate: number;
   tvaAmount: number;
   totalTTC: number;
   depositAmount: number;
+}
+
+export interface OptionDetail {
+  id: string;
+  label: string;
+  pricePerDayHT: number;
+  days: number;
+  totalHT: number;
 }
