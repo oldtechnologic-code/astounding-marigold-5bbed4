@@ -7,6 +7,9 @@ import { ReservationHero } from "@/components/site/reservation-hero";
 import { formatMAD } from "@/lib/format";
 
 type Params = Promise<{ slug: string }>;
+
+// ISR 60 s : fiche synchronisée avec la base de gestion (photo, statut, prix).
+export const revalidate = 60;
 type Search = Promise<{ start?: string; end?: string; pickup?: string; dropoff?: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

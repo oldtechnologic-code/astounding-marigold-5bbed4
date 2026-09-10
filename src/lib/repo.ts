@@ -49,11 +49,10 @@ interface VehicleRow {
 }
 
 function rowToVehicle(r: VehicleRow): PublicVehicle {
-  let imageUrl = r.imageUrl;
-  // Ne pas charger d'énormes base64 dans la page (perf). Placeholder si trop lourd.
-  if (imageUrl && imageUrl.startsWith("data:") && imageUrl.length > 300_000) {
-    imageUrl = null;
-  }
+  // `imageUrl` est déjà normalisé par vehicleSelect() :
+  //  - base64 (app de gestion) → "/api/public/vehicles/<id>/image" (servie en binaire, cache 60s)
+  //  - URL http(s) → inchangée
+  const imageUrl = r.imageUrl && r.imageUrl.trim() !== "" ? r.imageUrl : null;
   const category = {
     id: r.categoryId,
     name: r.cat_name || "—",
@@ -116,7 +115,15 @@ async function vehicleSelect(): Promise<string> {
   SELECT v.id, v.plate, v.brand, v.model, v."year", v.color,
          ${desc}
          v."fuelType", v."transmission", v.seats, v.doors, v.mileage,
-         v.status, v."imageUrl", v."categoryId",
+         v.status,
+         /* Photo : les photos sont stockées en base64 (data URL) par l'app de
+            gestion. On ne charge PAS le blob dans la page : on expose une URL
+            servie par /api/public/vehicles/[id]/image (décodage côté serveur). */
+         CASE
+           WHEN v."imageUrl" LIKE 'data:%' THEN '/api/public/vehicles/' || v.id || '/image'
+           ELSE v."imageUrl"
+         END AS "imageUrl",
+         v."categoryId",
          c.id AS cat_id, c.name AS cat_name, c."basePriceDay" AS cat_base,
          c."price3to6Days" AS cat_36, c."price7plusDays" AS cat_7, c.icon AS cat_icon
   FROM "Vehicle" v
@@ -250,6 +257,51 @@ export async function getVehicleById(id: string): Promise<PublicVehicle | null> 
     const found = vehiclesSeed.find((v) => v.id === id);
     return found ?? null;
   }
+}
+
+// ============================================================
+// PHOTO VÉHICULE (décodage base64 → binaire)
+// ============================================================
+export interface VehicleImageData {
+  contentType: string;
+  buffer: Buffer;
+  updatedAt: Date | null;
+}
+
+/**
+ * Retourne la photo brute d'un véhicule (colonne "Vehicle"."imageUrl").
+ *  - data URL base64 → { buffer, contentType }
+ *  - URL http(s)     → { redirect }
+ *  - vide            → null
+ * Lecture seule ; aucune écriture n'est jamais effectuée sur "Vehicle".
+ */
+export async function getVehicleImage(
+  id: string
+): Promise<VehicleImageData | { redirect: string } | null> {
+  let raw: string | null = null;
+  let updatedAt: Date | null = null;
+  try {
+    const row = await qOne<{ imageUrl: string | null; updatedAt: Date }>(
+      `SELECT "imageUrl", "updatedAt" FROM "Vehicle" WHERE id = $1`,
+      [id]
+    );
+    if (!row) return null;
+    raw = row.imageUrl;
+    updatedAt = row.updatedAt ?? null;
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+  if (/^https?:\/\//i.test(raw)) return { redirect: raw };
+  const m = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(raw);
+  if (!m) return null;
+  const contentType = m[1] || "image/jpeg";
+  const isB64 = !!m[2];
+  const payload = m[3];
+  const buffer = isB64
+    ? Buffer.from(payload, "base64")
+    : Buffer.from(decodeURIComponent(payload), "utf8");
+  return { contentType, buffer, updatedAt };
 }
 
 // ============================================================

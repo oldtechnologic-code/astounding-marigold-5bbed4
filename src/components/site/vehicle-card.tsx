@@ -48,10 +48,16 @@ export function VehicleImage({
   className?: string;
   sizes?: string;
 }) {
-  const isRemote = vehicle.imageUrl && vehicle.imageUrl.startsWith("http");
+  // Photo réelle si : URL http(s), route interne (/api/public/vehicles/<id>/image
+  // → base64 décodé côté serveur) ou data URL directe.
+  const hasPhoto =
+    !!vehicle.imageUrl &&
+    (vehicle.imageUrl.startsWith("http") ||
+      vehicle.imageUrl.startsWith("/") ||
+      vehicle.imageUrl.startsWith("data:"));
   return (
     <div className={cn("relative overflow-hidden", className)}>
-      {isRemote ? (
+      {hasPhoto ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={vehicle.imageUrl!}
