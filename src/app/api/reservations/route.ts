@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { logAction } from "@/lib/audit";
 import { db } from "@/lib/db";
+import { notifyNewReservation } from "@/lib/notifications";
 
 // GET /api/reservations — Liste avec filtres
 export async function GET(req: NextRequest) {
@@ -117,5 +118,25 @@ export async function POST(req: NextRequest) {
   }
 
   await logAction({ action: "create", entity: "reservation", entityId: reservation.id, entityLabel: reservation.reference });
+
+  // Notification best-effort (in-app + e-mail + WhatsApp) : ne bloque ni ne
+  // fait jamais échouer la création de la réservation.
+  try {
+    await notifyNewReservation({
+      reference: reservation.reference,
+      vehicleLabel: `${reservation.vehicle.brand} ${reservation.vehicle.model} (${reservation.vehicle.plate})`,
+      clientName:
+        reservation.client.type === "company" && reservation.client.companyName
+          ? reservation.client.companyName
+          : `${reservation.client.firstName} ${reservation.client.lastName}`,
+      amount: reservation.totalTTC,
+      currency: "MAD",
+      startDate: reservation.startDate,
+      endDate: reservation.endDate,
+    });
+  } catch (err) {
+    console.error("[reservations] notification nouvelle réservation:", err);
+  }
+
   return NextResponse.json(reservation, { status: 201 });
 }
