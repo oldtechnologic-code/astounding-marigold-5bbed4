@@ -509,23 +509,20 @@ async function findOrCreateClient(
     if (row) return mapClient(row);
 
     // Créer
-    const p = [];
-    const fields = `"firstName","lastName",phone`;
+        const cols = [`"firstName"`, `"lastName"`, `phone`];
     const vals = [input.firstName, input.lastName, input.phone];
-    let idx = 1;
-    const extra = [];
-    if (input.cin) { extra.push(`cin = $${++idx}`); vals.push(input.cin); }
-    if (input.passportNumber) { extra.push(`"passportNumber" = $${++idx}`); vals.push(input.passportNumber); }
-    if (input.email) { extra.push(`email = $${++idx}`); vals.push(input.email); }
-    if (input.address) { extra.push(`address = $${++idx}`); vals.push(input.address); }
-    if (input.city) { extra.push(`city = $${++idx}`); vals.push(input.city); }
-    if (input.licenseNumber) { extra.push(`"licenseNumber" = $${++idx}`); vals.push(input.licenseNumber); }
-    if (input.licenseCountry) { extra.push(`"licenseCountry" = $${++idx}`); vals.push(input.licenseCountry); }
-    if (input.nationality) { extra.push(`nationality = $${++idx}`); vals.push(input.nationality); }
+    if (input.cin) { cols.push("cin"); vals.push(input.cin); }
+    if (input.passportNumber) { cols.push(`"passportNumber"`); vals.push(input.passportNumber); }
+    if (input.email) { cols.push("email"); vals.push(input.email); }
+    if (input.address) { cols.push("address"); vals.push(input.address); }
+    if (input.city) { cols.push("city"); vals.push(input.city); }
+    if (input.licenseNumber) { cols.push(`"licenseNumber"`); vals.push(input.licenseNumber); }
+    if (input.licenseCountry) { cols.push(`"licenseCountry"`); vals.push(input.licenseCountry); }
+    if (input.nationality) { cols.push("nationality"); vals.push(input.nationality); }
 
     const insert = await qOne<any>(
-      `INSERT INTO "Client" (${fields}, ${extra.join(", ")})
-       VALUES ($${1}, $${2}, $${3}, ${extra.map((_, j) => `$${j + 4}`).join(", ")})
+      `INSERT INTO "Client" (${cols.join(", ")})
+       VALUES (${vals.map((_, j) => `$${j + 1}`).join(", ")})
        RETURNING id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
                  address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
                  nationality, "kycStatus"`,
