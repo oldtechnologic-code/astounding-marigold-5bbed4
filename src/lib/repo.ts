@@ -501,7 +501,7 @@ async function findOrCreateClient(
               address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
               nationality, "kycStatus"
        FROM "Client"
-       WHERE (($1 IS NOT NULL AND cin = $1) OR ($2 IS NOT NULL AND phone = $2))
+       WHERE ((cin IS NOT NULL AND cin = $1) OR (phone IS NOT NULL AND phone = $2))
          AND blacklisted = false
        LIMIT 1`,
       [input.cin ?? null, input.phone ?? null]
