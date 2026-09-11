@@ -529,7 +529,8 @@ async function findOrCreateClient(
       [...vals]
     );
     return mapClient(insert);
-  } catch {
+  } catch (e) {
+    console.error("[findOrCreateClient] ERREUR SQL:", e);
     // Repli démo
     const key = input.cin ?? input.phone ?? `${input.firstName}-${input.lastName}`;
     for (const c of demoStore.clients.values()) {
@@ -696,7 +697,8 @@ async function persistReservation(
       );
     } catch { /* silencieux */ }
     return reservation;
-  } catch {
+  } catch (e) {
+    console.error("[persistReservation] INSERT ECHOUE:", e);
     // Repli démo : persister en mémoire (préview hors-ligne)
     const demoOptionDetails = describeOptions(optionsIds, pricing.days);
     const demoOptionsJson = JSON.stringify({
