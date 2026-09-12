@@ -1,0 +1,30 @@
+diff --git a/netlify.toml b/netlify.toml
+new file mode 100644
+index 0000000..6532032
+--- /dev/null
++++ b/netlify.toml
+@@ -0,0 +1,24 @@
++# ============================================================
++# Netlify — Site public AHMED-RED-CARS (branche site-public)
++# ============================================================
++# Le site est hébergé sur Netlify ; l'app de gestion est sur Vercel.
++# Netlify détecte Next.js (App Router, SSR, ISR, middleware) automatiquement.
++
++[build]
++  command = "npm run build"
++  publish = ".next"
++
++[build.environment]
++  NODE_VERSION = "20"
++
++# ⚠️ Variables d'environnement à renseigner dans Netlify (Site settings →
++#    Environment variables) — NE PAS les mettre en dur ici :
++#   DATABASE_URL            (pooler Supabase, port 6543)
++#   DIRECT_URL              (direct, port 5432)
++#   NEXT_PUBLIC_SITE_URL    (ex. https://votre-domaine.ma)
++#   NEXT_PUBLIC_SITE_NAME   (AHMED-RED-CARS)
++#   RESEND_API_KEY          (si le site envoie des emails)
++#   RESEND_FROM             (ex. AHMED-RED-CARS <no-reply@votre-domaine.ma>)
++#   SIGNATURE_SECRET        (IDENTIQUE à l'app de gestion sur Vercel)
++#   SIGNATURE_SEND_SECRET   (optionnel, si l'app délègue l'envoi au site)
++#   REVALIDATE_SECRET       (IDENTIQUE à l'app de gestion)
