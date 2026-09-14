@@ -53,13 +53,17 @@
   --color-danger-bg: #f7e9e7;
   --color-danger-border: #eccdc8;
 
-  /* --- Rayons --- */
+  /* --- Hauteur d'en-tête (une seule source de vérité) --- */
+  --header-h: 4rem; /* 64px — mobile */
+
+  /* --- Rayons — échelle courte et cohérente (contrôle : 3 marches) --- */
   --radius: 0.875rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 0.875rem;
   --radius-xl: 1.125rem;
   --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
 
   /* --- Ombres (neutres, basses — jamais de halo coloré) --- */
   --shadow-soft: 0 1px 2px rgba(28, 26, 22, 0.04), 0 8px 24px -14px rgba(28, 26, 22, 0.1);
@@ -72,6 +76,12 @@
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
+  }
+}
+
 @layer base {
   *,
   ::after,
@@ -82,6 +92,9 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    /* `clip` (et non `hidden`) : aucun conteneur de défilement créé,
+       donc `position: sticky` reste fonctionnel dans les colonnes. */
+    overflow-x: clip;
   }
 
   body {
@@ -93,7 +106,15 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    overflow-x: hidden;
+    overflow-x: clip;
+  }
+
+  /* Repli pour les navigateurs sans `overflow: clip`. */
+  @supports not (overflow: clip) {
+    html,
+    body {
+      overflow-x: hidden;
+    }
   }
 
   h1, h2, h3, h4 {
@@ -145,11 +166,20 @@
     border-radius: 4px;
   }
 
-  /* Inputs natifs date/heure : compacts sur petits écrans (360 px) */
+  /* Inputs natifs date/heure : compacts sur petits écrans (320–400 px).
+     Le libellé natif (jj/mm/aaaa) doit tenir à deux par ligne sans jamais
+     élargir sa cellule de grille. */
   input[type="date"],
   input[type="time"] {
     padding-inline: 0.75rem;
     min-width: 0;
+  }
+  @media (max-width: 400px) {
+    input[type="date"],
+    input[type="time"] {
+      padding-inline: 0.5rem;
+      font-size: 13px;
+    }
   }
   input[type="date"]::-webkit-calendar-picker-indicator,
   input[type="time"]::-webkit-calendar-picker-indicator {
@@ -182,64 +212,57 @@
   }
 
   /* ------------------------------------------------------------
-     Lockup de marque — symbole ARC (dominant) + wordmark
-     « AHMED RED CARS ». Typographie suisse (Jost 500), capitales,
-     tracking retenu, crénage optique. Pas un libellé de navigation.
+     LOCKUP DE MARQUE — traitement unique sur tout le site.
+     Le logo officiel est utilisé tel quel : jamais recadré, jamais
+     déformé, jamais étiré. Il est posé sur une plaque d'encre qui
+     garantit sa lisibilité sur fond clair comme sur bandeau sombre.
+     Le wordmark typographique (Jost 600 — géométrie suisse, celle du
+     logo) reste adjacent : à taille mobile, il porte la lisibilité du
+     nom que le lettrage du logo seul ne peut pas assurer.
      ------------------------------------------------------------ */
   .arc-lockup {
-    display: flex;
-    align-items: center; /* centres optiques marque / wordmark */
+    display: inline-flex;
+    align-items: center;
     min-width: 0;
-    gap: 0.625rem; /* 10px — air contrôlé sur 390px */
+    gap: 0.375rem; /* 6px — 320px */
     text-decoration: none;
   }
-  @media (min-width: 640px) {
-    .arc-lockup {
-      gap: 0.875rem; /* 14px */
-    }
-  }
 
-  /* Badge encre : l'œuvre du logo n'est ni recadrée ni déformée. */
   .arc-lockup__mark {
-    display: flex;
-    flex-shrink: 0;
+    display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
     box-sizing: border-box;
-    height: 2.5rem; /* 40px — légèrement plus bas que 44px, respiration mobile */
-    width: 6.75rem;
-    padding: 0.28rem 0.42rem;
-    border-radius: 0.7rem;
-    border: 1px solid rgba(10, 10, 10, 0.1);
+    height: 1.875rem; /* 30px — 320px : entière, jamais comprimée */
+    padding: 0.1875rem 0.3125rem;
+    border-radius: 0.5rem;
     background-color: var(--color-ink);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: border-color 0.2s ease;
   }
+
+  /* L'œuvre PNG conserve son ratio intrinsèque : hauteur imposée,
+     largeur automatique. Aucun étirement possible. */
   .arc-lockup__mark img {
     display: block;
     height: 100%;
-    width: 100%;
+    width: auto;
+    max-width: none;
     object-fit: contain;
     object-position: center;
-  }
-  @media (min-width: 640px) {
-    .arc-lockup__mark {
-      height: 2.75rem; /* 44px */
-      width: 7.5rem;
-      padding: 0.375rem 0.5rem;
-      border-radius: 0.75rem;
-    }
   }
 
   .arc-wordmark {
     display: inline-flex;
     align-items: baseline;
-    column-gap: 0.36em;
     min-width: 0;
     font-family: var(--font-wordmark);
-    font-weight: 500;
-    font-size: 10.5px; /* +17% vs 9px, reste retenu */
+    font-weight: 600;
+    font-size: 11.5px;
     line-height: 1;
     text-transform: uppercase;
+    column-gap: 0.34em;
     font-kerning: normal;
     font-variant-ligatures: none;
     font-synthesis: none;
@@ -248,133 +271,104 @@
     -webkit-font-smoothing: antialiased;
     white-space: nowrap;
   }
+
+  /* Le crénage est celui du lettrage de marque : approche normale,
+     l'espace entre les mots est le seul séparateur. */
   .arc-wordmark__word {
     display: inline-block;
-    letter-spacing: 0.07em;
-    margin-inline-end: -0.07em; /* annule le tracking final — l'intermot est le gap */
+    letter-spacing: 0.022em;
+    margin-inline-end: -0.022em;
   }
-  /* Sidebearing ouvert du A — aligne le bord optique, pas le bounding-box */
   .arc-wordmark__word--ahmed {
-    margin-inline-start: -0.05em;
-    letter-spacing: 0.068em;
-    margin-inline-end: -0.068em;
+    margin-inline-start: -0.03em; /* sidebearing ouvert du A */
   }
-  /* Mot court en couleur : un poil plus d'approche pour ne pas densifier */
   .arc-wordmark__word--red {
-    letter-spacing: 0.09em;
-    margin-inline-end: -0.09em;
-    font-weight: 500;
-  }
-  .arc-wordmark__word--cars {
-    letter-spacing: 0.072em;
-    margin-inline-end: -0.072em;
-  }
-  .arc-wordmark--ivory {
-    color: var(--color-ink);
-  }
-  .arc-wordmark--ivory .arc-wordmark__word--red {
-    color: var(--color-red);
-  }
-  .arc-wordmark--dark {
-    color: var(--color-ivory);
-  }
-  .arc-wordmark--dark .arc-wordmark__word--red {
-    color: var(--color-red-lift);
+    font-weight: 600;
   }
 
-  @media (min-width: 360px) {
+  @media (min-width: 340px) {
+    .arc-lockup {
+      gap: 0.5rem;
+    }
+    .arc-lockup__mark {
+      height: 2.125rem; /* 34px */
+    }
     .arc-wordmark {
-      font-size: 11.5px; /* +15% vs 10px */
-      column-gap: 0.38em;
+      font-size: 12px;
+    }
+  }
+  @media (min-width: 390px) {
+    .arc-lockup {
+      gap: 0.625rem;
+    }
+    .arc-lockup__mark {
+      height: 2.25rem; /* 36px */
+    }
+    .arc-wordmark {
+      font-size: 13px;
+      column-gap: 0.36em;
     }
   }
   @media (min-width: 480px) {
+    .arc-lockup {
+      gap: 0.6875rem;
+    }
+    .arc-lockup__mark {
+      height: 2.5rem; /* 40px */
+      padding: 0.3125rem 0.4375rem;
+      border-radius: 0.75rem;
+    }
     .arc-wordmark {
-      font-size: 12.5px; /* +14% vs 11px */
-      column-gap: 0.4em;
+      font-size: 15px;
+      column-gap: 0.38em;
     }
     .arc-wordmark__word {
-      letter-spacing: 0.08em;
-      margin-inline-end: -0.08em;
+      letter-spacing: 0.026em;
+      margin-inline-end: -0.026em;
     }
-    .arc-wordmark__word--ahmed {
-      letter-spacing: 0.078em;
-      margin-inline-end: -0.078em;
+  }
+  @media (min-width: 1280px) {
+    .arc-lockup__mark {
+      height: 2.625rem; /* 42px */
     }
-    .arc-wordmark__word--red {
-      letter-spacing: 0.1em;
-      margin-inline-end: -0.1em;
+    .arc-wordmark {
+      font-size: 16px;
     }
-    .arc-wordmark__word--cars {
-      letter-spacing: 0.082em;
-      margin-inline-end: -0.082em;
+  }
+
+  /* Encres du lockup — deux états, jamais plus. */
+  .arc-wordmark--ink {
+    color: var(--color-ink);
+  }
+  .arc-wordmark--ink .arc-wordmark__word--red {
+    color: var(--color-red);
+  }
+  .arc-wordmark--ivory {
+    color: var(--color-ivory);
+  }
+  .arc-wordmark--ivory .arc-wordmark__word--red {
+    color: var(--color-red-lift);
+  }
+
+  @media (min-width: 390px) {
+    .arc-wordmark {
+      font-size: 13px;
+      column-gap: 0.36em;
     }
   }
   @media (min-width: 640px) {
     .arc-wordmark {
-      font-size: 15.5px; /* +11% vs 14px — pas oversized */
-      column-gap: 0.42em;
+      font-size: 15px;
+      column-gap: 0.38em;
     }
     .arc-wordmark__word {
-      letter-spacing: 0.095em;
-      margin-inline-end: -0.095em;
-    }
-    .arc-wordmark__word--ahmed {
-      letter-spacing: 0.09em;
-      margin-inline-end: -0.09em;
-    }
-    .arc-wordmark__word--red {
-      letter-spacing: 0.115em;
-      margin-inline-end: -0.115em;
-    }
-    .arc-wordmark__word--cars {
-      letter-spacing: 0.098em;
-      margin-inline-end: -0.098em;
-    }
-  }
-  @media (min-width: 1024px) {
-    /* Desktop : la nav prend de la place — wordmark un cran plus calme */
-    .arc-wordmark {
-      font-size: 14.5px; /* +12% vs 13px */
-      column-gap: 0.4em;
-    }
-    .arc-wordmark__word {
-      letter-spacing: 0.088em;
-      margin-inline-end: -0.088em;
-    }
-    .arc-wordmark__word--ahmed {
-      letter-spacing: 0.084em;
-      margin-inline-end: -0.084em;
-    }
-    .arc-wordmark__word--red {
-      letter-spacing: 0.105em;
-      margin-inline-end: -0.105em;
-    }
-    .arc-wordmark__word--cars {
-      letter-spacing: 0.09em;
-      margin-inline-end: -0.09em;
+      letter-spacing: 0.026em;
+      margin-inline-end: -0.026em;
     }
   }
   @media (min-width: 1280px) {
     .arc-wordmark {
-      font-size: 16.5px; /* +10% vs 15px */
-      column-gap: 0.42em;
-    }
-    .arc-wordmark__word {
-      letter-spacing: 0.1em;
-      margin-inline-end: -0.1em;
-    }
-    .arc-wordmark__word--ahmed {
-      letter-spacing: 0.095em;
-      margin-inline-end: -0.095em;
-    }
-    .arc-wordmark__word--red {
-      letter-spacing: 0.12em;
-      margin-inline-end: -0.12em;
-    }
-    .arc-wordmark__word--cars {
-      letter-spacing: 0.102em;
-      margin-inline-end: -0.102em;
+      font-size: 16px;
     }
   }
 
@@ -386,14 +380,21 @@
     box-shadow: var(--shadow-soft);
   }
 
-  /* Micro-interaction cartes */
+  /* Micro-interaction cartes — élévation réservée aux périphériques
+     qui possèdent réellement un survol (jamais de « saut » au tap). */
   .panel-interactive {
-    transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
   }
-  .panel-interactive:hover {
-    transform: translateY(-3px);
+  @media (hover: hover) and (pointer: fine) {
+    .panel-interactive:hover {
+      transform: translateY(-2px);
+      border-color: var(--color-border-strong);
+      box-shadow: var(--shadow-lift);
+    }
+  }
+  /* Retour tactile discret sur mobile. */
+  .panel-interactive:active {
     border-color: var(--color-border-strong);
-    box-shadow: var(--shadow-lift);
   }
 
   /* Lien souligné animé */
@@ -464,6 +465,30 @@
   }
   .pt-safe {
     padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Décalage sous l'en-tête fixe (même source que la hauteur du header) */
+  .pt-header {
+    padding-top: var(--header-h);
+  }
+
+  /* Les pictogrammes emoji ne doivent jamais hériter de la typo de marque. */
+  .emoji-sans {
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+
+  /* Filet supérieur rouge — signature de marque, une seule ligne. */
+  .rule-top {
+    position: relative;
+  }
+  .rule-top::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background-color: var(--color-red);
+    opacity: 0.9;
   }
 
   .text-balance {

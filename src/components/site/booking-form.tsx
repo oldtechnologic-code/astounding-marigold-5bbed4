@@ -66,14 +66,17 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
     router.push(`/reservation/${slug(vehicle)}?${params.toString()}`);
   };
 
-  const labelCls = "mb-1 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint";
+  const labelCls = "mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint";
+  // Les champs date/heure restent lisibles dès 320px : interlignage serré,
+  // largeur minimale nulle, jamais de débordement du champ.
+  const fieldCls = "min-w-0 text-[13.5px]";
 
   return (
-    <form onSubmit={handleSubmit} className="p-2 sm:p-3">
-      <div className="grid grid-cols-1 gap-2.5 min-[380px]:grid-cols-2 lg:grid-cols-3">
-        <div className="col-span-full lg:col-span-3">
+    <form onSubmit={handleSubmit} className="p-2.5 sm:p-3">
+      <div className="grid grid-cols-2 gap-2.5">
+        <div className="col-span-2 min-w-0">
           <FieldLabel className={labelCls}>{t.booking.vehicle}</FieldLabel>
-          <Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} aria-label={t.booking.vehicle}>
+          <Select value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} aria-label={t.booking.vehicle} selectClassName="truncate">
             {vehicles.map((v) => (
               <option key={v.id} value={v.id}>
                 {v.brand} {v.model} · {v.category.name} · {formatMAD(v.category.basePriceDay)}
@@ -83,33 +86,34 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
           </Select>
         </div>
 
-        <div>
+        <div className="min-w-0">
           <FieldLabel className={labelCls}>{t.booking.depart}</FieldLabel>
-          <Input type="date" value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} aria-label={t.booking.startDate} />
+          <Input type="date" className={fieldCls} value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} aria-label={t.booking.startDate} />
         </div>
-        <div>
+        <div className="min-w-0">
           <FieldLabel className={labelCls}>{t.booking.startHour}</FieldLabel>
-          <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} aria-label={t.booking.startTime} />
+          <Input type="time" className={fieldCls} value={startTime} onChange={(e) => setStartTime(e.target.value)} aria-label={t.booking.startTime} />
         </div>
-        <div className="col-span-full lg:col-span-1">
+        <div className="min-w-0">
           <FieldLabel className={labelCls}>{t.booking.returnDate}</FieldLabel>
-          <Input type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} aria-label={t.booking.endDate} />
+          <Input type="date" className={fieldCls} value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} aria-label={t.booking.endDate} />
         </div>
-        <div>
+        <div className="min-w-0">
           <FieldLabel className={labelCls}>{t.booking.endHour}</FieldLabel>
-          <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} aria-label={t.booking.endTime} />
+          <Input type="time" className={fieldCls} value={endTime} onChange={(e) => setEndTime(e.target.value)} aria-label={t.booking.endTime} />
         </div>
-        <div>
+
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <FieldLabel className={labelCls}>{t.booking.pickup}</FieldLabel>
-          <Select value={pickup} onChange={(e) => setPickup(e.target.value)} aria-label={t.booking.pickup}>
+          <Select value={pickup} onChange={(e) => setPickup(e.target.value)} aria-label={t.booking.pickup} selectClassName="truncate">
             {locations.map((l) => (
               <option key={l} value={l}>{l}</option>
             ))}
           </Select>
         </div>
-        <div className="col-span-full lg:col-span-1">
+        <div className="col-span-2 min-w-0 sm:col-span-1">
           <FieldLabel className={labelCls}>{t.booking.dropoff}</FieldLabel>
-          <Select value={dropoff} onChange={(e) => setDropoff(e.target.value)} aria-label={t.booking.dropoff}>
+          <Select value={dropoff} onChange={(e) => setDropoff(e.target.value)} aria-label={t.booking.dropoff} selectClassName="truncate">
             {locations.map((l) => (
               <option key={l} value={l}>{l}</option>
             ))}
@@ -117,7 +121,7 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
         </div>
       </div>
 
-      <Button type="submit" variant="primary" size="lg" className="mt-4 w-full">
+      <Button type="submit" variant="primary" size="lg" className="mt-3.5 w-full">
         <CalendarCheck className="h-4.5 w-4.5" strokeWidth={2.2} />
         {t.booking.bookBtn}
       </Button>
@@ -271,27 +275,27 @@ export function BookingForm({
   );
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
-      <div className="min-w-0 space-y-10">
+    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-9 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-12">
+      <div className="min-w-0 space-y-9">
         {/* ————— Étape 1 : période ————— */}
         <section aria-labelledby="step-1">
           <StepLabel n={1} id="step-1" title={t.booking.period} />
           <div className="grid grid-cols-2 gap-x-3 gap-y-4 sm:grid-cols-4 sm:gap-x-4">
-            <div>
+            <div className="min-w-0">
               <FieldLabel>{t.booking.startDate}</FieldLabel>
-              <Input type="date" value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} />
+              <Input type="date" className="min-w-0 text-[13.5px] sm:text-sm" value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} />
             </div>
-            <div>
+            <div className="min-w-0">
               <FieldLabel>{t.booking.startTime}</FieldLabel>
-              <Input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
+              <Input type="time" className="min-w-0 text-[13.5px] sm:text-sm" value={startTime} onChange={(e) => setStartTime(e.target.value)} />
             </div>
-            <div>
+            <div className="min-w-0">
               <FieldLabel>{t.booking.endDate}</FieldLabel>
-              <Input type="date" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} />
+              <Input type="date" className="min-w-0 text-[13.5px] sm:text-sm" value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} />
             </div>
-            <div>
+            <div className="min-w-0">
               <FieldLabel>{t.booking.endTime}</FieldLabel>
-              <Input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
+              <Input type="time" className="min-w-0 text-[13.5px] sm:text-sm" value={endTime} onChange={(e) => setEndTime(e.target.value)} />
             </div>
           </div>
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -317,7 +321,7 @@ export function BookingForm({
         </section>
 
         {/* ————— Étape 2 : options ————— */}
-        <section aria-labelledby="step-2" className="border-t border-border pt-10">
+        <section aria-labelledby="step-2" className="border-t border-border pt-9">
           <StepLabel n={2} id="step-2" title={t.booking.options} optional />
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             {vehicleOptions.map((o) => {
@@ -329,7 +333,7 @@ export function BookingForm({
                   onClick={() => toggleOption(o.id)}
                   aria-pressed={active}
                   className={cn(
-                    "flex min-h-14 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-all duration-150",
+                    "flex min-h-14 items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left transition-colors duration-200 sm:px-4",
                     active
                       ? "border-red/45 bg-red/[0.045] shadow-[inset_0_0_0_1px_rgba(200,16,30,0.15)]"
                       : "border-border bg-surface hover:border-border-strong hover:bg-warm-white"
@@ -346,15 +350,15 @@ export function BookingForm({
                       {active && <Check className="h-3 w-3" strokeWidth={3} />}
                     </span>
                     <span className="min-w-0">
-                      <span className={cn("block truncate text-[13.5px] font-semibold", active ? "text-foreground" : "text-foreground/85")}>
+                      <span className={cn("block text-[13.5px] font-semibold leading-snug", active ? "text-foreground" : "text-foreground/85")}>
                         {optionLabel(o.id, t)}
                       </span>
                       {o.description && (
-                        <span className="mt-0.5 block truncate text-[11.5px] text-foreground-faint">{o.description}</span>
+                        <span className="mt-0.5 block text-[11.5px] leading-snug text-foreground-faint">{o.description}</span>
                       )}
                     </span>
                   </span>
-                  <span className={cn("shrink-0 text-[12px] font-semibold tabular-nums", active ? "text-red-deep" : "text-foreground-faint")}>
+                  <span className={cn("shrink-0 text-[11.5px] font-semibold tabular-nums sm:text-[12px]", active ? "text-red-deep" : "text-foreground-faint")}>
                     +{formatMAD(o.pricePerDayHT)}
                     {t.common.jul}
                   </span>
@@ -365,7 +369,7 @@ export function BookingForm({
         </section>
 
         {/* ————— Étape 3 : informations client ————— */}
-        <section aria-labelledby="step-3" className="border-t border-border pt-10">
+        <section aria-labelledby="step-3" className="border-t border-border pt-9">
           <StepLabel n={3} id="step-3" title={t.booking.yourInfo} />
           <div className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
             <div>
@@ -461,7 +465,7 @@ export function BookingForm({
             <div className="group">
               <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 360px" />
             </div>
-            <div className="p-5">
+            <div className="p-4 sm:p-5">
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-foreground-faint">
                 {vehicle.category.name}
               </p>

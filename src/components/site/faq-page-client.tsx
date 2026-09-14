@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { PageHeader } from "@/components/site/page-header";
 
@@ -10,7 +10,7 @@ export function FaqPageClient() {
   return (
     <>
       <PageHeader eyebrow={t.faqPage.eyebrow} title={t.faqPage.title} description={t.faqPage.desc} />
-      <section className="bg-warm-white py-14 sm:py-16">
+      <section className="bg-warm-white py-11 sm:py-14">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="border-t border-border">
             {t.faq.items.map((f, idx) => (
@@ -26,10 +26,10 @@ export function FaqPageClient() {
               </details>
             ))}
           </div>
-          <div className="mt-10 text-center">
-            <Link href="/contact" className="inline-flex items-center gap-2 text-sm font-semibold text-red transition-colors hover:text-red-deep">
+          <div className="mt-9 text-center">
+            <Link href="/contact" className="link-accent text-sm text-red">
               {t.contact.send}
-              <span aria-hidden="true" className="rtl-flip">→</span>
+              <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
         </div>

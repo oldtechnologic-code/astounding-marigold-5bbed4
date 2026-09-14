@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { SlidersHorizontal, X, SearchX } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, VehicleCategory } from "@/lib/types";
@@ -18,9 +18,25 @@ const SORTS = [
   { value: "year_asc", labelKey: "oldest" as const },
 ] as const;
 
+const labelCls = "mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-faint";
+
+/** Comparaison de libellé tolérante : accents, casse, marque du pluriel. */
+function normalize(v: string): string {
+  return v
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/s$/, "")
+    .trim();
+}
+
 /**
  * Explorateur de flotte — barre d'outils ouverte (pas de carte géante) :
  * compteurs + tri en ligne, panneau de filtres à filets, puces actives.
+ *
+ * Les catégories sont adressables par URL (`?categorie=SUV`) : le pied de
+ * page et les liens partagés ouvrent la flotte déjà filtrée.
  */
 export function FleetExplorer({
   vehicles,
@@ -37,6 +53,16 @@ export function FleetExplorer({
   const [maxPrice, setMaxPrice] = useState(0);
   const [sort, setSort] = useState("default");
   const [showFilters, setShowFilters] = useState(false);
+
+  // Filtre initial depuis l'URL — lecture au montage uniquement, afin de
+  // préserver le rendu statique de la page (aucun paramètre de recherche global).
+  // La comparaison tolère accents, casse et pluriel (« Citadines » → « Citadine »).
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("categorie");
+    if (!wanted) return;
+    const match = categories.find((c) => normalize(c.name) === normalize(wanted));
+    if (match) setCategory(match.name);
+  }, [categories]);
 
   const filtered = useMemo(() => {
     let list = [...vehicles];
@@ -75,7 +101,7 @@ export function FleetExplorer({
 
   return (
     <div>
-      {/* Barre d'outils : compteurs + tri */}
+      {/* Barre d'outils : compteur + filtres + tri */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <p className="text-sm text-foreground-soft">
           <span className="font-display text-[17px] font-extrabold text-foreground tnum">{filtered.length}</span>{" "}
@@ -85,10 +111,11 @@ export function FleetExplorer({
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className="inline-flex h-9 min-w-9 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-3.5 text-[13px] font-semibold text-foreground transition-colors hover:border-foreground/30 lg:hidden"
+            className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-3.5 text-[13px] font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 lg:hidden"
             aria-expanded={showFilters}
+            aria-controls="arc-fleet-filters"
           >
-            <SlidersHorizontal className="h-4 w-4" strokeWidth={2} />
+            <SlidersHorizontal className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             {t.fleet.filters}
             {hasFilters && (
               <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-red px-1 text-[10px] font-bold text-white tnum">
@@ -97,12 +124,15 @@ export function FleetExplorer({
             )}
           </button>
           <div className="hidden items-center gap-2 sm:flex">
-            <span className="text-[13px] text-foreground-faint">{t.fleet.sort}</span>
+            <label htmlFor="arc-sort" className="text-[13px] text-foreground-faint">
+              {t.fleet.sort}
+            </label>
             <Select
+              id="arc-sort"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-auto min-w-40"
-              selectClassName="!h-9 !py-1 !pr-9 !pl-3 !text-[13px] !rounded-full"
+              className="w-auto"
+              selectClassName="!h-10 !py-1 !pe-9 !ps-3.5 !text-[13px] !rounded-full"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -115,12 +145,10 @@ export function FleetExplorer({
       </div>
 
       {/* Panneau de filtres */}
-      <div className={cn("pt-5", showFilters ? "block" : "hidden lg:block")}>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_0.9fr] lg:items-end">
-          <label className="col-span-2 block sm:col-span-1">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-              {t.fleet.category}
-            </span>
+      <div id="arc-fleet-filters" className={cn("pt-5", showFilters ? "block" : "hidden lg:block")}>
+        <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3 sm:p-5 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_0.9fr] lg:items-end">
+          <label className="col-span-2 block min-w-0 sm:col-span-1">
+            <span className={labelCls}>{t.fleet.category}</span>
             <Select value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">{t.fleet.all}</option>
               {categories.map((c) => (
@@ -130,10 +158,8 @@ export function FleetExplorer({
               ))}
             </Select>
           </label>
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-              {t.fleet.transmission}
-            </span>
+          <label className="block min-w-0">
+            <span className={labelCls}>{t.fleet.transmission}</span>
             <Select value={transmission} onChange={(e) => setTransmission(e.target.value)}>
               <option value="">{t.fleet.allTrans}</option>
               {TRANSMISSIONS.map((tr) => (
@@ -143,10 +169,8 @@ export function FleetExplorer({
               ))}
             </Select>
           </label>
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-              {t.fleet.fuel}
-            </span>
+          <label className="block min-w-0">
+            <span className={labelCls}>{t.fleet.fuel}</span>
             <Select value={fuel} onChange={(e) => setFuel(e.target.value)}>
               <option value="">{t.fleet.allFuel}</option>
               {FUELS.map((f) => (
@@ -156,10 +180,8 @@ export function FleetExplorer({
               ))}
             </Select>
           </label>
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-              {t.fleet.seats}
-            </span>
+          <label className="block min-w-0">
+            <span className={labelCls}>{t.fleet.seats}</span>
             <Select value={seats} onChange={(e) => setSeats(Number(e.target.value))}>
               <option value={0}>{t.fleet.allSeats}</option>
               {[2, 4, 5, 7].map((s) => (
@@ -169,10 +191,8 @@ export function FleetExplorer({
               ))}
             </Select>
           </label>
-          <label className="block">
-            <span className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-              {t.fleet.maxPrice}
-            </span>
+          <label className="col-span-2 block min-w-0 sm:col-span-1">
+            <span className={labelCls}>{t.fleet.maxPrice}</span>
             <Input
               type="number"
               inputMode="numeric"
@@ -186,7 +206,7 @@ export function FleetExplorer({
             <button
               type="button"
               onClick={reset}
-              className="col-span-2 justify-self-start text-[13px] font-semibold text-red transition-colors hover:text-red-deep lg:col-span-5 lg:hidden"
+              className="col-span-2 min-h-10 justify-self-start text-[13px] font-semibold text-red transition-colors hover:text-red-deep lg:hidden"
             >
               {t.fleet.reset}
             </button>
@@ -201,11 +221,11 @@ export function FleetExplorer({
                 key={chip.key}
                 type="button"
                 onClick={chip.clear}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-white py-1 pe-2 ps-3 text-[12px] font-medium text-foreground transition-colors hover:border-red/40 hover:text-red-deep"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-strong bg-white py-1 pe-2 ps-3 text-[12px] font-medium text-foreground transition-colors duration-200 hover:border-red/40 hover:text-red-deep"
               >
                 {chip.label}
                 <span className="flex h-4.5 w-4.5 items-center justify-center rounded-full bg-ink/[0.06]">
-                  <X className="h-3 w-3" strokeWidth={2.4} />
+                  <X className="h-3 w-3" strokeWidth={2.4} aria-hidden="true" />
                 </span>
               </button>
             ))}
@@ -222,8 +242,15 @@ export function FleetExplorer({
 
       {/* Tri mobile */}
       <div className="mt-4 flex items-center gap-2 sm:hidden">
-        <span className="text-[13px] whitespace-nowrap text-foreground-faint">{t.fleet.sort}</span>
-        <Select value={sort} onChange={(e) => setSort(e.target.value)} selectClassName="!py-2 !text-[13px]">
+        <label htmlFor="arc-sort-mobile" className="whitespace-nowrap text-[13px] text-foreground-faint">
+          {t.fleet.sort}
+        </label>
+        <Select
+          id="arc-sort-mobile"
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+          selectClassName="!py-2 !text-[13px]"
+        >
           {SORTS.map((s) => (
             <option key={s.value} value={s.value}>
               {t.fleet[s.labelKey]}
@@ -242,14 +269,14 @@ export function FleetExplorer({
       ) : (
         <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center sm:py-20">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-warm-white">
-            <SearchX className="h-5 w-5 text-foreground-faint" />
+            <SearchX className="h-5 w-5 text-foreground-faint" aria-hidden="true" />
           </div>
           <p className="mt-5 font-display text-lg font-bold text-foreground">{t.fleet.noResult}</p>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-foreground-soft">{t.fleet.noResultDesc}</p>
           <button
             type="button"
             onClick={reset}
-            className="mt-6 inline-flex h-10 items-center rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors hover:border-red/40 hover:text-red-deep"
+            className="mt-6 inline-flex h-11 items-center rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-red/40 hover:text-red-deep"
           >
             {t.fleet.reset}
           </button>

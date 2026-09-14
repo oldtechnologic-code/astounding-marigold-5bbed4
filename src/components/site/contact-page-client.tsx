@@ -1,9 +1,10 @@
 "use client";
 
-import { MapPin, Phone, Mail, Clock, ExternalLink, MessageCircle } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, ExternalLink } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { ContactForm } from "@/components/site/contact-form";
 import { WhatsAppQr } from "@/components/site/whatsapp-qr";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { GoogleMapEmbed } from "@/components/site/google-map-embed";
 import type { Agency } from "@/lib/types";
 
@@ -17,72 +18,101 @@ function getAddress(agency?: Agency | null): string {
 }
 
 /**
- * Page contact — formulaire à gauche, coordonnées réelles (AgencySettings)
- * à droite sous forme de tableau à filets + carte + WhatsApp.
+ * Page contact — la coordonnée utile d'abord.
+ *
+ * Sur mobile, les coordonnées passent avant le formulaire : un appel ou un
+ * message WhatsApp se fait en un geste. Le formulaire reste la voie longue,
+ * à droite sur grand écran.
  */
 export function ContactPageClient({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
   const address = getAddress(agency);
   const mapsQuery = address;
-  const phone = agency?.phone || "+212 661 412759";
-  const email = agency?.email || "contact@ahmed-red-cars.ma";
+  const phone = agency?.phone?.trim() || "+212 661 412759";
+  const email = agency?.email?.trim() || "contact@ahmed-red-cars.ma";
   const waNumber = phone.replace(/[^0-9]/g, "");
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+
+  const rows = [
+    {
+      key: "address",
+      icon: MapPin,
+      label: t.contact.address,
+      value: address,
+      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`,
+      external: true,
+    },
+    { key: "phone", icon: Phone, label: t.contact.phone, value: phone, href: `tel:${phone}`, ltr: true },
+    { key: "email", icon: Mail, label: t.contact.email, value: email, href: `mailto:${email}` },
+    { key: "hours", icon: Clock, label: t.contact.hours, value: "8h – 20h", ltr: true },
+  ] as const;
+
+  const labelCls = "text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint";
 
   return (
     <div className="bg-warm-white">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
-        {/* Formulaire */}
-        <div>
-          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.contact.sectionTitle}</h2>
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-11 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
+        {/* Coordonnées */}
+        <div className="order-1 min-w-0 lg:order-2">
+          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">
+            {t.contact.coordinates}
+          </h2>
           <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
-          <p className="mb-6 mt-3 text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
-          <div className="panel p-6 sm:p-7">
-            <ContactForm />
+
+          <dl className="mt-5 border-t border-border">
+            {rows.map((r) => (
+              <div key={r.key} className="flex items-start gap-3.5 border-b border-border py-4">
+                <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
+                <dt className={`w-[4.75rem] shrink-0 pt-0.5 sm:w-[5.5rem] ${labelCls}`}>{r.label}</dt>
+                <dd className="min-w-0 flex-1 text-right text-[13.5px] font-medium leading-6 text-foreground">
+                  {"href" in r && r.href ? (
+                    <a
+                      href={r.href}
+                      dir={"ltr" in r && r.ltr ? "ltr" : undefined}
+                      {...("external" in r && r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="break-words transition-colors duration-200 hover:text-red-deep"
+                    >
+                      {r.value}
+                    </a>
+                  ) : (
+                    <span dir={"ltr" in r && r.ltr ? "ltr" : undefined} className="tabular-nums">{r.value}</span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* Actions directes — l'appel et WhatsApp d'abord, sur mobile. */}
+          <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
+            <a
+              href={`tel:${phone}`}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 hover:bg-ivory"
+            >
+              <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
+              <span dir="ltr" className="tabular-nums">{phone}</span>
+            </a>
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-white shadow-soft transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+            >
+              <WhatsAppGlyph className="h-4 w-4" />
+              WhatsApp
+            </a>
           </div>
-        </div>
-
-        {/* Colonne coordonnées */}
-        <div className="min-w-0">
-          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.contact.coordinates}</h2>
-          <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
-
-          <ul className="mt-5 divide-y divide-border border-y border-border text-sm">
-            <li className="flex items-start justify-between gap-4 py-4">
-              <span className="inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-                <MapPin className="h-4 w-4" strokeWidth={1.9} /> {t.contact.address}
-              </span>
-              <span className="text-right font-medium text-foreground">{address}</span>
-            </li>
-            <li className="flex items-center justify-between gap-4 py-4">
-              <span className="inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-                <Phone className="h-4 w-4" strokeWidth={1.9} /> {t.contact.phone}
-              </span>
-              <a href={`tel:${phone}`} dir="ltr" className="font-medium tabular-nums text-foreground transition-colors hover:text-red-deep">
-                {phone}
-              </a>
-            </li>
-            <li className="flex items-center justify-between gap-4 py-4">
-              <span className="inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-                <Mail className="h-4 w-4" strokeWidth={1.9} /> {t.contact.email}
-              </span>
-              <a href={`mailto:${email}`} className="break-all text-right font-medium text-foreground transition-colors hover:text-red-deep">
-                {email}
-              </a>
-            </li>
-            <li className="flex items-center justify-between gap-4 py-4">
-              <span className="inline-flex items-center gap-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">
-                <Clock className="h-4 w-4" strokeWidth={1.9} /> {t.contact.hours}
-              </span>
-              <span className="font-medium tabular-nums text-foreground">8h – 20h</span>
-            </li>
-          </ul>
 
           {/* Livraison */}
-          <div className="mt-6">
-            <h3 className="font-display text-[14px] font-bold tracking-[-0.01em] text-foreground">{t.contact.deliveryTitle}</h3>
+          <div className="mt-8">
+            <h3 className="font-display text-[14px] font-bold tracking-[-0.015em] text-foreground">
+              {t.contact.deliveryTitle}
+            </h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {t.contact.zones.map((l) => (
-                <span key={l} className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-soft">
+                <span
+                  key={l}
+                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-soft"
+                >
                   {l}
                 </span>
               ))}
@@ -91,41 +121,44 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           </div>
 
           {/* Carte */}
-          <div className="mt-6">
-            <div className="flex items-center justify-between gap-3">
-              <h3 className="font-display text-[14px] font-bold tracking-[-0.01em] text-foreground">{t.contact.mapTitle}</h3>
+          <div className="mt-8">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="font-display text-[14px] font-bold tracking-[-0.015em] text-foreground">
+                {t.contact.mapTitle}
+              </h3>
               <a
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground-soft transition-colors hover:text-red-deep"
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground-soft transition-colors duration-200 hover:text-red-deep"
               >
                 {t.contact.openInMaps}
-                <ExternalLink className="h-3.5 w-3.5" />
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               </a>
             </div>
             <div className="mt-3">
-              <GoogleMapEmbed query={mapsQuery} height={240} />
+              <GoogleMapEmbed query={mapsQuery} height={230} />
             </div>
           </div>
 
-          {/* WhatsApp */}
-          <div className="panel mt-6 flex items-center gap-5 p-5">
-            <WhatsAppQr size={92} />
-            <div className="min-w-0 flex-1">
-              <h3 className="inline-flex items-center gap-2 font-display text-[13.5px] font-bold text-foreground">
-                <MessageCircle className="h-4 w-4 text-ok" strokeWidth={2} />
-                {t.contact.whatsappQr}
-              </h3>
-              <a
-                href={`https://wa.me/${waNumber}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex h-10 items-center gap-2 rounded-full bg-[#1FA855] px-4 text-[13px] font-semibold text-white shadow-soft transition-transform hover:scale-[1.02] active:scale-[0.98]"
-              >
-                {phone}
-              </a>
-            </div>
+          {/* QR — utile au comptoir et sur documents ; discret ici. */}
+          <div className="mt-8 border-t border-border pt-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint">
+              {t.contact.whatsappQr}
+            </p>
+            <WhatsAppQr size={92} phone={phone} className="mt-3" />
+          </div>
+        </div>
+
+        {/* Formulaire */}
+        <div className="order-2 min-w-0 lg:order-1">
+          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">
+            {t.contact.sectionTitle}
+          </h2>
+          <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+          <p className="mb-6 mt-3 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
+          <div className="panel p-5 sm:p-7">
+            <ContactForm />
           </div>
         </div>
       </div>

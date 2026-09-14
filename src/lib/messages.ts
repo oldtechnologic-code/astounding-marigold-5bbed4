@@ -317,6 +317,10 @@ export interface Dictionary {
     termsTitle: string;
     termsText: string;
     back: string;
+    padTitle: string;
+    padEmpty: string;
+    padSigned: string;
+    padClear: string;
   };
 }
 
@@ -702,6 +706,10 @@ export const fr: Dictionary = {
     period: "Période",
     total: "Total TTC",
     deposit: "Caution",
+    padTitle: "Signature",
+    padEmpty: "Aucune signature",
+    padSigned: "Signature enregistrée",
+    padClear: "Effacer",
     termsTitle: "Conditions de location",
     termsText: "En signant, le locataire reconnaît avoir pris possession du véhicule en bon état, s'engage à le restituer à la date convenue et accepte les conditions générales de location d'AHMED-RED-CARS, régies par le droit marocain.",
     back: "Retour",
@@ -1076,6 +1084,10 @@ export const ar: Dictionary = {
     period: "الفترة",
     total: "المجموع شامل الضريبة",
     deposit: "الضمان",
+    padTitle: "التوقيع",
+    padEmpty: "لا يوجد توقيع",
+    padSigned: "تم تسجيل التوقيع",
+    padClear: "مسح",
     termsTitle: "شروط الكراء",
     termsText: "بتوقيعه، يقرّ المستأجر بأنه تسلّم السيارة في حالة جيدة، ويلتزم بإرجاعها في الموعد المحدد، ويقبل الشروط العامة لكراء AHMED-RED-CARS الخاضعة للقانون المغربي.",
     back: "رجوع",

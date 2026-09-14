@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Star, PhoneCall } from "lucide-react";
+import { ArrowRight, ChevronDown, Star, PhoneCall, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { advantages, services, bookingProcess } from "@/lib/content";
 import { VehicleSearchForm } from "@/components/site/booking-form";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleCard } from "@/components/site/vehicle-card";
-import type { PublicVehicle } from "@/lib/types";
+import type { Agency, PublicVehicle } from "@/lib/types";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 
 // ============================================================
 // HERO — bandeau d'encre + photo réelle de la marque, console
@@ -17,63 +18,80 @@ import type { PublicVehicle } from "@/lib/types";
 // ============================================================
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
+  const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
   return (
-    <section className="relative overflow-hidden bg-ink text-ivory">
-      {/* Photo — lisible, voilée sans effet « néon » */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero-gtr-home.jpg"
-        alt="Supercar GTR premium AHMED-RED-CARS à coucher de soleil"
-        className="absolute inset-0 h-full w-full object-cover object-[50%_42%]"
-        fetchPriority="high"
+    <section className="relative isolate overflow-hidden bg-ink text-ivory">
+      {/* Photo — deux cadrages réels (vertical mobile / large desktop) :
+          l'image n'est jamais étirée ni sur-zoomée par manque de définition. */}
+      <picture>
+        <source media="(min-width: 768px)" srcSet="/hero-arc-wide.jpg" />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-arc-tall.jpg"
+          alt="Supercar au crépuscule sur une route mouillée — flotte premium AHMED-RED-CARS"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[55%_52%] md:object-[72%_50%]"
+          fetchPriority="high"
+          decoding="async"
+        />
+      </picture>
+      {/* Voiles : densité à gauche pour le texte, ancrage bas pour la console.
+          Aucun effet coloré — uniquement de la profondeur. */}
+      <div
+        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(0,0,0,0.94)_0%,rgba(0,0,0,0.80)_38%,rgba(0,0,0,0.42)_70%,rgba(0,0,0,0.30)_100%)]"
+        aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/62 to-black/30" aria-hidden="true" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/10 to-black/45" aria-hidden="true" />
+      <div
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(0,0,0,0.86)_0%,rgba(0,0,0,0.18)_38%,rgba(0,0,0,0.42)_100%)]"
+        aria-hidden="true"
+      />
       <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-90" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:grid-cols-[1.02fr_0.98fr] lg:gap-14 lg:px-8 lg:pb-28 lg:pt-40">
-        <div>
-          <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ivory/85 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-red" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-9 px-4 pb-14 pt-28 sm:gap-11 sm:px-6 sm:pt-32 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:px-8 lg:pb-28 lg:pt-40">
+        <div className="min-w-0">
+          <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ivory/85 backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red" aria-hidden="true" />
             {t.hero.badge}
           </p>
-          <h1 className="font-display text-[2.45rem] font-extrabold leading-[1.06] tracking-[-0.038em] text-balance text-white sm:text-[3.1rem] lg:text-[3.55rem]">
+          <h1 className="font-display text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-balance text-white min-[390px]:text-[2.35rem] sm:text-[3rem] lg:text-[3.5rem]">
             {t.hero.title1}
             <span className="text-red">{t.hero.title2}</span>
             {t.hero.title3}
             <span className="text-red">{t.hero.title4}</span>
           </h1>
-          <p className="mt-5 max-w-xl text-[15.5px] leading-7 text-ivory/70 sm:text-base sm:leading-8">
+          <p className="mt-5 max-w-xl text-[15px] leading-7 text-ivory/70 sm:text-base sm:leading-8">
             {t.hero.subtitle}
           </p>
-          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Link href="/vehicules">
-              <Button size="lg" variant="primary">
+          <div className="mt-8 flex flex-col items-stretch gap-3.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-x-6 min-[420px]:gap-y-4">
+            <Link href="/vehicules" className="min-[420px]:shrink-0">
+              <Button size="lg" variant="primary" className="w-full min-[420px]:w-auto">
                 {t.common.discoverFleet}
                 <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
               </Button>
             </Link>
             <a
-              href="tel:+212661412759"
-              className="inline-flex items-center gap-2.5 text-sm font-medium text-ivory/80 transition-colors hover:text-white"
+              href={`tel:${phone}`}
+              className="group inline-flex items-center gap-2.5 text-sm font-medium text-ivory/80 transition-colors hover:text-white"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/20">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-white/45">
                 <PhoneCall className="h-4 w-4" strokeWidth={2} />
               </span>
-              <span dir="ltr" className="tabular-nums">+212 661 412759</span>
+              <span dir="ltr" className="tabular-nums">{phone}</span>
             </a>
           </div>
         </div>
 
-        {/* Console de réservation — surface claire posée sur l'image */}
-        <div className="w-full">
-          <div className="rounded-3xl border border-white/40 bg-warm-white p-1.5 shadow-deep">
-            <div className="flex items-center justify-between px-4 pb-1 pt-3">
-              <p className="font-display text-[13px] font-bold uppercase tracking-[0.14em] text-foreground/70">
+        {/* Console de réservation — un composant produit, pas un formulaire posé */}
+        <div className="w-full min-w-0">
+          <div className="rounded-3xl border border-white/25 bg-warm-white p-1.5 shadow-deep ring-1 ring-black/20">
+            <div className="flex items-center justify-between gap-3 px-3.5 pb-2.5 pt-3.5">
+              <p className="font-display text-[12px] font-bold uppercase tracking-[0.11em] text-foreground/75">
                 {t.booking.title}
               </p>
-              <p className="text-[11px] font-medium text-foreground-faint">{t.booking.subt}</p>
+              <p className="hidden text-[11px] font-medium tabular-nums text-foreground-faint min-[400px]:block">
+                {t.booking.subt}
+              </p>
             </div>
+            <div className="mx-3.5 h-px bg-border" aria-hidden="true" />
             <VehicleSearchForm vehicles={vehicles} />
           </div>
         </div>
@@ -86,34 +104,35 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
 // STATS — bandeau de chiffres sur fond clair, filets de
 // séparation (pas de carte flottante).
 // ============================================================
-export function StatsBar() {
+export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const { t } = useI18n();
+  // Les chiffres de flotte sont lus dans la donnée réelle — jamais inventés.
+  const fleetCount = vehicles.length;
+  const categoryCount = new Set(vehicles.map((v) => v.category.name)).size;
   const stats = [
-    { value: "14+", label: t.stats.vehicles },
-    { value: "6", label: t.stats.categories },
+    { value: fleetCount > 0 ? String(fleetCount) : "—", label: t.stats.vehicles },
+    { value: categoryCount > 0 ? String(categoryCount) : "—", label: t.stats.categories },
     { value: "20%", label: t.stats.tva },
     { value: "7j/7", label: t.stats.support },
   ];
   return (
     <div className="border-b border-border bg-warm-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px sm:px-6 lg:grid-cols-4 lg:px-8">
-        {stats.map((s, i) => (
-          <div
-            key={s.label}
-            className={`flex items-baseline justify-between gap-3 px-4 py-5 sm:px-6 lg:block lg:py-7 ${
-              i % 2 === 1 ? "border-l border-border" : ""
-            } ${i >= 2 ? "border-t border-border lg:border-t-0" : ""} ${
-              i === 2 ? "lg:border-l lg:border-border" : ""
-            }`}
-          >
-            <div className="font-display text-[1.6rem] font-extrabold tracking-[-0.03em] text-foreground tnum lg:text-2xl">
-              {s.value}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <dl className="grid grid-cols-2 gap-px bg-border lg:grid-cols-4">
+          {stats.map((s) => (
+            <div
+              key={s.label}
+              className="flex flex-col-reverse bg-warm-white px-4 py-5 sm:px-6 lg:py-6"
+            >
+              <dt className="mt-1.5 text-[10.5px] font-medium uppercase tracking-[0.13em] text-foreground-faint">
+                {s.label}
+              </dt>
+              <dd className="font-display text-[1.55rem] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum lg:text-[1.75rem]">
+                {s.value}
+              </dd>
             </div>
-            <div className="text-[11px] font-medium uppercase tracking-[0.12em] text-foreground-faint lg:mt-1.5">
-              {s.label}
-            </div>
-          </div>
-        ))}
+          ))}
+        </dl>
       </div>
     </div>
   );
@@ -124,24 +143,33 @@ export function StatsBar() {
 // ============================================================
 export function FleetPreview({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
-  const popular = vehicles.filter((v) => ["available", "reserved"].includes(v.status)).slice(0, 3);
+  // Sélection : les véhicules réellement mobilisables d'abord, dans l'ordre
+  // de la flotte. Aucun classement « populaire » inventé.
+  const rank = (s: string) => (s === "available" ? 0 : s === "reserved" ? 1 : 2);
+  const popular = [...vehicles]
+    .filter((v) => ["available", "reserved"].includes(v.status))
+    .sort((a, b) => rank(a.status) - rank(b.status))
+    .slice(0, 3);
   return (
-    <section className="bg-warm-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-warm-white py-14 sm:py-18 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-end sm:gap-6">
           <SectionHeading
             align="left"
-            eyebrow={t.advantages.eyebrow}
+            eyebrow={t.fleet.eyebrow}
             title={t.common.fleetPreviewTitle}
             description={t.common.fleetPreviewDesc}
           />
-          <Link href="/vehicules" className="mb-2 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-foreground transition-colors hover:text-red">
+          <Link
+            href="/vehicules"
+            className="link-accent shrink-0 text-sm sm:mb-1.5"
+          >
             {t.nav.fleet}
             <ArrowRight className="rtl-flip h-4 w-4" />
           </Link>
         </div>
         {popular.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
             {popular.map((v) => (
               <VehicleCard key={v.id} vehicle={v} />
             ))}
@@ -166,25 +194,25 @@ export function FleetPreview({ vehicles }: { vehicles: PublicVehicle[] }) {
 export function AdvantagesSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ivory py-16 sm:py-20 lg:py-24">
+    <section className="bg-ivory py-14 sm:py-18 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.advantages.eyebrow}
           title={t.advantages.title}
           description={t.advantages.desc}
         />
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:mt-12 sm:grid-cols-2 lg:grid-cols-3">
           {t.advantages.items.map((a, idx) => {
             const Icon = advantages[idx]?.icon;
             return (
               <div
                 key={idx}
-                className="group bg-surface p-7 transition-colors duration-200 hover:bg-warm-white"
+                className="group bg-surface p-6 transition-colors duration-300 hover:bg-warm-white sm:p-7"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-warm-white text-foreground transition-colors duration-200 group-hover:border-red/30 group-hover:text-red">
-                  {Icon && <Icon className="h-5 w-5" strokeWidth={1.9} />}
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-warm-white text-foreground transition-colors duration-300 group-hover:border-red/25 group-hover:text-red">
+                  {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}
                 </div>
-                <h3 className="mt-5 font-display text-[15.5px] font-bold tracking-[-0.01em] text-foreground">
+                <h3 className="mt-5 font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-foreground">
                   {a.title}
                 </h3>
                 <p className="mt-2 text-[13.5px] leading-6 text-foreground-soft">{a.desc}</p>
@@ -203,31 +231,31 @@ export function AdvantagesSection() {
 export function ServicesSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-warm-white py-14 sm:py-18 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.services.eyebrow}
           title={t.services.title}
           description={t.services.desc}
         />
-        <div className="mt-12 grid grid-cols-1 gap-x-14 lg:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-x-14 sm:mt-12 lg:grid-cols-2">
           {t.services.items.map((s, idx) => {
             const Icon = services[idx]?.icon;
             return (
               <div
                 key={idx}
-                className="group flex items-start gap-5 border-b border-border py-6 transition-colors duration-200 last:border-b-0 lg:odd:border-b lg:[&:nth-last-child(-n+2)]:border-b-0"
+                className="group flex items-start gap-4 border-b border-border py-6 transition-colors duration-300 last:border-b-0 sm:gap-5 lg:odd:border-b lg:[&:nth-last-child(-n+2)]:border-b-0"
               >
-                <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-all duration-200 group-hover:border-red/40 group-hover:text-red">
-                  {Icon && <Icon className="h-5 w-5" strokeWidth={1.9} />}
+                <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors duration-300 group-hover:border-red/30 group-hover:text-red">
+                  {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}
                 </div>
                 <div className="min-w-0">
-                  <h3 className="font-display text-[16px] font-bold tracking-[-0.01em] text-foreground">
+                  <h3 className="font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-foreground">
                     {s.title}
                   </h3>
                   <p className="mt-1.5 text-[13.5px] leading-6 text-foreground-soft">{s.desc}</p>
                 </div>
-                <span className="ml-auto hidden self-center text-[11px] font-semibold tabular-nums text-foreground-faint sm:block">
+                <span className="ms-auto hidden self-center text-[11px] font-semibold tabular-nums text-foreground-faint sm:block">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
               </div>
@@ -245,16 +273,16 @@ export function ServicesSection() {
 export function ProcessSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ivory py-16 sm:py-20 lg:py-24">
+    <section className="bg-ivory py-14 sm:py-18 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.process.eyebrow}
           title={t.process.title}
           description={t.process.desc}
         />
-        <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:mt-12 sm:grid-cols-2 lg:grid-cols-4">
           {t.process.steps.map((p, i) => (
-            <div key={i} className="relative bg-surface p-7">
+            <div key={i} className="relative bg-surface p-6 sm:p-7">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground-faint">
                   {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
@@ -279,20 +307,20 @@ export function ProcessSection() {
 export function TestimonialsSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-16 sm:py-20 lg:py-24">
+    <section className="bg-warm-white py-14 sm:py-18 lg:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.testimonials.eyebrow}
           title={t.testimonials.title}
           description={t.testimonials.desc}
         />
-        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-12 md:grid-cols-3 lg:gap-6">
           {t.testimonials.items.map((tm, idx) => (
-            <figure key={idx} className="flex flex-col rounded-2xl border border-border bg-surface p-7 shadow-soft">
+            <figure key={idx} className="flex flex-col rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-7">
               <div className="flex items-center justify-between">
                 <div className="flex gap-0.5" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-[#C9A227] text-[#C9A227]" />
                   ))}
                 </div>
                 <span className="font-display text-2xl leading-none text-foreground/15" aria-hidden="true">“</span>
@@ -301,7 +329,7 @@ export function TestimonialsSection() {
                 “{tm.quote}”
               </blockquote>
               <figcaption className="mt-6 flex items-center gap-3 border-t border-border pt-5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-full bg-graphite font-display text-[11px] font-bold text-ivory">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-graphite font-display text-[11px] font-bold text-ivory">
                   {tm.name.split(" ").map((w) => w[0]).join("")}
                 </div>
                 <div className="min-w-0">
@@ -323,7 +351,7 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ivory py-16 sm:py-20 lg:py-24">
+    <section className="bg-ivory py-14 sm:py-18 lg:py-24">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={t.faq.eyebrow}
@@ -337,7 +365,7 @@ export function FaqSection() {
                 {f.q}
                 <ChevronDown className="h-5 w-5 shrink-0 text-foreground-faint transition-transform duration-200 group-open:rotate-180 group-open:text-red" />
               </summary>
-              <p className="pb-6 pr-8 text-sm leading-7 text-foreground-soft">{f.a}</p>
+              <p className="max-w-2xl pb-6 pe-8 text-sm leading-7 text-foreground-soft">{f.a}</p>
             </details>
           ))}
         </div>
@@ -349,57 +377,96 @@ export function FaqSection() {
 // ============================================================
 // CONTACT — coordonnées en lignes, panneau livraison sombre.
 // ============================================================
-export function ContactSection() {
+export function ContactSection({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
+  const phone = agency?.phone?.trim() || "+212 661 412759";
+  const email = agency?.email?.trim() || "contact@ahmed-red-cars.ma";
+  const address = agency?.address?.trim()
+    ? `${agency.address}${agency.city ? `, ${agency.city}` : ""}`
+    : "12 Bd Mohammed V, Casablanca";
+  const waNumber = phone.replace(/[^0-9]/g, "");
+
+  const rows = [
+    { icon: MapPin, label: t.contact.address, value: address, href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`, external: true },
+    { icon: Phone, label: t.contact.phone, value: phone, href: `tel:${phone}`, ltr: true },
+    { icon: Mail, label: t.contact.email, value: email, href: `mailto:${email}` },
+    { icon: Clock, label: t.contact.hours, value: "8h – 20h", ltr: true },
+  ];
+
   return (
-    <section className="bg-warm-white py-16 sm:py-20 lg:py-24">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8">
-        <div>
+    <section className="bg-warm-white py-14 sm:py-18 lg:py-24">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-9 px-4 sm:px-6 lg:grid-cols-2 lg:gap-14 lg:px-8">
+        <div className="min-w-0">
           <SectionHeading
             align="left"
             eyebrow={t.contact.eyebrow}
             title={t.contact.title}
             description={t.contact.desc}
           />
-          <dl className="mt-8 divide-y divide-border border-y border-border">
-            <div className="flex items-center justify-between gap-4 py-4">
-              <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">{t.contact.address}</dt>
-              <dd className="text-right text-sm font-medium text-foreground">12 Bd Mohammed V, Casablanca</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-4">
-              <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">{t.contact.phone}</dt>
-              <dd className="text-sm font-medium tabular-nums text-foreground" dir="ltr">+212 661 412759</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-4">
-              <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">{t.contact.email}</dt>
-              <dd className="text-sm font-medium text-foreground">contact@ahmed-red-cars.ma</dd>
-            </div>
-            <div className="flex items-center justify-between gap-4 py-4">
-              <dt className="text-[13px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">{t.contact.hours}</dt>
-              <dd className="text-sm font-medium tabular-nums text-foreground">8h – 20h</dd>
-            </div>
+
+          <dl className="mt-8 border-t border-border">
+            {rows.map((r) => (
+              <div key={r.label} className="flex items-start gap-4 border-b border-border py-4">
+                <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
+                <dt className="w-[5.5rem] shrink-0 text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint">
+                  {r.label}
+                </dt>
+                <dd className="min-w-0 flex-1 text-right text-[13.5px] font-medium leading-6 text-foreground">
+                  {r.href ? (
+                    <a
+                      href={r.href}
+                      dir={r.ltr ? "ltr" : undefined}
+                      {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                      className="transition-colors hover:text-red-deep"
+                    >
+                      {r.value}
+                    </a>
+                  ) : (
+                    <span dir={r.ltr ? "ltr" : undefined} className="tabular-nums">{r.value}</span>
+                  )}
+                </dd>
+              </div>
+            ))}
           </dl>
-          <Link href="/contact" className="mt-7 inline-block">
-            <Button variant="outline">{t.contact.send}</Button>
-          </Link>
+
+          <div className="mt-6 flex flex-wrap items-center gap-3">
+            <a href={`tel:${phone}`} className="inline-flex">
+              <Button variant="outline" size="md">
+                <PhoneCall className="h-4 w-4" strokeWidth={2} />
+                {phone}
+              </Button>
+            </a>
+            <a
+              href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-white shadow-soft transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+            >
+              <WhatsAppGlyph className="h-4 w-4" />
+              WhatsApp
+            </a>
+          </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl bg-graphite p-8 text-ivory shadow-lift sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl bg-graphite p-7 text-ivory shadow-lift sm:p-9">
           <div className="h-0.5 w-12 rule-red" aria-hidden="true" />
           <h3 className="mt-6 font-display text-xl font-bold tracking-[-0.02em] text-white">
             {t.contact.deliveryTitle}
           </h3>
-          <p className="mt-3 text-sm leading-7 text-ivory/65">{t.contact.deliveryDesc}</p>
+          <p className="mt-3 max-w-md text-sm leading-7 text-ivory/65">{t.contact.deliveryDesc}</p>
           <div className="mt-7 flex flex-wrap gap-2">
             {t.contact.zones.map((l) => (
-              <span key={l} className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-ivory/80">
+              <span
+                key={l}
+                className="rounded-full border border-white/12 bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-ivory/80"
+              >
                 {l}
               </span>
             ))}
           </div>
           <Link
             href="/contact"
-            className="mt-8 inline-flex items-center gap-1.5 text-sm font-semibold text-ivory transition-colors hover:text-white"
+            className="link-accent mt-8 inline-flex text-sm text-ivory hover:text-white"
           >
             {t.contact.send} <ArrowRight className="rtl-flip h-4 w-4" />
           </Link>
@@ -415,7 +482,7 @@ export function ContactSection() {
 export function FinalCta() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24">
+    <section className="bg-warm-white px-4 pb-14 sm:px-6 sm:pb-18 lg:px-8 lg:pb-24">
       <div className="band-dark relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-6 py-14 text-center sm:px-12 sm:py-20">
         <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-90" aria-hidden="true" />
         <p className="mb-4 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-red">
@@ -423,11 +490,11 @@ export function FinalCta() {
           {t.finalCta.eyebrow}
           <span className="h-px w-7 bg-red/60" aria-hidden="true" />
         </p>
-        <h2 className="mx-auto max-w-2xl font-display text-[1.9rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance text-white sm:text-[2.6rem]">
+        <h2 className="mx-auto max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-balance text-white sm:text-[2.4rem]">
           {t.finalCta.title}
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-ivory/60">{t.finalCta.desc}</p>
-        <Link href="/vehicules" className="mt-9 inline-block">
+        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-7 text-ivory/65">{t.finalCta.desc}</p>
+        <Link href="/vehicules" className="mt-8 inline-block">
           <Button size="lg" variant="primary">
             {t.finalCta.cta}
             <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />

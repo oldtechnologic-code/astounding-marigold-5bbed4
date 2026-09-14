@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Surfaces blanches, filet chaud, focus rouge fin (3px de halo).
  */
 const base = cn(
-  "w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-foreground",
+  "w-full min-w-0 max-w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-foreground",
   "placeholder:text-foreground-faint/80 shadow-[inset_0_1px_0_rgba(28,26,22,0.02)]",
   "transition-all duration-150 ease-out outline-none",
   "focus:border-red/60 focus:ring-[3px] focus:ring-red/12",
@@ -29,8 +29,8 @@ export function Select({
   ...props
 }: React.SelectHTMLAttributes<HTMLSelectElement> & { selectClassName?: string }) {
   return (
-    <span className={cn("relative block", className)}>
-      <select className={cn(base, "cursor-pointer appearance-none pr-10", selectClassName)} {...props}>
+    <span className={cn("relative block min-w-0", className)}>
+      <select className={cn(base, "cursor-pointer appearance-none truncate pe-10", selectClassName)} {...props}>
         {children}
       </select>
       <ChevronDown
