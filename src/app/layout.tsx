@@ -79,6 +79,26 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <main className="flex-1">{children}</main>
             <Footer agency={agency} />
             <FloatingWhatsApp phone={agency.phone} />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "AutoRental",
+                  name: agency.name,
+                  url: siteUrl,
+                  logo: `${siteUrl}/arc-logo.png`,
+                  telephone: agency.phone,
+                  email: agency.email,
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: agency.address,
+                    addressLocality: agency.city,
+                    addressCountry: "MA",
+                  },
+                }),
+              }}
+            />
           </div>
         </I18nProvider>
       </body>

@@ -9,6 +9,7 @@ import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { vehicleSlug } from "@/lib/utils";
+import { isVehicleBookable } from "@/lib/vehicle-status";
 
 const FUEL_LABEL: Record<string, string> = {
   essence: "Essence",
@@ -63,11 +64,13 @@ export function VehicleImage({
   className,
   sizes,
   imgClassName,
+  priority = false,
 }: {
   vehicle: PublicVehicle;
   className?: string;
   sizes?: string;
   imgClassName?: string;
+  priority?: boolean;
 }) {
   const [loaded, setLoaded] = useState(false);
   // Photo réelle si : URL http(s), route interne (/api/public/vehicles/<id>/image
@@ -87,7 +90,8 @@ export function VehicleImage({
           <img
             src={vehicle.imageUrl!}
             alt={`${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} AHMED-RED-CARS`}
-            loading="lazy"
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
             decoding="async"
             sizes={sizes}
             onLoad={() => setLoaded(true)}
@@ -134,7 +138,7 @@ export function VehicleImage({
 export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
   const { t } = useI18n();
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
-  const bookable = vehicle.status === "available" || vehicle.status === "reserved";
+  const bookable = isVehicleBookable(vehicle.status);
 
   return (
     <Link
@@ -150,7 +154,10 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
         />
         {/* Un seul signal posé sur la photo : la disponibilité. */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md">
+          <span
+            aria-live="polite"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md"
+          >
             <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", statusDot(vehicle.status))} aria-hidden="true" />
             {statusLabelFrom(vehicle.status, t)}
           </span>
@@ -218,8 +225,10 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
 export function VehicleStatusBadge({ status }: { status: string }) {
   const { t } = useI18n();
   return (
-    <Badge tone={statusTone(status)} dot>
-      {statusLabelFrom(status, t)}
-    </Badge>
+    <span aria-live="polite">
+      <Badge tone={statusTone(status)} dot>
+        {statusLabelFrom(status, t)}
+      </Badge>
+    </span>
   );
 }
