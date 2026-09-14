@@ -66,12 +66,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-18 lg:px-8">
         {/* Marque */}
-        <Link href="/" className="group flex min-w-0 items-center gap-2.5" aria-label={name}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-ink shadow-soft transition-transform duration-300 group-hover:scale-[1.03]">
+        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label={name}>
+          {/* Logo AHMED RED CARS — fond transparent, toujours posé sur un badge encre */}
+          <span className="flex h-11 w-[7.5rem] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-ink px-2 py-1.5 shadow-soft transition-transform duration-300 group-hover:scale-[1.03]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/arc-logo.png" alt="" className="h-full w-full object-cover" />
+            <img src="/arc-logo.png" alt="" className="h-full w-full object-contain" />
           </span>
-          <span className="flex min-w-0 flex-col leading-none">
+          <span className="hidden min-w-0 flex-col leading-none sm:flex">
             <span
               className={cn(
                 "truncate font-display text-[15px] font-extrabold tracking-[-0.02em] transition-colors",

@@ -96,9 +96,9 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
         {/* En-tête du document */}
         <div className="mb-5 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5" aria-label="AHMED-RED-CARS">
-            <span className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-lg border border-black/10 bg-ink shadow-soft">
+            <span className="flex h-11 w-[7.5rem] items-center justify-center overflow-hidden rounded-lg border border-black/10 bg-ink px-2 py-1.5 shadow-soft">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/arc-logo.png" alt="" className="h-full w-full object-cover" />
+              <img src="/arc-logo.png" alt="" className="h-full w-full object-contain" />
             </span>
             <span className="font-display text-sm font-extrabold tracking-[-0.02em] text-foreground">AHMED-RED-CARS</span>
           </Link>
