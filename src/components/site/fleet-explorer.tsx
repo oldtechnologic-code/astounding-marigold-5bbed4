@@ -7,6 +7,7 @@ import type { PublicVehicle, VehicleCategory } from "@/lib/types";
 import { VehicleCard } from "@/components/site/vehicle-card";
 import { Select, Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 
 const TRANSMISSIONS = ["manuelle", "automatique"];
 const FUELS = ["essence", "diesel", "hybride", "électrique"];
@@ -46,6 +47,7 @@ export function FleetExplorer({
   categories: VehicleCategory[];
 }) {
   const { t } = useI18n();
+  const liveVehicles = useLiveVehicles(vehicles);
   const [category, setCategory] = useState("");
   const [transmission, setTransmission] = useState("");
   const [fuel, setFuel] = useState("");
@@ -65,7 +67,7 @@ export function FleetExplorer({
   }, [categories]);
 
   const filtered = useMemo(() => {
-    let list = [...vehicles];
+    let list = [...liveVehicles];
     if (category) list = list.filter((v) => v.category.name === category);
     if (transmission) list = list.filter((v) => v.transmission === transmission);
     if (fuel) list = list.filter((v) => v.fuelType === fuel);
@@ -76,7 +78,7 @@ export function FleetExplorer({
     else if (sort === "year_desc") list.sort((a, b) => b.year - a.year);
     else if (sort === "year_asc") list.sort((a, b) => a.year - b.year);
     return list;
-  }, [vehicles, category, transmission, fuel, seats, maxPrice, sort]);
+  }, [liveVehicles, category, transmission, fuel, seats, maxPrice, sort]);
 
   const reset = () => {
     setCategory("");

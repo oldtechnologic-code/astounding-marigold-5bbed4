@@ -2,12 +2,14 @@ import { NextResponse } from "next/server";
 import { getVehicles } from "@/lib/repo";
 
 /** GET /api/public/vehicles — flotte publique (lecture seule, même base). Aucune plaque exposée. */
-export const revalidate = 60;
+// This endpoint is intentionally uncached: it is the read-only refresh used
+// by the public fleet UI to reflect the management system's current status.
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const vehicles = await getVehicles({ includeUnavailable: true });
   const safe = vehicles.map(({ plate: _plate, ...v }) => v);
   return NextResponse.json(safe, {
-    headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+    headers: { "Cache-Control": "no-store, max-age=0" },
   });
 }

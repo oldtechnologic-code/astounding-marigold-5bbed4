@@ -10,6 +10,7 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleCard } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 
 // ============================================================
 // HERO — bandeau d'encre + photo réelle de la marque, console
@@ -18,6 +19,7 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 // ============================================================
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
+  const liveVehicles = useLiveVehicles(vehicles);
   const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
   return (
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
@@ -92,7 +94,7 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
               </p>
             </div>
             <div className="mx-3.5 h-px bg-border" aria-hidden="true" />
-            <VehicleSearchForm vehicles={vehicles} />
+            <VehicleSearchForm vehicles={liveVehicles} />
           </div>
         </div>
       </div>
@@ -143,12 +145,11 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 // ============================================================
 export function FleetPreview({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
-  // Sélection : les véhicules réellement mobilisables d'abord, dans l'ordre
-  // de la flotte. Aucun classement « populaire » inventé.
-  const rank = (s: string) => (s === "available" ? 0 : s === "reserved" ? 1 : 2);
-  const popular = [...vehicles]
-    .filter((v) => ["available", "reserved"].includes(v.status))
-    .sort((a, b) => rank(a.status) - rank(b.status))
+  const liveVehicles = useLiveVehicles(vehicles);
+  // Sélection : les véhicules actuellement disponibles d'abord, dans l'ordre
+  // de la flotte. Aucun classement « populaire » ou statut déduit côté client.
+  const popular = liveVehicles
+    .filter((v) => v.status === "available")
     .slice(0, 3);
   return (
     <section className="bg-warm-white py-14 sm:py-18 lg:py-24">
