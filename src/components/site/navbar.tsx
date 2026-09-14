@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo, Fragment } from "react";
 import { Menu, X, Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -20,6 +20,12 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const { t } = useI18n();
   const phone = agency?.phone || PHONE;
   const name = agency?.name || "AHMED-RED-CARS";
+  // Wordmark : tokens sans tirets — « AHMED RED CARS »
+  const brandTokens = useMemo(
+    () => name.split(/[-\s]+/).filter(Boolean),
+    [name]
+  );
+  const displayName = brandTokens.join(" ");
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -66,25 +72,38 @@ export function Navbar({ agency }: { agency?: Agency }) {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-18 lg:px-8">
         {/* Marque */}
-        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label={name}>
+        <Link href="/" className="group flex min-w-0 items-center gap-3" aria-label={displayName}>
           {/* Logo AHMED RED CARS — fond transparent, toujours posé sur un badge encre */}
           <span className="flex h-11 w-[7.5rem] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-black/10 bg-ink px-2 py-1.5 shadow-soft transition-transform duration-300 group-hover:scale-[1.03]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/arc-logo.png" alt="" className="h-full w-full object-contain" />
           </span>
-          <span className="hidden min-w-0 flex-col leading-none sm:flex">
+          {/* Wordmark — signature typographique (capitales approchées, sans tirets) */}
+          <span className="flex min-w-0 flex-col leading-none">
             <span
               className={cn(
-                "truncate font-display text-[15px] font-extrabold tracking-[-0.02em] transition-colors",
-                solid ? "text-foreground" : "text-white"
+                "arc-wordmark truncate transition-colors",
+                solid ? "text-foreground" : "text-ivory"
               )}
             >
-              {name}
+              {brandTokens.map((tok, i) => (
+                <Fragment key={`${tok}-${i}`}>
+                  {i > 0 ? " " : null}
+                  <span
+                    className={cn(
+                      tok.toUpperCase() === "RED" &&
+                        cn("font-semibold", solid ? "text-red" : "text-red-lift")
+                    )}
+                  >
+                    {tok}
+                  </span>
+                </Fragment>
+              ))}
             </span>
             <span
               className={cn(
-                "mt-1 hidden text-[9px] font-semibold uppercase tracking-[0.24em] transition-colors sm:block",
-                solid ? "text-foreground-faint" : "text-white/55"
+                "mt-1.5 hidden text-[9px] font-semibold uppercase tracking-[0.18em] transition-colors sm:block",
+                solid ? "text-foreground-faint" : "text-ivory/60"
               )}
             >
               {t.common.locationPremium}

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-// Manrope (display) + Inter (interface) + Tajawal (arabe)
+// Manrope (display) + Inter (interface) + Tajawal (arabe) + Jost (wordmark marque)
+import "@fontsource/jost/500.css";
+import "@fontsource/jost/600.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
