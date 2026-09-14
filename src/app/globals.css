@@ -182,51 +182,199 @@
   }
 
   /* ------------------------------------------------------------
-     Wordmark « AHMED RED CARS » — signature typographique de marque.
-     Capitales Jost (géométrie suisse), graisse medium, approche large
-     calibrée par breakpoint pour rester lisible du mobile au desktop
-     sans jamais entrer en collision avec le menu ou la navigation.
-     Largeurs mesurées : 92px @320 · 108px @360 · 125px @480 ·
-     163px @sm · 148px @lg · 175px @xl.
+     Lockup de marque — symbole ARC (dominant) + wordmark
+     « AHMED RED CARS ». Typographie suisse (Jost 500), capitales,
+     tracking retenu, crénage optique. Pas un libellé de navigation.
      ------------------------------------------------------------ */
+  .arc-lockup {
+    display: flex;
+    align-items: center; /* centres optiques marque / wordmark */
+    min-width: 0;
+    gap: 0.625rem; /* 10px — air contrôlé sur 390px */
+    text-decoration: none;
+  }
+  @media (min-width: 640px) {
+    .arc-lockup {
+      gap: 0.875rem; /* 14px */
+    }
+  }
+
+  /* Badge encre : l'œuvre du logo n'est ni recadrée ni déformée. */
+  .arc-lockup__mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-sizing: border-box;
+    height: 2.5rem; /* 40px — légèrement plus bas que 44px, respiration mobile */
+    width: 6.75rem;
+    padding: 0.28rem 0.42rem;
+    border-radius: 0.7rem;
+    border: 1px solid rgba(10, 10, 10, 0.1);
+    background-color: var(--color-ink);
+  }
+  .arc-lockup__mark img {
+    display: block;
+    height: 100%;
+    width: 100%;
+    object-fit: contain;
+    object-position: center;
+  }
+  @media (min-width: 640px) {
+    .arc-lockup__mark {
+      height: 2.75rem; /* 44px */
+      width: 7.5rem;
+      padding: 0.375rem 0.5rem;
+      border-radius: 0.75rem;
+    }
+  }
+
   .arc-wordmark {
+    display: inline-flex;
+    align-items: baseline;
+    column-gap: 0.36em;
+    min-width: 0;
     font-family: var(--font-wordmark);
     font-weight: 500;
-    font-size: 9px;
+    font-size: 10.5px; /* +17% vs 9px, reste retenu */
     line-height: 1;
-    letter-spacing: 0.12em;
     text-transform: uppercase;
-    font-synthesis-weight: none;
-    text-rendering: geometricPrecision;
+    font-kerning: normal;
+    font-variant-ligatures: none;
+    font-synthesis: none;
+    font-feature-settings: "kern" 1, "liga" 0;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    white-space: nowrap;
   }
+  .arc-wordmark__word {
+    display: inline-block;
+    letter-spacing: 0.07em;
+    margin-inline-end: -0.07em; /* annule le tracking final — l'intermot est le gap */
+  }
+  /* Sidebearing ouvert du A — aligne le bord optique, pas le bounding-box */
+  .arc-wordmark__word--ahmed {
+    margin-inline-start: -0.05em;
+    letter-spacing: 0.068em;
+    margin-inline-end: -0.068em;
+  }
+  /* Mot court en couleur : un poil plus d'approche pour ne pas densifier */
+  .arc-wordmark__word--red {
+    letter-spacing: 0.09em;
+    margin-inline-end: -0.09em;
+    font-weight: 500;
+  }
+  .arc-wordmark__word--cars {
+    letter-spacing: 0.072em;
+    margin-inline-end: -0.072em;
+  }
+  .arc-wordmark--ivory {
+    color: var(--color-ink);
+  }
+  .arc-wordmark--ivory .arc-wordmark__word--red {
+    color: var(--color-red);
+  }
+  .arc-wordmark--dark {
+    color: var(--color-ivory);
+  }
+  .arc-wordmark--dark .arc-wordmark__word--red {
+    color: var(--color-red-lift);
+  }
+
   @media (min-width: 360px) {
     .arc-wordmark {
-      font-size: 10px;
-      letter-spacing: 0.16em;
+      font-size: 11.5px; /* +15% vs 10px */
+      column-gap: 0.38em;
     }
   }
   @media (min-width: 480px) {
     .arc-wordmark {
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-size: 12.5px; /* +14% vs 11px */
+      column-gap: 0.4em;
+    }
+    .arc-wordmark__word {
+      letter-spacing: 0.08em;
+      margin-inline-end: -0.08em;
+    }
+    .arc-wordmark__word--ahmed {
+      letter-spacing: 0.078em;
+      margin-inline-end: -0.078em;
+    }
+    .arc-wordmark__word--red {
+      letter-spacing: 0.1em;
+      margin-inline-end: -0.1em;
+    }
+    .arc-wordmark__word--cars {
+      letter-spacing: 0.082em;
+      margin-inline-end: -0.082em;
     }
   }
   @media (min-width: 640px) {
     .arc-wordmark {
-      font-size: 14px;
-      letter-spacing: 0.22em;
+      font-size: 15.5px; /* +11% vs 14px — pas oversized */
+      column-gap: 0.42em;
+    }
+    .arc-wordmark__word {
+      letter-spacing: 0.095em;
+      margin-inline-end: -0.095em;
+    }
+    .arc-wordmark__word--ahmed {
+      letter-spacing: 0.09em;
+      margin-inline-end: -0.09em;
+    }
+    .arc-wordmark__word--red {
+      letter-spacing: 0.115em;
+      margin-inline-end: -0.115em;
+    }
+    .arc-wordmark__word--cars {
+      letter-spacing: 0.098em;
+      margin-inline-end: -0.098em;
     }
   }
   @media (min-width: 1024px) {
+    /* Desktop : la nav prend de la place — wordmark un cran plus calme */
     .arc-wordmark {
-      font-size: 13px;
-      letter-spacing: 0.2em;
+      font-size: 14.5px; /* +12% vs 13px */
+      column-gap: 0.4em;
+    }
+    .arc-wordmark__word {
+      letter-spacing: 0.088em;
+      margin-inline-end: -0.088em;
+    }
+    .arc-wordmark__word--ahmed {
+      letter-spacing: 0.084em;
+      margin-inline-end: -0.084em;
+    }
+    .arc-wordmark__word--red {
+      letter-spacing: 0.105em;
+      margin-inline-end: -0.105em;
+    }
+    .arc-wordmark__word--cars {
+      letter-spacing: 0.09em;
+      margin-inline-end: -0.09em;
     }
   }
   @media (min-width: 1280px) {
     .arc-wordmark {
-      font-size: 15px;
-      letter-spacing: 0.22em;
+      font-size: 16.5px; /* +10% vs 15px */
+      column-gap: 0.42em;
+    }
+    .arc-wordmark__word {
+      letter-spacing: 0.1em;
+      margin-inline-end: -0.1em;
+    }
+    .arc-wordmark__word--ahmed {
+      letter-spacing: 0.095em;
+      margin-inline-end: -0.095em;
+    }
+    .arc-wordmark__word--red {
+      letter-spacing: 0.12em;
+      margin-inline-end: -0.12em;
+    }
+    .arc-wordmark__word--cars {
+      letter-spacing: 0.102em;
+      margin-inline-end: -0.102em;
     }
   }
 
