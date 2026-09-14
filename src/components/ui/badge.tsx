@@ -1,36 +1,80 @@
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
-type Tone = "green" | "amber" | "red" | "blue" | "gray" | "violet" | "gold";
+/**
+ * Badge — pastilles d'état sobres : teinte de fond basse saturation,
+ * point de statut, typographie discrète. Aucune couleur agressive.
+ */
+type Tone = "neutral" | "success" | "info" | "violet" | "amber" | "danger" | "accent";
 
 const tones: Record<Tone, string> = {
-  green: "bg-emerald-500/15 text-emerald-300 border border-emerald-500/20",
-  amber: "bg-amber-500/15 text-amber-300 border border-amber-500/20",
-  red: "bg-[#ff2a36]/15 text-[#ff5a63] border border-[#ff2a36]/25",
-  blue: "bg-blue-500/15 text-blue-300 border border-blue-500/20",
-  gray: "bg-zinc-500/15 text-zinc-300 border border-zinc-500/20",
-  violet: "bg-violet-500/15 text-violet-300 border border-violet-500/20",
-  gold: "bg-gold-soft text-[#ff6b72] border border-[#ff2a36]/25",
+  neutral: "bg-surface-muted text-foreground-soft border-border-strong/60",
+  success: "bg-ok-bg text-ok border-ok-border",
+  info: "bg-info-bg text-info border-info-border",
+  violet: "bg-[#efeff6] text-[#54508a] border-[#dddae9]",
+  amber: "bg-amber-bg text-amber border-amber-border",
+  danger: "bg-danger-bg text-danger border-danger-border",
+  accent: "bg-red-soft text-red-deep border-red/20",
+};
+
+const dots: Record<Tone, string> = {
+  neutral: "bg-foreground-faint",
+  success: "bg-ok",
+  info: "bg-info",
+  violet: "bg-[#54508a]",
+  amber: "bg-amber",
+  danger: "bg-danger",
+  accent: "bg-red",
 };
 
 export function Badge({
   children,
-  tone = "gray",
+  tone = "neutral",
+  dot = false,
   className,
 }: {
   children: ReactNode;
   tone?: Tone;
+  dot?: boolean;
   className?: string;
 }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.01em]",
         tones[tone],
         className
       )}
     >
+      {dot && <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dots[tone])} aria-hidden="true" />}
       {children}
     </span>
   );
 }
+
+/**
+ * Badge sur image / fond sombre : verre fumé neutre, point de statut coloré.
+ */
+export function BadgeOnDark({
+  children,
+  dotClassName,
+  className,
+}: {
+  children: ReactNode;
+  dotClassName?: string;
+  className?: string;
+}) {
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md",
+        className
+      )}
+    >
+      {dotClassName && <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dotClassName)} aria-hidden="true" />}
+      {children}
+    </span>
+  );
+}
+
+export type { Tone };

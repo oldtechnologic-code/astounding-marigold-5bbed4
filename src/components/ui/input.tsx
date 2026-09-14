@@ -1,8 +1,18 @@
 import * as React from "react";
+import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-const base =
-  "w-full rounded-xl border border-input bg-[#101014] px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus:outline-none focus:ring-2 focus:ring-ring/40 focus:border-ring/50 disabled:opacity-50";
+/**
+ * Champs — Design System AHMED RED CARS
+ * Surfaces blanches, filet chaud, focus rouge fin (3px de halo).
+ */
+const base = cn(
+  "w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-foreground",
+  "placeholder:text-foreground-faint/80 shadow-[inset_0_1px_0_rgba(28,26,22,0.02)]",
+  "transition-all duration-150 ease-out outline-none",
+  "focus:border-red/60 focus:ring-[3px] focus:ring-red/12",
+  "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-muted"
+);
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(base, className)} {...props} />;
@@ -12,18 +22,29 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
   return <textarea className={cn(base, "min-h-[110px]", className)} {...props} />;
 }
 
-export function Select({ className, children, ...props }: React.SelectHTMLAttributes<HTMLSelectElement>) {
+export function Select({
+  className,
+  selectClassName,
+  children,
+  ...props
+}: React.SelectHTMLAttributes<HTMLSelectElement> & { selectClassName?: string }) {
   return (
-    <select className={cn(base, "appearance-none bg-[#101014]", className)} {...props}>
-      {children}
-    </select>
+    <span className={cn("relative block", className)}>
+      <select className={cn(base, "cursor-pointer appearance-none pr-10", selectClassName)} {...props}>
+        {children}
+      </select>
+      <ChevronDown
+        aria-hidden="true"
+        className="pointer-events-none absolute end-3 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint"
+      />
+    </span>
   );
 }
 
 export function FieldLabel({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("mb-1.5 block text-sm font-medium text-foreground", className)}
+      className={cn("mb-1.5 block text-[13px] font-medium text-foreground-soft", className)}
       {...props}
     />
   );

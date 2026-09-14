@@ -7,9 +7,14 @@ l'application de gestion — **sans rien modifier** à celle-ci.
 > 100% custom UI/UX (pas de template). Next.js 15 (App Router), React 19, Tailwind CSS v4,
 > `pg` (node-postgres) vers PostgreSQL/Supabase. Mobile-first, SEO local Maroc, animations douces.
 >
-> 🎨 **Thème** : design system « **Red Neon + Black** » (luxe sport) — fonds noirs profonds,
-> accents rouge néon, logo ARC, badges et boutons lumineux. Toutes les couleurs sont centralisées
-> dans `src/app/globals.css` (tokens Tailwind `@theme`).
+> 🎨 **Thème** : design system « **Ivoire & Encre** » — premium automobile discret (inspiration
+> Apple/Stripe/Porsche, identité propre AHMED RED CARS). Fond blanc chaud `#FAF9F6` et ivoire
+> `#F5F1E8`, surfaces blanches à filets chauds, encre `#0A0A0A`/`#171717` pour les bandeaux de
+> marque, et **rouge `#C8101E` réservé** aux actions principales, états actifs, CTA et signaux
+> critiques (jamais décoratif, ni halo, ni dégradé). Typographie **Manrope** (titres) + **Inter**
+> (interface), Tajawal en arabe (RTL). Tokens centralisés dans `src/app/globals.css` (Tailwind
+> `@theme`) ; composants partagés dans `src/components/ui` (Button, Badge/états de flotte, champs,
+> SectionHeading, skeletons, empty states). Mobile-first validé sur 360/390/412 px.
 
 ---
 

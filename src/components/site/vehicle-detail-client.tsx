@@ -1,21 +1,24 @@
 "use client";
 
 import Link from "next/link";
-import { Fuel, Settings2, Users, DoorOpen, Calendar, ShieldCheck, Check } from "lucide-react";
+import { Fuel, Settings2, Users, DoorOpen, Calendar, Gauge, ShieldCheck, Check, Route } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD, formatNumber } from "@/lib/format";
-import { VehicleImage } from "@/components/site/vehicle-card";
+import { VehicleImage, VehicleStatusBadge } from "@/components/site/vehicle-card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import type { PublicVehicle } from "@/lib/types";
 
 const FUEL: Record<string, string> = { essence: "Essence", diesel: "Diesel", hybride: "Hybride", électrique: "Électrique" };
 const TRANS: Record<string, string> = { manuelle: "Manuelle", automatique: "Automatique" };
 
+/**
+ * Fiche véhicule — composition éditoriale : galerie, spécifications en
+ * tableau à filets, tarifs en bandeau, panneau d'action collant.
+ */
 export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
   const { t } = useI18n();
-  const slug = vehicleSlug(vehicle);
+  const s = vehicleSlug(vehicle);
 
   const specs = [
     { label: t.vehicleDetail.fuel, value: FUEL[vehicle.fuelType] || vehicle.fuelType, icon: Fuel },
@@ -23,99 +26,130 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
     { label: t.vehicleDetail.seats, value: `${vehicle.seats}`, icon: Users },
     { label: t.vehicleDetail.doors, value: `${vehicle.doors}`, icon: DoorOpen },
     { label: t.vehicleDetail.year, value: `${vehicle.year}`, icon: Calendar },
-    { label: t.vehicleDetail.mileage, value: `${formatNumber(vehicle.mileage)} km`, icon: Calendar },
+    { label: t.vehicleDetail.mileage, value: `${formatNumber(vehicle.mileage)} km`, icon: Gauge },
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr]">
-        {/* Galerie */}
-        <div>
-          <div className="overflow-hidden rounded-3xl border border-border">
-            <VehicleImage vehicle={vehicle} className="aspect-[16/10] w-full" />
+    <div className="bg-warm-white">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
+        {/* ————— Colonne principale ————— */}
+        <div className="min-w-0">
+          {/* Galerie */}
+          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
+            <VehicleImage vehicle={vehicle} className="aspect-[16/10] w-full" sizes="(max-width: 1024px) 100vw, 900px" />
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <div className="mt-4 grid grid-cols-3 gap-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="overflow-hidden rounded-2xl border border-border">
-                <VehicleImage vehicle={vehicle} className="aspect-[16/11] w-full" />
+              <div key={i} className="group overflow-hidden rounded-xl border border-border bg-surface">
+                <VehicleImage vehicle={vehicle} className="aspect-[16/11] w-full" sizes="28vw" />
               </div>
             ))}
           </div>
 
+          {/* Caractéristiques — tableau à filets, pas de carte */}
+          <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-border sm:grid-cols-3">
+            {specs.map((sp) => (
+              <div key={sp.label} className="flex items-center gap-3 border-b border-border py-4">
+                <sp.icon className="h-[18px] w-[18px] shrink-0 text-foreground-faint" strokeWidth={1.9} />
+                <div className="min-w-0">
+                  <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-foreground-faint">{sp.label}</dt>
+                  <dd className="mt-0.5 truncate text-[14px] font-semibold text-foreground">{sp.value}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+
+          {/* Description — bloc éditorial ouvert */}
           {vehicle.description && (
-            <div className="mt-8 rounded-3xl border border-border bg-card p-7">
-              <h3 className="font-display text-lg font-bold text-navy">{t.vehicleDetail.about}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{vehicle.description}</p>
-            </div>
+            <section className="mt-10">
+              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.about}</h2>
+              <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{vehicle.description}</p>
+            </section>
           )}
 
-          <div className="mt-8 rounded-3xl border border-border bg-card p-7">
-            <h3 className="font-display text-lg font-bold text-navy">{t.vehicleDetail.equip}</h3>
-            <div className="mt-4 grid grid-cols-2 gap-3 text-sm text-muted-foreground sm:grid-cols-3">
+          {/* Équipements */}
+          <section className="mt-10">
+            <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.equip}</h2>
+            <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">
               {t.vehicleDetail.equipList.map((f) => (
-                <span key={f} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 text-emerald-500" /> {f}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* Infos + réservation */}
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <div className="rounded-3xl border border-border bg-card p-7">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h2 className="font-display text-2xl font-extrabold text-navy">{vehicle.brand} {vehicle.model}</h2>
-                <p className="mt-1 text-sm text-muted-foreground">{vehicle.year} · {vehicle.color || "—"} · {vehicle.plate}</p>
-              </div>
-              <Badge tone={vehicle.status === "available" ? "green" : vehicle.status === "rented" ? "blue" : vehicle.status === "maintenance" ? "amber" : "red"}>
-                {t.vehicleStatus[vehicle.status as keyof typeof t.vehicleStatus] ?? t.vehicleStatus.out}
-              </Badge>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              {specs.map((s) => (
-                <div key={s.label} className="flex items-center gap-3 rounded-2xl border border-border bg-background p-3">
-                  <s.icon className="h-5 w-5 text-[#ff2a36]" />
-                  <div>
-                    <div className="text-xs text-muted-foreground">{s.label}</div>
-                    <div className="text-sm font-semibold text-navy">{s.value}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 rounded-2xl border border-[#ff2a36]/20 bg-background p-5">
-              <div className="flex items-end justify-between">
-                <div>
-                  <div className="text-xs text-muted-foreground">{t.vehicleDetail.tarif}</div>
-                  <div className="font-display text-3xl font-extrabold text-[#ff2a36] neon-red">{formatMAD(vehicle.category.basePriceDay)}</div>
-                  <div className="text-xs text-muted-foreground">{t.vehicleDetail.perDayHT}</div>
-                </div>
-                <div className="text-right text-xs text-muted-foreground">
-                  <div>{t.vehicleDetail.days3to6}</div>
-                  <div className="font-semibold text-navy">{vehicle.category.price3to6Days ? formatMAD(vehicle.category.price3to6Days) : "—"} {t.common.jul}</div>
-                  <div className="mt-1">{t.vehicleDetail.days7}</div>
-                  <div className="font-semibold text-navy">{vehicle.category.price7plusDays ? formatMAD(vehicle.category.price7plusDays) : "—"} {t.common.jul}</div>
-                </div>
-              </div>
-            </div>
-
-            <Link href={`/reservation/${slug}`} className="mt-6 block">
-              <Button variant="red" size="lg" className="w-full">{t.vehicleDetail.bookThis}</Button>
-            </Link>
-          </div>
-
-          <div className="mt-6 rounded-3xl border border-border bg-card p-7">
-            <h3 className="flex items-center gap-2 font-display text-lg font-bold text-navy">
-              <ShieldCheck className="h-5 w-5 text-[#ff2a36]" /> {t.vehicleDetail.terms}
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
-              {t.vehicleDetail.termsList.map((item, idx) => (
-                <li key={idx} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" /> {item}</li>
+                <li key={f} className="flex items-center gap-2">
+                  <Check className="h-4 w-4 shrink-0 text-ok" strokeWidth={2.4} /> {f}
+                </li>
               ))}
             </ul>
+          </section>
+        </div>
+
+        {/* ————— Panneau d'action collant ————— */}
+        <div>
+          <div className="lg:sticky lg:top-24">
+            <div className="panel overflow-hidden">
+              <div className="flex items-start justify-between gap-3 px-6 pb-5 pt-6">
+                <div className="min-w-0">
+                  <h2 className="font-display text-[21px] font-extrabold leading-tight tracking-[-0.025em] text-foreground">
+                    {vehicle.brand} {vehicle.model}
+                  </h2>
+                  <p className="mt-1 text-xs tabular-nums text-foreground-faint">
+                    {vehicle.year} · {vehicle.color || "—"} · <span dir="ltr">{vehicle.plate}</span>
+                  </p>
+                </div>
+                <VehicleStatusBadge status={vehicle.status} />
+              </div>
+
+              {/* Tarifs réels (catégorie) */}
+              <div className="border-t border-border bg-ivory/60 px-6 py-5">
+                <div className="flex items-end justify-between gap-4">
+                  <div>
+                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-foreground-faint">
+                      {t.vehicleDetail.tarif}
+                    </p>
+                    <p className="mt-1 font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
+                      {formatMAD(vehicle.category.basePriceDay)}
+                    </p>
+                    <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
+                  </div>
+                  <dl className="text-right">
+                    <dt className="flex items-center justify-end gap-1 text-[11px] text-foreground-faint">
+                      <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
+                    </dt>
+                    <dd className="text-[13px] font-semibold tabular-nums text-foreground">
+                      {vehicle.category.price3to6Days ? `${formatMAD(vehicle.category.price3to6Days)} ${t.common.jul}` : "—"}
+                    </dd>
+                    <dt className="mt-2 flex items-center justify-end gap-1 text-[11px] text-foreground-faint">
+                      <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days7}
+                    </dt>
+                    <dd className="text-[13px] font-semibold tabular-nums text-foreground">
+                      {vehicle.category.price7plusDays ? `${formatMAD(vehicle.category.price7plusDays)} ${t.common.jul}` : "—"}
+                    </dd>
+                  </dl>
+                </div>
+              </div>
+
+              <div className="px-6 pb-6 pt-5">
+                <Link href={`/reservation/${s}`} className="block">
+                  <Button variant="primary" size="lg" className="w-full">
+                    {t.vehicleDetail.bookThis}
+                  </Button>
+                </Link>
+                <p className="mt-3 text-center text-[11px] text-foreground-faint">{t.common.from} · {t.stats.tva}</p>
+              </div>
+            </div>
+
+            {/* Conditions */}
+            <div className="panel mt-5 p-6">
+              <h3 className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-[-0.015em] text-foreground">
+                <ShieldCheck className="h-[18px] w-[18px] text-ok" strokeWidth={2} /> {t.vehicleDetail.terms}
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-[13px] text-foreground-soft">
+                {t.vehicleDetail.termsList.map((item, idx) => (
+                  <li key={idx} className="flex gap-2.5">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-ok" strokeWidth={2.4} /> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

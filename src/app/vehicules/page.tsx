@@ -24,8 +24,10 @@ export default async function FleetPage() {
   return (
     <>
       <ClientPageHeader page="fleet" />
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <FleetExplorer vehicles={vehicles} categories={categories} />
+      <div className="bg-warm-white">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+          <FleetExplorer vehicles={vehicles} categories={categories} />
+        </div>
       </div>
     </>
   );

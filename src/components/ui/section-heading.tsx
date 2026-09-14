@@ -1,18 +1,22 @@
 import { cn } from "@/lib/utils";
 
+/**
+ * SectionHeading — hiérarchie éditoriale : eyebrow (filet + petites capitales),
+ * titre Manrope resserré, description discrète. Rouge réservé à l'eyebrow.
+ */
 export function SectionHeading({
   eyebrow,
   title,
   description,
   align = "center",
-  tone = "dark",
+  tone = "light",
   className,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   align?: "center" | "left";
-  tone?: "dark" | "light";
+  tone?: "light" | "dark";
   className?: string;
 }) {
   return (
@@ -20,21 +24,19 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cn(
-            "mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]",
-            tone === "light" ? "text-gold" : "text-[#ff2a36]"
+            "mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em]",
+            tone === "dark" ? "text-red" : "text-red"
           )}
         >
-          <span className={cn("h-px w-6", tone === "light" ? "bg-gold" : "bg-[#ff2a36]")} />
+          <span className="h-px w-7 bg-red/60" aria-hidden="true" />
           {eyebrow}
-          {align === "center" && (
-            <span className={cn("h-px w-6", tone === "light" ? "bg-gold" : "bg-[#ff2a36]")} />
-          )}
+          {align === "center" && <span className="h-px w-7 bg-red/60" aria-hidden="true" />}
         </p>
       )}
       <h2
         className={cn(
-          "text-3xl font-bold text-balance sm:text-4xl md:text-[2.6rem] md:leading-[1.1]",
-          tone === "light" ? "text-white" : "text-navy"
+          "font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-balance sm:text-[2.1rem] lg:text-[2.5rem]",
+          tone === "dark" ? "text-ivory" : "text-foreground"
         )}
       >
         {title}
@@ -42,8 +44,8 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-4 text-base leading-relaxed",
-            tone === "light" ? "text-white/70" : "text-muted-foreground"
+            "mt-4 text-[15px] leading-7",
+            tone === "dark" ? "text-ivory/60" : "text-foreground-soft"
           )}
         >
           {description}

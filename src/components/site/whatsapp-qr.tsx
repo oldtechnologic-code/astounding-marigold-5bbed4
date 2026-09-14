@@ -12,10 +12,10 @@ export function WhatsAppQr({ size = 116, className }: { size?: number; className
 
   return (
     <div className={className}>
-      <div className="inline-block rounded-2xl bg-white p-3 shadow-xl shadow-black/40 ring-1 ring-white/20">
-        <QRCodeSVG value={href} size={size} bgColor="#ffffff" fgColor="#060608" level="M" />
+      <div className="inline-block rounded-xl bg-white p-2.5 shadow-soft ring-1 ring-black/5">
+        <QRCodeSVG value={href} size={size} bgColor="#ffffff" fgColor="#171717" level="M" />
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-white/70">{t.contact.whatsappScan}</p>
+      <p className="mt-2.5 max-w-[180px] text-[11px] leading-5 opacity-60">{t.contact.whatsappScan}</p>
     </div>
   );
 }

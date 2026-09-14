@@ -9,8 +9,12 @@ import type { Agency } from "@/lib/types";
 const SITE_NAME = "AHMED-RED-CARS";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ahmed-red-cars.ma";
-const ADDRESS = process.env.NEXT_PUBLIC_ADDRESS || "12 Bd Mohammed V, Casablanca";
+const ADDRESS = "12 Bd Mohammed V, Casablanca";
 
+/**
+ * Footer — encre profonde, filet rouge de marque (ligne unique),
+ * identité légale affichée avec discrétion depuis AgencySettings.
+ */
 export function Footer({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
   const phone = agency?.phone || PHONE;
@@ -24,39 +28,63 @@ export function Footer({ agency }: { agency?: Agency | null }) {
     { href: "/a-propos", label: t.nav.about },
     { href: "/services", label: t.nav.services },
     { href: "/contact", label: t.nav.contact },
+    { href: "/faq", label: t.faqPage.title },
     { href: "/conditions", label: t.common.cgv },
     { href: "/confidentialite", label: t.common.privacy },
   ];
 
+  // Identifiants légaux réels (AgencySettings) — affichés s'ils existent
+  const legal = [
+    { label: "ICE", value: agency?.ice },
+    { label: "IF", value: agency?.ifNumber },
+    { label: "RC", value: agency?.rc },
+    { label: "Patente", value: agency?.patente },
+  ].filter((l) => Boolean(l.value));
+
   return (
-    <footer className="border-t border-[#ff2a36]/20 bg-gradient-navy text-white">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        {/* Top */}
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2.5">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/arc-logo.png" alt="AHMED-RED-CARS" className="h-12 w-12 rounded-xl object-cover shadow-lg shadow-black/40" />
-              <div className="flex flex-col">
-                <span className="font-display text-lg font-extrabold tracking-tight">{name}</span>
-                <span className="text-[10px] uppercase tracking-[0.2em] text-white/50">{t.common.locationPremium}</span>
-              </div>
-            </div>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/60">
+    <footer className="bg-ink text-ivory">
+      {/* Filet de marque */}
+      <div className="h-0.5 w-full rule-red opacity-90" aria-hidden="true" />
+
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:gap-12">
+          {/* Marque */}
+          <div className="col-span-2 md:col-span-1">
+            <Link href="/" className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/15">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/arc-logo.png" alt={name} className="h-full w-full object-cover" />
+              </span>
+              <span className="flex flex-col leading-none">
+                <span className="font-display text-[15px] font-extrabold tracking-[-0.02em]">{name}</span>
+                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-ivory/45">
+                  {t.common.locationPremium}
+                </span>
+              </span>
+            </Link>
+            <p className="mt-4 max-w-xs text-[13px] leading-6 text-ivory/55">
               {t.hero.subtitle}
             </p>
-            <div className="mt-5 max-w-xs">
-              <p className="text-xs font-semibold uppercase tracking-wider text-white/80">{t.contact.whatsappQr}</p>
-              <WhatsAppQr size={96} className="mt-3" />
+            <div className="mt-6">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/45">
+                {t.contact.whatsappQr}
+              </p>
+              <WhatsAppQr size={88} className="mt-3" />
             </div>
           </div>
 
+          {/* Flotte */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white/80">{t.nav.fleet}</h4>
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/80">
+              {t.nav.fleet}
+            </h4>
             <ul className="mt-4 space-y-2.5">
               {vehicleLinks.map((l, i) => (
                 <li key={i}>
-                  <Link href={l.href} className="text-sm text-white/60 transition-colors hover:text-white">
+                  <Link
+                    href={l.href}
+                    className="text-[13px] text-ivory/55 transition-colors duration-150 hover:text-ivory"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -64,12 +92,18 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             </ul>
           </div>
 
+          {/* Société */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white/80">{t.common.company}</h4>
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/80">
+              {t.common.company}
+            </h4>
             <ul className="mt-4 space-y-2.5">
               {companyLinks.map((l, i) => (
                 <li key={i}>
-                  <Link href={l.href} className="text-sm text-white/60 transition-colors hover:text-white">
+                  <Link
+                    href={l.href}
+                    className="text-[13px] text-ivory/55 transition-colors duration-150 hover:text-ivory"
+                  >
                     {l.label}
                   </Link>
                 </li>
@@ -77,37 +111,57 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             </ul>
           </div>
 
+          {/* Coordonnées */}
           <div>
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-white/80">{t.contact.coordinates}</h4>
-            <ul className="mt-4 space-y-3 text-sm text-white/60">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
+            <h4 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ivory/80">
+              {t.contact.coordinates}
+            </h4>
+            <ul className="mt-4 space-y-3 text-[13px] text-ivory/55">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ivory/35" />
                 <span>{address}</span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-gold" />
-                <a href={`tel:${phone}`} className="transition-colors hover:text-white" dir="ltr">{phone}</a>
+              <li className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-ivory/35" />
+                <a href={`tel:${phone}`} dir="ltr" className="tabular-nums transition-colors duration-150 hover:text-ivory">
+                  {phone}
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-gold" />
-                <a href={`mailto:${email}`} className="transition-colors hover:text-white">{email}</a>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-ivory/35" />
+                <a href={`mailto:${email}`} className="transition-colors duration-150 hover:text-ivory">
+                  {email}
+                </a>
               </li>
-              <li className="flex items-center gap-3">
-                <Clock className="h-4 w-4 shrink-0 text-gold" />
+              <li className="flex items-center gap-2.5">
+                <Clock className="h-4 w-4 shrink-0 text-ivory/35" />
                 <span>8h – 20h</span>
               </li>
             </ul>
           </div>
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
-          <p className="text-xs text-white/40">
+        {/* Bas de page */}
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-[11px] text-ivory/45">
             © {new Date().getFullYear()} {name}. {t.common.allRights}
           </p>
-          <div className="flex items-center gap-6 text-xs text-white/40">
-            <Link href="/conditions" className="transition-colors hover:text-white">{t.common.cgv}</Link>
-            <Link href="/confidentialite" className="transition-colors hover:text-white">{t.common.privacy}</Link>
+          {legal.length > 0 && (
+            <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] uppercase tracking-[0.08em] text-ivory/40">
+              {legal.map((l) => (
+                <span key={l.label} dir="ltr" className="tabular-nums">
+                  <span className="text-ivory/45">{l.label}</span> {l.value}
+                </span>
+              ))}
+            </p>
+          )}
+          <div className="flex items-center gap-5 text-[11px] text-ivory/40">
+            <Link href="/conditions" className="transition-colors hover:text-ivory">
+              {t.common.cgv}
+            </Link>
+            <Link href="/confidentialite" className="transition-colors hover:text-ivory">
+              {t.common.privacy}
+            </Link>
           </div>
         </div>
       </div>

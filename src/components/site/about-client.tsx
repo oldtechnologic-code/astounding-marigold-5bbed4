@@ -14,23 +14,23 @@ export function AboutClient() {
     <>
       <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.desc} />
 
-      <section className="py-20">
+      <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.about.sectionEyebrow}
             title={t.about.sectionTitle}
             description={t.about.sectionDesc}
           />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
             {t.about.values.map((v, idx) => {
               const Icon = valueIcons[idx];
               return (
-                <div key={idx} className="rounded-3xl border border-border bg-card p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-soft text-navy">
-                    {Icon && <Icon className="h-6 w-6" />}
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-navy">{v.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.desc}</p>
+                <div key={idx} className="bg-surface p-8 transition-colors duration-200 hover:bg-ivory/50">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-warm-white text-foreground">
+                    {Icon && <Icon className="h-5 w-5" strokeWidth={1.9} />}
+                  </span>
+                  <h3 className="mt-5 font-display text-[16.5px] font-bold tracking-[-0.015em] text-foreground">{v.title}</h3>
+                  <p className="mt-2 text-[13.5px] leading-6 text-foreground-soft">{v.desc}</p>
                 </div>
               );
             })}
@@ -38,23 +38,29 @@ export function AboutClient() {
         </div>
       </section>
 
-      <section className="bg-[#0a0a0e] py-20">
+      <section className="band-dark py-14 text-ivory sm:py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={t.about.stepsEyebrow} title={t.about.stepsTitle} />
-          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <SectionHeading eyebrow={t.about.stepsEyebrow} title={t.about.stepsTitle} tone="dark" />
+          <ol className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
             {t.about.steps.map((s, idx) => {
               const Icon = stepIcons[idx];
               return (
-                <div key={idx} className="rounded-3xl border border-border bg-background p-8">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-navy text-white">
-                    {Icon && <Icon className="h-6 w-6" />}
+                <li key={idx} className="relative border-t border-white/12 pt-6">
+                  <span className="absolute -top-px left-0 h-px w-14 rule-red" aria-hidden="true" />
+                  <div className="flex items-center gap-3.5">
+                    <span className="font-display text-[13px] font-extrabold text-red tnum">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05]">
+                      {Icon && <Icon className="h-4.5 w-4.5 text-ivory/85" strokeWidth={1.9} />}
+                    </span>
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-navy">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
-                </div>
+                  <h3 className="mt-4 font-display text-[16.5px] font-bold tracking-[-0.015em] text-white">{s.title}</h3>
+                  <p className="mt-2 text-[13.5px] leading-6 text-ivory/60">{s.desc}</p>
+                </li>
               );
             })}
-          </div>
+          </ol>
         </div>
       </section>
     </>
