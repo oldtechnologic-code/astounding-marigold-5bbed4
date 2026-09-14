@@ -55,8 +55,9 @@ export interface Dictionary {
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
+    tagline: string;
+    brandName: string;
     geo: string;
-    assurance: string;
     live: string;
   };
   stats: {
@@ -368,12 +369,12 @@ export const fr: Dictionary = {
     eyebrow: "Location automobile · Rabat-Salé",
     title1: "Prenez le volant.",
     title2: "Nous nous occupons du reste.",
-    subtitle:
-      "Une nouvelle façon de louer votre voiture, avec une réservation simple, une disponibilité en temps réel et une expérience conçue autour de vous.",
+    subtitle: "Louez simplement. Conduisez sereinement.",
     ctaPrimary: "Réserver maintenant",
     ctaSecondary: "Explorer la flotte",
+    tagline: "La route, c'est nous.",
+    brandName: "AHMED RED CARS",
     geo: "Rabat-Salé · Maroc",
-    assurance: "TVA 20% incluse · Annulation gratuite jusqu'à 24 h",
     live: "Disponibilité en temps réel",
   },
   stats: {
@@ -755,11 +756,12 @@ export const ar: Dictionary = {
     eyebrow: "تأجير السيارات · الرباط سلا",
     title1: "تولَّ القيادة.",
     title2: "ونتولّى نحن الباقي.",
-    subtitle: "طريقة جديدة لاستئجار سيارتك: حجز بسيط، توفّر فعلي في الوقت الحقيقي، وتجربة صُمّمت حولك.",
+    subtitle: "استأجر بسهولة، وقُد براحة بال.",
     ctaPrimary: "احجز الآن",
     ctaSecondary: "استكشف الأسطول",
+    tagline: "الطريق هو نحن.",
+    brandName: "AHMED RED CARS",
     geo: "الرباط سلا · المغرب",
-    assurance: "الضريبة 20% مشمولة · إلغاء مجاني حتى 24 ساعة",
     live: "التوفّر في الوقت الحقيقي",
   },
   stats: { vehicles: "سيارات حديثة", categories: "فئات السيارات", tva: "الضريبة مشمولة", support: "دعم العملاء" },
