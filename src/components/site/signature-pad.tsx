@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react";
 import { Eraser } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 interface SignaturePadProps {
   onChange: (data: string | null) => void;
@@ -10,7 +11,8 @@ interface SignaturePadProps {
 
 /**
  * Pad de signature électronique (canvas → dataURL PNG).
- * Souris / doigt / stylet. Renvoie un dataURL base64 à onChange.
+ * Souris / doigt / stylet. Encre sombre sur fond blanc (rendu lisible
+ * dans le dossier client comme à l'impression). Renvoie un dataURL à onChange.
  */
 export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -29,7 +31,10 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "#ffffff";
+    ctx.strokeStyle = "#171614";
+    // Fond blanc opaque : le PNG exporté reste lisible sur tout support.
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
   }, []);
 
   const getPos = (e: React.PointerEvent) => {
@@ -47,6 +52,7 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
     const pos = getPos(e);
     ctx.beginPath();
     ctx.moveTo(pos.x, pos.y);
+    if (!hasSigned) setHasSigned(true);
   };
 
   const draw = (e: React.PointerEvent) => {
@@ -73,14 +79,22 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
     setHasSigned(false);
     onChange(null);
   };
 
   return (
     <div>
-      <div className="relative rounded-2xl border-2 border-[#ff2a36]/30 bg-[#0a0a0d]">
+      <div
+        className={cn(
+          "relative overflow-hidden rounded-xl border bg-white transition-colors duration-200",
+          hasSigned ? "border-ok-border" : "border-dashed border-input"
+        )}
+      >
+        {/* Ligne de signature */}
+        <div className="pointer-events-none absolute inset-x-6 bottom-9 border-b border-dashed border-foreground/15" aria-hidden="true" />
         <canvas
           ref={canvasRef}
           className="h-40 w-full touch-none cursor-crosshair"
@@ -88,21 +102,27 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
           onPointerMove={draw}
           onPointerUp={stopDrawing}
           onPointerLeave={stopDrawing}
+          role="img"
+          aria-label={placeholder}
         />
         {!hasSigned && (
-          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-white/40">
+          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-foreground-faint">
             {placeholder}
           </p>
         )}
       </div>
-      <div className="mt-2 flex items-center justify-between">
-        <p className="text-xs text-white/50">
-          {hasSigned ? "✓ Signature enregistrée" : "Aucune signature"}
+      <div className="mt-2 flex items-center justify-between gap-3">
+        <p className="text-[11.5px] text-foreground-faint">
+          {hasSigned ? (
+            <span className="font-medium text-ok">✓ Signature enregistrée</span>
+          ) : (
+            "Aucune signature"
+          )}
         </p>
         <button
           type="button"
           onClick={clear}
-          className="inline-flex items-center gap-1.5 text-xs text-white/60 transition-colors hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-medium text-foreground-soft transition-colors hover:bg-ink/[0.05] hover:text-foreground"
         >
           <Eraser className="h-3.5 w-3.5" /> Effacer
         </button>

@@ -8,35 +8,48 @@ import { formatMAD } from "@/lib/format";
 import { VehicleImage } from "@/components/site/vehicle-card";
 import type { PublicVehicle } from "@/lib/types";
 
+/**
+ * Bandeau de la page réservation — photo de référence, voile d'encre,
+ * hiérarchie : retour → titre → métadonnées réelles du véhicule.
+ */
 export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
   const { t } = useI18n();
   return (
-    <div className="relative overflow-hidden bg-hero">
-      {/* Image GTR coucher de soleil en fond — plein cadre, voile léger pour la lisibilité */}
+    <div className="relative overflow-hidden bg-ink text-ivory">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/hero-gtr.jpg"
         alt="Supercar GTR premium AHMED-RED-CARS à coucher de soleil"
-        className="absolute inset-0 h-full w-full object-cover object-center"
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
         fetchPriority="high"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#050506]/70 via-[#050506]/35 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#050506]/75 via-transparent to-[#050506]/20" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/70 to-black/40" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" aria-hidden="true" />
+      <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-90" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-36 sm:px-6 lg:px-8">
-        <Link href={`/vehicules/${vehicleSlug(vehicle)}`} className="mb-6 inline-flex items-center gap-1.5 text-sm text-white/70 transition-colors hover:text-white">
+      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:pb-12 sm:pt-32 lg:px-8 lg:pb-14 lg:pt-36">
+        <Link
+          href={`/vehicules/${vehicleSlug(vehicle)}`}
+          className="mb-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-ivory/70 transition-colors hover:text-white"
+        >
           <ChevronLeft className="rtl-flip h-4 w-4" /> {t.common.back}
         </Link>
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-gold">{t.booking.eyebrow}</p>
-            <h1 className="font-display text-3xl font-extrabold text-white sm:text-4xl">
+        <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div className="min-w-0">
+            <p className="mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-red">
+              <span className="h-px w-7 bg-red/60" aria-hidden="true" />
+              {t.booking.eyebrow}
+            </p>
+            <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-balance text-white sm:text-[2.25rem]">
               {t.booking.title} · {vehicle.brand} {vehicle.model}
             </h1>
-            <p className="mt-2 text-white/70">{vehicle.category.name} · {vehicle.year} · {formatMAD(vehicle.category.basePriceDay)}{t.common.perDay}</p>
+            <p className="mt-3 text-[13.5px] tabular-nums text-ivory/65">
+              {vehicle.category.name} · {vehicle.year} · {formatMAD(vehicle.category.basePriceDay)}
+              <span className="text-ivory/45"> {t.common.perDay}</span>
+            </p>
           </div>
-          <div className="hidden w-56 shrink-0 overflow-hidden rounded-2xl border border-white/10 sm:block">
-            <VehicleImage vehicle={vehicle} className="aspect-[16/10] w-full" sizes="224px" />
+          <div className="hidden w-52 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/5 shadow-deep sm:block">
+            <VehicleImage vehicle={vehicle} className="aspect-[16/10] w-full" sizes="208px" />
           </div>
         </div>
       </div>
