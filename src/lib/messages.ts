@@ -49,12 +49,15 @@ export interface Dictionary {
     noVehicle: string;
   };
   hero: {
-    badge: string;
+    eyebrow: string;
     title1: string;
     title2: string;
-    title3: string;
-    title4: string;
     subtitle: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    geo: string;
+    assurance: string;
+    live: string;
   };
   stats: {
     vehicles: string;
@@ -362,13 +365,16 @@ export const fr: Dictionary = {
     noVehicle: "Aucun véhicule disponible pour le moment.",
   },
   hero: {
-    badge: "Agence de location premium · Maroc",
-    title1: "Louez votre voiture avec ",
-    title2: "élégance",
-    title3: " et ",
-    title4: "sérénité",
+    eyebrow: "Location automobile · Rabat-Salé",
+    title1: "Prenez le volant.",
+    title2: "Nous nous occupons du reste.",
     subtitle:
-      "Découvrez notre flotte récente et réservez en ligne votre véhicule idéal. Tarifs transparents, TVA 20% incluse et un service haut de gamme à Casablanca, Rabat et partout au Maroc.",
+      "Une nouvelle façon de louer votre voiture, avec une réservation simple, une disponibilité en temps réel et une expérience conçue autour de vous.",
+    ctaPrimary: "Réserver maintenant",
+    ctaSecondary: "Explorer la flotte",
+    geo: "Rabat-Salé · Maroc",
+    assurance: "TVA 20% incluse · Annulation gratuite jusqu'à 24 h",
+    live: "Disponibilité en temps réel",
   },
   stats: {
     vehicles: "Véhicules récents",
@@ -746,12 +752,15 @@ export const ar: Dictionary = {
     noVehicle: "لا توجد سيارة متاحة حاليًا.",
   },
   hero: {
-    badge: "وكالة تأجير فاخرة · المغرب",
-    title1: "استأجر سيارتك بـ ",
-    title2: "أناقة",
-    title3: " و",
-    title4: "راحة بال",
-    subtitle: "اكتشف أسطولنا الحديث واحجز سيارتك المثالية عبر الإنترنت. أسعار شفافة، الضريبة 20% مشمولة، وخدمة راقية في الدار البيضاء والرباط وجميع أنحاء المغرب.",
+    eyebrow: "تأجير السيارات · الرباط سلا",
+    title1: "تولَّ القيادة.",
+    title2: "ونتولّى نحن الباقي.",
+    subtitle: "طريقة جديدة لاستئجار سيارتك: حجز بسيط، توفّر فعلي في الوقت الحقيقي، وتجربة صُمّمت حولك.",
+    ctaPrimary: "احجز الآن",
+    ctaSecondary: "استكشف الأسطول",
+    geo: "الرباط سلا · المغرب",
+    assurance: "الضريبة 20% مشمولة · إلغاء مجاني حتى 24 ساعة",
+    live: "التوفّر في الوقت الحقيقي",
   },
   stats: { vehicles: "سيارات حديثة", categories: "فئات السيارات", tva: "الضريبة مشمولة", support: "دعم العملاء" },
   advantages: {
