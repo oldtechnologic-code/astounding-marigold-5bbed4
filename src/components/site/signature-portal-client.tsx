@@ -8,6 +8,7 @@ import { SignaturePad } from "@/components/site/signature-pad";
 import { formatMAD, formatDate } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 
 interface ContractData {
   reference: string;
@@ -95,13 +96,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
       <div className="mx-auto max-w-2xl">
         {/* En-tête du document */}
         <div className="mb-5 flex items-center justify-between gap-3">
-          <Link href="/" className="flex items-center gap-2.5" aria-label="AHMED-RED-CARS">
-            <span className="flex h-11 w-[7.5rem] items-center justify-center overflow-hidden rounded-lg border border-black/10 bg-ink px-2 py-1.5 shadow-soft">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/arc-logo.png" alt="" className="h-full w-full object-contain" />
-            </span>
-            <span className="font-display text-sm font-extrabold tracking-[-0.02em] text-foreground">AHMED-RED-CARS</span>
-          </Link>
+          <BrandLockup tone="ink" />
           <Badge tone="accent" dot>{t.signature.contractTitle}</Badge>
         </div>
 
@@ -182,7 +177,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
 
             {/* Signature */}
             <div className="mt-8 border-t border-border pt-7">
-              <h3 className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">{t.signature.signHere}</h3>
+              <h3 className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">{t.signature.padTitle}</h3>
               <div className="mt-4">
                 <SignaturePad onChange={setSignature} placeholder={t.signature.signHere} />
               </div>

@@ -14,20 +14,20 @@ export function AboutClient() {
     <>
       <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.desc} />
 
-      <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
+      <section className="bg-warm-white py-11 sm:py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.about.sectionEyebrow}
             title={t.about.sectionTitle}
             description={t.about.sectionDesc}
           />
-          <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:mt-12 md:grid-cols-3">
             {t.about.values.map((v, idx) => {
               const Icon = valueIcons[idx];
               return (
-                <div key={idx} className="bg-surface p-8 transition-colors duration-200 hover:bg-ivory/50">
+                <div key={idx} className="bg-surface p-6 transition-colors duration-300 hover:bg-ivory/50 sm:p-7">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-warm-white text-foreground">
-                    {Icon && <Icon className="h-5 w-5" strokeWidth={1.9} />}
+                    {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}
                   </span>
                   <h3 className="mt-5 font-display text-[16.5px] font-bold tracking-[-0.015em] text-foreground">{v.title}</h3>
                   <p className="mt-2 text-[13.5px] leading-6 text-foreground-soft">{v.desc}</p>
@@ -38,15 +38,15 @@ export function AboutClient() {
         </div>
       </section>
 
-      <section className="band-dark py-14 text-ivory sm:py-16 lg:py-20">
+      <section className="band-dark py-11 text-ivory sm:py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={t.about.stepsEyebrow} title={t.about.stepsTitle} tone="dark" />
-          <ol className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-3 sm:gap-8">
+          <ol className="mt-10 grid grid-cols-1 gap-9 sm:mt-12 sm:grid-cols-3 sm:gap-8">
             {t.about.steps.map((s, idx) => {
               const Icon = stepIcons[idx];
               return (
                 <li key={idx} className="relative border-t border-white/12 pt-6">
-                  <span className="absolute -top-px left-0 h-px w-14 rule-red" aria-hidden="true" />
+                  <span className="absolute -top-px start-0 h-px w-14 rule-red" aria-hidden="true" />
                   <div className="flex items-center gap-3.5">
                     <span className="font-display text-[13px] font-extrabold text-red tnum">
                       {String(idx + 1).padStart(2, "0")}

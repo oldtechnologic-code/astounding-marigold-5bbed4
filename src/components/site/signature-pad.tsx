@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from "react";
 import { Eraser } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/site/i18n-provider";
 
 interface SignaturePadProps {
   onChange: (data: string | null) => void;
@@ -15,6 +16,7 @@ interface SignaturePadProps {
  * dans le dossier client comme à l'impression). Renvoie un dataURL à onChange.
  */
 export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
+  const { t } = useI18n();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasSigned, setHasSigned] = useState(false);
@@ -106,7 +108,7 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
           aria-label={placeholder}
         />
         {!hasSigned && (
-          <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm text-foreground-faint">
+          <p className="emoji-sans pointer-events-none absolute inset-0 flex items-center justify-center px-6 text-center text-[13px] leading-6 text-foreground-faint">
             {placeholder}
           </p>
         )}
@@ -114,9 +116,9 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
       <div className="mt-2 flex items-center justify-between gap-3">
         <p className="text-[11.5px] text-foreground-faint">
           {hasSigned ? (
-            <span className="font-medium text-ok">✓ Signature enregistrée</span>
+            <span className="font-medium text-ok">{t.signature.padSigned}</span>
           ) : (
-            "Aucune signature"
+            t.signature.padEmpty
           )}
         </p>
         <button
@@ -124,7 +126,7 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
           onClick={clear}
           className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-medium text-foreground-soft transition-colors hover:bg-ink/[0.05] hover:text-foreground"
         >
-          <Eraser className="h-3.5 w-3.5" /> Effacer
+          <Eraser className="h-3.5 w-3.5" aria-hidden="true" /> {t.signature.padClear}
         </button>
       </div>
     </div>

@@ -31,23 +31,16 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
   return (
     <div className="bg-warm-white">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-12 sm:px-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-9 px-4 py-11 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
           {/* Galerie */}
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
             <VehicleImage vehicle={vehicle} className="aspect-[16/10] w-full" sizes="(max-width: 1024px) 100vw, 900px" />
           </div>
-          <div className="mt-4 grid grid-cols-3 gap-3">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="group overflow-hidden rounded-xl border border-border bg-surface">
-                <VehicleImage vehicle={vehicle} className="aspect-[16/11] w-full" sizes="28vw" />
-              </div>
-            ))}
-          </div>
 
           {/* Caractéristiques — tableau à filets, pas de carte */}
-          <dl className="mt-10 grid grid-cols-2 gap-x-6 border-t border-border sm:grid-cols-3">
+          <dl className="mt-9 grid grid-cols-2 gap-x-5 border-t border-border sm:grid-cols-3 sm:gap-x-6">
             {specs.map((sp) => (
               <div key={sp.label} className="flex items-center gap-3 border-b border-border py-4">
                 <sp.icon className="h-[18px] w-[18px] shrink-0 text-foreground-faint" strokeWidth={1.9} />
@@ -86,7 +79,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
         <div>
           <div className="lg:sticky lg:top-24">
             <div className="panel overflow-hidden">
-              <div className="flex items-start justify-between gap-3 px-6 pb-5 pt-6">
+              <div className="flex items-start justify-between gap-3 px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">
                   <h2 className="font-display text-[21px] font-extrabold leading-tight tracking-[-0.025em] text-foreground">
                     {vehicle.brand} {vehicle.model}
@@ -99,8 +92,8 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
               </div>
 
               {/* Tarifs réels (catégorie) */}
-              <div className="border-t border-border bg-ivory/60 px-6 py-5">
-                <div className="flex items-end justify-between gap-4">
+              <div className="border-t border-border bg-ivory/60 px-5 py-5 sm:px-6">
+                <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-4">
                   <div>
                     <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-foreground-faint">
                       {t.vehicleDetail.tarif}
@@ -110,14 +103,14 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                     </p>
                     <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
                   </div>
-                  <dl className="text-right">
-                    <dt className="flex items-center justify-end gap-1 text-[11px] text-foreground-faint">
+                  <dl className="text-left min-[400px]:text-right">
+                    <dt className="flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
                     </dt>
                     <dd className="text-[13px] font-semibold tabular-nums text-foreground">
                       {vehicle.category.price3to6Days ? `${formatMAD(vehicle.category.price3to6Days)} ${t.common.jul}` : "—"}
                     </dd>
-                    <dt className="mt-2 flex items-center justify-end gap-1 text-[11px] text-foreground-faint">
+                    <dt className="mt-2 flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days7}
                     </dt>
                     <dd className="text-[13px] font-semibold tabular-nums text-foreground">
@@ -127,7 +120,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-5">
+              <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
                 <Link href={`/reservation/${s}`} className="block">
                   <Button variant="primary" size="lg" className="w-full">
                     {t.vehicleDetail.bookThis}
@@ -138,7 +131,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
             </div>
 
             {/* Conditions */}
-            <div className="panel mt-5 p-6">
+            <div className="panel mt-5 p-5 sm:p-6">
               <h3 className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-[-0.015em] text-foreground">
                 <ShieldCheck className="h-[18px] w-[18px] text-ok" strokeWidth={2} /> {t.vehicleDetail.terms}
               </h3>

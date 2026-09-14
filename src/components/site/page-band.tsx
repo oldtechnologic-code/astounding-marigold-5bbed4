@@ -21,7 +21,7 @@ export function PageBand({
   return (
     <section className={cn("band-dark relative overflow-hidden text-ivory", className)}>
       <div className="h-0.5 w-full rule-red opacity-80" aria-hidden="true" />
-      <div className="mx-auto max-w-7xl px-4 pb-14 pt-28 sm:px-6 sm:pb-16 sm:pt-32 lg:px-8 lg:pb-20 lg:pt-36">
+      <div className="mx-auto max-w-7xl px-4 pb-12 pt-26 sm:px-6 sm:pb-14 sm:pt-30 lg:px-8 lg:pb-18 lg:pt-34">
         {eyebrow && (
           <p className="mb-4 inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-red">
             <span className="h-px w-7 bg-red/60" aria-hidden="true" />
@@ -32,14 +32,12 @@ export function PageBand({
           {title}
         </h1>
         {description && (
-          <p className="mt-4 max-w-xl text-[15px] leading-7 text-ivory/60 sm:text-base sm:leading-8">
+          <p className="mt-4 max-w-xl text-[15px] leading-7 text-ivory/65 sm:text-base sm:leading-8">
             {description}
           </p>
         )}
         {children}
       </div>
-      {/* Ligne de fuite basse vers le contenu */}
-      <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-black/45" aria-hidden="true" />
     </section>
   );
 }

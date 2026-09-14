@@ -8,25 +8,29 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
 import { LangSwitcher } from "@/components/site/lang-switcher";
 import { Button } from "@/components/ui/button";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 /**
- * Navbar — fond transparent sur les bandeaux sombres, ivoiré flouté au scroll.
- * Le CTA « Réserver » (rouge) reste l'élément d'action unique de l'en-tête.
+ * Navbar — en-tête de marque.
+ *
+ * Transparente sur les bandeaux sombres (hero, bandeaux de pages), elle se
+ * pose en ivoire translucide au défilement. Une seule action d'ancrage :
+ * le CTA « Réserver » en rouge. Le téléphone reste l'action secondaire.
  */
 export function Navbar({ agency }: { agency?: Agency }) {
   const { t } = useI18n();
   const phone = agency?.phone || PHONE;
-  const displayName = "AHMED RED CARS";
+  const displayName = agency?.name || "AHMED-RED-CARS";
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  // L'accueil est porté par le lockup : la navigation ne le répète pas.
   const NAV_LINKS = useMemo(
     () => [
-      { href: "/", label: t.nav.home },
       { href: "/vehicules", label: t.nav.fleet },
       { href: "/services", label: t.nav.services },
       { href: "/a-propos", label: t.nav.about },
@@ -46,6 +50,16 @@ export function Navbar({ agency }: { agency?: Agency }) {
     setOpen(false);
   }, [pathname]);
 
+  // Menu ouvert : le contenu derrière ne défile plus.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
@@ -58,34 +72,18 @@ export function Navbar({ agency }: { agency?: Agency }) {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-50 pt-safe transition-all duration-300",
+        "fixed inset-x-0 top-0 z-50 pt-safe transition-colors duration-300",
         solid
-          ? "border-b border-border/70 bg-warm-white/88 shadow-[0_1px_0_rgba(28,26,22,0.02)] backdrop-blur-xl"
+          ? "border-b border-border/70 bg-warm-white/90 shadow-[0_1px_0_rgba(28,26,22,0.02)] backdrop-blur-xl"
           : "border-b border-transparent bg-transparent"
       )}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:h-18 lg:px-8">
-        {/* Marque — lockup symbole ARC + wordmark « AHMED RED CARS » */}
-        <Link href="/" dir="ltr" className="arc-lockup" aria-label={displayName}>
-          <span className="arc-lockup__mark">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/arc-logo.png" alt="" />
-          </span>
-          <span
-            className={cn(
-              "arc-wordmark",
-              solid ? "arc-wordmark--ivory" : "arc-wordmark--dark"
-            )}
-            aria-hidden="true"
-          >
-            <span className="arc-wordmark__word arc-wordmark__word--ahmed">AHMED</span>
-            <span className="arc-wordmark__word arc-wordmark__word--red">RED</span>
-            <span className="arc-wordmark__word arc-wordmark__word--cars">CARS</span>
-          </span>
-        </Link>
+      <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        {/* Marque — lockup unique (voir BrandLockup) */}
+        <BrandLockup tone={solid ? "ink" : "ivory"} name={displayName} />
 
         {/* Navigation desktop */}
-        <nav className="hidden items-center gap-0.5 lg:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center lg:flex" aria-label="Navigation principale">
           {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
@@ -115,13 +113,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
         </nav>
 
         {/* Actions desktop */}
-        <div className="hidden items-center gap-3 lg:flex">
+        <div className="hidden items-center gap-2.5 lg:flex xl:gap-3">
           <LangSwitcher tone={solid ? "light" : "dark"} />
           <a
             href={`tel:${phone}`}
             dir="ltr"
             className={cn(
-              "inline-flex items-center gap-1.5 text-[13px] font-medium tabular-nums transition-colors",
+              "hidden items-center gap-1.5 text-[13px] font-medium tabular-nums transition-colors xl:inline-flex",
               solid ? "text-foreground-soft hover:text-foreground" : "text-white/70 hover:text-white"
             )}
           >
@@ -136,16 +134,17 @@ export function Navbar({ agency }: { agency?: Agency }) {
           </Link>
         </div>
 
-        {/* Bascule mobile — zone tactile ≥ 44px */}
+        {/* Bascule mobile — zone tactile ≥ 44px, jamais collée au bord */}
         <button
           type="button"
           className={cn(
-            "inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors lg:hidden",
+            "me-0.5 inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors lg:hidden",
             solid ? "text-foreground hover:bg-ink/[0.05]" : "text-white hover:bg-white/10"
           )}
           onClick={() => setOpen((v) => !v)}
           aria-label={t.common.a11yMenu}
           aria-expanded={open}
+          aria-controls="arc-mobile-menu"
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>
@@ -153,8 +152,11 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
       {/* Menu mobile */}
       {open && (
-        <div className="fade-up border-t border-border bg-warm-white shadow-lift lg:hidden">
-          <nav className="flex flex-col gap-1 px-4 py-4" aria-label="Navigation mobile">
+        <div
+          id="arc-mobile-menu"
+          className="fade-up max-h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-border bg-warm-white shadow-lift lg:hidden"
+        >
+          <nav className="flex flex-col gap-1 px-4 pb-1 pt-3" aria-label="Navigation mobile">
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
@@ -172,24 +174,24 @@ export function Navbar({ agency }: { agency?: Agency }) {
               </Link>
             ))}
           </nav>
-          <div className="flex flex-col gap-3 border-t border-border px-4 py-4 pb-safe sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex items-center justify-between gap-3 sm:justify-start">
+          <div className="mt-3 flex flex-col gap-3 border-t border-border px-4 pb-safe pt-4">
+            <Link href="/vehicules" className="block">
+              <Button variant="primary" size="md" className="w-full">
+                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+                {t.nav.book}
+              </Button>
+            </Link>
+            <div className="flex items-center justify-between gap-3">
               <LangSwitcher tone="light" />
               <a
                 href={`tel:${phone}`}
                 dir="ltr"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground-soft"
+                className="inline-flex min-h-10 items-center gap-1.5 text-[13px] font-medium text-foreground-soft"
               >
                 <Phone className="h-3.5 w-3.5" />
                 {phone}
               </a>
             </div>
-            <Link href="/vehicules" className="block sm:w-auto">
-              <Button variant="primary" size="md" className="w-full sm:w-auto">
-                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                {t.nav.book}
-              </Button>
-            </Link>
           </div>
         </div>
       )}

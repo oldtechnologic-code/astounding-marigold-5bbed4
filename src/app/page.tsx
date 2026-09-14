@@ -1,4 +1,4 @@
-import { getVehicles } from "@/lib/repo";
+import { getVehicles, getAgency } from "@/lib/repo";
 import { Hero, StatsBar, AdvantagesSection, ServicesSection, ProcessSection, TestimonialsSection, FaqSection, FinalCta, ContactSection, FleetPreview } from "@/components/site/sections";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
@@ -7,19 +7,22 @@ import { Hero, StatsBar, AdvantagesSection, ServicesSection, ProcessSection, Tes
 export const revalidate = 60;
 
 export default async function HomePage() {
-  const vehicles = await getVehicles({ includeUnavailable: true });
+  const [vehicles, agency] = await Promise.all([
+    getVehicles({ includeUnavailable: true }),
+    getAgency(),
+  ]);
 
   return (
     <>
       <Hero vehicles={vehicles} />
-      <StatsBar />
+      <StatsBar vehicles={vehicles} />
       <FleetPreview vehicles={vehicles} />
       <AdvantagesSection />
       <ServicesSection />
       <ProcessSection />
       <TestimonialsSection />
       <FaqSection />
-      <ContactSection />
+      <ContactSection agency={agency} />
       <FinalCta />
     </>
   );

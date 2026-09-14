@@ -18,8 +18,8 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
     <div className="relative overflow-hidden bg-ink text-ivory">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/hero-gtr.jpg"
-        alt="Supercar GTR premium AHMED-RED-CARS à coucher de soleil"
+        src="/hero-arc-wide.jpg"
+        alt="Supercar au crépuscule sur une route mouillée — flotte premium AHMED-RED-CARS"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
         fetchPriority="high"
       />

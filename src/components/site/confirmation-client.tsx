@@ -6,6 +6,8 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { formatMAD, formatDateShort, formatDateTime } from "@/lib/format";
 import { vehicleOptions } from "@/lib/content";
 import { Button } from "@/components/ui/button";
+const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
+
 import type { PublicReservation } from "@/lib/types";
 
 /**
@@ -91,8 +93,8 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
                 <Phone className="h-4 w-4 shrink-0 text-foreground-faint" />
                 {t.confirmation.question}
               </p>
-              <a href="tel:+212661412759" dir="ltr" className="text-sm font-bold tabular-nums text-foreground transition-colors hover:text-red-deep">
-                +212 661 412759
+              <a href={`tel:${PHONE}`} dir="ltr" className="text-sm font-bold tabular-nums text-foreground transition-colors hover:text-red-deep">
+                {PHONE}
               </a>
             </div>
 
