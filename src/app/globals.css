@@ -468,6 +468,48 @@
 }
 
 @layer utilities {
+  /* ------------------------------------------------------------
+     HERO — règles directionnelles (arabe / RTL).
+     Posées dans la couche utilities pour primer sur les classes
+     utilitaires (l'interlettre négative casse les lettres liées
+     de l'arabe ; Tajawal demande plus d'air vertical pour les
+     diacritiques et une emprise légèrement supérieure).
+     ------------------------------------------------------------ */
+  [dir="rtl"] .arc-hero-title {
+    font-size: clamp(1.4rem, calc(8.18vw - 3.92px), 2.8rem);
+    line-height: 1.32;
+    letter-spacing: 0;
+  }
+  [dir="rtl"] .arc-hero-tracked {
+    letter-spacing: 0;
+  }
+  @media (min-width: 640px) {
+    [dir="rtl"] .arc-hero-title {
+      font-size: 2.8rem;
+    }
+  }
+  @media (min-width: 768px) {
+    [dir="rtl"] .arc-hero-title {
+      font-size: 2.9rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    [dir="rtl"] .arc-hero-title {
+      font-size: 2.75rem;
+    }
+    /* En arabe, le plan photographique est présenté en miroir : le
+       texte part de la droite, la voiture passe à gauche. Retourner
+       le cadre entier déplace l'image ET son dégradé d'un seul geste. */
+    [dir="rtl"] .arc-hero-frame {
+      transform: scaleX(-1);
+    }
+  }
+  @media (min-width: 1280px) {
+    [dir="rtl"] .arc-hero-title {
+      font-size: 3.36rem;
+    }
+  }
+
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }

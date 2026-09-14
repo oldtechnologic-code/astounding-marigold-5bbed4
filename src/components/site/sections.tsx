@@ -14,9 +14,14 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 
 // ============================================================
-// HERO — bandeau d'encre + photo réelle de la marque, console
-// de réservation en relief. Le rouge : uniquement le CTA et
-// le mot accentué du titre.
+// HERO — affiche cinématographique : la photographie devient
+// l'élément visuel principal et le moteur de réservation arrive
+// immédiatement sous le message. Sous 1024 px, le plan porte le
+// bloc éditorial (cadrage sur la voiture, crépuscule approfondi
+// pour la lisibilité). À partir de 1024 px, le plan devient un
+// bandeau large : le ciel est coupé, la voiture respire à droite,
+// le texte vit à gauche sur un dégradé d'encre. Le rouge reste
+// réservé : filet, tiret de la sur-ligne, CTA principal.
 // ============================================================
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
@@ -25,101 +30,118 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   return (
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
-      {/* Signature de marque : une seule ligne rouge */}
-      <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-90" aria-hidden="true" />
-      {/* Profondeur d'encre très discrète — aucun effet coloré */}
+      {/* — Plan photographique (voir .arc-hero-frame pour le miroir RTL) — */}
       <div
-        className="absolute inset-0 -z-10 bg-[radial-gradient(1100px_480px_at_88%_-12%,rgba(255,255,255,0.05),transparent_62%)]"
+        className="arc-hero-frame absolute inset-x-0 top-0 h-[580px] sm:h-[620px] md:h-[520px] lg:h-[460px] xl:h-[500px]"
         aria-hidden="true"
-      />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 pb-16 pt-28 sm:pt-32 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-40">
-          {/* — Colonne éditoriale : sur-ligne, H1, sous-texte, CTA, mentions — */}
-          <div className="min-w-0">
-            <p
-              className="hero-rise arc-hero-tracked flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-ivory/60"
-              style={delay(0)}
-            >
-              <span className="h-px w-8 shrink-0 bg-red" aria-hidden="true" />
-              {t.hero.eyebrow}
-            </p>
-
-            <h1
-              className="hero-rise mt-6 font-display text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-balance text-white min-[390px]:text-[2.8rem] sm:text-[3.3rem] lg:text-[3.55rem] xl:text-[3.9rem]"
-              style={delay(90)}
-            >
-              {t.hero.title1}
-              <span className="block text-ivory/60">{t.hero.title2}</span>
-            </h1>
-
-            <p
-              className="hero-rise mt-6 max-w-md text-[15px] leading-7 text-ivory/60 sm:text-base sm:leading-8"
-              style={delay(180)}
-            >
-              {t.hero.subtitle}
-            </p>
-
-            <div
-              className="hero-rise mt-9 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-4"
-              style={delay(260)}
-            >
-              <Link href="#reservation" className="min-[420px]:shrink-0">
-                <Button size="lg" variant="primary" className="w-full min-[420px]:w-auto">
-                  {t.hero.ctaPrimary}
-                  <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
-                </Button>
-              </Link>
-              <Link href="/vehicules" className="min-w-0 min-[420px]:shrink-0">
-                <Button size="lg" variant="outline-light" className="w-full min-[420px]:w-auto">
-                  {t.hero.ctaSecondary}
-                </Button>
-              </Link>
-            </div>
-
-            {/* Mentions discrètes : géographie + réassurance */}
-            <div
-              className="hero-rise mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-6 text-xs text-ivory/50"
-              style={delay(340)}
-            >
-              <span className="arc-hero-tracked font-medium tracking-[0.1em] text-ivory/60">{t.hero.geo}</span>
-              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
-              <span>{t.hero.assurance}</span>
-            </div>
-          </div>
-
-          {/* — Console de réservation : un composant produit, pas un formulaire posé */}
-          <div id="reservation" className="hero-rise w-full min-w-0 scroll-mt-24" style={delay(200)}>
-            <div className="overflow-hidden rounded-2xl bg-warm-white text-foreground shadow-deep ring-1 ring-white/10">
-              <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5">
-                <p className="arc-hero-tracked font-display text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/85">
-                  {t.booking.title}
-                </p>
-                <p className="flex items-center gap-2 text-[10.5px] font-medium text-ivory/55">
-                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
-                  {t.hero.live}
-                </p>
-              </div>
-              <VehicleSearchForm vehicles={liveVehicles} />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* — Photographie cinématique posée en pied d'affiche — */}
-      <div className="relative h-[240px] overflow-hidden sm:h-[320px] lg:h-[420px]">
-        <div
-          className="absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-ink via-ink/55 to-transparent sm:h-28"
-          aria-hidden="true"
-        />
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero-editorial.jpg"
-          alt="Berline premium au crépuscule sur l'esplanade de Rabat — AHMED-RED-CARS"
-          className="hero-settle absolute inset-0 h-full w-full object-cover object-[70%_50%] md:object-center"
+          alt=""
           decoding="async"
-          fetchPriority="low"
+          fetchPriority="high"
+          className="hero-settle absolute inset-0 h-full w-full object-cover object-[90%_50%] sm:object-[90%_55%] md:object-[88%_50%] lg:object-[50%_100%]"
         />
+        {/* Voile d'unicité — très léger, l'étalonnage reste lisible */}
+        <div className="absolute inset-0 bg-ink/6" />
+        {/* < 1024 px : le crépuscule s'approfondit vers le bas pour porter le texte */}
+        <div className="absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-ink via-ink/80 to-transparent lg:hidden" />
+        {/* < 1024 px : raccord du plan avec l'encre, au ras de la console */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink via-ink/50 to-transparent lg:hidden" />
+        {/* ≥ 1024 px : letterbox discret sous l'en-tête fixe */}
+        <div className="absolute inset-x-0 top-0 hidden h-24 bg-gradient-to-b from-ink/80 to-transparent lg:block" />
+        {/* ≥ 1024 px : dégradé éditorial côté texte — il s'arrête avant la
+             voiture, qui garde toute sa lumière à droite du plan */}
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,0.9)_38%,rgba(10,10,10,0.58)_55%,rgba(10,10,10,0.08)_70%,transparent_82%)] lg:block" />
+        {/* ≥ 1024 px : raccord du bas du plan avec la zone moteur */}
+        <div className="absolute inset-x-0 bottom-0 hidden h-24 bg-gradient-to-t from-ink via-ink/35 to-transparent lg:block" />
+      </div>
+
+      {/* Signature de marque : une seule ligne rouge */}
+      <div className="absolute inset-x-0 top-0 z-10 h-0.5 rule-red opacity-90" aria-hidden="true" />
+
+      <div className="relative mx-auto max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10 xl:pb-12">
+        {/* — Bloc éditorial : sur-ligne, H1 sur deux lignes, texte court, CTA, signature — */}
+        <div className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.5rem)] lg:min-h-[460px] lg:pt-[calc(var(--header-h)+2rem)] xl:min-h-[500px]">
+          <p
+            className="hero-rise arc-hero-tracked flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ivory/75"
+            style={delay(0)}
+          >
+            <span className="hidden h-px w-8 shrink-0 bg-red min-[365px]:block" aria-hidden="true" />
+            {t.hero.eyebrow}
+          </p>
+
+          <h1
+            className="arc-hero-title hero-rise mt-3.5 font-display font-extrabold leading-[1.1] tracking-[-0.04em] text-white text-[clamp(1.25rem,calc(7.3vw_-_3.5px),2.5rem)] sm:mt-4 sm:text-[2.5rem] md:text-[2.6rem] lg:max-w-[580px] lg:text-[2.45rem] xl:max-w-[700px] xl:text-[3rem]"
+            style={delay(90)}
+          >
+            {t.hero.title1}
+            <span className="block text-ivory/75">{t.hero.title2}</span>
+          </h1>
+
+          <p
+            className="hero-rise mt-3 max-w-md text-[15px] font-medium leading-6 text-ivory/85 sm:mt-3.5 sm:text-base sm:leading-7"
+            style={delay(180)}
+          >
+            {t.hero.subtitle}
+          </p>
+
+          <div
+            className="hero-rise mt-5 flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-center"
+            style={delay(260)}
+          >
+            <Link href="#reservation" className="min-w-0 min-[420px]:shrink-0">
+              <Button size="lg" variant="primary" className="w-full min-[420px]:w-auto">
+                {t.hero.ctaPrimary}
+                <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
+              </Button>
+            </Link>
+            {/* Action secondaire : volontairement plus discrète que le CTA rouge */}
+            <Link href="/vehicules" className="min-w-0 min-[420px]:shrink-0">
+              <span className="flex h-11 w-full items-center justify-center rounded-full border border-white/15 px-6 text-sm font-semibold text-ivory/75 transition-colors duration-200 hover:border-white/35 hover:text-white min-[420px]:h-12 min-[420px]:w-auto sm:h-13">
+                {t.hero.ctaSecondary}
+              </span>
+            </Link>
+          </div>
+
+          {/* Signature de marque : le nom porte, la phrase signe — jamais l'inverse */}
+          <div
+            className="hero-rise mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-white/12 pt-4 sm:mt-6 sm:pt-5 lg:max-w-[560px] xl:max-w-[620px]"
+            style={delay(340)}
+          >
+            <div className="min-w-0">
+              <p className="arc-hero-tracked font-display text-[10.5px] font-bold uppercase tracking-[0.24em] text-ivory/85">
+                {t.hero.brandName}
+              </p>
+              <p className="mt-1.5 text-[12px] font-medium tracking-[0.04em] text-ivory/70">
+                {t.hero.tagline}
+              </p>
+            </div>
+            <p className="arc-hero-tracked shrink-0 pb-0.5 text-[11px] font-medium tracking-[0.08em] text-ivory/60">
+              {t.hero.geo}
+            </p>
+          </div>
+        </div>
+
+        {/* — Moteur de réservation : posé immédiatement sous le message.
+             Carte console sous 1024 px, barre de réservation au-dessus.
+             La logique (champs, états, soumission) vit dans VehicleSearchForm
+             et n'est pas modifiée — seul l'habillage change. — */}
+        <div id="reservation" className="relative mt-5 w-full min-w-0 scroll-mt-24 sm:mt-6 lg:mt-7">
+          <div className="mx-auto max-w-[680px] overflow-hidden rounded-2xl bg-warm-white text-foreground shadow-deep ring-1 ring-black/10 md:max-w-none">
+            <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3">
+              <p className="arc-hero-tracked font-display text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/85">
+                {t.booking.title}
+              </p>
+              <p className="flex shrink-0 items-center gap-2 text-[10.5px] font-medium text-ivory/55">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
+                {t.hero.live}
+              </p>
+            </div>
+            <VehicleSearchForm vehicles={liveVehicles} />
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -71,8 +71,9 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
 
   const labelCls = "mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint";
   // Les champs date/heure restent lisibles dès 320px : interlignage serré,
-  // largeur minimale nulle, jamais de débordement du champ.
-  const fieldCls = "min-w-0 text-[13.5px]";
+  // largeur minimale nulle, jamais de débordement du champ. En barre xl,
+  // le rembourrage se resserre pour que jj/mm/aaaa tienne dans sa cellule.
+  const fieldCls = "min-w-0 text-[13.5px] xl:px-2.5";
 
   if (bookableVehicles.length === 0) {
     return (
@@ -87,8 +88,11 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
 
   return (
     <form onSubmit={handleSubmit} className="p-4 sm:p-5">
-      <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
-        <div className="col-span-2 min-w-0">
+      {/* Console < 1024px (carte 2 colonnes) → barre de réservation
+          768px+ (3 lignes) → barre une ligne 1280px+. Seule la grille
+          change : champs, états et soumission sont identiques. */}
+      <div className="grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-12 md:gap-3 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1.05fr)_minmax(0,1.05fr)_minmax(0,0.85fr)_minmax(0,0.62fr)_minmax(0,0.85fr)_minmax(0,0.62fr)_auto]">
+        <div className="col-span-2 min-w-0 md:order-1 md:col-span-4 xl:col-span-1">
           <FieldLabel htmlFor="hero-vehicle" className={labelCls}>{t.booking.vehicle}</FieldLabel>
           <Select id="hero-vehicle" value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} aria-label={t.booking.vehicle} selectClassName="truncate">
             {bookableVehicles.map((v) => (
@@ -100,24 +104,24 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
           </Select>
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 md:order-4 md:col-span-3 xl:col-span-1">
           <FieldLabel htmlFor="hero-start-date" className={labelCls}>{t.booking.depart}</FieldLabel>
           <Input id="hero-start-date" type="date" className={fieldCls} value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} aria-label={t.booking.startDate} />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 md:order-5 md:col-span-3 xl:col-span-1">
           <FieldLabel htmlFor="hero-start-time" className={labelCls}>{t.booking.startHour}</FieldLabel>
           <Input id="hero-start-time" type="time" className={fieldCls} value={startTime} onChange={(e) => setStartTime(e.target.value)} aria-label={t.booking.startTime} />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 md:order-6 md:col-span-3 xl:col-span-1">
           <FieldLabel htmlFor="hero-end-date" className={labelCls}>{t.booking.returnDate}</FieldLabel>
           <Input id="hero-end-date" type="date" className={fieldCls} value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} aria-label={t.booking.endDate} />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 md:order-7 md:col-span-3 xl:col-span-1">
           <FieldLabel htmlFor="hero-end-time" className={labelCls}>{t.booking.endHour}</FieldLabel>
           <Input id="hero-end-time" type="time" className={fieldCls} value={endTime} onChange={(e) => setEndTime(e.target.value)} aria-label={t.booking.endTime} />
         </div>
 
-        <div className="col-span-2 min-w-0 sm:col-span-1">
+        <div className="col-span-2 min-w-0 sm:col-span-1 md:order-2 md:col-span-4 xl:col-span-1">
           <FieldLabel htmlFor="hero-pickup" className={labelCls}>{t.booking.pickup}</FieldLabel>
           <Select id="hero-pickup" value={pickup} onChange={(e) => setPickup(e.target.value)} aria-label={t.booking.pickup} selectClassName="truncate">
             {locations.map((l) => (
@@ -125,7 +129,7 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
             ))}
           </Select>
         </div>
-        <div className="col-span-2 min-w-0 sm:col-span-1">
+        <div className="col-span-2 min-w-0 sm:col-span-1 md:order-3 md:col-span-4 xl:col-span-1">
           <FieldLabel htmlFor="hero-dropoff" className={labelCls}>{t.booking.dropoff}</FieldLabel>
           <Select id="hero-dropoff" value={dropoff} onChange={(e) => setDropoff(e.target.value)} aria-label={t.booking.dropoff} selectClassName="truncate">
             {locations.map((l) => (
@@ -133,13 +137,18 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
             ))}
           </Select>
         </div>
-      </div>
 
-      <Button type="submit" variant="primary" size="lg" className="mt-4 w-full">
-        <CalendarCheck className="h-4.5 w-4.5" strokeWidth={2.2} />
-        {t.booking.bookBtn}
-        <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
-      </Button>
+        <Button
+          type="submit"
+          variant="primary"
+          size="lg"
+          className="col-span-2 mt-4 w-full md:order-8 md:col-span-12 md:mt-3 xl:col-span-1 xl:mt-0 xl:h-[42px] xl:w-auto xl:self-end xl:px-5"
+        >
+          <CalendarCheck className="h-4.5 w-4.5" strokeWidth={2.2} />
+          {t.booking.bookBtn}
+          <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
+        </Button>
+      </div>
     </form>
   );
 }
