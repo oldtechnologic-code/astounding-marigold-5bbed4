@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Check, CalendarCheck, MapPin, Loader2, TriangleAlert, Gauge, ReceiptText } from "lucide-react";
+import { Check, CalendarCheck, MapPin, Loader2, TriangleAlert, Gauge, ReceiptText, ArrowRight } from "lucide-react";
 import { formatSlug, cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { vehicleOptions } from "@/lib/content";
@@ -86,8 +86,8 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="p-2.5 sm:p-3">
-      <div className="grid grid-cols-2 gap-2.5">
+    <form onSubmit={handleSubmit} className="p-4 sm:p-5">
+      <div className="grid grid-cols-2 gap-3 sm:gap-3.5">
         <div className="col-span-2 min-w-0">
           <FieldLabel htmlFor="hero-vehicle" className={labelCls}>{t.booking.vehicle}</FieldLabel>
           <Select id="hero-vehicle" value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} aria-label={t.booking.vehicle} selectClassName="truncate">
@@ -135,9 +135,10 @@ export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
         </div>
       </div>
 
-      <Button type="submit" variant="primary" size="lg" className="mt-3.5 w-full">
+      <Button type="submit" variant="primary" size="lg" className="mt-4 w-full">
         <CalendarCheck className="h-4.5 w-4.5" strokeWidth={2.2} />
         {t.booking.bookBtn}
+        <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
       </Button>
     </form>
   );

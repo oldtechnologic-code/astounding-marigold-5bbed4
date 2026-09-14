@@ -117,6 +117,12 @@
     }
   }
 
+  /* Arabe : l'approche casse les lettres liées — les libellés approchés
+     du hero repassent à une interlettre neutre en RTL. */
+  [dir="rtl"] .arc-hero-tracked {
+    letter-spacing: 0;
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.025em;
@@ -444,6 +450,21 @@
   .fade-up {
     animation: arc-fade-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
+
+  /* ------------------------------------------------------------
+     HERO — révélations discrètes, jouées une seule fois au
+     chargement. Le décalage est porté par --d (inline). Sous
+     prefers-reduced-motion, la règle globale ci-dessous réduit la
+     durée à 0 : le hero reste parfaitement lisible sans animation.
+     ------------------------------------------------------------ */
+  .hero-rise {
+    animation: arc-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+  /* Pose de la photographie : installation très légère, jamais de zoom permanent. */
+  .hero-settle {
+    animation: arc-settle 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
 }
 
 @layer utilities {
@@ -510,6 +531,26 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes arc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes arc-settle {
+  from {
+    transform: scale(1.05);
+  }
+  to {
+    transform: scale(1);
   }
 }
 

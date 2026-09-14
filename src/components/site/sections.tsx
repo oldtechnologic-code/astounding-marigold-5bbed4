@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Star, PhoneCall, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { advantages, services, bookingProcess } from "@/lib/content";
@@ -20,83 +21,105 @@ import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
-  const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
+  // Décalage d'apparition (une seule fois, jamais permanent).
+  const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   return (
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
-      {/* Photo — deux cadrages réels (vertical mobile / large desktop) :
-          l'image n'est jamais étirée ni sur-zoomée par manque de définition. */}
-      <picture>
-        <source media="(min-width: 768px)" srcSet="/hero-arc-wide.jpg" />
+      {/* Signature de marque : une seule ligne rouge */}
+      <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-90" aria-hidden="true" />
+      {/* Profondeur d'encre très discrète — aucun effet coloré */}
+      <div
+        className="absolute inset-0 -z-10 bg-[radial-gradient(1100px_480px_at_88%_-12%,rgba(255,255,255,0.05),transparent_62%)]"
+        aria-hidden="true"
+      />
+
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-12 pb-16 pt-28 sm:pt-32 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-40">
+          {/* — Colonne éditoriale : sur-ligne, H1, sous-texte, CTA, mentions — */}
+          <div className="min-w-0">
+            <p
+              className="hero-rise arc-hero-tracked flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-ivory/60"
+              style={delay(0)}
+            >
+              <span className="h-px w-8 shrink-0 bg-red" aria-hidden="true" />
+              {t.hero.eyebrow}
+            </p>
+
+            <h1
+              className="hero-rise mt-6 font-display text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.04em] text-balance text-white min-[390px]:text-[2.8rem] sm:text-[3.3rem] lg:text-[3.55rem] xl:text-[3.9rem]"
+              style={delay(90)}
+            >
+              {t.hero.title1}
+              <span className="block text-ivory/60">{t.hero.title2}</span>
+            </h1>
+
+            <p
+              className="hero-rise mt-6 max-w-md text-[15px] leading-7 text-ivory/60 sm:text-base sm:leading-8"
+              style={delay(180)}
+            >
+              {t.hero.subtitle}
+            </p>
+
+            <div
+              className="hero-rise mt-9 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-4"
+              style={delay(260)}
+            >
+              <Link href="#reservation" className="min-[420px]:shrink-0">
+                <Button size="lg" variant="primary" className="w-full min-[420px]:w-auto">
+                  {t.hero.ctaPrimary}
+                  <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
+                </Button>
+              </Link>
+              <Link href="/vehicules" className="min-w-0 min-[420px]:shrink-0">
+                <Button size="lg" variant="outline-light" className="w-full min-[420px]:w-auto">
+                  {t.hero.ctaSecondary}
+                </Button>
+              </Link>
+            </div>
+
+            {/* Mentions discrètes : géographie + réassurance */}
+            <div
+              className="hero-rise mt-9 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-6 text-xs text-ivory/50"
+              style={delay(340)}
+            >
+              <span className="arc-hero-tracked font-medium tracking-[0.1em] text-ivory/60">{t.hero.geo}</span>
+              <span className="h-3 w-px bg-white/15" aria-hidden="true" />
+              <span>{t.hero.assurance}</span>
+            </div>
+          </div>
+
+          {/* — Console de réservation : un composant produit, pas un formulaire posé */}
+          <div id="reservation" className="hero-rise w-full min-w-0 scroll-mt-24" style={delay(200)}>
+            <div className="overflow-hidden rounded-2xl bg-warm-white text-foreground shadow-deep ring-1 ring-white/10">
+              <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3.5">
+                <p className="arc-hero-tracked font-display text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/85">
+                  {t.booking.title}
+                </p>
+                <p className="flex items-center gap-2 text-[10.5px] font-medium text-ivory/55">
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
+                  {t.hero.live}
+                </p>
+              </div>
+              <VehicleSearchForm vehicles={liveVehicles} />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* — Photographie cinématique posée en pied d'affiche — */}
+      <div className="relative h-[240px] overflow-hidden sm:h-[320px] lg:h-[420px]">
+        <div
+          className="absolute inset-x-0 top-0 z-10 h-20 bg-gradient-to-b from-ink via-ink/55 to-transparent sm:h-28"
+          aria-hidden="true"
+        />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/hero-arc-tall.jpg"
-          alt="Supercar au crépuscule sur une route mouillée — flotte premium AHMED-RED-CARS"
-          className="absolute inset-0 -z-10 h-full w-full object-cover object-[55%_52%] md:object-[72%_50%]"
-          fetchPriority="high"
+          src="/hero-editorial.jpg"
+          alt="Berline premium au crépuscule sur l'esplanade de Rabat — AHMED-RED-CARS"
+          className="hero-settle absolute inset-0 h-full w-full object-cover object-[70%_50%] md:object-center"
           decoding="async"
+          fetchPriority="low"
         />
-      </picture>
-      {/* Voiles : densité à gauche pour le texte, ancrage bas pour la console.
-          Aucun effet coloré — uniquement de la profondeur. */}
-      <div
-        className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgba(0,0,0,0.94)_0%,rgba(0,0,0,0.80)_38%,rgba(0,0,0,0.42)_70%,rgba(0,0,0,0.30)_100%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,rgba(0,0,0,0.86)_0%,rgba(0,0,0,0.18)_38%,rgba(0,0,0,0.42)_100%)]"
-        aria-hidden="true"
-      />
-      <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-90" aria-hidden="true" />
-
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-9 px-4 pb-14 pt-28 sm:gap-11 sm:px-6 sm:pt-32 lg:grid-cols-[1.04fr_0.96fr] lg:gap-14 lg:px-8 lg:pb-28 lg:pt-40">
-        <div className="min-w-0">
-          <p className="mb-5 inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/[0.06] px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-ivory/85 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-red" aria-hidden="true" />
-            {t.hero.badge}
-          </p>
-          <h1 className="font-display text-[2.15rem] font-extrabold leading-[1.05] tracking-[-0.04em] text-balance text-white min-[390px]:text-[2.35rem] sm:text-[3rem] lg:text-[3.5rem]">
-            {t.hero.title1}
-            <span className="text-red">{t.hero.title2}</span>
-            {t.hero.title3}
-            <span className="text-red">{t.hero.title4}</span>
-          </h1>
-          <p className="mt-5 max-w-xl text-[15px] leading-7 text-ivory/70 sm:text-base sm:leading-8">
-            {t.hero.subtitle}
-          </p>
-          <div className="mt-8 flex flex-col items-stretch gap-3.5 min-[420px]:flex-row min-[420px]:items-center min-[420px]:gap-x-6 min-[420px]:gap-y-4">
-            <Link href="/vehicules" className="min-[420px]:shrink-0">
-              <Button size="lg" variant="primary" className="w-full min-[420px]:w-auto">
-                {t.common.discoverFleet}
-                <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
-              </Button>
-            </Link>
-            <a
-              href={`tel:${phone}`}
-              className="group inline-flex items-center gap-2.5 text-sm font-medium text-ivory/80 transition-colors hover:text-white"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/20 transition-colors group-hover:border-white/45">
-                <PhoneCall className="h-4 w-4" strokeWidth={2} />
-              </span>
-              <span dir="ltr" className="tabular-nums">{phone}</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Console de réservation — un composant produit, pas un formulaire posé */}
-        <div className="w-full min-w-0">
-          <div className="rounded-3xl border border-white/25 bg-warm-white p-1.5 shadow-deep ring-1 ring-black/20">
-            <div className="flex items-center justify-between gap-3 px-3.5 pb-2.5 pt-3.5">
-              <p className="font-display text-[12px] font-bold uppercase tracking-[0.11em] text-foreground/75">
-                {t.booking.title}
-              </p>
-              <p className="hidden text-[11px] font-medium tabular-nums text-foreground-faint min-[400px]:block">
-                {t.booking.subt}
-              </p>
-            </div>
-            <div className="mx-3.5 h-px bg-border" aria-hidden="true" />
-            <VehicleSearchForm vehicles={liveVehicles} />
-          </div>
-        </div>
       </div>
     </section>
   );
