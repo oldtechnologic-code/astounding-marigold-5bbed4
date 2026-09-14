@@ -50,14 +50,15 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4 lg:gap-12">
           {/* Marque */}
           <div className="col-span-2 md:col-span-1">
-            <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl ring-1 ring-white/15">
+            <Link href="/" className="flex flex-col items-start gap-3.5" aria-label={name}>
+              {/* Logo AHMED RED CARS — le pied de page est déjà sur fond encre */}
+              <span className="flex h-11 w-[7.5rem] items-center justify-center overflow-hidden rounded-xl px-2 py-1.5 ring-1 ring-white/15">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/arc-logo.png" alt={name} className="h-full w-full object-cover" />
+                <img src="/arc-logo.png" alt={name} className="h-full w-full object-contain" />
               </span>
               <span className="flex flex-col leading-none">
                 <span className="font-display text-[15px] font-extrabold tracking-[-0.02em]">{name}</span>
-                <span className="mt-1 text-[9px] font-semibold uppercase tracking-[0.24em] text-ivory/45">
+                <span className="mt-1.5 text-[9px] font-semibold uppercase tracking-[0.24em] text-ivory/45">
                   {t.common.locationPremium}
                 </span>
               </span>
