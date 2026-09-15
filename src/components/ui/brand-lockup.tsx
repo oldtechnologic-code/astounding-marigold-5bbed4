@@ -4,25 +4,26 @@ import { cn } from "@/lib/utils";
 /**
  * BrandLockup — TRAITEMENT DE MARQUE UNIQUE.
  *
- * Le site n'expose qu'un seul lockup : le logo officiel (symbole ARC +
- * lettrage) posé à fond transparent directement sur l'en-tête, suivi du
- * wordmark typographique. Aucune variante arbitraire, aucun recadrage,
- * aucun étirement : la hauteur est imposée par `.arc-lockup__mark`, la
- * largeur suit le ratio intrinsèque du fichier. Le conteneur ne peint
- * rien (ni fond, ni bordure, ni ombre) — le PNG porte son propre alpha.
+ * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
+ * (symbole ARC + lettrage « AHMED RED CARS »), posé sur une plaque
+ * d'encre arrondie (#000 — le fond propre du fichier) qui garantit
+ * sa lisibilité sur fond clair comme sur fond sombre. Le nom de
+ * marque n'est jamais répété en texte à côté du logo : le lettrage
+ * du fichier porte seul l'identification visuelle.
  *
- * `tone` ne change que l'encre du wordmark (fond clair / fond sombre)
- * afin que le nom reste lisible — jamais la structure du lockup.
+ * Aucune variante arbitraire, aucun recadrage, aucun étirement :
+ * largeur et hauteur automatiques bornées par max-height /
+ * max-width (voir `.arc-lockup__mark`), le ratio intrinsèque du
+ * fichier est toujours conservé ; la plaque est centrée sur l'axe
+ * médian de la barre par le flexbox de l'en-tête.
  */
 export function BrandLockup({
   href = "/",
-  tone = "ink",
   name = "AHMED-RED-CARS",
   className,
   labelAsText = true,
 }: {
   href?: string;
-  tone?: "ink" | "ivory";
   name?: string;
   className?: string;
   labelAsText?: boolean;
@@ -36,15 +37,7 @@ export function BrandLockup({
     >
       <span className="arc-lockup__mark">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/arc-logo.png" alt="" decoding="async" />
-      </span>
-      <span
-        className={cn("arc-wordmark", tone === "ivory" ? "arc-wordmark--ivory" : "arc-wordmark--ink")}
-        aria-hidden="true"
-      >
-        <span className="arc-wordmark__word arc-wordmark__word--ahmed">AHMED</span>
-        <span className="arc-wordmark__word arc-wordmark__word--red">RED</span>
-        <span className="arc-wordmark__word arc-wordmark__word--cars">CARS</span>
+        <img src="/new-logo.png" alt="" decoding="async" />
       </span>
     </Link>
   );

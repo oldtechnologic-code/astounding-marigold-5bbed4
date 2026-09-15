@@ -79,8 +79,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
       )}
     >
       <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Marque — lockup unique (voir BrandLockup) */}
-        <BrandLockup tone={solid ? "ink" : "ivory"} name={displayName} />
+        {/* Marque — lockup unique : le logo complet seul, sans texte répété */}
+        <BrandLockup name={displayName} />
 
         {/* Navigation desktop */}
         <nav className="hidden items-center lg:flex" aria-label="Navigation principale">

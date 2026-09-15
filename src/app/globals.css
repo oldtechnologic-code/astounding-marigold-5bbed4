@@ -12,8 +12,6 @@
   /* --- Typographie --- */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  /* Wordmark de marque — géométrie suisse (type Futura), capitales approchées */
-  --font-wordmark: "Jost", "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque --- */
@@ -219,173 +217,83 @@
 
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
-     Le logo officiel est posé DIRECTEMENT sur le fond de l'en-tête :
-     son fichier a un canal alpha réel (le damier « fausse transparence »
-     qui était peint dans les pixels de l'ancien export a été retiré, et
-     les marges mortes ont été recadrées — le dessin est ainsi centré
-     optiquement dans la barre). Aucune plaque, aucun cadre, aucune
-     ombre : `.arc-lockup__mark` n'est qu'un crochet de dimensionnement.
-     Le wordmark typographique (Jost 600 — géométrie suisse, celle du
-     logo) reste adjacent : à taille mobile, il porte la lisibilité du
-     nom que le lettrage du logo seul ne peut pas assurer.
+     Le logo officiel complet (symbole ARC + lettrage « AHMED RED
+     CARS ») est un PNG opaque à fond noir : il est posé sur une
+     plaque d'encre arrondie exactement noire (#000 — le fond propre
+     du fichier), si bien que le dessin fusionne sans couture avec
+     la plaque et que le lockup reste lisible sur fond ivoire comme
+     sur fond encre. Le nom de marque n'est jamais répété en texte :
+     le lettrage du logo porte seul l'identification visuelle.
+     Aucune déformation possible : largeur et hauteur automatiques,
+     bornées par max-height / max-width — le ratio intrinsèque 2:1
+     du fichier est toujours conservé, et la plaque est calée sur
+     l'axe médian de la barre par le flexbox de l'en-tête.
      ------------------------------------------------------------ */
   .arc-lockup {
     display: inline-flex;
     align-items: center;
     min-width: 0;
-    gap: 0.375rem; /* 6px — 320px */
     text-decoration: none;
   }
 
-  /* Conteneur nu : ni fond, ni bordure, ni ombre, ni rembourrage.
-     `line-height: 0` + `align-items: center` : le logo est calé sur
-     l'axe médian de la barre, mobile comme desktop, sans dérive
-     verticale due aux blancs du fichier. */
+  /* Plaque d'encre : ni ombre portée, ni bordure colorée — un simple
+     filet intérieur blanc à 8 % dessine le contour sur fonds sombres.
+     `line-height: 0` + `align-items: center` : aucune dérive
+     verticale due aux blancs du fichier, mobile comme desktop. */
   .arc-lockup__mark {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    height: 0.9375rem; /* 15px de dessin — 320px (échelle +20 à +29 % selon la casse) */
-    padding: 0;
+    padding: 4px 10px;
     border: 0;
-    border-radius: 0;
-    background-color: transparent;
-    background-image: none;
-    box-shadow: none;
+    border-radius: 0.625rem;
+    background-color: #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     line-height: 0;
   }
 
-  /* L'œuvre PNG conserve son ratio intrinsèque : hauteur imposée,
-     largeur automatique. Aucun étirement possible. */
+  /* L'œuvre conserve son ratio intrinsèque : width/height auto,
+     bornes max — aucun étirement, aucun recadrage possibles. */
   .arc-lockup__mark img {
     display: block;
-    height: 100%;
     width: auto;
-    max-width: none;
-    object-fit: contain;
-    object-position: center;
-  }
-
-  .arc-wordmark {
-    display: inline-flex;
-    align-items: baseline;
-    min-width: 0;
-    font-family: var(--font-wordmark);
-    font-weight: 600;
-    font-size: 11.5px;
-    line-height: 1;
-    text-transform: uppercase;
-    column-gap: 0.34em;
-    font-kerning: normal;
-    font-variant-ligatures: none;
-    font-synthesis: none;
-    font-feature-settings: "kern" 1, "liga" 0;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-    white-space: nowrap;
-  }
-
-  /* Le crénage est celui du lettrage de marque : approche normale,
-     l'espace entre les mots est le seul séparateur. */
-  .arc-wordmark__word {
-    display: inline-block;
-    letter-spacing: 0.022em;
-    margin-inline-end: -0.022em;
-  }
-  .arc-wordmark__word--ahmed {
-    margin-inline-start: -0.03em; /* sidebearing ouvert du A */
-  }
-  .arc-wordmark__word--red {
-    font-weight: 600;
+    height: auto;
+    max-height: 1.875rem; /* 30px de dessin — 320px */
+    max-width: min(46vw, 10.5rem);
   }
 
   @media (min-width: 340px) {
-    .arc-lockup {
-      gap: 0.5rem;
-    }
-    .arc-lockup__mark {
-      height: 1.0625rem; /* 17px */
-    }
-    .arc-wordmark {
-      font-size: 12px;
+    .arc-lockup__mark img {
+      max-height: 2rem; /* 32px */
     }
   }
   @media (min-width: 390px) {
-    .arc-lockup {
-      gap: 0.625rem;
-    }
     .arc-lockup__mark {
-      height: 1.125rem; /* 18px */
+      padding: 5px 11px;
     }
-    .arc-wordmark {
-      font-size: 13px;
-      column-gap: 0.36em;
+    .arc-lockup__mark img {
+      max-height: 2.125rem; /* 34px */
     }
   }
   @media (min-width: 480px) {
-    .arc-lockup {
-      gap: 0.6875rem;
-    }
-    .arc-lockup__mark {
-      height: 1.1875rem; /* 19px */
-    }
-    .arc-wordmark {
-      font-size: 15px;
-      column-gap: 0.38em;
-    }
-    .arc-wordmark__word {
-      letter-spacing: 0.026em;
-      margin-inline-end: -0.026em;
+    .arc-lockup__mark img {
+      max-height: 2.25rem; /* 36px */
     }
   }
   /* ≥ 1280 px : l'en-tête passe à 72 px, le logo suit d'un cran
-     (jamais plus : chaque marche reste dans la fourchette +20/30 %). */
+     (jamais plus). */
   @media (min-width: 1280px) {
     .arc-lockup__mark {
-      height: 1.25rem; /* 20px */
+      padding: 5px 12px;
+      border-radius: 0.75rem;
     }
-    .arc-wordmark {
-      font-size: 16px;
+    .arc-lockup__mark img {
+      max-height: 2.375rem; /* 38px */
     }
   }
 
-  /* Encres du lockup — deux états, jamais plus. */
-  .arc-wordmark--ink {
-    color: var(--color-ink);
-  }
-  .arc-wordmark--ink .arc-wordmark__word--red {
-    color: var(--color-red);
-  }
-  .arc-wordmark--ivory {
-    color: var(--color-ivory);
-  }
-  .arc-wordmark--ivory .arc-wordmark__word--red {
-    color: var(--color-red-lift);
-  }
-
-  @media (min-width: 390px) {
-    .arc-wordmark {
-      font-size: 13px;
-      column-gap: 0.36em;
-    }
-  }
-  @media (min-width: 640px) {
-    .arc-wordmark {
-      font-size: 15px;
-      column-gap: 0.38em;
-    }
-    .arc-wordmark__word {
-      letter-spacing: 0.026em;
-      margin-inline-end: -0.026em;
-    }
-  }
-  @media (min-width: 1280px) {
-    .arc-wordmark {
-      font-size: 16px;
-    }
-  }
 
   /* Surface carte premium */
   .panel {
@@ -473,6 +381,45 @@
   /* Pose de la photographie : installation très légère, jamais de zoom permanent. */
   .hero-settle {
     animation: arc-settle 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* Logo complet du hero — seule identification de marque de la
+     zone, centré horizontalement au-dessus de la sur-ligne. Même
+     plaque d'encre que le lockup d'en-tête, respiration plus large ;
+     ratio intrinsèque conservé lui aussi (width/height auto, bornes
+     max) et jamais de taille excessive. */
+  .arc-hero-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 0;
+    padding: 9px 16px;
+    border-radius: var(--radius-xl);
+    background-color: #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .arc-hero-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 3.25rem; /* 52px */
+    max-width: min(64vw, 15rem);
+  }
+  @media (min-width: 640px) {
+    .arc-hero-logo {
+      padding: 11px 20px;
+      border-radius: var(--radius-2xl);
+    }
+    .arc-hero-logo img {
+      max-height: 4rem; /* 64px */
+      max-width: 17rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .arc-hero-logo img {
+      max-height: 4.5rem; /* 72px */
+      max-width: 19rem;
+    }
   }
 }
 
