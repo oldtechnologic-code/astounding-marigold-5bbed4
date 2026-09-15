@@ -290,3 +290,94 @@ par `FleetSearchForm` (`src/components/site/fleet-search.tsx`) :
 - CSS compilé vérifié : plus aucun fond/bordure/ombre sur `.arc-lockup__mark`.
 - Reste à valider à l'œil sur appareil réel (Chromium toujours indisponible ici) :
   rendu du logo à 320 px et composition du bloc hero après retrait de la signature.
+
+---
+
+## 8. Passe du 15/09/2026 (b) — Hero mobile-first : le cadrage photographique repensé smartphone d'abord
+
+Principe directeur du client : **le smartphone est la cible primaire** (320 / 360 / 390 / 430 px).
+Le mobile ne doit pas hériter d'une composition pensée pour le desktop.
+
+### 8.1 Diagnostic — ce que voyait réellement un smartphone
+
+Sous 1024 px, l'ancien hero posait le plan photographique en cadre fixe de 580 px **derrière**
+le bloc éditorial, avec un rembourrage d'image (`pt-180`), un masque de fondu en tête et un
+letterbox d'encre de 380 px. À 390 px, en recomposant exactement les règles CSS (image dans sa
+boîte de contenu 390 × 400 ancrée à 90 % / 50 %, masque, letterbox, voile, raccords), il restait
+de la photographie **une bande d'environ 83 px** (y ≈ 380 → 463) entre la fin du letterbox et le
+haut de la console — la voiture n'apparaissait que par l'amorce de son toit et sa barre LED,
+le reste étant masqué, voilé ou recouvert par la carte de réservation. La promesse
+« premium car-rental » n'était pas portée par le premier écran.
+
+### 8.2 Nouvelle composition mobile (structure du hero)
+
+Sous 1024 px, le hero devient une **pile verticale** dont chaque niveau a un rôle :
+
+1. **Bloc éditorial sur l'encre** (logo → sur-ligne → H1 → sous-titre → deux actions) :
+   zone de lecture calme garantie par construction — contraste ivoire/encre **17,6 : 1**, sans
+   aucun voile à compenser. Le CTA « Réserver maintenant » est visible sans défilement à
+   320 / 360 / 390 / 430 px.
+2. **Bande photographique pleine largeur, dans le flux, immédiatement sous les actions** :
+   la voiture porte la promesse, elle ne rivalise plus avec le texte.
+3. **Console de réservation** inchangée sous le plan.
+
+### 8.3 Le cadrage verrouillé dans un fichier dédié
+
+`public/hero-editorial-mobile.jpg` (708 × 618, 60 Ko) : **recadrage pur** de
+`hero-editorial.jpg` — région source (700, 150) → (1408, 768), aucun ré-étalonnage, aucun
+pixel retouché. Cette région a été choisie par analyse pixel des repères de la scène :
+
+| Repère (coordonnées source 1408 × 768) | Position |
+|---|---|
+| Voiture (ligne de caisse → bas de photo) | x 790-1350, y 301-768 |
+| Barre LED arrière (feux) | x 1003-1295, y 415-442 |
+| Tours de la kasbah | x 1140-1180 et x 1340-1380, y 280-418 |
+| Ciel crépusculaire (zone calme) | y < 280, plus sombre à droite |
+
+La bande porte `aspect-[708/618]` — **exactement le ratio du fichier** : `object-cover` n'a
+donc rien à couper, la voiture est entière **par construction** de 320 à 680 px de large,
+et l'échelle reste constante (~55 % de la source à 390 px — pas de zoom excessif). Le fichier
+est servi par `<picture>` : mobile/tablette télécharge le recadrage (60 Ko contre 133 Ko),
+le desktop (≥ 1024 px) garde le plan large d'origine.
+
+### 8.4 Fondus cinéma, pas de voile massif
+
+Sous 1024 px, la bande ne reçoit plus ni masque ni letterbox : un voile d'unicité à 5 %,
+un fondu de tête (112 px, encre 92 % → 50 % → 0) qui fond le liseré de ciel dans l'encre du
+message, et un fondu de pied (80 px) qui raccorde la caisse à l'encre avant la console.
+Mesuré sur le rendu recomposé : perte de luminance moyenne de la voiture **8 %** (les fondus
+ne touchent que le ciel au-dessus du toit et la base déjà sombre), la barre LED conserve
+51/53 de luminance native.
+
+### 8.5 Paliers supérieurs — le desktop s'adapte, il ne impose plus
+
+- **640-1023 px** : la bande devient une plaque éditoriale centrée (`max-w-680`, alignée sur la
+  largeur de la console) — le cadrage reste verrouillé, la voiture reste entière.
+- **≥ 1024 px** : composition horizontale conservée (texte à gauche sur le dégradé d'encre,
+  voiture à droite), mais les hauteurs de cadre passent de 460/500 à **460 / 520 / 600 / 680 px**
+  (lg / xl / 2xl / ≥ 1800) avec `min-h` du bloc éditorial aligné : l'ancien cadrage coupait la
+  ligne de toit dès ~1700 px de large (à 1920 px, tout le vitrage arrière disparaissait) ;
+  désormais la voiture reste entière jusqu'à 1920 px et au-delà (à 2560 px, recadrage
+  cinématographique assumé sur le haut de caisse — la barre LED reste visible).
+
+### 8.6 Vérifications de cette passe
+
+- `tsc --noEmit` et `next build` : aucune erreur, 21/21 pages ; CSS compilé vérifié
+  (`aspect-ratio: 708/618`, `max-height: 440px`, `sm:max-w-[680px]`, paliers
+  `460/520/600/680`, `min-[1800px]` présent, `lg:m-0` bien après `sm:mx-auto`).
+- **Vérification géométrique exhaustive** (`scripts/verify-hero-crop.py`, simulation exacte
+  d'object-cover/position/aspect/max-h) à 320, 360, 390, 430, 480, 504, 540, 639, 640, 768,
+  1023, 1024, 1280, 1440, 1536, 1799, 1800, 1920, 2560 px : voiture et barre LED **entières**
+  partout (seule réserve : kasbah/liseré de ciel partiellement recadré à 1799 px, toit de
+  caisse à 2560 px — voir §8.5).
+- **Preuves visuelles recomposées** (`scripts/hero-proof.py` → `design-proofs/`) : hero 320 /
+  390 / 430 avec photo réelle, fondus réels, logo réel et ligne de flottaison navigateur ;
+  avant/après 390 px ; desktop 1440 px. À 390 × 844 : toit de voiture à y = 542, flottaison à
+  y = 743 → **79 % de la voiture (toit, lunette, barre LED comprises) au-dessus du pli** ;
+  à 430 × 932 la voiture est entière au-dessus du pli ; à 320 × 568 le CTA reste visible
+  (priorité du brief), la voiture apparaît au premier défilement.
+- Page servie en dev vérifiée : `<picture>` avec source desktop `min-width: 1024px`, image
+  mobile par défaut, la barre LED répond 200 (60 Ko).
+- Reste à valider à l'œil sur appareil réel (Chromium toujours indisponible dans cet
+  environnement) : la teinte exacte des fondus sur écran OLED, et le confort de la plaque
+  680 px sur tablette.

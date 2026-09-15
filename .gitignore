@@ -33,3 +33,6 @@ yarn-error.log*
 
 # TypeScript incremental build
 *.tsbuildinfo
+
+# Preuves visuelles locales (regenerables : python3 scripts/hero-proof.py)
+design-proofs/

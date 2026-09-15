@@ -14,16 +14,27 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 
 // ============================================================
-// HERO — affiche cinématographique : la photographie devient
-// l'élément visuel principal et le moteur de réservation arrive
-// immédiatement sous le message. Sous 1024 px, le plan porte le
-// bloc éditorial : la voiture glisse vers le bas du cadre (son
-// arrière et ses feux restent visibles, la kasbah à droite) sous
-// un letterbox d'encre qui ménage l'espace de lecture du logo et
-// du titre. À partir de 1024 px, le plan devient un bandeau
-// large : le ciel est coupé, la voiture respire à droite,
-// le texte vit à gauche sur un dégradé d'encre. Le rouge reste
-// réservé : filet, tiret de la sur-ligne, CTA principal.
+// HERO — composition MOBILE-FIRST. Le smartphone est la cible
+// primaire (320–430 px) : le bloc éditorial (logo, sur-ligne,
+// H1, deux actions) vit sur une encre calme et parfaitement
+// lisible, puis la photographie arrive IMMÉDIATEMENT sous le
+// message comme une bande pleine largeur : la voiture — entière,
+// feux arrière et kasbah compris — porte la promesse premium,
+// et le moteur de réservation suit. Le cadrage mobile est
+// verrouillé dans le fichier hero-editorial-mobile.jpg (recadrage
+// pur de hero-editorial.jpg, aucun ré-étalonnage) : le ratio de
+// la bande épouse exactement celui du fichier, donc la voiture
+// ne peut jamais être coupée, et le zoom reste constant (~55 %
+// de la source à 390 px). Seuls deux fondus cinéma discrets
+// raccordent la bande à l'encre — aucun voile massif : la
+// voiture garde sa lumière. À partir de 640 px la bande devient
+// une plaque éditoriale centrée (largeur alignée sur la console,
+// max-w 680 px) ; à partir de 1024 px le plan redevient un cadre
+// pleine largeur derrière le texte (voiture à droite, texte à
+// gauche sur un dégradé d'encre) — composition inchangée, avec
+// des hauteurs de cadre qui préservent la ligne de toit jusqu'à
+// 1920 px et plus. Le rouge reste réservé : filet, tiret de la
+// sur-ligne, CTA principal.
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
@@ -31,51 +42,16 @@ export function Hero() {
   const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   return (
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
-      {/* — Plan photographique (voir .arc-hero-frame pour le miroir RTL) — */}
-      <div
-        className="arc-hero-frame absolute inset-x-0 top-0 h-[580px] sm:h-[620px] md:h-[520px] lg:h-[460px] xl:h-[500px]"
-        aria-hidden="true"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        {/* Cadrage mobile du plan photographique : le rembourrage haut de
-            l'image (boîte en border-box — object-fit habille le content-box)
-            abaisse la voiture sous le titre sans zoom excessif ; l'arrière
-            et ses feux restent entiers, la kasbah respire à droite. Le fondu
-            masqué en tête fond la photographie dans l'encre : letterbox
-            cinéma naturel, zone de lecture calme sous le logo. À partir de
-            1024 px, le cadrage d'origine est conservé à l'identique. */}
-        <img
-          src="/hero-editorial.jpg"
-          alt=""
-          decoding="async"
-          fetchPriority="high"
-          className="hero-settle absolute inset-0 h-full w-full bg-ink object-cover object-[90%_50%] pt-[180px] md:object-[50%_100%] md:pt-[200px] lg:pt-0 [mask-image:linear-gradient(to_bottom,transparent_75px,black_265px)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_75px,black_265px)] lg:[mask-image:none] lg:[-webkit-mask-image:none]"
-        />
-        {/* Voile d'unicité — très léger, l'étalonnage reste lisible */}
-        <div className="absolute inset-0 bg-ink/6" />
-        {/* < 1024 px : letterbox d'encre en tête — fondu doux en plusieurs
-             paliers qui ménage la zone de lecture du titre jusqu'au bandeau
-             de ciel lumineux, sans assombrir la voiture ni le bas du plan */}
-        <div className="absolute inset-x-0 top-0 h-[380px] md:h-[340px] bg-[linear-gradient(180deg,#0a0a0ad9_0%,#0a0a0a85_30%,#0a0a0a66_55%,#0a0a0a4f_75%,#0a0a0a2e_90%,transparent_100%)] lg:hidden" />
-        {/* < 1024 px : raccord du plan avec l'encre, au ras de la console —
-             allégé pour garder reflets et feux arrière lisibles */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink via-ink/40 to-transparent lg:hidden" />
-        {/* ≥ 1024 px : letterbox discret sous l'en-tête fixe */}
-        <div className="absolute inset-x-0 top-0 hidden h-24 bg-gradient-to-b from-ink/80 to-transparent lg:block" />
-        {/* ≥ 1024 px : dégradé éditorial côté texte — il s'arrête avant la
-             voiture, qui garde toute sa lumière à droite du plan */}
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,0.9)_38%,rgba(10,10,10,0.58)_55%,rgba(10,10,10,0.08)_70%,transparent_82%)] lg:block" />
-        {/* ≥ 1024 px : raccord du bas du plan avec la zone moteur */}
-        <div className="absolute inset-x-0 bottom-0 hidden h-24 bg-gradient-to-t from-ink via-ink/35 to-transparent lg:block" />
-      </div>
-
       {/* Signature de marque : une seule ligne rouge */}
       <div className="absolute inset-x-0 top-0 z-10 h-0.5 rule-red opacity-90" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10 xl:pb-12">
-        {/* — Bloc éditorial : sur-ligne, H1 sur deux lignes, texte court, deux
-             actions — rien de plus : la photographie porte le bas du cadre. — */}
-        <div className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.5rem)] lg:min-h-[460px] lg:pt-[calc(var(--header-h)+2rem)] xl:min-h-[500px]">
+      {/* — Bloc éditorial : sur-ligne, H1 sur deux lignes, texte court, deux
+           actions — posé sur l'encre : zone de lecture calme garantie, sans
+           voile sur une photographie. La min-h suit la hauteur du cadre du
+           plan à partir de 1024 px pour que la console n'empiète jamais sur
+           la voiture. — */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.5rem)] lg:min-h-[460px] lg:pt-[calc(var(--header-h)+2rem)] xl:min-h-[520px] 2xl:min-h-[600px] min-[1800px]:min-h-[680px]">
           {/* Logo complet — seule identification de marque du hero, centré
               horizontalement au-dessus de la sur-ligne. Aucun texte de
               marque répété : le lettrage du fichier porte le nom.
@@ -129,8 +105,8 @@ export function Hero() {
               </Button>
             </Link>
             {/* Action secondaire : toujours plus discrète que le CTA rouge,
-                mais posée sur un fond réellement rempli — sur la photographie
-                sombre, une bordure à 15 % seule rendait le libellé illisible. */}
+                mais posée sur un fond réellement rempli — sur l'encre du hero,
+                une bordure à 15 % seule rendait le libellé illisible. */}
             <Link href="/vehicules" className="min-w-0 min-[420px]:shrink-0">
               <span className="flex h-11 w-full items-center justify-center rounded-full border border-white/35 bg-white/[0.22] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[2px] transition-colors duration-200 hover:border-white/55 hover:bg-white/[0.3] hover:text-white min-[420px]:h-12 min-[420px]:w-auto sm:h-13">
                 {t.hero.ctaSecondary}
@@ -138,11 +114,63 @@ export function Hero() {
             </Link>
           </div>
         </div>
+      </div>
 
-        {/* — Moteur de réservation : posé immédiatement sous le message.
-             Carte console sous 1024 px, barre de recherche au-dessus.
-             La logique (période + lieux → recherche de disponibilité → choix
-             du véhicule dans les résultats) vit dans FleetSearchForm. — */}
+      {/* — Plan photographique (voir .arc-hero-frame pour le miroir RTL).
+           MOBILE D'ABORD : sous 1024 px, le plan est une bande DANS LE FLUX,
+           posée entre les actions et la console — la voiture soutient le
+           message au lieu de rivaliser avec lui. Le fichier dédié
+           hero-editorial-mobile.jpg (708 × 618, recadrage pur de la scène
+           éditoriale : voiture entière, barre LED, kasbah, liseré de ciel)
+           verrouille le cadrage : le ratio aspect-[708/618] de la bande est
+           exactement celui du fichier, donc object-cover ne coupe RIEN —
+           ni les flancs, ni le toit, ni les feux — de 320 à 680 px de large,
+           et le zoom reste constant (~55 % de la source à 390 px). À partir
+           de 640 px la bande devient une plaque éditoriale centrée, alignée
+           sur la largeur de la console (max-w 680 px). À partir de 1024 px,
+           le même conteneur devient le cadre plein écran d'origine (fichier
+           source complet servi par <picture>) : voiture à droite, texte à
+           gauche sur un dégradé d'encre, ligne de toit préservée jusqu'à
+           1920 px et plus grâce aux hauteurs 460 / 520 / 600 / 680. — */}
+      <div
+        className="arc-hero-frame relative z-0 mt-4 aspect-[708/618] max-h-[440px] overflow-hidden sm:mx-auto sm:mt-5 sm:max-h-none sm:max-w-[680px] lg:absolute lg:inset-x-0 lg:top-0 lg:z-0 lg:m-0 lg:max-h-none lg:max-w-none lg:aspect-auto lg:h-[460px] xl:h-[520px] 2xl:h-[600px] min-[1800px]:h-[680px]"
+        aria-hidden="true"
+      >
+        <picture>
+          {/* Chaque appareil télécharge le cadrage qui lui correspond :
+              mobile/tablette = le recadrage dédié (60 Ko), desktop = le
+              plan large d'origine. */}
+          <source media="(min-width: 1024px)" srcSet="/hero-editorial.jpg" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero-editorial-mobile.jpg"
+            alt=""
+            decoding="async"
+            fetchPriority="high"
+            className="hero-settle absolute inset-0 h-full w-full bg-ink object-cover object-[50%_100%]"
+          />
+        </picture>
+        {/* < 1024 px : deux fondus cinéma discrets seulement — la photographie
+             garde sa lumière, la voiture n'est jamais assombrie ; le fondu de
+             tête fond le liseré de ciel dans l'encre du message, celui de pied
+             raccorde la caisse à l'encre avant la console. */}
+        <div className="absolute inset-0 bg-ink/5 lg:hidden" />
+        <div className="absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,rgba(10,10,10,0.92)_0%,rgba(10,10,10,0.5)_46%,transparent_100%)] lg:hidden" />
+        <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(0deg,rgba(10,10,10,0.75)_0%,rgba(10,10,10,0.28)_55%,transparent_100%)] lg:hidden" />
+        {/* ≥ 1024 px : letterbox discret sous l'en-tête fixe + dégradé
+             éditorial côté texte — il s'arrête avant la voiture, qui garde
+             toute sa lumière à droite du plan. */}
+        <div className="absolute inset-0 hidden bg-ink/6 lg:block" />
+        <div className="absolute inset-x-0 top-0 hidden h-24 bg-gradient-to-b from-ink/80 to-transparent lg:block" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#0a0a0a_0%,rgba(10,10,10,0.9)_38%,rgba(10,10,10,0.58)_55%,rgba(10,10,10,0.08)_70%,transparent_82%)] lg:block" />
+        <div className="absolute inset-x-0 bottom-0 hidden h-24 bg-gradient-to-t from-ink via-ink/35 to-transparent lg:block" />
+      </div>
+
+      {/* — Moteur de réservation : posé immédiatement sous le plan.
+           Carte console sous 1024 px, barre de recherche au-dessus.
+           La logique (période + lieux → recherche de disponibilité → choix
+           du véhicule dans les résultats) vit dans FleetSearchForm. — */}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10 xl:pb-12">
         <div id="reservation" className="relative mt-5 w-full min-w-0 scroll-mt-24 sm:mt-6 lg:mt-7">
           <div className="mx-auto max-w-[680px] overflow-hidden rounded-2xl bg-warm-white text-foreground shadow-deep ring-1 ring-black/10 md:max-w-none">
             <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3">
