@@ -2,9 +2,8 @@
 
 import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
-import { Check, CalendarCheck, MapPin, Loader2, TriangleAlert, Gauge, ReceiptText, ArrowRight } from "lucide-react";
-import { formatSlug, cn } from "@/lib/utils";
+import { Check, MapPin, Loader2, TriangleAlert, Gauge, ReceiptText } from "lucide-react";
+import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { vehicleOptions } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -18,11 +17,6 @@ import { isVehicleBookable } from "@/lib/vehicle-status";
 function optionLabel(id: string, t: any): string {
   const opt = vehicleOptions.find((o) => o.id === id);
   return t?.booking?.optionLabels?.[id] ?? (opt ? opt.label : id);
-}
-
-// ---------- Petit utilitaire local (client-safe) ----------
-function slug(vehicle: PublicVehicle) {
-  return formatSlug(vehicle.brand, vehicle.model);
 }
 
 function buildISO(date: string, time: string) {
@@ -40,121 +34,10 @@ function toDateInput(d: Date): string {
 }
 
 // ============================================================
-// FORMULAIRE RAPIDE — console du hero (recherche → réservation)
-// ============================================================
-export function VehicleSearchForm({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t } = useI18n();
-  const router = useRouter();
-  const locations = t.booking.pickupLocations;
-  const bookableVehicles = vehicles.filter((v) => isVehicleBookable(v.status));
-  const [vehicleId, setVehicleId] = useState(bookableVehicles[0]?.id || "");
-  const [startDate, setStartDate] = useState(toDateInput(new Date()));
-  const [endDate, setEndDate] = useState(toDateInput(addDays(new Date(), 2)));
-  const [startTime, setStartTime] = useState("09:00");
-  const [endTime, setEndTime] = useState("09:00");
-  const [pickup, setPickup] = useState(locations[0]);
-  const [dropoff, setDropoff] = useState(locations[0]);
-
-  const vehicle = bookableVehicles.find((v) => v.id === vehicleId) || bookableVehicles[0];
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!vehicle) return;
-    const params = new URLSearchParams({
-      start: buildISO(startDate, startTime),
-      end: buildISO(endDate, endTime),
-      pickup: pickup,
-      dropoff: dropoff,
-    });
-    router.push(`/reservation/${slug(vehicle)}?${params.toString()}`);
-  };
-
-  const labelCls = "mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint";
-  // Les champs date/heure restent lisibles dès 320px : interlignage serré,
-  // largeur minimale nulle, jamais de débordement du champ. En barre xl,
-  // le rembourrage se resserre pour que jj/mm/aaaa tienne dans sa cellule.
-  const fieldCls = "min-w-0 text-[13.5px] xl:px-2.5";
-
-  if (bookableVehicles.length === 0) {
-    return (
-      <div className="p-5 text-center sm:p-6" role="status">
-        <p className="font-display text-sm font-bold text-foreground">{t.common.noVehicle}</p>
-        <Link href="/contact" className="mt-3 inline-flex min-h-10 items-center text-sm font-semibold text-red hover:text-red-deep">
-          {t.contact.send}
-        </Link>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="p-4 sm:p-5">
-      {/* Console < 1024px (carte 2 colonnes) → barre de réservation
-          768px+ (3 lignes) → barre une ligne 1280px+. Seule la grille
-          change : champs, états et soumission sont identiques. */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-12 md:gap-3 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1.05fr)_minmax(0,1.05fr)_minmax(0,0.85fr)_minmax(0,0.62fr)_minmax(0,0.85fr)_minmax(0,0.62fr)_auto]">
-        <div className="col-span-2 min-w-0 md:order-1 md:col-span-4 xl:col-span-1">
-          <FieldLabel htmlFor="hero-vehicle" className={labelCls}>{t.booking.vehicle}</FieldLabel>
-          <Select id="hero-vehicle" value={vehicleId} onChange={(e) => setVehicleId(e.target.value)} aria-label={t.booking.vehicle} selectClassName="truncate">
-            {bookableVehicles.map((v) => (
-              <option key={v.id} value={v.id}>
-                {v.brand} {v.model} · {v.category.name} · {formatMAD(v.category.basePriceDay)}
-                {t.common.jul}
-              </option>
-            ))}
-          </Select>
-        </div>
-
-        <div className="min-w-0 md:order-4 md:col-span-3 xl:col-span-1">
-          <FieldLabel htmlFor="hero-start-date" className={labelCls}>{t.booking.depart}</FieldLabel>
-          <Input id="hero-start-date" type="date" className={fieldCls} value={startDate} min={toDateInput(new Date())} onChange={(e) => setStartDate(e.target.value)} aria-label={t.booking.startDate} />
-        </div>
-        <div className="min-w-0 md:order-5 md:col-span-3 xl:col-span-1">
-          <FieldLabel htmlFor="hero-start-time" className={labelCls}>{t.booking.startHour}</FieldLabel>
-          <Input id="hero-start-time" type="time" className={fieldCls} value={startTime} onChange={(e) => setStartTime(e.target.value)} aria-label={t.booking.startTime} />
-        </div>
-        <div className="min-w-0 md:order-6 md:col-span-3 xl:col-span-1">
-          <FieldLabel htmlFor="hero-end-date" className={labelCls}>{t.booking.returnDate}</FieldLabel>
-          <Input id="hero-end-date" type="date" className={fieldCls} value={endDate} min={startDate} onChange={(e) => setEndDate(e.target.value)} aria-label={t.booking.endDate} />
-        </div>
-        <div className="min-w-0 md:order-7 md:col-span-3 xl:col-span-1">
-          <FieldLabel htmlFor="hero-end-time" className={labelCls}>{t.booking.endHour}</FieldLabel>
-          <Input id="hero-end-time" type="time" className={fieldCls} value={endTime} onChange={(e) => setEndTime(e.target.value)} aria-label={t.booking.endTime} />
-        </div>
-
-        <div className="col-span-2 min-w-0 sm:col-span-1 md:order-2 md:col-span-4 xl:col-span-1">
-          <FieldLabel htmlFor="hero-pickup" className={labelCls}>{t.booking.pickup}</FieldLabel>
-          <Select id="hero-pickup" value={pickup} onChange={(e) => setPickup(e.target.value)} aria-label={t.booking.pickup} selectClassName="truncate">
-            {locations.map((l) => (
-              <option key={l} value={l}>{l}</option>
-            ))}
-          </Select>
-        </div>
-        <div className="col-span-2 min-w-0 sm:col-span-1 md:order-3 md:col-span-4 xl:col-span-1">
-          <FieldLabel htmlFor="hero-dropoff" className={labelCls}>{t.booking.dropoff}</FieldLabel>
-          <Select id="hero-dropoff" value={dropoff} onChange={(e) => setDropoff(e.target.value)} aria-label={t.booking.dropoff} selectClassName="truncate">
-            {locations.map((l) => (
-              <option key={l} value={l}>{l}</option>
-            ))}
-          </Select>
-        </div>
-
-        <Button
-          type="submit"
-          variant="primary"
-          size="lg"
-          className="col-span-2 mt-4 w-full md:order-8 md:col-span-12 md:mt-3 xl:col-span-1 xl:mt-0 xl:h-[42px] xl:w-auto xl:self-end xl:px-5"
-        >
-          <CalendarCheck className="h-4.5 w-4.5" strokeWidth={2.2} />
-          {t.booking.bookBtn}
-          <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
-        </Button>
-      </div>
-    </form>
-  );
-}
-
-// ============================================================
-// FORMULAIRE COMPLET — page réservation (logique inchangée)
+// FORMULAIRE COMPLET — page réservation
+// Le choix du véhicule et la recherche de disponibilité ont lieu en amont,
+// sur l'accueil (voir components/site/fleet-search.tsx) : cette page reçoit
+// un véhicule déjà sélectionné + une période, et poursuit la réservation.
 // ============================================================
 export function BookingForm({
   vehicle,

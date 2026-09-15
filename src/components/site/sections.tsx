@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight, ChevronDown, Star, PhoneCall, MapPin, Phone, Mail, Clock } from "lucide-react";
 import { advantages, services, bookingProcess } from "@/lib/content";
-import { VehicleSearchForm } from "@/components/site/booking-form";
+import { FleetSearchForm } from "@/components/site/fleet-search";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -23,9 +23,8 @@ import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 // le texte vit à gauche sur un dégradé d'encre. Le rouge reste
 // réservé : filet, tiret de la sur-ligne, CTA principal.
 // ============================================================
-export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
+export function Hero() {
   const { t } = useI18n();
-  const liveVehicles = useLiveVehicles(vehicles);
   // Décalage d'apparition (une seule fois, jamais permanent).
   const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   return (
@@ -62,7 +61,8 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
       <div className="absolute inset-x-0 top-0 z-10 h-0.5 rule-red opacity-90" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-6 sm:px-6 sm:pb-8 lg:px-8 lg:pb-10 xl:pb-12">
-        {/* — Bloc éditorial : sur-ligne, H1 sur deux lignes, texte court, CTA, signature — */}
+        {/* — Bloc éditorial : sur-ligne, H1 sur deux lignes, texte court, deux
+             actions — rien de plus : la photographie porte le bas du cadre. — */}
         <div className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.5rem)] lg:min-h-[460px] lg:pt-[calc(var(--header-h)+2rem)] xl:min-h-[500px]">
           <p
             className="hero-rise arc-hero-tracked flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ivory/75"
@@ -97,37 +97,21 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
                 <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
               </Button>
             </Link>
-            {/* Action secondaire : volontairement plus discrète que le CTA rouge */}
+            {/* Action secondaire : toujours plus discrète que le CTA rouge,
+                mais posée sur un fond réellement rempli — sur la photographie
+                sombre, une bordure à 15 % seule rendait le libellé illisible. */}
             <Link href="/vehicules" className="min-w-0 min-[420px]:shrink-0">
-              <span className="flex h-11 w-full items-center justify-center rounded-full border border-white/15 px-6 text-sm font-semibold text-ivory/75 transition-colors duration-200 hover:border-white/35 hover:text-white min-[420px]:h-12 min-[420px]:w-auto sm:h-13">
+              <span className="flex h-11 w-full items-center justify-center rounded-full border border-white/35 bg-white/[0.22] px-6 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-[2px] transition-colors duration-200 hover:border-white/55 hover:bg-white/[0.3] hover:text-white min-[420px]:h-12 min-[420px]:w-auto sm:h-13">
                 {t.hero.ctaSecondary}
               </span>
             </Link>
           </div>
-
-          {/* Signature de marque : le nom porte, la phrase signe — jamais l'inverse */}
-          <div
-            className="hero-rise mt-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-t border-white/12 pt-4 sm:mt-6 sm:pt-5 lg:max-w-[560px] xl:max-w-[620px]"
-            style={delay(340)}
-          >
-            <div className="min-w-0">
-              <p className="arc-hero-tracked font-display text-[10.5px] font-bold uppercase tracking-[0.24em] text-ivory/85">
-                {t.hero.brandName}
-              </p>
-              <p className="mt-1.5 text-[12px] font-medium tracking-[0.04em] text-ivory/70">
-                {t.hero.tagline}
-              </p>
-            </div>
-            <p className="arc-hero-tracked shrink-0 pb-0.5 text-[11px] font-medium tracking-[0.08em] text-ivory/60">
-              {t.hero.geo}
-            </p>
-          </div>
         </div>
 
         {/* — Moteur de réservation : posé immédiatement sous le message.
-             Carte console sous 1024 px, barre de réservation au-dessus.
-             La logique (champs, états, soumission) vit dans VehicleSearchForm
-             et n'est pas modifiée — seul l'habillage change. — */}
+             Carte console sous 1024 px, barre de recherche au-dessus.
+             La logique (période + lieux → recherche de disponibilité → choix
+             du véhicule dans les résultats) vit dans FleetSearchForm. — */}
         <div id="reservation" className="relative mt-5 w-full min-w-0 scroll-mt-24 sm:mt-6 lg:mt-7">
           <div className="mx-auto max-w-[680px] overflow-hidden rounded-2xl bg-warm-white text-foreground shadow-deep ring-1 ring-black/10 md:max-w-none">
             <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3">
@@ -139,7 +123,7 @@ export function Hero({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {t.hero.live}
               </p>
             </div>
-            <VehicleSearchForm vehicles={liveVehicles} />
+            <FleetSearchForm />
           </div>
         </div>
       </div>

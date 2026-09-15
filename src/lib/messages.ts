@@ -250,6 +250,20 @@ export interface Dictionary {
     selecting: string;
     bookBtn: string;
     errorDates: string;
+    /** Moteur de recherche du hero : dates + lieux → liste des véhicules libres. */
+    searchBtn: string;
+    searching: string;
+    searchError: string;
+    retry: string;
+    resultsTitle: string;
+    resultsEmptyTitle: string;
+    resultsEmptyDesc: string;
+    chooseVehicle: string;
+    editSearch: string;
+    staleNotice: string;
+    priceForPeriod: string;
+    exclOptions: string;
+    oneWayNote: string;
     vehicle: string;
     depart: string;
     retour: string;
@@ -624,6 +638,20 @@ export const fr: Dictionary = {
     selecting: "Sélectionnez vos options",
     bookBtn: "Réserver",
     errorDates: "La date de retour doit être après la date de départ.",
+    searchBtn: "Rechercher",
+    searching: "Recherche des disponibilités…",
+    searchError: "La recherche a échoué. Réessayez ou contactez-nous.",
+    retry: "Réessayer",
+    resultsTitle: "Véhicules disponibles",
+    resultsEmptyTitle: "Aucun véhicule libre sur cette période",
+    resultsEmptyDesc:
+      "Élargissez les dates ou changez de lieu de prise en charge. Vous pouvez aussi explorer toute la flotte.",
+    chooseVehicle: "Choisir ce véhicule",
+    editSearch: "Modifier la recherche",
+    staleNotice: "Vos critères ont changé — relancez la recherche pour une disponibilité à jour.",
+    priceForPeriod: "Total de la période",
+    exclOptions: "hors options",
+    oneWayNote: "Restitution dans un lieu différent : aller simple à confirmer par l'agence.",
     vehicle: "Véhicule",
     depart: "Départ",
     retour: "Retour",
@@ -1006,6 +1034,20 @@ export const ar: Dictionary = {
     selecting: "اختر خياراتك",
     bookBtn: "احجز",
     errorDates: "يجب أن يكون تاريخ العودة بعد تاريخ الانطلاق.",
+    searchBtn: "بحث",
+    searching: "جارٍ البحث عن التوفر…",
+    searchError: "فشل البحث. أعد المحاولة أو تواصل معنا.",
+    retry: "إعادة المحاولة",
+    resultsTitle: "سيارات متاحة",
+    resultsEmptyTitle: "لا توجد سيارة متاحة في هذه الفترة",
+    resultsEmptyDesc:
+      "وسّع التواريخ أو غيّر مكان الاستلام. يمكنك أيضًا تصفح الأسطول بالكامل.",
+    chooseVehicle: "اختر هذه السيارة",
+    editSearch: "تعديل البحث",
+    staleNotice: "تغيّرت معاييرك — أعد البحث للحصول على توفر محدّث.",
+    priceForPeriod: "إجمالي الفترة",
+    exclOptions: "بدون خيارات",
+    oneWayNote: "الإعادة في مكان مختلف: رسوم الاتجاه الواحد تحتاج تأكيد الوكالة.",
     vehicle: "المركبة",
     depart: "الانطلاق",
     retour: "العودة",
