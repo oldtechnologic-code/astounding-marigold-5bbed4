@@ -1,4 +1,5 @@
 import { q, qOne } from "./db";
+import { isVehicleBookable } from "./vehicle-status";
 import {
   categoriesSeed,
   vehiclesSeed,
@@ -11,6 +12,7 @@ import { vehicleSlug } from "./utils";
 import { buildVehicleDescription } from "./vehicle-description";
 import { notifyNewReservation } from "./notifications";
 import { computeOptionsTotal, describeOptions } from "./options";
+import { PICKUP_HOUR } from "./types";
 import type {
   Agency,
   VehicleCategory,
@@ -19,6 +21,8 @@ import type {
   PublicReservation,
   BookingInput,
   PricingResult,
+  AvailabilityResult,
+  AvailabilitySort,
 } from "./types";
 
 // ============================================================
@@ -411,6 +415,110 @@ export function computePricing(
   const depositAmount = Math.round(dailyPriceHT * 2);
 
   return { days, dailyPriceHT, subtotalHT, optionsHT, totalHT, tvaRate, tvaAmount, totalTTC, depositAmount };
+}
+
+// ============================================================
+// RECHERCHE DE DISPONIBILITÉ — toute la flotte sur une période
+// ============================================================
+/**
+ * Période calendaire → bornes réelles + nombre de jours.
+ * Le formulaire d'accueil ne demande plus d'heure : une journée de location
+ * vaut une journée calendaire, ouverte et refermée à la même heure
+ * conventionnelle (PICKUP_HOUR). C'est le seul moyen de rester cohérent avec
+ * computePricing() (qui raisonne en millisecondes) sans inventer d'horaires.
+ */
+export function periodBounds(
+  startDate: string,
+  endDate: string
+): { start: Date; end: Date; days: number } | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return null;
+  const [sy, sm, sd] = startDate.split("-").map(Number);
+  const [ey, em, ed] = endDate.split("-").map(Number);
+  const start = new Date(Date.UTC(sy, sm - 1, sd, PICKUP_HOUR));
+  const end = new Date(Date.UTC(ey, em - 1, ed, PICKUP_HOUR));
+  const days = Math.round((end.getTime() - start.getTime()) / 86_400_000);
+  if (!Number.isFinite(days) || days < 1) return null;
+  return { start, end, days };
+}
+
+/** Identifiants des véhicules immobilisés par une réservation active sur [start, end[. */
+async function busyVehicleIds(start: Date, end: Date): Promise<Set<string>> {
+  try {
+    const rows = await q<{ id: string }>(
+      `SELECT DISTINCT "vehicleId" AS id FROM "Reservation"
+       WHERE status IN ${ACTIVE_STATUSES}
+         AND NOT ("endDate" <= $1 OR "startDate" >= $2)`,
+      [start, end]
+    );
+    return new Set(rows.map((r) => r.id));
+  } catch {
+    // Repli démo : mêmes règles d'intervalle que checkAvailability()
+    const ids = new Set<string>();
+    for (const r of demoStore.reservations.values()) {
+      if (!["pending", "confirmed", "active"].includes(r.status)) continue;
+      const s = new Date(r.startDate).getTime();
+      const e = new Date(r.endDate).getTime();
+      if (!(e <= start.getTime() || s >= end.getTime())) ids.add(r.vehicleId);
+    }
+    return ids;
+  }
+}
+
+/**
+ * Recherche de disponibilité sur la flotte — un seul aller-retour en base.
+ *
+ * Filtrage, dans l'ordre :
+ *  1. véhicule louable — `isVehicleBookable`, la règle d'action déjà utilisée
+ *     par les cartes de flotte ET par le garde de la page de réservation : un
+ *     résultat proposé ici ne peut donc pas être refusé ensuite ;
+ *  2. absence de réservation active sur [start, end[ (une requête groupée,
+ *     pas N requêtes de disponibilité) ;
+ *  3. tarification de la période par véhicule (computePricing, remises 3-6 j
+ *     et 7 j+ incluses) → c'est le prix AFFICHÉ, hors options.
+ *
+ * Un véhicule marqué « en location » dans l'application de gestion reste
+ * invisible tant que l'agence ne l'a pas remis en « available » : le site
+ * n'invente jamais une remise en service.
+ *
+ * Les lieux ne filtrent pas la flotte : le modèle de l'agence ne rattache
+ * aucun véhicule à un point de prise en charge. Ils sont transmis au tunnel de
+ * réservation (où l'aller simple est traité comme une demande à confirmer) et
+ * signalés au client quand la restitution change de lieu.
+ *
+ * Tri par défaut : total TTC croissant, puis millésime le plus récent.
+ */
+export async function searchFleetAvailability(
+  start: Date,
+  end: Date,
+  sort: AvailabilitySort = "price_asc"
+): Promise<{ fleetCount: number; busyCount: number; results: AvailabilityResult[] }> {
+  const fleet = (await getVehicles({ includeUnavailable: true })).filter((v) =>
+    isVehicleBookable(v.status)
+  );
+  const busy = await busyVehicleIds(start, end);
+
+  const kept = fleet.filter((v) => !busy.has(v.id));
+  const busyCount = fleet.length - kept.length;
+
+  const results: AvailabilityResult[] = kept.map((vehicle) => {
+    const { plate: _plate, ...pub } = vehicle;
+    return { vehicle: pub, pricing: computePricing(vehicle.category, start, end) };
+  });
+
+  if (sort === "price_desc") {
+    results.sort((a, b) => b.pricing.totalTTC - a.pricing.totalTTC);
+  } else if (sort === "year_desc") {
+    results.sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.totalTTC - b.pricing.totalTTC);
+  } else {
+    results.sort(
+      (a, b) =>
+        a.pricing.totalTTC - b.pricing.totalTTC ||
+        b.vehicle.year - a.vehicle.year ||
+        `${a.vehicle.brand}${a.vehicle.model}`.localeCompare(`${b.vehicle.brand}${b.vehicle.model}`)
+    );
+  }
+
+  return { fleetCount: fleet.length, busyCount, results };
 }
 
 // ============================================================

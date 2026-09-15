@@ -14,7 +14,7 @@ statuts et disponibilités proviennent tous de la base ou des fichiers de repli 
 |---|---|
 | Direction artistique noir / ivoire / blanc chaud / rouge `#C8101E` | **Conservée.** Palette déjà disciplinée : aucune couleur ajoutée. |
 | Structure de la page d'accueil (Hero → Stats → Flotte → Avantages → Services → Process → Avis → FAQ → Contact → CTA) | **Conservée**, aucun bloc ajouté ni supprimé. |
-| Logique de réservation, API, base de données, ISR 60 s, repli hors-ligne | **Intacte.** Aucun changement de contrat. |
+| Logique de réservation, API, base de données, ISR 60 s, repli hors-ligne | **Intacte** lors de l'audit — le flux de l'accueil a depuis été refondu en « recherche puis choix » (voir §7.5). |
 | Drapeau de marque « filet rouge » en haut des bandeaux | **Conservé**, généralisé comme signature unique. |
 | Typographie (Manrope display + Inter interface + Jost wordmark + Tajawal arabe) | **Conservée.** |
 | Bilingue FR / AR avec RTL | **Conservé et complété** (voir §5). |
@@ -51,7 +51,9 @@ l'en-tête, le pied de page et le portail de signature. Le logo officiel n'est j
 recadré, jamais étiré : hauteur imposée, largeur déduite du ratio intrinsèque
 (`height: 100%; width: auto; object-fit: contain`). Le crénage du wordmark a été resserré
 (0,07–0,12 em → 0,022 em) pour retrouver l'approche du lettrage réellement dessiné dans
-le logo, et la taille suit une échelle mobile maîtrisée (30 → 42 px).
+le logo, et la taille suit une échelle mobile maîtrisée (30 → 42 px de plaque).
+**Reprise en §7.1–7.2 :** la plaque a été supprimée (le fond du fichier n'était pas
+transparent mais peint) et l'échelle est désormais mesurée sur le dessin lui-même.
 
 ### 2.3 Risque de débordement horizontal à 320 px
 Trois causes réelles, toutes corrigées :
@@ -200,3 +202,91 @@ visuel) — non réalisée pour ne pas alourdir le diff sur vingt champs.
 > contraintes de mise en page (largeurs minimales, comportement de grille, contenu non
 > sécable) plutôt que par capture d'écran. Un contrôle visuel final sur appareil réel
 > (320 px, puis 390 px) reste conseillé.
+
+---
+
+## 7. Passe du 15/09/2026 — logo d'en-tête, CTA du hero, flux de réservation
+
+Demande client en cinq points sur la page d'accueil. **Elle remplace la ligne
+« Logique de réservation … Intacte » du §1** : le contrat de réservation côté
+accueil change de forme (les routes d'écriture, elles, sont inchangées).
+
+### 7.1 Taille du logo (+20 à +30 %)
+
+L'échelle du lockup était **mesurée sur la plaque, pas sur le dessin** : le fichier
+`arc-logo.png` contenait 47 % de hauteur morte (2046 × 768 pour un dessin de
+1927 × 406), si bien qu'une plaque de 40 px n'affichait qu'un logo de **14,8 px**.
+Après recadrage du fichier, la hauteur de `.arc-lockup__mark` *est* la hauteur du
+dessin. Échelle retenue, caisse par caisse : **15 / 17 / 18 / 19 / 20 px**
+(320 / 340 / 390 / 480 / ≥1280), soit +21 % à +29 % de dessin visible, ratio
+intrinsèque conservé (largeur déduite, jamais étirée).
+
+### 7.2 Fond du logo — le diagnostic client était incomplet, le résultat est bon
+
+Le cadre blanc/gris ne venait **pas** du CSS seul : `arc-logo.png` était un PNG
+**RGB sans canal alpha** (color type 2) dont le damier « transparence » avait été
+**peint dans les pixels**. Retirer le fond de la règle CSS n'aurait donc rien donné.
+
+- CSS : `.arc-lockup__mark` est vidé de `background-color`, `background-image`,
+  `border`, `border-radius`, `padding` et `box-shadow` — plus que jamais une plaque,
+  un simple crochet de dimensionnement (`line-height: 0` + `align-items: center`
+  pour le centrage vertical, mobile et desktop).
+- Fichier : `public/arc-logo.png` est remplacé par une version **RGBA à fond
+  réellement transparent** (flood-fill du damier + poches closes, dé-mélange du
+  fringe anti-aliasé contre la couleur de fond estimée, recadrage à l'emprise).
+  Aucun pixel du dessin n'est retouché : 82 % de la surface devient transparente.
+  Poids : 1 199 Ko → **292 Ko**.
+
+### 7.3 Bouton « Explorer la flotte »
+
+Il n'avait **aucun** fond (bordure `white/15` seule sur la photographie) — d'où sa
+quasi-invisibilité. Il reçoit `bg-white/[0.22]`, une bordure `white/35` et un voile
+`backdrop-blur-[2px]` ; survol à 30 %. Le texte passe à `text-white` plein :
+contraste ≈ 6,5:1 sur l'encre du hero, lisibilité retrouvée sans competing avec le
+CTA rouge (qui reste la seule action saturée de l'écran).
+
+### 7.4 Texte superposé du hero supprimé
+
+Le bloc « AHMED RED CARS / La route, c'est nous. » posé sur la voiture a été retiré
+**avec le filet supérieur et la géographie « Rabat-Salé · Maroc »** qui partageaient
+le même conteneur (un libellé orphelin dans une bordure de 1 px n'aurait rien signé).
+Le lockup de l'en-tête et le wordmark Jost restent intacts.
+
+### 7.5 Nouveau flux de réservation (accueil)
+
+`VehicleSearchForm` (choix du véhicule + heures + « Réserver » direct) est remplacé
+par `FleetSearchForm` (`src/components/site/fleet-search.tsx`) :
+
+- champs : **Départ, Retour** (dates seules), **Lieu de prise en charge**,
+  **Lieu de restitution** — sélecteur de véhicule et deux champs d'heure supprimés ;
+- le bouton **Rechercher** appelle `GET /api/public/search` (nouvelle route de
+  lecture, `src/app/api/public/search/route.ts`) qui renvoie les véhicules **libres
+  sur la période demandée**, tarifiés pour cette période ;
+- le client choisit **dans les résultats** (image, catégorie, boîte, places,
+  carburant, total de la période, prix/jour, statut) puis poursuit sur
+  `/reservation/[slug]?start&end&pickup&dropoff` — le tunnel existant (options,
+  coordonnées, prix, signature) est **inchangé** et reçoit 10 h comme heure
+  conventionnelle de prise en charge/restitution ;
+- données et filtrage : voir l'en-tête de `repo.searchFleetAvailability()` — une
+  seule requête d'occupation groupée (pas N appels de disponibilité), statut louable
+  aligné sur `isVehicleBookable` pour qu'un résultat proposé ne puisse pas être
+  refusé à l'étape suivante, tri TTC croissant, filtre catégorie + tri appliqués
+  localement à la réponse uniquement ;
+- garde-fous : retour < départ bloqué côté champ **et** côté serveur (400), durée
+  plafonnée à 365 jours, limite de débit 40 recherches/min/IP, résultats marqués
+  « à relancer » dès qu'un critère change, repli explicite en cas d'échec réseau
+  (jamais de disponibilité inventée dans le navigateur).
+
+### 7.6 Vérifications de cette passe
+
+- `tsc --noEmit` et `next build` : aucun avertissement, 21/21 pages.
+- `GET /api/public/search` : 10 véhicules libres (flotte seed), le véhicule réservé
+  aux mêmes dates est **exclu**, réapparaît sur une période non chevauchante ;
+  `400` sur dates identiques/inversées/mal formées, `400` au-delà de 365 jours.
+- Test du composant dans un DOM (jsdom + React 19 `act`) : champs initiaux, URL
+  appelée, nombre de cartes, href de reprise (`/reservation/peugeot-208?start…`),
+  filtre catégorie (10 → 2 → 10), tri, avis d'obsolescence, effacement par
+  « Modifier la recherche », état vide, état d'erreur — **9/9 attendus**.
+- CSS compilé vérifié : plus aucun fond/bordure/ombre sur `.arc-lockup__mark`.
+- Reste à valider à l'œil sur appareil réel (Chromium toujours indisponible ici) :
+  rendu du logo à 320 px et composition du bloc hero après retrait de la signature.

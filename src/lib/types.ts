@@ -122,3 +122,43 @@ export interface OptionDetail {
   days: number;
   totalHT: number;
 }
+
+// ============================================================
+// RECHERCHE DE DISPONIBILITÉ — moteur du formulaire d'accueil.
+//
+// Flow : le client ne choisit plus un véhicule à l'avance. Il envoie une
+// période (dates seules) + deux lieux ; le serveur renvoie la liste des
+// véhicules libres sur cette période, déjà tarifiés. Le client choisit
+// alors dans les résultats et poursuit sur /reservation/[slug].
+//
+// Convention de durée : sans heure sélectionnée, une journée de location
+// vaut une journée calendaire. Les dates sont donc portées à une heure
+// d'ouverture unique (PICKUP_HOUR) côté serveur, et les lieux servent à
+// signaler une restitution hors agence (frais d'aller simple à valider par
+// l'agence — jamais inventés ici).
+// ============================================================
+
+/** Heure conventionnelle de prise en charge / restitution (site sans champ heure). */
+export const PICKUP_HOUR = 10;
+
+/** Un véhicule retenu par la recherche : la donnée publique + son prix pour la période. */
+export interface AvailabilityResult {
+  /** Véhicule sans plaque (exposition publique). */
+  vehicle: Omit<PublicVehicle, "plate">;
+  pricing: PricingResult;
+}
+
+/** Réponse de GET /api/public/search. */
+export interface AvailabilitySearchResponse {
+  period: { startDate: string; endDate: string; days: number };
+  pickupLocation: string;
+  dropoffLocation: string;
+  /** Véhicules examinés par la recherche (flotte louable). */
+  fleetCount: number;
+  /** Véhicules examinés mais immobilisés par une réservation active. */
+  busyCount: number;
+  results: AvailabilityResult[];
+}
+
+/** Clés de tri acceptées par les résultats (filtrage côté client). */
+export type AvailabilitySort = "price_asc" | "price_desc" | "year_desc";

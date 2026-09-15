@@ -14,7 +14,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <Hero vehicles={vehicles} />
+      <Hero />
       <StatsBar vehicles={vehicles} />
       <FleetPreview vehicles={vehicles} />
       <AdvantagesSection />

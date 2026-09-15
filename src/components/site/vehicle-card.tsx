@@ -58,6 +58,10 @@ export function statusLabelFrom(status: string, t: any): string {
  * Média véhicule — photo réelle si disponible, plaque monogramme sinon.
  * Le ratio est imposé par l'appelant : toutes les cartes de la flotte
  * partagent exactement le même cadre, quel que soit le fichier source.
+ *
+ * Le type est volontairement structurel (et non `PublicVehicle`) : les
+ * résultats de recherche, qui n'exposent pas la plaque, doivent pouvoir
+ * réutiliser exactement le même rendu.
  */
 export function VehicleImage({
   vehicle,
@@ -66,7 +70,13 @@ export function VehicleImage({
   imgClassName,
   priority = false,
 }: {
-  vehicle: PublicVehicle;
+  vehicle: {
+    brand: string;
+    model: string;
+    color: string | null;
+    imageUrl: string | null;
+    category: { name: string };
+  };
   className?: string;
   sizes?: string;
   imgClassName?: string;
