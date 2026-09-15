@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-// Manrope (display) + Inter (interface) + Tajawal (arabe) + Jost (wordmark marque)
-import "@fontsource/jost/500.css";
-import "@fontsource/jost/600.css";
+// Manrope (display) + Inter (interface) + Tajawal (arabe)
+// (Jost retiré : le wordmark typographique n'existe plus, le lettrage
+//  du logo complet porte seul le nom de marque.)
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
@@ -87,7 +87,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   "@type": "AutoRental",
                   name: agency.name,
                   url: siteUrl,
-                  logo: `${siteUrl}/arc-logo.png`,
+                  logo: `${siteUrl}/new-logo.png`,
                   telephone: agency.phone,
                   email: agency.email,
                   address: {

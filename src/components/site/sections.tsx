@@ -64,9 +64,24 @@ export function Hero() {
         {/* — Bloc éditorial : sur-ligne, H1 sur deux lignes, texte court, deux
              actions — rien de plus : la photographie porte le bas du cadre. — */}
         <div className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.5rem)] lg:min-h-[460px] lg:pt-[calc(var(--header-h)+2rem)] xl:min-h-[500px]">
+          {/* Logo complet — seule identification de marque du hero, centré
+              horizontalement au-dessus de la sur-ligne. Aucun texte de
+              marque répété : le lettrage du fichier porte le nom. */}
+          <div className="hero-rise mb-4 flex justify-center sm:mb-5" style={delay(0)}>
+            <span className="arc-hero-logo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/new-logo.png"
+                alt="AHMED RED CARS"
+                decoding="async"
+                fetchPriority="high"
+              />
+            </span>
+          </div>
+
           <p
             className="hero-rise arc-hero-tracked flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ivory/75"
-            style={delay(0)}
+            style={delay(90)}
           >
             <span className="hidden h-px w-8 shrink-0 bg-red min-[365px]:block" aria-hidden="true" />
             {t.hero.eyebrow}
@@ -74,7 +89,7 @@ export function Hero() {
 
           <h1
             className="arc-hero-title hero-rise mt-3.5 font-display font-extrabold leading-[1.1] tracking-[-0.04em] text-white text-[clamp(1.25rem,calc(7.3vw_-_3.5px),2.5rem)] sm:mt-4 sm:text-[2.5rem] md:text-[2.6rem] lg:max-w-[580px] lg:text-[2.45rem] xl:max-w-[700px] xl:text-[3rem]"
-            style={delay(90)}
+            style={delay(180)}
           >
             {t.hero.title1}
             <span className="block text-ivory/75">{t.hero.title2}</span>
@@ -82,14 +97,14 @@ export function Hero() {
 
           <p
             className="hero-rise mt-3 max-w-md text-[15px] font-medium leading-6 text-ivory/85 sm:mt-3.5 sm:text-base sm:leading-7"
-            style={delay(180)}
+            style={delay(270)}
           >
             {t.hero.subtitle}
           </p>
 
           <div
             className="hero-rise mt-5 flex flex-col gap-2.5 min-[420px]:flex-row min-[420px]:items-center"
-            style={delay(260)}
+            style={delay(350)}
           >
             <Link href="#reservation" className="min-w-0 min-[420px]:shrink-0">
               <Button size="lg" variant="primary" className="w-full min-[420px]:w-auto">

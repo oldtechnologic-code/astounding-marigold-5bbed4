@@ -96,7 +96,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
       <div className="mx-auto max-w-2xl">
         {/* En-tête du document */}
         <div className="mb-5 flex items-center justify-between gap-3">
-          <BrandLockup tone="ink" />
+          <BrandLockup />
           <Badge tone="accent" dot>{t.signature.contractTitle}</Badge>
         </div>
 
