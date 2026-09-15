@@ -8,27 +8,28 @@ import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
 import { LangSwitcher } from "@/components/site/lang-switcher";
 import { Button } from "@/components/ui/button";
-import { BrandLockup } from "@/components/ui/brand-lockup";
 import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 /**
- * Navbar — en-tête de marque.
+ * Navbar — en-tête de navigation.
  *
  * Transparente sur les bandeaux sombres (hero, bandeaux de pages), elle se
  * pose en ivoire translucide au défilement. Une seule action d'ancrage :
  * le CTA « Réserver » en rouge. Le téléphone reste l'action secondaire.
+ * Aucun logo n'est affiché ici : la marque est portée par le hero et le
+ * pied de page. Sous 1024 px, le sélecteur de langue reste dans la barre,
+ * posé à côté de la bascule de menu.
  */
 export function Navbar({ agency }: { agency?: Agency }) {
   const { t } = useI18n();
   const phone = agency?.phone || PHONE;
-  const displayName = agency?.name || "AHMED-RED-CARS";
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // L'accueil est porté par le lockup : la navigation ne le répète pas.
+  // L'accueil est porté par le hero : la navigation ne le répète pas.
   const NAV_LINKS = useMemo(
     () => [
       { href: "/vehicules", label: t.nav.fleet },
@@ -79,9 +80,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
       )}
     >
       <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-        {/* Marque — lockup unique : le logo complet seul, sans texte répété */}
-        <BrandLockup name={displayName} />
-
         {/* Navigation desktop */}
         <nav className="hidden items-center lg:flex" aria-label="Navigation principale">
           {NAV_LINKS.map((l) => (
@@ -134,20 +132,25 @@ export function Navbar({ agency }: { agency?: Agency }) {
           </Link>
         </div>
 
-        {/* Bascule mobile — zone tactile ≥ 44px, jamais collée au bord */}
-        <button
-          type="button"
-          className={cn(
-            "me-0.5 inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors lg:hidden",
-            solid ? "text-foreground hover:bg-ink/[0.05]" : "text-white hover:bg-white/10"
-          )}
-          onClick={() => setOpen((v) => !v)}
-          aria-label={t.common.a11yMenu}
-          aria-expanded={open}
-          aria-controls="arc-mobile-menu"
-        >
-          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        {/* Contrôles mobiles — le sélecteur de langue vit dans la barre,
+            à côté de la bascule de menu (jamais dans le panneau). */}
+        <div className="ms-auto flex items-center gap-1 lg:hidden">
+          <LangSwitcher tone={solid ? "light" : "dark"} />
+          {/* Bascule mobile — zone tactile ≥ 44px, jamais collée au bord */}
+          <button
+            type="button"
+            className={cn(
+              "me-0.5 inline-flex h-11 w-11 items-center justify-center rounded-xl transition-colors",
+              solid ? "text-foreground hover:bg-ink/[0.05]" : "text-white hover:bg-white/10"
+            )}
+            onClick={() => setOpen((v) => !v)}
+            aria-label={t.common.a11yMenu}
+            aria-expanded={open}
+            aria-controls="arc-mobile-menu"
+          >
+            {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
       </div>
 
       {/* Menu mobile */}
@@ -182,7 +185,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
               </Button>
             </Link>
             <div className="flex items-center justify-between gap-3">
-              <LangSwitcher tone="light" />
               <a
                 href={`tel:${phone}`}
                 dir="ltr"
