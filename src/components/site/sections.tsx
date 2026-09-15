@@ -78,8 +78,10 @@ export function Hero() {
             />
           </div>
 
+          {/* Sur-ligne : or champagne (#C8A96B) — seul changement de couleur,
+              le filet rouge reste inchangé. */}
           <p
-            className="hero-rise arc-hero-tracked flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-ivory/75"
+            className="hero-rise arc-hero-tracked flex items-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-[#C8A96B]"
             style={delay(90)}
           >
             <span className="hidden h-px w-8 shrink-0 bg-red min-[365px]:block" aria-hidden="true" />
@@ -129,7 +131,9 @@ export function Hero() {
         <div id="reservation" className="relative mt-5 w-full min-w-0 scroll-mt-24 sm:mt-6 lg:mt-7">
           <div className="mx-auto max-w-[680px] overflow-hidden rounded-2xl bg-warm-white text-foreground shadow-deep ring-1 ring-black/10 md:max-w-none">
             <div className="flex items-center justify-between gap-3 bg-ink px-5 py-3">
-              <p className="arc-hero-tracked font-display text-[11px] font-bold uppercase tracking-[0.16em] text-ivory/85">
+              {/* Titre de la console : or champagne (#C8A96B). Le point vert et
+                  « Disponibilité en temps réel » conservent leur teinte. */}
+              <p className="arc-hero-tracked font-display text-[11px] font-bold uppercase tracking-[0.16em] text-[#C8A96B]">
                 {t.booking.title}
               </p>
               <p className="flex shrink-0 items-center gap-2 text-[10.5px] font-medium text-ivory/55">
