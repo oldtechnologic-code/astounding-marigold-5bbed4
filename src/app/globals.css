@@ -391,10 +391,25 @@
   .arc-hero-logo {
     display: block;
     flex: none;
-    width: min(88vw, 22rem);
+    width: min(72vw, 14rem);
     max-width: 100%;
     height: auto;
     margin-inline: auto;
+  }
+  @media (min-width: 640px) {
+    .arc-hero-logo {
+      width: min(55vw, 15rem);
+    }
+  }
+  @media (min-width: 1024px) {
+    .arc-hero-logo {
+      width: min(32vw, 16rem);
+    }
+  }
+  @media (min-width: 1280px) {
+    .arc-hero-logo {
+      width: 16.5rem;
+    }
   }
 }
 
