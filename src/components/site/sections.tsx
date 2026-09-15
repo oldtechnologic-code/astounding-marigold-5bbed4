@@ -17,9 +17,11 @@ import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 // HERO — affiche cinématographique : la photographie devient
 // l'élément visuel principal et le moteur de réservation arrive
 // immédiatement sous le message. Sous 1024 px, le plan porte le
-// bloc éditorial (cadrage sur la voiture, crépuscule approfondi
-// pour la lisibilité). À partir de 1024 px, le plan devient un
-// bandeau large : le ciel est coupé, la voiture respire à droite,
+// bloc éditorial : la voiture glisse vers le bas du cadre (son
+// arrière et ses feux restent visibles, la kasbah à droite) sous
+// un letterbox d'encre qui ménage l'espace de lecture du logo et
+// du titre. À partir de 1024 px, le plan devient un bandeau
+// large : le ciel est coupé, la voiture respire à droite,
 // le texte vit à gauche sur un dégradé d'encre. Le rouge reste
 // réservé : filet, tiret de la sur-ligne, CTA principal.
 // ============================================================
@@ -35,19 +37,29 @@ export function Hero() {
         aria-hidden="true"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
+        {/* Cadrage mobile du plan photographique : le rembourrage haut de
+            l'image (boîte en border-box — object-fit habille le content-box)
+            abaisse la voiture sous le titre sans zoom excessif ; l'arrière
+            et ses feux restent entiers, la kasbah respire à droite. Le fondu
+            masqué en tête fond la photographie dans l'encre : letterbox
+            cinéma naturel, zone de lecture calme sous le logo. À partir de
+            1024 px, le cadrage d'origine est conservé à l'identique. */}
         <img
           src="/hero-editorial.jpg"
           alt=""
           decoding="async"
           fetchPriority="high"
-          className="hero-settle absolute inset-0 h-full w-full object-cover object-[90%_50%] sm:object-[90%_55%] md:object-[88%_50%] lg:object-[50%_100%]"
+          className="hero-settle absolute inset-0 h-full w-full bg-ink object-cover object-[90%_50%] pt-[180px] md:object-[50%_100%] md:pt-[200px] lg:pt-0 [mask-image:linear-gradient(to_bottom,transparent_75px,black_265px)] [-webkit-mask-image:linear-gradient(to_bottom,transparent_75px,black_265px)] lg:[mask-image:none] lg:[-webkit-mask-image:none]"
         />
         {/* Voile d'unicité — très léger, l'étalonnage reste lisible */}
         <div className="absolute inset-0 bg-ink/6" />
-        {/* < 1024 px : le crépuscule s'approfondit vers le bas pour porter le texte */}
-        <div className="absolute inset-x-0 top-0 h-[400px] bg-gradient-to-b from-ink via-ink/80 to-transparent lg:hidden" />
-        {/* < 1024 px : raccord du plan avec l'encre, au ras de la console */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink via-ink/50 to-transparent lg:hidden" />
+        {/* < 1024 px : letterbox d'encre en tête — fondu doux en plusieurs
+             paliers qui ménage la zone de lecture du titre jusqu'au bandeau
+             de ciel lumineux, sans assombrir la voiture ni le bas du plan */}
+        <div className="absolute inset-x-0 top-0 h-[380px] md:h-[340px] bg-[linear-gradient(180deg,#0a0a0ad9_0%,#0a0a0a85_30%,#0a0a0a66_55%,#0a0a0a4f_75%,#0a0a0a2e_90%,transparent_100%)] lg:hidden" />
+        {/* < 1024 px : raccord du plan avec l'encre, au ras de la console —
+             allégé pour garder reflets et feux arrière lisibles */}
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink via-ink/40 to-transparent lg:hidden" />
         {/* ≥ 1024 px : letterbox discret sous l'en-tête fixe */}
         <div className="absolute inset-x-0 top-0 hidden h-24 bg-gradient-to-b from-ink/80 to-transparent lg:block" />
         {/* ≥ 1024 px : dégradé éditorial côté texte — il s'arrête avant la
