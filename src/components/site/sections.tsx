@@ -68,15 +68,14 @@ export function Hero() {
               horizontalement au-dessus de la sur-ligne. Aucun texte de
               marque répété : le lettrage du fichier porte le nom. */}
           <div className="hero-rise mb-4 flex justify-center sm:mb-5" style={delay(0)}>
-            <span className="arc-hero-logo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/new-logo.png"
-                alt="AHMED RED CARS"
-                decoding="async"
-                fetchPriority="high"
-              />
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              className="arc-hero-logo"
+              src="/new-logo.png"
+              alt="AHMED RED CARS"
+              decoding="async"
+              fetchPriority="high"
+            />
           </div>
 
           <p
