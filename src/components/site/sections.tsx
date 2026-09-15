@@ -66,8 +66,11 @@ export function Hero() {
         <div className="pt-[calc(var(--header-h)+1.25rem)] sm:pt-[calc(var(--header-h)+1.5rem)] lg:min-h-[460px] lg:pt-[calc(var(--header-h)+2rem)] xl:min-h-[500px]">
           {/* Logo complet — seule identification de marque du hero, centré
               horizontalement au-dessus de la sur-ligne. Aucun texte de
-              marque répété : le lettrage du fichier porte le nom. */}
-          <div className="hero-rise mb-4 flex justify-center sm:mb-5" style={delay(0)}>
+              marque répété : le lettrage du fichier porte le nom.
+              L'échelle est celle de .arc-hero-logo (~17,5 % plus sobre) et
+              la respiration sous le logo est légèrement étendue : la marque
+              se lit d'abord, le titre prend la main ensuite. */}
+          <div className="hero-rise mb-5 flex justify-center sm:mb-6" style={delay(0)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="arc-hero-logo"

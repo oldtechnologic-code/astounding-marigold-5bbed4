@@ -386,29 +386,33 @@
      zone, centré horizontalement au-dessus de la sur-ligne. Il est
      posé directement sur la photographie, sans plaque ni cadre ;
      la largeur est responsive et la hauteur automatique conserve
-     le ratio intrinsèque du fichier. */
+     le ratio intrinsèque du fichier.
+     Échelle resserrée de ~17,5 % sur chaque palier : la marque
+     identifie sans concurrencer le titre principal, qui reste
+     l'élément dominant du bloc éditorial. Aucune autre propriété
+     n'est modifiée (hauteur automatique, ratio intrinsèque intact). */
   /* The hero logo is a standalone image: no plaque, frame, or effect. */
   .arc-hero-logo {
     display: block;
     flex: none;
-    width: min(72vw, 14rem);
+    width: min(59.4vw, 11.5rem);
     max-width: 100%;
     height: auto;
     margin-inline: auto;
   }
   @media (min-width: 640px) {
     .arc-hero-logo {
-      width: min(55vw, 15rem);
+      width: min(45.4vw, 12.4rem);
     }
   }
   @media (min-width: 1024px) {
     .arc-hero-logo {
-      width: min(32vw, 16rem);
+      width: min(26.4vw, 13.2rem);
     }
   }
   @media (min-width: 1280px) {
     .arc-hero-logo {
-      width: 16.5rem;
+      width: 13.6rem;
     }
   }
 }
