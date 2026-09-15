@@ -219,9 +219,12 @@
 
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
-     Le logo officiel est utilisé tel quel : jamais recadré, jamais
-     déformé, jamais étiré. Il est posé sur une plaque d'encre qui
-     garantit sa lisibilité sur fond clair comme sur bandeau sombre.
+     Le logo officiel est posé DIRECTEMENT sur le fond de l'en-tête :
+     son fichier a un canal alpha réel (le damier « fausse transparence »
+     qui était peint dans les pixels de l'ancien export a été retiré, et
+     les marges mortes ont été recadrées — le dessin est ainsi centré
+     optiquement dans la barre). Aucune plaque, aucun cadre, aucune
+     ombre : `.arc-lockup__mark` n'est qu'un crochet de dimensionnement.
      Le wordmark typographique (Jost 600 — géométrie suisse, celle du
      logo) reste adjacent : à taille mobile, il porte la lisibilité du
      nom que le lettrage du logo seul ne peut pas assurer.
@@ -234,18 +237,24 @@
     text-decoration: none;
   }
 
+  /* Conteneur nu : ni fond, ni bordure, ni ombre, ni rembourrage.
+     `line-height: 0` + `align-items: center` : le logo est calé sur
+     l'axe médian de la barre, mobile comme desktop, sans dérive
+     verticale due aux blancs du fichier. */
   .arc-lockup__mark {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    height: 1.875rem; /* 30px — 320px : entière, jamais comprimée */
-    padding: 0.1875rem 0.3125rem;
-    border-radius: 0.5rem;
-    background-color: var(--color-ink);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    transition: border-color 0.2s ease;
+    height: 0.9375rem; /* 15px de dessin — 320px (échelle +20 à +29 % selon la casse) */
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    line-height: 0;
   }
 
   /* L'œuvre PNG conserve son ratio intrinsèque : hauteur imposée,
@@ -297,7 +306,7 @@
       gap: 0.5rem;
     }
     .arc-lockup__mark {
-      height: 2.125rem; /* 34px */
+      height: 1.0625rem; /* 17px */
     }
     .arc-wordmark {
       font-size: 12px;
@@ -308,7 +317,7 @@
       gap: 0.625rem;
     }
     .arc-lockup__mark {
-      height: 2.25rem; /* 36px */
+      height: 1.125rem; /* 18px */
     }
     .arc-wordmark {
       font-size: 13px;
@@ -320,9 +329,7 @@
       gap: 0.6875rem;
     }
     .arc-lockup__mark {
-      height: 2.5rem; /* 40px */
-      padding: 0.3125rem 0.4375rem;
-      border-radius: 0.75rem;
+      height: 1.1875rem; /* 19px */
     }
     .arc-wordmark {
       font-size: 15px;
@@ -333,9 +340,11 @@
       margin-inline-end: -0.026em;
     }
   }
+  /* ≥ 1280 px : l'en-tête passe à 72 px, le logo suit d'un cran
+     (jamais plus : chaque marche reste dans la fourchette +20/30 %). */
   @media (min-width: 1280px) {
     .arc-lockup__mark {
-      height: 2.625rem; /* 42px */
+      height: 1.25rem; /* 20px */
     }
     .arc-wordmark {
       font-size: 16px;

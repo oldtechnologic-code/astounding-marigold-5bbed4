@@ -5,9 +5,11 @@ import { cn } from "@/lib/utils";
  * BrandLockup — TRAITEMENT DE MARQUE UNIQUE.
  *
  * Le site n'expose qu'un seul lockup : le logo officiel (symbole ARC +
- * lettrage) posé sur sa plaque d'encre, suivi du wordmark typographique.
- * Aucune variante arbitraire, aucun recadrage, aucun étirement : la hauteur
- * est imposée, la largeur suit le ratio intrinsèque du fichier.
+ * lettrage) posé à fond transparent directement sur l'en-tête, suivi du
+ * wordmark typographique. Aucune variante arbitraire, aucun recadrage,
+ * aucun étirement : la hauteur est imposée par `.arc-lockup__mark`, la
+ * largeur suit le ratio intrinsèque du fichier. Le conteneur ne peint
+ * rien (ni fond, ni bordure, ni ombre) — le PNG porte son propre alpha.
  *
  * `tone` ne change que l'encre du wordmark (fond clair / fond sombre)
  * afin que le nom reste lisible — jamais la structure du lockup.
