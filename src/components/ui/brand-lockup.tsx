@@ -6,10 +6,9 @@ import { cn } from "@/lib/utils";
  *
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (symbole ARC + lettrage « AHMED RED CARS »), posé sur une plaque
- * d'encre arrondie (#000 — le fond propre du fichier) qui garantit
- * sa lisibilité sur fond clair comme sur fond sombre. Le nom de
- * marque n'est jamais répété en texte à côté du logo : le lettrage
- * du fichier porte seul l'identification visuelle.
+ * d'encre arrondie (#000) dans les emplacements compacts de marque.
+ * Le PNG reste transparent et le lettrage du fichier porte seul
+ * l'identification visuelle : le nom n'est jamais répété à côté.
  *
  * Aucune variante arbitraire, aucun recadrage, aucun étirement :
  * largeur et hauteur automatiques bornées par max-height /

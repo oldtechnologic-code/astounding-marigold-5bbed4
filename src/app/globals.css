@@ -218,16 +218,15 @@
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
      Le logo officiel complet (symbole ARC + lettrage « AHMED RED
-     CARS ») est un PNG opaque à fond noir : il est posé sur une
-     plaque d'encre arrondie exactement noire (#000 — le fond propre
-     du fichier), si bien que le dessin fusionne sans couture avec
-     la plaque et que le lockup reste lisible sur fond ivoire comme
-     sur fond encre. Le nom de marque n'est jamais répété en texte :
-     le lettrage du logo porte seul l'identification visuelle.
-     Aucune déformation possible : largeur et hauteur automatiques,
-     bornées par max-height / max-width — le ratio intrinsèque 2:1
-     du fichier est toujours conservé, et la plaque est calée sur
-     l'axe médian de la barre par le flexbox de l'en-tête.
+     CARS ») est un PNG transparent. Le lockup compact de l'en-tête
+     le pose sur une plaque d'encre arrondie exactement noire (#000)
+     pour rester lisible sur fond clair comme sur fond encre. Le nom
+     de marque n'est jamais répété en texte : le lettrage du logo porte
+     seul l'identification visuelle. Aucune déformation possible :
+     largeur et hauteur automatiques, bornées par max-height / max-width
+     — le ratio intrinsèque du fichier est toujours conservé, et la
+     plaque est calée sur l'axe médian de la barre par le flexbox de
+     l'en-tête.
      ------------------------------------------------------------ */
   .arc-lockup {
     display: inline-flex;
@@ -384,42 +383,18 @@
   }
 
   /* Logo complet du hero — seule identification de marque de la
-     zone, centré horizontalement au-dessus de la sur-ligne. Même
-     plaque d'encre que le lockup d'en-tête, respiration plus large ;
-     ratio intrinsèque conservé lui aussi (width/height auto, bornes
-     max) et jamais de taille excessive. */
+     zone, centré horizontalement au-dessus de la sur-ligne. Il est
+     posé directement sur la photographie, sans plaque ni cadre ;
+     la largeur est responsive et la hauteur automatique conserve
+     le ratio intrinsèque du fichier. */
+  /* The hero logo is a standalone image: no plaque, frame, or effect. */
   .arc-hero-logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 0;
-    padding: 9px 16px;
-    border-radius: var(--radius-xl);
-    background-color: #000;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  }
-  .arc-hero-logo img {
     display: block;
-    width: auto;
+    flex: none;
+    width: min(88vw, 22rem);
+    max-width: 100%;
     height: auto;
-    max-height: 3.25rem; /* 52px */
-    max-width: min(64vw, 15rem);
-  }
-  @media (min-width: 640px) {
-    .arc-hero-logo {
-      padding: 11px 20px;
-      border-radius: var(--radius-2xl);
-    }
-    .arc-hero-logo img {
-      max-height: 4rem; /* 64px */
-      max-width: 17rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .arc-hero-logo img {
-      max-height: 4.5rem; /* 72px */
-      max-width: 19rem;
-    }
+    margin-inline: auto;
   }
 }
 
