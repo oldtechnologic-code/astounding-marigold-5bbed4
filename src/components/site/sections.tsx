@@ -47,10 +47,16 @@ import { vehicleSlug } from "@/lib/utils";
 //   ★★★★★ témoignage sur image
 // Puis seulement après : section ivoire réservation.
 //
-// - Barre de confiance déplacée DANS le hero, sur l'image,
-//   glassmorphism sombre translucide, texte blanc, icônes rouges,
-//   séparateurs fins, premium.
-// - Témoignage déplacé DANS le hero, sous la barre.
+// - Barre de confiance DANS le hero, sur l'image : verre sombre très
+//   translucide fondu dans la photographie (pas une carte noire),
+//   texte blanc, séparateurs fins, premium.
+// - Icônes de réassurance : or chaud #D4AF37 (qualité / luxe) pour
+//   véhicules désinfectés et satisfaction ; assistance 24/7 en rouge
+//   de marque.
+// - Témoignage DANS le hero, sous la barre, fondu dans la scène.
+// - Groupe action + réassurance remonté juste sous la signature
+//   « Luxe, Transparence, Sérénité » : les voitures du fond restent
+//   claires, jamais éclipsées.
 // - Anciens blocs sous le hero supprimés (pas de doublon).
 // - Logo inchangé (navbar gère le logo).
 // ============================================================
@@ -71,14 +77,16 @@ export function Hero() {
         className="hero-settle absolute inset-0 h-full w-full object-cover object-[50%_30%]"
       />
 
-      {/* Voile haut : lisibilité header + titre sur ciel doré */}
+      {/* Voile haut : lisibilité header + titre + groupe réassurance
+          (remonté sous la signature) sur le ciel doré */}
       <div
-        className="absolute inset-x-0 top-0 h-[44%] bg-[linear-gradient(180deg,rgba(8,8,10,0.94)_0%,rgba(8,8,10,0.72)_32%,rgba(8,8,10,0.36)_62%,transparent_100%)]"
+        className="absolute inset-x-0 top-0 h-[58%] bg-[linear-gradient(180deg,rgba(8,8,10,0.94)_0%,rgba(8,8,10,0.74)_30%,rgba(8,8,10,0.42)_58%,rgba(8,8,10,0.14)_84%,transparent_100%)]"
         aria-hidden="true"
       />
-      {/* Voile bas : lisibilité barre confiance + témoignage sur pavés */}
+      {/* Voile bas : ancre discrète du pied de scène — les voitures
+          restent claires, jamais éclipsées par un fond noir */}
       <div
-        className="absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(0deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.72)_36%,rgba(8,8,10,0.28)_68%,transparent_100%)]"
+        className="absolute inset-x-0 bottom-0 h-[46%] bg-[linear-gradient(0deg,rgba(8,8,10,0.6)_0%,rgba(8,8,10,0.28)_38%,transparent_74%)]"
         aria-hidden="true"
       />
 
@@ -102,15 +110,12 @@ export function Hero() {
           </p>
         </div>
 
-        {/* Espace visuel : laisse respirer les voitures du fond.
-            Les voitures sont dans l'image de fond, bien présentées
-            gauche/droite, jamais recouvertes par du texte. */}
-        <div className="flex-1" aria-hidden="true">
-          <div className="h-[22vh] min-h-[140px] sm:h-[26vh] lg:h-[30vh]" />
-        </div>
+        {/* Le groupe action + réassurance s'installe juste sous la
+            signature « Luxe, Transparence, Sérénité » : le bas de la
+            scène (voitures) reste entièrement dégagé. */}
 
         {/* ——— BOUTON RÉSERVER — sur l'image, avant la barre — */}
-        <Reveal delay={80} className="flex justify-center">
+        <Reveal delay={80} className="mt-7 flex justify-center sm:mt-9">
           <Link href="#reservation" className="group">
             <span className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-ivory hover:shadow-[0_12px_32px_rgba(0,0,0,0.32)] active:scale-[0.98] sm:h-[52px] sm:px-8 sm:text-[15px]">
               {t.hero.ctaPrimary.toUpperCase()}
@@ -124,9 +129,12 @@ export function Hero() {
 
         {/* ——— BARRE DE CONFIANCE — glassmorphism sur l'image — */}
         <Reveal delay={140} className="mx-auto w-full max-w-[640px]">
-          <ul className="grid grid-cols-3 divide-x divide-white/[0.11] overflow-hidden rounded-2xl border border-white/[0.13] bg-black/35 px-0.5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150 sm:rounded-[1.1rem] sm:px-1 sm:py-4">
+          <ul className="grid grid-cols-3 divide-x divide-white/[0.09] overflow-hidden rounded-2xl border border-white/[0.08] bg-black/15 px-0.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md backdrop-saturate-[1.25] sm:rounded-[1.1rem] sm:px-1 sm:py-4">
             {t.hero.immersive.trust.map((label, i) => {
               const Icon = trustIcons[i];
+              // Rouge = marque & action (assistance 24/7) ;
+              // or chaud = qualité & luxe (désinfection, satisfaction).
+              const iconColor = i === 0 ? "text-red-lift" : "text-gold";
               const shortLabel = label.replace(" (250+ avis)", "").replace(" (250+ avis)", "");
               const hasDetail = label.includes("250+");
               return (
@@ -135,7 +143,7 @@ export function Hero() {
                   className="flex flex-col items-center gap-1.5 px-1 py-1 text-center sm:gap-2 sm:px-3"
                 >
                   <Icon
-                    className="h-[18px] w-[18px] shrink-0 text-red-lift sm:h-[20px] sm:w-[20px]"
+                    className={`h-[18px] w-[18px] shrink-0 ${iconColor} drop-shadow-[0_1px_5px_rgba(0,0,0,0.4)] sm:h-[20px] sm:w-[20px]`}
                     strokeWidth={1.9}
                     aria-hidden="true"
                   />
@@ -157,7 +165,7 @@ export function Hero() {
         <Reveal delay={200} className="mx-auto mt-4 w-full max-w-[360px] text-center sm:mt-5 sm:max-w-[440px]">
           <div className="flex items-center justify-center gap-0.5" aria-hidden="true">
             {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)] sm:h-4 sm:w-4" />
+              <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] sm:h-4 sm:w-4" />
             ))}
           </div>
           <blockquote className="mt-2.5 text-balance text-[13px] font-medium leading-[1.5] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] sm:text-[14px] sm:leading-[1.6]">
@@ -167,6 +175,10 @@ export function Hero() {
             — {t.hero.immersive.testimonialName}
           </figcaption>
         </Reveal>
+
+        {/* Espace respirant : le bas de la scène (voitures) reste
+            dégagé, jamais éclipsé par le contenu. */}
+        <div className="flex-1" aria-hidden="true" />
 
         {/* Marge basse de sécurité */}
         <div className="h-2 sm:h-3" aria-hidden="true" />
