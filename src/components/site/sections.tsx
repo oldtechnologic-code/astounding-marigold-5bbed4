@@ -32,112 +32,120 @@ import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
 
 // ============================================================
-// HERO — « RABAT AU COUCHER DU SOLEIL ».
+// HERO — RECOMPOSITION « VOYAGE PREMIUM » — 1 seule section.
+// Fond : image Option 1 améliorée (Peugeot 208 noire gauche,
+// Seat Ateca droite, Tour Hassan, Mausolée toit vert, pont,
+// reflets mouillés, plaques cachées) occupant TOUTE la hauteur.
 //
-// La scène : les deux voitures de la flotte posées sur le pavé,
-// face aux remparts de Rabat — Tour Hassan à gauche, mausolée
-// Mohammed V à droite, silhouettes de Salé et pont Hassan II à
-// l'horizon — dans la lumière dorée et rosée du soir
-// (`hero-rabat-sunset.jpg`, 9:16, cadrage mobile verrouillé).
+// Structure demandée (prototype) :
+// LOGO AR ☰
+//   Votre voyage commence ici.
+//   LUXE, TRANSPARENCE, SÉRÉNITÉ.
+//   [ VOITURES visibles dans le fond ]
+//   [ RÉSERVER MAINTENANT ]
+//   ── trust bar glassmorphism sur image ──
+//   ★★★★★ témoignage sur image
+// Puis seulement après : section ivoire réservation.
 //
-// Composition verticale, d'abord sur téléphone (320 → 430 px) :
-//   1. la photographie plein cadre (cadre 3:4, les voitures dans
-//      le bas de l'image, jamais recouvertes par du texte) ;
-//   2. le titre principal centré sur le ciel + l'énoncé ;
-//   3. sous le texte, sur l'encre : la barre des trois
-//      engagements, le témoignage client, puis le bloc premium
-//      (titre + carrousel des deux véhicules de tête).
+// - Barre de confiance déplacée DANS le hero, sur l'image,
+//   glassmorphism sombre translucide, texte blanc, icônes rouges,
+//   séparateurs fins, premium.
+// - Témoignage déplacé DANS le hero, sous la barre.
+// - Anciens blocs sous le hero supprimés (pas de doublon).
+// - Logo inchangé (navbar gère le logo).
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
-  // Décalage d'apparition (une seule fois, jamais permanent).
   const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
   const trustIcons = [Headset, SprayCan, Star];
 
   return (
-    <section className="relative isolate bg-ink text-ivory">
-      {/* ——— LA SCÈNE — pleine largeur, portrait sur mobile. — */}
-      <div className="relative overflow-hidden">
-        {/* ≥ 1024 px : halo flou de la même photo sous le cadre
-            portrait centré — aucun flanc de la scène n'est rogné. */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/hero-rabat-sunset.jpg"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-40 blur-2xl lg:block"
-        />
-        <div
-          className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(8,8,10,0.62)_0%,rgba(8,8,10,0.3)_45%,rgba(8,8,10,0.9)_100%)] lg:block"
-          aria-hidden="true"
-        />
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
+      {/* ——— FOND — une seule image qui occupe toute la composition — */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/hero-rabat-sunset.jpg"
+        alt="Peugeot 208 noire à gauche et Seat Ateca gris foncé à droite sur l'avenue du Bouregreg à Rabat au coucher du soleil — Tour Hassan illuminée, Mausolée Mohammed V toit vert, pont à haubans, pavés mouillés reflets dorés — prêtes au départ, ambiance voyage premium"
+        decoding="async"
+        fetchPriority="high"
+        className="hero-settle absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+      />
 
-        {/* Cadre de la photographie : 3:4 à plein cadre sur
-            mobile, cadre 9:16 centré sur desktop. */}
-        <div className="relative aspect-[3/4] lg:mx-auto lg:aspect-[9/16] lg:h-[min(78vh,840px)] lg:w-auto">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/hero-rabat-sunset.jpg"
-            alt="Peugeot 208 noire et Seat Ateca gris foncé sur le pavé, face au couchant sur Rabat et Salé : Tour Hassan à gauche, mausolée Mohammed V à droite, pont Hassan II à l'horizon."
-            decoding="async"
-            fetchPriority="high"
-            className="hero-settle absolute inset-0 h-full w-full bg-ink object-cover object-top"
-          />
+      {/* Voile haut : lisibilité header + titre sur ciel doré */}
+      <div
+        className="absolute inset-x-0 top-0 h-[44%] bg-[linear-gradient(180deg,rgba(8,8,10,0.94)_0%,rgba(8,8,10,0.72)_32%,rgba(8,8,10,0.36)_62%,transparent_100%)]"
+        aria-hidden="true"
+      />
+      {/* Voile bas : lisibilité barre confiance + témoignage sur pavés */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-[58%] bg-[linear-gradient(0deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.72)_36%,rgba(8,8,10,0.28)_68%,transparent_100%)]"
+        aria-hidden="true"
+      />
 
-          {/* Voiles : le haut assied l'en-tête fixe ET le texte blanc
-              sur le ciel doré (opacité mesurée pour tenir le contraste),
-              le bas fond le pavé dans l'encre. Sous ~45 % du cadre,
-              la scène — ville, pont, voitures — garde toute sa lumière. */}
-          <div
-            className="absolute inset-x-0 top-0 h-64 bg-[linear-gradient(180deg,rgba(8,8,10,0.88)_0%,rgba(8,8,10,0.66)_40%,rgba(8,8,10,0.56)_78%,transparent_100%)]"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(0deg,rgba(8,8,10,0.5)_0%,transparent_100%)]"
-            aria-hidden="true"
-          />
-
-          {/* Le texte principal, centré sur le ciel. */}
-          <div className="absolute inset-x-0 top-0 px-4 pt-[calc(var(--header-h)+2rem)] text-center sm:px-6 sm:pt-[calc(var(--header-h)+2.75rem)]">
-            <h1
-              className="hero-rise arc-hero-title mx-auto max-w-[24ch] font-display text-[clamp(1.8rem,7.4vw,2.7rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-white [text-shadow:0_2px_20px_rgba(30,10,0,0.42)]"
-              style={delay(120)}
-            >
-              {t.hero.immersive.title}
-            </h1>
-            <p
-              className="hero-rise arc-hero-tracked arc-kicker mt-3.5 flex items-center justify-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.28em] text-ivory/95 sm:text-[12px]"
-              style={delay(230)}
-            >
-              <span className="h-px w-7 shrink-0 bg-red-true/90" aria-hidden="true" />
-              {t.hero.immersive.sub}
-              <span className="h-px w-7 shrink-0 bg-red-true/90" aria-hidden="true" />
-            </p>
-          </div>
+      {/* ——— CONTENU — centré, mobile-first, pas de scroll horizontal — */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-6 pt-[calc(var(--header-h)+1.25rem)] sm:px-6 sm:pb-8 sm:pt-[calc(var(--header-h)+2rem)]">
+        {/* Titre + sous-titre sur le ciel */}
+        <div className="flex flex-col items-center text-center">
+          <h1
+            className="hero-rise arc-hero-title mx-auto max-w-[14ch] font-display text-[clamp(2rem,9vw,3rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] sm:max-w-[18ch] sm:text-[clamp(2.2rem,5vw,3.25rem)]"
+            style={delay(120)}
+          >
+            {t.hero.immersive.title}
+          </h1>
+          <p
+            className="hero-rise arc-hero-tracked arc-kicker mt-3.5 flex items-center justify-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-white/95 sm:gap-3 sm:text-[11.5px]"
+            style={delay(220)}
+          >
+            <span className="h-px w-6 shrink-0 bg-red-true/90 sm:w-8" aria-hidden="true" />
+            {t.hero.immersive.sub}
+            <span className="h-px w-6 shrink-0 bg-red-true/90 sm:w-8" aria-hidden="true" />
+          </p>
         </div>
-      </div>
 
-      {/* ——— SUR L'ENCRE — sous le texte, dans l'ordre : les trois
-          engagements, le témoignage client, le bloc premium. — */}
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Engagements — une seule barre, trois filets, jamais trois
-            cartes identiques. */}
-        <Reveal className="mx-auto max-w-xl pt-8 sm:pt-10">
-          <ul className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04] px-1 py-3.5 sm:px-2">
+        {/* Espace visuel : laisse respirer les voitures du fond.
+            Les voitures sont dans l'image de fond, bien présentées
+            gauche/droite, jamais recouvertes par du texte. */}
+        <div className="flex-1" aria-hidden="true">
+          <div className="h-[22vh] min-h-[140px] sm:h-[26vh] lg:h-[30vh]" />
+        </div>
+
+        {/* ——— BOUTON RÉSERVER — sur l'image, avant la barre — */}
+        <Reveal delay={80} className="flex justify-center">
+          <Link href="#reservation" className="group">
+            <span className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-ivory hover:shadow-[0_12px_32px_rgba(0,0,0,0.32)] active:scale-[0.98] sm:h-[52px] sm:px-8 sm:text-[15px]">
+              {t.hero.ctaPrimary.toUpperCase()}
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
+            </span>
+          </Link>
+        </Reveal>
+
+        {/* Espace visuel entre bouton et barre */}
+        <div className="h-6 sm:h-8" aria-hidden="true" />
+
+        {/* ——— BARRE DE CONFIANCE — glassmorphism sur l'image — */}
+        <Reveal delay={140} className="mx-auto w-full max-w-[640px]">
+          <ul className="grid grid-cols-3 divide-x divide-white/[0.11] overflow-hidden rounded-2xl border border-white/[0.13] bg-black/35 px-0.5 py-3 shadow-[0_8px_32px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-xl backdrop-saturate-150 sm:rounded-[1.1rem] sm:px-1 sm:py-4">
             {t.hero.immersive.trust.map((label, i) => {
               const Icon = trustIcons[i];
+              const shortLabel = label.replace(" (250+ avis)", "").replace(" (250+ avis)", "");
+              const hasDetail = label.includes("250+");
               return (
                 <li
                   key={label}
-                  className="flex flex-col items-center gap-2 px-1.5 text-center sm:px-3"
+                  className="flex flex-col items-center gap-1.5 px-1 py-1 text-center sm:gap-2 sm:px-3"
                 >
                   <Icon
-                    className="h-[18px] w-[18px] shrink-0 text-red-lift"
-                    strokeWidth={1.8}
+                    className="h-[18px] w-[18px] shrink-0 text-red-lift sm:h-[20px] sm:w-[20px]"
+                    strokeWidth={1.9}
                     aria-hidden="true"
                   />
-                  <span className="text-[10px] font-semibold leading-[1.4] text-ivory sm:text-[11.5px]">
-                    {label}
+                  <span className="max-w-[14ch] text-[10px] font-semibold leading-[1.25] text-white sm:max-w-none sm:text-[11.5px] sm:leading-[1.35]">
+                    {shortLabel}
+                    {hasDetail && (
+                      <span className="mt-0.5 block text-[9px] font-medium leading-[1.2] text-white/70 sm:inline sm:text-[10.5px]">
+                        {" "}(250+ avis)
+                      </span>
+                    )}
                   </span>
                 </li>
               );
@@ -145,78 +153,23 @@ export function Hero() {
           </ul>
         </Reveal>
 
-        {/* Témoignage client — une seule voix, centrée. */}
-        <Reveal delay={70} className="mx-auto max-w-md pt-4">
-          <figure className="rounded-2xl border border-white/[0.09] bg-white/[0.045] p-5 text-center sm:p-6">
-            <div className="flex items-center justify-center gap-1" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <Star key={i} className="h-3.5 w-3.5 fill-red-lift text-red-lift" />
-              ))}
-            </div>
-            <blockquote className="mt-3.5 text-[14px] font-medium leading-7 text-ivory sm:text-[15px]">
-              “{t.hero.immersive.testimonialQuote}”
-            </blockquote>
-            <figcaption className="arc-kicker mt-4 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-on-night-faint">
-              — {t.hero.immersive.testimonialName}
-            </figcaption>
-          </figure>
+        {/* ——— TÉMOIGNAGE — sur l'image, sous la barre — */}
+        <Reveal delay={200} className="mx-auto mt-4 w-full max-w-[360px] text-center sm:mt-5 sm:max-w-[440px]">
+          <div className="flex items-center justify-center gap-0.5" aria-hidden="true">
+            {Array.from({ length: 5 }).map((_, i) => (
+              <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400 drop-shadow-[0_1px_4px_rgba(0,0,0,0.5)] sm:h-4 sm:w-4" />
+            ))}
+          </div>
+          <blockquote className="mt-2.5 text-balance text-[13px] font-medium leading-[1.5] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] sm:text-[14px] sm:leading-[1.6]">
+            “{t.hero.immersive.testimonialQuote}”
+          </blockquote>
+          <figcaption className="mt-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/65 sm:text-[11px]">
+            — {t.hero.immersive.testimonialName}
+          </figcaption>
         </Reveal>
 
-        {/* Bloc premium — titre + carrousel des deux véhicules de
-            tête. Rail à aimantation sur mobile, paire centrée sur
-            desktop. */}
-        <div className="pt-10 sm:pt-12">
-          <Reveal>
-            <div className="mx-auto max-w-2xl text-center">
-              <span className="mx-auto block h-[2px] w-10 bg-red-true" aria-hidden="true" />
-              <h2 className="mt-4 font-display text-[1.5rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[1.9rem]">
-                {t.hero.immersive.premiumTitle}
-              </h2>
-            </div>
-          </Reveal>
-
-          <Reveal delay={80}>
-            <div className="snap-rail hide-scrollbar -mx-4 mt-6 flex gap-4 px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:justify-center lg:px-0">
-              {t.hero.immersive.premiumVehicles.map((v) => (
-                <article
-                  key={v.name}
-                  className="panel-night panel-interactive w-[82%] max-w-[19.5rem] shrink-0 overflow-hidden sm:w-[46%] lg:w-auto lg:max-w-[21rem]"
-                >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.07] bg-graphite">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={v.img}
-                      alt={`${v.name} — AHMED RED CARS`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center"
-                    />
-                  </div>
-                  <div className="flex flex-col gap-4 p-5">
-                    <h3 className="font-display text-[18px] font-extrabold leading-tight tracking-[-0.02em] text-ivory">
-                      {v.name}
-                    </h3>
-                    <p className="text-[13px] font-medium text-on-night-soft">
-                      {t.common.from}{" "}
-                      <span className="tnum font-display text-[17px] font-extrabold tracking-[-0.02em] text-ivory">
-                        {v.price}
-                      </span>{" "}
-                      {t.hero.immersive.premiumUnit}
-                    </p>
-                    <Link href="/vehicules">
-                      <Button variant="primary" size="md" className="w-full">
-                        {t.common.reserve}
-                        <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
-                      </Button>
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </Reveal>
-
-          <div className="pb-14 sm:pb-16 lg:pb-20" aria-hidden="true" />
-        </div>
+        {/* Marge basse de sécurité */}
+        <div className="h-2 sm:h-3" aria-hidden="true" />
       </div>
     </section>
   );
