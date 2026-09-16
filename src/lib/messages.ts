@@ -59,6 +59,17 @@ export interface Dictionary {
     brandName: string;
     geo: string;
     live: string;
+    /** Hero « immersion » : scène Rabat au coucher du soleil. */
+    immersive: {
+      title: string;
+      sub: string;
+      trust: string[];
+      testimonialQuote: string;
+      testimonialName: string;
+      premiumTitle: string;
+      premiumUnit: string;
+      premiumVehicles: { name: string; price: string; img: string }[];
+    };
   };
   /** Libellés propres à la page d'accueil (aucune donnée commerciale). */
   home: {
@@ -402,6 +413,24 @@ export const fr: Dictionary = {
     brandName: "AHMED RED CARS",
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
+    immersive: {
+      title: "Votre voyage commence ici.",
+      sub: "Luxe, Transparence, Sérénité.",
+      trust: [
+        "Assistance 24/7",
+        "Véhicules désinfectés",
+        "Satisfaction 4.8/5 (250+ avis)",
+      ],
+      testimonialQuote:
+        "Excellente expérience ! La voiture parfaite et un service irréprochable.",
+      testimonialName: "Yassir B.",
+      premiumTitle: "Découvrez Rabat avec élégance",
+      premiumUnit: "MAD / jour",
+      premiumVehicles: [
+        { name: "Mercedes Classe C", price: "900", img: "/veh-mercedes-classe-c.jpg" },
+        { name: "BMW Série 5", price: "1100", img: "/veh-bmw-serie-5.jpg" },
+      ],
+    },
   },
   home: {
     available: "Disponibles maintenant",
@@ -819,6 +848,19 @@ export const ar: Dictionary = {
     brandName: "AHMED RED CARS",
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
+    immersive: {
+      title: "رحلتك تبدأ من هنا.",
+      sub: "فخامة، شفافية، طمأنينة.",
+      trust: ["مساعدة 24/7", "سيارات مُعقَّمة", "رضا 4.8/5 (250+ تقييم)"],
+      testimonialQuote: "تجربة ممتازة! السيارة المثالية وخدمة لا تشوبها شائبة.",
+      testimonialName: "ياسر ب.",
+      premiumTitle: "اكتشف الرباط بأناقة",
+      premiumUnit: "درهم / يوم",
+      premiumVehicles: [
+        { name: "مرسيدس كلاسي C", price: "900", img: "/veh-mercedes-classe-c.jpg" },
+        { name: "بي إم دبليو سيري 5", price: "1100", img: "/veh-bmw-serie-5.jpg" },
+      ],
+    },
   },
   home: {
     available: "متوفرة الآن",

@@ -10,10 +10,12 @@ import {
   Check,
   ChevronDown,
   Clock,
+  Headset,
   Mail,
   MapPin,
   Phone,
   PhoneCall,
+  SprayCan,
   Star,
 } from "lucide-react";
 import { advantages, services, bookingProcess, pickupLocations } from "@/lib/content";
@@ -30,121 +32,190 @@ import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
 
 // ============================================================
-// HERO — « SHOWROOM NUMÉRIQUE », composé pour le téléphone.
+// HERO — « RABAT AU COUCHER DU SOLEIL ».
 //
-// Ordre du premier écran (320 → 430 px), volontairement :
-//   1. la sur-ligne géographique (la marque est portée par l'en-tête,
-//      permanent, et par le filet rouge en haut de l'écran) ;
-//   2. l'énoncé éditorial — UN seul titre dominant ;
-//   3. LA VOITURE, plein cadre, entière, non recouverte : c'est le
-//      produit, pas un décor ;
-//   4. l'action, à portée du pouce, juste sous la voiture.
+// La scène : les deux voitures de la flotte posées sur le pavé,
+// face aux remparts de Rabat — Tour Hassan à gauche, mausolée
+// Mohammed V à droite, silhouettes de Salé et pont Hassan II à
+// l'horizon — dans la lumière dorée et rosée du soir
+// (`hero-rabat-sunset.jpg`, 9:16, cadrage mobile verrouillé).
 //
-// Le cadrage mobile est verrouillé dans `hero-stage-mobile.jpg`
-// (653 × 648, recadrage pur de la scène éditoriale d'origine —
-// aucun pixel retouché) : le cadre porte exactement le ratio du
-// fichier, donc `object-cover` ne coupe RIEN, ni les flancs, ni le
-// toit, ni la barre LED, de 320 à 680 px. Deux fondus discrets
-// raccordent la photographie à l'encre — aucun voile massif, la
-// voiture garde sa lumière.
-//
-// À partir de 1024 px, le même conteneur devient le cadre pleine
-// hauteur à droite (voiture à droite sur le plan large d'origine,
-// texte à gauche sur un dégradé d'encre) : composition tenue, plus
-// jamais une photo de 768 px étirée sur 1440 px.
+// Composition verticale, d'abord sur téléphone (320 → 430 px) :
+//   1. la photographie plein cadre (cadre 3:4, les voitures dans
+//      le bas de l'image, jamais recouvertes par du texte) ;
+//   2. le titre principal centré sur le ciel + l'énoncé ;
+//   3. sous le texte, sur l'encre : la barre des trois
+//      engagements, le témoignage client, puis le bloc premium
+//      (titre + carrousel des deux véhicules de tête).
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
   // Décalage d'apparition (une seule fois, jamais permanent).
   const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+  const trustIcons = [Headset, SprayCan, Star];
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-ivory">
-      {/* Sur mobile/tablette : conteneur à gouttières. Sur desktop : le
-          conteneur s'ouvre à toute la largeur (la gouttière du texte est
-          portée par la colonne) afin que le plan automobile saigne
-          vraiment jusqu'au bord droit de l'écran. */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:max-w-none lg:px-0">
-        <div className="flex flex-col pb-12 pt-[calc(var(--header-h)+0.75rem)] sm:pb-14 sm:pt-[calc(var(--header-h)+1.25rem)] lg:min-h-[500px] lg:justify-center lg:pb-8 lg:ps-[max(2rem,calc((100vw-80rem)/2+2rem))] lg:pe-12 xl:min-h-[560px] xl:pe-20 2xl:min-h-[620px] min-[1800px]:min-h-[680px]">
-          {/* 1 — Sur-ligne : la géographie, la seule information qui
-                 manquait à l'en-tête. */}
-          <p
-            className="arc-eyebrow hero-rise order-1 flex items-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.22em] text-red-lift sm:text-[11px]"
-            style={delay(60)}
-          >
-            <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
-            {t.hero.eyebrow}
-          </p>
+    <section className="relative isolate bg-ink text-ivory">
+      {/* ——— LA SCÈNE — pleine largeur, portrait sur mobile. — */}
+      <div className="relative overflow-hidden">
+        {/* ≥ 1024 px : halo flou de la même photo sous le cadre
+            portrait centré — aucun flanc de la scène n'est rogné. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/hero-rabat-sunset.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 hidden h-full w-full scale-110 object-cover opacity-40 blur-2xl lg:block"
+        />
+        <div
+          className="absolute inset-0 hidden bg-[linear-gradient(180deg,rgba(8,8,10,0.62)_0%,rgba(8,8,10,0.3)_45%,rgba(8,8,10,0.9)_100%)] lg:block"
+          aria-hidden="true"
+        />
 
-          {/* 2 — L'énoncé. Un seul titre domine l'écran. */}
-          <h1
-            className="arc-hero-title hero-rise order-2 mt-3 font-display text-[clamp(1.6rem,8.2vw,2.35rem)] font-extrabold leading-[1.06] tracking-[-0.04em] text-white sm:mt-3.5 sm:text-[2.35rem] lg:mt-4 lg:max-w-[34rem] lg:text-[2.9rem] xl:max-w-[38rem] xl:text-[3.25rem]"
-            style={delay(150)}
-          >
-            {t.hero.title1}
-            <span className="block text-ivory/65">{t.hero.title2}</span>
-          </h1>
+        {/* Cadre de la photographie : 3:4 à plein cadre sur
+            mobile, cadre 9:16 centré sur desktop. */}
+        <div className="relative aspect-[3/4] lg:mx-auto lg:aspect-[9/16] lg:h-[min(78vh,840px)] lg:w-auto">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/hero-rabat-sunset.jpg"
+            alt="Peugeot 208 noire et Seat Ateca gris foncé sur le pavé, face au couchant sur Rabat et Salé : Tour Hassan à gauche, mausolée Mohammed V à droite, pont Hassan II à l'horizon."
+            decoding="async"
+            fetchPriority="high"
+            className="hero-settle absolute inset-0 h-full w-full bg-ink object-cover object-top"
+          />
 
-          <p
-            className="hero-rise order-2 mt-3 max-w-md text-[13.5px] font-medium leading-6 text-on-night-soft sm:text-[15px] sm:leading-7"
-            style={delay(230)}
-          >
-            {t.hero.subtitle}
-          </p>
-
-          {/* 3 — LA SCÈNE AUTOMOBILE. Plein cadre sur mobile
-                 (débord des gouttières), cadre latéral sur desktop. */}
+          {/* Voiles : le haut assied l'en-tête fixe ET le texte blanc
+              sur le ciel doré (opacité mesurée pour tenir le contraste),
+              le bas fond le pavé dans l'encre. Sous ~45 % du cadre,
+              la scène — ville, pont, voitures — garde toute sa lumière. */}
           <div
-            className="arc-hero-frame hero-rise relative order-3 -mx-4 mt-5 aspect-[653/648] w-[calc(100%+2rem)] overflow-hidden sm:mx-auto sm:mt-6 sm:w-full sm:max-w-[720px] lg:absolute lg:inset-y-0 lg:end-0 lg:mx-0 lg:mt-0 lg:h-full lg:w-[58%] lg:max-w-none lg:aspect-auto xl:w-[56%] min-[1800px]:w-[52%]"
-            style={delay(310)}
+            className="absolute inset-x-0 top-0 h-64 bg-[linear-gradient(180deg,rgba(8,8,10,0.88)_0%,rgba(8,8,10,0.66)_40%,rgba(8,8,10,0.56)_78%,transparent_100%)]"
             aria-hidden="true"
-          >
-            <picture>
-              {/* Chaque appareil télécharge le cadrage qui lui correspond :
-                  mobile/tablette = le recadrage dédié (56 Ko),
-                  desktop = le plan large d'origine. */}
-              <source media="(min-width: 1024px)" srcSet="/hero-editorial.jpg" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/hero-stage-mobile.jpg"
-                alt=""
-                decoding="async"
-                fetchPriority="high"
-                className="hero-settle absolute inset-0 h-full w-full bg-ink object-cover object-center lg:object-right"
-              />
-            </picture>
-
-            {/* < 1024 px : deux fondus cinéma seulement. La voiture n'est
-                 jamais assombrie : le fondu de tête fond le ciel dans
-                 l'encre, celui de pied raccorde la caisse avant l'action. */}
-            <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,rgba(8,8,10,0.82)_0%,rgba(8,8,10,0.34)_58%,transparent_100%)] lg:hidden" />
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-[linear-gradient(0deg,rgba(8,8,10,0.7)_0%,rgba(8,8,10,0.2)_60%,transparent_100%)] lg:hidden" />
-
-            {/* ≥ 1024 px : dégradé éditorial côté texte — il s'arrête
-                 avant la voiture, qui garde toute sa lumière à droite. */}
-            <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,#08080a_0%,rgba(8,8,10,0.94)_22%,rgba(8,8,10,0.6)_44%,rgba(8,8,10,0.14)_66%,transparent_82%)] lg:block" />
-            <div className="absolute inset-x-0 top-0 hidden h-24 bg-[linear-gradient(180deg,rgba(8,8,10,0.55)_0%,transparent_100%)] lg:block" />
-            <div className="absolute inset-x-0 bottom-0 hidden h-28 bg-[linear-gradient(0deg,rgba(8,8,10,0.88)_0%,transparent_100%)] lg:block" />
-          </div>
-
-          {/* 4 — L'action. Sous la voiture : à portée du pouce, jamais
-                 par-dessus elle. */}
+          />
           <div
-            className="hero-rise order-4 mt-5 flex flex-col gap-2.5 sm:mt-6 lg:mt-8 lg:flex-row lg:items-center lg:gap-3"
-            style={delay(400)}
-          >
-            <Link href="#reservation" className="min-w-0 lg:shrink-0">
-              <Button size="lg" variant="primary" className="w-full lg:w-auto">
-                {t.hero.ctaPrimary}
-                <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
-              </Button>
-            </Link>
-            <Link href="/vehicules" className="min-w-0 lg:shrink-0">
-              <span className="flex h-[46px] w-full items-center justify-center rounded-full border border-white/20 px-6 text-[13.5px] font-semibold text-ivory transition-colors duration-200 hover:border-white/45 hover:bg-white/[0.06] lg:h-12 lg:w-auto">
-                {t.hero.ctaSecondary}
-              </span>
-            </Link>
+            className="absolute inset-x-0 bottom-0 h-16 bg-[linear-gradient(0deg,rgba(8,8,10,0.5)_0%,transparent_100%)]"
+            aria-hidden="true"
+          />
+
+          {/* Le texte principal, centré sur le ciel. */}
+          <div className="absolute inset-x-0 top-0 px-4 pt-[calc(var(--header-h)+2rem)] text-center sm:px-6 sm:pt-[calc(var(--header-h)+2.75rem)]">
+            <h1
+              className="hero-rise arc-hero-title mx-auto max-w-[24ch] font-display text-[clamp(1.8rem,7.4vw,2.7rem)] font-extrabold leading-[1.08] tracking-[-0.035em] text-white [text-shadow:0_2px_20px_rgba(30,10,0,0.42)]"
+              style={delay(120)}
+            >
+              {t.hero.immersive.title}
+            </h1>
+            <p
+              className="hero-rise arc-hero-tracked arc-kicker mt-3.5 flex items-center justify-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.28em] text-ivory/95 sm:text-[12px]"
+              style={delay(230)}
+            >
+              <span className="h-px w-7 shrink-0 bg-red-true/90" aria-hidden="true" />
+              {t.hero.immersive.sub}
+              <span className="h-px w-7 shrink-0 bg-red-true/90" aria-hidden="true" />
+            </p>
           </div>
+        </div>
+      </div>
+
+      {/* ——— SUR L'ENCRE — sous le texte, dans l'ordre : les trois
+          engagements, le témoignage client, le bloc premium. — */}
+      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Engagements — une seule barre, trois filets, jamais trois
+            cartes identiques. */}
+        <Reveal className="mx-auto max-w-xl pt-8 sm:pt-10">
+          <ul className="grid grid-cols-3 divide-x divide-white/10 rounded-2xl border border-white/10 bg-white/[0.04] px-1 py-3.5 sm:px-2">
+            {t.hero.immersive.trust.map((label, i) => {
+              const Icon = trustIcons[i];
+              return (
+                <li
+                  key={label}
+                  className="flex flex-col items-center gap-2 px-1.5 text-center sm:px-3"
+                >
+                  <Icon
+                    className="h-[18px] w-[18px] shrink-0 text-red-lift"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  <span className="text-[10px] font-semibold leading-[1.4] text-ivory sm:text-[11.5px]">
+                    {label}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </Reveal>
+
+        {/* Témoignage client — une seule voix, centrée. */}
+        <Reveal delay={70} className="mx-auto max-w-md pt-4">
+          <figure className="rounded-2xl border border-white/[0.09] bg-white/[0.045] p-5 text-center sm:p-6">
+            <div className="flex items-center justify-center gap-1" aria-hidden="true">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="h-3.5 w-3.5 fill-red-lift text-red-lift" />
+              ))}
+            </div>
+            <blockquote className="mt-3.5 text-[14px] font-medium leading-7 text-ivory sm:text-[15px]">
+              “{t.hero.immersive.testimonialQuote}”
+            </blockquote>
+            <figcaption className="arc-kicker mt-4 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-on-night-faint">
+              — {t.hero.immersive.testimonialName}
+            </figcaption>
+          </figure>
+        </Reveal>
+
+        {/* Bloc premium — titre + carrousel des deux véhicules de
+            tête. Rail à aimantation sur mobile, paire centrée sur
+            desktop. */}
+        <div className="pt-10 sm:pt-12">
+          <Reveal>
+            <div className="mx-auto max-w-2xl text-center">
+              <span className="mx-auto block h-[2px] w-10 bg-red-true" aria-hidden="true" />
+              <h2 className="mt-4 font-display text-[1.5rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[1.9rem]">
+                {t.hero.immersive.premiumTitle}
+              </h2>
+            </div>
+          </Reveal>
+
+          <Reveal delay={80}>
+            <div className="snap-rail hide-scrollbar -mx-4 mt-6 flex gap-4 px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:justify-center lg:px-0">
+              {t.hero.immersive.premiumVehicles.map((v) => (
+                <article
+                  key={v.name}
+                  className="panel-night panel-interactive w-[82%] max-w-[19.5rem] shrink-0 overflow-hidden sm:w-[46%] lg:w-auto lg:max-w-[21rem]"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/[0.07] bg-graphite">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={v.img}
+                      alt={`${v.name} — AHMED RED CARS`}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover object-center"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-4 p-5">
+                    <h3 className="font-display text-[18px] font-extrabold leading-tight tracking-[-0.02em] text-ivory">
+                      {v.name}
+                    </h3>
+                    <p className="text-[13px] font-medium text-on-night-soft">
+                      {t.common.from}{" "}
+                      <span className="tnum font-display text-[17px] font-extrabold tracking-[-0.02em] text-ivory">
+                        {v.price}
+                      </span>{" "}
+                      {t.hero.immersive.premiumUnit}
+                    </p>
+                    <Link href="/vehicules">
+                      <Button variant="primary" size="md" className="w-full">
+                        {t.common.reserve}
+                        <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
+                      </Button>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+
+          <div className="pb-14 sm:pb-16 lg:pb-20" aria-hidden="true" />
         </div>
       </div>
     </section>
