@@ -48,7 +48,11 @@ export function BrandLockup({
         )}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/new-logo.png" alt="" decoding="async" />
+        <img
+          src="/new-logo.png"
+          alt="AHMED RED CAR — Location premium Maroc, logo voiture rouge"
+          decoding="async"
+        />
       </span>
     </Link>
   );

@@ -418,7 +418,7 @@ export const fr: Dictionary = {
       sub: "Luxe, Transparence, Sérénité.",
       trust: [
         "Assistance 24/7",
-        "Véhicules désinfectés",
+        "Véhicules récents",
         "Satisfaction 4.8/5 (250+ avis)",
       ],
       testimonialQuote:
@@ -851,7 +851,7 @@ export const ar: Dictionary = {
     immersive: {
       title: "رحلتك تبدأ من هنا.",
       sub: "فخامة، شفافية، طمأنينة.",
-      trust: ["مساعدة 24/7", "سيارات مُعقَّمة", "رضا 4.8/5 (250+ تقييم)"],
+      trust: ["مساعدة 24/7", "سيارات حديثة", "رضا 4.8/5 (250+ تقييم)"],
       testimonialQuote: "تجربة ممتازة! السيارة المثالية وخدمة لا تشوبها شائبة.",
       testimonialName: "ياسر ب.",
       premiumTitle: "اكتشف الرباط بأناقة",
