@@ -46,24 +46,25 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   ].filter((l) => Boolean(l.value));
 
   const colTitle =
-    "text-[10.5px] font-semibold uppercase tracking-[0.18em] text-ivory/50";
+    "text-[10.5px] font-semibold uppercase tracking-[0.18em] text-on-night-faint";
   const colLink =
-    "inline-flex py-1 text-[13px] leading-6 text-ivory/65 transition-colors duration-200 hover:text-ivory";
+    "inline-flex py-1 text-[13px] leading-6 text-on-night-soft transition-colors duration-200 hover:text-ivory";
 
   return (
     <footer className="bg-ink text-ivory">
-      {/* Filet de marque */}
-      <div className="h-0.5 w-full rule-red opacity-90" aria-hidden="true" />
+      {/* Filet de séparation : la signature rouge est portée par
+          l'en-tête, permanente — le pied ne la répète pas. */}
+      <div className="h-px w-full bg-white/[0.08]" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
           {/* Marque */}
           <div className="col-span-2 min-w-0 md:col-span-1">
-            <BrandLockup name={name} />
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-ivory/40">
+            <BrandLockup name={name} variant="bare" />
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-on-night-faint">
               {t.common.locationPremium}
             </p>
-            <p className="mt-4 max-w-xs text-[13px] leading-6 text-ivory/60">{t.hero.subtitle}</p>
+            <p className="mt-4 max-w-xs text-[13px] leading-6 text-on-night-soft">{t.hero.subtitle}</p>
             <div className="mt-6">
               <WhatsAppQr size={72} phone={phone} showHint={false} />
             </div>
@@ -100,9 +101,9 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           {/* Coordonnées */}
           <div className="col-span-2 min-w-0 md:col-span-1">
             <h2 className={colTitle}>{t.contact.coordinates}</h2>
-            <ul className="mt-3 space-y-2.5 text-[13px] text-ivory/65">
+            <ul className="mt-3 space-y-2.5 text-[13px] text-on-night-soft">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-ivory/35" strokeWidth={1.8} aria-hidden="true" />
+                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                   target="_blank"
@@ -113,19 +114,19 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-ivory/35" strokeWidth={1.8} aria-hidden="true" />
+                <Phone className="h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
                 <a href={`tel:${phone}`} dir="ltr" className="tabular-nums transition-colors duration-200 hover:text-ivory">
                   {phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-ivory/35" strokeWidth={1.8} aria-hidden="true" />
+                <Mail className="h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
                 <a href={`mailto:${email}`} className="min-w-0 break-all transition-colors duration-200 hover:text-ivory">
                   {email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-ivory/35" strokeWidth={1.8} aria-hidden="true" />
+                <Clock className="h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
                 <span className="tabular-nums">8h – 20h</span>
               </li>
             </ul>
@@ -134,14 +135,14 @@ export function Footer({ agency }: { agency?: Agency | null }) {
 
         {/* Bas de page — une ligne, deux hiérarchies. */}
         <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <p className="text-[11.5px] text-ivory/55">
+          <p className="text-[11.5px] text-on-night-faint">
             © {new Date().getFullYear()} {name}. {t.common.allRights}
           </p>
           {legal.length > 0 && (
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] uppercase tracking-[0.06em] text-ivory/50">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] uppercase tracking-[0.06em] text-on-night-faint">
               {legal.map((l) => (
                 <span key={l.label} dir="ltr" className="tabular-nums">
-                  <span className="text-ivory/40">{l.label}</span> {l.value}
+                  <span className="text-on-night-faint">{l.label}</span> {l.value}
                 </span>
               ))}
             </p>

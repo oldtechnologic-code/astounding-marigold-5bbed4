@@ -1,11 +1,38 @@
 import { getVehicles, getAgency } from "@/lib/repo";
-import { Hero, StatsBar, AdvantagesSection, ServicesSection, ProcessSection, TestimonialsSection, FaqSection, FinalCta, ContactSection, FleetPreview } from "@/components/site/sections";
+import {
+  Hero,
+  StatsBar,
+  QuickBooking,
+  FleetShowroom,
+  SignatureSection,
+  AdvantagesSection,
+  ServicesSection,
+  ProcessSection,
+  TestimonialsSection,
+  FaqSection,
+  ContactSection,
+} from "@/components/site/sections";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
 // véhicules / prix apparaissent sans redéploiement). En production le site
 // lit la vraie base Supabase ; en préview hors-ligne il utilise le seed.
 export const revalidate = 60;
 
+/**
+ * PAGE D'ACCUEIL — un récit, pas une succession de blocs.
+ *
+ * Composition pensée SUR LE TÉLÉPHONE d'abord :
+ *   MARQUE + VOITURE       → l'émotion automobile, plein écran
+ *   RÉSERVER               → l'action, avant tout argumentaire
+ *   LA COLLECTION          → le showroom, en rail aimanté
+ *   SIGNATURE              → le moment cinématographique
+ *   POURQUOI / SERVICES    → la raison, en registres à filets
+ *   PROCESS / AVIS / FAQ   → la réassurance
+ *   CONTACT + DERNIÈRE ACTION → la conclusion, sur l'encre
+ *
+ * Aucune donnée n'est inventée : véhicules, catégories, tarifs, statuts,
+ * adresse et coordonnées viennent de la base (ou du repli réel exporté).
+ */
 export default async function HomePage() {
   const [vehicles, agency] = await Promise.all([
     getVehicles({ includeUnavailable: true }),
@@ -15,15 +42,16 @@ export default async function HomePage() {
   return (
     <>
       <Hero />
+      <QuickBooking />
       <StatsBar vehicles={vehicles} />
-      <FleetPreview vehicles={vehicles} />
+      <FleetShowroom vehicles={vehicles} />
+      <SignatureSection vehicles={vehicles} />
       <AdvantagesSection />
       <ServicesSection />
       <ProcessSection />
       <TestimonialsSection />
       <FaqSection />
       <ContactSection agency={agency} />
-      <FinalCta />
     </>
   );
 }

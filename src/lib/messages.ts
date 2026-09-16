@@ -60,6 +60,18 @@ export interface Dictionary {
     geo: string;
     live: string;
   };
+  /** Libellés propres à la page d'accueil (aucune donnée commerciale). */
+  home: {
+    available: string;
+    signature: string;
+    topOfFleet: string;
+    topOfFleetDesc: string;
+    locations: string;
+    guarantees: string;
+    guaranteeItems: string[];
+    scrollHint: string;
+    allFleet: string;
+  };
   stats: {
     vehicles: string;
     categories: string;
@@ -390,6 +402,22 @@ export const fr: Dictionary = {
     brandName: "AHMED RED CARS",
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
+  },
+  home: {
+    available: "Disponibles maintenant",
+    signature: "Signature",
+    topOfFleet: "Le haut de la flotte",
+    topOfFleetDesc:
+      "Deux véhicules d'exception, entretenus et préparés avant chaque départ.",
+    locations: "Points de rendez-vous",
+    guarantees: "Garanties",
+    guaranteeItems: [
+      "TVA 20 % incluse",
+      "Annulation libre 24 h",
+      "Assistance routière",
+    ],
+    scrollHint: "Glissez pour explorer",
+    allFleet: "Voir toute la flotte",
   },
   stats: {
     vehicles: "Véhicules récents",
@@ -791,6 +819,17 @@ export const ar: Dictionary = {
     brandName: "AHMED RED CARS",
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
+  },
+  home: {
+    available: "متوفرة الآن",
+    signature: "بصمة",
+    topOfFleet: "أعلى فئة في الأسطول",
+    topOfFleetDesc: "سيارتان استثنائيتان، تتم صيانتهما وتجهيزهما قبل كل انطلاق.",
+    locations: "نقاط الاستلام",
+    guarantees: "الضمانات",
+    guaranteeItems: ["ضريبة 20% مشمولة", "إلغاء مجاني قبل 24 ساعة", "مساعدة على الطريق"],
+    scrollHint: "اسحب للاستكشاف",
+    allFleet: "عرض كل الأسطول",
   },
   stats: { vehicles: "سيارات حديثة", categories: "فئات السيارات", tva: "الضريبة مشمولة", support: "دعم العملاء" },
   advantages: {

@@ -381,3 +381,109 @@ ne touchent que le ciel au-dessus du toit et la base déjà sombre), la barre LE
 - Reste à valider à l'œil sur appareil réel (Chromium toujours indisponible dans cet
   environnement) : la teinte exacte des fondus sur écran OLED, et le confort de la plaque
   680 px sur tablette.
+
+---
+
+## 9. Passe du 16/09/2026 — Réinvention de la page d'accueil « showroom » (mobile d'abord)
+
+Demande : **réinventer la page d'accueil**, en pensant le téléphone AVANT le desktop
+(320 / 360 / 390 / 430 px sont la cible primaire). Ce n'est pas un « responsive » d'une
+maquette desktop : chaque section a été composée sur le smartphone, puis étendue.
+
+### 9.1 Le rouge sort du logo
+
+Le rouge `#C8101E` du système précédent n'était pas celui du fichier de marque. Mesure
+directe sur les pixels opaques de `public/new-logo.png` : le rouge du logo est **`#FA000B`**
+(250, 0, 11) — un rouge pur, beaucoup plus franc. Il est décliné en quatre valeurs de rôle,
+chacune vérifiée au contraste WCAG (le rouge n'est jamais décoratif) :
+
+| Jeton | Valeur | Rôle | Contraste |
+|---|---|---|---|
+| `red-true` | `#FA000B` | rouge exact du logo — filets, points, marques | — |
+| `red` | `#DD0A11` | fond de CTA, états actifs, accents | **5,09:1** avec du blanc · 4,83:1 sur blanc chaud · 4,52:1 sur ivoire |
+| `red-deep` | `#A0050C` | texte rouge sur fond clair, survol / pressé | **7,9:1** sur blanc chaud |
+| `red-lift` | `#FF3B42` | accent sur fonds d'encre | **5,7:1** sur `#08080A` |
+
+Le logo porte simultanément du **blanc** (« AHMED »), du **rouge** (« RED CARS » + médaillon)
+et du **noir** (filets d'ombrage) : il n'est donc entièrement lisible **que sur fond sombre**.
+C'est ce qui a décidé de l'en-tête.
+
+### 9.2 En-tête : une lame d'encre permanente
+
+L'en-tête devient **toujours** sombre (filet rouge de 2 px en signature, dégradé d'assise au
+premier écran, encre translucide au défilement) : le lockup officiel y est posé à nu
+(`BrandLockup variant="bare"`), sans plaque, et la marque est lisible sur toutes les pages —
+y compris les bandeaux clairs. La plaque d'encre subsiste uniquement pour les rares fonds
+clair (`variant="plaque"`, portail de signature).
+
+Toutes les fonctionnalités sont inchangées : mêmes liens, même bascule de langue, même
+verrouillage du défilement à l'ouverture, même fermeture au changement de route (ajout :
+`Échap` referme). Seule la présentation change.
+
+**Bascule de menu.** Deux filets de 22 px qui se croisent en X (transition 300 ms), zone
+tactile 44 × 44. **Panneau mobile** : une interface automobile — index numéroté `01 → 04`,
+typographie de display 21 px, filets clairs, actions groupées en pied (Réserver pleine
+largeur, puis Appeler / WhatsApp côte à côte) à portée du pouce.
+
+### 9.3 Hero : la voiture d'abord
+
+Le premier écran est composé dans cet ordre, volontairement :
+
+1. sur-ligne géographique — `LOCATION AUTOMOBILE · RABAT-SALÉ` ;
+2. l'énoncé (un seul titre dominant, `clamp(1.6rem, 8.2vw, 2.35rem)`) ;
+3. **la voiture**, plein cadre, entière, non recouverte ;
+4. l'action, juste sous la voiture — à portée du pouce, jamais par-dessus elle.
+
+`public/hero-stage-mobile.jpg` (653 × 648, 56 Ko) est un **recadrage pur** de la scène
+éditoriale d'origine — région source (755, 120) → (1408, 768), aucun pixel retouché. Le
+cadre porte exactement le ratio du fichier : `object-cover` ne coupe donc **rien**, de 320 à
+639 px. Deux fondus discrets (tête 96 px, pied 80 px) raccordent la photographie à l'encre ;
+la voiture n'est jamais voilée.
+
+Mesures du premier écran (polices réelles, métrique Manrope 800) :
+
+| Appareil | Pli | Voiture | CTA principal | 2ᵉ action |
+|---|---|---|---|---|
+| 320 × 568 | 467 | 318 px (68 % du pli), 69 % visible | 647 (1 défilement court) | 703 |
+| 360 × 640 | 580 | 357 px (62 %), 97 % visible | 673 (1 défilement court) | 729 |
+| **390 × 844** | **743** | **387 px (52 %), entière** | **711 — au-dessus du pli** | 767 |
+| **430 × 932** | **831** | **427 px (51 %), entière** | **761** | **817** |
+
+`scripts/verify-hero-stage.py` vérifie la géométrie à 22 largeurs (320 → 2560) : **voiture et
+barre LED entières partout** (zoom maximal 100,5 % de la source à 2560 px).
+
+### 9.4 Le reste du récit
+
+| Section | Fond | Ce qui change |
+|---|---|---|
+| Réservation rapide | blanc chaud | **immédiatement après le hero** — aucune section marketing avant l'action ; garanties réelles (TVA 20 %, annulation 24 h, assistance) posées au point de conversion |
+| Chiffres | encre | bande à filets ; véhicules et catégories **lus dans la flotte réelle** |
+| La collection | blanc chaud | **rail à aimantation** sur mobile (cadres de 80 % de la largeur, le suivant dépasse), grille de 3 sur desktop ; puces de catégories en liens profonds réels |
+| Signature | encre | moment cinématographique : scène de marque en atmosphère (fond, jamais sujet) + les **deux tarifs de catégorie les plus élevés** de la flotte réelle |
+| Pourquoi | ivoire | registre à filets indexé (pas un empilement de cartes identiques) |
+| Services & points de rendez-vous | encre | deux registres ; les six lieux sont ceux du moteur de réservation |
+| Process | blanc chaud | ligne de fuite verticale sur mobile, 4 colonnes sur desktop |
+| Témoignages | ivoire | rail éditorial sur mobile |
+| FAQ | blanc chaud | accordéon à filets |
+| Contact + dernière action | encre | coordonnées réelles d'abord, puis l'appel final |
+
+### 9.5 Ce qui n'a PAS changé
+
+Moteur de réservation (`FleetSearchForm` + `GET /api/public/search`), routes d'API, base,
+logique tarifaire, disponibilité, TVA, caution, signature, ISR 60 s, repli hors-ligne,
+bilingue FR/AR + RTL, contenu commercial existant (services, avantages, FAQ, CGV).
+Aucune donnée inventée : véhicules, catégories, tarifs, statuts et coordonnées viennent
+de la base (ou du repli réel exporté).
+
+### 9.6 Vérifications de cette passe
+
+- `npx tsc --noEmit` : aucune erreur. `npm run build` : **21/21 pages**.
+- `scripts/verify-hero-stage.py` : 22/22 largeurs, voiture + barre LED entières.
+- Contrastes : chaque couple texte/fond du nouveau système vérifié (≥ 4,5:1 en texte courant,
+  ≥ 3:1 en grand texte). Les rares `text-red` posés sur encre du parc existant sont passés
+  en `red-lift` (3,9:1 → 5,7:1).
+- `GET /api/public/search` : 10 véhicules libres, réponse inchangée.
+- HTTP 200 sur `/`, `/vehicules`, `/services`, `/a-propos`, `/contact`, `/faq`,
+  `/conditions`, `/confidentialite`, fiche et tunnel de réservation ; 404 sur une URL absente.
+- Reste à valider à l'œil sur appareil réel (Chromium indisponible ici) : la teinte exacte des
+  fondus du hero sur écran OLED, et le confort du rail de flotte au doigt.

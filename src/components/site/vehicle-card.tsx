@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Fuel, Settings2, Users, DoorOpen, ArrowRight } from "lucide-react";
+import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -144,8 +144,20 @@ export function VehicleImage({
  * catégorie et millésime → informations techniques → prix → action.
  * Aucune ombre portée superflue, aucun badge décoratif : le statut et le
  * prix sont les deux seuls signaux, et ils sont hiérarchisés.
+ *
+ * `className` permet à l'appelant de piloter la largeur du cadre (rail
+ * aimanté sur mobile, colonne de grille sur desktop) — la carte ne
+ * connaît pas son contenant.
  */
-export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
+export function VehicleCard({
+  vehicle,
+  className,
+  priority = false,
+}: {
+  vehicle: PublicVehicle;
+  className?: string;
+  priority?: boolean;
+}) {
   const { t } = useI18n();
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
   const bookable = isVehicleBookable(vehicle.status);
@@ -153,20 +165,24 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
   return (
     <Link
       href={href}
-      className="group panel panel-interactive flex flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30"
+      className={cn(
+        "group panel panel-interactive flex flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30",
+        className,
+      )}
       aria-label={`${vehicle.brand} ${vehicle.model} — ${statusLabelFrom(vehicle.status, t)}`}
     >
       <div className="relative">
         <VehicleImage
           vehicle={vehicle}
-          className="aspect-[3/2] w-full"
-          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="aspect-[4/3] w-full"
+          sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 33vw"
+          priority={priority}
         />
         {/* Un seul signal posé sur la photo : la disponibilité. */}
         <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-3">
           <span
             aria-live="polite"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-black/60 px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.01em] text-white/90 backdrop-blur-md"
           >
             <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", statusDot(vehicle.status))} aria-hidden="true" />
             {statusLabelFrom(vehicle.status, t)}
@@ -175,10 +191,10 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
       </div>
 
       <div className="flex flex-1 flex-col p-4 sm:p-5">
-        <h3 className="font-display text-[16.5px] font-bold leading-snug tracking-[-0.02em] text-foreground">
+        <h3 className="font-display text-[17px] font-bold leading-snug tracking-[-0.025em] text-foreground">
           {vehicle.brand} {vehicle.model}
         </h3>
-        <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.11em] text-foreground-faint">
+        <p className="mt-1.5 text-[10.5px] font-medium uppercase tracking-[0.12em] text-foreground-faint">
           {vehicle.category.name}
           <span className="mx-1.5 text-border-strong" aria-hidden="true">/</span>
           <span className="tabular-nums">{vehicle.year}</span>
@@ -190,11 +206,7 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
           )}
         </p>
 
-        <div className="mb-5 mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-foreground-soft">
-          <span className="inline-flex items-center gap-1.5">
-            <Fuel className="h-3.5 w-3.5 text-foreground-faint" strokeWidth={1.8} />
-            {FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType}
-          </span>
+        <div className="mb-5 mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-foreground-soft">
           <span className="inline-flex items-center gap-1.5">
             <Settings2 className="h-3.5 w-3.5 text-foreground-faint" strokeWidth={1.8} />
             {TRANS_LABEL[vehicle.transmission] || vehicle.transmission}
@@ -204,8 +216,8 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
             {vehicle.seats} {t.vehicleDetail.seats}
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <DoorOpen className="h-3.5 w-3.5 text-foreground-faint" strokeWidth={1.8} />
-            {vehicle.doors} {t.vehicleDetail.doors}
+            <Fuel className="h-3.5 w-3.5 text-foreground-faint" strokeWidth={1.8} />
+            {FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType}
           </span>
         </div>
 
@@ -221,9 +233,20 @@ export function VehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
               </span>
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 pb-0.5 text-[13px] font-semibold text-red transition-colors group-hover:text-red-deep">
+          <span
+            className={cn(
+              "inline-flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-colors duration-200",
+              bookable
+                ? "bg-red text-white group-hover:bg-red-deep"
+                : "border border-border-strong text-foreground",
+            )}
+          >
             {bookable ? t.common.reserve : t.common.seeDetails}
-            <ArrowRight className="rtl-flip h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" />
+            <ArrowRight
+              className="rtl-flip h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
           </span>
         </div>
       </div>
