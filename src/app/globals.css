@@ -36,6 +36,9 @@
   --color-red-true: #fa000b;     /* Rouge exact du logo — filets, points, marques */
   --color-red-soft: rgba(221, 10, 17, 0.07);
 
+  /* --- Or chaud — qualité & luxe (icônes de réassurance sur scène sombre) --- */
+  --color-gold: #d4af37;         /* Or chaud — qualité, luxe, harmonie crépuscule */
+
   /* --- Fondations d'encre --- */
   --color-ink: #08080a;          /* Black — scène principale */
   --color-graphite: #101014;     /* Graphite — surfaces d'encre */
