@@ -3,6 +3,7 @@ import {
   Hero,
   StatsBar,
   QuickBooking,
+  HeroTestimonial,
   FleetShowroom,
   SignatureSection,
   AdvantagesSection,
@@ -43,6 +44,7 @@ export default async function HomePage() {
     <>
       <Hero />
       <QuickBooking />
+      <HeroTestimonial />
       <StatsBar vehicles={vehicles} />
       <FleetShowroom vehicles={vehicles} />
       <SignatureSection vehicles={vehicles} />

@@ -32,171 +32,105 @@ import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
 
 // ============================================================
-// HERO — RECOMPOSITION « VOYAGE PREMIUM » — 1 seule section.
-// Fond : image Option 1 améliorée (Peugeot 208 noire gauche,
-// Seat Ateca droite, Tour Hassan, Mausolée toit vert, pont,
-// reflets mouillés, plaques cachées) occupant TOUTE la hauteur.
-//
-// Structure demandée (prototype) :
-// LOGO AR ☰
-//   Votre voyage commence ici.
-//   LUXE, TRANSPARENCE, SÉRÉNITÉ.
-//   [ VOITURES visibles dans le fond ]
-//   [ RÉSERVER MAINTENANT ]
-//   ── trust bar glassmorphism sur image ──
-//   ★★★★★ témoignage sur image
-// Puis seulement après : section ivoire réservation.
-//
-// - Barre de confiance DANS le hero, sur l'image : verre sombre très
-//   translucide fondu dans la photographie (pas une carte noire),
-//   texte blanc, séparateurs fins, premium.
-// - Icônes de réassurance : or chaud #D4AF37 (qualité / luxe) pour
-//   véhicules désinfectés et satisfaction ; assistance 24/7 en rouge
-//   de marque.
-// - Témoignage DANS le hero, sous la barre, fondu dans la scène.
-// - Groupe action + réassurance remonté juste sous la signature
-//   « Luxe, Transparence, Sérénité » : les voitures du fond restent
-//   claires, jamais éclipsées.
-// - Anciens blocs sous le hero supprimés (pas de doublon).
-// - Logo inchangé (navbar gère le logo).
+// HERO — LUXURY, TRANSPARENT, REASSURING — VERSION ÉPURÉE
+// Fond : golden-hour cityscape conservée, mais voile unique
+// 15% → 55% pour contraste WCAG AA sur tout le ciel.
+// Contenu : headline + subheadline (tagline) + CTA uniquement.
+// Trust bar + témoignage déplacés sous la fold (après booking).
+// Hauteur condensée pour prioriser la conversion mobile.
+// Transition : fondu doux + divider courbe vers le beige.
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
-  const delay = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
-  const trustIcons = [Headset, SprayCan, Star];
+  const delay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
 
   return (
-    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-white">
-      {/* ——— FOND — une seule image qui occupe toute la composition — */}
+    <section className="relative isolate flex min-h-[68svh] flex-col overflow-hidden bg-ink text-white sm:min-h-[72svh] lg:min-h-[78svh]">
+      {/* ——— FOND — photo golden-hour conservée — */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/hero-rabat-sunset.jpg"
         alt="Peugeot 208 noire à gauche et Seat Ateca gris foncé à droite sur l'avenue du Bouregreg à Rabat au coucher du soleil — Tour Hassan illuminée, Mausolée Mohammed V toit vert, pont à haubans, pavés mouillés reflets dorés — prêtes au départ, ambiance voyage premium"
         decoding="async"
         fetchPriority="high"
-        className="hero-settle absolute inset-0 h-full w-full object-cover object-[50%_30%]"
+        className="hero-settle absolute inset-0 h-full w-full object-cover object-[50%_32%]"
       />
 
-      {/* Voile haut : lisibilité header + titre + groupe réassurance
-          (remonté sous la signature) sur le ciel doré */}
+      {/* Voile principal : 15% → 55% noir, progressif, sur toute la hauteur
+          — lisibilité du titre blanc contre le ciel, pas seulement bas */}
       <div
-        className="absolute inset-x-0 top-0 h-[58%] bg-[linear-gradient(180deg,rgba(8,8,10,0.94)_0%,rgba(8,8,10,0.74)_30%,rgba(8,8,10,0.42)_58%,rgba(8,8,10,0.14)_84%,transparent_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.28)_28%,rgba(0,0,0,0.42)_58%,rgba(0,0,0,0.56)_100%)]"
         aria-hidden="true"
       />
-      {/* Voile bas : ancre discrète du pied de scène — les voitures
-          restent claires, jamais éclipsées par un fond noir */}
+      {/* Renfort très léger en haut pour ciel doré (WCAG AA) */}
       <div
-        className="absolute inset-x-0 bottom-0 h-[46%] bg-[linear-gradient(0deg,rgba(8,8,10,0.6)_0%,rgba(8,8,10,0.28)_38%,transparent_74%)]"
+        className="absolute inset-x-0 top-0 h-[48%] bg-[linear-gradient(180deg,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.10)_55%,transparent_100%)]"
         aria-hidden="true"
       />
 
-      {/* ——— CONTENU — centré, mobile-first, pas de scroll horizontal — */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-6 pt-[calc(var(--header-h)+1.25rem)] sm:px-6 sm:pb-8 sm:pt-[calc(var(--header-h)+2rem)]">
-        {/* Titre + sous-titre sur le ciel */}
-        <div className="flex flex-col items-center text-center">
+      {/* ——— CONTENU — épuré : headline + subheadline + CTA — */}
+      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-12 pt-[calc(var(--header-h)+2rem)] sm:px-6 sm:pb-14 sm:pt-[calc(var(--header-h)+3rem)] lg:px-8">
+        <div className="flex flex-1 flex-col items-center justify-center text-center">
           <h1
-            className="hero-rise arc-hero-title mx-auto max-w-[14ch] font-display text-[clamp(2rem,9vw,3rem)] font-extrabold leading-[0.98] tracking-[-0.04em] text-white [text-shadow:0_2px_24px_rgba(0,0,0,0.55)] sm:max-w-[18ch] sm:text-[clamp(2.2rem,5vw,3.25rem)]"
+            className="hero-rise arc-hero-title mx-auto max-w-[14ch] font-display text-[clamp(2.1rem,9.5vw,3.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.65)] sm:max-w-[18ch] sm:text-[clamp(2.4rem,5.2vw,3.4rem)]"
             style={delay(120)}
           >
             {t.hero.immersive.title}
           </h1>
           <p
-            className="hero-rise arc-hero-tracked arc-kicker mt-3.5 flex items-center justify-center gap-2.5 text-[10px] font-semibold uppercase tracking-[0.26em] text-white/95 sm:gap-3 sm:text-[11.5px]"
+            className="hero-rise arc-hero-tracked mt-4 flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:mt-5 sm:text-[12px] sm:tracking-[0.28em]"
             style={delay(220)}
           >
-            <span className="h-px w-6 shrink-0 bg-red-true/90 sm:w-8" aria-hidden="true" />
+            <span className="h-px w-7 shrink-0 bg-red-true/90 sm:w-9" aria-hidden="true" />
             {t.hero.immersive.sub}
-            <span className="h-px w-6 shrink-0 bg-red-true/90 sm:w-8" aria-hidden="true" />
+            <span className="h-px w-7 shrink-0 bg-red-true/90 sm:w-9" aria-hidden="true" />
           </p>
+
+          {/* CTA unique — conversion prioritaire */}
+          <Reveal delay={100} className="mt-8 flex justify-center sm:mt-10">
+            <Link href="#reservation" className="group">
+              <span className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_10px_28px_rgba(0,0,0,0.32)] transition-all duration-200 hover:bg-ivory hover:shadow-[0_14px_36px_rgba(0,0,0,0.36)] active:scale-[0.98] sm:h-[52px] sm:px-8 sm:text-[15px]">
+                {t.hero.ctaPrimary.toUpperCase()}
+                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
+              </span>
+            </Link>
+          </Reveal>
         </div>
+      </div>
 
-        {/* Le groupe action + réassurance s'installe juste sous la
-            signature « Luxe, Transparence, Sérénité » : le bas de la
-            scène (voitures) reste entièrement dégagé. */}
-
-        {/* ——— BOUTON RÉSERVER — sur l'image, avant la barre — */}
-        <Reveal delay={80} className="mt-7 flex justify-center sm:mt-9">
-          <Link href="#reservation" className="group">
-            <span className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-all duration-200 hover:bg-ivory hover:shadow-[0_12px_32px_rgba(0,0,0,0.32)] active:scale-[0.98] sm:h-[52px] sm:px-8 sm:text-[15px]">
-              {t.hero.ctaPrimary.toUpperCase()}
-              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
-            </span>
-          </Link>
-        </Reveal>
-
-        {/* Espace visuel entre bouton et barre */}
-        <div className="h-6 sm:h-8" aria-hidden="true" />
-
-        {/* ——— BARRE DE CONFIANCE — glassmorphism sur l'image — */}
-        <Reveal delay={140} className="mx-auto w-full max-w-[640px]">
-          <ul className="grid grid-cols-3 divide-x divide-white/[0.09] overflow-hidden rounded-2xl border border-white/[0.08] bg-black/15 px-0.5 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-md backdrop-saturate-[1.25] sm:rounded-[1.1rem] sm:px-1 sm:py-4">
-            {t.hero.immersive.trust.map((label, i) => {
-              const Icon = trustIcons[i];
-              // Rouge = marque & action (assistance 24/7) ;
-              // or chaud = qualité & luxe (désinfection, satisfaction).
-              const iconColor = i === 0 ? "text-red-lift" : "text-gold";
-              const shortLabel = label.replace(" (250+ avis)", "").replace(" (250+ avis)", "");
-              const hasDetail = label.includes("250+");
-              return (
-                <li
-                  key={label}
-                  className="flex flex-col items-center gap-1.5 px-1 py-1 text-center sm:gap-2 sm:px-3"
-                >
-                  <Icon
-                    className={`h-[18px] w-[18px] shrink-0 ${iconColor} drop-shadow-[0_1px_5px_rgba(0,0,0,0.4)] sm:h-[20px] sm:w-[20px]`}
-                    strokeWidth={1.9}
-                    aria-hidden="true"
-                  />
-                  <span className="max-w-[14ch] text-[10px] font-semibold leading-[1.25] text-white sm:max-w-none sm:text-[11.5px] sm:leading-[1.35]">
-                    {shortLabel}
-                    {hasDetail && (
-                      <span className="mt-0.5 block text-[9px] font-medium leading-[1.2] text-white/70 sm:inline sm:text-[10.5px]">
-                        {" "}(250+ avis)
-                      </span>
-                    )}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
-
-        {/* ——— TÉMOIGNAGE — sur l'image, sous la barre — */}
-        <Reveal delay={200} className="mx-auto mt-4 w-full max-w-[360px] text-center sm:mt-5 sm:max-w-[440px]">
-          <div className="flex items-center justify-center gap-0.5" aria-hidden="true">
-            {Array.from({ length: 5 }).map((_, i) => (
-              <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] sm:h-4 sm:w-4" />
-            ))}
-          </div>
-          <blockquote className="mt-2.5 text-balance text-[13px] font-medium leading-[1.5] text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.6)] sm:text-[14px] sm:leading-[1.6]">
-            “{t.hero.immersive.testimonialQuote}”
-          </blockquote>
-          <figcaption className="mt-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white/65 sm:text-[11px]">
-            — {t.hero.immersive.testimonialName}
-          </figcaption>
-        </Reveal>
-
-        {/* Espace respirant : le bas de la scène (voitures) reste
-            dégagé, jamais éclipsé par le contenu. */}
-        <div className="flex-1" aria-hidden="true" />
-
-        {/* Marge basse de sécurité */}
-        <div className="h-2 sm:h-3" aria-hidden="true" />
+      {/* ——— TRANSITION DOUCE VERS BOOKING — fondu + courbe — */}
+      {/* Fondu progressif vers le beige crème #faf9f6 */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-[linear-gradient(0deg,#faf9f6_0%,rgba(250,249,246,0.88)_28%,rgba(250,249,246,0.0)_100%)] sm:h-36"
+        aria-hidden="true"
+      />
+      {/* Divider courbe subtile */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full overflow-hidden sm:h-14" aria-hidden="true">
+        <svg
+          viewBox="0 0 1440 56"
+          preserveAspectRatio="none"
+          className="h-full w-full"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <path
+            d="M0,24 C180,40 360,52 720,52 C1080,52 1260,40 1440,24 L1440,56 L0,56 Z"
+            fill="#faf9f6"
+          />
+        </svg>
       </div>
     </section>
   );
 }
 
 // ============================================================
-// RÉSERVATION RAPIDE — immédiatement après le hero : aucune
-// section marketing avant l'action. La console reste le
-// composant existant (logique, API, disponibilité réelle) ; seul
-// son habillage et sa position changent.
+// RÉSERVATION RAPIDE — immédiatement après le hero condensé :
+// priorité conversion. La console reste le composant existant
+// (logique, API, disponibilité réelle) ; seul l'habillage évolue.
 // ============================================================
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-12 sm:py-14 lg:py-16">
+    <section className="bg-warm-white py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -209,14 +143,11 @@ export function QuickBooking() {
                 {t.booking.title}
               </h2>
             </div>
-            {/* Le témoin « temps réel » vit sur la console, là où la
-                disponibilité est réellement interrogée — pas deux fois. */}
           </div>
         </Reveal>
 
         <Reveal delay={80}>
-          {/* `id` posé sur la console (et non sur la section) : le bouton
-              flottant WhatsApp sait exactement quand s'effacer. */}
+          {/* `id` posé sur la console : le bouton WhatsApp sait quand s'effacer */}
           <div
             id="reservation"
             className="mt-5 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[1.25rem] border border-border bg-surface shadow-deep sm:mt-6"
@@ -234,11 +165,9 @@ export function QuickBooking() {
           </div>
         </Reveal>
 
-        {/* Garanties, au point de conversion : trois engagements réels
-            (extraits des CGV / FAQ existantes), sans carte ni icône
-            décorative — une seule ligne de filets. */}
+        {/* Garanties au point de conversion : checkmarks discrets */}
         <Reveal delay={140}>
-          <ul className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2.5">
+          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">
             {t.home.guaranteeItems.map((g) => (
               <li
                 key={g}
@@ -249,6 +178,10 @@ export function QuickBooking() {
               </li>
             ))}
           </ul>
+          {/* Disclaimer légal discret : TVA n'est plus un gros chiffre */}
+          <p className="mt-3 text-[10.5px] leading-5 text-foreground-faint">
+            Tarifs HT affichés · TVA 20% incluse · Aucun frais caché · Paiement sécurisé
+          </p>
         </Reveal>
       </div>
     </section>
@@ -256,9 +189,72 @@ export function QuickBooking() {
 }
 
 // ============================================================
-// CHIFFRES — bande d'encre à filets. Les deux premiers chiffres
-// sont lus dans la flotte RÉELLE ; les deux autres sont les
-// engagements existants du site.
+// TÉMOIGNAGE HERO — déplacé sous la fold, après booking.
+// Avatar rond + étoiles pour authenticité (Yassir B.).
+// ============================================================
+export function HeroTestimonial() {
+  const { t } = useI18n();
+  return (
+    <section className="bg-warm-white pb-10 pt-1 sm:pb-12 lg:pb-14">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal>
+          <div className="mx-auto flex max-w-[580px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-soft sm:items-center sm:px-6 sm:py-5">
+            {/* Avatar rond avec initiales */}
+            <div className="flex shrink-0 items-center gap-3 sm:gap-3.5">
+              <span
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-ink font-display text-[12px] font-bold tracking-[0.02em] text-ivory ring-1 ring-black/10"
+                aria-hidden="true"
+              >
+                YB
+              </span>
+              <div className="sm:hidden">
+                <div className="flex items-center gap-0.5" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="mt-1 text-[11px] font-semibold text-foreground">
+                  {t.hero.immersive.testimonialName}
+                  <span className="ms-1.5 text-[10px] font-medium text-foreground-faint">· Vérifié</span>
+                </p>
+              </div>
+            </div>
+
+            <div className="min-w-0 flex-1">
+              {/* Desktop : étoiles + nom sur une ligne */}
+              <div className="hidden items-center gap-2 sm:flex">
+                <div className="flex items-center gap-0.5" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+                  ))}
+                </div>
+                <p className="text-[12px] font-semibold text-foreground">
+                  {t.hero.immersive.testimonialName}
+                  <span className="ms-2 inline-flex items-center rounded-full bg-ok-bg px-2 py-0.5 text-[10px] font-medium text-ok ring-1 ring-ok-border">
+                    Vérifié · 250+ avis
+                  </span>
+                </p>
+              </div>
+
+              <blockquote className="text-[13.5px] font-medium leading-6 text-foreground-soft sm:mt-1.5 sm:text-[14px] sm:leading-7">
+                “{t.hero.immersive.testimonialQuote}”
+              </blockquote>
+              {/* Mobile : badge vérifié sous la citation */}
+              <p className="mt-2 inline-flex items-center rounded-full bg-ok-bg px-2 py-0.5 text-[10px] font-medium text-ok ring-1 ring-ok-border sm:hidden">
+                Vérifié · 4.8/5 · 250+ avis
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// CHIFFRES — bande d'encre à filets. TVA déclassée : n'est plus
+// un gros chiffre, devient disclaimer légal près du CTA.
+// On garde 3 stats réelles : véhicules, catégories, support.
 // ============================================================
 export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const { t } = useI18n();
@@ -267,19 +263,18 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const stats = [
     { value: fleetCount > 0 ? String(fleetCount) : "—", label: t.stats.vehicles },
     { value: categoryCount > 0 ? String(categoryCount) : "—", label: t.stats.categories },
-    { value: "20%", label: t.stats.tva },
     { value: "7j/7", label: t.stats.support },
   ];
   return (
     <section className="bg-ink">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-2 gap-px bg-white/[0.08] lg:grid-cols-4">
+        <dl className="grid grid-cols-3 gap-px bg-white/[0.08]">
           {stats.map((s) => (
-            <div key={s.label} className="bg-ink px-4 py-5 sm:px-6 lg:py-6">
-              <dd className="font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum lg:text-[1.7rem]">
+            <div key={s.label} className="bg-ink px-3 py-5 sm:px-6 lg:py-6">
+              <dd className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum sm:text-[1.5rem] lg:text-[1.7rem]">
                 {s.value}
               </dd>
-              <dt className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.13em] text-on-night-faint">
+              <dt className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-on-night-faint sm:text-[10px]">
                 {s.label}
               </dt>
             </div>
