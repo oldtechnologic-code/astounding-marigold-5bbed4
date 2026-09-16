@@ -534,8 +534,10 @@
     scroll-snap-align: start;
   }
 
-  /* Miroir des icônes directionnelles en RTL */
-  .rtl-flip {
+  /* Miroir des icônes directionnelles en RTL — UNIQUEMENT en RTL :
+     sans ce garde-fou, toutes les flèches « suivant » (ArrowRight)
+     s'affichaient inversées (←) dans les parcours français LTR. */
+  [dir="rtl"] .rtl-flip {
     transform: scaleX(-1);
   }
 

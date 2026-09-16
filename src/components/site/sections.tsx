@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -69,7 +69,7 @@ export function Hero() {
       />
 
       {/* ——— CONTENU — épuré : headline + subheadline + CTA — */}
-      <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-12 pt-[calc(var(--header-h)+2rem)] sm:px-6 sm:pb-14 sm:pt-[calc(var(--header-h)+3rem)] lg:px-8">
+      <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-24 pt-[calc(var(--header-h)+2rem)] sm:px-6 sm:pb-28 sm:pt-[calc(var(--header-h)+3rem)] lg:px-8">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           <h1
             className="hero-rise arc-hero-title mx-auto max-w-[14ch] font-display text-[clamp(2.1rem,9.5vw,3.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.65)] sm:max-w-[18ch] sm:text-[clamp(2.4rem,5.2vw,3.4rem)]"
@@ -99,9 +99,12 @@ export function Hero() {
       </div>
 
       {/* ——— TRANSITION DOUCE VERS BOOKING — fondu + courbe — */}
-      {/* Fondu progressif vers le beige crème #faf9f6 */}
+      {/* Fondu progressif vers le beige crème #faf9f6 — zone étendue
+          (~160px mobile / ~208px desktop) avec paliers intermédiaires
+          pour que la photo se dissolve dans le fond au lieu d'être
+          coupée net par la courbe. */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-[linear-gradient(0deg,#faf9f6_0%,rgba(250,249,246,0.88)_28%,rgba(250,249,246,0.0)_100%)] sm:h-36"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-[linear-gradient(0deg,#faf9f6_0%,rgba(250,249,246,0.94)_18%,rgba(250,249,246,0.72)_40%,rgba(250,249,246,0.38)_65%,rgba(250,249,246,0)_100%)] sm:h-52"
         aria-hidden="true"
       />
       {/* Divider courbe subtile */}
@@ -293,6 +296,39 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
+
+  // Affordance du rail : progression réelle du défilement (0 → 1) pour
+  // la barre sous les cartes, et détection de fin de rail pour estomper
+  // le voile du bord droit. Le scrollLeft peut être négatif en RTL :
+  // on travaille en valeur absolue.
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const [railProgress, setRailProgress] = useState(0);
+  const [railAtEnd, setRailAtEnd] = useState(false);
+
+  useEffect(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      if (max <= 1) {
+        setRailProgress(1);
+        setRailAtEnd(true);
+        return;
+      }
+      const p = Math.min(1, Math.max(0, Math.abs(el.scrollLeft) / max));
+      setRailProgress(p);
+      setRailAtEnd(p > 0.96);
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const ro =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
+    ro?.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      ro?.disconnect();
+    };
+  }, [vehicles.length]);
   // Sélection : les véhicules réellement disponibles d'abord, dans
   // l'ordre de la flotte. Aucun classement « populaire » inventé.
   // Six cadres : le showroom donne à voir sans transformer la page en
@@ -344,18 +380,52 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
         {shown.length > 0 ? (
           <>
             <Reveal delay={80}>
-              <div
-                className="snap-rail -mx-4 mt-7 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
-              >
-                {shown.map((v) => (
-                  <VehicleCard
-                    key={v.id}
-                    vehicle={v}
-                    className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto"
-                  />
-                ))}
+              <div className="relative mt-7">
+                <div
+                  ref={railRef}
+                  className="snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
+                >
+                  {shown.map((v) => (
+                    <VehicleCard
+                      key={v.id}
+                      vehicle={v}
+                      className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto"
+                    />
+                  ))}
+                </div>
+                {/* Voile du bord de fuite : signale qu'une carte dépasse
+                    l'écran. S'efface en fin de rail. Fond = warm-white. */}
+                <div
+                  className={`pointer-events-none absolute bottom-1 top-0 end-[-1rem] z-10 w-12 bg-[linear-gradient(to_left,#faf9f6_12%,rgba(250,249,246,0)_100%)] transition-opacity duration-300 rtl:bg-[linear-gradient(to_right,#faf9f6_12%,rgba(250,249,246,0)_100%)] sm:end-[-1.5rem] lg:hidden ${railAtEnd ? "opacity-0" : "opacity-100"}`}
+                  aria-hidden="true"
+                />
               </div>
             </Reveal>
+
+            {/* Affordance de défilement : barre de progression contrastée
+                (rouge de marque sur piste sable) + points de pagination.
+                Purement indicatif — le geste reste le swipe. */}
+            <div className="mt-4 lg:hidden" aria-hidden="true">
+              <div className="relative h-[3px] overflow-hidden rounded-full bg-border-strong/70">
+                <div
+                  className="absolute inset-y-0 start-0 rounded-full bg-red transition-[width] duration-150 ease-out"
+                  style={{ width: `${Math.max(railProgress * 100, 12)}%` }}
+                />
+              </div>
+              <div className="mt-2.5 flex items-center justify-center gap-1.5">
+                {shown.map((v, i) => {
+                  const active =
+                    shown.length > 1 &&
+                    Math.round(railProgress * (shown.length - 1)) === i;
+                  return (
+                    <span
+                      key={v.id}
+                      className={`h-1.5 rounded-full transition-all duration-200 ${active ? "w-4 bg-red" : "w-1.5 bg-border-strong"}`}
+                    />
+                  );
+                })}
+              </div>
+            </div>
 
             <div className="mt-4 flex items-center justify-between gap-4">
               <p className="text-[11.5px] font-medium text-foreground-faint">
