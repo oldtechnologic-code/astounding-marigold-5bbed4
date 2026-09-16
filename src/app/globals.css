@@ -1,11 +1,26 @@
 @import "tailwindcss";
 
 /* ============================================================
-   AHMED RED CARS — Design System
-   Identité : luxe automobile discret. Ivoire & noir profond,
-   le rouge (#C8101E) est réservé aux actions, états actifs,
-   éléments de marque et signaux critiques — jamais décoratif.
-   Typographie : Manrope (display) + Inter (interface).
+   AHMED RED CAR — Design System « Showroom »
+   ------------------------------------------------------------
+   Le smartphone est la cible primaire (320 / 360 / 390 / 430).
+   Le système est pensé sur le téléphone, puis étendu.
+
+   IDENTITÉ
+   Le rouge est la signature. Il est extrait du logo officiel
+   (`public/new-logo.png` → #FA000B mesuré sur les pixels opaques)
+   et décliné en trois valeurs de rôle, chacune vérifiée au
+   contraste WCAG :
+     · red       #E80A12 → blanc dessus 4,68:1  (fond de CTA)
+     · red-deep  #A0050C → 7,9:1 sur blanc chaud (texte sur clair)
+     · red-lift  #FF3B42 → 5,7:1 sur encre       (accent sur sombre)
+     · red-true  #FA000B → le rouge exact du logo (filets, points)
+
+   Le rouge n'est JAMAIS décoratif : il marque l'action, l'état
+   actif et la signature. Le reste est une échelle d'encre
+   (noir profond → graphite → charbon), d'ivoire et de blanc.
+
+   TYPOGRAPHIE : Manrope (display) + Inter (interface) + Tajawal (arabe).
    ============================================================ */
 
 @theme {
@@ -14,33 +29,46 @@
   --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Marque --- */
-  --color-red: #c8101e;          /* Automotive Red — accents & actions */
-  --color-red-deep: #8f0b15;     /* Deep Red — hover / press */
-  --color-red-lift: #d5212d;     /* Red légèrement levé — wordmark sur fonds sombres */
-  --color-red-soft: rgba(200, 16, 30, 0.06);
-  --color-ink: #0a0a0a;          /* Black */
-  --color-graphite: #171717;     /* Graphite */
-  --color-charcoal: #252525;     /* Charcoal */
+  /* --- Marque : le rouge, par rôle --- */
+  --color-red: #dd0a11;          /* ARC Red — actions, CTA, états actifs */
+  --color-red-deep: #a0050c;     /* ARC Red profond — texte rouge sur clair, survol */
+  --color-red-lift: #ff3b42;     /* ARC Red levé — accent sur fonds d'encre */
+  --color-red-true: #fa000b;     /* Rouge exact du logo — filets, points, marques */
+  --color-red-soft: rgba(221, 10, 17, 0.07);
+
+  /* --- Fondations d'encre --- */
+  --color-ink: #08080a;          /* Black — scène principale */
+  --color-graphite: #101014;     /* Graphite — surfaces d'encre */
+  --color-charcoal: #1a1a1f;     /* Charcoal — cartes sur encre */
+  --color-smoke: #26262c;        /* Filets sur encre */
+
+  /* --- Fondations claires --- */
   --color-ivory: #f5f1e8;        /* Ivory */
   --color-warm-white: #faf9f6;   /* Warm White */
 
   /* --- Sémantique claire --- */
   --color-background: #faf9f6;
   --color-surface: #ffffff;
-  --color-surface-muted: #f3efe6;
-  --color-foreground: #1c1a16;
-  --color-foreground-soft: #6c675d;
-  --color-foreground-faint: #97917f;
-  --color-border: #e7e0d1;
-  --color-border-strong: #d9d1bd;
-  --color-input: #d9d1bd;
-  --color-ring: #c8101e;
+  --color-surface-muted: #f2eee5;
+  --color-foreground: #16151a;
+  --color-foreground-soft: #5f5c64;   /* 6,2:1 sur blanc chaud */
+  --color-foreground-faint: #6e6a74;  /* 5,0:1 sur blanc chaud */
+  --color-border: #e4e0d6;
+  --color-border-strong: #d5d0c2;
+  --color-input: #d9d5c8;
+  --color-ring: #dd0a11;
+
+  /* --- Sémantique sombre --- */
+  --color-on-night: #f5f1e8;
+  --color-on-night-soft: #a9a6a1;   /* ivoire 68 % sur encre — 8,3:1 */
+  --color-on-night-faint: #7e7c79;  /* ivoire 50 % sur encre — 4,8:1 */
+  --color-hairline: rgba(255, 255, 255, 0.09);
+  --color-hairline-strong: rgba(255, 255, 255, 0.16);
 
   /* --- États (teintes sourdes, jamais agressives) --- */
-  --color-ok: #20724c;
-  --color-ok-bg: #e9f2ec;
-  --color-ok-border: #cde2d5;
+  --color-ok: #1f7449;
+  --color-ok-bg: #e8f2ec;
+  --color-ok-border: #cbe1d4;
   --color-info: #33556b;
   --color-info-bg: #ebf1f5;
   --color-info-border: #d3e0e9;
@@ -52,21 +80,22 @@
   --color-danger-border: #eccdc8;
 
   /* --- Hauteur d'en-tête (une seule source de vérité) --- */
-  --header-h: 4rem; /* 64px — mobile */
+  --header-h: 3.75rem; /* 60px — mobile : le pouce et le contenu d'abord */
 
-  /* --- Rayons — échelle courte et cohérente (contrôle : 3 marches) --- */
+  /* --- Rayons : échelle courte et cohérente --- */
   --radius: 0.875rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 0.875rem;
-  --radius-xl: 1.125rem;
+  --radius-xl: 1rem;
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.5rem;
 
   /* --- Ombres (neutres, basses — jamais de halo coloré) --- */
-  --shadow-soft: 0 1px 2px rgba(28, 26, 22, 0.04), 0 8px 24px -14px rgba(28, 26, 22, 0.1);
-  --shadow-lift: 0 2px 4px rgba(28, 26, 22, 0.05), 0 18px 44px -18px rgba(28, 26, 22, 0.22);
+  --shadow-soft: 0 1px 2px rgba(22, 21, 26, 0.04), 0 8px 24px -14px rgba(22, 21, 26, 0.1);
+  --shadow-lift: 0 2px 4px rgba(22, 21, 26, 0.05), 0 18px 44px -18px rgba(22, 21, 26, 0.22);
   --shadow-deep: 0 24px 64px -28px rgba(0, 0, 0, 0.55);
+  --shadow-night: 0 20px 60px -30px rgba(0, 0, 0, 0.9);
 }
 
 :root {
@@ -93,6 +122,7 @@
     /* `clip` (et non `hidden`) : aucun conteneur de défilement créé,
        donc `position: sticky` reste fonctionnel dans les colonnes. */
     overflow-x: clip;
+    background-color: var(--color-ink);
   }
 
   body {
@@ -117,7 +147,9 @@
 
   /* Arabe : l'approche casse les lettres liées — les libellés approchés
      du hero repassent à une interlettre neutre en RTL. */
-  [dir="rtl"] .arc-hero-tracked {
+  [dir="rtl"] .arc-hero-tracked,
+  [dir="rtl"] .arc-eyebrow,
+  [dir="rtl"] .arc-kicker {
     letter-spacing: 0;
   }
 
@@ -143,8 +175,8 @@
   }
 
   ::selection {
-    background: rgba(200, 16, 30, 0.14);
-    color: var(--color-ink);
+    background: rgba(221, 10, 17, 0.2);
+    color: #fff;
   }
 
   ::-webkit-scrollbar {
@@ -202,31 +234,31 @@
 }
 
 @layer components {
-  /* Panneau sombre de marque (headers de pages, bandes) */
+  /* ------------------------------------------------------------
+     SURFACES D'ENCRE
+     ------------------------------------------------------------ */
   .band-dark {
     background-color: var(--color-ink);
     background-image:
-      radial-gradient(900px 420px at 78% -28%, rgba(200, 16, 30, 0.13), transparent 62%),
-      radial-gradient(700px 380px at 10% 118%, rgba(200, 16, 30, 0.06), transparent 60%);
+      radial-gradient(900px 420px at 78% -28%, rgba(221, 10, 17, 0.13), transparent 62%),
+      radial-gradient(700px 380px at 10% 118%, rgba(221, 10, 17, 0.06), transparent 60%);
   }
 
   /* Filet rouge — signature de marque (une ligne, jamais plus) */
   .rule-red {
-    background-color: var(--color-red);
+    background-color: var(--color-red-true);
   }
 
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
      Le logo officiel complet (symbole ARC + lettrage « AHMED RED
-     CARS ») est un PNG transparent. Le lockup compact de l'en-tête
-     le pose sur une plaque d'encre arrondie exactement noire (#000)
-     pour rester lisible sur fond clair comme sur fond encre. Le nom
-     de marque n'est jamais répété en texte : le lettrage du logo porte
-     seul l'identification visuelle. Aucune déformation possible :
-     largeur et hauteur automatiques, bornées par max-height / max-width
-     — le ratio intrinsèque du fichier est toujours conservé, et la
-     plaque est calée sur l'axe médian de la barre par le flexbox de
-     l'en-tête.
+     CARS ») est un PNG transparent dont le dessin porte du blanc,
+     du noir ET du rouge : il exige donc un fond SOMBRE. Deux
+     traitements, jamais de variante arbitraire :
+       · bare   — posé directement sur l'encre (en-tête, pied)
+       · plaque — sur une pastille d'encre, pour les fonds clairs
+     Aucune déformation : width/height auto, bornées par max-height /
+     max-width — le ratio intrinsèque du fichier est toujours conservé.
      ------------------------------------------------------------ */
   .arc-lockup {
     display: inline-flex;
@@ -235,71 +267,76 @@
     text-decoration: none;
   }
 
-  /* Plaque d'encre : ni ombre portée, ni bordure colorée — un simple
-     filet intérieur blanc à 8 % dessine le contour sur fonds sombres.
-     `line-height: 0` + `align-items: center` : aucune dérive
-     verticale due aux blancs du fichier, mobile comme desktop. */
   .arc-lockup__mark {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    padding: 4px 10px;
     border: 0;
-    border-radius: 0.625rem;
-    background-color: #000;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
     line-height: 0;
   }
 
-  /* L'œuvre conserve son ratio intrinsèque : width/height auto,
-     bornes max — aucun étirement, aucun recadrage possibles. */
+  /* Traitement « plaque » : pastille d'encre, filet intérieur à 8 %. */
+  .arc-lockup__mark--plaque {
+    padding: 4px 10px;
+    border-radius: 0.625rem;
+    background-color: #000;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  /* Échelle mobile : la marque doit être RECONNUE d'un coup d'œil sur
+     un téléphone — c'est la seule identification de marque du premier
+     écran (l'en-tête est permanent). Hauteur du dessin only. */
   .arc-lockup__mark img {
     display: block;
     width: auto;
     height: auto;
-    max-height: 1.875rem; /* 30px de dessin — 320px */
+    max-height: 2rem; /* 32px — 320px */
     max-width: min(46vw, 10.5rem);
   }
 
-  @media (min-width: 340px) {
-    .arc-lockup__mark img {
-      max-height: 2rem; /* 32px */
-    }
-  }
-  @media (min-width: 390px) {
-    .arc-lockup__mark {
-      padding: 5px 11px;
-    }
-    .arc-lockup__mark img {
-      max-height: 2.125rem; /* 34px */
-    }
-  }
-  @media (min-width: 480px) {
+  @media (min-width: 360px) {
     .arc-lockup__mark img {
       max-height: 2.25rem; /* 36px */
     }
   }
-  /* ≥ 1280 px : l'en-tête passe à 72 px, le logo suit d'un cran
-     (jamais plus). */
+  @media (min-width: 390px) {
+    .arc-lockup__mark--plaque {
+      padding: 5px 11px;
+    }
+    .arc-lockup__mark img {
+      max-height: 2.5rem; /* 40px */
+    }
+  }
+  @media (min-width: 480px) {
+    .arc-lockup__mark img {
+      max-height: 2.625rem; /* 42px */
+    }
+  }
   @media (min-width: 1280px) {
-    .arc-lockup__mark {
+    .arc-lockup__mark--plaque {
       padding: 5px 12px;
       border-radius: 0.75rem;
     }
     .arc-lockup__mark img {
-      max-height: 2.375rem; /* 38px */
+      max-height: 2.75rem; /* 44px */
     }
   }
 
-
-  /* Surface carte premium */
+  /* Surface carte premium (fonds clairs) */
   .panel {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-2xl);
     box-shadow: var(--shadow-soft);
+  }
+
+  /* Surface sur encre : filet clair, pas de halo. */
+  .panel-night {
+    background-color: var(--color-charcoal);
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-2xl);
   }
 
   /* Micro-interaction cartes — élévation réservée aux périphériques
@@ -313,10 +350,17 @@
       border-color: var(--color-border-strong);
       box-shadow: var(--shadow-lift);
     }
+    .panel-night.panel-interactive:hover {
+      border-color: var(--color-hairline-strong);
+      box-shadow: var(--shadow-night);
+    }
   }
   /* Retour tactile discret sur mobile. */
   .panel-interactive:active {
     border-color: var(--color-border-strong);
+  }
+  .panel-night.panel-interactive:active {
+    border-color: var(--color-hairline-strong);
   }
 
   /* Lien souligné animé */
@@ -347,6 +391,34 @@
     transform: scaleX(1);
   }
 
+  /* Lien clair sur fond d'encre */
+  .link-night {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 600;
+    color: var(--color-on-night);
+  }
+  .link-night::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1.5px;
+    width: 100%;
+    background-color: var(--color-red-lift);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.22s ease;
+  }
+  [dir="rtl"] .link-night::after {
+    transform-origin: right center;
+  }
+  .link-night:hover::after {
+    transform: scaleX(1);
+  }
+
   /* Skeleton de chargement */
   .skeleton {
     position: relative;
@@ -361,6 +433,12 @@
     transform: translateX(-100%);
     animation: arc-shimmer 1.4s ease-in-out infinite;
   }
+  .skeleton-night {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .skeleton-night::after {
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  }
 
   /* Apparition douce (menus mobiles, panneaux) */
   .fade-up {
@@ -368,10 +446,26 @@
   }
 
   /* ------------------------------------------------------------
+     APPARITIONS AU DÉFILEMENT — jouées une seule fois, jamais
+     de mouvement permanent. Sous prefers-reduced-motion, la règle
+     globale ramène la durée à 0 : le contenu est simplement là.
+     ------------------------------------------------------------ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+    transition-delay: var(--d, 0ms);
+  }
+  .reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ------------------------------------------------------------
      HERO — révélations discrètes, jouées une seule fois au
-     chargement. Le décalage est porté par --d (inline). Sous
-     prefers-reduced-motion, la règle globale ci-dessous réduit la
-     durée à 0 : le hero reste parfaitement lisible sans animation.
+     chargement. Le décalage est porté par --d (inline).
      ------------------------------------------------------------ */
   .hero-rise {
     animation: arc-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
@@ -379,41 +473,7 @@
   }
   /* Pose de la photographie : installation très légère, jamais de zoom permanent. */
   .hero-settle {
-    animation: arc-settle 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-
-  /* Logo complet du hero — seule identification de marque de la
-     zone, centré horizontalement au-dessus de la sur-ligne. Il est
-     posé directement sur la photographie, sans plaque ni cadre ;
-     la largeur est responsive et la hauteur automatique conserve
-     le ratio intrinsèque du fichier.
-     Échelle resserrée de ~17,5 % sur chaque palier : la marque
-     identifie sans concurrencer le titre principal, qui reste
-     l'élément dominant du bloc éditorial. Aucune autre propriété
-     n'est modifiée (hauteur automatique, ratio intrinsèque intact). */
-  /* The hero logo is a standalone image: no plaque, frame, or effect. */
-  .arc-hero-logo {
-    display: block;
-    flex: none;
-    width: min(59.4vw, 11.5rem);
-    max-width: 100%;
-    height: auto;
-    margin-inline: auto;
-  }
-  @media (min-width: 640px) {
-    .arc-hero-logo {
-      width: min(45.4vw, 12.4rem);
-    }
-  }
-  @media (min-width: 1024px) {
-    .arc-hero-logo {
-      width: min(26.4vw, 13.2rem);
-    }
-  }
-  @media (min-width: 1280px) {
-    .arc-hero-logo {
-      width: 13.6rem;
-    }
+    animation: arc-settle 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
 }
 
@@ -422,41 +482,29 @@
      HERO — règles directionnelles (arabe / RTL).
      Posées dans la couche utilities pour primer sur les classes
      utilitaires (l'interlettre négative casse les lettres liées
-     de l'arabe ; Tajawal demande plus d'air vertical pour les
-     diacritiques et une emprise légèrement supérieure).
+     de l'arabe ; Tajawal demande plus d'air vertical).
      ------------------------------------------------------------ */
   [dir="rtl"] .arc-hero-title {
-    font-size: clamp(1.4rem, calc(8.18vw - 3.92px), 2.8rem);
-    line-height: 1.32;
-    letter-spacing: 0;
-  }
-  [dir="rtl"] .arc-hero-tracked {
+    font-size: clamp(1.7rem, 8.2vw, 2.4rem);
+    line-height: 1.3;
     letter-spacing: 0;
   }
   @media (min-width: 640px) {
     [dir="rtl"] .arc-hero-title {
-      font-size: 2.8rem;
-    }
-  }
-  @media (min-width: 768px) {
-    [dir="rtl"] .arc-hero-title {
-      font-size: 2.9rem;
+      font-size: 2.6rem;
     }
   }
   @media (min-width: 1024px) {
     [dir="rtl"] .arc-hero-title {
-      font-size: 2.75rem;
+      font-size: 2.8rem;
     }
-    /* En arabe, le plan photographique est présenté en miroir : le
-       texte part de la droite, la voiture passe à gauche. Retourner
-       le cadre entier déplace l'image ET son dégradé d'un seul geste. */
     [dir="rtl"] .arc-hero-frame {
       transform: scaleX(-1);
     }
   }
   @media (min-width: 1280px) {
     [dir="rtl"] .arc-hero-title {
-      font-size: 3.36rem;
+      font-size: 3.1rem;
     }
   }
 
@@ -466,6 +514,21 @@
   .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
+  }
+
+  /* Rail horizontal « showroom » (mobile) — défilement par
+     aimantation, débord préservé pour aligner le premier cadre
+     sur la gouttière de la page. */
+  .snap-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .snap-rail > * {
+    scroll-snap-align: start;
   }
 
   /* Miroir des icônes directionnelles en RTL */
@@ -500,7 +563,7 @@
     inset-inline: 0;
     top: 0;
     height: 2px;
-    background-color: var(--color-red);
+    background-color: var(--color-red-true);
     opacity: 0.9;
   }
 
@@ -539,10 +602,19 @@
 
 @keyframes arc-settle {
   from {
-    transform: scale(1.05);
+    transform: scale(1.045);
   }
   to {
     transform: scale(1);
+  }
+}
+
+/* Sans JavaScript, aucune apparition ne doit masquer du contenu :
+   le texte reste intégralement lisible. */
+@media (scripting: none) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -554,5 +626,9 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

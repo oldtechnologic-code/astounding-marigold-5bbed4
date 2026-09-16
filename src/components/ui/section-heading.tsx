@@ -25,10 +25,12 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em]",
-            tone === "dark" ? "text-red" : "text-red"
+            // Sur l'encre, le rouge de travail manque de contraste :
+            // on utilise le rouge levé (5,7:1 sur #08080A).
+            tone === "dark" ? "text-red-lift" : "text-red-deep"
           )}
         >
-          <span className="h-px w-7 bg-red/60" aria-hidden="true" />
+          <span className="h-px w-7 bg-red-true/60" aria-hidden="true" />
           {eyebrow}
           {align === "center" && <span className="h-px w-7 bg-red/60" aria-hidden="true" />}
         </p>
