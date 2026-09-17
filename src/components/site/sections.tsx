@@ -26,6 +26,7 @@ import { VehicleCard } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
+import { useAutoAdvanceRail } from "@/components/site/use-auto-advance-rail";
 import { Reveal } from "@/components/site/reveal";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
@@ -349,6 +350,12 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
     }
     return [...byName.entries()].sort((a, b) => a[1] - b[1]).map(([name]) => name);
   }, [liveVehicles]);
+
+  // Auto-défilement du rail : une carte toutes les 3 s, boucle sur la
+  // première après la dernière, et priorité absolue au geste (appui, swipe,
+  // molette, clavier suspendent l'avance). Comportement uniquement — aucune
+  // classe, aucun repère visuel n'est touché.
+  useAutoAdvanceRail(railRef, shown.length);
 
   return (
     <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
