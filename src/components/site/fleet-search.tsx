@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
+import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input, Select, FieldLabel } from "@/components/ui/input";
@@ -36,12 +37,17 @@ import {
  * Départ → Retour → Lieu prise → Lieu restitution → bouton Rechercher
  * Trust badges en dessous.
  * 
- * Améliorations :
- * - Icône calendrier rouge claire à côté des dates
- * - Icône horloge rouge claire à côté des heures
- * - Icône pin rouge claire à côté des lieux
- * - Espacement généreux et élégant
- * - Ombre améliorée (gérée dans sections.tsx)
+ * Icônes — UN SEUL pictogramme par champ, jamais deux :
+ * - Aucun pictogramme sur les libellés (les pastilles roses ont été retirées)
+ * - Calendrier rouge dans les champs date
+ * - Horloge rouge dans les champs heure
+ * - Pin rouge dans les champs lieu
+ * - L'indicateur natif du navigateur (calendrier/horloge gris, en doublon à
+ *   droite du champ) est retiré → voir [data-arc-console] dans globals.css ;
+ *   c'est le clic sur l'icône rouge qui ouvre le sélecteur natif
+ *
+ * Lieux par défaut : Rabat-Salé (aéroport + centre-ville), pas Casablanca.
+ * Espacement généreux, ombre de la carte gérée dans sections.tsx.
  */
 
 const FUEL_LABEL: Record<string, string> = {
@@ -51,6 +57,7 @@ const FUEL_LABEL: Record<string, string> = {
   électrique: "Électrique",
   electric: "Électrique",
 };
+
 const TRANS_LABEL: Record<string, string> = {
   manuelle: "Manuelle",
   automatique: "Automatique",
@@ -91,6 +98,28 @@ type SearchState =
   | { kind: "error"; message: string }
   | { kind: "done"; data: AvailabilitySearchResponse };
 
+// Lieux par défaut (Rabat-Salé) : voir DEFAULT_*_INDEX dans lib/content.ts.
+// Importés plutôt que redéclarés pour que la console d'accueil et le tunnel de
+// réservation partagent exactement la même source de vérité.
+
+/**
+ * Ouvre le sélecteur natif depuis notre pictogramme rouge.
+ *
+ * L'indicateur natif (calendrier / horloge gris du navigateur) est masqué dans
+ * cette console — un seul pictogramme par champ, voir [data-arc-console] dans
+ * globals.css. Le clic sur l'icône rouge reprend exactement son rôle.
+ * Repli : simple focus du champ si `showPicker()` n'est pas disponible.
+ */
+function openNativePicker(id: string): void {
+  const el = document.getElementById(id);
+  if (!(el instanceof HTMLInputElement)) return;
+  try {
+    el.showPicker();
+  } catch {
+    el.focus();
+  }
+}
+
 export function FleetSearchForm() {
   const { t } = useI18n();
   const locations = t.booking.pickupLocations;
@@ -99,10 +128,20 @@ export function FleetSearchForm() {
   const [endDate, setEndDate] = useState(() => addDays(todayInput(), 2));
   const [startTime, setStartTime] = useState("10:00");
   const [endTime, setEndTime] = useState("10:00");
-  const [pickup, setPickup] = useState(locations[0]);
-  const [dropoff, setDropoff] = useState(locations[0]);
+  const [pickupIdx, setPickupIdx] = useState(DEFAULT_PICKUP_INDEX);
+  const [dropoffIdx, setDropoffIdx] = useState(DEFAULT_DROPOFF_INDEX);
   const [state, setState] = useState<SearchState>({ kind: "idle" });
   const [notice, setNotice] = useState<string | null>(null);
+
+  // Chaînes dérivées de la liste traduite : le <select> garde toujours une
+  // valeur valide, même après un changement de langue.
+  const pickup = locationAt(locations, pickupIdx);
+  const dropoff = locationAt(locations, dropoffIdx);
+
+  const selectLocation = (value: string, set: (i: number) => void) => {
+    const i = locations.indexOf(value);
+    if (i >= 0) set(i);
+  };
 
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -166,23 +205,26 @@ export function FleetSearchForm() {
   return (
     <div>
       {/* ===== FORMULAIRE PREMIUM — mobile stacked, généreux, icônes rouges claires ===== */}
-      <form onSubmit={handleSubmit} className="p-6 sm:p-7">
+      {/* `data-arc-console` : cible CSS qui masque l'indicateur natif gris des
+          champs date/heure (globals.css) — un seul pictogramme par champ. */}
+      <form onSubmit={handleSubmit} data-arc-console="" className="p-6 sm:p-7">
         <div className="flex flex-col gap-7">
           {/* ——— Départ ——— */}
           <div className="space-y-3.5">
-            <FieldLabel className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
-                <Calendar className="h-4 w-4 text-red" strokeWidth={2.2} />
-              </span>
+            <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
               {t.booking.depart}
             </FieldLabel>
             <div className="grid grid-cols-[1.45fr_0.9fr] gap-3 sm:gap-3.5">
               <div className="relative group">
-                <Calendar
-                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
+                <button
+                  type="button"
+                  onClick={() => openNativePicker("hero-start-date")}
+                  aria-label={t.booking.startDate}
+                  tabIndex={-1}
+                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
+                >
+                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                </button>
                 <Input
                   id="hero-start-date"
                   type="date"
@@ -194,11 +236,15 @@ export function FleetSearchForm() {
                 />
               </div>
               <div className="relative group">
-                <Clock
-                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
+                <button
+                  type="button"
+                  onClick={() => openNativePicker("hero-start-time")}
+                  aria-label={t.booking.startTime}
+                  tabIndex={-1}
+                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
+                >
+                  <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                </button>
                 <Input
                   id="hero-start-time"
                   type="time"
@@ -213,19 +259,20 @@ export function FleetSearchForm() {
 
           {/* ——— Retour ——— */}
           <div className="space-y-3.5">
-            <FieldLabel className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
-                <Calendar className="h-4 w-4 text-red" strokeWidth={2.2} />
-              </span>
+            <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
               {t.booking.retour}
             </FieldLabel>
             <div className="grid grid-cols-[1.45fr_0.9fr] gap-3 sm:gap-3.5">
               <div className="relative group">
-                <Calendar
-                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
+                <button
+                  type="button"
+                  onClick={() => openNativePicker("hero-end-date")}
+                  aria-label={t.booking.endDate}
+                  tabIndex={-1}
+                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
+                >
+                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                </button>
                 <Input
                   id="hero-end-date"
                   type="date"
@@ -237,11 +284,15 @@ export function FleetSearchForm() {
                 />
               </div>
               <div className="relative group">
-                <Clock
-                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
+                <button
+                  type="button"
+                  onClick={() => openNativePicker("hero-end-time")}
+                  aria-label={t.booking.endTime}
+                  tabIndex={-1}
+                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
+                >
+                  <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                </button>
                 <Input
                   id="hero-end-time"
                   type="time"
@@ -256,10 +307,7 @@ export function FleetSearchForm() {
 
           {/* ——— Lieu de prise en charge ——— */}
           <div className="space-y-3.5">
-            <FieldLabel htmlFor="hero-pickup" className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
-                <MapPin className="h-4 w-4 text-red" strokeWidth={2.2} />
-              </span>
+            <FieldLabel htmlFor="hero-pickup" className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
               {t.booking.pickup}
             </FieldLabel>
             <div className="relative group">
@@ -271,7 +319,7 @@ export function FleetSearchForm() {
               <Select
                 id="hero-pickup"
                 value={pickup}
-                onChange={(e) => setPickup(e.target.value)}
+                onChange={(e) => selectLocation(e.target.value, setPickupIdx)}
                 aria-label={t.booking.pickup}
                 selectClassName="h-[52px] rounded-xl border-border bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate"
               >
@@ -286,10 +334,7 @@ export function FleetSearchForm() {
 
           {/* ——— Lieu de restitution ——— */}
           <div className="space-y-3.5">
-            <FieldLabel htmlFor="hero-dropoff" className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
-                <MapPin className="h-4 w-4 text-red" strokeWidth={2.2} />
-              </span>
+            <FieldLabel htmlFor="hero-dropoff" className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
               {t.booking.dropoff}
             </FieldLabel>
             <div className="relative group">
@@ -301,7 +346,7 @@ export function FleetSearchForm() {
               <Select
                 id="hero-dropoff"
                 value={dropoff}
-                onChange={(e) => setDropoff(e.target.value)}
+                onChange={(e) => selectLocation(e.target.value, setDropoffIdx)}
                 aria-label={t.booking.dropoff}
                 selectClassName="h-[52px] rounded-xl border-border bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate"
               >
