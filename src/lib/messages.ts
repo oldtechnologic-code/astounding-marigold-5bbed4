@@ -61,6 +61,7 @@ export interface Dictionary {
     live: string;
     /** Hero « immersion » : scène Rabat au coucher du soleil. */
     immersive: {
+      kicker: string;
       title: string;
       sub: string;
       trust: string[];
@@ -414,6 +415,7 @@ export const fr: Dictionary = {
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
     immersive: {
+      kicker: "Location de voitures à Rabat & Salé, simplement.",
       title: "Votre voyage commence ici.",
       sub: "Luxe, Transparence, Sérénité.",
       trust: [
@@ -849,6 +851,7 @@ export const ar: Dictionary = {
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
     immersive: {
+      kicker: "تأجير السيارات في الرباط وسلا، ببساطة.",
       title: "رحلتك تبدأ من هنا.",
       sub: "فخامة، شفافية، طمأنينة.",
       trust: ["مساعدة 24/7", "سيارات حديثة", "رضا 4.8/5 (250+ تقييم)"],
