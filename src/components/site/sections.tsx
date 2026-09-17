@@ -259,16 +259,17 @@ export function QuickBooking() {
 
         <Reveal delay={80}>
           {/* `id` posé sur la console : le bouton WhatsApp sait quand s'effacer */}
+          {/* Carte premium : ombre améliorée pour profondeur élégante */}
           <div
             id="reservation"
-            className="mt-5 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[1.25rem] border border-border bg-surface shadow-deep sm:mt-6"
+            className="mt-6 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[1.5rem] border border-border/80 bg-surface shadow-[0_24px_64px_-20px_rgba(0,0,0,0.18),0_12px_24px_-12px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.04)] sm:mt-7"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-border bg-ink px-5 py-3">
+            <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-ink px-6 py-3.5">
               <p className="arc-eyebrow font-display text-[10.5px] font-bold uppercase tracking-[0.18em] text-red-lift">
                 {t.booking.subt}
               </p>
               <p className="flex shrink-0 items-center gap-2 text-[10.5px] font-medium text-on-night-soft">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok shadow-[0_0_8px_rgba(31,116,73,0.5)]" aria-hidden="true" />
                 {t.hero.live}
               </p>
             </div>
@@ -276,21 +277,23 @@ export function QuickBooking() {
           </div>
         </Reveal>
 
-        {/* Garanties au point de conversion : checkmarks discrets */}
+        {/* Garanties au point de conversion : checkmarks verts premium */}
         <Reveal delay={140}>
-          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+          <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
             {t.home.guaranteeItems.map((g) => (
               <li
                 key={g}
-                className="flex items-center gap-2 text-[12px] font-medium text-foreground-soft"
+                className="flex items-center gap-2.5 text-[13px] font-medium text-foreground-soft"
               >
-                <Check className="h-3.5 w-3.5 shrink-0 text-red" strokeWidth={2.6} aria-hidden="true" />
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-200">
+                  <Check className="h-3 w-3 shrink-0 text-emerald-600" strokeWidth={3} aria-hidden="true" />
+                </span>
                 {g}
               </li>
             ))}
           </ul>
-          {/* Disclaimer légal discret : TVA n'est plus un gros chiffre */}
-          <p className="mt-3 text-[10.5px] leading-5 text-foreground-faint">
+          {/* Disclaimer légal discret */}
+          <p className="mt-4 text-[11px] leading-5 text-foreground-faint">
             Tarifs HT affichés · TVA 20% incluse · Aucun frais caché · Paiement sécurisé
           </p>
         </Reveal>

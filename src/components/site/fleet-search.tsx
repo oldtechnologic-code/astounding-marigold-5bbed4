@@ -4,7 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  Calendar,
   CalendarCheck,
+  Clock,
+  MapPin,
   Search,
   SlidersHorizontal,
   Users,
@@ -27,40 +30,18 @@ import {
 } from "@/lib/types";
 
 /**
- * MOTEUR DE RÉSERVATION DE L'ACCUEIL — recherche d'abord, véhicule ensuite.
+ * MOTEUR DE RÉSERVATION DE L'ACCUEIL — version premium mobile
  * ---------------------------------------------------------------------------
- * Le client ne choisit plus une voiture avant d'avoir dit quand et où : le
- * formulaire ne porte que la période (dates seules) et les deux lieux. Le
- * bouton lance une RECHERCHE de disponibilité (GET /api/public/search) et les
- * résultats deviennent le point de départ du tunnel — le véhicule se choisit
- * là, en connaissance de cause (prix calculé pour SA période).
- *
- * Structure de données
- *   requête   { startDate, endDate, pickup, dropoff }          (dates ISO calendário)
- *   réponse   AvailabilitySearchResponse {
- *               period  { startDate, endDate, days }            durée = jours calendaires
- *               pickupLocation / dropoffLocation                écho, pour l'en-tête de résultats
- *               fleetCount / busyCount                          « 9 sur 12 véhicules sont libres »
- *               results AvailabilityResult[]                    { vehicle(sans plaque), pricing }
- *             }
- *   état      SearchState = idle | loading | error | done      un seul état discriminant,
- *                                                             jamais de booléens croisés
- *
- * Filtrage
- *   1. Serveur : statut louable → aucune réservation active sur [start, end[
- *      → pricing de la période → tri total TTC croissant. (source : repo.searchFleetAvailability)
- *   2. Client : catégorie + tri, appliqués AU SEULEMENT à la réponse reçue.
- *      Aucun re-calcul de prix, aucune disponibilité inventée côté navigateur :
- *      le serveur reste la seule autorité sur « ce véhicule est libre ».
- *   3. Les lieux ne filtrent rien (le modèle n'attache pas un véhicule à une
- *      agence) ; une restitution hors du lieu de prise en charge est signalée.
- *
- * Obsolescence : les critères sont comparés à l'écho de la réponse ; dès
- * qu'ils bougent, un bandeau demande de relancer la recherche — aucun
- * résultat périmé n'est présenté comme valide.
- *
- * Échec réseau : message + issues de secours (flotte, contact). Jamais de
- * prix ni de disponibilité calculés dans le navigateur.
+ * Structure préservée : white card, title outside, stacked fields
+ * Départ → Retour → Lieu prise → Lieu restitution → bouton Rechercher
+ * Trust badges en dessous.
+ * 
+ * Améliorations :
+ * - Icône calendrier rouge claire à côté des dates
+ * - Icône horloge rouge claire à côté des heures
+ * - Icône pin rouge claire à côté des lieux
+ * - Espacement généreux et élégant
+ * - Ombre améliorée (gérée dans sections.tsx)
  */
 
 const FUEL_LABEL: Record<string, string> = {
@@ -75,8 +56,6 @@ const TRANS_LABEL: Record<string, string> = {
   automatique: "Automatique",
 };
 
-/** `2026-10-05` → `05/10/2026`, sans passage par `new Date()` : aucune
-    dérive de fuseau sur une date calendaire (le site n'a pas de champ heure). */
 function formatDay(dateStr: string): string {
   const [y, m, d] = dateStr.split("-");
   return d && m && y ? `${d}/${m}/${y}` : dateStr;
@@ -95,14 +74,15 @@ function todayInput(): string {
   return toDateInput(new Date());
 }
 
-/**
- * Heure conventionnelle posée sur les dates (le formulaire n'a plus de champ
- * heure) : le tunnel de réservation reçoit le même instant, donc le même
- * nombre de jours, que la recherche. `T10:00` sans décalage = heure locale.
- */
 function periodISO(dateStr: string, hour: number): string {
   const [y, m, d] = dateStr.split("-").map(Number);
   return new Date(y, m - 1, d, hour).toISOString();
+}
+
+function dateTimeToISO(dateStr: string, timeStr: string): string {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  const [hh, mm] = timeStr.split(":").map(Number);
+  return new Date(y, m - 1, d, hh || 0, mm || 0).toISOString();
 }
 
 type SearchState =
@@ -117,6 +97,8 @@ export function FleetSearchForm() {
 
   const [startDate, setStartDate] = useState(todayInput);
   const [endDate, setEndDate] = useState(() => addDays(todayInput(), 2));
+  const [startTime, setStartTime] = useState("10:00");
+  const [endTime, setEndTime] = useState("10:00");
   const [pickup, setPickup] = useState(locations[0]);
   const [dropoff, setDropoff] = useState(locations[0]);
   const [state, setState] = useState<SearchState>({ kind: "idle" });
@@ -124,14 +106,10 @@ export function FleetSearchForm() {
 
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
-  // Une réponse plus récente doit écraser la précédente (double clic, retours
-  // de saisie rapides) : on garde une monnaie de requête.
   const tokenRef = useRef(0);
 
   const minEnd = useMemo(() => addDays(startDate, 1), [startDate]);
 
-  // Le retour ne peut jamais précéder le départ : on le pousse plutôt que de
-  // laisser un état invalide partir au serveur.
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -183,122 +161,191 @@ export function FleetSearchForm() {
   };
 
   const reset = () => setState({ kind: "idle" });
-
-  const labelCls = "mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint";
-  // Champs lisibles dès 320px ; en barre xl le rembourrage se resserre pour que
-  // jj/mm/aaaa tienne dans sa cellule de grille.
-  const fieldCls = "min-w-0 text-[13.5px] xl:px-2.5";
-
-  // Aller simple : l'avertissement porte sur la sélection en cours, pas sur la
-  // dernière réponse — le client doit le voir avant de lancer la recherche.
   const oneWay = Boolean(pickup) && pickup !== dropoff;
 
   return (
     <div>
-      <form onSubmit={handleSubmit} className="p-4 sm:p-5">
-        {/* Console < 768px (carte 2 colonnes) → barre de recherche 768px+
-            (2 lignes) → barre une ligne 1280px+. Le véhicule a disparu de
-            cette grille : il se choisit dans les résultats. */}
-        <div className="grid grid-cols-2 gap-3 sm:gap-3.5 md:grid-cols-12 md:gap-3 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1.35fr)_auto]">
-          <div className="min-w-0 md:order-1 md:col-span-3 xl:col-span-1">
-            <FieldLabel htmlFor="hero-start-date" className={labelCls}>
+      {/* ===== FORMULAIRE PREMIUM — mobile stacked, généreux, icônes rouges claires ===== */}
+      <form onSubmit={handleSubmit} className="p-6 sm:p-7">
+        <div className="flex flex-col gap-7">
+          {/* ——— Départ ——— */}
+          <div className="space-y-3.5">
+            <FieldLabel className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
+                <Calendar className="h-4 w-4 text-red" strokeWidth={2.2} />
+              </span>
               {t.booking.depart}
             </FieldLabel>
-            <Input
-              id="hero-start-date"
-              type="date"
-              className={fieldCls}
-              value={startDate}
-              min={todayInput()}
-              onChange={(e) => setStartDate(e.target.value)}
-              aria-label={t.booking.startDate}
-            />
+            <div className="grid grid-cols-[1.45fr_0.9fr] gap-3 sm:gap-3.5">
+              <div className="relative group">
+                <Calendar
+                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <Input
+                  id="hero-start-date"
+                  type="date"
+                  value={startDate}
+                  min={todayInput()}
+                  onChange={(e) => setStartDate(e.target.value)}
+                  aria-label={t.booking.startDate}
+                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                />
+              </div>
+              <div className="relative group">
+                <Clock
+                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <Input
+                  id="hero-start-time"
+                  type="time"
+                  value={startTime}
+                  onChange={(e) => setStartTime(e.target.value)}
+                  aria-label={t.booking.startTime}
+                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                />
+              </div>
+            </div>
           </div>
-          <div className="min-w-0 md:order-2 md:col-span-3 xl:col-span-1">
-            <FieldLabel htmlFor="hero-end-date" className={labelCls}>
+
+          {/* ——— Retour ——— */}
+          <div className="space-y-3.5">
+            <FieldLabel className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
+                <Calendar className="h-4 w-4 text-red" strokeWidth={2.2} />
+              </span>
               {t.booking.retour}
             </FieldLabel>
-            <Input
-              id="hero-end-date"
-              type="date"
-              className={fieldCls}
-              value={endDate}
-              min={minEnd}
-              onChange={(e) => setEndDate(e.target.value)}
-              aria-label={t.booking.endDate}
-            />
+            <div className="grid grid-cols-[1.45fr_0.9fr] gap-3 sm:gap-3.5">
+              <div className="relative group">
+                <Calendar
+                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <Input
+                  id="hero-end-date"
+                  type="date"
+                  value={endDate}
+                  min={minEnd}
+                  onChange={(e) => setEndDate(e.target.value)}
+                  aria-label={t.booking.endDate}
+                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                />
+              </div>
+              <div className="relative group">
+                <Clock
+                  className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors group-focus-within:text-red-deep"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <Input
+                  id="hero-end-time"
+                  type="time"
+                  value={endTime}
+                  onChange={(e) => setEndTime(e.target.value)}
+                  aria-label={t.booking.endTime}
+                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                />
+              </div>
+            </div>
           </div>
 
-          <div className="col-span-2 min-w-0 sm:col-span-1 md:order-3 md:col-span-3 xl:col-span-1">
-            <FieldLabel htmlFor="hero-pickup" className={labelCls}>
+          {/* ——— Lieu de prise en charge ——— */}
+          <div className="space-y-3.5">
+            <FieldLabel htmlFor="hero-pickup" className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
+                <MapPin className="h-4 w-4 text-red" strokeWidth={2.2} />
+              </span>
               {t.booking.pickup}
             </FieldLabel>
-            <Select
-              id="hero-pickup"
-              value={pickup}
-              onChange={(e) => setPickup(e.target.value)}
-              aria-label={t.booking.pickup}
-              selectClassName="truncate"
-            >
-              {locations.map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <div className="col-span-2 min-w-0 sm:col-span-1 md:order-4 md:col-span-3 xl:col-span-1">
-            <FieldLabel htmlFor="hero-dropoff" className={labelCls}>
-              {t.booking.dropoff}
-            </FieldLabel>
-            <Select
-              id="hero-dropoff"
-              value={dropoff}
-              onChange={(e) => setDropoff(e.target.value)}
-              aria-label={t.booking.dropoff}
-              selectClassName="truncate"
-            >
-              {locations.map((l) => (
-                <option key={l} value={l}>
-                  {l}
-                </option>
-              ))}
-            </Select>
+            <div className="relative group">
+              <MapPin
+                className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+              <Select
+                id="hero-pickup"
+                value={pickup}
+                onChange={(e) => setPickup(e.target.value)}
+                aria-label={t.booking.pickup}
+                selectClassName="h-[52px] rounded-xl border-border bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate"
+              >
+                {locations.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </Select>
+            </div>
           </div>
 
-          <div className="col-span-2 flex md:order-5 md:col-span-12 xl:col-span-1 xl:items-end">
+          {/* ——— Lieu de restitution ——— */}
+          <div className="space-y-3.5">
+            <FieldLabel htmlFor="hero-dropoff" className="mb-0 flex items-center gap-2.5 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/10">
+                <MapPin className="h-4 w-4 text-red" strokeWidth={2.2} />
+              </span>
+              {t.booking.dropoff}
+            </FieldLabel>
+            <div className="relative group">
+              <MapPin
+                className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+              <Select
+                id="hero-dropoff"
+                value={dropoff}
+                onChange={(e) => setDropoff(e.target.value)}
+                aria-label={t.booking.dropoff}
+                selectClassName="h-[52px] rounded-xl border-border bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate"
+              >
+                {locations.map((l) => (
+                  <option key={l} value={l}>
+                    {l}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          </div>
+
+          {/* ——— Bouton Rechercher — large red, premium ——— */}
+          <div className="pt-1.5">
             <Button
               type="submit"
               variant="primary"
               size="lg"
               disabled={state.kind === "loading"}
               aria-busy={state.kind === "loading"}
-              className="mt-4 w-full md:mt-3 xl:mt-0 xl:h-[42px] xl:w-auto xl:px-5"
+              className="h-[56px] w-full rounded-full bg-red px-8 text-[15px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(221,10,17,0.45),0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-red-deep hover:shadow-[0_12px_28px_-10px_rgba(221,10,17,0.5)] active:scale-[0.98] sm:text-[16px]"
             >
               {state.kind === "loading" ? (
-                <span className="h-3.5 w-3.5 shrink-0 animate-spin rounded-full border-[1.5px] border-white/70 border-t-transparent" aria-hidden="true" />
+                <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />
               ) : (
-                <Search className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                <Search className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
               )}
               {state.kind === "loading" ? t.booking.searching : t.booking.searchBtn}
-              {state.kind !== "loading" && (
-                <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              )}
+              {state.kind !== "loading" && <ArrowRight className="rtl-flip h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />}
             </Button>
+
+            {notice && (
+              <p role="alert" className="mt-4 rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
+                {notice}
+              </p>
+            )}
+            {oneWay && (
+              <p className="mt-4 flex items-start gap-2.5 rounded-xl bg-amber-bg px-4 py-3 text-[12.5px] leading-5 text-amber ring-1 ring-amber-border">
+                <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-amber" strokeWidth={2} aria-hidden="true" />
+                {t.booking.oneWayNote}
+              </p>
+            )}
           </div>
         </div>
-
-        {notice && (
-          <p role="alert" className="mt-3 text-[12.5px] font-medium text-danger">
-            {notice}
-          </p>
-        )}
-        {oneWay && (
-          <p className="mt-3 flex items-start gap-2 text-[12px] leading-5 text-foreground-soft">
-            <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-ok" aria-hidden="true" />
-            {t.booking.oneWayNote}
-          </p>
-        )}
       </form>
 
       {state.kind !== "idle" && (
@@ -323,8 +370,8 @@ export function FleetSearchForm() {
               onEdit={reset}
               periodHref={(vehicle) =>
                 `/reservation/${vehicleSlug(vehicle)}?${new URLSearchParams({
-                  start: periodISO(startDate, PICKUP_HOUR),
-                  end: periodISO(endDate, PICKUP_HOUR),
+                  start: dateTimeToISO(startDate, startTime),
+                  end: dateTimeToISO(endDate, endTime),
                   pickup,
                   dropoff,
                 }).toString()}`
@@ -364,8 +411,6 @@ function ResultsList({
     return [...seen.keys()];
   }, [data.results]);
 
-  // Filtrage purement local : la liste vient du serveur, on ne fait que la
-  // parcourir (jamais recalculer un prix ou un statut).
   const shown = useMemo(() => {
     let list = data.results;
     if (category) list = list.filter((r) => r.vehicle.category.name === category);
@@ -387,7 +432,6 @@ function ResultsList({
           {t.booking.staleNotice}
         </p>
       )}
-      {/* En-tête : ce qui a été trouvé, pour quelle période, et retour à la recherche */}
       <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
         <div className="min-w-0">
           <h3 className="font-display text-[15px] font-bold tracking-[-0.015em] text-foreground sm:text-[16.5px]">
@@ -421,7 +465,6 @@ function ResultsList({
         </button>
       </div>
 
-      {/* Filtres locaux : catégorie + tri, seulement si le résultat s'y prête */}
       {data.results.length > 1 && (
         <div className="mt-4 flex flex-wrap items-center gap-2.5 border-y border-border py-3">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">
@@ -492,7 +535,6 @@ function ResultsList({
   );
 }
 
-/** Une ligne de résultat : le véhicule, son prix POUR CETTE PÉRIODE, l'action. */
 function AvailabilityResultCard({
   result,
   days,
