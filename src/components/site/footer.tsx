@@ -60,7 +60,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
           {/* Marque */}
           <div className="col-span-2 min-w-0 md:col-span-1">
-            <BrandLockup name={name} variant="bare" />
+            <BrandLockup name={name} variant="bare" priority={false} />
             <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-on-night-faint">
               {t.common.locationPremium}
             </p>

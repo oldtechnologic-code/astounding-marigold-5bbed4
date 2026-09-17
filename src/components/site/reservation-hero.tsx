@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
+import heroArcWide from "@public/hero-arc-wide.jpg";
 import { ChevronLeft } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { vehicleSlug } from "@/lib/utils";
@@ -16,12 +18,18 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
   const { t } = useI18n();
   return (
     <div className="relative overflow-hidden bg-ink text-ivory">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero-arc-wide.jpg"
+      {/* Bandeau au-dessus de la ligne de flottaison : prioritaire,
+          AVIF/WebP responsive, placeholder flou sur fond d'encre. */}
+      <Image
+        src={heroArcWide}
         alt="Supercar au crépuscule sur une route mouillée — flotte premium AHMED-RED-CARS"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
+        fill
+        priority
         fetchPriority="high"
+        quality={70}
+        sizes="100vw"
+        placeholder="blur"
+        className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/70 to-black/40" aria-hidden="true" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" aria-hidden="true" />

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState } from "react";
 import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -96,14 +97,16 @@ export function VehicleImage({
       {hasPhoto ? (
         <>
           {!loaded && <div className="skeleton absolute inset-0" aria-hidden="true" />}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
+          <Image
             src={vehicle.imageUrl!}
             alt={`${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} AHMED-RED-CARS`}
+            fill
+            priority={priority}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
-            decoding="async"
-            sizes={sizes}
+            quality={74}
+            sizes={sizes ?? "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 33vw"}
+            unoptimized={vehicle.imageUrl!.startsWith("data:")}
             onLoad={() => setLoaded(true)}
             className={cn(
               "h-full w-full object-cover object-center transition-[transform,opacity] duration-700 ease-out",
