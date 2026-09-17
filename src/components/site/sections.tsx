@@ -3,6 +3,9 @@
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import heroRabatSunset from "@public/hero-rabat-sunset.jpg";
+import heroArcWide from "@public/hero-arc-wide.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -47,13 +50,24 @@ export function Hero() {
 
   return (
     <section className="relative isolate flex min-h-[68svh] flex-col overflow-hidden bg-ink text-white sm:min-h-[72svh] lg:min-h-[78svh]">
-      {/* ——— FOND — photo golden-hour conservée — */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero-rabat-sunset.jpg"
+      {/* ——— FOND — photo golden-hour conservée —
+          Au-dessus de la ligne de flottaison : chargement prioritaire
+          (eager + preload), servi en AVIF/WebP par l'optimiseur Next.js
+          avec srcset responsive. Fond couleur dominante + placeholder
+          flou pendant le téléchargement : aucun flash blanc. */}
+      <div
+        className="absolute inset-0 bg-[#a47f68]"
+        aria-hidden="true"
+      />
+      <Image
+        src={heroRabatSunset}
         alt="Peugeot 208 noire à gauche et Seat Ateca gris foncé à droite sur l'avenue du Bouregreg à Rabat au coucher du soleil — Tour Hassan illuminée, Mausolée Mohammed V toit vert, pont à haubans, pavés mouillés reflets dorés — prêtes au départ, ambiance voyage premium"
-        decoding="async"
+        fill
+        priority
         fetchPriority="high"
+        quality={72}
+        sizes="100vw"
+        placeholder="blur"
         className="hero-settle absolute inset-0 h-full w-full object-cover object-[50%_32%]"
       />
 
@@ -503,13 +517,17 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
     <section className="relative isolate overflow-hidden bg-ink text-ivory">
       {/* Atmosphère : la scène de marque, en fond. Aucun texte n'est
           posé sur une zone claire — le voile d'encre est mesuré. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/hero-arc-wide.jpg"
+      {/* Sous la ligne de flottaison : lazy + AVIF/WebP responsive.
+          Le fond d'encre tient la place pendant le chargement. */}
+      <Image
+        src={heroArcWide}
         alt=""
         aria-hidden="true"
+        fill
         loading="lazy"
-        decoding="async"
+        quality={70}
+        sizes="100vw"
+        placeholder="blur"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.55]"
       />
       <div
@@ -616,12 +634,14 @@ function SignatureVehicleImage({ vehicle }: { vehicle: PublicVehicle }) {
   return (
     <div className="relative aspect-[16/9] w-full overflow-hidden bg-graphite">
       {hasPhoto ? (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img
+        <Image
           src={vehicle.imageUrl!}
           alt={`${vehicle.brand} ${vehicle.model} — ${vehicle.category.name} AHMED RED CAR`}
+          fill
           loading="lazy"
-          decoding="async"
+          quality={74}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          unoptimized={vehicle.imageUrl!.startsWith("data:")}
           className="h-full w-full object-cover object-center"
         />
       ) : (

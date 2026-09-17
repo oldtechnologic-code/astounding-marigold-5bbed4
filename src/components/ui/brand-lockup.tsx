@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import newLogo from "@public/new-logo.png";
 import { cn } from "@/lib/utils";
 
 /**
@@ -27,12 +29,16 @@ export function BrandLockup({
   className,
   labelAsText = true,
   variant = "plaque",
+  priority = true,
 }: {
   href?: string;
   name?: string;
   className?: string;
   labelAsText?: boolean;
   variant?: "bare" | "plaque";
+  /** Logo au-dessus de la ligne de flottaison (navbar) : true.
+   *  Logo sous la ligne de flottaison (footer) : false → lazy. */
+  priority?: boolean;
 }) {
   return (
     <Link
@@ -47,11 +53,13 @@ export function BrandLockup({
           variant === "plaque" && "arc-lockup__mark--plaque",
         )}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/new-logo.png"
+        <Image
+          src={newLogo}
           alt="AHMED RED CAR — Location premium Maroc, logo voiture rouge"
-          decoding="async"
+          priority={priority}
+          loading={priority ? "eager" : "lazy"}
+          quality={82}
+          sizes="(max-width: 480px) 168px, 224px"
         />
       </span>
     </Link>

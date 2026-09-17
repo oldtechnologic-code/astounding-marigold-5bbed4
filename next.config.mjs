@@ -11,6 +11,17 @@ const nextConfig = {
     },
   },
   images: {
+    // Formats modernes servis automatiquement par l'optimiseur Next.js,
+    // avec repli transparent vers le JPG/PNG d'origine pour les vieux
+    // navigateurs (négociation par en-tête Accept, aucun script manuel).
+    formats: ["image/avif", "image/webp"],
+    // Largeurs générées pour srcset — les paliers bas (360/390/414 px et
+    // leurs variantes densité) évitent qu'un mobile télécharge le fichier
+    // desktop pleine résolution.
+    deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    imageSizes: [16, 32, 48, 64, 96, 128, 208, 256, 384],
+    // Cache CDN des variantes optimisées (30 jours).
+    minimumCacheTTL: 2592000,
     // Supabase storage / remote images allowed
     remotePatterns: [
       { protocol: "https", hostname: "**.supabase.co" },
