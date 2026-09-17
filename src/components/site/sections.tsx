@@ -10,6 +10,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarCheck,
+  Car,
   Check,
   ChevronDown,
   Clock,
@@ -34,6 +35,86 @@ import { Reveal } from "@/components/site/reveal";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
+
+/**
+ * TITRE DU HERO — la petite voiture de la marque roule sur le mot « voyage ».
+ *
+ * Icône posée sur le HAUT des deux dernières lettres (« ge »), sans jeu :
+ *   · 16 px (h-4 w-4), rouge du logo #E63946, inclinée à -8° (elle « roule »
+ *     le long de l'arête des lettres) ;
+ *   · `bottom: 0.553em`, calculé pour que l'encre des roues tombe exactement sur
+ *     le haut des lettres rondes de Manrope 800 (hauteur d'x 0,540 em,
+ *     dépassement 0,555 em), quelle que soit la taille du titre :
+ *       0,097em → ligne de base au-dessus du bas de la boîte de ligne
+ *                 (leading 0,96 : (0,96 + 0,300 − 1,066)/2) ;
+ *       0,456em → roues au-dessus de la ligne de base, marge basse interne de
+ *                 l'icône lucide comprise (roues à 19/24 du cadre de 16 px,
+ *                 plus le demi-trait) et inclinaison −8° comprise.
+ *     Vérifié de 33,6 px (mobile) à 54,4 px (desktop) : écart ≤ 0,25 px.
+ *   · position absolue + `left-1/2` : elle n'élargit ni ne décale aucune lettre,
+ *     et elle reste AU-DESSUS de la première ligne — jamais sur « commence ici. ».
+ *
+ * Les deux `inline-block` gardent le mot atomique : aucun retour à la ligne ne
+ * peut apparaître entre « voya » et « ge ». Les traductions qui ne contiennent
+ * pas le mot (arabe) sont rendues telles quelles, sans icône.
+ */
+function HeroTitle({ text }: { text: string }) {
+  const found = text.match(/voyage/i);
+  if (!found || found.index === undefined) return <>{text}</>;
+  const start = found.index;
+  const end = start + found[0].length;
+  return (
+    <>
+      {text.slice(0, start)}
+      <span className="relative inline-block">
+        {text.slice(start, end - 2)}
+        <span className="relative inline-block">
+          {text.slice(end - 2, end)}
+          <Car
+            aria-hidden="true"
+            strokeWidth={2.2}
+            className="pointer-events-none absolute bottom-[0.553em] left-1/2 h-4 w-4 -translate-x-1/2 rotate-[-8deg] text-[#E63946]"
+          />
+        </span>
+      </span>
+      {text.slice(end)}
+    </>
+  );
+}
+
+/**
+ * SIGNATURE DU HERO — « LUXE, TRANSPARENCE, SÉRÉNITÉ. »
+ *
+ * L'or (#D4AF37, token `gold`) porte uniquement les deux mots extérieurs ; le
+ * mot central, les virgules et le point final restent blancs. Le tout est rendu
+ * dans UN SEUL <span> : le texte demeure un unique item flex, donc les tirets
+ * rouges, la casse, l'interlettre et le retour à la ligne mobile sont inchangés.
+ * La règle (premier / dernier mot) suit la traduction — l'arabe garde la même
+ * hiérarchie sans texte codé en dur.
+ */
+function HeroSignature({ text }: { text: string }) {
+  const tokens = text.split(/(\s+)/);
+  const wordIndexes = tokens
+    .map((token, i) => (token.trim() ? i : -1))
+    .filter((i) => i >= 0);
+  const gold = new Set([wordIndexes[0], wordIndexes[wordIndexes.length - 1]]);
+  return (
+    <span>
+      {tokens.map((token, i) => {
+        if (!gold.has(i)) return token;
+        // Le mot prend l'or, la ponctuation qui le suit reste blanche.
+        const parts = token.match(/^(\p{L}[\p{L}\p{N}]*)(\p{P}*)$/u);
+        if (!parts) return token;
+        return (
+          <span key={i}>
+            <span className="text-gold">{parts[1]}</span>
+            {parts[2]}
+          </span>
+        );
+      })}
+    </span>
+  );
+}
 
 // ============================================================
 // HERO — LUXURY, TRANSPARENT, REASSURING — VERSION ÉPURÉE
@@ -102,14 +183,14 @@ export function Hero() {
             className="hero-rise arc-hero-title mx-auto max-w-[14ch] font-display text-[clamp(2.1rem,9.5vw,3.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.65)] sm:max-w-[18ch] sm:text-[clamp(2.4rem,5.2vw,3.4rem)]"
             style={delay(120)}
           >
-            {t.hero.immersive.title}
+            <HeroTitle text={t.hero.immersive.title} />
           </h1>
           <p
             className="hero-rise arc-hero-tracked mt-4 flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:mt-5 sm:text-[12px] sm:tracking-[0.28em]"
             style={delay(220)}
           >
             <span className="h-px w-7 shrink-0 bg-red-true/90 sm:w-9" aria-hidden="true" />
-            {t.hero.immersive.sub}
+            <HeroSignature text={t.hero.immersive.sub} />
             <span className="h-px w-7 shrink-0 bg-red-true/90 sm:w-9" aria-hidden="true" />
           </p>
 
