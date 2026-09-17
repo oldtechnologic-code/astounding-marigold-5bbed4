@@ -225,7 +225,7 @@ export function QuickBooking() {
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white pb-10 pt-1 sm:pb-12 lg:pb-14">
+    <section className="relative bg-warm-white pb-10 pt-1 sm:pb-12 lg:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto flex max-w-[580px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-soft sm:items-center sm:px-6 sm:py-5">
@@ -277,6 +277,13 @@ export function HeroTestimonial() {
           </div>
         </Reveal>
       </div>
+      {/* Pont de fondu vers la bande de chiffres (encre) : le fond clair
+          se dissout sur 40 px au lieu d'une arête franche — le défilement
+          reste continu, sans ligne, ni bordure, ni ombre. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-[linear-gradient(to_bottom,transparent,#08080a)]"
+        aria-hidden="true"
+      />
     </section>
   );
 }
@@ -384,7 +391,14 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   useAutoAdvanceRail(railRef, shown.length);
 
   return (
-    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
+    <section className="relative bg-warm-white py-14 sm:py-16 lg:py-20">
+      {/* Pont de fondu depuis la bande de chiffres (encre) : la bande
+          n'ayant aucun rembourrage, le dégradé vit dans le haut du
+          showroom plutôt que sur ses libellés. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-[linear-gradient(to_bottom,#08080a,transparent)]"
+        aria-hidden="true"
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -500,6 +514,13 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
           </div>
         )}
       </div>
+      {/* Pont de fondu vers la signature (encre) : le fond clair du
+          showroom se dissout sur 56 px — plus d'arête franche entre
+          « Notre flotte à la une » et le bloc signature. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-[linear-gradient(to_bottom,transparent,#08080a)]"
+        aria-hidden="true"
+      />
     </section>
   );
 }
@@ -544,6 +565,12 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
       />
       <div
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.88)_0%,rgba(8,8,10,0.66)_38%,rgba(8,8,10,0.92)_100%)]"
+        aria-hidden="true"
+      />
+      {/* Pont de fondu vers la section ivoire : peint au-dessus du voile
+          de fond, sous le contenu — la photo se dissout sans ligne. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-[linear-gradient(to_bottom,transparent,#f5f1e8)]"
         aria-hidden="true"
       />
 
@@ -690,7 +717,7 @@ function SignatureVehicleImage({ vehicle }: { vehicle: PublicVehicle }) {
 export function AdvantagesSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ivory py-14 sm:py-16 lg:py-20">
+    <section className="relative bg-ivory py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -730,6 +757,12 @@ export function AdvantagesSection() {
           })}
         </div>
       </div>
+      {/* Pont de fondu vers les services (encre) : l'ivoire se dissout
+          sur 56 px — aucune arête franche entre les deux registres. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-[linear-gradient(to_bottom,transparent,#08080a)]"
+        aria-hidden="true"
+      />
     </section>
   );
 }
@@ -742,7 +775,7 @@ export function AdvantagesSection() {
 export function ServicesSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ink py-14 text-ivory sm:py-16 lg:py-20">
+    <section className="relative bg-ink py-14 text-ivory sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
@@ -804,6 +837,12 @@ export function ServicesSection() {
           </div>
         </Reveal>
       </div>
+      {/* Pont de fondu vers le process (blanc chaud) : l'encre se
+          dissout sur 56 px — la lame sombre s'efface sans ligne. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-[linear-gradient(to_bottom,transparent,#faf9f6)]"
+        aria-hidden="true"
+      />
     </section>
   );
 }
@@ -922,7 +961,7 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
+    <section className="relative bg-warm-white py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -949,6 +988,13 @@ export function FaqSection() {
           ))}
         </div>
       </div>
+      {/* Pont de fondu vers le contact (encre) : le fond clair se
+          dissout sur 56 px — la dernière lame d'encre arrive sans
+          rupture. */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-[linear-gradient(to_bottom,transparent,#08080a)]"
+        aria-hidden="true"
+      />
     </section>
   );
 }
