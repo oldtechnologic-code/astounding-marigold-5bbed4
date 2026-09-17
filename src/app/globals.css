@@ -225,6 +225,19 @@
     opacity: 0.55;
     cursor: pointer;
   }
+  /* Console de réservation (data-arc-console) : UN seul pictogramme par champ.
+     Le navigateur ajoute son propre calendrier / horloge gris à droite du
+     champ, en doublon de notre icône rouge — et il rogne la zone de texte sur
+     les petits écrans. On le retire donc, et c'est le clic sur l'icône rouge
+     qui ouvre le sélecteur natif (openNativePicker dans fleet-search.tsx).
+     Les autres formulaires du site conservent l'indicateur natif. */
+  form[data-arc-console] input[type="date"]::-webkit-calendar-picker-indicator,
+  form[data-arc-console] input[type="time"]::-webkit-calendar-picker-indicator {
+    display: none;
+    appearance: none;
+    inline-size: 0;
+    margin: 0;
+  }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button {
     -webkit-appearance: none;

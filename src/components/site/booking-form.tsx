@@ -5,7 +5,12 @@ import { useRouter } from "next/navigation";
 import { Check, MapPin, Loader2, TriangleAlert, Gauge, ReceiptText } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
-import { vehicleOptions } from "@/lib/content";
+import {
+  vehicleOptions,
+  locationAt,
+  DEFAULT_PICKUP_INDEX,
+  DEFAULT_DROPOFF_INDEX,
+} from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -53,8 +58,14 @@ export function BookingForm({
   const [endDate, setEndDate] = useState(toDateInput(addDays(new Date(), 2)));
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("09:00");
-  const [pickup, setPickup] = useState(preset?.pickup || (t.booking.pickupLocations[0] ?? ""));
-  const [dropoff, setDropoff] = useState(preset?.dropoff || (t.booking.pickupLocations[0] ?? ""));
+  // Sans preset (arrivée directe sur /reservation/[slug]), on propose Rabat-Salé
+  // comme la console d'accueil — plus l'aéroport de Casablanca par défaut.
+  const [pickup, setPickup] = useState(
+    preset?.pickup || locationAt(locations, DEFAULT_PICKUP_INDEX)
+  );
+  const [dropoff, setDropoff] = useState(
+    preset?.dropoff || locationAt(locations, DEFAULT_DROPOFF_INDEX)
+  );
 
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");

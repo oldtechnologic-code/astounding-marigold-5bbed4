@@ -128,6 +128,29 @@ export const pickupLocations = [
   "Gare de Rabat",
 ];
 
+/**
+ * LIEUX PROPOSÉS PAR DÉFAUT — Rabat-Salé.
+ *
+ * L'aéroport Mohammed V (Casablanca) n'est plus le choix d'office : le site
+ * s'adresse d'abord à Rabat-Salé. On stocke des INDEX plutôt que des chaînes,
+ * parce que la liste est traduite (`booking.pickupLocations`, fr puis ar, dans
+ * le même ordre) : un libellé codé en dur deviendrait invalide — et le
+ * <select> s'afficherait vide — dès que le visiteur change de langue.
+ *
+ *   index 1 → « Aéroport de Rabat-Salé » / « مطار الرباط-سلا »
+ *   index 3 → « Centre-ville de Rabat »  / « وسط الرباط »
+ *
+ * À garder aligné avec `pickupLocations` ci-dessus et avec
+ * `booking.pickupLocations` dans lib/messages.ts (fr + ar).
+ */
+export const DEFAULT_PICKUP_INDEX = 1;
+export const DEFAULT_DROPOFF_INDEX = 3;
+
+/** Renvoie le lieu à l'index demandé, avec repli sûr sur la première entrée. */
+export function locationAt(list: string[], index: number): string {
+  return list[index] ?? list[0] ?? "";
+}
+
 // =========== Options tarifées (catalogue) ===========
 export interface VehicleOption {
   id: string;

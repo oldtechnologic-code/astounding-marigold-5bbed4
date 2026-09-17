@@ -169,10 +169,13 @@ export function Hero() {
         {/* ——— ACCROCHE — sous le logo, alignée sur sa gouttière (jamais
             centrée avec le titre) : motif « tiret + label » repris des
             sections (RÉSERVATION EN LIGNE…). Position absolue : le titre,
-            le sous-titre et le CTA restent exactement où ils sont. — */}
+            le sous-titre et le CTA restent exactement où ils sont.
+            Couleur : l'or `gold` (#D4AF37) — exactement celui des mots
+            « LUXE … SÉRÉNITÉ » de la signature (HeroSignature). Le tiret
+            reste rouge : seule la couleur du texte change. — */}
         <p
           dir="ltr"
-          className="hero-rise absolute left-4 top-[calc(env(safe-area-inset-top,0px)+var(--header-h)+14px)] flex items-center gap-2 text-left text-[11px] font-medium uppercase tracking-[0.08em] text-[#E63946] [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:left-6 sm:text-[12px] lg:left-8 rtl:tracking-normal"
+          className="hero-rise absolute left-4 top-[calc(env(safe-area-inset-top,0px)+var(--header-h)+14px)] flex items-center gap-2 text-left text-[11px] font-medium uppercase tracking-[0.08em] text-gold [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:left-6 sm:text-[12px] lg:left-8 rtl:tracking-normal"
           style={delay(60)}
         >
           <span className="h-[2px] w-4 shrink-0 bg-[#E63946]" aria-hidden="true" />
