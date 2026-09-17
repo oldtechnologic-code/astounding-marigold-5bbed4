@@ -207,12 +207,12 @@ export function Hero() {
       </div>
 
       {/* ——— TRANSITION DOUCE VERS BOOKING — fondu + courbe — */}
-      {/* Fondu progressif vers le beige crème #faf9f6 — zone étendue
+      {/* Fondu progressif vers le beige #F3F2EF — zone étendue
           (~160px mobile / ~208px desktop) avec paliers intermédiaires
           pour que la photo se dissolve dans le fond au lieu d'être
           coupée net par la courbe. */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-[linear-gradient(0deg,#faf9f6_0%,rgba(250,249,246,0.94)_18%,rgba(250,249,246,0.72)_40%,rgba(250,249,246,0.38)_65%,rgba(250,249,246,0)_100%)] sm:h-52"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-[linear-gradient(0deg,#F3F2EF_0%,rgba(243,242,239,0.94)_18%,rgba(243,242,239,0.72)_40%,rgba(243,242,239,0.38)_65%,rgba(243,242,239,0)_100%)] sm:h-52"
         aria-hidden="true"
       />
       {/* Divider courbe subtile */}
@@ -225,7 +225,7 @@ export function Hero() {
         >
           <path
             d="M0,24 C180,40 360,52 720,52 C1080,52 1260,40 1440,24 L1440,56 L0,56 Z"
-            fill="#faf9f6"
+            fill="#F3F2EF"
           />
         </svg>
       </div>
@@ -241,7 +241,7 @@ export function Hero() {
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-10 sm:py-12 lg:py-14">
+    <section className="bg-[#F3F2EF] py-10 sm:py-12 lg:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
