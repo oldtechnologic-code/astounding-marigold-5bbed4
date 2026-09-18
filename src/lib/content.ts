@@ -25,21 +25,21 @@ export const testimonials: Testimonial[] = [
     name: "Youssef El Amrani",
     role: "Professionnel · Casablanca",
     quote:
-      "Service impeccable, véhicule récent et propre, et une prise en charge rapide. La réservation en ligne a été très simple. Je recommande vivement.",
+      "Service impeccable, véhicule récent et propre, prise en charge rapide. Réservation en ligne simple et efficace.",
     rating: 5,
   },
   {
     name: "Sophie Dubois",
     role: "Touriste · France",
     quote:
-      "Location sans souci au Maroc. Le personnel est accueillant, les tarifs transparents et le contrat clair. La Dacia Logan était parfaite pour nos trajets.",
+      "Location sans difficulté au Maroc. Équipe accueillante, tarifs clairs et contrat transparent. Véhicule parfait pour nos déplacements.",
     rating: 5,
   },
   {
     name: "Karim Berrada",
     role: "Entrepreneur · Rabat",
     quote:
-      "Je loue régulièrement des SUV pour mes déplacements professionnels. Le suivi et la disponibilité sont excellents, un vrai service premium.",
+      "Je loue régulièrement pour mes déplacements professionnels. Suivi sérieux et disponibilité fiable. Service de qualité.",
     rating: 5,
   },
 ];
@@ -52,27 +52,27 @@ export interface FaqItem {
 export const faqItems: FaqItem[] = [
   {
     q: "Quels documents sont nécessaires pour louer un véhicule ?",
-    a: "Pour les Marocains : CIN + permis de conduire en cours de validité. Pour les étrangers : passeport + permis international (ou permis français/étranger valide). Un dépôt de garantie (caution) est demandé selon la catégorie du véhicule.",
+    a: "Pour les Marocains : CIN et permis de conduire en cours de validité. Pour les étrangers : passeport et permis international (ou permis étranger valide). Une caution est demandée selon la catégorie du véhicule.",
   },
   {
     q: "Quel âge minimum pour louer un véhicule ?",
-    a: "L'âge minimum est de 21 ans, avec un permis de conduire détenu depuis au moins 1 an. Pour les catégories Premium et SUV, une expérience de conduite de 2 ans peut être demandée.",
+    a: "21 ans minimum, permis détenu depuis au moins 1 an. Pour les catégories Premium et SUV, 2 ans d'expérience de conduite peuvent être demandés.",
   },
   {
-    q: "Quels sont les frais et la TVA ?",
-    a: "Nos tarifs sont affichés HT avec TVA marocaine de 20%. Les options (siège bébé, GPS, conducteur additionnel) sont facturées à part. Aucun frais caché.",
+    q: "Quels sont les tarifs et la TVA ?",
+    a: "Tarifs affichés HT. TVA marocaine de 20 % en sus, total TTC détaillé avant confirmation. Options facturées séparément. Aucun frais caché.",
   },
   {
     q: "Puis-je annuler ou modifier ma réservation ?",
-    a: "Oui. L'annulation est gratuite jusqu'à 24h avant le début de la location. Au-delà, des frais peuvent s'appliquer. Contactez-nous pour toute modification.",
+    a: "Oui. Annulation gratuite jusqu'à 24 h avant la prise en charge. Au-delà, des frais peuvent s'appliquer selon la catégorie et la période. Contactez-nous pour toute modification.",
   },
   {
     q: "Le kilométrage est-il limité ?",
-    a: "Le kilométrage est généralement illimité sur nos formules. Pour certaines catégories, un forfait km/jour peut être défini selon le contrat. Consultez les conditions de votre véhicule.",
+    a: "Généralement illimité selon la formule. Pour certaines catégories, un forfait kilométrique journalier peut s'appliquer. Voir conditions du contrat.",
   },
   {
     q: "Proposez-vous la livraison du véhicule ?",
-    a: "Oui, nous proposons la livraison à l'aéroport, à votre hôtel ou à votre domicile à Casablanca, Rabat et les grandes villes, selon disponibilité.",
+    a: "Oui, livraison à l'aéroport, à l'hôtel ou à domicile à Casablanca, Rabat et dans les grandes villes, selon disponibilité.",
   },
 ];
 
@@ -83,12 +83,12 @@ export interface ServiceItem {
 }
 
 export const services: ServiceItem[] = [
-  { title: "Location à la journée", desc: "Louez pour la durée dont vous avez besoin, avec tarifs dégressifs dès 3 jours.", icon: Clock3 },
-  { title: "Longue durée", desc: "Formules avantageuses pour les locations de 7 jours et plus, idéales pour les professionnels.", icon: Route },
-  { title: "Livraison aéroport & hôtel", desc: "Votre véhicule vous attend à l'aéroport ou à votre hôtel. Prise en charge sans stress.", icon: MapPin },
-  { title: "Véhicules récents et entretenus", desc: "Une flotte moderne, contrôlée et entretenue pour votre sécurité et votre confort.", icon: Wrench },
-  { title: "Options & accessoires", desc: "Siège bébé, GPS, conducteur additionnel, coffre de toit et autres options disponibles.", icon: CarFront },
-  { title: "Assistance & support", desc: "Un support réactif et une assistance routière pour vous accompagner tout au long de la location.", icon: PhoneCall },
+  { title: "Location à la journée", desc: "Louez à la durée souhaitée, avec tarifs dégressifs dès 3 jours.", icon: Clock3 },
+  { title: "Longue durée", desc: "Formules avantageuses dès 7 jours, idéales pour les professionnels.", icon: Route },
+  { title: "Livraison aéroport et hôtel", desc: "Votre véhicule vous attend à l'aéroport ou à votre hôtel. Prise en charge simplifiée.", icon: MapPin },
+  { title: "Véhicules récents et entretenus", desc: "Flotte moderne, contrôlée et entretenue pour votre sécurité et votre confort.", icon: Wrench },
+  { title: "Options et accessoires", desc: "Siège bébé, GPS, conducteur additionnel, coffre de toit : les options utiles à votre trajet.", icon: CarFront },
+  { title: "Assistance routière", desc: "Assistance réactive et aide routière tout au long de votre location.", icon: PhoneCall },
 ];
 
 export interface AdvantageItem {
@@ -98,12 +98,12 @@ export interface AdvantageItem {
 }
 
 export const advantages: AdvantageItem[] = [
-  { title: "Tarifs transparents", desc: "Aucun frais caché. TVA 20% incluse, options claires, caution détaillée.", icon: Euro },
-  { title: "Flotte premium entretenue", desc: "Véhicules récents, contrôlés et méticuleusement entretenus avant chaque location.", icon: ShieldCheck },
-  { title: "Réservation en ligne simple", desc: "Réservez en quelques minutes, disponibilité vérifiée en temps réel.", icon: BadgeCheck },
-  { title: "Caution & documents clairs", desc: "Contrats conformes, état des lieux électronique et gestion sans mauvaise surprise.", icon: FileText },
-  { title: "Support client réactif", desc: "Une équipe joignable pour toute question, avant, pendant et après la location.", icon: Wallet },
-  { title: "Prise en charge flexible", desc: "Récupération et restitution dans nos agences ou livraison sur demande.", icon: MapPin },
+  { title: "Tarifs transparents", desc: "Aucun frais caché. Tarifs HT affichés, TVA 20 % et total TTC clairement détaillés.", icon: Euro },
+  { title: "Flotte entretenue avec soin", desc: "Véhicules récents, contrôlés et entretenus avec soin avant chaque départ.", icon: ShieldCheck },
+  { title: "Réservation simple en ligne", desc: "Réservez en quelques minutes. Disponibilité vérifiée en temps réel.", icon: BadgeCheck },
+  { title: "Caution et documents clairs", desc: "Contrat clair, état des lieux numérique, aucune mauvaise surprise.", icon: FileText },
+  { title: "Assistance réactive", desc: "Une équipe disponible avant, pendant et après votre location.", icon: Wallet },
+  { title: "Prise en charge flexible", desc: "Prise en charge et restitution en agence ou livraison sur demande.", icon: MapPin },
 ];
 
 export interface ProcessStep {
@@ -113,10 +113,10 @@ export interface ProcessStep {
 }
 
 export const bookingProcess: ProcessStep[] = [
-  { step: "01", title: "Choisissez votre véhicule", desc: "Parcourez notre flotte et filtrez par catégorie, carburant, transmission ou prix." },
-  { step: "02", title: "Sélectionnez vos dates", desc: "Indiquez vos dates et heures de départ et de retour, ainsi que vos lieux de prise en charge." },
-  { step: "03", title: "Renseignez vos informations", desc: "Complétez vos coordonnées et vos documents (CIN, permis, contact)." },
-  { step: "04", title: "Confirmez et récupérez", desc: "Votre demande est enregistrée et confirmée. Récupérez clés en main." },
+  { step: "01", title: "Choisissez votre véhicule", desc: "Parcourez la flotte et filtrez par catégorie, carburant, transmission ou tarif." },
+  { step: "02", title: "Sélectionnez vos dates", desc: "Indiquez vos dates, heures et lieux de prise en charge et de restitution." },
+  { step: "03", title: "Renseignez vos informations", desc: "Renseignez vos coordonnées et vos documents (CIN, permis)." },
+  { step: "04", title: "Confirmez et récupérez", desc: "Votre demande est confirmée. Récupérez votre véhicule, prêt à partir." },
 ];
 
 export const pickupLocations = [
@@ -160,11 +160,11 @@ export interface VehicleOption {
 }
 
 export const vehicleOptions: VehicleOption[] = [
-  { id: "gps", label: "GPS / navigation", pricePerDayHT: 40, description: "Système de navigation intégré" },
+  { id: "gps", label: "GPS", pricePerDayHT: 40, description: "Système de navigation" },
   { id: "baby_seat", label: "Siège bébé", pricePerDayHT: 30, description: "Siège bébé sécurisé homologué" },
-  { id: "additional_driver", label: "Conducteur additionnel", pricePerDayHT: 50, description: "Un second conducteur autorisé" },
-  { id: "unlimited_km", label: "Kilométrage illimité", pricePerDayHT: 60, description: "Aucune limite de kilométrage" },
+  { id: "additional_driver", label: "Conducteur additionnel", pricePerDayHT: 50, description: "Second conducteur autorisé" },
+  { id: "unlimited_km", label: "Kilométrage illimité", pricePerDayHT: 60, description: "Sans limite de kilométrage" },
   { id: "full_insurance", label: "Assurance tous risques", pricePerDayHT: 120, description: "Franchise réduite, couverture étendue" },
-  { id: "airport_pickup", label: "Prise en charge aéroport", pricePerDayHT: 25, description: "Récupération du véhicule à l'aéroport" },
-  { id: "roof_box", label: "Coffre de toit", pricePerDayHT: 45, description: "Espace de chargement additionnel" },
+  { id: "airport_pickup", label: "Prise en charge aéroport", pricePerDayHT: 25, description: "Prise en charge à l'aéroport" },
+  { id: "roof_box", label: "Coffre de toit", pricePerDayHT: 45, description: "Espace de chargement supplémentaire" },
 ];

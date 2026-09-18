@@ -187,7 +187,7 @@ function UnifiedVehicleCard({
 
   const transLabel = TRANS_LABEL[vehicle.transmission] || vehicle.transmission;
   const fuelLabel = FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType;
-  const seatsLabel = `${vehicle.seats} Places`;
+  const seatsLabel = `${vehicle.seats} places`;
 
   const dailyPrice = pricing?.dailyPriceHT ?? vehicle.category.basePriceDay;
   const statusLabel = availabilityLabel ?? statusLabelFrom(vehicle.status, t);

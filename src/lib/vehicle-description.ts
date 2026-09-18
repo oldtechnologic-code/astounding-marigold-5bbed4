@@ -32,7 +32,7 @@ export function buildVehicleDescription(v: {
     `Louez la ${v.brand} ${v.model} (${v.year}), un véhicule ${resultCategory(v.categoryName)} idéal pour vos trajets au Maroc.`,
     `Proposée en motorisation ${fuel} avec boîte ${trans}, elle offre ${v.seats} places pour un confort optimal.`,
     `Entretien régulier, kilométrage contrôlé (${v.mileage.toLocaleString("fr-FR")} km) et prête pour la route.`,
-    `Réservez-la en ligne chez AHMED-RED-CARS avec un tarif transparent, TVA 20% incluse.`,
+    `Réservez-la en ligne chez AHMED-RED-CARS avec un tarif transparent, TVA 20 % détaillée.`,
   ].join(" ");
 }
 

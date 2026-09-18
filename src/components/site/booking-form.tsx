@@ -408,12 +408,12 @@ export function BookingForm({
           </div>
         </section>
 
-        {/* ——— ÉTAPE 7: Véhicule sélectionné ——— */}
+        {/* ——— ÉTAPE 7: Véhicule choisi ——— */}
         <section aria-labelledby="step-vehicle" className="rounded-2xl border-2 border-red/20 bg-red/[0.02] p-5 sm:p-6">
           <div className="mb-4 flex items-center justify-between">
             <h3 id="step-vehicle" className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white"><Check className="h-4 w-4" strokeWidth={2.5} /></span>
-              Véhicule sélectionné
+              Véhicule choisi
             </h3>
             <Badge tone="success" dot>Votre choix</Badge>
           </div>
@@ -435,7 +435,7 @@ export function BookingForm({
 
           <div className="mt-4 grid grid-cols-3 gap-2 rounded-xl bg-white p-3 ring-1 ring-border">
             <div className="text-center">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Tarif / jour</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Tarif journalier</p>
               <p className="mt-1 font-display text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT) : formatMAD(vehicle.category.basePriceDay)}<span className="text-[10px] font-medium text-foreground-faint"> HT</span></p>
             </div>
             <div className="border-x border-border text-center">
@@ -618,7 +618,7 @@ export function BookingForm({
           </Button>
 
           {available === false && <p className="mt-3 text-center text-[13px] text-on-night-soft">{t.booking.unavailableMsg}</p>}
-          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-on-night-faint"><ShieldCheck className="h-3.5 w-3.5" />Paiement sécurisé · TVA 20% incluse · Aucun frais caché</p>
+          <p className="mt-4 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-on-night-faint"><ShieldCheck className="h-3.5 w-3.5" />Paiement sécurisé · TVA 20 % détaillée · Aucun frais caché</p>
         </section>
       </div>
 
@@ -666,7 +666,7 @@ export function BookingForm({
                     <dd className="font-semibold text-foreground tnum">{formatMAD(price.subtotalHT)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-[12px] text-foreground-faint">Tarif / jour HT</dt>
+                    <dt className="text-[12px] text-foreground-faint">Tarif journalier HT</dt>
                     <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT)} /j</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
@@ -714,7 +714,7 @@ export function BookingForm({
           <div className="hidden rounded-2xl border border-border bg-warm-white p-4 lg:block">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5 text-ok" />Garanties</p>
             <ul className="mt-3 space-y-2 text-[12px] leading-5 text-foreground-soft">
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />TVA 20% incluse, prix transparent</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />TVA 20 % détaillée, tarif transparent</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />Annulation libre 24h</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />Assistance routière 7j/7</li>
             </ul>

@@ -97,7 +97,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                 <VehicleStatusBadge status={liveVehicle.status} />
               </div>
 
-              {/* Tarifs réels (catégorie) */}
+              {/* Tarifs par catégorie */}
               <div className="border-t border-border bg-ivory/60 px-5 py-5 sm:px-6">
                 <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-4">
                   <div>

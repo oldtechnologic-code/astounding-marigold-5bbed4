@@ -273,7 +273,7 @@ export function QuickBooking() {
           </ul>
           {/* Disclaimer légal discret */}
           <p className="mt-4 text-[11px] leading-5 text-foreground-faint">
-            Tarifs HT affichés · TVA 20% incluse · Aucun frais caché · Paiement sécurisé
+            Tarifs HT affichés · TVA 20 % détaillée · Aucun frais caché · Paiement sécurisé
           </p>
         </Reveal>
       </div>
