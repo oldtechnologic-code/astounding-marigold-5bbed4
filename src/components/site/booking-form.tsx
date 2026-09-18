@@ -254,7 +254,7 @@ export function BookingForm({
     <form onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
       <div className="min-w-0 space-y-8">
         {/* Barre de progression — 10 étapes logiques */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto hide-scrollbar">
           <ol className="flex min-w-max items-center gap-1.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.08em] sm:gap-2">
             {[
               { n: 1, label: "Prise", done: !!pickup },

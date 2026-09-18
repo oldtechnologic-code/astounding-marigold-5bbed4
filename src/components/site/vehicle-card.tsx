@@ -265,17 +265,17 @@ function UnifiedVehicleCard({
           </p>
         </div>
 
-        {/* Price area — identical treatment, always visible, mt-auto keeps button aligned */}
+        {/* Price area — identical treatment, always visible, mt-auto keeps button aligned, responsive at 320px */}
         <div className={cn("mt-auto pt-4", isDark ? "border-t border-white/[0.07] mt-4" : "border-t border-border mt-4")}>
           <p className={cn("text-[10px] font-semibold uppercase tracking-[0.14em]", isDark ? "text-on-night-faint" : "text-foreground-faint")}>À partir de</p>
-          <div className="mt-1.5 flex items-end justify-between gap-3">
-            <p className={cn("font-display text-[20px] font-extrabold leading-none tracking-[-0.03em] tnum", isDark ? "text-ivory" : "text-foreground")}>
-              {formatMAD(dailyPrice)}
+          <div className="mt-1.5 flex flex-wrap items-end justify-between gap-2 sm:gap-3">
+            <p className={cn("min-w-0 font-display text-[18px] font-extrabold leading-none tracking-[-0.03em] tnum sm:text-[20px]", isDark ? "text-ivory" : "text-foreground")}>
+              <span className="break-words">{formatMAD(dailyPrice)}</span>
               <span className={cn("ms-1 align-middle text-[11px] font-medium tracking-normal", isDark ? "text-on-night-faint" : "text-foreground-faint")}>/ jour</span>
             </p>
             <span
               className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-2 text-[12.5px] font-semibold transition-colors duration-200",
+                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-colors duration-200 sm:px-3.5 sm:py-2 sm:text-[12.5px]",
                 bookable ? "bg-red text-white group-hover:bg-red-deep" : isDark ? "border border-white/15 text-ivory" : "border border-border-strong text-foreground"
               )}
             >

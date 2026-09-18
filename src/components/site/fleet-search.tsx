@@ -200,26 +200,26 @@ export function FleetSearchForm() {
   return (
     <div>
       <form onSubmit={handleSubmit} data-arc-console="" className="p-5 sm:p-7">
-        {/* Indicateur de progression — mobile first */}
-        <div className="mb-6 flex items-center gap-2">
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">1</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground">Lieux</span>
+        {/* Indicateur de progression — mobile first, responsive: no overflow at 320px */}
+        <div className="mb-6 flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1 -mx-1 px-1 sm:gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">1</span>
+            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground sm:text-[11px]">Lieux</span>
           </div>
-          <span className="h-px w-4 bg-border-strong" aria-hidden="true" />
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">2</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">Dates</span>
+          <span className="h-px w-2 shrink-0 bg-border-strong sm:w-4" aria-hidden="true" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">2</span>
+            <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint min-[360px]:inline sm:text-[11px]">Dates</span>
           </div>
-          <span className="h-px w-4 bg-border-strong" aria-hidden="true" />
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">3</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">Horaires</span>
+          <span className="h-px w-2 shrink-0 bg-border-strong sm:w-4" aria-hidden="true" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">3</span>
+            <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint min-[360px]:inline sm:text-[11px]">Horaires</span>
           </div>
-          <span className="h-px w-4 bg-border-strong" aria-hidden="true" />
-          <div className="flex items-center gap-1.5">
-            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">4</span>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">Véhicule</span>
+          <span className="h-px w-2 shrink-0 bg-border-strong sm:w-4" aria-hidden="true" />
+          <div className="flex shrink-0 items-center gap-1.5">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">4</span>
+            <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint min-[360px]:inline sm:text-[11px]">Véhicule</span>
           </div>
         </div>
 

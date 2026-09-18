@@ -148,8 +148,8 @@ export function FleetExplorer({
 
       {/* Panneau de filtres */}
       <div id="arc-fleet-filters" className={cn("pt-5", showFilters ? "block" : "hidden lg:block")}>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-4 rounded-2xl border border-border bg-surface p-4 sm:grid-cols-3 sm:p-5 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_0.9fr] lg:items-end">
-          <label className="col-span-2 block min-w-0 sm:col-span-1">
+        <div className="grid grid-cols-1 gap-x-3 gap-y-4 rounded-2xl border border-border bg-surface p-4 min-[360px]:grid-cols-2 sm:grid-cols-3 sm:p-5 lg:grid-cols-[1.3fr_1fr_1fr_0.8fr_0.9fr] lg:items-end">
+          <label className="col-span-1 block min-w-0 min-[360px]:col-span-2 sm:col-span-1">
             <span className={labelCls}>{t.fleet.category}</span>
             <Select value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value="">{t.fleet.all}</option>
@@ -193,7 +193,7 @@ export function FleetExplorer({
               ))}
             </Select>
           </label>
-          <label className="col-span-2 block min-w-0 sm:col-span-1">
+          <label className="col-span-1 block min-w-0 min-[360px]:col-span-2 sm:col-span-1">
             <span className={labelCls}>{t.fleet.maxPrice}</span>
             <Input
               type="number"

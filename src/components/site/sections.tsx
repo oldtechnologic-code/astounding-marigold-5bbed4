@@ -492,7 +492,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {/* Voile du bord de fuite : signale qu'une carte dépasse
                     l'écran. S'efface en fin de rail. Fond = warm-white. */}
                 <div
-                  className={`pointer-events-none absolute bottom-1 top-0 end-[-1rem] z-10 w-12 bg-[linear-gradient(to_left,#faf9f6_12%,rgba(250,249,246,0)_100%)] transition-opacity duration-300 rtl:bg-[linear-gradient(to_right,#faf9f6_12%,rgba(250,249,246,0)_100%)] sm:end-[-1.5rem] lg:hidden ${railAtEnd ? "opacity-0" : "opacity-100"}`}
+                  className={`pointer-events-none absolute bottom-1 top-0 end-0 z-10 w-12 bg-[linear-gradient(to_left,#faf9f6_18%,rgba(250,249,246,0)_100%)] transition-opacity duration-300 rtl:bg-[linear-gradient(to_right,#faf9f6_18%,rgba(250,249,246,0)_100%)] lg:hidden ${railAtEnd ? "opacity-0" : "opacity-100"}`}
                   aria-hidden="true"
                 />
               </div>
@@ -828,7 +828,7 @@ export function TestimonialsSection() {
           </h2>
         </Reveal>
 
-        <div className="snap-rail -mx-4 mt-8 gap-4 px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
+        <div className="snap-rail hide-scrollbar -mx-4 mt-8 gap-4 px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
           {t.testimonials.items.map((tm, idx) => (
             <Reveal
               key={idx}
