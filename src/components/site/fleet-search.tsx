@@ -14,6 +14,8 @@ import {
   Settings2,
   Fuel,
   ShieldCheck,
+  CheckCircle2,
+  AlertCircle,
 } from "lucide-react";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
@@ -23,31 +25,17 @@ import { Button } from "@/components/ui/button";
 import { Input, Select, FieldLabel } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { VehicleImage, statusLabelFrom, statusTone } from "@/components/site/vehicle-card";
-import {
-  PICKUP_HOUR,
-  type AvailabilityResult,
-  type AvailabilitySearchResponse,
-  type AvailabilitySort,
-} from "@/lib/types";
+import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort } from "@/lib/types";
 
 /**
- * MOTEUR DE RÉSERVATION DE L'ACCUEIL — version premium mobile
- * ---------------------------------------------------------------------------
- * Structure préservée : white card, title outside, stacked fields
- * Départ → Retour → Lieu prise → Lieu restitution → bouton Rechercher
- * Trust badges en dessous.
- * 
- * Icônes — UN SEUL pictogramme par champ, jamais deux :
- * - Aucun pictogramme sur les libellés (les pastilles roses ont été retirées)
- * - Calendrier rouge dans les champs date
- * - Horloge rouge dans les champs heure
- * - Pin rouge dans les champs lieu
- * - L'indicateur natif du navigateur (calendrier/horloge gris, en doublon à
- *   droite du champ) est retiré → voir [data-arc-console] dans globals.css ;
- *   c'est le clic sur l'icône rouge qui ouvre le sélecteur natif
+ * MOTEUR DE RÉSERVATION — Mobile-first, premium, simple
+ * -------------------------------------------------------
+ * Séquence logique demandée:
+ * 1. Lieu prise  2. Lieu retour  3. Date prise  4. Date retour  5. Heure prise (24h)  6. Heure retour (24h)  7. Véhicule
  *
- * Lieux par défaut : Rabat-Salé (aéroport + centre-ville), pas Casablanca.
- * Espacement généreux, ombre de la carte gérée dans sections.tsx.
+ * UX: cibles tactiles 52px, labels clairs uppercase, états focus visibles,
+ * messages de validation précis, pas de débordement horizontal.
+ * Heure en format 24h (09:00, 14:30...), pas AM/PM.
  */
 
 const FUEL_LABEL: Record<string, string> = {
@@ -81,11 +69,6 @@ function todayInput(): string {
   return toDateInput(new Date());
 }
 
-function periodISO(dateStr: string, hour: number): string {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return new Date(y, m - 1, d, hour).toISOString();
-}
-
 function dateTimeToISO(dateStr: string, timeStr: string): string {
   const [y, m, d] = dateStr.split("-").map(Number);
   const [hh, mm] = timeStr.split(":").map(Number);
@@ -98,18 +81,6 @@ type SearchState =
   | { kind: "error"; message: string }
   | { kind: "done"; data: AvailabilitySearchResponse };
 
-// Lieux par défaut (Rabat-Salé) : voir DEFAULT_*_INDEX dans lib/content.ts.
-// Importés plutôt que redéclarés pour que la console d'accueil et le tunnel de
-// réservation partagent exactement la même source de vérité.
-
-/**
- * Ouvre le sélecteur natif depuis notre pictogramme rouge.
- *
- * L'indicateur natif (calendrier / horloge gris du navigateur) est masqué dans
- * cette console — un seul pictogramme par champ, voir [data-arc-console] dans
- * globals.css. Le clic sur l'icône rouge reprend exactement son rôle.
- * Repli : simple focus du champ si `showPicker()` n'est pas disponible.
- */
 function openNativePicker(id: string): void {
   const el = document.getElementById(id);
   if (!(el instanceof HTMLInputElement)) return;
@@ -126,15 +97,14 @@ export function FleetSearchForm() {
 
   const [startDate, setStartDate] = useState(todayInput);
   const [endDate, setEndDate] = useState(() => addDays(todayInput(), 2));
-  const [startTime, setStartTime] = useState("10:00");
-  const [endTime, setEndTime] = useState("10:00");
+  const [startTime, setStartTime] = useState("09:00");
+  const [endTime, setEndTime] = useState("09:00");
   const [pickupIdx, setPickupIdx] = useState(DEFAULT_PICKUP_INDEX);
   const [dropoffIdx, setDropoffIdx] = useState(DEFAULT_DROPOFF_INDEX);
   const [state, setState] = useState<SearchState>({ kind: "idle" });
   const [notice, setNotice] = useState<string | null>(null);
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
 
-  // Chaînes dérivées de la liste traduite : le <select> garde toujours une
-  // valeur valide, même après un changement de langue.
   const pickup = locationAt(locations, pickupIdx);
   const dropoff = locationAt(locations, dropoffIdx);
 
@@ -149,6 +119,26 @@ export function FleetSearchForm() {
 
   const minEnd = useMemo(() => addDays(startDate, 1), [startDate]);
 
+  // Validation précise
+  const errors = useMemo(() => {
+    const e: Record<string, string> = {};
+    if (!pickup) e.pickup = "Veuillez sélectionner un lieu de prise en charge.";
+    if (!dropoff) e.dropoff = "Veuillez sélectionner un lieu de restitution.";
+    if (!startDate) e.startDate = "Veuillez sélectionner une date de prise en charge.";
+    if (!endDate) e.endDate = "Veuillez sélectionner une date de restitution.";
+    if (!startTime) e.startTime = "Veuillez sélectionner une heure de prise en charge.";
+    if (!endTime) e.endTime = "Veuillez sélectionner une heure de restitution.";
+    if (startDate && endDate && endDate < startDate) {
+      e.endDate = "La date de restitution doit être après la date de prise en charge.";
+    }
+    if (startDate && endDate && startDate === endDate && startTime && endTime && endTime <= startTime) {
+      e.endTime = "L'heure de restitution doit être après l'heure de prise en charge.";
+    }
+    return e;
+  }, [pickup, dropoff, startDate, endDate, startTime, endTime]);
+
+  const hasErrors = Object.keys(errors).length > 0;
+
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -157,6 +147,12 @@ export function FleetSearchForm() {
   useEffect(() => () => abortRef.current?.abort(), []);
 
   const runSearch = useCallback(async () => {
+    setTouched({ pickup: true, dropoff: true, startDate: true, endDate: true, startTime: true, endTime: true });
+    if (Object.keys(errors).length > 0) {
+      const first = Object.keys(errors)[0];
+      setNotice(errors[first]);
+      return;
+    }
     if (endDate < minEnd) {
       setNotice(t.booking.errorDates);
       return;
@@ -192,7 +188,7 @@ export function FleetSearchForm() {
       if (ctrl.signal.aborted || token !== tokenRef.current) return;
       setState({ kind: "error", message: t.booking.searchError });
     }
-  }, [dropoff, endDate, minEnd, pickup, startDate, t.booking.errorDates, t.booking.searchError]);
+  }, [dropoff, endDate, minEnd, pickup, startDate, errors, t.booking.errorDates, t.booking.searchError]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -204,25 +200,91 @@ export function FleetSearchForm() {
 
   return (
     <div>
-      {/* ===== FORMULAIRE PREMIUM — mobile stacked, généreux, icônes rouges claires ===== */}
-      {/* `data-arc-console` : cible CSS qui masque l'indicateur natif gris des
-          champs date/heure (globals.css) — un seul pictogramme par champ. */}
-      <form onSubmit={handleSubmit} data-arc-console="" className="p-6 sm:p-7">
-        <div className="flex flex-col gap-7">
-          {/* ——— Départ ——— */}
-          <div className="space-y-3.5">
-            <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              {t.booking.depart}
-            </FieldLabel>
-            <div className="grid grid-cols-[1.45fr_0.9fr] gap-3 sm:gap-3.5">
+      <form onSubmit={handleSubmit} data-arc-console="" className="p-5 sm:p-7">
+        {/* Indicateur de progression — mobile first */}
+        <div className="mb-6 flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">1</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground">Lieux</span>
+          </div>
+          <span className="h-px w-4 bg-border-strong" aria-hidden="true" />
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">2</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">Dates</span>
+          </div>
+          <span className="h-px w-4 bg-border-strong" aria-hidden="true" />
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">3</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">Horaires</span>
+          </div>
+          <span className="h-px w-4 bg-border-strong" aria-hidden="true" />
+          <div className="flex items-center gap-1.5">
+            <span className="flex h-6 w-6 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">4</span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint">Véhicule</span>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-6">
+          {/* ——— ÉTAPE 1: Lieux ——— */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">1</span>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Lieu de prise en charge</p>
+            </div>
+            <div className="relative group">
+              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2.2} aria-hidden="true" />
+              <Select
+                id="hero-pickup"
+                value={pickup}
+                onChange={(e) => selectLocation(e.target.value, setPickupIdx)}
+                aria-label={t.booking.pickup}
+                aria-invalid={!!errors.pickup && touched.pickup}
+                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate ${errors.pickup && touched.pickup ? "border-danger" : "border-border"}`}
+              >
+                {locations.map((l) => (
+                  <option key={l} value={l}>{l}</option>
+                ))}
+              </Select>
+            </div>
+            {errors.pickup && touched.pickup && (
+              <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.pickup}</p>
+            )}
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">2</span>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Lieu de restitution</p>
+            </div>
+            <div className="relative group">
+              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2.2} aria-hidden="true" />
+              <Select
+                id="hero-dropoff"
+                value={dropoff}
+                onChange={(e) => selectLocation(e.target.value, setDropoffIdx)}
+                aria-label={t.booking.dropoff}
+                aria-invalid={!!errors.dropoff && touched.dropoff}
+                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate ${errors.dropoff && touched.dropoff ? "border-danger" : "border-border"}`}
+              >
+                {locations.map((l) => (
+                  <option key={l} value={l}>{l}</option>
+                ))}
+              </Select>
+            </div>
+            {errors.dropoff && touched.dropoff && (
+              <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.dropoff}</p>
+            )}
+          </div>
+
+          {/* ——— ÉTAPE 2: Dates ——— */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">3</span>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Date de prise</FieldLabel>
+              </div>
               <div className="relative group">
-                <button
-                  type="button"
-                  onClick={() => openNativePicker("hero-start-date")}
-                  aria-label={t.booking.startDate}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
-                >
+                <button type="button" onClick={() => openNativePicker("hero-start-date")} aria-label={t.booking.startDate} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
                   <Calendar className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
                 </button>
                 <Input
@@ -230,47 +292,25 @@ export function FleetSearchForm() {
                   type="date"
                   value={startDate}
                   min={todayInput()}
-                  onChange={(e) => setStartDate(e.target.value)}
+                  onChange={(e) => { setStartDate(e.target.value); setTouched((p) => ({ ...p, startDate: true })); }}
+                  onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
                   aria-label={t.booking.startDate}
-                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                  aria-invalid={!!errors.startDate && touched.startDate}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.startDate && touched.startDate ? "border-danger" : "border-border"}`}
                 />
               </div>
-              <div className="relative group">
-                <button
-                  type="button"
-                  onClick={() => openNativePicker("hero-start-time")}
-                  aria-label={t.booking.startTime}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
-                >
-                  <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
-                </button>
-                <Input
-                  id="hero-start-time"
-                  type="time"
-                  value={startTime}
-                  onChange={(e) => setStartTime(e.target.value)}
-                  aria-label={t.booking.startTime}
-                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
-                />
-              </div>
+              {errors.startDate && touched.startDate && (
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.startDate}</p>
+              )}
             </div>
-          </div>
 
-          {/* ——— Retour ——— */}
-          <div className="space-y-3.5">
-            <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              {t.booking.retour}
-            </FieldLabel>
-            <div className="grid grid-cols-[1.45fr_0.9fr] gap-3 sm:gap-3.5">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">4</span>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Date de retour</FieldLabel>
+              </div>
               <div className="relative group">
-                <button
-                  type="button"
-                  onClick={() => openNativePicker("hero-end-date")}
-                  aria-label={t.booking.endDate}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
-                >
+                <button type="button" onClick={() => openNativePicker("hero-end-date")} aria-label={t.booking.endDate} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
                   <Calendar className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
                 </button>
                 <Input
@@ -278,89 +318,78 @@ export function FleetSearchForm() {
                   type="date"
                   value={endDate}
                   min={minEnd}
-                  onChange={(e) => setEndDate(e.target.value)}
+                  onChange={(e) => { setEndDate(e.target.value); setTouched((p) => ({ ...p, endDate: true })); }}
+                  onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
                   aria-label={t.booking.endDate}
-                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                  aria-invalid={!!errors.endDate && touched.endDate}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.endDate && touched.endDate ? "border-danger" : "border-border"}`}
                 />
               </div>
+              {errors.endDate && touched.endDate && (
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.endDate}</p>
+              )}
+            </div>
+          </div>
+
+          {/* ——— ÉTAPE 3: Horaires 24h ——— */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">5</span>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Heure de prise <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
+              </div>
               <div className="relative group">
-                <button
-                  type="button"
-                  onClick={() => openNativePicker("hero-end-time")}
-                  aria-label={t.booking.endTime}
-                  tabIndex={-1}
-                  className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red transition-colors group-focus-within:text-red-deep"
-                >
+                <button type="button" onClick={() => openNativePicker("hero-start-time")} aria-label={t.booking.startTime} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
+                  <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                </button>
+                <Input
+                  id="hero-start-time"
+                  type="time"
+                  step={900}
+                  value={startTime}
+                  onChange={(e) => { setStartTime(e.target.value); setTouched((p) => ({ ...p, startTime: true })); }}
+                  onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
+                  aria-label={t.booking.startTime}
+                  aria-invalid={!!errors.startTime && touched.startTime}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.startTime && touched.startTime ? "border-danger" : "border-border"}`}
+                />
+              </div>
+              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30, 18:45</p>
+              {errors.startTime && touched.startTime && (
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.startTime}</p>
+              )}
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">6</span>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Heure de retour <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
+              </div>
+              <div className="relative group">
+                <button type="button" onClick={() => openNativePicker("hero-end-time")} aria-label={t.booking.endTime} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
                   <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
                 </button>
                 <Input
                   id="hero-end-time"
                   type="time"
+                  step={900}
                   value={endTime}
-                  onChange={(e) => setEndTime(e.target.value)}
+                  onChange={(e) => { setEndTime(e.target.value); setTouched((p) => ({ ...p, endTime: true })); }}
+                  onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
                   aria-label={t.booking.endTime}
-                  className="h-[52px] rounded-xl border-border bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] transition-all focus:border-red/50 focus:ring-[3px] focus:ring-red/10"
+                  aria-invalid={!!errors.endTime && touched.endTime}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.endTime && touched.endTime ? "border-danger" : "border-border"}`}
                 />
               </div>
+              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30, 18:45</p>
+              {errors.endTime && touched.endTime && (
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.endTime}</p>
+              )}
             </div>
           </div>
 
-          {/* ——— Lieu de prise en charge ——— */}
-          <div className="space-y-3.5">
-            <FieldLabel htmlFor="hero-pickup" className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              {t.booking.pickup}
-            </FieldLabel>
-            <div className="relative group">
-              <MapPin
-                className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-              <Select
-                id="hero-pickup"
-                value={pickup}
-                onChange={(e) => selectLocation(e.target.value, setPickupIdx)}
-                aria-label={t.booking.pickup}
-                selectClassName="h-[52px] rounded-xl border-border bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate"
-              >
-                {locations.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          </div>
-
-          {/* ——— Lieu de restitution ——— */}
-          <div className="space-y-3.5">
-            <FieldLabel htmlFor="hero-dropoff" className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">
-              {t.booking.dropoff}
-            </FieldLabel>
-            <div className="relative group">
-              <MapPin
-                className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red transition-colors"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-              <Select
-                id="hero-dropoff"
-                value={dropoff}
-                onChange={(e) => selectLocation(e.target.value, setDropoffIdx)}
-                aria-label={t.booking.dropoff}
-                selectClassName="h-[52px] rounded-xl border-border bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate"
-              >
-                {locations.map((l) => (
-                  <option key={l} value={l}>
-                    {l}
-                  </option>
-                ))}
-              </Select>
-            </div>
-          </div>
-
-          {/* ——— Bouton Rechercher — large red, premium ——— */}
-          <div className="pt-1.5">
+          {/* ——— Bouton Rechercher ——— */}
+          <div className="pt-2">
             <Button
               type="submit"
               variant="primary"
@@ -374,14 +403,14 @@ export function FleetSearchForm() {
               ) : (
                 <Search className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
               )}
-              {state.kind === "loading" ? t.booking.searching : t.booking.searchBtn}
+              {state.kind === "loading" ? t.booking.searching : "Voir les véhicules disponibles"}
               {state.kind !== "loading" && <ArrowRight className="rtl-flip h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />}
             </Button>
 
             {notice && (
-              <p role="alert" className="mt-4 rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
-                {notice}
-              </p>
+              <div role="alert" className="mt-4 flex items-start gap-2.5 rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{notice}
+              </div>
             )}
             {oneWay && (
               <p className="mt-4 flex items-start gap-2.5 rounded-xl bg-amber-bg px-4 py-3 text-[12.5px] leading-5 text-amber ring-1 ring-amber-border">
@@ -394,33 +423,16 @@ export function FleetSearchForm() {
       </form>
 
       {state.kind !== "idle" && (
-        <div
-          ref={resultsRef}
-          className="border-t border-border bg-warm-white/60 px-4 py-5 sm:px-5"
-          aria-live="polite"
-          aria-busy={state.kind === "loading"}
-        >
+        <div ref={resultsRef} className="border-t border-border bg-warm-white/60 px-4 py-6 sm:px-6" aria-live="polite" aria-busy={state.kind === "loading"}>
           {state.kind === "loading" && <ResultsSkeleton />}
           {state.kind === "error" && <ResultsError message={state.message} />}
           {state.kind === "done" && (
             <ResultsList
               data={state.data}
               oneWay={oneWay}
-              stale={
-                state.data.period.startDate !== startDate ||
-                state.data.period.endDate !== endDate ||
-                state.data.pickupLocation !== pickup ||
-                state.data.dropoffLocation !== dropoff
-              }
+              stale={state.data.period.startDate !== startDate || state.data.period.endDate !== endDate || state.data.pickupLocation !== pickup || state.data.dropoffLocation !== dropoff}
               onEdit={reset}
-              periodHref={(vehicle) =>
-                `/reservation/${vehicleSlug(vehicle)}?${new URLSearchParams({
-                  start: dateTimeToISO(startDate, startTime),
-                  end: dateTimeToISO(endDate, endTime),
-                  pickup,
-                  dropoff,
-                }).toString()}`
-              }
+              periodHref={(vehicle) => `/reservation/${vehicleSlug(vehicle)}?${new URLSearchParams({ start: dateTimeToISO(startDate, startTime), end: dateTimeToISO(endDate, endTime), pickup, dropoff }).toString()}`}
             />
           )}
         </div>
@@ -429,9 +441,6 @@ export function FleetSearchForm() {
   );
 }
 
-// ============================================================
-// RÉSULTATS — liste des véhicules libres, choix du véhicule ici
-// ============================================================
 function ResultsList({
   data,
   oneWay,
@@ -441,7 +450,6 @@ function ResultsList({
 }: {
   data: AvailabilitySearchResponse;
   oneWay: boolean;
-  /** Les critères affichés ne correspondent plus à la réponse : à relancer. */
   stale: boolean;
   onEdit: () => void;
   periodHref: (vehicle: AvailabilityResult["vehicle"]) => string;
@@ -460,8 +468,7 @@ function ResultsList({
     let list = data.results;
     if (category) list = list.filter((r) => r.vehicle.category.name === category);
     if (sort === "price_desc") list = [...list].sort((a, b) => b.pricing.totalTTC - a.pricing.totalTTC);
-    else if (sort === "year_desc")
-      list = [...list].sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.totalTTC - b.pricing.totalTTC);
+    else if (sort === "year_desc") list = [...list].sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.totalTTC - b.pricing.totalTTC);
     else list = [...list].sort((a, b) => a.pricing.totalTTC - b.pricing.totalTTC);
     return list;
   }, [data.results, category, sort]);
@@ -471,108 +478,71 @@ function ResultsList({
 
   return (
     <div>
+      {/* Étape 7: Sélection véhicule — indicateur clair */}
+      <div className="mb-5 flex items-center gap-2">
+        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">7</span>
+        <h3 className="font-display text-[15px] font-bold tracking-[-0.015em] text-foreground sm:text-[16.5px]">Choisissez votre véhicule</h3>
+        <span className="ms-2 inline-flex items-baseline gap-1 text-[12.5px] font-medium text-foreground-soft tnum">
+          <strong className="font-display text-[16px] font-extrabold text-foreground">{shown.length}</strong> {t.fleet.results}
+        </span>
+      </div>
+
       {stale && (
         <p className="mb-4 flex items-start gap-2 rounded-xl border border-amber-border bg-amber-bg px-3.5 py-2.5 text-[12px] font-medium leading-5 text-amber">
           <Search className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
           {t.booking.staleNotice}
         </p>
       )}
-      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
+
+      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3 rounded-xl bg-surface px-4 py-3 ring-1 ring-border">
         <div className="min-w-0">
-          <h3 className="font-display text-[15px] font-bold tracking-[-0.015em] text-foreground sm:text-[16.5px]">
-            {t.booking.resultsTitle}
-            <span className="ms-2 inline-flex items-baseline gap-1 font-sans text-[12.5px] font-medium text-foreground-soft tnum">
-              <strong className="font-display text-[16px] font-extrabold text-foreground">{shown.length}</strong>
-              {data.fleetCount > shown.length && (
-                <span className="text-foreground-faint">/ {data.fleetCount}</span>
-              )}
-              {t.fleet.results}
-            </span>
-          </h3>
-          <p className="mt-1 text-[12px] font-medium text-foreground-soft">
-            <span className="tnum">{formatDay(data.period.startDate)}</span>
-            <span className="mx-1" aria-hidden="true">→</span>
-            <span className="tnum">{formatDay(data.period.endDate)}</span>
-            <span className="mx-1.5 text-border-strong" aria-hidden="true">/</span>
-            <span className="tnum">{daysLabel}</span>
-            <span className="mx-1.5 text-border-strong" aria-hidden="true">/</span>
-            <span className="truncate">{data.pickupLocation}</span>
-            {oneWay && <span className="whitespace-nowrap"> → {data.dropoffLocation}</span>}
+          <p className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+            <CheckCircle2 className="h-4 w-4 text-ok" /> Période confirmée
           </p>
+          <p className="mt-1 text-[12px] font-medium text-foreground-soft">
+            <span className="tnum font-semibold text-foreground">{formatDay(data.period.startDate)}</span>
+            <span className="mx-1" aria-hidden="true">→</span>
+            <span className="tnum font-semibold text-foreground">{formatDay(data.period.endDate)}</span>
+            <span className="mx-1.5 text-border-strong" aria-hidden="true">·</span>
+            <span className="tnum rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-ivory">{daysLabel}</span>
+          </p>
+          <p className="mt-1 text-[11px] text-foreground-faint truncate">{data.pickupLocation}{oneWay && ` → ${data.dropoffLocation}`}</p>
         </div>
-        <button
-          type="button"
-          onClick={onEdit}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border-strong bg-white px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-foreground/30"
-        >
+        <button type="button" onClick={onEdit} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border-strong bg-white px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-foreground/30">
           <CalendarCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
           {t.booking.editSearch}
         </button>
       </div>
 
       {data.results.length > 1 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2.5 border-y border-border py-3">
+        <div className="mt-4 flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">
             <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             {t.fleet.filters}
           </span>
-          <Select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            aria-label={t.fleet.category}
-            className="inline-block min-w-0"
-            selectClassName="h-9 min-w-0 py-0 text-[12.5px]"
-          >
+          <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label={t.fleet.category} className="inline-block min-w-0" selectClassName="h-9 min-w-0 py-0 text-[12.5px] rounded-full">
             <option value="">{t.fleet.all}</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
+            {categories.map((c) => (<option key={c} value={c}>{c}</option>))}
           </Select>
-          <Select
-            value={sort}
-            onChange={(e) => setSort(e.target.value as AvailabilitySort)}
-            aria-label={t.fleet.sort}
-            className="inline-block min-w-0"
-            selectClassName="h-9 min-w-0 py-0 text-[12.5px]"
-          >
+          <Select value={sort} onChange={(e) => setSort(e.target.value as AvailabilitySort)} aria-label={t.fleet.sort} className="inline-block min-w-0" selectClassName="h-9 min-w-0 py-0 text-[12.5px] rounded-full">
             <option value="price_asc">{t.fleet.priceAsc}</option>
             <option value="price_desc">{t.fleet.priceDesc}</option>
             <option value="year_desc">{t.fleet.newest}</option>
           </Select>
-          {category && (
-            <button
-              type="button"
-              onClick={() => setCategory("")}
-              className="inline-flex h-9 items-center gap-1 rounded-full border border-border bg-white px-3 text-[12px] font-medium text-foreground-soft hover:text-foreground"
-            >
-              {category}
-              <span aria-hidden="true">×</span>
-              <span className="sr-only">{t.fleet.reset}</span>
-            </button>
-          )}
         </div>
       )}
 
       {shown.length > 0 ? (
-        <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((r) => (
-            <AvailabilityResultCard key={r.vehicle.id} result={r} days={days} href={periodHref(r.vehicle)} />
-          ))}
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {shown.map((r) => (<AvailabilityResultCard key={r.vehicle.id} result={r} days={days} href={periodHref(r.vehicle)} />))}
         </ul>
       ) : (
         <div className="mt-4 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-10 text-center">
           <p className="font-display text-[15px] font-bold text-foreground">{t.booking.resultsEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-foreground-soft">{t.booking.resultsEmptyDesc}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/vehicules" className="inline-flex text-[13.5px] font-semibold text-red hover:text-red-deep">
-              {t.nav.fleet}
-              <ArrowRight className="rtl-flip ms-1.5 h-4 w-4" />
-            </Link>
-            <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">
-              {t.contact.send}
-            </Link>
+            <Link href="/vehicules" className="inline-flex text-[13.5px] font-semibold text-red hover:text-red-deep">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
+            <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
           </div>
         </div>
       )}
@@ -580,79 +550,54 @@ function ResultsList({
   );
 }
 
-function AvailabilityResultCard({
-  result,
-  days,
-  href,
-}: {
-  result: AvailabilityResult;
-  days: number;
-  href: string;
-}) {
+function AvailabilityResultCard({ result, days, href }: { result: AvailabilityResult; days: number; href: string }) {
   const { t } = useI18n();
   const { vehicle, pricing } = result;
 
   return (
     <li>
-      <Link
-        href={href}
-        className="group panel panel-interactive flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30"
-        aria-label={`${vehicle.brand} ${vehicle.model} — ${formatMAD(pricing.totalTTC)}`}
-      >
+      <Link href={href} className="group panel panel-interactive flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30">
         <div className="relative">
-          <VehicleImage
-            vehicle={vehicle}
-            className="aspect-[16/9] w-full"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
+          <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
           <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
-            <Badge tone={statusTone(vehicle.status)} dot className="border-border/70 bg-white/90 backdrop-blur-sm">
-              {statusLabelFrom(vehicle.status, t)}
-            </Badge>
-            <span className="rounded-full border border-border/70 bg-white/90 px-2 py-1 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-foreground-soft backdrop-blur-sm tnum">
-              {days} {days > 1 ? t.booking.days : t.booking.day}
+            <Badge tone={statusTone(vehicle.status)} dot className="border-border/70 bg-white/90 backdrop-blur-sm">{statusLabelFrom(vehicle.status, t)}</Badge>
+            <span className="rounded-full border border-border/70 bg-white/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-foreground backdrop-blur-sm tnum">{days} {days > 1 ? t.booking.days : t.booking.day} · {formatMAD(pricing.dailyPriceHT)}{t.common.jul}</span>
+          </div>
+          <div className="absolute bottom-2.5 right-2.5 hidden sm:flex">
+            <span className="inline-flex items-center gap-1 rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-semibold text-ivory backdrop-blur-md">
+              <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Sélection claire
             </span>
           </div>
         </div>
 
         <div className="flex flex-1 flex-col p-4">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">
-            {vehicle.category.name}
-            <span className="mx-1.5 text-border-strong" aria-hidden="true">/</span>
-            <span className="tabular-nums">{vehicle.year}</span>
-          </p>
-          <h4 className="mt-1 font-display text-[15.5px] font-bold leading-snug tracking-[-0.02em] text-foreground">
-            {vehicle.brand} {vehicle.model}
-          </h4>
+          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{vehicle.category.name} <span className="mx-1.5 text-border-strong" aria-hidden="true">/</span><span className="tabular-nums">{vehicle.year}</span></p>
+          <h4 className="mt-1 font-display text-[16px] font-bold leading-snug tracking-[-0.02em] text-foreground">{vehicle.brand} {vehicle.model}</h4>
 
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-foreground-soft">
-            <span className="inline-flex items-center gap-1">
-              <Settings2 className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
-              {TRANS_LABEL[vehicle.transmission] || vehicle.transmission}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Users className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
-              {vehicle.seats}
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Fuel className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
-              {FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType}
-            </span>
+          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11.5px] text-foreground-soft">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-1"><Settings2 className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />{TRANS_LABEL[vehicle.transmission] || vehicle.transmission}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-1"><Fuel className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />{FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-1"><Users className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />{vehicle.seats} places</span>
           </div>
 
-          <div className="mt-auto flex items-end justify-between gap-3 border-t border-border pt-3.5">
-            <div className="min-w-0">
-              <p className="text-[9.5px] font-semibold uppercase tracking-[0.14em] text-foreground-faint">
-                {t.booking.priceForPeriod} <span className="normal-case tracking-normal">({t.booking.exclOptions})</span>
-              </p>
-              <p className="mt-1 font-display text-[18px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
-                {formatMAD(pricing.totalTTC)}
-              </p>
-              <p className="mt-1 text-[11px] font-medium text-foreground-faint tnum">
-                {formatMAD(pricing.dailyPriceHT)} {t.common.jul}
-              </p>
+          <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-warm-white p-3 ring-1 ring-border/60">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">Tarif / jour</p>
+              <p className="mt-1 font-display text-[14px] font-bold tnum text-foreground">{formatMAD(pricing.dailyPriceHT)}<span className="text-[11px] font-medium text-foreground-faint"> HT</span></p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red px-3.5 py-2 text-[12.5px] font-semibold text-white transition-colors duration-200 group-hover:bg-red-deep">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">Durée</p>
+              <p className="mt-1 font-display text-[14px] font-bold tnum text-foreground">{days} {days > 1 ? "jours" : "jour"}</p>
+            </div>
+            <div className="col-span-2 border-t border-border pt-2">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">Total période <span className="normal-case tracking-normal">TTC · hors options</span></p>
+              <p className="mt-1 font-display text-[18px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">{formatMAD(pricing.totalTTC)}</p>
+            </div>
+          </div>
+
+          <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3.5">
+            <p className="text-[11px] font-medium text-foreground-faint">Sélection visuelle claire</p>
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red px-4 py-2 text-[12.5px] font-bold text-white transition-colors duration-200 group-hover:bg-red-deep">
               {t.booking.chooseVehicle}
               <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
             </span>
@@ -693,15 +638,10 @@ function ResultsError({ message }: { message: string }) {
   const { t } = useI18n();
   return (
     <div role="alert" className="rounded-2xl border border-danger-border bg-danger-bg px-5 py-6 text-center">
-      <p className="text-[13.5px] font-semibold text-danger">{message}</p>
+      <p className="flex items-center justify-center gap-2 text-[13.5px] font-semibold text-danger"><AlertCircle className="h-4 w-4" />{message}</p>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
-        <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground hover:text-red-deep">
-          {t.nav.fleet}
-          <ArrowRight className="rtl-flip h-4 w-4" />
-        </Link>
-        <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">
-          {t.contact.send}
-        </Link>
+        <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground hover:text-red-deep">{t.nav.fleet}<ArrowRight className="rtl-flip h-4 w-4" /></Link>
+        <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
       </div>
     </div>
   );
