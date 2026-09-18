@@ -10,7 +10,6 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarCheck,
-  Car,
   Check,
   ChevronDown,
   Clock,
@@ -36,219 +35,128 @@ import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
 
-/**
- * TITRE DU HERO — la petite voiture de la marque roule sur le mot « voyage ».
- *
- * Icône posée sur le HAUT des deux dernières lettres (« ge »), sans jeu :
- *   · 16 px (h-4 w-4), rouge du logo #E63946, inclinée à -8° (elle « roule »
- *     le long de l'arête des lettres) ;
- *   · `bottom: 0.553em`, calculé pour que l'encre des roues tombe exactement sur
- *     le haut des lettres rondes de Manrope 800 (hauteur d'x 0,540 em,
- *     dépassement 0,555 em), quelle que soit la taille du titre :
- *       0,097em → ligne de base au-dessus du bas de la boîte de ligne
- *                 (leading 0,96 : (0,96 + 0,300 − 1,066)/2) ;
- *       0,456em → roues au-dessus de la ligne de base, marge basse interne de
- *                 l'icône lucide comprise (roues à 19/24 du cadre de 16 px,
- *                 plus le demi-trait) et inclinaison −8° comprise.
- *     Vérifié de 33,6 px (mobile) à 54,4 px (desktop) : écart ≤ 0,25 px.
- *   · position absolue + `left-1/2` : elle n'élargit ni ne décale aucune lettre,
- *     et elle reste AU-DESSUS de la première ligne — jamais sur « commence ici. ».
- *
- * Les deux `inline-block` gardent le mot atomique : aucun retour à la ligne ne
- * peut apparaître entre « voya » et « ge ». Les traductions qui ne contiennent
- * pas le mot (arabe) sont rendues telles quelles, sans icône.
- */
-function HeroTitle({ text }: { text: string }) {
-  const found = text.match(/voyage/i);
-  if (!found || found.index === undefined) return <>{text}</>;
-  const start = found.index;
-  const end = start + found[0].length;
-  return (
-    <>
-      {text.slice(0, start)}
-      <span className="relative inline-block">
-        {text.slice(start, end - 2)}
-        <span className="relative inline-block">
-          {text.slice(end - 2, end)}
-          <Car
-            aria-hidden="true"
-            strokeWidth={2.2}
-            className="pointer-events-none absolute bottom-[0.553em] left-1/2 h-4 w-4 -translate-x-1/2 rotate-[-8deg] text-[#E63946]"
-          />
-        </span>
-      </span>
-      {text.slice(end)}
-    </>
-  );
-}
-
-/**
- * SIGNATURE DU HERO — « LUXE, TRANSPARENCE, SÉRÉNITÉ. »
- *
- * L'or (#D4AF37, token `gold`) porte uniquement les deux mots extérieurs ; le
- * mot central, les virgules et le point final restent blancs. Le tout est rendu
- * dans UN SEUL <span> : le texte demeure un unique item flex, donc les tirets
- * rouges, la casse, l'interlettre et le retour à la ligne mobile sont inchangés.
- * La règle (premier / dernier mot) suit la traduction — l'arabe garde la même
- * hiérarchie sans texte codé en dur.
- */
-function HeroSignature({ text }: { text: string }) {
-  const tokens = text.split(/(\s+)/);
-  const wordIndexes = tokens
-    .map((token, i) => (token.trim() ? i : -1))
-    .filter((i) => i >= 0);
-  const gold = new Set([wordIndexes[0], wordIndexes[wordIndexes.length - 1]]);
-  return (
-    <span>
-      {tokens.map((token, i) => {
-        if (!gold.has(i)) return token;
-        // Le mot prend l'or, la ponctuation qui le suit reste blanche.
-        const parts = token.match(/^(\p{L}[\p{L}\p{N}]*)(\p{P}*)$/u);
-        if (!parts) return token;
-        return (
-          <span key={i}>
-            <span className="text-gold">{parts[1]}</span>
-            {parts[2]}
-          </span>
-        );
-      })}
-    </span>
-  );
-}
-
 // ============================================================
-// HERO — LUXURY, TRANSPARENT, REASSURING — VERSION ÉPURÉE
-// Fond : golden-hour cityscape conservée, mais voile unique
-// 15% → 55% pour contraste WCAG AA sur tout le ciel.
-// Contenu : headline + subheadline (tagline) + CTA uniquement.
-// Trust bar + témoignage déplacés sous la fold (après booking).
-// Hauteur condensée pour prioriser la conversion mobile.
-// Transition : coupe franche, sans fondu — séparation architecturale nette.
+// HERO — PREMIUM AUTOMOTIVE STANDARD
+// Photographie conservée, voile uniforme subtil, coupe franche,
+// transition architecturale vers #F5F3EF.
+// Mobile-first : 320 → 430 optimisé, desktop cohérent.
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
   const delay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
 
   return (
-    <section className="relative isolate flex min-h-[68svh] flex-col overflow-hidden bg-ink text-white sm:min-h-[72svh] lg:min-h-[78svh]">
-      {/* ——— FOND — photo golden-hour conservée —
-          Au-dessus de la ligne de flottaison : chargement prioritaire
-          (eager + preload), servi en AVIF/WebP par l'optimiseur Next.js
-          avec srcset responsive. Fond couleur dominante + placeholder
-          flou pendant le téléchargement : aucun flash blanc. */}
-      <div
-        className="absolute inset-0 bg-[#a47f68]"
-        aria-hidden="true"
-      />
+    <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-ink text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]">
+      {/* Fond couleur dominante pendant chargement — évite flash blanc */}
+      <div className="absolute inset-0 bg-[#9a7e6d]" aria-hidden="true" />
       <Image
         src={heroRabatSunset}
         alt="Peugeot 208 noire à gauche et Seat Ateca gris foncé à droite sur l'avenue du Bouregreg à Rabat au coucher du soleil — Tour Hassan illuminée, Mausolée Mohammed V toit vert, pont à haubans, pavés mouillés reflets dorés — prêtes au départ, ambiance voyage premium"
         fill
         priority
         fetchPriority="high"
-        quality={72}
+        quality={74}
         sizes="100vw"
         placeholder="blur"
-        className="hero-settle absolute inset-0 h-full w-full object-cover object-[50%_32%]"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_42%] sm:object-[50%_40%] lg:object-[50%_35%] xl:object-[50%_32%]"
       />
 
-      {/* Voile principal : 15% → 55% noir, progressif, sur toute la hauteur
-          — lisibilité du titre blanc contre le ciel, pas seulement bas */}
+      {/* Voile uniforme subtil — lisibilité sans dénaturer la photo.
+          Pas de gradient visible, pas de fade vers le bas. */}
       <div
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.18)_0%,rgba(0,0,0,0.28)_28%,rgba(0,0,0,0.42)_58%,rgba(0,0,0,0.56)_100%)]"
-        aria-hidden="true"
-      />
-      {/* Renfort très léger en haut pour ciel doré (WCAG AA) */}
-      <div
-        className="absolute inset-x-0 top-0 h-[48%] bg-[linear-gradient(180deg,rgba(0,0,0,0.22)_0%,rgba(0,0,0,0.10)_55%,transparent_100%)]"
+        className="absolute inset-0 bg-[rgba(8,8,10,0.34)]"
         aria-hidden="true"
       />
 
-      {/* ——— CONTENU — épuré : headline + subheadline + CTA — */}
-      <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pb-24 pt-[calc(var(--header-h)+2rem)] sm:px-6 sm:pb-28 sm:pt-[calc(var(--header-h)+3rem)] lg:px-8">
-        {/* ——— ACCROCHE — sous le logo, alignée sur sa gouttière (jamais
-            centrée avec le titre) : motif « tiret + label » repris des
-            sections (RÉSERVATION EN LIGNE…). Position absolue : le titre,
-            le sous-titre et le CTA restent exactement où ils sont.
-            Couleur : l'or `gold` (#D4AF37) — exactement celui des mots
-            « LUXE … SÉRÉNITÉ » de la signature (HeroSignature). Le tiret
-            reste rouge : seule la couleur du texte change. — */}
-        <p
-          dir="ltr"
-          className="hero-rise absolute left-4 top-[calc(env(safe-area-inset-top,0px)+var(--header-h)+14px)] flex items-center gap-2 text-left text-[11px] font-medium uppercase tracking-[0.08em] text-gold [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:left-6 sm:text-[12px] lg:left-8 rtl:tracking-normal"
-          style={delay(60)}
-        >
-          <span className="h-[2px] w-4 shrink-0 bg-[#E63946]" aria-hidden="true" />
-          {t.hero.immersive.kicker}
-        </p>
+      {/* Contenu — espacement intentionnel sous le header, véhicules préservés */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-6 lg:px-8 pt-[calc(var(--header-h)+28px)] sm:pt-[calc(var(--header-h)+36px)] lg:pt-[calc(var(--header-h)+48px)] pb-[128px] sm:pb-[144px] lg:pb-[160px]">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
-          <h1
-            className="hero-rise arc-hero-title mx-auto max-w-[14ch] font-display text-[clamp(2.1rem,9.5vw,3.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.65)] sm:max-w-[18ch] sm:text-[clamp(2.4rem,5.2vw,3.4rem)]"
-            style={delay(120)}
-          >
-            <HeroTitle text={t.hero.immersive.title} />
-          </h1>
+          {/* Eyebrow — motif tiret rouge + label, aligné premium */}
           <p
-            className="hero-rise arc-hero-tracked mt-4 flex items-center justify-center gap-3 text-[11px] font-semibold uppercase tracking-[0.26em] text-white/90 [text-shadow:0_1px_12px_rgba(0,0,0,0.55)] sm:mt-5 sm:text-[12px] sm:tracking-[0.28em]"
-            style={delay(220)}
+            className="hero-rise flex items-center gap-2.5 text-[10.5px] font-medium uppercase tracking-[0.14em] text-white/80 sm:text-[11px] sm:tracking-[0.16em]"
+            style={delay(40)}
           >
-            <span className="h-px w-7 shrink-0 bg-red-true/90 sm:w-9" aria-hidden="true" />
-            <HeroSignature text={t.hero.immersive.sub} />
-            <span className="h-px w-7 shrink-0 bg-red-true/90 sm:w-9" aria-hidden="true" />
+            <span className="h-[2px] w-5 shrink-0 bg-red-true" aria-hidden="true" />
+            {t.hero.immersive.kicker}
           </p>
 
-          {/* CTA unique — conversion prioritaire */}
-          <Reveal delay={100} className="mt-8 flex justify-center sm:mt-10">
-            <Link href="#reservation" className="group">
-              <span className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_10px_28px_rgba(0,0,0,0.32)] transition-all duration-200 hover:bg-ivory hover:shadow-[0_14px_36px_rgba(0,0,0,0.36)] active:scale-[0.98] sm:h-[52px] sm:px-8 sm:text-[15px]">
-                {t.hero.ctaPrimary.toUpperCase()}
-                <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
-              </span>
+          {/* Headline — focal point editorial, 2 lignes intentionnelles */}
+          <h1
+            className="hero-rise mx-auto mt-5 max-w-[12ch] text-balance font-display text-[clamp(2.25rem,9.2vw,2.95rem)] font-extrabold leading-[0.94] tracking-[-0.04em] text-white sm:mt-6 sm:max-w-[14ch] sm:text-[clamp(2.6rem,5.4vw,3.5rem)] lg:text-[3.75rem] xl:text-[4.1rem]"
+            style={delay(110)}
+          >
+            {t.hero.immersive.title}
+          </h1>
+
+          {/* Slogan — uppercase raffiné, filets rouges proportionnés */}
+          <p
+            className="hero-rise mt-5 flex items-center justify-center gap-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-white/85 sm:mt-6 sm:gap-3.5 sm:text-[11px] sm:tracking-[0.24em] lg:tracking-[0.26em]"
+            style={delay(190)}
+          >
+            <span className="h-px w-6 shrink-0 bg-red-true/85 sm:w-8" aria-hidden="true" />
+            <span className="whitespace-nowrap">{t.hero.immersive.sub}</span>
+            <span className="h-px w-6 shrink-0 bg-red-true/85 sm:w-8" aria-hidden="true" />
+          </p>
+
+          {/* CTA — blanc premium, tappable, radius raffiné */}
+          <div className="hero-rise mt-8 flex justify-center sm:mt-10" style={delay(260)}>
+            <Link
+              href="#reservation"
+              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-8 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-200 hover:bg-[#fbfaf8] hover:shadow-[0_12px_28px_-12px_rgba(0,0,0,0.48)] active:scale-[0.985] sm:h-[52px] sm:px-9 sm:text-[15px]"
+            >
+              {t.hero.ctaPrimary.toUpperCase()}
+              <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" strokeWidth={2.2} />
             </Link>
-          </Reveal>
+          </div>
         </div>
       </div>
+
+      {/* Bord inférieur net — coupe franche, pas de gradient */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-black/10" aria-hidden="true" />
     </section>
   );
 }
 
 // ============================================================
-// RÉSERVATION RAPIDE — immédiatement après le hero condensé :
-// priorité conversion. La console reste le composant existant
-// (logique, API, disponibilité réelle) ; seul l'habillage évolue.
+// RÉSERVATION RAPIDE — transition architecturale premium
+// Fond #F5F3EF, coupe franche, overlap contrôlé 30–40px mobile,
+// carte ancrée, hiérarchie resserrée.
 // ============================================================
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="bg-[#F3F2EF] py-10 sm:py-12 lg:py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative bg-[#F5F3EF]">
+      {/* Overlap contrôlé : la section chevauche le hero de 72px mobile
+          pour permettre à la carte de chevaucher le hero de 32px sans
+          recouvrir le label/titre. Le fond ivoire couvre 72px de route,
+          pas les véhicules (object-position 42% garde les voitures haut). */}
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mt-[-72px] sm:mt-[-80px] lg:mt-[-88px] relative z-10 pt-3 sm:pt-4 lg:pt-5 pb-10 sm:pb-12 lg:pb-14">
         <Reveal>
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <div className="max-w-xl">
-              <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
-                <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
-                {t.booking.eyebrow}
-              </p>
-              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
-                {t.booking.title}
-              </h2>
-            </div>
+          <div className="max-w-xl">
+            <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
+              <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
+              {t.booking.eyebrow}
+            </p>
+            <h2 className="mt-2.5 font-display text-[1.65rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-foreground sm:mt-3 sm:text-[2rem] lg:text-[2.35rem]">
+              {t.booking.title}
+            </h2>
           </div>
         </Reveal>
 
-        <Reveal delay={80}>
-          {/* `id` posé sur la console : le bouton WhatsApp sait quand s'effacer */}
-          {/* Carte premium : ombre améliorée pour profondeur élégante */}
+        <Reveal delay={70}>
+          {/* Carte premium — overlap 32px mobile, ancrage architectural */}
           <div
             id="reservation"
-            className="mt-6 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[1.5rem] border border-border/80 bg-surface shadow-[0_24px_64px_-20px_rgba(0,0,0,0.18),0_12px_24px_-12px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.04)] sm:mt-7"
+            className="relative mt-5 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[20px] border border-black/[0.06] bg-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.16),0_2px_8px_-3px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.03)] sm:mt-6 sm:rounded-[22px] lg:rounded-[24px]"
           >
-            <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-ink px-6 py-3.5">
-              <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+            {/* Header noir — proportions raffinées, responsive sans collision */}
+            <div className="flex flex-col gap-2.5 border-b border-white/[0.07] bg-ink px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
+              <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.20em] text-white">
+                <span className="h-[2px] w-5 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.booking.subt}
               </p>
-              <p className="flex shrink-0 items-center gap-2 text-[10.5px] font-medium text-on-night-soft">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok shadow-[0_0_8px_rgba(31,116,73,0.5)]" aria-hidden="true" />
+              <p className="flex items-center gap-2 text-[11px] font-medium leading-none text-white/60">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.45)]" aria-hidden="true" />
                 {t.hero.live}
               </p>
             </div>
@@ -256,23 +164,22 @@ export function QuickBooking() {
           </div>
         </Reveal>
 
-        {/* Garanties au point de conversion : checkmarks verts premium */}
-        <Reveal delay={140}>
-          <ul className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        {/* Garanties — hiérarchie resserrée, premium */}
+        <Reveal delay={120}>
+          <ul className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-x-6">
             {t.home.guaranteeItems.map((g) => (
               <li
                 key={g}
-                className="flex items-center gap-2.5 text-[13px] font-medium text-foreground-soft"
+                className="flex items-center gap-2 text-[12.5px] font-medium leading-5 text-foreground-soft sm:text-[13px]"
               >
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-200">
-                  <Check className="h-3 w-3 shrink-0 text-emerald-600" strokeWidth={3} aria-hidden="true" />
+                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-200/70">
+                  <Check className="h-2.5 w-2.5 shrink-0 text-emerald-600" strokeWidth={3} aria-hidden="true" />
                 </span>
                 {g}
               </li>
             ))}
           </ul>
-          {/* Disclaimer légal discret */}
-          <p className="mt-4 text-[11px] leading-5 text-foreground-faint">
+          <p className="mt-3.5 text-[11px] leading-5 text-foreground-faint">
             Tarifs HT affichés · TVA 20 % détaillée · Aucun frais caché · Paiement sécurisé
           </p>
         </Reveal>
@@ -284,11 +191,12 @@ export function QuickBooking() {
 // ============================================================
 // TÉMOIGNAGE HERO — déplacé sous la fold, après booking.
 // Avatar rond + étoiles pour authenticité (Yassir B.).
+// Fond harmonisé #F5F3EF pour continuité premium.
 // ============================================================
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white pb-10 pt-1 sm:pb-12 lg:pb-14">
+    <section className="bg-[#F5F3EF] pb-10 pt-1 sm:pb-12 lg:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto flex max-w-[580px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-soft sm:items-center sm:px-6 sm:py-5">
