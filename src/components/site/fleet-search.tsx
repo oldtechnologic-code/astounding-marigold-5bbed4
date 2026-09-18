@@ -10,45 +10,17 @@ import {
   MapPin,
   Search,
   SlidersHorizontal,
-  Users,
-  Settings2,
-  Fuel,
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
 import { vehicleSlug } from "@/lib/utils";
-import { formatMAD } from "@/lib/format";
 import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input, Select, FieldLabel } from "@/components/ui/input";
 import { VehicleCardWithPricing } from "@/components/site/vehicle-card";
 import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort } from "@/lib/types";
-
-/**
- * MOTEUR DE RÉSERVATION — Mobile-first, premium, simple
- * -------------------------------------------------------
- * Séquence logique demandée:
- * 1. Lieu prise  2. Lieu retour  3. Date prise  4. Date retour  5. Heure prise (24h)  6. Heure retour (24h)  7. Véhicule
- *
- * UX: cibles tactiles 52px, labels clairs uppercase, états focus visibles,
- * messages de validation précis, pas de débordement horizontal.
- * Heure en format 24h (09:00, 14:30...), pas AM/PM.
- */
-
-const FUEL_LABEL: Record<string, string> = {
-  essence: "Essence",
-  diesel: "Diesel",
-  hybride: "Hybride",
-  électrique: "Électrique",
-  electric: "Électrique",
-};
-
-const TRANS_LABEL: Record<string, string> = {
-  manuelle: "Manuelle",
-  automatique: "Automatique",
-};
 
 function formatDay(dateStr: string): string {
   const [y, m, d] = dateStr.split("-");
@@ -118,7 +90,6 @@ export function FleetSearchForm() {
 
   const minEnd = useMemo(() => addDays(startDate, 1), [startDate]);
 
-  // Validation précise
   const errors = useMemo(() => {
     const e: Record<string, string> = {};
     if (!pickup) e.pickup = "Veuillez sélectionner un lieu de prise en charge.";
@@ -136,11 +107,8 @@ export function FleetSearchForm() {
     return e;
   }, [pickup, dropoff, startDate, endDate, startTime, endTime]);
 
-  const hasErrors = Object.keys(errors).length > 0;
-
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [startDate]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -199,46 +167,46 @@ export function FleetSearchForm() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} data-arc-console="" className="p-5 sm:p-7">
-        {/* Indicateur de progression — mobile first, responsive: no overflow at 320px */}
-        <div className="mb-6 flex items-center gap-1.5 overflow-x-auto hide-scrollbar pb-1 -mx-1 px-1 sm:gap-2">
-          <div className="flex shrink-0 items-center gap-1.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">1</span>
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground sm:text-[11px]">Lieux</span>
+      <form onSubmit={handleSubmit} data-arc-console="" className="p-5 sm:p-6 lg:p-7">
+        {/* Stepper premium — jamais de débordement horizontal, responsive */}
+        <div className="mb-6 flex items-center justify-between gap-1 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white shadow-[0_1px_2px_rgba(221,10,17,0.25)]">1</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground sm:text-[11px]">Lieux</span>
           </div>
-          <span className="h-px w-2 shrink-0 bg-border-strong sm:w-4" aria-hidden="true" />
-          <div className="flex shrink-0 items-center gap-1.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">2</span>
-            <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint min-[360px]:inline sm:text-[11px]">Dates</span>
+          <span className="h-px w-3 shrink-0 bg-border-strong/80 sm:w-5" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-[11px] font-bold text-foreground-faint">2</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint sm:text-[11px]">Dates</span>
           </div>
-          <span className="h-px w-2 shrink-0 bg-border-strong sm:w-4" aria-hidden="true" />
-          <div className="flex shrink-0 items-center gap-1.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">3</span>
-            <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint min-[360px]:inline sm:text-[11px]">Horaires</span>
+          <span className="h-px w-3 shrink-0 bg-border-strong/80 sm:w-5" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-[11px] font-bold text-foreground-faint">3</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint sm:text-[11px]">Horaires</span>
           </div>
-          <span className="h-px w-2 shrink-0 bg-border-strong sm:w-4" aria-hidden="true" />
-          <div className="flex shrink-0 items-center gap-1.5">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-border bg-surface text-[11px] font-bold text-foreground-faint">4</span>
-            <span className="hidden shrink-0 text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint min-[360px]:inline sm:text-[11px]">Véhicule</span>
+          <span className="h-px w-3 shrink-0 bg-border-strong/80 sm:w-5" aria-hidden="true" />
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-[11px] font-bold text-foreground-faint">4</span>
+            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint sm:text-[11px]">Véhicule</span>
           </div>
         </div>
 
-        <div className="flex flex-col gap-6">
-          {/* ——— ÉTAPE 1: Lieux ——— */}
-          <div className="space-y-4">
+        <div className="flex flex-col gap-5 sm:gap-6">
+          {/* Lieux */}
+          <div className="space-y-3">
             <div className="flex items-center gap-2">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">1</span>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Lieu de prise en charge</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Lieu de prise en charge</p>
             </div>
-            <div className="relative group">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2.2} aria-hidden="true" />
+            <div className="relative">
+              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
               <Select
                 id="hero-pickup"
                 value={pickup}
                 onChange={(e) => selectLocation(e.target.value, setPickupIdx)}
                 aria-label={t.booking.pickup}
                 aria-invalid={!!errors.pickup && touched.pickup}
-                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate ${errors.pickup && touched.pickup ? "border-danger" : "border-border"}`}
+                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate ${errors.pickup && touched.pickup ? "border-danger" : "border-black/10"}`}
               >
                 {locations.map((l) => (
                   <option key={l} value={l}>{l}</option>
@@ -250,20 +218,20 @@ export function FleetSearchForm() {
             )}
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             <div className="flex items-center gap-2">
               <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">2</span>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Lieu de restitution</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Lieu de restitution</p>
             </div>
-            <div className="relative group">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2.2} aria-hidden="true" />
+            <div className="relative">
+              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
               <Select
                 id="hero-dropoff"
                 value={dropoff}
                 onChange={(e) => selectLocation(e.target.value, setDropoffIdx)}
                 aria-label={t.booking.dropoff}
                 aria-invalid={!!errors.dropoff && touched.dropoff}
-                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 truncate ${errors.dropoff && touched.dropoff ? "border-danger" : "border-border"}`}
+                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate ${errors.dropoff && touched.dropoff ? "border-danger" : "border-black/10"}`}
               >
                 {locations.map((l) => (
                   <option key={l} value={l}>{l}</option>
@@ -275,16 +243,16 @@ export function FleetSearchForm() {
             )}
           </div>
 
-          {/* ——— ÉTAPE 2: Dates ——— */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-3">
+          {/* Dates */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">3</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Date de prise</FieldLabel>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Date de prise</FieldLabel>
               </div>
-              <div className="relative group">
+              <div className="relative">
                 <button type="button" onClick={() => openNativePicker("hero-start-date")} aria-label={t.booking.startDate} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </button>
                 <Input
                   id="hero-start-date"
@@ -295,7 +263,7 @@ export function FleetSearchForm() {
                   onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
                   aria-label={t.booking.startDate}
                   aria-invalid={!!errors.startDate && touched.startDate}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.startDate && touched.startDate ? "border-danger" : "border-border"}`}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.startDate && touched.startDate ? "border-danger" : "border-black/10"}`}
                 />
               </div>
               {errors.startDate && touched.startDate && (
@@ -303,14 +271,14 @@ export function FleetSearchForm() {
               )}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">4</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Date de retour</FieldLabel>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Date de retour</FieldLabel>
               </div>
-              <div className="relative group">
+              <div className="relative">
                 <button type="button" onClick={() => openNativePicker("hero-end-date")} aria-label={t.booking.endDate} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </button>
                 <Input
                   id="hero-end-date"
@@ -321,7 +289,7 @@ export function FleetSearchForm() {
                   onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
                   aria-label={t.booking.endDate}
                   aria-invalid={!!errors.endDate && touched.endDate}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.endDate && touched.endDate ? "border-danger" : "border-border"}`}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.endDate && touched.endDate ? "border-danger" : "border-black/10"}`}
                 />
               </div>
               {errors.endDate && touched.endDate && (
@@ -330,16 +298,16 @@ export function FleetSearchForm() {
             </div>
           </div>
 
-          {/* ——— ÉTAPE 3: Horaires 24h ——— */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-3">
+          {/* Horaires */}
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">5</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Heure de prise <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Heure de prise <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
               </div>
-              <div className="relative group">
+              <div className="relative">
                 <button type="button" onClick={() => openNativePicker("hero-start-time")} aria-label={t.booking.startTime} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                  <Clock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </button>
                 <Input
                   id="hero-start-time"
@@ -350,23 +318,23 @@ export function FleetSearchForm() {
                   onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
                   aria-label={t.booking.startTime}
                   aria-invalid={!!errors.startTime && touched.startTime}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.startTime && touched.startTime ? "border-danger" : "border-border"}`}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.startTime && touched.startTime ? "border-danger" : "border-black/10"}`}
                 />
               </div>
-              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30, 18:45</p>
+              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30</p>
               {errors.startTime && touched.startTime && (
                 <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.startTime}</p>
               )}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">6</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.16em] text-foreground">Heure de retour <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
+                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Heure de retour <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
               </div>
-              <div className="relative group">
+              <div className="relative">
                 <button type="button" onClick={() => openNativePicker("hero-end-time")} aria-label={t.booking.endTime} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Clock className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                  <Clock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                 </button>
                 <Input
                   id="hero-end-time"
@@ -377,25 +345,24 @@ export function FleetSearchForm() {
                   onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
                   aria-label={t.booking.endTime}
                   aria-invalid={!!errors.endTime && touched.endTime}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10 ${errors.endTime && touched.endTime ? "border-danger" : "border-border"}`}
+                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.endTime && touched.endTime ? "border-danger" : "border-black/10"}`}
                 />
               </div>
-              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30, 18:45</p>
+              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30</p>
               {errors.endTime && touched.endTime && (
                 <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.endTime}</p>
               )}
             </div>
           </div>
 
-          {/* ——— Bouton Rechercher ——— */}
-          <div className="pt-2">
+          <div className="pt-1">
             <Button
               type="submit"
               variant="primary"
               size="lg"
               disabled={state.kind === "loading"}
               aria-busy={state.kind === "loading"}
-              className="h-[56px] w-full rounded-full bg-red px-8 text-[15px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(221,10,17,0.45),0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-red-deep hover:shadow-[0_12px_28px_-10px_rgba(221,10,17,0.5)] active:scale-[0.98] sm:text-[16px]"
+              className="h-[54px] w-full rounded-full bg-red px-8 text-[15px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(221,10,17,0.45),0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-red-deep hover:shadow-[0_12px_28px_-10px_rgba(221,10,17,0.5)] active:scale-[0.98] sm:h-[56px] sm:text-[16px]"
             >
               {state.kind === "loading" ? (
                 <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />
@@ -422,7 +389,7 @@ export function FleetSearchForm() {
       </form>
 
       {state.kind !== "idle" && (
-        <div ref={resultsRef} className="border-t border-border bg-warm-white/60 px-4 py-6 sm:px-6" aria-live="polite" aria-busy={state.kind === "loading"}>
+        <div ref={resultsRef} className="border-t border-black/[0.06] bg-[#F5F3EF]/80 px-4 py-6 sm:px-6" aria-live="polite" aria-busy={state.kind === "loading"}>
           {state.kind === "loading" && <ResultsSkeleton />}
           {state.kind === "error" && <ResultsError message={state.message} />}
           {state.kind === "done" && (
@@ -477,7 +444,6 @@ function ResultsList({
 
   return (
     <div>
-      {/* Étape 7: Sélection véhicule — indicateur clair */}
       <div className="mb-5 flex items-center gap-2">
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">7</span>
         <h3 className="font-display text-[15px] font-bold tracking-[-0.015em] text-foreground sm:text-[16.5px]">Choisissez votre véhicule</h3>
@@ -493,7 +459,7 @@ function ResultsList({
         </p>
       )}
 
-      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3 rounded-xl bg-surface px-4 py-3 ring-1 ring-border">
+      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3 rounded-xl bg-white px-4 py-3 ring-1 ring-black/[0.06]">
         <div className="min-w-0">
           <p className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
             <CheckCircle2 className="h-4 w-4 text-ok" /> Période confirmée
@@ -507,7 +473,7 @@ function ResultsList({
           </p>
           <p className="mt-1 text-[11px] text-foreground-faint truncate">{data.pickupLocation}{oneWay && ` → ${data.dropoffLocation}`}</p>
         </div>
-        <button type="button" onClick={onEdit} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-border-strong bg-white px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-foreground/30">
+        <button type="button" onClick={onEdit} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-black/20">
           <CalendarCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
           {t.booking.editSearch}
         </button>
@@ -536,7 +502,7 @@ function ResultsList({
           {shown.map((r) => (<AvailabilityResultCard key={r.vehicle.id} result={r} days={days} href={periodHref(r.vehicle)} />))}
         </ul>
       ) : (
-        <div className="mt-4 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-10 text-center">
+        <div className="mt-4 rounded-2xl border border-dashed border-black/10 bg-white px-6 py-10 text-center">
           <p className="font-display text-[15px] font-bold text-foreground">{t.booking.resultsEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-foreground-soft">{t.booking.resultsEmptyDesc}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
@@ -551,7 +517,6 @@ function ResultsList({
 
 function AvailabilityResultCard({ result, days, href }: { result: AvailabilityResult; days: number; href: string }) {
   const { vehicle, pricing } = result;
-
   return (
     <li>
       <VehicleCardWithPricing
@@ -577,7 +542,7 @@ function ResultsSkeleton() {
       </p>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="overflow-hidden rounded-2xl border border-border bg-surface">
+          <div key={i} className="overflow-hidden rounded-2xl border border-black/10 bg-white">
             <div className="skeleton aspect-[16/9] w-full" />
             <div className="space-y-2.5 p-4">
               <div className="skeleton h-3 w-1/3 rounded-md" />
