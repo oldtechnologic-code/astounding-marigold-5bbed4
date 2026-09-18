@@ -20,6 +20,8 @@ const nextConfig = {
     // desktop pleine résolution.
     deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 208, 256, 384],
+    // Qualités utilisées dans le site — requis dès Next.js 16
+    qualities: [70, 72, 74, 82],
     // Cache CDN des variantes optimisées (30 jours).
     minimumCacheTTL: 2592000,
     // Supabase storage / remote images allowed

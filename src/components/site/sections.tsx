@@ -26,7 +26,7 @@ import { advantages, services, bookingProcess, pickupLocations } from "@/lib/con
 import { FleetSearchForm } from "@/components/site/fleet-search";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard } from "@/components/site/vehicle-card";
+import { VehicleCard, SignatureVehicleCard } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -123,7 +123,7 @@ function HeroSignature({ text }: { text: string }) {
 // Contenu : headline + subheadline (tagline) + CTA uniquement.
 // Trust bar + témoignage déplacés sous la fold (après booking).
 // Hauteur condensée pour prioriser la conversion mobile.
-// Transition : fondu doux + divider courbe vers le beige.
+// Transition : coupe franche, sans fondu — séparation architecturale nette.
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
@@ -208,30 +208,6 @@ export function Hero() {
           </Reveal>
         </div>
       </div>
-
-      {/* ——— TRANSITION DOUCE VERS BOOKING — fondu + courbe — */}
-      {/* Fondu progressif vers le beige #F3F2EF — zone étendue
-          (~160px mobile / ~208px desktop) avec paliers intermédiaires
-          pour que la photo se dissolve dans le fond au lieu d'être
-          coupée net par la courbe. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-40 bg-[linear-gradient(0deg,#F3F2EF_0%,rgba(243,242,239,0.94)_18%,rgba(243,242,239,0.72)_40%,rgba(243,242,239,0.38)_65%,rgba(243,242,239,0)_100%)] sm:h-52"
-        aria-hidden="true"
-      />
-      {/* Divider courbe subtile */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-10 w-full overflow-hidden sm:h-14" aria-hidden="true">
-        <svg
-          viewBox="0 0 1440 56"
-          preserveAspectRatio="none"
-          className="h-full w-full"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M0,24 C180,40 360,52 720,52 C1080,52 1260,40 1440,24 L1440,56 L0,56 Z"
-            fill="#F3F2EF"
-          />
-        </svg>
-      </div>
     </section>
   );
 }
@@ -253,7 +229,7 @@ export function QuickBooking() {
                 <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.booking.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-[1.55rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[1.9rem]">
+              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
                 {t.booking.title}
               </h2>
             </div>
@@ -268,7 +244,7 @@ export function QuickBooking() {
             className="mt-6 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[1.5rem] border border-border/80 bg-surface shadow-[0_24px_64px_-20px_rgba(0,0,0,0.18),0_12px_24px_-12px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.04)] sm:mt-7"
           >
             <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-ink px-6 py-3.5">
-              <p className="arc-eyebrow font-display text-[10.5px] font-bold uppercase tracking-[0.18em] text-red-lift">
+              <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
                 {t.booking.subt}
               </p>
               <p className="flex shrink-0 items-center gap-2 text-[10.5px] font-medium text-on-night-soft">
@@ -297,7 +273,7 @@ export function QuickBooking() {
           </ul>
           {/* Disclaimer légal discret */}
           <p className="mt-4 text-[11px] leading-5 text-foreground-faint">
-            Tarifs HT affichés · TVA 20% incluse · Aucun frais caché · Paiement sécurisé
+            Tarifs HT affichés · TVA 20 % détaillée · Aucun frais caché · Paiement sécurisé
           </p>
         </Reveal>
       </div>
@@ -312,7 +288,7 @@ export function QuickBooking() {
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="relative bg-warm-white pb-10 pt-1 sm:pb-12 lg:pb-14">
+    <section className="bg-warm-white pb-10 pt-1 sm:pb-12 lg:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto flex max-w-[580px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-soft sm:items-center sm:px-6 sm:py-5">
@@ -364,13 +340,6 @@ export function HeroTestimonial() {
           </div>
         </Reveal>
       </div>
-      {/* Pont de fondu vers la bande de chiffres (encre) : le fond clair
-          se dissout sur 40 px au lieu d'une arête franche — le défilement
-          reste continu, sans ligne, ni bordure, ni ombre. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(to_bottom,#faf9f6,#08080a)]"
-        aria-hidden="true"
-      />
     </section>
   );
 }
@@ -398,7 +367,7 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
               <dd className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum sm:text-[1.5rem] lg:text-[1.7rem]">
                 {s.value}
               </dd>
-              <dt className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-on-night-faint sm:text-[10px]">
+              <dt className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-on-night-faint">
                 {s.label}
               </dt>
             </div>
@@ -478,14 +447,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   useAutoAdvanceRail(railRef, shown.length);
 
   return (
-    <section className="relative bg-warm-white py-14 sm:py-16 lg:py-20">
-      {/* Pont de fondu depuis la bande de chiffres (encre) : la bande
-          n'ayant aucun rembourrage, le dégradé vit dans le haut du
-          showroom plutôt que sur ses libellés. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-8 bg-[linear-gradient(to_bottom,#08080a,#faf9f6)]"
-        aria-hidden="true"
-      />
+    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -494,7 +456,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.fleet.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
                 {t.common.fleetPreviewTitle}
               </h2>
               <p className="mt-3 max-w-md text-[14px] leading-6 text-foreground-soft sm:text-[15px] sm:leading-7">
@@ -530,7 +492,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {/* Voile du bord de fuite : signale qu'une carte dépasse
                     l'écran. S'efface en fin de rail. Fond = warm-white. */}
                 <div
-                  className={`pointer-events-none absolute bottom-1 top-0 end-[-1rem] z-10 w-12 bg-[linear-gradient(to_left,#faf9f6_12%,rgba(250,249,246,0)_100%)] transition-opacity duration-300 rtl:bg-[linear-gradient(to_right,#faf9f6_12%,rgba(250,249,246,0)_100%)] sm:end-[-1.5rem] lg:hidden ${railAtEnd ? "opacity-0" : "opacity-100"}`}
+                  className={`pointer-events-none absolute bottom-1 top-0 end-0 z-10 w-12 bg-[linear-gradient(to_left,#faf9f6_18%,rgba(250,249,246,0)_100%)] transition-opacity duration-300 rtl:bg-[linear-gradient(to_right,#faf9f6_18%,rgba(250,249,246,0)_100%)] lg:hidden ${railAtEnd ? "opacity-0" : "opacity-100"}`}
                   aria-hidden="true"
                 />
               </div>
@@ -601,13 +563,6 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
           </div>
         )}
       </div>
-      {/* Pont de fondu vers la signature (encre) : le fond clair du
-          showroom se dissout sur 56 px — plus d'arête franche entre
-          « Notre flotte à la une » et le bloc signature. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(to_bottom,#faf9f6,#08080a)]"
-        aria-hidden="true"
-      />
     </section>
   );
 }
@@ -654,20 +609,13 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
         className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.88)_0%,rgba(8,8,10,0.66)_38%,rgba(8,8,10,0.92)_100%)]"
         aria-hidden="true"
       />
-      {/* Pont de fondu vers la section ivoire : peint au-dessus du voile
-          de fond, sous le contenu — la photo se dissout sans ligne. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(to_bottom,#08080a,#f5f1e8)]"
-        aria-hidden="true"
-      />
-
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
             <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
             {t.home.signature}
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
+          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
             {t.hero.tagline}
           </h2>
           <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">
@@ -687,115 +635,6 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   );
 }
 
-/** Une pièce du haut de flotte : le véhicule d'abord, la donnée ensuite. */
-function SignatureVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
-  const { t } = useI18n();
-  const href = `/vehicules/${vehicleSlug(vehicle)}`;
-
-  return (
-    <article className="panel-night panel-interactive flex flex-col overflow-hidden">
-      <div className="relative border-b border-white/[0.07]">
-        <SignatureVehicleImage vehicle={vehicle} />
-        <span className="absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-black/55 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur-md">
-          {vehicle.category.name}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-[19px] font-extrabold leading-tight tracking-[-0.025em] text-ivory sm:text-[21px]">
-          {vehicle.brand} {vehicle.model}
-        </h3>
-        <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.11em] text-on-night-faint tnum">
-          {vehicle.year}
-          {vehicle.color && (
-            <>
-              <span className="mx-1.5 text-white/20" aria-hidden="true">
-                /
-              </span>
-              {vehicle.color}
-            </>
-          )}
-          <span className="mx-1.5 text-white/20" aria-hidden="true">
-            /
-          </span>
-          <span className="capitalize">{vehicle.transmission}</span>
-        </p>
-
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/[0.07] pt-4">
-          <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-on-night-faint">
-              {t.common.from}
-            </p>
-            <p className="mt-1 font-display text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum">
-              {formatMAD(vehicle.category.basePriceDay)}
-              <span className="ms-1 align-middle text-[11px] font-medium tracking-normal text-on-night-faint">
-                {t.common.perDay}
-              </span>
-            </p>
-          </div>
-          <Link
-            href={href}
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-red px-4 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-red-deep"
-          >
-            {isVehicleBookable(vehicle.status) ? t.common.reserve : t.common.seeDetails}
-            <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/**
- * Visuel du haut de flotte — la photo réelle du véhicule si la base en
- * fournit une, sinon une plaque d'atelier : encre, monogramme, filet
- * rouge. Aucune illustration générique, aucun visuel inventé.
- */
-function SignatureVehicleImage({ vehicle }: { vehicle: PublicVehicle }) {
-  const hasPhoto =
-    !!vehicle.imageUrl &&
-    (vehicle.imageUrl.startsWith("http") ||
-      vehicle.imageUrl.startsWith("/") ||
-      vehicle.imageUrl.startsWith("data:"));
-
-  return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden bg-graphite">
-      {hasPhoto ? (
-        <Image
-          src={vehicle.imageUrl!}
-          alt={`${vehicle.brand} ${vehicle.model} — ${vehicle.category.name} AHMED RED CAR`}
-          fill
-          loading="lazy"
-          quality={74}
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          unoptimized={vehicle.imageUrl!.startsWith("data:")}
-          className="h-full w-full object-cover object-center"
-        />
-      ) : (
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#232327_0%,#16161b_52%,#0e0e12_100%)]">
-          <div
-            className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_28%_20%,#ffffff_0,transparent_48%)]"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute inset-x-10 top-0 h-px bg-white/10"
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-col items-center gap-2">
-            <span className="font-display text-[1.35rem] font-extrabold uppercase leading-none tracking-[0.12em] text-ivory/85">
-              {vehicle.brand.charAt(0)}
-              {vehicle.model.charAt(0)}
-            </span>
-            <span className="h-px w-6 bg-red-true/70" aria-hidden="true" />
-            <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ivory/35">
-              {vehicle.color || vehicle.category.name}
-            </span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
 // ============================================================
 // POURQUOI AHMED RED CAR — registre à filets, pas un empilement
 // de cartes identiques : une colonne sur mobile, trois sur grand
@@ -804,7 +643,7 @@ function SignatureVehicleImage({ vehicle }: { vehicle: PublicVehicle }) {
 export function AdvantagesSection() {
   const { t } = useI18n();
   return (
-    <section className="relative bg-ivory py-14 sm:py-16 lg:py-20">
+    <section className="bg-ivory py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -844,12 +683,6 @@ export function AdvantagesSection() {
           })}
         </div>
       </div>
-      {/* Pont de fondu vers les services (encre) : l'ivoire se dissout
-          sur 56 px — aucune arête franche entre les deux registres. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(to_bottom,#f5f1e8,#08080a)]"
-        aria-hidden="true"
-      />
     </section>
   );
 }
@@ -862,7 +695,7 @@ export function AdvantagesSection() {
 export function ServicesSection() {
   const { t } = useI18n();
   return (
-    <section className="relative bg-ink py-14 text-ivory sm:py-16 lg:py-20">
+    <section className="bg-ink py-14 text-ivory sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
@@ -888,10 +721,10 @@ export function ServicesSection() {
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[15.5px] font-bold leading-snug tracking-[-0.015em] text-ivory">
+                    <h3 className="font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-ivory">
                       {s.title}
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">{s.desc}</p>
+                    <p className="mt-1.5 text-[13.5px] leading-6 text-on-night-soft">{s.desc}</p>
                   </div>
                   <span className="hidden self-center text-[10.5px] font-semibold tabular-nums text-on-night-faint sm:block">
                     {String(idx + 1).padStart(2, "0")}
@@ -924,12 +757,6 @@ export function ServicesSection() {
           </div>
         </Reveal>
       </div>
-      {/* Pont de fondu vers le process (blanc chaud) : l'encre se
-          dissout sur 56 px — la lame sombre s'efface sans ligne. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(to_bottom,#08080a,#faf9f6)]"
-        aria-hidden="true"
-      />
     </section>
   );
 }
@@ -1001,7 +828,7 @@ export function TestimonialsSection() {
           </h2>
         </Reveal>
 
-        <div className="snap-rail -mx-4 mt-8 gap-4 px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
+        <div className="snap-rail hide-scrollbar -mx-4 mt-8 gap-4 px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
           {t.testimonials.items.map((tm, idx) => (
             <Reveal
               key={idx}
@@ -1048,7 +875,7 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="relative bg-warm-white py-14 sm:py-16 lg:py-20">
+    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -1075,13 +902,6 @@ export function FaqSection() {
           ))}
         </div>
       </div>
-      {/* Pont de fondu vers le contact (encre) : le fond clair se
-          dissout sur 56 px — la dernière lame d'encre arrive sans
-          rupture. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-[linear-gradient(to_bottom,#faf9f6,#08080a)]"
-        aria-hidden="true"
-      />
     </section>
   );
 }
@@ -1230,7 +1050,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                     <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                     {t.finalCta.eyebrow}
                   </p>
-                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-[2rem] lg:text-[2.35rem]">
+                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2rem] lg:text-[2.35rem]">
                     {t.finalCta.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">
@@ -1238,12 +1058,10 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   </p>
                 </div>
                 <div className="shrink-0">
-                  <Link href="/vehicules" className="block">
-                    <Button variant="primary" size="lg" className="w-full lg:w-auto">
-                      <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                      {t.finalCta.cta}
-                    </Button>
-                  </Link>
+                                <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full lg:w-auto">
+                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+                {t.finalCta.cta}
+              </Link>
                 </div>
               </div>
             </div>

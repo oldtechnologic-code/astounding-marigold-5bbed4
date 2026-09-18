@@ -29,17 +29,13 @@ export default function NotFound() {
           La page que vous cherchez n&apos;existe pas ou a été déplacée.
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 min-[420px]:flex-row">
-          <Link href="/" className="w-full min-[420px]:w-auto">
-            <Button variant="light" size="lg" className="w-full min-[420px]:w-auto">
-              <ArrowLeft className="rtl-flip h-4 w-4" aria-hidden="true" />
-              Retour à l&apos;accueil
-            </Button>
+          <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-white text-ink border border-black/[0.06] hover:bg-ivory focus-visible:ring-white/60 h-12 px-7 text-[15px] sm:h-13 w-full min-[420px]:w-auto">
+            <ArrowLeft className="rtl-flip h-4 w-4" aria-hidden="true" />
+            Retour à l&apos;accueil
           </Link>
-          <Link href="/vehicules" className="w-full min-[420px]:w-auto">
-            <Button variant="outline-light" size="lg" className="w-full min-[420px]:w-auto">
-              Voir la flotte
-              <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />
-            </Button>
+          <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-white/25 text-warm-white hover:bg-white/10 hover:border-white/40 focus-visible:ring-white/40 h-12 px-7 text-[15px] sm:h-13 w-full min-[420px]:w-auto">
+            Voir la flotte
+            <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
       </div>

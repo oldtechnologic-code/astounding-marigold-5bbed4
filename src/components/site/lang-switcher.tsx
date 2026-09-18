@@ -38,7 +38,7 @@ export function LangSwitcher({
         aria-label="Français"
         aria-pressed={locale === "fr"}
         className={cn(
-          "inline-flex h-7 min-w-[2.1rem] items-center justify-center rounded-full px-2.5 text-[11px] font-bold tracking-[0.04em] transition-all duration-200",
+          "inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full px-2.5 text-[11px] font-bold tracking-[0.04em] transition-all duration-200 sm:h-9 sm:min-w-[2.2rem] sm:px-3",
           locale === "fr"
             ? isDark
               ? "bg-white text-ink shadow-sm"
@@ -65,7 +65,7 @@ export function LangSwitcher({
         aria-label="العربية"
         aria-pressed={locale === "ar"}
         className={cn(
-          "inline-flex h-7 min-w-[2.1rem] items-center justify-center rounded-full px-2.5 text-[11px] font-bold tracking-[0.04em] transition-all duration-200",
+          "inline-flex h-8 min-w-[2rem] items-center justify-center rounded-full px-2.5 text-[11px] font-bold tracking-[0.04em] transition-all duration-200 sm:h-9 sm:min-w-[2.2rem] sm:px-3",
           locale === "ar"
             ? isDark
               ? "bg-white text-ink shadow-sm"

@@ -99,12 +99,8 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
             </div>
 
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link href="/vehicules" className="w-full sm:w-auto">
-                <Button variant="outline" className="w-full sm:w-auto">{t.confirmation.viewFleet}</Button>
-              </Link>
-              <Link href="/" className="w-full sm:w-auto">
-                <Button variant="primary" className="w-full sm:w-auto">{t.confirmation.backHome}</Button>
-              </Link>
+              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-ivory hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.viewFleet}</Link>
+              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
             </div>
           </div>
         ) : (
