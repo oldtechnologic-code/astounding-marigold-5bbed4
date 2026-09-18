@@ -101,7 +101,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
               <div className="border-t border-border bg-ivory/60 px-5 py-5 sm:px-6">
                 <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-4">
                   <div>
-                    <p className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-foreground-faint">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-faint">
                       {t.vehicleDetail.tarif}
                     </p>
                     <p className="mt-1 font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">

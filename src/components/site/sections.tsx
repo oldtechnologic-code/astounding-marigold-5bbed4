@@ -229,7 +229,7 @@ export function QuickBooking() {
                 <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.booking.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-[1.55rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[1.9rem]">
+              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
                 {t.booking.title}
               </h2>
             </div>
@@ -244,7 +244,7 @@ export function QuickBooking() {
             className="mt-6 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[1.5rem] border border-border/80 bg-surface shadow-[0_24px_64px_-20px_rgba(0,0,0,0.18),0_12px_24px_-12px_rgba(0,0,0,0.10),0_0_0_1px_rgba(0,0,0,0.04)] sm:mt-7"
           >
             <div className="flex items-center justify-between gap-3 border-b border-border/80 bg-ink px-6 py-3.5">
-              <p className="arc-eyebrow font-display text-[10.5px] font-bold uppercase tracking-[0.18em] text-red-lift">
+              <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
                 {t.booking.subt}
               </p>
               <p className="flex shrink-0 items-center gap-2 text-[10.5px] font-medium text-on-night-soft">
@@ -367,7 +367,7 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
               <dd className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum sm:text-[1.5rem] lg:text-[1.7rem]">
                 {s.value}
               </dd>
-              <dt className="mt-1.5 text-[9px] font-medium uppercase tracking-[0.12em] text-on-night-faint sm:text-[10px]">
+              <dt className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-on-night-faint">
                 {s.label}
               </dt>
             </div>
@@ -456,7 +456,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.fleet.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
+              <h2 className="mt-3 font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
                 {t.common.fleetPreviewTitle}
               </h2>
               <p className="mt-3 max-w-md text-[14px] leading-6 text-foreground-soft sm:text-[15px] sm:leading-7">
@@ -615,7 +615,7 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
             <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
             {t.home.signature}
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
+          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
             {t.hero.tagline}
           </h2>
           <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">
@@ -721,10 +721,10 @@ export function ServicesSection() {
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[15.5px] font-bold leading-snug tracking-[-0.015em] text-ivory">
+                    <h3 className="font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-ivory">
                       {s.title}
                     </h3>
-                    <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">{s.desc}</p>
+                    <p className="mt-1.5 text-[13.5px] leading-6 text-on-night-soft">{s.desc}</p>
                   </div>
                   <span className="hidden self-center text-[10.5px] font-semibold tabular-nums text-on-night-faint sm:block">
                     {String(idx + 1).padStart(2, "0")}
@@ -1050,7 +1050,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                     <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                     {t.finalCta.eyebrow}
                   </p>
-                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.08] tracking-[-0.04em] text-white sm:text-[2rem] lg:text-[2.35rem]">
+                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2rem] lg:text-[2.35rem]">
                     {t.finalCta.title}
                   </h3>
                   <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">

@@ -247,7 +247,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
             {/* Pied du panneau : l'action d'abord, les coordonnées ensuite. */}
             <div className="mt-7">
-              <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-on-night-faint">
+              <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
                 {t.hero.geo}
               </p>
               <Link href="/vehicules" className="block">
