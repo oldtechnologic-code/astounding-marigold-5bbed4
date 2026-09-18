@@ -82,8 +82,8 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
             </p>
           )}
           <div className="mt-9">
-            <Link href="/">
-              <Button variant="primary">{t.signature.back}</Button>
+                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm">
+              {t.signature.back}
             </Link>
           </div>
         </div>

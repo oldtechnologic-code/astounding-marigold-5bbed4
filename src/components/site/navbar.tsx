@@ -156,11 +156,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <Phone className="h-3.5 w-3.5" strokeWidth={2} />
               {phone}
             </a>
-            <Link href="/vehicules">
-              <Button variant="primary" size="sm" className="px-5">
-                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                {t.nav.book}
-              </Button>
+            <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-10 px-4 text-[13px] px-5">
+              <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+              {t.nav.book}
             </Link>
           </div>
 
@@ -250,11 +248,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
                 {t.hero.geo}
               </p>
-              <Link href="/vehicules" className="block">
-                <Button variant="primary" size="lg" className="w-full">
-                  <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                  {t.nav.book}
-                </Button>
+              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full">
+                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+                {t.nav.book}
               </Link>
 
               <div className="mt-4 grid grid-cols-2 gap-3">

@@ -128,11 +128,9 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
               <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
                 {bookable ? (
-                  <Link href={`/reservation/${s}`} className="block">
-                    <Button variant="primary" size="lg" className="w-full">
-                      {t.vehicleDetail.bookThis}
-                    </Button>
-                  </Link>
+                                <Link href={`/reservation/${s}`} className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full">
+                {t.vehicleDetail.bookThis}
+              </Link>
                 ) : (
                   <Button variant="outline" size="lg" disabled className="w-full">
                     {t.booking.unavailable}

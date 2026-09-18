@@ -36,8 +36,8 @@ export default async function SignaturePage({ params }: { params: Params }) {
               <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-foreground-soft">
                 Ce lien de signature est invalide ou a expiré. Contactez l'agence pour recevoir un nouveau lien.
               </p>
-              <Link href="/contact" className="mt-7 inline-block">
-                <Button variant="outline">Contacter l'agence</Button>
+                            <Link href="/contact" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-ivory hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm">
+                Contacter l'agence
               </Link>
             </div>
           </div>
