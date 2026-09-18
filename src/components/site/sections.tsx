@@ -26,7 +26,7 @@ import { advantages, services, bookingProcess, pickupLocations } from "@/lib/con
 import { FleetSearchForm } from "@/components/site/fleet-search";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard } from "@/components/site/vehicle-card";
+import { VehicleCard, SignatureVehicleCard } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -632,115 +632,6 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
         </div>
       </div>
     </section>
-  );
-}
-
-/** Une pièce du haut de flotte : le véhicule d'abord, la donnée ensuite. */
-function SignatureVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
-  const { t } = useI18n();
-  const href = `/vehicules/${vehicleSlug(vehicle)}`;
-
-  return (
-    <article className="panel-night panel-interactive flex flex-col overflow-hidden">
-      <div className="relative border-b border-white/[0.07]">
-        <SignatureVehicleImage vehicle={vehicle} />
-        <span className="absolute start-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-black/55 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-white/90 backdrop-blur-md">
-          {vehicle.category.name}
-        </span>
-      </div>
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-display text-[19px] font-extrabold leading-tight tracking-[-0.025em] text-ivory sm:text-[21px]">
-          {vehicle.brand} {vehicle.model}
-        </h3>
-        <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.11em] text-on-night-faint tnum">
-          {vehicle.year}
-          {vehicle.color && (
-            <>
-              <span className="mx-1.5 text-white/20" aria-hidden="true">
-                /
-              </span>
-              {vehicle.color}
-            </>
-          )}
-          <span className="mx-1.5 text-white/20" aria-hidden="true">
-            /
-          </span>
-          <span className="capitalize">{vehicle.transmission}</span>
-        </p>
-
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-white/[0.07] pt-4">
-          <div className="min-w-0">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-on-night-faint">
-              {t.common.from}
-            </p>
-            <p className="mt-1 font-display text-[22px] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum">
-              {formatMAD(vehicle.category.basePriceDay)}
-              <span className="ms-1 align-middle text-[11px] font-medium tracking-normal text-on-night-faint">
-                {t.common.perDay}
-              </span>
-            </p>
-          </div>
-          <Link
-            href={href}
-            className="inline-flex h-11 shrink-0 items-center gap-2 rounded-full bg-red px-4 text-[13px] font-semibold text-white transition-colors duration-200 hover:bg-red-deep"
-          >
-            {isVehicleBookable(vehicle.status) ? t.common.reserve : t.common.seeDetails}
-            <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-          </Link>
-        </div>
-      </div>
-    </article>
-  );
-}
-
-/**
- * Visuel du haut de flotte — la photo réelle du véhicule si la base en
- * fournit une, sinon une plaque d'atelier : encre, monogramme, filet
- * rouge. Aucune illustration générique, aucun visuel inventé.
- */
-function SignatureVehicleImage({ vehicle }: { vehicle: PublicVehicle }) {
-  const hasPhoto =
-    !!vehicle.imageUrl &&
-    (vehicle.imageUrl.startsWith("http") ||
-      vehicle.imageUrl.startsWith("/") ||
-      vehicle.imageUrl.startsWith("data:"));
-
-  return (
-    <div className="relative aspect-[16/9] w-full overflow-hidden bg-graphite">
-      {hasPhoto ? (
-        <Image
-          src={vehicle.imageUrl!}
-          alt={`${vehicle.brand} ${vehicle.model} — ${vehicle.category.name} AHMED RED CAR`}
-          fill
-          loading="lazy"
-          quality={74}
-          sizes="(max-width: 1024px) 100vw, 50vw"
-          unoptimized={vehicle.imageUrl!.startsWith("data:")}
-          className="h-full w-full object-cover object-center"
-        />
-      ) : (
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#232327_0%,#16161b_52%,#0e0e12_100%)]">
-          <div
-            className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_28%_20%,#ffffff_0,transparent_48%)]"
-            aria-hidden="true"
-          />
-          <span
-            className="absolute inset-x-10 top-0 h-px bg-white/10"
-            aria-hidden="true"
-          />
-          <div className="relative flex flex-col items-center gap-2">
-            <span className="font-display text-[1.35rem] font-extrabold uppercase leading-none tracking-[0.12em] text-ivory/85">
-              {vehicle.brand.charAt(0)}
-              {vehicle.model.charAt(0)}
-            </span>
-            <span className="h-px w-6 bg-red-true/70" aria-hidden="true" />
-            <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ivory/35">
-              {vehicle.color || vehicle.category.name}
-            </span>
-          </div>
-        </div>
-      )}
-    </div>
   );
 }
 

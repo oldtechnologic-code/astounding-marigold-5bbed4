@@ -23,8 +23,7 @@ import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/c
 import { useI18n } from "@/components/site/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input, Select, FieldLabel } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { VehicleImage, statusLabelFrom, statusTone } from "@/components/site/vehicle-card";
+import { VehicleCardWithPricing } from "@/components/site/vehicle-card";
 import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort } from "@/lib/types";
 
 /**
@@ -551,59 +550,19 @@ function ResultsList({
 }
 
 function AvailabilityResultCard({ result, days, href }: { result: AvailabilityResult; days: number; href: string }) {
-  const { t } = useI18n();
   const { vehicle, pricing } = result;
 
   return (
     <li>
-      <Link href={href} className="group panel panel-interactive flex h-full flex-col overflow-hidden focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30">
-        <div className="relative">
-          <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
-          <div className="absolute inset-x-0 top-0 flex items-start justify-between gap-2 p-2.5">
-            <Badge tone={statusTone(vehicle.status)} dot className="border-border/70 bg-white/90 backdrop-blur-sm">{statusLabelFrom(vehicle.status, t)}</Badge>
-            <span className="rounded-full border border-border/70 bg-white/90 px-2.5 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-foreground backdrop-blur-sm tnum">{days} {days > 1 ? t.booking.days : t.booking.day} · {formatMAD(pricing.dailyPriceHT)}{t.common.jul}</span>
-          </div>
-          <div className="absolute bottom-2.5 right-2.5 hidden sm:flex">
-            <span className="inline-flex items-center gap-1 rounded-full bg-ink/85 px-2.5 py-1 text-[10px] font-semibold text-ivory backdrop-blur-md">
-              <CheckCircle2 className="h-3 w-3 text-emerald-400" /> Sélection claire
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-1 flex-col p-4">
-          <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{vehicle.category.name} <span className="mx-1.5 text-border-strong" aria-hidden="true">/</span><span className="tabular-nums">{vehicle.year}</span></p>
-          <h4 className="mt-1 font-display text-[16px] font-bold leading-snug tracking-[-0.02em] text-foreground">{vehicle.brand} {vehicle.model}</h4>
-
-          <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11.5px] text-foreground-soft">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-1"><Settings2 className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />{TRANS_LABEL[vehicle.transmission] || vehicle.transmission}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-1"><Fuel className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />{FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType}</span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-muted px-2 py-1"><Users className="h-3 w-3 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />{vehicle.seats} places</span>
-          </div>
-
-          <div className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-warm-white p-3 ring-1 ring-border/60">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">Tarif / jour</p>
-              <p className="mt-1 font-display text-[14px] font-bold tnum text-foreground">{formatMAD(pricing.dailyPriceHT)}<span className="text-[11px] font-medium text-foreground-faint"> HT</span></p>
-            </div>
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">Durée</p>
-              <p className="mt-1 font-display text-[14px] font-bold tnum text-foreground">{days} {days > 1 ? "jours" : "jour"}</p>
-            </div>
-            <div className="col-span-2 border-t border-border pt-2">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">Total période <span className="normal-case tracking-normal">TTC · hors options</span></p>
-              <p className="mt-1 font-display text-[18px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">{formatMAD(pricing.totalTTC)}</p>
-            </div>
-          </div>
-
-          <div className="mt-auto flex items-center justify-between gap-3 border-t border-border pt-3.5">
-            <p className="text-[11px] font-medium text-foreground-faint">Sélection visuelle claire</p>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-red px-4 py-2 text-[12.5px] font-bold text-white transition-colors duration-200 group-hover:bg-red-deep">
-              {t.booking.chooseVehicle}
-              <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-            </span>
-          </div>
-        </div>
-      </Link>
+      <VehicleCardWithPricing
+        vehicle={vehicle}
+        href={href}
+        pricing={{
+          dailyPriceHT: pricing.dailyPriceHT,
+          totalTTC: pricing.totalTTC,
+          days: days,
+        }}
+      />
     </li>
   );
 }
