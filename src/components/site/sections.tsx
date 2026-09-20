@@ -110,8 +110,8 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Bord inférieur net — coupe franche, pas de gradient */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-black/10" aria-hidden="true" />
+      {/* Bord inférieur : rien. La photo s'arrête net sur le blanc de la
+          section réservation — aucun filet, aucun dégradé, aucun voile. */}
     </section>
   );
 }
@@ -295,12 +295,10 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const liveVehicles = useLiveVehicles(vehicles);
 
   // Affordance du rail : progression réelle du défilement (0 → 1) pour
-  // la barre sous les cartes, et détection de fin de rail pour estomper
-  // le voile du bord droit. Le scrollLeft peut être négatif en RTL :
+  // la barre sous les cartes. Le scrollLeft peut être négatif en RTL :
   // on travaille en valeur absolue.
   const railRef = useRef<HTMLDivElement | null>(null);
   const [railProgress, setRailProgress] = useState(0);
-  const [railAtEnd, setRailAtEnd] = useState(false);
 
   useEffect(() => {
     const el = railRef.current;
@@ -309,12 +307,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
       const max = el.scrollWidth - el.clientWidth;
       if (max <= 1) {
         setRailProgress(1);
-        setRailAtEnd(true);
         return;
       }
-      const p = Math.min(1, Math.max(0, Math.abs(el.scrollLeft) / max));
-      setRailProgress(p);
-      setRailAtEnd(p > 0.96);
+      setRailProgress(Math.min(1, Math.max(0, Math.abs(el.scrollLeft) / max)));
     };
     update();
     el.addEventListener("scroll", update, { passive: true });
@@ -326,15 +321,16 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
       ro?.disconnect();
     };
   }, [vehicles.length]);
-  // Sélection : les véhicules réellement disponibles d'abord, dans
-  // l'ordre de la flotte. Aucun classement « populaire » inventé.
-  // Six cadres : le showroom donne à voir sans transformer la page en
-  // catalogue — le reste de la flotte vit sur /vehicules.
+  // Sélection : les véhicules réellement disponibles, dans l'ordre de la
+  // flotte. Aucun classement « populaire » inventé.
+  // TOUTE la flotte disponible est dans le rail : le défilement automatique
+  // doit passer par chaque véhicule, le nombre de cartes visibles à l'écran
+  // ne limite jamais le nombre de positions.
   const available = useMemo(
     () => liveVehicles.filter((v) => v.status === "available"),
     [liveVehicles],
   );
-  const shown = available.slice(0, 6);
+  const shown = available;
   const availableCount = available.length;
 
   // Catégories réellement présentes dans la flotte (jamais une liste
@@ -396,12 +392,6 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                     />
                   ))}
                 </div>
-                {/* Voile du bord de fuite : signale qu'une carte dépasse
-                    l'écran. S'efface en fin de rail. Fond = warm-white. */}
-                <div
-                  className={`pointer-events-none absolute bottom-1 top-0 end-0 z-10 w-12 bg-[linear-gradient(to_left,#faf9f6_18%,rgba(250,249,246,0)_100%)] transition-opacity duration-300 rtl:bg-[linear-gradient(to_right,#faf9f6_18%,rgba(250,249,246,0)_100%)] lg:hidden ${railAtEnd ? "opacity-0" : "opacity-100"}`}
-                  aria-hidden="true"
-                />
               </div>
             </Reveal>
 
