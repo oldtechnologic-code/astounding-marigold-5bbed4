@@ -50,6 +50,9 @@ export function Hero() {
     <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-ink text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]">
       {/* Fond couleur dominante pendant chargement — évite flash blanc */}
       <div className="absolute inset-0 bg-[#484141]" aria-hidden="true" />
+      {/* La photo est panoramique : `cover` recadrait fortement ses côtés
+          dans le hero vertical des téléphones. On conserve toute la scène
+          sur mobile, puis on reprend le cadrage plein écran sur desktop. */}
       <Image
         src={heroLivraison208}
         alt="Au crépuscule devant un hôtel aux colonnes zellige et lanternes allumées, un agent en costume bleu marine tend les clés à porte-clé rouge à un couple marchant vers leur Peugeot 208 noire phares allumés — tour Hassan illuminée, palmiers, pavé mouillé reflétant les lumières — livraison du véhicule au client à Rabat"
@@ -59,7 +62,7 @@ export function Hero() {
         quality={74}
         sizes="100vw"
         placeholder="blur"
-        className="absolute inset-0 h-full w-full object-cover object-[50%_42%] sm:object-[50%_40%] lg:object-[50%_35%] xl:object-[50%_32%]"
+        className="absolute inset-0 h-full w-full object-contain object-center lg:object-cover lg:object-[50%_35%] xl:object-[50%_32%]"
       />
 
       {/* Voile uniforme subtil — lisibilité sans dénaturer la photo.
