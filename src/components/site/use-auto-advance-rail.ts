@@ -6,10 +6,14 @@ import { useEffect, type RefObject } from "react";
  * Auto-défilement d'un rail à aimantation (`snap-rail`).
  *
  * Ce hook ne change QUE le comportement du rail « Notre flotte à la une » :
- * il avance d'une carte toutes les 3 secondes, boucle, et cède toujours la
- * main au geste de l'utilisateur. Aucun style, aucune structure, aucun
- * élément visible n'est ajouté — le rail, ses cartes, sa barre de
- * progression et ses pastilles restent identiques.
+ * il avance d'une carte toutes les 3 secondes, passe par CHAQUE carte du
+ * rail avant de revenir à la première, et cède toujours la main au geste de
+ * l'utilisateur. Aucun style, aucune structure, aucun élément visible n'est
+ * ajouté — le rail, ses cartes, sa barre de progression et ses pastilles
+ * restent identiques.
+ *
+ * Le nombre de positions vient du contenu réel du rail (une position par
+ * carte cadrable), jamais du nombre de cartes visibles simultanément.
  *
  * Règles de cohabitation geste / automatique :
  *   · doigt ou pointeur posé sur le rail  → auto-défilement suspendu ;
@@ -38,6 +42,64 @@ const BLOCKED_RETRY_MS = 400;
 /** Silences après le dernier `scroll` d'un défilement automatique : au-delà,
  *  le rail est considéré au repos et tout `scroll` suivant vient de l'utilisateur. */
 const SELF_SCROLL_SETTLE_MS = 260;
+/** Distance (px) en dessous de laquelle deux positions d'arrêt n'en font qu'une. */
+const STOP_EPSILON = 1;
+
+/**
+ * Positions d'arrêt RÉELLES du rail, dans l'ordre du défilement.
+ *
+ * Plusieurs cartes peuvent partager la même position d'aimantation : les
+ * dernières, quand il ne reste pas assez de contenu après elles pour les
+ * cadrer à gauche, s'arrêtent toutes en fin de rail. Ces doublons sont
+ * fusionnés ici — sinon l'avance croirait atteindre une nouvelle carte
+ * alors qu'elle est déjà au bout, et rebouclerait sur la première avant
+ * d'avoir tout montré.
+ *
+ * Le nombre de positions dépend uniquement du contenu du rail : jamais du
+ * nombre de cartes visibles à l'écran.
+ */
+export function railStops(
+  targets: readonly number[],
+  epsilon = STOP_EPSILON,
+): number[] {
+  const stops: number[] = [];
+  for (const target of [...targets].sort((a, b) => a - b)) {
+    const previous = stops[stops.length - 1];
+    if (previous === undefined || target - previous > epsilon) stops.push(target);
+  }
+  return stops;
+}
+
+/**
+ * Position suivante du rail : avance d'exactement UN cran et ne revient à
+ * la première position qu'après la dernière.
+ *
+ * `targets`  — position d'aimantation de chaque carte, dans l'ordre du rail ;
+ * `travelled` — distance déjà parcourue (valeur absolue, donc valable en RTL).
+ * Renvoie `null` quand il n'y a rien à faire (une seule position atteignable,
+ * ou cible déjà atteinte).
+ */
+export function nextStopTarget(
+  targets: readonly number[],
+  travelled: number,
+): number | null {
+  const stops = railStops(targets);
+  if (stops.length < 2) return null;
+
+  // Position courante = arrêt le plus proche de la position actuelle.
+  let index = 0;
+  let closest = Infinity;
+  stops.forEach((stop, i) => {
+    const distance = Math.abs(stop - travelled);
+    if (distance < closest) {
+      closest = distance;
+      index = i;
+    }
+  });
+
+  const next = stops[(index + 1) % stops.length];
+  return Math.abs(next - travelled) < STOP_EPSILON ? null : next;
+}
 
 export function useAutoAdvanceRail(
   railRef: RefObject<HTMLDivElement | null>,
@@ -90,7 +152,8 @@ export function useAutoAdvanceRail(
       );
 
     /**
-     * Avance d'exactement une carte, puis boucle sur la première.
+     * Avance d'exactement un arrêt — donc d'une carte — et ne revient à la
+     * première carte qu'après la dernière (`nextStopTarget`).
      *
      * La cible est calculée à partir des positions réelles (rectangles) et du
      * `scroll-padding` du rail : la carte atteinte s'aligne donc exactement sur
@@ -127,25 +190,11 @@ export function useAutoAdvanceRail(
         return Math.min(Math.max(ideal, 0), maxScroll);
       });
 
-      // Carte affichée = cible la plus proche de la position courante.
-      let current = 0;
-      let closest = Infinity;
-      targets.forEach((target, index) => {
-        const distance = Math.abs(target - travelled);
-        if (distance < closest) {
-          closest = distance;
-          current = index;
-        }
-      });
-
-      let next = (current + 1) % targets.length;
-      let target = targets[next];
-      // Cible inatteignable (rail déjà au bout, dernière carte non cadrable) :
-      // on repart à la première carte — la boucle ne doit jamais se bloquer.
-      if (Math.abs(target - travelled) < 1) {
-        next = 0;
-        target = targets[0];
-      }
+      // Carte affichée = arrêt le plus proche de la position courante ;
+      // l'avance se fait d'un arrêt à l'autre, et la boucle ne repart à la
+      // première carte qu'après la dernière.
+      const target = nextStopTarget(targets, travelled);
+      if (target === null) return;
 
       const delta = target - travelled;
       if (Math.abs(delta) < 1) return;
