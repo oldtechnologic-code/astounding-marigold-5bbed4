@@ -1,0 +1,410 @@
+diff --git a/src/components/views/inspection-form.tsx b/src/components/views/inspection-form.tsx
+index 1f7155a..10fce38 100644
+--- a/src/components/views/inspection-form.tsx
++++ b/src/components/views/inspection-form.tsx
+@@ -37,6 +37,7 @@ import {
+   Droplets,
+ } from "lucide-react";
+ import { toast } from "@/lib/sonner-util";
++import { importImage } from "@/lib/image-import";
+ import { formatNumber } from "@/lib/format";
+ import { SignaturePad } from "@/components/shared/signature-pad";
+ 
+@@ -398,27 +399,42 @@ function FuelGauge({ level, onChange }: { level: number; onChange: (l: number) =
+   );
+ }
+ 
+-// ============ Composant: Upload photo (base64) ============
++// ============ Composant: Import photo (base64) ============
++// Sans `capture` imposé : le sélecteur du système propose la galerie, les fichiers et
++// l'appareil photo — l'agent peut reprendre une photo déjà présente sur le téléphone
++// (état des lieux préparé à l'avance) comme en shooter une sur place.
++// L'image est redimensionnée/compressée côté client (`@/lib/image-import`) : les photos
++// de téléphone passent très largement sous la limite de 2 Mo.
+ function PhotoUploader({ onPhoto, photo }: { onPhoto: (p?: string) => void; photo?: string }) {
+   const inputRef = useRef<HTMLInputElement>(null);
++  const [busy, setBusy] = useState(false);
+ 
+-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
++  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+     const file = e.target.files?.[0];
+-    if (!file) return;
+-    if (file.size > 2_000_000) {
+-      toast.error("Image trop volumineuse (max 2MB)");
+-      return;
++    // On vide le champ : re-sélectionner le même fichier redéclenche bien onChange.
++    e.target.value = "";
++    if (!file || busy) return;
++    setBusy(true);
++    try {
++      const { dataUrl } = await importImage(file, {
++        maxEdge: 1280,
++        quality: 0.82,
++        maxInputBytes: 20_000_000,
++        maxOutputBytes: 2_000_000,
++      });
++      onPhoto(dataUrl);
++    } catch (err) {
++      toast.error(err instanceof Error ? err.message : "Import de l'image impossible");
++    } finally {
++      setBusy(false);
+     }
+-    const reader = new FileReader();
+-    reader.onloadend = () => {
+-      onPhoto(reader.result as string);
+-    };
+-    reader.readAsDataURL(file);
+   };
+ 
+   return (
+     <>
+-      <input ref={inputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
++      {/* SANS attribut `capture` : c'était lui qui ouvrait la caméra d'office et
++          empêchait de choisir une image déjà stockée sur l'appareil. */}
++      <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
+       {photo ? (
+         <div className="relative h-9 w-9">
+           <img src={photo} alt="" className="h-9 w-9 rounded object-cover" />
+@@ -436,9 +452,10 @@ function PhotoUploader({ onPhoto, photo }: { onPhoto: (p?: string) => void; phot
+           size="sm"
+           variant="outline"
+           className="gap-1.5"
++          disabled={busy}
+           onClick={() => inputRef.current?.click()}
+         >
+-          <Camera className="h-3.5 w-3.5" /> Photo
++          <Camera className="h-3.5 w-3.5" /> {busy ? "…" : "Photo"}
+         </Button>
+       )}
+     </>
+diff --git a/src/components/views/vehicles-view.tsx b/src/components/views/vehicles-view.tsx
+index d8cb6d5..844004a 100644
+--- a/src/components/views/vehicles-view.tsx
++++ b/src/components/views/vehicles-view.tsx
+@@ -43,6 +43,8 @@ import { VEHICLE_STATUS, FUEL_TYPES, TRANSMISSION_TYPES, MAINTENANCE_STATUS, MAI
+ import { VehicleCard } from "@/components/shared/vehicle-card";
+ import { ReservationStatusBadge, PaymentStatusBadge } from "@/components/shared/badges";
+ import { toast } from "@/lib/sonner-util";
++import { importImage } from "@/lib/image-import";
++import { useIsMobile } from "@/hooks/use-mobile";
+ 
+ interface Vehicle {
+   id: string;
+@@ -870,26 +872,44 @@ function HistoryStat({ label, value, icon: Icon, color, bg }: { label: string; v
+   );
+ }
+ 
+-// ============ Composant: Upload photo depuis stockage local ============
++// ============ Composant: Import photo (galerie / fichiers / caméra au choix) ============
++// Plus aucun `capture` imposé sur le champ principal : le système propose Galerie,
++// Fichiers (stockage interne) et Appareil photo sur mobile, et l'explorateur de fichiers
++// sur desktop. Un bouton caméra dédié reste disponible sur mobile, pour le geste direct.
++// L'image est redimensionnée puis compressée dans le navigateur avant encodage base64
++// (`@/lib/image-import`) : une photo de téléphone de plusieurs Mo devient légère pour la
++// base, les sauvegardes et l'affichage — sans changer le format enregistré.
+ function VehiclePhotoInput({ initialPhoto, onChange }: { initialPhoto: string; onChange: (dataUrl: string) => void }) {
+   const [photo, setPhoto] = useState(initialPhoto);
++  const [busy, setBusy] = useState(false);
+   const inputRef = useRef<HTMLInputElement>(null);
++  const cameraRef = useRef<HTMLInputElement>(null);
++  const isMobile = useIsMobile();
+ 
+-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
++  const handleFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+     const file = e.target.files?.[0];
+-    if (!file) return;
+-    if (file.size > 5_000_000) { toast.error("Image trop volumineuse (max 5MB)"); return; }
+-    const reader = new FileReader();
+-    reader.onloadend = () => {
+-      const dataUrl = reader.result as string;
++    // On vide le champ : re-sélectionner le même fichier redéclenche bien onChange.
++    e.target.value = "";
++    if (!file || busy) return;
++    setBusy(true);
++    try {
++      const { dataUrl } = await importImage(file, {
++        maxEdge: 1600,
++        quality: 0.85,
++        maxInputBytes: 20_000_000,
++        maxOutputBytes: 5_000_000,
++      });
+       setPhoto(dataUrl);
+       onChange(dataUrl);
+-    };
+-    reader.readAsDataURL(file);
++    } catch (err) {
++      toast.error(err instanceof Error ? err.message : "Import de l'image impossible");
++    } finally {
++      setBusy(false);
++    }
+   };
+ 
+   return (
+-    <div className="flex items-center gap-3">
++    <div className="flex flex-wrap items-center gap-3">
+       {photo ? (
+         <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-lg border border-border">
+           <img src={photo} alt="Véhicule" className="h-full w-full object-cover" />
+@@ -906,10 +926,44 @@ function VehiclePhotoInput({ initialPhoto, onChange }: { initialPhoto: string; o
+           <Car className="h-6 w-6 text-muted-foreground/40" />
+         </div>
+       )}
+-      <input ref={inputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
+-      <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => inputRef.current?.click()}>
+-        <Upload className="h-3.5 w-3.5" /> {photo ? "Changer" : "Importer"}
++      {/* Import depuis la galerie / les fichiers / l'explorateur : SANS `capture`. */}
++      <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
++      {/* Caméra : second champ où `capture` est assumé, affiché uniquement sur mobile
++          (sur desktop l'attribut est ignoré et le bouton ferait doublon). */}
++      {isMobile && (
++        <input
++          ref={cameraRef}
++          type="file"
++          accept="image/*"
++          capture="environment"
++          onChange={handleFile}
++          className="hidden"
++        />
++      )}
++      <Button
++        type="button"
++        variant="outline"
++        size="sm"
++        className="gap-1.5"
++        disabled={busy}
++        onClick={() => inputRef.current?.click()}
++      >
++        <Upload className="h-3.5 w-3.5" /> {busy ? "Traitement…" : photo ? "Changer" : "Importer"}
+       </Button>
++      {isMobile && (
++        <Button
++          type="button"
++          variant="outline"
++          size="icon"
++          className="h-8 w-8 shrink-0"
++          disabled={busy}
++          title="Prendre une photo"
++          aria-label="Prendre une photo"
++          onClick={() => cameraRef.current?.click()}
++        >
++          <Camera className="h-3.5 w-3.5" />
++        </Button>
++      )}
+     </div>
+   );
+ }
+diff --git a/src/lib/image-import.ts b/src/lib/image-import.ts
+new file mode 100644
+index 0000000..32e90ec
+--- /dev/null
++++ b/src/lib/image-import.ts
+@@ -0,0 +1,209 @@
++/**
++ * Import d'image côté client — application de gestion AHMED RED CARS.
++ *
++ * Pourquoi ce module existe :
++ *  - les photos sont stockées en **base64** dans la base (« Vehicle »."imageUrl",
++ *    inspections) : une photo de téléphone brute pèse 3 à 10 Mo, ce qui gonfle la base,
++ *    les exports/sauvegardes et le temps d'affichage (app **et** site public).
++ *    On redimensionne + recompresse donc dans le navigateur, sans dépendance ni API.
++ *  - l'import ne doit jamais échouer silencieusement : chaque refus renvoie une erreur
++ *    explicite (affichée en toast), et tout imprévu retombe sur l'image d'origine.
++ *
++ * Utilisé par `VehiclePhotoInput` (vehicles-view) et `PhotoUploader` (inspection-form).
++ * Ce module ne touche à **aucune** logique serveur ni au format stocké : il renvoie la
++ * même data URL base64 qu'avant, simplement plus légère.
++ */
++
++/**
++ * Formats que le <canvas> sait ré-encoder proprement. Les autres (HEIC, GIF animé,
++ * SVG, TIFF…) sont transmis tels quels : on ne prend pas le risque de les dénaturer
++ * (un GIF animé perdrait son animation, un SVG son vectoriel).
++ */
++const REENCODABLE = /^image\/(jpeg|jpg|png|webp)$/i;
++
++/** Formats susceptibles de contenir de la transparence : on les garde en PNG. */
++const WITH_ALPHA = /^image\/(png|webp)$/i;
++
++export interface ImageImportOptions {
++  /** Côté le plus long autorisé après redimensionnement, en px. `0` = ne jamais redimensionner. */
++  maxEdge?: number;
++  /** Qualité de compression JPEG (0.1 à 1). Sans effet sur les PNG. */
++  quality?: number;
++  /** Taille maximale du fichier choisi par l'utilisateur, en octets. */
++  maxInputBytes?: number;
++  /** Taille maximale de l'image encodée (base64 décodé), en octets. */
++  maxOutputBytes?: number;
++}
++
++export interface ImageImportResult {
++  /** Data URL prête à être stockée (`data:image/jpeg;base64,…`). */
++  dataUrl: string;
++  /** Largeur réelle de l'image renvoyée (0 si le navigateur n'a pas pu la décoder). */
++  width: number;
++  /** Hauteur réelle de l'image renvoyée (0 si le navigateur n'a pas pu la décoder). */
++  height: number;
++  /** Poids de l'image renvoyée (base64 décodé), en octets. */
++  bytes: number;
++  /** `true` si l'image a été redimensionnée / recompressée. */
++  optimized: boolean;
++}
++
++export type ImageImportErrorKind =
++  | "not-an-image"
++  | "input-too-big"
++  | "output-too-big"
++  | "unreadable";
++
++export class ImageImportError extends Error {
++  kind: ImageImportErrorKind;
++
++  constructor(kind: ImageImportErrorKind, message: string) {
++    super(message);
++    this.name = "ImageImportError";
++    this.kind = kind;
++  }
++}
++
++const DEFAULTS: Required<ImageImportOptions> = {
++  maxEdge: 1600,
++  quality: 0.85,
++  maxInputBytes: 20_000_000,
++  maxOutputBytes: 5_000_000,
++};
++
++/** Poids décodé d'une data URL (le base64 coûte ~33 % de plus que l'image elle-même). */
++export function dataUrlBytes(dataUrl: string): number {
++  const comma = dataUrl.indexOf(",");
++  if (comma < 0) return dataUrl.length;
++  const payload = dataUrl.length - comma - 1;
++  const padding = dataUrl.endsWith("==") ? 2 : dataUrl.endsWith("=") ? 1 : 0;
++  return Math.max(0, Math.floor((payload * 3) / 4) - padding);
++}
++
++function mo(bytes: number): string {
++  return `${Math.round(bytes / 1_000_000)} Mo`;
++}
++
++function readAsDataUrl(file: File): Promise<string> {
++  return new Promise((resolve, reject) => {
++    const reader = new FileReader();
++    const fail = () =>
++      reject(new ImageImportError("unreadable", "Lecture de l'image impossible — réessayez"));
++    reader.onloadend = () => {
++      const result = reader.result;
++      if (typeof result === "string" && result.startsWith("data:")) resolve(result);
++      else fail();
++    };
++    reader.onerror = fail;
++    reader.readAsDataURL(file);
++  });
++}
++
++function loadImage(dataUrl: string): Promise<HTMLImageElement> {
++  return new Promise((resolve, reject) => {
++    const img = new Image();
++    img.onload = () => resolve(img);
++    img.onerror = () =>
++      reject(new ImageImportError("unreadable", "Image illisible ou format non pris en charge"));
++    img.decoding = "async";
++    img.src = dataUrl;
++  });
++}
++
++/**
++ * Lit un fichier image choisi par l'utilisateur (galerie, fichiers, explorateur desktop
++ * ou caméra) et renvoie une data URL base64 prête à être enregistrée.
++ *
++ * Garanties :
++ *  - lève `ImageImportError` (message en français, affichage direct en toast) si le
++ *    fichier n'est pas une image, s'il dépasse `maxInputBytes`, ou si le résultat
++ *    dépasse encore `maxOutputBytes` ;
++ *  - ne renvoie **jamais** une image plus lourde que l'originale ;
++ *  - retombe sur l'image d'origine si le canvas est indisponible ou si le format ne se
++ *    ré-encode pas proprement.
++ */
++export async function importImage(
++  file: File,
++  options: ImageImportOptions = {}
++): Promise<ImageImportResult> {
++  const opts: Required<ImageImportOptions> = { ...DEFAULTS, ...options };
++
++  if (!file.type.startsWith("image/")) {
++    throw new ImageImportError(
++      "not-an-image",
++      "Fichier non image — choisissez une photo (JPG, PNG, WebP)"
++    );
++  }
++  if (file.size > opts.maxInputBytes) {
++    throw new ImageImportError("input-too-big", `Image trop volumineuse (max ${mo(opts.maxInputBytes)})`);
++  }
++
++  const raw = await readAsDataUrl(file);
++  const rawBytes = dataUrlBytes(raw);
++  const original: ImageImportResult = {
++    dataUrl: raw,
++    width: 0,
++    height: 0,
++    bytes: rawBytes,
++    optimized: false,
++  };
++
++  const guard = (result: ImageImportResult): ImageImportResult => {
++    if (result.bytes > opts.maxOutputBytes) {
++      throw new ImageImportError(
++        "output-too-big",
++        `Image encore trop lourde après compression (max ${mo(opts.maxOutputBytes)}) — essayez une autre photo`
++      );
++    }
++    return result;
++  };
++
++  // Pas de canvas (rendu serveur, navigateur très ancien) ou format non ré-encodable.
++  if (typeof document === "undefined" || !REENCODABLE.test(file.type)) return guard(original);
++
++  try {
++    const img = await loadImage(raw);
++    const srcW = img.naturalWidth || img.width;
++    const srcH = img.naturalHeight || img.height;
++    original.width = srcW;
++    original.height = srcH;
++    if (!srcW || !srcH) return guard(original);
++
++    const scale =
++      opts.maxEdge > 0 && Math.max(srcW, srcH) > opts.maxEdge
++        ? opts.maxEdge / Math.max(srcW, srcH)
++        : 1;
++
++    // Ni trop grande ni trop lourde : on ne retouche pas l'image.
++    if (scale >= 1 && rawBytes <= opts.maxOutputBytes) return guard(original);
++
++    const width = Math.max(1, Math.round(srcW * scale));
++    const height = Math.max(1, Math.round(srcH * scale));
++    const canvas = document.createElement("canvas");
++    canvas.width = width;
++    canvas.height = height;
++    const ctx = canvas.getContext("2d");
++    if (!ctx) return guard(original);
++
++    const keepAlpha = WITH_ALPHA.test(file.type);
++    if (!keepAlpha) {
++      // Le JPEG n'a pas de canal alpha : fond blanc plutôt que noir.
++      ctx.fillStyle = "#ffffff";
++      ctx.fillRect(0, 0, width, height);
++    }
++    ctx.imageSmoothingEnabled = true;
++    ctx.imageSmoothingQuality = "high";
++    ctx.drawImage(img, 0, 0, width, height);
++
++    const dataUrl = canvas.toDataURL(keepAlpha ? "image/png" : "image/jpeg", opts.quality);
++    const bytes = dataUrlBytes(dataUrl);
++    if (!dataUrl.startsWith("data:") || bytes >= rawBytes) return guard(original);
++
++    return guard({ dataUrl, width, height, bytes, optimized: true });
++  } catch (err) {
++    // Un refus explicite (résultat encore trop lourd) doit remonter tel quel.
++    if (err instanceof ImageImportError && err.kind === "output-too-big") throw err;
++    // Canvas indisponible, image non décodable… : on garde l'original.
++    return guard(original);
++  }
++}
