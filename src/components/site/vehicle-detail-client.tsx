@@ -36,7 +36,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
   ];
 
   return (
-    <div className="bg-warm-white">
+    <div className="bg-background">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-9 px-4 py-11 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
@@ -98,7 +98,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
               </div>
 
               {/* Tarifs par catégorie */}
-              <div className="border-t border-border bg-ivory/60 px-5 py-5 sm:px-6">
+              <div className="border-t border-border bg-surface-muted/60 px-5 py-5 sm:px-6">
                 <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-4">
                   <div>
                     <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-faint">
@@ -128,7 +128,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
               <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
                 {bookable ? (
-                                <Link href={`/reservation/${s}`} className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full">
+                                <Link href={`/reservation/${s}`} className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full">
                 {t.vehicleDetail.bookThis}
               </Link>
                 ) : (

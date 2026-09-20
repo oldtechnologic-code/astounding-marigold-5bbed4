@@ -50,7 +50,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
   const labelCls = "text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint";
 
   return (
-    <div className="bg-warm-white">
+    <div className="bg-background">
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-11 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
         {/* Coordonnées */}
         <div className="order-1 min-w-0 lg:order-2">
@@ -86,7 +86,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
             <a
               href={`tel:${phone}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 hover:bg-ivory"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 hover:bg-surface-muted"
             >
               <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span dir="ltr" className="tabular-nums">{phone}</span>

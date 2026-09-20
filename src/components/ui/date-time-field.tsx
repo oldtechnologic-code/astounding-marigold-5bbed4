@@ -1,0 +1,204 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Calendar, Clock } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { autoformatDate, autoformatTime, formatFrDate, parse24h, parseFrDate } from "@/lib/fr-datetime";
+
+/**
+ * CHAMPS DATE / HEURE — affichage français garanti.
+ *
+ * `<input type="date">` et `<input type="time">` s'affichent dans la langue
+ * du NAVIGATEUR, pas dans celle de la page : un visiteur en locale en-US
+ * voyait « 09/20/2026 » et « 9:00 AM » sur une interface entièrement
+ * française, alors que les libellés annonçaient jj/mm/aaaa et 24 h.
+ *
+ * Ici la saisie visible est un champ texte que NOUS formatons (jj/mm/aaaa,
+ * HH:MM 24 h) ; le sélecteur natif reste disponible derrière l'icône, via un
+ * champ `date` / `time` invisible mais rendu. Les valeurs échangées avec les
+ * formulaires restent `YYYY-MM-DD` et `HH:MM` : aucune logique métier, aucun
+ * calcul de durée ni aucun appel d'API n'est modifié.
+ */
+
+type SharedProps = {
+  id?: string;
+  /** `YYYY-MM-DD` pour DateField, `HH:MM` pour TimeField. */
+  value: string;
+  onChange: (value: string) => void;
+  onBlur?: () => void;
+  min?: string;
+  max?: string;
+  step?: number;
+  disabled?: boolean;
+  /** Transmis au champ visible (filet, état d'erreur…). */
+  className?: string;
+  "aria-label"?: string;
+  "aria-invalid"?: boolean;
+  "aria-describedby"?: string;
+};
+
+const fieldBase =
+  "h-11 w-full min-w-0 rounded-xl border border-border bg-surface pe-3 ps-10 text-[14px] font-medium tabular-nums text-foreground outline-none transition-all duration-150 ease-out placeholder:font-normal placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12";
+
+const iconBtn =
+  "absolute inset-y-0 start-0 z-10 flex w-10 items-center justify-center rounded-s-xl text-red";
+
+/* Champ masqué mais rendu : c'est le seul moyen d'ouvrir le sélecteur natif. */
+const shadowInput = "pointer-events-none absolute start-0 top-0 h-px w-px opacity-0";
+
+function openPicker(el: HTMLInputElement | null): void {
+  if (!el) return;
+  try {
+    el.showPicker();
+  } catch {
+    el.focus();
+  }
+}
+
+export function DateField({ value, onChange, onBlur, className, min, max, ...props }: SharedProps) {
+  const [text, setText] = useState(() => formatFrDate(value));
+  const nativeRef = useRef<HTMLInputElement | null>(null);
+  const lastIso = useRef(value);
+  const currentValue = useRef(value);
+  currentValue.current = value;
+
+  /* Valeur reprise par le parent (preset, recalage de la date de retour…). */
+  useEffect(() => {
+    if (value !== lastIso.current) {
+      lastIso.current = value;
+      setText(formatFrDate(value));
+    }
+  }, [value]);
+
+  const emit = (next: string) => {
+    lastIso.current = next;
+    onChange(next);
+  };
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        tabIndex={-1}
+        onClick={() => openPicker(nativeRef.current)}
+        aria-label={props["aria-label"] ?? "Ouvrir le calendrier"}
+        className={iconBtn}
+      >
+        <Calendar className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+      </button>
+      <input
+        {...props}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        spellCheck={false}
+        dir="ltr"
+        maxLength={10}
+        placeholder="JJ/MM/AAAA"
+        value={text}
+        onChange={(e) => {
+          const next = autoformatDate(e.target.value);
+          setText(next);
+          const iso = parseFrDate(next);
+          if (iso && iso !== lastIso.current) emit(iso);
+        }}
+        onBlur={() => {
+          const iso = parseFrDate(text);
+          setText(iso ? formatFrDate(iso) : formatFrDate(currentValue.current));
+          onBlur?.();
+        }}
+        className={cn(fieldBase, className)}
+      />
+      <input
+        ref={nativeRef}
+        type="date"
+        tabIndex={-1}
+        aria-hidden="true"
+        value={value}
+        min={min}
+        max={max}
+        onChange={(e) => {
+          if (!e.target.value) return;
+          setText(formatFrDate(e.target.value));
+          emit(e.target.value);
+        }}
+        className={shadowInput}
+      />
+    </div>
+  );
+}
+
+export function TimeField({ value, onChange, onBlur, className, min, max, step, ...props }: SharedProps) {
+  const [text, setText] = useState(() => value);
+  const nativeRef = useRef<HTMLInputElement | null>(null);
+  const lastIso = useRef(value);
+  const currentValue = useRef(value);
+  currentValue.current = value;
+
+  useEffect(() => {
+    if (value !== lastIso.current) {
+      lastIso.current = value;
+      setText(value);
+    }
+  }, [value]);
+
+  const emit = (next: string) => {
+    lastIso.current = next;
+    onChange(next);
+  };
+
+  return (
+    <div className="relative">
+      <button
+        type="button"
+        tabIndex={-1}
+        onClick={() => openPicker(nativeRef.current)}
+        aria-label={props["aria-label"] ?? "Ouvrir le sélecteur d'heure"}
+        className={iconBtn}
+      >
+        <Clock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+      </button>
+      <input
+        {...props}
+        type="text"
+        inputMode="numeric"
+        autoComplete="off"
+        spellCheck={false}
+        dir="ltr"
+        maxLength={5}
+        placeholder="09:00"
+        value={text}
+        onChange={(e) => {
+          const next = autoformatTime(e.target.value);
+          setText(next);
+          const hhmm = parse24h(next);
+          if (hhmm && hhmm !== lastIso.current) emit(hhmm);
+        }}
+        onBlur={() => {
+          const hhmm = parse24h(text);
+          setText(hhmm ?? currentValue.current);
+          onBlur?.();
+        }}
+        className={cn(fieldBase, className)}
+      />
+      <input
+        ref={nativeRef}
+        type="time"
+        tabIndex={-1}
+        aria-hidden="true"
+        value={value}
+        min={min}
+        max={max}
+        step={step}
+        onChange={(e) => {
+          if (!e.target.value) return;
+          const hhmm = parse24h(e.target.value);
+          if (!hhmm) return;
+          setText(hhmm);
+          emit(hhmm);
+        }}
+        className={shadowInput}
+      />
+    </div>
+  );
+}

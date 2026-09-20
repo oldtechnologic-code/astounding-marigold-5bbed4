@@ -1,0 +1,108 @@
+"use client";
+
+import { Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+/**
+ * INDICATEUR D'ÉTAPES — le seul numéroteur du formulaire.
+ *
+ * Deux règles non négociables :
+ *  1. Aucune pastille numérotée ne double cet indicateur à côté d'un
+ *     libellé de champ (elles entraient en contradiction avec lui).
+ *  2. Jamais de débordement horizontal : la grille partage la largeur
+ *     disponible en colonnes égales (`minmax(0, 1fr)`), les libellés
+ *     sont centrés et passent sur deux lignes dès 320 px. Le dernier
+ *     libellé ne peut plus être rogné.
+ */
+export type WizardStep = {
+  /** Libellé court — il peut passer sur deux lignes en mobile. */
+  label: string;
+  /** Accessibilité : nom complet annoncé par les lecteurs d'écran. */
+  fullLabel?: string;
+};
+
+export function Stepper({
+  steps,
+  current,
+  maxVisited,
+  onSelect,
+  word = "Étape",
+  className,
+}: {
+  steps: WizardStep[];
+  /** Index de l'étape affichée (0-based). */
+  current: number;
+  /** Index de l'étape la plus éloignée déjà atteinte : seule zone cliquable vers l'avant. */
+  maxVisited: number;
+  onSelect?: (index: number) => void;
+  /** « Étape » dans la langue courante. */
+  word?: string;
+  className?: string;
+}) {
+  const last = steps.length - 1;
+
+  return (
+    <ol
+      className={cn("grid gap-x-1 sm:gap-x-2", className)}
+      style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}
+    >
+      {steps.map((step, i) => {
+        const done = i < current;
+        const active = i === current;
+        const reachable = Boolean(onSelect) && i <= Math.max(maxVisited, current) && !active;
+
+        const dot = (
+          <span
+            className={cn(
+              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors sm:h-7 sm:w-7",
+              active
+                ? "bg-red text-white shadow-[0_1px_3px_rgba(140,21,36,0.35)]"
+                : done
+                  ? "border border-red/40 bg-red-soft text-red"
+                  : "border border-border-strong bg-surface text-foreground-faint",
+            )}
+            aria-hidden="true"
+          >
+            {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : i + 1}
+          </span>
+        );
+
+        return (
+          <li key={step.label} className="flex min-w-0 flex-col items-center gap-1.5">
+            <div className="flex w-full items-center">
+              <span
+                className={cn("h-px flex-1 transition-colors", i === 0 ? "opacity-0" : done || active ? "bg-red/35" : "bg-border-strong")}
+                aria-hidden="true"
+              />
+              {reachable ? (
+                <button
+                  type="button"
+                  onClick={() => onSelect?.(i)}
+                  className="mx-1 shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30"
+                  aria-label={`${word} ${i + 1} — ${step.fullLabel ?? step.label}`}
+                >
+                  {dot}
+                </button>
+              ) : (
+                <span className="mx-1 shrink-0">{dot}</span>
+              )}
+              <span
+                className={cn("h-px flex-1 transition-colors", i === last ? "opacity-0" : done ? "bg-red/35" : "bg-border-strong")}
+                aria-hidden="true"
+              />
+            </div>
+            <span
+              className={cn(
+                "w-full text-center text-[9px] font-semibold uppercase leading-[1.15] tracking-[0.04em] break-words hyphens-auto sm:text-[11px] sm:tracking-[0.08em]",
+                active ? "text-foreground" : done ? "text-foreground-soft" : "text-foreground-faint",
+              )}
+              aria-current={active ? "step" : undefined}
+            >
+              {step.label}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}

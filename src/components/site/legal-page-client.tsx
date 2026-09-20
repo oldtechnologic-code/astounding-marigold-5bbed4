@@ -15,7 +15,7 @@ function LegalDoc({
   updated: string;
 }) {
   return (
-    <section className="bg-warm-white py-11 sm:py-14">
+    <section className="bg-background py-11 sm:py-14">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <article>
           {items.map((s, idx) => (
