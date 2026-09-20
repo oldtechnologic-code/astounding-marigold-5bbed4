@@ -300,6 +300,18 @@ export interface Dictionary {
     days: string;
     estimatedDeposit: string;
     returned: string;
+    /** Assistant de réservation : étapes et navigation. */
+    wizard: {
+      locations: string;
+      schedule: string;
+      vehicle: string;
+      options: string;
+      yourInfo: string;
+      next: string;
+      back: string;
+      step: string;
+      of: string;
+    };
   };
   vehicleDetail: {
     vehicleOf: string;
@@ -738,6 +750,17 @@ export const fr: Dictionary = {
     days: "jours",
     estimatedDeposit: "Caution estimée",
     returned: "(restituée à la restitution)",
+    wizard: {
+      locations: "Lieux",
+      schedule: "Dates & horaires",
+      vehicle: "Véhicule",
+      options: "Options",
+      yourInfo: "Vos infos",
+      next: "Suivant",
+      back: "Retour",
+      step: "Étape",
+      of: "sur",
+    },
   },
   vehicleDetail: {
     vehicleOf: "Fiche véhicule",
@@ -1159,6 +1182,17 @@ export const ar: Dictionary = {
     days: "أيام",
     estimatedDeposit: "الضمان التقديري",
     returned: "(يُعاد عند الإرجاع)",
+    wizard: {
+      locations: "الأماكن",
+      schedule: "التواريخ والأوقات",
+      vehicle: "السيارة",
+      options: "الإضافات",
+      yourInfo: "معلوماتك",
+      next: "التالي",
+      back: "رجوع",
+      step: "الخطوة",
+      of: "من",
+    },
   },
   vehicleDetail: {
     vehicleOf: "تفاصيل السيارة",

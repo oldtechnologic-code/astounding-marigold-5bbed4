@@ -5,7 +5,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import heroRabatSunset from "@public/hero-rabat-sunset.jpg";
-import heroArcWide from "@public/hero-arc-wide.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -38,7 +37,7 @@ import { vehicleSlug } from "@/lib/utils";
 // ============================================================
 // HERO — PREMIUM AUTOMOTIVE STANDARD
 // Photographie conservée, voile uniforme subtil, coupe franche,
-// transition architecturale vers #F5F3EF.
+// transition franche vers le blanc du site.
 // Mobile-first : 320 → 430 optimisé, desktop cohérent.
 // ============================================================
 export function Hero() {
@@ -119,13 +118,13 @@ export function Hero() {
 
 // ============================================================
 // RÉSERVATION RAPIDE — transition architecturale premium
-// Fond #F5F3EF, coupe franche, overlap contrôlé 30–40px mobile,
+// Fond blanc unique, coupe franche, overlap contrôlé 30–40px mobile,
 // carte ancrée, hiérarchie resserrée.
 // ============================================================
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="relative bg-[#F5F3EF]">
+    <section className="relative bg-background">
       {/* Overlap contrôlé : la section chevauche le hero de 72px mobile
           pour permettre à la carte de chevaucher le hero de 32px sans
           recouvrir le label/titre. Le fond ivoire couvre 72px de route,
@@ -150,13 +149,13 @@ export function QuickBooking() {
             className="relative mt-5 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[20px] border border-black/[0.06] bg-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.16),0_2px_8px_-3px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.03)] sm:mt-6 sm:rounded-[22px] lg:rounded-[24px]"
           >
             {/* Header noir — proportions raffinées, responsive sans collision */}
-            <div className="flex flex-col gap-2.5 border-b border-white/[0.07] bg-ink px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4">
-              <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.20em] text-white">
+            <div className="flex flex-col gap-2.5 border-b border-border bg-surface-muted/60 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
+              <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.20em] text-foreground">
                 <span className="h-[2px] w-5 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.booking.subt}
               </p>
-              <p className="flex items-center gap-2 text-[11px] font-medium leading-none text-white/60">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.45)]" aria-hidden="true" />
+              <p className="flex items-center gap-2 text-[11px] font-medium leading-none text-foreground-soft">
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
                 {t.hero.live}
               </p>
             </div>
@@ -172,8 +171,8 @@ export function QuickBooking() {
                 key={g}
                 className="flex items-center gap-2 text-[12.5px] font-medium leading-5 text-foreground-soft sm:text-[13px]"
               >
-                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-emerald-50 ring-1 ring-emerald-200/70">
-                  <Check className="h-2.5 w-2.5 shrink-0 text-emerald-600" strokeWidth={3} aria-hidden="true" />
+                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
+                  <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
                 </span>
                 {g}
               </li>
@@ -191,12 +190,12 @@ export function QuickBooking() {
 // ============================================================
 // TÉMOIGNAGE HERO — déplacé sous la fold, après booking.
 // Avatar rond + étoiles pour authenticité (Yassir B.).
-// Fond harmonisé #F5F3EF pour continuité premium.
+// Même fond blanc : continuité premium.
 // ============================================================
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="bg-[#F5F3EF] pb-10 pt-1 sm:pb-12 lg:pb-14">
+    <section className="bg-background pb-10 pt-1 sm:pb-12 lg:pb-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="mx-auto flex max-w-[580px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-soft sm:items-center sm:px-6 sm:py-5">
@@ -267,15 +266,15 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
     { value: "7j/7", label: t.stats.support },
   ];
   return (
-    <section className="bg-ink">
+    <section className="border-y border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-3 gap-px bg-white/[0.08]">
+        <dl className="grid grid-cols-3 gap-px bg-border">
           {stats.map((s) => (
-            <div key={s.label} className="bg-ink px-3 py-5 sm:px-6 lg:py-6">
-              <dd className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-ivory tnum sm:text-[1.5rem] lg:text-[1.7rem]">
+            <div key={s.label} className="bg-background px-3 py-5 sm:px-6 lg:py-6">
+              <dd className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum sm:text-[1.5rem] lg:text-[1.7rem]">
                 {s.value}
               </dd>
-              <dt className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-on-night-faint">
+              <dt className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-foreground-faint">
                 {s.label}
               </dt>
             </div>
@@ -355,7 +354,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   useAutoAdvanceRail(railRef, shown.length);
 
   return (
-    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
+    <section className="bg-background py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -477,9 +476,8 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
 // ============================================================
 // SIGNATURE — le moment cinématographique.
-// Fond : une scène automobile réelle de la marque, traitée en
-// atmosphère (jamais en sujet) pour que les deux véhicules du
-// haut de flotte — données réelles — restent le propos.
+// Le fond reste le blanc unique du site : ce sont les deux cartes
+// d'encre du haut de flotte (données réelles) qui portent la scène.
 // ============================================================
 export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
@@ -497,36 +495,17 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   if (top.length === 0) return null;
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-ivory">
-      {/* Atmosphère : la scène de marque, en fond. Aucun texte n'est
-          posé sur une zone claire — le voile d'encre est mesuré. */}
-      {/* Sous la ligne de flottaison : lazy + AVIF/WebP responsive.
-          Le fond d'encre tient la place pendant le chargement. */}
-      <Image
-        src={heroArcWide}
-        alt=""
-        aria-hidden="true"
-        fill
-        loading="lazy"
-        quality={70}
-        sizes="100vw"
-        placeholder="blur"
-        className="absolute inset-0 h-full w-full object-cover object-center opacity-[0.55]"
-      />
-      <div
-        className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.88)_0%,rgba(8,8,10,0.66)_38%,rgba(8,8,10,0.92)_100%)]"
-        aria-hidden="true"
-      />
+    <section className="relative isolate overflow-hidden bg-background">
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <Reveal>
-          <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+          <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
             <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
             {t.home.signature}
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
+          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
             {t.hero.tagline}
           </h2>
-          <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">
+          <p className="mt-3 max-w-xl text-[14px] leading-6 text-foreground-soft sm:text-[15px] sm:leading-7">
             {t.home.topOfFleetDesc}
           </p>
         </Reveal>
@@ -551,7 +530,7 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
 export function AdvantagesSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ivory py-14 sm:py-16 lg:py-20">
+    <section className="bg-background py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -568,7 +547,7 @@ export function AdvantagesSection() {
             const Icon = advantages[idx]?.icon;
             return (
               <Reveal key={idx} delay={idx * 45} className="min-w-0">
-                <div className="h-full bg-surface p-6 transition-colors duration-300 hover:bg-warm-white sm:p-7">
+                <div className="h-full bg-surface p-6 transition-colors duration-300 hover:bg-surface-muted/50 sm:p-7">
                   <div className="flex items-center justify-between">
                     <span className="text-[10.5px] font-semibold uppercase tracking-[0.18em] text-foreground-faint tnum">
                       {String(idx + 1).padStart(2, "0")}
@@ -603,14 +582,14 @@ export function AdvantagesSection() {
 export function ServicesSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ink py-14 text-ivory sm:py-16 lg:py-20">
+    <section className="bg-background py-14 text-foreground sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
-          <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+          <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
             <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
             {t.services.eyebrow}
           </p>
-          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
+          <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
             {t.services.title}
           </h2>
         </Reveal>
@@ -620,21 +599,21 @@ export function ServicesSection() {
             const Icon = services[idx]?.icon;
             return (
               <Reveal key={idx} delay={Math.min(idx, 3) * 45}>
-                <div className="flex items-start gap-4 border-b border-white/[0.07] py-5 sm:gap-5">
+                <div className="flex items-start gap-4 border-b border-border py-5 sm:gap-5">
                   {Icon && (
                     <Icon
-                      className="mt-0.5 h-[18px] w-[18px] shrink-0 text-red-lift"
+                      className="mt-0.5 h-[18px] w-[18px] shrink-0 text-red-deep"
                       strokeWidth={1.8}
                       aria-hidden="true"
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <h3 className="font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-ivory">
+                    <h3 className="font-display text-[16px] font-bold leading-snug tracking-[-0.015em] text-foreground">
                       {s.title}
                     </h3>
-                    <p className="mt-1.5 text-[13.5px] leading-6 text-on-night-soft">{s.desc}</p>
+                    <p className="mt-1.5 text-[13.5px] leading-6 text-foreground-soft">{s.desc}</p>
                   </div>
-                  <span className="hidden self-center text-[10.5px] font-semibold tabular-nums text-on-night-faint sm:block">
+                  <span className="hidden self-center text-[10.5px] font-semibold tabular-nums text-foreground-faint sm:block">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -646,16 +625,16 @@ export function ServicesSection() {
         {/* Points de rendez-vous — les lieux réellement proposés par le
             moteur de réservation. */}
         <Reveal delay={60}>
-          <div className="mt-10 border-t border-white/[0.07] pt-8">
-            <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-red-lift" strokeWidth={2} aria-hidden="true" />
+          <div className="mt-10 border-t border-border pt-8">
+            <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-foreground-faint">
+              <MapPin className="h-3.5 w-3.5 shrink-0 text-red-deep" strokeWidth={2} aria-hidden="true" />
               {t.home.locations}
             </p>
             <ul className="mt-4 grid grid-cols-1 gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
               {pickupLocations.map((l) => (
                 <li
                   key={l}
-                  className="flex items-center gap-2.5 border-b border-white/[0.05] py-3 text-[13.5px] text-on-night-soft"
+                  className="flex items-center gap-2.5 border-b border-border py-3 text-[13.5px] text-foreground-soft"
                 >
                   <span className="h-1 w-1 shrink-0 rounded-full bg-red-true" aria-hidden="true" />
                   {l}
@@ -676,7 +655,7 @@ export function ServicesSection() {
 export function ProcessSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
+    <section className="bg-background py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -724,7 +703,7 @@ export function ProcessSection() {
 export function TestimonialsSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-ivory py-14 sm:py-16 lg:py-20">
+    <section className="bg-background py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -783,7 +762,7 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="bg-warm-white py-14 sm:py-16 lg:py-20">
+    <section className="bg-background py-14 sm:py-16 lg:py-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
@@ -842,15 +821,15 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
   ];
 
   return (
-    <section className="bg-ink text-ivory">
+    <section className="bg-ink text-foreground">
       <div>
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <Reveal>
-            <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+            <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
               <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
               {t.contact.eyebrow}
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2.1rem] lg:text-[2.5rem]">
+            <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
               {t.contact.title}
             </h2>
           </Reveal>
@@ -858,27 +837,27 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
           <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             {/* Coordonnées — registre à filets, une seule hiérarchie. */}
             <Reveal delay={60}>
-              <dl className="border-t border-white/[0.07]">
+              <dl className="border-t border-border">
                 {rows.map((r) => (
                   <div
                     key={r.label}
-                    className="flex items-start gap-4 border-b border-white/[0.07] py-4"
+                    className="flex items-start gap-4 border-b border-border py-4"
                   >
                     <r.icon
-                      className="mt-0.5 h-4 w-4 shrink-0 text-on-night-faint"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint"
                       strokeWidth={1.8}
                       aria-hidden="true"
                     />
-                    <dt className="w-[5.5rem] shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-on-night-faint">
+                    <dt className="w-[5.5rem] shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-foreground-faint">
                       {r.label}
                     </dt>
-                    <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-ivory">
+                    <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-foreground">
                       {r.href ? (
                         <a
                           href={r.href}
                           dir={r.ltr ? "ltr" : undefined}
                           {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="transition-colors hover:text-red-lift"
+                          className="transition-colors hover:text-red-deep"
                         >
                           {r.value}
                         </a>
@@ -894,7 +873,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a href={`tel:${phone}`} className="inline-flex">
-                  <Button variant="light" size="md">
+                  <Button variant="outline" size="md">
                     <PhoneCall className="h-4 w-4" strokeWidth={2} />
                     <span dir="ltr" className="tabular-nums">
                       {phone}
@@ -905,7 +884,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-white transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-foreground transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
                 >
                   <WhatsAppGlyph className="h-4 w-4" />
                   WhatsApp
@@ -915,12 +894,12 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
             {/* Livraison — les zones réelles du projet. */}
             <Reveal delay={120}>
-              <div className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 sm:p-7">
+              <div className="rounded-2xl border border-border bg-surface-muted/60 p-6 sm:p-7">
                 <div className="h-[2px] w-10 bg-red-true" aria-hidden="true" />
-                <h3 className="mt-5 font-display text-[19px] font-bold tracking-[-0.02em] text-white">
+                <h3 className="mt-5 font-display text-[19px] font-bold tracking-[-0.02em] text-foreground">
                   {t.contact.deliveryTitle}
                 </h3>
-                <p className="mt-3 text-[13.5px] leading-6 text-on-night-soft">
+                <p className="mt-3 text-[13.5px] leading-6 text-foreground-soft">
                   {t.contact.deliveryDesc}
                 </p>
 
@@ -929,7 +908,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   {t.contact.zones.map((zone) => (
                     <li
                       key={zone}
-                      className="inline-flex items-center rounded-full border border-white/[0.09] bg-white/[0.03] px-3 py-1.5 text-[11.5px] font-medium text-on-night-soft"
+                      className="inline-flex items-center rounded-full border border-border bg-surface-muted/60 px-3 py-1.5 text-[11.5px] font-medium text-foreground-soft"
                     >
                       {zone}
                     </li>
@@ -938,7 +917,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
                 <Link
                   href="/contact"
-                  className="link-night mt-6 inline-flex text-[13.5px]"
+                  className="link-accent mt-6 inline-flex text-[13.5px]"
                 >
                   {t.contact.send}
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -951,22 +930,22 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
               Un seul battement pour finir : un filet, un énoncé, une
               action. Aucun décor, aucun halo. */}
           <Reveal delay={60}>
-            <div className="mt-14 border-t border-white/[0.07] pt-12 sm:mt-16 lg:mt-20 lg:pt-14">
+            <div className="mt-14 border-t border-border pt-12 sm:mt-16 lg:mt-20 lg:pt-14">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
                 <div className="max-w-2xl">
-                  <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+                  <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
                     <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
                     {t.finalCta.eyebrow}
                   </p>
-                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-white sm:text-[2rem] lg:text-[2.35rem]">
+                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2rem] lg:text-[2.35rem]">
                     {t.finalCta.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">
+                  <p className="mt-3 max-w-xl text-[14px] leading-6 text-foreground-soft sm:text-[15px] sm:leading-7">
                     {t.finalCta.desc}
                   </p>
                 </div>
                 <div className="shrink-0">
-                                <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full lg:w-auto">
+                                <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-foreground hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full lg:w-auto">
                 <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                 {t.finalCta.cta}
               </Link>

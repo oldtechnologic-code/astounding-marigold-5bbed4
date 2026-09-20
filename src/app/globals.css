@@ -7,18 +7,24 @@
    Le système est pensé sur le téléphone, puis étendu.
 
    IDENTITÉ
-   Le rouge est la signature. Il est extrait du logo officiel
-   (`public/new-logo.png` → #FA000B mesuré sur les pixels opaques)
-   et décliné en trois valeurs de rôle, chacune vérifiée au
-   contraste WCAG :
-     · red       #E80A12 → blanc dessus 4,68:1  (fond de CTA)
-     · red-deep  #A0050C → 7,9:1 sur blanc chaud (texte sur clair)
-     · red-lift  #FF3B42 → 5,7:1 sur encre       (accent sur sombre)
-     · red-true  #FA000B → le rouge exact du logo (filets, points)
+   Le rouge est la signature. Il est passé du rouge vif du logo à un
+   BORDEAUX profond, cohérent avec le positionnement « Signature » :
+   moins criard, plus riche, et surtout lisible partout. Quatre valeurs
+   de rôle, chacune vérifiée au contraste WCAG AA (4,5:1) par
+   `node scripts/check-contrast.mjs` :
+     · red       #8C1524 → 9,34:1 avec le blanc (CTA, liens, états actifs)
+     · red-deep  #6A0F1B → 12,37:1 sur blanc    (survol, eyebrow)
+     · red-lift  #F2A8AE → 10,47:1 sur encre    (accent sur fond sombre)
+     · red-true  #8C1524 → filets et points de signature
 
    Le rouge n'est JAMAIS décoratif : il marque l'action, l'état
-   actif et la signature. Le reste est une échelle d'encre
-   (noir profond → graphite → charbon), d'ivoire et de blanc.
+   actif et la signature.
+
+   FONDS — UN SEUL REGISTRE CLAIR.
+   Toutes les sections de contenu reposent sur le même blanc ; le
+   gris très clair ne sert qu'aux encarts et pastilles. L'encre
+   (noir profond → graphite → charbon) est réservée à l'en-tête et
+   aux bannières. Plus d'alternance noir / beige / blanc.
 
    TYPOGRAPHIE : Manrope (display) + Inter (interface) + Tajawal (arabe).
    ============================================================ */
@@ -29,42 +35,39 @@
   --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Marque : le rouge, par rôle --- */
-  --color-red: #dd0a11;          /* ARC Red — actions, CTA, états actifs */
-  --color-red-deep: #a0050c;     /* ARC Red profond — texte rouge sur clair, survol */
-  --color-red-lift: #ff3b42;     /* ARC Red levé — accent sur fonds d'encre */
-  --color-red-true: #fa000b;     /* Rouge exact du logo — filets, points, marques */
-  --color-red-soft: rgba(221, 10, 17, 0.07);
+  /* --- Marque : le bordeaux, par rôle --- */
+  --color-red: #8c1524;          /* Bordeaux signature — actions, CTA, états actifs, liens */
+  --color-red-deep: #6a0f1b;     /* Bordeaux profond — survol, eyebrow sur clair */
+  --color-red-lift: #f2a8ae;     /* Bordeaux levé — accent sur fonds d'encre */
+  --color-red-true: #8c1524;     /* Filets, points, marques de signature */
+  --color-red-soft: #f4e7e9;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
-  /* --- Or chaud — qualité & luxe (icônes de réassurance sur scène sombre) --- */
-  --color-gold: #d4af37;         /* Or chaud — qualité, luxe, harmonie crépuscule */
-
-  /* --- Fondations d'encre --- */
+  /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
   --color-ink: #08080a;          /* Black — scène principale */
   --color-graphite: #101014;     /* Graphite — surfaces d'encre */
   --color-charcoal: #1a1a1f;     /* Charcoal — cartes sur encre */
   --color-smoke: #26262c;        /* Filets sur encre */
 
-  /* --- Fondations claires --- */
-  --color-ivory: #f5f1e8;        /* Ivory */
-  --color-warm-white: #faf9f6;   /* Warm White */
+  /* --- Fondations claires — échelle neutre, plus de beige/crème --- */
+  --color-ivory: #fafafa;        /* Off-white — texte sur encre, encarts */
+  --color-warm-white: #fafafa;   /* Encarts et sous-surfaces sur blanc */
 
-  /* --- Sémantique claire --- */
-  --color-background: #faf9f6;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f2eee5;
+  /* --- Sémantique claire — UN seul fond de page --- */
+  --color-background: #ffffff;      /* fond unique de toutes les sections */
+  --color-surface: #ffffff;         /* cartes */
+  --color-surface-muted: #f4f4f5;   /* gris très clair — pastilles, encarts */
   --color-foreground: #16151a;
-  --color-foreground-soft: #5f5c64;   /* 6,2:1 sur blanc chaud */
-  --color-foreground-faint: #6e6a74;  /* 5,0:1 sur blanc chaud */
-  --color-border: #e4e0d6;
-  --color-border-strong: #d5d0c2;
-  --color-input: #d9d5c8;
-  --color-ring: #dd0a11;
+  --color-foreground-soft: #55525a;   /* 7,66:1 sur blanc */
+  --color-foreground-faint: #6a676f;  /* 5,55:1 sur blanc */
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-input: #d4d4d8;
+  --color-ring: #8c1524;
 
-  /* --- Sémantique sombre --- */
-  --color-on-night: #f5f1e8;
-  --color-on-night-soft: #a9a6a1;   /* ivoire 68 % sur encre — 8,3:1 */
-  --color-on-night-faint: #7e7c79;  /* ivoire 50 % sur encre — 4,8:1 */
+  /* --- Sémantique sombre (en-tête et bannières) --- */
+  --color-on-night: #fafafa;
+  --color-on-night-soft: #b6b4b1;   /* 9,67:1 sur encre */
+  --color-on-night-faint: #94918d;  /* 6,38:1 sur encre */
   --color-hairline: rgba(255, 255, 255, 0.09);
   --color-hairline-strong: rgba(255, 255, 255, 0.16);
 
@@ -178,7 +181,7 @@
   }
 
   ::selection {
-    background: rgba(221, 10, 17, 0.2);
+    background: rgba(140, 21, 36, 0.18);
     color: #fff;
   }
 
@@ -190,13 +193,13 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background-color: #d8d0be;
+    background-color: #d4d4d8;
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background-color: #c2b9a2;
+    background-color: #b7b7bd;
   }
 
   :focus-visible {
@@ -205,9 +208,11 @@
     border-radius: 4px;
   }
 
-  /* Inputs natifs date/heure : compacts sur petits écrans (320–400 px).
-     Le libellé natif (jj/mm/aaaa) doit tenir à deux par ligne sans jamais
-     élargir sa cellule de grille. */
+  /* Les champs date/heure visibles sont des champs TEXTE formatés par
+     `components/ui/date-time-field` (jj/mm/aaaa, HH:MM 24 h) : leur rendu
+     ne dépend plus de la langue du navigateur. Les `input[type=date]` /
+     `[type=time]` restants sont les sélecteurs natifs invisibles placés
+     derrière l'icône — ces règles ne sont donc qu'un filet de sécurité. */
   input[type="date"],
   input[type="time"] {
     padding-inline: 0.75rem;
@@ -227,10 +232,9 @@
   }
   /* Console de réservation (data-arc-console) : UN seul pictogramme par champ.
      Le navigateur ajoute son propre calendrier / horloge gris à droite du
-     champ, en doublon de notre icône rouge — et il rogne la zone de texte sur
-     les petits écrans. On le retire donc, et c'est le clic sur l'icône rouge
-     qui ouvre le sélecteur natif (openNativePicker dans fleet-search.tsx).
-     Les autres formulaires du site conservent l'indicateur natif. */
+     champ, en doublon de notre icône bordeaux — et il rogne la zone de texte
+     sur les petits écrans. On le retire donc, et c'est le clic sur l'icône
+     qui ouvre le sélecteur natif (`date-time-field.tsx`). */
   form[data-arc-console] input[type="date"]::-webkit-calendar-picker-indicator,
   form[data-arc-console] input[type="time"]::-webkit-calendar-picker-indicator {
     display: none;
@@ -256,8 +260,8 @@
   .band-dark {
     background-color: var(--color-ink);
     background-image:
-      radial-gradient(900px 420px at 78% -28%, rgba(221, 10, 17, 0.13), transparent 62%),
-      radial-gradient(700px 380px at 10% 118%, rgba(221, 10, 17, 0.06), transparent 60%);
+      radial-gradient(900px 420px at 78% -28%, rgba(140, 21, 36, 0.16), transparent 62%),
+      radial-gradient(700px 380px at 10% 118%, rgba(140, 21, 36, 0.08), transparent 60%);
   }
 
   /* Filet rouge — signature de marque (une ligne, jamais plus) */

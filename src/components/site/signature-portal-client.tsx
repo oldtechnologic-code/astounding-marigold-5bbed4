@@ -61,7 +61,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
 
   if (signed) {
     return (
-      <section className="min-h-screen bg-warm-white px-4 py-24 sm:py-32">
+      <section className="min-h-screen bg-background px-4 py-24 sm:py-32">
         <div className="mx-auto max-w-xl text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ok-border bg-ok-bg">
             <CircleCheck className="h-8 w-8 text-ok" strokeWidth={2} />
@@ -82,7 +82,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
             </p>
           )}
           <div className="mt-9">
-                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm">
+                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm">
               {t.signature.back}
             </Link>
           </div>
@@ -92,7 +92,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
   }
 
   return (
-    <section className="min-h-screen bg-ivory/70 px-4 py-24 sm:py-28">
+    <section className="min-h-screen bg-background px-4 py-24 sm:py-28">
       <div className="mx-auto max-w-2xl">
         {/* En-tête du document */}
         <div className="mb-5 flex items-center justify-between gap-3">
@@ -117,7 +117,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
 
             {/* Récapitulatif contractuel */}
             <div className="mt-8 rounded-xl border border-border">
-              <div className="flex items-center justify-between gap-3 border-b border-border bg-ivory/60 px-5 py-3">
+              <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-muted/60 px-5 py-3">
                 <h2 className="font-display text-[12px] font-bold uppercase tracking-[0.14em] text-foreground/70">
                   {t.signature.contractTitle}
                 </h2>
@@ -155,7 +155,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                   </div>
                 )}
               </dl>
-              <div className="grid grid-cols-2 gap-4 border-t border-border bg-ivory/40 px-5 py-4 text-[13px] sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-4 border-t border-border bg-surface-muted/40 px-5 py-4 text-[13px] sm:grid-cols-4">
                 <Money label={t.vehicleDetail.tarif} value={formatMAD(data.subtotalHT)} />
                 <Money label="TVA" value={formatMAD(data.tvaAmount)} />
                 <Money label={t.signature.deposit} value={formatMAD(data.depositAmount)} />

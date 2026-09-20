@@ -3,10 +3,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
-  Calendar,
   CalendarCheck,
-  Clock,
   MapPin,
   Search,
   SlidersHorizontal,
@@ -14,11 +13,13 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
-import { vehicleSlug } from "@/lib/utils";
+import { cn, vehicleSlug } from "@/lib/utils";
 import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Button } from "@/components/ui/button";
-import { Input, Select, FieldLabel } from "@/components/ui/input";
+import { Select, FieldLabel } from "@/components/ui/input";
+import { DateField, TimeField } from "@/components/ui/date-time-field";
+import { Stepper } from "@/components/ui/stepper";
 import { VehicleCardWithPricing } from "@/components/site/vehicle-card";
 import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort } from "@/lib/types";
 
@@ -52,16 +53,6 @@ type SearchState =
   | { kind: "error"; message: string }
   | { kind: "done"; data: AvailabilitySearchResponse };
 
-function openNativePicker(id: string): void {
-  const el = document.getElementById(id);
-  if (!(el instanceof HTMLInputElement)) return;
-  try {
-    el.showPicker();
-  } catch {
-    el.focus();
-  }
-}
-
 export function FleetSearchForm() {
   const { t } = useI18n();
   const locations = t.booking.pickupLocations;
@@ -75,6 +66,19 @@ export function FleetSearchForm() {
   const [state, setState] = useState<SearchState>({ kind: "idle" });
   const [notice, setNotice] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  /* Assistant en trois temps : Lieux → Dates & horaires → Véhicule.
+     Un seul écran de champs à la fois, au lieu de tout empiler. */
+  const WIZARD_STEPS = useMemo(
+    () => [
+      { label: t.booking.wizard.locations, fullLabel: `${t.booking.pickup} · ${t.booking.dropoff}` },
+      { label: t.booking.wizard.schedule, fullLabel: `${t.booking.startDate} · ${t.booking.startTime}` },
+      { label: t.booking.wizard.vehicle, fullLabel: t.booking.resultsTitle },
+    ],
+    [t],
+  );
+  const [step, setStep] = useState(0);
+  const [maxVisited, setMaxVisited] = useState(0);
 
   const pickup = locationAt(locations, pickupIdx);
   const dropoff = locationAt(locations, dropoffIdx);
@@ -157,239 +161,298 @@ export function FleetSearchForm() {
     }
   }, [dropoff, endDate, minEnd, pickup, startDate, errors, t.booking.errorDates, t.booking.searchError]);
 
+  /* Champs vérifiés à chaque étape : on n'avance pas sur une erreur. */
+  const STEP_FIELDS: string[][] = [
+    ["pickup", "dropoff"],
+    ["startDate", "startTime", "endDate", "endTime"],
+    [],
+  ];
+
+  const goTo = useCallback(
+    (index: number) => {
+      setStep(index);
+      setMaxVisited((m) => Math.max(m, index));
+      setNotice(null);
+    },
+    [],
+  );
+
+  const goNext = () => {
+    const fields = STEP_FIELDS[step] ?? [];
+    setTouched((prev) => {
+      const next = { ...prev };
+      for (const f of fields) next[f] = true;
+      return next;
+    });
+    const firstError = fields.map((f) => errors[f]).find(Boolean);
+    if (firstError) {
+      setNotice(firstError);
+      return;
+    }
+    setNotice(null);
+    goTo(Math.min(step + 1, WIZARD_STEPS.length - 1));
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (step < WIZARD_STEPS.length - 1) {
+      goNext();
+      return;
+    }
     void runSearch();
   };
 
   const reset = () => setState({ kind: "idle" });
   const oneWay = Boolean(pickup) && pickup !== dropoff;
 
+  const lastStep = WIZARD_STEPS.length - 1;
+  const isLast = step === lastStep;
+
   return (
     <div>
-      <form onSubmit={handleSubmit} data-arc-console="" className="p-5 sm:p-6 lg:p-7">
-        {/* Stepper premium — jamais de débordement horizontal, responsive */}
-        <div className="mb-6 flex items-center justify-between gap-1 sm:gap-2">
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white shadow-[0_1px_2px_rgba(221,10,17,0.25)]">1</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground sm:text-[11px]">Lieux</span>
-          </div>
-          <span className="h-px w-3 shrink-0 bg-border-strong/80 sm:w-5" aria-hidden="true" />
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-[11px] font-bold text-foreground-faint">2</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint sm:text-[11px]">Dates</span>
-          </div>
-          <span className="h-px w-3 shrink-0 bg-border-strong/80 sm:w-5" aria-hidden="true" />
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-[11px] font-bold text-foreground-faint">3</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint sm:text-[11px]">Horaires</span>
-          </div>
-          <span className="h-px w-3 shrink-0 bg-border-strong/80 sm:w-5" aria-hidden="true" />
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-black/10 bg-white text-[11px] font-bold text-foreground-faint">4</span>
-            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-faint sm:text-[11px]">Véhicule</span>
-          </div>
-        </div>
+      <form onSubmit={handleSubmit} data-arc-console="" className="p-4 sm:p-6 lg:p-7">
+        {/* Indicateur d'étapes — le SEUL numéroteur du formulaire.
+            Grille à colonnes égales : aucun libellé ne peut déborder à 320 px. */}
+        <Stepper
+          steps={WIZARD_STEPS}
+          current={step}
+          maxVisited={maxVisited}
+          onSelect={goTo}
+          word={t.booking.wizard.step}
+          className="mb-5"
+        />
+        <p className="sr-only" aria-live="polite">
+          {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}
+        </p>
 
-        <div className="flex flex-col gap-5 sm:gap-6">
-          {/* Lieux */}
+        {/* ——— ÉTAPE 1 : Lieux ——— */}
+        {step === 0 && (
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <FieldLabel htmlFor="hero-pickup" className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                {t.booking.pickup}
+              </FieldLabel>
+              <div className="relative">
+                <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
+                <Select
+                  id="hero-pickup"
+                  value={pickup}
+                  onChange={(e) => selectLocation(e.target.value, setPickupIdx)}
+                  aria-label={t.booking.pickup}
+                  aria-invalid={!!errors.pickup && touched.pickup}
+                  selectClassName={cn(
+                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
+                    errors.pickup && touched.pickup ? "border-danger" : "border-border",
+                  )}
+                >
+                  {locations.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </Select>
+              </div>
+              {errors.pickup && touched.pickup && (
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.pickup}</p>
+              )}
+            </div>
+
+            <div className="space-y-1.5">
+              <FieldLabel htmlFor="hero-dropoff" className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                {t.booking.dropoff}
+              </FieldLabel>
+              <div className="relative">
+                <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
+                <Select
+                  id="hero-dropoff"
+                  value={dropoff}
+                  onChange={(e) => selectLocation(e.target.value, setDropoffIdx)}
+                  aria-label={t.booking.dropoff}
+                  aria-invalid={!!errors.dropoff && touched.dropoff}
+                  selectClassName={cn(
+                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
+                    errors.dropoff && touched.dropoff ? "border-danger" : "border-border",
+                  )}
+                >
+                  {locations.map((l) => (
+                    <option key={l} value={l}>{l}</option>
+                  ))}
+                </Select>
+              </div>
+              {errors.dropoff && touched.dropoff && (
+                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.dropoff}</p>
+              )}
+              {oneWay && (
+                <p className="flex items-start gap-2 rounded-xl bg-amber-bg px-3 py-2 text-[12px] leading-5 text-amber ring-1 ring-amber-border">
+                  <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                  {t.booking.oneWayNote}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* ——— ÉTAPE 2 : Dates & horaires ———
+            Chaque couple date + heure tient sur UNE ligne de deux colonnes :
+            prise (date | heure), puis retour (date | heure). Plus de quatre
+            champs pleine largeur empilés. */}
+        {step === 1 && (
+          <div className="space-y-4">
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">{t.booking.pickup}</p>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="min-w-0 space-y-1.5">
+                  <FieldLabel htmlFor="hero-start-date" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
+                    {t.booking.startDate}
+                  </FieldLabel>
+                  <DateField
+                    id="hero-start-date"
+                    value={startDate}
+                    min={todayInput()}
+                    onChange={(v) => { setStartDate(v); setTouched((p) => ({ ...p, startDate: true })); }}
+                    onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
+                    aria-label={t.booking.startDate}
+                    aria-invalid={!!errors.startDate && touched.startDate}
+                    className={errors.startDate && touched.startDate ? "border-danger" : undefined}
+                  />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <FieldLabel htmlFor="hero-start-time" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
+                    {t.booking.startTime} <span className="normal-case tracking-normal">(24 h)</span>
+                  </FieldLabel>
+                  <TimeField
+                    id="hero-start-time"
+                    value={startTime}
+                    step={900}
+                    onChange={(v) => { setStartTime(v); setTouched((p) => ({ ...p, startTime: true })); }}
+                    onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
+                    aria-label={t.booking.startTime}
+                    aria-invalid={!!errors.startTime && touched.startTime}
+                    className={errors.startTime && touched.startTime ? "border-danger" : undefined}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">{t.booking.dropoff}</p>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                <div className="min-w-0 space-y-1.5">
+                  <FieldLabel htmlFor="hero-end-date" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
+                    {t.booking.endDate}
+                  </FieldLabel>
+                  <DateField
+                    id="hero-end-date"
+                    value={endDate}
+                    min={minEnd}
+                    onChange={(v) => { setEndDate(v); setTouched((p) => ({ ...p, endDate: true })); }}
+                    onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
+                    aria-label={t.booking.endDate}
+                    aria-invalid={!!errors.endDate && touched.endDate}
+                    className={errors.endDate && touched.endDate ? "border-danger" : undefined}
+                  />
+                </div>
+                <div className="min-w-0 space-y-1.5">
+                  <FieldLabel htmlFor="hero-end-time" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
+                    {t.booking.endTime} <span className="normal-case tracking-normal">(24 h)</span>
+                  </FieldLabel>
+                  <TimeField
+                    id="hero-end-time"
+                    value={endTime}
+                    step={900}
+                    onChange={(v) => { setEndTime(v); setTouched((p) => ({ ...p, endTime: true })); }}
+                    onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
+                    aria-label={t.booking.endTime}
+                    aria-invalid={!!errors.endTime && touched.endTime}
+                    className={errors.endTime && touched.endTime ? "border-danger" : undefined}
+                  />
+                </div>
+              </div>
+            </div>
+
+            <p className="text-[11px] leading-4 text-foreground-faint">
+              Dates au format jj/mm/aaaa · heures au format 24 h (ex. 09:00, 13:30)
+            </p>
+          </div>
+        )}
+
+        {/* ——— ÉTAPE 3 : Véhicule ——— */}
+        {isLast && (
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">1</span>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Lieu de prise en charge</p>
-            </div>
-            <div className="relative">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
-              <Select
-                id="hero-pickup"
-                value={pickup}
-                onChange={(e) => selectLocation(e.target.value, setPickupIdx)}
-                aria-label={t.booking.pickup}
-                aria-invalid={!!errors.pickup && touched.pickup}
-                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate ${errors.pickup && touched.pickup ? "border-danger" : "border-black/10"}`}
-              >
-                {locations.map((l) => (
-                  <option key={l} value={l}>{l}</option>
-                ))}
-              </Select>
-            </div>
-            {errors.pickup && touched.pickup && (
-              <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.pickup}</p>
-            )}
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">2</span>
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Lieu de restitution</p>
-            </div>
-            <div className="relative">
-              <MapPin className="pointer-events-none absolute left-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
-              <Select
-                id="hero-dropoff"
-                value={dropoff}
-                onChange={(e) => selectLocation(e.target.value, setDropoffIdx)}
-                aria-label={t.booking.dropoff}
-                aria-invalid={!!errors.dropoff && touched.dropoff}
-                selectClassName={`h-[52px] rounded-xl bg-white pl-11 pr-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate ${errors.dropoff && touched.dropoff ? "border-danger" : "border-black/10"}`}
-              >
-                {locations.map((l) => (
-                  <option key={l} value={l}>{l}</option>
-                ))}
-              </Select>
-            </div>
-            {errors.dropoff && touched.dropoff && (
-              <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.dropoff}</p>
-            )}
-          </div>
-
-          {/* Dates */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">3</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Date de prise</FieldLabel>
+            <dl className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-surface-muted/60 text-[12.5px]">
+              <div className="flex items-baseline justify-between gap-3 px-3.5 py-2.5">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.pickup}</dt>
+                <dd className="text-end font-medium text-foreground">
+                  <span className="tnum">{formatDay(startDate)}</span>
+                  <span className="mx-1 text-foreground-faint" aria-hidden="true">·</span>
+                  <span className="tnum">{startTime}</span>
+                  <span className="block truncate text-[11.5px] font-normal text-foreground-soft">{pickup}</span>
+                </dd>
               </div>
-              <div className="relative">
-                <button type="button" onClick={() => openNativePicker("hero-start-date")} aria-label={t.booking.startDate} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                </button>
-                <Input
-                  id="hero-start-date"
-                  type="date"
-                  value={startDate}
-                  min={todayInput()}
-                  onChange={(e) => { setStartDate(e.target.value); setTouched((p) => ({ ...p, startDate: true })); }}
-                  onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
-                  aria-label={t.booking.startDate}
-                  aria-invalid={!!errors.startDate && touched.startDate}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.startDate && touched.startDate ? "border-danger" : "border-black/10"}`}
-                />
+              <div className="flex items-baseline justify-between gap-3 px-3.5 py-2.5">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.dropoff}</dt>
+                <dd className="text-end font-medium text-foreground">
+                  <span className="tnum">{formatDay(endDate)}</span>
+                  <span className="mx-1 text-foreground-faint" aria-hidden="true">·</span>
+                  <span className="tnum">{endTime}</span>
+                  <span className="block truncate text-[11.5px] font-normal text-foreground-soft">{dropoff}</span>
+                </dd>
               </div>
-              {errors.startDate && touched.startDate && (
-                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.startDate}</p>
-              )}
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">4</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Date de retour</FieldLabel>
-              </div>
-              <div className="relative">
-                <button type="button" onClick={() => openNativePicker("hero-end-date")} aria-label={t.booking.endDate} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Calendar className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                </button>
-                <Input
-                  id="hero-end-date"
-                  type="date"
-                  value={endDate}
-                  min={minEnd}
-                  onChange={(e) => { setEndDate(e.target.value); setTouched((p) => ({ ...p, endDate: true })); }}
-                  onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
-                  aria-label={t.booking.endDate}
-                  aria-invalid={!!errors.endDate && touched.endDate}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.endDate && touched.endDate ? "border-danger" : "border-black/10"}`}
-                />
-              </div>
-              {errors.endDate && touched.endDate && (
-                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.endDate}</p>
-              )}
-            </div>
-          </div>
-
-          {/* Horaires */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">5</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Heure de prise <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
-              </div>
-              <div className="relative">
-                <button type="button" onClick={() => openNativePicker("hero-start-time")} aria-label={t.booking.startTime} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Clock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                </button>
-                <Input
-                  id="hero-start-time"
-                  type="time"
-                  step={900}
-                  value={startTime}
-                  onChange={(e) => { setStartTime(e.target.value); setTouched((p) => ({ ...p, startTime: true })); }}
-                  onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
-                  aria-label={t.booking.startTime}
-                  aria-invalid={!!errors.startTime && touched.startTime}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.startTime && touched.startTime ? "border-danger" : "border-black/10"}`}
-                />
-              </div>
-              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30</p>
-              {errors.startTime && touched.startTime && (
-                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.startTime}</p>
-              )}
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red-soft text-[10px] font-bold text-red">6</span>
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">Heure de retour <span className="normal-case tracking-normal text-foreground-faint">(24h)</span></FieldLabel>
-              </div>
-              <div className="relative">
-                <button type="button" onClick={() => openNativePicker("hero-end-time")} aria-label={t.booking.endTime} tabIndex={-1} className="absolute inset-y-0 left-0 z-10 flex w-11 items-center justify-center text-red">
-                  <Clock className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                </button>
-                <Input
-                  id="hero-end-time"
-                  type="time"
-                  step={900}
-                  value={endTime}
-                  onChange={(e) => { setEndTime(e.target.value); setTouched((p) => ({ ...p, endTime: true })); }}
-                  onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
-                  aria-label={t.booking.endTime}
-                  aria-invalid={!!errors.endTime && touched.endTime}
-                  className={`h-[52px] rounded-xl bg-white pl-11 pr-3 text-[14px] font-medium tabular-nums shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 ${errors.endTime && touched.endTime ? "border-danger" : "border-black/10"}`}
-                />
-              </div>
-              <p className="text-[11px] text-foreground-faint">Format 24h — ex: 09:00, 13:30</p>
-              {errors.endTime && touched.endTime && (
-                <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.endTime}</p>
-              )}
-            </div>
-          </div>
-
-          <div className="pt-1">
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              disabled={state.kind === "loading"}
-              aria-busy={state.kind === "loading"}
-              className="h-[54px] w-full rounded-full bg-red px-8 text-[15px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(221,10,17,0.45),0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-red-deep hover:shadow-[0_12px_28px_-10px_rgba(221,10,17,0.5)] active:scale-[0.98] sm:h-[56px] sm:text-[16px]"
-            >
-              {state.kind === "loading" ? (
-                <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />
-              ) : (
-                <Search className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
-              )}
-              {state.kind === "loading" ? t.booking.searching : "Voir les véhicules disponibles"}
-              {state.kind !== "loading" && <ArrowRight className="rtl-flip h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />}
-            </Button>
-
-            {notice && (
-              <div role="alert" className="mt-4 flex items-start gap-2.5 rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{notice}
-              </div>
-            )}
+            </dl>
             {oneWay && (
-              <p className="mt-4 flex items-start gap-2.5 rounded-xl bg-amber-bg px-4 py-3 text-[12.5px] leading-5 text-amber ring-1 ring-amber-border">
-                <ShieldCheck className="mt-px h-4 w-4 shrink-0 text-amber" strokeWidth={2} aria-hidden="true" />
+              <p className="flex items-start gap-2 rounded-xl bg-amber-bg px-3 py-2 text-[12px] leading-5 text-amber ring-1 ring-amber-border">
+                <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
                 {t.booking.oneWayNote}
               </p>
             )}
           </div>
+        )}
+
+        {/* ——— Navigation de l'assistant ——— */}
+        <div className="mt-5 flex items-stretch gap-2.5">
+          {step > 0 && (
+            <Button
+              type="button"
+              variant="outline"
+              size="md"
+              onClick={() => goTo(step - 1)}
+              className="h-11 shrink-0 rounded-full px-5 text-[14px] font-semibold sm:h-12"
+            >
+              <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              {t.booking.wizard.back}
+            </Button>
+          )}
+          <Button
+            type="submit"
+            variant="primary"
+            size="lg"
+            disabled={state.kind === "loading"}
+            aria-busy={state.kind === "loading"}
+            className="h-11 flex-1 rounded-full bg-red px-6 text-[14px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(140,21,36,0.45),0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-red-deep hover:shadow-[0_12px_28px_-10px_rgba(140,21,36,0.5)] active:scale-[0.98] sm:h-12 sm:text-[15px]"
+          >
+            {state.kind === "loading" ? (
+              <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />
+            ) : isLast ? (
+              <Search className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+            ) : null}
+            {state.kind === "loading"
+              ? t.booking.searching
+              : isLast
+                ? "Voir les véhicules disponibles"
+                : t.booking.wizard.next}
+            {state.kind !== "loading" && (
+              <ArrowRight className="rtl-flip h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+            )}
+          </Button>
         </div>
+
+        {notice && (
+          <div role="alert" className="mt-4 flex items-start gap-2.5 rounded-xl border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />{notice}
+          </div>
+        )}
       </form>
 
       {state.kind !== "idle" && (
-        <div ref={resultsRef} className="border-t border-black/[0.06] bg-[#F5F3EF]/80 px-4 py-6 sm:px-6" aria-live="polite" aria-busy={state.kind === "loading"}>
+        <div ref={resultsRef} className="border-t border-border bg-surface-muted/50 px-4 py-6 sm:px-6" aria-live="polite" aria-busy={state.kind === "loading"}>
           {state.kind === "loading" && <ResultsSkeleton />}
           {state.kind === "error" && <ResultsError message={state.message} />}
           {state.kind === "done" && (
@@ -445,7 +508,6 @@ function ResultsList({
   return (
     <div>
       <div className="mb-5 flex items-center gap-2">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red text-[11px] font-bold text-white">7</span>
         <h3 className="font-display text-[15px] font-bold tracking-[-0.015em] text-foreground sm:text-[16.5px]">Choisissez votre véhicule</h3>
         <span className="ms-2 inline-flex items-baseline gap-1 text-[12.5px] font-medium text-foreground-soft tnum">
           <strong className="font-display text-[16px] font-extrabold text-foreground">{shown.length}</strong> {t.fleet.results}

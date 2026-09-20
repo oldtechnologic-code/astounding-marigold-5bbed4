@@ -12,7 +12,7 @@ export function ServicesPageClient() {
       <PageHeader eyebrow={t.servicesPage.eyebrow} title={t.servicesPage.title} description={t.servicesPage.desc} />
 
       {/* Services — liste éditoriale à filets (pas de mosaïque de cartes) */}
-      <section className="bg-warm-white py-11 sm:py-14 lg:py-20">
+      <section className="bg-background py-11 sm:py-14 lg:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <ul className="border-t border-border">
             {t.services.items.map((s, idx) => {
@@ -20,7 +20,7 @@ export function ServicesPageClient() {
               return (
                 <li
                   key={idx}
-                  className="group grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-2 border-b border-border py-6 transition-colors duration-200 hover:bg-ivory/40 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:px-3"
+                  className="group grid grid-cols-[auto_1fr] items-start gap-x-5 gap-y-2 border-b border-border py-6 transition-colors duration-200 hover:bg-surface-muted/40 sm:grid-cols-[auto_1fr_auto] sm:gap-x-6 sm:px-3"
                 >
                   <span className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors duration-300 group-hover:border-red/30 group-hover:text-red">
                     {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}

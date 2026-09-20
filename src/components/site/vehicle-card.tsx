@@ -126,27 +126,25 @@ export function VehicleImage({
  * ------------------------------------------------------------
  * Every vehicle card follows exactly the same hierarchy:
  * [Availability badge]
- * [Vehicle image / visual area]
+ * [Vehicle image / visual area — 16/9]
  * Vehicle brand + model
  * CATEGORY · YEAR · COLOR
- * Transmission
- * Seats
- * Fuel
+ * Transmission · Seats · Fuel   (one single line, icons included)
  * À PARTIR DE
  * PRICE MAD / jour
  * [Réserver →]
  *
- * Consistent:
+ * Compact and consistent:
  * - border radius (panel = rounded-2xl)
- * - image height (aspect-[4/3] for all)
- * - content padding (p-4 sm:p-5)
+ * - image ratio (aspect-[16/9] for all — a wide car shot, not a square)
+ * - content padding (p-3.5 sm:p-4)
+ * - specs on ONE line (transmission · seats · fuel), never three rows
  * - typography hierarchy
  * - button position (mt-auto, border-t)
- * - spacing (gap-2, gap-3)
- * - flexible layout (price/button aligned via mt-auto)
+ * - tight vertical rhythm (mt-2 / pt-2 / pt-2.5) so ~1.5–2 cards fit a phone screen
  * - terminology: Manuelle/Automatique, 5 Places, Essence...
  * - availability green dot preserved
- * - red Réserver button unchanged
+ * - Réserver button unchanged
  * - mobile carousel: card width controlled by parent (w-[80%] shrink-0), no clip, smooth scroll preserved
  */
 
@@ -204,8 +202,8 @@ function UnifiedVehicleCard({
       )}
       aria-label={`${vehicle.brand} ${vehicle.model} — ${statusLabel}`}
     >
-      {/* Image area — consistent 4/3 */}
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-muted">
+      {/* Image area — 16/9 : un plan large de la voiture, pas un carré */}
+      <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-muted">
         <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 33vw" priority={priority} />
         {/* Availability badge — always top left */}
         <div className="absolute left-3 top-3 z-10">
@@ -229,14 +227,14 @@ function UnifiedVehicleCard({
         )}
       </div>
 
-      {/* Content — consistent padding, flex-1 so price stays aligned */}
-      <div className="flex flex-1 flex-col p-4 sm:p-5">
-        {/* Brand + Model — min height to prevent layout shift */}
-        <div className="min-h-[3.25rem]">
-          <h3 className={cn("font-display text-[16px] font-bold leading-tight tracking-[-0.025em] line-clamp-2 sm:text-[17px]", isDark ? "text-ivory" : "text-foreground")}>
+      {/* Content — padding resserré, flex-1 pour aligner le prix */}
+      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
+        {/* Brand + Model */}
+        <div>
+          <h3 className={cn("font-display text-[15.5px] font-bold leading-tight tracking-[-0.025em] line-clamp-2 sm:text-[16.5px]", isDark ? "text-ivory" : "text-foreground")}>
             {vehicle.brand} {vehicle.model}
           </h3>
-          <p className={cn("mt-1.5 text-[10.5px] font-medium uppercase tracking-[0.12em] line-clamp-1", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
+          <p className={cn("mt-1 text-[10px] font-medium uppercase tracking-[0.12em] line-clamp-1", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
             {vehicle.category.name}
             <span className={cn("mx-1.5", isDark ? "text-white/20" : "text-border-strong")} aria-hidden="true">·</span>
             <span className="tabular-nums">{vehicle.year}</span>
@@ -249,33 +247,33 @@ function UnifiedVehicleCard({
           </p>
         </div>
 
-        {/* Specs — Transmission / Seats / Fuel — consistent terminology */}
-        <div className={cn("mt-3 space-y-1.5 border-t pt-3", isDark ? "border-white/[0.07]" : "border-border")}>
-          <p className={cn("flex items-center gap-2 text-[12px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
+        {/* Specs — transmission · places · carburant sur UNE seule ligne */}
+        <div className={cn("mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2", isDark ? "border-white/[0.07]" : "border-border")}>
+          <span className={cn("inline-flex items-center gap-1.5 text-[11.5px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
             <Settings2 className={cn("h-3.5 w-3.5 shrink-0", isDark ? "text-on-night-faint" : "text-foreground-faint")} strokeWidth={1.8} aria-hidden="true" />
             {transLabel}
-          </p>
-          <p className={cn("flex items-center gap-2 text-[12px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
+          </span>
+          <span className={cn("inline-flex items-center gap-1.5 text-[11.5px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
             <Users className={cn("h-3.5 w-3.5 shrink-0", isDark ? "text-on-night-faint" : "text-foreground-faint")} strokeWidth={1.8} aria-hidden="true" />
             {seatsLabel}
-          </p>
-          <p className={cn("flex items-center gap-2 text-[12px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
+          </span>
+          <span className={cn("inline-flex items-center gap-1.5 text-[11.5px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
             <Fuel className={cn("h-3.5 w-3.5 shrink-0", isDark ? "text-on-night-faint" : "text-foreground-faint")} strokeWidth={1.8} aria-hidden="true" />
             {fuelLabel}
-          </p>
+          </span>
         </div>
 
         {/* Price area — identical treatment, always visible, mt-auto keeps button aligned, responsive at 320px */}
-        <div className={cn("mt-auto pt-4", isDark ? "border-t border-white/[0.07] mt-4" : "border-t border-border mt-4")}>
+        <div className={cn("mt-auto border-t pt-2.5", isDark ? "mt-2.5 border-white/[0.07]" : "mt-2.5 border-border")}>
           <p className={cn("text-[10px] font-semibold uppercase tracking-[0.14em]", isDark ? "text-on-night-faint" : "text-foreground-faint")}>À partir de</p>
-          <div className="mt-1.5 flex flex-wrap items-end justify-between gap-2 sm:gap-3">
-            <p className={cn("min-w-0 font-display text-[18px] font-extrabold leading-none tracking-[-0.03em] tnum sm:text-[20px]", isDark ? "text-ivory" : "text-foreground")}>
+          <div className="mt-1 flex flex-wrap items-end justify-between gap-2 sm:gap-3">
+            <p className={cn("min-w-0 font-display text-[17px] font-extrabold leading-none tracking-[-0.03em] tnum sm:text-[19px]", isDark ? "text-ivory" : "text-foreground")}>
               <span className="break-words">{formatMAD(dailyPrice)}</span>
               <span className={cn("ms-1 align-middle text-[11px] font-medium tracking-normal", isDark ? "text-on-night-faint" : "text-foreground-faint")}>/ jour</span>
             </p>
             <span
               className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-[11.5px] font-semibold transition-colors duration-200 sm:px-3.5 sm:py-2 sm:text-[12.5px]",
+                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors duration-200 sm:px-3.5 sm:py-1.5 sm:text-[12.5px]",
                 bookable ? "bg-red text-white group-hover:bg-red-deep" : isDark ? "border border-white/15 text-ivory" : "border border-border-strong text-foreground"
               )}
             >
@@ -285,7 +283,7 @@ function UnifiedVehicleCard({
           </div>
           {/* Optional total for search results — does not break hierarchy, just extra transparency */}
           {pricing?.totalTTC && pricing?.days && (
-            <p className={cn("mt-2 text-[11px] font-medium tnum", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
+            <p className={cn("mt-1.5 text-[11px] font-medium tnum", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
               {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.totalTTC)} TTC
             </p>
           )}

@@ -15,9 +15,11 @@ const ADDRESS = "12 Bd Mohammed V, Casablanca";
 /**
  * Footer — conclusion de l'expérience de marque.
  *
- * Encre profonde, filet rouge unique (signature), lockup identique à
- * l'en-tête, quatre colonnes denses et un bas de page qui ne répète pas
- * les liens déjà présents. Aucun vide décoratif.
+ * Même fond clair que le reste du site : l'encre est réservée à
+ * l'en-tête et aux bannières. Le logo passe donc sur sa pastille
+ * (`variant="plaque"`), seul traitement prévu pour un fond clair.
+ * Quatre colonnes denses, un bas de page qui ne répète pas les liens
+ * déjà présents. Aucun vide décoratif.
  */
 export function Footer({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
@@ -46,25 +48,25 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   ].filter((l) => Boolean(l.value));
 
   const colTitle =
-    "text-[10.5px] font-semibold uppercase tracking-[0.18em] text-on-night-faint";
+    "text-[10.5px] font-semibold uppercase tracking-[0.18em] text-foreground-faint";
   const colLink =
-    "inline-flex py-1 text-[13px] leading-6 text-on-night-soft transition-colors duration-200 hover:text-ivory";
+    "inline-flex py-1 text-[13px] leading-6 text-foreground-soft transition-colors duration-200 hover:text-red-deep";
 
   return (
-    <footer className="bg-ink text-ivory">
+    <footer className="border-t border-border bg-background text-foreground">
       {/* Filet de séparation : la signature rouge est portée par
           l'en-tête, permanente — le pied ne la répète pas. */}
-      <div className="h-px w-full bg-white/[0.08]" aria-hidden="true" />
+      <div className="h-px w-full bg-border" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
           {/* Marque */}
           <div className="col-span-2 min-w-0 md:col-span-1">
-            <BrandLockup name={name} variant="bare" priority={false} />
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-on-night-faint">
+            <BrandLockup name={name} variant="plaque" priority={false} />
+            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground-faint">
               {t.common.locationPremium}
             </p>
-            <p className="mt-4 max-w-xs text-[13px] leading-6 text-on-night-soft">{t.hero.subtitle}</p>
+            <p className="mt-4 max-w-xs text-[13px] leading-6 text-foreground-soft">{t.hero.subtitle}</p>
             <div className="mt-6">
               <WhatsAppQr size={72} phone={phone} showHint={false} />
             </div>
@@ -101,32 +103,32 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           {/* Coordonnées */}
           <div className="col-span-2 min-w-0 md:col-span-1">
             <h2 className={colTitle}>{t.contact.coordinates}</h2>
-            <ul className="mt-3 space-y-2.5 text-[13px] text-on-night-soft">
+            <ul className="mt-3 space-y-2.5 text-[13px] text-foreground-soft">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
+                <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="leading-6 transition-colors duration-200 hover:text-ivory"
+                  className="leading-6 transition-colors duration-200 hover:text-red-deep"
                 >
                   {address}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
-                <a href={`tel:${phone}`} dir="ltr" className="tabular-nums transition-colors duration-200 hover:text-ivory">
+                <Phone className="h-3.5 w-3.5 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
+                <a href={`tel:${phone}`} dir="ltr" className="tabular-nums transition-colors duration-200 hover:text-red-deep">
                   {phone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Mail className="h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
-                <a href={`mailto:${email}`} className="min-w-0 break-all transition-colors duration-200 hover:text-ivory">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
+                <a href={`mailto:${email}`} className="min-w-0 break-all transition-colors duration-200 hover:text-red-deep">
                   {email}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Clock className="h-3.5 w-3.5 shrink-0 text-on-night-faint" strokeWidth={1.8} aria-hidden="true" />
+                <Clock className="h-3.5 w-3.5 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
                 <span className="tabular-nums">8h – 20h</span>
               </li>
             </ul>
@@ -134,15 +136,15 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         </div>
 
         {/* Bas de page — une ligne, deux hiérarchies. */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <p className="text-[11.5px] text-on-night-faint">
+        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <p className="text-[11.5px] text-foreground-faint">
             © {new Date().getFullYear()} {name}. {t.common.allRights}
           </p>
           {legal.length > 0 && (
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] uppercase tracking-[0.06em] text-on-night-faint">
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10.5px] uppercase tracking-[0.06em] text-foreground-faint">
               {legal.map((l) => (
                 <span key={l.label} dir="ltr" className="tabular-nums">
-                  <span className="text-on-night-faint">{l.label}</span> {l.value}
+                  <span className="text-foreground-faint">{l.label}</span> {l.value}
                 </span>
               ))}
             </p>

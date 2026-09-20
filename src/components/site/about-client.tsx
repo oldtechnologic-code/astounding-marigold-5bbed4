@@ -14,7 +14,7 @@ export function AboutClient() {
     <>
       <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.desc} />
 
-      <section className="bg-warm-white py-11 sm:py-14 lg:py-20">
+      <section className="bg-background py-11 sm:py-14 lg:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.about.sectionEyebrow}
@@ -25,7 +25,7 @@ export function AboutClient() {
             {t.about.values.map((v, idx) => {
               const Icon = valueIcons[idx];
               return (
-                <div key={idx} className="bg-surface p-6 transition-colors duration-300 hover:bg-ivory/50 sm:p-7">
+                <div key={idx} className="bg-surface p-6 transition-colors duration-300 hover:bg-surface-muted/50 sm:p-7">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-warm-white text-foreground">
                     {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}
                   </span>

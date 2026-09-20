@@ -1,0 +1,138 @@
+#!/usr/bin/env node
+/**
+ * Vérification WCAG 2.1 du système de couleurs AHMED-RED-CARS.
+ *
+ *   node scripts/check-contrast.mjs
+ *
+ * Le script ne lit PAS le CSS : il porte la même table de tokens que
+ * `src/app/globals.css` (@theme) et vérifie chaque couple texte/fond
+ * réellement utilisé sur le site. C'est l'outil qui a servi à choisir le
+ * rouge bordeaux et le fond unique — à relancer après toute modification
+ * de la palette.
+ *
+ * Seuils : 4,5:1 texte normal, 3:1 texte « large » (>= 24px, ou >= 18,66px
+ * en gras) et éléments d'interface.
+ */
+
+const TOKENS = {
+  // Marque — rouge bordeaux (rôles)
+  red: "#8c1524",
+  "red-deep": "#6a0f1b",
+  "red-lift": "#f2a8ae",
+  "red-true": "#8c1524",
+  "red-soft": "#f4e7e9",
+
+  // Fonds clairs — un seul registre
+  background: "#ffffff",
+  surface: "#ffffff",
+  "surface-muted": "#f4f4f5",
+  "warm-white": "#fafafa",
+
+  // Fonds d'encre — en-tête et bannière uniquement
+  ink: "#08080a",
+  graphite: "#101014",
+  charcoal: "#1a1a1f",
+
+  // Texte
+  foreground: "#16151a",
+  "foreground-soft": "#55525a",
+  "foreground-faint": "#6a676f",
+  ivory: "#fafafa",
+  "on-night-soft": "#b6b4b1",
+  "on-night-faint": "#94918d",
+  border: "#e4e4e7",
+  "border-strong": "#d4d4d8",
+
+  // États
+  ok: "#1f7449",
+  "ok-bg": "#e8f2ec",
+  amber: "#8a6012",
+  "amber-bg": "#f7efdd",
+  danger: "#b3121f",
+  "danger-bg": "#f7e9e7",
+  info: "#33556b",
+  "info-bg": "#ebf1f5",
+  violet: "#54508a",
+  "violet-bg": "#efeff6",
+  white: "#ffffff",
+};
+
+/** paires [texte, fond, seuil, usage] */
+const PAIRS = [
+  // Accent bordeaux
+  ["white", "red", 4.5, "bouton CTA : blanc sur bordeaux"],
+  ["red", "background", 4.5, "lien / total TTC : bordeaux sur blanc"],
+  ["red", "surface-muted", 4.5, "lien : bordeaux sur gris très clair"],
+  ["red", "red-soft", 4.5, "texte accent sur teinte bordeaux"],
+  ["red-deep", "background", 4.5, "survol de lien / eyebrow : bordeaux profond sur blanc"],
+  ["red-lift", "ink", 4.5, "accent levé sur encre (sections sombres)"],
+  ["red-lift", "charcoal", 4.5, "accent levé sur carte d'encre"],
+
+  // Encre sur clair
+  ["foreground", "background", 4.5, "texte principal sur fond de page"],
+  ["foreground-soft", "background", 4.5, "texte secondaire sur fond de page"],
+  ["foreground-faint", "background", 4.5, "mentions / libellés sur fond de page"],
+  ["foreground-soft", "surface-muted", 4.5, "texte secondaire sur pastille"],
+  ["foreground-faint", "surface-muted", 4.5, "mention sur pastille"],
+  ["foreground", "warm-white", 4.5, "texte sur encart gris"],
+
+  // Ivoire sur encre
+  ["ivory", "ink", 4.5, "texte sur en-tête / bannière"],
+  ["on-night-soft", "ink", 4.5, "texte secondaire sur encre"],
+  ["on-night-faint", "ink", 4.5, "mention sur encre"],
+  ["ivory", "charcoal", 4.5, "texte sur carte sombre"],
+  ["on-night-soft", "charcoal", 4.5, "texte secondaire sur carte sombre"],
+  ["on-night-faint", "charcoal", 4.5, "mention sur carte sombre"],
+  ["white", "ink", 4.5, "blanc sur encre"],
+
+  // États
+  ["ok", "background", 4.5, "statut disponible"],
+  ["amber", "background", 4.5, "caution / avertissement"],
+  ["danger", "background", 4.5, "erreur de saisie"],
+  ["white", "red-deep", 4.5, "bouton au survol"],
+
+  // Pastilles d'état (texte sur sa propre teinte de fond)
+  ["ok", "ok-bg", 4.5, "badge disponible"],
+  ["amber", "amber-bg", 4.5, "encart caution"],
+  ["danger", "danger-bg", 4.5, "encart erreur"],
+  ["info", "info-bg", 4.5, "badge info / en location"],
+  ["violet", "violet-bg", 4.5, "badge réservé"],
+  ["red-deep", "red-soft", 4.5, "badge accent"],
+];
+
+function channel(v) {
+  const c = v / 255;
+  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance(hex) {
+  const h = hex.replace("#", "");
+  const n = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
+  const r = parseInt(n.slice(0, 2), 16);
+  const g = parseInt(n.slice(2, 4), 16);
+  const b = parseInt(n.slice(4, 6), 16);
+  return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+}
+
+export function ratio(a, b) {
+  const la = luminance(a);
+  const lb = luminance(b);
+  const [hi, lo] = la > lb ? [la, lb] : [lb, la];
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+let failures = 0;
+const rows = [];
+for (const [fg, bg, min, usage] of PAIRS) {
+  const r = ratio(TOKENS[fg], TOKENS[bg]);
+  const pass = r >= min;
+  if (!pass) failures += 1;
+  rows.push(
+    `${pass ? "OK  " : "FAIL"}  ${r.toFixed(2).padStart(6)}:1  (min ${min})  ` +
+      `${TOKENS[fg]} sur ${TOKENS[bg]}  ${fg}/${bg} — ${usage}`,
+  );
+}
+
+console.log(rows.join("\n"));
+console.log(`\n${PAIRS.length - failures}/${PAIRS.length} paires conformes WCAG AA.`);
+process.exit(failures === 0 ? 0 : 1);

@@ -19,7 +19,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
   const selected = parseSelectedOptions(reservation?.options ?? null, t);
 
   return (
-    <section className="bg-warm-white pb-20 pt-28 sm:pt-32 lg:pb-28">
+    <section className="bg-background pb-20 pt-28 sm:pt-32 lg:pb-28">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         {/* Statut */}
         <div className="text-center">
@@ -51,7 +51,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
 
             <div className="panel mt-5 overflow-hidden">
               {/* Véhicule */}
-              <div className="flex items-center gap-4 border-b border-border bg-ivory/50 px-6 py-5">
+              <div className="flex items-center gap-4 border-b border-border bg-surface-muted/60 px-6 py-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface">
                   <Car className="h-5 w-5 text-foreground" strokeWidth={1.9} />
                 </span>
@@ -99,8 +99,8 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
             </div>
 
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-ivory hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.viewFleet}</Link>
-              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(143,11,21,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
+              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-surface-muted hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.viewFleet}</Link>
+              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
             </div>
           </div>
         ) : (
