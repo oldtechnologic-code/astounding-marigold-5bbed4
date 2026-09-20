@@ -1,0 +1,86 @@
+diff --git a/src/components/views/inspection-form.tsx b/src/components/views/inspection-form.tsx
+index 1f7155a..67ce011 100644
+--- a/src/components/views/inspection-form.tsx
++++ b/src/components/views/inspection-form.tsx
+@@ -399,12 +399,20 @@ function FuelGauge({ level, onChange }: { level: number; onChange: (l: number) =
+ }
+ 
+ // ============ Composant: Upload photo (base64) ============
++// Import depuis la galerie / les fichiers du mobile OU l'explorateur du desktop,
++// avec la caméra proposée en plus par le système (jamais imposée).
+ function PhotoUploader({ onPhoto, photo }: { onPhoto: (p?: string) => void; photo?: string }) {
+   const inputRef = useRef<HTMLInputElement>(null);
+ 
+   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+     const file = e.target.files?.[0];
++    // On vide le champ : re-sélectionner le même fichier redéclenche bien onChange.
++    e.target.value = "";
+     if (!file) return;
++    if (!file.type.startsWith("image/")) {
++      toast.error("Fichier non image — choisissez une photo");
++      return;
++    }
+     if (file.size > 2_000_000) {
+       toast.error("Image trop volumineuse (max 2MB)");
+       return;
+@@ -413,12 +421,16 @@ function PhotoUploader({ onPhoto, photo }: { onPhoto: (p?: string) => void; phot
+     reader.onloadend = () => {
+       onPhoto(reader.result as string);
+     };
++    reader.onerror = () => toast.error("Lecture de l'image impossible — réessayez");
+     reader.readAsDataURL(file);
+   };
+ 
+   return (
+     <>
+-      <input ref={inputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
++      {/* SANS attribut `capture` : c'était lui qui ouvrait la caméra d'office.
++          Mobile  → le système propose Galerie / Fichiers / Appareil photo.
++          Desktop → l'explorateur de fichiers s'ouvre normalement. */}
++      <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
+       {photo ? (
+         <div className="relative h-9 w-9">
+           <img src={photo} alt="" className="h-9 w-9 rounded object-cover" />
+diff --git a/src/components/views/vehicles-view.tsx b/src/components/views/vehicles-view.tsx
+index d8cb6d5..b6f2cc3 100644
+--- a/src/components/views/vehicles-view.tsx
++++ b/src/components/views/vehicles-view.tsx
+@@ -871,13 +871,18 @@ function HistoryStat({ label, value, icon: Icon, color, bg }: { label: string; v
+ }
+ 
+ // ============ Composant: Upload photo depuis stockage local ============
++// Import depuis la galerie / les fichiers du mobile OU l'explorateur du desktop,
++// avec la caméra proposée en plus par le système (jamais imposée).
+ function VehiclePhotoInput({ initialPhoto, onChange }: { initialPhoto: string; onChange: (dataUrl: string) => void }) {
+   const [photo, setPhoto] = useState(initialPhoto);
+   const inputRef = useRef<HTMLInputElement>(null);
+ 
+   const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
+     const file = e.target.files?.[0];
++    // On vide le champ : re-sélectionner le même fichier redéclenche bien onChange.
++    e.target.value = "";
+     if (!file) return;
++    if (!file.type.startsWith("image/")) { toast.error("Fichier non image — choisissez une photo"); return; }
+     if (file.size > 5_000_000) { toast.error("Image trop volumineuse (max 5MB)"); return; }
+     const reader = new FileReader();
+     reader.onloadend = () => {
+@@ -885,6 +890,7 @@ function VehiclePhotoInput({ initialPhoto, onChange }: { initialPhoto: string; o
+       setPhoto(dataUrl);
+       onChange(dataUrl);
+     };
++    reader.onerror = () => toast.error("Lecture de l'image impossible — réessayez");
+     reader.readAsDataURL(file);
+   };
+ 
+@@ -906,7 +912,10 @@ function VehiclePhotoInput({ initialPhoto, onChange }: { initialPhoto: string; o
+           <Car className="h-6 w-6 text-muted-foreground/40" />
+         </div>
+       )}
+-      <input ref={inputRef} type="file" accept="image/*" capture="environment" onChange={handleFile} className="hidden" />
++      {/* SANS attribut `capture` : c'était lui qui ouvrait la caméra d'office.
++          Mobile  → le système propose Galerie / Fichiers / Appareil photo.
++          Desktop → l'explorateur de fichiers s'ouvre normalement. */}
++      <input ref={inputRef} type="file" accept="image/*" onChange={handleFile} className="hidden" />
+       <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => inputRef.current?.click()}>
+         <Upload className="h-3.5 w-3.5" /> {photo ? "Changer" : "Importer"}
+       </Button>
