@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AHMED RED CAR — Comparatif fonds du héro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#8c1524; --ink:#08080a; --ivory:#fafafa;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--ivory);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .page-head{max-width:1100px;margin:0 auto;padding:48px 20px 8px}
+  .page-head h1{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(1.6rem,4vw,2.4rem);letter-spacing:-.03em}
+  .page-head p{margin-top:10px;font-size:14.5px;line-height:1.65;color:#52525b;max-width:70ch}
+  .page-head .tag{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+  .page-head .tag::before{content:"";width:20px;height:2px;background:var(--red)}
+  .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 90px;display:flex;flex-direction:column;gap:64px}
+  .opt-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:14px}
+  .opt-head .num{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .opt-head h2{font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:clamp(1.15rem,2.6vw,1.5rem);letter-spacing:-.02em}
+  .opt-head code{margin-left:auto;font-size:11.5px;color:#71717a;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:6px;padding:3px 8px}
+  /* ---- Mock du héro : réplique exacte de la section réelle ---- */
+  .hero-mock{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:#fff;
+    min-height:560px;height:min(72vh,740px);border-radius:14px;
+    box-shadow:0 24px 60px -30px rgba(8,8,10,.45)}
+  .hero-mock img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%}
+  @media (min-width:640px){ .hero-mock img.bg{object-position:50% 40%} }
+  @media (min-width:1024px){ .hero-mock img.bg{object-position:50% 35%} }
+  .hero-mock .veil{position:absolute;inset:0;background:rgba(8,8,10,.34)}
+  .hero-mock .content{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px 20px 120px}
+  .eyebrow{display:flex;align-items:center;gap:10px;font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+  .eyebrow .dash{width:20px;height:2px;background:var(--red);flex-shrink:0}
+  .title{margin-top:20px;font-family:Manrope,Inter,sans-serif;font-weight:800;line-height:.94;letter-spacing:-.04em;
+    font-size:clamp(2.25rem,9.2vw,2.95rem);max-width:12ch;text-wrap:balance}
+  @media (min-width:640px){ .title{font-size:clamp(2.6rem,5.4vw,3.5rem);max-width:14ch} }
+  @media (min-width:1024px){ .title{font-size:3.75rem} }
+  .sub{margin-top:20px;display:flex;align-items:center;justify-content:center;gap:14px;font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  .sub .filet{width:24px;height:1px;background:rgba(140,21,36,.85);flex-shrink:0}
+  @media (min-width:640px){ .sub{font-size:11px;letter-spacing:.24em} .sub .filet{width:32px} }
+  .cta{margin-top:32px;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 36px;border-radius:999px;background:#fff;color:var(--ink);font-size:15px;font-weight:700;letter-spacing:-.01em;text-decoration:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.42)}
+  .badge{position:absolute;z-index:3;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(8,8,10,.72);border:1px solid rgba(255,255,255,.16);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;backdrop-filter:blur(6px)}
+  .badge .dot{width:7px;height:7px;border-radius:50%;background:var(--red)}
+  .badge.star{background:rgba(140,21,36,.88)}
+  /* ---- Sous le mock : photo entière + notes ---- */
+  .below{display:grid;gap:18px;margin-top:18px;grid-template-columns:1fr}
+  @media (min-width:900px){ .below{grid-template-columns:1.15fr 1fr;align-items:start} }
+  .below img{width:100%;border-radius:12px;border:1px solid #e4e4e7;display:block}
+  .notes{font-size:13.5px;line-height:1.7;color:#3f3f46}
+  .notes strong{font-weight:700;color:var(--ink)}
+  .notes ul{margin:10px 0 0 18px;display:flex;flex-direction:column;gap:6px}
+  .notes li::marker{color:var(--red)}
+  footer{border-top:1px solid #e4e4e7;padding:26px 20px 60px;text-align:center;font-size:12px;color:#71717a}
+</style>
+</head>
+<body>
+
+<header class="page-head">
+  <span class="tag">AHMED RED CAR · Location de voitures</span>
+  <h1>Comparatif — fonds du héro « location de voitures »</h1>
+  <p>Chaque encadré reproduit fidèlement la section héro du site (voile d'encre 34 %, titre, slogan et CTA réels,
+     cadrage desktop <em>object-position 50 % 35 %</em>). En dessous : la photo entière et ses points forts.
+     Choisissez l'option à appliquer comme image de fond principale.</p>
+  <p style="margin-top:8px;font-size:13.5px;color:#3f3f46"><strong style="color:#8c1524">Série 5-8 :</strong> scènes de
+     livraison au client en <strong>Peugeot 208 noire</strong> (feux trois griffes, lion Peugeot), style reportage —
+     lumière naturelle, instant saisi sur le vif, piétons et plaques marocaines réalistes.</p>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ ACTUELLE ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Référence</span>
+      <h2>Fond actuel — coucher de soleil, véhicules stationnés</h2>
+      <code>hero-rabat-sunset.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge"><span class="dot"></span>En ligne aujourd'hui</span>
+      <img class="bg" src="../hero-rabat-sunset.jpg" alt="Fond actuel : deux voitures stationnées au coucher du soleil à Rabat">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="../hero-rabat-sunset.jpg" alt="Photo entière du fond actuel">
+      <div class="notes">
+        <strong>Pourquoi le changer :</strong>
+        <ul>
+          <li>Deux voitures stationnées : lecture « concession / parking », aucun code de la location.</li>
+          <li>Aucune clé, aucun geste de remise, aucun bagage : le service n'est pas raconté.</li>
+          <li>Image portrait (896×1200) : fort recadrage sur écrans larges.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 1 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 1</span>
+      <h2>La remise des clés</h2>
+      <code>rental-hero-1-remise-cles.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge star">★ Coup de cœur</span>
+      <img class="bg" src="rental-hero-1-remise-cles.jpg" alt="Agent remettant les clés à une cliente devant une berline noire, tour Hassan au coucher du soleil">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-1-remise-cles.jpg" alt="Photo entière : remise des clés">
+      <div class="notes">
+        <strong>Le signal le plus explicite :</strong> le geste universel de la location — l'agent tend les clés (porte-clé rouge, écho du logo) à la cliente.
+        <ul>
+          <li>Storytelling de service : accueil humain, premium, confiance.</li>
+          <li>Lisible même recadrée en mobile : le geste reste centré.</li>
+          <li>Tour Hassan, Mausolée et pont à haubans : ancrage Rabat conservé.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 2 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 2</span>
+      <h2>Clés en main, flotte en arrière-plan</h2>
+      <code>rental-hero-2-cles-flotte.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge"><span class="dot"></span>Option 2</span>
+      <img class="bg" src="rental-hero-2-cles-flotte.jpg" alt="Main tenant un clé télécommande à porte-clé rouge devant trois voitures de location alignées">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-2-cles-flotte.jpg" alt="Photo entière : clés et flotte">
+      <div class="notes">
+        <strong>Double code de la location :</strong> la télécommande tendue vers le visiteur + la flotte alignée (noire, grise, rouge).
+        <ul>
+          <li>Porte-clé cuir rouge : signature de marque AHMED RED CAR.</li>
+          <li>Profondeur de champ publicitaire, centre dégagé pour le titre.</li>
+          <li>Attention : en mobile très étroit, la main sort partiellement du cadre.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 3 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 3</span>
+      <h2>Flotte prête au départ & bagages</h2>
+      <code>rental-hero-3-flotte-bagages.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge"><span class="dot"></span>Option 3</span>
+      <img class="bg" src="rental-hero-3-flotte-bagages.jpg" alt="Trois voitures alignées, coffre ouvert et voyageuse chargeant une valise, front de mer de Rabat au coucher du soleil">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-3-flotte-bagages.jpg" alt="Photo entière : flotte et bagages">
+      <div class="notes">
+        <strong>Le départ en voyage :</strong> coffre ouvert, valise chargée, trois catégories de véhicules (citadine, SUV, berline).
+        <ul>
+          <li>Raconte « choisissez, chargez, partez » — idéal location + road trip.</li>
+          <li>Scène centrée : reste lisible sur tous les recadrages, mobile inclus.</li>
+          <li>Ciel dégagé au-dessus : contraste optimal pour le titre blanc.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 4 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 4</span>
+      <h2>Éditorial — clés sur le capot</h2>
+      <code>rental-hero-4-cles-capot.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge"><span class="dot"></span>Option 4</span>
+      <img class="bg" src="rental-hero-4-cles-capot.jpg" alt="Berline noire premium au crépuscule, clés à porte-clé rouge posées sur le capot, tour Hassan illuminée">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-4-cles-capot.jpg" alt="Photo entière : clés sur le capot">
+      <div class="notes">
+        <strong>Le plus premium :</strong> berline glossy au crépuscule, clés posées sur le capot comme une invitation.
+        <ul>
+          <li>Ambiance catalogue luxe, cohérente avec « Luxe, Transparence, Sérénité ».</li>
+          <li>Code location plus discret : la clé se découvre au second regard.</li>
+          <li>Sur écran large, le CTA blanc peut recouvrir partiellement la clé.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 5 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 5 · Nouveau</span>
+      <h2>Livraison devant l'hôtel — Peugeot 208</h2>
+      <code>rental-hero-5-livraison-hotel.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge star">★ Appliquée au site</span>
+      <img class="bg" src="rental-hero-5-livraison-hotel.jpg" alt="Agent remettant les clés d'une Peugeot 208 noire à un couple devant un hôtel, avenue des palmiers et tour Hassan">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-5-livraison-hotel.jpg" alt="Photo entière : livraison devant l'hôtel">
+      <div class="notes">
+        <strong>Reportage authentique :</strong> rire saisi sur le vif, circulation et piétons réels en arrière-plan, colonne zellige et lanternes marocaines.
+        <ul>
+          <li>Peugeot 208 noire reconnaissable : feux trois griffes, lion Peugeot.</li>
+          <li>Scène de livraison claire : agent → couple de clients.</li>
+          <li>Avenue des palmiers + tour Hassan : ancrage Rabat immédiat.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 6 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 6 · Nouveau</span>
+      <h2>Livraison à domicile, en famille</h2>
+      <code>rental-hero-6-livraison-villa.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge"><span class="dot"></span>Option 6</span>
+      <img class="bg" src="rental-hero-6-livraison-villa.jpg" alt="Poignée de main et remise des clés d'une Peugeot 208 noire devant une villa au crépuscule, famille installant un enfant">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-6-livraison-villa.jpg" alt="Photo entière : livraison à domicile">
+      <div class="notes">
+        <strong>Le service qui vient à vous :</strong> poignée de main, clé tendue, mère et enfant qui s'installent — la livraison à domicile racontée en un instant.
+        <ul>
+          <li>Peugeot 208 noire, badge 208 visible sur le capot.</li>
+          <li>Crépuscule bleu-ambre intime : différenciant vs golden hour classique.</li>
+          <li>Cible familles / clientèle locale : très incarné.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 7 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 7 · Nouveau</span>
+      <h2>Porte ouverte sur l'esplanade</h2>
+      <code>rental-hero-7-porte-ouverte.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge"><span class="dot"></span>Option 7</span>
+      <img class="bg" src="rental-hero-7-porte-ouverte.jpg" alt="Cliente en trench s'approchant d'une Peugeot 208 noire porte ouverte, agent tenant les clés, esplanade du Bouregreg au coucher du soleil">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-7-porte-ouverte.jpg" alt="Photo entière : porte ouverte">
+      <div class="notes">
+        <strong>« Montez, tout est prêt » :</strong> la cliente marche vers la 208 porte ouverte, l'agent présente la clé à porte-clé rouge.
+        <ul>
+          <li>Promeneurs en djellaba au loin : authenticité marocaine.</li>
+          <li>Tour Hassan, Mausolée et pont à haubans : trio de landmarks complet.</li>
+          <li>Ciel dramatique : fort caractère éditorial.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ OPTION 8 ============ -->
+  <section>
+    <div class="opt-head">
+      <span class="num">Option 8 · Nouveau</span>
+      <h2>Poignée de main & coffre chargé</h2>
+      <code>rental-hero-8-poignee-main.jpg</code>
+    </div>
+    <div class="hero-mock">
+      <span class="badge star">★ Touche réelle</span>
+      <img class="bg" src="rental-hero-8-poignee-main.jpg" alt="Poignée de main entre agent et cliente au coffre ouvert d'une Peugeot 208, valises chargées, plaque marocaine, tour Hassan au coucher du soleil">
+      <div class="veil"></div>
+      <div class="content">
+        <p class="eyebrow"><span class="dash"></span>Location de voiture à Rabat et Salé, en toute simplicité.</p>
+        <h2 class="title">Votre voyage commence ici.</h2>
+        <p class="sub"><span class="filet"></span><span>Luxe, Transparence, Sérénité.</span><span class="filet"></span></p>
+        <a class="cta" href="#">RÉSERVER →</a>
+      </div>
+    </div>
+    <div class="below">
+      <img src="rental-hero-8-poignee-main.jpg" alt="Photo entière : poignée de main et coffre">
+      <div class="notes">
+        <strong>Le deal conclu, le départ lancé :</strong> poignée de main sincère, clé à porte-clé rouge tendue, valises déjà dans le coffre.
+        <ul>
+          <li>Plaque marocaine au format réel (89140-A-11) : crédibilité maximale.</li>
+          <li>Peugeot 208 noire, badge 208 visible ; piétons du front de mer en fond.</li>
+          <li>Composition centrée robuste : lisible du mobile au desktop.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>AHMED RED CAR — comparatif généré le 20/09/2026 · images dans <code>public/proposals/</code></footer>
+
+</body>
+</html>

@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import heroRabatSunset from "@public/hero-rabat-sunset.jpg";
+import heroLivraison208 from "@public/hero-livraison-208.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -36,8 +36,9 @@ import { vehicleSlug } from "@/lib/utils";
 
 // ============================================================
 // HERO — PREMIUM AUTOMOTIVE STANDARD
-// Photographie conservée, voile uniforme subtil, coupe franche,
-// transition franche vers le blanc du site.
+// Photographie « livraison au client » : Peugeot 208 noire remise
+// par l'agent à un couple devant un hôtel de Rabat (touche réelle).
+// Voile uniforme subtil, coupe franche, transition vers le blanc.
 // Mobile-first : 320 → 430 optimisé, desktop cohérent.
 // ============================================================
 export function Hero() {
@@ -47,10 +48,10 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-ink text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]">
       {/* Fond couleur dominante pendant chargement — évite flash blanc */}
-      <div className="absolute inset-0 bg-[#9a7e6d]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#c2a17c]" aria-hidden="true" />
       <Image
-        src={heroRabatSunset}
-        alt="Peugeot 208 noire à gauche et Seat Ateca gris foncé à droite sur l'avenue du Bouregreg à Rabat au coucher du soleil — Tour Hassan illuminée, Mausolée Mohammed V toit vert, pont à haubans, pavés mouillés reflets dorés — prêtes au départ, ambiance voyage premium"
+        src={heroLivraison208}
+        alt="Agent en costume bleu marine remettant les clés à porte-clé rouge à un couple souriant devant leur Peugeot 208 noire, garée devant un hôtel aux colonnes zellige à Rabat — avenue des palmiers, tour Hassan illuminée, circulation et piétons au coucher du soleil — livraison du véhicule au client"
         fill
         priority
         fetchPriority="high"
