@@ -4,7 +4,8 @@ import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import heroLivraison208 from "@public/hero-livraison-208.jpg";
+import heroArcheMobile from "@public/hero-arche-208-corsa-mobile.jpg";
+import heroArcheDesktop from "@public/hero-arche-208-corsa.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -36,11 +37,14 @@ import { vehicleSlug } from "@/lib/utils";
 
 // ============================================================
 // HERO — PREMIUM AUTOMOTIVE STANDARD
-// Photographie « livraison au client » (variante crépuscule) :
-// Peugeot 208 noire remise par l'agent à un couple devant un hôtel
-// de Rabat, lanternes allumées (touche réelle / reportage).
-// Voile uniforme subtil, coupe franche, transition vers le blanc.
-// Mobile-first : 320 → 430 optimisé, desktop cohérent.
+// Photographie « arche mauresque » : Peugeot 208 noire 2025 et
+// Opel Corsa grise 2025 sous arche sculptée, soleil couchant
+// à travers l'arche — Rabat.
+// Mobile-first : composition portrait (3:4) par défaut sur
+// mobile, composition paysage (16:9) à partir de lg.
+// Voile uniforme subtil (un peu plus dense sur mobile où le
+// centre du portrait est plus lumineux), coupe franche,
+// transition vers le blanc.
 // ============================================================
 export function Hero() {
   const { t } = useI18n();
@@ -49,26 +53,38 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-ink text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]">
       {/* Fond couleur dominante pendant chargement — évite flash blanc */}
-      <div className="absolute inset-0 bg-[#484141]" aria-hidden="true" />
-      {/* La photo est panoramique : `cover` recadrait fortement ses côtés
-          dans le hero vertical des téléphones. On conserve toute la scène
-          sur mobile, puis on reprend le cadrage plein écran sur desktop. */}
+      <div className="absolute inset-0 bg-[#3a2f25]" aria-hidden="true" />
+      {/* Mobile-first : la scène existe en deux compositions.
+          Portrait (3:4) par défaut — l'arche encadre les deux véhicules
+          sans recadrage latéral sur mobile ; paysage (16:9) pleine
+          largeur à partir de lg, lazy (non téléchargé sur mobile). */}
       <Image
-        src={heroLivraison208}
-        alt="Au crépuscule devant un hôtel aux colonnes zellige et lanternes allumées, un agent en costume bleu marine tend les clés à porte-clé rouge à un couple marchant vers leur Peugeot 208 noire phares allumés — tour Hassan illuminée, palmiers, pavé mouillé reflétant les lumières — livraison du véhicule au client à Rabat"
+        src={heroArcheMobile}
+        alt="Au coucher du soleil sous une arche mauresque sculptée, une Peugeot 208 noire 2025 et une Opel Corsa grise 2025 garées sur un parvis pavé — tour Hassan et palmiers visibles à travers l'arche, Rabat"
         fill
         priority
         fetchPriority="high"
         quality={74}
         sizes="100vw"
         placeholder="blur"
-        className="absolute inset-0 h-full w-full object-contain object-center lg:object-cover lg:object-[50%_35%] xl:object-[50%_32%]"
+        className="absolute inset-0 h-full w-full object-cover object-center lg:hidden"
+      />
+      <Image
+        src={heroArcheDesktop}
+        alt="Au coucher du soleil sous une arche mauresque sculptée, une Peugeot 208 noire 2025 et une Opel Corsa grise 2025 garées sur un parvis pavé — tour Hassan et palmiers visibles à travers l'arche, Rabat"
+        fill
+        quality={74}
+        loading="lazy"
+        sizes="(min-width: 1024px) 100vw, 0px"
+        className="absolute inset-0 hidden h-full w-full object-cover object-[50%_45%] lg:block xl:object-[50%_48%]"
       />
 
       {/* Voile uniforme subtil — lisibilité sans dénaturer la photo.
-          Pas de gradient visible, pas de fade vers le bas. */}
+          Un peu plus dense sur mobile : le centre du portrait
+          (ouverture de l'arche, ciel doré) est plus lumineux
+          derrière le titre. Pas de gradient, pas de fade. */}
       <div
-        className="absolute inset-0 bg-[rgba(8,8,10,0.34)]"
+        className="absolute inset-0 bg-[rgba(8,8,10,0.42)] lg:bg-[rgba(8,8,10,0.34)]"
         aria-hidden="true"
       />
 
