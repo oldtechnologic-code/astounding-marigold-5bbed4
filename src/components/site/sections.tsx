@@ -36,8 +36,9 @@ import { vehicleSlug } from "@/lib/utils";
 
 // ============================================================
 // HERO — PREMIUM AUTOMOTIVE STANDARD
-// Photographie « livraison au client » : Peugeot 208 noire remise
-// par l'agent à un couple devant un hôtel de Rabat (touche réelle).
+// Photographie « livraison au client » (variante crépuscule) :
+// Peugeot 208 noire remise par l'agent à un couple devant un hôtel
+// de Rabat, lanternes allumées (touche réelle / reportage).
 // Voile uniforme subtil, coupe franche, transition vers le blanc.
 // Mobile-first : 320 → 430 optimisé, desktop cohérent.
 // ============================================================
@@ -48,10 +49,10 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-ink text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]">
       {/* Fond couleur dominante pendant chargement — évite flash blanc */}
-      <div className="absolute inset-0 bg-[#c2a17c]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#484141]" aria-hidden="true" />
       <Image
         src={heroLivraison208}
-        alt="Agent en costume bleu marine remettant les clés à porte-clé rouge à un couple souriant devant leur Peugeot 208 noire, garée devant un hôtel aux colonnes zellige à Rabat — avenue des palmiers, tour Hassan illuminée, circulation et piétons au coucher du soleil — livraison du véhicule au client"
+        alt="Au crépuscule devant un hôtel aux colonnes zellige et lanternes allumées, un agent en costume bleu marine tend les clés à porte-clé rouge à un couple marchant vers leur Peugeot 208 noire phares allumés — tour Hassan illuminée, palmiers, pavé mouillé reflétant les lumières — livraison du véhicule au client à Rabat"
         fill
         priority
         fetchPriority="high"
