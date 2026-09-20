@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import heroArcheMauresque from "@public/hero-arche-mauresque.jpg";
+import heroRabatSunset from "@public/hero-rabat-sunset.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -47,23 +47,23 @@ export function Hero() {
   return (
     <section className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-ink text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]">
       {/* Fond couleur dominante pendant chargement — évite flash blanc */}
-      <div className="absolute inset-0 bg-[#1a1008]" aria-hidden="true" />
+      <div className="absolute inset-0 bg-[#9a7e6d]" aria-hidden="true" />
       <Image
-        src={heroArcheMauresque}
-        alt="Citadine noire garée sous une grande arche mauresque sculptée à Rabat au coucher du soleil — soleil incandescent et palmiers en percée, dallage doré par la lumière rasante, ambiance voyage premium"
+        src={heroRabatSunset}
+        alt="Peugeot 208 noire à gauche et Seat Ateca gris foncé à droite sur l'avenue du Bouregreg à Rabat au coucher du soleil — Tour Hassan illuminée, Mausolée Mohammed V toit vert, pont à haubans, pavés mouillés reflets dorés — prêtes au départ, ambiance voyage premium"
         fill
         priority
         fetchPriority="high"
         quality={74}
         sizes="100vw"
         placeholder="blur"
-        className="absolute inset-0 h-full w-full object-cover object-[58%_58%] sm:object-[56%_55%] lg:object-[55%_50%] xl:object-[55%_48%]"
+        className="absolute inset-0 h-full w-full object-cover object-[50%_42%] sm:object-[50%_40%] lg:object-[50%_35%] xl:object-[50%_32%]"
       />
 
       {/* Voile uniforme subtil — lisibilité sans dénaturer la photo.
           Pas de gradient visible, pas de fade vers le bas. */}
       <div
-        className="absolute inset-0 bg-[rgba(8,8,10,0.28)]"
+        className="absolute inset-0 bg-[rgba(8,8,10,0.34)]"
         aria-hidden="true"
       />
 
