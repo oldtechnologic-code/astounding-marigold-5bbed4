@@ -723,9 +723,12 @@ export function TestimonialsSection() {
               className="w-[85%] max-w-[22rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto"
             >
               <figure className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-soft sm:p-7">
+                {/* Étoiles jaunes — convention universelle des avis (identiques
+                    au témoignage du haut de page). Le rouge reste réservé à
+                    l'action et à la signature de marque. */}
                 <div className="flex items-center gap-0.5" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-red text-red" />
+                    <Star key={i} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
                   ))}
                 </div>
                 <blockquote className="mt-4 flex-1 text-[14px] leading-7 text-foreground-soft">
@@ -821,15 +824,19 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
   ];
 
   return (
-    <section className="bg-ink text-foreground">
+    /* Lame d'encre : tout le texte appartient au REGISTRE SOMBRE
+       (on-night / red-lift / filets blancs). Les jetons clairs
+       (foreground, border, red-deep) sont réservés aux fonds blancs :
+       les employer ici rendait les libellés invisibles. */
+    <section className="bg-ink text-on-night">
       <div>
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
           <Reveal>
-            <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
-              <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
+            <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+              <span className="h-[2px] w-6 shrink-0 bg-red-lift" aria-hidden="true" />
               {t.contact.eyebrow}
             </p>
-            <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2.1rem] lg:text-[2.5rem]">
+            <h2 className="mt-3 max-w-2xl font-display text-[1.75rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-ivory sm:text-[2.1rem] lg:text-[2.5rem]">
               {t.contact.title}
             </h2>
           </Reveal>
@@ -837,27 +844,27 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
           <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-16">
             {/* Coordonnées — registre à filets, une seule hiérarchie. */}
             <Reveal delay={60}>
-              <dl className="border-t border-border">
+              <dl className="border-t border-hairline-strong">
                 {rows.map((r) => (
                   <div
                     key={r.label}
-                    className="flex items-start gap-4 border-b border-border py-4"
+                    className="flex items-start gap-4 border-b border-hairline py-4"
                   >
                     <r.icon
-                      className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-on-night-faint"
                       strokeWidth={1.8}
                       aria-hidden="true"
                     />
-                    <dt className="w-[5.5rem] shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-foreground-faint">
+                    <dt className="w-[5.5rem] shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-on-night-faint">
                       {r.label}
                     </dt>
-                    <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-foreground">
+                    <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-on-night">
                       {r.href ? (
                         <a
                           href={r.href}
                           dir={r.ltr ? "ltr" : undefined}
                           {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="transition-colors hover:text-red-deep"
+                          className="transition-colors hover:text-red-lift"
                         >
                           {r.value}
                         </a>
@@ -872,8 +879,8 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
               </dl>
 
               <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href={`tel:${phone}`} className="inline-flex">
-                  <Button variant="outline" size="md">
+                <a href={`tel:${phone}`} className="inline-flex focus-visible:outline-none">
+                  <Button variant="outline-light" size="md" className="focus-visible:ring-offset-ink">
                     <PhoneCall className="h-4 w-4" strokeWidth={2} />
                     <span dir="ltr" className="tabular-nums">
                       {phone}
@@ -884,7 +891,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-foreground transition-[filter,transform] duration-200 hover:brightness-105 active:scale-[0.98]"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-white transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                 >
                   <WhatsAppGlyph className="h-4 w-4" />
                   WhatsApp
@@ -894,12 +901,12 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
             {/* Livraison — les zones réelles du projet. */}
             <Reveal delay={120}>
-              <div className="rounded-2xl border border-border bg-surface-muted/60 p-6 sm:p-7">
-                <div className="h-[2px] w-10 bg-red-true" aria-hidden="true" />
-                <h3 className="mt-5 font-display text-[19px] font-bold tracking-[-0.02em] text-foreground">
+              <div className="rounded-2xl border border-hairline-strong bg-charcoal p-6 sm:p-7">
+                <div className="h-[2px] w-10 bg-red-lift" aria-hidden="true" />
+                <h3 className="mt-5 font-display text-[19px] font-bold tracking-[-0.02em] text-ivory">
                   {t.contact.deliveryTitle}
                 </h3>
-                <p className="mt-3 text-[13.5px] leading-6 text-foreground-soft">
+                <p className="mt-3 text-[13.5px] leading-6 text-on-night-soft">
                   {t.contact.deliveryDesc}
                 </p>
 
@@ -908,7 +915,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   {t.contact.zones.map((zone) => (
                     <li
                       key={zone}
-                      className="inline-flex items-center rounded-full border border-border bg-surface-muted/60 px-3 py-1.5 text-[11.5px] font-medium text-foreground-soft"
+                      className="inline-flex items-center rounded-full border border-hairline-strong bg-white/[0.05] px-3 py-1.5 text-[11.5px] font-medium text-on-night-soft"
                     >
                       {zone}
                     </li>
@@ -917,7 +924,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
                 <Link
                   href="/contact"
-                  className="link-accent mt-6 inline-flex text-[13.5px]"
+                  className="link-night mt-6 inline-flex text-[13.5px]"
                 >
                   {t.contact.send}
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
@@ -930,22 +937,22 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
               Un seul battement pour finir : un filet, un énoncé, une
               action. Aucun décor, aucun halo. */}
           <Reveal delay={60}>
-            <div className="mt-14 border-t border-border pt-12 sm:mt-16 lg:mt-20 lg:pt-14">
+            <div className="mt-14 border-t border-hairline-strong pt-12 sm:mt-16 lg:mt-20 lg:pt-14">
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
                 <div className="max-w-2xl">
-                  <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-deep">
-                    <span className="h-[2px] w-6 shrink-0 bg-red-true" aria-hidden="true" />
+                  <p className="arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+                    <span className="h-[2px] w-6 shrink-0 bg-red-lift" aria-hidden="true" />
                     {t.finalCta.eyebrow}
                   </p>
-                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-foreground sm:text-[2rem] lg:text-[2.35rem]">
+                  <h3 className="mt-3 font-display text-[1.6rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-ivory sm:text-[2rem] lg:text-[2.35rem]">
                     {t.finalCta.title}
                   </h3>
-                  <p className="mt-3 max-w-xl text-[14px] leading-6 text-foreground-soft sm:text-[15px] sm:leading-7">
+                  <p className="mt-3 max-w-xl text-[14px] leading-6 text-on-night-soft sm:text-[15px] sm:leading-7">
                     {t.finalCta.desc}
                   </p>
                 </div>
                 <div className="shrink-0">
-                                <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-foreground hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full lg:w-auto">
+                                <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-ink disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red-lift/45 h-12 px-7 text-[15px] sm:h-13 w-full lg:w-auto">
                 <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                 {t.finalCta.cta}
               </Link>

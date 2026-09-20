@@ -281,8 +281,8 @@ export function FleetSearchForm() {
                 <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{errors.dropoff}</p>
               )}
               {oneWay && (
-                <p className="flex items-start gap-2 rounded-xl bg-amber-bg px-3 py-2 text-[12px] leading-5 text-amber ring-1 ring-amber-border">
-                  <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+                <p className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-muted px-3.5 py-2.5 text-[12px] leading-5 text-foreground-soft">
+                  <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-red" strokeWidth={2} aria-hidden="true" />
                   {t.booking.oneWayNote}
                 </p>
               )}
@@ -398,8 +398,8 @@ export function FleetSearchForm() {
               </div>
             </dl>
             {oneWay && (
-              <p className="flex items-start gap-2 rounded-xl bg-amber-bg px-3 py-2 text-[12px] leading-5 text-amber ring-1 ring-amber-border">
-                <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
+              <p className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-muted px-3.5 py-2.5 text-[12px] leading-5 text-foreground-soft">
+                <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-red" strokeWidth={2} aria-hidden="true" />
                 {t.booking.oneWayNote}
               </p>
             )}

@@ -766,9 +766,9 @@ export function BookingForm({
                   </div>
                 </dl>
 
-                <div className="mt-3.5 rounded-xl bg-amber-bg px-3.5 py-3 ring-1 ring-amber-border">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-amber"><Gauge className="h-3.5 w-3.5" />Caution</p>
-                  <p className="mt-1 text-[12px] leading-5 text-amber"><strong className="font-bold tabular-nums">{formatMAD(price.depositAmount)}</strong> — {t.booking.returned} · Aucun frais caché</p>
+                <div className="mt-3.5 rounded-xl border border-border bg-surface-muted px-3.5 py-3">
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-red" />Caution</p>
+                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount)}</strong> — {t.booking.returned} · Aucun frais caché</p>
                 </div>
 
                 <div className="mt-4 rounded-xl bg-surface-muted p-3.5">
