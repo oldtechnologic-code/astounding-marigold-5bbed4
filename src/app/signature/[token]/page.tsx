@@ -24,7 +24,7 @@ export default async function SignaturePage({ params }: { params: Params }) {
 
   if (!reference || !reservation) {
     return (
-      <section className="min-h-screen bg-background px-4 py-24 sm:py-32">
+      <section className="min-h-screen bg-background px-4 pt-[calc(var(--header-h)+2rem)] pb-16 sm:pb-20">
         <div className="mx-auto max-w-xl">
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lift">
             <div className="h-1 w-full rule-duo" aria-hidden="true" />

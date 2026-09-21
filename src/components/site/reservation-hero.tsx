@@ -35,12 +35,12 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 h-0.5 rule-duo--night opacity-90" aria-hidden="true" />
 
-      <div className="relative mx-auto max-w-7xl px-4 pb-10 pt-28 sm:px-6 sm:pb-12 sm:pt-32 lg:px-8 lg:pb-14 lg:pt-36">
+      <div className="relative mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.75rem)] pb-8 sm:px-6 sm:pt-[calc(var(--header-h)+2.25rem)] sm:pb-10 lg:px-8 lg:pt-[calc(var(--header-h)+2.75rem)] lg:pb-12">
         <Link
           href={`/vehicules/${vehicleSlug(vehicle)}`}
-          className="mb-6 inline-flex items-center gap-1.5 text-[13px] font-medium text-ivory/70 transition-colors hover:text-white"
+          className="group mb-5 inline-flex items-center gap-1.5 text-[13px] font-medium text-ivory/70 transition-colors duration-300 hover:text-white"
         >
-          <ChevronLeft className="rtl-flip h-4 w-4" /> {t.common.back}
+          <ChevronLeft className="rtl-flip h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" /> {t.common.back}
         </Link>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">

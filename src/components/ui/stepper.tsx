@@ -54,9 +54,9 @@ export function Stepper({
         const dot = (
           <span
             className={cn(
-              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors sm:h-7 sm:w-7",
+              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-300 sm:h-7 sm:w-7",
               active
-                ? "bg-red text-white shadow-[0_1px_3px_rgba(140,21,36,0.35)]"
+                ? "arc-step-dot--active bg-red text-white shadow-[0_1px_3px_rgba(140,21,36,0.35)]"
                 : done
                   ? "border border-red/40 bg-red-soft text-red"
                   : "border border-border-strong bg-surface text-foreground-faint",
@@ -71,7 +71,10 @@ export function Stepper({
           <li key={step.label} className="flex min-w-0 flex-col items-center gap-1.5">
             <div className="flex w-full items-center">
               <span
-                className={cn("h-px flex-1 transition-colors", i === 0 ? "opacity-0" : done || active ? "bg-red/35" : "bg-border-strong")}
+                className={cn(
+                  "h-px flex-1 transition-colors duration-500",
+                  i === 0 ? "opacity-0" : done || active ? "bg-red/35" : "bg-border-strong",
+                )}
                 aria-hidden="true"
               />
               {reachable ? (
@@ -87,7 +90,10 @@ export function Stepper({
                 <span className="mx-1 shrink-0">{dot}</span>
               )}
               <span
-                className={cn("h-px flex-1 transition-colors", i === last ? "opacity-0" : done ? "bg-red/35" : "bg-border-strong")}
+                className={cn(
+                  "h-px flex-1 transition-colors duration-500",
+                  i === last ? "opacity-0" : done ? "bg-red/35" : "bg-border-strong",
+                )}
                 aria-hidden="true"
               />
             </div>

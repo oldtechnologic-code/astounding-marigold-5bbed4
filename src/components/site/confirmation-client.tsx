@@ -19,7 +19,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
   const selected = parseSelectedOptions(reservation?.options ?? null, t);
 
   return (
-    <section className="bg-background pb-20 pt-28 sm:pt-32 lg:pb-28">
+    <section className="bg-background pt-[calc(var(--header-h)+2rem)] pb-16 sm:pt-[calc(var(--header-h)+2.5rem)] lg:pb-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         {/* Statut */}
         <div className="text-center">

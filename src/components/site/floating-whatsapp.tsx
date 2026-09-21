@@ -74,7 +74,7 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
       aria-hidden={yields}
       tabIndex={yields ? -1 : 0}
       // z-40 : sous l'en-tête et son menu (z-50), jamais par-dessus la navigation.
-      className="fixed right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1FA855] text-white shadow-lift ring-1 ring-black/10 transition-[filter,box-shadow,transform,opacity] duration-200 hover:brightness-105 hover:shadow-deep active:scale-95 sm:right-6"
+      className="fixed right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1FA855] text-white shadow-[0_2px_4px_rgba(8,8,10,0.16),0_12px_28px_-14px_rgba(8,8,10,0.5)] ring-1 ring-black/10 ring-inset transition-[filter,box-shadow,transform,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] hover:shadow-[0_4px_8px_rgba(8,8,10,0.18),0_20px_40px_-16px_rgba(8,8,10,0.6)] active:scale-95 active:translate-y-0 sm:right-6"
       style={{
         bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
         ...(yields ? { opacity: 0, pointerEvents: "none" } : null),

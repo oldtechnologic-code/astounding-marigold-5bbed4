@@ -61,7 +61,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
 
   if (signed) {
     return (
-      <section className="min-h-screen bg-background px-4 py-24 sm:py-32">
+      <section className="min-h-screen bg-background px-4 pt-[calc(var(--header-h)+2rem)] pb-16 sm:pb-20">
         <div className="mx-auto max-w-xl text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ok-border bg-ok-bg">
             <CircleCheck className="h-8 w-8 text-ok" strokeWidth={2} />
@@ -92,7 +92,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
   }
 
   return (
-    <section className="min-h-screen bg-background px-4 py-24 sm:py-28">
+    <section className="min-h-screen bg-background px-4 pt-[calc(var(--header-h)+2rem)] pb-16 sm:pb-20">
       <div className="mx-auto max-w-2xl">
         {/* En-tête du document */}
         <div className="mb-5 flex items-center justify-between gap-3">

@@ -222,6 +222,16 @@ function UnifiedVehicleCard({
           priority={priority}
           imgClassName="will-change-transform"
         />
+        {/* Filet intérieur d'un demi-pixel : la photo est « montée » dans son
+            cadre au lieu d'être posée dessus. Invisible, mais c'est lui qui
+            fait propre sur les carrosseries claires. */}
+        <span
+          className={cn(
+            "pointer-events-none absolute inset-0 z-[3] rounded-t-2xl ring-1 ring-inset",
+            isDark ? "ring-white/[0.06]" : "ring-black/[0.06]",
+          )}
+          aria-hidden="true"
+        />
         {/* Balayage de lumière : une seule passe rasant la carrosserie au
             survol, jamais en boucle. */}
         <span className="card-vehicle__sheen z-[1]" aria-hidden="true" />
@@ -241,10 +251,12 @@ function UnifiedVehicleCard({
             {statusLabel}
           </span>
         </div>
-        {/* Optional days badge for search results — top right, does not replace availability */}
+        {/* Optional days badge for search results — top right, does not replace availability.
+            Variante champagne : ici l'or porte une information (la durée),
+            il ne décore pas. C'est le seul endroit de la carte où il écrit. */}
         {pricing?.days && (
           <div className="absolute right-3 top-3 z-10">
-            <span className="arc-badge-status tnum inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold text-white/92">
+            <span className="arc-badge-status arc-badge-status--accent tnum inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-[0.02em]">
               {pricing.days} {pricing.days > 1 ? "jours" : "jour"}
             </span>
           </div>
@@ -301,7 +313,7 @@ function UnifiedVehicleCard({
           />
           <p className={cn("text-[10px] font-semibold uppercase tracking-[0.14em]", isDark ? "text-on-night-faint" : "text-foreground-faint")}>À partir de</p>
           <div className="mt-1 flex flex-wrap items-end justify-between gap-2 sm:gap-3">
-            <p className={cn("min-w-0 font-display text-[18px] font-extrabold leading-none tracking-[-0.035em] tnum sm:text-[20px]", isDark ? "text-ivory" : "text-foreground")}>
+            <p className={cn("min-w-0 font-display text-[18px] font-extrabold leading-none tracking-[-0.035em] tnum transition-colors duration-300 sm:text-[20px]", isDark ? "text-ivory group-hover:text-gold-lift" : "text-foreground group-hover:text-red-deep")}>
               <span className="break-words">{formatMAD(dailyPrice)}</span>
               <span className={cn("ms-1 align-middle text-[11px] font-medium tracking-normal", isDark ? "text-on-night-faint" : "text-foreground-faint")}>/ jour</span>
             </p>

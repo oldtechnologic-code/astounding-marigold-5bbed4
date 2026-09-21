@@ -123,6 +123,10 @@ export function BookingForm({
     [t, vehicle.brand, vehicle.model],
   );
   const [step, setStep] = useState(0);
+  /* Sens de navigation — il ne change RIEN d'autre que la classe
+     d'animation des panneaux : avancer et revenir en arrière ne
+     doivent pas se ressentir de la même façon. */
+  const [stepDir, setStepDir] = useState<"forward" | "back">("forward");
   const [maxVisited, setMaxVisited] = useState(0);
 
   useEffect(() => {
@@ -207,11 +211,22 @@ export function BookingForm({
     ["firstName", "lastName", "phone"],
   ];
 
-  const goTo = useCallback((index: number) => {
-    setStep(index);
-    setMaxVisited((m) => Math.max(m, index));
-    setError(null);
-  }, []);
+  const goTo = useCallback(
+    (index: number) => {
+      setStepDir(index < step ? "back" : "forward");
+      setStep(index);
+      setMaxVisited((m) => Math.max(m, index));
+      setError(null);
+    },
+    [step],
+  );
+
+  /* Classe d'un panneau d'étape : fondu + glissement dans le sens de la
+     navigation, puis un liseré champagne qui se pose une seule fois à
+     l'arrivée (`.arc-step-panel`). Une seule fonction pour les cinq
+     étapes — donc un seul endroit à faire évoluer. */
+  const stepClass = (extra: string) =>
+    cn("arc-step-enter", stepDir === "back" && "arc-step-enter--back", extra);
 
   const goNext = () => {
     const fields = STEP_FIELDS[step] ?? [];
@@ -317,7 +332,7 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <section key="step-lieux" aria-labelledby="step-lieux" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
+          <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5")}>
             <h3 id="step-lieux" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
               Lieux de prise et restitution
             </h3>
@@ -369,7 +384,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 2 : Dates & horaires ———
             Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
         {step === 1 && (
-          <section key="step-dates" aria-labelledby="step-dates" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
+          <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5")}>
             <div className="mb-4 flex items-center justify-between">
               <h3 id="step-dates" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
                 Dates et horaires
@@ -496,7 +511,7 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 3 : Véhicule choisi + options ——— */}
         {step === 2 && (
-          <div key="step-vehicule" className="arc-step-enter space-y-6">
+          <div key="step-vehicule" className={stepClass("space-y-6")}>
             <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
               <div className="mb-3.5 flex items-center justify-between gap-3">
                 <h3 id="step-vehicle" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
@@ -568,7 +583,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 4 : Vos informations + confirmation ——— */}
         {step === 3 && (
           <div className="space-y-6">
-            <section key="step-infos" aria-labelledby="step-infos" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
+            <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5")}>
               <div className="mb-5 flex items-center justify-between">
                 <h3 id="step-infos" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
                   Vos informations
@@ -664,7 +679,7 @@ export function BookingForm({
               </div>
             </section>
 
-            <section key="step-confirm" aria-labelledby="step-confirm" className="arc-step-enter rounded-2xl border-2 border-border bg-surface p-4 sm:p-5">
+            <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5")}>
               <h3 id="step-confirm" className="font-display text-[16px] font-bold tracking-[-0.02em] text-foreground">
                 Confirmation finale
               </h3>

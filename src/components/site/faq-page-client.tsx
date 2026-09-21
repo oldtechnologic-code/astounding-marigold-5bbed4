@@ -10,7 +10,7 @@ export function FaqPageClient() {
   return (
     <>
       <PageHeader eyebrow={t.faqPage.eyebrow} title={t.faqPage.title} description={t.faqPage.desc} />
-      <section className="bg-background py-10 sm:py-12">
+      <section className="section-y bg-background">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <div className="border-t border-border-strong/60">
             {t.faq.items.map((f, idx) => (

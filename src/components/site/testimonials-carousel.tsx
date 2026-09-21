@@ -136,7 +136,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
 
   return (
     <div
-      className="relative mt-7 sm:mt-9"
+      className="relative mt-5 sm:mt-6"
       role="group"
       aria-roledescription="carrousel"
       aria-label="Témoignages clients"
@@ -151,12 +151,12 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
     >
       <div
         ref={railRef}
-        className="snap-rail hide-scrollbar -mx-4 gap-4 px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-6 lg:px-0"
+        className="snap-rail hide-scrollbar -mx-4 gap-4 px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-5 lg:px-0"
       >
         {slides.map((tm, i) => (
           <figure
             key={`${tm.name}-${i}`}
-            className="relative w-[86%] max-w-[26rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-card-hover)] sm:w-[64%] sm:p-7 lg:w-[58%] lg:max-w-[40rem]"
+            className="group relative w-[86%] max-w-[26rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all duration-500 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:w-[64%] sm:p-6 lg:w-[58%] lg:max-w-[40rem]"
             aria-label={`${i + 1} sur ${slides.length}`}
           >
             {/* Citation fantôme : la ponctuation éditoriale du bloc. */}
@@ -182,11 +182,12 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               </div>
             </div>
 
-            <blockquote className="relative mt-5 font-display text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
+            <blockquote className="relative mt-4 font-display text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
               « {tm.quote} »
             </blockquote>
 
-            <div className="mt-5 flex items-center justify-between gap-4 border-t border-border pt-4">
+            <div className="relative mt-4 flex items-center justify-between gap-4 border-t border-border pt-3.5">
+              <span className="rule-gold absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
               <p className="truncate text-[13.5px] font-semibold text-foreground">{tm.name}</p>
               <span className="flex h-[2px] w-12 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
                 <span className="h-full flex-1 bg-red-true" />

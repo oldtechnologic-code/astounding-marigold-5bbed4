@@ -40,7 +40,7 @@ export default async function ReservationPage({ params, searchParams }: { params
     <>
       <ReservationHero vehicle={vehicle} />
       <div className="bg-background">
-        <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:max-w-6xl lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-3xl px-4 py-9 sm:px-6 sm:py-11 lg:max-w-6xl lg:px-8 lg:py-13">
           <BookingForm vehicle={vehicle} preset={preset} />
         </div>
       </div>
