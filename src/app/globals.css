@@ -1107,6 +1107,32 @@
       rgba(8, 8, 10, 0) 100%
     );
   }
+  /* Fondu bas du héros — transition fluide vers la section
+     « Réservez votre véhicule », dont le fond est EXACTEMENT
+     #ffffff (jeton --color-background, ligne 101 de ce fichier).
+     La hauteur est relative au viewport avec bornes en pixels
+     (170px sur mobile ~390px → 320px en très grand écran) pour
+     rester proportionnée partout. La courbe est amortie : la photo
+     garde sa matière longtemps, puis se dissout — et le blanc pur
+     est atteint à 54 % de la hauteur du fondu, soit ~78px au-dessus
+     du bas du héros : toujours AVANT le bord de la lame ivoire qui
+     remonte sur le héros (72px mobile, 88px desktop). La jonction se
+     fait donc blanc sur blanc : plus aucune ligne de démarcation.
+     `pointer-events: none` est posé côté JSX (sections.tsx). */
+  .hero-fade {
+    height: clamp(170px, 22vw, 320px);
+    background-image: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.03) 12%,
+      rgba(255, 255, 255, 0.1) 24%,
+      rgba(255, 255, 255, 0.22) 34%,
+      rgba(255, 255, 255, 0.4) 42%,
+      rgba(255, 255, 255, 0.66) 48%,
+      rgba(255, 255, 255, 0.88) 52%,
+      var(--color-background) 54%
+    );
+  }
 
   /* ------------------------------------------------------------
      ACCORDÉON (FAQ) — la réponse se DÉPLOIE au lieu de sauter.
