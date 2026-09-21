@@ -191,8 +191,7 @@ visuel) — non réalisée pour ne pas alourdir le diff sur vingt champs.
 - `npx tsc --noEmit` — aucune erreur.
 - `npm run build` — **22/22 pages générées**, aucune erreur.
 - HTTP 200 : `/`, `/vehicules`, `?categorie=SUV`, fiche véhicule, `/reservation/*`,
-  `/contact`, `/services`, `/a-propos`, `/faq`, `/conditions`, `/confidentialite` ;
-  une URL inexistante renvoie bien 404.
+  `/contact`, `/services`, `/a-propos`, `/faq` ; une URL inexistante renvoie bien 404.
 - Aucune couleur Tailwind hors palette dans `src/` (vérifié par recherche exhaustive).
 - Aucun `min-width` fixe, aucune marge négative, aucun `whitespace-nowrap` sur du texte long.
 - Rythme, rotations et `safe-area` vérifiés à 320 / 340 / 390 / 480 / 640 / 1024 / 1280 px.
@@ -484,6 +483,6 @@ de la base (ou du repli réel exporté).
   en `red-lift` (3,9:1 → 5,7:1).
 - `GET /api/public/search` : 10 véhicules libres, réponse inchangée.
 - HTTP 200 sur `/`, `/vehicules`, `/services`, `/a-propos`, `/contact`, `/faq`,
-  `/conditions`, `/confidentialite`, fiche et tunnel de réservation ; 404 sur une URL absente.
+  fiche et tunnel de réservation ; 404 sur une URL absente.
 - Reste à valider à l'œil sur appareil réel (Chromium indisponible ici) : la teinte exacte des
   fondus du hero sur écran OLED, et le confort du rail de flotte au doigt.

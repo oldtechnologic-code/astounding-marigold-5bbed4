@@ -39,7 +39,70 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
-import { vehicleSlug } from "@/lib/utils";
+import { cn, vehicleSlug } from "@/lib/utils";
+
+/**
+ * SIGNATURE DE MARQUE — le nom s'écrit d'un seul mot, sans tiret.
+ * Le nom commercial reste « AHMED-RED-CARS » partout ailleurs (raison
+ * sociale, documents, référencement) ; cette forme-ci est un TIMBRE
+ * typographique : elle se lit d'un coup d'œil.
+ *
+ * Elle apparaît DEUX fois sur la page d'accueil, et deux fois seulement,
+ * toujours sur un fond sombre :
+ *   · dans le hero, entre le titre et le filet de signature ;
+ *   · en tête du carton de l'affiche de flotte, section « Signature ».
+ * Partout ailleurs, la marque garde sa forme commerciale.
+ */
+const BRAND_SIGNATURE = "AHMEDREDCAR";
+
+/**
+ * Le timbre lui-même : deux lignes, jamais plus.
+ *   — le NOM en rouge signature, semi-gras, légèrement plus grand ;
+ *   — la DEVISE en blanc/ivoire, plus légère, en dessous.
+ *
+ * Ni ombre, ni halo, ni dégradé : c'est un verrou typographique, pas un
+ * effet. L'interlettre (1,5 à 2 px) est la seule ornementation, et elle
+ * sert la lisibilité du nom en capitales.
+ *
+ * LE ROUGE S'ACCORDE AU FOND — c'est la seule chose qui bouge, et elle
+ * est décrite dans `.sig-lockup` (`globals.css`). Sur photographie comme
+ * sur le carton d'encre, l'encre bordeaux de la charte (`--color-red`)
+ * ne donnerait que 1,5:1 : c'est la valeur que le système réserve aux
+ * fonds sombres (`--color-red-lift`) qui écrit. Même rouge signature,
+ * simplement accordé à ce sur quoi il se pose — `night` le déclare.
+ *
+ * La devise est traduite (`t.hero.tagline`) : le nom, lui, ne l'est pas.
+ */
+function BrandSignature({
+  align = "center",
+  night = false,
+  className,
+  style,
+}: {
+  align?: "center" | "start";
+  /** Fond sombre (photographie, carton d'encre) : rouge levé + ivoire. */
+  night?: boolean;
+  className?: string;
+  style?: CSSProperties;
+}) {
+  const { t } = useI18n();
+  return (
+    <span
+      className={cn(
+        "sig-lockup",
+        align === "start" && "sig-lockup--start",
+        night && "sig-lockup--night",
+        className,
+      )}
+      style={style}
+    >
+      <span className="sig-lockup__brand" dir="ltr">
+        {BRAND_SIGNATURE}
+      </span>
+      <span className="sig-lockup__tagline">— {t.hero.tagline}</span>
+    </span>
+  );
+}
 
 // ============================================================
 // HERO — PREMIUM AUTOMOTIVE STANDARD
@@ -153,6 +216,11 @@ export function Hero() {
           >
             {t.hero.immersive.title}
           </h1>
+
+          {/* Signature de marque — juste sous le titre, juste au-dessus
+              du filet. Elle entre avec le reste du bloc (même geste de
+              fondu + montée), à sa place dans la chorégraphie. */}
+          <BrandSignature night className="hero-rise mt-5 sm:mt-6" style={delay(215)} />
 
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
@@ -567,7 +635,57 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 const FLEET_FROM_PRICE = 300;
 
 /**
- * CADRE DE PRÉSENTATION DE LA FLOTTE — « Votre flotte, votre liberté. »
+ * TITRE DE L'AFFICHE — « Découvrez nos offres exceptionnelles. »
+ *
+ * Deux gestes, jamais plus :
+ *   1. l'ENTRÉE — le titre se pose (fondu, montée de 14 px, interlettre
+ *      qui se resserre) au moment où il entre dans le champ, une seule
+ *      fois. Le déclencheur est le titre lui-même : le cadre peut être
+ *      visible depuis longtemps, l'apparition reste juste à propos ;
+ *   2. le FIL DE CHAMPAGNE — un éclat d'or traverse lentement le texte
+ *      et revient toutes les sept secondes environ (voir `.sig-title`,
+ *      `globals.css`) : c'est lui qui retient l'œil sur l'affiche.
+ *
+ * Le texte reste du TEXTE (sélectionnable, lu par les lecteurs d'écran,
+ * traduit) : rien n'est découpé en mots ou en lettres.
+ */
+function FleetCardHeadline({ text }: { text: string }) {
+  const ref = useRef<HTMLHeadingElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    // Environnement sans IntersectionObserver : le titre est là, simplement.
+    if (typeof IntersectionObserver === "undefined") {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setVisible(true);
+            observer.disconnect();
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.3 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <h3 ref={ref} data-visible={visible ? "true" : "false"} className="sig-title">
+      {text}
+    </h3>
+  );
+}
+
+/**
+ * CADRE DE PRÉSENTATION DE LA FLOTTE — « Découvrez nos offres
+ * exceptionnelles. »
  * Une affiche, pas une fiche véhicule : ni caractéristiques (automatique,
  * places, carburant…) ni lien vers un modèle — la photo présente toute la
  * flotte.
@@ -636,11 +754,15 @@ function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
       />
 
       {/* Textes — grands, clairs, contrastés, SOUS la photo : le titre et
-          le prix ne couvrent ni les voitures ni le logo. */}
+          le prix ne couvrent ni les voitures ni le logo. La taille du
+          titre est réglée dans `.sig-title` (globals.css) pour que la
+          phrase tienne dans le cadre sur une ou deux lignes, jamais
+          davantage — et jamais tronquée. */}
       <div className="relative z-10 flex flex-col gap-4 border-t border-white/[0.08] p-5 sm:p-7 lg:p-8">
-        <h3 className="max-w-xl font-display text-[1.75rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-ivory [text-shadow:0_2px_28px_rgba(0,0,0,0.55)] sm:text-[2.15rem] lg:text-[2.4rem]">
-          {t.home.fleetCardTitle}
-        </h3>
+        {/* Signature de marque — en tête du carton, au-dessus du titre :
+            c'est le timbre de l'agence posé sur son affiche. */}
+        <BrandSignature align="start" night />
+        <FleetCardHeadline text={t.home.fleetCardTitle} />
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <p>
             <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory/70">
@@ -655,17 +777,23 @@ function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
               </span>
             </span>
           </p>
-          <Link
-            href="/vehicules"
-            className="btn-satin group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-gold/35 transition-all duration-300 ease-out hover:-translate-y-px hover:shadow-[0_12px_24px_-12px_rgba(201,164,76,0.35)] hover:ring-gold/60 sm:px-5 sm:py-2.5 sm:text-[13.5px]"
-          >
-            {t.home.allFleet}
-            <ArrowRight
-              className="rtl-flip h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-              strokeWidth={2.2}
-              aria-hidden="true"
-            />
-          </Link>
+          {/* Pastille d'appel : anneau champagne qui pulse lentement et
+              balayage de lumière toutes les six secondes — de quoi
+              remarquer le bouton sans jamais qu'il clignote. */}
+          <span className="sig-cta">
+            <Link
+              href="/vehicules"
+              className="sig-cta__btn btn-satin group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-gold/35 transition-all duration-300 ease-out hover:-translate-y-px hover:shadow-[0_12px_24px_-12px_rgba(201,164,76,0.35)] hover:ring-gold/60 sm:px-5 sm:py-2.5 sm:text-[13.5px]"
+            >
+              <span className="sig-cta__sheen" aria-hidden="true" />
+              {t.home.allFleet}
+              <ArrowRight
+                className="rtl-flip h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </Link>
+          </span>
         </div>
       </div>
     </div>

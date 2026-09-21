@@ -1,6 +1,16 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // Les pages « Conditions générales » et « Confidentialité » ont été
+  // retirées du site : leurs anciennes URL redirigent vers l'accueil
+  // (301 permanent) au lieu de renvoyer une 404 à un visiteur ou à un
+  // moteur de recherche qui les aurait gardées en favori.
+  async redirects() {
+    return [
+      { source: "/conditions", destination: "/", permanent: true },
+      { source: "/confidentialite", destination: "/", permanent: true },
+    ];
+  },
   // Cross-origin previews (Arena / Vercel preview) — allows the preview host
   allowedDevOrigins: ["*"],
   // pg (node-postgres) doit rester externe côté serveur (non bundlé)

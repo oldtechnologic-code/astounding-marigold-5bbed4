@@ -36,8 +36,6 @@ export interface Dictionary {
     mad: string;
     readMore: string;
     home: string;
-    cgv: string;
-    privacy: string;
     company: string;
     categories: string[];
     a11yMenu: string;
@@ -190,20 +188,6 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     desc: string;
-  };
-  conditions: {
-    eyebrow: string;
-    title: string;
-    desc: string;
-    updated: string;
-    sections: { title: string; body: string }[];
-  };
-  privacy: {
-    eyebrow: string;
-    title: string;
-    desc: string;
-    updated: string;
-    sections: { title: string; body: string }[];
   };
   fleet: {
     eyebrow: string;
@@ -407,8 +391,6 @@ export const fr: Dictionary = {
     mad: "MAD",
     readMore: "En savoir plus",
     home: "Accueil",
-    cgv: "CGV",
-    privacy: "Confidentialité",
     company: "Entreprise",
     categories: ["CITADINE", "BERLINE", "SUV", "PREMIUM", "UTILITAIRE"],
     a11yMenu: "Menu",
@@ -456,7 +438,7 @@ export const fr: Dictionary = {
     topOfFleet: "Notre flotte",
     topOfFleetDesc:
       "Des véhicules modernes pour tous vos déplacements à Rabat–Salé.",
-    fleetCardTitle: "Votre flotte, votre liberté.",
+    fleetCardTitle: "Découvrez nos offres exceptionnelles.",
     fleetCardPerDay: "/ jour",
     fleetPhotoAlt: "La flotte AHMED RED CARS — véhicules modernes à Rabat-Salé",
     locations: "Lieux de prise en charge",
@@ -609,39 +591,6 @@ export const fr: Dictionary = {
     eyebrow: "FAQ",
     title: "Questions fréquentes",
     desc: "L'essentiel à savoir avant de louer votre véhicule.",
-  },
-  conditions: {
-    eyebrow: "Conditions générales",
-    title: "Conditions générales de location",
-    desc: "Conditions applicables à toute location auprès d'AHMED-RED-CARS.",
-    updated: "Dernière mise à jour : septembre 2026.",
-    sections: [
-      { title: "1. Objet", body: "Les présentes conditions régissent la location de véhicules par AHMED-RED-CARS. Toute réservation implique leur acceptation." },
-      { title: "2. Réservation", body: "La réservation est confirmée après validation de la demande et vérification de la disponibilité. Un acompte peut être demandé selon la période et la catégorie." },
-      { title: "3. Documents requis", body: "Permis de conduire en cours de validité détenu depuis au moins 1 an et pièce d'identité (CIN pour les Marocains, passeport pour les étrangers)." },
-      { title: "4. Âge minimum", body: "21 ans minimum. Pour les catégories Premium et SUV, 2 ans d'expérience de conduite peuvent être exigés." },
-      { title: "5. Caution", body: "Une caution est demandée lors de la prise en charge et restituée lors de la restitution, sous réserve de l'état du véhicule et du respect des conditions." },
-      { title: "6. Kilométrage et carburant", body: "Kilométrage illimité ou forfait selon le contrat. Niveau de carburant relevé au départ, à restituer dans les mêmes conditions." },
-      { title: "7. Assurance", body: "Véhicules assurés. Franchises et exclusions précisées au contrat. Le locataire reste responsable des frais non couverts." },
-      { title: "8. Annulation", body: "Annulation gratuite jusqu'à 24 h avant la prise en charge. Au-delà, des frais peuvent s'appliquer selon la catégorie et la période." },
-      { title: "9. Responsabilité", body: "Le locataire est responsable des dommages, pertes ou vols pendant la location. Les infractions au code de la route restent à sa charge." },
-      { title: "10. Droit applicable", body: "Conditions soumises au droit marocain. Litiges relevant des tribunaux compétents du Royaume du Maroc." },
-    ],
-  },
-  privacy: {
-    eyebrow: "Confidentialité",
-    title: "Politique de confidentialité",
-    desc: "La protection de vos données personnelles est une priorité.",
-    updated: "Dernière mise à jour : septembre 2026.",
-    sections: [
-      { title: "1. Collecte des données", body: "Nous collectons les données nécessaires à votre réservation : identité, coordonnées, permis et pièce d'identité." },
-      { title: "2. Utilisation des données", body: "Données utilisées uniquement pour traiter votre location, gérer les réservations, vous contacter et respecter nos obligations légales et fiscales." },
-      { title: "3. Partage des données", body: "Données non vendues. Partage uniquement avec les partenaires strictement nécessaires (assurance, prestataires) pour le service demandé." },
-      { title: "4. Sécurité", body: "Mesures techniques et organisationnelles adaptées pour protéger vos données contre tout accès non autorisé." },
-      { title: "5. Conservation", body: "Données conservées pendant la durée nécessaire au service et selon les obligations légales marocaines." },
-      { title: "6. Vos droits", body: "Droit d'accès, de rectification et de suppression conformément à la réglementation applicable. Contactez-nous pour exercer vos droits." },
-      { title: "7. Cookies", body: "Cookies techniques uniquement pour le fonctionnement du site. Aucune donnée sensible stockée dans les cookies." },
-    ],
   },
   fleet: {
     eyebrow: "La flotte",
@@ -857,8 +806,6 @@ export const ar: Dictionary = {
     mad: "درهم",
     readMore: "اقرأ المزيد",
     home: "الرئيسية",
-    cgv: "الشروط العامة",
-    privacy: "سياسة الخصوصية",
     company: "الشركة",
     categories: ["سيارات المدينة", "سيدان", "SUV", "فاخرة", "نفعية"],
     a11yMenu: "القائمة",
@@ -900,7 +847,7 @@ export const ar: Dictionary = {
     signature: "بصمة",
     topOfFleet: "أسطولنا",
     topOfFleetDesc: "سيارات حديثة لجميع تنقلاتك في الرباط وسلا.",
-    fleetCardTitle: "أسطولك، حريتك.",
+    fleetCardTitle: "اكتشف عروضنا الاستثنائية.",
     fleetCardPerDay: "/ يوم",
     fleetPhotoAlt: "أسطول AHMED RED CARS — سيارات حديثة في الرباط وسلا",
     locations: "نقاط الاستلام",
@@ -1044,39 +991,6 @@ export const ar: Dictionary = {
     eyebrow: "الأسئلة الشائعة",
     title: "أسئلة متكررة",
     desc: "كل ما تحتاج معرفته قبل كراء سيارتك.",
-  },
-  conditions: {
-    eyebrow: "الشروط العامة",
-    title: "الشروط العامة — كراء السيارات",
-    desc: "الشروط المطبّقة على أي كراء لدى AHMED-RED-CARS.",
-    updated: "آخر تحديث: شتنبر 2026.",
-    sections: [
-      { title: "1. الموضوع", body: "تحكم هذه الشروط العامة كراء السيارات لدى AHMED-RED-CARS. كل حجز يستلزم القبول الكامل بهذه الشروط." },
-      { title: "2. الحجز", body: "يُؤكَّد الحجز بعد التحقق من الطلب وتوافر السيارة. قد تُطلب رسوم أو عربون حسب الفترة والفئة." },
-      { title: "3. الوثائق المطلوبة", body: "يجب على المستأجر تقديم رخصة سياقة سارية منذ سنة على الأقل، ووثيقة هوية (البطاقة الوطنية للمغاربة، جواز السفر للأجانب)." },
-      { title: "4. الحد الأدنى للسن", body: "الحد الأدنى لسن الكراء هو 21 سنة. لبعض الفئات (الفاخرة، SUV) قد يُطلب خبرة سياقة سنتين." },
-      { title: "5. الضمان", body: "يُطلب ضمان (عربون) عند استلام السيارة ويُعاد عند الإرجاع، رهينة بحالة السيارة واحترام الشروط." },
-      { title: "6. الأميال والوقود", body: "قد تكون الأميال غير محدودة أو محدودة حسب العقد. تُسلَّم السيارة بمستوى وقود مسجّل ويجب إرجاعها بنفس الحالة." },
-      { title: "7. التأمين", body: "كل مركباتنا مؤمّنة. تُحَدَّد التحملات والاستثناءات في العقد. يبقى المستأجر مسؤولًا عن التكاليف غير المغطاة." },
-      { title: "8. الإلغاء", body: "الإلغاء مجاني حتى 24 ساعة قبل بدء الكراء. بعد ذلك قد تُطبق رسوم حسب الفئة والفترة." },
-      { title: "9. المسؤولية", body: "المستأجر مسؤول عن أي ضرر أو فقدان أو سرقة للسيارة خلال فترة الكراء. المخالفات المرورية تبقى على عاتقه." },
-      { title: "10. القانون المطبّق", body: "تخضع هذه الشروط للقانون المغربي. وأي نزاع يُعرض على المحاكم المختصة بالمملكة المغربية." },
-    ],
-  },
-  privacy: {
-    eyebrow: "الخصوصية",
-    title: "سياسة الخصوصية",
-    desc: "حماية بياناتك الشخصية أولوية.",
-    updated: "آخر تحديث: شتنبر 2026.",
-    sections: [
-      { title: "1. جمع البيانات", body: "نجمع البيانات اللازمة لإدارة حجزك: الهوية، بيانات الاتصال، معلومات رخصة السياقة ووثيقة الهوية." },
-      { title: "2. استخدام البيانات", body: "تُستعمل بياناتك فقط لمعالجة كرائك، وإدارة الحجوزات، والتواصل معك، واحترام التزاماتنا القانونية والضريبية." },
-      { title: "3. مشاركة البيانات", body: "لا تُباع بياناتك. قد تُشارك مع شركاء ضروريين (التأمين، وكالة النقل) من أجل الخدمة المطلوبة." },
-      { title: "4. الأمان", body: "نطبّق تدابير تقنية وتنظيمية ملائمة لحماية بياناتك من أي وصول غير مصرح به." },
-      { title: "5. مدة الاحتفاظ", body: "تُحفَظ بياناتك خلال المدة اللازمة للخدمة ووفقًا للالتزامات القانونية المغربية." },
-      { title: "6. حقوقك", body: "وفقًا للتنظيم المعمول به، لديك حق الوصول وتصحيح وحذف بياناتك. اتصل بنا لممارسة هذه الحقوق." },
-      { title: "7. ملفات تعريف الارتباط", body: "قد يستخدم هذا الموقع ملفات تعريف ارتباط تقنية لكي يعمل. لا تُخزَّن أي بيانات حساسة فيها." },
-    ],
   },
   fleet: {
     eyebrow: "الأسطول",

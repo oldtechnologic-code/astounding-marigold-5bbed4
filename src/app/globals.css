@@ -750,6 +750,242 @@
   }
 
   /* ------------------------------------------------------------
+     SIGNATURE DE MARQUE — « AHMEDREDCAR — La route, c'est nous. »
+     Un verrou typographique, pas un décor : le nom au-dessus, en
+     semi-gras et légèrement plus grand ; la devise en dessous, plus
+     légère. L'interlettre (1,5 à 2 px) est la seule ornementation —
+     aucune ombre, aucun halo, aucun dégradé.
+
+     DEUX FONDS, DEUX ROUGES. C'est la seule chose qui change :
+       · par défaut (fond clair) : le bordeaux de la charte
+         (`--color-red`) et une encre adoucie pour la devise ;
+       · sur un fond sombre / une photographie (`.sig-lockup--night`,
+         posée d'office dans le hero et sur le carton d'encre) : le
+         bordeaux de la charte n'y donnerait que 1,5:1 — illisible. On
+         prend donc `--color-red-lift`, la valeur rouge que le système
+         réserve aux fonds sombres, et l'ivoire pour la devise.
+     Dans les deux cas, c'est le MÊME rouge signature : simplement
+     accordé au fond sur lequel il se pose.
+     ------------------------------------------------------------ */
+  .sig-lockup {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.22em;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .sig-lockup--start {
+    align-items: flex-start;
+    text-align: start;
+  }
+  .sig-lockup__brand {
+    font-family: var(--font-sans);
+    font-weight: 600; /* semi-gras */
+    font-size: 12.5px;
+    letter-spacing: 1.7px;
+    color: var(--color-red);
+  }
+  .sig-lockup__tagline {
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 11.5px;
+    letter-spacing: 1.5px;
+    color: var(--color-foreground-soft);
+  }
+  @media (min-width: 640px) {
+    .sig-lockup__brand {
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+    .sig-lockup__tagline {
+      font-size: 12px;
+      letter-spacing: 1.8px;
+    }
+  }
+  /* Sur photographie ou sur encre : mêmes mesures, rouge levé, ivoire. */
+  .sig-lockup--night .sig-lockup__brand {
+    color: var(--color-red-lift);
+  }
+  .sig-lockup--night .sig-lockup__tagline {
+    color: rgba(250, 250, 250, 0.9);
+  }
+
+  /* ------------------------------------------------------------
+     AFFICHE SIGNATURE — LE TITRE ET SON APPEL.
+     L'affiche de flotte porte la seule phrase commerciale du site :
+     elle doit se REMARQUER. Deux gestes, jamais plus.
+
+     1. LE TITRE (`.sig-title`). Il se pose à l'entrée dans le champ —
+        fondu, montée de 14 px, interlettre qui se resserre sur sa
+        valeur de repos — puis un FIL DE CHAMPAGNE le traverse
+        lentement, toutes les sept secondes environ.
+        Le fil n'est pas un dégradé décoratif posé sur le texte : il
+        est peint DANS les lettres (`background-clip: text`), avec une
+        image de fond plus large que le texte et positionnée de sorte
+        que, AU REPOS, ce soit le blanc ivoire qui occupe le cadre —
+        l'or n'apparaît que pendant la traversée. Aucun navigateur ne
+        voit donc un titre « doré » : tout le monde voit un titre
+        ivoire traversé par une lumière.
+        Le texte reste du texte : ni mots ni lettres découpés, donc ni
+        sélection ni lecteur d'écran sacrifiés. L'interlettre négative
+        est annulée en arabe (elle casserait les liaisons) et le fil
+        repart de droite à gauche en RTL.
+
+     2. L'APPEL (`.sig-cta`). Le bouton « Voir toute la flotte » émet
+        un anneau champagne qui s'élargit et s'éteint — la respiration
+        lente de `arc-pulse-ring`, à l'échelle d'un bouton — et un
+        balayage de lumière le traverse toutes les six secondes. Au
+        survol : un halo d'or s'allume derrière la forme (le reste du
+        retour visuel est déjà porté par `btn-satin`).
+
+     Aucun de ces mouvements ne clignote, aucun ne fait varier la
+     lisibilité du texte : sous `prefers-reduced-motion`, la règle
+     globale fige tout sur l'état de repos (ivoire, sans or, sans halo).
+     ------------------------------------------------------------ */
+  .sig-title {
+    /* Interlettre de repos : définie ICI et nulle part ailleurs —
+       l'animation d'entrée se termine dessus, donc aucune
+       désynchronisation possible entre le repos et la fin du geste. */
+    --sig-track: -0.026em;
+    max-width: 40ch;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.4rem;
+    line-height: 1.12;
+    letter-spacing: var(--sig-track);
+    color: var(--color-ivory);
+    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
+    text-wrap: balance;
+    /* État de repos AVANT l'entrée : le titre n'est pas encore posé.
+       L'animation (remplissage `both`) prend le relais dès qu'il est
+       visible ; sans JavaScript, la règle `scripting: none` plus bas
+       rend le titre à son état normal. */
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  @media (min-width: 640px) {
+    .sig-title {
+      font-size: 1.7rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sig-title {
+      font-size: 1.95rem;
+    }
+  }
+  /* Arabe : l'interlettre casse les lettres liées. */
+  [dir="rtl"] .sig-title {
+    --sig-track: 0em;
+    letter-spacing: 0 !important;
+  }
+  .sig-title[data-visible="true"] {
+    animation: sig-title-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  /* Le fil de champagne : réservé aux navigateurs qui savent peindre le
+     fond dans les lettres. Ailleurs, le titre reste ivoire — jamais
+     transparent. */
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .sig-title {
+      background-image: linear-gradient(
+        100deg,
+        #fafafa 0%,
+        #fafafa 45%,
+        #f6e7c6 46.7%,
+        #ddc081 47.6%,
+        #f6e7c6 48.5%,
+        #fafafa 50.2%,
+        #fafafa 100%
+      );
+      background-size: 260% 100%;
+      background-position: 100% 0;
+      -webkit-background-clip: text;
+      background-clip: text;
+      /* L'ombre portée se peindrait PAR-DESSUS les lettres transparentes. */
+      text-shadow: none;
+      -webkit-text-fill-color: transparent;
+    }
+    .sig-title[data-visible="true"] {
+      animation:
+        sig-title-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
+        sig-sheen 7.6s linear 1.5s infinite;
+    }
+    /* RTL : le fil repart de la droite, comme la lecture. */
+    [dir="rtl"] .sig-title[data-visible="true"] {
+      animation-direction: normal, reverse;
+    }
+  }
+
+  .sig-cta {
+    position: relative;
+    display: inline-flex;
+    border-radius: 999px;
+  }
+  /* Halo d'or : éteint au repos, il s'allume sous le curseur. */
+  .sig-cta::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      closest-side,
+      rgba(201, 164, 76, 0.24),
+      rgba(201, 164, 76, 0) 76%
+    );
+    transition: opacity 0.4s ease;
+  }
+  /* Anneau d'appel : il naît sur le contour du bouton, s'élargit et
+     s'éteint — la respiration du point d'état, à l'échelle d'un CTA. */
+  .sig-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid rgba(231, 207, 158, 0.85);
+    pointer-events: none;
+    opacity: 0;
+    animation: sig-cta-ring 5.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+  .sig-cta__btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sig-cta__sheen {
+    position: absolute;
+    inset: 0;
+    /* Sous le texte, au-dessus du satin bordeaux du bouton. */
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      104deg,
+      transparent 34%,
+      rgba(255, 255, 255, 0.24) 47%,
+      rgba(246, 231, 198, 0.4) 53%,
+      transparent 66%
+    );
+    transform: translateX(-130%);
+    animation: sig-cta-sheen 6.4s cubic-bezier(0.35, 0, 0.15, 1) 2.4s infinite;
+  }
+  [dir="rtl"] .sig-cta__sheen {
+    animation-direction: reverse;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sig-cta:hover::before {
+      opacity: 1;
+    }
+  }
+  /* Le clavier n'a pas de survol : le focus prend l'or, seul cerclage
+     assez contrasté sur l'encre de l'affiche (le rouge de la règle
+     globale s'y perdrait). */
+  .sig-cta__btn:focus-visible {
+    outline: 2px solid var(--color-gold-lift);
+    outline-offset: 3px;
+  }
+
+  /* ------------------------------------------------------------
      HERO — voile, vignette et contre-jour.
      Le voile n'est pas un aplat : c'est un dégradé à quatre arrêts,
      plus dense en haut (sous l'en-tête) et en bas (sous la lame de
@@ -1540,11 +1776,77 @@
   }
 }
 
+/* Titre de l'affiche signature : fondu + montée + interlettre qui se
+   POSE, exactement le geste du titre de hero — mais déclenché par
+   l'entrée du titre dans le champ, et non par le chargement. */
+@keyframes sig-title-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    letter-spacing: calc(var(--sig-track, 0em) + 0.05em);
+  }
+  62% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: var(--sig-track, 0em);
+  }
+}
+
+/* Le fil de champagne : l'image de fond (2,6 fois la largeur du texte)
+   glisse d'un bord à l'autre. Aux deux extrémités, c'est le blanc de
+   l'image qui occupe le cadre — l'or n'est donc visible QUE pendant la
+   traversée, et l'état de repos (image figée par `prefers-reduced-motion`)
+   est un titre ivoire, jamais un titre doré. */
+@keyframes sig-sheen {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0% 0;
+  }
+}
+
+/* Anneau d'appel du bouton : trois cinquièmes du cycle pour l'onde,
+   le reste au repos — l'œil a le temps d'oublier avant la suivante. */
+@keyframes sig-cta-ring {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  52% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+/* Balayage de lumière du bouton : il traverse en un tiers du cycle,
+   puis reste garé hors du cadre (le bouton est en `overflow: hidden`)
+   jusqu'au suivant. Aucun état intermédiaire n'est jamais visible. */
+@keyframes sig-cta-sheen {
+  0% {
+    transform: translateX(-130%);
+  }
+  32% {
+    transform: translateX(130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
 /* Sans JavaScript, aucune apparition ne doit masquer du contenu :
    le texte reste intégralement lisible. */
 @media (scripting: none) {
   .reveal,
-  .reveal--card {
+  .reveal--card,
+  .sig-title {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -1560,13 +1862,20 @@
     scroll-behavior: auto !important;
   }
   .reveal,
-  .reveal--card {
+  .reveal--card,
+  .sig-title {
     opacity: 1 !important;
     transform: none !important;
   }
   /* Le liseré champagne reste : c'est une information de survol, pas
      un mouvement. Seule la parade d'onde du point est arrêtée. */
   .arc-badge-status__dot::after {
+    animation: none !important;
+  }
+  /* L'anneau d'appel et le balayage du bouton s'arrêtent sur leur état
+     de repos — invisibles, jamais figés au milieu d'une onde. */
+  .sig-cta::after,
+  .sig-cta__sheen {
     animation: none !important;
   }
 }
