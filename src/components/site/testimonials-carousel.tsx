@@ -40,26 +40,55 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   const reduceMotion = useRef(false);
 
   const slides = useMemo(() => items.slice(0, 6), [items]);
+  const [inView, setInView] = useState(false);
 
-  const goTo = useCallback(
-    (next: number) => {
+  // Scroll horizontal STRICTEMENT confiné au conteneur `rail` —
+  // N'utilise JAMAIS `scrollIntoView` qui ferait défiler la page entière
+  // verticalement vers la section témoignages lors du chargement.
+  const scrollToSlide = useCallback(
+    (next: number, smooth = true) => {
       const rail = railRef.current;
       if (!rail || slides.length === 0) return;
       const target = ((next % slides.length) + slides.length) % slides.length;
       const child = rail.children[target] as HTMLElement | undefined;
-      if (child) {
-        // `scrollIntoView` respecte nativement le sens de lecture : le
-        // même code fonctionne en français et en arabe.
-        child.scrollIntoView({
-          behavior: reduceMotion.current ? "auto" : "smooth",
-          inline: "center",
-          block: "nearest",
-        });
-      }
+      if (!child) return;
+
+      const rtl = typeof window !== "undefined" && getComputedStyle(rail).direction === "rtl";
+      const railRect = rail.getBoundingClientRect();
+      const childRect = child.getBoundingClientRect();
+
+      const offset = rtl
+        ? childRect.right - railRect.right + (rail.clientWidth - childRect.width) / 2
+        : childRect.left - railRect.left - (rail.clientWidth - childRect.width) / 2;
+
+      rail.scrollBy({
+        left: offset,
+        behavior: smooth && !reduceMotion.current ? "smooth" : "auto",
+      });
       setIndex(target);
     },
     [slides.length],
   );
+
+  // Détection de visibilité : l'avance automatique ne tourne QUE si la
+  // section de témoignages est effectivement affichée dans l'écran de l'utilisateur.
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, []);
 
   // Suivi réel de la position : c'est le rail (geste, clavier, flèches)
   // qui fait foi, jamais un compteur parallèle.
@@ -89,15 +118,14 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
 
     const timer = window.setInterval(() => {
       if (document.visibilityState === "hidden") return;
+      if (!inView) return;
       if (paused) return;
       if (Date.now() < manualUntil) return;
-      const rail = railRef.current;
-      if (!rail) return;
-      const child = rail.children[(index + 1) % slides.length] as HTMLElement | undefined;
-      child?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+
+      scrollToSlide(index + 1);
     }, AUTO_ADVANCE_MS);
     return () => window.clearInterval(timer);
-  }, [index, paused, manualUntil, slides.length]);
+  }, [index, paused, manualUntil, inView, scrollToSlide]);
 
   const holdOff = useCallback(() => setManualUntil(Date.now() + RESUME_AFTER_MS), []);
 
@@ -180,7 +208,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               aria-label={`Témoignage ${i + 1} sur ${slides.length}`}
               onClick={() => {
                 holdOff();
-                goTo(i);
+                scrollToSlide(i);
               }}
               className={cn(
                 "h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/25",
@@ -196,7 +224,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
             className={control}
             onClick={() => {
               holdOff();
-              goTo(index - 1);
+              scrollToSlide(index - 1);
             }}
             aria-label="Témoignage précédent"
           >
@@ -207,7 +235,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
             className={control}
             onClick={() => {
               holdOff();
-              goTo(index + 1);
+              scrollToSlide(index + 1);
             }}
             aria-label="Témoignage suivant"
           >

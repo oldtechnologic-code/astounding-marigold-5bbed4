@@ -258,9 +258,19 @@ function UnifiedVehicleCard({
           <h3 className={cn("arc-block-title line-clamp-2 text-[15.5px] sm:text-[16.5px]", isDark ? "text-ivory" : "text-foreground")}>
             {vehicle.brand} {vehicle.model}
           </h3>
-          <p className={cn("mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] line-clamp-1", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
-            {vehicle.category.name}
-          </p>
+          <div className="mt-1.5 flex items-center gap-1.5">
+            <span
+              className={cn(
+                "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]",
+                isDark
+                  ? "bg-gold/15 text-gold-lift ring-1 ring-gold/30"
+                  : "bg-gold-soft text-gold-deep ring-1 ring-gold/35"
+              )}
+            >
+              <span className="h-1 w-1 rounded-full bg-gold" aria-hidden="true" />
+              {vehicle.category.name}
+            </span>
+          </div>
         </div>
 
         {/* Specs — transmission · places · carburant sur UNE seule ligne.
@@ -299,7 +309,7 @@ function UnifiedVehicleCard({
               className={cn(
                 "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold transition-all duration-300 ease-out sm:px-3.5 sm:py-1.5 sm:text-[12.5px]",
                 bookable
-                  ? "btn-satin text-white group-hover:shadow-[0_12px_24px_-12px_rgba(94,12,24,0.7)] group-hover:-translate-y-px"
+                  ? "btn-satin text-white ring-1 ring-gold/35 group-hover:ring-gold/60 group-hover:shadow-[0_12px_24px_-12px_rgba(201,164,76,0.35)] group-hover:-translate-y-px"
                   : isDark
                     ? "border border-white/15 text-ivory group-hover:border-gold/45"
                     : "border border-border-strong text-foreground group-hover:border-gold/60"
