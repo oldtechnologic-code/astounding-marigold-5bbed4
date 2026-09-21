@@ -15,12 +15,18 @@
  */
 
 const TOKENS = {
-  // Marque — rouge bordeaux (rôles)
-  red: "#8c1524",
-  "red-deep": "#6a0f1b",
-  "red-lift": "#f2a8ae",
-  "red-true": "#8c1524",
-  "red-soft": "#f4e7e9",
+  // Marque — rouge bordeaux satiné (rôles)
+  red: "#801222",
+  "red-deep": "#5e0c18",
+  "red-lift": "#f0a3ad",
+  "red-true": "#801222",
+  "red-soft": "#f6eaec",
+
+  // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
+  gold: "#c9a44c",
+  "gold-deep": "#7a5e1e",
+  "gold-lift": "#e7cf9e",
+  "gold-soft": "#f7f1e0",
 
   // Fonds clairs — un seul registre
   background: "#ffffff",
@@ -35,11 +41,11 @@ const TOKENS = {
 
   // Texte
   foreground: "#16151a",
-  "foreground-soft": "#55525a",
-  "foreground-faint": "#6a676f",
+  "foreground-soft": "#4e4b53",
+  "foreground-faint": "#625e68",
   ivory: "#fafafa",
-  "on-night-soft": "#b6b4b1",
-  "on-night-faint": "#94918d",
+  "on-night-soft": "#bfbdb9",
+  "on-night-faint": "#a5a29e",
   border: "#e4e4e7",
   "border-strong": "#d4d4d8",
 
@@ -98,6 +104,18 @@ const PAIRS = [
   ["info", "info-bg", 4.5, "badge info / en location"],
   ["violet", "violet-bg", 4.5, "badge réservé"],
   ["red-deep", "red-soft", 4.5, "badge accent"],
+
+  // Or champagne — les deux seules valeurs d'or autorisées à porter du texte
+  ["gold-deep", "background", 4.5, "texte/étiquette or sur blanc"],
+  ["gold-deep", "gold-soft", 4.5, "texte or sur encart champagne"],
+  ["gold-lift", "ink", 4.5, "accent or sur encre"],
+  ["gold-lift", "charcoal", 4.5, "accent or sur carte d'encre"],
+
+  // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
+  // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en
+  // complément d'une bordure neutre qui, elle, identifie déjà le composant
+  // (WCAG 1.4.11 ne s'applique donc pas). Toute information écrite en or
+  // doit passer par `gold-deep` ou `gold-lift`.
 ];
 
 function channel(v) {

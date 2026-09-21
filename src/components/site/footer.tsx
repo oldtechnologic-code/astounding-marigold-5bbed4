@@ -53,17 +53,22 @@ export function Footer({ agency }: { agency?: Agency | null }) {
     "inline-flex py-1 text-[13px] leading-6 text-foreground-soft transition-colors duration-200 hover:text-red-deep";
 
   return (
-    <footer className="border-t border-border bg-background text-foreground">
-      {/* Filet de séparation : la signature rouge est portée par
-          l'en-tête, permanente — le pied ne la répète pas. */}
-      <div className="h-px w-full bg-border" aria-hidden="true" />
+    <footer className="bg-background text-foreground">
+      {/* Filet de sortie : un trait d'or rompu reprend celui qui referme
+          la lame d'encre du contact — c'est lui qui fait la couture entre
+          les deux matières, pas une arête franche. */}
+      <div className="rule-gold h-px w-full" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 lg:gap-x-12 lg:gap-y-12">
+      <div className="mx-auto max-w-7xl px-4 pb-28 pt-11 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pt-14">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 lg:gap-x-12 lg:gap-y-10">
           {/* Marque */}
           <div className="col-span-2 min-w-0 md:col-span-1">
             <BrandLockup name={name} variant="plaque" priority={false} />
-            <p className="mt-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground-faint">
+            <p className="mt-3.5 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-foreground-faint">
+              <span className="flex h-[2px] w-5 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
+                <span className="h-full flex-1 bg-red-true" />
+                <span className="h-full w-[30%] bg-gold/80" />
+              </span>
               {t.common.locationPremium}
             </p>
             <p className="mt-4 max-w-xs text-[13px] leading-6 text-foreground-soft">{t.hero.subtitle}</p>
@@ -75,7 +80,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           {/* Flotte — liens profonds vers les catégories réelles */}
           <div className="min-w-0">
             <h2 className={colTitle}>{t.nav.fleet}</h2>
-            <ul className="mt-3">
+            <ul className="mt-2.5">
               {t.common.categories.map((c) => (
                 <li key={c}>
                   <Link href={`/vehicules?categorie=${encodeURIComponent(c)}`} className={colLink}>
@@ -89,7 +94,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           {/* Société */}
           <div className="min-w-0">
             <h2 className={colTitle}>{t.common.company}</h2>
-            <ul className="mt-3">
+            <ul className="mt-2.5">
               {companyLinks.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={colLink}>
@@ -103,7 +108,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           {/* Coordonnées */}
           <div className="col-span-2 min-w-0 md:col-span-1">
             <h2 className={colTitle}>{t.contact.coordinates}</h2>
-            <ul className="mt-3 space-y-2.5 text-[13px] text-foreground-soft">
+            <ul className="mt-2.5 space-y-2 text-[13px] text-foreground-soft">
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-1 h-3.5 w-3.5 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
                 <a
@@ -136,7 +141,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         </div>
 
         {/* Bas de page — une ligne, deux hiérarchies. */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="mt-10 flex flex-col gap-3.5 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <p className="text-[11.5px] text-foreground-faint">
             © {new Date().getFullYear()} {name}. {t.common.allRights}
           </p>

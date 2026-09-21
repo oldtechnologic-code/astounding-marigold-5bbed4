@@ -426,7 +426,7 @@ export function FleetSearchForm() {
             size="lg"
             disabled={state.kind === "loading"}
             aria-busy={state.kind === "loading"}
-            className="h-11 flex-1 rounded-full bg-red px-6 text-[14px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(140,21,36,0.45),0_1px_2px_rgba(0,0,0,0.08)] transition-all hover:bg-red-deep hover:shadow-[0_12px_28px_-10px_rgba(140,21,36,0.5)] active:scale-[0.98] sm:h-12 sm:text-[15px]"
+            className="btn-satin h-11 flex-1 rounded-full px-6 text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
           >
             {state.kind === "loading" ? (
               <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />

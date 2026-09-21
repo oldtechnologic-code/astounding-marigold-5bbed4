@@ -82,7 +82,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
             </p>
           )}
           <div className="mt-9">
-                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm">
+                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-11 px-5 text-sm">
               {t.signature.back}
             </Link>
           </div>
@@ -101,7 +101,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
         </div>
 
         <article className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lift">
-          <header className="h-1 w-full rule-red" aria-hidden="true" />
+          <header className="h-1 w-full rule-duo" aria-hidden="true" />
           <div className="p-6 sm:p-8">
             <div className="flex items-start gap-4">
               <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-graphite text-ivory">

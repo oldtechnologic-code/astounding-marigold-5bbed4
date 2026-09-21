@@ -317,7 +317,7 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <section aria-labelledby="step-lieux" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+          <section key="step-lieux" aria-labelledby="step-lieux" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
             <h3 id="step-lieux" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
               Lieux de prise et restitution
             </h3>
@@ -369,7 +369,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 2 : Dates & horaires ———
             Chaque couple date + heure tient sur UNE ligne de deux colonnes. */}
         {step === 1 && (
-          <section aria-labelledby="step-dates" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+          <section key="step-dates" aria-labelledby="step-dates" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
             <h3 id="step-dates" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
               Dates et horaires
             </h3>
@@ -458,7 +458,7 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 3 : Véhicule choisi + options ——— */}
         {step === 2 && (
-          <div className="space-y-6">
+          <div key="step-vehicule" className="arc-step-enter space-y-6">
             <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
               <div className="mb-3.5 flex items-center justify-between gap-3">
                 <h3 id="step-vehicle" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
@@ -530,7 +530,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 4 : Vos informations + confirmation ——— */}
         {step === 3 && (
           <div className="space-y-6">
-            <section aria-labelledby="step-infos" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+            <section key="step-infos" aria-labelledby="step-infos" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
               <div className="mb-5 flex items-center justify-between">
                 <h3 id="step-infos" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
                   Vos informations
@@ -626,7 +626,7 @@ export function BookingForm({
               </div>
             </section>
 
-            <section aria-labelledby="step-confirm" className="rounded-2xl border-2 border-border bg-surface p-4 sm:p-5">
+            <section key="step-confirm" aria-labelledby="step-confirm" className="arc-step-enter rounded-2xl border-2 border-border bg-surface p-4 sm:p-5">
               <h3 id="step-confirm" className="font-display text-[16px] font-bold tracking-[-0.02em] text-foreground">
                 Confirmation finale
               </h3>
@@ -655,7 +655,7 @@ export function BookingForm({
                 </div>
               </div>
 
-              <Button type="submit" variant="primary" size="lg" disabled={submitting || available === false} aria-busy={submitting || checking} className="mt-5 h-[52px] w-full rounded-full bg-red text-[15px] font-bold tracking-[-0.01em] shadow-[0_10px_24px_-8px_rgba(140,21,36,0.45)] hover:bg-red-deep active:scale-[0.98] sm:text-[16px]">
+              <Button type="submit" variant="primary" size="lg" disabled={submitting || available === false} aria-busy={submitting || checking} className="btn-satin mt-5 h-[52px] w-full rounded-full text-[15px] font-bold tracking-[-0.01em] sm:text-[16px]">
                 {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (<><ShieldCheck className="h-5 w-5" strokeWidth={2.2} />{t.booking.confirm} · {price ? formatMAD(price.totalTTC) : ""}</>)}
               </Button>
 
@@ -691,7 +691,7 @@ export function BookingForm({
               variant="primary"
               size="lg"
               onClick={goNext}
-              className="h-11 flex-1 rounded-full bg-red text-[14px] font-bold tracking-[-0.01em] shadow-[0_8px_20px_-8px_rgba(140,21,36,0.45)] hover:bg-red-deep active:scale-[0.98] sm:h-12 sm:text-[15px]"
+              className="btn-satin h-11 flex-1 rounded-full text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
             >
               {t.booking.wizard.next}
               <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />

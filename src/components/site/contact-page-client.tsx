@@ -51,17 +51,20 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 py-11 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-9 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-14">
         {/* Coordonnées */}
         <div className="order-1 min-w-0 lg:order-2">
-          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">
+          <h2 className="arc-block-title text-[17px] text-foreground">
             {t.contact.coordinates}
           </h2>
-          <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+          <span className="mt-3 flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
+            <span className="h-full flex-1 bg-red-true" />
+            <span className="h-full w-1/3 bg-gold/80" />
+          </span>
 
           <dl className="mt-5 border-t border-border">
             {rows.map((r) => (
-              <div key={r.key} className="flex items-start gap-3.5 border-b border-border py-4">
+              <div key={r.key} className="group flex items-start gap-3.5 border-b border-border py-3.5 transition-colors duration-300 hover:border-gold/45">
                 <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint" strokeWidth={1.8} aria-hidden="true" />
                 <dt className={`w-[4.75rem] shrink-0 pt-0.5 sm:w-[5.5rem] ${labelCls}`}>{r.label}</dt>
                 <dd className="min-w-0 flex-1 text-right text-[13.5px] font-medium leading-6 text-foreground">
@@ -86,7 +89,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
             <a
               href={`tel:${phone}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 hover:bg-surface-muted"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-gold/50 hover:bg-surface-muted"
             >
               <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span dir="ltr" className="tabular-nums">{phone}</span>
@@ -104,14 +107,14 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
 
           {/* Livraison */}
           <div className="mt-8">
-            <h3 className="font-display text-[14px] font-bold tracking-[-0.015em] text-foreground">
+            <h3 className="arc-block-title text-[14px] text-foreground">
               {t.contact.deliveryTitle}
             </h3>
             <div className="mt-3 flex flex-wrap gap-2">
               {t.contact.zones.map((l) => (
                 <span
                   key={l}
-                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-soft"
+                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-soft transition-colors duration-300 hover:border-gold/45"
                 >
                   {l}
                 </span>
@@ -123,7 +126,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           {/* Carte */}
           <div className="mt-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h3 className="font-display text-[14px] font-bold tracking-[-0.015em] text-foreground">
+              <h3 className="arc-block-title text-[14px] text-foreground">
                 {t.contact.mapTitle}
               </h3>
               <a
@@ -152,10 +155,13 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
 
         {/* Formulaire */}
         <div className="order-2 min-w-0 lg:order-1">
-          <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">
+          <h2 className="arc-block-title text-[17px] text-foreground">
             {t.contact.sectionTitle}
           </h2>
-          <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+          <span className="mt-3 flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
+            <span className="h-full flex-1 bg-red-true" />
+            <span className="h-full w-1/3 bg-gold/80" />
+          </span>
           <p className="mb-6 mt-3 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
           <div className="panel p-5 sm:p-7">
             <ContactForm />

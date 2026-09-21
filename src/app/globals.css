@@ -12,10 +12,19 @@
    moins criard, plus riche, et surtout lisible partout. Quatre valeurs
    de rôle, chacune vérifiée au contraste WCAG AA (4,5:1) par
    `node scripts/check-contrast.mjs` :
-     · red       #8C1524 → 9,34:1 avec le blanc (CTA, liens, états actifs)
-     · red-deep  #6A0F1B → 12,37:1 sur blanc    (survol, eyebrow)
-     · red-lift  #F2A8AE → 10,47:1 sur encre    (accent sur fond sombre)
-     · red-true  #8C1524 → filets et points de signature
+     · red       #801222 → 10,36:1 avec le blanc (CTA, liens, états actifs)
+     · red-deep  #5E0C18 → 13,62:1 sur blanc    (survol, eyebrow)
+     · red-lift  #F0A3AD → 10,05:1 sur encre    (accent sur fond sombre)
+     · red-true  #801222 → filets et points de signature
+   Le rouge a été descendu d'un cran (plus profond, plus satiné) pour
+   sortir du « rouge corporate » : il se lit désormais comme un cuir
+   bordeaux automobile plutôt que comme un aplat d'interface.
+
+   L'OR CHAMPAGNE est l'accent d'exclusivité. Il est STRICTEMENT
+   décoratif : filets de séparation, liserés de survol, cerclage des
+   insignes. Il n'écrit jamais, ne colore jamais un état, ne remplace
+   jamais le rouge — sauf `gold-deep` / `gold-lift`, seules valeurs
+   assez contrastées pour porter un texte (6,09:1 / 13,17:1).
 
    Le rouge n'est JAMAIS décoratif : il marque l'action, l'état
    actif et la signature.
@@ -26,21 +35,33 @@
    (noir profond → graphite → charbon) est réservée à l'en-tête et
    aux bannières. Plus d'alternance noir / beige / blanc.
 
-   TYPOGRAPHIE : Manrope (display) + Inter (interface) + Tajawal (arabe).
+   TYPOGRAPHIE : Archivo (titres cinématographiques) + Manrope (display
+   courant) + Inter (interface) + Tajawal (arabe).
    ============================================================ */
 
 @theme {
   /* --- Typographie --- */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Archivo : réservé aux TITRES PRINCIPAUX (hero, bannières de page).
+     Un seul rôle, donc une seule famille à charger : grotesque large,
+     très gras, qui donne au hero son poids cinématographique sans
+     toucher au reste de la hiérarchie. */
+  --font-hero: "Archivo", "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque : le bordeaux, par rôle --- */
-  --color-red: #8c1524;          /* Bordeaux signature — actions, CTA, états actifs, liens */
-  --color-red-deep: #6a0f1b;     /* Bordeaux profond — survol, eyebrow sur clair */
-  --color-red-lift: #f2a8ae;     /* Bordeaux levé — accent sur fonds d'encre */
-  --color-red-true: #8c1524;     /* Filets, points, marques de signature */
-  --color-red-soft: #f4e7e9;     /* Teinte de fond bordeaux (pastilles, badges accent) */
+  --color-red: #801222;          /* Bordeaux satiné — actions, CTA, états actifs, liens */
+  --color-red-deep: #5e0c18;     /* Bordeaux profond — survol, eyebrow sur clair */
+  --color-red-lift: #f0a3ad;     /* Bordeaux levé — accent sur fonds d'encre */
+  --color-red-true: #801222;     /* Filets, points, marques de signature */
+  --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
+
+  /* --- Or champagne : exclusivité, décor uniquement --- */
+  --color-gold: #c9a44c;         /* Filets, liserés, cerclages (jamais du texte) */
+  --color-gold-deep: #7a5e1e;    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
+  --color-gold-lift: #e7cf9e;    /* 13,17:1 sur encre — seul or qui écrit sur sombre */
+  --color-gold-soft: #f7f1e0;    /* Encart champagne très clair */
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
   --color-ink: #08080a;          /* Black — scène principale */
@@ -57,19 +78,21 @@
   --color-surface: #ffffff;         /* cartes */
   --color-surface-muted: #f4f4f5;   /* gris très clair — pastilles, encarts */
   --color-foreground: #16151a;
-  --color-foreground-soft: #55525a;   /* 7,66:1 sur blanc */
-  --color-foreground-faint: #6a676f;  /* 5,55:1 sur blanc */
+  --color-foreground-soft: #4e4b53;   /* 8,55:1 sur blanc — plus de gris pâle */
+  --color-foreground-faint: #625e68;  /* 6,32:1 sur blanc */
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
   --color-input: #d4d4d8;
-  --color-ring: #8c1524;
+  --color-ring: #801222;
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
   --color-on-night: #fafafa;
-  --color-on-night-soft: #b6b4b1;   /* 9,67:1 sur encre */
-  --color-on-night-faint: #94918d;  /* 6,38:1 sur encre */
+  --color-on-night-soft: #bfbdb9;   /* 10,67:1 sur encre */
+  --color-on-night-faint: #a5a29e;  /* 7,87:1 sur encre */
   --color-hairline: rgba(255, 255, 255, 0.09);
   --color-hairline-strong: rgba(255, 255, 255, 0.16);
+  /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
+  --color-hairline-gold: rgba(201, 164, 76, 0.28);
 
   /* --- États (teintes sourdes, jamais agressives) --- */
   --color-ok: #1f7449;
@@ -97,11 +120,27 @@
   --radius-2xl: 1.25rem;
   --radius-3xl: 1.5rem;
 
-  /* --- Ombres (neutres, basses — jamais de halo coloré) --- */
+  /* --- Ombres (neutres, basses — jamais de halo coloré) ---
+     Trois niveaux seulement. `--shadow-card` / `--shadow-card-hover`
+     portent la profondeur des cartes véhicules : une ombre large et
+     très diffuse (jamais un contour dur) que l'élévation au survol
+     vient simplement étendre. */
   --shadow-soft: 0 1px 2px rgba(22, 21, 26, 0.04), 0 8px 24px -14px rgba(22, 21, 26, 0.1);
   --shadow-lift: 0 2px 4px rgba(22, 21, 26, 0.05), 0 18px 44px -18px rgba(22, 21, 26, 0.22);
   --shadow-deep: 0 24px 64px -28px rgba(0, 0, 0, 0.55);
   --shadow-night: 0 20px 60px -30px rgba(0, 0, 0, 0.9);
+  --shadow-card: 0 1px 2px rgba(22, 21, 26, 0.035), 0 10px 26px -20px rgba(22, 21, 26, 0.2);
+  --shadow-card-hover: 0 2px 5px rgba(22, 21, 26, 0.05), 0 30px 56px -26px rgba(22, 21, 26, 0.3);
+  /* Carte d'encre : l'ombre devient une réserve de lumière, pas un flou. */
+  --shadow-card-night: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 38px -26px rgba(0, 0, 0, 0.85);
+  --shadow-card-night-hover: 0 2px 6px rgba(0, 0, 0, 0.5), 0 34px 64px -30px rgba(0, 0, 0, 0.95);
+  /* Satin du bouton rouge : un très léger relief haut → bas. */
+  --satin-primary:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, #8b1425 0%, #801222 48%, #6d0f1d 100%);
+  --satin-primary-hover:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 52%),
+    linear-gradient(180deg, #7a1120 0%, #6d0f1d 48%, #5e0c18 100%);
 }
 
 :root {
@@ -383,6 +422,226 @@
     border-color: var(--color-hairline-strong);
   }
 
+  /* ------------------------------------------------------------
+     CARTE VÉHICULE — le cœur du site.
+     Profondeur douce au repos, élévation franche au survol, et un
+     liseré champagne qui n'apparaît qu'à ce moment-là. Le survol
+     n'existe que là où il y a réellement une souris (jamais de
+     « saut » au tap sur mobile).
+     ------------------------------------------------------------ */
+  .card-vehicle {
+    border-color: rgba(22, 21, 26, 0.07);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
+      border-color 0.42s ease;
+    will-change: transform;
+  }
+  .card-vehicle--night {
+    border-color: rgba(255, 255, 255, 0.08);
+    box-shadow: var(--shadow-card-night);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 164, 76, 0.45);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .card-vehicle--night:hover {
+      border-color: rgba(201, 164, 76, 0.4);
+      box-shadow: var(--shadow-card-night-hover);
+    }
+  }
+  /* Le mouvement de la photo est porté par l'image elle-même. */
+  .card-vehicle__media img {
+    transition:
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.6s ease,
+      opacity 0.5s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle:hover .card-vehicle__media img {
+      transform: scale(1.065);
+      filter: saturate(1.06) contrast(1.02);
+    }
+  }
+  /* Balayage de lumière (une seule passe, jamais en boucle). */
+  .card-vehicle__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      104deg,
+      transparent 33%,
+      rgba(255, 255, 255, 0.16) 47%,
+      rgba(231, 207, 158, 0.16) 53%,
+      transparent 67%
+    );
+    opacity: 0;
+    transform: translateX(-42%);
+    transition: opacity 0.5s ease, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle:hover .card-vehicle__sheen {
+      opacity: 1;
+      transform: translateX(42%);
+    }
+  }
+  /* Seconde couche d'information : n'occupe l'espace que là où un
+     survol existe, et se révèle alors sans provoquer de décalage. */
+  .card-vehicle__reveal {
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle__reveal {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    .card-vehicle:hover .card-vehicle__reveal,
+    .card-vehicle:focus-visible .card-vehicle__reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     BOUTON D'ACTION PRINCIPAL — bordeaux SATINÉ.
+     Le rouge n'est plus un aplat : il reçoit un très léger relief
+     (un reflet en haut, un creux en bas) qui lui donne la matière d'un
+     cuir automobile. Au survol il se creuse encore d'un cran, s'élève
+     d'un pixel et pose une ombre portée — plus de simple changement
+     de couleur.
+     ------------------------------------------------------------ */
+  .btn-satin {
+    background-image: var(--satin-primary);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(94, 12, 24, 0.3),
+      0 10px 22px -14px rgba(94, 12, 24, 0.55);
+    transition: background-image 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-satin:hover {
+      background-image: var(--satin-primary-hover);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 2px 4px rgba(94, 12, 24, 0.32),
+        0 18px 34px -16px rgba(94, 12, 24, 0.68);
+      transform: translateY(-1px);
+    }
+  }
+  .btn-satin:active {
+    transform: translateY(0) scale(0.986);
+  }
+
+  /* ------------------------------------------------------------
+     INSEIGNE D'ÉTAT (sur photo) — forme plus raffinée : verre fumé,
+     liseré champagne, point animé d'une onde discrète. La teinte du
+     point reste la seule information de couleur.
+     ------------------------------------------------------------ */
+  .arc-badge-status {
+    background: linear-gradient(180deg, rgba(10, 10, 12, 0.68), rgba(10, 10, 12, 0.5));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 6px 18px -10px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(10px) saturate(1.1);
+    -webkit-backdrop-filter: blur(10px) saturate(1.1);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle:hover .arc-badge-status {
+      border-color: rgba(231, 207, 158, 0.5);
+      transform: translateY(-1px);
+    }
+  }
+  .arc-badge-status__dot {
+    position: relative;
+  }
+  .arc-badge-status__dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0;
+    animation: arc-pulse-ring 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+
+  /* ------------------------------------------------------------
+     ÉCHELLE TYPOGRAPHIQUE DES SECTIONS
+     Un seul registre pour tous les titres de section : volontairement
+     plus bas que le hero (qui culmine à 4,9 rem) afin que la hiérarchie
+     se lise d'un coup d'œil. Aucun titre de section ne dépasse 2,2 rem.
+     ------------------------------------------------------------ */
+  .arc-section-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1.6rem; /* 25,6 px — mobile */
+    line-height: 1.12;
+    letter-spacing: -0.032em;
+    text-wrap: balance;
+  }
+  @media (min-width: 640px) {
+    .arc-section-title {
+      font-size: 1.9rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .arc-section-title {
+      font-size: 2.2rem;
+    }
+  }
+  /* Titre à l'intérieur d'un bloc (carte, ligne de service) : un cran
+     plus bas encore, sans capitale forcée. */
+  .arc-block-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.35;
+    letter-spacing: -0.015em;
+  }
+
+  /* ------------------------------------------------------------
+     LISERÉ CHAMPAGNE — filet d'or d'un pixel, posé uniquement là
+     où il sépare deux matières (et jamais deux fois de suite).
+     ------------------------------------------------------------ */
+  .rule-gold {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-gold) 18%,
+      var(--color-gold) 82%,
+      transparent
+    );
+    opacity: 0.5;
+  }
+  .rule-gold--night {
+    opacity: 0.38;
+  }
+  /* Filet à deux tons : trois quarts bordeaux, un quart champagne.
+     UN seul élément, donc utilisable sur les barres de signature déjà
+     posées sous les titres — la pointe d'or ne coûte aucun nœud DOM. */
+  .rule-duo {
+    background: linear-gradient(
+      90deg,
+      var(--color-red-true) 0%,
+      var(--color-red-true) 70%,
+      var(--color-gold) 70%,
+      var(--color-gold) 100%
+    );
+  }
+  .rule-duo--night {
+    background: linear-gradient(
+      90deg,
+      var(--color-red-lift) 0%,
+      var(--color-red-lift) 70%,
+      var(--color-gold-lift) 70%,
+      var(--color-gold-lift) 100%
+    );
+  }
+
   /* Lien souligné animé */
   .link-accent {
     position: relative;
@@ -482,6 +741,15 @@
     opacity: 1;
     transform: none;
   }
+  /* Variante « carte » : la même apparition, avec une amorce d'échelle
+     qui fait « poser » la carte plutôt que glisser. Réservée aux
+     groupes de cartes (showroom, flotte) — donc jamais sur du texte. */
+  .reveal--card {
+    transform: translateY(20px) scale(0.982);
+  }
+  .reveal--card[data-visible="true"] {
+    transform: none;
+  }
 
   /* ------------------------------------------------------------
      HERO — révélations discrètes, jouées une seule fois au
@@ -491,9 +759,63 @@
     animation: arc-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: var(--d, 0ms);
   }
-  /* Pose de la photographie : installation très légère, jamais de zoom permanent. */
-  .hero-settle {
-    animation: arc-settle 1.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  /* Titre cinématographique : l'apparition ne se contente pas d'un
+     déplacement — la lettre se resserre (le tracking se pose) pendant
+     que le bloc monte et se révèle. Une seule fois, jamais en boucle. */
+  .arc-title-rise {
+    letter-spacing: var(--title-track, -0.025em);
+    animation: arc-title-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Support de la photographie de hero : c'est ce conteneur (et non
+     l'image) qui reçoit le déplacement de parallaxe, afin que le
+     `object-position` de la photo reste intact.
+     L'échelle de 1,07 est la MARGE de la parallaxe : elle donne au
+     déplacement ses 18 px de débattement sans jamais découvrir un bord. */
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(0, var(--hero-shift, 0px), 0) scale(1.07);
+    transform-origin: center 45%;
+    will-change: transform;
+  }
+  /* Pose initiale de la photographie : elle se « dépose » très
+     légèrement à l'ouverture, puis c'est le défilement qui prend
+     le relais. */
+  .hero-media__frame {
+    animation: arc-settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* ------------------------------------------------------------
+     TRANSITIONS D'ÉTAPE (formulaire de réservation) — le contenu de
+     l'étape suivante entre en fondu + léger glissement. Le mouvement
+     est porté par la clé React (remontage), donc jamais rejoué deux
+     fois pour la même étape.
+     ------------------------------------------------------------ */
+  .arc-step-enter {
+    animation: arc-step-enter 0.42s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  /* ------------------------------------------------------------
+     TRANSITION DE PAGE — barre de progression au changement de route
+     et fondu d'entrée du contenu. Aucune page n'est jamais masquée :
+     le fondu part de 0,55 et dure moins d'un demi-seconde.
+     ------------------------------------------------------------ */
+  .route-progress {
+    position: fixed;
+    inset-inline: 0;
+    top: 0;
+    z-index: 90;
+    height: 2px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-red) 62%, var(--color-red-deep) 100%);
+    transform-origin: left center;
+    animation: arc-route-progress 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  .route-enter {
+    animation: arc-route-enter 0.42s ease-out both;
   }
 }
 
@@ -504,6 +826,16 @@
      utilitaires (l'interlettre négative casse les lettres liées
      de l'arabe ; Tajawal demande plus d'air vertical).
      ------------------------------------------------------------ */
+  /* Titres de section et titres de bloc : en arabe, la famille arabe
+     reprend la main (Archivo / Manrope n'ont pas les glyphes, et
+     l'interlettre négative casse les lettres liées). */
+  [dir="rtl"] .arc-section-title,
+  [dir="rtl"] .arc-block-title,
+  [dir="rtl"] .font-hero {
+    font-family: var(--font-arabic);
+    letter-spacing: 0;
+  }
+
   [dir="rtl"] .arc-hero-title {
     font-size: clamp(1.7rem, 8.2vw, 2.4rem);
     line-height: 1.3;
@@ -631,10 +963,86 @@
   }
 }
 
+/* Titre : fondu + montée + tracking qui se resserre. La lettre se pose. */
+@keyframes arc-title-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: calc(var(--title-track, -0.025em) + 0.035em);
+    filter: blur(5px);
+  }
+  60% {
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: var(--title-track, -0.025em);
+    filter: blur(0);
+  }
+}
+
+/* Étape du formulaire : fondu + glissement court, dans le sens de la lecture. */
+@keyframes arc-step-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Transition de page : la barre se déploie puis s'efface (une passe). */
+@keyframes arc-route-progress {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  72% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+/* Entrée de page : le contenu se pose sans jamais disparaître. */
+@keyframes arc-route-enter {
+  from {
+    opacity: 0.55;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Onde discrète du point d'état (une seule impulsion, lente). */
+@keyframes arc-pulse-ring {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.72);
+  }
+  70% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 /* Sans JavaScript, aucune apparition ne doit masquer du contenu :
    le texte reste intégralement lisible. */
 @media (scripting: none) {
-  .reveal {
+  .reveal,
+  .reveal--card {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -649,8 +1057,14 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .reveal {
+  .reveal,
+  .reveal--card {
     opacity: 1 !important;
     transform: none !important;
+  }
+  /* Le liseré champagne reste : c'est une information de survol, pas
+     un mouvement. Seule la parade d'onde du point est arrêtée. */
+  .arc-badge-status__dot::after {
+    animation: none !important;
   }
 }

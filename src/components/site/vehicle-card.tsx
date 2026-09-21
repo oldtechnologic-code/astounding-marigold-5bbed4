@@ -94,8 +94,12 @@ export function VehicleImage({
             unoptimized={vehicle.imageUrl!.startsWith("data:")}
             onLoad={() => setLoaded(true)}
             className={cn(
-              "h-full w-full object-cover object-center transition-[transform,opacity] duration-700 ease-out",
-              "motion-safe:group-hover:scale-[1.035]",
+              // Le cadrage reste neutre (object-center) pour TOUTES les
+              // voitures : c'est ce qui rend la grille homogène. Le
+              // mouvement au survol est porté par `.card-vehicle__media
+              // img` (globals.css) — un seul endroit, donc jamais deux
+              // échelles concurrentes sur la même photo.
+              "h-full w-full object-cover object-center transition-opacity duration-500 ease-out",
               loaded ? "opacity-100" : "opacity-0",
               imgClassName
             )}
@@ -183,6 +187,11 @@ function UnifiedVehicleCard({
   const bookable = isVehicleBookable(vehicle.status);
   const isDark = variant === "dark";
 
+  // Hiérarchie STRICTE de la carte : modèle + catégorie + transmission +
+  // places + prix. Tout le reste (année, couleur, carburant, porte,
+  // description) n'est pas supprimé — il glisse en seconde couche, au
+  // survol, ou vit sur la page détaillée. Une carte ne raconte qu'une
+  // seule chose : quelle voiture, à quel prix.
   const transLabel = TRANS_LABEL[vehicle.transmission] || vehicle.transmission;
   const fuelLabel = FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType;
   const seatsLabel = `${vehicle.seats} places`;
@@ -195,32 +204,47 @@ function UnifiedVehicleCard({
     <Link
       href={href}
       className={cn(
-        "group flex flex-col overflow-hidden rounded-2xl border transition-all duration-300",
-        isDark ? "panel-night panel-interactive border-white/[0.08] bg-charcoal" : "panel panel-interactive bg-surface border-border",
+        "card-vehicle group relative flex flex-col overflow-hidden rounded-2xl border",
+        isDark ? "card-vehicle--night bg-charcoal" : "bg-surface",
         "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30",
         className
       )}
       aria-label={`${vehicle.brand} ${vehicle.model} — ${statusLabel}`}
     >
-      {/* Image area — 16/9 : un plan large de la voiture, pas un carré */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-surface-muted">
-        <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 33vw" priority={priority} />
-        {/* Availability badge — always top left */}
+      {/* Image area — 16/9 : un plan large de la voiture, pas un carré.
+          Ratio unique pour toute la flotte : aucune voiture n'est
+          cadrée différemment d'une autre. */}
+      <div className="card-vehicle__media relative aspect-[16/9] w-full overflow-hidden bg-surface-muted">
+        <VehicleImage
+          vehicle={vehicle}
+          className="h-full w-full"
+          sizes="(max-width: 640px) 86vw, (max-width: 1024px) 46vw, 33vw"
+          priority={priority}
+          imgClassName="will-change-transform"
+        />
+        {/* Balayage de lumière : une seule passe rasant la carrosserie au
+            survol, jamais en boucle. */}
+        <span className="card-vehicle__sheen z-[1]" aria-hidden="true" />
+        {/* Voile bas : le prix et le statut se lisent toujours sur la photo. */}
+        <span
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-16 bg-[linear-gradient(180deg,rgba(8,8,10,0)_0%,rgba(8,8,10,0.42)_100%)] opacity-80"
+          aria-hidden="true"
+        />
+        {/* Insigne d'état — forme raffinée, point animé, liseré champagne
+            au survol. La teinte du point porte seule l'information. */}
         <div className="absolute left-3 top-3 z-10">
-          <span
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.01em] backdrop-blur-md",
-              isDark ? "border-white/12 bg-black/60 text-white/90" : "border-white/12 bg-black/60 text-white/90"
-            )}
-          >
-            <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", statusDot(vehicle.status))} aria-hidden="true" />
+          <span className="arc-badge-status inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.015em] text-white/92">
+            <span
+              className={cn("arc-badge-status__dot h-1.5 w-1.5 shrink-0 rounded-full", statusDot(vehicle.status))}
+              aria-hidden="true"
+            />
             {statusLabel}
           </span>
         </div>
         {/* Optional days badge for search results — top right, does not replace availability */}
         {pricing?.days && (
           <div className="absolute right-3 top-3 z-10">
-            <span className="inline-flex items-center rounded-full border border-white/12 bg-black/60 px-2.5 py-1 text-[10.5px] font-bold text-white/90 backdrop-blur-md tnum">
+            <span className="arc-badge-status tnum inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold text-white/92">
               {pricing.days} {pricing.days > 1 ? "jours" : "jour"}
             </span>
           </div>
@@ -231,23 +255,17 @@ function UnifiedVehicleCard({
       <div className="flex flex-1 flex-col p-3.5 sm:p-4">
         {/* Brand + Model */}
         <div>
-          <h3 className={cn("font-display text-[15.5px] font-bold leading-tight tracking-[-0.025em] line-clamp-2 sm:text-[16.5px]", isDark ? "text-ivory" : "text-foreground")}>
+          <h3 className={cn("arc-block-title line-clamp-2 text-[15.5px] sm:text-[16.5px]", isDark ? "text-ivory" : "text-foreground")}>
             {vehicle.brand} {vehicle.model}
           </h3>
-          <p className={cn("mt-1 text-[10px] font-medium uppercase tracking-[0.12em] line-clamp-1", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
+          <p className={cn("mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] line-clamp-1", isDark ? "text-on-night-faint" : "text-foreground-faint")}>
             {vehicle.category.name}
-            <span className={cn("mx-1.5", isDark ? "text-white/20" : "text-border-strong")} aria-hidden="true">·</span>
-            <span className="tabular-nums">{vehicle.year}</span>
-            {vehicle.color && (
-              <>
-                <span className={cn("mx-1.5", isDark ? "text-white/20" : "text-border-strong")} aria-hidden="true">·</span>
-                {vehicle.color}
-              </>
-            )}
           </p>
         </div>
 
-        {/* Specs — transmission · places · carburant sur UNE seule ligne */}
+        {/* Specs — transmission · places · carburant sur UNE seule ligne.
+            Toute la ligne est une seconde couche sur les périphériques à
+            souris : au doigt, l'information est là, telle quelle. */}
         <div className={cn("mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-2", isDark ? "border-white/[0.07]" : "border-border")}>
           <span className={cn("inline-flex items-center gap-1.5 text-[11.5px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
             <Settings2 className={cn("h-3.5 w-3.5 shrink-0", isDark ? "text-on-night-faint" : "text-foreground-faint")} strokeWidth={1.8} aria-hidden="true" />
@@ -257,28 +275,42 @@ function UnifiedVehicleCard({
             <Users className={cn("h-3.5 w-3.5 shrink-0", isDark ? "text-on-night-faint" : "text-foreground-faint")} strokeWidth={1.8} aria-hidden="true" />
             {seatsLabel}
           </span>
-          <span className={cn("inline-flex items-center gap-1.5 text-[11.5px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
+          <span className={cn("card-vehicle__reveal inline-flex items-center gap-1.5 text-[11.5px] font-medium", isDark ? "text-on-night-soft" : "text-foreground-soft")}>
             <Fuel className={cn("h-3.5 w-3.5 shrink-0", isDark ? "text-on-night-faint" : "text-foreground-faint")} strokeWidth={1.8} aria-hidden="true" />
             {fuelLabel}
           </span>
         </div>
 
         {/* Price area — identical treatment, always visible, mt-auto keeps button aligned, responsive at 320px */}
-        <div className={cn("mt-auto border-t pt-2.5", isDark ? "mt-2.5 border-white/[0.07]" : "mt-2.5 border-border")}>
+        <div className={cn("relative mt-auto border-t pt-3", isDark ? "border-white/[0.07]" : "border-border")}>
+          {/* Liseré champagne : il ne s'allume qu'au survol, sur la ligne
+              de séparation prix / caractéristiques. */}
+          <span
+            className="rule-gold absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            aria-hidden="true"
+          />
           <p className={cn("text-[10px] font-semibold uppercase tracking-[0.14em]", isDark ? "text-on-night-faint" : "text-foreground-faint")}>À partir de</p>
           <div className="mt-1 flex flex-wrap items-end justify-between gap-2 sm:gap-3">
-            <p className={cn("min-w-0 font-display text-[17px] font-extrabold leading-none tracking-[-0.03em] tnum sm:text-[19px]", isDark ? "text-ivory" : "text-foreground")}>
+            <p className={cn("min-w-0 font-display text-[18px] font-extrabold leading-none tracking-[-0.035em] tnum sm:text-[20px]", isDark ? "text-ivory" : "text-foreground")}>
               <span className="break-words">{formatMAD(dailyPrice)}</span>
               <span className={cn("ms-1 align-middle text-[11px] font-medium tracking-normal", isDark ? "text-on-night-faint" : "text-foreground-faint")}>/ jour</span>
             </p>
             <span
               className={cn(
-                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold transition-colors duration-200 sm:px-3.5 sm:py-1.5 sm:text-[12.5px]",
-                bookable ? "bg-red text-white group-hover:bg-red-deep" : isDark ? "border border-white/15 text-ivory" : "border border-border-strong text-foreground"
+                "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-[11.5px] font-semibold transition-all duration-300 ease-out sm:px-3.5 sm:py-1.5 sm:text-[12.5px]",
+                bookable
+                  ? "btn-satin text-white group-hover:shadow-[0_12px_24px_-12px_rgba(94,12,24,0.7)] group-hover:-translate-y-px"
+                  : isDark
+                    ? "border border-white/15 text-ivory group-hover:border-gold/45"
+                    : "border border-border-strong text-foreground group-hover:border-gold/60"
               )}
             >
               {bookable ? t.common.reserve : t.common.seeDetails}
-              <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+              <ArrowRight
+                className="rtl-flip h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
             </span>
           </div>
           {/* Optional total for search results — does not break hierarchy, just extra transparency */}
