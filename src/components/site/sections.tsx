@@ -56,8 +56,8 @@ import { cn, vehicleSlug } from "@/lib/utils";
  *   · SUR FOND SOMBRE (le verrou empilé ci-dessous, `.sig-lockup--night`) :
  *     dans le hero, entre le titre et le filet de signature, et en tête du
  *     carton de l'affiche de flotte, section « Signature ». Le bordeaux de
- *     la charte n'y donnerait que ~1,5:1 : c'est le rouge levé
- *     (`--color-red-lift`) qui écrit ;
+ *     la charte n'y donnerait que 1,18:1 : c'est `--color-red-photo` qui
+ *     écrit — la même teinte, montée en clarté ;
  *   · SUR FOND CLAIR (la ligne, `BrandSignatureLine`) : le titre de la
  *     section « Signature » et le pied de page, au rouge de la charte.
  * Partout ailleurs, la marque garde sa forme commerciale.
@@ -66,16 +66,20 @@ import { cn, vehicleSlug } from "@/lib/utils";
  *   — le NOM en rouge signature, semi-gras, légèrement plus grand ;
  *   — la DEVISE en blanc/ivoire, plus légère, en dessous.
  *
- * Ni ombre, ni halo, ni dégradé : c'est un verrou typographique, pas un
- * effet. L'interlettre (1,5 à 2 px) est la seule ornementation, et elle
- * sert la lisibilité du nom en capitales.
+ * Ni halo, ni dégradé : c'est un verrou typographique, pas un effet.
+ * L'interlettre (1,5 à 2 px) est la seule ornementation, et elle sert la
+ * lisibilité du nom en capitales. La seule ombre est celle du variant
+ * `night`, posée pour tenir le contraste sur la photographie — pas pour
+ * décorer (voir `.sig-lockup--night` dans `globals.css`).
  *
  * LE ROUGE S'ACCORDE AU FOND — c'est la seule chose qui bouge, et elle
  * est décrite dans `.sig-lockup` (`globals.css`). Sur photographie comme
- * sur le carton d'encre, l'encre bordeaux de la charte (`--color-red`)
- * ne donnerait que 1,5:1 : c'est la valeur que le système réserve aux
- * fonds sombres (`--color-red-lift`) qui écrit. Même rouge signature,
- * simplement accordé à ce sur quoi il se pose — `night` le déclare.
+ * sur le carton d'encre, le bordeaux de la charte (`--color-red`) ne
+ * donnerait que 1,18:1 : c'est `--color-red-photo` qui écrit. Ce n'est
+ * pas une autre couleur — c'est le rouge du thème à sa teinte exacte
+ * (20,2° contre 20,3° en OKLCH), simplement monté en clarté jusqu'à
+ * 5,39:1 sur l'encre. Le nom porte donc le rouge du site sur les deux
+ * fonds ; seule sa clarté s'adapte — `night` le déclare.
  *
  * La devise est traduite (`t.hero.tagline`) : le nom, lui, ne l'est pas.
  */

@@ -9,16 +9,34 @@
    IDENTITÉ
    Le rouge est la signature. Il est passé du rouge vif du logo à un
    BORDEAUX profond, cohérent avec le positionnement « Signature » :
-   moins criard, plus riche, et surtout lisible partout. Quatre valeurs
+   moins criard, plus riche, et surtout lisible partout. Cinq valeurs
    de rôle, chacune vérifiée au contraste WCAG AA (4,5:1) par
    `node scripts/check-contrast.mjs` :
      · red       #801222 → 10,36:1 avec le blanc (CTA, liens, états actifs)
      · red-deep  #5E0C18 → 13,62:1 sur blanc    (survol, eyebrow)
      · red-lift  #F0A3AD → 10,05:1 sur encre    (accent sur fond sombre)
+     · red-photo #EF4555 →  5,39:1 sur encre    (la signature, SUR PHOTOGRAPHIE)
      · red-true  #801222 → filets et points de signature
    Le rouge a été descendu d'un cran (plus profond, plus satiné) pour
    sortir du « rouge corporate » : il se lit désormais comme un cuir
    bordeaux automobile plutôt que comme un aplat d'interface.
+
+   POURQUOI `red-photo` EXISTE. `red-lift` est un rose pâle : il a été
+   choisi pour son contraste sur l'encre, et il y remplit très bien son
+   rôle d'accent (filets, eyebrows, chiffres). Mais posé sur la
+   PHOTOGRAPHIE du hero, il ne se lit plus comme du rouge — il se lit
+   comme du rose. Or la signature de marque doit porter LE rouge du
+   thème. En teinte OKLCH, l'écart est mesurable :
+     · #801222 (thème)   → teinte 20,33°
+     · #F0A3AD (lift)    → teinte 10,84°  — 9,5° de dérive vers le rose
+     · #EF4555 (photo)   → teinte 20,18°  — 0,15° : la MÊME teinte
+   `red-photo` est donc le bordeaux de la charte à sa teinte exacte,
+   simplement monté en clarté (OKLCH L 0,39 → 0,64) jusqu'à ce qu'il
+   passe AA sur l'encre. Ce n'est pas un rouge de plus dans la palette :
+   c'est le rouge du thème, rendu lisible là où le bordeaux profond
+   (1,18:1 sur la photo) disparaîtrait purement et simplement. Il
+   n'écrit QUE la signature sur fond sombre — partout ailleurs, les
+   accents sur encre restent à `red-lift`.
 
    L'OR CHAMPAGNE est l'accent d'exclusivité. Il est STRICTEMENT
    décoratif : filets de séparation, liserés de survol, cerclage des
@@ -54,6 +72,7 @@
   --color-red: #801222;          /* Bordeaux satiné — actions, CTA, états actifs, liens */
   --color-red-deep: #5e0c18;     /* Bordeaux profond — survol, eyebrow sur clair */
   --color-red-lift: #f0a3ad;     /* Bordeaux levé — accent sur fonds d'encre */
+  --color-red-photo: #ef4555;    /* Le rouge du thème, monté pour écrire SUR PHOTOGRAPHIE */
   --color-red-true: #801222;     /* Filets, points, marques de signature */
   --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
@@ -754,18 +773,24 @@
      Un verrou typographique, pas un décor : le nom au-dessus, en
      semi-gras et légèrement plus grand ; la devise en dessous, plus
      légère. L'interlettre (1,5 à 2 px) est la seule ornementation —
-     aucune ombre, aucun halo, aucun dégradé.
+     aucun halo, aucun dégradé, et sur fond clair aucune ombre. La
+     seule ombre du bloc est celle du variant `--night`, et elle ne
+     décore rien : elle tient le contraste sur la photographie.
 
-     DEUX FONDS, DEUX ROUGES. C'est la seule chose qui change :
+     DEUX FONDS, UN SEUL ROUGE — celui du thème. C'est la seule chose
+     qui change, et elle ne change qu'en CLARTÉ, jamais en teinte :
        · par défaut (fond clair) : le bordeaux de la charte
-         (`--color-red`) et une encre adoucie pour la devise ;
+         (`--color-red`, teinte 20,33°) et une encre adoucie pour la
+         devise ;
        · sur un fond sombre / une photographie (`.sig-lockup--night`,
          posée d'office dans le hero et sur le carton d'encre) : le
-         bordeaux de la charte n'y donnerait que 1,5:1 — illisible. On
-         prend donc `--color-red-lift`, la valeur rouge que le système
-         réserve aux fonds sombres, et l'ivoire pour la devise.
-     Dans les deux cas, c'est le MÊME rouge signature : simplement
-     accordé au fond sur lequel il se pose.
+         bordeaux de la charte n'y donnerait que 1,18:1 — il
+         disparaîtrait. C'est `--color-red-photo` qui écrit : la MÊME
+         teinte à 0,15° près, montée en clarté jusqu'à 5,39:1 sur
+         l'encre. La devise reste en ivoire.
+     Le nom porte donc bien le rouge du thème sur les deux fonds : on
+     ne l'a pas remplacé par un rose, on l'a éclairci juste assez pour
+     qu'il se lise sur la photographie.
      ------------------------------------------------------------ */
   .sig-lockup {
     display: inline-flex;
@@ -803,9 +828,21 @@
       letter-spacing: 1.8px;
     }
   }
-  /* Sur photographie ou sur encre : mêmes mesures, rouge levé, ivoire. */
+  /* Sur photographie ou sur encre : mêmes mesures, le rouge du thème
+     monté en clarté, ivoire pour la devise.
+
+     L'OMBRE PORTÉE n'est pas un effet : c'est ce qui tient le contraste
+     là où la photographie s'éclaircit. Derrière le nom, le ciel du
+     couchant monte jusqu'à L 0,23 — sans ombre, le rouge y tomberait à
+     1,0:1 (invisible). Deux ombres courtes et serrées (pas de halo)
+     rendent au nom 3,7:1 sur le ciel et ~5,2:1 sur le reste du cadre.
+     C'est exactement le traitement que porte déjà le H1 juste au-dessus,
+     à la même échelle : la signature suit le titre, elle n'invente rien. */
   .sig-lockup--night .sig-lockup__brand {
-    color: var(--color-red-lift);
+    color: var(--color-red-photo);
+    text-shadow:
+      0 1px 2px rgba(8, 8, 10, 0.6),
+      0 2px 14px rgba(8, 8, 10, 0.45);
   }
   .sig-lockup--night .sig-lockup__tagline {
     color: rgba(250, 250, 250, 0.9);

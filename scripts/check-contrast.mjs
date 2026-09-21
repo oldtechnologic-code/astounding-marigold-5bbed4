@@ -19,6 +19,7 @@ const TOKENS = {
   red: "#801222",
   "red-deep": "#5e0c18",
   "red-lift": "#f0a3ad",
+  "red-photo": "#ef4555",
   "red-true": "#801222",
   "red-soft": "#f6eaec",
 
@@ -73,6 +74,11 @@ const PAIRS = [
   ["red-deep", "background", 4.5, "survol de lien / eyebrow : bordeaux profond sur blanc"],
   ["red-lift", "ink", 4.5, "accent levé sur encre (sections sombres)"],
   ["red-lift", "charcoal", 4.5, "accent levé sur carte d'encre"],
+  // La signature de marque sur photographie / encre : le rouge du thème
+  // monté en clarté. Même teinte que `red` (20,2° contre 20,3° en OKLCH),
+  // ce que `red-lift` ne fait PAS (10,8° — il vire au rose).
+  ["red-photo", "ink", 4.5, "signature AHMEDREDCAR sur photo / encre"],
+  ["red-photo", "charcoal", 4.5, "signature AHMEDREDCAR sur carton d'encre"],
 
   // Encre sur clair
   ["foreground", "background", 4.5, "texte principal sur fond de page"],
