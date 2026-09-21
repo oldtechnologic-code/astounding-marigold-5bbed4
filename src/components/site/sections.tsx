@@ -6,7 +6,7 @@ import Link from "next/link";
 // `getImageProps` sert l'art direction du hero par `<picture>` : c'est le
 // seul moyen de ne télécharger QUE le format utile (portrait sur mobile,
 // paysage sur grand écran) tout en gardant l'optimiseur Next.
-import { getImageProps } from "next/image";
+import Image, { getImageProps } from "next/image";
 import heroArcheMobile from "@public/hero-arche-mobile-hd.jpg";
 import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
 import {
@@ -570,24 +570,49 @@ const FLEET_FROM_PRICE = 300;
  * CADRE DE PRÉSENTATION DE LA FLOTTE — « Votre flotte, votre liberté. »
  * Une affiche, pas une fiche véhicule : ni caractéristiques (automatique,
  * places, carburant…) ni lien vers un modèle — la photo présente toute la
- * flotte. Le voile bas garantit un texte clair et lisible quelle que soit
- * la photo. Sans photo (préview hors-ligne, base injoignable), le cadre
- * reste une affiche de nuit avec le monogramme de l'agence.
+ * flotte.
+ *
+ * CADRAGE — la photo officielle (les 3 voitures ET le logo à droite) est
+ * affichée ENTIÈRE : le cadre adopte le RATIO NATUREL de la photo (mesuré
+ * au chargement), jamais l'inverse. Plus de `object-cover` qui rognait
+ * les voitures et le logo sur mobile comme sur desktop — et aucun
+ * compromis qualité : l'image reste à sa définition d'origine, sans
+ * étirement ni mise à l'échelle forcée.
+ *
+ * Les textes vivent SOUS la photo (et non plus en surimpression) : ils ne
+ * recouvrent jamais la flotte, et restent parfaitement lisibles sur le
+ * fond d'encre du carton. Sans photo (préview hors-ligne, base
+ * injoignable), le cadre reste une affiche de nuit avec le monogramme.
  */
 function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
   const { t } = useI18n();
+  // Ratio naturel de la photo (largeur ÷ hauteur), mesuré au chargement.
+  // Avant mesure (squelette), le cadre propose un 16/9 neutre.
+  const [ratio, setRatio] = useState<number | null>(null);
+
   return (
-    <div className="card-vehicle--night relative flex h-full min-h-[360px] flex-col justify-end overflow-hidden rounded-2xl border border-white/[0.08] shadow-[var(--shadow-card-night)] sm:min-h-[420px] lg:min-h-[500px]">
+    <div className="card-vehicle--night relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(160deg,#17171b_0%,#101013_60%,#0b0b0d_100%)] shadow-[var(--shadow-card-night)]">
       {/* Photo — exactement la même donnée que la carte Renault Mégane :
           si la photo change dans l'application de gestion, le cadre la
-          reflète automatiquement (≤ 60 s). */}
-      <div className="card-vehicle__media absolute inset-0">
+          reflète automatiquement (≤ 60 s). Le bloc photo prend le ratio
+          naturel de l'image : `object-contain` n'a alors rien à rogner
+          (contenance = couverture pile à ce ratio) — les 3 voitures et le
+          logo restent entiers, à toute largeur d'écran. */}
+      <div
+        className="card-vehicle__media relative w-full"
+        style={{ aspectRatio: (ratio ?? 16 / 9).toFixed(4) }}
+      >
         {photo ? (
           <VehicleImage
             vehicle={photo}
-            className="h-full w-full"
-            sizes="(max-width: 1024px) 92vw, 1200px"
+            className="absolute inset-0 bg-transparent"
+            imgClassName="object-contain object-center"
+            sizes="(max-width: 1280px) 100vw, 1216px"
+            quality={82}
             alt={t.home.fleetPhotoAlt}
+            onMeasure={(w, h) => {
+              if (w > 0 && h > 0) setRatio(w / h);
+            }}
           />
         ) : (
           <div className="absolute inset-0 bg-[linear-gradient(160deg,#17171b_0%,#101013_60%,#0b0b0d_100%)]">
@@ -605,19 +630,14 @@ function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
         )}
       </div>
 
-      {/* Voile de lisibilité — dense en bas uniquement : le titre et le
-          prix restent lisibles sur n'importe quelle photo de flotte. */}
-      <div
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0)_0%,rgba(8,8,10,0.24)_46%,rgba(8,8,10,0.86)_100%)]"
-        aria-hidden="true"
-      />
       <span
         className="pointer-events-none absolute inset-0 z-[3] rounded-2xl ring-1 ring-inset ring-white/[0.06]"
         aria-hidden="true"
       />
 
-      {/* Textes — grands, clairs, contrastés. */}
-      <div className="relative z-10 flex flex-col gap-4 p-5 sm:p-7 lg:p-8">
+      {/* Textes — grands, clairs, contrastés, SOUS la photo : le titre et
+          le prix ne couvrent ni les voitures ni le logo. */}
+      <div className="relative z-10 flex flex-col gap-4 border-t border-white/[0.08] p-5 sm:p-7 lg:p-8">
         <h3 className="max-w-xl font-display text-[1.75rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-ivory [text-shadow:0_2px_28px_rgba(0,0,0,0.55)] sm:text-[2.15rem] lg:text-[2.4rem]">
           {t.home.fleetCardTitle}
         </h3>
@@ -1039,6 +1059,9 @@ export function FaqSection() {
 // CONTACT + DERNIÈRE ACTION — une seule lame d'encre qui conclut
 // la page : les coordonnées réelles, deux actions directes, puis
 // l'appel final. Sur mobile, les coordonnées passent avant tout.
+// Fond : photographie de remise de clés (main qui tend les clés, voiture
+// blanche) — thème « location de voitures » assumé, voilée d'encre pour
+// que TOUS les textes restent clairs et lisibles.
 // ============================================================
 export function ContactSection({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
@@ -1071,6 +1094,27 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
        les paddings serrés — la conclusion de page est dense, pas un
        réservoir de vide noir. */
     <section className="band-dark relative isolate overflow-hidden text-on-night">
+      {/* Fond photographique — la remise de clés (photo retenue : main qui
+          tend les clés, voiture blanche en arrière-plan). La photo dit
+          « location de voitures » ; le voile d'encre garantit que chaque
+          texte reste clair et lisible — même sur les zones claires
+          (carrosserie blanche, phares). */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <Image
+          src="/contact-remise-cles.jpg"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={82}
+          className="object-cover object-[40%_50%]"
+        />
+        {/* Voile de lisibilité — dense partout : la scène reste lisible
+            (main, clés, voiture) sans jamais concurrencer le texte. */}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.82)_38%,rgba(8,8,10,0.86)_72%,rgba(8,8,10,0.95)_100%)]" />
+        {/* Signature rouge de la marque, repeinte AU-DESSUS de la photo :
+            la lame garde son halo d'encre malgré le fond photographique. */}
+        <div className="absolute inset-0 bg-[radial-gradient(900px_420px_at_78%_-28%,rgba(140,21,36,0.16),transparent_62%),radial-gradient(700px_380px_at_10%_118%,rgba(140,21,36,0.08),transparent_60%)]" />
+      </div>
       {/* Entrée en matière : le blanc de la section précédente se dissout
           sur 24 px — juste de quoi adoucir l'arête. Plus haut, cette
           transition devenait elle-même une zone vide (blanc dégradé puis

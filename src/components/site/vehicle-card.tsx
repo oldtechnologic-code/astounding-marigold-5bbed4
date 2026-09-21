@@ -58,6 +58,8 @@ export function VehicleImage({
   imgClassName,
   priority = false,
   alt,
+  quality,
+  onMeasure,
 }: {
   vehicle: {
     brand: string;
@@ -73,6 +75,13 @@ export function VehicleImage({
   // Texte alternatif surchargé (ex. cadre de présentation de la flotte,
   // où la photo ne représente pas le véhicule source mais la flotte).
   alt?: string;
+  // Qualité d'encodage surchargée (ex. affiche de flotte : 82 — une photo
+  // portée en pleine largeur mérite mieux que la vignette 74 des cartes).
+  quality?: number;
+  // Dimensions naturelles de la photo, transmises au chargement (ex. cadre
+  // de présentation de la flotte : le cadre adopte le ratio de la photo
+  // pour ne jamais rogner les 3 voitures ni le logo).
+  onMeasure?: (w: number, h: number) => void;
 }) {
   const [loaded, setLoaded] = useState(false);
   const hasPhoto =
@@ -93,10 +102,13 @@ export function VehicleImage({
             priority={priority}
             loading={priority ? "eager" : "lazy"}
             fetchPriority={priority ? "high" : "auto"}
-            quality={74}
+            quality={quality ?? 74}
             sizes={sizes ?? "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 33vw"}
             unoptimized={vehicle.imageUrl!.startsWith("data:")}
-            onLoad={() => setLoaded(true)}
+            onLoad={(e) => {
+              setLoaded(true);
+              onMeasure?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
+            }}
             className={cn(
               // Le cadrage reste neutre (object-center) pour TOUTES les
               // voitures : c'est ce qui rend la grille homogène. Le
