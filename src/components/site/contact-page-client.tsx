@@ -54,7 +54,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
     <div className="bg-background">
       {/* Page compacte : les deux colonnes se répondent sans vide entre
           elles ; chaque bloc s'enchaîne au suivant à intervalle constant. */}
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-7 px-4 py-6 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-5 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-7">
         {/* Coordonnées */}
         <Reveal variant="line" delay={80} className="order-1 min-w-0 lg:order-2">
           <h2 className="arc-block-title text-[17px] text-foreground">

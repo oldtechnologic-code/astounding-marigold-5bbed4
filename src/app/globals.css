@@ -117,16 +117,21 @@
   --header-h: 3.75rem; /* 60px — mobile : le pouce et le contenu d'abord */
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
-     Deux paliers seulement. `--section-y` porte la respiration entre deux
-     sections de contenu. Valeur DENSIFIÉE (36/40/48 px → 28/32/40 px) :
-     deux sections voisines additionnaient leur padding et le vide perçu
-     était DOUBLE. La respiration premium vient de la régularité du rythme,
-     pas de sa hauteur — un écart constant de 28 px lit plus « écrin »
-     qu'un trou de 48 px. */
-  --section-y: 1.75rem;   /* 28px — mobile */
-  --section-y-lg: 2.5rem; /* 40px — desktop */
-  --block-gap: 1.25rem;   /* écart titre ↔ contenu d'une section */
-  --block-gap-lg: 1.5rem;
+     Deux paliers seulement, plus un palier « serré » dérivé par calcul.
+     `--section-y` porte la respiration entre deux sections de contenu.
+     Valeur DENSIFIÉE une seconde fois (36/40/48 → 28/32/40 → 20/22/28) :
+     deux sections voisines additionnent leur padding, donc le vide perçu
+     est DOUBLE. La respiration premium vient de la régularité du rythme,
+     pas de sa hauteur — un écart constant de 20 px lit plus « écrin »
+     qu'un trou de 48 px.
+     `--section-y-tight` est la version « registre serré » (Services) :
+     la MOITIÉ du palier courant, donc -50 % partout, automatiquement.
+     Une seule valeur à changer pour densifier tout le site. */
+  --section-y: 1.25rem;   /* 20px — mobile */
+  --section-y-lg: 1.75rem; /* 28px — desktop */
+  --section-y-tight: calc(var(--section-y) * 0.5); /* 10px — Services */
+  --block-gap: 1rem;   /* écart titre ↔ contenu d'une section */
+  --block-gap-lg: 1.25rem;
 
   /* --- Rayons : échelle courte et cohérente --- */
   --radius: 0.875rem;
@@ -161,19 +166,25 @@
     0 1px 2px rgba(22, 21, 26, 0.03),
     0 6px 16px -12px rgba(22, 21, 26, 0.055),
     0 20px 44px -28px rgba(22, 21, 26, 0.13);
+  /* Survol de carte : l'ombre devient PLUS MARQUÉE ET PLUS DOUCE en même
+     temps — les décalages et les rayons s'ouvrent largement (jusqu'à
+     84 px d'ambiance) pendant que les opacités restent basses. C'est ce
+     déséquilibre qui fait « décoller » la carte : une ombre courte et
+     foncée lit comme un contour, une ombre longue et pâle lit comme une
+     élévation. */
   --shadow-card-hover:
-    0 1px 2px rgba(22, 21, 26, 0.04),
-    0 12px 28px -16px rgba(22, 21, 26, 0.09),
-    0 36px 72px -36px rgba(22, 21, 26, 0.22);
+    0 2px 4px rgba(22, 21, 26, 0.04),
+    0 14px 30px -18px rgba(22, 21, 26, 0.1),
+    0 44px 84px -40px rgba(22, 21, 26, 0.26);
   /* Carte d'encre : l'ombre devient une réserve de lumière, pas un flou. */
   --shadow-card-night:
     0 1px 2px rgba(0, 0, 0, 0.4),
     0 10px 24px -18px rgba(0, 0, 0, 0.7),
     0 22px 44px -30px rgba(0, 0, 0, 0.9);
   --shadow-card-night-hover:
-    0 2px 6px rgba(0, 0, 0, 0.5),
-    0 18px 36px -20px rgba(0, 0, 0, 0.8),
-    0 44px 80px -34px rgba(0, 0, 0, 0.95);
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 20px 42px -22px rgba(0, 0, 0, 0.78),
+    0 54px 96px -42px rgba(0, 0, 0, 0.95);
   /* Satin du bouton rouge : un très léger relief haut → bas. */
   --satin-primary:
     linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 52%),
@@ -189,20 +200,27 @@
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
      démarre nettement puis se pose longuement. */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
+     volontairement plus neutre — départ et arrivée symétriques, aucun
+     temps d'arrêt. La carte et sa photo partagent EXACTEMENT la même
+     courbe et la même durée : sans cela, l'image et son cadre se
+     déplacent en deux temps et l'œil voit le défaut. */
+  --ease-card: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur-card: 0.35s;
   --arc-hairline: color-mix(in srgb, var(--color-border) 100%, transparent);
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
 @media (min-width: 640px) {
   :root {
-    --section-y: 2rem; /* 32px — tablette */
+    --section-y: 1.375rem; /* 22px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
-    --section-y: 2.5rem; /* 40px — desktop : respiration élégante, sans trou */
+    --section-y: 1.75rem; /* 28px — desktop : respiration élégante, sans trou */
   }
 }
 
@@ -519,26 +537,47 @@
      « saut » au tap sur mobile).
 
      Le survol raconte une seule idée : la voiture se rapproche.
-       · la carte s'élève de 6 px et son ombre s'ouvre (trois couches) ;
-       · la photo grossit de 6,5 % — un zoom optique, pas un étirement ;
+       · la carte s'élève de 7 px et son ombre s'ouvre (trois couches,
+         large et pâle — plus marquée ET plus douce) ;
+       · la photo grossit de 5 % — un zoom optique, pas un étirement,
+         strictement contenu par l'overflow du cadre ;
        · un liseré champagne d'un demi-pixel cerne la carte ;
        · un balayage de lumière rase la carrosserie, une seule fois.
-     Tout est porté par des transitions de 0,42 s en courbe sortante :
-     rien ne rebondit, rien ne clignote.
+     Tout est porté par la MÊME transition de 0,35 s en
+     cubic-bezier(0.25, 0.1, 0.25, 1) (`--dur-card` / `--ease-card`) :
+     rien ne rebondit, rien ne clignote, rien ne traîne. Une carte trop
+     lente fait « molle » ; 0,35 s est le temps où l'œil lit encore le
+     mouvement comme une réponse au curseur et non comme une animation.
      ------------------------------------------------------------ */
   .card-vehicle {
     border-color: rgba(22, 21, 26, 0.07);
     box-shadow: var(--shadow-card);
     transition:
-      transform 0.45s var(--ease-soft),
-      box-shadow 0.45s var(--ease-soft),
-      border-color 0.45s ease;
+      transform var(--dur-card) var(--ease-card),
+      box-shadow var(--dur-card) var(--ease-card),
+      border-color var(--dur-card) var(--ease-card);
     will-change: transform;
   }
   /* Fond du cadre photo : un dégradé d'atelier, jamais un gris d'interface.
-     Visible pendant le chargement et derrière les photos détourées. */
+     Visible pendant le chargement et derrière les photos détourées.
+     `overflow: hidden` est posé ICI (en plus de l'utilitaire Tailwind) :
+     c'est lui qui contient le scale(1.05) de la photo. Sans lui, la
+     voiture déborderait de sa carte au survol. */
   .card-vehicle__media {
+    overflow: hidden;
     background-image: linear-gradient(160deg, #ececee 0%, #e2e2e6 58%, #d8d8dd 100%);
+  }
+  /* Fondu de chargement de la photo — AVANT la règle de la carte, donc
+     toujours battu par elle (même couche, spécificité supérieure).
+     ATTENTION : cette transition ne doit JAMAIS être écrite en classe
+     utilitaire Tailwind (`transition-opacity duration-500 …`) sur la
+     balise <img>. En Tailwind v4 les utilitaires vivent dans
+     `@layer utilities`, qui prime sur `@layer components` QUELLE QUE
+     SOIT la spécificité : la carte perdait alors sa transition de
+     `transform`, et le zoom de la photo se faisait d'un coup, sans
+     mouvement. Une seule déclaration, ici, pour tous les usages. */
+  .vehicle-photo {
+    transition: opacity 0.5s ease;
   }
   .card-vehicle--night .card-vehicle__media {
     background-image: linear-gradient(160deg, #17171b 0%, #101013 60%, #0b0b0d 100%);
@@ -549,11 +588,11 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover {
-      transform: translateY(-5px);
+      transform: translateY(-7px);
       border-color: rgba(201, 164, 76, 0.32);
       box-shadow:
         var(--shadow-card-hover),
-        0 28px 56px -36px rgba(201, 164, 76, 0.2);
+        0 30px 60px -38px rgba(201, 164, 76, 0.22);
     }
     .card-vehicle--night:hover {
       border-color: rgba(201, 164, 76, 0.3);
@@ -563,18 +602,22 @@
     }
   }
   /* Le mouvement de la photo est porté par l'image elle-même : un zoom
-     OPTIQUE (4,5 %), jamais un étirement — la voiture se rapproche d'un
-     pas, elle ne bondit pas. */
+     OPTIQUE (5 %), jamais un étirement — la voiture se rapproche d'un
+     pas, elle ne bondit pas. Cadre et photo partagent la même durée :
+     le glissement de la carte et le zoom de l'image sont UN seul geste.
+     `transform-origin` reste au centre : un zoom excentré donnerait
+     l'impression que la photo glisse dans son cadre. */
   .card-vehicle__media img {
+    transform-origin: center center;
     transition:
-      transform 0.85s var(--ease-soft),
-      filter 0.6s ease,
+      transform var(--dur-card) var(--ease-card),
+      filter var(--dur-card) var(--ease-card),
       opacity 0.5s ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover .card-vehicle__media img {
-      transform: scale(1.045);
-      filter: saturate(1.05) contrast(1.015);
+      transform: scale(1.05);
+      filter: saturate(1.04) contrast(1.01);
     }
   }
   /* Balayage de lumière (une seule passe, jamais en boucle). */
@@ -1028,9 +1071,8 @@
     opacity: 0;
     transform: translateY(14px);
     transition:
-      opacity 0.65s var(--ease-soft),
-      transform 0.65s var(--ease-soft),
-      filter 0.65s ease;
+      opacity 0.6s var(--ease-soft),
+      transform 0.6s var(--ease-soft);
     transition-delay: var(--d, 0ms);
     will-change: transform, opacity;
   }
@@ -1039,21 +1081,23 @@
     transform: none;
     will-change: auto;
   }
-  /* Variante « carte » : la même apparition, avec une amorce d'échelle
-     qui fait « poser » la carte plutôt que glisser. Réservée aux
-     groupes de cartes (showroom, flotte) — donc jamais sur du texte. */
+  /* Variante « carte » : le même fondu, avec 2 px de course en plus.
+     La course reste COURTE (16 px) : au-delà, une grille de six cartes
+     « monte » au lieu d'apparaître, et la page paraît lente. Réservée
+     aux groupes de cartes (showroom, flotte, étapes) — jamais au texte
+     courant, où la même translation serait gratuite. */
   .reveal--card {
-    transform: translateY(22px) scale(0.978);
+    transform: translateY(16px);
   }
   .reveal--card[data-visible="true"] {
     transform: none;
   }
-  /* Variante « ligne éditoriale » : 10 px de course à peine, un fondu
-     plus long. C'est la révélation des listes à filets (services,
+  /* Variante « ligne éditoriale » : 9 px de course à peine, un fondu
+     un peu plus long. C'est la révélation des listes à filets (services,
      équipements, questions) — le mouvement y serait vulgaire. */
   .reveal--line {
     transform: translateY(9px);
-    transition-duration: 0.62s;
+    transition-duration: 0.55s;
   }
   .reveal--line[data-visible="true"] {
     transform: none;
@@ -1061,7 +1105,7 @@
   /* Variante « titre » : le bloc se pose d'un cran, sans translation
      latérale — réservée aux chapeaux de section. */
   .reveal--lead {
-    transform: translateY(16px);
+    transform: translateY(14px);
   }
   .reveal--lead[data-visible="true"] {
     transform: none;
@@ -1293,6 +1337,14 @@
      ------------------------------------------------------------ */
   .section-y {
     padding-block: var(--section-y);
+  }
+  /* Registre SERRÉ — réservé aux sections de listes (Services), où le
+     contenu est une suite de lignes à filets qui porte déjà son propre
+     rythme : un padding de section complet y ajoutait un vide visible
+     entre le titre et la première ligne. La valeur est la MOITIÉ de
+     `--section-y` (donc -50 %, à tous les paliers, sans calcul local). */
+  .section-y--tight {
+    padding-block: var(--section-y-tight);
   }
   .section-y--top {
     padding-top: var(--section-y);

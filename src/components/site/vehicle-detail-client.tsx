@@ -37,7 +37,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-13">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
           {/* Galerie — ratio 16/9, le même que toutes les cartes du site :
@@ -61,7 +61,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
           {/* Description — bloc éditorial ouvert */}
           {liveVehicle.description && (
-            <section className="mt-8">
+            <section className="mt-6">
               <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.about}</h2>
               <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
               <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{liveVehicle.description}</p>
@@ -69,7 +69,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           )}
 
           {/* Équipements */}
-          <section className="mt-8">
+          <section className="mt-6">
             <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.equip}</h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">

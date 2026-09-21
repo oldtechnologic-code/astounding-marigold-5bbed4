@@ -269,13 +269,13 @@ export function FleetExplorer({
               précédente (plafonné à 6 crans, pour ne jamais faire
               attendre la fin de la grille). */}
           {filtered.map((v, i) => (
-            <Reveal key={v.id} variant="card" delay={stagger(i, 55)} className="h-full">
+            <Reveal key={v.id} variant="card" delay={stagger(i)} className="h-full">
               <VehicleCard vehicle={v} className="h-full" />
             </Reveal>
           ))}
         </div>
       ) : (
-        <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-14 text-center sm:py-20">
+        <div className="mt-6 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-10 text-center sm:py-14">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-warm-white">
             <SearchX className="h-5 w-5 text-foreground-faint" aria-hidden="true" />
           </div>

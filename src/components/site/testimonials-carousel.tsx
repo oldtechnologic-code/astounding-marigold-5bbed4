@@ -136,7 +136,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
 
   return (
     <div
-      className="relative mt-5 sm:mt-6"
+      className="section-gap relative"
       role="group"
       aria-roledescription="carrousel"
       aria-label="Témoignages clients"
