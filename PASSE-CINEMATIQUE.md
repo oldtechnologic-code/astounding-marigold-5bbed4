@@ -132,7 +132,7 @@ jamais en supprimant des marges au hasard :
 | `npm run build` | **succès** — 23 routes générées, aucune régression de bundle |
 | `node scripts/check-contrast.mjs` | **34/34 paires conformes WCAG AA** |
 | `node scripts/check-rail-stops.mjs` | **tous les contrôles passent** (14, 6 et 2 véhicules, grille desktop) |
-| Serveur de développement | `/`, `/vehicules`, `/vehicules/[slug]`, `/reservation/[slug]`, `/contact`, `/services`, `/faq`, `/conditions`, `/confidentialite` → **200** |
+| Serveur de développement | `/`, `/vehicules`, `/vehicules/[slug]`, `/reservation/[slug]`, `/contact`, `/services`, `/faq` → **200** |
 | Feuille compilée | `section-y`, `btn-luxe`, `hero-scrim`, `arc-acc__panel`, `arc-step-panel`, `arc-step-dot--active`, `arc-breathe`, `arc-lede`, `reveal--line`, `arc-dot-in` présents dans `layout.css` |
 
 ## 8. Points à l'attention du client

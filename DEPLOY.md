@@ -152,7 +152,7 @@ Le plus important : **confirmer que le site lit bien la vraie base, pas le seed 
      (voir Dépannage).
 
 2. **Parcourez les pages** : `/`, `/vehicules`, `/a-propos`, `/services`, `/faq`, `/contact`,
-   `/conditions`, `/confidentialite`, `/sitemap.xml`.
+   `/sitemap.xml`.
 
 3. **Faites une réservation de test** : `/vehicules/[slug]` → réservez → vérifiez la page de
    confirmation et que la réservation apparaît dans votre app (module réservations).

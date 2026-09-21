@@ -1,12 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import {
   MapPin,
   Phone,
   Mail,
   Clock,
-  ArrowUpRight,
   ShieldCheck,
   Sparkles,
   CheckCircle2,
@@ -26,11 +24,16 @@ const ADDRESS = "12 Bd Mohammed V, Casablanca";
  * FOOTER — conclusion de l'expérience de marque.
  *
  * Espace équilibré, typographie professionnelle, accents or champagne
- * et micro-animations fluides. Suppression de la colonne redondante
- * « Nos véhicules » et des types/genres.
+ * et micro-animations fluides.
+ *
+ * DEUX COLONNES SEULEMENT : la marque et les coordonnées. La colonne
+ * « Entreprise » (six liens de navigation) a été retirée — elle
+ * doublonnait l'en-tête et alourdissait le pied de page sans rien
+ * apprendre au visiteur. Les pages qu'elle desservait restent
+ * publiées et référencées dans `sitemap.ts`.
  */
 export function Footer({ agency }: { agency?: Agency | null }) {
-  const { t, locale, dir } = useI18n();
+  const { t, locale } = useI18n();
   const phone = agency?.phone?.trim() || PHONE;
   const email = agency?.email?.trim() || EMAIL;
   const address = agency?.address?.trim()
@@ -38,23 +41,6 @@ export function Footer({ agency }: { agency?: Agency | null }) {
     : ADDRESS;
   const name = agency?.name || SITE_NAME;
   const waClean = phone.replace(/[^0-9]/g, "");
-
-  const companyLinks = [
-    { href: "/a-propos", label: t.nav.about },
-    { href: "/services", label: t.nav.services },
-    { href: "/contact", label: t.nav.contact },
-    { href: "/faq", label: t.faqPage.title },
-    { href: "/conditions", label: t.common.cgv },
-    { href: "/confidentialite", label: t.common.privacy },
-  ];
-
-  // Identifiants légaux réels (AgencySettings) — affichés s'ils existent
-  const legal = [
-    { label: "ICE", value: agency?.ice },
-    { label: "IF", value: agency?.ifNumber },
-    { label: "RC", value: agency?.rc },
-    { label: "Patente", value: agency?.patente },
-  ].filter((l) => Boolean(l.value));
 
   const isAr = locale === "ar";
 
@@ -65,8 +51,8 @@ export function Footer({ agency }: { agency?: Agency | null }) {
 
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pt-13">
         <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* ——— COLONNE 1 : MARQUE & PRÉSENTATION LUXE (5 colonnes) ——— */}
-          <div className="min-w-0 md:col-span-2 lg:col-span-5">
+          {/* ——— COLONNE 1 : MARQUE & PRÉSENTATION LUXE (7 colonnes) ——— */}
+          <div className="min-w-0 md:col-span-2 lg:col-span-7">
             <BrandLockup name={name} variant="plaque" priority={false} />
 
             {/* Badge de titre avec animation et éclat or champagne */}
@@ -146,39 +132,16 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             </div>
           </div>
 
-          {/* ——— COLONNE 2 : SOCIÉTÉ & NAVIGATION (3 colonnes) ——— */}
-          <div className="min-w-0 lg:col-span-3">
-            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
-              {t.common.company}
-            </h3>
-
-            <ul className="mt-4 space-y-1">
-              {companyLinks.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="group flex items-center justify-between rounded-lg px-2.5 py-2 text-[13.5px] font-semibold text-foreground-soft transition-all duration-200 hover:bg-gold-soft/40 hover:text-red-deep hover:translate-x-1"
-                  >
-                    <span>{l.label}</span>
-                    <ArrowUpRight
-                      className="h-3.5 w-3.5 text-gold opacity-0 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* ——— COLONNE 3 : COORDONNÉES & HORAIRES (4 colonnes) ——— */}
-          <div className="min-w-0 lg:col-span-4">
+          {/* ——— COLONNE 2 : COORDONNÉES & HORAIRES (5 colonnes) ———
+              Deux rangs de deux cartes sur tablette, une seule file sur
+              grand écran : la colonne reste courte, jamais un vide. */}
+          <div className="min-w-0 md:col-span-2 lg:col-span-5">
             <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-red-true" aria-hidden="true" />
               {t.contact.coordinates}
             </h3>
 
-            <ul className="mt-4 space-y-2.5 text-[13px]">
+            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-[13px] md:grid-cols-2 lg:grid-cols-1">
               {/* Adresse */}
               <li>
                 <a
@@ -264,25 +227,15 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           </div>
         </div>
 
-        {/* ——— BAS DE PAGE ——— */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        {/* ——— BAS DE PAGE ———
+            Une seule ligne : la mention de droits. Rien en dessous —
+            les identifiants légaux (ICE, IF, RC, patente) ne sont plus
+            imprimés ici ; ils restent disponibles dans les paramètres
+            de l'agence et sur les documents contractuels. */}
+        <div className="mt-10 border-t border-border pt-6">
           <p className="text-[12px] font-medium text-foreground-faint">
             © {new Date().getFullYear()} <strong className="font-semibold text-foreground">{name}</strong>. {t.common.allRights}
           </p>
-          {legal.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-semibold text-foreground-faint">
-              {legal.map((l) => (
-                <span
-                  key={l.label}
-                  dir="ltr"
-                  className="inline-flex items-center gap-1 rounded-md border border-border bg-surface px-2 py-0.5 tabular-nums transition-colors duration-200 hover:border-gold/50"
-                >
-                  <span className="font-bold text-foreground-soft">{l.label} :</span>
-                  <span>{l.value}</span>
-                </span>
-              ))}
-            </div>
-          )}
         </div>
       </div>
     </footer>

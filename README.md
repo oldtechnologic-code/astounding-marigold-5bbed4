@@ -28,7 +28,6 @@ l'application de gestion — **sans rien modifier** à celle-ci.
 | `/reservation/[slug]` | Formulaire multi-étapes (dates/heures, lieux, options, infos client) + tarif live + dispo |
 | `/reservation/confirme/[ref]` | Confirmation + récapitulatif |
 | `/a-propos`, `/services`, `/faq`, `/contact` | Pages de contenu |
-| `/conditions`, `/confidentialite` | CGV & confidentialité |
 | `/sitemap.xml`, `/robots.txt` | SEO |
 
 ---
