@@ -62,7 +62,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           {liveVehicle.description && (
             <section className="mt-10">
               <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.about}</h2>
-              <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+              <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
               <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{liveVehicle.description}</p>
             </section>
           )}
@@ -70,7 +70,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           {/* Équipements */}
           <section className="mt-10">
             <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.equip}</h2>
-            <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+            <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">
               {t.vehicleDetail.equipList.map((f) => (
                 <li key={f} className="flex items-center gap-2">
@@ -128,7 +128,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
               <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
                 {bookable ? (
-                                <Link href={`/reservation/${s}`} className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full">
+                                <Link href={`/reservation/${s}`} className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full">
                 {t.vehicleDetail.bookThis}
               </Link>
                 ) : (

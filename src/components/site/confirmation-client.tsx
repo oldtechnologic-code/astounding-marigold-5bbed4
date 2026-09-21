@@ -47,7 +47,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
             <h2 className="font-display text-[15px] font-bold uppercase tracking-[0.12em] text-foreground/80">
               {t.confirmation.summary}
             </h2>
-            <div className="mt-3 h-0.5 w-10 rule-red" aria-hidden="true" />
+            <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
 
             <div className="panel mt-5 overflow-hidden">
               {/* Véhicule */}
@@ -100,7 +100,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Pu
 
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-surface-muted hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.viewFleet}</Link>
-              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 bg-red text-white hover:bg-red-deep active:bg-red-deep shadow-[0_1px_2px_rgba(140,21,36,0.25)] focus-visible:ring-red/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
+              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
             </div>
           </div>
         ) : (

@@ -30,14 +30,22 @@ export function SectionHeading({
             tone === "dark" ? "text-red-lift" : "text-red-deep"
           )}
         >
-          <span className="h-px w-7 bg-red-true/60" aria-hidden="true" />
+          <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
+            <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
+            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
+          </span>
           {eyebrow}
-          {align === "center" && <span className="h-px w-7 bg-red/60" aria-hidden="true" />}
+          {align === "center" && (
+            <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
+              <span className="h-full w-[28%] bg-gold/80" />
+              <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
+            </span>
+          )}
         </p>
       )}
       <h2
         className={cn(
-          "font-display text-[1.75rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-balance sm:text-[2.1rem] lg:text-[2.5rem]",
+          "arc-section-title",
           tone === "dark" ? "text-ivory" : "text-foreground"
         )}
       >
@@ -46,7 +54,7 @@ export function SectionHeading({
       {description && (
         <p
           className={cn(
-            "mt-4 text-[15px] leading-7",
+            "mt-3.5 text-[14.5px] leading-7",
             tone === "dark" ? "text-ivory/60" : "text-foreground-soft"
           )}
         >

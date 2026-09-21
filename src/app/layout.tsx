@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-// Manrope (display) + Inter (interface) + Tajawal (arabe)
+// Archivo (titres principaux) + Manrope (display courant) + Inter
+// (interface) + Tajawal (arabe).
 // (Jost retiré : le wordmark typographique n'existe plus, le lettrage
 //  du logo complet porte seul le nom de marque.)
+import "@fontsource/archivo/700.css";
+import "@fontsource/archivo/800.css";
+import "@fontsource/archivo/900.css";
 import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
@@ -18,6 +22,7 @@ import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { I18nProvider } from "@/components/site/i18n-provider";
+import { RouteTransition } from "@/components/site/route-transition";
 import { getAgency } from "@/lib/repo";
 
 const siteName = "AHMED-RED-CARS";
@@ -75,6 +80,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="bg-background font-sans text-foreground antialiased">
         <I18nProvider>
           <div className="flex min-h-screen flex-col">
+            <RouteTransition />
             <Navbar agency={agency} />
             <main className="flex-1">{children}</main>
             <Footer agency={agency} />

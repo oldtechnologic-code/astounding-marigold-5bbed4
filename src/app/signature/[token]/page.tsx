@@ -27,7 +27,7 @@ export default async function SignaturePage({ params }: { params: Params }) {
       <section className="min-h-screen bg-background px-4 py-24 sm:py-32">
         <div className="mx-auto max-w-xl">
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-lift">
-            <div className="h-1 w-full rule-red" aria-hidden="true" />
+            <div className="h-1 w-full rule-duo" aria-hidden="true" />
             <div className="p-8 text-center sm:p-10">
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-danger-border bg-danger-bg">
                 <FileX className="h-7 w-7 text-danger" strokeWidth={1.8} />
