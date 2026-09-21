@@ -61,10 +61,8 @@ import { cn, vehicleSlug } from "@/lib/utils";
  *   · SUR FOND CLAIR (la ligne, `BrandSignatureLine`) : le titre de la
  *     section « Signature » et le pied de page, au rouge de la charte.
  * Partout ailleurs, la marque garde sa forme commerciale.
- */
-
-/**
- * Le timbre lui-même : deux lignes, jamais plus.
+ *
+ * LE TIMBRE EMPILÉ lui-même : deux lignes, jamais plus.
  *   — le NOM en rouge signature, semi-gras, légèrement plus grand ;
  *   — la DEVISE en blanc/ivoire, plus légère, en dessous.
  *
