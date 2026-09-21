@@ -40,9 +40,10 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-13">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
-          {/* Galerie */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
-            <VehicleImage vehicle={liveVehicle} priority className="aspect-[16/10] w-full" sizes="(max-width: 1024px) 100vw, 900px" />
+          {/* Galerie — ratio 16/9, le même que toutes les cartes du site :
+              un seul cadrage pour toute la flotte. */}
+          <div className="card-vehicle__media overflow-hidden rounded-2xl border border-border shadow-soft">
+            <VehicleImage vehicle={liveVehicle} priority className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 900px" />
           </div>
 
           {/* Caractéristiques — tableau à filets, pas de carte */}

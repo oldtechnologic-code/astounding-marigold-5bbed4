@@ -241,9 +241,11 @@ function UnifiedVehicleCard({
           aria-hidden="true"
         />
         {/* Insigne d'état — forme raffinée, point animé, liseré champagne
-            au survol. La teinte du point porte seule l'information. */}
+            au survol. La teinte du point porte seule l'information.
+            Typographie resserrée (10 px, capitales, interlettre courte) :
+            une plaque d'atelier, pas une étiquette d'interface. */}
         <div className="absolute left-3 top-3 z-10">
-          <span className="arc-badge-status inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-[0.015em] text-white/92">
+          <span className="arc-badge-status tnum inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-[10px] font-semibold uppercase tracking-[0.07em] text-white/90">
             <span
               className={cn("arc-badge-status__dot h-1.5 w-1.5 shrink-0 rounded-full", statusDot(vehicle.status))}
               aria-hidden="true"
@@ -256,7 +258,7 @@ function UnifiedVehicleCard({
             il ne décore pas. C'est le seul endroit de la carte où il écrit. */}
         {pricing?.days && (
           <div className="absolute right-3 top-3 z-10">
-            <span className="arc-badge-status arc-badge-status--accent tnum inline-flex items-center rounded-full px-2.5 py-1 text-[10.5px] font-bold tracking-[0.02em]">
+            <span className="arc-badge-status arc-badge-status--accent tnum inline-flex items-center rounded-full px-2.5 py-[3px] text-[10px] font-bold uppercase tracking-[0.07em]">
               {pricing.days} {pricing.days > 1 ? "jours" : "jour"}
             </span>
           </div>
@@ -273,10 +275,10 @@ function UnifiedVehicleCard({
           <div className="mt-1.5 flex items-center gap-1.5">
             <span
               className={cn(
-                "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em]",
+                "inline-flex items-center gap-1 rounded-full px-2 py-[3px] text-[9.5px] font-bold uppercase tracking-[0.12em] transition-all duration-300",
                 isDark
-                  ? "bg-gold/15 text-gold-lift ring-1 ring-gold/30"
-                  : "bg-gold-soft text-gold-deep ring-1 ring-gold/35"
+                  ? "bg-gold/15 text-gold-lift ring-1 ring-gold/30 group-hover:ring-gold/50"
+                  : "bg-gold-soft text-gold-deep ring-1 ring-gold/30 group-hover:shadow-[0_2px_8px_-3px_rgba(201,164,76,0.4)] group-hover:ring-gold/55"
               )}
             >
               <span className="h-1 w-1 rounded-full bg-gold" aria-hidden="true" />

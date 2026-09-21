@@ -118,16 +118,15 @@
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
      Deux paliers seulement. `--section-y` porte la respiration entre deux
-     sections de contenu ; la valeur est volontairement plus basse que
-     l'ancien réglage (44/48/60 px → 36/40/48 px) parce que deux sections
-     voisines additionnaient leur padding : le vide perçu était DOUBLE.
-     Le rythme se resserre donc au niveau des sections, et se densifie à
-     l'intérieur (contenu, filets, interlignes) — c'est là que se joue la
-     sensation de site « rempli » ou « vide ». */
-  --section-y: 2.25rem;   /* 36px — mobile */
-  --section-y-lg: 3rem;   /* 48px — desktop */
-  --block-gap: 1.5rem;    /* écart titre ↔ contenu d'une section */
-  --block-gap-lg: 1.75rem;
+     sections de contenu. Valeur DENSIFIÉE (36/40/48 px → 28/32/40 px) :
+     deux sections voisines additionnaient leur padding et le vide perçu
+     était DOUBLE. La respiration premium vient de la régularité du rythme,
+     pas de sa hauteur — un écart constant de 28 px lit plus « écrin »
+     qu'un trou de 48 px. */
+  --section-y: 1.75rem;   /* 28px — mobile */
+  --section-y-lg: 2.5rem; /* 40px — desktop */
+  --block-gap: 1.25rem;   /* écart titre ↔ contenu d'une section */
+  --block-gap-lg: 1.5rem;
 
   /* --- Rayons : échelle courte et cohérente --- */
   --radius: 0.875rem;
@@ -150,22 +149,22 @@
      c'est ce qui distingue une carte de gabarit d'une carte premium. */
   --shadow-soft:
     0 1px 2px rgba(22, 21, 26, 0.04),
-    0 4px 10px -6px rgba(22, 21, 26, 0.06),
-    0 12px 28px -18px rgba(22, 21, 26, 0.12);
+    0 4px 12px -8px rgba(22, 21, 26, 0.05),
+    0 14px 32px -20px rgba(22, 21, 26, 0.1);
   --shadow-lift:
-    0 1px 2px rgba(22, 21, 26, 0.05),
-    0 8px 18px -10px rgba(22, 21, 26, 0.1),
-    0 26px 52px -24px rgba(22, 21, 26, 0.22);
+    0 1px 2px rgba(22, 21, 26, 0.04),
+    0 8px 20px -12px rgba(22, 21, 26, 0.08),
+    0 30px 60px -28px rgba(22, 21, 26, 0.18);
   --shadow-deep: 0 24px 64px -28px rgba(0, 0, 0, 0.55);
   --shadow-night: 0 20px 60px -30px rgba(0, 0, 0, 0.9);
   --shadow-card:
-    0 1px 2px rgba(22, 21, 26, 0.035),
-    0 6px 14px -10px rgba(22, 21, 26, 0.07),
-    0 16px 34px -24px rgba(22, 21, 26, 0.16);
+    0 1px 2px rgba(22, 21, 26, 0.03),
+    0 6px 16px -12px rgba(22, 21, 26, 0.055),
+    0 20px 44px -28px rgba(22, 21, 26, 0.13);
   --shadow-card-hover:
-    0 2px 4px rgba(22, 21, 26, 0.05),
-    0 14px 26px -14px rgba(22, 21, 26, 0.12),
-    0 38px 64px -30px rgba(22, 21, 26, 0.3);
+    0 1px 2px rgba(22, 21, 26, 0.04),
+    0 12px 28px -16px rgba(22, 21, 26, 0.09),
+    0 36px 72px -36px rgba(22, 21, 26, 0.22);
   /* Carte d'encre : l'ombre devient une réserve de lumière, pas un flou. */
   --shadow-card-night:
     0 1px 2px rgba(0, 0, 0, 0.4),
@@ -185,20 +184,25 @@
 }
 
 :root {
+  /* Courbe de mouvement partagée : une seule signature temporelle pour
+     tous les gestes fins (cartes, liserés, médailles). Sortie douce,
+     sans rebond — c'est elle qui donne le « luxueux » : le mouvement
+     démarre nettement puis se pose longuement. */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --arc-hairline: color-mix(in srgb, var(--color-border) 100%, transparent);
   --safe-b: env(safe-area-inset-bottom, 0px);
 }
 
 @media (min-width: 640px) {
   :root {
-    --section-y: 2.5rem; /* 40px — tablette */
+    --section-y: 2rem; /* 32px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
-    --section-y: 3rem;  /* 48px — desktop : respiration élégante, sans trou */
+    --section-y: 2.5rem; /* 40px — desktop : respiration élégante, sans trou */
   }
 }
 
@@ -449,7 +453,7 @@
   /* Micro-interaction cartes — élévation réservée aux périphériques
      qui possèdent réellement un survol (jamais de « saut » au tap). */
   .panel-interactive {
-    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.35s var(--ease-soft), box-shadow 0.35s var(--ease-soft), border-color 0.35s ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .panel-interactive:hover {
@@ -471,6 +475,43 @@
   }
 
   /* ------------------------------------------------------------
+     MÉDAILLE D'ICÔNE — le même insigne champagne partout.
+     Une seule définition (accueil, services, à propos) : la lumière
+     tombe du haut (dégradé + filet intérieur blanc), l'or cerne à
+     32 % au repos et se rallume doucement quand le bloc parent est
+     survolé. Jamais deux traitements différents pour la même idée.
+     ------------------------------------------------------------ */
+  .icon-medal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    border-radius: 0.75rem;
+    border: 1px solid rgba(201, 164, 76, 0.32);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 58%),
+      linear-gradient(180deg, #f8f3e6 0%, #f2ebd6 100%);
+    color: var(--color-gold-deep);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      0 1px 2px rgba(122, 94, 30, 0.08),
+      0 3px 8px -3px rgba(201, 164, 76, 0.16);
+    transition:
+      transform 0.45s var(--ease-soft),
+      border-color 0.45s ease,
+      box-shadow 0.45s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .icon-medal {
+      border-color: rgba(201, 164, 76, 0.62);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 2px 4px rgba(122, 94, 30, 0.08),
+        0 8px 18px -8px rgba(201, 164, 76, 0.42);
+    }
+  }
+
+  /* ------------------------------------------------------------
      CARTE VÉHICULE — le cœur du site.
      Profondeur douce au repos, élévation franche au survol, et un
      liseré champagne qui n'apparaît qu'à ce moment-là. Le survol
@@ -489,9 +530,9 @@
     border-color: rgba(22, 21, 26, 0.07);
     box-shadow: var(--shadow-card);
     transition:
-      transform 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.42s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.42s ease;
+      transform 0.45s var(--ease-soft),
+      box-shadow 0.45s var(--ease-soft),
+      border-color 0.45s ease;
     will-change: transform;
   }
   /* Fond du cadre photo : un dégradé d'atelier, jamais un gris d'interface.
@@ -508,30 +549,32 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover {
-      transform: translateY(-6px);
-      border-color: rgba(201, 164, 76, 0.42);
+      transform: translateY(-5px);
+      border-color: rgba(201, 164, 76, 0.32);
       box-shadow:
         var(--shadow-card-hover),
-        0 22px 46px -32px rgba(201, 164, 76, 0.35);
+        0 28px 56px -36px rgba(201, 164, 76, 0.2);
     }
     .card-vehicle--night:hover {
-      border-color: rgba(201, 164, 76, 0.38);
+      border-color: rgba(201, 164, 76, 0.3);
       box-shadow:
         var(--shadow-card-night-hover),
-        0 26px 54px -34px rgba(201, 164, 76, 0.3);
+        0 30px 60px -38px rgba(201, 164, 76, 0.18);
     }
   }
-  /* Le mouvement de la photo est porté par l'image elle-même. */
+  /* Le mouvement de la photo est porté par l'image elle-même : un zoom
+     OPTIQUE (4,5 %), jamais un étirement — la voiture se rapproche d'un
+     pas, elle ne bondit pas. */
   .card-vehicle__media img {
     transition:
-      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.85s var(--ease-soft),
       filter 0.6s ease,
       opacity 0.5s ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover .card-vehicle__media img {
-      transform: scale(1.065);
-      filter: saturate(1.06) contrast(1.02);
+      transform: scale(1.045);
+      filter: saturate(1.05) contrast(1.015);
     }
   }
   /* Balayage de lumière (une seule passe, jamais en boucle). */
@@ -542,13 +585,13 @@
     background: linear-gradient(
       104deg,
       transparent 33%,
-      rgba(255, 255, 255, 0.16) 47%,
-      rgba(231, 207, 158, 0.16) 53%,
+      rgba(255, 255, 255, 0.13) 47%,
+      rgba(231, 207, 158, 0.14) 53%,
       transparent 67%
     );
     opacity: 0;
     transform: translateX(-42%);
-    transition: opacity 0.5s ease, transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: opacity 0.5s ease, transform 1.05s var(--ease-soft);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover .card-vehicle__sheen {
@@ -890,6 +933,7 @@
     gap: 0.375rem;
     font-weight: 600;
     color: var(--color-foreground);
+    transition: color 0.25s ease;
   }
   .link-accent::after {
     content: "";
@@ -901,10 +945,15 @@
     background-color: var(--color-red);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.22s ease;
+    transition: transform 0.32s var(--ease-soft);
   }
   [dir="rtl"] .link-accent::after {
     transform-origin: right center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-accent:hover {
+      color: var(--color-red-deep);
+    }
   }
   .link-accent:hover::after {
     transform: scaleX(1);
@@ -918,6 +967,7 @@
     gap: 0.375rem;
     font-weight: 600;
     color: var(--color-on-night);
+    transition: color 0.25s ease;
   }
   .link-night::after {
     content: "";
@@ -929,10 +979,15 @@
     background-color: var(--color-red-lift);
     transform: scaleX(0);
     transform-origin: left center;
-    transition: transform 0.22s ease;
+    transition: transform 0.32s var(--ease-soft);
   }
   [dir="rtl"] .link-night::after {
     transform-origin: right center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-night:hover {
+      color: var(--color-red-lift);
+    }
   }
   .link-night:hover::after {
     transform: scaleX(1);
@@ -973,9 +1028,9 @@
     opacity: 0;
     transform: translateY(14px);
     transition:
-      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-      filter 0.7s ease;
+      opacity 0.65s var(--ease-soft),
+      transform 0.65s var(--ease-soft),
+      filter 0.65s ease;
     transition-delay: var(--d, 0ms);
     will-change: transform, opacity;
   }

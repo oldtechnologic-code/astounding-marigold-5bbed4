@@ -57,7 +57,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
             </p>
           </div>
           <div className="hidden w-52 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-white/5 shadow-deep sm:block">
-            <VehicleImage vehicle={vehicle} className="aspect-[16/10] w-full" sizes="208px" />
+            <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="208px" />
           </div>
         </div>
       </div>

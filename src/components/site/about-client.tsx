@@ -26,8 +26,8 @@ export function AboutClient() {
               const Icon = valueIcons[idx];
               return (
                 <div key={idx} className="group relative bg-surface p-5 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/30 bg-gold-soft/60 text-gold-deep transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:border-gold group-hover:bg-gold-soft">
-                    {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}
+                  <span className="icon-medal h-10 w-10 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.9} />}
                   </span>
                   <h3 className="arc-block-title mt-4 text-foreground">{v.title}</h3>
                   <p className="mt-1.5 text-[13px] leading-6 text-foreground-soft">{v.desc}</p>
