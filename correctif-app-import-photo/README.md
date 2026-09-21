@@ -33,9 +33,13 @@ côté client et bouton caméra dédié).
 > ⚠️ **Point d'attention indépendant du bug** : le PR #19 (« premium automotive upgrade »,
 > 14/09/2026) a remplacé le contenu de `main` par le **site public seul** (100 fichiers, racine
 > `src/` = le site). Le dernier état complet de l'**app de gestion** est donc la branche
-> **`oldtechnologic-code-patch-1`**. Si le projet Vercel de l'app build depuis `main`, il déploie
-> désormais le site et non l'application — à vérifier (`vercel.json` de l'app : `bun install`,
-> `prisma generate && next build`).
+> **`oldtechnologic-code-patch-1`**.
+>
+> 👉 **État vérifié des déploiements Vercel/Netlify, risque sur `main`, options de remise en
+> ordre et secret de base exposé** : voir
+> [`ETAT-BRANCHES-ET-DEPLOIEMENTS.md`](../ETAT-BRANCHES-ET-DEPLOIEMENTS.md) (contrôlé le
+> 21/09/2026 : l'app est bien en production sur
+> `https://astounding-marigold-5bbed4.vercel.app`, mais sa build précède le PR #19).
 
 Les patchs sont calculés sur `oldtechnologic-code-patch-1` (chemins depuis la **racine de l'app**,
 donc hors du sous-dossier `site-public/`).
