@@ -198,9 +198,14 @@ export function Hero() {
         aria-hidden="true"
       />
       {/* Fondu vers la page : la route termine la photographie sans
-          arête. Il prolonge la lame blanche de la section réservation. */}
+          arête. Il prolonge la lame blanche de la section réservation.
+          La hauteur respire avec le viewport et le blanc pur (exactement
+          #ffffff, le fond de « Réservez votre véhicule ») est atteint
+          AVANT le bord de la lame qui chevauche le héros — voir
+          .hero-fade dans globals.css. L'élément ne capte aucun clic
+          (pointer-events: none) : le bouton Réserver reste accessible. */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.9)_100%)] sm:h-40 lg:h-44"
+        className="hero-fade pointer-events-none absolute inset-x-0 bottom-0"
         aria-hidden="true"
       />
 
