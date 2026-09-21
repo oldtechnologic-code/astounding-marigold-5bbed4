@@ -54,7 +54,8 @@ type SearchState =
   | { kind: "done"; data: AvailabilitySearchResponse };
 
 export function FleetSearchForm() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const isAr = locale === "ar";
   const locations = t.booking.pickupLocations;
 
   const [startDate, setStartDate] = useState(todayInput);
@@ -291,17 +292,23 @@ export function FleetSearchForm() {
         )}
 
         {/* ——— ÉTAPE 2 : Dates & horaires ———
-            Chaque couple date + heure tient sur UNE ligne de deux colonnes :
-            prise (date | heure), puis retour (date | heure). Plus de quatre
-            champs pleine largeur empilés. */}
+            Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
         {step === 1 && (
           <div className="space-y-4">
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">{t.booking.pickup}</p>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+            {/* Prise en charge */}
+            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4">
+              <div className="mb-2.5 flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red/10 text-[11px] font-bold text-red ring-1 ring-red/20">
+                  1
+                </span>
+                <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
+                  {isAr ? "الاستلام" : "Prise en charge"}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                 <div className="min-w-0 space-y-1.5">
-                  <FieldLabel htmlFor="hero-start-date" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
-                    {t.booking.startDate}
+                  <FieldLabel htmlFor="hero-start-date" className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    {isAr ? t.booking.startDate : "Date de prise *"}
                   </FieldLabel>
                   <DateField
                     id="hero-start-date"
@@ -313,10 +320,16 @@ export function FleetSearchForm() {
                     aria-invalid={!!errors.startDate && touched.startDate}
                     className={errors.startDate && touched.startDate ? "border-danger" : undefined}
                   />
+                  {errors.startDate && touched.startDate && (
+                    <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                      {errors.startDate}
+                    </p>
+                  )}
                 </div>
                 <div className="min-w-0 space-y-1.5">
-                  <FieldLabel htmlFor="hero-start-time" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
-                    {t.booking.startTime} <span className="normal-case tracking-normal">(24 h)</span>
+                  <FieldLabel htmlFor="hero-start-time" className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    {isAr ? t.booking.startTime : "Heure de prise *"}
                   </FieldLabel>
                   <TimeField
                     id="hero-start-time"
@@ -328,16 +341,30 @@ export function FleetSearchForm() {
                     aria-invalid={!!errors.startTime && touched.startTime}
                     className={errors.startTime && touched.startTime ? "border-danger" : undefined}
                   />
+                  {errors.startTime && touched.startTime && (
+                    <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                      {errors.startTime}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
 
-            <div className="space-y-1.5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">{t.booking.dropoff}</p>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+            {/* Restitution */}
+            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4">
+              <div className="mb-2.5 flex items-center gap-2">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
+                  2
+                </span>
+                <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
+                  {isAr ? "الإرجاع" : "Restitution"}
+                </p>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                 <div className="min-w-0 space-y-1.5">
-                  <FieldLabel htmlFor="hero-end-date" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
-                    {t.booking.endDate}
+                  <FieldLabel htmlFor="hero-end-date" className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    {isAr ? t.booking.endDate : "Date de retour *"}
                   </FieldLabel>
                   <DateField
                     id="hero-end-date"
@@ -349,10 +376,16 @@ export function FleetSearchForm() {
                     aria-invalid={!!errors.endDate && touched.endDate}
                     className={errors.endDate && touched.endDate ? "border-danger" : undefined}
                   />
+                  {errors.endDate && touched.endDate && (
+                    <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                      {errors.endDate}
+                    </p>
+                  )}
                 </div>
                 <div className="min-w-0 space-y-1.5">
-                  <FieldLabel htmlFor="hero-end-time" className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
-                    {t.booking.endTime} <span className="normal-case tracking-normal">(24 h)</span>
+                  <FieldLabel htmlFor="hero-end-time" className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    {isAr ? t.booking.endTime : "Heure de retour *"}
                   </FieldLabel>
                   <TimeField
                     id="hero-end-time"
@@ -364,13 +397,15 @@ export function FleetSearchForm() {
                     aria-invalid={!!errors.endTime && touched.endTime}
                     className={errors.endTime && touched.endTime ? "border-danger" : undefined}
                   />
+                  {errors.endTime && touched.endTime && (
+                    <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                      <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                      {errors.endTime}
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
-
-            <p className="text-[11px] leading-4 text-foreground-faint">
-              Dates au format jj/mm/aaaa · heures au format 24 h (ex. 09:00, 13:30)
-            </p>
           </div>
         )}
 

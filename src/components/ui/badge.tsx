@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
  * Badge — pastilles d'état sobres : teinte de fond basse saturation,
  * point de statut, typographie discrète. Aucune couleur agressive.
  */
-type Tone = "neutral" | "success" | "info" | "violet" | "amber" | "danger" | "accent";
+type Tone = "neutral" | "success" | "info" | "violet" | "amber" | "danger" | "accent" | "gold";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-foreground-soft border-border-strong/60",
@@ -15,6 +15,7 @@ const tones: Record<Tone, string> = {
   amber: "bg-amber-bg text-amber border-amber-border",
   danger: "bg-danger-bg text-danger border-danger-border",
   accent: "bg-red-soft text-red-deep border-red/20",
+  gold: "bg-gold-soft text-gold-deep border-gold/40 shadow-xs",
 };
 
 const dots: Record<Tone, string> = {
@@ -25,6 +26,7 @@ const dots: Record<Tone, string> = {
   amber: "bg-amber",
   danger: "bg-danger",
   accent: "bg-red",
+  gold: "bg-gold",
 };
 
 export function Badge({

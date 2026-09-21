@@ -367,19 +367,33 @@ export function BookingForm({
         )}
 
         {/* ——— ÉTAPE 2 : Dates & horaires ———
-            Chaque couple date + heure tient sur UNE ligne de deux colonnes. */}
+            Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
         {step === 1 && (
           <section key="step-dates" aria-labelledby="step-dates" className="arc-step-enter rounded-2xl border border-border bg-surface p-4 sm:p-5">
-            <h3 id="step-dates" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
-              Dates et horaires
-            </h3>
+            <div className="mb-4 flex items-center justify-between">
+              <h3 id="step-dates" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
+                Dates et horaires
+              </h3>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-gold-deep">
+                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+                Disponibilité en direct
+              </span>
+            </div>
 
             <div className="space-y-4">
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">{t.booking.pickup}</p>
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              {/* Prise en charge — carte alignée date + heure */}
+              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4">
+                <div className="mb-2.5 flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red/10 text-[11px] font-bold text-red ring-1 ring-red/20">
+                    1
+                  </span>
+                  <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
+                    Prise en charge
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div id="field-startDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
+                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
                       Date de prise *
                     </FieldLabel>
                     <DateField
@@ -387,36 +401,54 @@ export function BookingForm({
                       min={today}
                       onChange={(v) => { setStartDate(v); setTouched((p) => ({ ...p, startDate: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
-                      aria-label={t.booking.startDate}
+                      aria-label="Date de prise en charge"
                       aria-invalid={!!fieldErrors.startDate && touched.startDate}
                       className={fieldErrors.startDate && touched.startDate ? "border-danger" : undefined}
                     />
-                    {fieldErrors.startDate && touched.startDate && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.startDate}</p>}
+                    {fieldErrors.startDate && touched.startDate && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.startDate}
+                      </p>
+                    )}
                   </div>
 
                   <div id="field-startTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
-                      Heure de prise * <span className="normal-case tracking-normal">(24 h)</span>
+                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                      Heure de prise *
                     </FieldLabel>
                     <TimeField
                       value={startTime}
                       step={900}
                       onChange={(v) => { setStartTime(v); setTouched((p) => ({ ...p, startTime: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
-                      aria-label={t.booking.startTime}
+                      aria-label="Heure de prise en charge"
                       aria-invalid={!!fieldErrors.startTime && touched.startTime}
                       className={fieldErrors.startTime && touched.startTime ? "border-danger" : undefined}
                     />
-                    {fieldErrors.startTime && touched.startTime && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.startTime}</p>}
+                    {fieldErrors.startTime && touched.startTime && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.startTime}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
 
-              <div className="space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">{t.booking.dropoff}</p>
-                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+              {/* Restitution — carte alignée date + heure */}
+              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4">
+                <div className="mb-2.5 flex items-center gap-2">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
+                    2
+                  </span>
+                  <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
+                    Restitution
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   <div id="field-endDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
+                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
                       Date de retour *
                     </FieldLabel>
                     <DateField
@@ -424,34 +456,40 @@ export function BookingForm({
                       min={startDate}
                       onChange={(v) => { setEndDate(v); setTouched((p) => ({ ...p, endDate: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
-                      aria-label={t.booking.endDate}
+                      aria-label="Date de restitution"
                       aria-invalid={!!fieldErrors.endDate && touched.endDate}
                       className={fieldErrors.endDate && touched.endDate ? "border-danger" : undefined}
                     />
-                    {fieldErrors.endDate && touched.endDate && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.endDate}</p>}
+                    {fieldErrors.endDate && touched.endDate && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.endDate}
+                      </p>
+                    )}
                   </div>
 
                   <div id="field-endTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[10.5px] font-bold uppercase tracking-[0.1em] text-foreground-faint">
-                      Heure de retour * <span className="normal-case tracking-normal">(24 h)</span>
+                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                      Heure de retour *
                     </FieldLabel>
                     <TimeField
                       value={endTime}
                       step={900}
                       onChange={(v) => { setEndTime(v); setTouched((p) => ({ ...p, endTime: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
-                      aria-label={t.booking.endTime}
+                      aria-label="Heure de restitution"
                       aria-invalid={!!fieldErrors.endTime && touched.endTime}
                       className={fieldErrors.endTime && touched.endTime ? "border-danger" : undefined}
                     />
-                    {fieldErrors.endTime && touched.endTime && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.endTime}</p>}
+                    {fieldErrors.endTime && touched.endTime && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.endTime}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
-
-              <p className="text-[11px] leading-4 text-foreground-faint">
-                Dates au format jj/mm/aaaa · heures au format 24 h (ex. 09:00, 13:30)
-              </p>
             </div>
           </section>
         )}
@@ -711,7 +749,9 @@ export function BookingForm({
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-red px-3 py-1 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(140,21,36,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />Sélectionné</span>
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                <span className="rounded-full bg-black/60 px-2.5 py-1 text-[10.5px] font-semibold text-white backdrop-blur-md">{vehicle.category.name}</span>
+                <span className="rounded-full border border-gold/40 bg-black/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gold-lift backdrop-blur-md">
+                  {vehicle.category.name}
+                </span>
                 <span className="rounded-full bg-black/60 px-2.5 py-1 text-[10.5px] font-semibold text-white backdrop-blur-md">{vehicle.year}</span>
               </div>
             </div>
@@ -727,10 +767,10 @@ export function BookingForm({
           </div>
 
           {/* Prix transparent — logique exacte existante */}
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
-            <div className="flex items-center justify-between border-b border-border bg-surface-muted/60 px-5 py-3">
-              <p className="inline-flex items-center gap-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-foreground-faint" />Récapitulatif prix</p>
-              {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-red/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="success" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
+          <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
+            <div className="flex items-center justify-between border-b border-border bg-gradient-to-r from-surface-muted/80 to-gold-soft/40 px-5 py-3">
+              <p className="inline-flex items-center gap-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-gold-deep" />Récapitulatif prix</p>
+              {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-red/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
 
             {available === false ? (
@@ -760,9 +800,9 @@ export function BookingForm({
                     <dt className="text-foreground-faint">TVA {(price.tvaRate * 100).toFixed(0)}%</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 border-t border-border pt-2.5">
+                  <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-gradient-to-r from-transparent via-gold-soft/30 to-gold-soft/50">
                     <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</dt>
-                    <dd className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-red tnum">{formatMAD(price.totalTTC)}</dd>
+                    <dd className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-red-deep tnum">{formatMAD(price.totalTTC)}</dd>
                   </div>
                 </dl>
 

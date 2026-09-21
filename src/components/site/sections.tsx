@@ -170,10 +170,10 @@ export function Hero() {
           <div className="hero-rise mt-8 flex justify-center sm:mt-9" style={delay(270)}>
             <Link
               href="#reservation"
-              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-white px-8 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-black/[0.04] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#fdfbf6] hover:shadow-[0_16px_34px_-14px_rgba(0,0,0,0.5)] hover:ring-gold/45 active:scale-[0.985] sm:h-[52px] sm:px-9 sm:text-[15px]"
+              className="group inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-gold/40 bg-white px-8 text-[14px] font-bold tracking-[-0.01em] text-ink shadow-[0_8px_20px_-10px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.08)] ring-1 ring-inset ring-black/[0.04] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#fdfbf6] hover:border-gold hover:shadow-[0_16px_34px_-14px_rgba(201,164,76,0.35)] hover:ring-gold/45 active:scale-[0.985] sm:h-[52px] sm:px-9 sm:text-[15px]"
             >
               {t.hero.ctaPrimary.toUpperCase()}
-              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.2} />
+              <ArrowRight className="h-4 w-4 text-gold-deep transition-transform duration-300 group-hover:translate-x-1" strokeWidth={2.2} />
             </Link>
           </div>
         </div>
@@ -206,10 +206,10 @@ export function QuickBooking() {
         </Reveal>
 
         <Reveal delay={70}>
-          {/* Carte premium — overlap 32px mobile, ancrage architectural */}
+          {/* Carte premium — liseré or champagne et ombre portée soignée */}
           <div
             id="reservation"
-            className="relative mt-5 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[20px] border border-black/[0.06] bg-white shadow-[0_10px_28px_-14px_rgba(0,0,0,0.16),0_2px_8px_-3px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.03)] sm:mt-6 sm:rounded-[22px] lg:rounded-[24px]"
+            className="relative mt-5 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[20px] border border-gold/30 bg-white shadow-[0_12px_32px_-14px_rgba(201,164,76,0.18),0_4px_12px_-3px_rgba(0,0,0,0.06)] sm:mt-6 sm:rounded-[22px] lg:rounded-[24px]"
           >
             {/* Header noir — proportions raffinées, responsive sans collision */}
             <div className="flex flex-col gap-2.5 border-b border-border bg-surface-muted/60 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
@@ -333,11 +333,12 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <dl className="grid grid-cols-3 gap-px bg-border">
           {stats.map((s) => (
-            <div key={s.label} className="bg-background px-3 py-5 sm:px-6 lg:py-6">
+            <div key={s.label} className="group bg-background px-3 py-5 sm:px-6 lg:py-6 transition-colors duration-200 hover:bg-gold-soft/20">
               <dd className="font-display text-[1.45rem] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum sm:text-[1.5rem] lg:text-[1.7rem]">
                 {s.value}
               </dd>
-              <dt className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-foreground-faint">
+              <dt className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint transition-colors duration-200 group-hover:text-gold-deep">
+                <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
                 {s.label}
               </dt>
             </div>
@@ -600,15 +601,15 @@ export function AdvantagesSection() {
                 <div className="group relative h-full overflow-hidden bg-surface p-5 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-6">
                   {/* Chiffre fantôme — la seule décoration, à 3,5 % d'encre. */}
                   <span
-                    className="tnum pointer-events-none absolute -right-1 -top-4 select-none font-hero text-[4.75rem] font-black leading-none text-foreground/[0.035] transition-opacity duration-500 group-hover:opacity-70"
+                    className="tnum pointer-events-none absolute -right-1 -top-4 select-none font-hero text-[4.75rem] font-black leading-none text-foreground/[0.035] transition-colors duration-500 group-hover:text-gold/20"
                     aria-hidden="true"
                   >
                     {String(idx + 1).padStart(2, "0")}
                   </span>
 
                   {Icon && (
-                    <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-white text-red-deep shadow-[0_1px_2px_rgba(22,21,26,0.05)] transition-colors duration-300 group-hover:border-gold/45">
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} aria-hidden="true" />
+                    <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-gold/35 bg-gold-soft/70 text-gold-deep shadow-[0_1px_3px_rgba(201,164,76,0.15)] transition-all duration-300 group-hover:scale-105 group-hover:border-gold group-hover:bg-gold-soft">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </span>
                   )}
 
@@ -653,17 +654,17 @@ export function ServicesSection() {
             const Icon = services[idx]?.icon;
             return (
               <Reveal key={idx} delay={Math.min(idx, 3) * 40}>
-                <div className="group relative flex items-start gap-4 border-b border-border py-4">
+                <div className="group relative flex items-start gap-4 border-b border-border py-4 transition-colors duration-200 hover:border-gold/40">
                   {Icon && (
-                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface-muted/50 text-red-deep transition-colors duration-300 group-hover:border-gold/45 group-hover:bg-white">
-                      <Icon className="h-[17px] w-[17px]" strokeWidth={1.75} aria-hidden="true" />
+                    <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/60 text-gold-deep transition-all duration-300 group-hover:scale-105 group-hover:border-gold group-hover:bg-gold-soft">
+                      <Icon className="h-[17px] w-[17px]" strokeWidth={1.9} aria-hidden="true" />
                     </span>
                   )}
                   <div className="min-w-0 flex-1">
                     <h3 className="arc-block-title text-foreground">{s.title}</h3>
                     <p className="mt-1 text-[13px] leading-6 text-foreground-soft">{s.desc}</p>
                   </div>
-                  <span className="tnum hidden self-center text-[10.5px] font-semibold text-foreground-faint transition-colors duration-300 group-hover:text-red-deep sm:block">
+                  <span className="tnum hidden self-center text-[11px] font-bold text-gold-deep transition-colors duration-300 group-hover:text-red-deep sm:block">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span
@@ -688,9 +689,9 @@ export function ServicesSection() {
               {pickupLocations.map((l) => (
                 <li
                   key={l}
-                  className="flex items-center gap-2.5 border-b border-border py-2.5 text-[13px] text-foreground-soft"
+                  className="flex items-center gap-2.5 border-b border-border py-2.5 text-[13px] text-foreground-soft transition-colors duration-200 hover:text-foreground"
                 >
-                  <span className="h-1 w-1 shrink-0 rounded-full bg-red-true" aria-hidden="true" />
+                  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />
                   {l}
                 </li>
               ))}
@@ -725,11 +726,11 @@ export function ProcessSection() {
               {/* Marqueur : sur la ligne de fuite verticale (mobile),
                   à cheval sur le filet supérieur (desktop). */}
               <span
-                className="absolute start-[-4.5px] top-[8px] h-2 w-2 rounded-full bg-red-true ring-4 ring-background lg:start-0 lg:top-[-4px]"
+                className="absolute start-[-5px] top-[8px] h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-background lg:start-0 lg:top-[-5px]"
                 aria-hidden="true"
               />
               <div className="lg:border-t lg:border-border lg:pt-4">
-                <p className="tnum text-[10.5px] font-semibold uppercase tracking-[0.18em] text-foreground-faint">
+                <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-gold-deep">
                   {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
                 </p>
                 <h3 className="arc-block-title mt-2 text-foreground lg:mt-2.5">{p.title}</h3>
