@@ -90,6 +90,19 @@ Ensuite : appliquer le correctif photo sur cette branche → `git push` → la p
 jour normalement. Le site garde son propre projet (`redcars` ou Netlify `rediscar`) sur la branche
 `site-public`.
 
+**Automatisé** — une commande fait la partie Git (clone de la branche app, application du patch,
+vérifications, branche de correctif + PR, ou push direct), puis affiche la checklist Vercel /
+mot de passe :
+
+```bash
+bash correctif-app-import-photo/appliquer-sur-app.sh --dry-run          # contrôle à blanc
+bash correctif-app-import-photo/appliquer-sur-app.sh                    # branche + PR
+bash correctif-app-import-photo/appliquer-sur-app.sh --direct --nettoyer-next
+```
+
+Le réglage **Production Branch** dans Vercel et la **rotation du mot de passe** Supabase (§6)
+restent nécessairement manuels : ce sont vos comptes.
+
 ### Option 2 (si vous voulez que `main` redevienne l'app, comme le documentait `DEPLOY.md`)
 ```bash
 git clone https://github.com/oldtechnologic-code/astounding-marigold-5bbed4.git repo && cd repo

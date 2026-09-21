@@ -132,7 +132,25 @@ ouvre le sélecteur complet — la caméra y reste proposée par le système.
 
 ## 4. Application
 
-### Option A — avec le patch (recommandé)
+### Option A0 — le script (une commande, recommandé)
+
+[`appliquer-sur-app.sh`](./appliquer-sur-app.sh) clone la branche de l'app, applique le patch,
+**vérifie** le résultat, crée la branche de correctif, la pousse et ouvre la PR (si `gh` est
+authentifié) — puis affiche la checklist Vercel / mot de passe de base.
+
+```bash
+bash correctif-app-import-photo/appliquer-sur-app.sh --dry-run          # voir sans rien pousser
+bash correctif-app-import-photo/appliquer-sur-app.sh                    # branche + PR
+bash correctif-app-import-photo/appliquer-sur-app.sh --direct           # pousse sur la branche app
+bash correctif-app-import-photo/appliquer-sur-app.sh --direct --nettoyer-next   # + déversionne .next/
+```
+
+Options : `--patch=01-minimal-retrait-capture.patch` (correctif minimal), `APP_BRANCH=…`,
+`FIX_BRANCH=…`, `REPO_URL=…`. Le script s'arrête proprement si l'arbre n'est pas celui de l'app ou
+si le patch a déjà été appliqué. Testé en dry-run, mode PR et mode direct (clone réel, push réel
+sur dépôt de test).
+
+### Option A — avec le patch, à la main
 
 ```bash
 git clone https://github.com/oldtechnologic-code/astounding-marigold-5bbed4.git app-gestion
