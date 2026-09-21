@@ -28,7 +28,7 @@ import { advantages, services, bookingProcess, pickupLocations } from "@/lib/con
 import { FleetSearchForm } from "@/components/site/fleet-search";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard, SignatureVehicleCard, VehicleImage } from "@/components/site/vehicle-card";
+import { VehicleCard, VehicleImage } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -555,11 +555,10 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
 // ============================================================
 // SIGNATURE — le moment cinématographique.
-// Le fond reste le blanc unique du site : la scène est portée par
-// le GRAND CADRE DE PRÉSENTATION DE LA FLOTTE (photo officielle des
-// 3 voitures — celle importée pour le Renault Mégane, relue depuis
-// la même donnée que sa carte) accompagné de la carte d'encre du
-// haut de flotte (donnée réelle).
+// Le fond reste le blanc unique du site : la scène est portée PAR
+// LE GRAND CADRE DE PRÉSENTATION DE LA FLOTTE, pleine largeur
+// (photo officielle des 3 voitures — celle importée pour le
+// Renault Mégane, relue depuis la même donnée que sa carte).
 // ============================================================
 
 // Tarif d'appel affiché sur le cadre de présentation (consigne de
@@ -578,7 +577,7 @@ const FLEET_FROM_PRICE = 300;
 function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
   const { t } = useI18n();
   return (
-    <div className="card-vehicle--night relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-white/[0.08] shadow-[var(--shadow-card-night)] sm:min-h-[400px]">
+    <div className="card-vehicle--night relative flex h-full min-h-[360px] flex-col justify-end overflow-hidden rounded-2xl border border-white/[0.08] shadow-[var(--shadow-card-night)] sm:min-h-[420px] lg:min-h-[500px]">
       {/* Photo — exactement la même donnée que la carte Renault Mégane :
           si la photo change dans l'application de gestion, le cadre la
           reflète automatiquement (≤ 60 s). */}
@@ -587,7 +586,7 @@ function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
           <VehicleImage
             vehicle={photo}
             className="h-full w-full"
-            sizes="(max-width: 1024px) 92vw, 66vw"
+            sizes="(max-width: 1024px) 92vw, 1200px"
             alt={t.home.fleetPhotoAlt}
           />
         ) : (
@@ -673,16 +672,6 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
     );
   }, [liveVehicles]);
 
-  // La carte d'encre qui accompagne l'affiche = le tarif de catégorie
-  // le plus élevé. Donnée réelle, jamais un classement inventé.
-  const top = useMemo(
-    () =>
-      [...liveVehicles]
-        .sort((a, b) => b.category.basePriceDay - a.category.basePriceDay || b.year - a.year)
-        .slice(0, 1),
-    [liveVehicles],
-  );
-
   if (liveVehicles.length === 0) return null;
 
   return (
@@ -704,19 +693,12 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
           </div>
         </Reveal>
 
-        {/* L'affiche de flotte domine la composition : les DEUX TIERS du
-            pavé sur grand écran — nettement plus grand qu'une carte —,
-            pleine largeur en dessous. La carte haut de flotte l'accompagne
-            sur la même ligne (à ses côtés en lg, en dessous avant). */}
-        <div className="section-gap grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-          <Reveal variant="card" className="sm:col-span-2 lg:col-span-2">
+        {/* L'affiche de flotte seule, PLEINE LARGEUR : un seul geste,
+            une scène — pas une grille de cartes. */}
+        <div className="section-gap">
+          <Reveal variant="card">
             <FleetPresentationCard photo={fleetPhoto} />
           </Reveal>
-          {top.map((v, i) => (
-            <Reveal key={v.id} variant="card" delay={stagger(i + 1)}>
-              <SignatureVehicleCard vehicle={v} />
-            </Reveal>
-          ))}
         </div>
       </div>
     </section>

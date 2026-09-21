@@ -365,12 +365,6 @@ export function VehicleCard({ vehicle, className, priority = false }: { vehicle:
   return <UnifiedVehicleCard vehicle={vehicle} href={href} variant="light" className={className} priority={priority} />;
 }
 
-// Dark variant for signature section (top fleet)
-export function SignatureVehicleCard({ vehicle, className }: { vehicle: VehicleForCard; className?: string }) {
-  const href = `/vehicules/${vehicleSlug(vehicle)}`;
-  return <UnifiedVehicleCard vehicle={vehicle} href={href} variant="dark" className={className} />;
-}
-
 // Light variant with pricing for search results — keeps same hierarchy but shows daily + total
 export function VehicleCardWithPricing({
   vehicle,
