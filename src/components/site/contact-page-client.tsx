@@ -51,7 +51,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-9 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-14">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 sm:py-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-11">
         {/* Coordonnées */}
         <div className="order-1 min-w-0 lg:order-2">
           <h2 className="arc-block-title text-[17px] text-foreground">
@@ -86,7 +86,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           </dl>
 
           {/* Actions directes — l'appel et WhatsApp d'abord, sur mobile. */}
-          <div className="mt-6 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
+          <div className="mt-5 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
             <a
               href={`tel:${phone}`}
               className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-gold/50 hover:bg-surface-muted"
@@ -106,7 +106,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           </div>
 
           {/* Livraison */}
-          <div className="mt-8">
+          <div className="mt-7">
             <h3 className="arc-block-title text-[14px] text-foreground">
               {t.contact.deliveryTitle}
             </h3>
@@ -124,7 +124,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           </div>
 
           {/* Carte */}
-          <div className="mt-8">
+          <div className="mt-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h3 className="arc-block-title text-[14px] text-foreground">
                 {t.contact.mapTitle}
@@ -162,7 +162,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             <span className="h-full flex-1 bg-red-true" />
             <span className="h-full w-1/3 bg-gold/80" />
           </span>
-          <p className="mb-6 mt-3 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
+          <p className="mb-5 mt-2.5 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
           <div className="panel p-5 sm:p-7">
             <ContactForm />
           </div>

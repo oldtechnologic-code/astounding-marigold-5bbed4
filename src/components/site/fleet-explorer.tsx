@@ -5,7 +5,7 @@ import { SlidersHorizontal, X, SearchX } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, VehicleCategory } from "@/lib/types";
 import { VehicleCard } from "@/components/site/vehicle-card";
-import { Reveal } from "@/components/site/reveal";
+import { Reveal, stagger } from "@/components/site/reveal";
 import { Select, Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -264,12 +264,12 @@ export function FleetExplorer({
 
       {/* Résultats */}
       {filtered.length > 0 ? (
-        <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           {/* Apparition en cascade : chaque carte se pose 55 ms après la
               précédente (plafonné à 6 crans, pour ne jamais faire
               attendre la fin de la grille). */}
           {filtered.map((v, i) => (
-            <Reveal key={v.id} delay={Math.min(i, 6) * 55} className="reveal--card h-full">
+            <Reveal key={v.id} variant="card" delay={stagger(i, 55)} className="h-full">
               <VehicleCard vehicle={v} className="h-full" />
             </Reveal>
           ))}

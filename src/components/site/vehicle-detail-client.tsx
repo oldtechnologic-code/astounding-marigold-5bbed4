@@ -37,7 +37,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-9 px-4 py-11 sm:px-6 sm:py-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-14 lg:px-8 lg:py-16">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-9 sm:px-6 sm:py-11 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-12 lg:px-8 lg:py-13">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
           {/* Galerie */}
@@ -46,7 +46,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           </div>
 
           {/* Caractéristiques — tableau à filets, pas de carte */}
-          <dl className="mt-9 grid grid-cols-2 gap-x-5 border-t border-border sm:grid-cols-3 sm:gap-x-6">
+          <dl className="mt-7 grid grid-cols-2 gap-x-5 border-t border-border sm:grid-cols-3 sm:gap-x-6">
             {specs.map((sp) => (
               <div key={sp.label} className="flex items-center gap-3 border-b border-border py-4">
                 <sp.icon className="h-[18px] w-[18px] shrink-0 text-foreground-faint" strokeWidth={1.9} />
@@ -60,7 +60,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
           {/* Description — bloc éditorial ouvert */}
           {liveVehicle.description && (
-            <section className="mt-10">
+            <section className="mt-8">
               <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.about}</h2>
               <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
               <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{liveVehicle.description}</p>
@@ -68,7 +68,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           )}
 
           {/* Équipements */}
-          <section className="mt-10">
+          <section className="mt-8">
             <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.equip}</h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">
@@ -83,7 +83,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
         {/* ————— Panneau d'action collant ————— */}
         <div>
-          <div className="lg:sticky lg:top-24">
+          <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
             <div className="panel overflow-hidden">
               <div className="flex items-start justify-between gap-3 px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">

@@ -25,7 +25,7 @@ export default async function FleetPage() {
     <>
       <ClientPageHeader page="fleet" />
       <div className="bg-background">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16">
+        <div className="section-y mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <FleetExplorer vehicles={vehicles} categories={categories} />
         </div>
       </div>

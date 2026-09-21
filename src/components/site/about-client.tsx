@@ -14,19 +14,19 @@ export function AboutClient() {
     <>
       <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.desc} />
 
-      <section className="bg-background py-10 sm:py-11 lg:py-14">
+      <section className="section-y bg-background">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow={t.about.sectionEyebrow}
             title={t.about.sectionTitle}
             description={t.about.sectionDesc}
           />
-          <div className="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:mt-9 md:grid-cols-3">
+          <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
             {t.about.values.map((v, idx) => {
               const Icon = valueIcons[idx];
               return (
-                <div key={idx} className="group bg-surface p-5 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-6">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-warm-white text-red-deep transition-colors duration-300 group-hover:border-gold/45">
+                <div key={idx} className="group relative bg-surface p-5 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-6">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold/30 bg-gold-soft/60 text-gold-deep transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:border-gold group-hover:bg-gold-soft">
                     {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.8} />}
                   </span>
                   <h3 className="arc-block-title mt-4 text-foreground">{v.title}</h3>
@@ -38,10 +38,10 @@ export function AboutClient() {
         </div>
       </section>
 
-      <section className="band-dark py-10 text-ivory sm:py-11 lg:py-14">
+      <section className="band-dark section-y text-ivory">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={t.about.stepsEyebrow} title={t.about.stepsTitle} tone="dark" />
-          <ol className="mt-8 grid grid-cols-1 gap-8 sm:mt-9 sm:grid-cols-3 sm:gap-8">
+          <ol className="section-gap grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-8">
             {t.about.steps.map((s, idx) => {
               const Icon = stepIcons[idx];
               return (

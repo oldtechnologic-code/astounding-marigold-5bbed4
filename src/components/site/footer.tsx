@@ -63,8 +63,8 @@ export function Footer({ agency }: { agency?: Agency | null }) {
       {/* Filet de sortie : un trait d'or rompu reprend la transition entre les sections */}
       <div className="rule-gold h-px w-full" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-4 pb-28 pt-12 sm:px-6 sm:pb-16 sm:pt-14 lg:px-8 lg:pt-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-12">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pt-13">
+        <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* ——— COLONNE 1 : MARQUE & PRÉSENTATION LUXE (5 colonnes) ——— */}
           <div className="min-w-0 md:col-span-2 lg:col-span-5">
             <BrandLockup name={name} variant="plaque" priority={false} />
@@ -265,7 +265,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         </div>
 
         {/* ——— BAS DE PAGE ——— */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+        <div className="mt-10 flex flex-col gap-4 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
           <p className="text-[12px] font-medium text-foreground-faint">
             © {new Date().getFullYear()} <strong className="font-semibold text-foreground">{name}</strong>. {t.common.allRights}
           </p>
