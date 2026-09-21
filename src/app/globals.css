@@ -812,6 +812,38 @@
   }
 
   /* ------------------------------------------------------------
+     SIGNATURE EN LIGNE — « AHMEDREDCAR — La route, c'est nous. »
+     La forme d'une seule ligne du verrou ci-dessus, pour les titres et
+     les pieds de page posés sur le FOND CLAIR : titre de la section
+     « Signature », bas de page.
+
+     UN SEUL JET DE ROUGE : le nom prend celui de la charte — le rouge
+     des titres de section (`--color-red`), exactement la valeur qui
+     écrit les eyebrows, les liens et les actions du site. Le tiret et
+     la devise n'ont pas de couleur propre : ils héritent de l'encre de
+     la ligne qui les accueille (titre de section, mention de pied de
+     page). Rien à accorder, donc : la signature se pose telle quelle
+     partout où le fond est clair.
+
+     Le nom est en capitales : l'interlettre légèrement ouverte (0,04 em)
+     est sa seule ornementation, et `nowrap` garantit qu'il ne se coupe
+     jamais en fin de ligne. Sur fond sombre, ce bloc ne sert PAS : le
+     bordeaux n'y donnerait que ~1,5:1 (voir `.sig-lockup--night`).
+     ------------------------------------------------------------ */
+  .sig-stamp {
+    font-family: var(--font-sans);
+    font-weight: 600; /* semi-gras — un timbre, pas un titre */
+    letter-spacing: 0.04em;
+    color: var(--color-red);
+    white-space: nowrap;
+  }
+  /* Arabe : le nom reste latin, donc dans l'ordre de lecture d'origine. */
+  [dir="rtl"] .sig-stamp {
+    font-family: var(--font-sans);
+    letter-spacing: 0.04em;
+  }
+
+  /* ------------------------------------------------------------
      AFFICHE SIGNATURE — LE TITRE ET SON APPEL.
      L'affiche de flotte porte la seule phrase commerciale du site :
      elle doit se REMARQUER. Deux gestes, jamais plus.
@@ -879,8 +911,13 @@
     --sig-track: 0em;
     letter-spacing: 0 !important;
   }
+  /* Entrée du titre : 0,9 s. La courbe est une sortie longue (l'œil ne
+     voit pas la fin du geste, il voit le titre POSÉ) ; à 1,15 s, cette
+     queue de courbe donnait l'impression que le titre « mettait deux
+     secondes à venir ». Un peu plus court, donc — pas plus nerveux : le
+     fil de champagne, lui, garde son rythme. */
   .sig-title[data-visible="true"] {
-    animation: sig-title-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: sig-title-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   /* Le fil de champagne : réservé aux navigateurs qui savent peindre le
      fond dans les lettres. Ailleurs, le titre reste ivoire — jamais
@@ -907,7 +944,7 @@
     }
     .sig-title[data-visible="true"] {
       animation:
-        sig-title-rise 1.15s cubic-bezier(0.16, 1, 0.3, 1) both,
+        sig-title-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
         sig-sheen 7.6s linear 1.5s infinite;
     }
     /* RTL : le fil repart de la droite, comme la lecture. */

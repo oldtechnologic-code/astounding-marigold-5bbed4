@@ -13,6 +13,7 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppQr } from "@/components/site/whatsapp-qr";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { BrandLockup } from "@/components/ui/brand-lockup";
+import { BrandSignatureLine } from "@/components/ui/brand-signature";
 import type { Agency } from "@/lib/types";
 
 const SITE_NAME = "AHMED-RED-CARS";
@@ -228,13 +229,22 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         </div>
 
         {/* ——— BAS DE PAGE ———
-            Une seule ligne : la mention de droits. Rien en dessous —
-            les identifiants légaux (ICE, IF, RC, patente) ne sont plus
-            imprimés ici ; ils restent disponibles dans les paramètres
-            de l'agence et sur les documents contractuels. */}
-        <div className="mt-10 border-t border-border pt-6">
+            Deux mentions, une seule ligne sur grand écran : la mention de
+            droits à gauche, la SIGNATURE DE MARQUE à droite — exactement la
+            ligne qui signe le titre de la section « Signature » sur la page
+            d'accueil : le nom au rouge de la charte (`--color-red`), la
+            devise, dans l'encre de la ligne. C'est elle qui ferme la page,
+            comme une signature ferme un document.
+
+            Rien en dessous : les identifiants légaux (ICE, IF, RC, patente)
+            ne sont plus imprimés ici ; ils restent disponibles dans les
+            paramètres de l'agence et sur les documents contractuels. */}
+        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
           <p className="text-[12px] font-medium text-foreground-faint">
             © {new Date().getFullYear()} <strong className="font-semibold text-foreground">{name}</strong>. {t.common.allRights}
+          </p>
+          <p className="text-[12.5px] font-medium tracking-[0.005em] text-foreground-soft">
+            <BrandSignatureLine />
           </p>
         </div>
       </div>

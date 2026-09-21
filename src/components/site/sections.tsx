@@ -37,6 +37,10 @@ import { useHeroParallax } from "@/components/site/use-hero-parallax";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import {
+  BRAND_SIGNATURE,
+  BrandSignatureLine,
+} from "@/components/ui/brand-signature";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { cn, vehicleSlug } from "@/lib/utils";
@@ -47,13 +51,17 @@ import { cn, vehicleSlug } from "@/lib/utils";
  * sociale, documents, référencement) ; cette forme-ci est un TIMBRE
  * typographique : elle se lit d'un coup d'œil.
  *
- * Elle apparaît DEUX fois sur la page d'accueil, et deux fois seulement,
- * toujours sur un fond sombre :
- *   · dans le hero, entre le titre et le filet de signature ;
- *   · en tête du carton de l'affiche de flotte, section « Signature ».
+ * Sur la page d'accueil, la marque s'écrit dans DEUX registres, et deux
+ * seulement — jamais l'un à la place de l'autre :
+ *   · SUR FOND SOMBRE (le verrou empilé ci-dessous, `.sig-lockup--night`) :
+ *     dans le hero, entre le titre et le filet de signature, et en tête du
+ *     carton de l'affiche de flotte, section « Signature ». Le bordeaux de
+ *     la charte n'y donnerait que ~1,5:1 : c'est le rouge levé
+ *     (`--color-red-lift`) qui écrit ;
+ *   · SUR FOND CLAIR (la ligne, `BrandSignatureLine`) : le titre de la
+ *     section « Signature » et le pied de page, au rouge de la charte.
  * Partout ailleurs, la marque garde sa forme commerciale.
  */
-const BRAND_SIGNATURE = "AHMEDREDCAR";
 
 /**
  * Le timbre lui-même : deux lignes, jamais plus.
@@ -830,7 +838,12 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
             <div className="max-w-2xl">
               <Eyebrow>{t.home.signature}</Eyebrow>
               <h2 className="arc-section-title mt-2.5 text-foreground">
-                {t.hero.tagline}
+                {/* Signature de marque EN LIGNE, juste avant la devise : le
+                    nom au rouge de la charte (celui des titres de section),
+                    la devise dans l'encre du titre. Fond clair = rouge du
+                    thème ; sur les fonds sombres (photo du carton), c'est le
+                    verrou `.sig-lockup--night` qui écrit. */}
+                <BrandSignatureLine />
               </h2>
               <p className="arc-lede mt-2">{t.home.topOfFleetDesc}</p>
             </div>
