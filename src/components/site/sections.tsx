@@ -28,7 +28,7 @@ import { advantages, services, bookingProcess, pickupLocations } from "@/lib/con
 import { FleetSearchForm } from "@/components/site/fleet-search";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard, SignatureVehicleCard } from "@/components/site/vehicle-card";
+import { VehicleCard, SignatureVehicleCard, VehicleImage } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -555,23 +555,135 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
 // ============================================================
 // SIGNATURE — le moment cinématographique.
-// Le fond reste le blanc unique du site : ce sont les deux cartes
-// d'encre du haut de flotte (données réelles) qui portent la scène.
+// Le fond reste le blanc unique du site : la scène est portée par
+// le GRAND CADRE DE PRÉSENTATION DE LA FLOTTE (photo officielle des
+// 3 voitures — celle importée pour le Renault Mégane, relue depuis
+// la même donnée que sa carte) accompagné de la carte d'encre du
+// haut de flotte (donnée réelle).
 // ============================================================
+
+// Tarif d'appel affiché sur le cadre de présentation (consigne de
+// l'agence : « à partir de 300 MAD / jour »). Volontairement fixe :
+// c'est un prix d'appel commercial, pas le tarif d'une catégorie.
+const FLEET_FROM_PRICE = 300;
+
+/**
+ * CADRE DE PRÉSENTATION DE LA FLOTTE — « Votre flotte, votre liberté. »
+ * Une affiche, pas une fiche véhicule : ni caractéristiques (automatique,
+ * places, carburant…) ni lien vers un modèle — la photo présente toute la
+ * flotte. Le voile bas garantit un texte clair et lisible quelle que soit
+ * la photo. Sans photo (préview hors-ligne, base injoignable), le cadre
+ * reste une affiche de nuit avec le monogramme de l'agence.
+ */
+function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
+  const { t } = useI18n();
+  return (
+    <div className="card-vehicle--night relative flex h-full min-h-[340px] flex-col justify-end overflow-hidden rounded-2xl border border-white/[0.08] shadow-[var(--shadow-card-night)] sm:min-h-[400px]">
+      {/* Photo — exactement la même donnée que la carte Renault Mégane :
+          si la photo change dans l'application de gestion, le cadre la
+          reflète automatiquement (≤ 60 s). */}
+      <div className="card-vehicle__media absolute inset-0">
+        {photo ? (
+          <VehicleImage
+            vehicle={photo}
+            className="h-full w-full"
+            sizes="(max-width: 1024px) 92vw, 66vw"
+            alt={t.home.fleetPhotoAlt}
+          />
+        ) : (
+          <div className="absolute inset-0 bg-[linear-gradient(160deg,#17171b_0%,#101013_60%,#0b0b0d_100%)]">
+            <div
+              className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_26%_22%,#ffffff_0,transparent_46%)]"
+              aria-hidden="true"
+            />
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+              <span className="font-display text-[3.25rem] font-extrabold uppercase leading-none tracking-[0.1em] text-ivory/90">
+                AR
+              </span>
+              <span className="h-px w-10 bg-red/70" aria-hidden="true" />
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Voile de lisibilité — dense en bas uniquement : le titre et le
+          prix restent lisibles sur n'importe quelle photo de flotte. */}
+      <div
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0)_0%,rgba(8,8,10,0.24)_46%,rgba(8,8,10,0.86)_100%)]"
+        aria-hidden="true"
+      />
+      <span
+        className="pointer-events-none absolute inset-0 z-[3] rounded-2xl ring-1 ring-inset ring-white/[0.06]"
+        aria-hidden="true"
+      />
+
+      {/* Textes — grands, clairs, contrastés. */}
+      <div className="relative z-10 flex flex-col gap-4 p-5 sm:p-7 lg:p-8">
+        <h3 className="max-w-xl font-display text-[1.75rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-ivory [text-shadow:0_2px_28px_rgba(0,0,0,0.55)] sm:text-[2.15rem] lg:text-[2.4rem]">
+          {t.home.fleetCardTitle}
+        </h3>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          <p>
+            <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory/70">
+              {t.common.from}
+            </span>
+            <span className="mt-1.5 flex items-baseline gap-1.5">
+              <span className="tnum font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-ivory sm:text-[2rem]">
+                {formatMAD(FLEET_FROM_PRICE)}
+              </span>
+              <span className="text-[12px] font-medium text-ivory/60">
+                {t.home.fleetCardPerDay}
+              </span>
+            </span>
+          </p>
+          <Link
+            href="/vehicules"
+            className="btn-satin group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-gold/35 transition-all duration-300 ease-out hover:-translate-y-px hover:shadow-[0_12px_24px_-12px_rgba(201,164,76,0.35)] hover:ring-gold/60 sm:px-5 sm:py-2.5 sm:text-[13.5px]"
+          >
+            {t.home.allFleet}
+            <ArrowRight
+              className="rtl-flip h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+              strokeWidth={2.2}
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
-  // Le haut de flotte = les deux tarifs de catégorie les plus élevés.
-  // Donnée réelle, jamais un classement inventé.
+  // La photo de présentation = celle du Renault Mégane (importée depuis
+  // l'application de gestion). Comparaison sans accent ni casse pour
+  // tolérer les variantes de saisie en base ; on ne retient que la
+  // première Mégane qui possède une photo.
+  const fleetPhoto = useMemo(() => {
+    const norm = (value: string) =>
+      value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    return (
+      liveVehicles.find(
+        (v) =>
+          norm(v.brand).includes("renault") &&
+          norm(v.model).includes("megane") &&
+          !!v.imageUrl,
+      ) ?? null
+    );
+  }, [liveVehicles]);
+
+  // La carte d'encre qui accompagne l'affiche = le tarif de catégorie
+  // le plus élevé. Donnée réelle, jamais un classement inventé.
   const top = useMemo(
     () =>
       [...liveVehicles]
         .sort((a, b) => b.category.basePriceDay - a.category.basePriceDay || b.year - a.year)
-        .slice(0, 2),
+        .slice(0, 1),
     [liveVehicles],
   );
 
-  if (top.length === 0) return null;
+  if (liveVehicles.length === 0) return null;
 
   return (
     <section className="relative isolate overflow-hidden bg-background">
@@ -592,9 +704,16 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
           </div>
         </Reveal>
 
-        <div className="section-gap grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6">
+        {/* L'affiche de flotte domine la composition : les DEUX TIERS du
+            pavé sur grand écran — nettement plus grand qu'une carte —,
+            pleine largeur en dessous. La carte haut de flotte l'accompagne
+            sur la même ligne (à ses côtés en lg, en dessous avant). */}
+        <div className="section-gap grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+          <Reveal variant="card" className="sm:col-span-2 lg:col-span-2">
+            <FleetPresentationCard photo={fleetPhoto} />
+          </Reveal>
           {top.map((v, i) => (
-            <Reveal key={v.id} variant="card" delay={stagger(i)}>
+            <Reveal key={v.id} variant="card" delay={stagger(i + 1)}>
               <SignatureVehicleCard vehicle={v} />
             </Reveal>
           ))}

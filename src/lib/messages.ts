@@ -78,6 +78,10 @@ export interface Dictionary {
     signature: string;
     topOfFleet: string;
     topOfFleetDesc: string;
+    /** Cadre de présentation de la flotte (photo des 3 véhicules). */
+    fleetCardTitle: string;
+    fleetCardPerDay: string;
+    fleetPhotoAlt: string;
     locations: string;
     guarantees: string;
     guaranteeItems: string[];
@@ -449,9 +453,12 @@ export const fr: Dictionary = {
   home: {
     available: "Disponibles",
     signature: "Signature",
-    topOfFleet: "Notre sélection premium",
+    topOfFleet: "Notre flotte",
     topOfFleetDesc:
-      "Deux véhicules d'exception, entretenus et préparés avant chaque départ.",
+      "Des véhicules modernes pour tous vos déplacements à Rabat–Salé.",
+    fleetCardTitle: "Votre flotte, votre liberté.",
+    fleetCardPerDay: "/ jour",
+    fleetPhotoAlt: "La flotte AHMED RED CARS — véhicules modernes à Rabat-Salé",
     locations: "Lieux de prise en charge",
     guarantees: "Garanties",
     guaranteeItems: [
@@ -891,8 +898,11 @@ export const ar: Dictionary = {
   home: {
     available: "متوفرة الآن",
     signature: "بصمة",
-    topOfFleet: "أعلى فئة في الأسطول",
-    topOfFleetDesc: "سيارتان استثنائيتان، تتم صيانتهما وتجهيزهما قبل كل انطلاق.",
+    topOfFleet: "أسطولنا",
+    topOfFleetDesc: "سيارات حديثة لجميع تنقلاتك في الرباط وسلا.",
+    fleetCardTitle: "أسطولك، حريتك.",
+    fleetCardPerDay: "/ يوم",
+    fleetPhotoAlt: "أسطول AHMED RED CARS — سيارات حديثة في الرباط وسلا",
     locations: "نقاط الاستلام",
     guarantees: "الضمانات",
     guaranteeItems: ["ضريبة 20% مشمولة", "إلغاء مجاني قبل 24 ساعة", "مساعدة على الطريق"],

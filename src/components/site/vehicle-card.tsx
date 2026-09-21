@@ -57,6 +57,7 @@ export function VehicleImage({
   sizes,
   imgClassName,
   priority = false,
+  alt,
 }: {
   vehicle: {
     brand: string;
@@ -69,6 +70,9 @@ export function VehicleImage({
   sizes?: string;
   imgClassName?: string;
   priority?: boolean;
+  // Texte alternatif surchargé (ex. cadre de présentation de la flotte,
+  // où la photo ne représente pas le véhicule source mais la flotte).
+  alt?: string;
 }) {
   const [loaded, setLoaded] = useState(false);
   const hasPhoto =
@@ -84,7 +88,7 @@ export function VehicleImage({
           {!loaded && <div className="skeleton absolute inset-0" aria-hidden="true" />}
           <Image
             src={vehicle.imageUrl!}
-            alt={`${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} AHMED-RED-CARS`}
+            alt={alt ?? `${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} AHMED-RED-CARS`}
             fill
             priority={priority}
             loading={priority ? "eager" : "lazy"}
