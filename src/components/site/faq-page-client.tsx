@@ -26,7 +26,7 @@ export function FaqPageClient() {
               </details>
             ))}
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-6 text-center">
             <Link href="/contact" className="link-accent text-sm text-red">
               {t.contact.send}
               <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />

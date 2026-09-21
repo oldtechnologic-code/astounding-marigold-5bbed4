@@ -150,3 +150,49 @@ jamais en supprimant des marges au hasard :
    photographie de 72 à 88 px : si la photographie change, vérifiez que les voitures
    restent au-dessus de la ligne de coupe (`background-position: center 42 % / 45 %`,
    modifiable dans `.hero-media`).
+
+---
+
+## 9. Passe de précision — survol des cartes, vides, apparitions
+
+Trois réglages demandés, appliqués à la lettre. Aucun élément de hero n'a été touché,
+aucun jeton de couleur n'a changé.
+
+### 9.1 Survol des cartes véhicules
+
+| Réglage | Valeur |
+|---|---|
+| Élévation | `translateY(-7px)` |
+| Ombre | `--shadow-card-hover` — trois couches, plus marquée **et** plus douce (jusqu'à 84 px d'ambiance, opacités basses) |
+| Photo | `scale(1.05)`, contenu par l'`overflow: hidden` de `.card-vehicle__media` |
+| Transition | **0,35 s** `cubic-bezier(0.25, 0.1, 0.25, 1)` — partagée carte ⇄ photo |
+
+La courbe et la durée sont deux jetons uniques (`--ease-card`, `--dur-card`) : le cadre
+et l'image bougent donc **exactement** en même temps. Deux corrections de fond :
+
+- la transition de la photo était déclarée dans la couche `components`, mais court-circuitée
+  par `transition-opacity duration-500` (couche `utilities`, **prioritaire en Tailwind v4
+  quelle que soit la spécificité**) : le zoom se faisait d'un coup, sans mouvement. Le fondu
+  de chargement vit désormais dans `.vehicle-photo` (même couche, spécificité inférieure) ;
+- même piège corrigé dans la barre de chiffres : `transition-colors` était porté par
+  l'élément animé lui-même, ce qui supprimait son fondu d'apparition.
+
+### 9.2 Espaces vides
+
+- `--section-y` : **20 px → 22 px (≥ 640) → 28 px (≥ 1024)** (contre 28 / 32 / 40), soit
+  environ **−30 %** entre deux sections voisines — et `--block-gap` ramené à 16 / 20 px.
+- **Services** : nouvelle classe `.section-y--tight`, dont la valeur est
+  `calc(var(--section-y) * 0.5)` — donc **−50 %** à tous les paliers, sur l'accueil
+  comme sur `/services`.
+- **Contact (le grand vide noir)** : la dissolution blanc → encre passe de 48 px à 24 px et
+  le padding haut de 36/40/48 px à 20/24/28 px. Le premier mot de la conclusion arrive
+  **deux fois plus tôt**.
+- Bandeaux de pages intérieures, page contact, tunnel de réservation, fiche véhicule,
+  états vides de la flotte : paddings resserrés de la même main.
+
+### 9.3 Apparitions au défilement
+
+- Un seul geste : **fondu + translation verticale courte** (16 px pour les cartes, 14 px
+  pour les chapeaux, 9 px pour les listes à filets). Plus aucune échelle sur les cartes.
+- Cascade **normalisée** : `stagger(i)` = 60 ms entre deux voisins, plafonnée à 5 crans
+  (**300 ms maximum**), utilisée partout — grilles, listes, processus, FAQ, rail de flotte.

@@ -6,20 +6,27 @@ import { cn } from "@/lib/utils";
 /**
  * Reveal — apparition contrôlée au défilement.
  *
- * Jouée UNE seule fois (l'observateur se déconnecte dès la première
- * intersection), jamais de mouvement permanent, jamais de translation
- * qui dépasserait 22 px. Sous `prefers-reduced-motion`, la règle
- * globale de `globals.css` neutralise la transition : le contenu est
- * simplement présent — l'information ne dépend jamais de l'animation.
+ * UN SEUL GESTE POUR TOUT LE SITE : fondu + translation verticale
+ * courte (9 à 16 px selon la variante). Jamais d'échelle, jamais de
+ * translation latérale, jamais de flou — ce sont eux qui donnent
+ * l'impression d'une page qui « bouge » au lieu d'une page qui
+ * apparaît.
  *
- * QUATRE VARIANTES, une seule intention : le mouvement est proportionné
- * à ce qu'il révèle. Une carte « se pose » (échelle + glissement), une
- * ligne éditoriale glisse à peine (9 px), un chapeau de titre monte
- * franchement, et le réglage par défaut sert au reste.
+ * Jouée UNE seule fois (l'observateur se déconnecte dès la première
+ * intersection), jamais de mouvement permanent. Sous
+ * `prefers-reduced-motion`, la règle globale de `globals.css`
+ * neutralise la transition : le contenu est simplement présent —
+ * l'information ne dépend jamais de l'animation.
+ *
+ * QUATRE VARIANTES, une seule intention : la course est proportionnée
+ * à ce qu'elle révèle. Une carte glisse de 16 px, une ligne éditoriale
+ * de 9 px (listes à filets), un chapeau de titre de 14 px, et le
+ * réglage par défaut sert au reste.
  *
  * `delay` alimente `--d` : c'est ce qui produit les révélations
- * EN CASCADE (`staggered`) des grilles — 40 à 80 ms entre deux voisins,
- * jamais plus, sinon la page paraît lente.
+ * EN CASCADE (`staggered`) des grilles. La cascade est TOUJOURS bornée
+ * (voir `stagger`) : sans plafond, la dernière carte d'une grille
+ * arrive après que l'utilisateur a déjà commencé à lire.
  */
 export type RevealVariant = "default" | "card" | "line" | "lead" | "none";
 
@@ -82,10 +89,15 @@ export function Reveal({
 
 /**
  * Délai de cascade : une seule formule pour tout le site.
- * `step` = écart entre deux voisins, `cap` = plafond (au-delà, la
- * dernière carte de la grille arrive après que l'utilisateur a déjà
- * commencé à lire — donc trop tard pour être vue).
+ * `step` = écart entre deux voisins (60 ms — assez pour que l'œil lise
+ * un ordre, assez court pour que la grille reste un seul événement),
+ * `cap` = plafond : 5 × 60 = 300 ms. Au-delà, la dernière carte de la
+ * grille arrive après que l'utilisateur a déjà commencé à lire — donc
+ * trop tard pour être vue.
  */
-export function stagger(index: number, step = 60, cap = 6): number {
-  return Math.min(index, cap) * step;
+export const STAGGER_STEP = 60;
+export const STAGGER_CAP = 5;
+
+export function stagger(index: number, step = STAGGER_STEP, cap = STAGGER_CAP): number {
+  return Math.min(Math.max(index, 0), cap) * step;
 }

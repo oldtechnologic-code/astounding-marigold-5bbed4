@@ -201,7 +201,7 @@ export function QuickBooking() {
           pour permettre à la carte de chevaucher le hero de 32px sans
           recouvrir le label/titre. Le fond ivoire couvre 72px de route,
           pas les véhicules (object-position 42% garde les voitures haut). */}
-      <div className="relative z-10 mx-auto mt-[-72px] max-w-7xl px-4 pt-3 pb-6 sm:mt-[-80px] sm:px-6 sm:pt-4 sm:pb-7 lg:mt-[-88px] lg:px-8 lg:pt-5 lg:pb-8">
+      <div className="relative z-10 mx-auto mt-[-72px] max-w-7xl px-4 pt-3 pb-4 sm:mt-[-80px] sm:px-6 sm:pt-4 sm:pb-5 lg:mt-[-88px] lg:px-8 lg:pt-5 lg:pb-6">
         <Reveal variant="lead">
           <div className="max-w-xl">
             <Eyebrow>{t.booking.eyebrow}</Eyebrow>
@@ -264,7 +264,7 @@ export function QuickBooking() {
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="bg-background pt-1 pb-5 sm:pb-6 lg:pb-7">
+    <section className="bg-background pt-1 pb-4 sm:pb-5 lg:pb-5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="line">
           <div className="mx-auto flex max-w-[600px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] sm:items-center sm:px-6 sm:py-5">
@@ -339,25 +339,28 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <dl className="grid grid-cols-3 gap-px bg-border">
           {stats.map((s, i) => (
-            <Reveal
-              key={s.label}
-              variant="line"
-              delay={stagger(i, 60)}
-              className="group relative h-full bg-background px-3.5 py-4 transition-colors duration-300 hover:bg-gold-soft/25 sm:px-6 lg:py-5"
-            >
-              {/* Filet champagne posé au ras du sol de la cellule : il ne
-                  s'allume qu'au survol, sur la ligne qui sépare les chiffres. */}
-              <span
-                className="rule-gold absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                aria-hidden="true"
-              />
-              <dd className="font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.038em] text-foreground tnum transition-transform duration-500 ease-out group-hover:-translate-y-px sm:text-[1.6rem] lg:text-[1.8rem]">
-                {s.value}
-              </dd>
-              <dt className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint transition-colors duration-300 group-hover:text-gold-deep">
-                <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
-                {s.label}
-              </dt>
+            /* La cellule est un enfant du Reveal, jamais le Reveal lui-même :
+               `transition-colors` est un utilitaire Tailwind, donc dans une
+               couche SUPÉRIEURE à celle de `.reveal` — porté par l'élément
+               animé, il écrasait son `transition` et le fondu d'apparition
+               sautait d'un coup. Ici la révélation garde sa transition,
+               la cellule garde la sienne. */
+            <Reveal key={s.label} variant="line" delay={stagger(i)} className="h-full">
+              <div className="group relative h-full bg-background px-3.5 py-4 transition-colors duration-300 hover:bg-gold-soft/25 sm:px-6 lg:py-5">
+                {/* Filet champagne posé au ras du sol de la cellule : il ne
+                    s'allume qu'au survol, sur la ligne qui sépare les chiffres. */}
+                <span
+                  className="rule-gold absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                  aria-hidden="true"
+                />
+                <dd className="font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.038em] text-foreground tnum transition-transform duration-500 ease-out group-hover:-translate-y-px sm:text-[1.6rem] lg:text-[1.8rem]">
+                  {s.value}
+                </dd>
+                <dt className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint transition-colors duration-300 group-hover:text-gold-deep">
+                  <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
+                  {s.label}
+                </dt>
+              </div>
             </Reveal>
           ))}
         </dl>
@@ -456,7 +459,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
         {shown.length > 0 ? (
           <>
-            <div className="relative mt-5 lg:mt-6">
+            <div className="section-gap relative">
               <div
                 ref={railRef}
                 className="snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
@@ -468,7 +471,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   <Reveal
                     key={v.id}
                     variant="card"
-                    delay={Math.min(i, 5) * 70}
+                    delay={stagger(i)}
                     className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto"
                   >
                     <VehicleCard vehicle={v} className="h-full" />
@@ -589,9 +592,9 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
           </div>
         </Reveal>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:mt-6 lg:gap-6">
+        <div className="section-gap grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6">
           {top.map((v, i) => (
-            <Reveal key={v.id} variant="card" delay={90 + i * 90}>
+            <Reveal key={v.id} variant="card" delay={stagger(i)}>
               <SignatureVehicleCard vehicle={v} />
             </Reveal>
           ))}
@@ -622,11 +625,11 @@ export function AdvantagesSection() {
         {/* Six blocs, une seule trame. Hauteur resserrée (p-4 / p-5),
             médaille d'icône, chiffre fantôme en filigrane : chaque case
             porte du contenu au lieu d'être un carré vide. */}
-        <div className="mt-5 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:mt-6 lg:grid-cols-3">
+        <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-3">
           {t.advantages.items.map((a, idx) => {
             const Icon = advantages[idx]?.icon;
             return (
-              <Reveal key={idx} variant="card" delay={stagger(idx, 45)} className="min-w-0">
+              <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
                 <div className="group relative h-full overflow-hidden bg-surface p-4 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-5">
                   {/* Chiffre fantôme — la seule décoration, à 3,5 % d'encre. */}
                   <span
@@ -670,7 +673,13 @@ export function AdvantagesSection() {
 export function ServicesSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-background text-foreground">
+    /* Registre SERRÉ : `section-y--tight` divise la respiration de la
+       section par deux (10 / 11 / 14 px selon le palier). Le contenu est
+       une suite de lignes à filets qui porte déjà son propre rythme —
+       le padding de section complet ajoutait un vide visible entre le
+       titre et la première ligne, et surtout entre cette section et ses
+       voisines (les paddings s'additionnent). */
+    <section className="section-y section-y--tight bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="lead">
           <Eyebrow>{t.services.eyebrow}</Eyebrow>
@@ -690,7 +699,7 @@ export function ServicesSection() {
                 colonnes.
             La section double ainsi sa densité sans ajouter un seul bloc :
             c'est la même donnée, posée en deux colonnes au lieu d'un vide. */}
-        <div className="section-gap grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-7 xl:gap-9">
+        <div className="section-gap grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-7 xl:gap-9">
           <Reveal variant="line" className="min-w-0">
             <div className="flex h-full flex-col gap-3.5">
               <p className="arc-lede">{t.services.desc}</p>
@@ -743,7 +752,7 @@ export function ServicesSection() {
             {t.services.items.map((s, idx) => {
               const Icon = services[idx]?.icon;
               return (
-                <Reveal key={idx} variant="line" delay={stagger(idx, 45)} className="min-w-0">
+                <Reveal key={idx} variant="line" delay={stagger(idx)} className="min-w-0">
                   <div className="group relative flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-gold/45">
                     {Icon && (
                       <span className="icon-medal mt-0.5 h-9 w-9 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
@@ -803,7 +812,7 @@ export function ProcessSection() {
                 className="absolute start-[-5px] top-[8px] h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-background transition-transform duration-500 ease-out group-hover:scale-125 sm:start-0 sm:top-[-5px]"
                 aria-hidden="true"
               />
-              <Reveal variant="line" delay={stagger(i, 70)}>
+              <Reveal variant="line" delay={stagger(i)}>
                 <div className="sm:border-t sm:border-border sm:pt-4">
                   <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-gold-deep">
                     {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
@@ -865,7 +874,7 @@ export function FaqSection() {
   return (
     <section className="section-y bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-12">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10">
           {/* Rail gauche — la question posée au lecteur, pas un titre
               solitaire : chapeau, mesure, et une porte de sortie
               (contacter l'agence) pour ceux dont la question n'y est pas. */}
@@ -888,7 +897,7 @@ export function FaqSection() {
 
           <div className="min-w-0 border-t border-border-strong/60">
             {t.faq.items.map((f, idx) => (
-              <Reveal key={idx} variant="line" delay={stagger(idx, 40)}>
+              <Reveal key={idx} variant="line" delay={stagger(idx)}>
                 <details className="group border-b border-border-strong/60">
                   <summary className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-[14.5px] font-semibold text-foreground transition-colors duration-300 hover:text-red-deep [&::-webkit-details-marker]:hidden sm:text-[15px]">
                     <span className="flex items-baseline gap-3">
@@ -962,14 +971,18 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
        réservoir de vide noir. */
     <section className="band-dark relative isolate overflow-hidden text-on-night">
       {/* Entrée en matière : le blanc de la section précédente se dissout
-          sur 48 px seulement — juste de quoi adoucir l'arête, sans créer
-          de bande grise interminable. */}
+          sur 24 px — juste de quoi adoucir l'arête. Plus haut, cette
+          transition devenait elle-même une zone vide (blanc dégradé puis
+          noir) AVANT le premier mot : c'était une partie du « grand vide
+          noir » de la conclusion. */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_100%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_100%)]"
         aria-hidden="true"
       />
       <div className="relative">
-        <div className="mx-auto max-w-7xl px-4 pt-9 pb-8 sm:px-6 sm:pt-10 sm:pb-9 lg:px-8 lg:pt-12 lg:pb-11">
+        {/* Le contenu remonte au plus près du bord (20 / 24 / 28 px) :
+            une conclusion de page se lit, elle ne s'attend pas. */}
+        <div className="mx-auto max-w-7xl px-4 pt-5 pb-7 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-7 lg:pb-9">
           <Reveal variant="lead">
             <Eyebrow tone="dark">{t.contact.eyebrow}</Eyebrow>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -982,7 +995,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
             </div>
           </Reveal>
 
-          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
+          <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
             {/* Coordonnées — registre à filets, une seule hiérarchie. */}
             <Reveal variant="line" delay={60}>
               <dl className="border-t border-hairline-strong">

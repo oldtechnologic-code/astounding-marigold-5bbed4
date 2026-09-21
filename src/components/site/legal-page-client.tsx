@@ -19,7 +19,7 @@ function LegalDoc({
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
         <article>
           {items.map((s, idx) => (
-            <div key={idx} className="border-b border-border py-7 first:border-t first:pt-7">
+            <div key={idx} className="border-b border-border py-6 first:border-t first:pt-6">
               <div className="flex items-baseline gap-4">
                 <span className="font-display text-[13px] font-extrabold text-red/80 tnum">
                   {String(idx + 1).padStart(2, "0")}
@@ -30,7 +30,7 @@ function LegalDoc({
             </div>
           ))}
         </article>
-        <p className="mt-9 text-[12.5px] text-foreground-faint">{updated}</p>
+        <p className="mt-7 text-[12.5px] text-foreground-faint">{updated}</p>
       </div>
     </section>
   );

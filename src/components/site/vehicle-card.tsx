@@ -99,7 +99,13 @@ export function VehicleImage({
               // mouvement au survol est porté par `.card-vehicle__media
               // img` (globals.css) — un seul endroit, donc jamais deux
               // échelles concurrentes sur la même photo.
-              "h-full w-full object-cover object-center transition-opacity duration-500 ease-out",
+              //
+              // `.vehicle-photo` (et non `transition-opacity duration-500`)
+              // porte le fondu de chargement : les utilitaires Tailwind
+              // sont dans une couche SUPÉRIEURE à celle de la carte, et
+              // écrasaient donc sa transition de `transform` — le zoom au
+              // survol se faisait d'un coup, sans mouvement.
+              "vehicle-photo h-full w-full object-cover object-center",
               loaded ? "opacity-100" : "opacity-0",
               imgClassName
             )}
