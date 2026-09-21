@@ -338,10 +338,12 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
     <section className="border-y border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <dl className="grid grid-cols-3 gap-px bg-border">
-          {stats.map((s) => (
-            <div
+          {stats.map((s, i) => (
+            <Reveal
               key={s.label}
-              className="group relative bg-background px-3.5 py-4 transition-colors duration-300 hover:bg-gold-soft/25 sm:px-6 lg:py-5"
+              variant="line"
+              delay={stagger(i, 60)}
+              className="group relative h-full bg-background px-3.5 py-4 transition-colors duration-300 hover:bg-gold-soft/25 sm:px-6 lg:py-5"
             >
               {/* Filet champagne posé au ras du sol de la cellule : il ne
                   s'allume qu'au survol, sur la ligne qui sépare les chiffres. */}
@@ -356,7 +358,7 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
                 <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
                 {s.label}
               </dt>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </div>
@@ -635,7 +637,7 @@ export function AdvantagesSection() {
                   </span>
 
                   {Icon && (
-                    <span className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-gold/35 bg-gold-soft/70 text-gold-deep shadow-[0_1px_3px_rgba(201,164,76,0.15)] transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:border-gold group-hover:bg-gold-soft group-hover:shadow-[0_6px_16px_-8px_rgba(201,164,76,0.55)]">
+                    <span className="icon-medal relative h-10 w-10 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
                       <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
                     </span>
                   )}
@@ -688,24 +690,24 @@ export function ServicesSection() {
                 colonnes.
             La section double ainsi sa densité sans ajouter un seul bloc :
             c'est la même donnée, posée en deux colonnes au lieu d'un vide. */}
-        <div className="section-gap grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-8 xl:gap-10">
+        <div className="section-gap grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-7 xl:gap-9">
           <Reveal variant="line" className="min-w-0">
-            <div className="flex h-full flex-col gap-4">
+            <div className="flex h-full flex-col gap-3.5">
               <p className="arc-lede">{t.services.desc}</p>
 
               {/* Points de rendez-vous — les lieux réellement proposés par
                   le moteur de réservation. Encart, pas un bloc titré :
                   il complète le chapeau au lieu de lutter avec lui. */}
-              <div className="rounded-2xl border border-border bg-surface-muted/40 p-4 sm:p-5">
+              <div className="rounded-xl border border-gold/20 bg-gradient-to-b from-gold-soft/50 to-surface-muted/30 p-3.5 sm:p-4">
                 <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-foreground-faint">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-red-deep" strokeWidth={2} aria-hidden="true" />
                   {t.home.locations}
                 </p>
-                <ul className="mt-2 grid grid-cols-1 gap-x-5 min-[420px]:grid-cols-2">
+                <ul className="mt-1.5 grid grid-cols-1 gap-x-5 min-[420px]:grid-cols-2">
                   {pickupLocations.map((l) => (
                     <li
                       key={l}
-                      className="group/loc flex items-center gap-2.5 border-b border-border/80 py-2 text-[12.5px] leading-5 text-foreground-soft transition-colors duration-200 last:border-b-0 hover:text-foreground"
+                      className="group/loc flex items-center gap-2.5 border-b border-border/80 py-[7px] text-[12.5px] leading-5 text-foreground-soft transition-colors duration-200 last:border-b-0 hover:text-foreground"
                     >
                       <span
                         className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold transition-transform duration-300 group-hover/loc:scale-125"
@@ -735,16 +737,17 @@ export function ServicesSection() {
 
           {/* Les six services — registre à filets, deux colonnes : chaque
               ligne porte son rang en chiffres tabulaires, sa médaille
-              d'icône et un liseré champagne au survol. */}
+              d'icône et un liseré champagne au survol. Rythme resserré
+              (py-3) : la section se lit d'un bloc, pas en rangées détachées. */}
           <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
             {t.services.items.map((s, idx) => {
               const Icon = services[idx]?.icon;
               return (
                 <Reveal key={idx} variant="line" delay={stagger(idx, 45)} className="min-w-0">
-                  <div className="group relative flex items-start gap-3.5 border-b border-border py-3.5 transition-colors duration-300 hover:border-gold/45">
+                  <div className="group relative flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-gold/45">
                     {Icon && (
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/60 text-gold-deep transition-all duration-500 ease-out group-hover:-translate-y-0.5 group-hover:border-gold group-hover:bg-gold-soft group-hover:shadow-[0_6px_16px_-8px_rgba(201,164,76,0.55)]">
-                        <Icon className="h-[17px] w-[17px]" strokeWidth={1.9} aria-hidden="true" />
+                      <span className="icon-medal mt-0.5 h-9 w-9 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                        <Icon className="h-[17px] w-[17px]" strokeWidth={2} aria-hidden="true" />
                       </span>
                     )}
                     <div className="min-w-0 flex-1">
@@ -800,15 +803,17 @@ export function ProcessSection() {
                 className="absolute start-[-5px] top-[8px] h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-background transition-transform duration-500 ease-out group-hover:scale-125 sm:start-0 sm:top-[-5px]"
                 aria-hidden="true"
               />
-              <div className="sm:border-t sm:border-border sm:pt-4">
-                <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-gold-deep">
-                  {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
-                </p>
-                <h3 className="arc-block-title mt-1.5 text-foreground lg:mt-2">{p.title}</h3>
-                <p className="mt-1.5 text-[12.5px] leading-[1.6] text-foreground-soft lg:pe-4">
-                  {p.desc}
-                </p>
-              </div>
+              <Reveal variant="line" delay={stagger(i, 70)}>
+                <div className="sm:border-t sm:border-border sm:pt-4">
+                  <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-gold-deep">
+                    {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
+                  </p>
+                  <h3 className="arc-block-title mt-1.5 text-foreground lg:mt-2">{p.title}</h3>
+                  <p className="mt-1.5 text-[12.5px] leading-[1.6] text-foreground-soft lg:pe-4">
+                    {p.desc}
+                  </p>
+                </div>
+              </Reveal>
             </li>
           ))}
         </ol>
@@ -951,17 +956,20 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
     /* Lame d'encre : tout le texte appartient au REGISTRE SOMBRE
        (on-night / red-lift / filets blancs). Les jetons clairs
        (foreground, border, red-deep) sont réservés aux fonds blancs :
-       les employer ici rendait les libellés invisibles. */
+       les employer ici rendait les libellés invisibles.
+       La lame est COMPACTE : la dissolution blanc → encre est courte,
+       les paddings serrés — la conclusion de page est dense, pas un
+       réservoir de vide noir. */
     <section className="band-dark relative isolate overflow-hidden text-on-night">
-      {/* Entrée en matière : la page ne tombe plus d'un coup dans le noir.
-          Le blanc de la section précédente se dissout sur les 96 premiers
-          pixels, puis l'encre prend toute la place. */}
+      {/* Entrée en matière : le blanc de la section précédente se dissout
+          sur 48 px seulement — juste de quoi adoucir l'arête, sans créer
+          de bande grise interminable. */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_100%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-12 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_100%)]"
         aria-hidden="true"
       />
       <div className="relative">
-        <div className="mx-auto max-w-7xl px-4 pt-12 pb-10 sm:px-6 sm:pt-14 sm:pb-12 lg:px-8 lg:pt-16 lg:pb-14">
+        <div className="mx-auto max-w-7xl px-4 pt-9 pb-8 sm:px-6 sm:pt-10 sm:pb-9 lg:px-8 lg:pt-12 lg:pb-11">
           <Reveal variant="lead">
             <Eyebrow tone="dark">{t.contact.eyebrow}</Eyebrow>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -974,14 +982,14 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
             </div>
           </Reveal>
 
-          <div className="mt-6 grid grid-cols-1 gap-7 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+          <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-10">
             {/* Coordonnées — registre à filets, une seule hiérarchie. */}
             <Reveal variant="line" delay={60}>
               <dl className="border-t border-hairline-strong">
                 {rows.map((r) => (
                   <div
                     key={r.label}
-                    className="group relative flex items-start gap-4 border-b border-hairline py-3 transition-colors duration-300 hover:border-hairline-gold"
+                    className="group relative flex items-start gap-3.5 border-b border-hairline py-2.5 transition-colors duration-300 hover:border-hairline-gold"
                   >
                     <r.icon
                       className="mt-0.5 h-4 w-4 shrink-0 text-on-night-faint transition-colors duration-300 group-hover:text-gold-lift"
@@ -1011,7 +1019,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 ))}
               </dl>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <a href={`tel:${phone}`} className="inline-flex focus-visible:outline-none">
                   <Button variant="outline-light" size="md" className="focus-visible:ring-offset-ink">
                     <PhoneCall className="h-4 w-4" strokeWidth={2} />
@@ -1037,25 +1045,25 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 la DERNIÈRE ACTION. Les deux se répondent au lieu d'être
                 séparés par un grand vide noir. */}
             <Reveal variant="line" delay={120} className="min-w-0">
-              <div className="flex h-full flex-col gap-5">
-                <div className="group relative overflow-hidden rounded-2xl border border-hairline-strong bg-charcoal p-5 transition-colors duration-500 hover:border-hairline-gold sm:p-6">
+              <div className="flex h-full flex-col gap-4">
+                <div className="group relative overflow-hidden rounded-xl border border-hairline-strong bg-charcoal p-4 transition-colors duration-500 hover:border-hairline-gold sm:p-5">
                   <span className="flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
                     <span className="h-full flex-1 bg-red-lift" />
                     <span className="h-full w-1/3 bg-gold-lift/80" />
                   </span>
-                  <h3 className="arc-block-title mt-3.5 text-[17px] text-ivory">
+                  <h3 className="arc-block-title mt-3 text-[16.5px] text-ivory">
                     {t.contact.deliveryTitle}
                   </h3>
-                  <p className="mt-2 text-[13px] leading-6 text-on-night-soft">
+                  <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">
                     {t.contact.deliveryDesc}
                   </p>
 
                   {/* Zones de livraison : les lieux réels du projet. */}
-                  <ul className="mt-3.5 flex flex-wrap gap-1.5">
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
                     {t.contact.zones.map((zone) => (
                       <li
                         key={zone}
-                        className="inline-flex items-center rounded-full border border-hairline-strong bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-on-night-soft transition-colors duration-300 hover:border-hairline-gold hover:text-ivory"
+                        className="inline-flex items-center rounded-full border border-hairline-strong bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-on-night-soft transition-all duration-300 hover:-translate-y-px hover:border-hairline-gold hover:text-ivory"
                       >
                         {zone}
                       </li>
@@ -1064,7 +1072,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
                   <Link
                     href="/contact"
-                    className="link-night mt-4 inline-flex text-[13px]"
+                    className="link-night mt-3.5 inline-flex text-[13px]"
                   >
                     {t.contact.send}
                     <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
@@ -1074,7 +1082,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 {/* ————— DERNIÈRE ACTION —————
                     Un seul battement pour finir : un filet, un énoncé, une
                     action. Aucun décor, aucun halo. */}
-                <div className="relative mt-auto rounded-2xl border border-hairline-gold bg-white/[0.03] p-5 sm:p-6">
+                <div className="relative mt-auto rounded-xl border border-hairline-gold bg-white/[0.03] p-4 sm:p-5">
                   <Eyebrow tone="dark">{t.finalCta.eyebrow}</Eyebrow>
                   <h3 className="arc-block-title mt-2.5 text-[17px] text-ivory sm:text-[18px]">
                     {t.finalCta.title}
@@ -1084,7 +1092,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   </p>
                   <Link
                     href="/vehicules"
-                    className="btn-satin mt-4 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
+                    className="btn-satin mt-3.5 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
                   >
                     <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                     {t.finalCta.cta}

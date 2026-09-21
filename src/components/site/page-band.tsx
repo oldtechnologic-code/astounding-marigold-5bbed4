@@ -21,9 +21,12 @@ export function PageBand({
   return (
     <section className={cn("band-dark relative isolate overflow-hidden text-ivory", className)}>
       <div className="h-0.5 w-full rule-red opacity-80" aria-hidden="true" />
-      <div className="mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.5rem)] pb-10 sm:px-6 sm:pt-[calc(var(--header-h)+1.75rem)] sm:pb-12 lg:px-8 lg:pt-[calc(var(--header-h)+2.25rem)] lg:pb-14">
+      {/* Bandeau compact : l'en-tête fixe est compensé au plus juste, la
+          lame d'encre introduit puis s'efface — jamais un réservoir de
+          vide noir avant le contenu. */}
+      <div className="mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.25rem)] pb-8 sm:px-6 sm:pt-[calc(var(--header-h)+1.5rem)] sm:pb-10 lg:px-8 lg:pt-[calc(var(--header-h)+1.75rem)] lg:pb-11">
         {eyebrow && (
-          <p className="arc-eyebrow mb-3.5 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+          <p className="arc-eyebrow mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-red-lift">
             <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
               <span className="h-full flex-1 bg-red-lift" />
               <span className="h-full w-[28%] bg-gold-lift/70" />
@@ -37,7 +40,7 @@ export function PageBand({
           {title}
         </h1>
         {description && (
-          <p className="mt-3.5 max-w-xl text-[14.5px] leading-7 text-on-night-soft sm:text-[15px] sm:leading-7">
+          <p className="mt-3 max-w-xl text-[14.5px] leading-7 text-on-night-soft sm:text-[15px] sm:leading-7">
             {description}
           </p>
         )}
