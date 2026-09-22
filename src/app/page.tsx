@@ -28,9 +28,9 @@ export const revalidate = 60;
  *   RÉSERVER               → l'action, avant tout argumentaire
  *   LA COLLECTION          → le showroom, en rail aimanté
  *   BANNIÈRE PROMO         → « Réservations en 2 minutes », le conversions
+ *   LIEU DE PRISE EN CHARGE→ le choix du point, compact et dynamique
  *   SIGNATURE              → le moment cinématographique
  *   POURQUOI               → la raison, en registres à filets
- *   LIEU DE PRISE EN CHARGE→ le choix du point, compact et dynamique
  *   PROCESS / AVIS / FAQ   → la réassurance
  *   CONTACT + DERNIÈRE ACTION → la conclusion, sur l'encre
  *
@@ -51,11 +51,11 @@ export default async function HomePage() {
       <StatsBar vehicles={vehicles} />
       <FleetShowroom vehicles={vehicles} />
       {/* Bannière promo « Réservations en 2 minutes » — immédiatement
-          après la flotte, avant la section signature (inchangée). */}
+          après la flotte, avant la section de prise en charge. */}
       <PromoBanner />
+      <PickupSection />
       <SignatureSection vehicles={vehicles} />
       <AdvantagesSection />
-      <PickupSection />
       <ProcessSection />
       <TestimonialsSection />
       <FaqSection />
