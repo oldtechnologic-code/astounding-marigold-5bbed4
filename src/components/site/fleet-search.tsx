@@ -234,7 +234,10 @@ export function FleetSearchForm() {
 
   return (
     <div>
-      <form onSubmit={handleSubmit} data-arc-console="" className="p-4 sm:p-6 lg:p-7">
+      {/* MOBILE : réserve basse resserrée (16 → 14 px) et numéroteur en
+          registre serré — les champs remontent, rien ne disparaît.
+          À partir de 640 px, l'écrin d'origine est repris tel quel. */}
+      <form onSubmit={handleSubmit} data-arc-console="" className="px-4 pt-3.5 pb-4 sm:p-6 lg:p-7">
         {/* Indicateur d'étapes — le SEUL numéroteur du formulaire.
             Grille à colonnes égales : aucun libellé ne peut déborder à 320 px. */}
         <Stepper
@@ -243,7 +246,8 @@ export function FleetSearchForm() {
           maxVisited={maxVisited}
           onSelect={goTo}
           word={t.booking.wizard.step}
-          className="mb-5"
+          compact
+          className="mb-3.5 sm:mb-5"
         />
         <p className="sr-only" aria-live="polite">
           {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}

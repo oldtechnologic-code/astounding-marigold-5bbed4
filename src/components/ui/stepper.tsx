@@ -28,6 +28,7 @@ export function Stepper({
   onSelect,
   word = "Étape",
   className,
+  compact = false,
 }: {
   steps: WizardStep[];
   /** Index de l'étape affichée (0-based). */
@@ -38,6 +39,14 @@ export function Stepper({
   /** « Étape » dans la langue courante. */
   word?: string;
   className?: string;
+  /**
+   * Registre SERRÉ — réservé à la carte de réservation flottante du hero
+   * (mobile), où chaque pixel vertical compte : la pastille perd 4 px et
+   * l'écart pastille → libellé 2 px. Aucune information ne disparaît, la
+   * cible tactile reste supérieure à 24 px, et la page de réservation
+   * (registre confortable) n'est pas touchée.
+   */
+  compact?: boolean;
 }) {
   const last = steps.length - 1;
 
@@ -54,7 +63,8 @@ export function Stepper({
         const dot = (
           <span
             className={cn(
-              "flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-bold transition-colors duration-300 sm:h-7 sm:w-7",
+              "flex shrink-0 items-center justify-center rounded-full font-bold transition-colors duration-300",
+              compact ? "h-5 w-5 text-[10px] sm:h-7 sm:w-7 sm:text-[11px]" : "h-6 w-6 text-[11px] sm:h-7 sm:w-7",
               active
                 ? "arc-step-dot--active bg-red text-white shadow-[0_1px_3px_rgba(140,21,36,0.35)]"
                 : done
@@ -63,12 +73,12 @@ export function Stepper({
             )}
             aria-hidden="true"
           >
-            {done ? <Check className="h-3.5 w-3.5" strokeWidth={3} /> : i + 1}
+            {done ? <Check className={compact ? "h-3 w-3" : "h-3.5 w-3.5"} strokeWidth={3} /> : i + 1}
           </span>
         );
 
         return (
-          <li key={step.label} className="flex min-w-0 flex-col items-center gap-1.5">
+          <li key={step.label} className={cn("flex min-w-0 flex-col items-center", compact ? "gap-1" : "gap-1.5")}>
             <div className="flex w-full items-center">
               <span
                 className={cn(

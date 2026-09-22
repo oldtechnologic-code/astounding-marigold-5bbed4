@@ -1131,32 +1131,42 @@
   /* ------------------------------------------------------------
      CARTE DE RÉSERVATION INTÉGRÉE — flottante dans le héros.
      La carte appartient visuellement au héros, pas à une section
-     séparée. Fond ivoire légèrement transparent, bordure subtile,
-     ombre douce mais présente pour communiquer l'élévation.
-     Le rouge reste discret : CTA, états actifs, petits accents.
+     séparée : elle chevauche la photographie et c'est SON élévation
+     (ivoire, bordure, ombre) qui porte la transition. Ni dégradé, ni
+     filet, ni bande de fondu entre les deux — la couture est
+     simplement passée DERRIÈRE la carte.
+     Le fond est un ivoire neutre très légèrement chaud (250/250/248),
+     jamais du blanc pur : le blanc pur « perce » l'écran et durcit la
+     couture. Il est quasi opaque — la lisibilité mobile passe avant
+     toute transparence — et le voile reste une nuance, pas un verre :
+     un seul flou de 8 px, aucune teinte colorée, aucun halo.
+     L'ombre est construite en trois couches (contact 1 px, portée
+     moyenne, ambiance large) : c'est ce qui fait DÉCOLLER la carte
+     au lieu de la cerner. Le rouge reste discret : CTA, états
+     actifs, petits accents.
      ------------------------------------------------------------ */
   .booking-card {
-    background: rgba(252, 251, 249, 0.97);
-    border: 1px solid rgba(228, 228, 231, 0.7);
+    background: rgba(250, 250, 248, 0.975);
+    border: 1px solid rgba(226, 224, 219, 0.9);
     box-shadow:
-      0 1px 2px rgba(22, 21, 26, 0.04),
-      0 8px 24px -10px rgba(22, 21, 26, 0.12),
-      0 20px 48px -24px rgba(22, 21, 26, 0.18);
-    backdrop-filter: blur(6px) saturate(1.02);
-    -webkit-backdrop-filter: blur(6px) saturate(1.02);
+      0 1px 2px rgba(22, 21, 26, 0.05),
+      0 10px 24px -14px rgba(22, 21, 26, 0.16),
+      0 28px 56px -28px rgba(22, 21, 26, 0.24);
+    backdrop-filter: blur(8px) saturate(1.02);
+    -webkit-backdrop-filter: blur(8px) saturate(1.02);
   }
-  @supports not (backdrop-filter: blur(6px)) {
+  @supports not (backdrop-filter: blur(8px)) {
     .booking-card {
-      background: rgba(252, 251, 249, 0.99);
+      background: rgba(250, 250, 248, 0.99);
     }
   }
-  /* En-tête de la carte : légèrement plus sombre que le corps, mais
-     jamais un bloc noir ou contrasté — juste une nuance. */
+  /* En-tête de carte : légèrement plus sombre que le corps, mais
+     jamais un bloc noir ou contrasté — juste une nuance, dans la
+     même famille chaude que le fond de la carte. */
   .booking-card__header {
-    background: rgba(244, 244, 245, 0.6);
-    border-bottom: 1px solid rgba(228, 228, 231, 0.55);
+    background: rgba(244, 243, 240, 0.72);
+    border-bottom: 1px solid rgba(228, 225, 219, 0.7);
   }
-
   /* ------------------------------------------------------------
      ACCORDÉON (FAQ) — la réponse se DÉPLOIE au lieu de sauter.
      `grid-template-rows: 0fr → 1fr` anime une hauteur intrinsèque
