@@ -5,7 +5,6 @@ import {
   QuickBooking,
   HeroTestimonial,
   FleetShowroom,
-  PromoBanner,
   SignatureSection,
   AdvantagesSection,
   PickupSection,
@@ -27,8 +26,9 @@ export const revalidate = 60;
  *   MARQUE + VOITURE       → l'émotion automobile, plein écran
  *   RÉSERVER               → l'action, avant tout argumentaire
  *   LA COLLECTION          → le showroom, en rail aimanté
- *   BANNIÈRE PROMO         → « Réservations en 2 minutes », le conversions
- *   LIEU DE PRISE EN CHARGE→ le choix du point, compact et dynamique
+ *   LIEU DE PRISE EN CHARGE→ la bannière « Réservations en 2 minutes »
+ *                            (partie de la section, en tête) + le choix
+ *                            du point, compact et dynamique
  *   SIGNATURE              → le moment cinématographique
  *   POURQUOI               → la raison, en registres à filets
  *   PROCESS / AVIS / FAQ   → la réassurance
@@ -50,9 +50,9 @@ export default async function HomePage() {
       <HeroTestimonial />
       <StatsBar vehicles={vehicles} />
       <FleetShowroom vehicles={vehicles} />
-      {/* Bannière promo « Réservations en 2 minutes » — immédiatement
-          après la flotte, avant la section de prise en charge. */}
-      <PromoBanner />
+      {/* La bannière promo « Réservations en 2 minutes » vit DANS la
+          section de prise en charge : elle ouvre le bloc, et le titre
+          « Votre arrivée, notre priorité » se lit juste en dessous. */}
       <PickupSection />
       <SignatureSection vehicles={vehicles} />
       <AdvantagesSection />
