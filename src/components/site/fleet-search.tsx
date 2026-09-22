@@ -15,6 +15,10 @@ import {
 } from "lucide-react";
 import { cn, vehicleSlug } from "@/lib/utils";
 import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/content";
+import {
+  PICKUP_PRESET_EVENT,
+  isPickupPresetEvent,
+} from "@/lib/pickup-intent";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Select, FieldLabel } from "@/components/ui/input";
@@ -115,6 +119,25 @@ export function FleetSearchForm() {
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
   }, [startDate]);
+
+  /* LIEU TRANSMIS PAR LE SÉLECTEUR D'ACCUEIL — quand le visiteur clique
+     sur « Réserver à la gare » (section lieu de prise en charge), le
+     formulaire se place sur ce lieu sans rechargement ; il revient aussi
+     à l'étape 1 pour que la sélection soit VISIBLE, sinon le client
+     croirait atterrir sur un formulaire déjà rempli à son insu.
+     L'ancre `#reservation` fait le défilement ; l'événement ne fait que
+     pré-remplir (voir lib/pickup-intent.ts). */
+  useEffect(() => {
+    const onPreset = (event: Event) => {
+      if (!isPickupPresetEvent(event)) return;
+      const index = event.detail?.index;
+      if (typeof index !== "number" || index < 0 || index >= locations.length) return;
+      setPickupIdx(index);
+      setStep(0);
+    };
+    window.addEventListener(PICKUP_PRESET_EVENT, onPreset);
+    return () => window.removeEventListener(PICKUP_PRESET_EVENT, onPreset);
+  }, [locations.length]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 

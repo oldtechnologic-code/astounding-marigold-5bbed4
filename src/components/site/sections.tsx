@@ -24,8 +24,9 @@ import {
   SprayCan,
   Star,
 } from "lucide-react";
-import { advantages, services, bookingProcess, pickupLocations } from "@/lib/content";
+import { advantages, bookingProcess } from "@/lib/content";
 import { FleetSearchForm } from "@/components/site/fleet-search";
+import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleCard, VehicleImage } from "@/components/site/vehicle-card";
@@ -934,118 +935,26 @@ export function AdvantagesSection() {
 }
 
 // ============================================================
-// SERVICES & POINTS DE RENDEZ-VOUS — deux registres sur encre.
-// Les six services et les six lieux sont ceux du projet : aucune
-// entrée ajoutée.
+// LIEU DE PRISE EN CHARGE — un sélecteur, pas une vitrine.
+// Quatre points Rabat–Salé, quatre pilules, un seul panneau dont le
+// contenu est remplacé. Casablanca n'y figure pas : le bloc sert le
+// bassin de l'agence. Le détail vit dans `pickup-selector.tsx`.
 // ============================================================
-export function ServicesSection() {
-  const { t } = useI18n();
+export function PickupSection() {
   return (
     /* Registre SERRÉ : `section-y--tight` divise la respiration de la
-       section par deux (10 / 11 / 14 px selon le palier). Le contenu est
-       une suite de lignes à filets qui porte déjà son propre rythme —
-       le padding de section complet ajoutait un vide visible entre le
-       titre et la première ligne, et surtout entre cette section et ses
-       voisines (les paddings s'additionnent). */
+       section par deux (10 / 11 / 14 px selon le palier). Ce bloc n'est
+       pas une section éditoriale : c'est un OUTIL de choix du lieu, et
+       il doit tenir dans un seul écran de téléphone (≈ 380–470 px),
+       chapeau et panneau compris.
+
+       Ni photo, ni fond : le site a déjà son hero et sa section
+       « Signature » pour l'image. Ici, on choisit et on réserve. */
     <section className="section-y section-y--tight bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="lead">
-          <Eyebrow>{t.services.eyebrow}</Eyebrow>
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <h2 className="arc-section-title max-w-2xl text-foreground">{t.services.title}</h2>
-            <Link href="/services" className="link-accent shrink-0 text-[13px] sm:mb-1.5">
-              {t.services.eyebrow}
-              <ArrowUpRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} />
-            </Link>
-          </div>
+        <Reveal variant="lead" className="min-w-0">
+          <PickupSelector />
         </Reveal>
-
-        {/* Deux registres côte à côte, serrés :
-              · à gauche, le chapeau de la section et les lieux de prise en
-                charge — l'information pratique, celle qui manquait ;
-              · à droite, les six services en registre à filets sur deux
-                colonnes.
-            La section double ainsi sa densité sans ajouter un seul bloc :
-            c'est la même donnée, posée en deux colonnes au lieu d'un vide. */}
-        <div className="section-gap grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-7 xl:gap-9">
-          <Reveal variant="line" className="min-w-0">
-            <div className="flex h-full flex-col gap-3.5">
-              <p className="arc-lede">{t.services.desc}</p>
-
-              {/* Points de rendez-vous — les lieux réellement proposés par
-                  le moteur de réservation. Encart, pas un bloc titré :
-                  il complète le chapeau au lieu de lutter avec lui. */}
-              <div className="rounded-xl border border-gold/20 bg-gradient-to-b from-gold-soft/50 to-surface-muted/30 p-3.5 sm:p-4">
-                <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.2em] text-foreground-faint">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-red-deep" strokeWidth={2} aria-hidden="true" />
-                  {t.home.locations}
-                </p>
-                <ul className="mt-1.5 grid grid-cols-1 gap-x-5 min-[420px]:grid-cols-2">
-                  {pickupLocations.map((l) => (
-                    <li
-                      key={l}
-                      className="group/loc flex items-center gap-2.5 border-b border-border/80 py-[7px] text-[12.5px] leading-5 text-foreground-soft transition-colors duration-200 last:border-b-0 hover:text-foreground"
-                    >
-                      <span
-                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold transition-transform duration-300 group-hover/loc:scale-125"
-                        aria-hidden="true"
-                      />
-                      {l}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Passerelle vers le tunnel de réservation : le rail gauche
-                  ne se termine plus sur un vide. */}
-              <Link
-                href="#reservation"
-                className="group/cta inline-flex w-fit items-center gap-2 text-[13px] font-semibold text-red-deep transition-colors duration-200 hover:text-red"
-              >
-                {t.hero.ctaPrimary}
-                <ArrowRight
-                  className="rtl-flip h-4 w-4 transition-transform duration-300 group-hover/cta:translate-x-1"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Les six services — registre à filets, deux colonnes : chaque
-              ligne porte son rang en chiffres tabulaires, sa médaille
-              d'icône et un liseré champagne au survol. Rythme resserré
-              (py-3) : la section se lit d'un bloc, pas en rangées détachées. */}
-          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-            {t.services.items.map((s, idx) => {
-              const Icon = services[idx]?.icon;
-              return (
-                <Reveal key={idx} variant="line" delay={stagger(idx)} className="min-w-0">
-                  <div className="group relative flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-gold/45">
-                    {Icon && (
-                      <span className="icon-medal mt-0.5 h-9 w-9 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                        <Icon className="h-[17px] w-[17px]" strokeWidth={2} aria-hidden="true" />
-                      </span>
-                    )}
-                    <div className="min-w-0 flex-1">
-                      <h3 className="arc-block-title text-foreground transition-colors duration-300 group-hover:text-red-deep">
-                        {s.title}
-                      </h3>
-                      <p className="mt-1 text-[12.5px] leading-[1.55] text-foreground-soft">{s.desc}</p>
-                    </div>
-                    <span className="tnum mt-0.5 shrink-0 text-[10.5px] font-bold tracking-[0.06em] text-gold-deep/70 transition-colors duration-300 group-hover:text-gold-deep">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span
-                      className="rule-gold absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -7,7 +7,7 @@ import {
   FleetShowroom,
   SignatureSection,
   AdvantagesSection,
-  ServicesSection,
+  PickupSection,
   ProcessSection,
   TestimonialsSection,
   FaqSection,
@@ -27,7 +27,8 @@ export const revalidate = 60;
  *   RÉSERVER               → l'action, avant tout argumentaire
  *   LA COLLECTION          → le showroom, en rail aimanté
  *   SIGNATURE              → le moment cinématographique
- *   POURQUOI / SERVICES    → la raison, en registres à filets
+ *   POURQUOI               → la raison, en registres à filets
+ *   LIEU DE PRISE EN CHARGE→ le choix du point, compact et dynamique
  *   PROCESS / AVIS / FAQ   → la réassurance
  *   CONTACT + DERNIÈRE ACTION → la conclusion, sur l'encre
  *
@@ -49,7 +50,7 @@ export default async function HomePage() {
       <FleetShowroom vehicles={vehicles} />
       <SignatureSection vehicles={vehicles} />
       <AdvantagesSection />
-      <ServicesSection />
+      <PickupSection />
       <ProcessSection />
       <TestimonialsSection />
       <FaqSection />

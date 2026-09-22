@@ -104,6 +104,34 @@ export interface Dictionary {
     desc: string;
     items: { title: string; desc: string }[];
   };
+  /**
+   * SÉLECTEUR DE LIEU DE PRISE EN CHARGE (page d'accueil).
+   * Quatre points Rabat–Salé seulement — Casablanca n'y figure pas :
+   * le site s'adresse d'abord au bassin Rabat–Salé (voir
+   * `pickupSpots` dans lib/content.ts pour les icônes et l'index de
+   * pré-sélection dans le tunnel de réservation).
+   * `short` tient dans une pilule (≈ 8 caractères) ; `name` est le
+   * libellé complet, repris en tête du panneau.
+   */
+  pickupZone: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    /** Nom accessible du groupe de boutons. */
+    a11yGroup: string;
+    spots: {
+      id: string;
+      short: string;
+      name: string;
+      title: string;
+      desc: string;
+      /** Exactement trois bénéfices : au-delà, le panneau s'allonge. */
+      benefits: string[];
+      /** Sans flèche : elle est rendue en icône (retournée en RTL). */
+      cta: string;
+      note: string;
+    }[];
+  };
   process: {
     eyebrow: string;
     title: string;
@@ -481,6 +509,62 @@ export const fr: Dictionary = {
       { title: "Véhicules récents et entretenus", desc: "Flotte moderne, contrôlée et entretenue pour votre sécurité et votre confort." },
       { title: "Options et accessoires", desc: "Siège bébé, GPS, conducteur additionnel, coffre de toit : les options utiles à votre trajet." },
       { title: "Assistance routière", desc: "Assistance réactive et aide routière tout au long de votre location." },
+    ],
+  },
+  pickupZone: {
+    eyebrow: "Votre arrivée, notre priorité",
+    title: "Où souhaitez-vous récupérer votre voiture ?",
+    desc: "Choisissez votre point de prise en charge à Rabat ou Salé.",
+    a11yGroup: "Choisir un lieu de prise en charge",
+    spots: [
+      {
+        id: "airport",
+        short: "Aéroport",
+        name: "Aéroport Rabat-Salé",
+        title: "Votre voiture vous attend dès votre arrivée.",
+        desc: "Organisez votre prise en charge directement à l’aéroport de Rabat-Salé et partez sereinement.",
+        benefits: [
+          "Prise en charge à l’aéroport",
+          "Horaires adaptés à votre arrivée",
+          "Véhicule préparé à votre arrivée",
+        ],
+        cta: "Réserver à l’aéroport",
+        note: "Indiquez simplement votre heure d’arrivée.",
+      },
+      {
+        id: "train",
+        short: "Gare",
+        name: "Gare de Rabat",
+        title: "Votre voiture vous attend à votre arrivée.",
+        desc: "Récupérez facilement votre voiture depuis la gare de Rabat.",
+        benefits: ["Prise en charge à la gare", "Horaires flexibles", "Véhicule préparé à votre arrivée"],
+        cta: "Réserver depuis la gare",
+        note: "Indiquez votre heure d’arrivée.",
+      },
+      {
+        id: "rabat",
+        short: "Rabat",
+        name: "Centre-ville de Rabat",
+        title: "Votre voiture au cœur de Rabat.",
+        desc: "Choisissez une prise en charge pratique dans le centre-ville de Rabat.",
+        benefits: [
+          "Point de prise en charge pratique",
+          "Horaires flexibles",
+          "Véhicule préparé à votre arrivée",
+        ],
+        cta: "Réserver à Rabat",
+        note: "Choisissez votre date et votre heure.",
+      },
+      {
+        id: "sale",
+        short: "Salé",
+        name: "Salé",
+        title: "Votre voiture, au plus près de votre départ.",
+        desc: "Organisez facilement votre prise en charge à Salé.",
+        benefits: ["Prise en charge à Salé", "Horaires flexibles", "Véhicule préparé à votre arrivée"],
+        cta: "Réserver à Salé",
+        note: "Choisissez votre date et votre heure.",
+      },
     ],
   },
   process: {
@@ -881,6 +965,58 @@ export const ar: Dictionary = {
       { title: "سيارات حديثة ومُصانة", desc: "أسطول عصري، مفحوص ومُصان لأجل سلامتك وراحتك." },
       { title: "خيارات وإكسسوارات", desc: "مقعد أطفال، GPS، سائق إضافي، صندوق سقف وخيارات أخرى." },
       { title: "مساعدة ودعم", desc: "دعم سريع ومساعدة على الطريق لمرافقتك طوال فترة التأجير." },
+    ],
+  },
+  pickupZone: {
+    eyebrow: "وصولكم، أولويتنا",
+    title: "أين تودّون استلام سيارتكم؟",
+    desc: "اختاروا نقطة الاستلام في الرباط أو سلا.",
+    a11yGroup: "اختيار مكان الاستلام",
+    spots: [
+      {
+        id: "airport",
+        short: "المطار",
+        name: "مطار الرباط-سلا",
+        title: "سيارتكم في انتظاركم منذ لحظة وصولكم.",
+        desc: "رتّبوا استلام سيارتكم مباشرة في مطار الرباط-سلا وانطلقوا براحة بال.",
+        benefits: [
+          "الاستلام من المطار",
+          "أوقات ملائمة لموعد وصولكم",
+          "السيارة جاهزة عند وصولكم",
+        ],
+        cta: "احجزوا من المطار",
+        note: "ما عليكم سوى تحديد ساعة الوصول.",
+      },
+      {
+        id: "train",
+        short: "المحطة",
+        name: "محطة الرباط",
+        title: "سيارتكم في انتظاركم عند الوصول.",
+        desc: "استلموا سيارتكم بكل سهولة من محطة الرباط.",
+        benefits: ["الاستلام من المحطة", "أوقات مرنة", "السيارة جاهزة عند وصولكم"],
+        cta: "احجزوا من المحطة",
+        note: "حددوا ساعة وصولكم.",
+      },
+      {
+        id: "rabat",
+        short: "الرباط",
+        name: "وسط الرباط",
+        title: "سيارتكم في قلب الرباط.",
+        desc: "اختاروا نقطة استلام عملية في وسط الرباط.",
+        benefits: ["نقطة استلام عملية", "أوقات مرنة", "السيارة جاهزة عند وصولكم"],
+        cta: "احجزوا في الرباط",
+        note: "اختاروا التاريخ والساعة.",
+      },
+      {
+        id: "sale",
+        short: "سلا",
+        name: "سلا",
+        title: "سيارتكم، على مقربة من انطلاقكم.",
+        desc: "رتّبوا استلام سيارتكم في سلا بكل سهولة.",
+        benefits: ["الاستلام في سلا", "أوقات مرنة", "السيارة جاهزة عند وصولكم"],
+        cta: "احجزوا في سلا",
+        note: "اختاروا التاريخ والساعة.",
+      },
     ],
   },
   process: {
