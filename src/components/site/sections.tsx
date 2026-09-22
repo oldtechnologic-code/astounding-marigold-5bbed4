@@ -650,10 +650,16 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 //
 // Art direction `<Image>` comme le hero — un seul fichier est
 // téléchargé selon l'écran :
-//   · mobile (≤ 639 px) : composition PORTRAIT dédiée (texte en
-//     haut, scène nuit en bas), lisible à 320 px sans jamais
-//     rétrécir la version paysage jusqu'à la rendre illisible ;
-//   · tablette & desktop : affiche PAYSAGE, composition complète.
+//   · mobile (≤ 639 px) : affiche dédiée reprise en 16/9
+//     (`object-cover`, fenêtre calée à 50 % 25 %) — le recadrage
+//     ne retire que la bande de route sombre sous les avantages
+//     et un liseré de ciel au-dessus du bandeau : titre, chrono,
+//     description, les trois bénéfices, le smartphone, la voiture
+//     et le logo restent entiers, y compris à 320 px. La bannière
+//     suit la flotte de près (pt-1.5) et laisse ~24–32 px avant
+//     la section SIGNATURE (pb-1 + section-y) ;
+//   · tablette & desktop : affiche PAYSAGE, composition complète,
+//     ratio naturel inchangé.
 //
 // Transition propre : un espace vertical délibéré (le même
 // registre que le reste de la page), aucun dégradé, aucun filet.
@@ -665,22 +671,24 @@ export function PromoBanner() {
   return (
     <section
       aria-label="Réservations en 2 minutes"
-      className="bg-background pt-6 sm:pt-8 lg:pt-10"
+      className="bg-background pt-1.5 pb-1 sm:pt-2 lg:pt-3"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="default">
           {/* Affiche centrée, largeur plafonnée : elle reste un bloc de
               conversion élégant, jamais un plein-cadre écrasant. Le fond
               encre sous l'image évite tout flash blanc au chargement ;
-              l'ombre est celle des cartes nuit existantes. */}
+              l'ombre est celle des cartes nuit existantes. Le rayon
+              `rounded-2xl` est celui des cartes véhicule. */}
           <figure className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)]">
-            {/* Mobile (≤ 639 px) : composition portrait dédiée. */}
+            {/* Mobile (≤ 639 px) : composition dédiée, cadrée en 16/9
+                (−15 % de hauteur environ) sans réduire la lisibilité. */}
             <Image
               src={promoBannerMobile}
               alt={PROMO_ALT}
               quality={82}
               sizes="calc(100vw - 32px)"
-              className="h-auto w-full sm:hidden"
+              className="aspect-[16/9] w-full object-cover object-[50%_25%] sm:hidden"
             />
             {/* Tablette & desktop : affiche paysage (même message, l'alt
                 est vide pour ne pas doubler la lecture du lecteur d'écran). */}
