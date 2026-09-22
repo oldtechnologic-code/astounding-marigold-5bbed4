@@ -32,8 +32,15 @@ const nextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 208, 256, 384],
     // Qualités utilisées dans le site — requis dès Next.js 16
     qualities: [70, 72, 74, 82],
-    // Cache CDN des variantes optimisées (30 jours).
-    minimumCacheTTL: 2592000,
+    // Plancher de cache de l'optimiseur. Il n'existe PAS d'invalidation :
+    // une URL stable est resservie au moins pendant ce délai, même si le
+    // fichier d'origine a changé. 30 jours figeait la photo d'un véhicule
+    // déjà en ligne (l'URL /api/public/vehicles/:id/image ne changeait pas)
+    // alors que prix, statut et textes, eux, passaient. Les photos sont
+    // maintenant versionnées dans l'URL ; 60 s ne sert que de filet pour
+    // une image dont l'adresse ne bougerait pas. Les imports statiques
+    // (hero, logo) restent en cache immutable, indépendamment de ce plancher.
+    minimumCacheTTL: 60,
     // Supabase storage / remote images allowed
     remotePatterns: [
       { protocol: "https", hostname: "**.supabase.co" },

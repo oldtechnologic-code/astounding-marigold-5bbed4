@@ -83,12 +83,17 @@ export function VehicleImage({
   // pour ne jamais rogner les 3 voitures ni le logo).
   onMeasure?: (w: number, h: number) => void;
 }) {
-  const [loaded, setLoaded] = useState(false);
+  const photoUrl = vehicle.imageUrl;
+  // `loaded` est lié à l'URL : quand l'app de gestion remplace la photo,
+  // l'URL versionnée change et l'ancienne image ne doit pas rester affichée
+  // (l'optimiseur et le navigateur cachent une adresse stable).
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  const loaded = loadedUrl === photoUrl;
   const hasPhoto =
-    !!vehicle.imageUrl &&
-    (vehicle.imageUrl.startsWith("http") ||
-      vehicle.imageUrl.startsWith("/") ||
-      vehicle.imageUrl.startsWith("data:"));
+    !!photoUrl &&
+    (photoUrl.startsWith("http") ||
+      photoUrl.startsWith("/") ||
+      photoUrl.startsWith("data:"));
 
   return (
     <div className={cn("relative overflow-hidden bg-surface-muted", className)}>
@@ -96,7 +101,8 @@ export function VehicleImage({
         <>
           {!loaded && <div className="skeleton absolute inset-0" aria-hidden="true" />}
           <Image
-            src={vehicle.imageUrl!}
+            key={photoUrl}
+            src={photoUrl!}
             alt={alt ?? `${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} AHMED-RED-CARS`}
             fill
             priority={priority}
@@ -104,9 +110,9 @@ export function VehicleImage({
             fetchPriority={priority ? "high" : "auto"}
             quality={quality ?? 74}
             sizes={sizes ?? "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 33vw"}
-            unoptimized={vehicle.imageUrl!.startsWith("data:")}
+            unoptimized={photoUrl!.startsWith("data:")}
             onLoad={(e) => {
-              setLoaded(true);
+              setLoadedUrl(photoUrl);
               onMeasure?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
             }}
             className={cn(

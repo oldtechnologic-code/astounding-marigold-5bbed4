@@ -54,8 +54,10 @@ interface VehicleRow {
 
 function rowToVehicle(r: VehicleRow): PublicVehicle {
   // `imageUrl` est déjà normalisé par vehicleSelect() :
-  //  - base64 (app de gestion) → "/api/public/vehicles/<id>/image" (servie en binaire, cache 60s)
-  //  - URL http(s) → inchangée
+  //  - base64 (app de gestion) → "/api/public/vehicles/<id>/image/<version>"
+  //    La version change quand la photo change : sans ça, l'optimiseur Next
+  //    et le CDN resservent l'ancienne image (URL stable, cache long).
+  //  - URL http(s) → inchangée, avec un ?v= anti-cache si l'URL n'est pas signée
   const imageUrl = r.imageUrl && r.imageUrl.trim() !== "" ? r.imageUrl : null;
   const category = {
     id: r.categoryId,
@@ -120,12 +122,26 @@ async function vehicleSelect(): Promise<string> {
          ${desc}
          v."fuelType", v."transmission", v.seats, v.doors, v.mileage,
          v.status,
-         /* Photo : les photos sont stockées en base64 (data URL) par l'app de
-            gestion. On ne charge PAS le blob dans la page : on expose une URL
-            servie par /api/public/vehicles/[id]/image (décodage côté serveur). */
+         /* Photo : stockée en data URL par l'app de gestion. On ne charge PAS
+            le blob dans la page (le hash est calculé dans Postgres).
+            L'URL publique est versionnée : l'optimiseur Next (/_next/image)
+            et les CDN cachent une URL stable et ne peuvent pas l'invalider.
+            Prix, statut, texte se mettent à jour ; sans cette version, la
+            photo d'un véhicule déjà en ligne restait l'ancienne. */
          CASE
-           WHEN v."imageUrl" LIKE 'data:%' THEN '/api/public/vehicles/' || v.id || '/image'
-           ELSE v."imageUrl"
+           WHEN TRIM(v."imageUrl") ILIKE 'data:%' THEN
+             '/api/public/vehicles/' || v.id || '/image/' ||
+             COALESCE(((EXTRACT(EPOCH FROM v."updatedAt") * 1000)::bigint)::text, '0') ||
+             '-' || substr(md5(TRIM(v."imageUrl")), 1, 12)
+           WHEN TRIM(v."imageUrl") ~* '^https?://' THEN
+             TRIM(v."imageUrl")
+             || CASE
+                  WHEN TRIM(v."imageUrl") ~* '(X-Amz-|token=|signature=|[?&]sig=)' THEN ''
+                  ELSE (CASE WHEN position('?' in TRIM(v."imageUrl")) > 0 THEN '&' ELSE '?' END)
+                       || 'v=' || COALESCE(((EXTRACT(EPOCH FROM v."updatedAt") * 1000)::bigint)::text, '0')
+                       || '-' || substr(md5(TRIM(v."imageUrl")), 1, 12)
+                END
+           ELSE NULLIF(TRIM(v."imageUrl"), '')
          END AS "imageUrl",
          v."categoryId",
          c.id AS cat_id, c.name AS cat_name, c."basePriceDay" AS cat_base,
@@ -273,6 +289,53 @@ export interface VehicleImageData {
 }
 
 /**
+ * Détecte le vrai type d'une image à partir de ses octets (magic bytes).
+ * Le site envoie `X-Content-Type-Options: nosniff` : un data URL sans MIME
+ * (fréquent sur Android) ou avec un MIME erroné était servi en `image/jpeg`
+ * par défaut, et le navigateur refusait la nouvelle photo alors que l'app
+ * de gestion (data URL brut) l'affichait.
+ */
+function sniffImageContentType(buf: Buffer, fallback: string): string {
+  if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+    return "image/jpeg";
+  }
+  if (
+    buf.length >= 8 &&
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47
+  ) {
+    return "image/png";
+  }
+  if (buf.length >= 6 && buf[0] === 0x47 && buf[1] === 0x49 && buf[2] === 0x46) {
+    return "image/gif";
+  }
+  if (
+    buf.length >= 12 &&
+    buf.toString("ascii", 0, 4) === "RIFF" &&
+    buf.toString("ascii", 8, 12) === "WEBP"
+  ) {
+    return "image/webp";
+  }
+  if (buf.length >= 2 && buf[0] === 0x42 && buf[1] === 0x4d) {
+    return "image/bmp";
+  }
+  if (buf.length >= 12 && buf.toString("ascii", 4, 8) === "ftyp") {
+    const brand = buf.toString("ascii", 8, 12);
+    if (["heic", "heix", "hevc", "hevx", "mif1", "msf1"].includes(brand)) {
+      return "image/heic";
+    }
+    if (brand === "avif" || brand === "avis") return "image/avif";
+  }
+  const head = buf.toString("utf8", 0, Math.min(buf.length, 512)).trimStart();
+  if (head.startsWith("<svg") || head.startsWith("<?xml")) {
+    return "image/svg+xml";
+  }
+  return fallback;
+}
+
+/**
  * Retourne la photo brute d'un véhicule (colonne "Vehicle"."imageUrl").
  *  - data URL base64 → { buffer, contentType }
  *  - URL http(s)     → { redirect }
@@ -284,27 +347,38 @@ export async function getVehicleImage(
 ): Promise<VehicleImageData | { redirect: string } | null> {
   let raw: string | null = null;
   let updatedAt: Date | null = null;
-  try {
-    const row = await qOne<{ imageUrl: string | null; updatedAt: Date }>(
-      `SELECT "imageUrl", "updatedAt" FROM "Vehicle" WHERE id = $1`,
-      [id]
-    );
-    if (!row) return null;
-    raw = row.imageUrl;
-    updatedAt = row.updatedAt ?? null;
-  } catch {
-    return null;
+  // Un trou passager du pooler ne doit pas devenir un 404 mis en cache.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const row = await qOne<{ imageUrl: string | null; updatedAt: Date }>(
+        `SELECT "imageUrl", "updatedAt" FROM "Vehicle" WHERE id = $1`,
+        [id]
+      );
+      if (!row) return null;
+      raw = row.imageUrl;
+      updatedAt = row.updatedAt ?? null;
+      break;
+    } catch {
+      if (attempt === 1) return null;
+    }
   }
   if (!raw) return null;
+  raw = raw.trim();
+  if (!raw) return null;
   if (/^https?:\/\//i.test(raw)) return { redirect: raw };
-  const m = /^data:([^;,]+)?(;base64)?,(.*)$/s.exec(raw);
+  const m = /^data:([^;,]+)?(;base64)?,(.*)$/is.exec(raw);
   if (!m) return null;
-  const contentType = m[1] || "image/jpeg";
+  const declaredType = m[1] || "";
   const isB64 = !!m[2];
   const payload = m[3];
   const buffer = isB64
     ? Buffer.from(payload, "base64")
     : Buffer.from(decodeURIComponent(payload), "utf8");
+  if (buffer.length === 0) return null;
+  const contentType = sniffImageContentType(
+    buffer,
+    declaredType && /^image\//i.test(declaredType) ? declaredType : "image/jpeg"
+  );
   return { contentType, buffer, updatedAt };
 }
 
