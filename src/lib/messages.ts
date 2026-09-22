@@ -425,8 +425,8 @@ export const fr: Dictionary = {
     a11yWhatsapp: "Contacter sur WhatsApp",
     a11yLangue: "Langue",
     whatsappMsg: "Bonjour AHMED-RED-CARS, je souhaite des informations sur une location de voiture.",
-    fleetPreviewTitle: "Notre sélection du moment",
-    fleetPreviewDesc: "Nos véhicules les plus demandés, disponibles actuellement.",
+    fleetPreviewTitle: "Nos véhicules disponibles",
+    fleetPreviewDesc: "Choisissez le véhicule qui vous convient.",
     noVehicle: "Aucun véhicule disponible pour le moment.",
   },
   hero: {
@@ -896,8 +896,8 @@ export const ar: Dictionary = {
     a11yWhatsapp: "تواصل معنا عبر واتساب",
     a11yLangue: "اللغة",
     whatsappMsg: "مرحبًا AHMED-RED-CARS، أود الحصول على معلومات حول استئجار سيارة.",
-    fleetPreviewTitle: "أسطولنا المميز",
-    fleetPreviewDesc: "تشكيلة من أكثر سياراتنا طلبًا.",
+    fleetPreviewTitle: "سياراتنا المتاحة",
+    fleetPreviewDesc: "اختر السيارة التي تناسبك.",
     noVehicle: "لا توجد سيارة متاحة حاليًا.",
   },
   hero: {
