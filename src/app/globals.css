@@ -1953,6 +1953,33 @@
   }
 }
 
+/* ------------------------------------------------------------
+   SÉLECTEUR DE LIEU — le panneau unique est remplacé, jamais
+   dupliqué : un fondu de 220 ms et 6 px de course suffisent à
+   faire comprendre que le contenu a changé. Pas de glissement
+   latéral (le lieu n'est pas un carrousel), pas de sortie :
+   l'ancien contenu disparaît avec le nouveau qui arrive.
+
+   220 ms, c'est la borne basse de la fourchette demandée : en
+   dessous, le changement n'est pas perçu ; au-dessus de 300 ms,
+   le sélecteur paraît hésiter.
+   Sous `prefers-reduced-motion`, la règle globale ramène la
+   durée à 0 : le contenu est simplement là.
+   ------------------------------------------------------------ */
+@keyframes arc-pickup-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.pickup-swap {
+  animation: arc-pickup-swap 220ms var(--ease-soft) both;
+}
+
 /* Sans JavaScript, aucune apparition ne doit masquer du contenu :
    le texte reste intégralement lisible. */
 @media (scripting: none) {

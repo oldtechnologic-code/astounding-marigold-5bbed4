@@ -2,9 +2,12 @@ import type { LucideIcon } from "lucide-react";
 import {
   ShieldCheck,
   BadgeCheck,
+  Building2,
   Clock3,
   Euro,
   MapPin,
+  Plane,
+  TrainFront,
   Wrench,
   CarFront,
   PhoneCall,
@@ -89,6 +92,35 @@ export const services: ServiceItem[] = [
   { title: "Véhicules récents et entretenus", desc: "Flotte moderne, contrôlée et entretenue pour votre sécurité et votre confort.", icon: Wrench },
   { title: "Options et accessoires", desc: "Siège bébé, GPS, conducteur additionnel, coffre de toit : les options utiles à votre trajet.", icon: CarFront },
   { title: "Assistance routière", desc: "Assistance réactive et aide routière tout au long de votre location.", icon: PhoneCall },
+];
+
+/**
+ * POINTS DE PRISE EN CHARGE DU SÉLECTEUR D'ACCUEIL — Rabat–Salé, et rien
+ * d'autre. Casablanca (aéroport Mohammed V, centre-ville, Casa-Voyageurs)
+ * est VOLONTAIREMENT ABSENTE de cette liste : le sélecteur s'adresse au
+ * bassin de l'agence. Le tunnel de réservation, lui, garde sa liste
+ * complète (`booking.pickupLocations`).
+ *
+ * Une entrée par point, DANS LE MÊME ORDRE que `pickupZone.spots`
+ * (lib/messages.ts, fr puis ar) : l'icône est appariée par index, comme
+ * `services` l'est avec `t.services.items`.
+ *
+ * `bookingIndex` est l'index du lieu ÉQUIVALENT dans
+ * `booking.pickupLocations` (même ordre dans les deux langues) : il permet
+ * au sélecteur de pré-remplir le formulaire de réservation. `-1` = le lieu
+ * n'existe pas encore dans le tunnel (ex. « Salé ») ; le formulaire garde
+ * alors sa valeur courante au lieu d'en imposer une fausse.
+ */
+export interface PickupSpotMeta {
+  icon: LucideIcon;
+  bookingIndex: number;
+}
+
+export const pickupSpots: PickupSpotMeta[] = [
+  { icon: Plane, bookingIndex: 1 }, // Aéroport de Rabat-Salé
+  { icon: TrainFront, bookingIndex: 5 }, // Gare de Rabat
+  { icon: MapPin, bookingIndex: 3 }, // Centre-ville de Rabat
+  { icon: Building2, bookingIndex: -1 }, // Salé
 ];
 
 export interface AdvantageItem {
