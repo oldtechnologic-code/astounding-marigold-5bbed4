@@ -12,6 +12,7 @@ import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
+  BadgeCheck,
   CalendarCheck,
   Car,
   CarFront,
@@ -359,26 +360,32 @@ export function QuickBooking() {
           </div>
         </Reveal>
 
-        {/* Garanties — sous la carte, sur le fond de page. Hiérarchie
-            resserrée, premium. Espacement contrôlé pour ne pas créer
-            de vide excessif entre la carte et la flotte. */}
+        {/* Réassurance compacte — sous la carte, sur le fond de page.
+            Une seule rangée légère qui condense l'information sans la
+            répéter : deux preuves principales, puis un filet secondaire
+            minuscule. Ce n'est PAS une carte de plus : pas de fond, pas
+            de bordure, juste du texte aéré qui prolonge la carte de
+            réservation vers le reste du récit. */}
         <Reveal delay={120} variant="line">
-          <ul className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-4 sm:gap-x-6">
-            {t.home.guaranteeItems.map((g) => (
-              <li
-                key={g}
-                className="flex items-center gap-2 text-[12px] font-medium leading-5 text-foreground-soft sm:text-[13px]"
-              >
+          <div className="mt-3 sm:mt-3.5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
+              <span className="flex items-center gap-2 text-[12px] font-medium leading-5 text-foreground-soft sm:text-[12.5px]">
                 <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
                   <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
                 </span>
-                {g}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-2.5 text-[11px] leading-5 text-foreground-faint">
-            Tarifs HT affichés · TVA 20 % détaillée · Aucun frais caché · Paiement sécurisé
-          </p>
+                Tarifs transparents · TVA détaillée
+              </span>
+              <span className="flex items-center gap-2 text-[12px] font-medium leading-5 text-foreground-soft sm:text-[12.5px]">
+                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
+                  <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
+                </span>
+                Annulation gratuite jusqu'à 24 h · Assistance 7j/7
+              </span>
+            </div>
+            <p className="mt-1.5 text-[10.5px] leading-4 text-foreground-faint">
+              Aucun frais caché · Paiement sécurisé
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -393,62 +400,45 @@ export function QuickBooking() {
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="bg-background pt-1 pb-4 sm:pb-5 lg:pb-5">
+    <section className="bg-background pt-0 pb-3 sm:pb-4">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="line">
-          <div className="mx-auto flex max-w-[600px] items-start gap-4 rounded-[1.15rem] border border-border bg-surface px-5 py-4 shadow-[var(--shadow-card)] transition-shadow duration-500 hover:shadow-[var(--shadow-lift)] sm:items-center sm:px-6 sm:py-5">
-            {/* Avatar rond avec initiales */}
-            <div className="flex shrink-0 items-center gap-3 sm:gap-3.5">
-              <span
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-ink font-display text-[12px] font-bold tracking-[0.02em] text-ivory ring-1 ring-gold/40"
-                aria-hidden="true"
-              >
-                YB
+          <div className="mx-auto max-w-[600px] rounded-[1rem] border border-border/80 bg-surface px-4 py-2.5 shadow-[var(--shadow-card)] sm:px-5 sm:py-3">
+            {/* Ligne 1 : note + volume d'avis (donnée existante du site). */}
+            <div className="flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="flex items-center gap-0.5" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="h-3 w-3 fill-gold text-gold" />
+                  ))}
+                </span>
+                <span className="font-display text-[13px] font-bold leading-none tnum text-foreground">
+                  4,8/5
+                </span>
+              </div>
+              <span className="text-[10px] font-medium leading-none text-foreground-faint tnum">
+                250+ avis
               </span>
-              <div className="sm:hidden">
-                <div className="flex items-center gap-0.5" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
-                  ))}
-                </div>
-                <p className="mt-1 text-[11px] font-semibold text-foreground">
-                  {t.hero.immersive.testimonialName}
-                  <span className="ms-1.5 text-[10px] font-medium text-foreground-faint">· Vérifié</span>
-                </p>
-              </div>
             </div>
-
-            <div className="min-w-0 flex-1">
-              {/* Desktop : étoiles + nom sur une ligne */}
-              <div className="hidden items-center gap-2 sm:flex">
-                <div className="flex items-center gap-0.5" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3.5 w-3.5 fill-gold text-gold" />
-                  ))}
-                </div>
-                <p className="text-[12px] font-semibold text-foreground">
-                  {t.hero.immersive.testimonialName}
-                  <span className="ms-2 inline-flex items-center rounded-full bg-ok-bg px-2 py-0.5 text-[10px] font-medium text-ok ring-1 ring-ok-border">
-                    Vérifié · 250+ avis
-                  </span>
-                </p>
-              </div>
-
-              <blockquote className="text-[13.5px] font-medium leading-6 text-foreground-soft sm:mt-1.5 sm:text-[14px] sm:leading-7">
-                “{t.hero.immersive.testimonialQuote}”
-              </blockquote>
-              {/* Mobile : badge vérifié sous la citation */}
-              <p className="mt-2 inline-flex items-center rounded-full bg-ok-bg px-2 py-0.5 text-[10px] font-medium text-ok ring-1 ring-ok-border sm:hidden">
-                Vérifié · 4,8/5 · 250+ avis
-              </p>
-            </div>
+            {/* Ligne 2 : auteur + indicateur de vérification discret. */}
+            <p className="mt-1 flex items-center gap-1 text-[11.5px] font-semibold leading-4 text-foreground">
+              {t.hero.immersive.testimonialName}
+              <span className="font-medium text-foreground-faint">·</span>
+              <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-ok">
+                <BadgeCheck className="h-3 w-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                Avis vérifié
+              </span>
+            </p>
+            {/* Ligne 3 : la citation, compacte. */}
+            <blockquote className="mt-1 text-[12.5px] font-medium leading-5 text-foreground-soft">
+              “{t.hero.immersive.testimonialQuote}”
+            </blockquote>
           </div>
         </Reveal>
       </div>
     </section>
   );
 }
-
 // ============================================================
 // CHIFFRES — bande d'encre à filets. TVA déclassée : n'est plus
 // un gros chiffre, devient disclaimer légal près du CTA.
@@ -458,41 +448,34 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const { t } = useI18n();
   const fleetCount = vehicles.length;
   const categoryCount = new Set(vehicles.map((v) => v.category.name)).size;
+  // Libellé court : on ne garde que le premier mot (« Véhicules récents » →
+  // « Véhicules ») pour une bande sobre, sans majuscules ni interlettrage.
+  const short = (s: string) => s.trim().split(/\s+/)[0];
   const stats = [
-    { value: fleetCount > 0 ? String(fleetCount) : "—", label: t.stats.vehicles },
-    { value: categoryCount > 0 ? String(categoryCount) : "—", label: t.stats.categories },
-    { value: "7j/7", label: t.stats.support },
+    { value: fleetCount > 0 ? String(fleetCount) : "—", label: short(t.stats.vehicles) },
+    { value: categoryCount > 0 ? String(categoryCount) : "—", label: short(t.stats.categories) },
+    { value: "7j/7", label: short(t.stats.support) },
   ];
   return (
     <section className="border-y border-border bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <dl className="grid grid-cols-3 gap-px bg-border">
-          {stats.map((s, i) => (
-            /* La cellule est un enfant du Reveal, jamais le Reveal lui-même :
-               `transition-colors` est un utilitaire Tailwind, donc dans une
-               couche SUPÉRIEURE à celle de `.reveal` — porté par l'élément
-               animé, il écrasait son `transition` et le fondu d'apparition
-               sautait d'un coup. Ici la révélation garde sa transition,
-               la cellule garde la sienne. */
-            <Reveal key={s.label} variant="line" delay={stagger(i)} className="h-full">
-              <div className="group relative h-full bg-background px-3.5 py-4 transition-colors duration-300 hover:bg-gold-soft/25 sm:px-6 lg:py-5">
-                {/* Filet champagne posé au ras du sol de la cellule : il ne
-                    s'allume qu'au survol, sur la ligne qui sépare les chiffres. */}
-                <span
-                  className="rule-gold absolute inset-x-0 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-                <dd className="font-display text-[1.5rem] font-extrabold leading-none tracking-[-0.038em] text-foreground tnum transition-transform duration-500 ease-out group-hover:-translate-y-px sm:text-[1.6rem] lg:text-[1.8rem]">
+        {/* Bande compacte : une seule révélation, trois colonnes séparées
+            par de fins filets verticaux, valeurs en display et libellés en
+            casse normale. Hauteur maîtrisée (~70-80 px sur mobile). */}
+        <Reveal variant="line">
+          <dl className="grid grid-cols-3 divide-x divide-border">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col items-center justify-center px-2 py-3.5 text-center sm:py-4">
+                <dd className="font-display text-[1.4rem] font-extrabold leading-none tracking-[-0.02em] text-foreground tnum sm:text-[1.5rem]">
                   {s.value}
                 </dd>
-                <dt className="mt-1.5 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint transition-colors duration-300 group-hover:text-gold-deep">
-                  <span className="h-1 w-1 rounded-full bg-gold/70" aria-hidden="true" />
+                <dt className="mt-1 text-[11px] font-medium leading-4 text-foreground-soft sm:text-[12px]">
                   {s.label}
                 </dt>
               </div>
-            </Reveal>
-          ))}
-        </dl>
+            ))}
+          </dl>
+        </Reveal>
       </div>
     </section>
   );
@@ -1349,40 +1332,6 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                     className="btn-satin mt-3.5 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
                   >
                     <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                    {t.finalCta.cta}
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </div>
-      {/* Sortie de lame : un filet champagne d'un pixel sépare l'encre du
-          pied de page blanc. C'est cette ligne — et non une coupe nette —
-          qui referme la page. */}
-      <div className="rule-gold rule-gold--night relative h-px w-full" aria-hidden="true" />
-    </section>
-  );
-}
- active:scale-[0.985] sm:h-12"
-                  >
-                    <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                    {t.finalCta.cta}
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </div>
-      {/* Sortie de lame : un filet champagne d'un pixel sépare l'encre du
-          pied de page blanc. C'est cette ligne — et non une coupe nette —
-          qui referme la page. */}
-      <div className="rule-gold rule-gold--night relative h-px w-full" aria-hidden="true" />
-    </section>
-  );
-}
-lendarCheck className="h-4 w-4" strokeWidth={2.2} />
                     {t.finalCta.cta}
                   </Link>
                 </div>
