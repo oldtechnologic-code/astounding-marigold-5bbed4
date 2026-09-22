@@ -160,7 +160,7 @@ export function Hero() {
   return (
     <section
       ref={parallaxRef}
-      className="hero relative isolate flex min-h-[560px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]"
+      className="hero relative isolate flex min-h-[520px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[560px] lg:min-h-[640px] xl:min-h-[700px]"
     >
       {/* Photographie — permanente. Le conteneur porte la parallaxe ET la
           photo peinte, le cadre intérieur porte la pose d'ouverture puis
@@ -198,19 +198,16 @@ export function Hero() {
         className="hero-backlight pointer-events-none absolute inset-x-[-20%] top-[16%] h-[64%] lg:inset-x-[6%]"
         aria-hidden="true"
       />
-      {/* Le fondu bas n'est plus une <div> : l'ancien `.hero-fade`
-          (clamp 180–320px, ≈ 35 % du héros) a été SUPPRIMÉ — il
-          couvrait presque la moitié basse de l'image et la rendait
-          floue. Il est remplacé par `.hero::after`, une bande FIXE
-          de 120px collée au tout dernier bas de la photographie,
-          dégradé transparent → #ffffff (le fond exact de la section
-          « Réservez votre véhicule », jeton --color-background).
-          z-index 5 : au-dessus de la photo, sous le contenu (z-20) —
-          le titre, AHMEDREDCAR et le bouton RÉSERVER restent
-          strictement inchangés. Voir globals.css. */}
+      {/* Aucun fondu blanc en bas du héros — la carte de réservation
+          flotte directement sur la photographie. La transition hero →
+          réservation est portée par la carte elle-même (fond ivoire,
+          ombre douce, bordure subtile), pas par un dégradé artificiel. */}
 
-      {/* Contenu — espacement intentionnel sous le header, véhicules préservés */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+28px)] pb-[128px] sm:px-6 sm:pt-[calc(var(--header-h)+36px)] sm:pb-[144px] lg:px-8 lg:pt-[calc(var(--header-h)+48px)] lg:pb-[160px]">
+      {/* Contenu — espacement intentionnel sous le header, véhicules préservés.
+          Padding-bottom ajusté : la carte de réservation chevauche le bas
+          du héros, donc le contenu texte (CTA) a besoin d'espace pour ne
+          pas entrer en collision avec la carte flottante. */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+24px)] pb-[100px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[140px]">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           {/* Eyebrow — le repère géographique, discret, qui met le titre
               en valeur au lieu de le concurrencer. */}
@@ -226,7 +223,7 @@ export function Hero() {
               interlettre légèrement ouverte : le bloc monte, l'interlettre
               se pose, la lettre se met en place. */}
           <h1
-            className="arc-hero-title arc-title-rise mx-auto mt-6 max-w-[11ch] text-balance font-hero text-[clamp(2.4rem,10vw,3.25rem)] font-black uppercase leading-[0.92] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.4),0_1px_2px_rgba(0,0,0,0.28)] sm:mt-7 sm:max-w-[13ch] sm:text-[clamp(3rem,6vw,4rem)] lg:text-[4.35rem] xl:text-[4.9rem]"
+            className="arc-hero-title arc-title-rise mx-auto mt-5 max-w-[11ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,3rem)] font-black uppercase leading-[0.92] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.4),0_1px_2px_rgba(0,0,0,0.28)] sm:mt-6 sm:max-w-[13ch] sm:text-[clamp(2.75rem,5.5vw,3.75rem)] lg:mt-7 lg:text-[4.1rem] xl:text-[4.6rem]"
             style={{ "--d": "140ms" } as CSSProperties}
           >
             {t.hero.immersive.title}
@@ -235,12 +232,12 @@ export function Hero() {
           {/* Signature de marque — juste sous le titre, juste au-dessus
               du filet. Elle entre avec le reste du bloc (même geste de
               fondu + montée), à sa place dans la chorégraphie. */}
-          <BrandSignature night className="hero-rise mt-5 sm:mt-6" style={delay(215)} />
+          <BrandSignature night className="hero-rise mt-4 sm:mt-5" style={delay(215)} />
 
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
           <span
-            className="hero-rise mt-7 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:mt-8 sm:w-20"
+            className="hero-rise mt-5 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:mt-6 sm:w-20"
             style={delay(260)}
             aria-hidden="true"
           >
@@ -252,10 +249,10 @@ export function Hero() {
               est construite (trois ombres + filet intérieur), son survol
               est un geste : la forme se soulève, le cerclage d'or
               s'allume, un balayage champagne la traverse une seule fois. */}
-          <div className="hero-rise mt-8 flex justify-center sm:mt-9" style={delay(330)}>
+          <div className="hero-rise mt-6 flex justify-center sm:mt-7" style={delay(330)}>
             <Link
               href="#reservation"
-              className="btn-luxe group inline-flex h-12 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-8 text-[13.5px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 sm:h-[54px] sm:px-10 sm:text-[14px]"
+              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
             >
               <span className="btn-luxe__sheen" aria-hidden="true" />
               {t.hero.ctaPrimary}
@@ -272,40 +269,51 @@ export function Hero() {
 }
 
 // ============================================================
-// RÉSERVATION RAPIDE — transition architecturale premium
-// Fond blanc unique, coupe franche, overlap contrôlé 30–40px mobile,
-// carte ancrée, hiérarchie resserrée.
+// RÉSERVATION RAPIDE — carte intégrée au héros.
+// La carte de réservation flotte sur la partie basse du héros,
+// sans séparation visuelle. Elle appartient visuellement au héros,
+// pas à une section indépendante. Le fond blanc de la page ne
+// commence qu'après la carte, avec les garanties.
 // ============================================================
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="relative bg-background">
-      {/* Overlap contrôlé : la section chevauche le hero de 72px mobile
-          pour permettre à la carte de chevaucher le hero de 32px sans
-          recouvrir le label/titre. Le fond ivoire couvre 72px de route,
-          pas les véhicules (object-position 42% garde les voitures haut). */}
-      <div className="relative z-10 mx-auto mt-[-72px] max-w-7xl px-4 pt-3 pb-4 sm:mt-[-80px] sm:px-6 sm:pt-4 sm:pb-5 lg:mt-[-88px] lg:px-8 lg:pt-5 lg:pb-6">
-        <Reveal variant="lead">
-          <div className="max-w-xl">
-            <Eyebrow>{t.booking.eyebrow}</Eyebrow>
-            <h2 className="arc-section-title mt-2.5 text-foreground sm:mt-3">
-              {t.booking.title}
-            </h2>
-          </div>
-        </Reveal>
+    <section className="relative">
+      {/* Fond de page : commence sous la zone de chevauchement de la carte.
+          Avant ce point, la photographie du héros est visible derrière la
+          carte flottante. Le fond blanc naît exactement là où la carte
+          finit (ou juste avant, pour les garanties). */}
+      <div
+        className="absolute inset-x-0 bottom-0 bg-background"
+        style={{ top: "clamp(12px, 3vw, 28px)" }}
+        aria-hidden="true"
+      />
 
-        <Reveal delay={70}>
-          {/* Carte premium — liseré or champagne et ombre portée soignée */}
+      {/* Carte de réservation — chevauche le héros.
+          Le chevauchement est contrôlé par margin-top négatif :
+            · mobile  : 30px (la carte entre légèrement dans le héros)
+            · tablette : 48px
+            · desktop : 68px (chevauchement plus marqué)
+          La carte est la PREMIÈRE chose visible dans cette zone : pas
+          de titre ni d'eyebrow au-dessus, le titre est DANS l'en-tête
+          de la carte. */}
+      <div className="relative z-10 mx-auto -mt-[30px] max-w-7xl px-3 pb-4 sm:-mt-[48px] sm:px-6 sm:pb-5 lg:-mt-[68px] lg:px-8 lg:pb-5">
+        <Reveal variant="lead">
+          {/* Carte premium intégrée — fond ivoire, bordure subtile, ombre douce.
+              Le rouge n'apparaît que dans les accents (filet CTA, états actifs). */}
           <div
             id="reservation"
-            className="relative mt-4 scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[20px] border border-gold/30 bg-white shadow-[0_1px_2px_rgba(22,21,26,0.04),0_14px_34px_-16px_rgba(201,164,76,0.22),0_24px_52px_-30px_rgba(8,8,10,0.28)] sm:mt-5 sm:rounded-[22px] lg:rounded-[24px]"
+            className="booking-card scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[16px] sm:rounded-[20px] lg:rounded-[22px]"
           >
-            {/* Header noir — proportions raffinées, responsive sans collision */}
-            <div className="flex flex-col gap-2.5 border-b border-border bg-surface-muted/60 px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
-              <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase tracking-[0.20em] text-foreground">
+            {/* En-tête de carte — titre d'action + indicateur de disponibilité.
+                Compact, lisible, premium. Le titre de réservation vit ICI,
+                pas au-dessus de la carte, pour que la carte appartienne
+                visuellement au héros. */}
+            <div className="booking-card__header flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
+              <h2 className="flex items-center gap-2.5 text-[13px] font-bold tracking-[-0.01em] text-foreground sm:text-[14px]">
                 <span className="h-[2px] w-5 shrink-0 bg-red-true" aria-hidden="true" />
-                {t.booking.subt}
-              </p>
+                {t.booking.title}
+              </h2>
               <p className="flex items-center gap-2 text-[11px] font-medium leading-none text-foreground-soft">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
                 {t.hero.live}
@@ -315,13 +323,15 @@ export function QuickBooking() {
           </div>
         </Reveal>
 
-        {/* Garanties — hiérarchie resserrée, premium */}
+        {/* Garanties — sous la carte, sur le fond de page. Hiérarchie
+            resserrée, premium. Espacement contrôlé pour ne pas créer
+            de vide excessif entre la carte et la flotte. */}
         <Reveal delay={120} variant="line">
-          <ul className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2.5 sm:gap-x-6">
+          <ul className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-4 sm:gap-x-6">
             {t.home.guaranteeItems.map((g) => (
               <li
                 key={g}
-                className="flex items-center gap-2 text-[12.5px] font-medium leading-5 text-foreground-soft sm:text-[13px]"
+                className="flex items-center gap-2 text-[12px] font-medium leading-5 text-foreground-soft sm:text-[13px]"
               >
                 <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
                   <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
@@ -330,7 +340,7 @@ export function QuickBooking() {
               </li>
             ))}
           </ul>
-          <p className="mt-3 text-[11px] leading-5 text-foreground-faint">
+          <p className="mt-2.5 text-[11px] leading-5 text-foreground-faint">
             Tarifs HT affichés · TVA 20 % détaillée · Aucun frais caché · Paiement sécurisé
           </p>
         </Reveal>
