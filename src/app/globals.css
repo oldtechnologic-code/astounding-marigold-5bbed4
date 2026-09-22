@@ -1108,42 +1108,53 @@
     );
   }
   /* ------------------------------------------------------------
-     FONDU BAS DU HÉROS — bande FIXE de 120px.
-     Elle remplace l'ancien fondu étendu (`.hero-fade`, clamp
-     180–320px ≈ 35 % du héros), supprimé : il mangeait presque la
-     moitié basse de l'image et la rendait floue.
-     Plus aucun pourcentage, min/max ni clamp : `height: 120px`,
-     point. La bande est collée au bord bas du héros (`bottom: 0`),
-     là où les roues des voitures rejoignent le fond blanc de la
-     section « Réservez votre véhicule ».
-     COULEUR VÉRIFIÉE DANS LE CODE, pas devinée : cette section
-     (`QuickBooking`, sections.tsx) porte `bg-background`, et le
-     jeton `--color-background` vaut `#ffffff` (ligne 101 de ce
-     fichier) — le blanc pur. `rgba(255,255,255,1)` est donc la
-     valeur exacte du fond suivant, aucun remplacement nécessaire.
-     `z-index: 5` pose la bande au-dessus de la photographie et de
-     ses voiles, mais SOUS le contenu (`z-20`) : le titre, la
-     signature AHMEDREDCAR et le bouton RÉSERVER sont hors d'atteinte
-     du dégradé — ils ne changent pas d'un pixel. Le contenu bas du
-     héros a de toute façon `pb-[128px]` (mobile) à `pb-[160px]`
-     (lg), soit plus que les 120px de la bande.
-     `pointer-events: none` : la bande ne capte aucun clic.
+     FONDU BAS DU HÉROS — supprimé.
+     L'ancien `.hero::after` (dégradé transparent → blanc sur 120px)
+     a été supprimé : il créait une bande blanche visible entre la
+     photographie et la carte de réservation. La carte flotte
+     maintenant directement sur la photographie du héros, sans
+     transition artificielle. Le scrim (`.hero-scrim`) fournit
+     un léger assombrissement en bas de photo pour le contraste.
      ------------------------------------------------------------ */
   .hero {
     position: relative;
     overflow: hidden;
   }
 
-  .hero::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 120px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,1) 100%);
-    pointer-events: none;
-    z-index: 5;
+  /* Fondu bas du héros — SUPPRIMÉ.
+     L'ancien dégradé transparent → blanc créait une bande visible entre
+     la photographie et la section de réservation. La carte de réservation
+     flotte maintenant directement sur la photographie, sans transition
+     artificielle. Aucun fondu blanc n'est nécessaire : la carte elle-même
+     (fond ivoire, ombre douce) suffit à se détacher de la photo. */
+
+  /* ------------------------------------------------------------
+     CARTE DE RÉSERVATION INTÉGRÉE — flottante dans le héros.
+     La carte appartient visuellement au héros, pas à une section
+     séparée. Fond ivoire légèrement transparent, bordure subtile,
+     ombre douce mais présente pour communiquer l'élévation.
+     Le rouge reste discret : CTA, états actifs, petits accents.
+     ------------------------------------------------------------ */
+  .booking-card {
+    background: rgba(252, 251, 249, 0.97);
+    border: 1px solid rgba(228, 228, 231, 0.7);
+    box-shadow:
+      0 1px 2px rgba(22, 21, 26, 0.04),
+      0 8px 24px -10px rgba(22, 21, 26, 0.12),
+      0 20px 48px -24px rgba(22, 21, 26, 0.18);
+    backdrop-filter: blur(6px) saturate(1.02);
+    -webkit-backdrop-filter: blur(6px) saturate(1.02);
+  }
+  @supports not (backdrop-filter: blur(6px)) {
+    .booking-card {
+      background: rgba(252, 251, 249, 0.99);
+    }
+  }
+  /* En-tête de la carte : légèrement plus sombre que le corps, mais
+     jamais un bloc noir ou contrasté — juste une nuance. */
+  .booking-card__header {
+    background: rgba(244, 244, 245, 0.6);
+    border-bottom: 1px solid rgba(228, 228, 231, 0.55);
   }
 
   /* ------------------------------------------------------------
