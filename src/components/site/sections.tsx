@@ -725,7 +725,7 @@ function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
 
   return (
     <div className="card-vehicle--night relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(160deg,#17171b_0%,#101013_60%,#0b0b0d_100%)] shadow-[var(--shadow-card-night)]">
-      {/* Photo — exactement la même donnée que la carte Renault Mégane :
+      {/* Photo — exactement la même donnée que la carte Peugeot 208__2/3 :
           si la photo change dans l'application de gestion, le cadre la
           reflète automatiquement (≤ 60 s). Le bloc photo prend le ratio
           naturel de l'image : `object-contain` n'a alors rien à rogner
@@ -818,22 +818,16 @@ function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
 export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
-  // La photo de présentation = celle du Renault Mégane (importée depuis
-  // l'application de gestion). Comparaison sans accent ni casse pour
-  // tolérer les variantes de saisie en base ; on ne retient que la
-  // première Mégane qui possède une photo.
-  const fleetPhoto = useMemo(() => {
-    const norm = (value: string) =>
-      value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-    return (
-      liveVehicles.find(
-        (v) =>
-          norm(v.brand).includes("renault") &&
-          norm(v.model).includes("megane") &&
-          !!v.imageUrl,
-      ) ?? null
-    );
-  }, [liveVehicles]);
+  // Photo portée par la fiche Peugeot 208__2/3 indiquée par l'agence.
+  // Même slug que sa page publique : tolère les séparateurs de saisie,
+  // sans sélectionner par erreur une autre 208. Cette photo reste liée
+  // à la fiche véhicule dans l'application de gestion.
+  const fleetPhoto = useMemo(
+    () => liveVehicles.find(
+      (v) => vehicleSlug(v) === "peugeot-208-2-3" && !!v.imageUrl,
+    ) ?? null,
+    [liveVehicles],
+  );
 
   if (liveVehicles.length === 0) return null;
 
