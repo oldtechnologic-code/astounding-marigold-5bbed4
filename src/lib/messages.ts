@@ -679,7 +679,7 @@ export const fr: Dictionary = {
   fleet: {
     eyebrow: "La flotte",
     title: "Nos véhicules",
-    desc: "Choisissez le véhicule adapté à votre besoin. Tarifs HT affichés, TVA 20 % et total TTC détaillés.",
+    desc: "Choisissez le véhicule adapté à votre besoin.",
     filters: "Filtres",
     reset: "Réinitialiser",
     category: "Catégorie",
@@ -1131,7 +1131,7 @@ export const ar: Dictionary = {
   fleet: {
     eyebrow: "الأسطول",
     title: "سياراتنا",
-    desc: "اختر السيارة المناسبة لاحتياجاتك. أسعار شفافة مع ضريبة 20% مشمولة.",
+    desc: "اختر السيارة المناسبة لاحتياجك.",
     filters: "التصفية",
     reset: "إعادة تعيين",
     category: "الفئة",

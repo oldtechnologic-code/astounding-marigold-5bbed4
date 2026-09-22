@@ -548,6 +548,54 @@
     }
   }
 
+  .fleet-cats {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .fleet-cats::-webkit-scrollbar {
+    display: none;
+  }
+  .fleet-cat__icon {
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 55%),
+      var(--color-ink);
+  }
+  .fleet-cat__icon::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 164, 76, 0.55);
+    opacity: 0;
+    animation: arc-pulse-ring 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+  .fleet-cat:nth-child(2) .fleet-cat__icon::after,
+  li:nth-child(2) .fleet-cat__icon::after {
+    animation-delay: 0.4s;
+  }
+  .fleet-cat:nth-child(3) .fleet-cat__icon::after,
+  li:nth-child(3) .fleet-cat__icon::after {
+    animation-delay: 0.8s;
+  }
+  .fleet-cat:nth-child(4) .fleet-cat__icon::after,
+  li:nth-child(4) .fleet-cat__icon::after {
+    animation-delay: 1.2s;
+  }
+  .fleet-cat:nth-child(5) .fleet-cat__icon::after,
+  li:nth-child(5) .fleet-cat__icon::after {
+    animation-delay: 1.6s;
+  }
+  .fleet-cat:nth-child(6) .fleet-cat__icon::after,
+  li:nth-child(6) .fleet-cat__icon::after {
+    animation-delay: 2s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fleet-cat:hover .fleet-cat__icon {
+      background: var(--satin-primary);
+      color: #fff;
+    }
+  }
+
   /* ------------------------------------------------------------
      CARTE VÉHICULE — le cœur du site.
      Profondeur douce au repos, élévation franche au survol, et un
