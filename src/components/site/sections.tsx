@@ -13,16 +13,22 @@ import {
   ArrowRight,
   ArrowUpRight,
   CalendarCheck,
+  Car,
+  CarFront,
   Check,
   ChevronDown,
   Clock,
+  Crown,
+  Fuel,
   Headset,
   Mail,
   MapPin,
+  Package,
   Phone,
   PhoneCall,
   SprayCan,
   Star,
+  Truck,
 } from "lucide-react";
 import { advantages, bookingProcess } from "@/lib/content";
 import { FleetSearchForm } from "@/components/site/fleet-search";
@@ -45,6 +51,21 @@ import {
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { cn, vehicleSlug } from "@/lib/utils";
+import type { LucideIcon } from "lucide-react";
+
+function categoryIcon(name: string): LucideIcon {
+  const key = name
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+  if (key.includes("econom") || key.includes("اقتصاد")) return Fuel;
+  if (key.includes("citadin") || key.includes("مدين")) return CarFront;
+  if (key.includes("berline") || key.includes("سيدان")) return Car;
+  if (key.includes("util") || key.includes("نفع")) return Package;
+  if (key.includes("premium") || key.includes("فاخر")) return Crown;
+  if (key.includes("suv")) return Truck;
+  return Car;
+}
 
 /**
  * SIGNATURE DE MARQUE — le nom s'écrit d'un seul mot, sans tiret.
@@ -551,7 +572,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
               <h2 className="arc-section-title mt-2.5 text-foreground">
                 {t.common.fleetPreviewTitle}
               </h2>
-              <p className="arc-lede mt-2">
+              <p className="mt-3 max-w-lg text-[15px] font-medium leading-7 tracking-[-0.01em] text-foreground-soft">
                 {t.fleet.desc}
               </p>
             </div>
@@ -1328,6 +1349,40 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                     className="btn-satin mt-3.5 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
                   >
                     <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+                    {t.finalCta.cta}
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+      {/* Sortie de lame : un filet champagne d'un pixel sépare l'encre du
+          pied de page blanc. C'est cette ligne — et non une coupe nette —
+          qui referme la page. */}
+      <div className="rule-gold rule-gold--night relative h-px w-full" aria-hidden="true" />
+    </section>
+  );
+}
+ active:scale-[0.985] sm:h-12"
+                  >
+                    <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+                    {t.finalCta.cta}
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+      {/* Sortie de lame : un filet champagne d'un pixel sépare l'encre du
+          pied de page blanc. C'est cette ligne — et non une coupe nette —
+          qui referme la page. */}
+      <div className="rule-gold rule-gold--night relative h-px w-full" aria-hidden="true" />
+    </section>
+  );
+}
+lendarCheck className="h-4 w-4" strokeWidth={2.2} />
                     {t.finalCta.cta}
                   </Link>
                 </div>
