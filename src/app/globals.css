@@ -1529,6 +1529,117 @@
   }
 
   /* ------------------------------------------------------------
+     BANNIÈRE PROMO — « Réservations en 2 minutes »
+     Mise en scène UNIQUE au défilement (jamais en boucle).
+     Les glyphes du visuel restent des pixels : chaque élément
+     mobile vit dans un « volet » (`PromoPane`) — fenêtre fixe en
+     `clip-path` + teinte de repli — contenant une copie de
+     l'affiche. Au repos, la copie est rigoureusement alignée sur
+     l'image de fond (volet invisible) ; à l'animation, elle glisse
+     / pivote / se fond DANS sa fenêtre, sans jamais laisser voir
+     l'image de fond. État de repos = état final.
+     Repères : `transform-origin` des aiguilles = centre du cadran ;
+     l'écran du smartphone pivote autour de son centre.
+     Chronologie (delays `--d` en inline) :
+       0/220/320/380/480/640/740/840 ms (voir PromoBanner).
+     ------------------------------------------------------------ */
+  .promo-pane {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .promo-pane__img {
+    opacity: 1;
+    transform: none;
+  }
+  /* Amplitudes de l'entrée (translation de la copie), exprimées en
+     % de la scène puis bornées en px : discrètes à toutes tailles. */
+  .promo-pane--title {
+    --promo-ty: clamp(3px, 0.9%, 6px);
+    --promo-dur: 550ms;
+  }
+  .promo-pane--benefit {
+    --promo-ty: clamp(3px, 1.1%, 8px);
+    --promo-dur: 420ms;
+  }
+  .promo-pane--phone {
+    --promo-ty: clamp(4px, 1.5%, 10px);
+  }
+  @keyframes promo-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--promo-ty, 18px));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes promo-phone-rise {
+    from {
+      opacity: 0;
+      transform: translateY(var(--promo-ty, 10px)) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* Balayage de l'aiguille du chrono : 17° dans le sens du temps,
+     retour doux à la position de départ — le temps passe, une fois. */
+  @keyframes promo-hand-sweep {
+    0% {
+      transform: rotate(0deg);
+      animation-timing-function: cubic-bezier(0.3, 0.7, 0.3, 1);
+    }
+    45% {
+      transform: rotate(17deg);
+      animation-timing-function: var(--ease-soft);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+  /* L'armement (attente du déclenchement) ne masque le contenu que
+     si le mouvement est autorisé ET le JavaScript présent. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-promo="armed"] .promo-banner {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    [data-promo="armed"] .promo-pane--rise .promo-pane__img {
+      opacity: 0;
+      transform: translateY(var(--promo-ty));
+    }
+    [data-promo="armed"] .promo-pane--phone .promo-pane__img {
+      opacity: 0;
+      transform: translateY(var(--promo-ty)) scale(0.98);
+    }
+    [data-promo="play"] .promo-banner {
+      animation: promo-rise 650ms var(--ease-soft) both;
+    }
+    [data-promo="play"] .promo-pane--rise .promo-pane__img {
+      animation: promo-rise var(--promo-dur) var(--ease-soft) var(--d, 0ms)
+        both;
+    }
+    [data-promo="play"] .promo-pane--phone .promo-pane__img {
+      animation: promo-phone-rise 700ms var(--ease-soft) var(--d, 0ms) both;
+    }
+    [data-promo="play"] .promo-pane--watch .promo-pane__img {
+      animation: promo-hand-sweep 650ms var(--d, 0ms) both;
+    }
+  }
+  /* Sans JavaScript (ou sous prefers-reduced-motion, où le bloc
+     ci-dessus ne s'applique pas) : la bannière est simplement là. */
+  @media (scripting: none) {
+    [data-promo="armed"] .promo-banner,
+    [data-promo="armed"] .promo-pane__img {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ------------------------------------------------------------
      HERO — révélations discrètes, jouées une seule fois au
      chargement. Le décalage est porté par --d (inline).
      ------------------------------------------------------------ */

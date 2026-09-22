@@ -644,7 +644,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 // Bloc de conversion inséré juste après la vitrine de flotte.
 //
 // Le message (titre, avantages, logo au smartphone) vit DANS le
-// visuel : aucune superposition HTML, donc rien qui puisse
+// visuel : aucune superposition HTML de texte, donc rien qui puisse
 // déborder ou se recouvrir aux petits écrans. L'attribut `alt`
 // restitue l'intégralité du message aux lecteurs d'écran.
 //
@@ -661,28 +661,135 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 //   · tablette & desktop : affiche PAYSAGE, composition complète,
 //     ratio naturel inchangé.
 //
-// Transition propre : un espace vertical délibéré (le même
-// registre que le reste de la page), aucun dégradé, aucun filet.
+// MISE EN SCÈNE (une fois, au défilement) — les glyphes restent
+// PIXELS : chaque élément qui bouge possède sa fenêtre opaque
+// découpée en `clip-path` (« volet ») contenant une copie de
+// l'affiche. Au repos, le volet est rigoureusement superposé à
+// l'image de fond (pixels identiques = invisible) ; pendant
+// l'entrée, seule la copie du volet bouge (fondu + translation)
+// dans sa fenêtre, sans jamais laisser transparaître l'image de
+// fond. Aucun détourage, aucun réédition de texte, aucun masque :
+// le texte brodé (encre + rouge) est purement statique.
+// Chronologie déclenchée à ~18 % visibles (IntersectionObserver,
+// puis déconnexion — strictement une fois) :
+//   t=0     bannière entière : fondu + montée 18px, 650ms ;
+//   t=220ms titre blanc (« Réservations en ») 550ms ;
+//   t=320ms « 2 minutes » rouge, +100ms après le blanc ;
+//   t=380ms l'aiguille rouge du chrono pivote 17° puis revient,
+//           650ms, origine au centre du cadran ;
+//   t=480ms écran du smartphone : fondu + montée + léger 0.98→1 ;
+//   t=640/740/840ms les trois avantages, en cascade de 100ms.
+// État de repos = état final ; sous `prefers-reduced-motion` ou
+// sans JavaScript, tout est simplement visible.
 // ============================================================
 const PROMO_ALT =
   "Réservations en 2 minutes — choisissez votre voiture, réservez en quelques clics et prenez la route en toute simplicité. Sans carte de crédit, confirmation immédiate. AHMED RED CARS.";
 
+/**
+ * Volet d'animation : fenêtre découpée dans la scène (clip-path +
+ * teinte de repli échantillonnée sur le fond de l'affiche) contenant
+ * une copie complète de l'affiche. C'est cette copie — et elle seule,
+ * dans les limites fixes de la fenêtre — qui s'anime.
+ */
+function PromoPane({
+  clip,
+  background,
+  origin,
+  role,
+  delay = 0,
+  art,
+}: {
+  /** `inset(...)` ou `polygon(...)` exprimé dans le repère de la scène. */
+  clip: string;
+  /** Teinte plate sous l'image flottante (visible en fondu). */
+  background: string;
+  /** `transform-origin` de la copie (cadran du chrono, centre écran). */
+  origin?: string;
+  role: "title" | "benefit" | "phone" | "watch";
+  /** Décalage d'apparition `--d`, en ms. */
+  delay?: number;
+  art: "m" | "d";
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`promo-pane promo-pane--${role}${
+        role === "title" || role === "benefit" ? " promo-pane--rise" : ""
+      }`}
+      style={{ clipPath: clip, background, "--d": `${delay}ms` } as CSSProperties}
+    >
+      <Image
+        src={art === "m" ? promoBannerMobile : promoBannerDesktop}
+        alt=""
+        aria-hidden="true"
+        quality={82}
+        sizes={
+          art === "m"
+            ? "calc(100vw - 32px)"
+            : "(max-width: 1088px) calc(100vw - 48px), 1024px"
+        }
+        className={
+          art === "m"
+            ? "promo-pane__img absolute inset-0 h-full w-full object-cover object-[50%_25%]"
+            : "promo-pane__img absolute inset-0 h-full w-full object-cover"
+        }
+        style={origin ? { transformOrigin: origin } : undefined}
+      />
+    </div>
+  );
+}
+
 export function PromoBanner() {
+  // « armed » : la bannière attend le déclenchement (ou la réduction de
+  // mouvement / l'absence de JS, où elle s'affiche telle quelle) ;
+  // « play » : les animations uniques se déclenchent, puis tout reste
+  // définitivement statique.
+  const [promo, setPromo] = useState<"armed" | "play">("armed");
+  const promoFigureRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = promoFigureRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setPromo("play");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setPromo("play");
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.18 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section
       aria-label="Réservations en 2 minutes"
       className="bg-background pt-1.5 pb-1 sm:pt-2 lg:pt-3"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="default">
-          {/* Affiche centrée, largeur plafonnée : elle reste un bloc de
-              conversion élégant, jamais un plein-cadre écrasant. Le fond
-              encre sous l'image évite tout flash blanc au chargement ;
-              l'ombre est celle des cartes nuit existantes. Le rayon
-              `rounded-2xl` est celui des cartes véhicule. */}
-          <figure className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)]">
-            {/* Mobile (≤ 639 px) : composition dédiée, cadrée en 16/9
-                (−15 % de hauteur environ) sans réduire la lisibilité. */}
+        {/* Affiche centrée, largeur plafonnée : elle reste un bloc de
+            conversion élégant, jamais un plein-cadre écrasant. Le fond
+            encre sous l'image évite tout flash blanc au chargement ;
+            l'ombre est celle des cartes nuit existantes. Le rayon
+            `rounded-2xl` est celui des cartes véhicule. */}
+        <figure
+          ref={promoFigureRef}
+          data-promo={promo}
+          className="promo-banner mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)]"
+        >
+          {/* Mobile (≤ 639 px) : composition dédiée, cadrée en 16/9
+              (−15 % de hauteur environ) sans réduire la lisibilité.
+              Repère des volets : la bande visible de l'affiche source
+              1536×1024 (y 40→904) → x% = x/15.36, y% = (y−40)/8.64. */}
+          <div className="relative sm:hidden">
             <Image
               src={promoBannerMobile}
               alt={PROMO_ALT}
@@ -690,8 +797,84 @@ export function PromoBanner() {
               sizes="calc(100vw - 32px)"
               className="aspect-[16/9] w-full object-cover object-[50%_25%] sm:hidden"
             />
-            {/* Tablette & desktop : affiche paysage (même message, l'alt
-                est vide pour ne pas doubler la lecture du lecteur d'écran). */}
+            {/* Titre blanc « Réservations en » (fenêtres séparées, sans
+                recouvrement : les fonds de repli ne masquent jamais les
+                glyphes voisins). */}
+            <PromoPane
+              art="m"
+              role="title"
+              delay={220}
+              clip="inset(28.01% 55.73% 60.76% 7.75%)"
+              background="#08090b"
+            />
+            <PromoPane
+              art="m"
+              role="title"
+              delay={220}
+              clip="inset(42.36% 84.96% 48.96% 7.62%)"
+              background="#08090b"
+            />
+            {/* « 2 minutes » en rouge, 100ms après le blanc. */}
+            <PromoPane
+              art="m"
+              role="title"
+              delay={320}
+              clip="inset(40.16% 55.66% 48.96% 16.02%)"
+              background="#08090b"
+            />
+            {/* Aiguilles du chrono : double aiguille mobile (verticale +
+                diagonale) autour de la bulle centrale. La fenêtre est un
+                secteur arrondi (disque + éventail) tourné de −17° à +17°
+                ; le pivot est exactement le centre du cadran. */}
+            <PromoPane
+              art="m"
+              role="watch"
+              delay={380}
+              origin="50.91% 38.08%"
+              clip="polygon(49.40% 33.18%, 50.71% 32.88%, 51.32% 32.94%, 52.18% 33.01%, 53.23% 34.36%, 53.88% 36.36%, 54.03% 37.89%, 51.80% 38.81%, 51.16% 39.76%, 50.35% 39.50%, 49.94% 38.23%, 49.72% 37.08%)"
+              background="#070809"
+            />
+            {/* Écran du smartphone (quad en perspective, marges propres
+                aux bords de l'écran — les doigts du décor ne bougent
+                jamais). Interface = logo, carte, coche, texte. */}
+            <PromoPane
+              art="m"
+              role="phone"
+              delay={480}
+              origin="75.31% 64.81%"
+              clip="polygon(63.87% 39.58%, 79.29% 36.81%, 86.52% 88.54%, 71.55% 94.33%)"
+              background="#0a0e12"
+            />
+            {/* Les trois avantages (icône blanche + deux lignes blanches),
+                cascade de 100ms. Le troisième frôle le bord chaud du
+                décor : son fond de repli est un léger dégradé. */}
+            <PromoPane
+              art="m"
+              role="benefit"
+              delay={640}
+              clip="inset(71.41% 83.27% 10.65% 7.68%)"
+              background="#08090b"
+            />
+            <PromoPane
+              art="m"
+              role="benefit"
+              delay={740}
+              clip="inset(71.30% 66.15% 10.65% 23.37%)"
+              background="#0a0b0c"
+            />
+            <PromoPane
+              art="m"
+              role="benefit"
+              delay={840}
+              clip="inset(71.30% 53.45% 10.65% 37.43%)"
+              background="linear-gradient(93deg, #0c0d0d, #2a221e)"
+            />
+          </div>
+          {/* Tablette & desktop : affiche paysage (même message, l'alt
+              est vide pour ne pas doubler la lecture du lecteur d'écran).
+              Repère des voletx : scène 1264×848 → x% = x/12.64,
+              y% = y/8.48. */}
+          <div className="relative hidden sm:block">
             <Image
               src={promoBannerDesktop}
               alt=""
@@ -700,8 +883,67 @@ export function PromoBanner() {
               sizes="(max-width: 1088px) calc(100vw - 48px), 1024px"
               className="hidden h-auto w-full sm:block"
             />
-          </figure>
-        </Reveal>
+            <PromoPane
+              art="d"
+              role="title"
+              delay={220}
+              clip="inset(26.06% 52.37% 63.21% 4.83%)"
+              background="#0c1014"
+            />
+            <PromoPane
+              art="d"
+              role="title"
+              delay={220}
+              clip="inset(39.27% 86.63% 52.24% 4.59%)"
+              background="#0c1014"
+            />
+            <PromoPane
+              art="d"
+              role="title"
+              delay={320}
+              clip="inset(37.03% 53.80% 52.00% 14.08%)"
+              background="#0c1014"
+            />
+            {/* Aiguille unique (tulipe) du chrono. */}
+            <PromoPane
+              art="d"
+              role="watch"
+              delay={380}
+              origin="52.65% 42.22%"
+              clip="polygon(52.16% 39.48%, 53.24% 39.52%, 54.15% 40.47%, 54.52% 41.73%, 53.69% 42.78%, 53.21% 43.65%, 52.27% 43.77%, 51.61% 42.78%, 51.69% 41.39%, 52.37% 40.62%)"
+              background="#0b1015"
+            />
+            <PromoPane
+              art="d"
+              role="phone"
+              delay={480}
+              origin="82.67% 53.30%"
+              clip="inset(28.07% 9.49% 21.46% 74.84%)"
+              background="#0e1216"
+            />
+            <PromoPane
+              art="d"
+              role="benefit"
+              delay={640}
+              clip="inset(74.06% 83.54% 8.61% 4.43%)"
+              background="#0c1014"
+            />
+            <PromoPane
+              art="d"
+              role="benefit"
+              delay={740}
+              clip="inset(74.06% 67.25% 8.61% 20.73%)"
+              background="#0c1014"
+            />
+            <PromoPane
+              art="d"
+              role="benefit"
+              delay={840}
+              clip="inset(74.06% 52.77% 8.61% 35.05%)"
+              background="#0c1014"
+            />
+          </div>
+        </figure>
       </div>
     </section>
   );
