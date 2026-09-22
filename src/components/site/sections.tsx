@@ -9,6 +9,12 @@ import Link from "next/link";
 import Image, { getImageProps } from "next/image";
 import heroArcheMobile from "@public/hero-arche-mobile-hd.jpg";
 import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
+// Bannière promotionnelle « Réservations en 2 minutes » — fichiers copies
+// en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
+// véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
+// (ex. la BMW Série 3) n'a aucun effet sur cette bannière.
+import promoBannerDesktop from "@public/banners/reservations-2min.jpg";
+import promoBannerMobile from "@public/banners/reservations-2min-mobile.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -525,16 +531,6 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const shown = available;
   const availableCount = available.length;
 
-  // Catégories réellement présentes dans la flotte (jamais une liste
-  // écrite à la main) — chaque puce ouvre la flotte filtrée.
-  const categories = useMemo(() => {
-    const byName = new Map<string, number>();
-    for (const v of liveVehicles) {
-      if (!byName.has(v.category.name)) byName.set(v.category.name, v.category.basePriceDay);
-    }
-    return [...byName.entries()].sort((a, b) => a[1] - b[1]).map(([name]) => name);
-  }, [liveVehicles]);
-
   // Auto-défilement du rail : une carte toutes les 3 s, boucle sur la
   // première après la dernière, et priorité absolue au geste (appui, swipe,
   // molette, clavier suspendent l'avance). Comportement uniquement — aucune
@@ -624,26 +620,8 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
               </p>
             </div>
 
-            {/* Découverte : les catégories réelles de la flotte, en liens
-                profonds vers /vehicules. */}
-            {categories.length > 1 && (
-              <ul className="mt-2.5 flex flex-wrap gap-1.5 sm:gap-2">
-                {categories.map((c) => (
-                  <li key={c}>
-                    <Link
-                      href={`/vehicules?categorie=${encodeURIComponent(c)}`}
-                      className="group/chip inline-flex h-8 min-w-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border bg-surface px-3 text-[11.5px] font-medium text-foreground-soft transition-all duration-300 hover:-translate-y-px hover:border-gold/50 hover:text-foreground hover:shadow-[0_6px_14px_-8px_rgba(201,164,76,0.5)] sm:h-9 sm:px-3.5 sm:text-[12.5px]"
-                    >
-                      <span
-                        className="h-1 w-1 rounded-full bg-border-strong transition-colors duration-300 group-hover/chip:bg-gold"
-                        aria-hidden="true"
-                      />
-                      {c}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
+            {/* (Rangée de filtres par catégorie retirée — la découverte
+                de la flotte passe par « Voir toute la flotte ».) */}
           </>
         ) : (
           <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-12 text-center">
@@ -656,6 +634,66 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
             </Link>
           </div>
         )}
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// BANNIÈRE PROMO — « Réservations en 2 minutes »
+// Bloc de conversion inséré juste après la vitrine de flotte.
+//
+// Le message (titre, avantages, logo au smartphone) vit DANS le
+// visuel : aucune superposition HTML, donc rien qui puisse
+// déborder ou se recouvrir aux petits écrans. L'attribut `alt`
+// restitue l'intégralité du message aux lecteurs d'écran.
+//
+// Art direction `<Image>` comme le hero — un seul fichier est
+// téléchargé selon l'écran :
+//   · mobile (≤ 639 px) : composition PORTRAIT dédiée (texte en
+//     haut, scène nuit en bas), lisible à 320 px sans jamais
+//     rétrécir la version paysage jusqu'à la rendre illisible ;
+//   · tablette & desktop : affiche PAYSAGE, composition complète.
+//
+// Transition propre : un espace vertical délibéré (le même
+// registre que le reste de la page), aucun dégradé, aucun filet.
+// ============================================================
+const PROMO_ALT =
+  "Réservations en 2 minutes — choisissez votre voiture, réservez en quelques clics et prenez la route en toute simplicité. Sans carte de crédit, confirmation immédiate. AHMED RED CARS.";
+
+export function PromoBanner() {
+  return (
+    <section
+      aria-label="Réservations en 2 minutes"
+      className="bg-background pt-6 sm:pt-8 lg:pt-10"
+    >
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal variant="default">
+          {/* Affiche centrée, largeur plafonnée : elle reste un bloc de
+              conversion élégant, jamais un plein-cadre écrasant. Le fond
+              encre sous l'image évite tout flash blanc au chargement ;
+              l'ombre est celle des cartes nuit existantes. */}
+          <figure className="mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)]">
+            {/* Mobile (≤ 639 px) : composition portrait dédiée. */}
+            <Image
+              src={promoBannerMobile}
+              alt={PROMO_ALT}
+              quality={82}
+              sizes="calc(100vw - 32px)"
+              className="h-auto w-full sm:hidden"
+            />
+            {/* Tablette & desktop : affiche paysage (même message, l'alt
+                est vide pour ne pas doubler la lecture du lecteur d'écran). */}
+            <Image
+              src={promoBannerDesktop}
+              alt=""
+              aria-hidden="true"
+              quality={82}
+              sizes="(max-width: 1088px) calc(100vw - 48px), 1024px"
+              className="hidden h-auto w-full sm:block"
+            />
+          </figure>
+        </Reveal>
       </div>
     </section>
   );
