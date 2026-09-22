@@ -160,7 +160,7 @@ export function Hero() {
   return (
     <section
       ref={parallaxRef}
-      className="hero relative isolate flex min-h-[520px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[560px] lg:min-h-[640px] xl:min-h-[700px]"
+      className="hero relative isolate flex min-h-[500px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[560px] lg:min-h-[640px] xl:min-h-[700px]"
     >
       {/* Photographie — permanente. Le conteneur porte la parallaxe ET la
           photo peinte, le cadre intérieur porte la pose d'ouverture puis
@@ -204,10 +204,13 @@ export function Hero() {
           ombre douce, bordure subtile), pas par un dégradé artificiel. */}
 
       {/* Contenu — espacement intentionnel sous le header, véhicules préservés.
-          Padding-bottom ajusté : la carte de réservation chevauche le bas
-          du héros, donc le contenu texte (CTA) a besoin d'espace pour ne
-          pas entrer en collision avec la carte flottante. */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+24px)] pb-[100px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[140px]">
+          MOBILE : la réserve basse est resserrée (100 → 76 px). Le bloc
+          textuel reste CENTRÉ dans la hauteur restante, donc ce qui part
+          est du vide pur — le hero se pose ~20 px plus haut, la carte de
+          réservation remonte d'autant, et l'écart entre le CTA et le bord
+          bas reste franc (~56 px) : aucune collision.
+          À partir de 640 px, les paliers d'origine sont repris tels quels. */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[140px]">
         <div className="flex flex-1 flex-col items-center justify-center text-center">
           {/* Eyebrow — le repère géographique, discret, qui met le titre
               en valeur au lieu de le concurrencer. */}
@@ -278,39 +281,51 @@ export function Hero() {
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="relative">
-      {/* Fond de page : commence sous la zone de chevauchement de la carte.
-          Avant ce point, la photographie du héros est visible derrière la
-          carte flottante. Le fond blanc naît exactement là où la carte
-          finit (ou juste avant, pour les garanties). */}
+    <section className="relative [--overlap:32px] sm:[--overlap:48px] lg:[--overlap:68px]">
+      {/* Fond de page : il commence EXACTEMENT au bas du héros, jamais
+          au-dessus. La marge négative de la carte fait remonter le bord
+          de cette section jusqu'au niveau du haut de la carte ; en
+          donnant à ce calque la même valeur de chevauchement, le blanc
+          ne mord jamais sur la photographie. Conséquence voulue : dans
+          les gouttières, toute la bande de chevauchement reste de la
+          photo, et la couture « photo / blanc » se confond avec la fin
+          naturelle du héros — pas une bande, pas une ligne décorative,
+          pas de dégradé. C'est la carte, avec son élévation, qui porte
+          la transition. Une seule source de vérité : `--overlap`. */}
       <div
         className="absolute inset-x-0 bottom-0 bg-background"
-        style={{ top: "clamp(12px, 3vw, 28px)" }}
+        style={{ top: "var(--overlap)" }}
         aria-hidden="true"
       />
 
-      {/* Carte de réservation — chevauche le héros.
-          Le chevauchement est contrôlé par margin-top négatif :
-            · mobile  : 30px (la carte entre légèrement dans le héros)
-            · tablette : 48px
-            · desktop : 68px (chevauchement plus marqué)
+      {/* Carte de réservation — chevauche le héros (`--overlap`) :
+            · mobile   : 32 px (cible demandée : 25-35 px) — la carte
+              entre dans le bas du héros et la photographie continue
+              de vivre derrière son bord supérieur ;
+            · tablette : 48 px ;
+            · desktop  : 68 px (chevauchement plus appuyé, toujours dans
+              la fourchette 50-70 px).
           La carte est la PREMIÈRE chose visible dans cette zone : pas
           de titre ni d'eyebrow au-dessus, le titre est DANS l'en-tête
           de la carte. */}
-      <div className="relative z-10 mx-auto -mt-[30px] max-w-7xl px-3 pb-4 sm:-mt-[48px] sm:px-6 sm:pb-5 lg:-mt-[68px] lg:px-8 lg:pb-5">
+      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-4 sm:px-6 sm:pb-5 lg:px-8 lg:pb-5">
         <Reveal variant="lead">
-          {/* Carte premium intégrée — fond ivoire, bordure subtile, ombre douce.
-              Le rouge n'apparaît que dans les accents (filet CTA, états actifs). */}
+          {/* Carte premium intégrée — ivoire neutre légèrement chaud,
+              bordure fine, ombre douce : elle flotte sur la photographie
+              et lui appartient. Le rouge n'apparaît que dans les accents
+              (filet de titre, états actifs). */}
           <div
             id="reservation"
             className="booking-card scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[16px] sm:rounded-[20px] lg:rounded-[22px]"
           >
             {/* En-tête de carte — titre d'action + indicateur de disponibilité.
-                Compact, lisible, premium. Le titre de réservation vit ICI,
-                pas au-dessus de la carte, pour que la carte appartienne
-                visuellement au héros. */}
-            <div className="booking-card__header flex flex-col gap-2 px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
-              <h2 className="flex items-center gap-2.5 text-[13px] font-bold tracking-[-0.01em] text-foreground sm:text-[14px]">
+                MOBILE : tout l'informationnel, rien de plus. Interlignes
+                resserrés et réserve verticale réduite (20 px au lieu de
+                24) : le premier champ « Lieu de prise en charge » remonte
+                d'environ 14 px sans qu'aucune information ne disparaisse.
+                À partir de 640 px, la ligne redevient horizontale. */}
+            <div className="booking-card__header flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
+              <h2 className="flex items-center gap-2.5 text-[13px] font-bold leading-[1.15] tracking-[-0.01em] text-foreground sm:text-[14px]">
                 <span className="h-[2px] w-5 shrink-0 bg-red-true" aria-hidden="true" />
                 {t.booking.title}
               </h2>
