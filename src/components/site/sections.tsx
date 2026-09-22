@@ -330,7 +330,7 @@ export function QuickBooking() {
           La carte est la PREMIÈRE chose visible dans cette zone : pas
           de titre ni d'eyebrow au-dessus, le titre est DANS l'en-tête
           de la carte. */}
-      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-4 sm:px-6 sm:pb-5 lg:px-8 lg:pb-5">
+      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4">
         <Reveal variant="lead">
           {/* Carte premium intégrée — ivoire neutre légèrement chaud,
               bordure fine, ombre douce : elle flotte sur la photographie
@@ -361,29 +361,26 @@ export function QuickBooking() {
         </Reveal>
 
         {/* Réassurance compacte — sous la carte, sur le fond de page.
-            Une seule rangée légère qui condense l'information sans la
-            répéter : deux preuves principales, puis un filet secondaire
-            minuscule. Ce n'est PAS une carte de plus : pas de fond, pas
-            de bordure, juste du texte aéré qui prolonge la carte de
-            réservation vers le reste du récit. */}
+            Une seule rangée légère et condensée : preuves principales puis
+            filet secondaire, sans répétition. */}
         <Reveal delay={120} variant="line">
-          <div className="mt-3 sm:mt-3.5">
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5">
-              <span className="flex items-center gap-2 text-[12px] font-medium leading-5 text-foreground-soft sm:text-[12.5px]">
-                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
+          <div className="mt-2.5 sm:mt-3">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+              <span className="flex items-center gap-1.5 text-[11.5px] font-medium leading-tight text-foreground-soft sm:text-[12px] sm:leading-5">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
                   <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
                 </span>
                 Tarifs transparents · TVA détaillée
               </span>
-              <span className="flex items-center gap-2 text-[12px] font-medium leading-5 text-foreground-soft sm:text-[12.5px]">
-                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
+              <span className="flex items-center gap-1.5 text-[11.5px] font-medium leading-tight text-foreground-soft sm:text-[12px] sm:leading-5">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
                   <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
                 </span>
-                Annulation gratuite jusqu'à 24 h · Assistance 7j/7
+                Annulation gratuite jusqu&apos;à 24 h · Assistance 7j/7
               </span>
             </div>
-            <p className="mt-1.5 text-[10.5px] leading-4 text-foreground-faint">
-              Aucun frais caché · Paiement sécurisé
+            <p className="mt-1 text-[10.5px] leading-tight text-foreground-faint">
+              Aucun frais caché · Sans carte de crédit
             </p>
           </div>
         </Reveal>
@@ -393,45 +390,44 @@ export function QuickBooking() {
 }
 
 // ============================================================
-// TÉMOIGNAGE HERO — déplacé sous la fold, après booking.
-// Avatar à monogramme cerclé d'or + étoiles champagne : un seul avis,
-// mais un avis qui a l'air d'en valoir 250.
+// TÉMOIGNAGE HERO — compact, élégant, fond blanc, ombre discrète.
+// Un avis authentique et vérifié.
 // ============================================================
 export function HeroTestimonial() {
   const { t } = useI18n();
   return (
-    <section className="bg-background pt-0 pb-3 sm:pb-4">
+    <section className="bg-background pt-0 pb-2 sm:pb-2.5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="line">
-          <div className="mx-auto max-w-[600px] rounded-[1rem] border border-border/80 bg-surface px-4 py-2.5 shadow-[var(--shadow-card)] sm:px-5 sm:py-3">
+          <div className="mx-auto max-w-[560px] rounded-xl border border-border/60 bg-white px-3.5 py-2 shadow-[0_1px_3px_rgba(0,0,0,0.03)] sm:px-4 sm:py-2.5">
             {/* Ligne 1 : note + volume d'avis (donnée existante du site). */}
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5">
                 <span className="flex items-center gap-0.5" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-3 w-3 fill-gold text-gold" />
+                    <Star key={i} className="h-2.5 w-2.5 fill-gold text-gold sm:h-3 sm:w-3" />
                   ))}
                 </span>
-                <span className="font-display text-[13px] font-bold leading-none tnum text-foreground">
+                <span className="font-display text-[12.5px] font-bold leading-none tnum text-foreground sm:text-[13px]">
                   4,8/5
                 </span>
               </div>
-              <span className="text-[10px] font-medium leading-none text-foreground-faint tnum">
+              <span className="text-[10px] font-medium leading-none text-foreground-faint tnum sm:text-[10.5px]">
                 250+ avis
               </span>
             </div>
             {/* Ligne 2 : auteur + indicateur de vérification discret. */}
-            <p className="mt-1 flex items-center gap-1 text-[11.5px] font-semibold leading-4 text-foreground">
+            <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold leading-tight text-foreground sm:text-[11.5px]">
               {t.hero.immersive.testimonialName}
               <span className="font-medium text-foreground-faint">·</span>
-              <span className="inline-flex items-center gap-1 text-[10.5px] font-medium text-ok">
+              <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-ok sm:text-[10.5px]">
                 <BadgeCheck className="h-3 w-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 Avis vérifié
               </span>
             </p>
             {/* Ligne 3 : la citation, compacte. */}
-            <blockquote className="mt-1 text-[12.5px] font-medium leading-5 text-foreground-soft">
-              “{t.hero.immersive.testimonialQuote}”
+            <blockquote className="mt-0.5 text-[12px] font-medium leading-snug text-foreground-soft sm:text-[12.5px]">
+              « {t.hero.immersive.testimonialQuote} »
             </blockquote>
           </div>
         </Reveal>
@@ -440,9 +436,9 @@ export function HeroTestimonial() {
   );
 }
 // ============================================================
-// CHIFFRES — bande d'encre à filets. TVA déclassée : n'est plus
-// un gros chiffre, devient disclaimer légal près du CTA.
-// On garde 3 stats réelles : véhicules, catégories, support.
+// CHIFFRES — bande compacte et sobre.
+// 3 stats réelles : véhicules, catégories, assistance.
+// Filets verticaux très subtils, transition fluide vers la flotte.
 // ============================================================
 export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const { t } = useI18n();
@@ -457,19 +453,19 @@ export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
     { value: "7j/7", label: short(t.stats.support) },
   ];
   return (
-    <section className="border-y border-border bg-background">
+    <section className="border-t border-border/40 bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Bande compacte : une seule révélation, trois colonnes séparées
-            par de fins filets verticaux, valeurs en display et libellés en
-            casse normale. Hauteur maîtrisée (~70-80 px sur mobile). */}
+            par de très fins filets verticaux subtils, valeurs en display et libellés en
+            casse normale. Hauteur maîtrisée. */}
         <Reveal variant="line">
-          <dl className="grid grid-cols-3 divide-x divide-border">
+          <dl className="grid grid-cols-3 divide-x divide-border/30">
             {stats.map((s) => (
-              <div key={s.label} className="flex flex-col items-center justify-center px-2 py-3.5 text-center sm:py-4">
-                <dd className="font-display text-[1.4rem] font-extrabold leading-none tracking-[-0.02em] text-foreground tnum sm:text-[1.5rem]">
+              <div key={s.label} className="flex flex-col items-center justify-center px-2 py-2 text-center sm:py-2.5">
+                <dd className="font-display text-[1.25rem] font-bold leading-none tracking-[-0.02em] text-foreground tnum sm:text-[1.35rem]">
                   {s.value}
                 </dd>
-                <dt className="mt-1 text-[11px] font-medium leading-4 text-foreground-soft sm:text-[12px]">
+                <dt className="mt-0.5 text-[10.5px] font-medium leading-tight text-foreground-soft sm:text-[11px]">
                   {s.label}
                 </dt>
               </div>
@@ -546,32 +542,32 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   useAutoAdvanceRail(railRef, shown.length);
 
   return (
-    <section className="section-y bg-background">
+    <section className="bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="lead">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
             <div className="max-w-xl">
               <Eyebrow>{t.fleet.eyebrow}</Eyebrow>
-              <h2 className="arc-section-title mt-2.5 text-foreground">
+              <h2 className="arc-section-title !text-[1.35rem] leading-[1.15] sm:!text-[1.85rem] lg:!text-[2.1rem] mt-1.5 text-foreground">
                 {t.common.fleetPreviewTitle}
               </h2>
-              <p className="mt-3 max-w-lg text-[15px] font-medium leading-7 tracking-[-0.01em] text-foreground-soft">
-                {t.fleet.desc}
+              <p className="mt-1.5 max-w-lg text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-foreground-soft sm:text-[14.5px] sm:leading-6">
+                {t.common.fleetPreviewDesc}
               </p>
             </div>
             <Link
               href="/vehicules"
-              className="link-accent shrink-0 text-[13.5px] sm:mb-1"
+              className="link-accent inline-flex items-center gap-1.5 text-[13px] font-semibold sm:mb-0.5 sm:text-[13.5px]"
             >
               {t.home.allFleet}
-              <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} />
+              <ArrowRight className="rtl-flip h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" strokeWidth={2.2} />
             </Link>
           </div>
         </Reveal>
 
         {shown.length > 0 ? (
           <>
-            <div className="section-gap relative">
+            <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap">
               <div
                 ref={railRef}
                 className="snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
