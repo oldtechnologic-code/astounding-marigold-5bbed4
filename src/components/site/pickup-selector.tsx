@@ -26,7 +26,9 @@ import { cn } from "@/lib/utils";
  * pas quand on change de lieu.
  *
  * AUCUNE IMAGE : ni photo d'aéroport, ni fond. Le site a déjà son hero ;
- * ce bloc est un outil, il doit se lire en un seul écran.
+ * ce bloc est un outil, il doit se lire en un seul écran. (La bannière
+ * promo « Réservations en 2 minutes » n'appartient pas au sélecteur :
+ * elle précède le chapeau dans la même section — voir `PickupSection`.)
  *
  * ACCESSIBILITÉ : `role="tablist"` / `tab` / `tabpanel` — le motif attendu
  * pour un sélecteur à panneau unique. La flèche du CTA est une icône et

@@ -641,7 +641,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
 // ============================================================
 // BANNIÈRE PROMO — « Réservations en 2 minutes »
-// Bloc de conversion inséré juste après la vitrine de flotte.
+// Bloc de conversion qui FAIT PARTIE de la section « LIEU DE PRISE
+// EN CHARGE » : elle ouvre le bloc, et le titre « Votre arrivée,
+// notre priorité » se lit juste en dessous (voir PickupSection).
 //
 // Le message (titre, avantages, logo au smartphone) vit DANS le
 // visuel : aucune superposition HTML de texte, donc rien qui puisse
@@ -656,8 +658,8 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 //     et un liseré de ciel au-dessus du bandeau : titre, chrono,
 //     description, les trois bénéfices, le smartphone, la voiture
 //     et le logo restent entiers, y compris à 320 px. La bannière
-//     suit la flotte de près (pt-1.5) et laisse ~24–32 px avant
-//     la section SIGNATURE (pb-1 + section-y) ;
+//     ouvre la section de prise en charge (padding de section en
+//     haut) et laisse 24–32 px (mb du <figure>) avant son titre ;
 //   · tablette & desktop : affiche PAYSAGE, composition complète,
 //     ratio naturel inchangé.
 //
@@ -770,182 +772,180 @@ export function PromoBanner() {
   }, []);
 
   return (
-    <section
+    /* Affiche centrée, largeur plafonnée : elle reste un bloc de
+        conversion élégant, jamais un plein-cadre écrasant. Le fond
+        encre sous l'image évite tout flash blanc au chargement ;
+        l'ombre est celle des cartes nuit existantes. Le rayon
+        `rounded-2xl` est celui des cartes véhicule.
+        La bannière n'apporte ni <section> ni conteneur propre : elle
+        vit dans le conteneur de la section « LIEU DE PRISE EN CHARGE »
+        (PickupSection), au-dessus du titre. Le `mb` (24/28/32 px) est
+        l'écart entre la bannière et ce titre. */
+    <figure
+      ref={promoFigureRef}
+      data-promo={promo}
       aria-label="Réservations en 2 minutes"
-      className="bg-background pt-1.5 pb-1 sm:pt-2 lg:pt-3"
+      className="promo-banner mx-auto mb-6 w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)] sm:mb-7 lg:mb-8"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Affiche centrée, largeur plafonnée : elle reste un bloc de
-            conversion élégant, jamais un plein-cadre écrasant. Le fond
-            encre sous l'image évite tout flash blanc au chargement ;
-            l'ombre est celle des cartes nuit existantes. Le rayon
-            `rounded-2xl` est celui des cartes véhicule. */}
-        <figure
-          ref={promoFigureRef}
-          data-promo={promo}
-          className="promo-banner mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)]"
-        >
-          {/* Mobile (≤ 639 px) : composition dédiée, cadrée en 16/9
-              (−15 % de hauteur environ) sans réduire la lisibilité.
-              Repère des volets : la bande visible de l'affiche source
-              1536×1024 (y 40→904) → x% = x/15.36, y% = (y−40)/8.64. */}
-          <div className="relative sm:hidden">
-            <Image
-              src={promoBannerMobile}
-              alt={PROMO_ALT}
-              quality={82}
-              sizes="calc(100vw - 32px)"
-              className="aspect-[16/9] w-full object-cover object-[50%_25%] sm:hidden"
-            />
-            {/* Titre blanc « Réservations en » (fenêtres séparées, sans
-                recouvrement : les fonds de repli ne masquent jamais les
-                glyphes voisins). */}
-            <PromoPane
-              art="m"
-              role="title"
-              delay={220}
-              clip="inset(28.01% 55.73% 60.76% 7.75%)"
-              background="#08090b"
-            />
-            <PromoPane
-              art="m"
-              role="title"
-              delay={220}
-              clip="inset(42.36% 84.96% 48.96% 7.62%)"
-              background="#08090b"
-            />
-            {/* « 2 minutes » en rouge, 100ms après le blanc. */}
-            <PromoPane
-              art="m"
-              role="title"
-              delay={320}
-              clip="inset(40.16% 55.66% 48.96% 16.02%)"
-              background="#08090b"
-            />
-            {/* Aiguilles du chrono : double aiguille mobile (verticale +
-                diagonale) autour de la bulle centrale. La fenêtre est un
-                secteur arrondi (disque + éventail) tourné de −17° à +17°
-                ; le pivot est exactement le centre du cadran. */}
-            <PromoPane
-              art="m"
-              role="watch"
-              delay={380}
-              origin="50.91% 38.08%"
-              clip="polygon(49.40% 33.18%, 50.71% 32.88%, 51.32% 32.94%, 52.18% 33.01%, 53.23% 34.36%, 53.88% 36.36%, 54.03% 37.89%, 51.80% 38.81%, 51.16% 39.76%, 50.35% 39.50%, 49.94% 38.23%, 49.72% 37.08%)"
-              background="#070809"
-            />
-            {/* Écran du smartphone (quad en perspective, marges propres
-                aux bords de l'écran — les doigts du décor ne bougent
-                jamais). Interface = logo, carte, coche, texte. */}
-            <PromoPane
-              art="m"
-              role="phone"
-              delay={480}
-              origin="75.31% 64.81%"
-              clip="polygon(63.87% 39.58%, 79.29% 36.81%, 86.52% 88.54%, 71.55% 94.33%)"
-              background="#0a0e12"
-            />
-            {/* Les trois avantages (icône blanche + deux lignes blanches),
-                cascade de 100ms. Le troisième frôle le bord chaud du
-                décor : son fond de repli est un léger dégradé. */}
-            <PromoPane
-              art="m"
-              role="benefit"
-              delay={640}
-              clip="inset(71.41% 83.27% 10.65% 7.68%)"
-              background="#08090b"
-            />
-            <PromoPane
-              art="m"
-              role="benefit"
-              delay={740}
-              clip="inset(71.30% 66.15% 10.65% 23.37%)"
-              background="#0a0b0c"
-            />
-            <PromoPane
-              art="m"
-              role="benefit"
-              delay={840}
-              clip="inset(71.30% 53.45% 10.65% 37.43%)"
-              background="linear-gradient(93deg, #0c0d0d, #2a221e)"
-            />
-          </div>
-          {/* Tablette & desktop : affiche paysage (même message, l'alt
-              est vide pour ne pas doubler la lecture du lecteur d'écran).
-              Repère des voletx : scène 1264×848 → x% = x/12.64,
-              y% = y/8.48. */}
-          <div className="relative hidden sm:block">
-            <Image
-              src={promoBannerDesktop}
-              alt=""
-              aria-hidden="true"
-              quality={82}
-              sizes="(max-width: 1088px) calc(100vw - 48px), 1024px"
-              className="hidden h-auto w-full sm:block"
-            />
-            <PromoPane
-              art="d"
-              role="title"
-              delay={220}
-              clip="inset(26.06% 52.37% 63.21% 4.83%)"
-              background="#0c1014"
-            />
-            <PromoPane
-              art="d"
-              role="title"
-              delay={220}
-              clip="inset(39.27% 86.63% 52.24% 4.59%)"
-              background="#0c1014"
-            />
-            <PromoPane
-              art="d"
-              role="title"
-              delay={320}
-              clip="inset(37.03% 53.80% 52.00% 14.08%)"
-              background="#0c1014"
-            />
-            {/* Aiguille unique (tulipe) du chrono. */}
-            <PromoPane
-              art="d"
-              role="watch"
-              delay={380}
-              origin="52.65% 42.22%"
-              clip="polygon(52.16% 39.48%, 53.24% 39.52%, 54.15% 40.47%, 54.52% 41.73%, 53.69% 42.78%, 53.21% 43.65%, 52.27% 43.77%, 51.61% 42.78%, 51.69% 41.39%, 52.37% 40.62%)"
-              background="#0b1015"
-            />
-            <PromoPane
-              art="d"
-              role="phone"
-              delay={480}
-              origin="82.67% 53.30%"
-              clip="inset(28.07% 9.49% 21.46% 74.84%)"
-              background="#0e1216"
-            />
-            <PromoPane
-              art="d"
-              role="benefit"
-              delay={640}
-              clip="inset(74.06% 83.54% 8.61% 4.43%)"
-              background="#0c1014"
-            />
-            <PromoPane
-              art="d"
-              role="benefit"
-              delay={740}
-              clip="inset(74.06% 67.25% 8.61% 20.73%)"
-              background="#0c1014"
-            />
-            <PromoPane
-              art="d"
-              role="benefit"
-              delay={840}
-              clip="inset(74.06% 52.77% 8.61% 35.05%)"
-              background="#0c1014"
-            />
-          </div>
-        </figure>
+      {/* Mobile (≤ 639 px) : composition dédiée, cadrée en 16/9
+          (−15 % de hauteur environ) sans réduire la lisibilité.
+          Repère des volets : la bande visible de l'affiche source
+          1536×1024 (y 40→904) → x% = x/15.36, y% = (y−40)/8.64. */}
+      <div className="relative sm:hidden">
+        <Image
+          src={promoBannerMobile}
+          alt={PROMO_ALT}
+          quality={82}
+          sizes="calc(100vw - 32px)"
+          className="aspect-[16/9] w-full object-cover object-[50%_25%] sm:hidden"
+        />
+        {/* Titre blanc « Réservations en » (fenêtres séparées, sans
+            recouvrement : les fonds de repli ne masquent jamais les
+            glyphes voisins). */}
+        <PromoPane
+          art="m"
+          role="title"
+          delay={220}
+          clip="inset(28.01% 55.73% 60.76% 7.75%)"
+          background="#08090b"
+        />
+        <PromoPane
+          art="m"
+          role="title"
+          delay={220}
+          clip="inset(42.36% 84.96% 48.96% 7.62%)"
+          background="#08090b"
+        />
+        {/* « 2 minutes » en rouge, 100ms après le blanc. */}
+        <PromoPane
+          art="m"
+          role="title"
+          delay={320}
+          clip="inset(40.16% 55.66% 48.96% 16.02%)"
+          background="#08090b"
+        />
+        {/* Aiguilles du chrono : double aiguille mobile (verticale +
+            diagonale) autour de la bulle centrale. La fenêtre est un
+            secteur arrondi (disque + éventail) tourné de −17° à +17°
+            ; le pivot est exactement le centre du cadran. */}
+        <PromoPane
+          art="m"
+          role="watch"
+          delay={380}
+          origin="50.91% 38.08%"
+          clip="polygon(49.40% 33.18%, 50.71% 32.88%, 51.32% 32.94%, 52.18% 33.01%, 53.23% 34.36%, 53.88% 36.36%, 54.03% 37.89%, 51.80% 38.81%, 51.16% 39.76%, 50.35% 39.50%, 49.94% 38.23%, 49.72% 37.08%)"
+          background="#070809"
+        />
+        {/* Écran du smartphone (quad en perspective, marges propres
+            aux bords de l'écran — les doigts du décor ne bougent
+            jamais). Interface = logo, carte, coche, texte. */}
+        <PromoPane
+          art="m"
+          role="phone"
+          delay={480}
+          origin="75.31% 64.81%"
+          clip="polygon(63.87% 39.58%, 79.29% 36.81%, 86.52% 88.54%, 71.55% 94.33%)"
+          background="#0a0e12"
+        />
+        {/* Les trois avantages (icône blanche + deux lignes blanches),
+            cascade de 100ms. Le troisième frôle le bord chaud du
+            décor : son fond de repli est un léger dégradé. */}
+        <PromoPane
+          art="m"
+          role="benefit"
+          delay={640}
+          clip="inset(71.41% 83.27% 10.65% 7.68%)"
+          background="#08090b"
+        />
+        <PromoPane
+          art="m"
+          role="benefit"
+          delay={740}
+          clip="inset(71.30% 66.15% 10.65% 23.37%)"
+          background="#0a0b0c"
+        />
+        <PromoPane
+          art="m"
+          role="benefit"
+          delay={840}
+          clip="inset(71.30% 53.45% 10.65% 37.43%)"
+          background="linear-gradient(93deg, #0c0d0d, #2a221e)"
+        />
       </div>
-    </section>
+      {/* Tablette & desktop : affiche paysage (même message, l'alt
+          est vide pour ne pas doubler la lecture du lecteur d'écran).
+          Repère des voletx : scène 1264×848 → x% = x/12.64,
+          y% = y/8.48. */}
+      <div className="relative hidden sm:block">
+        <Image
+          src={promoBannerDesktop}
+          alt=""
+          aria-hidden="true"
+          quality={82}
+          sizes="(max-width: 1088px) calc(100vw - 48px), 1024px"
+          className="hidden h-auto w-full sm:block"
+        />
+        <PromoPane
+          art="d"
+          role="title"
+          delay={220}
+          clip="inset(26.06% 52.37% 63.21% 4.83%)"
+          background="#0c1014"
+        />
+        <PromoPane
+          art="d"
+          role="title"
+          delay={220}
+          clip="inset(39.27% 86.63% 52.24% 4.59%)"
+          background="#0c1014"
+        />
+        <PromoPane
+          art="d"
+          role="title"
+          delay={320}
+          clip="inset(37.03% 53.80% 52.00% 14.08%)"
+          background="#0c1014"
+        />
+        {/* Aiguille unique (tulipe) du chrono. */}
+        <PromoPane
+          art="d"
+          role="watch"
+          delay={380}
+          origin="52.65% 42.22%"
+          clip="polygon(52.16% 39.48%, 53.24% 39.52%, 54.15% 40.47%, 54.52% 41.73%, 53.69% 42.78%, 53.21% 43.65%, 52.27% 43.77%, 51.61% 42.78%, 51.69% 41.39%, 52.37% 40.62%)"
+          background="#0b1015"
+        />
+        <PromoPane
+          art="d"
+          role="phone"
+          delay={480}
+          origin="82.67% 53.30%"
+          clip="inset(28.07% 9.49% 21.46% 74.84%)"
+          background="#0e1216"
+        />
+        <PromoPane
+          art="d"
+          role="benefit"
+          delay={640}
+          clip="inset(74.06% 83.54% 8.61% 4.43%)"
+          background="#0c1014"
+        />
+        <PromoPane
+          art="d"
+          role="benefit"
+          delay={740}
+          clip="inset(74.06% 67.25% 8.61% 20.73%)"
+          background="#0c1014"
+        />
+        <PromoPane
+          art="d"
+          role="benefit"
+          delay={840}
+          clip="inset(74.06% 52.77% 8.61% 35.05%)"
+          background="#0c1014"
+        />
+      </div>
+    </figure>
   );
 }
 
@@ -1246,19 +1246,27 @@ export function AdvantagesSection() {
 // Quatre points Rabat–Salé, quatre pilules, un seul panneau dont le
 // contenu est remplacé. Casablanca n'y figure pas : le bloc sert le
 // bassin de l'agence. Le détail vit dans `pickup-selector.tsx`.
+//
+// La bannière promo « Réservations en 2 minutes » FAIT PARTIE de
+// cette section : elle ouvre le bloc, et le titre « Votre arrivée,
+// notre priorité » (chapeau du sélecteur) se lit juste en dessous.
 // ============================================================
 export function PickupSection() {
   return (
     /* Registre SERRÉ : `section-y--tight` divise la respiration de la
-       section par deux (10 / 11 / 14 px selon le palier). Ce bloc n'est
-       pas une section éditoriale : c'est un OUTIL de choix du lieu, et
-       il doit tenir dans un seul écran de téléphone (≈ 380–470 px),
-       chapeau et panneau compris.
+       section par deux (10 / 11 / 14 px selon le palier). Le sélecteur
+       (chapeau, pilules, panneau) reste un OUTIL compact qui doit tenir
+       dans un seul écran de téléphone (≈ 380–470 px) ; la bannière promo
+       qui ouvre la section apporte son propre écart (mb du <figure>).
 
        Ni photo, ni fond : le site a déjà son hero et sa section
        « Signature » pour l'image. Ici, on choisit et on réserve. */
     <section className="section-y section-y--tight bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Bannière promo « Réservations en 2 minutes » — partie
+            intégrante de la section : elle ouvre le bloc, et le titre
+            « Votre arrivée, notre priorité » se lit juste en dessous. */}
+        <PromoBanner />
         <Reveal variant="lead" className="min-w-0">
           <PickupSelector />
         </Reveal>
