@@ -159,7 +159,7 @@ export function Hero() {
   return (
     <section
       ref={parallaxRef}
-      className="relative isolate flex min-h-[560px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]"
+      className="hero relative isolate flex min-h-[560px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[600px] lg:min-h-[680px] xl:min-h-[740px]"
     >
       {/* Photographie — permanente. Le conteneur porte la parallaxe ET la
           photo peinte, le cadre intérieur porte la pose d'ouverture puis
@@ -197,18 +197,16 @@ export function Hero() {
         className="hero-backlight pointer-events-none absolute inset-x-[-20%] top-[16%] h-[64%] lg:inset-x-[6%]"
         aria-hidden="true"
       />
-      {/* Fondu vers la page : la route termine la photographie sans
-          arête et rejoint la lame blanche de la section « Réservez
-          votre véhicule » (fond exact #ffffff). Hauteur ~35 % du héros
-          (clamp 180–320px), dégradé blanc à 4 arrêts atteignant le
-          blanc pur en bas — voir .hero-fade dans globals.css.
-          z-index 10 : au-dessus de la photo, sous le contenu (z-20).
-          L'élément ne capte aucun clic (pointer-events: none) : le
-          bouton Réserver reste accessible. */}
-      <div
-        className="hero-fade pointer-events-none absolute inset-x-0 bottom-0"
-        aria-hidden="true"
-      />
+      {/* Le fondu bas n'est plus une <div> : l'ancien `.hero-fade`
+          (clamp 180–320px, ≈ 35 % du héros) a été SUPPRIMÉ — il
+          couvrait presque la moitié basse de l'image et la rendait
+          floue. Il est remplacé par `.hero::after`, une bande FIXE
+          de 120px collée au tout dernier bas de la photographie,
+          dégradé transparent → #ffffff (le fond exact de la section
+          « Réservez votre véhicule », jeton --color-background).
+          z-index 5 : au-dessus de la photo, sous le contenu (z-20) —
+          le titre, AHMEDREDCAR et le bouton RÉSERVER restent
+          strictement inchangés. Voir globals.css. */}
 
       {/* Contenu — espacement intentionnel sous le header, véhicules préservés */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+28px)] pb-[128px] sm:px-6 sm:pt-[calc(var(--header-h)+36px)] sm:pb-[144px] lg:px-8 lg:pt-[calc(var(--header-h)+48px)] lg:pb-[160px]">
