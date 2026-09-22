@@ -6,6 +6,8 @@ import { revalidatePath } from "next/cache";
  * Invalidation immédiate du cache ISR (appelée par l'application de gestion
  * après création/modification/suppression d'un véhicule ou d'une catégorie).
  * Sans cet appel, les pages se rafraîchissent de toute façon toutes les 60 s.
+ * Les photos ne dépendent pas de cette purge : leur URL est versionnée
+ * (hash du contenu), donc l'optimiseur d'images lâche l'ancienne tout seul.
  */
 export async function POST(req: Request) {
   const url = new URL(req.url);
