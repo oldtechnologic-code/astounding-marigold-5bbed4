@@ -183,10 +183,19 @@ export function useAutoAdvanceRail(
       // Les dernières cartes peuvent être impossibles à cadrer à gauche
       // (pas assez de contenu après elles) : leur cible est alors bornée à
       // la fin du rail, exactement là où le navigateur s'arrêterait.
+      //
+      // `fromRailStart` est mesuré sur la position VISUELLE actuelle de la
+      // carte (donc déjà décalée du défilement courant) : on lui ajoute
+      // `travelled` pour reconstituer la position d'arrêt ABSOLUE. Sans ce
+      // terme, les cibles restaient relatives à la position courante tout
+      // en étant comparées à `travelled` (absolue) : au-delà d'un certain
+      // décalage toutes les cibles tombaient derrière la position courante,
+      // `nextStopTarget` bouclait sur la première — le rail rebouclait
+      // prématurément sans jamais montrer les dernières cartes.
       const targets = items.map((card) => {
         const rect = card.getBoundingClientRect();
         const fromRailStart = rtl ? railRect.right - rect.right : rect.left - railRect.left;
-        const ideal = fromRailStart - padStart;
+        const ideal = travelled + fromRailStart - padStart;
         return Math.min(Math.max(ideal, 0), maxScroll);
       });
 
