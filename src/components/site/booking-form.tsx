@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  BadgePercent,
   Check,
   MapPin,
   Loader2,
@@ -29,6 +30,10 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
+import {
+  FIRST_BOOKING_MIN_DAYS,
+  meetsFirstBookingDuration,
+} from "@/lib/first-reservation";
 import { vehicleOptions, locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
@@ -179,7 +184,13 @@ export function BookingForm({
     const opts = options.join(",");
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}&options=${encodeURIComponent(opts)}`);
+        // `firstReservation=1` : le serveur calcule le prix AVEC la réduction
+        // « première réservation » dès que la durée l'ouvre (3 jours et
+        // plus, -10 % automatiques, aucun code promo). L'éligibilité réelle
+        // du contact (téléphone / e-mail déjà connu ?) est tranchée côté
+        // serveur à l'enregistrement : un client déjà connu part au tarif
+        // normal et aucun -10 % n'apparaît alors dans son dossier.
+        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}&options=${encodeURIComponent(opts)}&firstReservation=1`);
         if (res.ok) {
           const data = await res.json();
           if (!cancelled) {
@@ -312,6 +323,21 @@ export function BookingForm({
 
   const selectedOptionDetails = useMemo(() => options.map((o) => vehicleOptions.find((x) => x.id === o)).filter(Boolean) as { id: string; label: string; pricePerDayHT: number }[], [options]);
 
+  /* RÉDUCTION « PREMIÈRE RÉSERVATION » — affichage. Le serveur renvoie
+     `firstBookingDiscount` dès que la durée de la période ouvre l'offre
+     (3 jours et plus, -10 % automatiques, aucun code promo) : le badge,
+     les prix barrés et les lignes de récapitulatif suivent ce calcul.
+     L'éligibilité réelle du contact est vérifiée par le serveur au moment
+     de l'enregistrement. */
+  const discountApplied = price?.firstBookingDiscount === true;
+  const discountMissingLabel =
+    price && !meetsFirstBookingDuration(price.days)
+      ? t.booking.discountMissingDays.replace(
+          "{n}",
+          String(FIRST_BOOKING_MIN_DAYS - price.days),
+        )
+      : null;
+
   const today = toDateInput(new Date());
   const lastStep = WIZARD_STEPS.length - 1;
 
@@ -394,6 +420,33 @@ export function BookingForm({
                 Disponibilité en direct
               </span>
             </div>
+
+            {/* RÉDUCTION « PREMIÈRE RÉSERVATION » — l'état de l'offre pour
+                la durée choisie : appliquée (-10 %, prix d'origine barré à
+                côté du nouveau prix) ou jours manquants. La CONDITION des
+                3 jours n'est écrite que sur la carte « Nos véhicules » de
+                l'accueil ; ici, seul l'état de l'offre s'affiche. */}
+            {price && discountApplied && (
+              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ok-border bg-ok-bg px-3.5 py-2.5 text-[12.5px] font-semibold text-ok">
+                <span className="inline-flex items-center gap-1.5">
+                  <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                  {t.booking.discountBadge}
+                </span>
+                {price.totalTTCBeforeDiscount != null && (
+                  <span className="tnum inline-flex items-center gap-1.5">
+                    <s className="font-medium opacity-75">{formatMAD(price.totalTTCBeforeDiscount)}</s>
+                    <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+                    <span>{formatMAD(price.totalTTC)}</span>
+                  </span>
+                )}
+              </div>
+            )}
+            {discountMissingLabel && (
+              <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-semibold text-gold-deep">
+                <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                {discountMissingLabel}
+              </p>
+            )}
 
             <div className="space-y-4">
               {/* Prise en charge — carte alignée date + heure */}
@@ -702,9 +755,26 @@ export function BookingForm({
                   <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />Durée</span>
                   <span className="font-bold text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? "jours" : "jour"}` : "—"}</span>
                 </div>
+                {/* Réduction première réservation — la ligne demandée dans le
+                    récapitulatif de l'étape « Confirmation ». Elle ne peut
+                    apparaître que si le calcul porte réellement la remise. */}
+                {price?.firstBookingDiscount && (
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
+                    <span className="flex items-center gap-1.5 font-semibold text-ok">
+                      <BadgePercent className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+                      {t.booking.discountLine}
+                    </span>
+                    <span className="font-bold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0)}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
                   <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</span>
-                  <span className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
+                  <span className="flex items-baseline gap-2">
+                    {price?.totalTTCBeforeDiscount != null && (
+                      <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
+                    )}
+                    <span className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
+                  </span>
                 </div>
               </div>
 
@@ -806,6 +876,15 @@ export function BookingForm({
                     <dt className="text-foreground-faint">Options HT</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.optionsHT)}</dd>
                   </div>
+                  {/* Réduction première réservation : elle n'apparaît que si
+                      le calcul serveur porte la remise (première réservation
+                      + 3 jours et plus). */}
+                  {price.firstBookingDiscount && (
+                    <div className="flex items-baseline justify-between gap-3">
+                      <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
+                      <dd className="font-semibold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0)}</dd>
+                    </div>
+                  )}
                   {selectedOptionDetails.length > 0 && (
                     <dd className="flex flex-wrap gap-1.5">
                       {selectedOptionDetails.map((o) => (<span key={o.id} className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-foreground-soft">{optionLabel(o.id, t)} · +{formatMAD(o.pricePerDayHT)}/j</span>))}
@@ -817,7 +896,12 @@ export function BookingForm({
                   </div>
                   <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-gradient-to-r from-transparent via-gold-soft/30 to-gold-soft/50">
                     <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</dt>
-                    <dd className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-red-deep tnum">{formatMAD(price.totalTTC)}</dd>
+                    <dd className="flex items-baseline gap-2">
+                      {price.totalTTCBeforeDiscount != null && (
+                        <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
+                      )}
+                      <span className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-red-deep tnum">{formatMAD(price.totalTTC)}</span>
+                    </dd>
                   </div>
                 </dl>
 

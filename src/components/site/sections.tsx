@@ -24,6 +24,12 @@ import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
 import brandLogo from "@public/new-logo.png";
+// Photo officielle de la flotte 2026 (section « Nos véhicules ») : les cinq
+// véhicules de l'agence — Opel Corsa grise, Peugeot noire, Peugeot grise,
+// Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
+// texte ni logo incrusté (les textes de la photo sont posés en HTML).
+// Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
+import fleetPhoto2026 from "@public/flotte/flotte-2026-a.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -53,7 +59,7 @@ import { FleetSearchForm } from "@/components/site/fleet-search";
 import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard, VehicleImage } from "@/components/site/vehicle-card";
+import { VehicleCard } from "@/components/site/vehicle-card";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -62,13 +68,10 @@ import { useHeroParallax } from "@/components/site/use-hero-parallax";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
-import {
-  BRAND_SIGNATURE,
-  BrandSignatureLine,
-} from "@/components/ui/brand-signature";
+import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
-import { cn, vehicleSlug } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 
 function categoryIcon(name: string): LucideIcon {
@@ -1113,235 +1116,174 @@ export function PromoBanner() {
 }
 
 // ============================================================
-// SIGNATURE — le moment cinématographique.
-// Le fond reste le blanc unique du site : la scène est portée PAR
-// LE GRAND CADRE DE PRÉSENTATION DE LA FLOTTE, pleine largeur
-// (photo officielle des 3 voitures — celle importée pour le
-// Renault Mégane, relue depuis la même donnée que sa carte).
+// NOS VÉHICULES — la vitrine et l'offre (ex-section « SIGNATURE »).
+// Un seul bloc, deux registers : la PHOTO DE LA FLOTTE 2026 (les cinq
+// véhicules de l'agence devant un décor rabatis, textes posés en HTML —
+// jamais cuits dans l'image) et la CARTE D'ENCRE qui porte le prix
+// d'appel et l'offre de bienvenue. La photo et la carte partagent le
+// même cadre arrondi (`rounded-2xl`, coupe nette entre les deux) et
+// forment visuellement UN seul objet.
+//
+// La section ne dit que trois choses : voici les voitures, voici le
+// prix de départ, voici l'offre. Aucune pastille d'avantages, aucune
+// répétition des sections voisines.
 // ============================================================
 
-// Tarif d'appel affiché sur le cadre de présentation (consigne de
-// l'agence : « à partir de 300 MAD / jour »). Volontairement fixe :
-// c'est un prix d'appel commercial, pas le tarif d'une catégorie.
+// Tarif d'appel affiché sous l'offre (consigne de l'agence : « à partir
+// de 300 MAD / jour »). Volontairement fixe : c'est un prix d'appel
+// commercial, pas le tarif d'une catégorie.
 const FLEET_FROM_PRICE = 300;
 
 /**
- * TITRE DE L'AFFICHE — « Découvrez nos offres exceptionnelles. »
+ * SECTION « NOS VÉHICULES » — l'en-tête, la photo, la carte d'offre.
  *
- * Deux gestes, jamais plus :
- *   1. l'ENTRÉE — le titre se pose (fondu, montée de 14 px, interlettre
- *      qui se resserre) au moment où il entre dans le champ, une seule
- *      fois. Le déclencheur est le titre lui-même : le cadre peut être
- *      visible depuis longtemps, l'apparition reste juste à propos ;
- *   2. le FIL DE CHAMPAGNE — un éclat d'or traverse lentement le texte
- *      et revient toutes les sept secondes environ (voir `.sig-title`,
- *      `globals.css`) : c'est lui qui retient l'œil sur l'affiche.
+ * EN-TÊTE — l'Eyebrow « NOS VÉHICULES » (majuscules, interlettre, trait
+ * bordeaux à gauche : la grammaire de toutes les sections du site), puis
+ * le titre sur DEUX lignes : le nom « AHMED RED CAR » (l'orthographe
+ * exacte du logo : trois mots, sans S final ; `dir="ltr"` garde l'ordre
+ * latin des mots même en arabe) au rouge de la charte, et la devise en
+ * grand dans l'encre du titre. Le sous-titre reste générique.
  *
- * Le texte reste du TEXTE (sélectionnable, lu par les lecteurs d'écran,
- * traduit) : rien n'est découpé en mots ou en lettres.
+ * LA PHOTO ET LA CARTE forment UN SEUL BLOC : le même `rounded-2xl`
+ * (jeton cartes du site) englobe les deux, la coupe entre elles est
+ * nette — un objet, pas deux cartes empilées.
+ *
+ *   · La photo est un FICHIER STATIQUE (public/flotte/ — importé plus
+ *     haut) : les cinq véhicules 2026 de l'agence, plaques floutées à
+ *     la source, AUCUN texte ni logo incrusté. La légende (« Notre
+ *     flotte ») est posée EN HTML dans le coin bas-DÉPART (bas-droite
+ *     en arabe via `start`/inset logiques) : traduite, sélectionnable,
+ *     repositionnable. Un dégradé sombre de 90 px (transparent → noir
+ *     à 70 %) porte son contraste — vertical, donc identique en RTL.
+ *
+ *   · La carte d'offre, fond noir : sourcil rose/rouge levé (`red-lift`,
+ *     la teinte « sur encre » de la charte), titre de l'offre, ligne de
+ *     conditions, puis le prix d'appel et le CTA « Voir toute la
+ *     flotte » (dégradé bordeaux satiné `btn-satin`, bordure rouge,
+ *     pilule — le style des actions principales). Sous 360 px, le
+ *     bouton passe SOUS le prix, en pleine largeur ; sa hauteur reste
+ *     ≥ 44 px (cible tactile) à toute largeur.
+ *
+ * RTL — les utilitaires logiques (`start`, `ms`, `rtl-flip`, flexbox)
+ * portent toute la symétrie : la légende passe bas-droite, le bloc
+ * prix s'inverse, la flèche du bouton pointe vers la gauche. Rien à
+ * retourner à la main.
  */
-function FleetCardHeadline({ text }: { text: string }) {
-  const ref = useRef<HTMLHeadingElement | null>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    // Environnement sans IntersectionObserver : le titre est là, simplement.
-    if (typeof IntersectionObserver === "undefined") {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.3 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <h3 ref={ref} data-visible={visible ? "true" : "false"} className="sig-title">
-      {text}
-    </h3>
-  );
-}
-
-/**
- * CADRE DE PRÉSENTATION DE LA FLOTTE — « Découvrez nos offres
- * exceptionnelles. »
- * Une affiche, pas une fiche véhicule : ni caractéristiques (automatique,
- * places, carburant…) ni lien vers un modèle — la photo présente toute la
- * flotte.
- *
- * CADRAGE — la photo officielle (les 3 voitures ET le logo à droite) est
- * affichée ENTIÈRE : le cadre adopte le RATIO NATUREL de la photo (mesuré
- * au chargement), jamais l'inverse. Plus de `object-cover` qui rognait
- * les voitures et le logo sur mobile comme sur desktop — et aucun
- * compromis qualité : l'image reste à sa définition d'origine, sans
- * étirement ni mise à l'échelle forcée.
- *
- * Les textes vivent SOUS la photo (et non plus en surimpression) : ils ne
- * recouvrent jamais la flotte, et restent parfaitement lisibles sur le
- * fond d'encre du carton. Sans photo (préview hors-ligne, base
- * injoignable), le cadre reste une affiche de nuit avec le monogramme.
- */
-function FleetPresentationCard({ photo }: { photo: PublicVehicle | null }) {
+export function SignatureSection() {
   const { t } = useI18n();
-  // Ratio naturel de la photo (largeur ÷ hauteur), mesuré au chargement.
-  // Avant mesure (squelette), le cadre propose un 16/9 neutre.
-  const [ratio, setRatio] = useState<number | null>(null);
-
-  return (
-    <div className="card-vehicle--night relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[linear-gradient(160deg,#17171b_0%,#101013_60%,#0b0b0d_100%)] shadow-[var(--shadow-card-night)]">
-      {/* Photo — exactement la même donnée que la carte Peugeot 208__2/3 :
-          si la photo change dans l'application de gestion, le cadre la
-          reflète automatiquement (≤ 60 s). Le bloc photo prend le ratio
-          naturel de l'image : `object-contain` n'a alors rien à rogner
-          (contenance = couverture pile à ce ratio) — les 3 voitures et le
-          logo restent entiers, à toute largeur d'écran. */}
-      <div
-        className="card-vehicle__media relative w-full"
-        style={{ aspectRatio: (ratio ?? 16 / 9).toFixed(4) }}
-      >
-        {photo ? (
-          <VehicleImage
-            vehicle={photo}
-            className="absolute inset-0 bg-transparent"
-            imgClassName="object-contain object-center"
-            sizes="(max-width: 1280px) 100vw, 1216px"
-            quality={82}
-            alt={t.home.fleetPhotoAlt}
-            onMeasure={(w, h) => {
-              if (w > 0 && h > 0) setRatio(w / h);
-            }}
-          />
-        ) : (
-          <div className="absolute inset-0 bg-[linear-gradient(160deg,#17171b_0%,#101013_60%,#0b0b0d_100%)]">
-            <div
-              className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_26%_22%,#ffffff_0,transparent_46%)]"
-              aria-hidden="true"
-            />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-              <span className="font-display text-[3.25rem] font-extrabold uppercase leading-none tracking-[0.1em] text-ivory/90">
-                AR
-              </span>
-              <span className="h-px w-10 bg-red/70" aria-hidden="true" />
-            </div>
-          </div>
-        )}
-      </div>
-
-      <span
-        className="pointer-events-none absolute inset-0 z-[3] rounded-2xl ring-1 ring-inset ring-white/[0.06]"
-        aria-hidden="true"
-      />
-
-      {/* Textes — grands, clairs, contrastés, SOUS la photo : le titre et
-          le prix ne couvrent ni les voitures ni le logo. La taille du
-          titre est réglée dans `.sig-title` (globals.css) pour que la
-          phrase tienne dans le cadre sur une ou deux lignes, jamais
-          davantage — et jamais tronquée. */}
-      <div className="relative z-10 flex flex-col gap-4 border-t border-white/[0.08] p-5 sm:p-7 lg:p-8">
-        {/* Signature de marque — en tête du carton, au-dessus du titre :
-            c'est le timbre de l'agence posé sur son affiche. */}
-        <BrandSignature align="start" night />
-        <FleetCardHeadline text={t.home.fleetCardTitle} />
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-          <p>
-            <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory/70">
-              {t.common.from}
-            </span>
-            <span className="mt-1.5 flex items-baseline gap-1.5">
-              <span className="tnum font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-ivory sm:text-[2rem]">
-                {formatMAD(FLEET_FROM_PRICE)}
-              </span>
-              <span className="text-[12px] font-medium text-ivory/60">
-                {t.home.fleetCardPerDay}
-              </span>
-            </span>
-          </p>
-          {/* Pastille d'appel : anneau champagne qui pulse lentement et
-              balayage de lumière toutes les six secondes — de quoi
-              remarquer le bouton sans jamais qu'il clignote. */}
-          <span className="sig-cta">
-            <Link
-              href="/vehicules"
-              className="sig-cta__btn btn-satin group inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-gold/35 transition-all duration-300 ease-out hover:-translate-y-px hover:shadow-[0_12px_24px_-12px_rgba(201,164,76,0.35)] hover:ring-gold/60 sm:px-5 sm:py-2.5 sm:text-[13.5px]"
-            >
-              <span className="sig-cta__sheen" aria-hidden="true" />
-              {t.home.allFleet}
-              <ArrowRight
-                className="rtl-flip h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </Link>
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t } = useI18n();
-  const liveVehicles = useLiveVehicles(vehicles);
-  // Photo portée par la fiche Peugeot 208__2/3 indiquée par l'agence.
-  // Même slug que sa page publique : tolère les séparateurs de saisie,
-  // sans sélectionner par erreur une autre 208. Cette photo reste liée
-  // à la fiche véhicule dans l'application de gestion.
-  const fleetPhoto = useMemo(
-    () => liveVehicles.find(
-      (v) => vehicleSlug(v) === "peugeot-208-2-3" && !!v.imageUrl,
-    ) ?? null,
-    [liveVehicles],
-  );
-
-  if (liveVehicles.length === 0) return null;
 
   return (
     <section className="relative isolate overflow-hidden bg-background">
       <div className="section-y relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ——— EN-TÊTE DE SECTION ——— */}
         <Reveal variant="lead">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <div className="max-w-2xl">
-              <Eyebrow>{t.home.signature}</Eyebrow>
-              <h2 className="arc-section-title mt-2.5 text-foreground">
-                {/* Signature de marque EN LIGNE, juste avant la devise : le
-                    nom au rouge de la charte (celui des titres de section),
-                    la devise dans l'encre du titre. Fond clair = rouge du
-                    thème ; sur les fonds sombres (photo du carton), c'est le
-                    verrou `.sig-lockup--night` qui écrit. */}
-                <BrandSignatureLine />
-              </h2>
-              <p className="arc-lede mt-2">{t.home.topOfFleetDesc}</p>
-            </div>
-            <p className="hidden items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-deep sm:mb-1 sm:flex">
-              <span className="h-[2px] w-6 shrink-0 bg-gold/60" aria-hidden="true" />
-              {t.home.topOfFleet}
-            </p>
-          </div>
+          <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
+          <h2 className="mt-2.5 text-foreground">
+            {/* Ligne 1 — le nom, orthographe du LOGO (3 mots, sans S
+                final), au rouge de la charte. `dir="ltr"` : l'ordre des
+                mots reste latin en arabe, l'alignement suit le flux. */}
+            <span
+              dir="ltr"
+              className="block text-[22px] font-bold leading-tight tracking-[0.02em] text-red"
+            >
+              {t.home.vehiclesBrand}
+            </span>
+            {/* Ligne 2 — la devise, en grand, dans l'encre du titre. */}
+            <span className="mt-1 block font-display text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.12] tracking-[-0.02em]">
+              {t.home.vehiclesTitle}
+            </span>
+          </h2>
+          <p className="mt-2 max-w-xl text-[14px] font-medium leading-snug tracking-[-0.01em] text-foreground-soft sm:text-[15px]">
+            {t.home.vehiclesSubtitle}
+          </p>
         </Reveal>
 
-        {/* L'affiche de flotte seule, PLEINE LARGEUR : un seul geste,
-            une scène — pas une grille de cartes. */}
+        {/* ——— LE BLOC : photo + carte d'offre, un seul cadre ——— */}
         <div className="section-gap">
           <Reveal variant="card">
-            <FleetPresentationCard photo={fleetPhoto} />
+            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-ink shadow-[var(--shadow-card-night)]">
+              {/* PHOTO — la légende est posée en HTML (jamais cuite dans
+                  l'image), sur un dégradé sombre de 90 px. */}
+              <div className="relative">
+                <Image
+                  src={fleetPhoto2026}
+                  alt={t.home.fleetPhotoAlt}
+                  width={1376}
+                  height={768}
+                  sizes="(max-width: 1280px) 100vw, 1216px"
+                  quality={82}
+                  className="h-auto w-full"
+                />
+                {/* Dégradé — transparent → noir à 70 %, 90 px de haut :
+                    vertical, donc identique en RTL. */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[90px] bg-[linear-gradient(180deg,rgba(8,8,10,0)_0%,rgba(8,8,10,0.7)_100%)]"
+                  aria-hidden="true"
+                />
+                {/* Légende — coin bas-DÉPART (bas-droite en arabe),
+                    marge 12 px. Aucune autre écriture sur la photo. */}
+                <div className="absolute inset-x-0 bottom-0 z-10 p-3">
+                  <p className="text-[15px] font-bold leading-tight text-white">
+                    {t.home.vehiclesPhotoTitle}
+                  </p>
+                  <p className="mt-0.5 text-[14px] leading-tight text-white/90">
+                    {t.home.vehiclesPhotoSub}
+                  </p>
+                </div>
+              </div>
+
+              {/* CARTE D'OFFRE — fond noir, même cadre que la photo :
+                  elle forme un seul bloc avec elle. */}
+              <div className="bg-ink p-5 sm:p-7">
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
+                  {t.home.offerKicker}
+                </p>
+                <h3 className="mt-2 max-w-[26ch] font-display text-[clamp(1.25rem,5.2vw,1.5rem)] font-extrabold leading-tight tracking-[-0.02em] text-white">
+                  {t.home.offerTitle}
+                </h3>
+                <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-on-night-soft">
+                  {t.home.offerTerms}
+                </p>
+
+                {/* Prix d'appel + CTA — côte à côte dès 360 px ; en
+                    dessous, le bouton passe SOUS le prix, en pleine
+                    largeur (le point de rupture DEMANDÉ). Hauteur du
+                    bouton ≥ 44 px à toute largeur. */}
+                <div className="mt-4 flex flex-col gap-3 min-[360px]:flex-row min-[360px]:items-end min-[360px]:justify-between min-[360px]:gap-6">
+                  <p className="shrink-0">
+                    <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory/70">
+                      {t.common.from}
+                    </span>
+                    <span className="mt-1.5 flex items-baseline gap-1.5">
+                      <span className="tnum font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-ivory sm:text-[2rem]">
+                        {formatMAD(FLEET_FROM_PRICE)}
+                      </span>
+                      <span className="text-[12px] font-medium text-ivory/60">
+                        {t.home.fleetCardPerDay}
+                      </span>
+                    </span>
+                  </p>
+                  <Link
+                    href="/vehicules"
+                    className="btn-satin group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-red-photo/50 px-5 py-2.5 text-[13px] font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-px min-[360px]:w-auto"
+                  >
+                    {t.home.allFleet}
+                    <ArrowRight
+                      className="rtl-flip h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
+                      strokeWidth={2.2}
+                      aria-hidden="true"
+                    />
+                  </Link>
+                </div>
+              </div>
+            </div>
           </Reveal>
         </div>
       </div>
     </section>
   );
 }
+
 
 // ============================================================
 // POURQUOI AHMED RED CAR — registre à filets, pas un empilement

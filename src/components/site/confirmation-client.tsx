@@ -5,6 +5,7 @@ import { CircleCheck, Calendar, MapPin, Car, Clock, Phone, FileCheck2 } from "lu
 import { useI18n } from "@/components/site/i18n-provider";
 import { formatMAD, formatDateShort, formatDateTime } from "@/lib/format";
 import { vehicleOptions } from "@/lib/content";
+import { readFirstBookingDiscount } from "@/lib/first-reservation";
 import { Button } from "@/components/ui/button";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
@@ -172,6 +173,10 @@ function PricingDetail({ reservation, selected, t }: { reservation: any; selecte
       return 0;
     }
   })();
+  // Réduction « première réservation » (-10 % automatiques, aucun code
+  // promo) : le marqueur posé à l'enregistrement dit si la remise porte
+  // sur CE dossier — et fournit son montant et le prix d'origine barré.
+  const discount = readFirstBookingDiscount(reservation.options);
   const vehicleHT = reservation.subtotalHT - optionsHT;
 
   return (
@@ -196,13 +201,24 @@ function PricingDetail({ reservation, selected, t }: { reservation: any; selecte
           </div>
         </>
       )}
+      {discount && (
+        <div className="flex items-baseline justify-between gap-3">
+          <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
+          <dd className="font-semibold tabular-nums text-ok">-{formatMAD(discount.ht)}</dd>
+        </div>
+      )}
       <div className="flex items-baseline justify-between gap-3">
         <dt className="text-foreground-faint">{t.booking.tva}</dt>
         <dd className="tabular-nums text-foreground-soft">{formatMAD(reservation.tvaAmount)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
         <dt className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">{t.confirmation.totalTTC}</dt>
-        <dd className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{formatMAD(reservation.totalTTC)}</dd>
+        <dd className="flex items-baseline gap-2">
+          {discount?.totalTTCBeforeDiscount != null && (
+            <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount)}</s>
+          )}
+          <span className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{formatMAD(reservation.totalTTC)}</span>
+        </dd>
       </div>
     </dl>
   );

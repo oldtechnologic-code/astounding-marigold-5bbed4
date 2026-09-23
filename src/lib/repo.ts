@@ -1,6 +1,11 @@
 import { q, qOne } from "./db";
 import { isVehicleBookable } from "./vehicle-status";
 import {
+  FIRST_BOOKING_MIN_DAYS,
+  FIRST_BOOKING_FLAG_KEY,
+  applyFirstBookingDiscount,
+} from "./first-reservation";
+import {
   categoriesSeed,
   vehiclesSeed,
   agencySeed,
@@ -616,6 +621,70 @@ function parseOptionsIds(options: string | null | undefined): string[] {
   return [];
 }
 
+/**
+ * Normalise un numéro de téléphone pour la comparaison : chiffres seuls,
+ * préfixe international et 0 initial retirés. « +212 6 61 41 27 59 »,
+ * « 00212661412759 » et « 0661412759 » convergent vers la même finale.
+ */
+export function normalizePhone(phone: string | null | undefined): string {
+  const digits = (phone ?? "").replace(/\D/g, "");
+  return digits.replace(/^0+/, "").replace(/^212/, "");
+}
+
+/**
+ * Le client (identifié par téléphone OU e-mail) a-t-il déjà une réservation ?
+ *
+ * Détection de la PREMIÈRE réservation — utilisée par la réduction
+ * automatique de -10 % (dès 3 jours, aucun code promo). Une réservation
+ * « pending », « confirmed » ou « active » compte comme existante ; les
+ * annulées et refusées n'empêchent pas l'offre.
+ *
+ * Le téléphone est comparé par FINALE normalisée (9 derniers chiffres) :
+ * les saisies +212… / 00212… / 06… d'un même numéro convergent. L'e-mail
+ * est comparé insensible à la casse. Repli démo identique sur le store
+ * local quand la base est injoignable.
+ */
+export async function clientHasPriorReservation(contact: {
+  phone?: string | null;
+  email?: string | null;
+}): Promise<boolean> {
+  const suffix = normalizePhone(contact.phone).slice(-9);
+  const email = (contact.email ?? "").trim().toLowerCase();
+  if (!suffix && !email) return false;
+
+  try {
+    const rows = await q<{ id: string }>(
+      `SELECT c.id AS id
+       FROM "Client" c
+       JOIN "Reservation" r ON r."clientId" = c.id
+       WHERE r.status IN ('pending','confirmed','active')
+         AND (
+           ($1 <> '' AND right(regexp_replace(c.phone, '[^0-9]', '', 'g'), 9) = $1)
+           OR ($2 <> '' AND lower(c.email) = $2)
+         )
+       LIMIT 1`,
+      [suffix, email]
+    );
+    return rows.length > 0;
+  } catch {
+    // Repli démo (préview hors-ligne) : mêmes règles sur le store local.
+    for (const c of demoStore.clients.values()) {
+      const phoneMatch = !!suffix && normalizePhone(c.phone).endsWith(suffix);
+      const emailMatch = !!email && (c.email ?? "").trim().toLowerCase() === email;
+      if (!(phoneMatch || emailMatch)) continue;
+      for (const r of demoStore.reservations.values()) {
+        if (
+          r.clientId === c.id &&
+          ["pending", "confirmed", "active"].includes(r.status)
+        ) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+}
+
 export async function createReservation(input: BookingInput): Promise<PublicReservation> {
   const vehicle = await getVehicleById(input.vehicleId);
   if (!vehicle) throw new Error("Véhicule introuvable");
@@ -635,6 +704,22 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
   const optionsIds = parseOptionsIds(input.options);
   const pricing = computePricing(vehicle.category, startDate, endDate, optionsIds);
 
+  // 2bis) RÉDUCTION « PREMIÈRE RÉSERVATION » — -10 % automatiques,
+  // aucun code promo : conditions = première réservation du client
+  // (téléphone ou e-mail déjà connu ?) ET durée d'au moins 3 jours.
+  // La réduction porte sur le total HT, TVA recalculée dessus ; les
+  // colonnes de réservation reçoivent les montants FINAUX et le marqueur
+  // (montants + prix d'origine) vit dans le JSON `options` pour le
+  // récapitulatif de confirmation.
+  const priorReservation = await clientHasPriorReservation({
+    phone: input.phone,
+    email: input.email,
+  });
+  const firstBookingDiscount = !priorReservation && pricing.days >= FIRST_BOOKING_MIN_DAYS;
+  const finalPricing = firstBookingDiscount
+    ? applyFirstBookingDiscount(pricing)
+    : pricing;
+
   // 3) Client (trouver par téléphone/CIN ou créer)
   const client = await findOrCreateClient(input);
   if (!client) throw new Error("Impossible d'identifier le client");
@@ -648,7 +733,14 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
   }
 
   // 4) Enregistrer la réservation + notification
-  const reservation = await persistReservation(input, vehicle, client, pricing, optionsIds);
+  const reservation = await persistReservation(
+    input,
+    vehicle,
+    client,
+    finalPricing,
+    optionsIds,
+    firstBookingDiscount,
+  );
   return reservation;
 }
 
@@ -791,7 +883,10 @@ async function persistReservation(
   vehicle: PublicVehicle,
   client: PublicClient,
   pricing: PricingResult,
-  optionsIds: string[]
+  optionsIds: string[],
+  // Réduction « première réservation » appliquée au calcul ? (-10 % auto,
+  // dès 3 jours, client sans réservation antérieure — aucun code promo.)
+  firstBookingDiscount = false,
 ): Promise<PublicReservation> {
   try {
     // Référence robuste et unique (compteur + retry)
@@ -808,6 +903,16 @@ async function persistReservation(
       ids: optionsIds,
       options: optionDetails,
       optionsHT: pricing.optionsHT,
+      // Marqueur de la réduction « première réservation » : le récapitulatif
+      // de confirmation relit ces champs pour afficher la ligne de remise,
+      // son montant et le prix d'origine barré.
+      ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
+        ? {
+            [FIRST_BOOKING_FLAG_KEY]: true,
+            firstBookingDiscountHT: pricing.firstBookingDiscountHT,
+            totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
+          }
+        : {}),
       pickupLocation: input.pickupLocation ?? null,
       dropoffLocation: input.dropoffLocation ?? null,
       licenseNumber: input.licenseNumber ?? null,
@@ -888,6 +993,14 @@ async function persistReservation(
       ids: optionsIds,
       options: demoOptionDetails,
       optionsHT: pricing.optionsHT,
+      // Même marqueur de réduction que le chemin SQL (préview hors-ligne).
+      ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
+        ? {
+            [FIRST_BOOKING_FLAG_KEY]: true,
+            firstBookingDiscountHT: pricing.firstBookingDiscountHT,
+            totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
+          }
+        : {}),
       pickupLocation: input.pickupLocation ?? null,
       dropoffLocation: input.dropoffLocation ?? null,
       licenseNumber: input.licenseNumber ?? null,

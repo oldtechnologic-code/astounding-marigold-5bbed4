@@ -73,11 +73,19 @@ export interface Dictionary {
   /** Libellés propres à la page d'accueil (aucune donnée commerciale). */
   home: {
     available: string;
-    signature: string;
-    topOfFleet: string;
-    topOfFleetDesc: string;
-    /** Cadre de présentation de la flotte (photo des 3 véhicules). */
-    fleetCardTitle: string;
+    /** Section « NOS VÉHICULES » (ex-« Signature ») : en-tête, photo de la
+     *  flotte et carte d'offre de bienvenue. `vehiclesBrand` porte la même
+     *  orthographe que le logo : 3 mots, sans S final. */
+    vehiclesEyebrow: string;
+    vehiclesBrand: string;
+    vehiclesTitle: string;
+    vehiclesSubtitle: string;
+    vehiclesPhotoTitle: string;
+    vehiclesPhotoSub: string;
+    offerKicker: string;
+    offerTitle: string;
+    offerTerms: string;
+    /** Cadre de présentation de la flotte (photo des véhicules 2026). */
     fleetCardPerDay: string;
     fleetPhotoAlt: string;
     locations: string;
@@ -357,6 +365,12 @@ export interface Dictionary {
     days: string;
     estimatedDeposit: string;
     returned: string;
+    /** RÉDUCTION « PREMIÈRE RÉSERVATION » — -10 % automatiques (dès 3 jours,
+     *  identifiée par téléphone ou e-mail, AUCUN code promo). `{n}` est le
+     *  nombre de jours manquants (1 ou 2). */
+    discountBadge: string;
+    discountMissingDays: string;
+    discountLine: string;
     /** Assistant de réservation : étapes et navigation. */
     wizard: {
       locations: string;
@@ -503,13 +517,17 @@ export const fr: Dictionary = {
   },
   home: {
     available: "Disponibles",
-    signature: "Signature",
-    topOfFleet: "Notre flotte",
-    topOfFleetDesc:
-      "Des véhicules modernes pour tous vos déplacements à Rabat–Salé.",
-    fleetCardTitle: "Découvrez nos offres exceptionnelles.",
+    vehiclesEyebrow: "Nos véhicules",
+    vehiclesBrand: "AHMED RED CAR",
+    vehiclesTitle: "La route, c'est nous.",
+    vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
+    vehiclesPhotoTitle: "Notre flotte",
+    vehiclesPhotoSub: "Citadines prêtes à partir",
+    offerKicker: "Offre exceptionnelle",
+    offerTitle: "-10 % sur votre première réservation.",
+    offerTerms: "Dès 3 jours de location · Offre valable sur notre site.",
     fleetCardPerDay: "/ jour",
-    fleetPhotoAlt: "La flotte AHMED RED CARS — véhicules modernes à Rabat-Salé",
+    fleetPhotoAlt: "La flotte AHMED RED CAR — Opel Corsa, Peugeot, Seat et Volkswagen T-Roc 2026",
     locations: "Lieux de prise en charge",
     guarantees: "Garanties",
     guaranteeItems: [
@@ -850,6 +868,9 @@ export const fr: Dictionary = {
     days: "jours",
     estimatedDeposit: "Caution estimée",
     returned: "(restituée à la restitution)",
+    discountBadge: "-10 % appliqué",
+    discountMissingDays: "Plus que {n} jour(s) pour profiter de -10 %",
+    discountLine: "Réduction première réservation : -10 %",
     wizard: {
       locations: "Lieux",
       schedule: "Dates & horaires",
@@ -988,12 +1009,17 @@ export const ar: Dictionary = {
   },
   home: {
     available: "متوفرة الآن",
-    signature: "بصمة",
-    topOfFleet: "أسطولنا",
-    topOfFleetDesc: "سيارات حديثة لجميع تنقلاتك في الرباط وسلا.",
-    fleetCardTitle: "اكتشف عروضنا الاستثنائية.",
+    vehiclesEyebrow: "سياراتنا",
+    vehiclesBrand: "AHMED RED CAR",
+    vehiclesTitle: "الطريق هو نحن.",
+    vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
+    vehiclesPhotoTitle: "أسطولنا",
+    vehiclesPhotoSub: "سيارات المدينة جاهزة للانطلاق",
+    offerKicker: "عرض استثنائي",
+    offerTitle: "خصم 10% على حجزك الأول.",
+    offerTerms: "ابتداءً من 3 أيام تأجير · العرض سارٍ على موقعنا.",
     fleetCardPerDay: "/ يوم",
-    fleetPhotoAlt: "أسطول AHMED RED CARS — سيارات حديثة في الرباط وسلا",
+    fleetPhotoAlt: "أسطول AHMED RED CAR — أوبل كورسا وبيجو و_seat وفولكس فاجن تي-روك 2026",
     locations: "نقاط الاستلام",
     guarantees: "الضمانات",
     guaranteeItems: ["ضريبة 20% مشمولة", "إلغاء مجاني قبل 24 ساعة", "مساعدة على الطريق"],
@@ -1325,6 +1351,9 @@ export const ar: Dictionary = {
     days: "أيام",
     estimatedDeposit: "الضمان التقديري",
     returned: "(يُعاد عند الإرجاع)",
+    discountBadge: "تم تطبيق خصم 10%",
+    discountMissingDays: "بقي {n} يوم (أيام) فقط للاستفادة من خصم 10%",
+    discountLine: "خصم الحجز الأول: -10%",
     wizard: {
       locations: "الأماكن",
       schedule: "التواريخ والأوقات",
