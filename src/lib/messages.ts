@@ -105,48 +105,67 @@ export interface Dictionary {
     items: { title: string; desc: string }[];
   };
   /**
-   * SÉLECTEUR DE LIEU DE PRISE EN CHARGE (page d'accueil).
-   * Quatre points Rabat–Salé seulement — Casablanca n'y figure pas :
-   * le site s'adresse d'abord au bassin Rabat–Salé (voir
-   * `pickupSpots` dans lib/content.ts pour les icônes et l'index de
-   * pré-sélection dans le tunnel de réservation).
-   * `short` tient dans une pilule (≈ 8 caractères) ; `name` est le
-   * libellé complet, repris en tête du panneau.
-   */
-  /**
-   * BANDEAU « Réservations en 2 minutes » — recodé en HTML natif.
+   * BANDEAU « Réservez en 3 étapes, en 2 minutes » — recodé en HTML natif.
    * `titleA` / `titleB` forment les deux lignes du titre (titleB porte
-   * l'accent rouge et le chrono). Les badges restent Génériques : la
-   * carte « Aéroport Rabat-Salé » du sélecteur porte, elle, les
-   * bénéfices SPÉCIFIQUES à la prise en charge aéroport.
+   * l'accent rouge et le chrono).
+   *
+   * LE BANDEAU ANNONCE LE PARCOURS : `steps` alimente le stepper
+   * horizontal qui a remplacé la maquette de téléphone — exactement
+   * TROIS libellés courts (l'étape 1 est active, c'est le sélecteur de
+   * lieu qui suit ; les étapes 2 et 3 sont en attente). Les badges
+   * restent GÉNÉRIQUES : le panneau du sélecteur porte, lui, les
+   * bénéfices SPÉCIFIQUES au lieu choisi — pas de doublon.
    */
   promo: {
     kicker: string;
     titleA: string;
     titleB: string;
     desc: string;
+    /** Nom accessible du stepper (annoncé avant les trois étapes). */
+    stepsLabel: string;
+    /** Les trois étapes du stepper : prise en charge, dates, confirmation. */
+    steps: string[];
     /** Exactement trois badges de réassurance. */
     badges: string[];
-    /** Mini-écran « Réservation confirmée » du smartphone. */
-    phone: { rows: string[]; confirmed: string };
   };
+  /**
+   * SÉLECTEUR DE LIEU DE PRISE EN CHARGE (page d'accueil) — ÉTAPE 1 du
+   * parcours annoncé par le bandeau sombre.
+   * Quatre points Rabat–Salé seulement — Casablanca n'y figure pas :
+   * le site s'adresse d'abord au bassin Rabat–Salé (voir
+   * `pickupSpots` dans lib/content.ts pour les icônes et l'index de
+   * pré-sélection dans le tunnel de réservation).
+   * `short` est le libellé du bouton, `sub` sa ligne secondaire (vide =
+   * aucune ligne) ; `name` est le petit titre du panneau.
+   * `cta` et `nextStep` sont COMMUNS aux quatre lieux : le parcours est
+   * le même, seul le point de rendez-vous change.
+   */
   pickupZone: {
     eyebrow: string;
     title: string;
     desc: string;
     /** Nom accessible du groupe de boutons. */
     a11yGroup: string;
+    /** Badge « Étape 1 sur 3 », sous la barre de progression. */
+    stepBadge: string;
+    /** Nom accessible de la barre de progression (3 segments). */
+    progressLabel: string;
+    /** CTA unique du panneau — sans flèche : elle est rendue en icône
+     *  (retournée en RTL). Il conduit au module de réservation en lui
+     *  transmettant le lieu choisi. */
+    cta: string;
+    /** Mention grise sous le CTA : ce qui vient ensuite. */
+    nextStep: string;
     spots: {
       id: string;
       short: string;
+      /** Ligne secondaire du bouton (précision du lieu) ; vide = omise. */
+      sub: string;
       name: string;
       title: string;
       desc: string;
       /** Exactement trois bénéfices : au-delà, le panneau s'allonge. */
       benefits: string[];
-      /** Sans flèche : elle est rendue en icône (retournée en RTL). */
-      cta: string;
-      note: string;
     }[];
   };
   process: {
@@ -530,24 +549,27 @@ export const fr: Dictionary = {
   },
   promo: {
     kicker: "Simple · Rapide · Sécurisé",
-    titleA: "Réservations",
+    titleA: "Réservez en 3 étapes,",
     titleB: "en 2 minutes",
-    desc: "Choisissez votre voiture, réservez en quelques clics et prenez la route en toute simplicité.",
-    badges: ["Réservation en 2 minutes", "Sans carte de crédit", "Confirmation immédiate"],
-    phone: {
-      rows: ["Choix du véhicule", "Dates et lieu", "Confirmation"],
-      confirmed: "Réservation confirmée",
-    },
+    desc: "Choisissez votre lieu, vos dates et votre voiture. Nous nous occupons du reste.",
+    stepsLabel: "Les 3 étapes de la réservation",
+    steps: ["Prise en charge", "Dates et voiture", "Confirmation"],
+    badges: ["3 étapes seulement", "Sans carte de crédit", "Confirmation immédiate"],
   },
   pickupZone: {
     eyebrow: "Votre arrivée, notre priorité",
     title: "Où souhaitez-vous récupérer votre voiture ?",
-    desc: "Choisissez votre point de prise en charge à Rabat ou Salé.",
+    desc: "Aéroport, gare ou centre-ville : nous vous livrons à Rabat et Salé.",
     a11yGroup: "Choisir un lieu de prise en charge",
+    stepBadge: "Étape 1 sur 3",
+    progressLabel: "Progression de la réservation",
+    cta: "Continuer : choisir mes dates",
+    nextStep: "Prochaine étape : dates et véhicule (≈ 1 min)",
     spots: [
       {
         id: "airport",
         short: "Aéroport",
+        sub: "Rabat-Salé",
         name: "Aéroport Rabat-Salé",
         title: "Votre voiture vous attend dès votre arrivée.",
         desc: "Organisez votre prise en charge directement à l’aéroport de Rabat-Salé et partez sereinement.",
@@ -556,42 +578,45 @@ export const fr: Dictionary = {
           "Horaires adaptés à votre vol",
           "Véhicule prêt dès votre arrivée",
         ],
-        cta: "Réserver à l’aéroport",
-        note: "Indiquez simplement votre heure d’arrivée.",
       },
       {
         id: "train",
         short: "Gare",
-        name: "Gare de Rabat",
-        title: "Votre voiture vous attend à votre arrivée.",
-        desc: "Récupérez facilement votre voiture depuis la gare de Rabat.",
-        benefits: ["Prise en charge à la gare", "Horaires flexibles", "Véhicule préparé à votre arrivée"],
-        cta: "Réserver depuis la gare",
-        note: "Indiquez votre heure d’arrivée.",
+        sub: "Rabat Ville / Agdal",
+        name: "Gare",
+        title: "Prenez la route dès la sortie du train.",
+        desc: "Rendez-vous à la gare de votre choix, à Rabat ou Salé, à l’heure de votre arrivée.",
+        benefits: [
+          "Rendez-vous à la sortie de la gare",
+          "Horaire adapté à votre train",
+          "Remise des clés en 5 minutes",
+        ],
       },
       {
         id: "rabat",
-        short: "Rabat",
-        name: "Centre-ville de Rabat",
-        title: "Votre voiture au cœur de Rabat.",
-        desc: "Choisissez une prise en charge pratique dans le centre-ville de Rabat.",
+        short: "Centre Rabat",
+        sub: "",
+        name: "Centre Rabat",
+        title: "Livraison au cœur de Rabat.",
+        desc: "Hôtel, bureau ou domicile : indiquez l’adresse, nous venons à vous.",
         benefits: [
-          "Point de prise en charge pratique",
-          "Horaires flexibles",
-          "Véhicule préparé à votre arrivée",
+          "Livraison à l’adresse de votre choix",
+          "Créneau horaire flexible",
+          "Retour possible au même endroit",
         ],
-        cta: "Réserver à Rabat",
-        note: "Choisissez votre date et votre heure.",
       },
       {
         id: "sale",
-        short: "Salé",
-        name: "Salé",
-        title: "Votre voiture, au plus près de votre départ.",
-        desc: "Organisez facilement votre prise en charge à Salé.",
-        benefits: ["Prise en charge à Salé", "Horaires flexibles", "Véhicule préparé à votre arrivée"],
-        cta: "Réserver à Salé",
-        note: "Choisissez votre date et votre heure.",
+        short: "Centre Salé",
+        sub: "",
+        name: "Centre Salé",
+        title: "Livraison au cœur de Salé.",
+        desc: "Hôtel, bureau ou domicile : indiquez l’adresse, nous venons à vous.",
+        benefits: [
+          "Livraison à l’adresse de votre choix",
+          "Créneau horaire flexible",
+          "Retour possible au même endroit",
+        ],
       },
     ],
   },
@@ -997,24 +1022,27 @@ export const ar: Dictionary = {
   },
   promo: {
     kicker: "بسيط · سريع · آمن",
-    titleA: "الحجوزات",
+    titleA: "احجزوا في 3 خطوات،",
     titleB: "في دقيقتين",
-    desc: "اختاروا سيارتكم، احجزوا بنقرات قليلة وانطلقوا بكل بساطة.",
-    badges: ["حجز في دقيقتين", "بدون بطاقة بنكية", "تأكيد فوري"],
-    phone: {
-      rows: ["اختيار السيارة", "التاريخ والمكان", "التأكيد"],
-      confirmed: "تم تأكيد الحجز",
-    },
+    desc: "اختاروا المكان والتواريخ والسيارة، ونحن نتكفّل بالباقي.",
+    stepsLabel: "خطوات الحجز الثلاث",
+    steps: ["الاستلام", "التواريخ والسيارة", "التأكيد"],
+    badges: ["3 خطوات فقط", "بدون بطاقة بنكية", "تأكيد فوري"],
   },
   pickupZone: {
     eyebrow: "وصولكم، أولويتنا",
     title: "أين تودّون استلام سيارتكم؟",
-    desc: "اختاروا نقطة الاستلام في الرباط أو سلا.",
+    desc: "المطار أو المحطة أو وسط المدينة: نوصل إليكم السيارة في الرباط وسلا.",
     a11yGroup: "اختيار مكان الاستلام",
+    stepBadge: "الخطوة 1 من 3",
+    progressLabel: "مسار الحجز",
+    cta: "متابعة: اختيار التواريخ",
+    nextStep: "الخطوة التالية: التواريخ والسيارة (≈ دقيقة واحدة)",
     spots: [
       {
         id: "airport",
         short: "المطار",
+        sub: "الرباط-سلا",
         name: "مطار الرباط-سلا",
         title: "سيارتكم في انتظاركم منذ لحظة وصولكم.",
         desc: "رتّبوا استلام سيارتكم مباشرة في مطار الرباط-سلا وانطلقوا براحة بال.",
@@ -1023,38 +1051,45 @@ export const ar: Dictionary = {
           "أوقات تتلاءم مع رحلتكم",
           "سيارتكم جاهزة فور وصولكم",
         ],
-        cta: "احجزوا من المطار",
-        note: "ما عليكم سوى تحديد ساعة الوصول.",
       },
       {
         id: "train",
         short: "المحطة",
-        name: "محطة الرباط",
-        title: "سيارتكم في انتظاركم عند الوصول.",
-        desc: "استلموا سيارتكم بكل سهولة من محطة الرباط.",
-        benefits: ["الاستلام من المحطة", "أوقات مرنة", "السيارة جاهزة عند وصولكم"],
-        cta: "احجزوا من المحطة",
-        note: "حددوا ساعة وصولكم.",
+        sub: "الرباط المدينة / أكدال",
+        name: "المحطة",
+        title: "انطلقوا في طريقكم مباشرة بعد نزولكم من القطار.",
+        desc: "التقوا بنا في المحطة التي تختارونها، في الرباط أو سلا، في ساعة وصولكم.",
+        benefits: [
+          "لقاء عند مخرج المحطة",
+          "موعد يتلاءم مع قطاركم",
+          "تسليم المفاتيح في 5 دقائق",
+        ],
       },
       {
         id: "rabat",
-        short: "الرباط",
+        short: "وسط الرباط",
+        sub: "",
         name: "وسط الرباط",
-        title: "سيارتكم في قلب الرباط.",
-        desc: "اختاروا نقطة استلام عملية في وسط الرباط.",
-        benefits: ["نقطة استلام عملية", "أوقات مرنة", "السيارة جاهزة عند وصولكم"],
-        cta: "احجزوا في الرباط",
-        note: "اختاروا التاريخ والساعة.",
+        title: "توصيل السيارة إلى قلب الرباط.",
+        desc: "فندق أو مكتب أو منزل: حدّدوا العنوان ونحن نأتي إليكم.",
+        benefits: [
+          "توصيل إلى العنوان الذي تختارونه",
+          "موعد مرن",
+          "إمكانية الإرجاع في المكان نفسه",
+        ],
       },
       {
         id: "sale",
-        short: "سلا",
-        name: "سلا",
-        title: "سيارتكم، على مقربة من انطلاقكم.",
-        desc: "رتّبوا استلام سيارتكم في سلا بكل سهولة.",
-        benefits: ["الاستلام في سلا", "أوقات مرنة", "السيارة جاهزة عند وصولكم"],
-        cta: "احجزوا في سلا",
-        note: "اختاروا التاريخ والساعة.",
+        short: "وسط سلا",
+        sub: "",
+        name: "وسط سلا",
+        title: "توصيل السيارة إلى قلب سلا.",
+        desc: "فندق أو مكتب أو منزل: حدّدوا العنوان ونحن نأتي إليكم.",
+        benefits: [
+          "توصيل إلى العنوان الذي تختارونه",
+          "موعد مرن",
+          "إمكانية الإرجاع في المكان نفسه",
+        ],
       },
     ],
   },

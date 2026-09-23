@@ -16,6 +16,12 @@ const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * s'efface là où il recouvrirait un champ de saisie ou l'action principale
  * (tunnel de réservation, console de réservation du hero) — un raccourci
  * ne doit jamais coûter un clic.
+ *
+ * GABARIT — 52 × 52 px (au-dessus de la cible tactile minimale de 44 px),
+ * à 16 px du bord droit et à 16 px du bas, quelle que soit la largeur :
+ * il ne recouvre jamais le bouton principal d'une section. En bas de
+ * page, un dégagement de 90 px (voir `app/layout.tsx`) garantit que la
+ * dernière action peut être amenée au-dessus de lui.
  */
 export function FloatingWhatsApp({ phone }: { phone?: string }) {
   const { t } = useI18n();
@@ -46,8 +52,8 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
         return;
       }
       const rect = consoleEl.getBoundingClientRect();
-      // Bande du bouton : bas de l'écran (~bouton 48px + marge 16px + air).
-      const bandTop = window.innerHeight - 76;
+      // Bande du bouton : bas de l'écran (bouton 52 px + marge 16 px + air).
+      const bandTop = window.innerHeight - 84;
       setYields(rect.top < window.innerHeight && rect.bottom > bandTop);
     };
     let raf = 0;
@@ -74,9 +80,12 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
       aria-hidden={yields}
       tabIndex={yields ? -1 : 0}
       // z-40 : sous l'en-tête et son menu (z-50), jamais par-dessus la navigation.
-      className="fixed right-4 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#1FA855] text-white shadow-[0_2px_4px_rgba(8,8,10,0.16),0_12px_28px_-14px_rgba(8,8,10,0.5)] ring-1 ring-black/10 ring-inset transition-[filter,box-shadow,transform,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] hover:shadow-[0_4px_8px_rgba(8,8,10,0.18),0_20px_40px_-16px_rgba(8,8,10,0.6)] active:scale-95 active:translate-y-0 sm:right-6"
+      // 52 × 52 px, à 16 px du bord droit — la MÊME position sur mobile et
+      // sur grand écran (plus de `sm:right-6` qui l'éloignait du bord).
+      className="fixed right-4 z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#1FA855] text-white shadow-[0_2px_4px_rgba(8,8,10,0.16),0_12px_28px_-14px_rgba(8,8,10,0.5)] ring-1 ring-black/10 ring-inset transition-[filter,box-shadow,transform,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] hover:shadow-[0_4px_8px_rgba(8,8,10,0.18),0_20px_40px_-16px_rgba(8,8,10,0.6)] active:scale-95 active:translate-y-0"
       style={{
-        bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
+        // 16 px du bas, plus la safe-area iOS (0 px ailleurs).
+        bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
         ...(yields ? { opacity: 0, pointerEvents: "none" } : null),
       }}
     >

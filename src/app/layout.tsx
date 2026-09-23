@@ -84,6 +84,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Navbar agency={agency} />
             <main className="flex-1">{children}</main>
             <Footer agency={agency} />
+            {/* DÉGAGEMENT DE BAS DE PAGE — 90 px : le bouton flottant
+                WhatsApp (52 px + 16 px de bord) ne recouvre jamais la
+                dernière action de la page. Même fond que la page, donc
+                invisible : il n'ajoute que de la hauteur de défilement. */}
+            <div aria-hidden="true" className="h-[90px] shrink-0 bg-background" />
             <FloatingWhatsApp phone={agency.phone} />
             <script
               type="application/ld+json"
