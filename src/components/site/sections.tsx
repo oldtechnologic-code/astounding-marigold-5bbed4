@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import type { ComponentType, CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 // `getImageProps` sert l'art direction du hero par `<picture>` : c'est le
@@ -13,13 +13,13 @@ import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
 // véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
 // (ex. la BMW Série 3) n'a aucun effet sur cette bannière.
-import promoBannerDesktop from "@public/banners/reservations-2min.jpg";
-import promoBannerMobile from "@public/banners/reservations-2min-mobile.jpg";
+import promoBannerBg from "@public/banners/reservations-bg.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
   CalendarCheck,
+  CalendarCheck2,
   Car,
   CarFront,
   Check,
@@ -33,6 +33,7 @@ import {
   Package,
   Phone,
   PhoneCall,
+  ShieldCheck,
   SprayCan,
   Star,
   Truck,
@@ -344,7 +345,7 @@ export function QuickBooking() {
               (filet de titre, états actifs). */}
           <div
             id="reservation"
-            className="booking-card scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-[16px] sm:rounded-[20px] lg:rounded-[22px]"
+            className="booking-card scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-2xl"
           >
             {/* En-tête de carte — titre d'action + indicateur de disponibilité.
                 MOBILE : tout l'informationnel, rien de plus. Interlignes
@@ -645,112 +646,224 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 // EN CHARGE » : elle ouvre le bloc, et le titre « Votre arrivée,
 // notre priorité » se lit juste en dessous (voir PickupSection).
 //
-// Le message (titre, avantages, logo au smartphone) vit DANS le
-// visuel : aucune superposition HTML de texte, donc rien qui puisse
-// déborder ou se recouvrir aux petits écrans. L'attribut `alt`
-// restitue l'intégralité du message aux lecteurs d'écran.
+// TOUT EST HTML NATIF — plus d'affiche exportée en pixels : le
+// sourcil, le titre, le chrono, la description, les trois pictos
+// et le mini-écran « Réservation confirmée » sont de vrais éléments
+// (sélectionnables, traduits FR/AR, lus par les lecteurs d'écran).
+// Seule la photographie (voiture, palmiers, minaret de Rabat la
+// nuit) reste une image, posée en fond derrière un voile d'encre —
+// le même registre nuit que l'ancienne affiche, sans la coupure
+// « image exportée vs page ».
 //
-// Art direction `<Image>` comme le hero — un seul fichier est
-// téléchargé selon l'écran :
-//   · mobile (≤ 639 px) : affiche dédiée reprise en 16/9
-//     (`object-cover`, fenêtre calée à 50 % 25 %) — le recadrage
-//     ne retire que la bande de route sombre sous les avantages
-//     et un liseré de ciel au-dessus du bandeau : titre, chrono,
-//     description, les trois bénéfices, le smartphone, la voiture
-//     et le logo restent entiers, y compris à 320 px. La bannière
-//     ouvre la section de prise en charge (padding de section en
-//     haut) et laisse 24–32 px (mb du <figure>) avant son titre ;
-//   · tablette & desktop : affiche PAYSAGE, composition complète,
-//     ratio naturel inchangé.
+// HARMONISATION avec la section qui suit (même grammaire visuelle) :
+//   · TYPOGRAPHIE — `font-display` extrabold, interlettre resserré :
+//     la même famille et la même graisse que le titre « Où
+//     souhaitez-vous récupérer votre voiture ? » (`.arc-section-title`,
+//     `pickup-selector.tsx`) ; seul le corps diffère (c'est un bandeau) ;
+//   · ICÔNES — un seul style sur toute la zone : pictos de trait
+//     (lucide, strokeWidth 2, bouts ronds) pour le calendrier, la
+//     carte barrée, le bouclier — les mêmes que les pilules
+//     Aéroport/Gare/Rabat/Salé ; coches en pastille ronde remplie
+//     (Check strokeWidth 3) — les mêmes que la carte crème ;
+//   · RAYONS — les jetons du site et rien qu'eux : `rounded-2xl`
+//     (bandeau, cartes), `rounded-full` (pilules, CTA, pastilles),
+//     `rounded-md` (surfaces imbriquées du smartphone) ;
+//   · TRANSITION — sous le bandeau, une bande dégradée
+//     (`.promo-fade`) dissout l'encre dans le blanc de la page au
+//     lieu d'une coupure nette.
 //
-// MISE EN SCÈNE (une fois, au défilement) — les glyphes restent
-// PIXELS : chaque élément qui bouge possède sa fenêtre opaque
-// découpée en `clip-path` (« volet ») contenant une copie de
-// l'affiche. Au repos, le volet est rigoureusement superposé à
-// l'image de fond (pixels identiques = invisible) ; pendant
-// l'entrée, seule la copie du volet bouge (fondu + translation)
-// dans sa fenêtre, sans jamais laisser transparaître l'image de
-// fond. Aucun détourage, aucun réédition de texte, aucun masque :
-// le texte brodé (encre + rouge) est purement statique.
-// Chronologie déclenchée à ~18 % visibles (IntersectionObserver,
-// puis déconnexion — strictement une fois) :
-//   t=0     bannière entière : fondu + montée 18px, 650ms ;
-//   t=220ms titre blanc (« Réservations en ») 550ms ;
-//   t=320ms « 2 minutes » rouge, +100ms après le blanc ;
-//   t=380ms l'aiguille rouge du chrono pivote 17° puis revient,
-//           650ms, origine au centre du cadran ;
-//   t=480ms écran du smartphone : fondu + montée + léger 0.98→1 ;
-//   t=640/740/840ms les trois avantages, en cascade de 100ms.
-// État de repos = état final ; sous `prefers-reduced-motion` ou
-// sans JavaScript, tout est simplement visible.
+// MISE EN SCÈNE (une seule fois, au défilement) : chaque élément
+// porte `promo-el` + un délai `--d` ; l'aiguille du chrono balaye
+// une fois (`.promo-hand`) ; la coche de confirmation se détache
+// (`.promo-confirm`). Chronologie : 0 / 220 / 300 / 380 / 520 /
+// 560-760 ms (badges en cascade), ~950 ms (confirmation).
+// Sous `prefers-reduced-motion` ou sans JavaScript, tout est
+// simplement visible — l'information ne dépend jamais du mouvement.
 // ============================================================
-const PROMO_ALT =
-  "Réservations en 2 minutes — choisissez votre voiture, réservez en quelques clics et prenez la route en toute simplicité. Sans carte de crédit, confirmation immédiate. AHMED RED CARS.";
+
+/** Délai d'apparition d'un élément (`--d`, en ms). */
+const promoDelay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
 
 /**
- * Volet d'animation : fenêtre découpée dans la scène (clip-path +
- * teinte de repli échantillonnée sur le fond de l'affiche) contenant
- * une copie complète de l'affiche. C'est cette copie — et elle seule,
- * dans les limites fixes de la fenêtre — qui s'anime.
+ * CHRONO — le temps qui passe, une seule fois.
+ * Dessiné aux conventions lucide (24 × 24, trait 2, bouts ronds) pour
+ * rester dans le même style que les pictos du bandeau ; l'aiguille est
+ * un groupe séparé (`.promo-hand`) que l'animation fait balayer.
  */
-function PromoPane({
-  clip,
-  background,
-  origin,
-  role,
-  delay = 0,
-  art,
+function ChronoGlyph({ delay = 380 }: { delay?: number }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className="inline-block h-[0.72em] w-[0.72em] align-[-0.04em] text-white"
+    >
+      <path d="M9.5 2h5" />
+      <path d="M12 2v2.5" />
+      <circle cx="12" cy="14" r="8" />
+      {/* L'aiguille — le seul élément animé du chrono (balayage unique). */}
+      <g className="promo-hand stroke-red-photo" style={promoDelay(delay)}>
+        <path d="M12 14l3.4-2.9" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * CARTE BARRÉE — « sans carte de crédit ».
+ * Les conventions lucide (trait 2, bouts ronds) avec la barre oblique
+ * de l'interdiction universelle. Seul picto en rouge : il porte le
+ * « non » — le rouge marque, il ne décore pas.
+ */
+function CardSlashGlyph({ className, strokeWidth = 2 }: { className?: string; strokeWidth?: number }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      <rect x="2" y="5" width="20" height="14" rx="2.5" />
+      <path d="M2 10h20" />
+      <path d="M6 15h4" />
+      <path d="M4.2 19.8 19.8 4.2" className="stroke-red-photo" />
+    </svg>
+  );
+}
+
+/**
+ * SMARTPHONE MINIATURE — « Réservation confirmée ».
+ * Maquette 100 % HTML : coque, écran d'encre, marque, trois lignes
+ * cochées, coche de confirmation. Décoratif (aria-hidden) : le
+ * message est déjà porté par les badges du bandeau. Les tailles
+ * internes suivent la largeur de la coque (compacte sur mobile).
+ */
+function PromoPhone({
+  rows,
+  confirmed,
+  compact = false,
 }: {
-  /** `inset(...)` ou `polygon(...)` exprimé dans le repère de la scène. */
-  clip: string;
-  /** Teinte plate sous l'image flottante (visible en fondu). */
-  background: string;
-  /** `transform-origin` de la copie (cadran du chrono, centre écran). */
-  origin?: string;
-  role: "title" | "benefit" | "phone" | "watch";
-  /** Décalage d'apparition `--d`, en ms. */
-  delay?: number;
-  art: "m" | "d";
+  rows: string[];
+  confirmed: string;
+  compact?: boolean;
 }) {
   return (
     <div
       aria-hidden="true"
-      className={`promo-pane promo-pane--${role}${
-        role === "title" || role === "benefit" ? " promo-pane--rise" : ""
-      }`}
-      style={{ clipPath: clip, background, "--d": `${delay}ms` } as CSSProperties}
+      className="promo-el w-[112px] shrink-0 rounded-2xl border border-white/[0.14] bg-charcoal p-1 shadow-[var(--shadow-deep)] sm:w-[168px] sm:p-1.5"
+      style={promoDelay(520)}
     >
-      <Image
-        src={art === "m" ? promoBannerMobile : promoBannerDesktop}
-        alt=""
-        aria-hidden="true"
-        quality={82}
-        sizes={
-          art === "m"
-            ? "calc(100vw - 32px)"
-            : "(max-width: 1088px) calc(100vw - 48px), 1024px"
-        }
-        className={
-          art === "m"
-            ? "promo-pane__img absolute inset-0 h-full w-full object-cover object-[50%_25%]"
-            : "promo-pane__img absolute inset-0 h-full w-full object-cover"
-        }
-        style={origin ? { transformOrigin: origin } : undefined}
-      />
+      {/* Écran — `rounded-md` : le rayon imbriqué des surfaces internes. */}
+      <div className="overflow-hidden rounded-md bg-ink ring-1 ring-white/[0.08]">
+        {/* Encoche. */}
+        <div className="flex justify-center pt-1 sm:pt-1.5">
+          <span className="h-[3px] w-7 rounded-full bg-white/[0.14] sm:h-1 sm:w-10" />
+        </div>
+        <div className="flex flex-col items-center px-1.5 pb-2 pt-1 sm:px-2.5 sm:pb-3 sm:pt-1.5">
+          {/* Timbre de marque — le même verrou typographique que le site. */}
+          <p className="font-display text-[7px] font-extrabold tracking-[0.13em] whitespace-nowrap text-on-night sm:text-[9.5px]">
+            AHMED<span className="text-red-photo">RED</span>CARS
+          </p>
+          {/* Les trois étapes cochées — mêmes coches-pastilles que la
+              carte crème du sélecteur, transposées sur l'encre. */}
+          <div className="mt-1 w-full space-y-[3px] rounded-md bg-white/[0.045] p-1 ring-1 ring-white/[0.07] sm:mt-2 sm:space-y-1.5 sm:p-1.5">
+            {rows.map((row) => (
+              <p key={row} className="flex items-center gap-1 sm:gap-1.5">
+                <span className="flex h-[9px] w-[9px] shrink-0 items-center justify-center rounded-full bg-red-photo/15 ring-1 ring-red-photo/45 sm:h-3 sm:w-3">
+                  <Check className="h-[5px] w-[5px] text-red-photo sm:h-2 sm:w-2" strokeWidth={3} />
+                </span>
+                <span className="min-w-0 truncate text-[6px] leading-none text-on-night-soft sm:text-[8.5px]">
+                  {row}
+                </span>
+              </p>
+            ))}
+          </div>
+          {/* Confirmation — la coche se détache en dernier. */}
+          <div className="promo-confirm mt-1.5 flex flex-col items-center gap-0.5 sm:mt-2.5 sm:gap-1">
+            <span className="flex h-4 w-4 items-center justify-center rounded-full border-[1.5px] border-red-photo/60 bg-red-photo/10 sm:h-6 sm:w-6">
+              <Check className="h-2 w-2 text-red-photo sm:h-3 sm:w-3" strokeWidth={3} />
+            </span>
+            <p className="text-center text-[6px] leading-[1.25] font-semibold text-on-night sm:text-[8.5px]">
+              {confirmed}
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 }
 
+/**
+ * LES TROIS BADGES — réassurance GÉNÉRIQUE du parcours (rapide,
+ * sans carte, confirmation immédiate). La carte « Aéroport
+ * Rabat-Salé » du sélecteur porte, elle, les bénéfices SPÉCIFIQUES
+ * à la prise en charge aéroport — pas de doublon.
+ * Pictos au trait (strokeWidth 2), comme partout dans la section ;
+ * la carte barrée est le seul accent rouge.
+ */
+const PROMO_BADGE_ICONS: ComponentType<{ className?: string; strokeWidth?: number }>[] = [
+  CalendarCheck2,
+  CardSlashGlyph,
+  ShieldCheck,
+];
+
+function PromoBadges({ labels, mobile = false }: { labels: string[]; mobile?: boolean }) {
+  return (
+    <ul className="flex w-full items-stretch">
+      {labels.map((label, i) => {
+        const Icon = PROMO_BADGE_ICONS[i] ?? CalendarCheck2;
+        return (
+          <li
+            key={label}
+            className={cn(
+              "promo-el flex flex-1 items-center gap-1.5 sm:gap-2.5",
+              i > 0 && "border-s border-white/[0.12] ps-2.5 sm:ps-4",
+              !mobile && "px-1 sm:px-0",
+            )}
+            style={promoDelay(560 + i * 100)}
+          >
+            <Icon
+              className={cn(
+                "shrink-0",
+                mobile ? "h-[17px] w-[17px]" : "h-5 w-5",
+                i === 1 ? "text-red-photo" : "text-white/90",
+              )}
+              strokeWidth={2}
+            />
+            <span
+              className={cn(
+                "font-medium leading-[1.3] text-on-night-soft",
+                mobile ? "text-[9.5px]" : "max-w-[9.5rem] text-[11.5px]",
+              )}
+            >
+              {label}
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export function PromoBanner() {
+  const { t } = useI18n();
   // « armed » : la bannière attend le déclenchement (ou la réduction de
   // mouvement / l'absence de JS, où elle s'affiche telle quelle) ;
   // « play » : les animations uniques se déclenchent, puis tout reste
   // définitivement statique.
   const [promo, setPromo] = useState<"armed" | "play">("armed");
-  const promoFigureRef = useRef<HTMLElement | null>(null);
+  const promoRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const el = promoFigureRef.current;
+    const el = promoRef.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") {
       setPromo("play");
@@ -772,180 +885,128 @@ export function PromoBanner() {
   }, []);
 
   return (
-    /* Affiche centrée, largeur plafonnée : elle reste un bloc de
-        conversion élégant, jamais un plein-cadre écrasant. Le fond
-        encre sous l'image évite tout flash blanc au chargement ;
-        l'ombre est celle des cartes nuit existantes. Le rayon
-        `rounded-2xl` est celui des cartes véhicule.
-        La bannière n'apporte ni <section> ni conteneur propre : elle
-        vit dans le conteneur de la section « LIEU DE PRISE EN CHARGE »
-        (PickupSection), au-dessus du titre. Le `mb` (24/28/32 px) est
-        l'écart entre la bannière et ce titre. */
-    <figure
-      ref={promoFigureRef}
-      data-promo={promo}
-      aria-label="Réservations en 2 minutes"
-      className="promo-banner mx-auto mb-6 w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-[#101013] shadow-[var(--shadow-card-night)] sm:mb-7 lg:mb-8"
-    >
-      {/* Mobile (≤ 639 px) : composition dédiée, cadrée en 16/9
-          (−15 % de hauteur environ) sans réduire la lisibilité.
-          Repère des volets : la bande visible de l'affiche source
-          1536×1024 (y 40→904) → x% = x/15.36, y% = (y−40)/8.64. */}
-      <div className="relative sm:hidden">
-        <Image
-          src={promoBannerMobile}
-          alt={PROMO_ALT}
-          quality={82}
-          sizes="calc(100vw - 32px)"
-          className="aspect-[16/9] w-full object-cover object-[50%_25%] sm:hidden"
-        />
-        {/* Titre blanc « Réservations en » (fenêtres séparées, sans
-            recouvrement : les fonds de repli ne masquent jamais les
-            glyphes voisins). */}
-        <PromoPane
-          art="m"
-          role="title"
-          delay={220}
-          clip="inset(28.01% 55.73% 60.76% 7.75%)"
-          background="#08090b"
-        />
-        <PromoPane
-          art="m"
-          role="title"
-          delay={220}
-          clip="inset(42.36% 84.96% 48.96% 7.62%)"
-          background="#08090b"
-        />
-        {/* « 2 minutes » en rouge, 100ms après le blanc. */}
-        <PromoPane
-          art="m"
-          role="title"
-          delay={320}
-          clip="inset(40.16% 55.66% 48.96% 16.02%)"
-          background="#08090b"
-        />
-        {/* Aiguilles du chrono : double aiguille mobile (verticale +
-            diagonale) autour de la bulle centrale. La fenêtre est un
-            secteur arrondi (disque + éventail) tourné de −17° à +17°
-            ; le pivot est exactement le centre du cadran. */}
-        <PromoPane
-          art="m"
-          role="watch"
-          delay={380}
-          origin="50.91% 38.08%"
-          clip="polygon(49.40% 33.18%, 50.71% 32.88%, 51.32% 32.94%, 52.18% 33.01%, 53.23% 34.36%, 53.88% 36.36%, 54.03% 37.89%, 51.80% 38.81%, 51.16% 39.76%, 50.35% 39.50%, 49.94% 38.23%, 49.72% 37.08%)"
-          background="#070809"
-        />
-        {/* Écran du smartphone (quad en perspective, marges propres
-            aux bords de l'écran — les doigts du décor ne bougent
-            jamais). Interface = logo, carte, coche, texte. */}
-        <PromoPane
-          art="m"
-          role="phone"
-          delay={480}
-          origin="75.31% 64.81%"
-          clip="polygon(63.87% 39.58%, 79.29% 36.81%, 86.52% 88.54%, 71.55% 94.33%)"
-          background="#0a0e12"
-        />
-        {/* Les trois avantages (icône blanche + deux lignes blanches),
-            cascade de 100ms. Le troisième frôle le bord chaud du
-            décor : son fond de repli est un léger dégradé. */}
-        <PromoPane
-          art="m"
-          role="benefit"
-          delay={640}
-          clip="inset(71.41% 83.27% 10.65% 7.68%)"
-          background="#08090b"
-        />
-        <PromoPane
-          art="m"
-          role="benefit"
-          delay={740}
-          clip="inset(71.30% 66.15% 10.65% 23.37%)"
-          background="#0a0b0c"
-        />
-        <PromoPane
-          art="m"
-          role="benefit"
-          delay={840}
-          clip="inset(71.30% 53.45% 10.65% 37.43%)"
-          background="linear-gradient(93deg, #0c0d0d, #2a221e)"
-        />
+    <>
+      {/* Bandeau — rayon `rounded-2xl` (le jeton cartes du site), ombre
+          nuit existante, fond d'encre sous la photo (jamais de flash). */}
+      <div
+        ref={promoRef}
+        data-promo={promo}
+        className="promo-banner relative mx-auto mb-1.5 w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-ink shadow-[var(--shadow-card-night)] sm:mb-2"
+      >
+        {/* ---------- MOBILE — texte à gauche, écran à droite ---------- */}
+        <div className="relative sm:hidden">
+          <Image
+            src={promoBannerBg}
+            alt=""
+            aria-hidden="true"
+            fill
+            quality={82}
+            sizes="(max-width: 640px) 100vw, 1024px"
+            className="object-cover object-[72%_32%]"
+          />
+          {/* Voile d'encre : le texte se pose sur la nuit, la voiture
+              et les palmiers restent lisibles à droite. */}
+          <div className="promo-scrim promo-scrim--m absolute inset-0" aria-hidden="true" />
+          <div className="relative p-4 pt-5">
+            <div className="flex items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                {/* Même Eyebrow que la section du dessous (ton nuit). */}
+                <div className="promo-el" style={promoDelay(220)}>
+                  <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
+                </div>
+                {/* Même grammaire typographique que « Où souhaitez-vous
+                    récupérer votre voiture ? » (font-display extrabold). */}
+                <p
+                  className="promo-el mt-2 font-display text-[clamp(1.5rem,7vw,1.75rem)] font-extrabold leading-[1.08] tracking-[-0.034em] text-on-night"
+                  style={promoDelay(300)}
+                >
+                  <span className="block">{t.promo.titleA}</span>
+                  <span className="block whitespace-nowrap">
+                    {t.promo.titleB}
+                    {/* Traits de vitesse + chrono (retournés en RTL). */}
+                    <span
+                      aria-hidden="true"
+                      className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
+                    >
+                      <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-red-photo/85" />
+                      <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-red-photo/55" />
+                      <ChronoGlyph />
+                    </span>
+                  </span>
+                </p>
+                <p
+                  className="promo-el mt-2 max-w-[36ch] text-[12px] leading-[1.5] text-on-night-soft"
+                  style={promoDelay(380)}
+                >
+                  {t.promo.desc}
+                </p>
+              </div>
+              <PromoPhone rows={t.promo.phone.rows} confirmed={t.promo.phone.confirmed} compact />
+            </div>
+            <div className="mt-3.5">
+              <PromoBadges mobile labels={t.promo.badges} />
+            </div>
+          </div>
+        </div>
+
+        {/* ---------- TABLETTE & DESKTOP — texte / photo + écran ---------- */}
+        <div className="relative hidden sm:block">
+          <Image
+            src={promoBannerBg}
+            alt=""
+            aria-hidden="true"
+            fill
+            quality={82}
+            sizes="(max-width: 640px) 100vw, 1024px"
+            className="object-cover object-[72%_40%]"
+          />
+          {/* Voile d'encre côté texte (retourné en RTL avec la grille). */}
+          <div className="promo-scrim promo-scrim--d absolute inset-0" aria-hidden="true" />
+          <div className="relative grid min-h-[420px] grid-cols-[minmax(0,54%)_minmax(0,46%)] lg:min-h-[452px]">
+            <div className="flex flex-col justify-center py-9 pe-4 ps-8 lg:py-11 lg:ps-11">
+              <div className="promo-el" style={promoDelay(220)}>
+                <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
+              </div>
+              <p
+                className="promo-el mt-3 font-display text-[clamp(2.1rem,3.4vw,2.7rem)] font-extrabold leading-[1.06] tracking-[-0.034em] text-on-night"
+                style={promoDelay(300)}
+              >
+                <span className="block">{t.promo.titleA}</span>
+                <span className="block whitespace-nowrap">
+                  {t.promo.titleB}
+                  <span
+                    aria-hidden="true"
+                    className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
+                  >
+                    <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-red-photo/85" />
+                    <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-red-photo/55" />
+                    <ChronoGlyph />
+                  </span>
+                </span>
+              </p>
+              <p
+                className="promo-el mt-3.5 max-w-[40ch] text-[13.5px] leading-[1.6] text-on-night-soft"
+                style={promoDelay(380)}
+              >
+                {t.promo.desc}
+              </p>
+              <div className="promo-el mt-8 max-w-md lg:mt-9" style={promoDelay(540)}>
+                <PromoBadges labels={t.promo.badges} />
+              </div>
+            </div>
+            <div className="flex items-center justify-center py-8 pe-8 lg:pe-12">
+              <PromoPhone rows={t.promo.phone.rows} confirmed={t.promo.phone.confirmed} />
+            </div>
+          </div>
+        </div>
       </div>
-      {/* Tablette & desktop : affiche paysage (même message, l'alt
-          est vide pour ne pas doubler la lecture du lecteur d'écran).
-          Repère des voletx : scène 1264×848 → x% = x/12.64,
-          y% = y/8.48. */}
-      <div className="relative hidden sm:block">
-        <Image
-          src={promoBannerDesktop}
-          alt=""
-          aria-hidden="true"
-          quality={82}
-          sizes="(max-width: 1088px) calc(100vw - 48px), 1024px"
-          className="hidden h-auto w-full sm:block"
-        />
-        <PromoPane
-          art="d"
-          role="title"
-          delay={220}
-          clip="inset(26.06% 52.37% 63.21% 4.83%)"
-          background="#0c1014"
-        />
-        <PromoPane
-          art="d"
-          role="title"
-          delay={220}
-          clip="inset(39.27% 86.63% 52.24% 4.59%)"
-          background="#0c1014"
-        />
-        <PromoPane
-          art="d"
-          role="title"
-          delay={320}
-          clip="inset(37.03% 53.80% 52.00% 14.08%)"
-          background="#0c1014"
-        />
-        {/* Aiguille unique (tulipe) du chrono. */}
-        <PromoPane
-          art="d"
-          role="watch"
-          delay={380}
-          origin="52.65% 42.22%"
-          clip="polygon(52.16% 39.48%, 53.24% 39.52%, 54.15% 40.47%, 54.52% 41.73%, 53.69% 42.78%, 53.21% 43.65%, 52.27% 43.77%, 51.61% 42.78%, 51.69% 41.39%, 52.37% 40.62%)"
-          background="#0b1015"
-        />
-        <PromoPane
-          art="d"
-          role="phone"
-          delay={480}
-          origin="82.67% 53.30%"
-          clip="inset(28.07% 9.49% 21.46% 74.84%)"
-          background="#0e1216"
-        />
-        <PromoPane
-          art="d"
-          role="benefit"
-          delay={640}
-          clip="inset(74.06% 83.54% 8.61% 4.43%)"
-          background="#0c1014"
-        />
-        <PromoPane
-          art="d"
-          role="benefit"
-          delay={740}
-          clip="inset(74.06% 67.25% 8.61% 20.73%)"
-          background="#0c1014"
-        />
-        <PromoPane
-          art="d"
-          role="benefit"
-          delay={840}
-          clip="inset(74.06% 52.77% 8.61% 35.05%)"
-          background="#0c1014"
-        />
+
+      {/* BANDE DE TRANSITION — l'encre du bandeau se dissout dans le
+          blanc de la page (dégradé flouté) au lieu d'une coupure nette. */}
+      <div aria-hidden="true" className="mx-auto w-full max-w-5xl">
+        <div className="promo-fade h-5 w-[86%] sm:h-6" />
       </div>
-    </figure>
+    </>
   );
 }
 
@@ -1257,7 +1318,8 @@ export function PickupSection() {
        section par deux (10 / 11 / 14 px selon le palier). Le sélecteur
        (chapeau, pilules, panneau) reste un OUTIL compact qui doit tenir
        dans un seul écran de téléphone (≈ 380–470 px) ; la bannière promo
-       qui ouvre la section apporte son propre écart (mb du <figure>).
+       qui ouvre la section apporte son propre écart (mb) et sa bande
+       de transition dégradée (`.promo-fade`).
 
        Ni photo, ni fond : le site a déjà son hero et sa section
        « Signature » pour l'image. Ici, on choisit et on réserve. */
