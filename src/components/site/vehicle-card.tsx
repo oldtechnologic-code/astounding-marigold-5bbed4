@@ -159,7 +159,7 @@ export function VehicleImage({
  * Hiérarchie unique pour toutes les cartes :
  *
  *   ┌──────────────────────────────────────────────┐
- *   │ [● DISPONIBLE]                  [CATÉGORIE]  │  ← photo 16:10
+ *   │ [● DISPONIBLE]                  [CATÉGORIE]  │  ← photo 7:5
  *   │                                              │    object-cover,
  *   │ ░░░░░░░ voile 80 px (transparent → 75 %) ░░░ │    cadrage centré
  *   │ Marque Modèle                                │  ← 20 px, blanc
@@ -233,8 +233,8 @@ function UnifiedVehicleCard({
       )}
       aria-label={`${vehicleName} — ${statusLabel}`}
     >
-      {/* Photo — 16:10, object-cover, cadrage centré pour TOUTE la flotte. */}
-      <div className="card-vehicle__media relative aspect-[16/10] w-full overflow-hidden">
+      {/* Photo — 7:5, object-cover, cadrage centré inchangé pour TOUTE la flotte. */}
+      <div className="card-vehicle__media relative aspect-[7/5] w-full overflow-hidden">
         <VehicleImage
           vehicle={vehicle}
           className="h-full w-full"
@@ -249,8 +249,9 @@ function UnifiedVehicleCard({
         {/* Filet intérieur : la photo est « montée » dans son cadre. */}
         <span className="vcard__frame pointer-events-none absolute inset-0 z-[3]" aria-hidden="true" />
 
-        {/* Nom du véhicule — DANS la photo, en bas à gauche. */}
-        <h3 className="vcard__name absolute bottom-[12px] start-[14px] end-[14px] z-[4] line-clamp-2">
+        {/* Nom — bas gauche de la photo : 14 px du bord gauche, 14 px du bas.
+            Le dégagement l'empêche de toucher le bas de la voiture. */}
+        <h3 className="vcard__name absolute bottom-[14px] start-[14px] end-[14px] z-[4] line-clamp-2">
           {vehicleName}
         </h3>
 
@@ -270,8 +271,8 @@ function UnifiedVehicleCard({
         </div>
       </div>
 
-      {/* Zone d'informations — 12 px en haut, 16 px côtés et bas. */}
-      <div className="flex flex-1 flex-col px-4 pb-4 pt-3">
+      {/* Zone d'informations — 14 px en haut, 18 px en bas, 16 px sur les côtés. */}
+      <div className="flex flex-1 flex-col px-4 pb-[18px] pt-[14px]">
         {/* Caractéristiques — 3 colonnes égales, icône au-dessus du texte. */}
         <ul className="vcard__specs grid grid-cols-3" aria-label="Caractéristiques">
           {specs.map(({ key, icon: Icon, label }) => (
@@ -282,8 +283,8 @@ function UnifiedVehicleCard({
           ))}
         </ul>
 
-        {/* Prix à gauche, bouton à droite — 12 px sous les caractéristiques. */}
-        <div className="mt-auto pt-3">
+        {/* Prix à gauche, bouton à droite — 16 px sous les caractéristiques. */}
+        <div className="mt-auto pt-[16px]">
           {/* Ligne prix + bouton : une seule ligne (bouton à droite, centré
               verticalement). Sous 280 px de largeur de carte, `.vcard__row`
               (globals.css) repasse le bouton sous le prix, en pleine largeur. */}
