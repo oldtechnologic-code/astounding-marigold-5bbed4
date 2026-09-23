@@ -57,7 +57,7 @@ export default async function HomePage() {
           progression + badge « Étape 1 sur 3 » au-dessus du titre
           « Votre arrivée, notre priorité »). */}
       <PickupSection />
-      <SignatureSection vehicles={vehicles} />
+      <SignatureSection />
       <AdvantagesSection />
       <ProcessSection />
       <TestimonialsSection />

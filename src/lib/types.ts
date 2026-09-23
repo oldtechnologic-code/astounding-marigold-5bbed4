@@ -113,6 +113,14 @@ export interface PricingResult {
   tvaAmount: number;
   totalTTC: number;
   depositAmount: number;
+  /** Réduction « première réservation » — présents UNIQUEMENT lorsque la
+   *  réduction (-10 %, dès 3 jours, aucun code promo) est appliquée au
+   *  calcul. Absents = tarif normal : l'UI n'affiche alors aucun « -10 % ». */
+  firstBookingDiscount?: true;
+  /** Montant HT de la réduction (ligne de remise). */
+  firstBookingDiscountHT?: number;
+  /** Total TTC d'origine, à afficher barré à côté du total réduit. */
+  totalTTCBeforeDiscount?: number;
 }
 
 export interface OptionDetail {
