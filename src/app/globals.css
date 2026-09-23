@@ -1555,33 +1555,38 @@
     --promo-ty: 11px;
     will-change: transform, opacity;
   }
-  /* Voile mobile : le texte occupe TOUTE la largeur de la carte depuis
-     que le stepper a remplacé le smartphone (plus de colonne de droite
-     réservée à la photo). L'encre est donc tenue sur les deux axes —
-     latéral (léger appui côté texte) et vertical (haut et bas) — avec
-     un plancher à 0,52 : le coucher de soleil reste présent en
-     matière (l'encre est très légèrement réchauffée, 24/10/10, pour
-     garder la teinte du ciel), le blanc du titre et le gris du
-     stepper ne descendent jamais sous 4,5:1 (voir
-     `scripts/check-contrast.mjs`). */
+  /* Voile mobile : VERTICAL seul. La photographie vit dans une bande en
+     tête de carte ; le chapeau (sourcil, titre, une phrase) écrit sur le
+     CIEL, le voile y est fort (0,88 → 0,66) puis s'efface (0,30 à 56 %,
+     0 à 100 %) : la voiture, la tour et le téléphone, sous la ligne de
+     flottaison du texte, gardent TOUTE leur lumière. Le stepper, les
+     avantages et le logo vivent, eux, sur l'encre nue de la carte —
+     aucun contraste n'y dépend de la photo. Dégradé symétrique : rien
+     à retourner en RTL. */
   .promo-scrim--m {
-    background:
-      linear-gradient(94deg, rgba(24, 10, 10, 0.86) 0%, rgba(24, 10, 10, 0.74) 46%, rgba(24, 10, 10, 0.62) 100%),
-      linear-gradient(to top, rgba(24, 10, 10, 0.92) 0%, rgba(24, 10, 10, 0.64) 44%, rgba(24, 10, 10, 0.58) 74%, rgba(24, 10, 10, 0.68) 100%);
+    background: linear-gradient(
+      to bottom,
+      rgba(24, 10, 10, 0.88) 0%,
+      rgba(24, 10, 10, 0.66) 30%,
+      rgba(24, 10, 10, 0.3) 56%,
+      rgba(24, 10, 10, 0.1) 78%,
+      rgba(24, 10, 10, 0) 100%
+    );
   }
-  /* Voile desktop : l'encre porte le texte, la photo respire à droite. */
+  /* Voile desktop : l'encre porte le texte à gauche et S'EFFACE avant la
+     voiture (0,52 à 50 %, 0,18 à 68 %) — le véhicule reste pleinement
+     lisible ; retourné en RTL avec la grille. */
   .promo-scrim--d {
     background: linear-gradient(
       97deg,
-      #08080a 0%,
-      #08080a 26%,
-      rgba(8, 8, 10, 0.86) 44%,
-      rgba(8, 8, 10, 0.42) 60%,
-      rgba(8, 8, 10, 0.06) 78%,
-      rgba(8, 8, 10, 0) 100%
+      #180a0a 0%,
+      #180a0a 16%,
+      rgba(24, 10, 10, 0.84) 32%,
+      rgba(24, 10, 10, 0.52) 50%,
+      rgba(24, 10, 10, 0.18) 68%,
+      rgba(24, 10, 10, 0) 84%
     );
   }
-  [dir="rtl"] .promo-scrim--m,
   [dir="rtl"] .promo-scrim--d {
     transform: scaleX(-1);
   }

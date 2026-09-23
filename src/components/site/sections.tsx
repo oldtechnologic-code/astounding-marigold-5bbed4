@@ -18,6 +18,9 @@ import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
 // téléphone affichant les trois pastilles du parcours, et le logo de
 // l'agence posé dans le ciel (halo d'encre doux pour le tenir lisible).
 import promoBannerBg from "@public/banners/reservations-bg.jpg";
+// Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
+// net à toute résolution, et repositionnable sans régénérer l'image.
+import brandLogo from "@public/new-logo.png";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -829,7 +832,7 @@ function PromoStepper({
             <span
               className={cn(
                 "w-full text-center text-[10.5px] leading-[1.25] break-words hyphens-auto sm:text-[12px]",
-                active ? "font-bold text-white" : "font-medium text-on-night-faint",
+                active ? "font-bold text-white" : "font-medium text-on-night-soft",
               )}
             >
               {step}
@@ -935,27 +938,33 @@ export function PromoBanner() {
         data-promo={promo}
         className="promo-banner relative mx-auto mb-1.5 w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-ink shadow-[var(--shadow-card-night)] sm:mb-2"
       >
-        {/* ---------- MOBILE — texte en pleine largeur, stepper dessous ---------- */}
+        {/* ---------- MOBILE — bande photo en tête, encre dessous ----------
+            La photographie vit dans une BANDE : le ciel porte le chapeau
+            (sourcil, titre, une phrase) sous un voile VERTICAL qui s'efface
+            vers le bas — la voiture, la tour et le téléphone restent SOUS
+            le voile, pleinement visibles. Le stepper, les avantages et le
+            logo descendent sur l'encre nue de la carte : leur contraste est
+            garanti sans rien assombrir de la photo. */}
         <div className="relative sm:hidden">
-          <Image
-            src={promoBannerBg}
-            alt=""
-            aria-hidden="true"
-            fill
-            quality={82}
-            sizes="(max-width: 640px) 100vw, 1024px"
-            className="object-cover object-[78%_50%]"
-          />
-          {/* Voile d'encre : le texte occupe désormais TOUTE la largeur de
-              la carte (la maquette de téléphone a laissé la place au
-              stepper), le voile tient donc la nuit sur les deux axes —
-              la voiture et les palmiers restent là, en matière. */}
-          <div className="promo-scrim promo-scrim--m absolute inset-0" aria-hidden="true" />
-          <div className="relative p-4 pt-5">
-            {/* Même Eyebrow que la section du dessous (ton nuit). */}
-            <div className="promo-el" style={promoDelay(220)}>
-              <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
-            </div>
+          <div className="relative min-h-[212px] overflow-hidden">
+            <Image
+              src={promoBannerBg}
+              alt=""
+              aria-hidden="true"
+              fill
+              quality={82}
+              sizes="(max-width: 640px) 100vw, 1024px"
+              className="object-cover object-[62%_100%]"
+            />
+            {/* Voile vertical seul : fort sur le ciel où écrit le chapeau,
+                quasi nul sur la voiture. Symétrique : rien à retourner
+                en RTL. */}
+            <div className="promo-scrim promo-scrim--m absolute inset-0" aria-hidden="true" />
+            <div className="relative p-4 pt-5 pb-7">
+              {/* Même Eyebrow que la section du dessous (ton nuit). */}
+              <div className="promo-el" style={promoDelay(220)}>
+                <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
+              </div>
             {/* Même grammaire typographique que « Où souhaitez-vous
                 récupérer votre voiture ? » (font-display extrabold). */}
             <p
@@ -976,22 +985,39 @@ export function PromoBanner() {
                 </span>
               </span>
             </p>
-            <p
-              className="promo-el mt-2 max-w-[42ch] text-[12px] leading-[1.5] text-on-night-soft"
-              style={promoDelay(380)}
-            >
-              {t.promo.desc}
-            </p>
-            {/* LE STEPPER — il remplace la maquette de téléphone et se
-                pose SOUS le sous-titre, en pleine largeur : l'ordre de
-                lecture est titre → promesse → parcours → réassurance.
+              <p
+                className="promo-el mt-2 max-w-[26ch] text-[12px] leading-[1.5] text-on-night-soft"
+                style={promoDelay(380)}
+              >
+                {t.promo.desc}
+              </p>
+            </div>
+          </div>
+
+          {/* ZONE ENCRE — parcours, réassurance et marque sur l'encre nue :
+              aucun voile à arbitrer, la photo garde toute sa lumière. */}
+          <div className="relative px-4 pb-4 pt-3">
+            {/* Le logo ferme la ligne, à contre-photo : il signe la carte
+                sans jamais recouvrir la voiture. */}
+            <div className="flex justify-end">
+              <Image
+                src={brandLogo}
+                alt="AHMED RED CAR"
+                width={96}
+                height={35}
+                className="promo-el h-[26px] w-auto"
+                style={promoDelay(300)}
+              />
+            </div>
+            {/* LE STEPPER — sous le sous-titre, en pleine largeur : l'ordre
+                de lecture est titre → promesse → parcours → réassurance.
                 L'étape 1 est active, c'est la section qui suit. */}
             <PromoStepper
               steps={t.promo.steps}
               label={t.promo.stepsLabel}
-              className="mt-4"
+              className="mt-2.5"
             />
-            <div className="mt-4">
+            <div className="mt-3.5">
               <PromoBadges mobile labels={t.promo.badges} />
             </div>
           </div>
@@ -1008,8 +1034,20 @@ export function PromoBanner() {
             sizes="(max-width: 640px) 100vw, 1024px"
             className="object-cover object-[50%_60%]"
           />
-          {/* Voile d'encre côté texte (retourné en RTL avec la grille). */}
+          {/* Voile d'encre côté texte (retourné en RTL avec la grille) :
+              il s'efface avant la voiture, qui reste pleinement lisible. */}
           <div className="promo-scrim promo-scrim--d absolute inset-0" aria-hidden="true" />
+          {/* Le logo, en plaque d'encre translucide posée sur le ciel :
+              net à toute résolution, jamais cuit dans la photo. */}
+          <div className="absolute end-3.5 top-3.5 z-10 rounded-lg bg-ink/70 px-2.5 py-1.5 backdrop-blur-[2px]">
+            <Image
+              src={brandLogo}
+              alt="AHMED RED CAR"
+              width={96}
+              height={35}
+              className="h-[28px] w-auto"
+            />
+          </div>
           <div className="relative grid min-h-[420px] grid-cols-[minmax(0,54%)_minmax(0,46%)] lg:min-h-[452px]">
             <div className="flex flex-col justify-center py-9 pe-4 ps-8 lg:py-11 lg:ps-11">
               <div className="promo-el" style={promoDelay(220)}>
@@ -1044,9 +1082,9 @@ export function PromoBanner() {
               <PromoStepper
                 steps={t.promo.steps}
                 label={t.promo.stepsLabel}
-                className="mt-8 max-w-md lg:mt-9"
+                className="mt-8 max-w-sm lg:mt-9"
               />
-              <div className="promo-el mt-7 max-w-md lg:mt-8" style={promoDelay(540)}>
+              <div className="promo-el mt-7 max-w-sm lg:mt-8" style={promoDelay(540)}>
                 <PromoBadges labels={t.promo.badges} />
               </div>
             </div>
