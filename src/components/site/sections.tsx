@@ -14,10 +14,13 @@ import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
 // véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
 // (ex. la BMW Série 3) n'a aucun effet sur cette bannière.
 // LA PHOTO : coucher de soleil sur l'esplanade de la Tour Hassan, à Rabat —
-// un SUV bordeaux (même teinte que la charte), une main qui tient un
-// téléphone affichant les trois pastilles du parcours, et le logo de
-// l'agence posé dans le ciel (halo d'encre doux pour le tenir lisible).
+// un SUV bordeaux (même teinte que la charte) et une main qui tient un
+// téléphone dont l'écran PORTE le parcours : l'accroche « 2 minutes » et
+// les trois étapes, dans la langue du visiteur. Deux variants du fond
+// (FR / AR) sont donc importés : l'écran fait partie du contenu traduit,
+// pas du décor (voir `promo.screenClaim*` dans lib/messages.ts).
 import promoBannerBg from "@public/banners/reservations-bg.jpg";
+import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
 import brandLogo from "@public/new-logo.png";
@@ -899,7 +902,10 @@ function PromoBadges({ labels, mobile = false }: { labels: string[]; mobile?: bo
 }
 
 export function PromoBanner() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  /* L'écran du téléphone est traduit : chaque langue a son fond, le
+     reste de la carte (textes HTML) bascule comme partout ailleurs. */
+  const bannerBg = locale === "ar" ? promoBannerBgAr : promoBannerBg;
   // « armed » : la bannière attend le déclenchement (ou la réduction de
   // mouvement / l'absence de JS, où elle s'affiche telle quelle) ;
   // « play » : les animations uniques se déclenchent, puis tout reste
@@ -948,7 +954,7 @@ export function PromoBanner() {
         <div className="relative sm:hidden">
           <div className="relative min-h-[212px] overflow-hidden">
             <Image
-              src={promoBannerBg}
+              src={bannerBg}
               alt=""
               aria-hidden="true"
               fill
@@ -1026,7 +1032,7 @@ export function PromoBanner() {
         {/* ---- TABLETTE & DESKTOP — texte + stepper / photographie ---- */}
         <div className="relative hidden sm:block">
           <Image
-            src={promoBannerBg}
+            src={bannerBg}
             alt=""
             aria-hidden="true"
             fill

@@ -123,6 +123,11 @@ export interface Dictionary {
     desc: string;
     /** Nom accessible du stepper (annoncé avant les trois étapes). */
     stepsLabel: string;
+    /** Accroche CUITE dans l'écran du téléphone de la photographie
+     *  (deux lignes) : le fond existe en variant FR et AR, ces clés en
+     *  sont la source de traduction — voir public/banners/. */
+    screenClaimA: string;
+    screenClaimB: string;
     /** Les trois étapes du stepper : prise en charge, dates, confirmation. */
     steps: string[];
     /** Exactement trois badges de réassurance. */
@@ -553,6 +558,8 @@ export const fr: Dictionary = {
     titleB: "en 2 minutes",
     desc: "Choisissez votre lieu, vos dates et votre voiture. Nous nous occupons du reste.",
     stepsLabel: "Les 3 étapes de la réservation",
+    screenClaimA: "Réservez en",
+    screenClaimB: "2 minutes",
     steps: ["Prise en charge", "Dates et voiture", "Confirmation"],
     badges: ["3 étapes seulement", "Sans carte de crédit", "Confirmation immédiate"],
   },
@@ -1026,6 +1033,8 @@ export const ar: Dictionary = {
     titleB: "في دقيقتين",
     desc: "اختاروا المكان والتواريخ والسيارة، ونحن نتكفّل بالباقي.",
     stepsLabel: "خطوات الحجز الثلاث",
+    screenClaimA: "احجزوا في",
+    screenClaimB: "دقيقتين",
     steps: ["الاستلام", "التواريخ والسيارة", "التأكيد"],
     badges: ["3 خطوات فقط", "بدون بطاقة بنكية", "تأكيد فوري"],
   },
