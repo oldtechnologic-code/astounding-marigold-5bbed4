@@ -1529,19 +1529,22 @@
   }
 
   /* ------------------------------------------------------------
-     BANNIÈRE PROMO — « Réservations en 2 minutes »
+     BANNIÈRE PROMO — « Réservez en 3 étapes, en 2 minutes »
      Le bandeau est du HTML NATIF posé sur une photographie de nuit
      (plus d'affiche exportée en pixels) : texte, pictos, chrono et
-     mini-écran sont de vrais éléments. La mise en scène reste une
-     apparition UNIQUE au défilement : chaque élément porte
-     `promo-el` + un délai `--d` ; l'aiguille du chrono (`.promo-hand`,
-     transform-origin au centre du cadran) balaye une fois ; la coche
-     de confirmation (`.promo-confirm`) se détache en dernier.
-     État de repos = état final. Sous `prefers-reduced-motion` ou
-     sans JavaScript, tout est simplement visible.
-     VOILES — `.promo-scrim--m` (mobile : encre bas + gauche) et
-     `.promo-scrim--d` (desktop : encre à gauche, photo vivante à
-     droite) ; retournés en RTL d'un scaleX, la grille suit `dir`.
+     STEPPER sont de vrais éléments. Le stepper (3 disques numérotés
+     reliés par un filet) a remplacé la maquette de smartphone : il
+     annonce le parcours dont la section suivante est l'étape 1.
+     La mise en scène reste une apparition UNIQUE au défilement :
+     chaque élément porte `promo-el` + un délai `--d` ; l'aiguille du
+     chrono (`.promo-hand`, transform-origin au centre du cadran)
+     balaye une fois. État de repos = état final. Sous
+     `prefers-reduced-motion` ou sans JavaScript, tout est simplement
+     visible.
+     VOILES — `.promo-scrim--m` (mobile : encre sur les deux axes, le
+     texte occupant toute la largeur de la carte) et `.promo-scrim--d`
+     (desktop : encre à gauche, photo vivante à droite) ; retournés en
+     RTL d'un scaleX, la grille et le stepper suivent `dir`.
      TRANSITION — `.promo-fade` : bande dégradée floutée sous le
      bandeau, l'encre se dissout dans le blanc de la page.
      ------------------------------------------------------------ */
@@ -1552,26 +1555,38 @@
     --promo-ty: 11px;
     will-change: transform, opacity;
   }
-  /* Voile mobile : dégradé latéral (texte) + dégradé vertical
-     (badges en bas), la photo reste lisible en haut à droite. */
+  /* Voile mobile : VERTICAL seul. La photographie vit dans une bande en
+     tête de carte ; le chapeau (sourcil, titre, une phrase) écrit sur le
+     CIEL, le voile y est fort (0,88 → 0,66) puis s'efface (0,30 à 56 %,
+     0 à 100 %) : la voiture, la tour et le téléphone, sous la ligne de
+     flottaison du texte, gardent TOUTE leur lumière. Le stepper, les
+     avantages et le logo vivent, eux, sur l'encre nue de la carte —
+     aucun contraste n'y dépend de la photo. Dégradé symétrique : rien
+     à retourner en RTL. */
   .promo-scrim--m {
-    background:
-      linear-gradient(94deg, rgba(8, 8, 10, 0.80) 0%, rgba(8, 8, 10, 0.45) 42%, rgba(8, 8, 10, 0.05) 72%),
-      linear-gradient(to top, rgba(8, 8, 10, 0.90) 0%, rgba(8, 8, 10, 0.40) 42%, rgba(8, 8, 10, 0.10) 72%, rgba(8, 8, 10, 0.32) 100%);
+    background: linear-gradient(
+      to bottom,
+      rgba(24, 10, 10, 0.88) 0%,
+      rgba(24, 10, 10, 0.66) 30%,
+      rgba(24, 10, 10, 0.3) 56%,
+      rgba(24, 10, 10, 0.1) 78%,
+      rgba(24, 10, 10, 0) 100%
+    );
   }
-  /* Voile desktop : l'encre porte le texte, la photo respire à droite. */
+  /* Voile desktop : l'encre porte le texte à gauche et S'EFFACE avant la
+     voiture (0,52 à 50 %, 0,18 à 68 %) — le véhicule reste pleinement
+     lisible ; retourné en RTL avec la grille. */
   .promo-scrim--d {
     background: linear-gradient(
       97deg,
-      #08080a 0%,
-      #08080a 26%,
-      rgba(8, 8, 10, 0.86) 44%,
-      rgba(8, 8, 10, 0.42) 60%,
-      rgba(8, 8, 10, 0.06) 78%,
-      rgba(8, 8, 10, 0) 100%
+      #180a0a 0%,
+      #180a0a 16%,
+      rgba(24, 10, 10, 0.84) 32%,
+      rgba(24, 10, 10, 0.52) 50%,
+      rgba(24, 10, 10, 0.18) 68%,
+      rgba(24, 10, 10, 0) 84%
     );
   }
-  [dir="rtl"] .promo-scrim--m,
   [dir="rtl"] .promo-scrim--d {
     transform: scaleX(-1);
   }
@@ -1611,21 +1626,6 @@
       transform: rotate(0deg);
     }
   }
-  /* Coche de confirmation : elle « se pose » avec un léger dépassement. */
-  @keyframes promo-check-pop {
-    0% {
-      opacity: 0;
-      transform: scale(0.55);
-    }
-    70% {
-      opacity: 1;
-      transform: scale(1.1);
-    }
-    100% {
-      opacity: 1;
-      transform: scale(1);
-    }
-  }
   /* L'armement (attente du déclenchement) ne masque le contenu que
      si le mouvement est autorisé ET le JavaScript présent. */
   @media (prefers-reduced-motion: no-preference) {
@@ -1637,10 +1637,6 @@
       opacity: 0;
       transform: translateY(var(--promo-ty));
     }
-    [data-promo="armed"] .promo-confirm {
-      opacity: 0;
-      transform: scale(0.55);
-    }
     [data-promo="play"] .promo-banner {
       animation: promo-rise 650ms var(--ease-soft) both;
     }
@@ -1650,16 +1646,12 @@
     [data-promo="play"] .promo-hand {
       animation: promo-hand-sweep 650ms var(--d, 380ms) both;
     }
-    [data-promo="play"] .promo-confirm {
-      animation: promo-check-pop 500ms var(--ease-soft) var(--d, 950ms) both;
-    }
   }
   /* Sans JavaScript (ou sous prefers-reduced-motion, où le bloc
      ci-dessus ne s'applique pas) : la bannière est simplement là. */
   @media (scripting: none) {
     [data-promo="armed"] .promo-banner,
-    [data-promo="armed"] .promo-el,
-    [data-promo="armed"] .promo-confirm {
+    [data-promo="armed"] .promo-el {
       opacity: 1 !important;
       transform: none !important;
     }

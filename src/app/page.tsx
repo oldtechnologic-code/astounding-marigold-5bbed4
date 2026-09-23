@@ -26,9 +26,10 @@ export const revalidate = 60;
  *   MARQUE + VOITURE       → l'émotion automobile, plein écran
  *   RÉSERVER               → l'action, avant tout argumentaire
  *   LA COLLECTION          → le showroom, en rail aimanté
- *   LIEU DE PRISE EN CHARGE→ la bannière « Réservations en 2 minutes »
- *                            (partie de la section, en tête) + le choix
- *                            du point, compact et dynamique
+ *   LIEU DE PRISE EN CHARGE→ la carte sombre « Réservez en 3 étapes,
+ *                            en 2 minutes » (partie de la section, en
+ *                            tête : elle annonce le parcours) + l'ÉTAPE 1,
+ *                            le choix du point, compact et dynamique
  *   SIGNATURE              → le moment cinématographique
  *   POURQUOI               → la raison, en registres à filets
  *   PROCESS / AVIS / FAQ   → la réassurance
@@ -50,9 +51,11 @@ export default async function HomePage() {
       <HeroTestimonial />
       <StatsBar vehicles={vehicles} />
       <FleetShowroom vehicles={vehicles} />
-      {/* La bannière promo « Réservations en 2 minutes » vit DANS la
-          section de prise en charge : elle ouvre le bloc, et le titre
-          « Votre arrivée, notre priorité » se lit juste en dessous. */}
+      {/* La carte sombre « Réservez en 3 étapes, en 2 minutes » vit DANS
+          la section de prise en charge : elle ouvre le bloc en annonçant
+          le parcours, et le sélecteur qui suit en est l'étape 1 (barre de
+          progression + badge « Étape 1 sur 3 » au-dessus du titre
+          « Votre arrivée, notre priorité »). */}
       <PickupSection />
       <SignatureSection vehicles={vehicles} />
       <AdvantagesSection />
