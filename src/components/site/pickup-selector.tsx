@@ -144,7 +144,7 @@ export function PickupSelector() {
               lui, la section respire à chaque clic. */}
           <div key={spot?.id} className="pickup-swap flex min-h-[228px] flex-col sm:min-h-[212px]">
             <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase leading-none tracking-[0.18em] text-red-deep">
-              {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2.2} aria-hidden="true" />}
+              {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
               {spot?.name}
             </p>
 

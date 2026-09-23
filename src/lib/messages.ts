@@ -113,6 +113,23 @@ export interface Dictionary {
    * `short` tient dans une pilule (≈ 8 caractères) ; `name` est le
    * libellé complet, repris en tête du panneau.
    */
+  /**
+   * BANDEAU « Réservations en 2 minutes » — recodé en HTML natif.
+   * `titleA` / `titleB` forment les deux lignes du titre (titleB porte
+   * l'accent rouge et le chrono). Les badges restent Génériques : la
+   * carte « Aéroport Rabat-Salé » du sélecteur porte, elle, les
+   * bénéfices SPÉCIFIQUES à la prise en charge aéroport.
+   */
+  promo: {
+    kicker: string;
+    titleA: string;
+    titleB: string;
+    desc: string;
+    /** Exactement trois badges de réassurance. */
+    badges: string[];
+    /** Mini-écran « Réservation confirmée » du smartphone. */
+    phone: { rows: string[]; confirmed: string };
+  };
   pickupZone: {
     eyebrow: string;
     title: string;
@@ -511,6 +528,17 @@ export const fr: Dictionary = {
       { title: "Assistance routière", desc: "Assistance réactive et aide routière tout au long de votre location." },
     ],
   },
+  promo: {
+    kicker: "Simple · Rapide · Sécurisé",
+    titleA: "Réservations",
+    titleB: "en 2 minutes",
+    desc: "Choisissez votre voiture, réservez en quelques clics et prenez la route en toute simplicité.",
+    badges: ["Réservation en 2 minutes", "Sans carte de crédit", "Confirmation immédiate"],
+    phone: {
+      rows: ["Choix du véhicule", "Dates et lieu", "Confirmation"],
+      confirmed: "Réservation confirmée",
+    },
+  },
   pickupZone: {
     eyebrow: "Votre arrivée, notre priorité",
     title: "Où souhaitez-vous récupérer votre voiture ?",
@@ -524,9 +552,9 @@ export const fr: Dictionary = {
         title: "Votre voiture vous attend dès votre arrivée.",
         desc: "Organisez votre prise en charge directement à l’aéroport de Rabat-Salé et partez sereinement.",
         benefits: [
-          "Prise en charge à l’aéroport",
-          "Horaires adaptés à votre arrivée",
-          "Véhicule préparé à votre arrivée",
+          "Accueil sur place à l’aéroport",
+          "Horaires adaptés à votre vol",
+          "Véhicule prêt dès votre arrivée",
         ],
         cta: "Réserver à l’aéroport",
         note: "Indiquez simplement votre heure d’arrivée.",
@@ -967,6 +995,17 @@ export const ar: Dictionary = {
       { title: "مساعدة ودعم", desc: "دعم سريع ومساعدة على الطريق لمرافقتك طوال فترة التأجير." },
     ],
   },
+  promo: {
+    kicker: "بسيط · سريع · آمن",
+    titleA: "الحجوزات",
+    titleB: "في دقيقتين",
+    desc: "اختاروا سيارتكم، احجزوا بنقرات قليلة وانطلقوا بكل بساطة.",
+    badges: ["حجز في دقيقتين", "بدون بطاقة بنكية", "تأكيد فوري"],
+    phone: {
+      rows: ["اختيار السيارة", "التاريخ والمكان", "التأكيد"],
+      confirmed: "تم تأكيد الحجز",
+    },
+  },
   pickupZone: {
     eyebrow: "وصولكم، أولويتنا",
     title: "أين تودّون استلام سيارتكم؟",
@@ -980,9 +1019,9 @@ export const ar: Dictionary = {
         title: "سيارتكم في انتظاركم منذ لحظة وصولكم.",
         desc: "رتّبوا استلام سيارتكم مباشرة في مطار الرباط-سلا وانطلقوا براحة بال.",
         benefits: [
-          "الاستلام من المطار",
-          "أوقات ملائمة لموعد وصولكم",
-          "السيارة جاهزة عند وصولكم",
+          "استقبال داخل المطار",
+          "أوقات تتلاءم مع رحلتكم",
+          "سيارتكم جاهزة فور وصولكم",
         ],
         cta: "احجزوا من المطار",
         note: "ما عليكم سوى تحديد ساعة الوصول.",
