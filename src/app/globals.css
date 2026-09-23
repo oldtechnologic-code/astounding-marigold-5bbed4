@@ -727,6 +727,167 @@
   }
 
   /* ------------------------------------------------------------
+     CARTE VÉHICULE « la flotte » — habillage (`.vcard`).
+     Toutes les valeurs de couleur sont des variables : le mode sombre
+     (`.vcard--night`, ou un ancêtre `.dark` / `[data-theme="dark"]`)
+     ne fait que les redéfinir, la structure reste identique.
+     `.card-vehicle.vcard` (deux classes) : bat `.card-vehicle` sans
+     dépendre de l'ordre des règles.
+     ------------------------------------------------------------ */
+  .card-vehicle.vcard {
+    --vcard-bg: #fffaf3;
+    --vcard-border: #eadfcf;
+    --vcard-rule: #eadfcf;
+    --vcard-ink: var(--color-foreground);
+    --vcard-muted: #6b6671;
+    --vcard-icon: var(--color-red);
+    background-color: var(--vcard-bg);
+    border: 1px solid var(--vcard-border);
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    color: var(--vcard-ink);
+  }
+  .card-vehicle.vcard.vcard--night,
+  :where(.dark, [data-theme="dark"]) .card-vehicle.vcard {
+    --vcard-bg: #17181d;
+    --vcard-border: #2a2c33;
+    --vcard-rule: #2a2c33;
+    --vcard-ink: #f4f2ee;
+    --vcard-muted: #a9a6a1;
+    --vcard-icon: #d9667a;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle.vcard:hover {
+      border-color: var(--vcard-border);
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.09),
+        0 22px 44px -24px rgba(0, 0, 0, 0.22);
+    }
+  }
+  /* Photo : coins hauts suivant le rayon de la carte (22 px − 1 px de
+     bordure), pour qu'aucun pixel de photo ne déborde de l'arrondi. */
+  .vcard .card-vehicle__media {
+    border-radius: 21px 21px 0 0;
+  }
+  .vcard__frame {
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+  }
+  /* Voile bas : transparent → noir 75 %, 80 px de haut. */
+  .vcard__veil {
+    height: 80px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 100%);
+  }
+  /* Nom dans la photo : 20 px, gras, blanc. */
+  .vcard__name {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+  /* Pastilles de la photo : même gabarit (10 px, capitales, 1,3 px,
+     rayon 12 px) — l'une en noir plein, l'autre en crème plein. */
+  .vcard__status,
+  .vcard__category {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .vcard__status {
+    gap: 6px;
+    background-color: #101116;
+    color: #ffffff;
+  }
+  .vcard__category {
+    background-color: #f6ecd6;
+    color: #8a6a1f;
+  }
+  .vcard__dot {
+    width: 6px;
+    height: 6px;
+  }
+  /* Caractéristiques : 3 colonnes égales, filet VERTICAL entre elles,
+     aucune ligne horizontale. Le libellé passe à la ligne, jamais coupé. */
+  .vcard__spec {
+    gap: 6px;
+    padding: 2px 2px;
+  }
+  .vcard__spec + .vcard__spec {
+    border-inline-start: 1px solid var(--vcard-rule);
+  }
+  .vcard__spec-icon {
+    color: var(--vcard-icon);
+  }
+  .vcard__spec-label {
+    max-width: 100%;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--vcard-muted);
+    white-space: normal;
+    /* Passe à la ligne entre les mots ; un mot seul trop long pour sa
+       colonne (« Automatique » sur une carte très étroite) est césuré
+       proprement plutôt que coupé ou masqué. */
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  /* Bloc prix. */
+  .vcard__from {
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--vcard-muted);
+  }
+  .vcard__price {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--vcard-ink);
+  }
+  .vcard__per {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--vcard-muted);
+  }
+  .vcard__total {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--vcard-muted);
+  }
+  /* Bouton : satin bordeaux conservé (`btn-satin`), 44 px de haut,
+     20 px de marge horizontale, 14 px gras, sans retour à la ligne. */
+  .vcard__cta {
+    height: 44px;
+    padding-inline: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .vcard__cta--ghost {
+    border: 1px solid var(--vcard-border);
+    color: var(--vcard-ink);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle.vcard:hover .btn-satin {
+      background-image: var(--satin-primary-hover);
+    }
+  }
+
+  /* ------------------------------------------------------------
      BOUTON D'ACTION PRINCIPAL — bordeaux SATINÉ.
      Le rouge n'est plus un aplat : il reçoit un très léger relief
      (un reflet en haut, un creux en bas) qui lui donne la matière d'un
