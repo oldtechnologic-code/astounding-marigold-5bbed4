@@ -166,8 +166,8 @@ export function VehicleImage({
  *   └──────────────────────────────────────────────┘
  *   │   ⚙︎        │    👥     │    ⛽︎    │  ← 3 colonnes égales,
  *   │ Manuelle   │ 5 places  │ Essence  │    séparateurs verticaux
- *   À PARTIR DE                          [Réserver →]
- *   250 MAD / jour
+ *   À PARTIR DE                          [Réserver →]  ← même ligne,
+ *   250 MAD / jour                                        centré vert.
  *
  * Toutes les couleurs vivent dans `.vcard` (globals.css) sous forme de
  * variables : la variante sombre (`.vcard--night`, ou un ancêtre
@@ -284,10 +284,13 @@ function UnifiedVehicleCard({
 
         {/* Prix à gauche, bouton à droite — 12 px sous les caractéristiques. */}
         <div className="mt-auto pt-3">
-          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-            <div className="min-w-0">
+          {/* Ligne prix + bouton : une seule ligne (bouton à droite, centré
+              verticalement). Sous 280 px de largeur de carte, `.vcard__row`
+              (globals.css) repasse le bouton sous le prix, en pleine largeur. */}
+          <div className="vcard__row flex items-center justify-between gap-x-3">
+            <div className="vcard__pricing min-w-0">
               <p className="vcard__from">À partir de</p>
-              <p className="mt-1 flex flex-wrap items-baseline gap-x-1 leading-none">
+              <p className="mt-1 flex items-baseline gap-x-1 whitespace-nowrap leading-none">
                 <span className="vcard__price tnum">{formatMAD(dailyPrice)}</span>
                 <span className="vcard__per">/ jour</span>
               </p>
