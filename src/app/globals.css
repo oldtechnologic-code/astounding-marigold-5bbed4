@@ -1300,6 +1300,24 @@
      Un seul registre pour tous les titres de section : volontairement
      plus bas que le hero (qui culmine à 4,9 rem) afin que la hiérarchie
      se lise d'un coup d'œil. Aucun titre de section ne dépasse 2,2 rem.
+
+     TROIS CRANS, UNE SEULE FAMILLE, UNE SEULE GRAISSE.
+
+       `.arc-section-title`            1,6 / 1,9 / 2,2 rem   — le titre de section
+       `.arc-section-title--compact`   1,28 / 1,52 / 1,76 rem — le chapeau d'un
+                                        bloc-outil (registre SERRÉ), à 80 %
+                                        du titre de section À TOUS LES PALIERS
+       `.arc-block-title`              1 rem                — le titre dans un bloc
+
+     Le titre du BANDEAU (« Réservations en 2 minutes ») n'a pas de cran à
+     lui : c'est un titre de section (`.arc-section-title`), posé dans une
+     carte au lieu d'ouvrir la page. Les deux titres de la zone
+     « prise en charge » — celui du bandeau et celui du sélecteur — sont donc
+     la MÊME famille (Manrope), la MÊME graisse (800) et la MÊME
+     interlettre ; seul le corps les sépare, dans un rapport fixe.
+     C'est la règle qui manquait : le bandeau mesurait 1,44 × le chapeau sur
+     téléphone et 1,63 × sur grand écran, parce que les deux tailles étaient
+     écrites à la main, chacune de son côté.
      ------------------------------------------------------------ */
   .arc-section-title {
     font-family: var(--font-display);
@@ -1318,6 +1336,47 @@
   @media (min-width: 1024px) {
     .arc-section-title {
       font-size: 2.2rem;
+    }
+  }
+  /* Cran « registre serré » : exactement 80 % du titre de section, palier
+     par palier (1,28 / 1,6 = 1,52 / 1,9 = 1,76 / 2,2). Sert les blocs-outils
+     qui doivent tenir dans un écran de téléphone — le sélecteur de lieu de
+     prise en charge. La famille, la graisse et l'interlettre sont celles du
+     titre de section : ni l'une ni l'autre ne peuvent dériver. */
+  .arc-section-title--compact {
+    font-size: 1.28rem;
+    line-height: 1.14;
+  }
+  @media (min-width: 640px) {
+    .arc-section-title--compact {
+      font-size: 1.52rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .arc-section-title--compact {
+      font-size: 1.76rem;
+    }
+  }
+  /* Le titre du BANDEAU. Il porte `.arc-section-title` (Manrope, 800,
+     interlettre -0,034em) : même famille et même graisse que le chapeau du
+     sélecteur — c'est la seule chose à tenir, et elle est tenue par la
+     classe elle-même. Ne reste ici que le CORPS : les paliers de
+     `.arc-section-title` au-dessus de 640 px, et sous 640 px une échelle
+     fluide plafonnée au palier mobile (25,6 px) — la colonne de texte du
+     bandeau n'y fait que ~200 px, l'écran du téléphone lui en prend 112.
+     Résultat : le titre du bandeau vaut 1,25 × le chapeau compact du
+     sélecteur à TOUS les paliers. */
+  .promo-title {
+    font-size: clamp(1.44rem, 6.6vw, 1.6rem);
+  }
+  @media (min-width: 640px) {
+    .promo-title {
+      font-size: 1.9rem; /* = .arc-section-title, palier sm */
+    }
+  }
+  @media (min-width: 1024px) {
+    .promo-title {
+      font-size: 2.2rem; /* = .arc-section-title, palier lg */
     }
   }
   /* Titre à l'intérieur d'un bloc (carte, ligne de service) : un cran
@@ -1542,11 +1601,56 @@
      VOILES — `.promo-scrim--m` (mobile : encre bas + gauche) et
      `.promo-scrim--d` (desktop : encre à gauche, photo vivante à
      droite) ; retournés en RTL d'un scaleX, la grille suit `dir`.
-     TRANSITION — `.promo-fade` : bande dégradée floutée sous le
-     bandeau, l'encre se dissout dans le blanc de la page.
+     TRANSITION — le bas de la carte porte un PIED D'ENCRE
+     (`.promo-floor`, encre pure à partir de 38 % de sa hauteur) ;
+     la carte entière est ensuite effacée par un masque CSS
+     (`.promo-dissolve`, 40 / 72 / 80 px selon le palier). L'encre se
+     dissout donc dans le blanc de la page SANS qu'aucun élément ne
+     soit ajouté sous la carte : ni bande, ni couture, ni barre
+     flottante — la coupe franche a disparu, et le pied de carte est
+     devenu l'encre la plus profonde du bandeau.
+     Aucun `filter` : un flou sur un bord de carte crée une arête
+     visible là où le flou s'arrête (c'était le défaut de l'ancienne
+     bande `.promo-fade`, autonome et 8 px sous la carte).
+     `mask-image` (posé avec son préfixe `-webkit-`) est requis : il
+     l'est partout depuis 2020 ; sans lui, le bandeau redevient une
+     carte à coin arrondi, sans transition — jamais cassé.
      ------------------------------------------------------------ */
   .promo-banner {
     --promo-ty: 18px;
+    /* Queue de la dissolution — alignée sur la valeur du masque.
+       Mobile, la carte ne fait qu'une centaine de pixels de haut et la
+       rangée de badges vit à ~16 px de son pied : la queue reste courte
+       (40 px) pour que les badges soient encore à ~96 % d'opacité là où
+       elle commence. Elle s'allonge avec la carte (72 px ≥ 640, 80 px ≥
+       1024), où les badges sont à ~120 px du pied — donc hors de la zone
+       effacée. */
+    --promo-fade-h: 40px;
+    /* Le dégradé de dissolution — BLANC, jamais encre. Un masque peut être
+       interprété en alpha (le cas courant) ou en luminance (certains
+       moteurs, et le repli `-webkit-` d'avant 2020) : un blanc qui s'éteint
+       donne le même résultat dans les deux lectures, une encre se traduirait
+       par « tout masqué » dans la seconde. Les premiers paliers tiennent la
+       carte quasi intacte : l'entrée de la queue ne doit pas se voir. */
+    --promo-fade: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      rgba(255, 255, 255, 0.94) 25%,
+      rgba(255, 255, 255, 0.72) 50%,
+      rgba(255, 255, 255, 0.42) 72%,
+      rgba(255, 255, 255, 0.18) 88%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+  @media (min-width: 640px) {
+    .promo-banner {
+      --promo-fade-h: 72px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .promo-banner {
+      --promo-fade-h: 80px;
+    }
   }
   .promo-el {
     --promo-ty: 11px;
@@ -1575,11 +1679,42 @@
   [dir="rtl"] .promo-scrim--d {
     transform: scaleX(-1);
   }
-  /* Bande de transition encre → blanc (sous le bandeau). */
-  .promo-fade {
-    background: linear-gradient(to bottom, rgba(8, 8, 10, 0.30), rgba(8, 8, 10, 0));
-    filter: blur(9px);
-    transform: translateZ(0);
+  /* Pied d'encore — la base de la carte est amenée à l'ENCRE PURE avant la
+     queue de dissolution : sans lui, le masque laverait la chaussée mouillée
+     de la photographie (gris 32-45) au lieu de l'encre du bandeau, et la
+     transition se lirait comme un fondu de PHOTO, pas comme la fin du bloc
+     noir. Il reste INVISIBLE en tant qu'élément : il ne fait que prolonger
+     ce qui est déjà là (la carte est `bg-ink` sous sa photo). */
+  .promo-floor {
+    /* La hauteur suit la queue de dissolution (`--promo-fade-h` × 1,6) :
+       une seule variable pilote les deux, palier par palier. Elle atteint
+       l'encre PURE à 38 % de sa hauteur — soit exactement là où commence la
+       queue du masque — et reste transparente au-dessus : rien de ce qui
+       vit plus haut (les badges à ~120 px du pied, l'écran du téléphone)
+       n'est assombri. */
+    height: calc(var(--promo-fade-h, 64px) * 1.6);
+    background: linear-gradient(
+      to bottom,
+      rgba(8, 8, 10, 0) 0%,
+      rgba(8, 8, 10, 0.55) 25%,
+      #08080a 38%,
+      #08080a 100%
+    );
+  }
+  /* Dissolution — la carte s'efface elle-même dans le blanc de la page.
+     Le masque est posé sur la CARTE (pas sur un élément frère) : le fond
+     blanc, le filet et l'ombre disparaissent avec elle, et il ne peut
+     exister aucune arête là où la queue se termine — c'est la carte qui
+     s'arrête. */
+  .promo-dissolve {
+    -webkit-mask-image: var(--promo-fade);
+    mask-image: var(--promo-fade);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% var(--promo-fade-h);
+    mask-size: 100% var(--promo-fade-h);
+    -webkit-mask-position: bottom;
+    mask-position: bottom;
   }
   /* Aiguille du chrono : pivot au centre exact du cadran (view-box). */
   .promo-hand {
@@ -1806,6 +1941,7 @@
      reprend la main (Archivo / Manrope n'ont pas les glyphes, et
      l'interlettre négative casse les lettres liées). */
   [dir="rtl"] .arc-section-title,
+  [dir="rtl"] .arc-section-title--compact,
   [dir="rtl"] .arc-block-title,
   [dir="rtl"] .font-hero {
     font-family: var(--font-arabic);

@@ -656,10 +656,16 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 // « image exportée vs page ».
 //
 // HARMONISATION avec la section qui suit (même grammaire visuelle) :
-//   · TYPOGRAPHIE — `font-display` extrabold, interlettre resserré :
-//     la même famille et la même graisse que le titre « Où
-//     souhaitez-vous récupérer votre voiture ? » (`.arc-section-title`,
-//     `pickup-selector.tsx`) ; seul le corps diffère (c'est un bandeau) ;
+//   · TYPOGRAPHIE — le titre du bandeau porte `.arc-section-title`
+//     (`.promo-title` n'en règle que le corps sous 640 px) : c'est
+//     donc LITTÉRALEMENT la classe du titre « Où souhaitez-vous
+//     récupérer votre voiture ? ». Même famille (Manrope), même
+//     graisse (800), même interlettre (-0,034em) ; seule l'échelle
+//     les sépare — un titre de section (1,6/1,9/2,2 rem) au-dessus
+//     du chapeau compact du sélecteur (1,28/1,52/1,76 rem, soit 80 %
+//     du titre de section à chaque palier). Les deux tailles ne
+//     peuvent plus diverger : elles sont définies côte à côte, dans
+//     `globals.css` ;
 //   · ICÔNES — un seul style sur toute la zone : pictos de trait
 //     (lucide, strokeWidth 2, bouts ronds) pour le calendrier, la
 //     carte barrée, le bouclier — les mêmes que les pilules
@@ -668,9 +674,12 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 //   · RAYONS — les jetons du site et rien qu'eux : `rounded-2xl`
 //     (bandeau, cartes), `rounded-full` (pilules, CTA, pastilles),
 //     `rounded-md` (surfaces imbriquées du smartphone) ;
-//   · TRANSITION — sous le bandeau, une bande dégradée
-//     (`.promo-fade`) dissout l'encre dans le blanc de la page au
-//     lieu d'une coupure nette.
+//   · TRANSITION — le bas de la carte porte un pied d'encre
+//     (`.promo-floor`) puis la carte s'efface d'elle-même dans le
+//     blanc de la page (`.promo-dissolve`, masque CSS de 40/72/80 px
+//     selon le palier) : la coupe franche entre le bandeau noir et le
+//     fond blanc a disparu, et RIEN ne vient s'ajouter sous la carte
+//     (ni bande, ni couture, ni barre).
 //
 // MISE EN SCÈNE (une seule fois, au défilement) : chaque élément
 // porte `promo-el` + un délai `--d` ; l'aiguille du chrono balaye
@@ -887,11 +896,16 @@ export function PromoBanner() {
   return (
     <>
       {/* Bandeau — rayon `rounded-2xl` (le jeton cartes du site), ombre
-          nuit existante, fond d'encre sous la photo (jamais de flash). */}
+          nuit existante, fond d'encre sous la photo (jamais de flash).
+          `promo-dissolve` : la carte s'efface d'elle-même dans le blanc
+          de la page sur ses 40/72/80 derniers pixels (masque CSS) — c'est
+          elle, et non un élément ajouté sous elle, qui porte la transition.
+          Elle n'a donc AUCUNE marge basse : la dissolution a besoin de
+          toute la fin du bloc, et le bloc suivant respire seul. */}
       <div
         ref={promoRef}
         data-promo={promo}
-        className="promo-banner relative mx-auto mb-1.5 w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-ink shadow-[var(--shadow-card-night)] sm:mb-2"
+        className="promo-banner promo-dissolve relative mx-auto w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-ink shadow-[var(--shadow-card-night)]"
       >
         {/* ---------- MOBILE — texte à gauche, écran à droite ---------- */}
         <div className="relative sm:hidden">
@@ -907,17 +921,28 @@ export function PromoBanner() {
           {/* Voile d'encre : le texte se pose sur la nuit, la voiture
               et les palmiers restent lisibles à droite. */}
           <div className="promo-scrim promo-scrim--m absolute inset-0" aria-hidden="true" />
-          <div className="relative p-4 pt-5">
+          {/* Pied d'encre — même geste que sur desktop : la base du
+              bandeau rejoint l'encre avant sa dissolution (hauteur et
+              dégradé suivent `--promo-fade-h`, donc le palier). */}
+          <div className="promo-floor pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true" />
+          {/* `pb-10` (et non `p-4`) : la rangée de badges vit à 40 px du
+              pied de la carte — exactement là où la queue de dissolution
+              commence. Sans cette respiration, la fin de la bande noire
+              passerait sous les badges et les laverait. */}
+          <div className="relative px-4 pt-5 pb-10">
             <div className="flex items-center justify-between gap-3">
               <div className="min-w-0 flex-1">
                 {/* Même Eyebrow que la section du dessous (ton nuit). */}
                 <div className="promo-el" style={promoDelay(220)}>
                   <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
                 </div>
-                {/* Même grammaire typographique que « Où souhaitez-vous
-                    récupérer votre voiture ? » (font-display extrabold). */}
+                {/* La MÊME classe que « Où souhaitez-vous récupérer votre
+                    voiture ? » (`.arc-section-title`) : famille, graisse et
+                    interlettre ne peuvent plus diverger. `.promo-title` ne
+                    corrige que le corps sous 640 px — l'écran du téléphone
+                    prend 112 px de la colonne de texte. */}
                 <p
-                  className="promo-el mt-2 font-display text-[clamp(1.5rem,7vw,1.75rem)] font-extrabold leading-[1.08] tracking-[-0.034em] text-on-night"
+                  className="promo-el arc-section-title promo-title mt-2 text-on-night"
                   style={promoDelay(300)}
                 >
                   <span className="block">{t.promo.titleA}</span>
@@ -962,13 +987,23 @@ export function PromoBanner() {
           />
           {/* Voile d'encre côté texte (retourné en RTL avec la grille). */}
           <div className="promo-scrim promo-scrim--d absolute inset-0" aria-hidden="true" />
+          {/* Pied d'encre — la base de la carte avant la dissolution.
+              Sans lui, le masque laverait la chaussée mouillée de la
+              photographie (gris 32-45) : la transition se lirait comme un
+              fondu de PHOTO au lieu de la fin du bloc noir, et non comme la
+              fin du bandeau. La hauteur et le dégradé viennent de
+              `--promo-fade-h` (même variable que le masque), donc de la
+              taille de la carte : l'encre pure s'arrête juste au-dessus de
+              ce qui est effacé, et l'écran du téléphone — centré — n'est
+              jamais assombri. */}
+          <div className="promo-floor pointer-events-none absolute inset-x-0 bottom-0" aria-hidden="true" />
           <div className="relative grid min-h-[420px] grid-cols-[minmax(0,54%)_minmax(0,46%)] lg:min-h-[452px]">
             <div className="flex flex-col justify-center py-9 pe-4 ps-8 lg:py-11 lg:ps-11">
               <div className="promo-el" style={promoDelay(220)}>
                 <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
               </div>
               <p
-                className="promo-el mt-3 font-display text-[clamp(2.1rem,3.4vw,2.7rem)] font-extrabold leading-[1.06] tracking-[-0.034em] text-on-night"
+                className="promo-el arc-section-title promo-title mt-3 text-on-night"
                 style={promoDelay(300)}
               >
                 <span className="block">{t.promo.titleA}</span>
@@ -1001,11 +1036,11 @@ export function PromoBanner() {
         </div>
       </div>
 
-      {/* BANDE DE TRANSITION — l'encre du bandeau se dissout dans le
-          blanc de la page (dégradé flouté) au lieu d'une coupure nette. */}
-      <div aria-hidden="true" className="mx-auto w-full max-w-5xl">
-        <div className="promo-fade h-5 w-[86%] sm:h-6" />
-      </div>
+      {/* Pas de BANDE DE TRANSITION : la dissolution est portée par la
+          carte elle-même (`.promo-dissolve` sur le bandeau ci-dessus). Une
+          bande posée en dessous créait une couture — son bord supérieur
+          droit tombait sur la carte arrondie — et ses bords floutés
+          laissaient une barre claire en travers du bloc. */}
     </>
   );
 }
@@ -1318,8 +1353,8 @@ export function PickupSection() {
        section par deux (10 / 11 / 14 px selon le palier). Le sélecteur
        (chapeau, pilules, panneau) reste un OUTIL compact qui doit tenir
        dans un seul écran de téléphone (≈ 380–470 px) ; la bannière promo
-       qui ouvre la section apporte son propre écart (mb) et sa bande
-       de transition dégradée (`.promo-fade`).
+       qui ouvre la section se dissout elle-même dans le blanc
+       (`.promo-dissolve`) et n'ajoute donc aucun écart sous elle.
 
        Ni photo, ni fond : le site a déjà son hero et sa section
        « Signature » pour l'image. Ici, on choisit et on réserve. */

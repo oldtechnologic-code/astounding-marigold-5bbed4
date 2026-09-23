@@ -63,7 +63,18 @@ export function PickupSelector() {
     <div className="mx-auto w-full max-w-[46rem]">
       {/* 1 — Chapeau : sourcil, titre, une phrase. Rien de plus. */}
       <Eyebrow>{t.pickupZone.eyebrow}</Eyebrow>
-      <h2 className="mt-1.5 font-display text-[1.22rem] font-extrabold leading-[1.16] tracking-[-0.03em] text-foreground text-balance sm:text-[1.5rem] lg:text-[1.65rem]">
+      {/* LE CRAN COMPACT DE L'ÉCHELLE DES TITRES. C'était la dernière taille
+          écrite à la main du site : `font-display` extrabold à 1,22/1,5/1,65
+          rem, quand le bandeau qui ouvre la MÊME section mesurait
+          1,44/1,6/1,63 fois ce titre selon le palier — les deux ne suivaient
+          aucune règle commune. Le titre passe donc sur la classe maison
+          `.arc-section-title--compact` (même famille, même graisse, même
+          interlettre que le titre du bandeau ; 80 % de sa taille, palier par
+          palier), et le bandeau porte `.arc-section-title` : les deux titres
+          de la zone « prise en charge » ne peuvent plus diverger. Le corps ne
+          bouge pas sur téléphone (1,22 → 1,28 rem, +1 px) et s'accorde un cran
+          de plus au-dessus (1,5 → 1,52 ; 1,65 → 1,76 rem). */}
+      <h2 className="arc-section-title arc-section-title--compact mt-1.5 text-foreground">
         {t.pickupZone.title}
       </h2>
       <p className="mt-1 text-[12.5px] leading-[1.4] text-foreground-soft sm:text-[13px]">
