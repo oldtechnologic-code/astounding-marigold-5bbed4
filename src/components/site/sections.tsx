@@ -13,6 +13,10 @@ import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
 // véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
 // (ex. la BMW Série 3) n'a aucun effet sur cette bannière.
+// LA PHOTO : coucher de soleil sur l'esplanade de la Tour Hassan, à Rabat —
+// un SUV bordeaux (même teinte que la charte), une main qui tient un
+// téléphone affichant les trois pastilles du parcours, et le logo de
+// l'agence posé dans le ciel (halo d'encre doux pour le tenir lisible).
 import promoBannerBg from "@public/banners/reservations-bg.jpg";
 import {
   ArrowRight,
@@ -656,8 +660,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 // TOUT EST HTML NATIF — plus d'affiche exportée en pixels : le
 // sourcil, le titre, le chrono, la description, le stepper et les
 // trois pictos sont de vrais éléments (sélectionnables, traduits
-// FR/AR, lus par les lecteurs d'écran). Seule la photographie
-// (voiture, palmiers, minaret de Rabat la nuit) reste une image,
+// FR/AR, lus par les lecteurs d'écran). Seule la photographie reste
+// une image : coucher de soleil sur la Tour Hassan (SUV bordeaux,
+// main tenant le téléphone aux trois pastilles, logo dans le ciel),
 // posée en fond derrière un voile d'encre — le même registre nuit
 // que l'ancienne affiche, sans la coupure « image exportée vs page ».
 //
@@ -939,7 +944,7 @@ export function PromoBanner() {
             fill
             quality={82}
             sizes="(max-width: 640px) 100vw, 1024px"
-            className="object-cover object-[72%_32%]"
+            className="object-cover object-[78%_50%]"
           />
           {/* Voile d'encre : le texte occupe désormais TOUTE la largeur de
               la carte (la maquette de téléphone a laissé la place au
@@ -1001,7 +1006,7 @@ export function PromoBanner() {
             fill
             quality={82}
             sizes="(max-width: 640px) 100vw, 1024px"
-            className="object-cover object-[72%_40%]"
+            className="object-cover object-[50%_60%]"
           />
           {/* Voile d'encre côté texte (retourné en RTL avec la grille). */}
           <div className="promo-scrim promo-scrim--d absolute inset-0" aria-hidden="true" />

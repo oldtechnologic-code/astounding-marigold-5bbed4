@@ -1559,13 +1559,15 @@
      que le stepper a remplacé le smartphone (plus de colonne de droite
      réservée à la photo). L'encre est donc tenue sur les deux axes —
      latéral (léger appui côté texte) et vertical (haut et bas) — avec
-     un plancher à 0,52 : la photographie de nuit reste présente en
-     matière, le blanc du titre et le gris du stepper ne descendent
-     jamais sous 4,5:1 (voir `scripts/check-contrast.mjs`). */
+     un plancher à 0,52 : le coucher de soleil reste présent en
+     matière (l'encre est très légèrement réchauffée, 24/10/10, pour
+     garder la teinte du ciel), le blanc du titre et le gris du
+     stepper ne descendent jamais sous 4,5:1 (voir
+     `scripts/check-contrast.mjs`). */
   .promo-scrim--m {
     background:
-      linear-gradient(94deg, rgba(8, 8, 10, 0.86) 0%, rgba(8, 8, 10, 0.72) 46%, rgba(8, 8, 10, 0.56) 100%),
-      linear-gradient(to top, rgba(8, 8, 10, 0.92) 0%, rgba(8, 8, 10, 0.62) 44%, rgba(8, 8, 10, 0.52) 74%, rgba(8, 8, 10, 0.66) 100%);
+      linear-gradient(94deg, rgba(24, 10, 10, 0.86) 0%, rgba(24, 10, 10, 0.74) 46%, rgba(24, 10, 10, 0.62) 100%),
+      linear-gradient(to top, rgba(24, 10, 10, 0.92) 0%, rgba(24, 10, 10, 0.64) 44%, rgba(24, 10, 10, 0.58) 74%, rgba(24, 10, 10, 0.68) 100%);
   }
   /* Voile desktop : l'encre porte le texte, la photo respire à droite. */
   .promo-scrim--d {
