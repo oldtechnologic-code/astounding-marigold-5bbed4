@@ -898,7 +898,7 @@ export function PromoBanner() {
       {/* Bandeau — rayon `rounded-2xl` (le jeton cartes du site), ombre
           nuit existante, fond d'encre sous la photo (jamais de flash).
           `promo-dissolve` : la carte s'efface d'elle-même dans le blanc
-          de la page sur ses 64/72/80 derniers pixels (masque CSS) — c'est
+          de la page sur ses 40/72/80 derniers pixels (masque CSS) — c'est
           elle, et non un élément ajouté sous elle, qui porte la transition.
           Elle n'a donc AUCUNE marge basse : la dissolution a besoin de
           toute la fin du bloc, et le bloc suivant respire seul. */}
