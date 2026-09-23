@@ -735,19 +735,24 @@
      dépendre de l'ordre des règles.
      ------------------------------------------------------------ */
   .card-vehicle.vcard {
-    --vcard-bg: #fffcf8;
-    --vcard-border: #f0e7d9;
-    --vcard-rule: #f0e7d9;
+    --vcard-bg: #ffffff;
+    --vcard-border: #ececec;
+    --vcard-rule: #ececec;
     --vcard-ink: var(--color-foreground);
     --vcard-muted: #6b6671;
     --vcard-icon: var(--color-red);
     /* La carte est un conteneur : la ligne prix + bouton se replie selon
        la largeur RÉELLE de la carte, pas celle de la fenêtre. */
     container-type: inline-size;
+    /* Blanc pur, aplat — aucun dégradé ni voile crème. Le mode sombre
+       ne redéfinit que les variables (plus bas) : son fond reste #17181d. */
     background-color: var(--vcard-bg);
+    background-image: none;
     border: 1px solid var(--vcard-border);
     border-radius: 22px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    /* Ombre neutre, sans teinte brune ni rouge. Elle bat `--shadow-card`
+       (encre chaude) et le halo champagne du survol générique. */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
     color: var(--vcard-ink);
   }
   .card-vehicle.vcard.vcard--night,
@@ -758,10 +763,20 @@
     --vcard-ink: #f4f2ee;
     --vcard-muted: #a9a6a1;
     --vcard-icon: #d9667a;
+    /* Mode sombre inchangé : même ombre qu'avant le passage au blanc. */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle.vcard:hover {
       border-color: var(--vcard-border);
+      /* Le survol générique pose un liseré or et une ombre champagne :
+         on les annule. L'ombre reste noire, jamais brune ni rouge. */
+      box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.08),
+        0 22px 44px -24px rgba(0, 0, 0, 0.22);
+    }
+    .card-vehicle.vcard.vcard--night:hover,
+    :where(.dark, [data-theme="dark"]) .card-vehicle.vcard:hover {
       box-shadow:
         0 6px 18px rgba(0, 0, 0, 0.09),
         0 22px 44px -24px rgba(0, 0, 0, 0.22);
@@ -826,8 +841,12 @@
     padding: 2px 2px;
   }
   .vcard__spec + .vcard__spec {
+    /* Séparateur vertical plein, même teinte que la bordure de carte. */
     border-inline-start: 1px solid var(--vcard-rule);
-    /* Séparateur : même teinte que la bordure, adoucie à 60 %. */
+  }
+  /* Mode sombre : le filet reste adouci à 60 %, comme avant. */
+  .card-vehicle.vcard.vcard--night .vcard__spec + .vcard__spec,
+  :where(.dark, [data-theme="dark"]) .card-vehicle.vcard .vcard__spec + .vcard__spec {
     border-inline-start-color: color-mix(in srgb, var(--vcard-rule) 60%, transparent);
   }
   .vcard__spec-icon {
