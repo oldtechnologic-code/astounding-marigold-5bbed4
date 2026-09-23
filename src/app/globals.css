@@ -735,12 +735,15 @@
      dépendre de l'ordre des règles.
      ------------------------------------------------------------ */
   .card-vehicle.vcard {
-    --vcard-bg: #fffaf3;
-    --vcard-border: #eadfcf;
-    --vcard-rule: #eadfcf;
+    --vcard-bg: #fffcf8;
+    --vcard-border: #f0e7d9;
+    --vcard-rule: #f0e7d9;
     --vcard-ink: var(--color-foreground);
     --vcard-muted: #6b6671;
     --vcard-icon: var(--color-red);
+    /* La carte est un conteneur : la ligne prix + bouton se replie selon
+       la largeur RÉELLE de la carte, pas celle de la fenêtre. */
+    container-type: inline-size;
     background-color: var(--vcard-bg);
     border: 1px solid var(--vcard-border);
     border-radius: 22px;
@@ -824,6 +827,8 @@
   }
   .vcard__spec + .vcard__spec {
     border-inline-start: 1px solid var(--vcard-rule);
+    /* Séparateur : même teinte que la bordure, adoucie à 60 %. */
+    border-inline-start-color: color-mix(in srgb, var(--vcard-rule) 60%, transparent);
   }
   .vcard__spec-icon {
     color: var(--vcard-icon);
@@ -880,6 +885,18 @@
   .vcard__cta--ghost {
     border: 1px solid var(--vcard-border);
     color: var(--vcard-ink);
+  }
+  /* Carte étroite (< 280 px) : le bouton repasse sous le prix, pleine
+     largeur. Au-delà, prix à gauche et bouton à droite sur UNE ligne. */
+  @container (max-width: 279px) {
+    .vcard__row {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+    }
+    .vcard__row .vcard__cta {
+      width: 100%;
+    }
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle.vcard:hover .btn-satin {
