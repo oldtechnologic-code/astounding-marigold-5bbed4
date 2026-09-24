@@ -21,7 +21,7 @@ const STALE_VERSION_CACHE = "public, max-age=60, s-maxage=60, must-revalidate";
 const NOT_FOUND_CACHE = "no-store";
 
 /** Photo hébergée hors base (URL http) : redirection courte. */
-const REDIRECT_CACHE = "public, max-age=300";
+const REDIRECT_CACHE = "public, max-age=300, s-maxage=300";
 
 /** `If-None-Match` (RFC 9110) : liste, préfixe faible `W/`, joker `*`. */
 function ifNoneMatchMatches(header: string | null, etag: string): boolean {
@@ -86,7 +86,7 @@ export async function serveVehicleImage(
   if ("redirect" in img) {
     return NextResponse.redirect(img.redirect, {
       status: 302,
-      headers: { "Cache-Control": REDIRECT_CACHE },
+      headers: { ETag: etag, "Cache-Control": REDIRECT_CACHE },
     });
   }
 
