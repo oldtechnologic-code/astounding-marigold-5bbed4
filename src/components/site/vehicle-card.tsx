@@ -88,9 +88,15 @@ export function VehicleImage({
   // l'URL versionnée change et l'ancienne image ne doit pas rester affichée
   // (l'optimiseur et le navigateur cachent une adresse stable).
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
+  // Les listes ne lisent plus la colonne `imageUrl` (data URL base64) : elles
+  // ne connaissent que la PRÉSENCE d'une photo, pas son contenu. Un véhicule
+  // dont la colonne est renseignée mais vide renvoie donc 404 ; on retombe
+  // alors sur la vignette de repli au lieu d'une image cassée.
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const loaded = loadedUrl === photoUrl;
   const hasPhoto =
     !!photoUrl &&
+    failedUrl !== photoUrl &&
     (photoUrl.startsWith("http") ||
       photoUrl.startsWith("/") ||
       photoUrl.startsWith("data:"));
@@ -115,6 +121,7 @@ export function VehicleImage({
               setLoadedUrl(photoUrl);
               onMeasure?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
             }}
+            onError={() => setFailedUrl(photoUrl)}
             className={cn(
               // Le cadrage reste neutre (object-center) pour TOUTES les
               // voitures : c'est ce qui rend la grille homogène. Le

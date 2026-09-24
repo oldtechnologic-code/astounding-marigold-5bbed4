@@ -1,5 +1,10 @@
+import { cache } from "react";
 import { q, qOne } from "./db";
 import { isVehicleBookable } from "./vehicle-status";
+import {
+  vehicleImagePath,
+  vehicleImageVersion,
+} from "./vehicle-image-url";
 import {
   FIRST_BOOKING_MIN_DAYS,
   FIRST_BOOKING_FLAG_KEY,
@@ -46,7 +51,18 @@ interface VehicleRow {
   doors: number;
   mileage: number;
   status: string;
-  imageUrl: string | null;
+  /**
+   * `updatedAt` remplace `imageUrl` dans toutes les listes et fiches :
+   * c'est lui qui porte la version de la photo (voir vehicleSelect()).
+   */
+  updatedAt: Date | null;
+  /**
+   * Présence d'une photo, testée SANS lire la valeur (`IS NOT NULL` ne
+   * détoaste pas la colonne : 0 octet de photo transféré). Permet de
+   * renvoyer `imageUrl: null` — et donc la vignette de repli du site —
+   * pour un véhicule dont la photo est NULL en base.
+   */
+  hasImage: boolean;
   description: string | null;
   categoryId: string;
   cat_id: string;
@@ -58,12 +74,18 @@ interface VehicleRow {
 }
 
 function rowToVehicle(r: VehicleRow): PublicVehicle {
-  // `imageUrl` est déjà normalisé par vehicleSelect() :
-  //  - base64 (app de gestion) → "/api/public/vehicles/<id>/image/<version>"
-  //    La version change quand la photo change : sans ça, l'optimiseur Next
-  //    et le CDN resservent l'ancienne image (URL stable, cache long).
-  //  - URL http(s) → inchangée, avec un ?v= anti-cache si l'URL n'est pas signée
-  const imageUrl = r.imageUrl && r.imageUrl.trim() !== "" ? r.imageUrl : null;
+  // `imageUrl` n'est PLUS lu depuis la base : la colonne contient une data
+  // URL base64 d'environ 557 Ko par véhicule, et la moindre liste la
+  // transférait intégralement (egress Supabase hors quota).
+  //
+  // On renvoie à la place l'URL publique versionnée du endpoint image :
+  // le navigateur y télécharge la photo une fois, la garde un an
+  // (`immutable`) et revalide par ETag (dérivé de `updatedAt`) sans que le
+  // blob soit relu. Le hash md5 de la photo n'est plus calculé en SQL :
+  // `updatedAt` (Prisma `@updatedAt`) suffit à versionner l'URL.
+  const imageUrl = r.hasImage
+    ? vehicleImagePath(r.id, vehicleImageVersion(r.updatedAt))
+    : null;
   const category = {
     id: r.categoryId,
     name: r.cat_name || "—",
@@ -127,27 +149,15 @@ async function vehicleSelect(): Promise<string> {
          ${desc}
          v."fuelType", v."transmission", v.seats, v.doors, v.mileage,
          v.status,
-         /* Photo : stockée en data URL par l'app de gestion. On ne charge PAS
-            le blob dans la page (le hash est calculé dans Postgres).
-            L'URL publique est versionnée : l'optimiseur Next (/_next/image)
-            et les CDN cachent une URL stable et ne peuvent pas l'invalider.
-            Prix, statut, texte se mettent à jour ; sans cette version, la
-            photo d'un véhicule déjà en ligne restait l'ancienne. */
-         CASE
-           WHEN TRIM(v."imageUrl") ILIKE 'data:%' THEN
-             '/api/public/vehicles/' || v.id || '/image/' ||
-             COALESCE(((EXTRACT(EPOCH FROM v."updatedAt") * 1000)::bigint)::text, '0') ||
-             '-' || substr(md5(TRIM(v."imageUrl")), 1, 12)
-           WHEN TRIM(v."imageUrl") ~* '^https?://' THEN
-             TRIM(v."imageUrl")
-             || CASE
-                  WHEN TRIM(v."imageUrl") ~* '(X-Amz-|token=|signature=|[?&]sig=)' THEN ''
-                  ELSE (CASE WHEN position('?' in TRIM(v."imageUrl")) > 0 THEN '&' ELSE '?' END)
-                       || 'v=' || COALESCE(((EXTRACT(EPOCH FROM v."updatedAt") * 1000)::bigint)::text, '0')
-                       || '-' || substr(md5(TRIM(v."imageUrl")), 1, 12)
-                END
-           ELSE NULLIF(TRIM(v."imageUrl"), '')
-         END AS "imageUrl",
+         /* PHOTO — aucune lecture du blob, jamais.
+            "updatedAt" porte la version publique de la photo ; le test
+            IS NOT NULL n'est qu'un test de présence (aucun détoastage,
+            donc aucune lecture des ~557 Ko de la data URL base64). Les
+            anciennes expressions (TRIM/md5 sur "imageUrl") obligeaient
+            Postgres à détoaster — à sortir du TOAST — la photo ENTIÈRE de
+            chaque véhicule à chaque appel de liste. */
+         v."updatedAt",
+         (v."imageUrl" IS NOT NULL) AS "hasImage",
          v."categoryId",
          c.id AS cat_id, c.name AS cat_name, c."basePriceDay" AS cat_base,
          c."price3to6Days" AS cat_36, c."price7plusDays" AS cat_7, c.icon AS cat_icon
@@ -155,6 +165,13 @@ async function vehicleSelect(): Promise<string> {
   LEFT JOIN "VehicleCategory" c ON c.id = v."categoryId"
 `;
 }
+
+/**
+ * Plafond dur des listes publiques. Toute lecture de flotte est bornée :
+ * une flotte d'agence tient largement dedans, et un `LIMIT` empêche une
+ * requête publique de balayer la table si elle grossit un jour.
+ */
+export const PUBLIC_FLEET_MAX_ROWS = 200;
 
 export interface VehicleFilters {
   category?: string;
@@ -165,6 +182,10 @@ export interface VehicleFilters {
   maxPrice?: number;
   sort?: "price_asc" | "price_desc" | "year_desc" | "year_asc" | "default";
   includeUnavailable?: boolean;
+  /** Nombre max de lignes (défaut et plafond : PUBLIC_FLEET_MAX_ROWS). */
+  limit?: number;
+  /** Décalage de pagination (>= 0). */
+  offset?: number;
 }
 
 // ============================================================
@@ -224,19 +245,30 @@ export async function getVehicles(filters: VehicleFilters = {}): Promise<PublicV
   }
 
   const whereSql = where.length ? `WHERE ${where.join(" AND ")}` : "";
-  let orderSql = `ORDER BY v.brand ASC, v.model ASC`;
-  if (filters.sort === "price_asc") orderSql = `ORDER BY c."basePriceDay" ASC`;
-  else if (filters.sort === "price_desc") orderSql = `ORDER BY c."basePriceDay" DESC`;
-  else if (filters.sort === "year_desc") orderSql = `ORDER BY v."year" DESC`;
-  else if (filters.sort === "year_asc") orderSql = `ORDER BY v."year" ASC`;
+  // Tri stable (id en dernier critère) : indispensable dès qu'on pagine,
+  // sinon deux pages peuvent se recouvrir ou sauter une ligne.
+  let orderSql = `ORDER BY v.brand ASC, v.model ASC, v.id ASC`;
+  if (filters.sort === "price_asc") orderSql = `ORDER BY c."basePriceDay" ASC, v.id ASC`;
+  else if (filters.sort === "price_desc") orderSql = `ORDER BY c."basePriceDay" DESC, v.id ASC`;
+  else if (filters.sort === "year_desc") orderSql = `ORDER BY v."year" DESC, v.id ASC`;
+  else if (filters.sort === "year_asc") orderSql = `ORDER BY v."year" ASC, v.id ASC`;
+
+  // Toute liste publique est bornée : jamais de SELECT sans LIMIT.
+  const limit = Math.min(Math.max(filters.limit ?? PUBLIC_FLEET_MAX_ROWS, 1), PUBLIC_FLEET_MAX_ROWS);
+  const offset = Math.max(filters.offset ?? 0, 0);
+  const limitSql = `LIMIT $${i++} OFFSET $${i++}`;
+  params.push(limit, offset);
 
   try {
-    const rows = await q<VehicleRow>(`${await vehicleSelect()} ${whereSql} ${orderSql}`, params);
+    const rows = await q<VehicleRow>(
+      `${await vehicleSelect()} ${whereSql} ${orderSql} ${limitSql}`,
+      params
+    );
     if (rows.length === 0) return [];
     return rows.map(rowToVehicle);
   } catch {
-    // Repli sur seed (préview hors-ligne)
-    return filterSeedVehicles(filters);
+    // Repli sur seed (préview hors-ligne) — même limite, même décalage.
+    return filterSeedVehicles(filters).slice(offset, offset + limit);
   }
 }
 
@@ -257,21 +289,50 @@ function filterSeedVehicles(filters: VehicleFilters): PublicVehicle[] {
   return list;
 }
 
-export async function getVehicleBySlug(slug: string): Promise<PublicVehicle | null> {
+/**
+ * Résolution d'un slug SEO (marque-modèle) → identifiant.
+ *
+ * Requête LÉGÈRE et bornée : trois colonnes, aucun JOIN, aucune photo.
+ * Avant, un slug non-id chargeait la flotte ENTIÈRE via getVehicles()
+ * (jointure catégorie + détourage de toutes les photos) pour retrouver
+ * une seule ligne. La fiche complète n'est maintenant lue qu'une fois
+ * l'id connu — et une seule fois par requête HTTP (voir `cache`).
+ */
+async function findVehicleIdBySlug(slug: string): Promise<string | null> {
+  try {
+    const rows = await q<{ id: string; brand: string; model: string }>(
+      `SELECT v.id, v.brand, v.model FROM "Vehicle" v
+       ORDER BY v.brand ASC, v.model ASC, v.id ASC
+       LIMIT ${PUBLIC_FLEET_MAX_ROWS}`
+    );
+    return rows.find((r) => vehicleSlug(r) === slug)?.id ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * `cache()` (React) déduplique l'appel dans un même rendu : sur la fiche
+ * véhicule, generateMetadata() ET le composant de page demandent le même
+ * slug — une seule requête SQL au lieu de deux.
+ */
+export const getVehicleBySlug = cache(async (slug: string): Promise<PublicVehicle | null> => {
   // 1) L'id peut être utilisé directement (robustesse)
   try {
     const rows = await q<VehicleRow>(`${await vehicleSelect()} WHERE v."id" = $1`, [slug]);
     if (rows.length > 0) return rowToVehicle(rows[0]);
   } catch { /* DB down → seed */ }
 
-  // 2) Résolution du slug brand-model (SEO). La flotte est petite → matching en JS.
-  const all = await getVehicles({ includeUnavailable: true });
-  const found = all.find((v) => vehicleSlug(v) === slug);
-  if (found) return found;
+  // 2) Slug SEO brand-model → id (lecture légère), puis fiche par id
+  const id = await findVehicleIdBySlug(slug);
+  if (id) {
+    const vehicle = await getVehicleById(id);
+    if (vehicle) return vehicle;
+  }
 
   // 3) Repli seed
   return vehiclesSeed.find((v) => vehicleSlug(v) === slug || v.id === slug) ?? null;
-}
+});
 
 export async function getVehicleById(id: string): Promise<PublicVehicle | null> {
   try {
@@ -290,7 +351,39 @@ export async function getVehicleById(id: string): Promise<PublicVehicle | null> 
 export interface VehicleImageData {
   contentType: string;
   buffer: Buffer;
+}
+
+/**
+ * Métadonnées d'une photo — PREMIÈRE lecture du endpoint image.
+ *
+ * Une seule ligne, deux valeurs minuscules :
+ *   · `updatedAt`  → version publique + ETag ;
+ *   · `hasImage`   → test de présence (`IS NOT NULL`), qui ne détoaste
+ *                    JAMAIS la colonne : le blob base64 (~557 Ko) n'est
+ *                    pas lu, donc pas transféré depuis Supabase.
+ *
+ * C'est cette requête — et non le blob — qui répond à If-None-Match : une
+ * revalidation conditionnelle coûte quelques dizaines d'octets.
+ */
+export async function getVehicleImageMeta(id: string): Promise<{
   updatedAt: Date | null;
+  hasImage: boolean;
+} | null> {
+  // Un trou passager du pooler ne doit pas devenir un 404 mis en cache.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const row = await qOne<{ updatedAt: Date | null; hasImage: boolean }>(
+        `SELECT "updatedAt", ("imageUrl" IS NOT NULL) AS "hasImage"
+         FROM "Vehicle" WHERE id = $1`,
+        [id]
+      );
+      if (!row) return null;
+      return { updatedAt: row.updatedAt ?? null, hasImage: !!row.hasImage };
+    } catch {
+      if (attempt === 1) return null;
+    }
+  }
+  return null;
 }
 
 /**
@@ -346,22 +439,23 @@ function sniffImageContentType(buf: Buffer, fallback: string): string {
  *  - URL http(s)     → { redirect }
  *  - vide            → null
  * Lecture seule ; aucune écriture n'est jamais effectuée sur "Vehicle".
+ *
+ * N'est appelée QUE si le client n'a pas déjà sa copie (ETag différent,
+ * voir getVehicleImageMeta) : c'est le seul chemin qui transfère le blob.
  */
 export async function getVehicleImage(
   id: string
 ): Promise<VehicleImageData | { redirect: string } | null> {
   let raw: string | null = null;
-  let updatedAt: Date | null = null;
   // Un trou passager du pooler ne doit pas devenir un 404 mis en cache.
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const row = await qOne<{ imageUrl: string | null; updatedAt: Date }>(
-        `SELECT "imageUrl", "updatedAt" FROM "Vehicle" WHERE id = $1`,
+      const row = await qOne<{ imageUrl: string | null }>(
+        `SELECT "imageUrl" FROM "Vehicle" WHERE id = $1`,
         [id]
       );
       if (!row) return null;
       raw = row.imageUrl;
-      updatedAt = row.updatedAt ?? null;
       break;
     } catch {
       if (attempt === 1) return null;
@@ -384,7 +478,7 @@ export async function getVehicleImage(
     buffer,
     declaredType && /^image\//i.test(declaredType) ? declaredType : "image/jpeg"
   );
-  return { contentType, buffer, updatedAt };
+  return { contentType, buffer };
 }
 
 // ============================================================
