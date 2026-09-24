@@ -33,6 +33,10 @@ import fleetPhoto2026 from "@public/flotte/flotte-2026-a.jpg";
 import {
   ArrowRight,
   ArrowUpRight,
+  Plane,
+  Landmark,
+  Waves,
+  Mountain,
   BadgeCheck,
   CalendarCheck,
   Car,
@@ -59,7 +63,8 @@ import { FleetSearchForm } from "@/components/site/fleet-search";
 import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard } from "@/components/site/vehicle-card";
+import { VehicleCard, VehicleImage } from "@/components/site/vehicle-card";
+import { vehicleSlug } from "@/lib/utils";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -1344,6 +1349,55 @@ export function AdvantagesSection() {
       </div>
     </section>
   );
+}
+
+// ============================================================
+// CONSEILLER VOYAGE — découverte et recommandation, sans nouvelle flotte.
+export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }) {
+  const [trip, setTrip] = useState("Ville");
+  const [people, setPeople] = useState("1–2");
+  const [priority, setPriority] = useState("Économique");
+  const [recommendation, setRecommendation] = useState<PublicVehicle | null>(null);
+  const cards = [
+    [Plane, "J’arrive à Rabat", "Aéroport Rabat-Salé → voiture prête à votre arrivée", "/hero-rabat-sunset.jpg"],
+    [Landmark, "Je découvre Rabat", "Hassan • Oudayas • Agdal • Centre-ville", "/hero-arche-mauresque.jpg"],
+    [Waves, "Je pars en escapade", "Salé • Bouznika • Kénitra • Asilah", "/contact-remise-cles.jpg"],
+    [Mountain, "Je fais un road-trip", "Choisissez votre voiture selon votre trajet", "/hero-arc-wide.jpg"],
+  ] as const;
+  const choose = () => {
+    const available = vehicles.filter((v) => v.status === "available");
+    const scored = available.map((v) => {
+      let score = 0;
+      if (people === "5+" && v.seats >= 5) score += 5;
+      if (people === "3–4" && v.seats >= 4) score += 3;
+      if (priority === "Économique") score += Math.max(0, 4 - v.category.basePriceDay / 300);
+      if (priority === "Premium" && /premium|suv|berline/i.test(v.category.name)) score += 4;
+      if (priority === "Espace" && v.seats >= 5) score += 3;
+      if (trip === "Road-trip" && /suv|util/i.test(v.category.name)) score += 3;
+      if (trip === "Famille" && v.seats >= 5) score += 3;
+      if (trip === "Business" && /berline|premium/i.test(v.category.name)) score += 3;
+      return { v, score };
+    }).sort((a, b) => b.score - a.score || a.v.category.basePriceDay - b.v.category.basePriceDay);
+    setRecommendation(scored[0]?.v ?? vehicles[0] ?? null);
+  };
+  return <section className="travel-advisor">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <Eyebrow>VOTRE VOYAGE COMMENCE ICI</Eyebrow>
+      <h2 className="arc-section-title mt-2 max-w-xl text-foreground">Une voiture. Une destination.<br /><span className="text-red">Nous préparons le reste.</span></h2>
+      <p className="arc-lede mt-2 max-w-lg">Nous vous aidons à choisir la bonne voiture selon votre voyage au Maroc.</p>
+      <div className="travel-cards">
+        {cards.map(([Icon, title, desc, image]) => <article className="travel-card" style={{ backgroundImage: `url(${image})` }} key={title}><div className="travel-card__shade" /><span className="travel-card__icon"><Icon size={16} /></span><div className="relative mt-auto"><h3>{title}</h3><p>{desc}</p></div><span className="travel-card__arrow"><ArrowRight size={14} /></span></article>)}
+      </div>
+      <div className="advisor-panel">
+        <div className="advisor-copy"><Eyebrow>TROUVEZ VOTRE VOITURE IDÉALE</Eyebrow><h3>Dites-nous comment vous voyagez,<br className="hidden sm:block" /> on s’occupe du reste.</h3><p>Répondez à 3 questions simples et recevez une recommandation personnalisée.</p></div>
+        <div className="advisor-form">
+          {[["1  Votre voyage ?", ["Ville","Plage","Road-trip","Famille","Business"], trip, setTrip], ["2  Combien de personnes ?", ["1–2","3–4","5+"], people, setPeople], ["3  Votre priorité ?", ["Économique","Confort","Premium","Espace"], priority, setPriority]].map(([label, options, value, setter]) => <div className="advisor-question" key={label as string}><b>{label as string}</b><div className="advisor-pills">{(options as string[]).map((option) => <button type="button" className={value === option ? "selected" : ""} onClick={() => (setter as (v: string) => void)(option)} key={option}>{option}</button>)}</div></div>)}
+          <button type="button" className="button button-primary advisor-submit" onClick={choose}>Voir ma recommandation <ArrowRight size={16} /></button>
+        </div>
+        {recommendation && <article className="advisor-result"><div className="advisor-result__image">{recommendation.imageUrl ? <VehicleImage vehicle={recommendation} sizes="120px" /> : <Car size={32} />}</div><div className="advisor-result__body"><span className="advisor-badge">Notre recommandation</span><h4>{recommendation.brand} {recommendation.model}</h4><p>{recommendation.category.name} · {recommendation.transmission} · {recommendation.seats} places</p><ul><li>✓ Adaptée à votre trajet</li><li>✓ Confort et sécurité</li><li>✓ Assistance à votre écoute</li></ul><div className="advisor-result__bottom"><strong>{formatMAD(recommendation.category.basePriceDay)} <small>/ jour</small></strong><Link href={`/vehicules/${vehicleSlug(recommendation)}`}>Voir ce véhicule <ArrowRight size={14} /></Link></div></div></article>}
+      </div>
+    </div>
+  </section>;
 }
 
 // ============================================================
