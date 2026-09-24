@@ -65,6 +65,7 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleCard, VehicleImage } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
+import { requestPickupPreset } from "@/lib/pickup-intent";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -1358,11 +1359,57 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
   const [people, setPeople] = useState("1–2");
   const [priority, setPriority] = useState("Économique");
   const [recommendation, setRecommendation] = useState<PublicVehicle | null>(null);
+
+  /* LES QUATRE FLÈCHES — chaque carte ouvre un outil EXISTANT de cette
+     même page, sans rechargement ni nouvelle route :
+     · « J’arrive à Rabat » / « Je découvre Rabat » → la réservation
+       existante (#reservation), lieu de prise en charge pré-rempli via
+       LE MÊME événement existant que le sélecteur de prise en charge
+       (lib/pickup-intent) : index 1 = « Aéroport de Rabat-Salé »,
+       index 3 = « Centre-ville de Rabat » dans booking.pickupLocations
+       (même ordre en fr et en ar). Le formulaire repasse à l’étape 1,
+       la sélection est visible, le visiteur poursuit le parcours.
+     · « Je pars en escapade » → la même réservation, SANS lieu
+       pré-rempli : le formulaire n’a pas de champ destination
+       (Salé / Bouznika / Kénitra / Asilah n’existent pas dans
+       pickupLocations) — on se contente du défilement + du flash.
+     · « Je fais un road-trip » → le questionnaire « Trouvez votre
+       voiture idéale », déjà plus bas dans cette même section.
+     Un bref flash or confirme l’ouverture de la carte de réservation
+     (classe .is-flash → animation booking-flash dans globals.css). */
+  const flashTimer = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    },
+    [],
+  );
+  const scrollToId = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+  };
+  const flash = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove("is-flash");
+    void el.offsetWidth; /* reflow : redémarre l’animation à chaque clic */
+    el.classList.add("is-flash");
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => el.classList.remove("is-flash"), 1600);
+  };
+  const goReservation = (pickupIndex?: number) => {
+    if (pickupIndex !== undefined) requestPickupPreset(pickupIndex);
+    scrollToId("reservation");
+    flash("reservation");
+  };
+
   const cards = [
-    [Plane, "J’arrive à Rabat", "Aéroport Rabat-Salé → voiture prête à votre arrivée", "/hero-rabat-sunset.jpg"],
-    [Landmark, "Je découvre Rabat", "Hassan • Oudayas • Agdal • Centre-ville", "/hero-arche-mauresque.jpg"],
-    [Waves, "Je pars en escapade", "Salé • Bouznika • Kénitra • Asilah", "/contact-remise-cles.jpg"],
-    [Mountain, "Je fais un road-trip", "Choisissez votre voiture selon votre trajet", "/hero-arc-wide.jpg"],
+    [Plane, "J’arrive à Rabat", "Aéroport Rabat-Salé → voiture prête à votre arrivée", "/travel-airport-rabat-sale.jpg", "Aller à la réservation avec prise en charge à l’Aéroport Rabat-Salé", () => goReservation(1)],
+    [Landmark, "Je découvre Rabat", "Hassan • Oudayas • Agdal • Centre-ville", "/travel-tour-hassan.jpg", "Aller à la réservation avec prise en charge au centre-ville de Rabat", () => goReservation(3)],
+    [Waves, "Je pars en escapade", "Salé • Bouznika • Kénitra • Asilah", "/travel-escapade-bouznika.jpg", "Aller à la réservation pour une escapade (Salé, Bouznika, Kénitra, Asilah)", () => goReservation()],
+    [Mountain, "Je fais un road-trip", "Choisissez votre voiture selon votre trajet", "/travel-road-trip-routes.jpg", "Ouvrir le questionnaire « Trouvez votre voiture idéale » pour un road-trip", () => scrollToId("voiture-ideale")],
   ] as const;
   const choose = () => {
     const available = vehicles.filter((v) => v.status === "available");
@@ -1386,9 +1433,9 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
       <h2 className="arc-section-title mt-2 max-w-xl text-foreground">Une voiture. Une destination.<br /><span className="text-red">Nous préparons le reste.</span></h2>
       <p className="arc-lede mt-2 max-w-lg">Nous vous aidons à choisir la bonne voiture selon votre voyage au Maroc.</p>
       <div className="travel-cards">
-        {cards.map(([Icon, title, desc, image]) => <article className="travel-card" style={{ backgroundImage: `url(${image})` }} key={title}><div className="travel-card__shade" /><span className="travel-card__icon"><Icon size={16} /></span><div className="relative mt-auto"><h3>{title}</h3><p>{desc}</p></div><span className="travel-card__arrow"><ArrowRight size={14} /></span></article>)}
+        {cards.map(([Icon, title, desc, image, label, action]) => <article className="travel-card" style={{ backgroundImage: `url(${image})` }} key={title}><div className="travel-card__shade" /><span className="travel-card__icon"><Icon size={16} /></span><div className="relative mt-auto"><h3>{title}</h3><p>{desc}</p></div><button type="button" className="travel-card__arrow" aria-label={label} onClick={action}><ArrowRight size={14} aria-hidden="true" /></button></article>)}
       </div>
-      <div className="advisor-panel">
+      <div id="voiture-ideale" className="advisor-panel scroll-mt-[calc(var(--header-h)+1rem)]">
         <div className="advisor-copy"><Eyebrow>TROUVEZ VOTRE VOITURE IDÉALE</Eyebrow><h3>Dites-nous comment vous voyagez,<br className="hidden sm:block" /> on s’occupe du reste.</h3><p>Répondez à 3 questions simples et recevez une recommandation personnalisée.</p></div>
         <div className="advisor-form">
           {[["1  Votre voyage ?", ["Ville","Plage","Road-trip","Famille","Business"], trip, setTrip], ["2  Combien de personnes ?", ["1–2","3–4","5+"], people, setPeople], ["3  Votre priorité ?", ["Économique","Confort","Premium","Espace"], priority, setPriority]].map(([label, options, value, setter]) => <div className="advisor-question" key={label as string}><b>{label as string}</b><div className="advisor-pills">{(options as string[]).map((option) => <button type="button" className={value === option ? "selected" : ""} onClick={() => (setter as (v: string) => void)(option)} key={option}>{option}</button>)}</div></div>)}
