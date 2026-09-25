@@ -57,6 +57,7 @@ import {
   SprayCan,
   Star,
   Truck,
+  Users,
 } from "lucide-react";
 import { advantages, bookingProcess } from "@/lib/content";
 import { FleetSearchForm } from "@/components/site/fleet-search";
@@ -1438,13 +1439,31 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
       </div>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="travel-cards">
-          {cards.map(([Icon, title, desc, image, label, action]) => <article className="travel-card" style={{ backgroundImage: `url(${image})` }} key={title}><div className="travel-card__shade" /><span className="travel-card__icon"><Icon size={16} /></span><div className="relative mt-auto"><h3>{title}</h3><p>{desc}</p></div><button type="button" className="travel-card__arrow" aria-label={label} onClick={action}><ArrowRight size={14} aria-hidden="true" /></button></article>)}
+          {cards.map(([Icon, title, desc, image, label, action]) => <article className="travel-card" style={{ backgroundImage: `url(${image})` }} key={title}><div className="travel-card__shade" /><span className="travel-card__icon"><Icon size={16} /></span><div className="relative mt-auto travel-card__copy"><h3>{title}</h3><p>{desc}</p></div><button type="button" className="travel-card__arrow" aria-label={label} onClick={action}><ArrowRight size={14} aria-hidden="true" /></button></article>)}
         </div>
         <div id="voiture-ideale" className="advisor-panel scroll-mt-[calc(var(--header-h)+1rem)]">
         <div className="advisor-copy"><Eyebrow>TROUVEZ VOTRE VOITURE IDÉALE</Eyebrow><h3>Dites-nous comment vous voyagez,<br className="hidden sm:block" /> on s’occupe du reste.</h3><p>Répondez à 3 questions simples et recevez une recommandation personnalisée.</p></div>
         <div className="advisor-form">
-          {[["1  Votre voyage ?", ["Ville","Plage","Road-trip","Famille","Business"], trip, setTrip], ["2  Combien de personnes ?", ["1–2","3–4","5+"], people, setPeople], ["3  Votre priorité ?", ["Économique","Confort","Premium","Espace"], priority, setPriority]].map(([label, options, value, setter]) => <div className="advisor-question" key={label as string}><b>{label as string}</b><div className="advisor-pills">{(options as string[]).map((option) => <button type="button" className={value === option ? "selected" : ""} onClick={() => (setter as (v: string) => void)(option)} key={option}>{option}</button>)}</div></div>)}
-          <button type="button" className="button button-primary advisor-submit" onClick={choose}>Voir ma recommandation <ArrowRight size={16} /></button>
+          {[
+            ["01", "Votre voyage ?", MapPin, ["Ville", "Plage", "Road-trip", "Famille", "Business"], trip, setTrip],
+            ["02", "Combien de personnes ?", Users, ["1–2", "3–4", "5+"], people, setPeople],
+            ["03", "Votre priorité ?", Star, ["Économique", "Confort", "Premium", "Espace"], priority, setPriority],
+          ].map(([step, label, Icon, options, value, setter]) => {
+            const StepIcon = Icon as LucideIcon;
+            return (
+            <div className="advisor-question" key={label as string}>
+              <div className="advisor-question__head">
+                <span className="advisor-question__icon"><StepIcon size={14} aria-hidden="true" /></span>
+                <span className="advisor-step" aria-hidden="true">{step as string}</span>
+                <b>{label as string}</b>
+              </div>
+              <div className="advisor-pills" role="group" aria-label={label as string}>
+                {(options as string[]).map((option) => <button type="button" className={value === option ? "selected" : ""} aria-pressed={value === option} onClick={() => (setter as (v: string) => void)(option)} key={option}>{option}</button>)}
+              </div>
+            </div>
+            );
+          })}
+          <button type="button" className="advisor-cta" onClick={choose}>Voir ma recommandation <ArrowRight size={16} aria-hidden="true" /></button>
         </div>
         {recommendation && <article className="advisor-result"><div className="advisor-result__image">{recommendation.imageUrl ? <VehicleImage vehicle={recommendation} sizes="120px" /> : <Car size={32} />}</div><div className="advisor-result__body"><span className="advisor-badge">Notre recommandation</span><h4>{recommendation.brand} {recommendation.model}</h4><p>{recommendation.category.name} · {recommendation.transmission} · {recommendation.seats} places</p><ul><li>✓ Adaptée à votre trajet</li><li>✓ Confort et sécurité</li><li>✓ Assistance à votre écoute</li></ul><div className="advisor-result__bottom"><strong>{formatMAD(recommendation.category.basePriceDay)} <small>/ jour</small></strong><Link href={`/vehicules/${vehicleSlug(recommendation)}`}>Voir ce véhicule <ArrowRight size={14} /></Link></div></div></article>}
         </div>

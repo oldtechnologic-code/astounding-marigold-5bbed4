@@ -2460,16 +2460,203 @@
 .travel-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:1.25rem; }
 .travel-card { position:relative; min-height:148px; overflow:hidden; border-radius:1rem; padding:14px; display:flex; flex-direction:column; color:#fff; background-size:cover; background-position:center; isolation:isolate; transition:transform .25s ease; }
 .travel-card:hover { transform:translateY(-3px); } .travel-card:hover { background-size:106%; }
-.travel-card__shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg,rgba(9,16,27,.25),rgba(9,16,27,.88)); }
+.travel-card__shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(9,16,27,0) 0%, rgba(9,16,27,0.08) 42%, rgba(9,16,27,0.38) 72%, rgba(9,16,27,0.6) 100%); }
 .travel-card__icon { width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--color-red,#b4232d); }
-.travel-card h3 { font:700 15px/1.2 var(--font-display,inherit); } .travel-card p { margin-top:4px; font-size:11px;line-height:1.35;color:rgba(255,255,255,.78); max-width:200px; }
+.travel-card h3 { font:700 15px/1.2 var(--font-display,inherit); } .travel-card p { margin-top:4px; font-size:11px;line-height:1.35;color:rgba(255,255,255,.82); max-width:200px; }
+/* La colonne de texte laisse la place au bouton-flèche (25 px, posé à
+   12 px du bord) : 38 px de coussin suffisent pour qu'aucune ligne —
+   même sur la carte la plus étroite du rail mobile — ne passe sous
+   la flèche. */
+.travel-card__copy { padding-right:38px; }
 .travel-card__arrow { position:absolute;right:12px;bottom:12px;width:25px;height:25px;border:1px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-items:center;transition:transform .2s;cursor:pointer;background:transparent;color:inherit;padding:0; } .travel-card:hover .travel-card__arrow { transform:translateX(3px); }
 .travel-card__arrow:focus-visible { outline:2px solid rgba(255,255,255,.95);outline-offset:2px; }
-.advisor-panel { margin-top:1.25rem; padding:1.35rem; border-radius:1rem; background:#172331; color:#fff; display:grid;grid-template-columns:minmax(220px,.8fr) 1.2fr;gap:1.5rem; }
-.advisor-copy h3 { margin-top:8px;font:700 clamp(1.35rem,2vw,1.9rem)/1.12 var(--font-display,inherit); } .advisor-copy p { margin-top:8px;font-size:13px;line-height:1.45;color:#b8c1ca;max-width:310px; }
-.advisor-question { margin-bottom:10px; } .advisor-question b { display:block;font-size:12px;margin-bottom:6px; } .advisor-pills { display:flex;flex-wrap:wrap;gap:6px; } .advisor-pills button { border:1px solid #52606d;border-radius:999px;padding:6px 11px;background:transparent;color:#e8edf1;font-size:11px;transition:.2s; } .advisor-pills button.selected { background:var(--color-red,#b4232d);border-color:var(--color-red,#b4232d);color:white; }
-.advisor-submit { margin-top:4px; min-height:38px; } .advisor-result { grid-column:1/-1;display:flex;gap:14px;padding-top:1rem;border-top:1px solid rgba(255,255,255,.14); } .advisor-result__image { width:120px;height:85px;border-radius:10px;overflow:hidden;background:#273542;display:grid;place-items:center;flex:none; } .advisor-result__image img { width:100%;height:100%;object-fit:cover; } .advisor-result__body { min-width:0;flex:1; } .advisor-badge { color:#ef8b8f;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em; } .advisor-result h4 { margin-top:3px;font:700 18px var(--font-display,inherit); } .advisor-result p { color:#bbc4cc;font-size:12px;margin-top:2px; } .advisor-result ul { display:flex;gap:12px;flex-wrap:wrap;margin-top:7px;color:#d8dfe5;font-size:11px; } .advisor-result__bottom { display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px; } .advisor-result__bottom strong { font-size:15px; }.advisor-result__bottom small { font-size:10px;color:#aeb8c0;font-weight:400; }.advisor-result__bottom a { display:inline-flex;align-items:center;gap:4px;color:#ff9a9e;font-size:12px;font-weight:700; }
-@media(max-width:700px){.travel-advisor{padding:0 0 2.25rem}.travel-advisor__banner{min-height:214px;background-position:center 63%}.travel-advisor__banner::before{background:linear-gradient(90deg,rgba(5,6,9,.9) 0%,rgba(5,6,9,.76) 44%,rgba(5,6,9,.38) 78%,rgba(5,6,9,.12) 100%),linear-gradient(180deg,rgba(5,6,9,.2) 0%,transparent 50%,rgba(5,6,9,.34) 100%)}.travel-cards{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:1.15rem}.travel-card{min-height:132px;padding:11px;border-radius:12px}.travel-card h3{font-size:13px}.travel-card p{font-size:10px}.travel-card__icon{width:27px;height:27px}.advisor-panel{margin-top:10px;padding:14px;display:block;border-radius:14px}.advisor-copy h3{font-size:1.3rem}.advisor-copy p{font-size:12px}.advisor-form{margin-top:14px}.advisor-question{margin-bottom:8px}.advisor-pills button{padding:5px 9px;font-size:10.5px}.advisor-submit{width:100%;margin-top:5px}.advisor-result{margin-top:14px;padding-top:12px;gap:10px}.advisor-result__image{width:92px;height:74px}.advisor-result h4{font-size:15px}.advisor-result ul{display:block;line-height:1.5}.advisor-result__bottom{margin-top:4px}.advisor-result__bottom strong{font-size:13px}.advisor-result__bottom a{font-size:11px}}
+/* ============================================================
+   TROUVEZ VOTRE VOITURE IDÉALE — le questionnaire de recommandation.
+   Registre UNIQUEMENT clair : conteneur ivoire très léger, dégradation
+   à peine perceptible, filet bordeaux, coins larges et CTA champagne.
+   Toute la logique (état, score, résultat) vit dans le composant ;
+   ici n'existe que la présentation.
+   ============================================================ */
+.advisor-panel {
+  position:relative;
+  margin-top:1.5rem;
+  padding:clamp(1.35rem, 3.2vw, 2.5rem);
+  border-radius:22px;
+  color:#282326;
+  background:
+    radial-gradient(120% 95% at 100% 0%, rgba(128, 18, 34, 0.05), transparent 46%),
+    radial-gradient(90% 75% at 0% 100%, rgba(201, 164, 76, 0.055), transparent 48%),
+    linear-gradient(118deg, #fffdfb 0%, #faf6f0 100%);
+  border:1px solid rgba(128, 18, 34, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 2px 5px -3px rgba(26, 20, 22, 0.12),
+    0 26px 52px -34px rgba(26, 20, 22, 0.38);
+  display:grid;
+  grid-template-columns:minmax(230px, 0.85fr) 1.15fr;
+  gap:2rem 3rem;
+}
+/* Filet signature, unique sur le panneau : le bordeaux s'estompe en
+   champagne — jamais l'inverse, jamais deux filets or. */
+.advisor-panel::before {
+  content:"";
+  position:absolute;
+  top:-1px;
+  left:1.75rem;
+  right:1.75rem;
+  height:2px;
+  border-radius:999px;
+  background:linear-gradient(90deg, rgba(128, 18, 34, 0.55) 0%, rgba(201, 164, 76, 0.7) 40%, rgba(201, 164, 76, 0) 92%);
+}
+.advisor-copy { align-self:center; min-width:0; }
+.advisor-copy h3 {
+  margin-top:10px;
+  font:800 clamp(1.4rem, 1.05rem + 1.5vw, 1.95rem)/1.14 var(--font-display, inherit);
+  letter-spacing:-0.028em;
+  text-wrap:balance;
+  color:#211b1e;
+}
+.advisor-copy p { margin-top:9px; font-size:13px; line-height:1.55; color:#6b6266; max-width:34ch; }
+.advisor-form { display:flex; flex-direction:column; min-width:0; }
+
+/* --- Les trois questions : pas des champs, des étapes. ---
+   Icône dans une pastille bordeaux très claire (accent, jamais
+   décor), numéro d'étape en champagne profond, label en encre. */
+.advisor-question { margin-bottom:18px; }
+.advisor-question__head { display:flex; align-items:center; gap:9px; margin-bottom:9px; }
+.advisor-question__icon {
+  width:26px;
+  height:26px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  border-radius:8px;
+  background:var(--color-red-soft, #f6eaec);
+  color:var(--color-red, #801222);
+}
+.advisor-step {
+  font:700 10.5px/1 var(--font-sans, inherit);
+  letter-spacing:0.16em;
+  color:var(--color-gold-deep, #7a5e1e);
+}
+.advisor-question b {
+  font:600 13.5px/1.2 var(--font-sans, inherit);
+  letter-spacing:-0.01em;
+  color:#2b2527;
+}
+
+/* --- Les pastilles de choix : ivoire posé sur ivoire, filet neutre ;
+   à la sélection, le bordeaux satiné de la marque et un micro-pop. --- */
+.advisor-pills { display:flex; flex-wrap:wrap; gap:7px; }
+.advisor-pills button {
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:38px;
+  padding:0 15px;
+  border-radius:999px;
+  border:1px solid rgba(43, 37, 39, 0.16);
+  background:rgba(255, 255, 255, 0.6);
+  color:#3c3538;
+  font:500 12.5px/1 var(--font-sans, inherit);
+  letter-spacing:-0.005em;
+  cursor:pointer;
+  box-shadow:0 1px 2px rgba(26, 20, 22, 0.05);
+  transition:background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+.advisor-pills button:hover { background:#fff; border-color:rgba(128, 18, 34, 0.4); color:#211b1e; }
+.advisor-pills button:active { transform:scale(0.965); }
+.advisor-pills button:focus-visible { outline:2px solid var(--color-red, #801222); outline-offset:2px; }
+.advisor-pills button.selected {
+  background:linear-gradient(180deg, #8d1729 0%, var(--color-red, #801222) 100%);
+  border-color:var(--color-red-deep, #5e0c18);
+  color:#fff;
+  font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 9px 18px -10px rgba(128, 18, 34, 0.6);
+  animation:advisor-pop .22s cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+@keyframes advisor-pop {
+  0% { transform:scale(0.94); }
+  62% { transform:scale(1.02); }
+  100% { transform:scale(1); }
+}
+
+/* --- Le CTA champagne : l'or de la charte en surface (textes en encre
+   chaude, seule valeur lisible sur champagne). Même geste que le reste
+   du site : soulèvement d'un pixel, ombre qui s'ouvre, halo or. --- */
+.advisor-cta {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  width:100%;
+  min-height:48px;
+  margin-top:2px;
+  padding:0 26px;
+  border-radius:999px;
+  border:1px solid rgba(122, 94, 30, 0.42);
+  background:linear-gradient(175deg, #f6eed8 0%, #ecd9a8 52%, #ddc286 100%);
+  color:#211a0e;
+  font:700 14.5px/1 var(--font-sans, inherit);
+  letter-spacing:-0.01em;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(122, 94, 30, 0.2), 0 12px 24px -14px rgba(201, 164, 76, 0.6);
+  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.advisor-cta:hover {
+  transform:translateY(-1px);
+  filter:brightness(1.02);
+  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(122, 94, 30, 0.24), 0 18px 32px -14px rgba(201, 164, 76, 0.65), 0 0 0 4px rgba(201, 164, 76, 0.14);
+}
+.advisor-cta:active { transform:translateY(0) scale(0.99); }
+.advisor-cta:focus-visible { outline:2px solid var(--color-gold-deep, #7a5e1e); outline-offset:3px; }
+.advisor-cta svg { transition:transform .18s ease; }
+.advisor-cta:hover svg { transform:translateX(3px); }
+
+/* --- Le résultat : une conclusion posée, rien qui crie. Badge
+   champagne, signature bordeaux, prix en encre. --- */
+.advisor-result {
+  grid-column:1 / -1;
+  display:flex;
+  gap:14px;
+  padding-top:16px;
+  border-top:1px solid rgba(43, 37, 39, 0.1);
+}
+.advisor-result__image {
+  width:120px;
+  height:85px;
+  flex:none;
+  border-radius:10px;
+  overflow:hidden;
+  background:#f3efe8;
+  border:1px solid rgba(43, 37, 39, 0.08);
+  display:grid;
+  place-items:center;
+}
+.advisor-result__image img { width:100%; height:100%; object-fit:cover; }
+.advisor-result__body { min-width:0; flex:1; }
+.advisor-badge {
+  display:inline-block;
+  padding:4px 10px 3px;
+  border-radius:999px;
+  background:var(--color-gold-soft, #f7f1e0);
+  border:1px solid rgba(201, 164, 76, 0.4);
+  color:var(--color-gold-deep, #7a5e1e);
+  font-size:9.5px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+.advisor-result h4 { margin-top:8px; font:800 17px/1.2 var(--font-display, inherit); letter-spacing:-0.02em; color:#211b1e; }
+.advisor-result p { color:#6b6266; font-size:12.5px; margin-top:3px; }
+.advisor-result ul { display:flex; gap:12px; flex-wrap:wrap; margin-top:9px; color:#4e4749; font-size:11.5px; }
+.advisor-result__bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; }
+.advisor-result__bottom strong { font:800 15px/1.2 var(--font-display, inherit); color:#211b1e; }
+.advisor-result__bottom small { font-size:10px; color:#8a8184; font-weight:400; letter-spacing:0.02em; }
+.advisor-result__bottom a { display:inline-flex; align-items:center; gap:5px; color:var(--color-red, #801222); font-size:12.5px; font-weight:700; text-decoration:none; }
+.advisor-result__bottom a:hover { color:var(--color-red-deep, #5e0c18); }
+@media(max-width:700px){.travel-advisor{padding:0 0 2.25rem}.travel-advisor__banner{min-height:214px;background-position:center 63%}.travel-advisor__banner::before{background:linear-gradient(90deg,rgba(5,6,9,.9) 0%,rgba(5,6,9,.76) 44%,rgba(5,6,9,.38) 78%,rgba(5,6,9,.12) 100%),linear-gradient(180deg,rgba(5,6,9,.2) 0%,transparent 50%,rgba(5,6,9,.34) 100%)}.travel-cards{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:1.15rem}.travel-card{min-height:132px;padding:11px;border-radius:12px}.travel-card h3{font-size:13px}.travel-card p{font-size:10px}.travel-card__icon{width:27px;height:27px}.advisor-panel{margin-top:1rem;padding:1.2rem 1.1rem 1.3rem;border-radius:18px;display:block}.advisor-panel::before{left:1.1rem;right:1.1rem}.advisor-copy h3{font-size:1.32rem}.advisor-copy p{font-size:12.5px}.advisor-form{margin-top:1.1rem}.advisor-question{margin-bottom:14px}.advisor-question__head{margin-bottom:8px}.advisor-pills{gap:6px}.advisor-pills button{padding:0 13px;font-size:12px}.advisor-cta{min-height:46px;font-size:14px}.advisor-result{margin-top:14px;padding-top:14px;gap:10px}.advisor-result__image{width:92px;height:74px}.advisor-result h4{font-size:15px}.advisor-result ul{display:block;line-height:1.6}.advisor-result__bottom{margin-top:6px}.advisor-result__bottom strong{font-size:13.5px}.advisor-result__bottom a{font-size:11.5px}}
 [dir="rtl"] .travel-advisor__banner::before{background:linear-gradient(270deg,rgba(5,6,9,.87) 0%,rgba(5,6,9,.72) 35%,rgba(5,6,9,.34) 68%,rgba(5,6,9,.08) 100%),linear-gradient(180deg,rgba(5,6,9,.22) 0%,transparent 52%,rgba(5,6,9,.3) 100%)}
 
 /* Flash « réservation ouverte » — quand l'une des cartes destinations
@@ -2490,34 +2677,3 @@
   }
 }
 
-/* Le questionnaire de recommandation reprend la palette ivoire / encre /
-   bordeaux de la marque : verre clair discret sur le fond blanc de section. */
-.advisor-panel {
-  color: #282326;
-  background:
-    radial-gradient(ellipse at 100% 0%, rgba(128, 18, 34, 0.055), transparent 42%),
-    linear-gradient(118deg, rgba(255, 255, 255, 0.92), rgba(250, 247, 246, 0.90));
-  border: 1px solid rgba(128, 18, 34, 0.15);
-  box-shadow: 0 12px 32px -22px rgba(40, 25, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
-  -webkit-backdrop-filter: blur(14px) saturate(112%);
-  backdrop-filter: blur(14px) saturate(112%);
-}
-.advisor-copy p { color: #625b5d; }
-.advisor-question b { color: #302a2c; }
-.advisor-pills button {
-  border-color: rgba(68, 58, 60, 0.2);
-  background: rgba(255, 255, 255, 0.46);
-  color: #40393b;
-}
-.advisor-pills button.selected {
-  background: var(--color-red, #801222);
-  border-color: var(--color-red, #801222);
-  color: #fff;
-}
-.advisor-result { border-top-color: rgba(68, 58, 60, 0.14); }
-.advisor-result__image { background: #f0ecea; }
-.advisor-badge { color: var(--color-red-deep, #5e0c18); }
-.advisor-result p,
-.advisor-result ul { color: #625b5d; }
-.advisor-result__bottom small { color: #766d70; }
-.advisor-result__bottom a { color: var(--color-red, #801222); }
