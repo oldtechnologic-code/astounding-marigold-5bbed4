@@ -13,7 +13,13 @@ import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 
-const FUEL_LABEL: Record<string, string> = {
+/* Libellés EXPORTÉS : ce sont les seuls du site à traduire les valeurs brutes
+   de la base (`fuelType`, `transmission`). Toute autre surface qui affiche ces
+   deux caractéristiques — par exemple les lignes compactes « également
+   disponibles » du configurateur de la page d'accueil — importe CES tables
+   au lieu d'en écrire une seconde : une valeur ajoutée en base se traduit
+   alors partout d'un coup. */
+export const FUEL_LABEL: Record<string, string> = {
   essence: "Essence",
   diesel: "Diesel",
   hybride: "Hybride",
@@ -21,7 +27,7 @@ const FUEL_LABEL: Record<string, string> = {
   electric: "Électrique",
 };
 
-const TRANS_LABEL: Record<string, string> = {
+export const TRANS_LABEL: Record<string, string> = {
   manuelle: "Manuelle",
   automatique: "Automatique",
 };
