@@ -2433,231 +2433,1061 @@
   }
 }
 
-/* Compact travel advisor: the editorial header is now a full-bleed cinematic banner. */
-.travel-advisor { padding:0 0 3rem; background:var(--color-background, #fff); }
-.travel-advisor__banner {
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  min-height:218px;
-  color:#fff;
-  background-color:#171115;
-  background-image:url("/hero-rabat-sunset.jpg");
-  background-size:cover;
-  background-position:center 62%;
-}
-.travel-advisor__banner::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background:
-    linear-gradient(90deg,rgba(5,6,9,.87) 0%,rgba(5,6,9,.72) 35%,rgba(5,6,9,.34) 68%,rgba(5,6,9,.08) 100%),
-    linear-gradient(180deg,rgba(5,6,9,.22) 0%,transparent 52%,rgba(5,6,9,.3) 100%);
-}
-.travel-advisor__banner > div { position:relative; z-index:1; }
-.travel-cards { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:1.25rem; }
-.travel-card { position:relative; min-height:148px; overflow:hidden; border-radius:1rem; padding:14px; display:flex; flex-direction:column; color:#fff; background-size:cover; background-position:center; isolation:isolate; transition:transform .25s ease; }
-.travel-card:hover { transform:translateY(-3px); } .travel-card:hover { background-size:106%; }
-.travel-card__shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(9,16,27,0) 0%, rgba(9,16,27,0.08) 42%, rgba(9,16,27,0.38) 72%, rgba(9,16,27,0.6) 100%); }
-.travel-card__icon { width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--color-red,#b4232d); }
-.travel-card h3 { font:700 15px/1.2 var(--font-display,inherit); } .travel-card p { margin-top:4px; font-size:11px;line-height:1.35;color:rgba(255,255,255,.82); max-width:200px; }
-/* La colonne de texte laisse la place au bouton-flèche (25 px, posé à
-   12 px du bord) : 38 px de coussin suffisent pour qu'aucune ligne —
-   même sur la carte la plus étroite du rail mobile — ne passe sous
-   la flèche. */
-.travel-card__copy { padding-right:38px; }
-.travel-card__arrow { position:absolute;right:12px;bottom:12px;width:25px;height:25px;border:1px solid rgba(255,255,255,.45);border-radius:50%;display:grid;place-items:center;transition:transform .2s;cursor:pointer;background:transparent;color:inherit;padding:0; } .travel-card:hover .travel-card__arrow { transform:translateX(3px); }
-.travel-card__arrow:focus-visible { outline:2px solid rgba(255,255,255,.95);outline-offset:2px; }
 /* ============================================================
-   TROUVEZ VOTRE VOITURE IDÉALE — le questionnaire de recommandation.
-   Registre UNIQUEMENT clair : conteneur ivoire très léger, dégradation
-   à peine perceptible, filet bordeaux, coins larges et CTA champagne.
-   Toute la logique (état, score, résultat) vit dans le composant ;
-   ici n'existe que la présentation.
+   VOTRE VOYAGE COMMENCE ICI — découvrir, affiner, choisir.
+   ------------------------------------------------------------
+   LA SECTION EST CLAIRE, ET ELLE L'ASSUME. La photographie vit dans
+   les quatre intentions de voyage ; partout ailleurs le fond reste un
+   ivoire chaud — blanc → ivoire → blanc, donc un raccord invisible
+   avec les sections voisines, qui sont blanches elles aussi. La
+   typographie est en charbon, et le bordeaux n'apparaît QUE là où il
+   informe : un choix retenu, l'action principale, la signature du
+   panneau. Le champagne reste ce qu'il est partout ailleurs — un
+   filet, jamais un aplat.
+
+   MOBILE D'ABORD. Aucune largeur fixe : que des grilles `minmax(0,…)`
+   et des `min-width:0`, donc rien ne peut déborder horizontalement,
+   même à 320 px. Les pastilles de choix font 44 px de haut (cible
+   tactile), et les libellés restent lisibles sans être comprimés.
+
+   Toute la logique (état, classement, résultat) vit dans le composant ;
+   ici n'existe que la mise en scène.
    ============================================================ */
-.advisor-panel {
-  position:relative;
-  margin-top:1.5rem;
-  padding:clamp(1.35rem, 3.2vw, 2.5rem);
-  border-radius:22px;
-  color:#282326;
+.arc-advisor {
+  position: relative;
+  padding-block: clamp(1.4rem, 4.4vw, 2.75rem);
   background:
-    radial-gradient(120% 95% at 100% 0%, rgba(128, 18, 34, 0.05), transparent 46%),
-    radial-gradient(90% 75% at 0% 100%, rgba(201, 164, 76, 0.055), transparent 48%),
-    linear-gradient(118deg, #fffdfb 0%, #faf6f0 100%);
-  border:1px solid rgba(128, 18, 34, 0.14);
+    radial-gradient(120% 66% at 4% 0%, rgba(201, 164, 76, 0.09), transparent 62%),
+    radial-gradient(96% 58% at 100% 4%, rgba(128, 18, 34, 0.05), transparent 58%),
+    linear-gradient(180deg, #ffffff 0%, #fdfaf4 26%, #fbf6ee 74%, #ffffff 100%);
+}
+
+/* --- 1 · LE CHAPITRE ---------------------------------------
+   Le titre ouvre le récit ; il reste volontairement PLUS BAS que le
+   titre du configurateur, qui est le vrai sujet de la section. */
+.arc-advisor__head {
+  display: grid;
+  gap: 0.85rem;
+}
+.arc-advisor__intro-block,
+.arc-advisor__aside {
+  min-width: 0;
+}
+.arc-advisor__title {
+  margin-top: 0.55rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 1.05rem + 2.2vw, 1.9rem);
+  line-height: 1.1;
+  letter-spacing: -0.034em;
+  color: var(--color-foreground);
+  text-wrap: balance;
+}
+.arc-advisor__title-accent {
+  color: var(--color-red);
+}
+@media (min-width: 900px) {
+  .arc-advisor__head {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: end;
+    gap: 1rem 2.5rem;
+  }
+}
+
+/* Le parcours, en trois temps — c'est lui que la section raconte, et
+   il avance avec le visiteur : découverte, affinage, choix. */
+.arc-journey {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.45rem;
+  margin-top: 0.85rem;
+  padding: 0;
+  list-style: none;
+}
+.arc-journey__step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: 700 9.5px/1 var(--font-sans, inherit);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-foreground-faint);
+  transition: color 0.25s var(--ease-soft);
+}
+.arc-journey__num {
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 999px;
+  border: 1px solid rgba(43, 37, 39, 0.16);
+  color: var(--color-foreground-faint);
+  font: 700 9px/1 var(--font-sans, inherit);
+  letter-spacing: 0;
+  transition:
+    background-color 0.25s var(--ease-soft),
+    border-color 0.25s var(--ease-soft),
+    color 0.25s var(--ease-soft);
+}
+.arc-journey__step + .arc-journey__step::before {
+  content: "";
+  width: 12px;
+  height: 1px;
+  margin-inline-end: 0.15rem;
+  background: linear-gradient(90deg, rgba(43, 37, 39, 0.2), rgba(201, 164, 76, 0.6));
+}
+/* Très petits écrans : les trois temps tiennent sur UNE ligne — les
+   connecteurs s'effacent plutôt que de faire passer « Choisir » seul
+   à la ligne suivante. */
+@media (max-width: 359px) {
+  .arc-journey__step + .arc-journey__step::before {
+    display: none;
+  }
+}
+.arc-journey__step.is-done {
+  color: var(--color-foreground-soft);
+}
+.arc-journey__step.is-done .arc-journey__num {
+  border-color: rgba(128, 18, 34, 0.45);
+  background: var(--color-red-soft, #f6eaec);
+  color: var(--color-red-deep);
+}
+.arc-journey__step.is-current {
+  color: var(--color-foreground);
+}
+.arc-journey__step.is-current .arc-journey__num {
+  border-color: var(--color-red);
+  background: var(--color-red);
+  color: #fff;
+}
+
+/* --- 2 · DÉCOUVRIR -----------------------------------------
+   Quatre intentions, quatre photographies — les SEULES de la section.
+   Sur téléphone elles tiennent en deux rangées : rien à faire défiler
+   pour savoir ce qui existe, et le geste reste disponible sur la
+   carte elle-même. */
+.arc-intents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+}
+.arc-intents__cell {
+  display: flex;
+  min-width: 0;
+}
+@media (min-width: 640px) {
+  .arc-intents {
+    gap: 0.7rem;
+    margin-top: 1.35rem;
+  }
+}
+@media (min-width: 1024px) {
+  .arc-intents {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin-top: 1.5rem;
+  }
+}
+
+.arc-intent {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 152px;
+  padding: 0.7rem;
+  border-radius: 0.95rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #fff;
+  box-shadow:
+    0 1px 2px rgba(22, 21, 26, 0.08),
+    0 16px 30px -22px rgba(22, 21, 26, 0.5);
+  transition: transform 0.32s var(--ease-soft), box-shadow 0.32s var(--ease-soft);
+}
+/* Sur grand écran, la photographie reprend de la hauteur : la carte reste
+   compacte, mais elle respire. Déclaré ICI, après la règle de base — une
+   requête média n'ajoute aucune spécificité : placée avant, elle serait
+   perdante. */
+@media (min-width: 1024px) {
+  .arc-intent {
+    min-height: 170px;
+    padding: 0.8rem;
+  }
+}
+/* Photo et voile sont DEUX couches : le zoom du survol ne touche que la
+   photo (transform, composé par le GPU), jamais le texte. */
+.arc-intent__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transition: transform 0.65s var(--ease-soft);
+}
+.arc-intent__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 12, 13, 0.44) 0%,
+    rgba(16, 12, 13, 0.08) 36%,
+    rgba(16, 12, 13, 0.32) 62%,
+    rgba(16, 12, 13, 0.78) 100%
+  );
+}
+.arc-intent__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.arc-intent__icon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex: none;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+}
+/* La colonne de texte laisse la place au bouton-flèche posé au coin. */
+.arc-intent__copy {
+  display: block;
+  padding-inline-end: 1.95rem;
+}
+.arc-intent__copy h3 {
+  font: 700 14px/1.22 var(--font-display, inherit);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.arc-intent__copy p {
+  margin-top: 0.25rem;
+  font-size: 11px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.82);
+}
+.arc-intent__go {
+  position: absolute;
+  inset-inline-end: 0.6rem;
+  inset-block-end: 0.6rem;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(12, 10, 11, 0.18);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    transform 0.25s var(--ease-soft),
+    background-color 0.25s ease,
+    border-color 0.25s ease;
+}
+/* Liseré champagne au pied de la carte, au survol — la convention du
+   site : un filet, jamais un aplat. */
+.arc-intent::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.7rem;
+  bottom: 0;
+  z-index: 1;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-intent:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 2px 4px rgba(22, 21, 26, 0.1),
+      0 26px 46px -26px rgba(22, 21, 26, 0.6);
+  }
+  .arc-intent:hover .arc-intent__photo {
+    transform: scale(1.045);
+  }
+  .arc-intent:hover .arc-intent__go {
+    background: var(--color-red);
+    border-color: var(--color-red);
+    transform: translateX(2px);
+  }
+  [dir="rtl"] .arc-intent:hover .arc-intent__go {
+    transform: translateX(-2px);
+  }
+  .arc-intent:hover::after {
+    opacity: 0.75;
+  }
+}
+.arc-intent__go:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* --- 3 · AFFINER -------------------------------------------
+   Le configurateur : trois groupes de choix, jamais trois rangées de
+   boutons. Chaque groupe est une carte posée sur l'ivoire ; chaque
+   choix est une pastille qui ne s'éclaire au bordeaux QUE lorsqu'elle
+   est retenue. */
+.arc-config {
+  position: relative;
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.25rem;
+  padding: clamp(1rem, 3.4vw, 1.9rem);
+  border-radius: 1.25rem;
+  border: 1px solid rgba(128, 18, 34, 0.14);
+  background:
+    radial-gradient(118% 92% at 100% 0%, rgba(128, 18, 34, 0.05), transparent 48%),
+    radial-gradient(92% 78% at 0% 100%, rgba(201, 164, 76, 0.075), transparent 54%),
+    linear-gradient(150deg, #ffffff 0%, #fdfaf5 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 2px 5px -3px rgba(26, 20, 22, 0.12),
-    0 26px 52px -34px rgba(26, 20, 22, 0.38);
-  display:grid;
-  grid-template-columns:minmax(230px, 0.85fr) 1.15fr;
-  gap:2rem 3rem;
+    0 1px 3px -1px rgba(26, 20, 22, 0.08),
+    0 30px 60px -40px rgba(26, 20, 22, 0.42);
 }
 /* Filet signature, unique sur le panneau : le bordeaux s'estompe en
    champagne — jamais l'inverse, jamais deux filets or. */
-.advisor-panel::before {
-  content:"";
-  position:absolute;
-  top:-1px;
-  left:1.75rem;
-  right:1.75rem;
-  height:2px;
-  border-radius:999px;
-  background:linear-gradient(90deg, rgba(128, 18, 34, 0.55) 0%, rgba(201, 164, 76, 0.7) 40%, rgba(201, 164, 76, 0) 92%);
+.arc-config::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: clamp(1rem, 3.4vw, 1.9rem);
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(128, 18, 34, 0.5) 0%,
+    rgba(201, 164, 76, 0.65) 42%,
+    rgba(201, 164, 76, 0) 94%
+  );
 }
-.advisor-copy { align-self:center; min-width:0; }
-.advisor-copy h3 {
-  margin-top:10px;
-  font:800 clamp(1.4rem, 1.05rem + 1.5vw, 1.95rem)/1.14 var(--font-display, inherit);
-  letter-spacing:-0.028em;
-  text-wrap:balance;
-  color:#211b1e;
+[dir="rtl"] .arc-config::before {
+  background: linear-gradient(
+    270deg,
+    rgba(128, 18, 34, 0.5) 0%,
+    rgba(201, 164, 76, 0.65) 42%,
+    rgba(201, 164, 76, 0) 94%
+  );
 }
-.advisor-copy p { margin-top:9px; font-size:13px; line-height:1.55; color:#6b6266; max-width:34ch; }
-.advisor-form { display:flex; flex-direction:column; min-width:0; }
-
-/* --- Les trois questions : pas des champs, des étapes. ---
-   Icône dans une pastille bordeaux très claire (accent, jamais
-   décor), numéro d'étape en champagne profond, label en encre. */
-.advisor-question { margin-bottom:18px; }
-.advisor-question__head { display:flex; align-items:center; gap:9px; margin-bottom:9px; }
-.advisor-question__icon {
-  width:26px;
-  height:26px;
-  flex:none;
-  display:grid;
-  place-items:center;
-  border-radius:8px;
-  background:var(--color-red-soft, #f6eaec);
-  color:var(--color-red, #801222);
+.arc-config__intro,
+.arc-config__groups,
+.arc-config__decision {
+  min-width: 0;
 }
-.advisor-step {
-  font:700 10.5px/1 var(--font-sans, inherit);
-  letter-spacing:0.16em;
-  color:var(--color-gold-deep, #7a5e1e);
+.arc-config__title {
+  margin-top: 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.45rem, 1rem + 2.6vw, 2.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.032em;
+  color: var(--color-foreground);
+  text-wrap: balance;
 }
-.advisor-question b {
-  font:600 13.5px/1.2 var(--font-sans, inherit);
-  letter-spacing:-0.01em;
-  color:#2b2527;
+.arc-config__lede {
+  margin-top: 0.5rem;
+  max-width: 34ch;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--color-foreground-soft);
 }
-
-/* --- Les pastilles de choix : ivoire posé sur ivoire, filet neutre ;
-   à la sélection, le bordeaux satiné de la marque et un micro-pop. --- */
-.advisor-pills { display:flex; flex-wrap:wrap; gap:7px; }
-.advisor-pills button {
-  appearance:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-height:38px;
-  padding:0 15px;
-  border-radius:999px;
-  border:1px solid rgba(43, 37, 39, 0.16);
-  background:rgba(255, 255, 255, 0.6);
-  color:#3c3538;
-  font:500 12.5px/1 var(--font-sans, inherit);
-  letter-spacing:-0.005em;
-  cursor:pointer;
-  box-shadow:0 1px 2px rgba(26, 20, 22, 0.05);
-  transition:background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
-}
-.advisor-pills button:hover { background:#fff; border-color:rgba(128, 18, 34, 0.4); color:#211b1e; }
-.advisor-pills button:active { transform:scale(0.965); }
-.advisor-pills button:focus-visible { outline:2px solid var(--color-red, #801222); outline-offset:2px; }
-.advisor-pills button.selected {
-  background:linear-gradient(180deg, #8d1729 0%, var(--color-red, #801222) 100%);
-  border-color:var(--color-red-deep, #5e0c18);
-  color:#fff;
-  font-weight:600;
-  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 9px 18px -10px rgba(128, 18, 34, 0.6);
-  animation:advisor-pop .22s cubic-bezier(0.34, 1.45, 0.64, 1);
-}
-@keyframes advisor-pop {
-  0% { transform:scale(0.94); }
-  62% { transform:scale(1.02); }
-  100% { transform:scale(1); }
+@media (min-width: 900px) {
+  .arc-config {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+    gap: 1.1rem 2rem;
+  }
+  .arc-config__intro {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .arc-config__groups {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-content: start;
+  }
+  .arc-config__decision {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+  .arc-config__lede {
+    font-size: 13px;
+  }
+  .arc-results {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
-/* --- Le CTA champagne : l'or de la charte en surface (textes en encre
-   chaude, seule valeur lisible sur champagne). Même geste que le reste
-   du site : soulèvement d'un pixel, ombre qui s'ouvre, halo or. --- */
-.advisor-cta {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:8px;
-  width:100%;
-  min-height:48px;
-  margin-top:2px;
-  padding:0 26px;
-  border-radius:999px;
-  border:1px solid rgba(122, 94, 30, 0.42);
-  background:linear-gradient(175deg, #f6eed8 0%, #ecd9a8 52%, #ddc286 100%);
-  color:#211a0e;
-  font:700 14.5px/1 var(--font-sans, inherit);
-  letter-spacing:-0.01em;
-  cursor:pointer;
-  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -1px 0 rgba(122, 94, 30, 0.2), 0 12px 24px -14px rgba(201, 164, 76, 0.6);
-  transition:transform .18s ease, box-shadow .18s ease, filter .18s ease;
+/* --- Le groupe de choix : une carte, un intitulé, des pastilles. --- */
+.arc-config__groups {
+  display: grid;
+  gap: 0.6rem;
 }
-.advisor-cta:hover {
-  transform:translateY(-1px);
-  filter:brightness(1.02);
-  box-shadow:inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(122, 94, 30, 0.24), 0 18px 32px -14px rgba(201, 164, 76, 0.65), 0 0 0 4px rgba(201, 164, 76, 0.14);
+.arc-group {
+  min-width: 0;
+  padding: 0.8rem 0.85rem 0.9rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(43, 37, 39, 0.1);
+  background: rgba(255, 255, 255, 0.74);
+  box-shadow:
+    0 1px 2px rgba(26, 20, 22, 0.035),
+    0 12px 24px -22px rgba(26, 20, 22, 0.3);
 }
-.advisor-cta:active { transform:translateY(0) scale(0.99); }
-.advisor-cta:focus-visible { outline:2px solid var(--color-gold-deep, #7a5e1e); outline-offset:3px; }
-.advisor-cta svg { transition:transform .18s ease; }
-.advisor-cta:hover svg { transform:translateX(3px); }
+.arc-group__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.arc-group__icon {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 0.4rem;
+  background: var(--color-red-soft, #f6eaec);
+  color: var(--color-red);
+}
+.arc-group__label {
+  min-width: 0;
+  font: 700 10px/1.2 var(--font-sans, inherit);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+}
+.arc-group__step {
+  margin-inline-start: auto;
+  font: 700 10px/1 var(--font-sans, inherit);
+  letter-spacing: 0.14em;
+  color: var(--color-gold-deep, #7a5e1e);
+}
 
-/* --- Le résultat : une conclusion posée, rien qui crie. Badge
-   champagne, signature bordeaux, prix en encre. --- */
-.advisor-result {
-  grid-column:1 / -1;
-  display:flex;
-  gap:14px;
-  padding-top:16px;
-  border-top:1px solid rgba(43, 37, 39, 0.1);
+/* --- PRIMITIVE PARTAGÉE — la pastille de choix. ---
+   Écrite ici pour le configurateur de la page d'accueil, elle sert aussi
+   aux facettes de la page « Nos véhicules » (`.arc-facet__chips`) : une
+   seule surface ivoire, un seul filet, un seul état sélectionné dans tout
+   le site — un choix retenu se reconnaît partout de la même façon.
+   À la sélection : teinte bordeaux très claire, filet franc et coche —
+   le rouge dit l'état, il ne le décore pas. --- */
+.arc-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.65rem;
 }
-.advisor-result__image {
-  width:120px;
-  height:85px;
-  flex:none;
-  border-radius:10px;
-  overflow:hidden;
-  background:#f3efe8;
-  border:1px solid rgba(43, 37, 39, 0.08);
-  display:grid;
-  place-items:center;
+.arc-options--personnes {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
-.advisor-result__image img { width:100%; height:100%; object-fit:cover; }
-.advisor-result__body { min-width:0; flex:1; }
-.advisor-badge {
-  display:inline-block;
-  padding:4px 10px 3px;
-  border-radius:999px;
-  background:var(--color-gold-soft, #f7f1e0);
-  border:1px solid rgba(201, 164, 76, 0.4);
-  color:var(--color-gold-deep, #7a5e1e);
-  font-size:9.5px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:0.1em;
+.arc-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.6rem;
+  border: 1px solid rgba(43, 37, 39, 0.14);
+  background-color: #ffffff;
+  color: #3c3538;
+  font: 600 12px/1.2 var(--font-sans, inherit);
+  letter-spacing: -0.005em;
+  text-align: start;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(26, 20, 22, 0.045);
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.2s ease,
+    transform 0.12s ease;
 }
-.advisor-result h4 { margin-top:8px; font:800 17px/1.2 var(--font-display, inherit); letter-spacing:-0.02em; color:#211b1e; }
-.advisor-result p { color:#6b6266; font-size:12.5px; margin-top:3px; }
-.advisor-result ul { display:flex; gap:12px; flex-wrap:wrap; margin-top:9px; color:#4e4749; font-size:11.5px; }
-.advisor-result__bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:10px; }
-.advisor-result__bottom strong { font:800 15px/1.2 var(--font-display, inherit); color:#211b1e; }
-.advisor-result__bottom small { font-size:10px; color:#8a8184; font-weight:400; letter-spacing:0.02em; }
-.advisor-result__bottom a { display:inline-flex; align-items:center; gap:5px; color:var(--color-red, #801222); font-size:12.5px; font-weight:700; text-decoration:none; }
-.advisor-result__bottom a:hover { color:var(--color-red-deep, #5e0c18); }
-@media(max-width:700px){.travel-advisor{padding:0 0 2.25rem}.travel-advisor__banner{min-height:214px;background-position:center 63%}.travel-advisor__banner::before{background:linear-gradient(90deg,rgba(5,6,9,.9) 0%,rgba(5,6,9,.76) 44%,rgba(5,6,9,.38) 78%,rgba(5,6,9,.12) 100%),linear-gradient(180deg,rgba(5,6,9,.2) 0%,transparent 50%,rgba(5,6,9,.34) 100%)}.travel-cards{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:1.15rem}.travel-card{min-height:132px;padding:11px;border-radius:12px}.travel-card h3{font-size:13px}.travel-card p{font-size:10px}.travel-card__icon{width:27px;height:27px}.advisor-panel{margin-top:1rem;padding:1.2rem 1.1rem 1.3rem;border-radius:18px;display:block}.advisor-panel::before{left:1.1rem;right:1.1rem}.advisor-copy h3{font-size:1.32rem}.advisor-copy p{font-size:12.5px}.advisor-form{margin-top:1.1rem}.advisor-question{margin-bottom:14px}.advisor-question__head{margin-bottom:8px}.advisor-pills{gap:6px}.advisor-pills button{padding:0 13px;font-size:12px}.advisor-cta{min-height:46px;font-size:14px}.advisor-result{margin-top:14px;padding-top:14px;gap:10px}.advisor-result__image{width:92px;height:74px}.advisor-result h4{font-size:15px}.advisor-result ul{display:block;line-height:1.6}.advisor-result__bottom{margin-top:6px}.advisor-result__bottom strong{font-size:13.5px}.advisor-result__bottom a{font-size:11.5px}}
-[dir="rtl"] .travel-advisor__banner::before{background:linear-gradient(270deg,rgba(5,6,9,.87) 0%,rgba(5,6,9,.72) 35%,rgba(5,6,9,.34) 68%,rgba(5,6,9,.08) 100%),linear-gradient(180deg,rgba(5,6,9,.22) 0%,transparent 52%,rgba(5,6,9,.3) 100%)}
+.arc-option__icon {
+  flex: none;
+  color: var(--color-foreground-faint);
+  transition: color 0.18s ease;
+}
+.arc-option__label {
+  min-width: 0;
+}
+/* La coche : présente à partir de 400 px seulement — en dessous, la teinte,
+   le filet et la couleur du texte disent déjà la sélection, sans comprimer
+   le libellé dans une pastille de 2 colonnes. */
+.arc-option__check {
+  display: none;
+  margin-inline-start: auto;
+  flex: none;
+  color: var(--color-red);
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.16s ease, transform 0.16s var(--ease-soft);
+}
+@media (min-width: 400px) {
+  .arc-option__check {
+    display: block;
+  }
+}
+.arc-option.is-selected {
+  border-color: rgba(128, 18, 34, 0.55);
+  background-color: #fdf1f3;
+  color: var(--color-red-deep);
+  font-weight: 700;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 12px -8px rgba(128, 18, 34, 0.45);
+}
+.arc-option.is-selected .arc-option__icon {
+  color: var(--color-red);
+}
+.arc-option.is-selected .arc-option__check {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-option:hover {
+    border-color: rgba(128, 18, 34, 0.32);
+    background-color: #fffdfa;
+    color: #211b1e;
+  }
+  .arc-option:hover .arc-option__icon {
+    color: var(--color-red);
+  }
+  .arc-option.is-selected:hover {
+    background-color: #fbeaed;
+  }
+}
+.arc-option:active {
+  transform: scale(0.985);
+}
+.arc-option:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+/* Très petits écrans : le pictogramme se retire (le libellé passe
+   devant) plutôt que de se comprimer dans la pastille. */
+@media (max-width: 359px) {
+  .arc-option__icon {
+    display: none;
+  }
+}
+@media (min-width: 560px) {
+  .arc-options {
+    grid-template-columns: repeat(auto-fit, minmax(7.2rem, 1fr));
+  }
+  .arc-options--personnes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .arc-option {
+    gap: 0.4rem;
+    padding: 0.5rem 0.7rem;
+    font-size: 12.5px;
+  }
+}
+
+/* --- « VOS CRITÈRES » : le rappel vivant des choix, puis l'action. --- */
+.arc-config__kicker {
+  font: 700 9.5px/1 var(--font-sans, inherit);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-foreground-faint);
+}
+.arc-criteria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+  padding: 0;
+  list-style: none;
+}
+.arc-criteria__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.32rem 0.55rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(43, 37, 39, 0.1);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 1px 2px rgba(26, 20, 22, 0.04);
+}
+.arc-criteria__key {
+  font: 700 9.5px/1 var(--font-sans, inherit);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-foreground-faint);
+}
+.arc-criteria__value {
+  font: 700 12px/1 var(--font-display, inherit);
+  letter-spacing: -0.01em;
+  color: var(--color-foreground);
+}
+.arc-config__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 50px;
+  margin-top: 0.85rem;
+  padding-inline: 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font: 700 14.5px/1 var(--font-sans, inherit);
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  /* Le satin bordeaux vient de `.btn-satin` (globals.css) : ici, seuls
+     la largeur et le rythme sont décidés — jamais la couleur. */
+}
+@media (min-width: 480px) {
+  .arc-config__cta {
+    width: auto;
+    min-width: 16rem;
+  }
+}
+.arc-config__cta svg {
+  transition: transform 0.22s var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-config__cta:hover svg {
+    transform: translateX(3px);
+  }
+  [dir="rtl"] .arc-config__cta:hover svg {
+    transform: translateX(-3px);
+  }
+}
+
+/* --- 4 · CHOISIR -------------------------------------------
+   La séparation entre « VOS CRITÈRES » (au-dessus) et « VÉHICULES
+   DISPONIBLES » : un libellé tenu entre deux filets champagne. Le bloc
+   est présent en permanence (région annoncée) et reste vide — donc
+   invisible — tant que le visiteur n'a pas demandé sa sélection. */
+.arc-results {
+  min-width: 0;
+}
+.arc-results:empty {
+  display: none;
+}
+.arc-results__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.arc-results__rule {
+  flex: 1 1 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201, 164, 76, 0.6), transparent);
+}
+.arc-results__label {
+  font: 700 11px/1 var(--font-sans, inherit);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-foreground);
+  white-space: nowrap;
+}
+.arc-results__count {
+  margin-top: 0.7rem;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--color-foreground-soft);
+}
+.arc-results__count b {
+  font-family: var(--font-display, inherit);
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--color-foreground);
+}
+.arc-results__grid {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 0.8rem;
+  min-width: 0;
+}
+@media (min-width: 900px) {
+  .arc-results__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+}
+.arc-featured {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.arc-featured__flag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  padding: 0.34rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(201, 164, 76, 0.42);
+  background: var(--color-gold-soft, #f7f1e0);
+  color: var(--color-gold-deep, #7a5e1e);
+  font: 700 9.5px/1 var(--font-sans, inherit);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* Le lien avec les choix : ce qui a mené à cette voiture, écrit noir
+   sur ivoire — une phrase, pas un argumentaire. */
+.arc-featured__why {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+  font-size: 11.5px;
+  color: var(--color-foreground-faint);
+}
+.arc-featured__why svg {
+  flex: none;
+  color: var(--color-red);
+}
+.arc-featured__why b {
+  font-weight: 700;
+  color: var(--color-foreground);
+}
+
+/* La colonne des autres véhicules occupe TOUTE la hauteur de la rangée :
+   la liste part du haut, la sortie vers la flotte complète tient le bas.
+   Aucun vide résiduel sous la carte de recommandation. */
+.arc-alts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.arc-alts__more {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(43, 37, 39, 0.08);
+  font-size: 13px;
+}
+.arc-alts__label {
+  font: 700 9.5px/1 var(--font-sans, inherit);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-foreground-faint);
+}
+.arc-alts__list {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+  padding: 0;
+  list-style: none;
+}
+.arc-alt {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(43, 37, 39, 0.1);
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(26, 20, 22, 0.04);
+  transition:
+    border-color 0.22s ease,
+    box-shadow 0.28s var(--ease-soft),
+    transform 0.28s var(--ease-soft);
+}
+.arc-alt__media {
+  position: relative;
+  flex: none;
+  width: 86px;
+  height: 64px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.arc-alt__body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+.arc-alt__name {
+  display: flex;
+  align-items: center;
+  gap: 0.32rem;
+  min-width: 0;
+  font: 700 13px/1.25 var(--font-display, inherit);
+  letter-spacing: -0.018em;
+  color: var(--color-foreground);
+}
+.arc-alt__name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arc-alt__meta {
+  font-size: 11px;
+  line-height: 1.35;
+  color: var(--color-foreground-faint);
+}
+.arc-alt__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  font-size: 11px;
+  color: var(--color-foreground-soft);
+}
+.arc-alt__price b {
+  font: 800 13.5px/1 var(--font-display, inherit);
+  letter-spacing: -0.02em;
+  color: var(--color-foreground);
+}
+.arc-alt__go {
+  flex: none;
+  color: var(--color-red);
+  transition: transform 0.25s var(--ease-soft);
+}
+@media (min-width: 900px) {
+  .arc-alt__meta {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  /* Filet vertical entre la recommandation et les autres véhicules :
+   l'écart qui reste sous la liste se lit comme une composition, pas
+   comme un trou. */
+  .arc-alts {
+    border-inline-start: 1px solid rgba(43, 37, 39, 0.08);
+    padding-inline-start: 1.35rem;
+  }
+  .arc-alt__media {
+    width: 108px;
+    height: 81px;
+  }
+  .arc-alt {
+    padding: 0.6rem;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-alt:hover {
+    transform: translateY(-1px);
+    border-color: rgba(128, 18, 34, 0.3);
+    box-shadow:
+      0 2px 5px -2px rgba(26, 20, 22, 0.1),
+      0 20px 34px -26px rgba(26, 20, 22, 0.45);
+  }
+  .arc-alt:hover .arc-alt__go {
+    transform: translateX(2px);
+  }
+  [dir="rtl"] .arc-alt:hover .arc-alt__go {
+    transform: translateX(-2px);
+  }
+}
+.arc-alt:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   NOS VÉHICULES — les facettes de la flotte.
+   ------------------------------------------------------------
+   MÊME LANGAGE QUE LE CONFIGURATEUR DE L'ACCUEIL, registre plus serré :
+   c'est un outil de recherche, il doit tenir dans un écran de téléphone
+   et laisser la flotte arriver vite. Le panneau reprend donc la surface
+   ivoire et le filet signature, mais sans la respiration du configurateur.
+   Les pastilles, elles, sont EXACTEMENT les mêmes (`.arc-option`).
+   ============================================================ */
+.arc-fleet__panel {
+  position: relative;
+  margin-top: 0.75rem;
+  padding: 0.85rem 0.9rem 0.95rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(128, 18, 34, 0.12);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(128, 18, 34, 0.04), transparent 46%),
+    radial-gradient(90% 76% at 0% 100%, rgba(201, 164, 76, 0.06), transparent 52%),
+    linear-gradient(150deg, #ffffff 0%, #fdfaf5 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 3px -1px rgba(26, 20, 22, 0.07),
+    0 22px 44px -36px rgba(26, 20, 22, 0.4);
+}
+/* Filet signature, unique sur le panneau : le bordeaux s'estompe en
+   champagne — jamais l'inverse, jamais deux filets or. */
+.arc-fleet__panel::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  inset-inline: 0.9rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    rgba(128, 18, 34, 0.5) 0%,
+    rgba(201, 164, 76, 0.65) 42%,
+    rgba(201, 164, 76, 0) 94%
+  );
+}
+[dir="rtl"] .arc-fleet__panel::before {
+  background: linear-gradient(
+    270deg,
+    rgba(128, 18, 34, 0.5) 0%,
+    rgba(201, 164, 76, 0.65) 42%,
+    rgba(201, 164, 76, 0) 94%
+  );
+}
+.arc-fleet__facets {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem 1.5rem;
+}
+@media (min-width: 720px) {
+  .arc-fleet__facets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .arc-fleet__facets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 2rem;
+  }
+}
+
+/* --- Une facette : intitulé à pictogramme, puis ses pastilles. --- */
+.arc-facet {
+  min-width: 0;
+}
+.arc-facet__label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  /* Même corps que l'intitulé d'un groupe du configurateur d'accueil :
+     un seul registre d'annotation dans tout le site. */
+  font: 700 10px/1 var(--font-sans, inherit);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-foreground-faint);
+}
+.arc-facet__icon {
+  flex: none;
+  color: var(--color-red);
+}
+.arc-facet__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.55rem;
+}
+/* Les pastilles se dimensionnent sur leur contenu (et non sur une grille)
+   et s'élident plutôt que de pousser la ligne. */
+.arc-facet__chips .arc-option {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+.arc-facet__chips .arc-option__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.arc-facet--price {
+  max-width: 22rem;
+}
+
+/* --- Critères actifs : hors du panneau, donc visibles même replié. --- */
+.arc-fleet__active {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.7rem;
+}
+.arc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.3rem 0.45rem 0.3rem 0.7rem;
+  border-radius: 0.55rem;
+  border: 1px solid rgba(128, 18, 34, 0.22);
+  background: #fdf1f3;
+  color: var(--color-red-deep);
+  font: 700 12px/1 var(--font-sans, inherit);
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.arc-chip__x {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 999px;
+  background: rgba(128, 18, 34, 0.1);
+  transition: background-color 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-chip:hover {
+    border-color: rgba(128, 18, 34, 0.45);
+    background: #fbe7ea;
+  }
+  .arc-chip:hover .arc-chip__x {
+    background: rgba(128, 18, 34, 0.18);
+  }
+}
+.arc-chip:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+.arc-fleet__reset {
+  margin-inline-start: 0.15rem;
+  padding: 0.3rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--color-foreground-soft);
+  font: 700 12.5px/1 var(--font-sans, inherit);
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+  transition: color 0.18s ease, text-decoration-color 0.18s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-fleet__reset:hover {
+    color: var(--color-red-deep);
+    text-decoration-color: rgba(128, 18, 34, 0.4);
+  }
+}
+.arc-fleet__reset:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+
+/* --- Séparation champagne entre les critères et la flotte. --- */
+.arc-fleet__sep {
+  height: 1px;
+  margin-top: 1.15rem;
+  margin-bottom: 1.15rem;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 164, 76, 0.55) 18%,
+    rgba(201, 164, 76, 0.55) 82%,
+    transparent
+  );
+}
 
 /* Flash « réservation ouverte » — quand l'une des cartes destinations
    (« Votre voyage commence ici ») conduit vers la carte de réservation
