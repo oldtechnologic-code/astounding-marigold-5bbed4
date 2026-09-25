@@ -2447,3 +2447,35 @@
       0 0 30px 4px rgba(201, 164, 76, 0.22);
   }
 }
+
+/* Le questionnaire de recommandation reprend la palette ivoire / encre /
+   bordeaux de la marque : verre clair discret sur le fond blanc de section. */
+.advisor-panel {
+  color: #282326;
+  background:
+    radial-gradient(ellipse at 100% 0%, rgba(128, 18, 34, 0.055), transparent 42%),
+    linear-gradient(118deg, rgba(255, 255, 255, 0.92), rgba(250, 247, 246, 0.90));
+  border: 1px solid rgba(128, 18, 34, 0.15);
+  box-shadow: 0 12px 32px -22px rgba(40, 25, 28, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(112%);
+  backdrop-filter: blur(14px) saturate(112%);
+}
+.advisor-copy p { color: #625b5d; }
+.advisor-question b { color: #302a2c; }
+.advisor-pills button {
+  border-color: rgba(68, 58, 60, 0.2);
+  background: rgba(255, 255, 255, 0.46);
+  color: #40393b;
+}
+.advisor-pills button.selected {
+  background: var(--color-red, #801222);
+  border-color: var(--color-red, #801222);
+  color: #fff;
+}
+.advisor-result { border-top-color: rgba(68, 58, 60, 0.14); }
+.advisor-result__image { background: #f0ecea; }
+.advisor-badge { color: var(--color-red-deep, #5e0c18); }
+.advisor-result p,
+.advisor-result ul { color: #625b5d; }
+.advisor-result__bottom small { color: #766d70; }
+.advisor-result__bottom a { color: var(--color-red, #801222); }
