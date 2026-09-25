@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Drapeau du Maroc — champ rouge, étoile verte à cinq branches
+       (pentagramme entrelacé simplifié, tracé d'un seul trait),
+       centrée, inscrite dans un cercle de rayon h/4. Ratio 3:2.
+       Sert d'icône vectorielle au sélecteur de langue (lang-switcher). -->
+  <rect width="900" height="600" fill="#C1272D"/>
+  <path
+    d="M450 150 L538.17 421.35 L307.34 253.65 L592.66 253.65 L361.83 421.35 Z"
+    fill="none"
+    stroke="#006233"
+    stroke-width="28"
+    stroke-linejoin="round"
+  />
+</svg>
