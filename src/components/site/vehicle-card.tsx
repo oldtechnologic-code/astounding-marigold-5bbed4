@@ -11,6 +11,7 @@ import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
+import { BrandEmblem } from "@/components/site/brand-emblem";
 
 const FUEL_LABEL: Record<string, string> = {
   essence: "Essence",
@@ -258,8 +259,9 @@ function UnifiedVehicleCard({
 
         {/* Nom — bas gauche de la photo : 14 px du bord gauche, 14 px du bas.
             Le dégagement l'empêche de toucher le bas de la voiture. */}
-        <h3 className="vcard__name absolute bottom-[14px] start-[14px] end-[14px] z-[4] line-clamp-2">
-          {vehicleName}
+        <h3 className="vcard__name absolute bottom-[14px] start-[14px] end-[14px] z-[4] flex items-center gap-2 line-clamp-2">
+          <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem shrink-0" />
+          <span className="min-w-0">{vehicleName}</span>
         </h3>
 
         {/* Pastilles — statut en haut à gauche, catégorie en haut à
