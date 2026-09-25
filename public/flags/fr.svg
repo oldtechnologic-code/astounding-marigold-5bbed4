@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600">
+  <!-- Drapeau français — tricolore simplifié, ratio 3:2.
+       Sert d'icône vectorielle au sélecteur de langue (lang-switcher). -->
+  <rect width="300" height="600" fill="#0055A4"/>
+  <rect x="300" width="300" height="600" fill="#FFFFFF"/>
+  <rect x="600" width="300" height="600" fill="#EF4135"/>
+</svg>
