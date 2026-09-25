@@ -630,6 +630,25 @@
      `overflow: hidden` est posé ICI (en plus de l'utilitaire Tailwind) :
      c'est lui qui contient le scale(1.05) de la photo. Sans lui, la
      voiture déborderait de sa carte au survol. */
+  /* Emblème officiel résolu depuis Vehicle.brand (les quatre marques
+     configurées dans l'application de gestion). Il reste dans la ligne du
+     nom et disparaît proprement pour une marque inconnue. */
+  .vehicle-brand-emblem {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    height: 1.05em;
+    width: 1.05em;
+    color: currentColor;
+    vertical-align: -0.16em;
+  }
+
+  .vehicle-brand-emblem svg {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
   .card-vehicle__media {
     overflow: hidden;
     background-image: linear-gradient(160deg, #ececee 0%, #e2e2e6 58%, #d8d8dd 100%);
