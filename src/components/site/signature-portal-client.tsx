@@ -128,7 +128,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                   <dt className="flex items-center gap-2.5 font-medium text-foreground-faint">
                     <Car className="h-4 w-4" strokeWidth={1.9} /> {t.signature.vehicle}
                   </dt>
-                  <dd className="text-right font-semibold text-foreground">
+                  <dd className="text-end font-semibold text-foreground">
                     {vehicleLabel}
                     {data.vehicle?.plate && <span className="ms-1.5 font-normal text-foreground-faint" dir="ltr">({data.vehicle.plate})</span>}
                   </dd>
@@ -137,7 +137,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                   <dt className="flex items-center gap-2.5 font-medium text-foreground-faint">
                     <Calendar className="h-4 w-4" strokeWidth={1.9} /> {t.signature.period}
                   </dt>
-                  <dd className="text-right font-semibold tabular-nums text-foreground">
+                  <dd className="text-end font-semibold tabular-nums text-foreground">
                     {formatDate(data.startDate)} <span className="text-foreground-faint">→</span> {formatDate(data.endDate)}
                   </dd>
                 </div>
@@ -146,7 +146,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                     <dt className="flex items-center gap-2.5 font-medium text-foreground-faint">
                       <MapPin className="h-4 w-4" strokeWidth={1.9} /> {t.booking.pickup}
                     </dt>
-                    <dd className="text-right text-[13px] font-medium text-foreground-soft">
+                    <dd className="text-end text-[13px] font-medium text-foreground-soft">
                       {data.pickupLocation || "—"}
                       {data.dropoffLocation && data.dropoffLocation !== data.pickupLocation && (
                         <> <span className="text-foreground-faint">→</span> {data.dropoffLocation}</>

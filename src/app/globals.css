@@ -279,12 +279,57 @@
     }
   }
 
-  /* Arabe : l'approche casse les lettres liées — les libellés approchés
-     du hero repassent à une interlettre neutre en RTL. */
+  /* --- RTL & ARABIC TYPOGRAPHY ENGINE ---
+     Tajawal est la famille arabe officielle pour tout le site.
+     En RTL :
+     1. Redirection de toutes les variables de polices vers Tajawal
+     2. Neutralisation universelle de l'interlettre (le tracking casse
+        les ligatures et lettres liées de l'écriture arabe)
+     3. Hauteurs de ligne respirantes (l'arabe requiert plus d'espace
+        vertical pour ses diacritiques, points et hampes)
+     4. Équilibrage optique des corps de texte, boutons, formulaires et
+        titres pour égaler la présence visuelle du français sans débordement.
+  */
+  [dir="rtl"],
+  html[lang="ar"],
+  html[dir="rtl"] {
+    --font-sans: var(--font-arabic);
+    --font-display: var(--font-arabic);
+    --font-hero: var(--font-arabic);
+    font-family: var(--font-arabic);
+  }
+
+  [dir="rtl"] body {
+    font-family: var(--font-arabic);
+    line-height: 1.65;
+    letter-spacing: 0;
+  }
+
+  /* Neutralisation stricte de l'interlettre sur toutes les composantes en RTL */
+  [dir="rtl"] body,
+  [dir="rtl"] h1,
+  [dir="rtl"] h2,
+  [dir="rtl"] h3,
+  [dir="rtl"] h4,
+  [dir="rtl"] h5,
+  [dir="rtl"] h6,
+  [dir="rtl"] p,
+  [dir="rtl"] span,
+  [dir="rtl"] a,
+  [dir="rtl"] button,
+  [dir="rtl"] input,
+  [dir="rtl"] select,
+  [dir="rtl"] textarea,
+  [dir="rtl"] label,
+  [dir="rtl"] summary,
   [dir="rtl"] .arc-hero-tracked,
   [dir="rtl"] .arc-eyebrow,
-  [dir="rtl"] .arc-kicker {
-    letter-spacing: 0;
+  [dir="rtl"] .arc-kicker,
+  [dir="rtl"] .font-display,
+  [dir="rtl"] .font-sans,
+  [dir="rtl"] .font-hero,
+  [dir="rtl"] [class*="tracking-"] {
+    letter-spacing: 0 !important;
   }
 
   h1, h2, h3, h4 {
@@ -298,14 +343,11 @@
     font-variant-numeric: tabular-nums;
   }
 
-  /* --- RTL (arabe) --- */
-  [dir="rtl"] body,
-  [dir="rtl"] h1,
-  [dir="rtl"] h2,
-  [dir="rtl"] h3,
-  [dir="rtl"] h4 {
-    font-family: var(--font-arabic);
-    letter-spacing: 0;
+  /* Chiffres et données tabulaires en RTL */
+  [dir="rtl"] .tnum,
+  [dir="rtl"] [class*="tabular-nums"] {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0 !important;
   }
 
   ::selection {
@@ -2004,34 +2046,34 @@
 
 @layer utilities {
   /* ------------------------------------------------------------
-     HERO — règles directionnelles (arabe / RTL).
-     Posées dans la couche utilities pour primer sur les classes
-     utilitaires (l'interlettre négative casse les lettres liées
-     de l'arabe ; Tajawal demande plus d'air vertical).
+     ARABIC TYPOGRAPHY ENGINE (RTL) — ÉQUILIBRAGE ET HIÉRARCHIE
+     Ajustements typographiques indépendants et soignés pour la
+     version arabe (Tajawal) :
+     - Échelle optique augmentée sans débordement
+     - Interlettrage neutre (pas de césures de ligatures arabes)
+     - Hauteurs de ligne aérées pour les hampes et voyelles
+     - Préservation stricte de la hiérarchie H1 > H2 > H3 > UI > Body
      ------------------------------------------------------------ */
-  /* Titres de section et titres de bloc : en arabe, la famille arabe
-     reprend la main (Archivo / Manrope n'ont pas les glyphes, et
-     l'interlettre négative casse les lettres liées). */
-  [dir="rtl"] .arc-section-title,
-  [dir="rtl"] .arc-block-title,
-  [dir="rtl"] .font-hero {
-    font-family: var(--font-arabic);
-    letter-spacing: 0;
-  }
 
+  /* 1. Titres H1 / Hero / Page Band */
+  [dir="rtl"] h1,
   [dir="rtl"] .arc-hero-title {
-    font-size: clamp(1.7rem, 8.2vw, 2.4rem);
-    line-height: 1.3;
-    letter-spacing: 0;
+    font-family: var(--font-arabic);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: 0 !important;
+    font-size: clamp(2.2rem, 8.5vw, 3rem);
   }
   @media (min-width: 640px) {
     [dir="rtl"] .arc-hero-title {
-      font-size: 2.6rem;
+      font-size: clamp(2.8rem, 5.2vw, 3.6rem);
+      line-height: 1.2;
     }
   }
   @media (min-width: 1024px) {
     [dir="rtl"] .arc-hero-title {
-      font-size: 2.8rem;
+      font-size: 3.9rem;
+      line-height: 1.18;
     }
     [dir="rtl"] .arc-hero-frame {
       transform: scaleX(-1);
@@ -2039,8 +2081,305 @@
   }
   @media (min-width: 1280px) {
     [dir="rtl"] .arc-hero-title {
-      font-size: 3.1rem;
+      font-size: 4.4rem;
+      line-height: 1.16;
     }
+  }
+
+  [dir="rtl"] .arc-title-rise {
+    --title-track: 0em;
+    letter-spacing: 0 !important;
+    max-width: 16ch;
+  }
+
+  /* 2. Titres H2 de section */
+  [dir="rtl"] .arc-section-title {
+    font-family: var(--font-arabic);
+    font-weight: 800;
+    font-size: 1.75rem; /* ~28px */
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+    text-wrap: balance;
+  }
+  @media (min-width: 640px) {
+    [dir="rtl"] .arc-section-title {
+      font-size: 2.1rem; /* ~33.6px */
+      line-height: 1.32;
+    }
+  }
+  @media (min-width: 1024px) {
+    [dir="rtl"] .arc-section-title {
+      font-size: 2.45rem; /* ~39.2px */
+      line-height: 1.28;
+    }
+  }
+
+  /* 3. Titres H3 de bloc / cartes / services */
+  [dir="rtl"] .arc-block-title {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    font-size: 1.1rem; /* ~17.6px */
+    line-height: 1.45;
+    letter-spacing: 0 !important;
+  }
+
+  /* 4. Chapeaux et textes d'introduction de section */
+  [dir="rtl"] .arc-lede {
+    font-size: 0.98rem; /* ~15.7px */
+    line-height: 1.75;
+    font-weight: 400;
+    letter-spacing: 0 !important;
+    max-width: 58ch;
+  }
+  @media (min-width: 640px) {
+    [dir="rtl"] .arc-lede {
+      font-size: 1.05rem; /* ~16.8px */
+    }
+  }
+
+  /* 5. Eyebrows, kickers et petits repères */
+  [dir="rtl"] .arc-eyebrow,
+  [dir="rtl"] .arc-kicker,
+  [dir="rtl"] .arc-hero-tracked {
+    font-family: var(--font-arabic);
+    font-size: 0.8125rem; /* 13px */
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+
+  /* 6. Affiche Signature */
+  [dir="rtl"] .sig-title {
+    --sig-track: 0em;
+    font-family: var(--font-arabic);
+    font-weight: 800;
+    font-size: 1.55rem;
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+  }
+  @media (min-width: 640px) {
+    [dir="rtl"] .sig-title {
+      font-size: 1.85rem;
+      line-height: 1.32;
+    }
+  }
+  @media (min-width: 1024px) {
+    [dir="rtl"] .sig-title {
+      font-size: 2.15rem;
+      line-height: 1.3;
+    }
+  }
+
+  /* 7. Cartes de véhicules (.vcard) */
+  [dir="rtl"] .vcard__name {
+    font-family: var(--font-arabic);
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .vcard__status,
+  [dir="rtl"] .vcard__category {
+    font-family: var(--font-arabic);
+    font-size: 11.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] .vcard__spec-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .vcard__from {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] .vcard__per {
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  [dir="rtl"] .vcard__total {
+    font-size: 12.5px;
+    font-weight: 500;
+  }
+  [dir="rtl"] .vcard__cta {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+  }
+
+  /* 8. Boutons & Actions interactives */
+  [dir="rtl"] .btn-satin,
+  [dir="rtl"] .btn-luxe,
+  [dir="rtl"] button,
+  [dir="rtl"] .arc-config__cta {
+    font-family: var(--font-arabic);
+    letter-spacing: 0 !important;
+  }
+
+  /* 9. Navigation */
+  [dir="rtl"] nav a {
+    font-family: var(--font-arabic);
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0 !important;
+  }
+
+  /* 10. Formulaires, champs et libellés */
+  [dir="rtl"] label,
+  [dir="rtl"] .field-label {
+    font-family: var(--font-arabic);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] input,
+  [dir="rtl"] select,
+  [dir="rtl"] textarea {
+    font-family: var(--font-arabic);
+    font-size: 14.5px;
+    line-height: 1.5;
+    letter-spacing: 0 !important;
+  }
+
+  [dir="rtl"] input::placeholder,
+  [dir="rtl"] textarea::placeholder {
+    font-family: var(--font-arabic);
+    font-size: 13.5px;
+    font-weight: 400;
+    letter-spacing: 0 !important;
+  }
+
+  /* 11. Section Conseiller de Voyage (arc-advisor) */
+  [dir="rtl"] .arc-advisor__title {
+    font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.1rem);
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .arc-journey__step {
+    font-size: 11.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] .arc-intent__copy h3 {
+    font-size: 15.5px;
+    line-height: 1.4;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .arc-intent__copy p {
+    font-size: 12.5px;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+  [dir="rtl"] .arc-config__title {
+    font-size: clamp(1.6rem, 1.15rem + 2.6vw, 2.45rem);
+    line-height: 1.3;
+    letter-spacing: 0 !important;
+    font-weight: 800;
+  }
+  [dir="rtl"] .arc-config__lede {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  [dir="rtl"] .arc-group__label {
+    font-size: 12px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] .arc-option {
+    font-size: 13.5px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 0 !important;
+  }
+  @media (min-width: 560px) {
+    [dir="rtl"] .arc-option {
+      font-size: 14.5px;
+    }
+  }
+  [dir="rtl"] .arc-config__kicker,
+  [dir="rtl"] .arc-criteria__key {
+    font-size: 11.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] .arc-criteria__value {
+    font-size: 13.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .arc-config__cta {
+    font-size: 15.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .arc-results__label {
+    font-size: 12.5px;
+    line-height: 1.3;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] .arc-results__count {
+    font-size: 13.5px;
+    line-height: 1.65;
+    font-weight: 500;
+  }
+  [dir="rtl"] .arc-featured__flag {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  [dir="rtl"] .arc-featured__why {
+    font-size: 13.5px;
+    line-height: 1.5;
+    font-weight: 500;
+  }
+  [dir="rtl"] .arc-alts__label {
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  /* 12. Badges, Pastilles, Accordéons, Steppers, Footer */
+  [dir="rtl"] .arc-badge-status {
+    font-size: 12px;
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  [dir="rtl"] details summary {
+    font-family: var(--font-arabic);
+    line-height: 1.45;
+    font-size: 1.05rem;
+    letter-spacing: 0 !important;
+  }
+  [dir="rtl"] details .arc-acc__panel,
+  [dir="rtl"] details p {
+    line-height: 1.75;
+    font-size: 0.95rem;
+  }
+  [dir="rtl"] footer p {
+    line-height: 1.75;
   }
 
   .hide-scrollbar::-webkit-scrollbar {

@@ -70,7 +70,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
               <div key={r.key} className="group flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-gold/45">
                 <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-300 group-hover:text-gold-deep" strokeWidth={1.8} aria-hidden="true" />
                 <dt className={`w-[4.75rem] shrink-0 pt-0.5 sm:w-[5.5rem] ${labelCls}`}>{r.label}</dt>
-                <dd className="min-w-0 flex-1 text-right text-[13.5px] font-medium leading-6 text-foreground">
+                <dd className="min-w-0 flex-1 text-end text-[13.5px] font-medium leading-6 text-foreground">
                   {"href" in r && r.href ? (
                     <a
                       href={r.href}

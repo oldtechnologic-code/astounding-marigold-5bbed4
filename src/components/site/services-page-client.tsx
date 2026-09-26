@@ -50,12 +50,12 @@ export function ServicesPageClient() {
         </div>
       </section>
 
-      {/* Process — quatre temps. Même registre serré que la liste :
+      {/* Process — trois temps. Même registre serré que la liste :
           les deux blocs de la page se suivent sans bande vide. */}
       <section className="band-dark section-y section-y--tight text-ivory">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading eyebrow={t.servicesPage.processEyebrow} title={t.servicesPage.processTitle} tone="dark" />
-          <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-3">
             {t.process.steps.map((p, idx) => (
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
                 <div className="group relative h-full bg-graphite/95 p-4 transition-colors duration-300 hover:bg-charcoal sm:p-5">

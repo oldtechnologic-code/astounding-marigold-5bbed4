@@ -181,6 +181,48 @@ export interface Dictionary {
       benefits: string[];
     }[];
   };
+  travelAdvisor: {
+    eyebrow: string;
+    titleMain: string;
+    titleAccent: string;
+    desc: string;
+    journeyLabel: string;
+    journeySteps: string[];
+    intents: {
+      title: string;
+      desc: string;
+      aria: string;
+    }[];
+    configEyebrow: string;
+    configTitle: string;
+    configDesc: string;
+    groups: {
+      voyage: {
+        label: string;
+        short: string;
+        options: Record<string, string>;
+      };
+      personnes: {
+        label: string;
+        short: string;
+        options: Record<string, string>;
+      };
+      priorite: {
+        label: string;
+        short: string;
+        options: Record<string, string>;
+      };
+    };
+    criteriaKicker: string;
+    cta: string;
+    resultsLabel: string;
+    recommendationFlag: string;
+    selectedFor: string;
+    peopleUnit: string;
+    alsoAvailable: string;
+    perDay: string;
+    viewAllFleet: string;
+  };
   process: {
     eyebrow: string;
     title: string;
@@ -643,15 +685,88 @@ export const fr: Dictionary = {
       },
     ],
   },
+  travelAdvisor: {
+    eyebrow: "VOTRE VOYAGE COMMENCE ICI",
+    titleMain: "Une voiture. Une destination.",
+    titleAccent: "Nous préparons le reste.",
+    desc: "Nous vous aidons à choisir la bonne voiture selon votre voyage au Maroc.",
+    journeyLabel: "Le parcours",
+    journeySteps: ["Découvrir", "Affiner", "Choisir"],
+    intents: [
+      {
+        title: "J’arrive à Rabat",
+        desc: "Aéroport Rabat-Salé → voiture prête à votre arrivée",
+        aria: "Aller à la réservation avec prise en charge à l’Aéroport Rabat-Salé",
+      },
+      {
+        title: "Je découvre Rabat",
+        desc: "Hassan • Oudayas • Agdal • Centre-ville",
+        aria: "Aller à la réservation avec prise en charge au centre-ville de Rabat",
+      },
+      {
+        title: "Je pars en escapade",
+        desc: "Salé • Bouznika • Kénitra • Asilah",
+        aria: "Aller à la réservation pour une escapade (Salé, Bouznika, Kénitra, Asilah)",
+      },
+      {
+        title: "Je fais un road-trip",
+        desc: "Choisissez votre voiture selon votre trajet",
+        aria: "Ouvrir le configurateur « Trouvez votre voiture idéale » pour un road-trip",
+      },
+    ],
+    configEyebrow: "VOTRE PROCHAINE ROUTE",
+    configTitle: "TROUVEZ VOTRE VOITURE IDÉALE",
+    configDesc: "Trois choix suffisent : nous vous orientons vers le véhicule disponible le plus juste.",
+    groups: {
+      voyage: {
+        label: "VOTRE VOYAGE",
+        short: "Voyage",
+        options: {
+          "Ville": "Ville",
+          "Plage": "Plage",
+          "Road-trip": "Road-trip",
+          "Famille": "Famille",
+          "Business": "Business",
+        },
+      },
+      personnes: {
+        label: "COMBIEN DE PERSONNES",
+        short: "Personnes",
+        options: {
+          "1–2": "1–2",
+          "3–4": "3–4",
+          "5+": "5+",
+        },
+      },
+      priorite: {
+        label: "VOTRE PRIORITÉ",
+        short: "Priorité",
+        options: {
+          "Économique": "Économique",
+          "Confort": "Confort",
+          "Premium": "Premium",
+          "Espace": "Espace",
+        },
+      },
+    },
+    criteriaKicker: "VOS CRITÈRES",
+    cta: "Voir ma recommandation",
+    resultsLabel: "VÉHICULES DISPONIBLES",
+    recommendationFlag: "Notre recommandation",
+    selectedFor: "Sélectionné pour",
+    peopleUnit: "personnes",
+    alsoAvailable: "Également disponibles",
+    perDay: "/ jour",
+    viewAllFleet: "Voir toute la flotte",
+  },
   process: {
     eyebrow: "Comment ça marche",
-    title: "Réservation en 4 étapes",
+    title: "Réservez en 3 étapes",
     desc: "Réservez en quelques minutes, directement en ligne.",
     steps: [
-      { title: "Choisissez votre véhicule", desc: "Parcourez la flotte et filtrez par catégorie, carburant, transmission ou tarif." },
-      { title: "Sélectionnez vos dates", desc: "Indiquez vos dates, heures et lieux de prise en charge et de restitution." },
-      { title: "Renseignez vos informations", desc: "Renseignez vos coordonnées et vos documents (CIN, permis)." },
-      { title: "Confirmez et récupérez", desc: "Votre demande est confirmée. Récupérez votre véhicule, prêt à partir." },
+      { title: "Choisissez le lieu et les dates", desc: "Aéroport, gare, centre-ville ou hôtel." },
+      { title: "Choisissez votre voiture", desc: "Le prix total TTC s'affiche immédiatement." },
+      { title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
     ],
   },
   testimonials: {
@@ -1124,15 +1239,88 @@ export const ar: Dictionary = {
       },
     ],
   },
+  travelAdvisor: {
+    eyebrow: "رحلتكم تبدأ من هنا",
+    titleMain: "سيارة واحدة. وجهة واحدة.",
+    titleAccent: "ونحن نتكفل بالباقي.",
+    desc: "نساعدكم في اختيار السيارة المناسبة لرحلتكم في المغرب.",
+    journeyLabel: "المسار",
+    journeySteps: ["استكشاف", "تحديد", "اختيار"],
+    intents: [
+      {
+        title: "سأصل إلى الرباط",
+        desc: "مطار الرباط-سلا ← سيارتكم جاهزة عند وصولكم",
+        aria: "الانتقال إلى الحجز مع الاستلام في مطار الرباط-سلا",
+      },
+      {
+        title: "سأستكشف الرباط",
+        desc: "حسان • الأوداية • أكدال • وسط المدينة",
+        aria: "الانتقال إلى الحجز مع الاستلام في وسط مدينة الرباط",
+      },
+      {
+        title: "رحلة قصيرة",
+        desc: "سلا • بوزنيقة • القنيطرة • أصيلة",
+        aria: "الانتقال إلى الحجز لرحلة قصيرة (سلا، بوزنيقة، القنيطرة، أصيلة)",
+      },
+      {
+        title: "رحلة طويلة عبر الطريق",
+        desc: "اختر سيارتك حسب مسار رحلتك",
+        aria: "فتح أداة اختيار السيارة المناسبة لرحلتك",
+      },
+    ],
+    configEyebrow: "طريقكم القادم",
+    configTitle: "اعثر على سيارتك المثالية",
+    configDesc: "ثلاثة اختيارات كافية: نوجهكم نحو أفضل سيارة متاحة تناسبكم.",
+    groups: {
+      voyage: {
+        label: "نوع الرحلة",
+        short: "الرحلة",
+        options: {
+          "Ville": "المدينة",
+          "Plage": "الشاطئ",
+          "Road-trip": "رحلة برية",
+          "Famille": "عائلية",
+          "Business": "أعمال",
+        },
+      },
+      personnes: {
+        label: "عدد الأشخاص",
+        short: "الأشخاص",
+        options: {
+          "1–2": "1–2",
+          "3–4": "3–4",
+          "5+": "5+",
+        },
+      },
+      priorite: {
+        label: "أولويتكم",
+        short: "الأولوية",
+        options: {
+          "Économique": "اقتصادية",
+          "Confort": "راحة",
+          "Premium": "فخامة",
+          "Espace": "مساحة",
+        },
+      },
+    },
+    criteriaKicker: "معاييرك",
+    cta: "عرض توصيتنا",
+    resultsLabel: "السيارات المتاحة",
+    recommendationFlag: "توصيتنا",
+    selectedFor: "تم الاختيار لـ",
+    peopleUnit: "أشخاص",
+    alsoAvailable: "خيارات أخرى متاحة",
+    perDay: "/ يوم",
+    viewAllFleet: "عرض كل الأسطول",
+  },
   process: {
     eyebrow: "كيف تعمل الخدمة",
-    title: "الحجز في 4 خطوات",
+    title: "احجز في 3 خطوات",
     desc: "احجز سيارتك في دقائق، مباشرة عبر الإنترنت.",
     steps: [
-      { title: "اختر سيارتك", desc: "تصفح أسطولنا وصفِّ حسب الفئة أو الوقود أو ناقل الحركة أو السعر." },
-      { title: "حدد التواريخ", desc: "أدخل تواريخ وأوقات الانطلاق والعودة، وأماكن الاستلام." },
-      { title: "أدخل معلوماتك", desc: "املأ بياناتك ووثائقك (البطاقة الوطنية، رخصة السياقة، الاتصال)." },
-      { title: "أكّد واستلم", desc: "يتم تسجيل طلبك وتأكيده. استلم سيارتك بالمفاتيح." },
+      { title: "حدد المكان والتواريخ", desc: "المطار، محطة القطار، وسط المدينة أو الفندق." },
+      { title: "اختر سيارتك", desc: "يظهر السعر الإجمالي شامل الضريبة فوراً." },
+      { title: "أكّد وانطلق", desc: "أرسل بطاقة التعريف الوطنية أو جواز السفر ورخصة السياقة. نؤكد الحجز عبر واتساب." },
     ],
   },
   testimonials: {
