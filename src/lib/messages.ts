@@ -75,7 +75,7 @@ export interface Dictionary {
     available: string;
     /** Section « NOS VÉHICULES » (ex-« Signature ») : en-tête, photo de la
      *  flotte et carte d'offre de bienvenue. `vehiclesBrand` porte la même
-     *  orthographe que le logo : 3 mots, sans S final. */
+     *  orthographe que le logo : 3 mots, avec le S final de « Cars ». */
     vehiclesEyebrow: string;
     vehiclesBrand: string;
     vehiclesTitle: string;
@@ -216,6 +216,10 @@ export interface Dictionary {
     criteriaKicker: string;
     cta: string;
     resultsLabel: string;
+    resultsSummaryOne: string;
+    resultsSummaryMany: string;
+    fuelLabels: Record<string, string>;
+    seatsLabel: string;
     recommendationFlag: string;
     selectedFor: string;
     peopleUnit: string;
@@ -567,7 +571,7 @@ export const fr: Dictionary = {
     vehiclesPhotoSub: "Citadines prêtes à partir",
     offerKicker: "Offre exceptionnelle",
     offerTitle: "-10 % sur votre première réservation.",
-    offerTerms: "Dès 3 jours de location · Offre valable sur notre site.",
+    offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
     fleetCardPerDay: "/ jour",
     fleetPhotoAlt: "La flotte Ahmed Red Cars — Opel Corsa, Peugeot, Seat et Volkswagen T-Roc 2026",
     locations: "Lieux de prise en charge",
@@ -752,6 +756,16 @@ export const fr: Dictionary = {
     criteriaKicker: "VOS CRITÈRES",
     cta: "Voir ma recommandation",
     resultsLabel: "VÉHICULES DISPONIBLES",
+    resultsSummaryOne: "{shown} véhicule sur {available} disponibles, classé selon vos critères.",
+    resultsSummaryMany: "{shown} véhicules sur {available} disponibles, classés selon vos critères.",
+    fuelLabels: {
+      essence: "Essence",
+      diesel: "Diesel",
+      hybride: "Hybride",
+      électrique: "Électrique",
+      electric: "Électrique",
+    },
+    seatsLabel: "places",
     recommendationFlag: "Notre recommandation",
     selectedFor: "Sélectionné pour",
     peopleUnit: "personnes",
@@ -1130,7 +1144,7 @@ export const ar: Dictionary = {
     vehiclesPhotoSub: "سيارات المدينة جاهزة للانطلاق",
     offerKicker: "عرض استثنائي",
     offerTitle: "خصم 10% على حجزك الأول.",
-    offerTerms: "ابتداءً من 3 أيام تأجير · العرض سارٍ على موقعنا.",
+    offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
     fleetCardPerDay: "/ يوم",
     fleetPhotoAlt: "أسطول Ahmed Red Cars — أوبل كورسا وبيجو و_seat وفولكس فاجن تي-روك 2026",
     locations: "نقاط الاستلام",
@@ -1306,6 +1320,16 @@ export const ar: Dictionary = {
     criteriaKicker: "معاييرك",
     cta: "عرض توصيتنا",
     resultsLabel: "السيارات المتاحة",
+    resultsSummaryOne: "تم ترتيب {shown} سيارة من أصل {available} سيارات متاحة وفقاً لمعاييركم.",
+    resultsSummaryMany: "تم ترتيب {shown} سيارات من أصل {available} سيارات متاحة وفقاً لمعاييركم.",
+    fuelLabels: {
+      essence: "بنزين",
+      diesel: "ديزل",
+      hybride: "هجين",
+      électrique: "كهربائية",
+      electric: "كهربائية",
+    },
+    seatsLabel: "مقاعد",
     recommendationFlag: "توصيتنا",
     selectedFor: "تم الاختيار لـ",
     peopleUnit: "أشخاص",

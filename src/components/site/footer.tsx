@@ -57,12 +57,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           <div className="min-w-0 md:col-span-2 lg:col-span-7">
             <BrandLockup name={name} variant="plaque" priority={false} />
 
-            {/* Badge de titre avec animation et éclat or champagne */}
-            <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-gradient-to-r from-gold-soft via-warm-white to-gold-soft/60 px-3.5 py-1.5 shadow-[0_2px_10px_-3px_rgba(201,164,76,0.25)] transition-transform duration-300 hover:scale-[1.02]">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-gold-deep" />
-              </span>
+            {/* Badge de titre sobre : un filet et un point fixes, sans
+                effet décoratif concurrent avec la signature de marque. */}
+            <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-background px-3.5 py-1.5 transition-colors duration-300 hover:border-gold/70">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-gold-deep" />
               <span className="font-display text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold-deep">
                 {isAr ? "تأجير سيارات فاخرة بالمغرب" : "Location de voitures premium au Maroc"}
               </span>

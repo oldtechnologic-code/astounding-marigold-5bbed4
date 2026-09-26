@@ -8,13 +8,14 @@ l'application de gestion — **sans rien modifier** à celle-ci.
 > `pg` (node-postgres) vers PostgreSQL/Supabase. Mobile-first, SEO local Maroc, animations douces.
 >
 > 🎨 **Thème** : design system « **Ivoire & Encre** » — premium automobile discret (inspiration
-> Apple/Stripe/Porsche, identité propre Ahmed Red Cars). Fond blanc chaud `#FAF9F6` et ivoire
-> `#F5F1E8`, surfaces blanches à filets chauds, encre `#0A0A0A`/`#171717` pour les bandeaux de
-> marque, et **rouge `#C8101E` réservé** aux actions principales, états actifs, CTA et signaux
-> critiques (jamais décoratif, ni halo, ni dégradé). Typographie **Manrope** (titres) + **Inter**
-> (interface), Tajawal en arabe (RTL). Tokens centralisés dans `src/app/globals.css` (Tailwind
-> `@theme`) ; composants partagés dans `src/components/ui` (Button, Badge/états de flotte, champs,
-> SectionHeading, skeletons, empty states). Mobile-first validé sur 360/390/412 px.
+> Apple/Stripe/Porsche, identité propre Ahmed Red Cars). Fond blanc `#FFFFFF`, surfaces blanches
+> à filets neutres, encre `#08080A`/`#1A1A1F` pour les bandeaux de marque, bordeaux
+> `#801222` réservé aux actions principales, états actifs, CTA et signaux de signature, et or
+> champagne `#C9A44C` réservé aux filets et cerclages (jamais comme dégradé de fond). Typographie
+> **Manrope** (titres) + **Inter** (interface), Tajawal en arabe (RTL). Tokens centralisés dans
+> `src/app/globals.css` (Tailwind `@theme`) ; composants partagés dans `src/components/ui`
+> (Button, Badge/états de flotte, champs, SectionHeading, skeletons, empty states). Mobile-first
+> validé sur 360/390/412 px.
 
 ---
 
