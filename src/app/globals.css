@@ -136,19 +136,15 @@
   --header-h: 3.75rem; /* 60px — mobile : le pouce et le contenu d'abord */
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
-     Deux paliers seulement, plus un palier « serré » dérivé par calcul.
-     `--section-y` porte la respiration entre deux sections de contenu.
-     Valeur DENSIFIÉE une seconde fois (36/40/48 → 28/32/40 → 20/22/28) :
-     deux sections voisines additionnent leur padding, donc le vide perçu
-     est DOUBLE. La respiration premium vient de la régularité du rythme,
-     pas de sa hauteur — un écart constant de 20 px lit plus « écrin »
-     qu'un trou de 48 px.
+     Trois paliers respirants pour retrouver une lecture premium :
+     32px mobile, 40px tablette, 56px desktop. Les sections voisines
+     additionnent leur padding, donc les registres serrés gardent une
+     valeur dérivée à -50 % pour les outils et listes qui portent déjà
+     leur propre rythme.
      `--section-y-tight` est la version « registre serré » (Services) :
-     la MOITIÉ du palier courant, donc -50 % partout, automatiquement.
-     Une seule valeur à changer pour densifier tout le site. */
-  --section-y: 1.25rem;   /* 20px — mobile */
-  --section-y-lg: 1.75rem; /* 28px — desktop */
-  --section-y-tight: calc(var(--section-y) * 0.5); /* 10px — Services */
+     une seule valeur de base suffit à rééquilibrer tout le site. */
+  --section-y: 2rem;       /* 32px — mobile */
+  --section-y-tight: calc(var(--section-y) * 0.5); /* 16px — Services */
   --block-gap: 1rem;   /* écart titre ↔ contenu d'une section */
   --block-gap-lg: 1.25rem;
 
@@ -232,14 +228,14 @@
 
 @media (min-width: 640px) {
   :root {
-    --section-y: 1.375rem; /* 22px — tablette */
+    --section-y: 2.5rem; /* 40px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
-    --section-y: 1.75rem; /* 28px — desktop : respiration élégante, sans trou */
+    --section-y: 3.5rem; /* 56px — desktop : respiration premium */
   }
 }
 
@@ -2024,6 +2020,83 @@
   }
 
   /* ------------------------------------------------------------
+     RÉASSURANCE — une seule bande, quatre preuves.
+     Les séparateurs restent fins et neutres : l'or signe seulement
+     la note, il ne devient jamais une surface dominante.
+     ------------------------------------------------------------ */
+  .trust-row {
+    border-block: 1px solid var(--color-border);
+  }
+  .trust-row__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trust-row__item {
+    display: flex;
+    min-width: 0;
+    min-height: 5rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    padding: 1rem 0.65rem;
+    text-align: center;
+  }
+  .trust-row__item + .trust-row__item {
+    border-inline-start: 1px solid var(--color-border);
+  }
+  .trust-row__item:nth-child(n + 3) {
+    border-block-start: 1px solid var(--color-border);
+  }
+  .trust-row__rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+  .trust-row__stars {
+    display: inline-flex;
+    gap: 0.1rem;
+    color: var(--color-gold);
+  }
+  .trust-row__rating-value,
+  .trust-row__value {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--color-foreground);
+  }
+  .trust-row__value {
+    order: -1;
+  }
+  .trust-row__rating-count,
+  .trust-row__label {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-foreground-soft);
+  }
+  @media (min-width: 640px) {
+    .trust-row__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .trust-row__item {
+      min-height: 5.5rem;
+      padding: 1.15rem 0.8rem;
+    }
+    .trust-row__item:nth-child(n + 3) {
+      border-block-start: 0;
+    }
+    .trust-row__rating-value,
+    .trust-row__value {
+      font-size: 1.3rem;
+    }
+  }
+
+  /* ------------------------------------------------------------
      TRANSITION DE PAGE — barre de progression au changement de route
      et fondu d'entrée du contenu. Aucune page n'est jamais masquée :
      le fondu part de 0,55 et dure moins d'un demi-seconde.
@@ -2771,6 +2844,7 @@
   }
 }
 
+@layer components {
 /* ============================================================
    VOTRE VOYAGE COMMENCE ICI — découvrir, affiner, choisir.
    ------------------------------------------------------------
@@ -3843,5 +3917,6 @@
       0 0 0 4px rgba(201, 164, 76, 0.45),
       0 0 30px 4px rgba(201, 164, 76, 0.22);
   }
+}
 }
 

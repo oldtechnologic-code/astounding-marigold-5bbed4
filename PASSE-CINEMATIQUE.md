@@ -179,10 +179,10 @@ et l'image bougent donc **exactement** en même temps. Deux corrections de fond 
 
 ### 9.2 Espaces vides
 
-- `--section-y` : **20 px → 22 px (≥ 640) → 28 px (≥ 1024)** (contre 28 / 32 / 40), soit
-  environ **−30 %** entre deux sections voisines — et `--block-gap` ramené à 16 / 20 px.
-- **Services** : nouvelle classe `.section-y--tight`, dont la valeur est
-  `calc(var(--section-y) * 0.5)` — donc **−50 %** à tous les paliers, sur l'accueil
+- `--section-y` : **32 px → 40 px (≥ 640) → 56 px (≥ 1024)** pour retrouver une
+  respiration premium entre les sections — et `.section-y--tight` reste dérivé à -50 %.
+- **Services** : la classe `.section-y--tight` conserve la valeur
+  `calc(var(--section-y) * 0.5)` — donc **16 / 20 / 28 px** selon le palier, sur l'accueil
   comme sur `/services`.
 - **Contact (le grand vide noir)** : la dissolution blanc → encre passe de 48 px à 24 px et
   le padding haut de 36/40/48 px à 20/24/28 px. Le premier mot de la conclusion arrive

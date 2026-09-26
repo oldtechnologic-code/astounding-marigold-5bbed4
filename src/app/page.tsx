@@ -1,9 +1,8 @@
 import { getVehicles, getAgency } from "@/lib/repo";
 import {
   Hero,
-  StatsBar,
+  TrustRow,
   QuickBooking,
-  HeroTestimonial,
   FleetShowroom,
   SignatureSection,
   AdvantagesSection,
@@ -49,8 +48,7 @@ export default async function HomePage() {
     <>
       <Hero />
       <QuickBooking />
-      <HeroTestimonial />
-      <StatsBar vehicles={vehicles} />
+      <TrustRow vehicles={vehicles} />
       <FleetShowroom vehicles={vehicles} />
       {/* La carte sombre « Réservez en 3 étapes, en 2 minutes » vit DANS
           la section de prise en charge : elle ouvre le bloc en annonçant

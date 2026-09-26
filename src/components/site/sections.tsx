@@ -40,13 +40,11 @@ import {
   Landmark,
   Waves,
   Mountain,
-  BadgeCheck,
   CalendarCheck,
   Car,
   CarFront,
   Check,
   CheckCircle2,
-  ChevronDown,
   Clock,
   Crown,
   Fuel,
@@ -87,6 +85,7 @@ import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import { FaqAccordion } from "@/components/site/faq-accordion";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
@@ -428,85 +427,49 @@ export function QuickBooking() {
 }
 
 // ============================================================
-// TÉMOIGNAGE HERO — compact, élégant, fond blanc, ombre discrète.
-// Un avis authentique et vérifié.
+// RÉASSURANCE — une seule ligne de confiance, immédiatement après
+// la réservation. Une hiérarchie claire : avis, flotte, catégories,
+// assistance. Les mêmes données réelles sont conservées, mais dans
+// un seul geste visuel au lieu de deux bandes concurrentes.
 // ============================================================
-export function HeroTestimonial() {
+export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const { t, locale } = useI18n();
-  const isAr = locale === "ar";
-  return (
-    <section className="bg-background pt-0 pb-2 sm:pb-2.5">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="line">
-          <div className="mx-auto max-w-[560px] rounded-xl border border-border/60 bg-white px-3.5 py-2 shadow-[0_1px_3px_rgba(0,0,0,0.03)] sm:px-4 sm:py-2.5">
-            {/* Ligne 1 : note + volume d'avis (donnée existante du site). */}
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-1.5">
-                <span className="flex items-center gap-0.5" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className="h-2.5 w-2.5 fill-gold text-gold sm:h-3 sm:w-3" />
-                  ))}
-                </span>
-                <span className="font-display text-[12.5px] font-bold leading-none tnum text-foreground sm:text-[13px]">
-                  4,8/5
-                </span>
-              </div>
-              <span className="text-[10px] font-medium leading-none text-foreground-faint tnum sm:text-[10.5px]">
-                {isAr ? "250+ تقييم" : "250+ avis"}
-              </span>
-            </div>
-            {/* Ligne 2 : auteur + indicateur de vérification discret. */}
-            <p className="mt-1 flex items-center gap-1 text-[11px] font-semibold leading-tight text-foreground sm:text-[11.5px]">
-              {t.hero.immersive.testimonialName}
-              <span className="font-medium text-foreground-faint">·</span>
-              <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-ok sm:text-[10.5px]">
-                <BadgeCheck className="h-3 w-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                {isAr ? "تقييم موثّق" : "Avis vérifié"}
-              </span>
-            </p>
-            {/* Ligne 3 : la citation, compacte. */}
-            <blockquote className="mt-0.5 text-[12px] font-medium leading-snug text-foreground-soft sm:text-[12.5px]">
-              « {t.hero.immersive.testimonialQuote} »
-            </blockquote>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-// ============================================================
-// CHIFFRES — bande compacte et sobre.
-// 3 stats réelles : véhicules, catégories, assistance.
-// Filets verticaux très subtils, transition fluide vers la flotte.
-// ============================================================
-export function StatsBar({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
-  const { t } = useI18n();
   const fleetCount = vehicles.length;
   const categoryCount = new Set(vehicles.map((v) => v.category.name)).size;
-  // Libellé court : on ne garde que le premier mot (« Véhicules récents » →
-  // « Véhicules ») pour une bande sobre, sans majuscules ni interlettrage.
   const short = (s: string) => s.trim().split(/\s+/)[0];
   const stats = [
     { value: fleetCount > 0 ? String(fleetCount) : "—", label: short(t.stats.vehicles) },
     { value: categoryCount > 0 ? String(categoryCount) : "—", label: short(t.stats.categories) },
     { value: "7j/7", label: short(t.stats.support) },
   ];
+
   return (
-    <section className="border-t border-border/40 bg-background">
+    <section className="trust-row bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Bande compacte : une seule révélation, trois colonnes séparées
-            par de très fins filets verticaux subtils, valeurs en display et libellés en
-            casse normale. Hauteur maîtrisée. */}
         <Reveal variant="line">
-          <dl className="grid grid-cols-3 divide-x divide-border/30">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col items-center justify-center px-2 py-2 text-center sm:py-2.5">
-                <dd className="font-display text-[1.25rem] font-bold leading-none tracking-[-0.02em] text-foreground tnum sm:text-[1.35rem]">
-                  {s.value}
-                </dd>
-                <dt className="mt-0.5 text-[10.5px] font-medium leading-tight text-foreground-soft sm:text-[11px]">
-                  {s.label}
-                </dt>
+          <dl className="trust-row__grid">
+            <div className="trust-row__item trust-row__item--rating">
+              <dt className="sr-only">{t.testimonials.eyebrow}</dt>
+              <dd
+                className="trust-row__rating"
+                aria-label={locale === "ar" ? "تقييم 4.8 من 5، أكثر من 250 تقييماً" : "Note de 4,8 sur 5, plus de 250 avis"}
+              >
+                <span className="trust-row__stars" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="h-3.5 w-3.5 fill-gold text-gold" />
+                  ))}
+                </span>
+                <span className="trust-row__rating-value tnum">4,8/5</span>
+                <span className="trust-row__rating-count tnum">
+                  {locale === "ar" ? "250+ تقييم" : "250+ avis"}
+                </span>
+              </dd>
+            </div>
+
+            {stats.map((stat) => (
+              <div className="trust-row__item" key={stat.label}>
+                <dt className="trust-row__label">{stat.label}</dt>
+                <dd className="trust-row__value tnum">{stat.value}</dd>
               </div>
             ))}
           </dl>
@@ -1159,7 +1122,7 @@ const FLEET_FROM_PRICE = 300;
  * EN-TÊTE — l'Eyebrow « NOS VÉHICULES » (majuscules, interlettre, trait
  * bordeaux à gauche : la grammaire de toutes les sections du site), puis
  * le titre sur DEUX lignes : le nom « Ahmed Red Cars » (l'orthographe
- * exacte du logo : trois mots, sans S final ; `dir="ltr"` garde l'ordre
+ * exacte du logo : trois mots, avec le S final de « Cars » ; `dir="ltr"` garde l'ordre
  * latin des mots même en arabe) au rouge de la charte, et la devise en
  * grand dans l'encre du titre. Le sous-titre reste générique.
  *
@@ -1198,8 +1161,8 @@ export function SignatureSection() {
         <Reveal variant="lead">
           <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
           <h2 className="mt-2.5 text-foreground">
-            {/* Ligne 1 — le nom, orthographe du LOGO (3 mots, sans S
-                final), au rouge de la charte. `dir="ltr"` : l'ordre des
+            {/* Ligne 1 — le nom, orthographe du LOGO (3 mots, avec le S
+                final de « Cars »), au rouge de la charte. `dir="ltr"` : l'ordre des
                 mots reste latin en arabe, l'alignement suit le flux. */}
             <span
               dir="ltr"
@@ -1470,7 +1433,7 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
 ];
 
 export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const [trip, setTrip] = useState<string>(ADVISOR_DEFAULTS.trip);
   const [people, setPeople] = useState<string>(ADVISOR_DEFAULTS.people);
   const [priority, setPriority] = useState<string>(ADVISOR_DEFAULTS.priority);
@@ -1526,7 +1489,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
   const intentDefs = [
     { icon: Plane, image: "/travel-card-arrival.jpg", action: () => goReservation(1) },
     { icon: Landmark, image: "/travel-card-discover.jpg", action: () => goReservation(3) },
-    { icon: Waves, image: "/travel-card-escape.jpg", action: () => goReservation() },
+    { icon: Waves, image: "/travel-escapade-bouznika.jpg", action: () => goReservation() },
     { icon: Mountain, image: "/travel-card-roadtrip.jpg", action: () => scrollToId("voiture-ideale") },
   ] as const;
   /* LE CLASSEMENT — REPRIS TEL QUEL : mêmes critères, mêmes poids, même
@@ -1777,18 +1740,12 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                 </div>
 
                 <p className="arc-results__count">
-                  {locale === "ar" ? (
-                    <>
-                      <b className="tnum">{1 + alternatives.length}</b> من أصل{" "}
-                      <b className="tnum">{availableCount}</b> سيارات متاحة، مرتبة حسب معاييرك.
-                    </>
-                  ) : (
-                    <>
-                      <b className="tnum">{1 + alternatives.length}</b>{" "}
-                      {1 + alternatives.length > 1 ? "véhicules" : "véhicule"} sur{" "}
-                      <b className="tnum">{availableCount}</b> disponibles, classés selon vos critères.
-                    </>
-                  )}
+                  {(1 + alternatives.length > 1
+                    ? t.travelAdvisor.resultsSummaryMany
+                    : t.travelAdvisor.resultsSummaryOne
+                  )
+                    .replace("{shown}", String(1 + alternatives.length))
+                    .replace("{available}", String(availableCount))}
                 </p>
 
                 <div className="arc-results__grid">
@@ -1822,19 +1779,10 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                               ? t.fleet.automatic
                               : t.fleet.manual;
                           const fuelText =
-                            locale === "ar"
-                              ? vehicle.fuelType === "diesel"
-                                ? "ديزل"
-                                : vehicle.fuelType === "essence"
-                                ? "بنزين"
-                                : vehicle.fuelType === "hybride"
-                                ? "هجين"
-                                : "كهربائي"
-                              : FUEL_LABEL[vehicle.fuelType] ?? vehicle.fuelType;
-                          const seatsText =
-                            locale === "ar"
-                              ? `${vehicle.seats} مقاعد`
-                              : `${vehicle.seats} places`;
+                            t.travelAdvisor.fuelLabels[vehicle.fuelType] ??
+                            FUEL_LABEL[vehicle.fuelType] ??
+                            vehicle.fuelType;
+                          const seatsText = `${vehicle.seats} ${t.travelAdvisor.seatsLabel}`;
 
                           return (
                             <li key={vehicle.id}>
@@ -2037,39 +1985,7 @@ export function FaqSection() {
             </Link>
           </Reveal>
 
-          <div className="min-w-0 border-t border-border-strong/60">
-            {t.faq.items.map((f, idx) => (
-              <Reveal key={idx} variant="line" delay={stagger(idx)}>
-                <details className="group border-b border-border-strong/60">
-                  <summary className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-[14.5px] font-semibold text-foreground transition-colors duration-300 hover:text-red-deep [&::-webkit-details-marker]:hidden sm:text-[15px]">
-                    <span className="flex items-baseline gap-3">
-                      <span className="tnum hidden text-[10.5px] font-bold tracking-[0.06em] text-gold-deep/70 transition-colors duration-300 group-hover:text-gold-deep sm:inline">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      {f.q}
-                    </span>
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-300 group-hover:border-gold/60 group-open:border-gold/70 group-open:bg-gold-soft/50">
-                      <ChevronDown
-                        className="h-4 w-4 text-foreground-faint transition-transform duration-300 group-open:rotate-180 group-open:text-red-deep"
-                        aria-hidden="true"
-                      />
-                    </span>
-                  </summary>
-                  {/* Réponse repliée par une grille animée : l'ouverture se
-                      déploie au lieu de sauter. Si un navigateur ignore
-                      `0fr`, la déclaration est abandonnée et la réponse
-                      reste simplement visible — jamais perdue. */}
-                  <div className="arc-acc__panel">
-                    <div className="overflow-hidden">
-                      <p className="max-w-2xl pb-4 pe-8 text-[13.5px] leading-7 text-foreground-soft">
-                        {f.a}
-                      </p>
-                    </div>
-                  </div>
-                </details>
-              </Reveal>
-            ))}
-          </div>
+          <FaqAccordion items={t.faq.items} />
         </div>
       </div>
     </section>
