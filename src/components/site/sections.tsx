@@ -432,7 +432,8 @@ export function QuickBooking() {
 // Un avis authentique et vérifié.
 // ============================================================
 export function HeroTestimonial() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const isAr = locale === "ar";
   return (
     <section className="bg-background pt-0 pb-2 sm:pb-2.5">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -451,7 +452,7 @@ export function HeroTestimonial() {
                 </span>
               </div>
               <span className="text-[10px] font-medium leading-none text-foreground-faint tnum sm:text-[10.5px]">
-                250+ avis
+                {isAr ? "250+ تقييم" : "250+ avis"}
               </span>
             </div>
             {/* Ligne 2 : auteur + indicateur de vérification discret. */}
@@ -460,7 +461,7 @@ export function HeroTestimonial() {
               <span className="font-medium text-foreground-faint">·</span>
               <span className="inline-flex items-center gap-0.5 text-[10px] font-medium text-ok sm:text-[10.5px]">
                 <BadgeCheck className="h-3 w-3 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                Avis vérifié
+                {isAr ? "تقييم موثّق" : "Avis vérifié"}
               </span>
             </p>
             {/* Ligne 3 : la citation, compacte. */}
@@ -1415,9 +1416,6 @@ export function AdvantagesSection() {
 /** Valeurs de départ du configurateur — inchangées. */
 const ADVISOR_DEFAULTS = { trip: "Ville", people: "1–2", priority: "Économique" } as const;
 
-/** Les trois temps du parcours, affichés en tête de section. */
-const ADVISOR_JOURNEY = ["Découvrir", "Affiner", "Choisir"] as const;
-
 interface AdvisorChoice {
   value: string;
   icon: LucideIcon;
@@ -1428,9 +1426,6 @@ interface AdvisorGroup {
   id: "voyage" | "personnes" | "priorite";
   /** Numéro d'étape, en travers de la carte de groupe. */
   step: string;
-  label: string;
-  /** Libellé court du rappel « VOS CRITÈRES ». */
-  short: string;
   icon: LucideIcon;
   choices: AdvisorChoice[];
 }
@@ -1442,8 +1437,6 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
   {
     id: "voyage",
     step: "01",
-    label: "VOTRE VOYAGE",
-    short: "Voyage",
     icon: Route,
     choices: [
       { value: "Ville", icon: Building2 },
@@ -1456,8 +1449,6 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
   {
     id: "personnes",
     step: "02",
-    label: "COMBIEN DE PERSONNES",
-    short: "Personnes",
     icon: Users,
     choices: [
       { value: "1–2", icon: User },
@@ -1468,8 +1459,6 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
   {
     id: "priorite",
     step: "03",
-    label: "VOTRE PRIORITÉ",
-    short: "Priorité",
     icon: Gem,
     choices: [
       { value: "Économique", icon: Wallet },
@@ -1481,6 +1470,7 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
 ];
 
 export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }) {
+  const { t, locale } = useI18n();
   const [trip, setTrip] = useState<string>(ADVISOR_DEFAULTS.trip);
   const [people, setPeople] = useState<string>(ADVISOR_DEFAULTS.people);
   const [priority, setPriority] = useState<string>(ADVISOR_DEFAULTS.priority);
@@ -1533,11 +1523,11 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
     flash("reservation");
   };
 
-  const cards = [
-    [Plane, "J’arrive à Rabat", "Aéroport Rabat-Salé → voiture prête à votre arrivée", "/travel-card-arrival.jpg", "Aller à la réservation avec prise en charge à l’Aéroport Rabat-Salé", () => goReservation(1)],
-    [Landmark, "Je découvre Rabat", "Hassan • Oudayas • Agdal • Centre-ville", "/travel-card-discover.jpg", "Aller à la réservation avec prise en charge au centre-ville de Rabat", () => goReservation(3)],
-    [Waves, "Je pars en escapade", "Salé • Bouznika • Kénitra • Asilah", "/travel-card-escape.jpg", "Aller à la réservation pour une escapade (Salé, Bouznika, Kénitra, Asilah)", () => goReservation()],
-    [Mountain, "Je fais un road-trip", "Choisissez votre voiture selon votre trajet", "/travel-card-roadtrip.jpg", "Ouvrir le configurateur « Trouvez votre voiture idéale » pour un road-trip", () => scrollToId("voiture-ideale")],
+  const intentDefs = [
+    { icon: Plane, image: "/travel-card-arrival.jpg", action: () => goReservation(1) },
+    { icon: Landmark, image: "/travel-card-discover.jpg", action: () => goReservation(3) },
+    { icon: Waves, image: "/travel-card-escape.jpg", action: () => goReservation() },
+    { icon: Mountain, image: "/travel-card-roadtrip.jpg", action: () => scrollToId("voiture-ideale") },
   ] as const;
   /* LE CLASSEMENT — REPRIS TEL QUEL : mêmes critères, mêmes poids, même
      ordre, même repli quand aucun véhicule n'est disponible. Seul le MOMENT
@@ -1615,18 +1605,18 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
         <Reveal variant="lead" className="min-w-0">
           <div className="arc-advisor__head">
             <div className="arc-advisor__intro-block">
-              <Eyebrow>VOTRE VOYAGE COMMENCE ICI</Eyebrow>
+              <Eyebrow>{t.travelAdvisor.eyebrow}</Eyebrow>
               <h2 className="arc-advisor__title">
-                Une voiture. Une destination.
-                <span className="arc-advisor__title-accent"> Nous préparons le reste.</span>
+                {t.travelAdvisor.titleMain}
+                <span className="arc-advisor__title-accent"> {t.travelAdvisor.titleAccent}</span>
               </h2>
             </div>
             <div className="arc-advisor__aside">
               <p className="arc-lede">
-                Nous vous aidons à choisir la bonne voiture selon votre voyage au Maroc.
+                {t.travelAdvisor.desc}
               </p>
-              <ol className="arc-journey" aria-label="Le parcours">
-                {ADVISOR_JOURNEY.map((step, index) => (
+              <ol className="arc-journey" aria-label={t.travelAdvisor.journeyLabel}>
+                {t.travelAdvisor.journeySteps.map((step, index) => (
                   <li
                     key={step}
                     className={cn(
@@ -1653,26 +1643,34 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
             tiennent en deux rangées — aucune bande à faire défiler pour
             voir ce qui existe. */}
         <div className="arc-intents">
-          {cards.map(([Icon, title, desc, image, label, action], index) => (
-            <Reveal key={title} variant="card" delay={stagger(index)} className="arc-intents__cell">
-              <article className="arc-intent">
-                <span className="arc-intent__photo" style={{ backgroundImage: `url(${image})` }} aria-hidden="true" />
-                <span className="arc-intent__shade" aria-hidden="true" />
-                <span className="arc-intent__top">
-                  <span className="arc-intent__icon">
-                    <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
+          {intentDefs.map((def, index) => {
+            const item = t.travelAdvisor.intents[index] ?? {
+              title: "",
+              desc: "",
+              aria: "",
+            };
+            const Icon = def.icon;
+            return (
+              <Reveal key={index} variant="card" delay={stagger(index)} className="arc-intents__cell">
+                <article className="arc-intent">
+                  <span className="arc-intent__photo" style={{ backgroundImage: `url(${def.image})` }} aria-hidden="true" />
+                  <span className="arc-intent__shade" aria-hidden="true" />
+                  <span className="arc-intent__top">
+                    <span className="arc-intent__icon">
+                      <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
+                    </span>
                   </span>
-                </span>
-                <div className="arc-intent__copy">
-                  <h3>{title}</h3>
-                  <p>{desc}</p>
-                </div>
-                <button type="button" className="arc-intent__go" aria-label={label} onClick={action}>
-                  <ArrowRight className="rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
-                </button>
-              </article>
-            </Reveal>
-          ))}
+                  <div className="arc-intent__copy">
+                    <h3>{item.title}</h3>
+                    <p>{item.desc}</p>
+                  </div>
+                  <button type="button" className="arc-intent__go" aria-label={item.aria} onClick={def.action}>
+                    <ArrowRight className="rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
+                  </button>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
 
         {/* ── AFFINER ────────────────────────────────────────────────────
@@ -1682,16 +1680,17 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
             est retenue. */}
         <div id="voiture-ideale" className="arc-config scroll-mt-[calc(var(--header-h)+1rem)]">
           <div className="arc-config__intro">
-            <Eyebrow>VOTRE PROCHAINE ROUTE</Eyebrow>
-            <h3 className="arc-config__title">TROUVEZ VOTRE VOITURE IDÉALE</h3>
+            <Eyebrow>{t.travelAdvisor.configEyebrow}</Eyebrow>
+            <h3 className="arc-config__title">{t.travelAdvisor.configTitle}</h3>
             <p className="arc-config__lede">
-              Trois choix suffisent : nous vous orientons vers le véhicule disponible le plus juste.
+              {t.travelAdvisor.configDesc}
             </p>
           </div>
 
           <div className="arc-config__groups">
             {ADVISOR_GROUPS.map((group) => {
               const GroupIcon = group.icon;
+              const groupData = t.travelAdvisor.groups[group.id];
               const value = selections[group.id];
               return (
                 <div
@@ -1704,13 +1703,14 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                     <span className="arc-group__icon" aria-hidden="true">
                       <GroupIcon size={14} strokeWidth={1.8} />
                     </span>
-                    <span className="arc-group__label" id={`arc-group-${group.id}`}>{group.label}</span>
+                    <span className="arc-group__label" id={`arc-group-${group.id}`}>{groupData.label}</span>
                     <span className="arc-group__step tnum" aria-hidden="true">{group.step}</span>
                   </div>
                   <div className={cn("arc-options", `arc-options--${group.id}`)}>
                     {group.choices.map((choice) => {
                       const ChoiceIcon = choice.icon;
                       const selected = choice.value === value;
+                      const choiceLabel = groupData.options[choice.value] ?? choice.value;
                       return (
                         <button
                           key={choice.value}
@@ -1720,7 +1720,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                           onClick={() => setSelection[group.id](choice.value)}
                         >
                           <ChoiceIcon className="arc-option__icon" size={15} strokeWidth={1.7} aria-hidden="true" />
-                          <span className="arc-option__label">{choice.value}</span>
+                          <span className="arc-option__label">{choiceLabel}</span>
                           <Check className="arc-option__check" size={13} strokeWidth={2.8} aria-hidden="true" />
                         </button>
                       );
@@ -1733,14 +1733,19 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
 
           {/* « VOS CRITÈRES » — le rappel vivant des choix, puis l'action. */}
           <div className="arc-config__decision">
-            <p className="arc-config__kicker">VOS CRITÈRES</p>
+            <p className="arc-config__kicker">{t.travelAdvisor.criteriaKicker}</p>
             <ul className="arc-criteria">
-              {ADVISOR_GROUPS.map((group) => (
-                <li className="arc-criteria__item" key={group.id}>
-                  <span className="arc-criteria__key">{group.short}</span>
-                  <span className="arc-criteria__value">{selections[group.id]}</span>
-                </li>
-              ))}
+              {ADVISOR_GROUPS.map((group) => {
+                const groupData = t.travelAdvisor.groups[group.id];
+                const val = selections[group.id];
+                const displayVal = groupData.options[val] ?? val;
+                return (
+                  <li className="arc-criteria__item" key={group.id}>
+                    <span className="arc-criteria__key">{groupData.short}</span>
+                    <span className="arc-criteria__value">{displayVal}</span>
+                  </li>
+                );
+              })}
             </ul>
             <button
               type="button"
@@ -1748,7 +1753,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
               onClick={choose}
               aria-controls="arc-advisor-results"
             >
-              Voir ma recommandation
+              {t.travelAdvisor.cta}
               <ArrowRight className="rtl-flip" size={16} strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
@@ -1767,21 +1772,30 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
               <Reveal variant="card" className="min-w-0">
                 <div className="arc-results__bar">
                   <span className="arc-results__rule" aria-hidden="true" />
-                  <span className="arc-results__label">VÉHICULES DISPONIBLES</span>
+                  <span className="arc-results__label">{t.travelAdvisor.resultsLabel}</span>
                   <span className="arc-results__rule" aria-hidden="true" />
                 </div>
 
                 <p className="arc-results__count">
-                  <b className="tnum">{1 + alternatives.length}</b>{" "}
-                  {1 + alternatives.length > 1 ? "véhicules" : "véhicule"} sur{" "}
-                  <b className="tnum">{availableCount}</b> disponibles, classés selon vos critères.
+                  {locale === "ar" ? (
+                    <>
+                      <b className="tnum">{1 + alternatives.length}</b> من أصل{" "}
+                      <b className="tnum">{availableCount}</b> سيارات متاحة، مرتبة حسب معاييرك.
+                    </>
+                  ) : (
+                    <>
+                      <b className="tnum">{1 + alternatives.length}</b>{" "}
+                      {1 + alternatives.length > 1 ? "véhicules" : "véhicule"} sur{" "}
+                      <b className="tnum">{availableCount}</b> disponibles, classés selon vos critères.
+                    </>
+                  )}
                 </p>
 
                 <div className="arc-results__grid">
                   <div className="arc-featured">
                     <p className="arc-featured__flag">
                       <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
-                      Notre recommandation
+                      {t.travelAdvisor.recommendationFlag}
                     </p>
                     {/* LA CARTE VÉHICULE PARTAGÉE : photographie, emblème de
                         marque piloté par `vehicle.brand`, caractéristiques,
@@ -1789,49 +1803,71 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                     <VehicleCard vehicle={featured} priority className="h-full" />
                     <p className="arc-featured__why">
                       <CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" />
-                      <span>Sélectionné pour</span>
-                      <b>{trip} · {people} personnes · {priority}</b>
+                      <span>{t.travelAdvisor.selectedFor}</span>
+                      <b>
+                        {t.travelAdvisor.groups.voyage.options[trip] ?? trip} · {people}{" "}
+                        {t.travelAdvisor.peopleUnit} ·{" "}
+                        {t.travelAdvisor.groups.priorite.options[priority] ?? priority}
+                      </b>
                     </p>
                   </div>
 
                   {alternatives.length > 0 && (
                     <div className="arc-alts">
-                      <p className="arc-alts__label">Également disponibles</p>
+                      <p className="arc-alts__label">{t.travelAdvisor.alsoAvailable}</p>
                       <ul className="arc-alts__list">
-                        {alternatives.map((vehicle) => (
-                          <li key={vehicle.id}>
-                            <Link href={`/vehicules/${vehicleSlug(vehicle)}`} className="arc-alt">
-                              <div className="arc-alt__media">
-                                <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="120px" />
-                              </div>
-                              <span className="arc-alt__body">
-                                <span className="arc-alt__name">
-                                  <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem" />
-                                  <span className="arc-alt__name-text">
-                                    {vehicle.brand} {vehicle.model}
+                        {alternatives.map((vehicle) => {
+                          const transText =
+                            vehicle.transmission === "automatique"
+                              ? t.fleet.automatic
+                              : t.fleet.manual;
+                          const fuelText =
+                            locale === "ar"
+                              ? vehicle.fuelType === "diesel"
+                                ? "ديزل"
+                                : vehicle.fuelType === "essence"
+                                ? "بنزين"
+                                : vehicle.fuelType === "hybride"
+                                ? "هجين"
+                                : "كهربائي"
+                              : FUEL_LABEL[vehicle.fuelType] ?? vehicle.fuelType;
+                          const seatsText =
+                            locale === "ar"
+                              ? `${vehicle.seats} مقاعد`
+                              : `${vehicle.seats} places`;
+
+                          return (
+                            <li key={vehicle.id}>
+                              <Link href={`/vehicules/${vehicleSlug(vehicle)}`} className="arc-alt">
+                                <div className="arc-alt__media">
+                                  <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="120px" />
+                                </div>
+                                <span className="arc-alt__body">
+                                  <span className="arc-alt__name">
+                                    <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem" />
+                                    <span className="arc-alt__name-text">
+                                      {vehicle.brand} {vehicle.model}
+                                    </span>
+                                  </span>
+                                  <span className="arc-alt__meta">
+                                    {vehicle.category.name} · {transText} · {fuelText} · {seatsText}
+                                  </span>
+                                  <span className="arc-alt__price">
+                                    <b className="tnum">{formatMAD(vehicle.category.basePriceDay)}</b>
+                                    <small> {t.travelAdvisor.perDay}</small>
                                   </span>
                                 </span>
-                                <span className="arc-alt__meta">
-                                  {vehicle.category.name} ·{" "}
-                                  {TRANS_LABEL[vehicle.transmission] ?? vehicle.transmission} ·{" "}
-                                  {FUEL_LABEL[vehicle.fuelType] ?? vehicle.fuelType} ·{" "}
-                                  {vehicle.seats} places
-                                </span>
-                                <span className="arc-alt__price">
-                                  <b className="tnum">{formatMAD(vehicle.category.basePriceDay)}</b>
-                                  <small> / jour</small>
-                                </span>
-                              </span>
-                              <ArrowRight className="arc-alt__go rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
-                            </Link>
-                          </li>
-                        ))}
+                                <ArrowRight className="arc-alt__go rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
+                              </Link>
+                            </li>
+                          );
+                        })}
                       </ul>
                       {/* La sortie naturelle : la flotte complète, la même
                           page /vehicules que le reste du site. */}
                       <p className="arc-alts__more">
                         <Link href="/vehicules" className="link-accent">
-                          Voir toute la flotte
+                          {t.travelAdvisor.viewAllFleet}
                           <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                         </Link>
                       </p>
@@ -1889,8 +1925,8 @@ export function PickupSection() {
 }
 
 // ============================================================
-// PROCESS — quatre temps. Mobile : une ligne de fuite verticale
-// avec filet et marqueurs. Desktop : quatre colonnes.
+// PROCESS — trois temps. Mobile : une ligne de fuite verticale
+// avec filet et marqueurs. Desktop : trois colonnes.
 // ============================================================
 export function ProcessSection() {
   const { t } = useI18n();
@@ -1901,15 +1937,15 @@ export function ProcessSection() {
           <Eyebrow>{t.process.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <h2 className="arc-section-title max-w-2xl text-foreground">{t.process.title}</h2>
-            <p className="arc-lede sm:max-w-sm sm:text-right">{t.process.desc}</p>
+            <p className="arc-lede sm:max-w-sm sm:text-end">{t.process.desc}</p>
           </div>
         </Reveal>
 
-        <ol className="section-gap sm:grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-6">
+        <ol className="section-gap sm:grid sm:grid-cols-3 sm:gap-x-8 lg:gap-8">
           {t.process.steps.map((p, i) => (
             <li
               key={i}
-              className="group relative border-s border-border pb-5 ps-6 last:pb-0 sm:ps-0"
+              className="group relative border-s border-border pb-5 ps-6 last:pb-0 sm:border-s-0 sm:pb-0 sm:ps-0"
             >
               {/* Marqueur : sur la ligne de fuite verticale (mobile),
                   à cheval sur le filet supérieur (desktop). */}
@@ -1941,7 +1977,8 @@ export function ProcessSection() {
 // desktop. Les citations sont celles du projet.
 // ============================================================
 export function TestimonialsSection() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const isAr = locale === "ar";
   return (
     <section className="section-y bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1958,7 +1995,7 @@ export function TestimonialsSection() {
                   <Star key={i} className="h-3 w-3 fill-gold text-gold" />
                 ))}
               </span>
-              <span className="tnum">4,8/5 · 250+ avis</span>
+              <span className="tnum">{isAr ? "4.8/5 · 250+ تقييم" : "4,8/5 · 250+ avis"}</span>
             </p>
           </div>
         </Reveal>
@@ -2118,7 +2155,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
               <h2 className="arc-section-title max-w-2xl text-ivory">
                 {t.contact.title}
               </h2>
-              <p className="max-w-md text-[13.5px] leading-6 text-on-night-soft sm:mb-1 sm:text-right">
+              <p className="max-w-md text-[13.5px] leading-6 text-on-night-soft sm:mb-1 sm:text-end">
                 {t.contact.desc}
               </p>
             </div>

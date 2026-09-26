@@ -141,10 +141,9 @@ export interface ProcessStep {
 }
 
 export const bookingProcess: ProcessStep[] = [
-  { step: "01", title: "Choisissez votre véhicule", desc: "Parcourez la flotte et filtrez par catégorie, carburant, transmission ou tarif." },
-  { step: "02", title: "Sélectionnez vos dates", desc: "Indiquez vos dates, heures et lieux de prise en charge et de restitution." },
-  { step: "03", title: "Renseignez vos informations", desc: "Renseignez vos coordonnées et vos documents (CIN, permis)." },
-  { step: "04", title: "Confirmez et récupérez", desc: "Votre demande est confirmée. Récupérez votre véhicule, prêt à partir." },
+  { step: "01", title: "Choisissez le lieu et les dates", desc: "Aéroport, gare, centre-ville ou hôtel." },
+  { step: "02", title: "Choisissez votre voiture", desc: "Le prix total TTC s'affiche immédiatement." },
+  { step: "03", title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
 ];
 
 export const pickupLocations = [

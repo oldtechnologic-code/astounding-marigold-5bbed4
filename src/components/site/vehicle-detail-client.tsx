@@ -110,7 +110,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                     </p>
                     <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
                   </div>
-                  <dl className="text-left min-[400px]:text-right">
+                  <dl className="text-start min-[400px]:text-end">
                     <dt className="flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
                     </dt>
