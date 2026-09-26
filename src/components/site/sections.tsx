@@ -609,7 +609,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                     key={v.id}
                     variant="card"
                     delay={stagger(i)}
-                    className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto"
+                    className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto lg:max-w-none"
                   >
                     <VehicleCard vehicle={v} className="h-full" />
                   </Reveal>
