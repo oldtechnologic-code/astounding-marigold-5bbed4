@@ -1,6 +1,6 @@
 # Intégration Site ↔ Application de gestion — état & actions
 
-Ce document liste précisément les **liaisons** entre le site public AHMED-RED-CARS et votre
+Ce document liste précisément les **liaisons** entre le site public Ahmed Red Cars et votre
 application de gestion (même base Supabase), ce qui est **cohérent**, et ce qui reste à faire
 **côté application** (je n'y touche jamais).
 

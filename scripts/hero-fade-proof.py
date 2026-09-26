@@ -253,8 +253,8 @@ def render_hero(bp, variant="new"):
         y += lh_title
     # ---- signature de marque
     y += bp["mt_brand"]
-    bw = line_width("AHMEDREDCAR", f_brand, brand_track)
-    m = text_mask(bp["brand_size"], "AHMEDREDCAR", f_brand, brand_track)
+    bw = line_width("Ahmed Red Cars", f_brand, brand_track)
+    m = text_mask(bp["brand_size"], "Ahmed Red Cars", f_brand, brand_track)
     paste_text(
         arr, m, int((W - bw) / 2) - 4, int(y) - 4, RED_PHOTO,
         shadows=[(0, 1, 2, INK + (0.6,)), (0, 2, 14, INK + (0.45,))],

@@ -1,4 +1,4 @@
-// AHMED-RED-CARS — Site public
+// Ahmed Red Cars — Site public
 // Schéma CALQUÉ sur l'application de gestion existante (même base Supabase).
 // Aucune table existante n'est modifiée. Seule une table ADDITIVE `Notification`
 // est ajoutée pour l'architecture de notifications du site.
@@ -16,7 +16,7 @@ datasource db {
 // =================== Paramètres de l'agence ===================
 model AgencySettings {
   id              String   @id @default("singleton")
-  name            String   @default("AHMED-RED-CARS")
+  name            String   @default("Ahmed Red Cars")
   address         String   @default("12 Bd Mohammed V, Casablanca")
   city            String   @default("Casablanca")
   phone           String   @default("+212 522 000 000")

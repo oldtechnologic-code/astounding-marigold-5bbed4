@@ -1,4 +1,4 @@
-# AHMED RED CARS — Audit & passe de raffinement premium
+# Ahmed Red Cars — Audit & passe de raffinement premium
 
 Document de travail. Il liste **ce qui a été audité**, **ce qui a été préservé**, **ce qui a été
 modifié et pourquoi**, et **les points qui exigent une décision du client**.
@@ -41,7 +41,7 @@ télécharge **le cadrage qui lui correspond**, et l'image n'est plus jamais agr
 
 ### 2.2 Deux systèmes de logo cohabitaient
 - La barre de navigation utilisait une **plaque d'encre + wordmark typographique**.
-- Le pied de page utilisait une **plaque sans fond + un texte `AHMED-RED-CARS` en Manrope extra-bold**.
+- Le pied de page utilisait une **plaque sans fond + un texte `Ahmed Red Cars` en Manrope extra-bold**.
 - Le portail de signature utilisait une **troisième variante**.
 - `public/new-logo.png` (701 Ko) est une **seconde identité de logo**, présente dans le dépôt
   mais référencée nulle part.
@@ -246,7 +246,7 @@ CTA rouge (qui reste la seule action saturée de l'écran).
 
 ### 7.4 Texte superposé du hero supprimé
 
-Le bloc « AHMED RED CARS / La route, c'est nous. » posé sur la voiture a été retiré
+Le bloc « Ahmed Red Cars / La route, c'est nous. » posé sur la voiture a été retiré
 **avec le filet supérieur et la géographie « Rabat-Salé · Maroc »** qui partageaient
 le même conteneur (un libellé orphelin dans une bordure de 1 px n'aurait rien signé).
 Le lockup de l'en-tête et le wordmark Jost restent intacts.
@@ -403,7 +403,7 @@ chacune vérifiée au contraste WCAG (le rouge n'est jamais décoratif) :
 | `red-deep` | `#A0050C` | texte rouge sur fond clair, survol / pressé | **7,9:1** sur blanc chaud |
 | `red-lift` | `#FF3B42` | accent sur fonds d'encre | **5,7:1** sur `#08080A` |
 
-Le logo porte simultanément du **blanc** (« AHMED »), du **rouge** (« RED CARS » + médaillon)
+Le logo porte simultanément du **blanc** (« AHMED »), du **rouge** (le lettrage rouge + médaillon)
 et du **noir** (filets d'ombrage) : il n'est donc entièrement lisible **que sur fond sombre**.
 C'est ce qui a décidé de l'en-tête.
 

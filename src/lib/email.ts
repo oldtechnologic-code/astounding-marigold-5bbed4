@@ -4,14 +4,15 @@
 // Best-effort : un échec d'envoi ne bloque jamais la réservation.
 // ============================================================
 
+import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { formatMAD, formatDate, formatDateShort } from "@/lib/format";
 import type { PublicReservation } from "@/lib/types";
 
-const SITE_NAME = "AHMED-RED-CARS";
+const SITE_NAME = OFFICIAL_BRAND_NAME;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
 const FROM =
   process.env.RESEND_FROM ||
-  `AHMED-RED-CARS <no-reply@ahmed-red-cars.ma>`;
+  `${OFFICIAL_BRAND_NAME} <no-reply@ahmed-red-cars.ma>`;
 
 interface EmailOptions {
   to: string;

@@ -2,7 +2,7 @@
   "name": "ahmed-red-cars-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Site public Premium pour l'agence de location de voitures AHMED-RED-CARS — connecté à la base Supabase existante",
+  "description": "Site public Premium pour l'agence de location de voitures Ahmed Red Cars — connecté à la base Supabase existante",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

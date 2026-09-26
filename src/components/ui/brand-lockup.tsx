@@ -1,16 +1,17 @@
 import Link from "next/link";
 import Image from "next/image";
 import newLogo from "@public/new-logo.png";
+import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 /**
  * BrandLockup — TRAITEMENT DE MARQUE UNIQUE.
  *
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
- * (symbole ARC + lettrage « AHMED RED CARS »).
+ * (symbole ARC + lettrage « Ahmed Red Cars »).
  *
  * Le fichier PNG porte simultanément du blanc (« AHMED »), du rouge
- * (« RED CARS » + le médaillon) et du noir (filets d'ombrage) : le
+ * (le lettrage rouge + le médaillon) et du noir (filets d'ombrage) : le
  * dessin exige donc un fond SOMBRE pour se lire entièrement. Deux
  * traitements et rien d'autre :
  *
@@ -25,7 +26,7 @@ import { cn } from "@/lib/utils";
  */
 export function BrandLockup({
   href = "/",
-  name = "AHMED-RED-CARS",
+  name = OFFICIAL_BRAND_NAME,
   className,
   labelAsText = true,
   variant = "plaque",
@@ -40,12 +41,14 @@ export function BrandLockup({
    *  Logo sous la ligne de flottaison (footer) : false → lazy. */
   priority?: boolean;
 }) {
+  const accessibleName = normalizeBrandName(name);
+
   return (
     <Link
       href={href}
       dir="ltr"
       className={cn("arc-lockup", className)}
-      aria-label={labelAsText ? name : undefined}
+      aria-label={labelAsText ? accessibleName : undefined}
     >
       <span
         className={cn(
@@ -55,7 +58,7 @@ export function BrandLockup({
       >
         <Image
           src={newLogo}
-          alt="AHMED RED CAR — Location premium Maroc, logo voiture rouge"
+          alt="Ahmed Red Cars — logo voiture rouge"
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}

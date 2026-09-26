@@ -22,7 +22,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
           AVIF/WebP responsive, placeholder flou sur fond d'encre. */}
       <Image
         src={heroArcWide}
-        alt="Supercar au crépuscule sur une route mouillée — flotte premium AHMED-RED-CARS"
+        alt="Supercar au crépuscule sur une route mouillée — flotte premium Ahmed Red Cars"
         fill
         priority
         fetchPriority="high"

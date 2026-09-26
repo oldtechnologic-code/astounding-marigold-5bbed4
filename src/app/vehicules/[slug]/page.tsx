@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!vehicle) return buildMetadata({ title: "Véhicule", description: "" });
   return buildMetadata({
     title: `${vehicle.brand} ${vehicle.model} — Location ${vehicle.year}`,
-    description: `Louez la ${vehicle.brand} ${vehicle.model} (${vehicle.year}) chez AHMED-RED-CARS. ${vehicle.category.name} · ${FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType} · ${TRANS_LABEL[vehicle.transmission] || vehicle.transmission} · ${vehicle.seats} places. À partir de ${formatMAD(vehicle.category.basePriceDay)}/jour.`,
+    description: `Louez la ${vehicle.brand} ${vehicle.model} (${vehicle.year}) chez Ahmed Red Cars. ${vehicle.category.name} · ${FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType} · ${TRANS_LABEL[vehicle.transmission] || vehicle.transmission} · ${vehicle.seats} places. À partir de ${formatMAD(vehicle.category.basePriceDay)}/jour.`,
     path: `/vehicules/${slug}`,
   });
 }

@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /**
- * Champs — Design System AHMED RED CARS
+ * Champs — Design System Ahmed Red Cars
  * Surfaces blanches, filet chaud, focus rouge fin (3px de halo).
  */
 const base = cn(

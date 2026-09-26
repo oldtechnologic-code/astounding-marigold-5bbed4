@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Vérification WCAG 2.1 du système de couleurs AHMED-RED-CARS.
+ * Vérification WCAG 2.1 du système de couleurs Ahmed Red Cars.
  *
  *   node scripts/check-contrast.mjs
  *
@@ -77,8 +77,8 @@ const PAIRS = [
   // La signature de marque sur photographie / encre : le rouge du thème
   // monté en clarté. Même teinte que `red` (20,2° contre 20,3° en OKLCH),
   // ce que `red-lift` ne fait PAS (10,8° — il vire au rose).
-  ["red-photo", "ink", 4.5, "signature AHMEDREDCAR sur photo / encre"],
-  ["red-photo", "charcoal", 4.5, "signature AHMEDREDCAR sur carton d'encre"],
+  ["red-photo", "ink", 4.5, "signature Ahmed Red Cars sur photo / encre"],
+  ["red-photo", "charcoal", 4.5, "signature Ahmed Red Cars sur carton d'encre"],
 
   // Encre sur clair
   ["foreground", "background", 4.5, "texte principal sur fond de page"],

@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   AHMED RED CAR — Design System « Showroom »
+   Ahmed Red Cars — Design System « Showroom »
    ------------------------------------------------------------
    Le smartphone est la cible primaire (320 / 360 / 390 / 430).
    Le système est pensé sur le téléphone, puis étendu.
@@ -399,8 +399,7 @@
 
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
-     Le logo officiel complet (symbole ARC + lettrage « AHMED RED
-     CARS ») est un PNG transparent dont le dessin porte du blanc,
+     Le logo officiel complet (symbole ARC + lettrage de marque) est un PNG transparent dont le dessin porte du blanc,
      du noir ET du rouge : il exige donc un fond SOMBRE. Deux
      traitements, jamais de variante arbitraire :
        · bare   — posé directement sur l'encre (en-tête, pied)
@@ -1033,7 +1032,7 @@
   }
 
   /* ------------------------------------------------------------
-     SIGNATURE DE MARQUE — « AHMEDREDCAR — La route, c'est nous. »
+     SIGNATURE DE MARQUE — « Ahmed Red Cars — La route, c'est nous. »
      Un verrou typographique, pas un décor : le nom au-dessus, en
      semi-gras et légèrement plus grand ; la devise en dessous, plus
      légère. L'interlettre (1,5 à 2 px) est la seule ornementation —
@@ -1113,7 +1112,7 @@
   }
 
   /* ------------------------------------------------------------
-     SIGNATURE EN LIGNE — « AHMEDREDCAR — La route, c'est nous. »
+     SIGNATURE EN LIGNE — « Ahmed Red Cars — La route, c'est nous. »
      La forme d'une seule ligne du verrou ci-dessus, pour les titres et
      les pieds de page posés sur le FOND CLAIR : titre de la section
      « Signature », bas de page.
@@ -1126,7 +1125,7 @@
      page). Rien à accorder, donc : la signature se pose telle quelle
      partout où le fond est clair.
 
-     Le nom est en capitales : l'interlettre légèrement ouverte (0,04 em)
+     Le nom conserve l'orthographe officielle ; l'interlettre légèrement ouverte (0,04 em)
      est sa seule ornementation, et `nowrap` garantit qu'il ne se coupe
      jamais en fin de ligne. Sur fond sombre, ce bloc ne sert PAS : le
      bordeaux n'y donnerait que ~1,5:1 (voir `.sig-lockup--night`).

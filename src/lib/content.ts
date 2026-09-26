@@ -1,19 +1,17 @@
 import type { LucideIcon } from "lucide-react";
 import {
-  ShieldCheck,
-  BadgeCheck,
   Building2,
   Clock3,
-  Euro,
+  CreditCard,
+  FileText,
   MapPin,
+  MessageCircle,
   Plane,
   TrainFront,
   Wrench,
   CarFront,
   PhoneCall,
   Route,
-  FileText,
-  Wallet,
 } from "lucide-react";
 
 export interface Testimonial {
@@ -54,28 +52,28 @@ export interface FaqItem {
 
 export const faqItems: FaqItem[] = [
   {
-    q: "Quels documents sont nécessaires pour louer un véhicule ?",
-    a: "Pour les Marocains : CIN et permis de conduire en cours de validité. Pour les étrangers : passeport et permis international (ou permis étranger valide). Une caution est demandée selon la catégorie du véhicule.",
+    q: "Quels documents faut-il ?",
+    a: "Marocains : CIN et permis de conduire valides. Étrangers : passeport et permis international (ou permis étranger valide). Une caution est demandée selon la catégorie du véhicule.",
   },
   {
-    q: "Quel âge minimum pour louer un véhicule ?",
-    a: "21 ans minimum, permis détenu depuis au moins 1 an. Pour les catégories Premium et SUV, 2 ans d'expérience de conduite peuvent être demandés.",
+    q: "Quel âge minimum ?",
+    a: "21 ans, avec au moins 1 an de permis. 2 ans de permis pour les SUV.",
   },
   {
-    q: "Quels sont les tarifs et la TVA ?",
-    a: "Tarifs affichés HT. TVA marocaine de 20 % en sus, total TTC détaillé avant confirmation. Options facturées séparément. Aucun frais caché.",
+    q: "Les prix incluent-ils la TVA ?",
+    a: "Oui, les prix affichés sont TTC (TVA 20 % incluse). Le détail HT et TVA apparaît avant la confirmation.",
   },
   {
-    q: "Puis-je annuler ou modifier ma réservation ?",
-    a: "Oui. Annulation gratuite jusqu'à 24 h avant la prise en charge. Au-delà, des frais peuvent s'appliquer selon la catégorie et la période. Contactez-nous pour toute modification.",
+    q: "Puis-je annuler ?",
+    a: "Oui, gratuitement jusqu'à 24 h avant la prise en charge. Au-delà, des frais peuvent s'appliquer.",
   },
   {
     q: "Le kilométrage est-il limité ?",
-    a: "Généralement illimité selon la formule. Pour certaines catégories, un forfait kilométrique journalier peut s'appliquer. Voir conditions du contrat.",
+    a: "Kilométrage illimité sur la plupart des véhicules. Les exceptions sont indiquées sur la fiche du véhicule.",
   },
   {
-    q: "Proposez-vous la livraison du véhicule ?",
-    a: "Oui, livraison à l'aéroport, à l'hôtel ou à domicile à Casablanca, Rabat et dans les grandes villes, selon disponibilité.",
+    q: "Livrez-vous le véhicule ?",
+    a: "Oui, à l'aéroport Rabat-Salé, dans les gares, à l'hôtel ou à domicile à Rabat et Salé. Casablanca sur demande.",
   },
 ];
 
@@ -130,12 +128,10 @@ export interface AdvantageItem {
 }
 
 export const advantages: AdvantageItem[] = [
-  { title: "Tarifs transparents", desc: "Aucun frais caché. Tarifs HT affichés, TVA 20 % et total TTC clairement détaillés.", icon: Euro },
-  { title: "Flotte entretenue avec soin", desc: "Véhicules récents, contrôlés et entretenus avec soin avant chaque départ.", icon: ShieldCheck },
-  { title: "Réservation simple en ligne", desc: "Réservez en quelques minutes. Disponibilité vérifiée en temps réel.", icon: BadgeCheck },
-  { title: "Caution et documents clairs", desc: "Contrat clair, état des lieux numérique, aucune mauvaise surprise.", icon: FileText },
-  { title: "Assistance réactive", desc: "Une équipe disponible avant, pendant et après votre location.", icon: Wallet },
-  { title: "Prise en charge flexible", desc: "Prise en charge et restitution en agence ou livraison sur demande.", icon: MapPin },
+  { title: "Prix clairs", desc: "Le total TTC est affiché avant la confirmation. Options et caution indiquées à l'avance.", icon: FileText },
+  { title: "Voitures récentes", desc: "Contrôlées et nettoyées avant chaque location.", icon: CarFront },
+  { title: "Sans carte de crédit", desc: "Réservez en ligne sans carte de crédit. La caution est réglée à la remise du véhicule (espèces ou virement, selon la catégorie).", icon: CreditCard },
+  { title: "Toujours joignables", desc: "Une équipe disponible sur WhatsApp avant, pendant et après votre location.", icon: MessageCircle },
 ];
 
 export interface ProcessStep {

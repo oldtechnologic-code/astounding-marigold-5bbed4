@@ -14,9 +14,10 @@ import { WhatsAppQr } from "@/components/site/whatsapp-qr";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { BrandSignatureLine } from "@/components/ui/brand-signature";
+import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
 
-const SITE_NAME = "AHMED-RED-CARS";
+const SITE_NAME = OFFICIAL_BRAND_NAME;
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ahmed-red-cars.ma";
 const ADDRESS = "12 Bd Mohammed V, Casablanca";
@@ -40,7 +41,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   const address = agency?.address?.trim()
     ? `${agency.address}${agency.city ? `, ${agency.city}` : ""}`
     : ADDRESS;
-  const name = agency?.name || SITE_NAME;
+  const name = normalizeBrandName(agency?.name || SITE_NAME);
   const waClean = phone.replace(/[^0-9]/g, "");
 
   const isAr = locale === "ar";
@@ -71,11 +72,11 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             <p className="mt-4 max-w-lg text-[13.5px] font-normal leading-relaxed text-foreground-soft sm:text-[14px]">
               {isAr ? (
                 <>
-                  <strong className="font-bold text-foreground">AHMED-RED-CARS</strong> خياركم الأول للتميز في تأجير السيارات الفاخرة في <strong className="font-bold text-foreground">المغرب</strong>. تجربة حصرية تجمع بين <span className="font-semibold text-red-deep">الأسطول الحديث</span> والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة.
+                  <strong className="font-bold text-foreground">Ahmed Red Cars</strong> خياركم الأول للتميز في تأجير السيارات الفاخرة في <strong className="font-bold text-foreground">المغرب</strong>. تجربة حصرية تجمع بين <span className="font-semibold text-red-deep">الأسطول الحديث</span> والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة.
                 </>
               ) : (
                 <>
-                  <strong className="font-bold text-foreground">AHMED-RED-CARS</strong> vous garantit l&apos;excellence de la location automobile au <strong className="font-bold text-foreground">Maroc</strong>. Profitez d&apos;une <span className="font-semibold text-red-deep">flotte récente et soignée</span>, d&apos;une réservation instantanée sans intermédiaire, d&apos;une <strong className="font-semibold text-foreground">transparence tarifaire absolue</strong> et d&apos;un accueil personnalisé à Casablanca, Rabat et dans les principaux aéroports du Royaume.
+                  <strong className="font-bold text-foreground">Ahmed Red Cars</strong> vous garantit l&apos;excellence de la location automobile au <strong className="font-bold text-foreground">Maroc</strong>. Profitez d&apos;une <span className="font-semibold text-red-deep">flotte récente et soignée</span>, d&apos;une réservation instantanée sans intermédiaire, d&apos;une <strong className="font-semibold text-foreground">transparence tarifaire absolue</strong> et d&apos;un accueil personnalisé à Casablanca, Rabat et dans les principaux aéroports du Royaume.
                 </>
               )}
             </p>

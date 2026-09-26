@@ -1,4 +1,4 @@
-# 🚀 Déploiement du site public AHMED-RED-CARS sur Vercel
+# 🚀 Déploiement du site public Ahmed Red Cars sur Vercel
 
 Ce guide explique, pas-à-pas, comment mettre en ligne le **site public** et le connecter à
 **votre base Supabase existante** (la même que votre application de gestion).
@@ -115,7 +115,7 @@ Créez les variables suivantes dans le projet Vercel **du site** (pas dans celui
 | Nom | Valeur |
 |---|---|
 | `NEXT_PUBLIC_SITE_URL` | `https://votre-domaine.ma` |
-| `NEXT_PUBLIC_SITE_NAME` | `AHMED-RED-CARS` |
+| `NEXT_PUBLIC_SITE_NAME` | `Ahmed Red Cars` |
 | `NEXT_PUBLIC_WHATSAPP` | `+2126XXXXXXXX` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | `contact@votre-domaine.ma` |
 | `NEXT_PUBLIC_CONTACT_PHONE` | `+2125XXXXXXXX` |
@@ -170,7 +170,7 @@ ajoutez ces variables Vercel **dans le projet site** :
 | Nom | Rôle |
 |---|---|
 | `RESEND_API_KEY` | Clé API **Resend** (email) |
-| `RESEND_FROM` | Expéditeur, ex. `AHMED-RED-CARS <no-reply@votre-domaine.ma>` (optionnel) |
+| `RESEND_FROM` | Expéditeur, ex. `Ahmed Red Cars <no-reply@votre-domaine.ma>` (optionnel) |
 | `AGENCY_NOTIFY_EMAIL` | Email de l'agence recevant les notifications |
 | `WHATSAPP_TOKEN` | Token de l'API WhatsApp Business |
 | `WHATSAPP_PHONE_NUMBER_ID` | ID du numéro de téléphone WhatsApp |
@@ -195,7 +195,7 @@ Tous deux sont **best-effort** : un échec d'envoi ne bloque jamais la réservat
 | Variable | Rôle |
 |---|---|
 | `RESEND_API_KEY` | Clé API **Resend** — sans elle, les emails sont **journalisés** mais non envoyés |
-| `RESEND_FROM` | Expéditeur, ex. `AHMED-RED-CARS <no-reply@votre-domaine.ma>` (optionnel) |
+| `RESEND_FROM` | Expéditeur, ex. `Ahmed Red Cars <no-reply@votre-domaine.ma>` (optionnel) |
 | `CRON_SECRET` | Secret protégeant `/api/cron/reminders` (transmis via `?secret=`) |
 
 Le `vercel.json` fourni planifie le cron toutes les jours à 08h00. En Vercel, `$CRON_SECRET`

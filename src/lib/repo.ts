@@ -19,6 +19,7 @@ import {
   nextDemoClientId,
 } from "./seed";
 import { vehicleSlug } from "./utils";
+import { normalizeBrandName } from "./brand";
 import { buildVehicleDescription } from "./vehicle-description";
 import { notifyNewReservation } from "./notifications";
 import { computeOptionsTotal, describeOptions } from "./options";
@@ -493,7 +494,7 @@ export async function getAgency(): Promise<Agency> {
     if (!row) return agencySeed;
     return {
       id: row.id,
-      name: row.name,
+      name: normalizeBrandName(row.name),
       address: row.address,
       city: row.city,
       phone: row.phone,

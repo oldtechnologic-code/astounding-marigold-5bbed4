@@ -1,14 +1,14 @@
-# AHMED-RED-CARS — Site public Premium
+# Ahmed Red Cars — Site public Premium
 
 Site web public, **Premium** et **Production-Ready**, pour l'agence de location de voitures
-**AHMED-RED-CARS**. Il sert de **portail client** connecté à la base Supabase existante de
+**Ahmed Red Cars**. Il sert de **portail client** connecté à la base Supabase existante de
 l'application de gestion — **sans rien modifier** à celle-ci.
 
 > 100% custom UI/UX (pas de template). Next.js 15 (App Router), React 19, Tailwind CSS v4,
 > `pg` (node-postgres) vers PostgreSQL/Supabase. Mobile-first, SEO local Maroc, animations douces.
 >
 > 🎨 **Thème** : design system « **Ivoire & Encre** » — premium automobile discret (inspiration
-> Apple/Stripe/Porsche, identité propre AHMED RED CARS). Fond blanc chaud `#FAF9F6` et ivoire
+> Apple/Stripe/Porsche, identité propre Ahmed Red Cars). Fond blanc chaud `#FAF9F6` et ivoire
 > `#F5F1E8`, surfaces blanches à filets chauds, encre `#0A0A0A`/`#171717` pour les bandeaux de
 > marque, et **rouge `#C8101E` réservé** aux actions principales, états actifs, CTA et signaux
 > critiques (jamais décoratif, ni halo, ni dégradé). Typographie **Manrope** (titres) + **Inter**
@@ -78,7 +78,7 @@ Aucune clé n'est requise pour que le site fonctionne. Pour activer l'envoi rée
 | Variable | Canal | Service |
 |---|---|---|
 | `RESEND_API_KEY` | Email | Resend |
-| `RESEND_FROM` | Email | Expéditeur (ex: `AHMED-RED-CARS <no-reply@…>`) |
+| `RESEND_FROM` | Email | Expéditeur (ex: `Ahmed Red Cars <no-reply@…>`) |
 | `AGENCY_NOTIFY_EMAIL` | Email | Adresse de réception des notifications |
 | `WHATSAPP_TOKEN` | WhatsApp | WhatsApp Cloud API |
 | `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp | Numéro WhatsApp business |
