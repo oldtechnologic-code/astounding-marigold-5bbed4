@@ -599,7 +599,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
             <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap">
               <div
                 ref={railRef}
-                className="snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
+                className="snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:!grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
               >
                 {/* Apparition en cascade : la carte entre au moment où
                     elle devient visible — y compris lorsqu'on la fait
