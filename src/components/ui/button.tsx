@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Button — Design System AHMED RED CARS
+ * Button — Design System Ahmed Red Cars
  * Le rouge est réservé à l'action principale. Sur fonds sombres, « light »
  * reste neutre ; le rouge n'apparaît que pour l'action d'ancrage.
  */

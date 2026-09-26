@@ -1,18 +1,18 @@
 "use client";
 
 import { useI18n } from "@/components/site/i18n-provider";
+import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 /**
- * SIGNATURE DE MARQUE — le nom s'écrit d'un seul mot, sans tiret.
- * Le nom commercial reste « AHMED-RED-CARS » partout ailleurs (raison
- * sociale, documents, référencement) ; cette forme-ci est un TIMBRE
- * typographique : elle se lit d'un coup d'œil.
+ * SIGNATURE DE MARQUE — le nom public reste toujours « Ahmed Red Cars ».
+ * Cette forme-ci est un TIMBRE typographique : elle se lit d'un coup
+ * d'œil tout en conservant l'orthographe officielle.
  */
-export const BRAND_SIGNATURE = "AHMEDREDCAR";
+export const BRAND_SIGNATURE = OFFICIAL_BRAND_NAME;
 
 /**
- * SIGNATURE DE MARQUE EN LIGNE — « AHMEDREDCAR — La route, c'est nous. »
+ * SIGNATURE DE MARQUE EN LIGNE — « Ahmed Red Cars — La route, c'est nous. »
  *
  * Forme d'UNE SEULE LIGNE du verrou de marque (`sections.tsx` en porte la
  * forme empilée). Elle est réservée aux FONDS CLAIRS : le titre de la

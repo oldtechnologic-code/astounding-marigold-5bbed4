@@ -116,7 +116,7 @@ export function VehicleImage({
           <Image
             key={photoUrl}
             src={photoUrl!}
-            alt={alt ?? `${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} AHMED-RED-CARS`}
+            alt={alt ?? `${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} Ahmed Red Cars`}
             fill
             priority={priority}
             loading={priority ? "eager" : "lazy"}

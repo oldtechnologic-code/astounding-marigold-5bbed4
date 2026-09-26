@@ -23,9 +23,10 @@ import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
+import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { getAgency } from "@/lib/repo";
 
-const siteName = "AHMED-RED-CARS";
+const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
 
 export const metadata: Metadata = {
@@ -35,7 +36,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    "AHMED-RED-CARS, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Tarifs transparents, TVA 20%.",
+    "Ahmed Red Cars, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Tarifs transparents, TVA 20%.",
   keywords: [
     "location voiture Maroc",
     "location voiture Casablanca",
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     "location voiture économique",
     "location SUV maroc",
     "location voiture premium maroc",
-    "AHMED-RED-CARS",
+    "Ahmed Red Cars",
   ],
   openGraph: {
     type: "website",
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     siteName,
     title: `${siteName} — Location de voitures au Maroc`,
     description:
-      "Réservez en ligne votre véhicule premium auprès d'AHMED-RED-CARS : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
+      "Réservez en ligne votre véhicule premium auprès d'Ahmed Red Cars : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
   },
   robots: {
     index: true,

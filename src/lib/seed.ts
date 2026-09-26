@@ -97,7 +97,7 @@ export const vehiclesSeed: PublicVehicle[] = vehicles.map((v, i) => {
 
 export const agencySeed: Agency = {
   id: "singleton",
-  name: "AHMED-RED-CARS",
+  name: "Ahmed Red Cars",
   address: "12 Bd Mohammed V",
   city: "Rabat-Salé",
   phone: "+212 661 412759",

@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description:
-    "Contactez AHMED-RED-CARS : réservation, informations, livraison. Téléphone, WhatsApp, email et adresse au Maroc.",
+    "Contactez Ahmed Red Cars : réservation, informations, livraison. Téléphone, WhatsApp, email et adresse au Maroc.",
   path: "/contact",
 });
 

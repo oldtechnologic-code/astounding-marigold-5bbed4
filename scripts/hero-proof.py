@@ -128,7 +128,7 @@ def compose_mobile(vw, vh, out, fold=True):
 
     # --- header fixe (simplifié) ---
     d.rectangle([0, 0, W, 64 * k], fill=(10, 10, 10))
-    d.text((16 * k, 22 * k), "AHMED RED CARS", font=ImageFont.truetype(F_BOLD, 13 * k), fill=IVORY)
+    d.text((16 * k, 22 * k), "Ahmed Red Cars", font=ImageFont.truetype(F_BOLD, 13 * k), fill=IVORY)
     d.rectangle([W - 90 * k, 24 * k, W - 16 * k, 40 * k], outline=(200, 16, 30, 255), width=2)
     d.rectangle([0, 0, W, 2 * k], fill=RED)
 

@@ -108,10 +108,9 @@ function categoryIcon(name: string): LucideIcon {
 }
 
 /**
- * SIGNATURE DE MARQUE — le nom s'écrit d'un seul mot, sans tiret.
- * Le nom commercial reste « AHMED-RED-CARS » partout ailleurs (raison
- * sociale, documents, référencement) ; cette forme-ci est un TIMBRE
- * typographique : elle se lit d'un coup d'œil.
+ * SIGNATURE DE MARQUE — le nom public reste toujours « Ahmed Red Cars ».
+ * Cette forme-ci est un TIMBRE typographique : elle se lit d'un coup
+ * d'œil tout en conservant l'orthographe officielle.
  *
  * Sur la page d'accueil, la marque s'écrit dans DEUX registres, et deux
  * seulement — jamais l'un à la place de l'autre :
@@ -1030,7 +1029,7 @@ export function PromoBanner() {
             <div className="flex justify-end">
               <Image
                 src={brandLogo}
-                alt="AHMED RED CAR"
+                alt="Ahmed Red Cars"
                 width={96}
                 height={35}
                 className="promo-el h-[26px] w-auto"
@@ -1070,7 +1069,7 @@ export function PromoBanner() {
           <div className="absolute end-3.5 top-3.5 z-10 rounded-lg bg-ink/70 px-2.5 py-1.5 backdrop-blur-[2px]">
             <Image
               src={brandLogo}
-              alt="AHMED RED CAR"
+              alt="Ahmed Red Cars"
               width={96}
               height={35}
               className="h-[28px] w-auto"
@@ -1158,7 +1157,7 @@ const FLEET_FROM_PRICE = 300;
  *
  * EN-TÊTE — l'Eyebrow « NOS VÉHICULES » (majuscules, interlettre, trait
  * bordeaux à gauche : la grammaire de toutes les sections du site), puis
- * le titre sur DEUX lignes : le nom « AHMED RED CAR » (l'orthographe
+ * le titre sur DEUX lignes : le nom « Ahmed Red Cars » (l'orthographe
  * exacte du logo : trois mots, sans S final ; `dir="ltr"` garde l'ordre
  * latin des mots même en arabe) au rouge de la charte, et la devise en
  * grand dans l'encre du titre. Le sous-titre reste générique.
@@ -1304,10 +1303,47 @@ export function SignatureSection() {
 }
 
 
+function AdvantagePictogram({ Icon, index }: { Icon?: LucideIcon; index: number }) {
+  const isRecentCar = index === 1;
+  const isWithoutCreditCard = index === 2;
+  const isReachable = index === 3;
+
+  return (
+    <span className="icon-medal relative h-11 w-11 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+      {isReachable ? (
+        <WhatsAppGlyph className="h-[18px] w-[18px]" />
+      ) : Icon ? (
+        <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+      ) : null}
+
+      {isRecentCar && (
+        <span
+          className="absolute -bottom-1 -right-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-red-deep text-white ring-2 ring-surface"
+          aria-hidden="true"
+        >
+          <Check className="h-2.5 w-2.5" strokeWidth={3} />
+        </span>
+      )}
+
+      {isWithoutCreditCard && (
+        <>
+          <span
+            className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-red-deep/70"
+            aria-hidden="true"
+          />
+          <span
+            className="absolute left-1/2 top-1/2 h-[1.5px] w-7 -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-full bg-red-deep/80"
+            aria-hidden="true"
+          />
+        </>
+      )}
+    </span>
+  );
+}
+
 // ============================================================
-// POURQUOI AHMED RED CAR — registre à filets, pas un empilement
-// de cartes identiques : une colonne sur mobile, trois sur grand
-// écran, et l'index numérique comme seule ponctuation.
+// POURQUOI Ahmed Red Cars — quatre bénéfices concrets, lisibles
+// en un coup d'œil sur mobile, dans le registre visuel existant.
 // ============================================================
 export function AdvantagesSection() {
   const { t } = useI18n();
@@ -1319,43 +1355,31 @@ export function AdvantagesSection() {
           <h2 className="arc-section-title mt-2.5 max-w-2xl text-foreground">
             {t.advantages.title}
           </h2>
-          <p className="arc-lede mt-2">{t.advantages.desc}</p>
+          {t.advantages.desc ? <p className="arc-lede mt-2">{t.advantages.desc}</p> : null}
         </Reveal>
 
-        {/* Six blocs, une seule trame. Hauteur resserrée (p-4 / p-5),
-            médaille d'icône, chiffre fantôme en filigrane : chaque case
-            porte du contenu au lieu d'être un carré vide. */}
-        <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-3">
+        <div className="section-gap grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
           {t.advantages.items.map((a, idx) => {
             const Icon = advantages[idx]?.icon;
             return (
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
-                <div className="group relative h-full overflow-hidden bg-surface p-4 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-5">
-                  {/* Chiffre fantôme — la seule décoration, à 3,5 % d'encre. */}
-                  <span
-                    className="tnum pointer-events-none absolute -right-1 -top-4 select-none font-hero text-[4.75rem] font-black leading-none text-foreground/[0.035] transition-colors duration-500 group-hover:text-gold/20"
-                    aria-hidden="true"
-                  >
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
+                <article className="group relative flex h-full min-h-[8.75rem] gap-3.5 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:gap-4 sm:p-5">
+                  <div className="shrink-0 pt-0.5">
+                    <AdvantagePictogram Icon={Icon} index={idx} />
+                  </div>
 
-                  {Icon && (
-                    <span className="icon-medal relative h-10 w-10 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                    </span>
-                  )}
+                  <div className="min-w-0">
+                    <h3 className="arc-block-title text-[1.03rem] text-foreground transition-colors duration-300 group-hover:text-red-deep sm:text-[1.07rem]">
+                      {a.title}
+                    </h3>
+                    <p className="mt-1.5 text-[13.5px] leading-[1.6] text-foreground-soft sm:text-[14px]">{a.desc}</p>
+                  </div>
 
-                  <h3 className="arc-block-title relative mt-3.5 text-foreground transition-colors duration-300 group-hover:text-red-deep">
-                    {a.title}
-                  </h3>
-                  <p className="relative mt-1.5 text-[13px] leading-[1.55] text-foreground-soft">{a.desc}</p>
-
-                  {/* Liseré champagne au pied du bloc, au survol. */}
                   <span
                     className="rule-gold absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     aria-hidden="true"
                   />
-                </div>
+                </article>
               </Reveal>
             );
           })}

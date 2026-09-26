@@ -14,7 +14,7 @@ export function GoogleMapEmbed({ query, className, height = 300 }: { query?: str
       >
         <iframe
           src={embedUrl}
-          title="Google Maps — AHMED-RED-CARS"
+          title="Google Maps — Ahmed Red Cars"
           className="h-full w-full grayscale-[0.2]"
           style={{ border: 0 }}
           loading="lazy"

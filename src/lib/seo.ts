@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
-const SITE_NAME = "AHMED-RED-CARS";
+const SITE_NAME = OFFICIAL_BRAND_NAME;
 
 export function buildMetadata({
   title,

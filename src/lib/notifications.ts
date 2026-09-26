@@ -1,3 +1,4 @@
+import { OFFICIAL_BRAND_NAME } from "./brand";
 import { q } from "./db";
 
 /**
@@ -41,7 +42,7 @@ export async function createNotification(payload: NotificationPayload): Promise<
 /** Envoi d'un email via Resend (https://resend.com) si RESEND_API_KEY est défini. */
 async function sendEmail(payload: NotificationPayload): Promise<void> {
   const key = process.env.RESEND_API_KEY;
-  const from = process.env.RESEND_FROM || "AHMED-RED-CARS <no-reply@ahmed-red-cars.ma>";
+  const from = process.env.RESEND_FROM || `${OFFICIAL_BRAND_NAME} <no-reply@ahmed-red-cars.ma>`;
   const to = process.env.AGENCY_NOTIFY_EMAIL || process.env.NEXT_PUBLIC_CONTACT_EMAIL;
   if (!key || !to) {
     console.log(`[notify:email] NON CONFIGURÉ — à brancher via RESEND_API_KEY / AGENCY_NOTIFY_EMAIL. → ${payload.title}`);
