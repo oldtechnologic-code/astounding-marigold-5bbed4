@@ -90,7 +90,7 @@ import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
-import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
+import { HeroBrandLogo } from "@/components/site/hero-brand-logo";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -111,72 +111,10 @@ function categoryIcon(name: string): LucideIcon {
 }
 
 /**
- * SIGNATURE DE MARQUE — le nom public reste toujours « Ahmed Red Cars ».
- * Cette forme-ci est un TIMBRE typographique : elle se lit d'un coup
- * d'œil tout en conservant l'orthographe officielle.
- *
- * Sur la page d'accueil, la marque s'écrit dans DEUX registres, et deux
- * seulement — jamais l'un à la place de l'autre :
- *   · SUR FOND SOMBRE (le verrou empilé ci-dessous, `.sig-lockup--night`) :
- *     dans le hero, entre le titre et le filet de signature, et en tête du
- *     carton de l'affiche de flotte, section « Signature ». Le bordeaux de
- *     la charte n'y donnerait que 1,18:1 : c'est `--color-red-photo` qui
- *     écrit — la même teinte, montée en clarté ;
- *   · SUR FOND CLAIR (la ligne, `BrandSignatureLine`) : le titre de la
- *     section « Signature » et le pied de page, au rouge de la charte.
- * Partout ailleurs, la marque garde sa forme commerciale.
- *
- * LE TIMBRE EMPILÉ lui-même : deux lignes, jamais plus.
- *   — le NOM en rouge signature, semi-gras, légèrement plus grand ;
- *   — la DEVISE en blanc/ivoire, plus légère, en dessous.
- *
- * Ni halo, ni dégradé : c'est un verrou typographique, pas un effet.
- * L'interlettre (1,5 à 2 px) est la seule ornementation, et elle sert la
- * lisibilité du nom en capitales. La seule ombre est celle du variant
- * `night`, posée pour tenir le contraste sur la photographie — pas pour
- * décorer (voir `.sig-lockup--night` dans `globals.css`).
- *
- * LE ROUGE S'ACCORDE AU FOND — c'est la seule chose qui bouge, et elle
- * est décrite dans `.sig-lockup` (`globals.css`). Sur photographie comme
- * sur le carton d'encre, le bordeaux de la charte (`--color-red`) ne
- * donnerait que 1,18:1 : c'est `--color-red-photo` qui écrit. Ce n'est
- * pas une autre couleur — c'est le rouge du thème à sa teinte exacte
- * (20,2° contre 20,3° en OKLCH), simplement monté en clarté jusqu'à
- * 5,39:1 sur l'encre. Le nom porte donc le rouge du site sur les deux
- * fonds ; seule sa clarté s'adapte — `night` le déclare.
- *
- * La devise est traduite (`t.hero.tagline`) : le nom, lui, ne l'est pas.
+ * Logo principal du hero — la version SVG fournie par la marque est rendue
+ * en React par `HeroBrandLogo`. Les autres emplacements du site conservent
+ * leurs traitements de marque dédiés (navbar, footer et sections claires).
  */
-function BrandSignature({
-  align = "center",
-  night = false,
-  className,
-  style,
-}: {
-  align?: "center" | "start";
-  /** Fond sombre (photographie, carton d'encre) : rouge levé + ivoire. */
-  night?: boolean;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  const { t } = useI18n();
-  return (
-    <span
-      className={cn(
-        "sig-lockup",
-        align === "start" && "sig-lockup--start",
-        night && "sig-lockup--night",
-        className,
-      )}
-      style={style}
-    >
-      <span className="sig-lockup__brand" dir="ltr">
-        {BRAND_SIGNATURE}
-      </span>
-      <span className="sig-lockup__tagline">— {t.hero.tagline}</span>
-    </span>
-  );
-}
 
 // ============================================================
 // HERO — PREMIUM AUTOMOTIVE STANDARD
@@ -300,10 +238,14 @@ export function Hero() {
             {t.hero.immersive.title}
           </h1>
 
-          {/* Signature de marque — juste sous le titre, juste au-dessus
-              du filet. Elle entre avec le reste du bloc (même geste de
-              fondu + montée), à sa place dans la chorégraphie. */}
-          <BrandSignature night className="hero-rise mt-4 sm:mt-5" style={delay(215)} />
+          {/* Logo officiel fourni par la marque. Le composant recadre la
+              toile carrée d'origine sur sa zone utile : le véhicule, le
+              nom et la devise restent lisibles sans pousser le CTA sous
+              la ligne de flottaison, y compris sur un écran de 320 px. */}
+          <HeroBrandLogo
+            className="hero-rise mt-3 w-[min(90vw,24rem)] sm:mt-4 sm:w-[min(72vw,30rem)] lg:mt-5 lg:w-[min(48vw,34rem)]"
+            style={delay(215)}
+          />
 
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
