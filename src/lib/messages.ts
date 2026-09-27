@@ -10,6 +10,8 @@ export interface Dictionary {
     home: string;
     fleet: string;
     services: string;
+    /** Lien vers la section B2B de la page d'accueil (ancre /#pro). */
+    pro: string;
     about: string;
     contact: string;
     book: string;
@@ -111,6 +113,70 @@ export interface Dictionary {
     title: string;
     desc: string;
     items: { title: string; desc: string }[];
+  };
+  /**
+   * ESPACE PRO — section B2B de la page d'accueil (ancre #pro).
+   * Registre d'encre anthracite (rupture visuelle avec les sections
+   * grand public) ; mêmes polices, mêmes icônes que le reste du site.
+   *
+   * PREUVE SOCIALE : `stats.companiesValue` est un PLACEHOLDER à
+   * remplacer par le chiffre réel de l'agence (voir le commentaire
+   * au bloc `pro` du dictionnaire FR). La valeur « flotte » est
+   * calculée en direct depuis la base (nombre de véhicules réels).
+   *
+   * `benefits` est ordonné par force d'argument : la facturation
+   * centralisée (TVA détaillée, loyers déductibles) d'abord — c'est
+   * l'argument décisif pour les décideurs et les comptables.
+   */
+  pro: {
+    eyebrow: string;
+    /** Titre en trois morceaux : pré + accent rouge + suite. */
+    titlePre: string;
+    titleAccent: string;
+    titlePost: string;
+    lede: string;
+    /** Ligne de chiffres clés (preuve sociale B2B). */
+    stats: {
+      /** ⚠️ PLACEHOLDER — remplacer par le nombre réel d'entreprises clientes. */
+      companiesValue: string;
+      companiesLabel: string;
+      /** La valeur est le compte réel de véhicules (calculé, pas traduit). */
+      fleetLabel: string;
+      responseValue: string;
+      responseLabel: string;
+    };
+    benefits: { title: string; desc: string }[];
+    /** Bloc de réassurance à gauche du formulaire. */
+    reassurance: string[];
+    formTitle: string;
+    formDesc: string;
+    form: {
+      company: string;
+      companyPh: string;
+      contactName: string;
+      contactNamePh: string;
+      phone: string;
+      phonePh: string;
+      email: string;
+      emailPh: string;
+      fleetSize: string;
+      fleetSizePh: string;
+      duration: string;
+      /** Option vide du sélecteur (aucune durée choisie). */
+      durationPh: string;
+      /** Options du sélecteur — `value` est la clé envoyée à l'API. */
+      durations: { value: string; label: string }[];
+      message: string;
+      messagePh: string;
+      submit: string;
+      sending: string;
+      sent: string;
+      sentDesc: string;
+      error: string;
+      orWhatsapp: string;
+      /** Message pré-rempli du lien WhatsApp Pro. */
+      whatsappMsg: string;
+    };
   };
   /**
    * BANDEAU « Réservez en 3 étapes, en 2 minutes » — recodé en HTML natif.
@@ -551,6 +617,7 @@ export const fr: Dictionary = {
     home: "Accueil",
     fleet: "Nos véhicules",
     services: "Services",
+    pro: "Pro / Entreprises",
     about: "À propos",
     contact: "Contact",
     book: "Réserver",
@@ -664,6 +731,61 @@ export const fr: Dictionary = {
       { title: "Options et accessoires", desc: "Siège bébé, GPS, conducteur additionnel, coffre de toit : les options utiles à votre trajet." },
       { title: "Assistance routière", desc: "Assistance réactive et aide routière tout au long de votre location." },
     ],
+  },
+  pro: {
+    eyebrow: "Espace Entreprises & Pro",
+    titlePre: "Solutions Mobilité",
+    titleAccent: "Pro",
+    titlePost: "à Rabat",
+    lede: "Optimisez les déplacements de vos collaborateurs.",
+    // ⚠️ PREUVE SOCIALE — `companiesValue` est un PLACEHOLDER :
+    // remplacer par le nombre réel d'entreprises clientes de l'agence.
+    // Le nombre de véhicules, lui, est calculé en direct depuis la base.
+    stats: {
+      companiesValue: "+50",
+      companiesLabel: "entreprises nous font confiance",
+      fleetLabel: "véhicules pour vos flottes professionnelles",
+      responseValue: "2 h",
+      responseLabel: "de délai de réponse maximum",
+    },
+    // Ordre par force d'argument : la facturation centralisée d'abord
+    // (décideurs / comptables), puis la flexibilité, puis le service.
+    benefits: [
+      { title: "Facturation centralisée", desc: "Loyers 100% déductibles avec TVA détaillée." },
+      { title: "Court & Moyen terme", desc: "De 1 jour à 12 mois sans engagement long terme." },
+      { title: "Service VIP & Livraison", desc: "Livraison sur site / aéroport & assistance 7j/7." },
+    ],
+    reassurance: ["Réponse sous 2 h ouvrées", "Devis gratuit & sans engagement", "Facture avec TVA détaillée"],
+    formTitle: "Demandez votre devis Pro",
+    formDesc: "Un conseiller dédié vous répond sous 2 h ouvrées.",
+    form: {
+      company: "Nom de l'entreprise *",
+      companyPh: "Raison sociale…",
+      contactName: "Nom du contact *",
+      contactNamePh: "Prénom et nom",
+      phone: "Téléphone *",
+      phonePh: "+212 6…",
+      email: "E-mail",
+      emailPh: "vous@entreprise.ma",
+      fleetSize: "Nb de véhicules souhaités",
+      fleetSizePh: "ex. 3",
+      duration: "Durée estimée *",
+      durationPh: "Sélectionnez…",
+      durations: [
+        { value: "short", label: "Court terme (jours / semaines)" },
+        { value: "1-3", label: "1 à 3 mois" },
+        { value: "3-12", label: "3 à 12 mois" },
+      ],
+      message: "Message (optionnel)",
+      messagePh: "Catégories de véhicules, lieux de livraison, contraintes…",
+      submit: "Demander un Devis Pro",
+      sending: "Envoi en cours…",
+      sent: "Demande envoyée",
+      sentDesc: "Merci {company}. Notre équipe Pro revient vers vous sous 2 h ouvrées.",
+      error: "Erreur lors de l'envoi. Réessayez ou contactez-nous directement.",
+      orWhatsapp: "Ou écrivez-nous sur WhatsApp",
+      whatsappMsg: "Bonjour Ahmed Red Cars, je souhaite un devis professionnel pour mon entreprise.",
+    },
   },
   promo: {
     kicker: "Simple · Rapide · Sécurisé",
@@ -1194,7 +1316,7 @@ export const fr: Dictionary = {
 };
 
 export const ar: Dictionary = {
-  nav: { home: "الرئيسية", fleet: "أسطولنا", services: "خدماتنا", about: "من نحن", contact: "اتصل بنا", book: "احجز", tagline: "تأجير فاخر · المغرب" },
+  nav: { home: "الرئيسية", fleet: "أسطولنا", services: "خدماتنا", pro: "للشركات والمهنيين", about: "من نحن", contact: "اتصل بنا", book: "احجز", tagline: "تأجير فاخر · المغرب" },
   vehicleStatus: { available: "متاحة", rented: "قيد التأجير", maintenance: "قيد الصيانة", reserved: "محجوزة", out: "خارج الخدمة" },
   common: {
     discoverFleet: "اكتشف الأسطول",
@@ -1289,6 +1411,58 @@ export const ar: Dictionary = {
       { title: "خيارات وإكسسوارات", desc: "مقعد أطفال، GPS، سائق إضافي، صندوق سقف وخيارات أخرى." },
       { title: "مساعدة ودعم", desc: "دعم سريع ومساعدة على الطريق لمرافقتك طوال فترة التأجير." },
     ],
+  },
+  pro: {
+    eyebrow: "فضاء الشركات والمهنيين",
+    titlePre: "حلول التنقل",
+    titleAccent: "للمهنيين",
+    titlePost: "بالرباط",
+    lede: "حسّنوا تنقلات موظفيكم.",
+    // ⚠️ PREUVE SOCIALE — `companiesValue` est un PLACEHOLDER :
+    // remplacer par le nombre réel d'entreprises clientes de l'agence.
+    stats: {
+      companiesValue: "+50",
+      companiesLabel: "شركة تثق بنا",
+      fleetLabel: "مركبة لأساطيل شركتكم",
+      responseValue: "ساعتان",
+      responseLabel: "الحد الأقصى للرد",
+    },
+    benefits: [
+      { title: "فاتورة موحّدة", desc: "وجبات الكراء قابلة للخصم بنسبة 100% مع تفصيل الضريبة." },
+      { title: "قصير ومتوسط المدى", desc: "من يوم واحد إلى 12 شهرًا دون التزام طويل المدى." },
+      { title: "خدمة VIP والتوصيل", desc: "توصيل إلى مقر الشركة أو المطار ودعم 7 أيام/7." },
+    ],
+    reassurance: ["رد خلال ساعتين في أوقات العمل", "تسعيرة مجانية ودون التزام", "فاتورة مع تفصيل الضريبة"],
+    formTitle: "اطلبوا تسعيرة للمهنيين",
+    formDesc: "مستشار مخصص يجيبكم خلال ساعتين في أوقات العمل.",
+    form: {
+      company: "اسم الشركة *",
+      companyPh: "الاسم التجاري…",
+      contactName: "اسم شخص الاتصال *",
+      contactNamePh: "الاسم الكامل",
+      phone: "الهاتف *",
+      phonePh: "+212 6…",
+      email: "البريد الإلكتروني",
+      emailPh: "vous@entreprise.ma",
+      fleetSize: "عدد المركبات المطلوبة",
+      fleetSizePh: "مثال: 3",
+      duration: "المدة التقديرية *",
+      durationPh: "اختر…",
+      durations: [
+        { value: "short", label: "قصير المدى (أيام / أسابيع)" },
+        { value: "1-3", label: "من شهر إلى 3 أشهر" },
+        { value: "3-12", label: "من 3 إلى 12 شهرًا" },
+      ],
+      message: "رسالة (اختياري)",
+      messagePh: "فئات المركبات، أماكن التوصيل، القيود…",
+      submit: "اطلبوا تسعيرة للمهنيين",
+      sending: "جارٍ الإرسال…",
+      sent: "تم إرسال الطلب",
+      sentDesc: "شكرًا {company}. سيتواصل معكم فريق المهنيين خلال ساعتين في أوقات العمل.",
+      error: "خطأ أثناء الإرسال. أعد المحاولة أو تواصلوا معنا مباشرة.",
+      orWhatsapp: "أو راسلونا عبر واتساب",
+      whatsappMsg: "مرحبا Ahmed Red Cars، أود الحصول على تسعيرة مهنية لشركتي.",
+    },
   },
   promo: {
     kicker: "بسيط · سريع · آمن",

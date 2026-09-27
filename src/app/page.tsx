@@ -60,7 +60,7 @@ export default async function HomePage() {
       <SignatureSection />
       <AdvantagesSection />
       <TravelAdvisorSection vehicles={vehicles} />
-      <ProSection />
+      <ProSection vehicles={vehicles} agency={agency} />
       <ProcessSection />
       <TestimonialsSection />
       <FaqSection />

@@ -89,6 +89,7 @@ import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { ProQuoteForm } from "@/components/site/pro-quote-form";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
@@ -1882,103 +1883,175 @@ export function PickupSection() {
 }
 
 // ============================================================
-// ESPACE PRO — « Solutions Mobilité Pro à Rabat ».
-// Même fond, même grammaire que les sections voisines : le BLANC
-// UNIQUE du site (`section-y bg-background`), un Eyebrow + titre de
-// section, des cartes `bg-surface` à filet champagne au survol (le
-// traitement exact de la section « Pourquoi ») et le CTA bordeaux
-// satin (`btn-satin`) vers WhatsApp. La section ne dépasse jamais
-// ce qu'elle a à dire : son rythme vertical est celui du site —
-// plus de lame sombre plein écran, plus de viewport détenu pour
-// trois bénéfices et un bouton.
+// ESPACE PRO — « Solutions Mobilité Pro à Rabat » (ancre #pro).
+// La SEULE lame d'encre du parcours commercial : après les sections
+// grand public (blanc unique), l'anthracite marque la rupture B2B
+// (`band-pro` — même grammaire que `band-dark`, base charcoal →
+// graphite + halos bordeaux). Polices, icônes et cartes restent
+// celles du site : `arc-section-title`, `arc-block-title`, médaille
+// d'icône (`icon-medal--night`, la matière inversée de `icon-medal`).
+// La preuve sociale (chiffres clés) siège sous le titre ; la
+// facturation centralisée ouvre les bénéfices (l'argument décisif
+// pour les décideurs et les comptables) ; le CTA « Demander un
+// Devis Pro » est un anti-satin (`btn-pro` : anthracite, liseré et
+// icône bordeaux levé) et le mini-formulaire inline (envoi par
+// email, sans stockage en base) remplace l'ancien lien WhatsApp.
 // ============================================================
-const proBenefits = [
-  {
-    icon: Zap,
-    title: "Court & Moyen terme",
-    description: "De 1 jour à 12 mois sans engagement long terme.",
-  },
-  {
-    icon: FileText,
-    title: "Facturation centralisée",
-    description: "Loyers 100% déductibles avec TVA détaillée.",
-  },
-  {
-    icon: Handshake,
-    title: "Service VIP & Livraison",
-    description: "Livraison sur site / aéroport & assistance 7j/7.",
-  },
-] as const;
+const PRO_BENEFIT_ICONS = [FileText, Zap, Handshake] as const;
 
-export function ProSection() {
-  const whatsappMessage = encodeURIComponent(
-    "Bonjour Ahmed Red Cars, je souhaite un devis professionnel pour mon entreprise.",
-  );
+export function ProSection({
+  vehicles = [],
+  agency,
+}: {
+  vehicles?: PublicVehicle[];
+  agency?: Agency | null;
+}) {
+  const { t } = useI18n();
+  // Flotte réelle (même source que TrustRow : aucune donnée inventée).
+  const fleetCount = vehicles.length;
+  const phone = agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
+  const whatsappMessage = encodeURIComponent(t.pro.form.whatsappMsg);
+
+  const stats = [
+    // ⚠️ PLACEHOLDER — chiffre réel à renseigner dans `pro.stats`
+    // du dictionnaire (src/lib/messages.ts).
+    { value: t.pro.stats.companiesValue, label: t.pro.stats.companiesLabel },
+    { value: fleetCount > 0 ? String(fleetCount) : "—", label: t.pro.stats.fleetLabel },
+    { value: t.pro.stats.responseValue, label: t.pro.stats.responseLabel },
+  ];
 
   return (
-    <section aria-labelledby="pro-title" className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      id="pro"
+      aria-labelledby="pro-title"
+      className="band-pro section-y relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-on-night"
+    >
+      {/* Entrée de lame : le filet champagne qui encadre les surfaces
+          d'encre du site (voir la conclusion de page). */}
+      <div className="rule-gold rule-gold--night absolute inset-x-0 top-0 h-px w-full" aria-hidden="true" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="lead" className="min-w-0">
-          <Eyebrow>Espace Entreprises &amp; Pro</Eyebrow>
+          <Eyebrow tone="dark">{t.pro.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <h2 id="pro-title" className="arc-section-title max-w-2xl text-foreground">
-              Solutions Mobilité <span className="text-red">Pro</span> à Rabat
+            <h2 id="pro-title" className="arc-section-title max-w-2xl text-ivory">
+              {t.pro.titlePre} <span className="text-red-photo">{t.pro.titleAccent}</span>{" "}
+              {t.pro.titlePost}
             </h2>
-            <p className="arc-lede sm:mb-1 sm:max-w-sm sm:text-end">
-              Optimisez les déplacements de vos collaborateurs.
+            {/* `arc-lede` écrit en gris clair par défaut : la lame d'encre
+                impose son équivalent de nuit (`text-on-night-soft`), comme
+                la conclusion de page. */}
+            <p className="arc-lede text-on-night-soft sm:mb-1 sm:max-w-sm sm:text-end">
+              {t.pro.lede}
             </p>
           </div>
+
+          {/* ————— PREUVE SOCIALE B2B ————— la ligne de chiffres clés,
+              entre filets clairs. Le nombre de véhicules est calculé en
+              direct depuis la flotte réelle. */}
+          <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-hairline py-4 sm:grid-cols-3">
+            {stats.map((stat, i) => (
+              <div
+                key={stat.label}
+                className={cn(
+                  "flex flex-col gap-1",
+                  i > 0 && "sm:border-s sm:border-hairline sm:ps-8",
+                )}
+              >
+                {/* `dt` précède `dd` dans le source (spec) ; l'ordre VISUEL
+                    est porté par order-1 / order-2 : la valeur au-dessus. */}
+                <dt className="order-2 text-[11.5px] font-medium leading-4 text-on-night-faint">
+                  {stat.label}
+                </dt>
+                <dd className="tnum order-1 font-display text-[26px] font-bold leading-none tracking-[-0.02em] text-ivory sm:text-[30px]">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
 
-        <div className="section-gap grid grid-cols-1 gap-3 sm:grid-cols-3 lg:gap-4">
-          {proBenefits.map(({ icon: Icon, title, description }, i) => (
-            <Reveal key={title} variant="card" delay={stagger(i)} className="min-w-0">
-              <article className="group relative flex h-full items-start gap-3.5 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:p-5">
-                <span
-                  className="icon-medal h-11 w-11 shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
-                  aria-hidden="true"
-                >
-                  <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="arc-block-title text-foreground transition-colors duration-300 group-hover:text-red-deep">
-                    {title}
-                  </h3>
-                  <p className="mt-1.5 text-[13.5px] leading-[1.6] text-foreground-soft">
-                    {description}
-                  </p>
-                </div>
-                <span
-                  className="rule-gold absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                  aria-hidden="true"
-                />
-              </article>
+        {/* ————— BÉNÉFICES + FORMULAIRE ————— deux colonnes sur desktop :
+            les arguments à gauche (la facturation centralisée EN TÊTE),
+            le devis à droite. Sur mobile : arguments, puis formulaire. */}
+        <div className="section-gap grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
+          <div className="flex min-w-0 flex-col gap-3">
+            {t.pro.benefits.map((benefit, i) => {
+              const Icon = PRO_BENEFIT_ICONS[i] ?? FileText;
+              return (
+                <Reveal key={benefit.title} variant="card" delay={stagger(i)} className="min-w-0">
+                  <article
+                    className={cn(
+                      "group relative flex h-full items-start gap-3.5 overflow-hidden rounded-2xl border bg-white/[0.03] p-4 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-hairline-gold sm:p-5",
+                      // L'argument comptable ouvre le bal : filet champagne
+                      // au repos pour le distinguer des deux suivants.
+                      i === 0 ? "border-hairline-gold" : "border-hairline",
+                    )}
+                  >
+                    <span
+                      className="icon-medal--night h-11 w-11 shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    >
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+                    </span>
+                    <div className="min-w-0">
+                      <h3 className="arc-block-title text-ivory transition-colors duration-300 group-hover:text-gold-lift">
+                        {benefit.title}
+                      </h3>
+                      <p className="mt-1.5 text-[13.5px] leading-[1.6] text-on-night-soft">
+                        {benefit.desc}
+                      </p>
+                    </div>
+                    <span
+                      className="rule-gold absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                      aria-hidden="true"
+                    />
+                  </article>
+                </Reveal>
+              );
+            })}
+
+            {/* Réassurance + issue de secours WhatsApp : le B2B marocain
+                se traite aussi par messagerie. */}
+            <Reveal variant="line" delay={stagger(3)} className="mt-auto min-w-0 pt-2">
+              <ul className="space-y-2">
+                {t.pro.reassurance.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-center gap-2.5 text-[13px] font-medium text-on-night-soft"
+                  >
+                    <Check
+                      className="h-3.5 w-3.5 shrink-0 text-gold-lift"
+                      strokeWidth={2.6}
+                      aria-hidden="true"
+                    />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.04] px-4 text-[13px] font-semibold text-ivory/85 transition-colors duration-300 hover:border-white/20 hover:text-ivory"
+              >
+                <WhatsAppGlyph className="h-3.5 w-3.5 shrink-0" />
+                {t.pro.form.orWhatsapp}
+              </a>
             </Reveal>
-          ))}
-        </div>
-
-        <Reveal variant="card" delay={stagger(3)}>
-          <div className="section-gap flex flex-col gap-3 min-[400px]:flex-row min-[400px]:items-center min-[400px]:gap-5">
-            <a
-              href={`https://wa.me/212661412759?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-satin group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-red-photo/50 px-5 py-2.5 text-[13px] font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-px min-[400px]:w-auto"
-            >
-              Demander un Devis Pro
-              <ArrowUpRight
-                className="h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </a>
-            <p className="text-[12px] font-medium tracking-wide text-foreground-faint">
-              <span className="font-bold text-red-deep">✓</span> Réponse sous 2h
-              <span className="mx-1.5 text-border-strong" aria-hidden="true">•</span>
-              <span className="font-bold text-red-deep">✓</span> Sans engagement
-            </p>
           </div>
-        </Reveal>
+
+          {/* ————— MINI-FORMULAIRE DE DEVIS ————— envoi par email via
+              /api/public/quote-pro (aucun stockage en base). */}
+          <Reveal variant="card" delay={stagger(4)} className="min-w-0">
+            <div className="h-full rounded-2xl border border-hairline-strong bg-charcoal/60 p-4 sm:p-6">
+              <h3 className="arc-block-title text-[17px] text-ivory">{t.pro.formTitle}</h3>
+              <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">{t.pro.formDesc}</p>
+              <div className="mt-5">
+                <ProQuoteForm />
+              </div>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
