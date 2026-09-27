@@ -5,7 +5,7 @@ export const OFFICIAL_BRAND_NAME = "Ahmed Red Cars";
 // JSON-LD / moteurs de recherche). La version transparente à lettrage clair
 // pour les surfaces d'encre du site est importée en statique depuis
 // « @public/ahmed-red-cars-logo.png ».
-export const PUBLIC_LOGO_URL = "/logonow.png";
+export const PUBLIC_LOGO_URL = "/ahmed-red-cars-logo.png";
 
 /**
  * Normalise only known public spellings of the agency brand.
