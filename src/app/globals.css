@@ -4074,3 +4074,23 @@
 }
 }
 
+/* ============================================================
+   MENTIONS LÉGALES — le papier ivoire du document.
+   ------------------------------------------------------------
+   La page /mentions-legales est un document d'information : son
+   contenu repose sur un lavage d'ivoire chaud (les mêmes arrêts que
+   la section « Votre voyage commence ici » : blanc → ivoire → blanc),
+   encadré par le bandeau d'encre de PageBand au-dessus et le blanc
+   du pied de page en dessous. Les arrêts d'extrémité restent au
+   blanc pur de la page : le raccord avec les sections voisines est
+   invisible, aucun liseré ne peut apparaître. Dégradé vertical
+   symétrique — rien à retourner en RTL.
+   ============================================================ */
+.legal-wash {
+  background:
+    radial-gradient(120% 66% at 4% 0%, rgba(201, 164, 76, 0.06), transparent 62%),
+    radial-gradient(96% 58% at 100% 4%, rgba(128, 18, 34, 0.03), transparent 58%),
+    linear-gradient(180deg, #ffffff 0%, #fdfaf4 26%, #fbf6ee 74%, #ffffff 100%);
+}
+
+

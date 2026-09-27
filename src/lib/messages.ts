@@ -493,6 +493,57 @@ export interface Dictionary {
     padSigned: string;
     padClear: string;
   };
+  /** Page « Mentions légales » (/mentions-legales) — FR/AR.
+   *  AUCUNE donnée juridique n'est inventée : les informations non
+   *  confirmées portent le libellé `placeholder` ([À compléter]). */
+  legal: {
+    eyebrow: string;
+    title: string;
+    desc: string;
+    breadcrumbA11y: string;
+    placeholder: string;
+    country: string;
+    editorTitle: string;
+    editorDesc: string;
+    fRaisonSociale: string;
+    fNomCommercial: string;
+    fFormeJuridique: string;
+    fAdresseSiege: string;
+    fVille: string;
+    fPays: string;
+    fTelephone: string;
+    fEmail: string;
+    fIf: string;
+    fIce: string;
+    fRc: string;
+    fCnss: string;
+    activityTitle: string;
+    activityText: string;
+    directorTitle: string;
+    directorNameLabel: string;
+    hostingTitle: string;
+    hostingDesc: string;
+    fHost: string;
+    fHostAddress: string;
+    fHostSite: string;
+    ipTitle: string;
+    ipText: string;
+    dataTitle: string;
+    dataText: string;
+    dataPurposes: string[];
+    dataOutro: string;
+    privacyLabel: string;
+    privacySoon: string;
+    cookiesTitle: string;
+    cookiesText: string;
+    liabilityTitle: string;
+    liabilityText1: string;
+    liabilityText2: string;
+    contactTitle: string;
+    contactQuestion: string;
+    contactText: string;
+    contactCta: string;
+  };
 }
 
 export const fr: Dictionary = {
@@ -1079,6 +1130,67 @@ export const fr: Dictionary = {
     termsText: "En signant, le locataire reconnaît avoir pris possession du véhicule en bon état, s'engage à le restituer à la date convenue et accepte les conditions générales de location d'Ahmed Red Cars, régies par le droit marocain.",
     back: "Retour",
   },
+  legal: {
+    eyebrow: "Informations légales",
+    title: "Mentions légales",
+    desc: "Informations légales et réglementaires — Ahmed Red Cars",
+    breadcrumbA11y: "Fil d'Ariane",
+    placeholder: "[À compléter]",
+    country: "Maroc",
+    editorTitle: "Éditeur du site",
+    editorDesc:
+      "Le présent site internet est édité par l'entité désignée ci-dessous. Les informations non encore confirmées sont signalées par la mention « À compléter ».",
+    fRaisonSociale: "Raison sociale",
+    fNomCommercial: "Nom commercial",
+    fFormeJuridique: "Forme juridique",
+    fAdresseSiege: "Adresse du siège",
+    fVille: "Ville",
+    fPays: "Pays",
+    fTelephone: "Téléphone",
+    fEmail: "E-mail",
+    fIf: "Identifiant fiscal (IF)",
+    fIce: "ICE",
+    fRc: "RC",
+    fCnss: "CNSS (le cas échéant)",
+    activityTitle: "Activité",
+    activityText:
+      "Le site est édité dans le cadre d'une activité de location de véhicules automobiles. Il présente la flotte de l'agence, permet de formuler une demande de réservation en ligne et regroupe les informations pratiques utiles aux clients.",
+    directorTitle: "Directeur de publication",
+    directorNameLabel: "Nom :",
+    hostingTitle: "Hébergement",
+    hostingDesc: "Le présent site est hébergé par le prestataire désigné ci-dessous.",
+    fHost: "Hébergeur",
+    fHostAddress: "Adresse",
+    fHostSite: "Site web",
+    ipTitle: "Propriété intellectuelle",
+    ipText:
+      "L'ensemble des éléments composant ce site — textes, identité visuelle, logo, photographies, graphismes et autres éléments originaux — est protégé par le droit de la propriété intellectuelle. Toute reproduction, représentation ou adaptation, totale ou partielle, sans autorisation écrite préalable est interdite, sous réserve des exceptions prévues par la loi applicable.",
+    dataTitle: "Données personnelles",
+    dataText:
+      "Les données personnelles transmises via ce site (notamment lors d'une demande de réservation ou d'un message de contact) peuvent être traitées pour les finalités suivantes :",
+    dataPurposes: [
+      "la gestion des réservations ;",
+      "la prise de contact avec les clients ;",
+      "la fourniture du service de location ;",
+      "l'assistance et le suivi client.",
+    ],
+    dataOutro: "Pour en savoir plus, consultez notre",
+    privacyLabel: "Politique de confidentialité",
+    privacySoon: "page en préparation",
+    cookiesTitle: "Cookies",
+    cookiesText:
+      "Ce site n'utilise pas de cookie publicitaire ni d'outil de mesure d'audience. Lors de votre navigation, un seul cookie technique (arc_lang) est enregistré sur votre appareil : il sert exclusivement à mémoriser votre préférence de langue (français / arabe). Sa durée de conservation est d'un an et il ne contient aucune donnée personnelle. Vous pouvez le supprimer à tout moment depuis les réglages de votre navigateur.",
+    liabilityTitle: "Responsabilité",
+    liabilityText1:
+      "Les informations diffusées sur ce site sont présentées à titre indicatif et peuvent évoluer. Ahmed Red Cars s'efforce d'en assurer l'exactitude et la disponibilité, sans pouvoir garantir un accès ininterrompu au site.",
+    liabilityText2:
+      "Les liens hypertextes présents sur ce site peuvent renvoyer vers des sites tiers, sur lesquels Ahmed Red Cars n'exerce aucun contrôle et dont elle ne saurait être tenue responsable du contenu.",
+    contactTitle: "Contact",
+    contactQuestion: "Une question concernant les informations légales ?",
+    contactText:
+      "L'équipe Ahmed Red Cars reste à votre disposition pour toute précision relative aux informations publiées sur cette page.",
+    contactCta: "Nous contacter",
+  },
 };
 
 export const ar: Dictionary = {
@@ -1642,6 +1754,67 @@ export const ar: Dictionary = {
     termsTitle: "شروط الكراء",
     termsText: "بتوقيعه، يقرّ المستأجر بأنه تسلّم السيارة في حالة جيدة، ويلتزم بإرجاعها في الموعد المحدد، ويقبل الشروط العامة لكراء Ahmed Red Cars الخاضعة للقانون المغربي.",
     back: "رجوع",
+  },
+  legal: {
+    eyebrow: "معلومات قانونية",
+    title: "الإشعارات القانونية",
+    desc: "المعلومات القانونية والتنظيمية — Ahmed Red Cars",
+    breadcrumbA11y: "مسار التنقل",
+    placeholder: "[يُستكمل لاحقًا]",
+    country: "المغرب",
+    editorTitle: "ناشر الموقع",
+    editorDesc:
+      "يُنشِر هذا الموقع الجهة المشار إليها أدناه. المعلومات غير المؤكَّدة بعد معلَّمة بعبارة «يُستكمل لاحقًا».",
+    fRaisonSociale: "الاسم القانوني للشركة",
+    fNomCommercial: "الاسم التجاري",
+    fFormeJuridique: "الشكل القانوني",
+    fAdresseSiege: "عنوان المقر الاجتماعي",
+    fVille: "المدينة",
+    fPays: "البلد",
+    fTelephone: "الهاتف",
+    fEmail: "البريد الإلكتروني",
+    fIf: "المعرِّف الجبائي (IF)",
+    fIce: "المعرِّف الموحَّد للمؤسسة (ICE)",
+    fRc: "السجل التجاري (RC)",
+    fCnss: "الضمان الاجتماعي (CNSS) — إن وُجد",
+    activityTitle: "النشاط",
+    activityText:
+      "يُنشَر هذا الموقع في إطار نشاط تأجير السيارات. يعرض الموقع أسطول الوكالة، ويتيح تقديم طلب حجز عبر الإنترنت، ويجمع المعلومات العملية المفيدة للعملاء.",
+    directorTitle: "مدير النشر",
+    directorNameLabel: "الاسم:",
+    hostingTitle: "الاستضافة",
+    hostingDesc: "يُستضاف هذا الموقع لدى الجهة المشار إليها أدناه.",
+    fHost: "المُستضيف",
+    fHostAddress: "العنوان",
+    fHostSite: "الموقع الإلكتروني",
+    ipTitle: "الملكية الفكرية",
+    ipText:
+      "جميع العناصر المكوِّنة لهذا الموقع — النصوص، الهوية البصرية، الشعار، الصور، الرسوم وغيرها من العناصر الأصلية — محمية بحق الملكية الفكرية. تُمنع إعادة إنتاجها أو عرضها أو تكييفها، كليًا أو جزئيًا، دون إذن كتابي مسبق، مع مراعاة الاستثناءات المنصوص عليها في القانون المعمول به.",
+    dataTitle: "المعطيات الشخصية",
+    dataText:
+      "قد تُعالَج المعطيات الشخصية المرسَلة عبر هذا الموقع (خاصة عند تقديم طلب حجز أو إرسال رسالة تواصل) للأغراض التالية:",
+    dataPurposes: [
+      "إدارة الحجوزات؛",
+      "التواصل مع العملاء؛",
+      "تقديم خدمة التأجير؛",
+      "المساعدة ومتابعة العملاء.",
+    ],
+    dataOutro: "لمزيد من المعلومات، اطّلعوا على",
+    privacyLabel: "سياسة الخصوصية",
+    privacySoon: "الصفحة قيد الإعداد",
+    cookiesTitle: "ملفات تعريف الارتباط (Cookies)",
+    cookiesText:
+      "لا يستخدم هذا الموقع أي ملفات تعريف ارتباط إعلانية ولا أدوات لقياس الزيارات. عند التصفح، يُحفَظ ملف تعريف ارتباط تقني واحد فقط (arc_lang) على جهازكم، ويقتصر دوره على تذكُّر تفضيل اللغة (الفرنسية / العربية). مدة حفظه سنة واحدة، ولا يتضمن أي معطيات شخصية. يمكنكم حذفه في أي وقت من إعدادات المتصفح.",
+    liabilityTitle: "المسؤولية",
+    liabilityText1:
+      "المعلومات المنشورة على هذا الموقع تُقدَّم على سبيل الإرشاد وقد تتغيّر. تحرص Ahmed Red Cars على دقتها وتوافرها، دون أن تضمن الوصول غير المنقطع إلى الموقع.",
+    liabilityText2:
+      "قد تُوجِّه الروابط المتوفرة في الموقع إلى مواقع خارجية لا تخضع لسيطرة Ahmed Red Cars، التي لا تتحمل مسؤولية محتواها.",
+    contactTitle: "التواصل",
+    contactQuestion: "لديكم سؤال بخصوص المعلومات القانونية؟",
+    contactText:
+      "فريق Ahmed Red Cars في خدمتكم لأي توضيح يتعلق بالمعلومات المنشورة في هذه الصفحة.",
+    contactCta: "تواصلوا معنا",
   },
 };
 

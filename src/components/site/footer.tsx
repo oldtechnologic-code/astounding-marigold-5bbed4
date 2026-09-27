@@ -9,6 +9,7 @@ import {
   Sparkles,
   CheckCircle2,
 } from "lucide-react";
+import Link from "next/link";
 import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppQr } from "@/components/site/whatsapp-qr";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
@@ -235,13 +236,24 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             devise, dans l'encre de la ligne. C'est elle qui ferme la page,
             comme une signature ferme un document.
 
-            Rien en dessous : les identifiants légaux (ICE, IF, RC, patente)
-            ne sont plus imprimés ici ; ils restent disponibles dans les
-            paramètres de l'agence et sur les documents contractuels. */}
+            Sous la mention de droits : le lien discret « Mentions légales »
+            (page /mentions-legales), accessible sur mobile, tablette et
+            desktop — visible mais jamais dominant. Les identifiants légaux
+            (ICE, IF, RC, patente) ne sont pas imprimés ici ; ils restent
+            disponibles dans les paramètres de l'agence et sur les documents
+            contractuels. */}
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <p className="text-[12px] font-medium text-foreground-faint">
-            © {new Date().getFullYear()} <strong className="font-semibold text-foreground">{name}</strong>. {t.common.allRights}
-          </p>
+          <div className="min-w-0">
+            <p className="text-[12px] font-medium text-foreground-faint">
+              © {new Date().getFullYear()} <strong className="font-semibold text-foreground">{name}</strong>. {t.common.allRights}
+            </p>
+            <Link
+              href="/mentions-legales"
+              className="mt-1.5 inline-flex items-center text-[11.5px] font-semibold text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-red-deep hover:decoration-red/45"
+            >
+              {isAr ? "الإشعارات القانونية" : "Mentions légales"}
+            </Link>
+          </div>
           <p className="text-[12.5px] font-medium tracking-[0.005em] text-foreground-soft">
             <BrandSignatureLine />
           </p>
