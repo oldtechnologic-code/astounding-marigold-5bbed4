@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import newLogo from "@public/new-logo-clean-ondark.png";
+import newLogo from "@public/ahmed-red-cars-logo-transparent.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -8,10 +8,10 @@ import { cn } from "@/lib/utils";
  * BrandLockup — TRAITEMENT DE MARQUE UNIQUE.
  *
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
- * (symbole ARC + lettrage « Ahmed Red Cars »).
+ * (symbole + lettrage « Ahmed Red Cars »).
  *
- * Le fichier PNG porte simultanément du blanc (« AHMED »), du rouge
- * (le lettrage rouge + le médaillon) et du noir (filets d'ombrage) : le
+ * Le fichier PNG porte simultanément du blanc (lettrage), du rouge
+ * (le lettrage rouge + la voiture) et du noir (filets d'ombrage) : le
  * dessin exige donc un fond SOMBRE pour se lire entièrement. Deux
  * traitements et rien d'autre :
  *
