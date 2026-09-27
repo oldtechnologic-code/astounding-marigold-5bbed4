@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   "@type": "AutoRental",
                   name: agency.name,
                   url: siteUrl,
-                  logo: `${siteUrl}/new-logo-clean.png`,
+                  logo: `${siteUrl}/ahmed-red-cars-logo-opaque.png`,
                   telephone: agency.phone,
                   email: agency.email,
                   address: {

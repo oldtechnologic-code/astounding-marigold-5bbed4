@@ -449,7 +449,7 @@
 
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
-     Le logo officiel complet (symbole ARC + lettrage de marque) est un PNG transparent dont le dessin porte du blanc,
+     Le logo officiel complet (symbole + lettrage de marque) est un PNG transparent dont le dessin porte du blanc,
      du noir ET du rouge : il exige donc un fond SOMBRE. Deux
      traitements, jamais de variante arbitraire :
        · bare   — posé directement sur l'encre (en-tête, pied)
@@ -1440,7 +1440,7 @@
       --header-bar-h: 4rem; /* 64px */
     }
     .arc-header[data-compact="true"] .arc-lockup__mark--bare img {
-      width: 88px;
+      width: 142px; /* ≈ 50 px de haut */
     }
     .arc-lockup__mark--bare img {
       transition: width 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
