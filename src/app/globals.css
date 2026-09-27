@@ -132,8 +132,16 @@
   --color-danger-bg: #f7e9e7;
   --color-danger-border: #eccdc8;
 
-  /* --- Hauteur d'en-tête (une seule source de vérité) --- */
-  --header-h: 3.75rem; /* 60px — mobile : le pouce et le contenu d'abord */
+  /* --- Hauteur d'en-tête (une seule source de vérité) ---
+     MOBILE D'ABORD : 80 px. Cette valeur n'est pas une décoration —
+     c'est la place exacte qu'il faut au logo officiel pour être LU sur
+     un téléphone (105 px de large → ~61 px de haut, ratio d'origine
+     conservé) tout en gardant ~14 px de respiration au-dessus et en
+     dessous. La barre reste transparente sur le hero : cette hauteur
+     n'ajoute donc aucun bloc opaque, seulement de l'air.
+     Tablette et desktop conservent EXACTEMENT leurs valeurs d'origine
+     (60 px / 72 px) — voir les media queries plus bas. */
+  --header-h: 5rem; /* 80px — mobile : la marque doit être lisible */
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
      Trois paliers respirants pour retrouver une lecture premium :
@@ -228,6 +236,10 @@
 
 @media (min-width: 640px) {
   :root {
+    /* Tablette : hauteur d'en-tête d'origine, inchangée. L'agrandissement
+       du logo est une optimisation TÉLÉPHONE — au-delà de 640 px, la
+       barre et le lockup restent tels qu'ils étaient. */
+    --header-h: 3.75rem; /* 60px */
     --section-y: 2.5rem; /* 40px — tablette */
   }
 }
@@ -506,6 +518,53 @@
     }
     .arc-lockup__mark img {
       max-height: 2.75rem; /* 44px */
+    }
+  }
+
+  /* ------------------------------------------------------------
+     LOCKUP « BARE » = LE LOGO DE L'EN-TÊTE.
+     Seul traitement posé à même la photographie du hero, donc seul
+     traitement recalibré ici. Le fichier n'est ni redessiné, ni
+     recadré, ni remplacé : on ne fixe QUE sa largeur, la hauteur
+     reste `auto` — le ratio d'origine (589 × 342) est donc
+     mathématiquement préservé, aucun étirement n'est possible.
+
+     Le dessin porte trois niveaux de lecture (symbole ARC + voiture,
+     « Ahmed Red Cars », filet rouge, « RENTAL CAR ») : sous ~95 px de
+     large, la ligne « RENTAL CAR » cesse d'être lisible. La cible
+     mobile est donc 105 px — reconnaissable d'un coup d'œil, et
+     toujours discret face au sélecteur de langue et au menu.
+
+     ATTENTION À L'ORDRE : ces règles viennent APRÈS les paliers
+     génériques ci-dessus (même spécificité) — elles neutralisent donc
+     `max-height` / `max-width` pour l'en-tête seul. Le pied de page et
+     le portail de signature (variante « plaque ») ne sont pas touchés.
+     ------------------------------------------------------------ */
+  .arc-lockup__mark--bare img {
+    width: 105px; /* ≈ 61 px de haut — ratio d'origine */
+    height: auto;
+    max-height: none;
+    max-width: 42vw; /* garde-fou : jamais plus de 42 % de l'écran */
+  }
+  /* Très petits téléphones (< 360 px) : on redescend au bas de la
+     fourchette (95–110 px) pour préserver l'écart avec FR/AR + ☰. */
+  @media (max-width: 359px) {
+    .arc-lockup__mark--bare img {
+      width: 96px;
+    }
+  }
+  /* Tablette et desktop : valeurs d'origine reconduites à l'identique
+     (42 px puis 44 px de haut, exprimés ici en largeur équivalente).
+     Rien ne change au-dessus de 640 px. */
+  @media (min-width: 640px) {
+    .arc-lockup__mark--bare img {
+      width: 72px; /* ≡ 42 px de haut */
+      max-width: none;
+    }
+  }
+  @media (min-width: 1280px) {
+    .arc-lockup__mark--bare img {
+      width: 76px; /* ≡ 44 px de haut */
     }
   }
 
@@ -1361,6 +1420,76 @@
   }
 
   /* ------------------------------------------------------------
+     EN-TÊTE — hauteur de LAME (visuelle) ≠ hauteur de RÉSERVE
+     (`--header-h`, qui pilote les paddings de page et reste constante).
+     Séparer les deux permet de resserrer la barre au défilement sans
+     déplacer un seul pixel de contenu : l'en-tête est `fixed`.
+     ------------------------------------------------------------ */
+  .arc-header {
+    --header-bar-h: var(--header-h);
+  }
+  .arc-header__bar {
+    height: var(--header-bar-h);
+    transition: height 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
+  }
+  /* TÉLÉPHONE UNIQUEMENT. Premier écran : 80 px, le logo respire.
+     Au défilement : 64 px et un logo de 88 px — la lame reste fine,
+     la marque reste lisible. Tablette et desktop : aucun changement. */
+  @media (max-width: 639px) {
+    .arc-header[data-compact="true"] {
+      --header-bar-h: 4rem; /* 64px */
+    }
+    .arc-header[data-compact="true"] .arc-lockup__mark--bare img {
+      width: 88px;
+    }
+    .arc-lockup__mark--bare img {
+      transition: width 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arc-header__bar,
+    .arc-lockup__mark--bare img {
+      transition: none;
+    }
+  }
+
+  /* ------------------------------------------------------------
+     VOILE D'EN-TÊTE — le seul contraste du logo.
+     Le logo reste TRANSPARENT : ni pastille, ni cadre, ni carte
+     derrière lui. C'est ce dégradé — et lui seul — qui lui donne son
+     assise. Il n'est donc jamais un rectangle noir : il démarre dense
+     au ras de l'écran puis s'efface complètement sur plus de 130 px,
+     en cinq arrêts, pour que l'œil ne puisse repérer aucune arête.
+     La photographie garde ses couleurs : le voile ne dépasse jamais
+     les deux tiers d'opacité, et seulement sur la première ligne de
+     pixels.
+     ------------------------------------------------------------ */
+  .arc-header__veil {
+    height: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 3.75rem);
+    background-image: linear-gradient(
+      180deg,
+      rgba(8, 8, 10, 0.66) 0%,
+      rgba(8, 8, 10, 0.56) 16%,
+      rgba(8, 8, 10, 0.38) 42%,
+      rgba(8, 8, 10, 0.18) 68%,
+      rgba(8, 8, 10, 0.06) 86%,
+      rgba(8, 8, 10, 0) 100%
+    );
+  }
+  /* Desktop : la lame d'origine, strictement inchangée. */
+  @media (min-width: 1024px) {
+    .arc-header__veil {
+      height: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem);
+      background-image: linear-gradient(
+        180deg,
+        rgba(8, 8, 10, 0.9) 0%,
+        rgba(8, 8, 10, 0.62) 52%,
+        rgba(8, 8, 10, 0) 100%
+      );
+    }
+  }
+
+  /* ------------------------------------------------------------
      HERO — voile, vignette et contre-jour.
      Le voile n'est pas un aplat : c'est un dégradé à quatre arrêts,
      plus dense en haut (sous l'en-tête) et en bas (sous la lame de
@@ -1369,14 +1498,21 @@
      La vignette ferme les coins ; le contre-jour redresse le contraste
      du titre, sans former de tache.
      ------------------------------------------------------------ */
+  /* MOBILE / TABLETTE — le voile d'en-tête (`.arc-header__veil`) prend
+     désormais à sa charge le contraste du logo et de la navigation : le
+     scrim peut donc RENDRE de la lumière à la photographie. Le haut
+     passe de 0,52 à 0,34 (les deux calques se composent : ~0,78 sur la
+     toute première ligne, là où vit le logo, ~0,22 au centre, là où
+     vivent l'arche et le ciel). L'assise basse est allégée elle aussi :
+     les voitures gardent leurs reflets et leurs phares. */
   .hero-scrim {
     background-image: linear-gradient(
       180deg,
-      rgba(8, 8, 10, 0.52) 0%,
-      rgba(8, 8, 10, 0.3) 26%,
-      rgba(8, 8, 10, 0.24) 52%,
+      rgba(8, 8, 10, 0.34) 0%,
+      rgba(8, 8, 10, 0.26) 26%,
+      rgba(8, 8, 10, 0.22) 52%,
       rgba(8, 8, 10, 0.3) 74%,
-      rgba(8, 8, 10, 0.52) 100%
+      rgba(8, 8, 10, 0.46) 100%
     );
   }
   @media (min-width: 1024px) {
@@ -1970,6 +2106,24 @@
     background-size: cover;
     background-position: center 42%;
     background-repeat: no-repeat;
+  }
+  /* ------------------------------------------------------------
+     CADRAGE TÉLÉPHONE — composé, jamais « centré par défaut ».
+     L'échelle de 1,1 (marge de parallaxe) recadre l'image : c'est son
+     ORIGINE qui décide de ce qui part. Posée à 68 % de la hauteur, elle
+     prélève la coupe en HAUT (le mur ornementé, qui sinon écrase tout
+     l'écran) et rend le BAS : les deux berlines restent entières,
+     pavé compris, au-dessus du bord de la carte de réservation.
+     Cadrage résultant : ~8 % → ~95 % de la photographie portrait.
+       · l'arche et son ouverture restent derrière la typographie,
+       · les voitures tiennent la bande basse,
+       · rien n'est étiré : seul le point de fuite du recadrage change.
+     ------------------------------------------------------------ */
+  @media (max-width: 639px) {
+    .hero-media {
+      transform-origin: center 68%;
+      background-position: center 56%;
+    }
   }
   @media (min-width: 1024px) {
     .hero-media {

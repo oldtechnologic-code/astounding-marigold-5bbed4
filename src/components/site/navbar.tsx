@@ -86,7 +86,14 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const solid = scrolled || open || forceSolid;
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-safe">
+    <header
+      className="arc-header fixed inset-x-0 top-0 z-50 pt-safe"
+      /* Au premier écran, la barre offre au logo toute sa place (80 px
+         sur téléphone). Dès que la page défile, elle se resserre : la
+         lame d'encre reste une lame, jamais un bloc. Purement visuel —
+         l'en-tête est `fixed`, donc aucun contenu ne se déplace. */
+      data-compact={scrolled && !forceSolid ? "true" : undefined}
+    >
       {/* Filet de marque : UNE seule ligne rouge, la signature ARC,
           visible en permanence en haut de l'écran. */}
       <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
@@ -96,13 +103,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
       <div
         aria-hidden="true"
         className={cn(
-          "absolute inset-x-0 top-0 -z-10 h-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1.5rem)] transition-opacity duration-300",
+          "arc-header__veil absolute inset-x-0 top-0 -z-10 transition-opacity duration-300",
           solid ? "opacity-0" : "opacity-100",
         )}
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(8,8,10,0.9) 0%, rgba(8,8,10,0.62) 52%, rgba(8,8,10,0) 100%)",
-        }}
       />
       <div
         className={cn(
@@ -112,8 +115,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
             : "border-b border-transparent bg-transparent",
         )}
       >
-        <div className="mx-auto flex h-[var(--header-h)] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
-          {/* — Marque : le lockup officiel, posé sur l'encre de la barre. — */}
+        {/* Gouttière mobile portée à 20 px (au lieu de 16) : le logo se
+            décolle franchement du bord, et l'écart avec FR/AR + ☰ reste
+            lisible comme une SÉPARATION, pas comme un tassement.
+            Au-delà de 640 px, les gouttières d'origine reprennent. */}
+        <div className="arc-header__bar mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:gap-3 sm:px-6 lg:px-8">
+          {/* — Marque : le lockup officiel, posé à même la scène. Aucun
+              texte de marque à côté : le logo EST l'identité. — */}
           <BrandLockup variant="bare" name={agency?.name} />
 
           {/* Navigation desktop */}
@@ -214,7 +222,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
       {open && (
         <div
           id="arc-mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[calc(var(--header-h)+env(safe-area-inset-top,0px)+2px)] z-40 overflow-y-auto overscroll-contain bg-ink lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[calc(var(--header-bar-h)+env(safe-area-inset-top,0px)+2px)] z-40 overflow-y-auto overscroll-contain bg-ink lg:hidden"
         >
           <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
 
