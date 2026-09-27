@@ -3003,13 +3003,13 @@
    VOTRE VOYAGE COMMENCE ICI — découvrir, affiner, choisir.
    ------------------------------------------------------------
    LA SECTION EST CLAIRE, ET ELLE L'ASSUME. La photographie vit dans
-   les quatre intentions de voyage ; partout ailleurs le fond reste un
-   ivoire chaud — blanc → ivoire → blanc, donc un raccord invisible
-   avec les sections voisines, qui sont blanches elles aussi. La
-   typographie est en charbon, et le bordeaux n'apparaît QUE là où il
-   informe : un choix retenu, l'action principale, la signature du
-   panneau. Le champagne reste ce qu'il est partout ailleurs — un
-   filet, jamais un aplat.
+   les quatre intentions de voyage ; partout ailleurs le fond reste
+   le BLANC UNIQUE du site (var(--color-background)) — le même fond
+   que les sections voisines, donc un raccord invisible de bout en
+   bout. La typographie est en charbon, et le bordeaux n'apparaît
+   QUE là où il informe : un choix retenu, l'action principale, la
+   signature du panneau. Le champagne reste ce qu'il est partout
+   ailleurs — un filet, jamais un aplat.
 
    MOBILE D'ABORD. Aucune largeur fixe : que des grilles `minmax(0,…)`
    et des `min-width:0`, donc rien ne peut déborder horizontalement,
@@ -3022,10 +3022,7 @@
 .arc-advisor {
   position: relative;
   padding-block: clamp(1.4rem, 4.4vw, 2.75rem);
-  background:
-    radial-gradient(120% 66% at 4% 0%, rgba(201, 164, 76, 0.09), transparent 62%),
-    radial-gradient(96% 58% at 100% 4%, rgba(128, 18, 34, 0.05), transparent 58%),
-    linear-gradient(180deg, #ffffff 0%, #fdfaf4 26%, #fbf6ee 74%, #ffffff 100%);
+  background: var(--color-background);
 }
 
 /* --- 1 · LE CHAPITRE ---------------------------------------
