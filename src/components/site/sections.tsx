@@ -23,7 +23,7 @@ import promoBannerBg from "@public/banners/reservations-bg.jpg";
 import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
-import brandLogo from "@public/new-logo.png";
+import brandLogo from "@public/new-logo-clean-ondark.png";
 // Photo officielle de la flotte 2026 (section « Nos véhicules ») : les cinq
 // véhicules de l'agence — Opel Corsa grise, Peugeot noire, Peugeot grise,
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
