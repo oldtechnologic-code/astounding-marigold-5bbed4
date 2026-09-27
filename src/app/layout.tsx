@@ -25,7 +25,7 @@ import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
-import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
+import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
 import { getAgency } from "@/lib/repo";
 
 const siteName = OFFICIAL_BRAND_NAME;
@@ -101,7 +101,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   "@type": "AutoRental",
                   name: agency.name,
                   url: siteUrl,
-                  logo: `${siteUrl}/ahmed-red-cars-logo-opaque.png`,
+                  logo: PUBLIC_LOGO_URL,
                   telephone: agency.phone,
                   email: agency.email,
                   address: {

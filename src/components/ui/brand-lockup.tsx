@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import newLogo from "@public/ahmed-red-cars-logo-transparent.png";
-import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
+import { PUBLIC_LOGO_URL, OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 /**
@@ -58,7 +57,7 @@ export function BrandLockup({
         )}
       >
         <Image
-          src={newLogo}
+          src={PUBLIC_LOGO_URL}
           alt="Ahmed Red Cars — logo voiture rouge"
           priority={priority}
           loading={priority ? "eager" : "lazy"}
