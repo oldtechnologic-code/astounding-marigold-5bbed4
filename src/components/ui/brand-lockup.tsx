@@ -10,8 +10,10 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (symbole + lettrage « Ahmed Red Cars »).
  *
- * Le fichier PNG transparent porte le symbole carrosserie bordeaux / carbone
- * et le lettrage de marque. Deux traitements :
+ * Le fichier PNG transparent (issu de « logonow.png ») porte la carrosserie
+ * bordeaux et le lettrage de marque CLAIR : lisible posé directement sur
+ * l'encre — le site ne montre le logo que sur des surfaces sombres
+ * (voile d'en-tête, pastille noire, photographies). Deux traitements :
  *
  *   · `bare`   — posé directement sur l'encre (en-tête, pied de page).
  *   · `plaque` — sur une pastille d'encre, pour les fonds clairs
