@@ -39,6 +39,10 @@ export function Navbar({ agency }: { agency?: Agency }) {
     () => [
       { href: "/vehicules", label: t.nav.fleet },
       { href: "/services", label: t.nav.services },
+      // Lien B2B : ancre de la section « Solutions Mobilité Pro » de la
+      // page d'accueil. Depuis une autre page, Next y ramène ; depuis
+      // l'accueil, le navigateur défile en douceur (scroll-behavior).
+      { href: "/#pro", label: t.nav.pro },
       { href: "/a-propos", label: t.nav.about },
       { href: "/contact", label: t.nav.contact },
     ],
@@ -232,6 +236,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
                 <Link
                   key={l.href}
                   href={l.href}
+                  /* Sur l'accueil, un lien d'ancre (#pro) ne change pas de
+                     route : le panneau doit donc se refermer au clic. */
+                  onClick={() => setOpen(false)}
                   className="fade-up group flex min-h-[62px] items-center justify-between gap-4 border-b border-white/[0.07]"
                   style={{ "--d": `${i * 45}ms` } as CSSProperties}
                   aria-current={isActive(l.href) ? "page" : undefined}
