@@ -54,6 +54,7 @@ export function BrandLockup({
         className={cn(
           "arc-lockup__mark",
           variant === "plaque" && "arc-lockup__mark--plaque",
+          variant === "bare" && "arc-lockup__mark--bare",
         )}
       >
         <Image
@@ -62,7 +63,11 @@ export function BrandLockup({
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}
-          sizes="(max-width: 480px) 168px, 224px"
+          /* Largeurs RÉELLES d'affichage (cf. `.arc-lockup__mark--bare`
+             et `.arc-lockup__mark`) : le navigateur choisit le bon
+             candidat du srcSet au lieu de télécharger trop large.
+             Le fichier lui-même est inchangé. */
+          sizes="(max-width: 359px) 96px, (max-width: 639px) 105px, 120px"
         />
       </span>
     </Link>

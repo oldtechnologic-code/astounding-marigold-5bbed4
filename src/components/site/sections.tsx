@@ -238,7 +238,12 @@ export function Hero() {
             decoding="async"
             fetchPriority="high"
             loading="eager"
-            className="hero-media__frame absolute inset-0 h-full w-full object-cover object-center lg:object-[50%_45%] xl:object-[50%_48%]"
+            /* Cadrage téléphone COMPOSÉ (jamais « center » générique) :
+               le point d'ancrage descend à 56 % pour que le pavé et les
+               deux berlines restent entiers sous la typographie — la
+               coupe est prise en haut, sur le mur ornementé. Les valeurs
+               desktop d'origine (lg / xl) sont conservées telles quelles. */
+            className="hero-media__frame absolute inset-0 h-full w-full object-cover object-[50%_56%] lg:object-[50%_45%] xl:object-[50%_48%]"
           />
         </picture>
       </div>
