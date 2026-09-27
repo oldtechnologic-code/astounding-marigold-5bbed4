@@ -8,6 +8,7 @@ import {
   AdvantagesSection,
   TravelAdvisorSection,
   PickupSection,
+  ProSection,
   ProcessSection,
   TestimonialsSection,
   FaqSection,
@@ -59,6 +60,7 @@ export default async function HomePage() {
       <SignatureSection />
       <AdvantagesSection />
       <TravelAdvisorSection vehicles={vehicles} />
+      <ProSection />
       <ProcessSection />
       <TestimonialsSection />
       <FaqSection />

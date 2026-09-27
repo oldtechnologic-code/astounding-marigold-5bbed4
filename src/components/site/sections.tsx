@@ -49,6 +49,8 @@ import {
   Crown,
   Fuel,
   Gem,
+  FileText,
+  Handshake,
   Headset,
   ListChecks,
   Luggage,
@@ -67,6 +69,7 @@ import {
   Users,
   UsersRound,
   Wallet,
+  Zap,
 } from "lucide-react";
 import { advantages, bookingProcess } from "@/lib/content";
 import { FleetSearchForm } from "@/components/site/fleet-search";
@@ -1873,6 +1876,91 @@ export function PickupSection() {
         <Reveal variant="lead" className="min-w-0">
           <PickupSelector />
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
+// ESPACE PRO — une lame sombre autonome, placée juste avant le
+// parcours « Comment ça marche ». Sur téléphone, elle occupe exactement
+// un viewport dynamique et garde l'intégralité de son contenu visible.
+// ============================================================
+const proBenefits = [
+  {
+    icon: Zap,
+    title: "Court & Moyen terme",
+    description: "De 1 jour à 12 mois sans engagement long terme.",
+  },
+  {
+    icon: FileText,
+    title: "Facturation centralisée",
+    description: "Loyers 100% déductibles avec TVA détaillée.",
+  },
+  {
+    icon: Handshake,
+    title: "Service VIP & Livraison",
+    description: "Livraison sur site / aéroport & assistance 7j/7.",
+  },
+] as const;
+
+export function ProSection() {
+  const whatsappMessage = encodeURIComponent(
+    "Bonjour Ahmed Red Cars, je souhaite un devis professionnel pour mon entreprise.",
+  );
+
+  return (
+    <section
+      aria-labelledby="pro-title"
+      className="relative flex h-[100dvh] min-h-[30rem] overflow-hidden bg-[radial-gradient(circle_at_85%_15%,rgba(220,38,38,0.22),transparent_34%),linear-gradient(145deg,#450a0a_0%,#0a0a0a_48%,#000_100%)] text-white sm:h-auto sm:min-h-0 sm:py-16 lg:py-24"
+    >
+      <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.035)_1px,transparent_1px)] [background-size:32px_32px]" />
+
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col justify-center px-4 py-3 sm:px-6 sm:py-0 lg:px-8">
+        <div className="mx-auto w-full max-w-5xl">
+          <div className="inline-flex items-center gap-2 rounded-full border border-red-500/35 bg-red-950/70 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-red-100 backdrop-blur-sm sm:text-xs">
+            <Briefcase className="h-3.5 w-3.5 text-red-400" aria-hidden="true" />
+            Espace Entreprises &amp; Pro
+          </div>
+
+          <div className="mt-[clamp(.65rem,2.2dvh,1.5rem)] sm:max-w-3xl">
+            <h2 id="pro-title" className="font-display text-[clamp(1.65rem,8vw,2.35rem)] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-5xl lg:text-6xl">
+              Solutions Mobilité <span className="text-red-500">Pro</span> à Rabat
+            </h2>
+            <p className="mt-2 text-[clamp(.82rem,3.7vw,1rem)] leading-snug text-neutral-300 sm:mt-4 sm:text-lg">
+              Optimisez les déplacements de vos collaborateurs.
+            </p>
+          </div>
+
+          <div className="mt-[clamp(.65rem,2.3dvh,1.5rem)] grid gap-[clamp(.4rem,1.2dvh,.75rem)] sm:grid-cols-3 sm:gap-4">
+            {proBenefits.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.055] p-[clamp(.55rem,1.6dvh,.85rem)] backdrop-blur-sm sm:block sm:p-5">
+                <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-600 text-white shadow-[0_8px_24px_rgba(220,38,38,.24)] sm:h-10 sm:w-10">
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0 sm:mt-4">
+                  <h3 className="text-[clamp(.76rem,3.4vw,.9rem)] font-bold leading-tight text-white sm:text-base">{title}</h3>
+                  <p className="mt-0.5 text-[clamp(.65rem,2.8vw,.75rem)] leading-[1.35] text-neutral-400 sm:mt-2 sm:text-sm">{description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="mt-[clamp(.7rem,2.4dvh,1.75rem)] sm:flex sm:items-center sm:gap-5">
+            <a
+              href={`https://wa.me/212661412759?text=${whatsappMessage}`}
+              target="_blank"
+              rel="noreferrer"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-2.5 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(220,38,38,.3)] transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-500 sm:w-auto sm:min-w-72 sm:py-3.5 sm:text-base"
+            >
+              Demander un Devis Pro
+              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+            <p className="mt-2 text-center text-[10px] font-medium tracking-wide text-neutral-400 sm:mt-0 sm:text-start sm:text-xs">
+              <span className="text-red-400">✓</span> Réponse sous 2h <span className="mx-1 text-neutral-600">•</span> <span className="text-red-400">✓</span> Sans engagement
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );
