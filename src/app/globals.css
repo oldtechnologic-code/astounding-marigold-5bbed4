@@ -540,15 +540,17 @@
      LOCKUP « BARE » = LE LOGO DE L'EN-TÊTE.
      Seul traitement posé à même la photographie du hero, donc seul
      traitement recalibré ici. Le fichier n'est ni redessiné, ni
-     recadré, ni remplacé : on ne fixe QUE sa largeur, la hauteur
-     reste `auto` — le ratio d'origine (589 × 342) est donc
+     étiré : on ne fixe QUE sa HAUTEUR, la largeur reste `auto` — le
+     ratio intrinsèque du fichier (1600 × 885, soit ≈ 1,81:1) est donc
      mathématiquement préservé, aucun étirement n'est possible.
 
-     Le dessin porte trois niveaux de lecture (symbole ARC + voiture,
-     « Ahmed Red Cars », filet rouge, « RENTAL CAR ») : sous ~95 px de
-     large, la ligne « RENTAL CAR » cesse d'être lisible. La cible
-     mobile est donc 105 px — reconnaissable d'un coup d'œil, et
-     toujours discret face au sélecteur de langue et au menu.
+     Le dessin porte deux niveaux de lecture (le coupé rouge de face,
+     puis « AHMED RED CARS » + « PREMIUM AUTOMOTIVE EXPERIENCE »). Comme
+     le mot-symbole est désormais posé sous la voiture, c'est la HAUTEUR
+     qui gouverne la lisibilité : la cible mobile est 34–38 px, montée à
+     42 px sur grand téléphone / tablette et 46 px sur desktop —
+     reconnaissable d'un coup d'œil, et toujours discret face au
+     sélecteur de langue et au menu.
 
      ATTENTION À L'ORDRE : ces règles viennent APRÈS les paliers
      génériques ci-dessus (même spécificité) — elles neutralisent donc
@@ -556,30 +558,28 @@
      le portail de signature (variante « plaque ») ne sont pas touchés.
      ------------------------------------------------------------ */
   .arc-lockup__mark--bare img {
-    width: 118px; /* ≈ 43 px de haut — ratio 869/315 (2,76:1) */
-    height: auto;
+    width: auto;
+    height: 34px; /* ratio ≈ 1,81:1 (1600 × 885) */
     max-height: none;
-    max-width: 42vw; /* garde-fou : jamais plus de 42 % de l'écran */
+    max-width: 46vw; /* garde-fou : jamais plus de 46 % de l'écran */
   }
-  /* Très petits téléphones (< 360 px) : on redescend au bas de la
-     fourchette (95–110 px) pour préserver l'écart avec FR/AR + ☰. */
-  @media (max-width: 359px) {
+  /* Téléphones standards (≥ 360 px) : la marque respire un peu plus. */
+  @media (min-width: 360px) {
     .arc-lockup__mark--bare img {
-      width: 102px;
+      height: 38px;
     }
   }
-  /* Tablette et desktop : valeurs d'origine reconduites à l'identique
-     (42 px puis 44 px de haut, exprimés ici en largeur équivalente).
-     Rien ne change au-dessus de 640 px. */
-  @media (min-width: 640px) {
+  /* Grand téléphone / tablette : on relâche le garde-fou en vw. */
+  @media (min-width: 480px) {
     .arc-lockup__mark--bare img {
-      width: 116px; /* ≡ 42 px de haut */
+      height: 42px;
       max-width: none;
     }
   }
+  /* Desktop : hauteur maximale de l'en-tête. */
   @media (min-width: 1280px) {
     .arc-lockup__mark--bare img {
-      width: 124px; /* ≡ 45 px de haut */
+      height: 46px;
     }
   }
 
@@ -1506,17 +1506,18 @@
     transition: height 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
   }
   /* TÉLÉPHONE UNIQUEMENT. Premier écran : 80 px, le logo respire.
-     Au défilement : 64 px et un logo de 105 px — la lame reste fine,
-     la marque reste lisible. Tablette et desktop : aucun changement. */
+     Au défilement : 64 px et un logo de 32 px de haut — la lame reste
+     fine, la marque reste lisible. Tablette et desktop : aucun
+     changement. */
   @media (max-width: 639px) {
     .arc-header[data-compact="true"] {
       --header-bar-h: 4rem; /* 64px */
     }
     .arc-header[data-compact="true"] .arc-lockup__mark--bare img {
-      width: 105px; /* ≈ 38 px de haut */
+      height: 32px; /* en-tête compacte au défilement */
     }
     .arc-lockup__mark--bare img {
-      transition: width 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
+      transition: height 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
     }
   }
   @media (prefers-reduced-motion: reduce) {

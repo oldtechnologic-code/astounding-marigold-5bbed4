@@ -1003,8 +1003,8 @@ export function PromoBanner() {
               <Image
                 src={brandLogo}
                 alt="Ahmed Red Cars"
-                width={869}
-                height={315}
+                width={1600}
+                height={885}
                 sizes="85px"
                 className="promo-el h-[30px] w-auto"
                 style={promoDelay(300)}
@@ -1044,8 +1044,8 @@ export function PromoBanner() {
             <Image
               src={brandLogo}
               alt="Ahmed Red Cars"
-              width={869}
-              height={315}
+              width={1600}
+              height={885}
               className="h-[28px] w-auto"
             />
           </div>

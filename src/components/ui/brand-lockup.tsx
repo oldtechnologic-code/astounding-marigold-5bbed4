@@ -10,8 +10,8 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (symbole + lettrage « Ahmed Red Cars »).
  *
- * Le fichier PNG transparent (issu de « logonow.png ») porte la carrosserie
- * bordeaux et le lettrage de marque CLAIR : lisible posé directement sur
+ * Le fichier PNG 32 bits transparent (1600 × 885, coupé rouge de face) porte
+ * la carrosserie rouge et le lettrage de marque CLAIR : lisible posé sur
  * l'encre — le site ne montre le logo que sur des surfaces sombres
  * (voile d'en-tête, pastille noire, photographies). Deux traitements :
  *
@@ -63,7 +63,7 @@ export function BrandLockup({
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}
-          sizes="(max-width: 359px) 96px, (max-width: 639px) 105px, 120px"
+          sizes="(max-width: 359px) 62px, (max-width: 639px) 76px, 85px"
         />
       </span>
     </Link>
