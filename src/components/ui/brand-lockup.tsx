@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import newLogo from "@public/new-logo.png";
+import newLogo from "@public/new-logo-clean-ondark.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
