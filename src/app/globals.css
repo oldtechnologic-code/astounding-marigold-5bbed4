@@ -556,7 +556,7 @@
      le portail de signature (variante « plaque ») ne sont pas touchés.
      ------------------------------------------------------------ */
   .arc-lockup__mark--bare img {
-    width: 105px; /* ≈ 61 px de haut — ratio d'origine */
+    width: 118px; /* ≈ 43 px de haut — ratio 869/315 (2,76:1) */
     height: auto;
     max-height: none;
     max-width: 42vw; /* garde-fou : jamais plus de 42 % de l'écran */
@@ -565,7 +565,7 @@
      fourchette (95–110 px) pour préserver l'écart avec FR/AR + ☰. */
   @media (max-width: 359px) {
     .arc-lockup__mark--bare img {
-      width: 96px;
+      width: 102px;
     }
   }
   /* Tablette et desktop : valeurs d'origine reconduites à l'identique
@@ -573,13 +573,13 @@
      Rien ne change au-dessus de 640 px. */
   @media (min-width: 640px) {
     .arc-lockup__mark--bare img {
-      width: 72px; /* ≡ 42 px de haut */
+      width: 116px; /* ≡ 42 px de haut */
       max-width: none;
     }
   }
   @media (min-width: 1280px) {
     .arc-lockup__mark--bare img {
-      width: 76px; /* ≡ 44 px de haut */
+      width: 124px; /* ≡ 45 px de haut */
     }
   }
 
@@ -1506,14 +1506,14 @@
     transition: height 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
   }
   /* TÉLÉPHONE UNIQUEMENT. Premier écran : 80 px, le logo respire.
-     Au défilement : 64 px et un logo de 88 px — la lame reste fine,
+     Au défilement : 64 px et un logo de 105 px — la lame reste fine,
      la marque reste lisible. Tablette et desktop : aucun changement. */
   @media (max-width: 639px) {
     .arc-header[data-compact="true"] {
       --header-bar-h: 4rem; /* 64px */
     }
     .arc-header[data-compact="true"] .arc-lockup__mark--bare img {
-      width: 142px; /* ≈ 50 px de haut */
+      width: 105px; /* ≈ 38 px de haut */
     }
     .arc-lockup__mark--bare img {
       transition: width 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));

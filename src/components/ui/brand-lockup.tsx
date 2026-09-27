@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { PUBLIC_LOGO_URL, OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
+import brandLogo from "@public/ahmed-red-cars-logo.png";
+import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,14 +10,12 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (symbole + lettrage « Ahmed Red Cars »).
  *
- * Le fichier PNG porte simultanément du blanc (lettrage), du rouge
- * (le lettrage rouge + la voiture) et du noir (filets d'ombrage) : le
- * dessin exige donc un fond SOMBRE pour se lire entièrement. Deux
- * traitements et rien d'autre :
+ * Le fichier PNG transparent porte le symbole carrosserie bordeaux / carbone
+ * et le lettrage de marque. Deux traitements :
  *
  *   · `bare`   — posé directement sur l'encre (en-tête, pied de page).
- *   · `plaque` — sur une pastille d'encre, pour les rares fonds clairs
- *                (portail de signature).
+ *   · `plaque` — sur une pastille d'encre, pour les fonds clairs
+ *                (portail de signature, pied de page).
  *
  * Aucune variante arbitraire, aucun recadrage, aucun étirement :
  * largeur et hauteur automatiques bornées par max-height / max-width
@@ -57,15 +56,11 @@ export function BrandLockup({
         )}
       >
         <Image
-          src={PUBLIC_LOGO_URL}
+          src={brandLogo}
           alt="Ahmed Red Cars — logo voiture rouge"
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}
-          /* Largeurs RÉELLES d'affichage (cf. `.arc-lockup__mark--bare`
-             et `.arc-lockup__mark`) : le navigateur choisit le bon
-             candidat du srcSet au lieu de télécharger trop large.
-             Le fichier lui-même est inchangé. */
           sizes="(max-width: 359px) 96px, (max-width: 639px) 105px, 120px"
         />
       </span>
