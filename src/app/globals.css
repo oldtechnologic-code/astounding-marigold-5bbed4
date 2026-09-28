@@ -560,21 +560,27 @@
      ------------------------------------------------------------ */
   .arc-lockup__mark--bare img {
     width: auto;
-    height: 34px; /* ratio ≈ 2,32:1 (1400 × 604) */
+    height: 44px; /* mobile +30 % (34 → 44) — ratio ≈ 2,32:1 conservé */
     max-height: none;
-    max-width: 46vw; /* garde-fou : jamais plus de 46 % de l'écran */
+    max-width: 60vw; /* garde-fou élargi : le logo agrandi n'est jamais rogné */
   }
   /* Téléphones standards (≥ 360 px) : la marque respire un peu plus. */
   @media (min-width: 360px) {
     .arc-lockup__mark--bare img {
-      height: 38px;
+      height: 49px; /* +30 % (38 → 49) */
     }
   }
   /* Grand téléphone / tablette : on relâche le garde-fou en vw. */
   @media (min-width: 480px) {
     .arc-lockup__mark--bare img {
-      height: 42px;
+      height: 55px; /* +30 % (42 → 55) */
       max-width: none;
+    }
+  }
+  /* Desktop : taille d'origine préservée (inchangée). */
+  @media (min-width: 1024px) {
+    .arc-lockup__mark--bare img {
+      height: 42px;
     }
   }
   /* Desktop : hauteur maximale de l'en-tête. */
@@ -1515,7 +1521,7 @@
       --header-bar-h: 4rem; /* 64px */
     }
     .arc-header[data-compact="true"] .arc-lockup__mark--bare img {
-      height: 32px; /* en-tête compacte au défilement */
+      height: 42px; /* en-tête compacte au défilement — +30 % (32 → 42) */
     }
     .arc-lockup__mark--bare img {
       transition: height 300ms var(--ease-soft, cubic-bezier(0.2, 0.8, 0.2, 1));
