@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/lastfast.png";
+import brandLogo from "@public/lastfast-clean.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -12,7 +12,20 @@ import { cn } from "@/lib/utils";
  *
  * Le fichier PNG 32 bits transparent (1774 × 887, coupé rouge de profil
  * frappé du monogramme « RC ») porte la carrosserie rouge et le lettrage
- * de marque CHROMÉ : lisible posé sur
+ * de marque CHROMÉ.
+ *
+ * ⚠ FICHIER : `lastfast-clean.png` — c'est `lastfast.png` DONT ON A
+ * SEULEMENT EFFACÉ la baseline secondaire « PREMIUM AUTOMOTIVE
+ * EXPERIENCE » (lignes 779 → 886 du fichier source). Rien d'autre n'a
+ * bougé : toile identique (1774 × 887), donc MÊME dessin, MÊMES
+ * couleurs, MÊMES proportions, MÊME taille et MÊME position à l'écran
+ * que l'ancien fichier — les pixels au-dessus de la ligne 779 sont
+ * strictement identiques (diff binaire = 0). Motif : à 44–55 px de
+ * haut sur téléphone, cette baseline ne mesurait plus que ~2 px et ne
+ * se lisait plus — elle n'ajoutait qu'une bavure grise sous le
+ * lettrage. `lastfast.png` reste dans `public/` pour référence.
+ *
+ * Le lettrage est lisible posé sur
  * l'encre — le site ne montre le logo que sur des surfaces sombres
  * (voile d'en-tête, pastille noire, photographies). Deux traitements :
  *

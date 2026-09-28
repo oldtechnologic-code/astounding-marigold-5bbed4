@@ -590,6 +590,47 @@
     }
   }
 
+  /* ------------------------------------------------------------
+     ASSISE PHOTOGRAPHIQUE DU LOGO — TÉLÉPHONE / TABLETTE UNIQUEMENT.
+
+     Sur le premier écran mobile, le logo est posé À MÊME la
+     photographie : une arche mauresque dont les zelliges et les stucs
+     sont extrêmement détaillés. Le voile d'en-tête suffisait au
+     contraste, pas à la PROFONDEUR : le dessin restait « collé » sur
+     l'image, comme un autocollant.
+
+     On n'ajoute donc RIEN de graphique — ni pastille, ni cadre, ni
+     dégradé, ni halo coloré. Uniquement l'ombre portée qu'aurait un
+     objet réel posé devant le mur : trois `drop-shadow` empilés, qui
+     suivent EXACTEMENT le canal alpha du PNG (aucune boîte, aucun
+     rectangle possible — c'est la silhouette du logo qui porte
+     l'ombre, pas son cadre).
+
+       · 18 px / 16 %  — le halo large, sans direction : il éteint d'un
+                         souffle le détail du zellige tout autour du
+                         dessin. C'est lui qui « décolle » le logo.
+       · 10 px / 24 %  — l'ombre portée, très légèrement tombante (2 px).
+       ·  2 px / 28 %  — l'ombre de contact, qui scelle le bord du
+                         lettrage chromé et des liserés rouges.
+
+     Total ≈ un quart de noir au plus dense, étalé sur 18 px : à taille
+     réelle l'œil ne voit pas d'ombre, il voit un logo qui appartient à
+     la photo. Le fichier n'est pas retouché, sa transparence est
+     conservée, aucune dimension ne change (un filtre ne réserve pas de
+     place dans le flux) : FR/AR, ☰, hero, titres et espacements sont
+     strictement intacts.
+
+     Desktop (≥ 1024 px) : non concerné — le voile d'en-tête y est déjà
+     à 0,90 d'opacité, la lame d'origine reste telle quelle.
+     ------------------------------------------------------------ */
+  @media (max-width: 1023px) {
+    .arc-lockup__mark--bare img {
+      filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.16))
+        drop-shadow(0 2px 10px rgba(0, 0, 0, 0.24))
+        drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28));
+    }
+  }
+
   /* Surface carte premium (fonds clairs) */
   .panel {
     background-color: var(--color-surface);
