@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/lastbefor.png";
+import brandLogo from "@public/lastfast.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
