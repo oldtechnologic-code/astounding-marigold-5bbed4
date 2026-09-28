@@ -64,7 +64,7 @@ export function BrandLockup({
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}
-          sizes="(max-width: 359px) 62px, (max-width: 639px) 76px, 85px"
+          sizes="(max-width: 359px) 104px, (max-width: 639px) 116px, 130px"
         />
       </span>
     </Link>
