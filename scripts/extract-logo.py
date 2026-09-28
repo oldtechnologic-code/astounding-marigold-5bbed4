@@ -10,7 +10,9 @@ transparent :
      contres de lettres deviennent transparents aussi,
   4. adoucit les contours (rampe d'alpha sur ~2 px + dé-prémultiplication des
      couleurs) pour aucun halo blanc sur fond sombre,
-  5. recadre au contenu et exporte en PNG RGBA.
+  5. recadre au contenu et exporte en PNG RGBA,
+  6. réapplique le lockup typographique léger via
+     `scripts/redesign-logo-typography.py`.
 """
 import numpy as np
 from scipy import ndimage
@@ -108,3 +110,8 @@ subprocess.run(["convert", "-size", f"{w}x{h}", "-depth", "8", "RGBA:-", "-strip
                 OUT],
                input=out.tobytes(), check=True)
 print("OK ->", OUT)
+
+# L'extraction restaure d'abord l'illustration source complète. On réapplique
+# ensuite systématiquement le mot-symbole officiel afin qu'une régénération ne
+# réintroduise jamais l'ancien lettrage 3D.
+subprocess.run([sys.executable, "scripts/redesign-logo-typography.py"], check=True)
