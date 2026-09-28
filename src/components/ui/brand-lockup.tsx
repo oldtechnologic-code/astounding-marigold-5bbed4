@@ -10,8 +10,9 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (symbole + lettrage « Ahmed Red Cars »).
  *
- * Le fichier PNG 32 bits transparent (1600 × 885, coupé rouge de face) porte
- * la carrosserie rouge et le lettrage de marque CLAIR : lisible posé sur
+ * Le fichier PNG 32 bits transparent (1400 × 604, coupé rouge de profil
+ * frappé du monogramme « RC ») porte la carrosserie rouge et le lettrage
+ * de marque CHROMÉ : lisible posé sur
  * l'encre — le site ne montre le logo que sur des surfaces sombres
  * (voile d'en-tête, pastille noire, photographies). Deux traitements :
  *

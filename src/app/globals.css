@@ -541,11 +541,12 @@
      Seul traitement posé à même la photographie du hero, donc seul
      traitement recalibré ici. Le fichier n'est ni redessiné, ni
      étiré : on ne fixe QUE sa HAUTEUR, la largeur reste `auto` — le
-     ratio intrinsèque du fichier (1600 × 885, soit ≈ 1,81:1) est donc
+     ratio intrinsèque du fichier (1400 × 604, soit ≈ 2,32:1) est donc
      mathématiquement préservé, aucun étirement n'est possible.
 
-     Le dessin porte deux niveaux de lecture (le coupé rouge de face,
-     puis « AHMED RED CARS » + « PREMIUM AUTOMOTIVE EXPERIENCE »). Comme
+     Le dessin porte deux niveaux de lecture (le coupé rouge de profil
+     frappé du monogramme « RC », puis « AHMED RED CARS » +
+     « PREMIUM AUTOMOTIVE EXPERIENCE »). Comme
      le mot-symbole est désormais posé sous la voiture, c'est la HAUTEUR
      qui gouverne la lisibilité : la cible mobile est 34–38 px, montée à
      42 px sur grand téléphone / tablette et 46 px sur desktop —
@@ -559,7 +560,7 @@
      ------------------------------------------------------------ */
   .arc-lockup__mark--bare img {
     width: auto;
-    height: 34px; /* ratio ≈ 1,81:1 (1600 × 885) */
+    height: 34px; /* ratio ≈ 2,32:1 (1400 × 604) */
     max-height: none;
     max-width: 46vw; /* garde-fou : jamais plus de 46 % de l'écran */
   }
