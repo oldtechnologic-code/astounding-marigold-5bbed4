@@ -12,10 +12,11 @@ import { cn } from "@/lib/utils";
  *
  * Le fichier PNG 32 bits transparent (1888 × 965) porte le coupé rouge de
  * profil et le mot-symbole posé sous la voiture : « AHMED » et « CARS » en
- * lettrage chromé clair, « RED » en rouge de marque, signature grise en
- * dessous. Le lettrage chromé et la carrosserie rouge se lisent posés sur
- * l'encre — le site ne montre le logo que sur des surfaces sombres
- * (voile d'en-tête, pastille noire, photographies). Deux traitements :
+ * Montserrat Light blanc argenté, « RED » en rouge de marque, puis la ligne
+ * secondaire « LOCATION DE VOITURES ». Le lettrage clair et la carrosserie
+ * rouge se lisent posés sur l'encre — le site ne montre le logo que sur des
+ * surfaces sombres (voile d'en-tête, pastille noire, photographies). Deux
+ * traitements :
  *
  *   · `bare`   — posé directement sur l'encre (en-tête, pied de page).
  *   · `plaque` — sur une pastille d'encre, pour les fonds clairs
