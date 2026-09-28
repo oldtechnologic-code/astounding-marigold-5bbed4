@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/lastfast.png";
+import brandLogo from "@public/ahmed-red-cars-logo-officiel.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -8,11 +8,12 @@ import { cn } from "@/lib/utils";
  * BrandLockup — TRAITEMENT DE MARQUE UNIQUE.
  *
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
- * (symbole + lettrage « Ahmed Red Cars »).
+ * (coupé rouge + mot-symbole « AHMED RED CARS »).
  *
- * Le fichier PNG 32 bits transparent (1774 × 887, coupé rouge de profil
- * frappé du monogramme « RC ») porte la carrosserie rouge et le lettrage
- * de marque CHROMÉ : lisible posé sur
+ * Le fichier PNG 32 bits transparent (1888 × 965) porte le coupé rouge de
+ * profil et le mot-symbole posé sous la voiture : « AHMED » et « CARS » en
+ * lettrage chromé clair, « RED » en rouge de marque, signature grise en
+ * dessous. Le lettrage chromé et la carrosserie rouge se lisent posés sur
  * l'encre — le site ne montre le logo que sur des surfaces sombres
  * (voile d'en-tête, pastille noire, photographies). Deux traitements :
  *
@@ -64,7 +65,7 @@ export function BrandLockup({
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}
-          sizes="(max-width: 359px) 104px, (max-width: 639px) 116px, 130px"
+          sizes="(max-width: 359px) 74px, (max-width: 639px) 84px, 94px"
         />
       </span>
     </Link>
