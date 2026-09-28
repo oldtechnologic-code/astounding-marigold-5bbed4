@@ -1,11 +1,9 @@
 export const OFFICIAL_BRAND_NAME = "Ahmed Red Cars";
 
-// Logo officiel de la marque : PNG 32 bits transparent détouré depuis la
-// source fournie (« logosdre.jpg »), voir `scripts/logo-cutout.py`.
 // Cette URL publique sert aux données structurées (JSON-LD / moteurs de
-// recherche) ; les composants du site importent le MÊME fichier en statique
-// depuis « @public/ahmed-red-cars-logo.png ».
-export const PUBLIC_LOGO_URL = "/ahmed-red-cars-logo.png";
+// recherche) ; les composants du site importent le même fichier en statique
+// depuis « @public/lastbefor.png ».
+export const PUBLIC_LOGO_URL = "/lastbefor.png";
 
 /**
  * Normalise only known public spellings of the agency brand.

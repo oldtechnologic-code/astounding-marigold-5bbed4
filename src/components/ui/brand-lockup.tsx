@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/ahmed-red-cars-logo.png";
+import brandLogo from "@public/lastbefor.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (symbole + lettrage « Ahmed Red Cars »).
  *
- * Le fichier PNG 32 bits transparent (1400 × 604, coupé rouge de profil
+ * Le fichier PNG 32 bits transparent (1774 × 887, coupé rouge de profil
  * frappé du monogramme « RC ») porte la carrosserie rouge et le lettrage
  * de marque CHROMÉ : lisible posé sur
  * l'encre — le site ne montre le logo que sur des surfaces sombres
