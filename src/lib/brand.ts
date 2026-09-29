@@ -2,9 +2,10 @@ export const OFFICIAL_BRAND_NAME = "Ahmed Red Cars";
 
 // Cette URL publique sert aux données structurées (JSON-LD / moteurs de
 // recherche) ; les composants du site importent le même fichier en statique
-// depuis « @public/yousergg.png » (PNG 32 bits transparent — coupé rouge,
-// mot-symbole « AHMED RED CARS » et ligne secondaire).
-export const PUBLIC_LOGO_URL = "/yousergg.png";
+// depuis « @public/fertugf-transparent.png » (PNG 32 bits transparent
+// détouré depuis « /fertugf.png » — coupé rouge, mot-symbole
+// « Ahmed Red Cars » et ligne secondaire « RENTAL CAR »).
+export const PUBLIC_LOGO_URL = "/fertugf-transparent.png";
 
 /**
  * Normalise only known public spellings of the agency brand.
