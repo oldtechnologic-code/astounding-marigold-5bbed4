@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/yousergg.png";
+import brandLogo from "@public/fertugf-transparent.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -10,9 +10,10 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (coupé rouge + mot-symbole « AHMED RED CARS »).
  *
- * Le fichier PNG 32 bits transparent (1411 × 710) porte le coupé rouge de
- * profil et le mot-symbole posé sous la voiture : « AHMED » et « CARS » en
- * gris argenté, « RED » en rouge de marque, puis la ligne secondaire. La
+ * Le fichier PNG 32 bits transparent (2046 × 566, détouré depuis
+ * « fertugf.png ») porte le coupé rouge de profil et le mot-symbole posé
+ * sous la voiture : « Ahmed » et « Cars » en blanc, « Red » en rouge de
+ * marque, puis la ligne secondaire « RENTAL CAR ». La
  * carrosserie rouge et le lettrage clair se lisent posés sur l'encre — le
  * site ne montre le logo que sur des surfaces sombres (voile d'en-tête,
  * pastille noire, photographies). Deux traitements :
@@ -65,7 +66,7 @@ export function BrandLockup({
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}
-          sizes="(max-width: 359px) 74px, (max-width: 639px) 84px, 94px"
+          sizes="(max-width: 359px) 120px, (max-width: 639px) 130px, 150px"
         />
       </span>
     </Link>
