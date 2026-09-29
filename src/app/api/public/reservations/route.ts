@@ -6,6 +6,7 @@ import { sendReservationConfirmation } from "@/lib/email";
 import { MAX_OPTION_SELECTIONS, isKnownOptionId, uniqueOptionIds } from "@/lib/options";
 import { parseIsoDateTime, validateRentalPeriod, PHONE_REGEX } from "@/lib/validation";
 import { toReservationApiDto } from "@/lib/public-reservation";
+import { sendAlert } from "@/lib/notify";
 
 const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 const optString = (max: number) => z.preprocess(emptyToUndefined, z.string().trim().max(max).optional());
@@ -92,6 +93,19 @@ export async function POST(req: Request) {
       options: d.options.length ? JSON.stringify(d.options) : null,
       message: d.message,
     });
+
+    // Alerte agence best-effort : aucune donnée personnelle n'est transmise.
+    // Le timeout de sendAlert garantit que Green API ne bloque pas la requête.
+    try {
+      const adminAppUrl = process.env.ADMIN_APP_URL;
+      if (adminAppUrl) {
+        await sendAlert(
+          `Nouvelle réservation ${reservation.reference} sur le site. Ouvrez l'application pour la traiter : ${adminAppUrl}`,
+        );
+      }
+    } catch {
+      // Une alerte ne doit jamais faire échouer une réservation.
+    }
 
     // Emails transactionnels au client (best-effort) :
     // confirmation de réservation uniquement — le lien de signature est

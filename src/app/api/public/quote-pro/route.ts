@@ -5,6 +5,7 @@ import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { stripHeaderValue } from "@/lib/security";
 import { PHONE_REGEX } from "@/lib/validation";
+import { sendAlert } from "@/lib/notify";
 
 // ============================================================
 // DEMANDE DE DEVIS PRO (section « Solutions Mobilité Pro »)
@@ -144,6 +145,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Champs manquants ou invalides" }, { status: 400 });
   }
   const d = parsed.data;
+  const reference = `DEVIS-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
 
   // Destinataire : l'adresse de contact déjà utilisée par le site
   // (notifications de réservation), avec le même repli réel que le
@@ -164,6 +166,17 @@ export async function POST(req: Request) {
     // Best-effort : journalisé côté serveur, jamais remonté au visiteur
     // (même philosophie que les confirmations de réservation).
     console.log(`[quote-pro] Email non envoyé (voir lib/email.ts) — ${d.company} / ${d.phone ?? d.email}`);
+  }
+
+  try {
+    const adminAppUrl = process.env.ADMIN_APP_URL;
+    if (adminAppUrl) {
+      await sendAlert(
+        `Nouvelle demande de devis pro ${reference} sur le site. Ouvrez l'application pour la traiter : ${adminAppUrl}`,
+      );
+    }
+  } catch {
+    // L'alerte WhatsApp est best-effort et ne change jamais la réponse métier.
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });

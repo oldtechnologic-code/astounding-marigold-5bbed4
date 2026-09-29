@@ -5,6 +5,7 @@ import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { contactMessageHtml, sendTransactionalEmail } from "@/lib/email";
 import { stripHeaderValue } from "@/lib/security";
 import { PHONE_REGEX } from "@/lib/validation";
+import { sendAlert } from "@/lib/notify";
 
 const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 
@@ -41,10 +42,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: true }, { status: 202 });
   }
 
+  const reference = `CONTACT-${new Date().getFullYear()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
   const notificationOk = await createNotification({
     type: "contact",
     title: "Nouveau message de contact",
     message: `${d.name} (${d.email}${d.phone ? ` / ${d.phone}` : ""}) : ${d.message}`,
+    reference,
   });
 
   let emailOk = false;
@@ -75,6 +78,17 @@ export async function POST(req: Request) {
       { error: "Service de contact temporairement indisponible. Réessayez dans quelques minutes." },
       { status: 503 }
     );
+  }
+
+  try {
+    const adminAppUrl = process.env.ADMIN_APP_URL;
+    if (adminAppUrl) {
+      await sendAlert(
+        `Nouveau message de contact ${reference} sur le site. Ouvrez l'application pour le traiter : ${adminAppUrl}`,
+      );
+    }
+  } catch {
+    // L'alerte WhatsApp est best-effort et ne change jamais la réponse métier.
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });
