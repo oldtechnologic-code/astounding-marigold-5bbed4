@@ -912,9 +912,9 @@ async function isClientBlacklisted(
   try {
     const row = await qOne<{ blacklisted: boolean }>(
       `SELECT blacklisted FROM "Client"
-       WHERE (($1 IS NOT NULL AND id = $1)
-          OR ($2 IS NOT NULL AND cin = $2)
-          OR ($3 IS NOT NULL AND phone = $3))
+       WHERE (($1::text IS NOT NULL AND id = $1::text)
+          OR ($2::text IS NOT NULL AND cin = $2::text)
+          OR ($3::text IS NOT NULL AND phone = $3::text))
          AND blacklisted = true
        LIMIT 1`,
       [ref.id ?? null, ref.cin ?? null, ref.phone ?? null]
