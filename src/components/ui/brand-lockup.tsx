@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/ahmed-red-cars-logo-officiel.png";
+import brandLogo from "@public/yousergg.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -10,13 +10,12 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (coupé rouge + mot-symbole « AHMED RED CARS »).
  *
- * Le fichier PNG 32 bits transparent (1888 × 965) porte le coupé rouge de
+ * Le fichier PNG 32 bits transparent (1411 × 710) porte le coupé rouge de
  * profil et le mot-symbole posé sous la voiture : « AHMED » et « CARS » en
- * Montserrat Light blanc argenté, « RED » en rouge de marque, puis la ligne
- * secondaire « LOCATION DE VOITURES ». Le lettrage clair et la carrosserie
- * rouge se lisent posés sur l'encre — le site ne montre le logo que sur des
- * surfaces sombres (voile d'en-tête, pastille noire, photographies). Deux
- * traitements :
+ * gris argenté, « RED » en rouge de marque, puis la ligne secondaire. La
+ * carrosserie rouge et le lettrage clair se lisent posés sur l'encre — le
+ * site ne montre le logo que sur des surfaces sombres (voile d'en-tête,
+ * pastille noire, photographies). Deux traitements :
  *
  *   · `bare`   — posé directement sur l'encre (en-tête, pied de page).
  *   · `plaque` — sur une pastille d'encre, pour les fonds clairs
