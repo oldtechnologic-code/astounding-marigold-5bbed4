@@ -464,8 +464,8 @@
 
   /* ------------------------------------------------------------
      LOCKUP DE MARQUE — traitement unique sur tout le site.
-     Le logo officiel complet (symbole + lettrage de marque) est un PNG transparent dont le dessin porte du blanc,
-     du noir ET du rouge : il exige donc un fond SOMBRE. Deux
+     Le logo officiel complet (symbole + lettrage de marque) est un PNG transparent dont le dessin porte du gris
+     clair, du noir ET du rouge : il exige donc un fond SOMBRE. Deux
      traitements, jamais de variante arbitraire :
        · bare   — posé directement sur l'encre (en-tête, pied)
        · plaque — sur une pastille d'encre, pour les fonds clairs
@@ -541,12 +541,12 @@
      Seul traitement posé à même la photographie du hero, donc seul
      traitement recalibré ici. Le fichier n'est ni redessiné, ni
      étiré : on ne fixe QUE sa HAUTEUR, la largeur reste `auto` — le
-     ratio intrinsèque du fichier (1888 × 965, soit ≈ 1,96:1) est donc
+     ratio intrinsèque du fichier (1411 × 710, soit ≈ 1,99:1) est donc
      mathématiquement préservé, aucun étirement n'est possible.
 
      Le dessin porte trois niveaux de lecture (le coupé rouge de profil,
-     puis le mot-symbole léger « AHMED RED CARS » — blanc argenté avec
-     « RED » en rouge — et « LOCATION DE VOITURES » en signature secondaire).
+     puis le mot-symbole léger « AHMED RED CARS » — gris argenté avec
+     « RED » en rouge — et la ligne secondaire en signature).
      Comme le mot-symbole est empilé sous la voiture, c'est la HAUTEUR
      qui gouverne la lisibilité : la cible mobile est 34–38 px, montée à
      42 px sur grand téléphone / tablette et 46 px sur desktop —
