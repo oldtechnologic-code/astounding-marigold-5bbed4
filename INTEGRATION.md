@@ -75,6 +75,18 @@ Le site écrit dans `Notification` (table qui n'existe pas encore, SQL ci-dessou
 l'app l'affiche, ajoutez un petit feed/badge qui lit `Notification` (statut `unread`). Sans cela,
 la traçabilité reste assurée par `AuditLog`.
 
+### 5. (Optionnel) Alerte WhatsApp générique
+Après l'INSERT réussi de `Reservation`, le site peut envoyer à l'agence le template WhatsApp
+Business `new_reservation_notice` en français. L'appel est exécuté après la réponse HTTP et
+reste isolé : une panne WhatsApp ne peut pas annuler ni retarder la création en base.
+Le payload Meta ne contient aucune donnée de réservation ni variable de template.
+
+À configurer uniquement dans les variables d'environnement Vercel du site :
+`WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_TO`,
+`WHATSAPP_TEMPLATE_NAME` (défaut `new_reservation_notice`) et
+`WHATSAPP_TEMPLATE_LANGUAGE` (défaut `fr`). Le template doit être approuvé dans Meta
+avec le contenu générique souhaité.
+
 ---
 
 ## 🧾 SQL additif (à exécuter dans Supabase SQL Editor)

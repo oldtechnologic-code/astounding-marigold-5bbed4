@@ -172,9 +172,29 @@ ajoutez ces variables Vercel **dans le projet site** :
 | `RESEND_API_KEY` | Clé API **Resend** (email) |
 | `RESEND_FROM` | Expéditeur, ex. `Ahmed Red Cars <no-reply@votre-domaine.ma>` (optionnel) |
 | `AGENCY_NOTIFY_EMAIL` | Email de l'agence recevant les notifications |
-| `WHATSAPP_TOKEN` | Token de l'API WhatsApp Business |
-| `WHATSAPP_PHONE_NUMBER_ID` | ID du numéro de téléphone WhatsApp |
-| `WHATSAPP_TO` | Numéro recevant les notifications WhatsApp |
+| `WHATSAPP_TOKEN` | Token de l'API WhatsApp Business (secret) |
+| `WHATSAPP_PHONE_NUMBER_ID` | ID du numéro de téléphone WhatsApp Business |
+| `WHATSAPP_TO` | Numéro recevant les notifications, au format international |
+| `WHATSAPP_TEMPLATE_NAME` | Nom du template Meta, `new_reservation_notice` par défaut |
+| `WHATSAPP_TEMPLATE_LANGUAGE` | Langue du template Meta, `fr` par défaut |
+
+Dans Meta WhatsApp Manager, créez puis faites approuver un template **Utility** sans variable :
+
+- **Nom** : `new_reservation_notice`
+- **Langue** : français (`fr`)
+- **Contenu** :
+
+  ```text
+  🔔 Nouvelle réservation reçue
+
+  Ouvrez l’application web de gestion Ahmed Red Cars pour la consulter et la traiter.
+  ```
+
+Le site envoie ensuite à WhatsApp Cloud API le destinataire configuré et le template
+(nom/langue), sans variable dynamique. Aucun nom, téléphone, email, véhicule, montant ou autre détail de réservation n'est envoyé
+par WhatsApp. Un template refusé, un token invalide ou une indisponibilité WhatsApp est
+journalisé côté serveur mais ne fait jamais échouer la réservation déjà enregistrée dans
+Supabase.
 
 > Sans ces clés, la réservation **fonctionne** (c'est enregistré en base + `AuditLog`), seul le
 > canal de notification externe est inactif. La notification **in-app** (table `Notification`)

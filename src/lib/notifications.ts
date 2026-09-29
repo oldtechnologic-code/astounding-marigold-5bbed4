@@ -20,6 +20,11 @@ interface NotificationPayload {
   vehicleLabel?: string;
 }
 
+const WHATSAPP_API_VERSION = "v20.0";
+const DEFAULT_WHATSAPP_TEMPLATE_NAME = "new_reservation_notice";
+const DEFAULT_WHATSAPP_TEMPLATE_LANGUAGE = "fr";
+const WHATSAPP_REQUEST_TIMEOUT_MS = 8_000;
+
 /** Écrit une notification in-app (table Notification). Best-effort. */
 export async function createNotification(payload: NotificationPayload): Promise<boolean> {
   try {
@@ -64,24 +69,78 @@ async function sendEmail(payload: NotificationPayload): Promise<void> {
   }
 }
 
-/** Envoi d'un message WhatsApp via WhatsApp Cloud API si WHATSAPP_TOKEN est défini. */
-async function sendWhatsApp(payload: NotificationPayload): Promise<void> {
-  const token = process.env.WHATSAPP_TOKEN;
-  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID;
-  const to = process.env.WHATSAPP_TO;
+/**
+ * Transforme une saisie de configuration en format accepté par Meta.
+ * WHATSAPP_TO peut ainsi être écrit avec un `+` ou des espaces, mais doit
+ * tout de même contenir un numéro international complet.
+ */
+function normalizeWhatsAppRecipient(value: string): string {
+  const digits = value.trim().replace(/\D/g, "");
+  return digits.startsWith("00") ? digits.slice(2) : digits;
+}
+
+function isValidTemplateName(value: string): boolean {
+  return /^[a-z0-9_]+$/.test(value);
+}
+
+function isValidTemplateLanguage(value: string): boolean {
+  return /^[A-Za-z0-9_-]+$/.test(value);
+}
+
+/**
+ * Envoie l'alerte agence via WhatsApp Cloud API.
+ *
+ * Important : cette alerte utilise uniquement un template Meta SANS variable
+ * et ne reprend jamais `payload.message`, `reference`, `vehicleLabel` ou une
+ * donnée client. Le contenu exact est celui du template approuvé dans Meta,
+ * par défaut `new_reservation_notice` en français.
+ */
+async function sendWhatsApp(_payload: NotificationPayload): Promise<void> {
+  const token = process.env.WHATSAPP_TOKEN?.trim();
+  const phoneId = process.env.WHATSAPP_PHONE_NUMBER_ID?.trim();
+  const to = process.env.WHATSAPP_TO ? normalizeWhatsAppRecipient(process.env.WHATSAPP_TO) : "";
+  const templateName =
+    process.env.WHATSAPP_TEMPLATE_NAME?.trim() || DEFAULT_WHATSAPP_TEMPLATE_NAME;
+  const templateLanguage =
+    process.env.WHATSAPP_TEMPLATE_LANGUAGE?.trim() || DEFAULT_WHATSAPP_TEMPLATE_LANGUAGE;
+
   if (!token || !phoneId || !to) {
-    console.log(`[notify:whatsapp] NON CONFIGURÉ — via WHATSAPP_TOKEN / WHATSAPP_PHONE_NUMBER_ID / WHATSAPP_TO. → ${payload.title}`);
+    console.log(
+      "[notify:whatsapp] NON CONFIGURÉ — définir WHATSAPP_TOKEN, WHATSAPP_PHONE_NUMBER_ID et WHATSAPP_TO."
+    );
     return;
   }
+  if (!isValidTemplateName(templateName) || !isValidTemplateLanguage(templateLanguage)) {
+    console.error("[notify:whatsapp] nom ou langue de template invalide");
+    return;
+  }
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), WHATSAPP_REQUEST_TIMEOUT_MS);
   try {
-    const res = await fetch(`https://graph.facebook.com/v20.0/${phoneId}/messages`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ messaging_product: "whatsapp", to, type: "text", text: { body: payload.message } }),
-    });
+    const res = await fetch(
+      `https://graph.facebook.com/${WHATSAPP_API_VERSION}/${encodeURIComponent(phoneId)}/messages`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          to,
+          type: "template",
+          template: {
+            name: templateName,
+            language: { code: templateLanguage },
+          },
+        }),
+        signal: controller.signal,
+      }
+    );
     if (!res.ok) console.error("[notify:whatsapp] échec", res.status, await res.text());
   } catch (e) {
+    // Une panne WhatsApp ne doit jamais transformer une réservation créée en erreur.
     console.error("[notify:whatsapp] erreur", e);
+  } finally {
+    clearTimeout(timeout);
   }
 }
 
@@ -92,9 +151,15 @@ export async function notifyExternal(channel: Channel, payload: NotificationPayl
   else console.log(`[notify:${channel}] adaptateur à brancher (SMS/Push). → ${payload.title}`);
 }
 
-/** Notifie l'agence d'une nouvelle réservation (in-app + email/WhatsApp si configurés). */
+/**
+ * Notifie l'agence d'une nouvelle réservation (in-app + email/WhatsApp si configurés).
+ * Chaque canal est isolé : un échec ou un timeout d'un fournisseur ne rejette
+ * jamais cette promesse et ne peut donc pas annuler la réservation déjà créée.
+ */
 export async function notifyNewReservation(payload: NotificationPayload): Promise<void> {
-  await createNotification(payload);
-  await notifyExternal("email", payload);
-  await notifyExternal("whatsapp", payload);
+  await Promise.allSettled([
+    createNotification(payload),
+    sendEmail(payload),
+    sendWhatsApp(payload),
+  ]);
 }

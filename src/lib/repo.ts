@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { cache } from "react";
 import { randomInt } from "crypto";
 import { q, qOne } from "./db";
@@ -1064,6 +1065,32 @@ function isUniqueViolation(e: unknown): boolean {
   return (e as any)?.code === "23505";
 }
 
+/**
+ * Programme les notifications après la réponse HTTP, une fois que l'INSERT
+ * Reservation a réussi. `after` permet à Vercel de laisser vivre le travail
+ * asynchrone ; le repli `void` garde le comportement attendu hors contexte
+ * de requête (tests, scripts ou aperçu local).
+ */
+function scheduleNewReservationNotification(
+  payload: Parameters<typeof notifyNewReservation>[0]
+): void {
+  const task = async () => {
+    try {
+      await notifyNewReservation(payload);
+    } catch (e) {
+      // Une alerte indisponible ne doit jamais remettre en cause la réservation.
+      console.error("[repo] notification de réservation échouée", e);
+    }
+  };
+
+  try {
+    after(task);
+  } catch {
+    // `after` n'est disponible que pendant une requête Next.js.
+    void task();
+  }
+}
+
 async function persistReservation(
   input: BookingInput,
   vehicle: PublicVehicle,
@@ -1155,7 +1182,9 @@ async function persistReservation(
       reservation.pickupLocation = input.pickupLocation ?? null;
       reservation.dropoffLocation = input.dropoffLocation ?? null;
       // Notifications (in-app + email/WhatsApp si configurés)
-      await notifyNewReservation({
+      // L'INSERT est déjà validé et autocommité : l'alerte ne peut pas
+      // faire échouer la création et sera exécutée après la réponse.
+      scheduleNewReservationNotification({
         type: "reservation_new",
         title: `Nouvelle réservation ${reference}`,
         message: `Réservation ${reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
@@ -1233,7 +1262,8 @@ async function persistReservation(
   };
   demoStore.reservations.set(reservation.reference, reservation);
   // Notifications (in-app best-effort + externe log console)
-  await notifyNewReservation({
+  // Le repli démo est lui aussi déjà enregistré en mémoire avant l'alerte.
+  scheduleNewReservationNotification({
     type: "reservation_new",
     title: `Nouvelle réservation ${reservation.reference}`,
     message: `Réservation ${reservation.reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,

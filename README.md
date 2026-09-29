@@ -81,11 +81,21 @@ Aucune clé n'est requise pour que le site fonctionne. Pour activer l'envoi rée
 | `RESEND_API_KEY` | Email | Resend |
 | `RESEND_FROM` | Email | Expéditeur (ex: `Ahmed Red Cars <no-reply@…>`) |
 | `AGENCY_NOTIFY_EMAIL` | Email | Adresse de réception des notifications |
-| `WHATSAPP_TOKEN` | WhatsApp | WhatsApp Cloud API |
-| `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp | Numéro WhatsApp business |
-| `WHATSAPP_TO` | WhatsApp | Numéro de réception |
+| `WHATSAPP_TOKEN` | WhatsApp | Token WhatsApp Cloud API (secret) |
+| `WHATSAPP_PHONE_NUMBER_ID` | WhatsApp | ID du numéro WhatsApp Business |
+| `WHATSAPP_TO` | WhatsApp | Numéro de réception au format international |
+| `WHATSAPP_TEMPLATE_NAME` | WhatsApp | Nom du template Meta, défaut `new_reservation_notice` |
+| `WHATSAPP_TEMPLATE_LANGUAGE` | WhatsApp | Langue du template Meta, défaut `fr` |
 
-San filière SMS/Push prête (adaptateurs `sms` / `push` à relier à Twilio/FCM).
+L'alerte WhatsApp de nouvelle réservation est volontairement générique : le site envoie
+uniquement le template approuvé `new_reservation_notice`, sans variable et sans nom,
+téléphone, email, véhicule ou montant client. Le contenu recommandé du template est :
+
+> 🔔 Nouvelle réservation reçue
+>
+> Ouvrez l’application web de gestion Ahmed Red Cars pour la consulter et la traiter.
+
+Une filière SMS/Push reste prête (adaptateurs `sms` / `push` à relier à Twilio/FCM).
 
 Aucun secret n'est dans le repo. Le fichier `.env` local est gitignoré.
 
