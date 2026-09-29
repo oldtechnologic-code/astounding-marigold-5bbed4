@@ -1,5 +1,6 @@
 import { OFFICIAL_BRAND_NAME } from "./brand";
 import { q } from "./db";
+import { stripHeaderValue } from "./security";
 
 /**
  * Architecture de notifications — prête pour brancher Email / WhatsApp / Push / SMS.
@@ -20,7 +21,7 @@ interface NotificationPayload {
 }
 
 /** Écrit une notification in-app (table Notification). Best-effort. */
-export async function createNotification(payload: NotificationPayload): Promise<void> {
+export async function createNotification(payload: NotificationPayload): Promise<boolean> {
   try {
     await q(
       `INSERT INTO "Notification" (type, title, message, "reservationId", reference, "vehicleLabel", status)
@@ -34,8 +35,11 @@ export async function createNotification(payload: NotificationPayload): Promise<
         payload.vehicleLabel ?? null,
       ]
     );
-  } catch {
-    // Table absente (base non migrée) → silencieux. AuditLog assure la traçabilité.
+    return true;
+  } catch (e) {
+    // Table absente (base non migrée) ou DB indisponible → best-effort.
+    console.error("[notification] écriture in-app échouée", e);
+    return false;
   }
 }
 
@@ -52,7 +56,7 @@ async function sendEmail(payload: NotificationPayload): Promise<void> {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
-      body: JSON.stringify({ from, to: [to], subject: payload.title, text: payload.message }),
+      body: JSON.stringify({ from, to: [to], subject: stripHeaderValue(payload.title), text: payload.message }),
     });
     if (!res.ok) console.error("[notify:email] échec", res.status, await res.text());
   } catch (e) {

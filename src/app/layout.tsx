@@ -27,9 +27,14 @@ import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
 import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
 import { getAgency } from "@/lib/repo";
+import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 
 const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
+
+async function getAgencyForLayout() {
+  return getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "layout"));
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -77,7 +82,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const agency = await getAgency();
+  const agency = await getAgencyForLayout();
   return (
     <html lang="fr" dir="ltr" suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">

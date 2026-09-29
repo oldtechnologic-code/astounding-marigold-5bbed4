@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { getVehicles } from "@/lib/repo";
+import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { vehicleSlug } from "@/lib/utils";
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
+
+export const revalidate = 3600;
 
 const staticRoutes = [
   { path: "", priority: 1, changeFrequency: "weekly" as const },
@@ -15,7 +18,9 @@ const staticRoutes = [
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const vehicles = await getVehicles({ includeUnavailable: true });
+  const vehicles = await getVehicles({ includeUnavailable: true }).catch(
+    fallbackOnRepositoryUnavailable([], "sitemap:vehicles")
+  );
 
   const statics: MetadataRoute.Sitemap = staticRoutes.map((r) => ({
     url: `${BASE}${r.path}`,

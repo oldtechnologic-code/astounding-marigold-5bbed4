@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getVehicleBySlug } from "@/lib/repo";
+import { getVehicleBySlug, getVehicles, isRepositoryUnavailableError } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
 import { formatMAD } from "@/lib/format";
+import { fallbackOnRepositoryUnavailable, isNextProductionBuild } from "@/lib/static-fallbacks";
+import { vehicleSlug } from "@/lib/utils";
+import { vehiclesSeed } from "@/lib/seed";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { VehicleDetailClient } from "@/components/site/vehicle-detail-client";
 
@@ -14,9 +17,31 @@ export const revalidate = 60;
 const FUEL_LABEL: Record<string, string> = { essence: "Essence", diesel: "Diesel", hybride: "Hybride", électrique: "Électrique" };
 const TRANS_LABEL: Record<string, string> = { manuelle: "Manuelle", automatique: "Automatique" };
 
+export async function generateStaticParams(): Promise<{ slug: string }[]> {
+  const vehicles = await getVehicles({ includeUnavailable: true }).catch(
+    fallbackOnRepositoryUnavailable(vehiclesSeed, "vehicle-detail:static-params")
+  );
+  return vehicles.map((vehicle) => ({ slug: vehicleSlug(vehicle) }));
+}
+
+async function getVehicleForDetail(slug: string) {
+  try {
+    return await getVehicleBySlug(slug);
+  } catch (e) {
+    if (isRepositoryUnavailableError(e) && isNextProductionBuild()) {
+      const seeded = vehiclesSeed.find((vehicle) => vehicleSlug(vehicle) === slug || vehicle.id === slug);
+      if (seeded) {
+        console.error(`[vehicle-detail:${slug}] base indisponible pendant next build — fallback seed`, e);
+        return seeded;
+      }
+    }
+    throw e;
+  }
+}
+
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const vehicle = await getVehicleBySlug(slug);
+  const vehicle = await getVehicleForDetail(slug);
   if (!vehicle) return buildMetadata({ title: "Véhicule", description: "" });
   return buildMetadata({
     title: `${vehicle.brand} ${vehicle.model} — Location ${vehicle.year}`,
@@ -27,7 +52,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function VehicleDetailPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const vehicle = await getVehicleBySlug(slug);
+  const vehicle = await getVehicleForDetail(slug);
   if (!vehicle) notFound();
 
   const jsonLd = {

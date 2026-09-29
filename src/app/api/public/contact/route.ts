@@ -2,16 +2,28 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createNotification } from "@/lib/notifications";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { contactMessageHtml, sendTransactionalEmail } from "@/lib/email";
+import { stripHeaderValue } from "@/lib/security";
+import { PHONE_REGEX } from "@/lib/validation";
+
+const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 
 const schema = z.object({
-  name: z.string().min(1),
-  email: z.string().email(),
-  phone: z.string().min(3).optional(),
-  subject: z.string().optional(),
-  message: z.string().min(1),
+  name: z.string().trim().min(1).max(80),
+  email: z.string().trim().email().max(254),
+  phone: z.preprocess(emptyToUndefined, z.string().trim().max(20).regex(PHONE_REGEX, "Téléphone invalide").optional()),
+  subject: z.preprocess(emptyToUndefined, z.string().trim().max(160).optional()),
+  message: z.string().trim().min(1).max(2000),
+  website: z.string().trim().max(200).optional().default(""),
 });
 
 export async function POST(req: Request) {
+  // Rate limit : 8 requêtes / minute / IP, avant traitement du contenu.
+  const rl = await rateLimit(`contact:${getClientIp(req)}`, 8);
+  if (!rl.ok) {
+    return NextResponse.json({ error: "Trop de requêtes. Réessayez dans quelques instants." }, { status: 429 });
+  }
+
   let body: any;
   try {
     body = await req.json();
@@ -24,17 +36,46 @@ export async function POST(req: Request) {
   }
   const d = parsed.data;
 
-  // Rate limit : 8 requêtes / minute / IP
-  const rl = rateLimit(`contact:${getClientIp(req)}`, 8);
-  if (!rl.ok) {
-    return NextResponse.json({ error: "Trop de requêtes. Réessayez dans quelques instants." }, { status: 429 });
+  // Honeypot : accepter silencieusement et ne rien stocker/envoyer.
+  if (d.website) {
+    return NextResponse.json({ ok: true }, { status: 202 });
   }
 
-  await createNotification({
+  const notificationOk = await createNotification({
     type: "contact",
     title: "Nouveau message de contact",
-    message: `${d.name} (${d.email}) : ${d.message}`,
+    message: `${d.name} (${d.email}${d.phone ? ` / ${d.phone}` : ""}) : ${d.message}`,
   });
+
+  let emailOk = false;
+  const to = process.env.AGENCY_NOTIFY_EMAIL;
+  if (to) {
+    emailOk = await sendTransactionalEmail({
+      to,
+      subject: stripHeaderValue(`Contact — ${d.subject || d.name}`),
+      html: contactMessageHtml(d),
+      text: [
+        "Nouveau message de contact",
+        "",
+        `Nom : ${d.name}`,
+        `Email : ${d.email}`,
+        d.phone ? `Téléphone : ${d.phone}` : "",
+        d.subject ? `Sujet : ${d.subject}` : "",
+        "",
+        d.message,
+      ].filter(Boolean).join("\n"),
+      replyTo: d.email,
+    });
+  } else {
+    console.warn("[contact] AGENCY_NOTIFY_EMAIL non défini — email de contact non envoyé");
+  }
+
+  if (!notificationOk && !emailOk) {
+    return NextResponse.json(
+      { error: "Service de contact temporairement indisponible. Réessayez dans quelques minutes." },
+      { status: 503 }
+    );
+  }
 
   return NextResponse.json({ ok: true }, { status: 201 });
 }

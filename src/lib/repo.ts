@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { randomInt } from "crypto";
 import { q, qOne } from "./db";
 import { isVehicleBookable } from "./vehicle-status";
 import {
@@ -22,7 +23,7 @@ import { vehicleSlug } from "./utils";
 import { normalizeBrandName } from "./brand";
 import { buildVehicleDescription } from "./vehicle-description";
 import { notifyNewReservation } from "./notifications";
-import { computeOptionsTotal, describeOptions } from "./options";
+import { computeOptionsTotal, describeOptions, uniqueOptionIds } from "./options";
 import { PICKUP_HOUR } from "./types";
 import type {
   Agency,
@@ -35,6 +36,35 @@ import type {
   AvailabilityResult,
   AvailabilitySort,
 } from "./types";
+
+export class RepositoryUnavailableError extends Error {
+  code = "DB_UNAVAILABLE";
+  constructor(message = "Base de données indisponible", public cause?: unknown) {
+    super(message);
+    this.name = "RepositoryUnavailableError";
+  }
+}
+
+export function isRepositoryUnavailableError(e: unknown): boolean {
+  return e instanceof RepositoryUnavailableError || (e as any)?.code === "DB_UNAVAILABLE";
+}
+
+function demoFallbackAllowed(): boolean {
+  return process.env.NODE_ENV !== "production";
+}
+
+function throwRepositoryUnavailable(context: string, cause: unknown): never {
+  console.error(`[repo] ${context} — base indisponible`, cause);
+  throw new RepositoryUnavailableError("Service temporairement indisponible", cause);
+}
+
+function shouldUseDemoFallback(context: string, cause: unknown): boolean {
+  if (demoFallbackAllowed()) {
+    console.warn(`[repo] ${context} — repli démo hors production`, cause);
+    return true;
+  }
+  return false;
+}
 
 // ============================================================
 // Mapping DB → types
@@ -199,7 +229,7 @@ export async function getCategories(): Promise<VehicleCategory[]> {
              "price7plusDays" AS p7, icon
       FROM "VehicleCategory" ORDER BY "basePriceDay" ASC
     `);
-    if (rows.length === 0) return categoriesSeed;
+    if (rows.length === 0) return demoFallbackAllowed() ? categoriesSeed : [];
     return rows.map((r) => ({
       id: r.id,
       name: r.name,
@@ -208,8 +238,9 @@ export async function getCategories(): Promise<VehicleCategory[]> {
       price7plusDays: r.p7 ?? null,
       icon: r.icon ?? null,
     }));
-  } catch {
-    return categoriesSeed;
+  } catch (e) {
+    if (shouldUseDemoFallback("getCategories", e)) return categoriesSeed;
+    throwRepositoryUnavailable("getCategories", e);
   }
 }
 
@@ -267,9 +298,12 @@ export async function getVehicles(filters: VehicleFilters = {}): Promise<PublicV
     );
     if (rows.length === 0) return [];
     return rows.map(rowToVehicle);
-  } catch {
-    // Repli sur seed (préview hors-ligne) — même limite, même décalage.
-    return filterSeedVehicles(filters).slice(offset, offset + limit);
+  } catch (e) {
+    // Repli sur seed uniquement hors production (préview hors-ligne).
+    if (shouldUseDemoFallback("getVehicles", e)) {
+      return filterSeedVehicles(filters).slice(offset, offset + limit);
+    }
+    throwRepositoryUnavailable("getVehicles", e);
   }
 }
 
@@ -307,8 +341,9 @@ async function findVehicleIdBySlug(slug: string): Promise<string | null> {
        LIMIT ${PUBLIC_FLEET_MAX_ROWS}`
     );
     return rows.find((r) => vehicleSlug(r) === slug)?.id ?? null;
-  } catch {
-    return null;
+  } catch (e) {
+    if (shouldUseDemoFallback("findVehicleIdBySlug", e)) return null;
+    throwRepositoryUnavailable("findVehicleIdBySlug", e);
   }
 }
 
@@ -322,7 +357,9 @@ export const getVehicleBySlug = cache(async (slug: string): Promise<PublicVehicl
   try {
     const rows = await q<VehicleRow>(`${await vehicleSelect()} WHERE v."id" = $1`, [slug]);
     if (rows.length > 0) return rowToVehicle(rows[0]);
-  } catch { /* DB down → seed */ }
+  } catch (e) {
+    if (!shouldUseDemoFallback("getVehicleBySlug:id", e)) throwRepositoryUnavailable("getVehicleBySlug:id", e);
+  }
 
   // 2) Slug SEO brand-model → id (lecture légère), puis fiche par id
   const id = await findVehicleIdBySlug(slug);
@@ -331,8 +368,11 @@ export const getVehicleBySlug = cache(async (slug: string): Promise<PublicVehicl
     if (vehicle) return vehicle;
   }
 
-  // 3) Repli seed
-  return vehiclesSeed.find((v) => vehicleSlug(v) === slug || v.id === slug) ?? null;
+  // 3) Repli seed uniquement hors production
+  if (demoFallbackAllowed()) {
+    return vehiclesSeed.find((v) => vehicleSlug(v) === slug || v.id === slug) ?? null;
+  }
+  return null;
 });
 
 export async function getVehicleById(id: string): Promise<PublicVehicle | null> {
@@ -340,9 +380,12 @@ export async function getVehicleById(id: string): Promise<PublicVehicle | null> 
     const rows = await q<VehicleRow>(`${await vehicleSelect()} WHERE v."id" = $1`, [id]);
     if (rows.length === 0) return null;
     return rowToVehicle(rows[0]);
-  } catch {
-    const found = vehiclesSeed.find((v) => v.id === id);
-    return found ?? null;
+  } catch (e) {
+    if (shouldUseDemoFallback("getVehicleById", e)) {
+      const found = vehiclesSeed.find((v) => v.id === id);
+      return found ?? null;
+    }
+    throwRepositoryUnavailable("getVehicleById", e);
   }
 }
 
@@ -491,7 +534,10 @@ export async function getAgency(): Promise<Agency> {
       `SELECT id, name, address, city, phone, email, ice, "ifNumber", patente, rc, "logoUrl", "tvaRate"
        FROM "AgencySettings" WHERE id = 'singleton'`
     );
-    if (!row) return agencySeed;
+    if (!row) {
+      if (demoFallbackAllowed()) return agencySeed;
+      throwRepositoryUnavailable("getAgency:missing", new Error("AgencySettings introuvable"));
+    }
     return {
       id: row.id,
       name: normalizeBrandName(row.name),
@@ -506,8 +552,9 @@ export async function getAgency(): Promise<Agency> {
       logoUrl: row.logoUrl ?? null,
       tvaRate: row.tvaRate ?? 0.2,
     };
-  } catch {
-    return agencySeed;
+  } catch (e) {
+    if (shouldUseDemoFallback("getAgency", e)) return agencySeed;
+    throwRepositoryUnavailable("getAgency", e);
   }
 }
 
@@ -530,10 +577,14 @@ export async function checkAvailability(
     if (v && (v.status === "maintenance" || v.status === "out_of_service")) {
       vehicleBlocked = true;
     }
-  } catch { /* DB down → seed */ }
+  } catch (e) {
+    if (!shouldUseDemoFallback("checkAvailability:vehicle", e)) {
+      throwRepositoryUnavailable("checkAvailability:vehicle", e);
+    }
+  }
 
-  // Repli seed : vérifier le statut du véhicule si base injoignable
-  if (!vehicleBlocked) {
+  // Repli seed : uniquement hors production
+  if (!vehicleBlocked && demoFallbackAllowed()) {
     const seedVeh = vehiclesSeed.find((v) => v.id === vehicleId);
     if (seedVeh && (seedVeh.status === "maintenance" || seedVeh.status === "out_of_service")) {
       vehicleBlocked = true;
@@ -550,8 +601,11 @@ export async function checkAvailability(
       [vehicleId, startDate, endDate]
     );
     return (row?.c ?? 0) === 0;
-  } catch {
-    // Repli : vérifier dans le store démo
+  } catch (e) {
+    if (!shouldUseDemoFallback("checkAvailability:reservations", e)) {
+      throwRepositoryUnavailable("checkAvailability:reservations", e);
+    }
+    // Repli : vérifier dans le store démo (hors production uniquement)
     for (const r of demoStore.reservations.values()) {
       if (r.vehicleId !== vehicleId) continue;
       if (!["pending", "confirmed", "active"].includes(r.status)) continue;
@@ -561,7 +615,7 @@ export async function checkAvailability(
       const ne = endDate.getTime();
       if (!(e <= ns || s >= ne)) return false;
     }
-    // Consulter les réservations seed initiales (aucune) → disponible
+    // En démo hors ligne, aucune réservation seed initiale → disponible.
     return true;
   }
 }
@@ -625,7 +679,10 @@ async function busyVehicleIds(start: Date, end: Date): Promise<Set<string>> {
       [start, end]
     );
     return new Set(rows.map((r) => r.id));
-  } catch {
+  } catch (e) {
+    if (!shouldUseDemoFallback("busyVehicleIds", e)) {
+      throwRepositoryUnavailable("busyVehicleIds", e);
+    }
     // Repli démo : mêmes règles d'intervalle que checkAvailability()
     const ids = new Set<string>();
     for (const r of demoStore.reservations.values()) {
@@ -705,11 +762,13 @@ function parseOptionsIds(options: string | null | undefined): string[] {
     const parsed = JSON.parse(options);
     if (Array.isArray(parsed)) {
       // Peut être un tableau d'objets {id} ou de strings
-      return parsed
-        .map((x) => (typeof x === "string" ? x : x?.id))
-        .filter(Boolean) as string[];
+      return uniqueOptionIds(
+        parsed
+          .map((x) => (typeof x === "string" ? x : x?.id))
+          .filter(Boolean) as string[]
+      );
     }
-    if (Array.isArray(parsed.ids)) return parsed.ids.filter(Boolean) as string[];
+    if (Array.isArray(parsed.ids)) return uniqueOptionIds(parsed.ids.filter(Boolean) as string[]);
   } catch {
     // options est peut-être une simple string JSON d'ids
   }
@@ -761,7 +820,10 @@ export async function clientHasPriorReservation(contact: {
       [suffix, email]
     );
     return rows.length > 0;
-  } catch {
+  } catch (e) {
+    if (!shouldUseDemoFallback("clientHasPriorReservation", e)) {
+      throwRepositoryUnavailable("clientHasPriorReservation", e);
+    }
     // Repli démo (préview hors-ligne) : mêmes règles sur le store local.
     for (const c of demoStore.clients.values()) {
       const phoneMatch = !!suffix && normalizePhone(c.phone).endsWith(suffix);
@@ -782,7 +844,11 @@ export async function clientHasPriorReservation(contact: {
 
 export async function createReservation(input: BookingInput): Promise<PublicReservation> {
   const vehicle = await getVehicleById(input.vehicleId);
-  if (!vehicle) throw new Error("Véhicule introuvable");
+  if (!vehicle) {
+    const err = new Error("Véhicule introuvable");
+    (err as any).code = "VEHICLE_NOT_FOUND";
+    throw err;
+  }
 
   const startDate = new Date(input.startDate);
   const endDate = new Date(input.endDate);
@@ -854,9 +920,12 @@ async function isClientBlacklisted(
       [ref.id ?? null, ref.cin ?? null, ref.phone ?? null]
     );
     return !!row;
-  } catch {
-    // Repli démo (aucun client blacklisté en seed)
-    return false;
+  } catch (e) {
+    if (shouldUseDemoFallback("isClientBlacklisted", e)) {
+      // Repli démo (aucun client blacklisté en seed)
+      return false;
+    }
+    throwRepositoryUnavailable("isClientBlacklisted", e);
   }
 }
 
@@ -900,8 +969,10 @@ async function findOrCreateClient(
     return mapClient(insert);
   } catch (e) {
     console.error("[findOrCreateClient] ERREUR SQL:", e);
+    if (!shouldUseDemoFallback("findOrCreateClient", e)) {
+      throwRepositoryUnavailable("findOrCreateClient", e);
+    }
     // Repli démo
-    const key = input.cin ?? input.phone ?? `${input.firstName}-${input.lastName}`;
     for (const c of demoStore.clients.values()) {
       if (c.cin === input.cin || c.phone === input.phone) return c;
     }
@@ -973,6 +1044,26 @@ async function reservationColExists(col: string): Promise<boolean> {
   }
 }
 
+const REFERENCE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const REFERENCE_SUFFIX_LENGTH = 8;
+const RESERVATION_REFERENCE_RETRIES = 5;
+
+function randomReferenceSuffix(): string {
+  let out = "";
+  for (let i = 0; i < REFERENCE_SUFFIX_LENGTH; i++) {
+    out += REFERENCE_ALPHABET[randomInt(0, REFERENCE_ALPHABET.length)];
+  }
+  return out;
+}
+
+function generateReservationReference(): string {
+  return `RES-${new Date().getFullYear()}-${randomReferenceSuffix()}`;
+}
+
+function isUniqueViolation(e: unknown): boolean {
+  return (e as any)?.code === "23505";
+}
+
 async function persistReservation(
   input: BookingInput,
   vehicle: PublicVehicle,
@@ -983,161 +1074,174 @@ async function persistReservation(
   // dès 3 jours, client sans réservation antérieure — aucun code promo.)
   firstBookingDiscount = false,
 ): Promise<PublicReservation> {
-  try {
-    // Référence robuste et unique (compteur + retry)
-    const reference = `RES-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  // --- Encodage des métadonnées non-persistées dans `options` (JSON) ---
+  // Votre table Reservation n'a pas de colonnes pickupLocation/dropoffLocation.
+  // On les encode dans le champ `options` existant (JSON) pour que l'app
+  // puisse les lire. Si un jour les colonnes existent, on les écrit directement.
+  const rawOptions = safeParseJson(input.options ?? null);
+  const optionDetails = describeOptions(optionsIds, pricing.days);
+  const enrichedOptions = {
+    ...(rawOptions ?? {}),
+    ids: optionsIds,
+    options: optionDetails,
+    optionsHT: pricing.optionsHT,
+    // Marqueur de la réduction « première réservation » : le récapitulatif
+    // de confirmation relit ces champs pour afficher la ligne de remise,
+    // son montant et le prix d'origine barré.
+    ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
+      ? {
+          [FIRST_BOOKING_FLAG_KEY]: true,
+          firstBookingDiscountHT: pricing.firstBookingDiscountHT,
+          totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
+        }
+      : {}),
+    pickupLocation: input.pickupLocation ?? null,
+    dropoffLocation: input.dropoffLocation ?? null,
+    licenseNumber: input.licenseNumber ?? null,
+    licenseCountry: input.licenseCountry ?? null,
+    nationality: input.nationality ?? null,
+    source: "website",
+  };
+  const optionsJson = JSON.stringify(enrichedOptions);
 
-    // --- Encodage des métadonnées non-persistées dans `options` (JSON) ---
-    // Votre table Reservation n'a pas de colonnes pickupLocation/dropoffLocation.
-    // On les encode dans le champ `options` existant (JSON) pour que l'app
-    // puisse les lire. Si un jour les colonnes existent, on les écrit directement.
-    const rawOptions = safeParseJson(input.options ?? null);
-    const optionDetails = describeOptions(optionsIds, pricing.days);
-    const enrichedOptions = {
-      ...(rawOptions ?? {}),
-      ids: optionsIds,
-      options: optionDetails,
-      optionsHT: pricing.optionsHT,
-      // Marqueur de la réduction « première réservation » : le récapitulatif
-      // de confirmation relit ces champs pour afficher la ligne de remise,
-      // son montant et le prix d'origine barré.
-      ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
-        ? {
-            [FIRST_BOOKING_FLAG_KEY]: true,
-            firstBookingDiscountHT: pricing.firstBookingDiscountHT,
-            totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
-          }
-        : {}),
-      pickupLocation: input.pickupLocation ?? null,
-      dropoffLocation: input.dropoffLocation ?? null,
-      licenseNumber: input.licenseNumber ?? null,
-      licenseCountry: input.licenseCountry ?? null,
-      nationality: input.nationality ?? null,
-      source: "website",
-    };
-    const optionsJson = JSON.stringify(enrichedOptions);
+  // Détection colonne pickupLocation/dropoffLocation (additives optionnelles)
+  const hasPickupCol = await reservationColExists("pickupLocation");
+  const hasDropoffCol = await reservationColExists("dropoffLocation");
 
-    // Détection colonne pickupLocation/dropoffLocation (additives optionnelles)
-    const hasPickupCol = await reservationColExists("pickupLocation");
-    const hasDropoffCol = await reservationColExists("dropoffLocation");
-
-    const insertCols = [
-      "reference", "\"vehicleId\"", "\"clientId\"", "\"startDate\"", "\"endDate\"",
-      "\"dailyPriceHT\"", "days", "\"subtotalHT\"", "\"tvaRate\"", "\"tvaAmount\"", "\"totalTTC\"",
-      "\"depositAmount\"", "status", "\"paymentStatus\"", "options",
-    ];
-    const insertVals = [
-      "$1","$2","$3","$4","$5","$6","$7","$8","$9","$10","$11","$12","'pending'","'unpaid'","$13",
-    ];
-    const params: any[] = [
-      reference,
-      vehicle.id,
-      client.id,
-      new Date(input.startDate),
-      new Date(input.endDate),
-      pricing.dailyPriceHT,
-      pricing.days,
-      pricing.totalHT, // subtotalHT en base = total HT (location + options) pour cohérence
-      pricing.tvaRate,
-      pricing.tvaAmount,
-      pricing.totalTTC,
-      pricing.depositAmount,
-      optionsJson,
-    ];
-    let colIdx = 14;
-    if (hasPickupCol) { insertCols.push("\"pickupLocation\""); insertVals.push(`$${colIdx++}`); params.push(input.pickupLocation ?? null); }
-    if (hasDropoffCol) { insertCols.push("\"dropoffLocation\""); insertVals.push(`$${colIdx++}`); params.push(input.dropoffLocation ?? null); }
-
-    const row = await qOne<any>(
-      `INSERT INTO "Reservation"
-        (${insertCols.join(", ")})
-       VALUES (${insertVals.join(", ")})
-       RETURNING id, reference, "vehicleId", "clientId", "startDate", "endDate",
-                 "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
-                 "depositAmount", status, "paymentStatus", options, "createdAt"`,
-      params
-    );
-    const reservation = mapReservation(row);
-    reservation.vehicle = vehicle;
-    reservation.client = client;
-    reservation.pickupLocation = input.pickupLocation ?? null;
-    reservation.dropoffLocation = input.dropoffLocation ?? null;
-    // Notifications (in-app + email/WhatsApp si configurés)
-    await notifyNewReservation({
-      type: "reservation_new",
-      title: `Nouvelle réservation ${reference}`,
-      message: `Réservation ${reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
-      reservationId: row.id,
-      reference,
-      vehicleLabel: `${vehicle.brand} ${vehicle.model} · ${vehicle.plate}`,
-    });
+  let lastError: unknown = null;
+  for (let attempt = 1; attempt <= RESERVATION_REFERENCE_RETRIES; attempt++) {
+    const reference = generateReservationReference();
     try {
-      await q(
-        `INSERT INTO "AuditLog" (action, entity, "entityId", "entityLabel", details, "ipAddress")
-         VALUES ('create', 'reservation', $1, $2, $3, null)`,
-        [row.id, reference, `Réservation publique ${reference} — ${vehicle.brand} ${vehicle.model} (statut: pending)`]
+      const insertCols = [
+        "reference", "\"vehicleId\"", "\"clientId\"", "\"startDate\"", "\"endDate\"",
+        "\"dailyPriceHT\"", "days", "\"subtotalHT\"", "\"tvaRate\"", "\"tvaAmount\"", "\"totalTTC\"",
+        "\"depositAmount\"", "status", "\"paymentStatus\"", "options",
+      ];
+      const insertVals = [
+        "$1","$2","$3","$4","$5","$6","$7","$8","$9","$10","$11","$12","'pending'","'unpaid'","$13",
+      ];
+      const params: any[] = [
+        reference,
+        vehicle.id,
+        client.id,
+        new Date(input.startDate),
+        new Date(input.endDate),
+        pricing.dailyPriceHT,
+        pricing.days,
+        pricing.totalHT, // subtotalHT en base = total HT (location + options) pour cohérence
+        pricing.tvaRate,
+        pricing.tvaAmount,
+        pricing.totalTTC,
+        pricing.depositAmount,
+        optionsJson,
+      ];
+      let colIdx = 14;
+      if (hasPickupCol) { insertCols.push("\"pickupLocation\""); insertVals.push(`$${colIdx++}`); params.push(input.pickupLocation ?? null); }
+      if (hasDropoffCol) { insertCols.push("\"dropoffLocation\""); insertVals.push(`$${colIdx++}`); params.push(input.dropoffLocation ?? null); }
+
+      const row = await qOne<any>(
+        `INSERT INTO "Reservation"
+          (${insertCols.join(", ")})
+         VALUES (${insertVals.join(", ")})
+         RETURNING id, reference, "vehicleId", "clientId", "startDate", "endDate",
+                   "dailyPriceHT", days, "subtotalHT", "tvaRate", "tvaAmount", "totalTTC",
+                   "depositAmount", status, "paymentStatus", options, "clientSignature", "signedAt", "createdAt"`,
+        params
       );
-    } catch { /* silencieux */ }
-    return reservation;
-  } catch (e) {
-    console.error("[persistReservation] INSERT ECHOUE:", e);
-    // Repli démo : persister en mémoire (préview hors-ligne)
-    const demoOptionDetails = describeOptions(optionsIds, pricing.days);
-    const demoOptionsJson = JSON.stringify({
-      ...(safeParseJson(input.options ?? null) ?? {}),
-      ids: optionsIds,
-      options: demoOptionDetails,
-      optionsHT: pricing.optionsHT,
-      // Même marqueur de réduction que le chemin SQL (préview hors-ligne).
-      ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
-        ? {
-            [FIRST_BOOKING_FLAG_KEY]: true,
-            firstBookingDiscountHT: pricing.firstBookingDiscountHT,
-            totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
-          }
-        : {}),
-      pickupLocation: input.pickupLocation ?? null,
-      dropoffLocation: input.dropoffLocation ?? null,
-      licenseNumber: input.licenseNumber ?? null,
-      licenseCountry: input.licenseCountry ?? null,
-      nationality: input.nationality ?? null,
-      source: "website",
-    });
-    const reservation: PublicReservation = {
-      id: `demo-res-${Date.now()}`,
-      reference: nextDemoReference(),
-      vehicleId: vehicle.id,
-      clientId: client.id,
-      startDate: new Date(input.startDate),
-      endDate: new Date(input.endDate),
-      dailyPriceHT: pricing.dailyPriceHT,
-      days: pricing.days,
-      subtotalHT: pricing.totalHT,
-      tvaRate: pricing.tvaRate,
-      tvaAmount: pricing.tvaAmount,
-      totalTTC: pricing.totalTTC,
-      depositAmount: pricing.depositAmount,
-      status: "pending",
-      paymentStatus: "unpaid",
-      options: demoOptionsJson,
-      pickupLocation: input.pickupLocation ?? null,
-      dropoffLocation: input.dropoffLocation ?? null,
-      createdAt: new Date(),
-      vehicle,
-      client,
-    };
-    demoStore.reservations.set(reservation.reference, reservation);
-    // Notifications (in-app best-effort + externe log console)
-    await notifyNewReservation({
-      type: "reservation_new",
-      title: `Nouvelle réservation ${reservation.reference}`,
-      message: `Réservation ${reservation.reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
-      reservationId: reservation.id,
-      reference: reservation.reference,
-      vehicleLabel: `${vehicle.brand} ${vehicle.model} · ${vehicle.plate}`,
-    });
-    return reservation;
+      if (!row) throw new Error("INSERT Reservation sans RETURNING");
+      const reservation = mapReservation(row);
+      reservation.vehicle = vehicle;
+      reservation.client = client;
+      reservation.pickupLocation = input.pickupLocation ?? null;
+      reservation.dropoffLocation = input.dropoffLocation ?? null;
+      // Notifications (in-app + email/WhatsApp si configurés)
+      await notifyNewReservation({
+        type: "reservation_new",
+        title: `Nouvelle réservation ${reference}`,
+        message: `Réservation ${reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
+        reservationId: row.id,
+        reference,
+        vehicleLabel: `${vehicle.brand} ${vehicle.model} · ${vehicle.plate}`,
+      });
+      try {
+        await q(
+          `INSERT INTO "AuditLog" (action, entity, "entityId", "entityLabel", details, "ipAddress")
+           VALUES ('create', 'reservation', $1, $2, $3, null)`,
+          [row.id, reference, `Réservation publique ${reference} — ${vehicle.brand} ${vehicle.model} (statut: pending)`]
+        );
+      } catch { /* silencieux */ }
+      return reservation;
+    } catch (e) {
+      lastError = e;
+      if (isUniqueViolation(e) && attempt < RESERVATION_REFERENCE_RETRIES) {
+        console.warn(`[persistReservation] référence en conflit, retry ${attempt}/${RESERVATION_REFERENCE_RETRIES}`);
+        continue;
+      }
+      console.error("[persistReservation] INSERT ECHOUE:", e);
+      break;
+    }
   }
+
+  if (!shouldUseDemoFallback("persistReservation", lastError)) {
+    throwRepositoryUnavailable("persistReservation", lastError);
+  }
+
+  // Repli démo : persister en mémoire (préview hors-ligne uniquement)
+  const demoOptionDetails = describeOptions(optionsIds, pricing.days);
+  const demoOptionsJson = JSON.stringify({
+    ...(safeParseJson(input.options ?? null) ?? {}),
+    ids: optionsIds,
+    options: demoOptionDetails,
+    optionsHT: pricing.optionsHT,
+    // Même marqueur de réduction que le chemin SQL (préview hors-ligne).
+    ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
+      ? {
+          [FIRST_BOOKING_FLAG_KEY]: true,
+          firstBookingDiscountHT: pricing.firstBookingDiscountHT,
+          totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
+        }
+      : {}),
+    pickupLocation: input.pickupLocation ?? null,
+    dropoffLocation: input.dropoffLocation ?? null,
+    licenseNumber: input.licenseNumber ?? null,
+    licenseCountry: input.licenseCountry ?? null,
+    nationality: input.nationality ?? null,
+    source: "website",
+  });
+  const reservation: PublicReservation = {
+    id: `demo-res-${Date.now()}`,
+    reference: nextDemoReference(),
+    vehicleId: vehicle.id,
+    clientId: client.id,
+    startDate: new Date(input.startDate),
+    endDate: new Date(input.endDate),
+    dailyPriceHT: pricing.dailyPriceHT,
+    days: pricing.days,
+    subtotalHT: pricing.totalHT,
+    tvaRate: pricing.tvaRate,
+    tvaAmount: pricing.tvaAmount,
+    totalTTC: pricing.totalTTC,
+    depositAmount: pricing.depositAmount,
+    status: "pending",
+    paymentStatus: "unpaid",
+    options: demoOptionsJson,
+    pickupLocation: input.pickupLocation ?? null,
+    dropoffLocation: input.dropoffLocation ?? null,
+    createdAt: new Date(),
+    vehicle,
+    client,
+  };
+  demoStore.reservations.set(reservation.reference, reservation);
+  // Notifications (in-app best-effort + externe log console)
+  await notifyNewReservation({
+    type: "reservation_new",
+    title: `Nouvelle réservation ${reservation.reference}`,
+    message: `Réservation ${reservation.reference} — ${vehicle.brand} ${vehicle.model} du ${new Date(input.startDate).toLocaleDateString("fr-FR")} au ${new Date(input.endDate).toLocaleDateString("fr-FR")}. Client : ${client.firstName} ${client.lastName}, ${client.phone}.`,
+    reservationId: reservation.id,
+    reference: reservation.reference,
+    vehicleLabel: `${vehicle.brand} ${vehicle.model} · ${vehicle.plate}`,
+  });
+  return reservation;
 }
 
 function mapReservation(r: any): PublicReservation {
@@ -1172,36 +1276,48 @@ function mapReservation(r: any): PublicReservation {
     createdAt: r.createdAt,
     vehicle: null,
     client: null,
-  };
+    ...("clientSignature" in r ? { clientSignature: r.clientSignature ?? null } : {}),
+    ...("signedAt" in r ? { signedAt: r.signedAt ?? null } : {}),
+  } as PublicReservation;
 }
 
 export async function getReservationByReference(
-  reference: string
+  reference: string,
+  opts: { includeClient?: boolean } = {}
 ): Promise<PublicReservation | null> {
   try {
     const row = await qOne<any>(
       `SELECT r.id, r.reference, r."vehicleId", r."clientId", r."startDate", r."endDate",
               r."dailyPriceHT", r.days, r."subtotalHT", r."tvaRate", r."tvaAmount", r."totalTTC",
-              r."depositAmount", r.status, r."paymentStatus", r.options, r."createdAt"
+              r."depositAmount", r.status, r."paymentStatus", r.options, r."clientSignature", r."signedAt", r."createdAt"
        FROM "Reservation" r WHERE r.reference = $1`,
       [reference]
     );
     if (!row) return null;
     const reservation = mapReservation(row);
     reservation.vehicle = await getVehicleById(row.vehicleId);
-    try {
-      const cli = await qOne<any>(
-        `SELECT id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
-                address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
-                nationality, "kycStatus"
-         FROM "Client" WHERE id = $1`,
-        [row.clientId]
-      );
-      if (cli) reservation.client = mapClient(cli);
-    } catch { /* silencieux */ }
+    if (opts.includeClient) {
+      try {
+        const cli = await qOne<any>(
+          `SELECT id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
+                  address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
+                  nationality, "kycStatus"
+           FROM "Client" WHERE id = $1`,
+          [row.clientId]
+        );
+        if (cli) reservation.client = mapClient(cli);
+      } catch (e) {
+        if (!shouldUseDemoFallback("getReservationByReference:client", e)) {
+          throwRepositoryUnavailable("getReservationByReference:client", e);
+        }
+      }
+    }
     return reservation;
-  } catch {
-    return demoStore.reservations.get(reference) ?? null;
+  } catch (e) {
+    if (shouldUseDemoFallback("getReservationByReference", e)) {
+      return demoStore.reservations.get(reference) ?? null;
+    }
+    throwRepositoryUnavailable("getReservationByReference", e);
   }
 }
 
@@ -1224,6 +1340,9 @@ export async function saveClientSignature(
     );
     return Boolean(updated);
   } catch (e) {
+    if (!shouldUseDemoFallback("saveClientSignature", e)) {
+      throwRepositoryUnavailable("saveClientSignature", e);
+    }
     // Repli démo : stocker la signature dans la réservation en mémoire.
     const res = demoStore.reservations.get(reference);
     if (res) {
@@ -1261,8 +1380,11 @@ export async function getRecentReservations(limit = 6): Promise<PublicReservatio
       out.push(res);
     }
     return out;
-  } catch {
-    return [...demoStore.reservations.values()].slice(0, limit);
+  } catch (e) {
+    if (shouldUseDemoFallback("getRecentReservations", e)) {
+      return [...demoStore.reservations.values()].slice(0, limit);
+    }
+    throwRepositoryUnavailable("getRecentReservations", e);
   }
 }
 
@@ -1298,11 +1420,18 @@ export async function getUpcomingReservations(
           [r.clientId]
         );
         if (cli) res.client = mapClient(cli);
-      } catch { /* silencieux */ }
+      } catch (e) {
+        if (!shouldUseDemoFallback("getUpcomingReservations:client", e)) {
+          throwRepositoryUnavailable("getUpcomingReservations:client", e);
+        }
+      }
       out.push(res);
     }
     return out;
-  } catch {
+  } catch (e) {
+    if (!shouldUseDemoFallback("getUpcomingReservations", e)) {
+      throwRepositoryUnavailable("getUpcomingReservations", e);
+    }
     const cutoff = Date.now() + withinHours * 3600_000;
     const now = Date.now();
     return [...demoStore.reservations.values()].filter(

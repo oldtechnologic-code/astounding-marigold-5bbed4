@@ -1,4 +1,5 @@
 import { getVehicles, getAgency } from "@/lib/repo";
+import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import {
   Hero,
   TrustRow,
@@ -17,32 +18,17 @@ import {
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
 // véhicules / prix apparaissent sans redéploiement). En production le site
-// lit la vraie base Supabase ; en préview hors-ligne il utilise le seed.
+// lit la vraie base Supabase ; si la base est indisponible pendant un build
+// statique, les listes échouent fermées (vides) au lieu d'inventer une dispo.
 export const revalidate = 60;
 
 /**
  * PAGE D'ACCUEIL — un récit, pas une succession de blocs.
- *
- * Composition pensée SUR LE TÉLÉPHONE d'abord :
- *   MARQUE + VOITURE       → l'émotion automobile, plein écran
- *   RÉSERVER               → l'action, avant tout argumentaire
- *   LA COLLECTION          → le showroom, en rail aimanté
- *   LIEU DE PRISE EN CHARGE→ la carte sombre « Réservez en 3 étapes,
- *                            en 2 minutes » (partie de la section, en
- *                            tête : elle annonce le parcours) + l'ÉTAPE 1,
- *                            le choix du point, compact et dynamique
- *   SIGNATURE              → le moment cinématographique
- *   POURQUOI               → la raison, en registres à filets
- *   PROCESS / AVIS / FAQ   → la réassurance
- *   CONTACT + DERNIÈRE ACTION → la conclusion, sur l'encre
- *
- * Aucune donnée n'est inventée : véhicules, catégories, tarifs, statuts,
- * adresse et coordonnées viennent de la base (ou du repli réel exporté).
  */
 export default async function HomePage() {
   const [vehicles, agency] = await Promise.all([
-    getVehicles({ includeUnavailable: true }),
-    getAgency(),
+    getVehicles({ includeUnavailable: true }).catch(fallbackOnRepositoryUnavailable([], "home:vehicles")),
+    getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "home:agency")),
   ]);
 
   return (
