@@ -17,6 +17,7 @@ export function ContactForm() {
   const [phone, setPhone] = useState("");
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -29,7 +30,7 @@ export function ContactForm() {
       const res = await fetch("/api/public/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, subject, message }),
+        body: JSON.stringify({ name, email, phone, subject, message, website }),
       });
       if (res.ok) {
         setSent(true);
@@ -57,27 +58,37 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={(e) => setWebsite(e.target.value)}
+        tabIndex={-1}
+        autoComplete="off"
+        className="hidden"
+        aria-hidden="true"
+      />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <FieldLabel>{t.contact.form.name}</FieldLabel>
-          <Input value={name} onChange={(e) => setName(e.target.value)} required placeholder={t.contact.form.namePh} autoComplete="name" />
+          <Input value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} placeholder={t.contact.form.namePh} autoComplete="name" />
         </div>
         <div>
           <FieldLabel>{t.contact.form.email}</FieldLabel>
-          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required placeholder={t.contact.form.emailPh} autoComplete="email" dir="ltr" />
+          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={254} placeholder={t.contact.form.emailPh} autoComplete="email" dir="ltr" />
         </div>
         <div>
           <FieldLabel>{t.contact.form.phone}</FieldLabel>
-          <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder={t.contact.form.phonePh} autoComplete="tel" dir="ltr" />
+          <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} placeholder={t.contact.form.phonePh} autoComplete="tel" dir="ltr" />
         </div>
         <div>
           <FieldLabel>{t.contact.form.subject}</FieldLabel>
-          <Input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t.contact.form.subjectPh} />
+          <Input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={160} placeholder={t.contact.form.subjectPh} />
         </div>
       </div>
       <div>
         <FieldLabel>{t.contact.form.message}</FieldLabel>
-        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} required placeholder={t.contact.form.messagePh} />
+        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} required maxLength={2000} placeholder={t.contact.form.messagePh} />
       </div>
 
       {error && (

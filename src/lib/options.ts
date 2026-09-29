@@ -14,6 +14,17 @@ export interface OptionSelection {
   totalHT: number;
 }
 
+export const VEHICLE_OPTION_IDS = new Set(vehicleOptions.map((o) => o.id));
+export const MAX_OPTION_SELECTIONS = vehicleOptions.length;
+
+export function isKnownOptionId(id: string): boolean {
+  return VEHICLE_OPTION_IDS.has(id);
+}
+
+export function uniqueOptionIds(ids: string[]): string[] {
+  return [...new Set(ids)];
+}
+
 /** Résout un id d'option vers son entrée catalogue (ou null). */
 export function getOptionById(id: string): VehicleOption | null {
   return vehicleOptions.find((o) => o.id === id) ?? null;

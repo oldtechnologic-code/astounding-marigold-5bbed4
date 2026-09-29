@@ -8,16 +8,28 @@ import { Pool, type PoolClient } from "pg";
 
 const globalForPg = globalThis as unknown as {
   __pgPool?: Pool;
+  __dbTlsWarned?: boolean;
 };
+
+function sslConfig(): false | { rejectUnauthorized: boolean; ca?: string } {
+  if (process.env.DATABASE_SSL === "false") return false;
+  const ca = process.env.DATABASE_CA_CERT?.replace(/\\n/g, "\n");
+  if (ca) return { rejectUnauthorized: true, ca };
+  if (process.env.NODE_ENV === "production" && !globalForPg.__dbTlsWarned) {
+    globalForPg.__dbTlsWarned = true;
+    console.warn(
+      "[db] DATABASE_CA_CERT non défini : TLS PostgreSQL utilise rejectUnauthorized=false. " +
+        "Ajoutez le certificat CA Supabase pour activer la vérification stricte."
+    );
+  }
+  return { rejectUnauthorized: false };
+}
 
 function createPool(): Pool {
   const url = process.env.DATABASE_URL || process.env.DIRECT_URL;
   return new Pool({
     connectionString: url,
-    ssl:
-      // Supabase requiert TLS. Sur certains hôtes, rejectUnauthorized:false
-      // est nécessaire (certificats auto-signés / proxy).
-      process.env.DATABASE_SSL === "false" ? false : { rejectUnauthorized: false },
+    ssl: sslConfig(),
     // Nombre de connexions max côté serveurless
     max: 5,
     idleTimeoutMillis: 30_000,

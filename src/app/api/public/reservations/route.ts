@@ -1,31 +1,53 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { createReservation } from "@/lib/repo";
+import { createReservation, isRepositoryUnavailableError } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { sendReservationConfirmation } from "@/lib/email";
+import { MAX_OPTION_SELECTIONS, isKnownOptionId, uniqueOptionIds } from "@/lib/options";
+import { parseIsoDateTime, validateRentalPeriod, PHONE_REGEX } from "@/lib/validation";
+import { toReservationApiDto } from "@/lib/public-reservation";
+
+const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
+const optString = (max: number) => z.preprocess(emptyToUndefined, z.string().trim().max(max).optional());
+
+const optionIdSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(50)
+  .refine(isKnownOptionId, "Option inconnue");
 
 const schema = z.object({
-  vehicleId: z.string().min(1),
-  startDate: z.string().min(1),
-  endDate: z.string().min(1),
-  pickupLocation: z.string().min(1),
-  dropoffLocation: z.string().min(1),
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
-  phone: z.string().min(3),
-  email: z.string().email().optional().or(z.literal("")),
-  cin: z.string().optional(),
-  passportNumber: z.string().optional(),
-  licenseNumber: z.string().optional(),
-  licenseCountry: z.string().optional(),
-  nationality: z.string().optional(),
-  address: z.string().optional(),
-  city: z.string().optional(),
-  options: z.array(z.string()).optional(),
-  message: z.string().optional(),
+  vehicleId: z.string().trim().min(1).max(100),
+  startDate: z.string().trim().min(1).max(64),
+  endDate: z.string().trim().min(1).max(64),
+  pickupLocation: z.string().trim().min(1).max(200),
+  dropoffLocation: z.string().trim().min(1).max(200),
+  firstName: z.string().trim().min(1).max(80),
+  lastName: z.string().trim().min(1).max(80),
+  phone: z.string().trim().min(6).max(20).regex(PHONE_REGEX, "Téléphone invalide"),
+  email: z.preprocess(emptyToUndefined, z.string().trim().email().max(254).optional()),
+  cin: optString(40),
+  passportNumber: optString(40),
+  licenseNumber: optString(40),
+  licenseCountry: optString(80),
+  nationality: optString(80),
+  address: optString(200),
+  city: optString(80),
+  options: z.array(optionIdSchema).max(MAX_OPTION_SELECTIONS).optional().default([]).transform(uniqueOptionIds),
+  message: optString(2000),
 });
 
 export async function POST(req: Request) {
+  // Rate limit avant lecture/traitement lourd : 10 requêtes / minute / IP
+  const rl = await rateLimit(`reservations:${getClientIp(req)}`, 10);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "Trop de requêtes. Réessayez dans quelques instants." },
+      { status: 429 }
+    );
+  }
+
   let body: any;
   try {
     body = await req.json();
@@ -42,26 +64,24 @@ export async function POST(req: Request) {
   }
   const d = parsed.data;
 
-  // Rate limit : 10 requêtes / minute / IP
-  const rl = rateLimit(`reservations:${getClientIp(req)}`, 10);
-  if (!rl.ok) {
-    return NextResponse.json(
-      { error: "Trop de requêtes. Réessayez dans quelques instants." },
-      { status: 429 }
-    );
+  const start = parseIsoDateTime(d.startDate);
+  const end = parseIsoDateTime(d.endDate);
+  const period = start && end ? validateRentalPeriod(start, end) : { error: "Dates invalides" };
+  if ("error" in period) {
+    return NextResponse.json({ error: period.error }, { status: 400 });
   }
 
   try {
     const reservation = await createReservation({
       vehicleId: d.vehicleId,
-      startDate: d.startDate,
-      endDate: d.endDate,
+      startDate: period.start.toISOString(),
+      endDate: period.end.toISOString(),
       pickupLocation: d.pickupLocation,
       dropoffLocation: d.dropoffLocation,
       firstName: d.firstName,
       lastName: d.lastName,
       phone: d.phone,
-      email: d.email || undefined,
+      email: d.email,
       cin: d.cin,
       passportNumber: d.passportNumber,
       licenseNumber: d.licenseNumber,
@@ -69,11 +89,10 @@ export async function POST(req: Request) {
       nationality: d.nationality,
       address: d.address,
       city: d.city,
-      options: d.options?.length ? JSON.stringify(d.options) : null,
+      options: d.options.length ? JSON.stringify(d.options) : null,
       message: d.message,
     });
 
-  
     // Emails transactionnels au client (best-effort) :
     // confirmation de réservation uniquement — le lien de signature est
     // désormais envoyé par l'application de gestion (pas d'auto-envoi).
@@ -84,8 +103,14 @@ export async function POST(req: Request) {
       console.error("[reservations] confirmation email échoué", e);
     }
 
-    return NextResponse.json({ ok: true, reservation }, { status: 201 });
+    return NextResponse.json({ ok: true, reservation: toReservationApiDto(reservation) }, { status: 201 });
   } catch (e: any) {
+    if (isRepositoryUnavailableError(e)) {
+      return NextResponse.json(
+        { error: "Service de réservation temporairement indisponible. Réessayez dans quelques minutes." },
+        { status: 503 }
+      );
+    }
     if (e?.code === "UNAVAILABLE") {
       return NextResponse.json(
         { error: "Ce véhicule n'est pas disponible sur la période demandée.", code: "UNAVAILABLE" },
@@ -94,12 +119,16 @@ export async function POST(req: Request) {
     }
     if (e?.code === "BLACKLISTED") {
       return NextResponse.json(
-        { error: e.message, code: "BLACKLISTED" },
+        { error: "Cette demande ne peut pas être finalisée en ligne. Contactez l'agence.", code: "BLACKLISTED" },
         { status: 403 }
       );
     }
+    if (e?.code === "VEHICLE_NOT_FOUND") {
+      return NextResponse.json({ error: "Véhicule introuvable" }, { status: 404 });
+    }
+    console.error("[reservations] erreur inattendue", e);
     return NextResponse.json(
-      { error: e?.message || "Une erreur est survenue" },
+      { error: "Une erreur technique est survenue. Réessayez dans quelques instants." },
       { status: 500 }
     );
   }

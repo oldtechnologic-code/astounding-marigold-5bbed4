@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, useMemo, useCallback } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { dictionaries, type Locale, type Dictionary } from "@/lib/messages";
 
 const COOKIE = "arc_lang";
@@ -15,27 +15,56 @@ interface I18nContextValue {
 
 const I18nContext = createContext<I18nContextValue | null>(null);
 
-function readCookie(l: string | null): Locale {
-  return l === "ar" ? "ar" : "fr";
+function toLocale(value: string | null | undefined): Locale {
+  return value === "ar" ? "ar" : "fr";
+}
+
+function readStoredLocale(): Locale {
+  if (typeof document === "undefined") return "fr";
+  const cookieValue = document.cookie.match(new RegExp(`${COOKIE}=([^;]+)`))?.[1];
+  if (cookieValue) return toLocale(decodeURIComponent(cookieValue));
+  try {
+    return toLocale(window.localStorage.getItem(COOKIE));
+  } catch {
+    return "fr";
+  }
+}
+
+function applyDocumentLocale(locale: Locale) {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+}
+
+function persistLocale(locale: Locale) {
+  if (typeof document === "undefined") return;
+  document.cookie = `${COOKIE}=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+  try {
+    window.localStorage.setItem(COOKIE, locale);
+  } catch {
+    // Stockage privé / désactivé : le cookie suffit.
+  }
 }
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  // À l'hydratation, initialise en français (identique au SSR) pour éviter tout
-  // mismatch React. La langue mémorisée est ensuite lue depuis le cookie au montage.
+  // SSR et première hydratation toujours en français : le cookie/localStorage
+  // n'est lu qu'après montage pour éviter un mismatch React.
   const [locale, setLocaleState] = useState<Locale>("fr");
+  const didSkipInitialPersist = useRef(false);
 
-  // Restaure la langue mémorisée (cookie) une fois monté côté client.
   useEffect(() => {
-    const stored = readCookie(document.cookie.match(new RegExp(`${COOKIE}=([^;]+)`))?.[1] ?? null);
+    const stored = readStoredLocale();
+    applyDocumentLocale(stored);
     setLocaleState(stored);
   }, []);
 
-  // Applique dir/lang sur <html> + persiste le cookie
   useEffect(() => {
-    const dir = locale === "ar" ? "rtl" : "ltr";
-    document.documentElement.lang = locale;
-    document.documentElement.dir = dir;
-    document.cookie = `${COOKIE}=${locale}; path=/; max-age=31536000; SameSite=Lax`;
+    if (!didSkipInitialPersist.current) {
+      didSkipInitialPersist.current = true;
+      return;
+    }
+    applyDocumentLocale(locale);
+    persistLocale(locale);
   }, [locale]);
 
   const setLocale = useCallback((l: Locale) => setLocaleState(l), []);

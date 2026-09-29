@@ -9,13 +9,13 @@ import { readFirstBookingDiscount } from "@/lib/first-reservation";
 import { Button } from "@/components/ui/button";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
-import type { PublicReservation } from "@/lib/types";
+import type { ConfirmationReservationDto } from "@/lib/public-reservation";
 
 /**
  * Confirmation — page « dossier de réservation » : statut posé, référence
  * en monospace, récapitulatif en tableau à filets, détail tarifaire en reçu.
  */
-export function ConfirmationClient({ reservation, reference }: { reservation: PublicReservation | null; reference: string }) {
+export function ConfirmationClient({ reservation, reference }: { reservation: ConfirmationReservationDto | null; reference: string }) {
   const { t } = useI18n();
   const selected = parseSelectedOptions(reservation?.options ?? null, t);
 

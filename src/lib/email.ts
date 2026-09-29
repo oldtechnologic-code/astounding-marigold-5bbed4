@@ -6,6 +6,7 @@
 
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { formatMAD, formatDate, formatDateShort } from "@/lib/format";
+import { stripHeaderValue } from "@/lib/security";
 import type { PublicReservation } from "@/lib/types";
 
 const SITE_NAME = OFFICIAL_BRAND_NAME;
@@ -22,11 +23,27 @@ interface EmailOptions {
   replyTo?: string;
 }
 
+export function escapeHtml(value: unknown): string {
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function nl2brEscaped(value: unknown): string {
+  return escapeHtml(value).replace(/\r?\n/g, "<br />");
+}
+
 /** Envoi d'un email via Resend. Best-effort. Retourne true si envoyé. */
 export async function sendTransactionalEmail(opts: EmailOptions): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
+  const subject = stripHeaderValue(opts.subject);
+  const to = stripHeaderValue(opts.to);
+  const replyTo = opts.replyTo ? stripHeaderValue(opts.replyTo) : undefined;
   if (!key) {
-    console.log(`[email] NON CONFIGURÉ (RESEND_API_KEY manquant) → ${opts.subject} (à: ${opts.to})`);
+    console.log(`[email] NON CONFIGURÉ (RESEND_API_KEY manquant) → ${subject} (à: ${to})`);
     return false;
   }
   try {
@@ -35,11 +52,11 @@ export async function sendTransactionalEmail(opts: EmailOptions): Promise<boolea
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${key}` },
       body: JSON.stringify({
         from: FROM,
-        to: [opts.to],
-        subject: opts.subject,
+        to: [to],
+        subject,
         html: opts.html,
         text: opts.text,
-        ...(opts.replyTo ? { reply_to: opts.replyTo } : {}),
+        ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
     if (!res.ok) {
@@ -81,12 +98,15 @@ function reservationText(res: PublicReservation): string {
 
 /** Encapsule le contenu dans le gabarit HTML noir/rouge de la marque. */
 function layout(title: string, body: string): string {
+  const safeTitle = escapeHtml(title);
+  const safeSiteName = escapeHtml(SITE_NAME);
+  const safeSiteUrl = escapeHtml(SITE_URL);
   return `<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${title}</title>
+<title>${safeTitle}</title>
 </head>
 <body style="margin:0;padding:0;background:#060608;color:#f4f4f6;font-family:Arial,Helvetica,sans-serif;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#060608;">
@@ -96,7 +116,7 @@ function layout(title: string, body: string): string {
           <!-- Entête -->
           <tr>
             <td style="padding:28px 32px;background:linear-gradient(135deg,#0a0a0d,#15151b);text-align:center;border-bottom:2px solid #ff2a36;">
-              <div style="font-size:22px;font-weight:800;letter-spacing:0.3px;color:#ffffff;">${SITE_NAME}</div>
+              <div style="font-size:22px;font-weight:800;letter-spacing:0.3px;color:#ffffff;">${safeSiteName}</div>
               <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ff2a36;margin-top:4px;">Location de voitures au Maroc</div>
             </td>
           </tr>
@@ -109,9 +129,9 @@ function layout(title: string, body: string): string {
           <!-- Pied -->
           <tr>
             <td style="padding:24px 32px;text-align:center;font-size:12px;color:#9a9aa2;border-top:1px solid rgba(255,42,54,0.15);">
-              <a href="${SITE_URL}" style="color:#ff4d57;text-decoration:none;">${SITE_URL}</a>
+              <a href="${safeSiteUrl}" style="color:#ff4d57;text-decoration:none;">${safeSiteUrl}</a>
               <br /><br />
-              ${SITE_NAME} · Casablanca, Rabat &amp; Maroc · <span dir="ltr">+212 661 412759</span>
+              ${safeSiteName} · Casablanca, Rabat &amp; Maroc · <span dir="ltr">+212 661 412759</span>
             </td>
           </tr>
         </table>
@@ -135,7 +155,7 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
   const vehicleLabel = v ? `${v.brand} ${v.model}` : "Votre véhicule";
   const name = client ? `${client.firstName} ${client.lastName}` : "Client";
 
-  const subject = `Confirmation ${res.reference} — ${SITE_NAME}`;
+  const subject = stripHeaderValue(`Confirmation ${res.reference} — ${SITE_NAME}`);
   const text = [
     `Bonjour ${name},`,
     ``,
@@ -145,14 +165,14 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
   ].join("\n");
 
   const html = layout(subject, `
-    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${name}, 👋</h1>
+    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)}, 👋</h1>
     <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">
-      Votre demande de réservation <strong style="color:#ff4d57;">${res.reference}</strong> a bien été enregistrée.
+      Votre demande de réservation <strong style="color:#ff4d57;">${escapeHtml(res.reference)}</strong> a bien été enregistrée.
       Nous vous contactons très vite pour la confirmer.
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;padding:0;">
-      ${row("Véhicule", `<strong style="color:#fff;">${vehicleLabel}</strong>`)}
+      ${row("Véhicule", `<strong style="color:#fff;">${escapeHtml(vehicleLabel)}</strong>`, true)}
       ${row("Période", `${formatDate(res.startDate)} → ${formatDate(res.endDate)} (${res.days} j)`)}
       ${res.pickupLocation ? row("Prise en charge", res.pickupLocation) : ""}
       ${res.dropoffLocation ? row("Restitution", res.dropoffLocation) : ""}
@@ -162,7 +182,7 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
       ${row("Sous-total HT", formatMAD(res.subtotalHT))}
       ${row("TVA", formatMAD(res.tvaAmount))}
       ${stripe()}
-      ${row("Total TTC", `<strong style="color:#ff4d57;font-size:16px;">${formatMAD(res.totalTTC)}</strong>`)}
+      ${row("Total TTC", `<strong style="color:#ff4d57;font-size:16px;">${escapeHtml(formatMAD(res.totalTTC))}</strong>`, true)}
       ${row("Caution", formatMAD(res.depositAmount))}
     </table>
 
@@ -171,17 +191,19 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
       <span dir="ltr"><strong style="color:#ff4d57;">+212 661 412759</strong></span>.
     </p>
     <p style="margin:16px 0 0;font-size:13px;color:#9a9aa2;">
-      Retrouvez le détail de votre réservation sur ${SITE_URL}.
+      Retrouvez le détail de votre réservation sur ${escapeHtml(SITE_URL)}.
     </p>
   `);
 
   return sendTransactionalEmail({ to, subject, html, text });
 }
 
-function row(label: string, value: string): string {
+function row(label: string, value: unknown, rawValue = false): string {
+  const safeLabel = escapeHtml(label);
+  const safeValue = rawValue ? String(value ?? "") : escapeHtml(value);
   return `<tr>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#9a9aa2;font-size:13px;white-space:nowrap;">${label}</td>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#e8e8ee;font-size:14px;text-align:right;">${value}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#9a9aa2;font-size:13px;white-space:nowrap;">${safeLabel}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#e8e8ee;font-size:14px;text-align:right;">${safeValue}</td>
   </tr>`;
 }
 function stripe(): string {
@@ -197,7 +219,7 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
   const vehicleLabel = v ? `${v.brand} ${v.model}` : "votre véhicule";
   const name = client ? `${client.firstName} ${client.lastName}` : "Client";
 
-  const subject = `Rappel — Votre location ${vehicleLabel} le ${formatDateShort(res.startDate)}`;
+  const subject = stripHeaderValue(`Rappel — Votre location ${vehicleLabel} le ${formatDateShort(res.startDate)}`);
   const text = [
     `Bonjour ${name},`,
     ``,
@@ -207,10 +229,10 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
   ].join("\n");
 
   const html = layout(subject, `
-    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${name},</h1>
+    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)},</h1>
     <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">
-      Petite piqûre de rappel : votre location <strong style="color:#ff4d57;">${vehicleLabel}</strong>
-      commence le <strong style="color:#fff;">${formatDate(res.startDate)}</strong>.
+      Petite piqûre de rappel : votre location <strong style="color:#ff4d57;">${escapeHtml(vehicleLabel)}</strong>
+      commence le <strong style="color:#fff;">${escapeHtml(formatDate(res.startDate))}</strong>.
     </p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
       ${row("Référence", res.reference)}
@@ -244,7 +266,7 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
   const vehicleLabel = v ? `${v.brand} ${v.model}` : "votre véhicule";
   const name = client ? `${client.firstName} ${client.lastName}` : "Client";
 
-  const subject = `Signez votre contrat de location ${res.reference}`;
+  const subject = stripHeaderValue(`Signez votre contrat de location ${res.reference}`);
   const text = [
     `Bonjour ${name},`,
     ``,
@@ -257,14 +279,15 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
     `Total TTC : ${formatMAD(res.totalTTC)}.`,
   ].join("\n");
 
+  const safeLink = escapeHtml(link);
   const html = layout(subject, `
-    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${name},</h1>
+    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)},</h1>
     <p style="margin:0 0 20px;color:#c8c8cf;line-height:1.6;">
-      Votre contrat de location <strong style="color:#ff4d57;">${vehicleLabel}</strong>
-      (référence <strong>${res.reference}</strong>) est prêt à être signé.
+      Votre contrat de location <strong style="color:#ff4d57;">${escapeHtml(vehicleLabel)}</strong>
+      (référence <strong>${escapeHtml(res.reference)}</strong>) est prêt à être signé.
     </p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
-      ${row("Véhicule", `<strong style="color:#fff;">${vehicleLabel}</strong>`)}
+      ${row("Véhicule", `<strong style="color:#fff;">${escapeHtml(vehicleLabel)}</strong>`, true)}
       ${row("Période", `${formatDate(res.startDate)} → ${formatDate(res.endDate)} (${res.days} j)`)}
       ${row("Total TTC", formatMAD(res.totalTTC))}
       ${res.pickupLocation ? row("Prise en charge", res.pickupLocation) : ""}
@@ -273,7 +296,7 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
       Vous pouvez signer directement depuis votre téléphone, sans compte ni application.
     </p>
     <p style="margin:22px 0 0;">
-      <a href="${link}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#ff2a36,#c8121e);color:#ffffff;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">
+      <a href="${safeLink}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#ff2a36,#c8121e);color:#ffffff;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">
         ✍️ Signer le contrat
       </a>
     </p>
@@ -283,6 +306,29 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
   `);
 
   return sendTransactionalEmail({ to, subject, html, text });
+}
+
+export function contactMessageHtml(input: {
+  name: string;
+  email: string;
+  phone?: string;
+  subject?: string;
+  message: string;
+}): string {
+  const title = `Nouveau message de contact — ${SITE_NAME}`;
+  return layout(title, `
+    <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Nouveau message de contact</h1>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+      ${row("Nom", input.name)}
+      ${row("Email", input.email)}
+      ${input.phone ? row("Téléphone", input.phone) : ""}
+      ${input.subject ? row("Sujet", input.subject) : ""}
+    </table>
+    <div style="margin-top:20px;padding:16px 18px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+      <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9a9aa2;margin-bottom:8px;">Message</div>
+      <div style="color:#e8e8ee;font-size:14px;line-height:1.6;">${nl2brEscaped(input.message)}</div>
+    </div>
+  `);
 }
 
 /** Vérifie si l'email transactionnel est configuré (utile pour logs / health). */

@@ -1,8 +1,10 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { sendTransactionalEmail } from "@/lib/email";
+import { escapeHtml, sendTransactionalEmail } from "@/lib/email";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
+import { stripHeaderValue } from "@/lib/security";
+import { PHONE_REGEX } from "@/lib/validation";
 
 // ============================================================
 // DEMANDE DE DEVIS PRO (section « Solutions Mobilité Pro »)
@@ -30,9 +32,15 @@ const fleetSize = z.preprocess(
 const schema = z
   .object({
     company: z.string().trim().min(2).max(160),
-    contactName: z.string().trim().min(2).max(160),
-    phone: z.string().trim().max(40).optional(),
-    email: z.string().trim().email().max(160).optional(),
+    contactName: z.string().trim().min(2).max(80),
+    phone: z.preprocess(
+      (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+      z.string().trim().max(20).regex(PHONE_REGEX, "Téléphone invalide").optional(),
+    ),
+    email: z.preprocess(
+      (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+      z.string().trim().email().max(254).optional(),
+    ),
     fleetSize,
     duration: z.enum(["short", "1-3", "3-12"]),
     message: z.string().trim().max(2000).optional(),
@@ -42,10 +50,10 @@ const schema = z
     message: "Un téléphone ou un email est requis",
   });
 
-function row(label: string, value: string): string {
+function row(label: string, value: string, rawValue = false): string {
   return `<tr>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#9a9aa2;font-size:13px;white-space:nowrap;">${label}</td>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#e8e8ee;font-size:14px;text-align:right;">${value}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#9a9aa2;font-size:13px;white-space:nowrap;">${escapeHtml(label)}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#e8e8ee;font-size:14px;text-align:right;">${rawValue ? value : escapeHtml(value)}</td>
   </tr>`;
 }
 
@@ -67,12 +75,12 @@ function quoteHtml(d: z.infer<typeof schema>): string {
           </tr>
           <tr>
             <td style="padding:36px 32px;">
-              <h1 style="margin:0 0 6px;font-size:22px;color:#ffffff;">${d.company}</h1>
+              <h1 style="margin:0 0 6px;font-size:22px;color:#ffffff;">${escapeHtml(d.company)}</h1>
               <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">Demande envoyée depuis le formulaire « Devis Pro » du site.</p>
               <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
-                ${row("Contact", `<strong style="color:#fff;">${d.contactName}</strong>`)}
-                ${d.phone ? row("Téléphone", `<span dir="ltr">${d.phone}</span>`) : ""}
-                ${d.email ? row("Email", `<span dir="ltr">${d.email}</span>`) : ""}
+                ${row("Contact", `<strong style="color:#fff;">${escapeHtml(d.contactName)}</strong>`, true)}
+                ${d.phone ? row("Téléphone", `<span dir="ltr">${escapeHtml(d.phone)}</span>`, true) : ""}
+                ${d.email ? row("Email", `<span dir="ltr">${escapeHtml(d.email)}</span>`, true) : ""}
                 ${row("Durée estimée", DURATION_LABELS[d.duration] ?? d.duration)}
                 ${d.fleetSize ? row("Nb de véhicules", String(d.fleetSize)) : ""}
               </table>
@@ -80,7 +88,7 @@ function quoteHtml(d: z.infer<typeof schema>): string {
                 d.message
                   ? `<div style="margin-top:20px;padding:16px 18px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
                       <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9a9aa2;margin-bottom:8px;">Message</div>
-                      <div style="color:#e8e8ee;font-size:14px;line-height:1.6;">${d.message.replace(/\n/g, "<br />")}</div>
+                      <div style="color:#e8e8ee;font-size:14px;line-height:1.6;">${escapeHtml(d.message).replace(/\r?\n/g, "<br />")}</div>
                     </div>`
                   : ""
               }
@@ -116,6 +124,15 @@ function quoteText(d: z.infer<typeof schema>): string {
 }
 
 export async function POST(req: Request) {
+  // Rate limit : 8 requêtes / minute / IP (même garde que /api/public/contact)
+  const rl = await rateLimit(`quote-pro:${getClientIp(req)}`, 8);
+  if (!rl.ok) {
+    return NextResponse.json(
+      { error: "Trop de requêtes. Réessayez dans quelques instants." },
+      { status: 429 },
+    );
+  }
+
   let body: any;
   try {
     body = await req.json();
@@ -128,15 +145,6 @@ export async function POST(req: Request) {
   }
   const d = parsed.data;
 
-  // Rate limit : 8 requêtes / minute / IP (même garde que /api/public/contact)
-  const rl = rateLimit(`quote-pro:${getClientIp(req)}`, 8);
-  if (!rl.ok) {
-    return NextResponse.json(
-      { error: "Trop de requêtes. Réessayez dans quelques instants." },
-      { status: 429 },
-    );
-  }
-
   // Destinataire : l'adresse de contact déjà utilisée par le site
   // (notifications de réservation), avec le même repli réel que le
   // pied de page. Aucun stockage en base.
@@ -147,7 +155,7 @@ export async function POST(req: Request) {
 
   const sent = await sendTransactionalEmail({
     to,
-    subject: `Devis Pro — ${d.company}`,
+    subject: stripHeaderValue(`Devis Pro — ${d.company}`),
     html: quoteHtml(d),
     text: quoteText(d),
     ...(d.email ? { replyTo: d.email } : {}),

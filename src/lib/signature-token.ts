@@ -4,18 +4,25 @@
 // réservation + un HMAC signé avec SIGNATURE_SECRET.
 // Format :  <reference>.<hmac>
 // URL      : /signature/<token>
-//
-// Quand SIGNATURE_SECRET est absent (local/démo), le token est
-// "best-effort" (HMAC dérivé d'un secret de repli) — à configurer
-// en production.
 // ============================================================
 
 import { createHmac, timingSafeEqual } from "crypto";
+import { isProduction } from "@/lib/security";
 
 const FALLBACK_SECRET = "ahmed-red-cars-dev-secret-change-me";
+let warnedFallback = false;
 
 function secret(): string {
-  return process.env.SIGNATURE_SECRET || FALLBACK_SECRET;
+  const configured = process.env.SIGNATURE_SECRET;
+  if (configured) return configured;
+  if (isProduction()) {
+    throw new Error("SIGNATURE_SECRET manquant en production");
+  }
+  if (!warnedFallback) {
+    warnedFallback = true;
+    console.warn("[signature-token] SIGNATURE_SECRET manquant — secret de développement utilisé.");
+  }
+  return FALLBACK_SECRET;
 }
 
 /** HMAC hex d'un message donné. */
