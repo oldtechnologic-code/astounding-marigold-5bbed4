@@ -48,10 +48,29 @@ const shadowInput = "pointer-events-none absolute start-0 top-0 h-px w-px opacit
 
 function openPicker(el: HTMLInputElement | null): void {
   if (!el) return;
+  /* iOS Safari : `showPicker()` existe (ne lève pas d'erreur) mais ne
+     présente RIEN tant que l'élément n'a pas été focalisé dans le même
+     geste utilisateur — la roue native de date/heure n'apparaît qu'à la
+     focalisation d'un champ, jamais via `showPicker()` seul. Si l'on
+     n'appelle que `showPicker()` (avec `focus()` en secours seulement en
+     cas d'exception), ce cas ne lève aucune exception sur iPhone/iPad :
+     le secours n'est donc jamais exécuté et rien ne s'affiche en tapant
+     sur l'icône.
+     On inverse donc l'ordre : on focalise d'abord (ouvre la roue native
+     sur iOS), puis on tente `showPicker()` pour Android/Chrome/desktop,
+     qui ouvre explicitement le calendrier/l'horloge même si le focus
+     seul ne suffit pas sur ces moteurs. Les deux appels restent
+     synchrones dans le gestionnaire de clic, donc le geste utilisateur
+     requis par les deux API est préservé. */
   try {
-    el.showPicker();
+    el.focus({ preventScroll: true });
   } catch {
     el.focus();
+  }
+  try {
+    el.showPicker?.();
+  } catch {
+    /* Pas disponible (iOS) ou déjà ouvert via focus() ci-dessus. */
   }
 }
 
@@ -61,6 +80,11 @@ export function DateField({ value, onChange, onBlur, className, min, max, ...pro
   const lastIso = useRef(value);
   const currentValue = useRef(value);
   currentValue.current = value;
+  /* Un élément `aria-hidden="true"` qui reçoit le focus est bloqué par
+     certains moteurs (et provoque un avertissement d'accessibilité) :
+     on ne masque le champ natif qu'au repos, jamais pendant qu'il porte
+     le focus (c.-à-d. pendant que la roue/le calendrier iOS est ouvert). */
+  const [nativeFocused, setNativeFocused] = useState(false);
 
   /* Valeur reprise par le parent (preset, recalage de la date de retour…). */
   useEffect(() => {
@@ -113,10 +137,12 @@ export function DateField({ value, onChange, onBlur, className, min, max, ...pro
         ref={nativeRef}
         type="date"
         tabIndex={-1}
-        aria-hidden="true"
+        aria-hidden={nativeFocused ? undefined : "true"}
         value={value}
         min={min}
         max={max}
+        onFocus={() => setNativeFocused(true)}
+        onBlur={() => setNativeFocused(false)}
         onChange={(e) => {
           if (!e.target.value) return;
           setText(formatFrDate(e.target.value));
@@ -134,6 +160,7 @@ export function TimeField({ value, onChange, onBlur, className, min, max, step, 
   const lastIso = useRef(value);
   const currentValue = useRef(value);
   currentValue.current = value;
+  const [nativeFocused, setNativeFocused] = useState(false);
 
   useEffect(() => {
     if (value !== lastIso.current) {
@@ -185,11 +212,13 @@ export function TimeField({ value, onChange, onBlur, className, min, max, step, 
         ref={nativeRef}
         type="time"
         tabIndex={-1}
-        aria-hidden="true"
+        aria-hidden={nativeFocused ? undefined : "true"}
         value={value}
         min={min}
         max={max}
         step={step}
+        onFocus={() => setNativeFocused(true)}
+        onBlur={() => setNativeFocused(false)}
         onChange={(e) => {
           if (!e.target.value) return;
           const hhmm = parse24h(e.target.value);
