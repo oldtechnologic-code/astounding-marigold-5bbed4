@@ -41,7 +41,7 @@ const schema = z.object({
 
 export async function POST(req: Request) {
   // Rate limit avant lecture/traitement lourd : 10 requêtes / minute / IP
-  const rl = await rateLimit(`reservations:${getClientIp(req)}`, 10);
+  const rl = await rateLimit("reservations", getClientIp(req), 10);
   if (!rl.ok) {
     return NextResponse.json(
       { error: "Trop de requêtes. Réessayez dans quelques instants." },

@@ -15,7 +15,7 @@ const schema = z.object({
 // Protégé par SIGNATURE_SEND_SECRET + rate limit.
 export async function POST(req: Request) {
   // Rate limit : 5 requêtes / minute / IP
-  const rl = await rateLimit(`signature-send:${getClientIp(req)}`, 5);
+  const rl = await rateLimit("signature-send", getClientIp(req), 5);
   if (!rl.ok) {
     return NextResponse.json({ error: "Trop de requêtes. Réessayez dans quelques instants." }, { status: 429 });
   }

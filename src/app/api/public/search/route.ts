@@ -35,7 +35,7 @@ export async function GET(req: Request) {
   }
 
   // Rate limit : 40 recherches / minute / IP (la requête balaie la flotte).
-  const rl = await rateLimit(`search:${getClientIp(req)}`, 40);
+  const rl = await rateLimit("search", getClientIp(req), 40);
   if (!rl.ok) {
     return NextResponse.json({ error: "Trop de requêtes" }, { status: 429 });
   }

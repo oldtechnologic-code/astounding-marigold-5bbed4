@@ -39,7 +39,7 @@ export async function GET(req: Request) {
   }
 
   // Rate limit : 60 requêtes / minute / IP, avant accès DB.
-  const rl = await rateLimit(`availability:${getClientIp(req)}`, 60);
+  const rl = await rateLimit("availability", getClientIp(req), 60);
   if (!rl.ok) {
     return NextResponse.json({ error: "Trop de requêtes" }, { status: 429 });
   }

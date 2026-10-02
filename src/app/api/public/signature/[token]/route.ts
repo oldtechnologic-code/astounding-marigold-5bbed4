@@ -11,7 +11,7 @@ export async function GET(
 ) {
   const { token } = await params;
 
-  const rl = await rateLimit(`signature-get:${getClientIp(req)}:${token.slice(0, 32)}`, 30);
+  const rl = await rateLimit("signature-get", getClientIp(req), 30, token.slice(0, 32));
   if (!rl.ok) {
     return NextResponse.json({ error: "Trop de requêtes. Réessayez dans quelques instants." }, { status: 429 });
   }
