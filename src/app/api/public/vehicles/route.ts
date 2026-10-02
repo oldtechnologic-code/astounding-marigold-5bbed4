@@ -16,7 +16,7 @@ function readInt(raw: string | null, fallback: number): number {
 
 export async function GET(req: Request) {
   // Route pollée par le frontend : limiter avant toute requête DB.
-  const rl = await rateLimit(`vehicles:${getClientIp(req)}`, 120);
+  const rl = await rateLimit("vehicles", getClientIp(req), 120);
   if (!rl.ok) {
     return NextResponse.json({ error: "Trop de requêtes" }, { status: 429 });
   }

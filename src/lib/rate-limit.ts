@@ -2,17 +2,48 @@
  * Rate limiting for public routes.
  * Uses Upstash Redis REST when configured, with the in-memory limiter as a
  * development / outage fallback (no extra dependency).
+ *
+ * Confidentialité : les clés ne contiennent jamais l'IP en clair. L'IP client
+ * est remplacée par un HMAC-SHA256 signé avec le secret serveur
+ * RATE_LIMIT_SALT, tronqué à 16 caractères hexadécimaux. Clé Redis finale :
+ * `rl:<route>:<hachage-ip>[:<suffixe>]:<fenêtre>`.
  */
+
+import { createHmac } from "node:crypto";
 
 const g = globalThis as unknown as { __rateLimit?: Map<string, number[]> };
 if (!g.__rateLimit) g.__rateLimit = new Map();
 
 const WINDOW_MS = 60_000; // 1 minute
+const IP_HASH_CHARS = 16;
 
 export interface RateLimitResult {
   ok: boolean;
   remaining: number;
   retryAfterMs?: number;
+}
+
+let warnedMissingSalt = false;
+
+/**
+ * Identifiant dérivé de l'IP pour les clés du rate limiter : HMAC-SHA256 avec
+ * le secret serveur RATE_LIMIT_SALT, tronqué à 16 caractères hexadécimaux.
+ * Déterministe (même IP ⇒ même clé), non réversible sans le secret : aucune
+ * adresse IP n'est stockée en clair dans Redis (ni dans le repli mémoire).
+ */
+function hashIp(ip: string): string {
+  const salt = process.env.RATE_LIMIT_SALT;
+  if (!salt && !warnedMissingSalt) {
+    warnedMissingSalt = true;
+    console.warn(
+      "[rate-limit] RATE_LIMIT_SALT absent : les IP sont hachées avec un secret vide. " +
+        "Définir RATE_LIMIT_SALT (chaîne aléatoire longue) en production."
+    );
+  }
+  return createHmac("sha256", salt ?? "")
+    .update(ip, "utf8")
+    .digest("hex")
+    .slice(0, IP_HASH_CHARS);
 }
 
 function memoryRateLimit(key: string, max: number, windowMs: number): RateLimitResult {
@@ -46,6 +77,8 @@ async function upstashRateLimit(key: string, max: number, windowMs: number): Pro
       },
       body: JSON.stringify([
         ["INCR", redisKey],
+        // TTL de chaque clé = durée de la fenêtre (en millisecondes),
+        // réappliqué à chaque incrément pour ne jamais laisser de clé sans TTL.
         ["PEXPIRE", redisKey, windowMs],
       ]),
       cache: "no-store",
@@ -66,11 +99,25 @@ async function upstashRateLimit(key: string, max: number, windowMs: number): Pro
   }
 }
 
+/**
+ * Applique le rate limiting d'une route pour une IP client.
+ *
+ * `ip` n'est jamais utilisée en clair : elle est hachée (HMAC-SHA256,
+ * RATE_LIMIT_SALT, 16 caractères hexadécimaux) pour composer la clé
+ * `rl:<route>:<hachage>[:<suffixe>]:<fenêtre>`. Le `suffixe` optionnel
+ * (p. ex. un token de signature) distingue des ressources au sein d'une même
+ * route. Limites, fenêtres et comportement sont inchangés par rapport à
+ * l'ancien format `rl:<route>:<ip>:<fenêtre>`.
+ */
 export async function rateLimit(
-  key: string,
+  route: string,
+  ip: string,
   max: number,
+  suffix?: string,
   windowMs: number = WINDOW_MS
 ): Promise<RateLimitResult> {
+  const identity = hashIp(ip);
+  const key = suffix ? `${route}:${identity}:${suffix}` : `${route}:${identity}`;
   const upstash = await upstashRateLimit(key, max, windowMs);
   if (upstash) return upstash;
   return memoryRateLimit(key, max, windowMs);

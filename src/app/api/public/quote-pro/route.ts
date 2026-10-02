@@ -126,7 +126,7 @@ function quoteText(d: z.infer<typeof schema>): string {
 
 export async function POST(req: Request) {
   // Rate limit : 8 requêtes / minute / IP (même garde que /api/public/contact)
-  const rl = await rateLimit(`quote-pro:${getClientIp(req)}`, 8);
+  const rl = await rateLimit("quote-pro", getClientIp(req), 8);
   if (!rl.ok) {
     return NextResponse.json(
       { error: "Trop de requêtes. Réessayez dans quelques instants." },

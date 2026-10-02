@@ -44,7 +44,7 @@ export default async function SignaturePage({ params }: { params: Params }) {
   const { token } = await params;
 
   const h = await headers();
-  const rl = await rateLimit(`signature-page:${getClientIpFromHeaders(h)}:${token.slice(0, 32)}`, 30);
+  const rl = await rateLimit("signature-page", getClientIpFromHeaders(h), 30, token.slice(0, 32));
   if (!rl.ok) {
     return <MessageCard title="Trop de requêtes" message="Veuillez patienter quelques instants avant de réessayer." />;
   }
