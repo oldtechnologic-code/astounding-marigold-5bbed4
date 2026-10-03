@@ -14,6 +14,7 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { cn, vehicleSlug } from "@/lib/utils";
+import { nowTime24h } from "@/lib/fr-datetime";
 import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/content";
 import {
   PICKUP_PRESET_EVENT,
@@ -115,6 +116,25 @@ export function FleetSearchForm() {
     }
     return e;
   }, [pickup, dropoff, startDate, endDate, startTime, endTime]);
+
+  /* HEURE RÉELLE DU VISITEUR — semée une seule fois, à l'ouverture du
+     formulaire (donc côté navigateur seulement). Les initialiseurs de
+     useState restent à « 09:00 », valeur neutre identique au rendu
+     serveur : le serveur tourne en UTC et une heure calculée pendant le
+     rendu produirait un HTML différent du premier rendu client (erreur
+     d'hydratation). Départ et retour portent la même heure : avec la
+     date de retour à J+2, la période proposée fait exactement 48 h.
+     Une heure déjà modifiée par le visiteur (touched) n'est jamais
+     écrasée, et l'heure ne suit pas l'horloge — elle est figée à
+     l'ouverture, aucun re-rendu ne la fait avancer. */
+  useEffect(() => {
+    const now = nowTime24h();
+    setStartTime((v) => (touched.startTime ? v : now));
+    setEndTime((v) => (touched.endTime ? v : now));
+    // Dépendances vides volontaires : graine posée UNE fois au montage,
+    // « touched » étant lu tel qu'à l'ouverture (il est alors vide).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));

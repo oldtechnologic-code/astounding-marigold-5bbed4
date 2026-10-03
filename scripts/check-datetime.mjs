@@ -8,11 +8,16 @@
  * les deux bugs corrigés :
  *   · les dates s'affichent en jj/mm/aaaa (et non plus 09/20/2026) ;
  *   · les heures restent en 24 h (et non plus 9:00 AM).
+ * Et le pré-remplissage des formulaires :
+ *   · `nowTime24h()` donne l'heure LOCALE courante en "HH:MM" (les dates
+ *     de test sont construites en composantes locales : le résultat est
+ *     identique quel que soit le fuseau qui exécute le script).
  */
 import {
   autoformatDate,
   autoformatTime,
   formatFrDate,
+  nowTime24h,
   parse24h,
   parseFrDate,
 } from "../src/lib/fr-datetime.ts";
@@ -78,6 +83,18 @@ eq(autoformatTime("930"), "9:30", "930 → 9:30");
 eq(autoformatTime("0930"), "09:30", "0930 → 09:30");
 eq(autoformatTime("133"), "13:3", "133 → 13:3");
 eq(autoformatTime("9:00 PM"), "21:00", "collage « 9:00 PM » repasse en 24 h");
+
+console.log("\n— Heure locale courante : pré-remplissage des formulaires —");
+/* Les Date sont construites en COMPOSANTES LOCALES (a, m, j, h, min) :
+   nowTime24h doit relire ces mêmes composantes locales, quel que soit le
+   fuseau de la machine qui exécute le script (UTC, Paris, Papeete…). */
+eq(nowTime24h(new Date(2026, 9, 3, 14, 37)), "14:37", "horloge simulée à 14:37");
+eq(nowTime24h(new Date(2026, 9, 3, 9, 5)), "09:05", "09:05 (zéros de tête gardés)");
+eq(nowTime24h(new Date(2026, 9, 3, 0, 0)), "00:00", "minuit pile → 00:00");
+eq(nowTime24h(new Date(2026, 9, 3, 23, 59)), "23:59", "dernière minute → 23:59");
+eq(nowTime24h(new Date(2026, 9, 3, 14, 37, 52)), "14:37", "les secondes sont ignorées");
+eq(nowTime24h(new Date(2026, 9, 3, 14)), "14:00", "minutes absentes → 14:00");
+eq(/^\d{2}:\d{2}$/.test(nowTime24h()), true, "sans argument : format HH:MM");
 
 console.log(`\n${failures === 0 ? "Tout est conforme." : `${failures} échec(s).`}`);
 process.exit(failures === 0 ? 0 : 1);
