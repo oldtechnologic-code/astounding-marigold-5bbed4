@@ -1,3 +1,6 @@
+import { isDemoMode } from "./demo-mode";
+import { errorMessage, logEvent } from "./log";
+
 const ALERT_TIMEOUT_MS = 5_000;
 const MAX_DEDUPLICATION_KEYS = 10_000;
 
@@ -29,13 +32,28 @@ function remember(key: string): boolean {
 }
 
 /**
+ * Référence métier d'un texte d'alerte (RES-…, CONTACT-…, DEVIS-…), pour le
+ * log structuré d'échec — jamais le texte complet (aucune donnée personnelle).
+ */
+function alertReference(text: string): string | undefined {
+  return text.match(/\b([A-Z]+-[A-Z0-9-]+)\s+sur le site\b/i)?.[1]?.toUpperCase();
+}
+
+/**
  * Envoie une alerte WhatsApp Green API, au mieux une fois par référence.
  *
  * Cette fonction est volontairement silencieuse lorsque la configuration est
  * incomplète. Elle ne journalise ni URL, ni réponse, ni secret : uniquement le
- * statut HTTP reçu de Green API.
+ * statut HTTP reçu de Green API. Un échec d'envoi (réseau ou HTTP) devient un
+ * log structuré NOTIFY_WHATSAPP_FAILED — l'alerte reste best-effort et ne
+ * doit jamais faire échouer la requête métier.
  */
 export async function sendAlert(text: string): Promise<void> {
+  // MODE DÉMO : aucune alerte WhatsApp n'est envoyée — log à la place.
+  if (isDemoMode()) {
+    console.log(`[green-api] mode démo — alerte WhatsApp ignorée : ${text}`);
+    return;
+  }
   const baseUrl = process.env.GREENAPI_URL;
   const instanceId = process.env.GREENAPI_INSTANCE_ID;
   const token = process.env.GREENAPI_TOKEN;
@@ -62,9 +80,22 @@ export async function sendAlert(text: string): Promise<void> {
       },
     );
 
+    if (!response.ok) {
+      logEvent("NOTIFY_WHATSAPP_FAILED", "error", {
+        reference: alertReference(text),
+        context: "green-api",
+        error: `Green API HTTP ${response.status}`,
+      });
+      return;
+    }
     console.log(`[green-api] statut HTTP ${response.status}`);
-  } catch {
+  } catch (e) {
     // Timeout ou erreur réseau : l'alerte reste best-effort et ne doit jamais
-    // faire échouer la requête métier. Il n'y a aucun statut HTTP à journaliser.
+    // faire échouer la requête métier — mais l'échec est désormais observable.
+    logEvent("NOTIFY_WHATSAPP_FAILED", "error", {
+      reference: alertReference(text),
+      context: "green-api",
+      error: errorMessage(e),
+    });
   }
 }

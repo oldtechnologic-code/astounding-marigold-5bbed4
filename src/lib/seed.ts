@@ -136,7 +136,9 @@ export const demoStore = g.__demoStore;
 
 export function nextDemoReference(): string {
   g.__demoStore!.seq += 1;
-  return `RES-${new Date().getFullYear()}-${String(g.__demoStore!.seq).padStart(4, "0")}`;
+  // Préfixe DEMO-RES- : une référence créée en mode démo ne peut jamais
+  // être confondue avec une référence réelle (RES-…), où qu'elle s'affiche.
+  return `DEMO-RES-${new Date().getFullYear()}-${String(g.__demoStore!.seq).padStart(4, "0")}`;
 }
 
 export function nextDemoClientId(): string {

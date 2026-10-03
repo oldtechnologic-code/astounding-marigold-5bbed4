@@ -13,6 +13,32 @@ const cspReportOnly = [
   "upgrade-insecure-requests",
 ].join("; ");
 
+// ============================================================
+// MODE DÉMONSTRATION — DEMO_MODE=true (voir src/lib/demo-mode.ts)
+// ============================================================
+// Le mode démo (données fictives, aucune écriture en base, aucun
+// email/WhatsApp, noindex) est réservé au développement et aux préviews.
+// Il est INTERDIT en production : plutôt que de servir un site de
+// production silencieusement bridé (et non indexé !), on refuse le build
+// et le démarrage — next.config est évalué par `next build` (qui tourne
+// en NODE_ENV=production) et par `next start`.
+if (process.env.NODE_ENV === "production" && process.env.DEMO_MODE === "true") {
+  throw new Error(
+    "[config] Démarrage refusé : DEMO_MODE=true est incompatible avec NODE_ENV=production. " +
+      "Le mode démo (données fictives, aucune écriture en base, aucun email ni WhatsApp, " +
+      "noindex) est réservé au développement et aux préviews. " +
+      "Passez DEMO_MODE=false ou supprimez la variable pour démarrer en production.",
+  );
+}
+
+const demoMode = process.env.DEMO_MODE === "true";
+if (demoMode) {
+  console.warn(
+    "[config] DEMO_MODE actif — données fictives : aucune écriture en base, " +
+      "aucun email ni WhatsApp envoyés, site noindex (bannière visible).",
+  );
+}
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -27,6 +53,9 @@ const nextConfig = {
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
           { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
           { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
+          // MODE DÉMO : désindexation côté serveur, en plus de la meta
+          // robots des pages (couvre aussi les réponses sans HTML).
+          ...(demoMode ? [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] : []),
         ],
       },
     ];

@@ -25,12 +25,18 @@ import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
+import { DemoBanner } from "@/components/site/demo-banner";
 import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
+import { isDemoMode } from "@/lib/demo-mode";
 import { getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 
 const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
+// Mode démo (DEMO_MODE=true) : bannière sur toutes les pages + noindex.
+// NB : DEMO_MODE doit être identique au build et au runtime pour que les
+// pages statiques et la bannière restent cohérentes.
+const demoMode = isDemoMode();
 
 async function getAgencyForLayout() {
   return getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "layout"));
@@ -64,11 +70,16 @@ export const metadata: Metadata = {
     description:
       "Réservez en ligne votre véhicule premium auprès d'Ahmed Red Cars : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
-  },
+  // MODE DÉMO : noindex strict (meta robots noindex, nofollow) — le site
+  // de démonstration ne doit jamais être indexé. En mode réel, indexation
+  // complète inchangée.
+  robots: demoMode
+    ? { index: false, follow: false }
+    : {
+        index: true,
+        follow: true,
+        googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+      },
 };
 
 export const viewport: Viewport = {
@@ -88,6 +99,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body className="bg-background font-sans text-foreground antialiased">
         <I18nProvider>
           <div className="flex min-h-screen flex-col">
+            {demoMode ? <DemoBanner /> : null}
             <RouteTransition />
             <Navbar agency={agency} />
             <main className="flex-1">{children}</main>
