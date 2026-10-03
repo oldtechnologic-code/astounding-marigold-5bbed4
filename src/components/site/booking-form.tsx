@@ -34,6 +34,7 @@ import {
   FIRST_BOOKING_MIN_DAYS,
   meetsFirstBookingDuration,
 } from "@/lib/first-reservation";
+import { nowTime24h } from "@/lib/fr-datetime";
 import { vehicleOptions, locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
@@ -146,6 +147,27 @@ export function BookingForm({
       setEndTime(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
     }
   }, [preset?.start, preset?.end]);
+
+  /* HEURE RÉELLE DU VISITEUR — semée une seule fois, à l'ouverture du
+     formulaire (donc côté navigateur seulement). Les initialiseurs de
+     useState restent à « 09:00 », valeur neutre identique au rendu
+     serveur : le serveur tourne en UTC et une heure calculée pendant le
+     rendu produirait un HTML différent du premier rendu client (erreur
+     d'hydratation). Départ et retour portent la même heure : avec la
+     date de retour à J+2, la période proposée fait exactement 48 h.
+     Un preset (?start=…&end=…) garde la priorité et n'est jamais
+     écrasé ; une heure déjà modifiée par le visiteur (touched) non
+     plus ; et l'heure ne suit pas l'horloge — elle est figée à
+     l'ouverture, aucun re-rendu ne la fait avancer. */
+  useEffect(() => {
+    if (preset?.start || preset?.end) return;
+    const now = nowTime24h();
+    setStartTime((v) => (touched.startTime ? v : now));
+    setEndTime((v) => (touched.endTime ? v : now));
+    // Dépendances vides volontaires : graine posée UNE fois au montage,
+    // « touched » étant lu tel qu'à l'ouverture (il est alors vide).
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const startISO = useMemo(() => buildISO(startDate, startTime), [startDate, startTime]);
   const endISO = useMemo(() => buildISO(endDate, endTime), [endDate, endTime]);
