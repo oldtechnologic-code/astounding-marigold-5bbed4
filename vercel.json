@@ -1,7 +1,7 @@
 {
   "crons": [
     {
-      "path": "/api/cron/reminders?secret=${CRON_SECRET}&withinHours=48",
+      "path": "/api/cron/reminders?withinHours=24",
       "schedule": "0 8 * * *"
     }
   ]
