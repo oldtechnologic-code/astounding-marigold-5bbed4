@@ -6,6 +6,7 @@ import { contactMessageHtml, sendTransactionalEmail } from "@/lib/email";
 import { stripHeaderValue } from "@/lib/security";
 import { PHONE_REGEX } from "@/lib/validation";
 import { sendAlert } from "@/lib/notify";
+import { errorMessage, logEvent } from "@/lib/log";
 
 const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 
@@ -68,6 +69,8 @@ export async function POST(req: Request) {
         d.message,
       ].filter(Boolean).join("\n"),
       replyTo: d.email,
+      logReference: reference,
+      logContext: "contact",
     });
   } else {
     console.warn("[contact] AGENCY_NOTIFY_EMAIL non défini — email de contact non envoyé");
@@ -87,8 +90,14 @@ export async function POST(req: Request) {
         `Nouveau message de contact ${reference} sur le site. Ouvrez l'application pour le traiter : ${adminAppUrl}`,
       );
     }
-  } catch {
-    // L'alerte WhatsApp est best-effort et ne change jamais la réponse métier.
+  } catch (e) {
+    // L'alerte WhatsApp est best-effort et ne change jamais la réponse métier
+    // — l'échec est simplement rendu observable.
+    logEvent("NOTIFY_WHATSAPP_FAILED", "warn", {
+      reference,
+      context: "green-api",
+      error: errorMessage(e),
+    });
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });

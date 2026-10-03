@@ -131,10 +131,36 @@ défaut il génère une description à partir des données réelles du véhicule
 
 ## Couche de données & « repli »
 
-`src/lib/repo.ts` interroge la base réelle. Si la base est **injoignable** (préview hors-ligne,
-sandbox), il bascule sur des **données de repli** issues des **enregistrements réels exportés** de
-votre base (`db/export/*.json`) — ce ne sont pas des données inventées. En production avec la base
-joignable, le site lit la **vraie** base.
+`src/lib/repo.ts` interroge la base réelle. Le repli sur les **données de démonstration**
+(issues des enregistrements réels exportés de votre base, `db/export/*.json`) n'est **plus
+implicite** : il est activé uniquement par la variable `DEMO_MODE=true` (voir ci-dessous).
+Sans ce flag — en développement comme en production — une base injoignable renvoie une
+**erreur 503 explicite** (« Service de réservation temporairement indisponible ») au lieu de
+basculer silencieusement sur des données fictives.
+
+### Mode démonstration (`DEMO_MODE=true`)
+
+Activé par `DEMO_MODE=true` **et rien d'autre** (comparaison stricte ; `NODE_ENV` n'a plus aucune
+influence sur ce comportement). Réservé au développement et aux préviews hors-ligne :
+
+- **Bannière visible** sur toutes les pages : « Données fictives : aucune réservation réelle ».
+- **Aucune écriture en base**, même si la base est joignable : réservations, clients, signatures,
+  notifications et audit vivent dans un store mémoire (perdu au redémarrage).
+- **Lectures réelles** tant que la base répond (flotte, disponibilité, agence) ; repli sur les
+  seeds si elle est injoignable.
+- **Références préfixées `DEMO-RES-`** (au lieu de `RES-`) : une réservation fictive ne peut pas
+  être confondue avec une réelle.
+- **Désindexation** : `<meta name="robots" content="noindex, nofollow">` + en-tête
+  `X-Robots-Tag: noindex` sur toutes les réponses.
+- **Aucun email ni WhatsApp envoyé** (confirmations, rappels, alertes agence) — tout est
+  journalisé côté serveur.
+
+⚠️ **Interdit en production** : le build et le démarrage sont **refusés** si
+`NODE_ENV=production` et `DEMO_MODE=true` (`next.config.mjs` lève une erreur explicite). Le mode
+démo ne peut donc pas servir accidentellement un site de production bridé et non indexé.
+
+⚠️ Définissez `DEMO_MODE` **identiquement au build et au runtime** (la bannière et le `noindex`
+des pages prérendues sont figés au build).
 
 ### ⚠️ Données réelles — points à corriger dans votre application
 Pour un rendu public optimal, nous recommandons (côté **application de gestion**, non touchée ici) :
@@ -153,6 +179,9 @@ Pour un rendu public optimal, nous recommandons (côté **application de gestion
 npm install
 cp .env.example .env   # remplissez vos identifiants Supabase
 npm run dev            # http://localhost:3000
+
+# Développement sans base de données (site de démonstration fictif) :
+DEMO_MODE=true npm run dev
 ```
 
 ## Déploiement (Vercel)

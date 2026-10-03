@@ -7,6 +7,7 @@ import { MAX_OPTION_SELECTIONS, isKnownOptionId, uniqueOptionIds } from "@/lib/o
 import { parseIsoDateTime, validateRentalPeriod, PHONE_REGEX } from "@/lib/validation";
 import { toReservationApiDto } from "@/lib/public-reservation";
 import { sendAlert } from "@/lib/notify";
+import { errorMessage, logEvent } from "@/lib/log";
 
 const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
 const optString = (max: number) => z.preprocess(emptyToUndefined, z.string().trim().max(max).optional());
@@ -103,8 +104,15 @@ export async function POST(req: Request) {
           `Nouvelle réservation ${reservation.reference} sur le site. Ouvrez l'application pour la traiter : ${adminAppUrl}`,
         );
       }
-    } catch {
-      // Une alerte ne doit jamais faire échouer une réservation.
+    } catch (e) {
+      // Une alerte ne doit jamais faire échouer une réservation — mais
+      // l'échec reste observable (défense en profondeur : sendAlert n'échappe
+      // normalement jamais, il logge lui-même NOTIFY_WHATSAPP_FAILED).
+      logEvent("NOTIFY_WHATSAPP_FAILED", "warn", {
+        reference: reservation.reference,
+        context: "green-api",
+        error: errorMessage(e),
+      });
     }
 
     // Emails transactionnels au client (best-effort) :
@@ -114,7 +122,13 @@ export async function POST(req: Request) {
     try {
       await sendReservationConfirmation(reservation);
     } catch (e) {
-      console.error("[reservations] confirmation email échoué", e);
+      // Best-effort : log structuré (le client voit déjà la page de
+      // confirmation) — la réservation reste valide.
+      logEvent("NOTIFY_EMAIL_FAILED", "error", {
+        reference: reservation.reference,
+        context: "reservation-confirmation",
+        error: errorMessage(e),
+      });
     }
 
     return NextResponse.json({ ok: true, reservation: toReservationApiDto(reservation) }, { status: 201 });

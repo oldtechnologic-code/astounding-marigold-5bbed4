@@ -5,7 +5,9 @@
 // ============================================================
 
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
+import { isDemoMode } from "@/lib/demo-mode";
 import { formatMAD, formatDate, formatDateShort } from "@/lib/format";
+import { errorMessage, logEvent } from "@/lib/log";
 import { stripHeaderValue } from "@/lib/security";
 import type { PublicReservation } from "@/lib/types";
 
@@ -21,6 +23,13 @@ interface EmailOptions {
   html: string;
   text: string;
   replyTo?: string;
+  /**
+   * Référence métier pour le log structuré d'échec (ex : référence de
+   * réservation, de contact ou de devis). Jamais l'adresse du destinataire.
+   */
+  logReference?: string;
+  /** Contexte d'envoi pour le log structuré (ex : "reservation-confirmation"). */
+  logContext?: string;
 }
 
 export function escapeHtml(value: unknown): string {
@@ -38,12 +47,20 @@ function nl2brEscaped(value: unknown): string {
 
 /** Envoi d'un email via Resend. Best-effort. Retourne true si envoyé. */
 export async function sendTransactionalEmail(opts: EmailOptions): Promise<boolean> {
+  // MODE DÉMO : aucun email n'est jamais envoyé (confirmations, rappels,
+  // signature, contact, devis pro) — log à la place (pas un échec).
+  // NB : jamais d'adresse destinataire dans les logs (aucune donnée
+  // personnelle — voir src/lib/log.ts).
+  if (isDemoMode()) {
+    console.log(`[email] mode démo — envoi ignoré → ${opts.subject}`);
+    return false;
+  }
   const key = process.env.RESEND_API_KEY;
   const subject = stripHeaderValue(opts.subject);
   const to = stripHeaderValue(opts.to);
   const replyTo = opts.replyTo ? stripHeaderValue(opts.replyTo) : undefined;
   if (!key) {
-    console.log(`[email] NON CONFIGURÉ (RESEND_API_KEY manquant) → ${subject} (à: ${to})`);
+    console.log(`[email] NON CONFIGURÉ (RESEND_API_KEY manquant) → ${subject}`);
     return false;
   }
   try {
@@ -60,12 +77,23 @@ export async function sendTransactionalEmail(opts: EmailOptions): Promise<boolea
       }),
     });
     if (!res.ok) {
-      console.error(`[email] échec ${res.status}`, await res.text());
+      // Best-effort : l'échec est journalisé (code stable) mais n'invalide
+      // jamais la réservation. Le corps de réponse Resend passe par la
+      // réduction PII de logEvent (emails/téléphones masqués).
+      logEvent("NOTIFY_EMAIL_FAILED", "error", {
+        reference: opts.logReference,
+        context: opts.logContext,
+        error: `Resend HTTP ${res.status} ${(await res.text()).slice(0, 200)}`,
+      });
       return false;
     }
     return true;
   } catch (e) {
-    console.error(`[email] erreur`, e);
+    logEvent("NOTIFY_EMAIL_FAILED", "error", {
+      reference: opts.logReference,
+      context: opts.logContext,
+      error: errorMessage(e),
+    });
     return false;
   }
 }
@@ -195,7 +223,7 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
     </p>
   `);
 
-  return sendTransactionalEmail({ to, subject, html, text });
+  return sendTransactionalEmail({ to, subject, html, text, logReference: res.reference, logContext: "reservation-confirmation" });
 }
 
 function row(label: string, value: unknown, rawValue = false): string {
@@ -247,7 +275,7 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
     </p>
   `);
 
-  return sendTransactionalEmail({ to, subject, html, text });
+  return sendTransactionalEmail({ to, subject, html, text, logReference: res.reference, logContext: "reservation-reminder" });
 }
 
 /**
@@ -305,7 +333,7 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
     </p>
   `);
 
-  return sendTransactionalEmail({ to, subject, html, text });
+  return sendTransactionalEmail({ to, subject, html, text, logReference: res.reference, logContext: "contract-signature-link" });
 }
 
 export function contactMessageHtml(input: {

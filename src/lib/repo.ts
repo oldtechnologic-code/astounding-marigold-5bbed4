@@ -19,6 +19,8 @@ import {
   nextDemoReference,
   nextDemoClientId,
 } from "./seed";
+import { isDemoMode } from "./demo-mode";
+import { errorMessage, logEvent } from "./log";
 import { vehicleSlug } from "./utils";
 import { normalizeBrandName } from "./brand";
 import { buildVehicleDescription } from "./vehicle-description";
@@ -50,17 +52,26 @@ export function isRepositoryUnavailableError(e: unknown): boolean {
 }
 
 function demoFallbackAllowed(): boolean {
-  return process.env.NODE_ENV !== "production";
+  // Le repli démo n'est PLUS déduit de NODE_ENV : il est activé
+  // explicitement par DEMO_MODE=true (comparaison stricte). Toute autre
+  // valeur — ou son absence — désactive le repli, y compris en
+  // développement : une base injoignable lève alors
+  // RepositoryUnavailableError (→ 503 côté routes API).
+  return isDemoMode();
 }
 
 function throwRepositoryUnavailable(context: string, cause: unknown): never {
-  console.error(`[repo] ${context} — base indisponible`, cause);
+  // Message uniquement, JAMAIS l'objet d'erreur brut : le `detail` d'une
+  // erreur PostgreSQL contient la ligne fautive en clair (téléphone, email).
+  console.error(`[repo] ${context} — base indisponible : ${errorMessage(cause)}`);
   throw new RepositoryUnavailableError("Service temporairement indisponible", cause);
 }
 
 function shouldUseDemoFallback(context: string, cause: unknown): boolean {
   if (demoFallbackAllowed()) {
-    console.warn(`[repo] ${context} — repli démo hors production`, cause);
+    // Message uniquement (voir throwRepositoryUnavailable) : le `detail`
+    // d'une erreur PostgreSQL peut contenir des données personnelles.
+    console.warn(`[repo] ${context} — repli démo (DEMO_MODE=true) : ${errorMessage(cause)}`);
     return true;
   }
   return false;
@@ -423,8 +434,17 @@ export async function getVehicleImageMeta(id: string): Promise<{
       );
       if (!row) return null;
       return { updatedAt: row.updatedAt ?? null, hasImage: !!row.hasImage };
-    } catch {
-      if (attempt === 1) return null;
+    } catch (e) {
+      if (attempt === 1) {
+        // Deux échecs consécutifs : le 404 qui suit n'est PAS un « véhicule
+        // sans photo » — il faut distinguer les deux (observable).
+        logEvent("IMAGE_LOAD_FAILED", "warn", {
+          vehicleId: id,
+          context: "meta",
+          error: errorMessage(e),
+        });
+        return null;
+      }
     }
   }
   return null;
@@ -501,8 +521,15 @@ export async function getVehicleImage(
       if (!row) return null;
       raw = row.imageUrl;
       break;
-    } catch {
-      if (attempt === 1) return null;
+    } catch (e) {
+      if (attempt === 1) {
+        logEvent("IMAGE_LOAD_FAILED", "warn", {
+          vehicleId: id,
+          context: "blob",
+          error: errorMessage(e),
+        });
+        return null;
+      }
     }
   }
   if (!raw) return null;
@@ -932,6 +959,9 @@ async function isClientBlacklisted(
 async function findOrCreateClient(
   input: BookingInput
 ): Promise<PublicClient> {
+  // MODE DÉMO : le client ne vit QUE dans le store mémoire — aucune
+  // écriture (ni lecture) dans la base, même si elle est joignable.
+  if (demoFallbackAllowed()) return findOrCreateDemoClient(input);
   try {
     // Existant par CIN ou téléphone
     let row = await qOne<any>(
@@ -968,33 +998,43 @@ async function findOrCreateClient(
     );
     return mapClient(insert);
   } catch (e) {
-    console.error("[findOrCreateClient] ERREUR SQL:", e);
-    if (!shouldUseDemoFallback("findOrCreateClient", e)) {
-      throwRepositoryUnavailable("findOrCreateClient", e);
-    }
-    // Repli démo
-    for (const c of demoStore.clients.values()) {
-      if (c.cin === input.cin || c.phone === input.phone) return c;
-    }
-    const client: PublicClient = {
-      id: nextDemoClientId(),
-      type: "individual",
-      firstName: input.firstName,
-      lastName: input.lastName,
-      cin: input.cin ?? null,
-      passportNumber: input.passportNumber ?? null,
-      phone: input.phone,
-      email: input.email ?? null,
-      address: input.address ?? null,
-      city: input.city ?? null,
-      licenseNumber: input.licenseNumber ?? null,
-      licenseCountry: input.licenseCountry ?? null,
-      nationality: input.nationality ?? null,
-      kycStatus: "pending",
-    };
-    demoStore.clients.set(client.id, client);
-    return client;
+    // Message uniquement : le `detail` d'une erreur PostgreSQL contient la
+    // ligne fautive en clair (données personnelles) — jamais d'objet brut.
+    console.error(`[findOrCreateClient] ERREUR SQL : ${errorMessage(e)}`);
+    // Plus de repli démo implicite : sans DEMO_MODE=true, l'échec remonte
+    // (RepositoryUnavailableError → 503) au lieu d'écrire dans un store
+    // mémoire invisible.
+    throwRepositoryUnavailable("findOrCreateClient", e);
   }
+}
+
+/**
+ * Client du store mémoire — MODE DÉMO uniquement (DEMO_MODE=true).
+ * Recherche par CIN/téléphone puis création en mémoire ; la base n'est
+ * jamais contactée, même si elle est joignable.
+ */
+function findOrCreateDemoClient(input: BookingInput): PublicClient {
+  for (const c of demoStore.clients.values()) {
+    if (c.cin === input.cin || c.phone === input.phone) return c;
+  }
+  const client: PublicClient = {
+    id: nextDemoClientId(),
+    type: "individual",
+    firstName: input.firstName,
+    lastName: input.lastName,
+    cin: input.cin ?? null,
+    passportNumber: input.passportNumber ?? null,
+    phone: input.phone,
+    email: input.email ?? null,
+    address: input.address ?? null,
+    city: input.city ?? null,
+    licenseNumber: input.licenseNumber ?? null,
+    licenseCountry: input.licenseCountry ?? null,
+    nationality: input.nationality ?? null,
+    kycStatus: "pending",
+  };
+  demoStore.clients.set(client.id, client);
+  return client;
 }
 
 function mapClient(r: any): PublicClient {
@@ -1057,7 +1097,11 @@ function randomReferenceSuffix(): string {
 }
 
 function generateReservationReference(): string {
-  return `RES-${new Date().getFullYear()}-${randomReferenceSuffix()}`;
+  // En mode démo, le préfixe DEMO- rend une référence fictive
+  // immédiatement identifiable. Normalement inatteignable (persistReservation
+  // ne fait jamais d'INSERT SQL en mode démo) : simple garde de sécurité.
+  const prefix = demoFallbackAllowed() ? "DEMO-RES" : "RES";
+  return `${prefix}-${new Date().getFullYear()}-${randomReferenceSuffix()}`;
 }
 
 function isUniqueViolation(e: unknown): boolean {
@@ -1074,6 +1118,11 @@ async function persistReservation(
   // dès 3 jours, client sans réservation antérieure — aucun code promo.)
   firstBookingDiscount = false,
 ): Promise<PublicReservation> {
+  // MODE DÉMO : jamais d'INSERT SQL — la réservation vit dans le store
+  // mémoire, même si la base est joignable (aucune ligne réelle créée).
+  if (demoFallbackAllowed()) {
+    return persistDemoReservation(input, vehicle, client, pricing, optionsIds, firstBookingDiscount);
+  }
   // --- Encodage des métadonnées non-persistées dans `options` (JSON) ---
   // Votre table Reservation n'a pas de colonnes pickupLocation/dropoffLocation.
   // On les encode dans le champ `options` existant (JSON) pour que l'app
@@ -1169,7 +1218,14 @@ async function persistReservation(
            VALUES ('create', 'reservation', $1, $2, $3, null)`,
           [row.id, reference, `Réservation publique ${reference} — ${vehicle.brand} ${vehicle.model} (statut: pending)`]
         );
-      } catch { /* silencieux */ }
+      } catch (e) {
+        // Best-effort (l'audit ne doit pas faire échouer la réservation),
+        // mais l'échec est journalisé : traçabilité observable.
+        logEvent("AUDIT_INSERT_FAILED", "warn", {
+          reference,
+          error: errorMessage(e),
+        });
+      }
       return reservation;
     } catch (e) {
       lastError = e;
@@ -1177,23 +1233,39 @@ async function persistReservation(
         console.warn(`[persistReservation] référence en conflit, retry ${attempt}/${RESERVATION_REFERENCE_RETRIES}`);
         continue;
       }
-      console.error("[persistReservation] INSERT ECHOUE:", e);
+      // Message uniquement (le `detail` PostgreSQL peut contenir la ligne
+      // fautive — données personnelles — jamais d'objet brut dans les logs).
+      console.error(`[persistReservation] INSERT ECHOUE : ${errorMessage(e)}`);
       break;
     }
   }
 
-  if (!shouldUseDemoFallback("persistReservation", lastError)) {
-    throwRepositoryUnavailable("persistReservation", lastError);
-  }
+  // MODE DÉMO déjà traité en tête de fonction : ici, sans DEMO_MODE,
+  // tout échec d'INSERT remonte (503) — plus de persistance mémoire
+  // implicite.
+  throwRepositoryUnavailable("persistReservation", lastError);
+}
 
-  // Repli démo : persister en mémoire (préview hors-ligne uniquement)
+/**
+ * Réservation du store mémoire — MODE DÉMO uniquement (DEMO_MODE=true).
+ * Aucun INSERT SQL (ni Reservation, ni AuditLog) : la réservation vit en
+ * mémoire avec une référence DEMO-RES-…, même si la base est joignable.
+ */
+async function persistDemoReservation(
+  input: BookingInput,
+  vehicle: PublicVehicle,
+  client: PublicClient,
+  pricing: PricingResult,
+  optionsIds: string[],
+  firstBookingDiscount = false,
+): Promise<PublicReservation> {
   const demoOptionDetails = describeOptions(optionsIds, pricing.days);
   const demoOptionsJson = JSON.stringify({
     ...(safeParseJson(input.options ?? null) ?? {}),
     ids: optionsIds,
     options: demoOptionDetails,
     optionsHT: pricing.optionsHT,
-    // Même marqueur de réduction que le chemin SQL (préview hors-ligne).
+    // Même marqueur de réduction que le chemin SQL (mode démo).
     ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
       ? {
           [FIRST_BOOKING_FLAG_KEY]: true,
@@ -1232,7 +1304,9 @@ async function persistReservation(
     client,
   };
   demoStore.reservations.set(reservation.reference, reservation);
-  // Notifications (in-app best-effort + externe log console)
+  // Notifications : en mode démo, createNotification et les canaux
+  // externes (email/WhatsApp) sont neutralisés avec un log — jamais
+  // d'écriture en base ni d'envoi réel.
   await notifyNewReservation({
     type: "reservation_new",
     title: `Nouvelle réservation ${reservation.reference}`,
@@ -1285,6 +1359,13 @@ export async function getReservationByReference(
   reference: string,
   opts: { includeClient?: boolean } = {}
 ): Promise<PublicReservation | null> {
+  // MODE DÉMO : les réservations créées en démo vivent en mémoire — on les
+  // résout AVANT la base. Les références réelles restent lisibles (lecture
+  // seule autorisée en mode démo).
+  if (demoFallbackAllowed()) {
+    const demoRes = demoStore.reservations.get(reference);
+    if (demoRes) return demoRes;
+  }
   try {
     const row = await qOne<any>(
       `SELECT r.id, r.reference, r."vehicleId", r."clientId", r."startDate", r."endDate",
@@ -1324,12 +1405,29 @@ export async function getReservationByReference(
 /**
  * Enregistre la signature électronique du client sur une réservation.
  * Met à jour clientSignature + signedAt (colonnes existantes).
- * Best-effort : repli démo en mémoire. Retourne true si mis à jour.
+ * MODE DÉMO : la signature n'est JAMAIS écrite en base — uniquement dans
+ * la réservation du store mémoire. Retourne true si mis à jour.
  */
 export async function saveClientSignature(
   reference: string,
   signatureDataUrl: string
 ): Promise<boolean> {
+  // MODE DÉMO : aucun UPDATE de la base, même joignable. Une réservation
+  // réelle (lue depuis la base) ne peut donc pas être signée en démo :
+  // on refuse proprement (log) plutôt que d'écrire pour de vrai.
+  if (demoFallbackAllowed()) {
+    const res = demoStore.reservations.get(reference);
+    if (res) {
+      (res as any).clientSignature = signatureDataUrl;
+      (res as any).signedAt = new Date();
+      (res as any).demoSignatureSavedAt = new Date();
+      return true;
+    }
+    console.warn(
+      `[signature] mode démo — aucune réservation démo « ${reference} » en mémoire : écriture en base refusée`
+    );
+    return false;
+  }
   try {
     const updated = await qOne<any>(
       `UPDATE "Reservation"
@@ -1340,19 +1438,13 @@ export async function saveClientSignature(
     );
     return Boolean(updated);
   } catch (e) {
-    if (!shouldUseDemoFallback("saveClientSignature", e)) {
-      throwRepositoryUnavailable("saveClientSignature", e);
-    }
-    // Repli démo : stocker la signature dans la réservation en mémoire.
-    const res = demoStore.reservations.get(reference);
-    if (res) {
-      (res as any).clientSignature = signatureDataUrl;
-      (res as any).signedAt = new Date();
-      (res as any).demoSignatureSavedAt = new Date();
-      return true;
-    }
-    console.error("[signature] saveClientSignature échec", e);
-    return false;
+    // Depuis l'étape 1, l'échec DB remonte (503) — jamais de repli silencieux.
+    // Le log structuré ajoute le code stable pour l'observabilité centralisée.
+    logEvent("SIGNATURE_SAVE_FAILED", "error", {
+      reference,
+      error: errorMessage(e),
+    });
+    throwRepositoryUnavailable("saveClientSignature", e);
   }
 }
 

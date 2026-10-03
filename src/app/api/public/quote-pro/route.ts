@@ -6,6 +6,7 @@ import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { stripHeaderValue } from "@/lib/security";
 import { PHONE_REGEX } from "@/lib/validation";
 import { sendAlert } from "@/lib/notify";
+import { errorMessage, logEvent } from "@/lib/log";
 
 // ============================================================
 // DEMANDE DE DEVIS PRO (section « Solutions Mobilité Pro »)
@@ -161,11 +162,14 @@ export async function POST(req: Request) {
     html: quoteHtml(d),
     text: quoteText(d),
     ...(d.email ? { replyTo: d.email } : {}),
+    logReference: reference,
+    logContext: "quote-pro",
   });
   if (!sent) {
     // Best-effort : journalisé côté serveur, jamais remonté au visiteur
-    // (même philosophie que les confirmations de réservation).
-    console.log(`[quote-pro] Email non envoyé (voir lib/email.ts) — ${d.company} / ${d.phone ?? d.email}`);
+    // (même philosophie que les confirmations de réservation). Aucune
+    // donnée personnelle dans le log (ni société, ni téléphone, ni email).
+    console.log(`[quote-pro] Email non envoyé (voir lib/email.ts) — référence ${reference}`);
   }
 
   try {
@@ -175,8 +179,14 @@ export async function POST(req: Request) {
         `Nouvelle demande de devis pro ${reference} sur le site. Ouvrez l'application pour la traiter : ${adminAppUrl}`,
       );
     }
-  } catch {
-    // L'alerte WhatsApp est best-effort et ne change jamais la réponse métier.
+  } catch (e) {
+    // L'alerte WhatsApp est best-effort et ne change jamais la réponse métier
+    // — l'échec est simplement rendu observable.
+    logEvent("NOTIFY_WHATSAPP_FAILED", "warn", {
+      reference,
+      context: "green-api",
+      error: errorMessage(e),
+    });
   }
 
   return NextResponse.json({ ok: true }, { status: 201 });
