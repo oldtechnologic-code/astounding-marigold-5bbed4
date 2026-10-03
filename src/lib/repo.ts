@@ -23,6 +23,7 @@ import { isDemoMode } from "./demo-mode";
 import { errorMessage, logEvent } from "./log";
 import { vehicleSlug } from "./utils";
 import { normalizeBrandName } from "./brand";
+import { sameNormalizedName } from "./name-normalization";
 import { buildVehicleDescription } from "./vehicle-description";
 import { notifyNewReservation } from "./notifications";
 import { computeOptionsTotal, describeOptions, uniqueOptionIds } from "./options";
@@ -956,6 +957,64 @@ async function isClientBlacklisted(
   }
 }
 
+const CLIENT_SELECT = `
+  id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
+  address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
+  nationality, "kycStatus"
+`;
+
+async function findClientByMatchingIdentity(input: BookingInput): Promise<any | null> {
+  // Le CIN est prioritaire : il identifie le client indépendamment du nom.
+  if (input.cin != null) {
+    const row = await qOne<any>(
+      `SELECT ${CLIENT_SELECT}
+       FROM "Client"
+       WHERE cin IS NOT NULL AND cin = $1
+         AND blacklisted = false
+       ORDER BY "createdAt" ASC
+       LIMIT 1`,
+      [input.cin]
+    );
+    if (row) return row;
+  }
+
+  // La comparaison des accents est faite en TypeScript afin de ne pas
+  // dépendre de l'extension PostgreSQL `unaccent`, absente de certaines
+  // bases de test et de développement. Tous les candidats sont ordonnés
+  // pour que le premier client créé soit choisi de façon déterministe.
+  if (input.phone == null) return null;
+  const rows = await q<any>(
+    `SELECT ${CLIENT_SELECT}, "createdAt"
+     FROM "Client"
+     WHERE phone IS NOT NULL AND phone = $1
+       AND blacklisted = false
+     ORDER BY "createdAt" ASC`,
+    [input.phone]
+  );
+  return (
+    rows.find(
+      (row) =>
+        sameNormalizedName(row.firstName ?? "", input.firstName) &&
+        sameNormalizedName(row.lastName ?? "", input.lastName)
+    ) ?? null
+  );
+}
+
+async function findClientByIdentifier(input: BookingInput): Promise<any | null> {
+  // Repli après une violation d'unicité : dans ce cas le client existe déjà,
+  // y compris s'il est blacklisté. La vérification inchangée
+  // isClientBlacklisted() sera ainsi toujours exécutée par l'appelant.
+  return qOne<any>(
+    `SELECT ${CLIENT_SELECT}
+     FROM "Client"
+     WHERE ((cin IS NOT NULL AND $1::text IS NOT NULL AND cin = $1::text)
+        OR (phone IS NOT NULL AND $2::text IS NOT NULL AND phone = $2::text))
+     ORDER BY "createdAt" ASC
+     LIMIT 1`,
+    [input.cin ?? null, input.phone ?? null]
+  );
+}
+
 async function findOrCreateClient(
   input: BookingInput
 ): Promise<PublicClient> {
@@ -963,21 +1022,11 @@ async function findOrCreateClient(
   // écriture (ni lecture) dans la base, même si elle est joignable.
   if (demoFallbackAllowed()) return findOrCreateDemoClient(input);
   try {
-    // Existant par CIN ou téléphone
-    let row = await qOne<any>(
-      `SELECT id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
-              address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
-              nationality, "kycStatus"
-       FROM "Client"
-       WHERE ((cin IS NOT NULL AND cin = $1) OR (phone IS NOT NULL AND phone = $2))
-         AND blacklisted = false
-       LIMIT 1`,
-      [input.cin ?? null, input.phone ?? null]
-    );
+    const row = await findClientByMatchingIdentity(input);
     if (row) return mapClient(row);
 
     // Créer
-        const cols = [`"firstName"`, `"lastName"`, `phone`];
+    const cols = [`"firstName"`, `"lastName"`, `phone`];
     const vals = [input.firstName, input.lastName, input.phone];
     if (input.cin) { cols.push("cin"); vals.push(input.cin); }
     if (input.passportNumber) { cols.push(`"passportNumber"`); vals.push(input.passportNumber); }
@@ -988,15 +1037,24 @@ async function findOrCreateClient(
     if (input.licenseCountry) { cols.push(`"licenseCountry"`); vals.push(input.licenseCountry); }
     if (input.nationality) { cols.push("nationality"); vals.push(input.nationality); }
 
-    const insert = await qOne<any>(
-      `INSERT INTO "Client" (${cols.join(", ")})
-       VALUES (${vals.map((_, j) => `$${j + 1}`).join(", ")})
-       RETURNING id, type, "firstName", "lastName", cin, "passportNumber", phone, email,
-                 address, city, "licenseNumber", "licenseExpiryDate", "licenseCountry",
-                 nationality, "kycStatus"`,
-      [...vals]
-    );
-    return mapClient(insert);
+    try {
+      const insert = await qOne<any>(
+        `INSERT INTO "Client" (${cols.join(", ")})
+         VALUES (${vals.map((_, j) => `$${j + 1}`).join(", ")})
+         RETURNING ${CLIENT_SELECT}`,
+        [...vals]
+      );
+      return mapClient(insert);
+    } catch (e) {
+      if ((e as any)?.code === "23505") {
+        logEvent("CLIENT_UNIQUE_CONFLICT", "warn", {
+          context: "findOrCreateClient",
+        });
+        const existing = await findClientByIdentifier(input);
+        if (existing) return mapClient(existing);
+      }
+      throw e;
+    }
   } catch (e) {
     // Message uniquement : le `detail` d'une erreur PostgreSQL contient la
     // ligne fautive en clair (données personnelles) — jamais d'objet brut.
@@ -1010,12 +1068,25 @@ async function findOrCreateClient(
 
 /**
  * Client du store mémoire — MODE DÉMO uniquement (DEMO_MODE=true).
- * Recherche par CIN/téléphone puis création en mémoire ; la base n'est
- * jamais contactée, même si elle est joignable.
+ * Recherche par CIN ou par téléphone + prénom/nom normalisés, puis création
+ * en mémoire ; la base n'est jamais contactée, même si elle est joignable.
  */
 function findOrCreateDemoClient(input: BookingInput): PublicClient {
   for (const c of demoStore.clients.values()) {
-    if (c.cin === input.cin || c.phone === input.phone) return c;
+    if (
+      input.cin != null &&
+      c.cin != null &&
+      c.cin === input.cin
+    ) {
+      return c;
+    }
+    if (
+      c.phone === input.phone &&
+      sameNormalizedName(c.firstName, input.firstName) &&
+      sameNormalizedName(c.lastName, input.lastName)
+    ) {
+      return c;
+    }
   }
   const client: PublicClient = {
     id: nextDemoClientId(),
