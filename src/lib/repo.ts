@@ -21,7 +21,7 @@ import {
 } from "./seed";
 import { isDemoMode } from "./demo-mode";
 import { errorMessage, logEvent } from "./log";
-import { vehicleSlug } from "./utils";
+import { vehicleSlug, formatSlug, extractFullIdSuffix } from "./utils";
 import { normalizeBrandName } from "./brand";
 import { sameNormalizedName } from "./name-normalization";
 import { buildVehicleDescription } from "./vehicle-description";
@@ -337,7 +337,48 @@ function filterSeedVehicles(filters: VehicleFilters): PublicVehicle[] {
 }
 
 /**
- * Résolution d'un slug SEO (marque-modèle) → identifiant.
+ * Calcule les slugs uniques d'un ensemble de véhicules avec détection de collision.
+ * Si deux véhicules de même marque/modèle produisent le même suffixe court (les 6 derniers
+ * caractères alphanumériques), utilise l'identifiant complet comme suffixe et consigne
+ * l'événement VEHICLE_SLUG_COLLISION (critical) via src/lib/log.ts.
+ */
+export function resolveFleetSlugs<T extends { id: string; brand: string; model: string }>(
+  vehicles: T[]
+): Map<string, string> {
+  const slugMap = new Map<string, string>();
+  const candidateGroups = new Map<string, T[]>();
+
+  for (const v of vehicles) {
+    const candidate = vehicleSlug(v);
+    const group = candidateGroups.get(candidate) ?? [];
+    group.push(v);
+    candidateGroups.set(candidate, group);
+  }
+
+  for (const [candidate, group] of candidateGroups.entries()) {
+    if (group.length === 1) {
+      slugMap.set(group[0].id, candidate);
+    } else {
+      // Collision entre plusieurs véhicules produisant le même slug court
+      for (const v of group) {
+        const fullSlug = `${formatSlug(v.brand, v.model)}-${extractFullIdSuffix(v.id)}`;
+        slugMap.set(v.id, fullSlug);
+        logEvent("VEHICLE_SLUG_COLLISION", "critical", {
+          slug: candidate,
+          fullSlug,
+          vehicleId: v.id,
+          brand: v.brand,
+          model: v.model,
+        });
+      }
+    }
+  }
+
+  return slugMap;
+}
+
+/**
+ * Résolution d'un slug SEO (marque-modèle-suffixe ou ancien format marque-modèle) → identifiant.
  *
  * Requête LÉGÈRE et bornée : trois colonnes, aucun JOIN, aucune photo.
  * Avant, un slug non-id chargeait la flotte ENTIÈRE via getVehicles()
@@ -345,14 +386,33 @@ function filterSeedVehicles(filters: VehicleFilters): PublicVehicle[] {
  * une seule ligne. La fiche complète n'est maintenant lue qu'une fois
  * l'id connu — et une seule fois par requête HTTP (voir `cache`).
  */
-async function findVehicleIdBySlug(slug: string): Promise<string | null> {
+export async function findVehicleIdBySlug(slug: string): Promise<string | null> {
   try {
     const rows = await q<{ id: string; brand: string; model: string }>(
       `SELECT v.id, v.brand, v.model FROM "Vehicle" v
        ORDER BY v.brand ASC, v.model ASC, v.id ASC
        LIMIT ${PUBLIC_FLEET_MAX_ROWS}`
     );
-    return rows.find((r) => vehicleSlug(r) === slug)?.id ?? null;
+    const slugMap = resolveFleetSlugs(rows);
+
+    // 1) Recherche par slug unique exact
+    const exact = rows.find((r) => slugMap.get(r.id) === slug);
+    if (exact) return exact.id;
+
+    // 2) Rétrocompatibilité : ancien slug "marque-modèle" sans suffixe
+    // Renvoie le premier véhicule correspondant avec un avertissement
+    const legacy = rows.find((r) => formatSlug(r.brand, r.model) === slug);
+    if (legacy) {
+      logEvent("SLUG_LEGACY_MATCH", "warn", {
+        slug,
+        vehicleId: legacy.id,
+        brand: legacy.brand,
+        model: legacy.model,
+      });
+      return legacy.id;
+    }
+
+    return null;
   } catch (e) {
     if (shouldUseDemoFallback("findVehicleIdBySlug", e)) return null;
     throwRepositoryUnavailable("findVehicleIdBySlug", e);
@@ -373,7 +433,7 @@ export const getVehicleBySlug = cache(async (slug: string): Promise<PublicVehicl
     if (!shouldUseDemoFallback("getVehicleBySlug:id", e)) throwRepositoryUnavailable("getVehicleBySlug:id", e);
   }
 
-  // 2) Slug SEO brand-model → id (lecture légère), puis fiche par id
+  // 2) Slug SEO brand-model-suffix (ou legacy brand-model) → id (lecture légère), puis fiche par id
   const id = await findVehicleIdBySlug(slug);
   if (id) {
     const vehicle = await getVehicleById(id);
@@ -382,7 +442,21 @@ export const getVehicleBySlug = cache(async (slug: string): Promise<PublicVehicl
 
   // 3) Repli seed uniquement hors production
   if (demoFallbackAllowed()) {
-    return vehiclesSeed.find((v) => vehicleSlug(v) === slug || v.id === slug) ?? null;
+    const slugMap = resolveFleetSlugs(vehiclesSeed);
+    const exact = vehiclesSeed.find((v) => slugMap.get(v.id) === slug || v.id === slug);
+    if (exact) return exact;
+
+    const legacy = vehiclesSeed.find((v) => formatSlug(v.brand, v.model) === slug);
+    if (legacy) {
+      logEvent("SLUG_LEGACY_MATCH", "warn", {
+        slug,
+        vehicleId: legacy.id,
+        brand: legacy.brand,
+        model: legacy.model,
+      });
+      return legacy;
+    }
+    return null;
   }
   return null;
 });

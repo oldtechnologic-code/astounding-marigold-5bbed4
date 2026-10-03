@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getVehicles } from "@/lib/repo";
+import { getVehicles, resolveFleetSlugs } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { vehicleSlug } from "@/lib/utils";
 
@@ -29,12 +29,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: r.priority,
   }));
 
-  const vehicleRoutes: MetadataRoute.Sitemap = vehicles.map((v) => ({
-    url: `${BASE}/vehicules/${vehicleSlug(v)}`,
-    lastModified: new Date(),
-    changeFrequency: "weekly",
-    priority: 0.8,
-  }));
+  const slugMap = resolveFleetSlugs(vehicles);
+  const seenUrls = new Set<string>();
+  const vehicleRoutes: MetadataRoute.Sitemap = [];
+
+  for (const v of vehicles) {
+    const slug = slugMap.get(v.id) || vehicleSlug(v);
+    const url = `${BASE}/vehicules/${slug}`;
+    if (!seenUrls.has(url)) {
+      seenUrls.add(url);
+      vehicleRoutes.push({
+        url,
+        lastModified: new Date(),
+        changeFrequency: "weekly",
+        priority: 0.8,
+      });
+    }
+  }
 
   return [...vehicleRoutes, ...statics];
 }
