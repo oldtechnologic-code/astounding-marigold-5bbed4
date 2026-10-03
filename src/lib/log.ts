@@ -16,33 +16,9 @@
  * ou un téléphone est masqué avant écriture.
  */
 
+import { redact } from "./redact";
+
 export type LogLevel = "info" | "warn" | "error" | "critical";
-
-/** Longueur maximale d'un champ chaîne dans le log (le reste est tronqué). */
-const MAX_FIELD_LENGTH = 500;
-/** Séquence de chiffres (avec séparateurs tolérés) au-delà de laquelle on  */
-const PHONE_DIGIT_THRESHOLD = 9;
-
-/** Masque les données personnelles d'une chaîne. */
-function redact(value: string): string {
-  let out = value
-    // Data-URL base64 (ex : signature électronique) — jamais dans les logs.
-    .replace(/data:[a-z0-9.+-]+\/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+/gi, "[contenu redacté]")
-    // Adresses email.
-    .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, "[email redacté]");
-  // Numéros de téléphone : séquences de chiffres/séparateurs d'au moins
-  // PHONE_DIGIT_THRESHOLD chiffres (+212 6…, 06…, 00212…). Les deux-points
-  // sont exclus pour ne pas confondre un horodatage (10:00:00) avec un
-  // numéro ; une référence type "RES-2026-0101" (8 chiffres) est préservée.
-  out = out.replace(/\+?[\d\s().-]{9,}/g, (match) => {
-    const digits = match.replace(/\D/g, "").length;
-    return digits >= PHONE_DIGIT_THRESHOLD ? "[téléphone redacté]" : match;
-  });
-  if (out.length > MAX_FIELD_LENGTH) {
-    out = `${out.slice(0, MAX_FIELD_LENGTH)}…`;
-  }
-  return out;
-}
 
 /** Message d'erreur court et sûr (jamais l'objet complet). */
 export function errorMessage(e: unknown): string {
@@ -83,5 +59,21 @@ export function logEvent(
     console.warn(line);
   } else {
     console.log(line);
+  }
+
+  // Étape 5 — observabilité : un log "critical" (NOTIFY_ALL_FAILED,
+  // REMINDER_DEDUPE_UNAVAILABLE…) déclenche aussi un événement Sentry
+  // (tag "code" + référence), en plus — jamais à la place — du log console
+  // ci-dessus, qui reste strictement identique. Import dynamique pour ne
+  // jamais charger @sentry/nextjs tant qu'aucun log critical ne survient,
+  // et pour que l'absence/échec du module ne puisse jamais faire échouer
+  // logEvent (best-effort, ne bloque jamais l'appelant : logEvent reste
+  // synchrone, cet appel n'est pas attendu).
+  if (level === "critical") {
+    import("./sentry")
+      .then(({ captureCriticalLog }) => captureCriticalLog(code, entry))
+      .catch(() => {
+        // Ignoré : un échec d'envoi Sentry ne doit jamais remonter ici.
+      });
   }
 }

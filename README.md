@@ -215,6 +215,53 @@ DEMO_MODE=true npm run dev
 
 ---
 
+## Surveillance
+
+Observabilité minimale ajoutée côté production, sans dépendance supplémentaire au-delà des
+trois packages listés ci-dessous.
+
+### Statistiques de visites
+
+[`@vercel/analytics`](https://www.npmjs.com/package/@vercel/analytics) et
+[`@vercel/speed-insights`](https://www.npmjs.com/package/@vercel/speed-insights) sont montés dans
+`src/app/layout.tsx`. **Aucun cookie posé.** Désactivés automatiquement en mode démonstration
+(`DEMO_MODE=true`) : un environnement de démo ne doit jamais remonter de statistiques. Aucune
+variable d'environnement requise — actifs dès que le site tourne (hors démo). En production sur
+Vercel, le script et les mesures transitent en *same-origin* via le proxy de la plateforme
+(`/_vercel/insights/…`, `/_vercel/speed-insights/…`) ; la CSP (Report-Only) autorise en plus
+`https://va.vercel-scripts.com` (script-src) et `https://vitals.vercel-insights.com`
+(connect-src), nécessaires uniquement en développement local ou hors du proxy Vercel.
+
+### Suivi des erreurs (Sentry, serveur uniquement)
+
+[`@sentry/nextjs`](https://www.npmjs.com/package/@sentry/nextjs) est initialisé **côté serveur
+seulement** (routes API, composants serveur, cron) via `src/instrumentation.ts` — aucun Sentry
+côté navigateur (pas de `sentry.client.config`, pas de wrapping de `next.config.mjs`), pour ne
+jamais alourdir le JavaScript envoyé au client.
+
+- **`SENTRY_DSN`** (absente par défaut) : sans cette variable, Sentry n'a strictement aucun
+  effet — aucune requête réseau, aucune erreur, build et dev identiques à avant.
+- Désactivé automatiquement en `DEMO_MODE=true`.
+- `sendDefaultPii: false`, aucune session replay, `tracesSampleRate` faible (0,05 maximum).
+- `beforeSend` masque systématiquement emails, téléphones (≥ 9 chiffres), data-URL base64 et
+  en-têtes sensibles (`Authorization`, `Cookie`…) — même logique de masquage que
+  `src/lib/log.ts` (factorisée dans `src/lib/redact.ts`). Le corps des requêtes et les cookies
+  ne sont jamais envoyés.
+- Les logs applicatifs de niveau `critical` (`src/lib/log.ts` — ex. `NOTIFY_ALL_FAILED`,
+  `REMINDER_DEDUPE_UNAVAILABLE`) déclenchent en plus un événement Sentry taggé avec le code
+  stable (`code`) et la référence de réservation (`reference`) ; le log console reste strictement
+  identique.
+
+### Endpoint de santé
+
+`GET /api/health` renvoie `{ ok, db: "up" | "down", mode: "normal" | "demo" }` — rien d'autre
+(pas de version, pas de variables d'environnement, pas de message d'erreur). Vérifie la base avec
+un `SELECT 1` et un timeout de 2 secondes : `200` si elle répond, `503` sinon. Jamais mis en cache
+(`dynamic = "force-dynamic"`). Exclu de l'indexation via `Disallow: /api/health` dans
+`public/robots.txt`.
+
+---
+
 ## Sécurité
 
 - `pg` est utilisé **uniquement côté serveur** (server components & API routes). Jamais dans le
