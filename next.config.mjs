@@ -1,17 +1,25 @@
 import { Pool } from "pg";
 import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
 
+// Vercel Web Analytics / Speed Insights (étape 5, @vercel/analytics et
+// @vercel/speed-insights dans layout.tsx) : en production sur Vercel, le
+// script et les mesures sont servis en same-origin via le proxy de la
+// plateforme (/_vercel/insights/script.js, /_vercel/speed-insights/script.js
+// puis POST vers /_vercel/insights, /_vercel/speed-insights/vitals) — déjà
+// couverts par 'self'. Ces deux domaines ne sont nécessaires qu'en
+// développement local (script de debug) ou si l'app tourne hors du proxy
+// Vercel : https://vercel.com/docs/speed-insights (section CSP).
 const cspReportOnly = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
   "form-action 'self'",
   "frame-ancestors 'none'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://va.vercel-scripts.com",
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https://*.supabase.co https://*.supabase.in https://d2z0o16i8xm8ak.cloudfront.net",
-  "connect-src 'self' https://*.supabase.co https://*.supabase.in https://api.resend.com",
+  "connect-src 'self' https://*.supabase.co https://*.supabase.in https://api.resend.com https://vitals.vercel-insights.com",
   "frame-src https://www.google.com https://www.google.com/maps/ https://maps.google.com",
   "upgrade-insecure-requests",
 ].join("; ");

@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 // Archivo (titres principaux) + Manrope (display courant) + Inter
 // (interface) + Tajawal (arabe).
@@ -132,6 +134,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             />
           </div>
         </I18nProvider>
+        {/* Statistiques de visites — étape 5 : @vercel/analytics et
+            @vercel/speed-insights ne posent aucun cookie. Jamais chargés en
+            mode démo (DEMO_MODE=true), pour ne jamais faire remonter de
+            données d'un environnement de démonstration. */}
+        {!demoMode ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
       </body>
     </html>
   );
