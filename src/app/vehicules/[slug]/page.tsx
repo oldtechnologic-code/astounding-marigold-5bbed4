@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getVehicleBySlug, getVehicles, isRepositoryUnavailableError } from "@/lib/repo";
+import { getVehicleBySlug, getVehicles, isRepositoryUnavailableError, resolveFleetSlugs } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
@@ -46,7 +46,9 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
     );
     return [];
   });
-  return vehicles.map((vehicle) => ({ slug: vehicleSlug(vehicle) }));
+  const slugMap = resolveFleetSlugs(vehicles);
+  const slugs = vehicles.map((vehicle) => slugMap.get(vehicle.id) || vehicleSlug(vehicle));
+  return Array.from(new Set(slugs)).map((slug) => ({ slug }));
 }
 
 async function getVehicleForDetail(slug: string) {
