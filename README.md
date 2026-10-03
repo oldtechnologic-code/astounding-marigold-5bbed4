@@ -162,6 +162,28 @@ démo ne peut donc pas servir accidentellement un site de production bridé et n
 ⚠️ Définissez `DEMO_MODE` **identiquement au build et au runtime** (la bannière et le `noindex`
 des pages prérendues sont figés au build).
 
+### Hygiène de build — aucune fiche seed en production (`next build`)
+
+Hors `DEMO_MODE=true`, un `next build` (`NODE_ENV=production`) ne doit **jamais** figer de
+fausses fiches véhicule (seed) dans le site généré :
+
+- `generateStaticParams` (fiche véhicule) interroge la vraie base. Si elle est injoignable, il
+  renvoie **`[]`** — jamais les slugs du jeu de données fictif — et `dynamicParams` reste activé :
+  chaque fiche réelle se génère à la demande (ISR) dès que la base répond ; un slug inconnu reste
+  une 404 normale.
+- `static-fallbacks.ts` ne sert plus de données seed pendant un build de production.
+- Si la base est injoignable pendant `next build` (`NODE_ENV=production`, `DEMO_MODE` désactivé),
+  **le build échoue** avec le message `[BUILD_DB_UNREACHABLE]` plutôt que de livrer silencieusement
+  un site sans aucune fiche.
+
+**`ALLOW_BUILD_WITHOUT_DB`** (variable d'environnement, **absente par défaut**) : passée à
+`true`, elle autorise explicitement un build sans base joignable (déploiement dégradé, CI sans
+accès réseau à la base, etc.). Un avertissement clair est affiché dans les logs de build. Dans ce
+mode, le site compile mais **aucune page ne contient de donnée seed** : `generateStaticParams`
+renvoie `[]`, et les fiches se généreront à la demande une fois la base disponible (404/503 en
+attendant). Ne jamais laisser cette variable active pour une mise en production définitive sans
+vérifier ensuite que la base répond réellement.
+
 ### ⚠️ Données réelles — points à corriger dans votre application
 Pour un rendu public optimal, nous recommandons (côté **application de gestion**, non touchée ici) :
 1. **Images** : actuellement stockées en **base64** dans `imageUrl` (très lourdes). Migrez vers un

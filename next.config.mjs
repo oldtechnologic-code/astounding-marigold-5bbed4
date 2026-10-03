@@ -1,3 +1,6 @@
+import { Pool } from "pg";
+import { PHASE_PRODUCTION_BUILD } from "next/constants.js";
+
 const cspReportOnly = [
   "default-src 'self'",
   "base-uri 'self'",
@@ -36,6 +39,102 @@ if (demoMode) {
   console.warn(
     "[config] DEMO_MODE actif — données fictives : aucune écriture en base, " +
       "aucun email ni WhatsApp envoyés, site noindex (bannière visible).",
+  );
+}
+
+// ============================================================
+// HYGIÈNE DE BUILD — refuser de cuire des fiches seed en production
+// ============================================================
+// generateStaticParams (src/app/vehicules/[slug]/page.tsx) et static-fallbacks.ts
+// ne servent plus JAMAIS de données seed pendant un build de production
+// (DEMO_MODE off) : une base injoignable y renvoie désormais un tableau
+// vide, jamais vehiclesSeed. Mais un build qui tourne avec une base
+// injoignable produirait alors un site qui compile « avec succès » tout en
+// ne contenant AUCUNE fiche véhicule — un échec silencieux tout aussi
+// dangereux. On préfère donc faire échouer le build tôt, avec un message et
+// un code stables, plutôt que de livrer un site vide sans avertissement.
+//
+// Portée stricte : uniquement pendant `next build`. On reçoit la phase en
+// paramètre de la fonction de config exportée (voir bas de fichier) plutôt
+// que de lire process.env.NEXT_PHASE : Next.js ne positionne cette variable
+// d'environnement QU'APRÈS avoir chargé next.config une première fois (elle
+// vaut donc `undefined` ici si on la lit directement au chargement du
+// module), alors que le paramètre `phase` passé à la fonction de config est,
+// lui, toujours fiable (c'est le mécanisme officiellement documenté par
+// Next.js pour détecter la phase depuis next.config — voir
+// node_modules/next/dist/server/config-shared.js: normalizeConfig).
+//
+// `phase-production-build` seule ne suffit PAS à identifier un vrai
+// `next build` : `next lint` charge lui aussi la config avec cette même
+// phase (voir node_modules/next/dist/cli/next-lint.js), uniquement pour
+// connaître les options de build (headers/redirects/etc.) — sans jamais
+// générer de pages ni avoir besoin de la base de données. Sans la précaution
+// ci-dessous, `next lint` échouerait à tort dès que la base est injoignable.
+// On exige donc EN PLUS que la commande effectivement invoquée soit bien
+// `next build` (process.argv[2] === "build" ; les scripts "build"/"lint" de
+// package.json appellent directement `next build`/`next lint`, ce signal est
+// donc fiable ici).
+//
+// Le mode démo a sa propre politique (seeds autorisés, voir
+// src/lib/repo.ts) : rien à vérifier ici quand DEMO_MODE=true (et de toute
+// façon interdit en production par le garde-fou ci-dessus).
+//
+// Échappatoire explicite : ALLOW_BUILD_WITHOUT_DB=true permet de construire
+// quand même (déploiement dégradé), avec un avertissement clair. Dans ce
+// cas, generateStaticParams renvoie [] (aucune fiche pré-rendue, donc aucune
+// donnée seed dans le build) et les fiches se génèrent à la demande (ISR)
+// dès que la base répond.
+async function assertDatabaseReachableForBuild(phase) {
+  if (phase !== PHASE_PRODUCTION_BUILD) return;
+  if (process.argv[2] !== "build") return;
+  if (process.env.DEMO_MODE === "true") return;
+
+  const allowWithoutDb = process.env.ALLOW_BUILD_WITHOUT_DB === "true";
+  const connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
+
+  let reachable = false;
+  if (connectionString) {
+    const sslConfig =
+      process.env.DATABASE_SSL === "false"
+        ? false
+        : { rejectUnauthorized: false, ca: process.env.DATABASE_CA_CERT?.replace(/\\n/g, "\n") };
+    const probePool = new Pool({
+      connectionString,
+      ssl: sslConfig,
+      max: 1,
+      connectionTimeoutMillis: 10_000,
+    });
+    try {
+      await probePool.query("SELECT 1");
+      reachable = true;
+    } catch {
+      reachable = false;
+    } finally {
+      await probePool.end().catch(() => {});
+    }
+  }
+
+  if (reachable) return;
+
+  if (allowWithoutDb) {
+    console.warn(
+      "[config] ALLOW_BUILD_WITHOUT_DB=true — build lancé SANS base de données joignable. " +
+        "Aucune fiche véhicule (seed ou autre) ne sera pré-rendue : generateStaticParams " +
+        "renverra [] et chaque fiche sera générée à la demande (ISR) une fois la base " +
+        "disponible, ou restera en 404/503 tant qu'elle ne l'est pas. " +
+        "Ne jamais utiliser cette option pour une mise en production définitive sans " +
+        "vérifier ensuite que la base répond réellement.",
+    );
+    return;
+  }
+
+  throw new Error(
+    "[BUILD_DB_UNREACHABLE] Base de données injoignable pendant next build " +
+      "(NODE_ENV=production, DEMO_MODE désactivé). Le build est refusé pour éviter de " +
+      "figer des fiches factices (seed) dans le site statique généré. " +
+      "Corrigez DATABASE_URL / DIRECT_URL, ou passez ALLOW_BUILD_WITHOUT_DB=true pour " +
+      "un build dégradé sans aucune donnée seed (fiches régénérées à la demande dès que " +
+      "la base redevient joignable).",
   );
 }
 
@@ -109,4 +208,13 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+// Exporté sous forme de fonction (plutôt qu'un objet simple) uniquement pour
+// recevoir de façon fiable la `phase` ("phase-production-build",
+// "phase-production-server", "phase-development-server"...) que Next.js
+// passe en premier argument — voir le commentaire au-dessus de
+// assertDatabaseReachableForBuild(). Le contenu de la configuration
+// elle-même (nextConfig ci-dessus) est inchangé.
+export default async function config(phase) {
+  await assertDatabaseReachableForBuild(phase);
+  return nextConfig;
+}

@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import { getVehicleBySlug, getVehicles, isRepositoryUnavailableError } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
 import { formatMAD } from "@/lib/format";
-import { fallbackOnRepositoryUnavailable, isNextProductionBuild } from "@/lib/static-fallbacks";
 import { vehicleSlug } from "@/lib/utils";
-import { vehiclesSeed } from "@/lib/seed";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { VehicleDetailClient } from "@/components/site/vehicle-detail-client";
 
@@ -14,29 +12,45 @@ type Params = Promise<{ slug: string }>;
 // ISR 60 s : fiche synchronisée avec la base de gestion (photo, statut, prix).
 export const revalidate = 60;
 
+// Invariant explicite (étape 3 — hygiène de build) : une fiche dont le slug
+// n'a pas été pré-rendue par generateStaticParams (ou dont la base ne
+// répondait pas au moment du build) reste accessible — elle est générée à la
+// demande (ISR) dès la première requête. Un slug qui ne correspond à AUCUN
+// véhicule réel renvoie un 404 normal (voir notFound() plus bas), jamais une
+// fiche inventée. `true` est la valeur par défaut de Next ; elle est rendue
+// explicite ici pour qu'elle ne puisse pas être désactivée par inadvertance.
+export const dynamicParams = true;
+
 const FUEL_LABEL: Record<string, string> = { essence: "Essence", diesel: "Diesel", hybride: "Hybride", électrique: "Électrique" };
 const TRANS_LABEL: Record<string, string> = { manuelle: "Manuelle", automatique: "Automatique" };
 
+/**
+ * Slugs pré-rendus au build.
+ *
+ * AUCUN slug seed n'est jamais produit ici, sauf en DEMO_MODE=true : hors
+ * démo, si la base est injoignable pendant `next build`, `getVehicles()`
+ * lève RepositoryUnavailableError (voir src/lib/repo.ts) et on renvoie []
+ * plutôt que le jeu de données fictif — conformément à dynamicParams=true,
+ * les fiches réelles se génèreront à la demande dès que la base répondra.
+ * (En DEMO_MODE=true, `getVehicles()` renvoie déjà les seeds directement,
+ * sans lever d'erreur : le comportement de démonstration de l'étape 1 est
+ * inchangé.)
+ */
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
-  const vehicles = await getVehicles({ includeUnavailable: true }).catch(
-    fallbackOnRepositoryUnavailable(vehiclesSeed, "vehicle-detail:static-params")
-  );
+  const vehicles = await getVehicles({ includeUnavailable: true }).catch((e: unknown) => {
+    if (!isRepositoryUnavailableError(e)) throw e;
+    console.error(
+      "[vehicle-detail:static-params] base indisponible pendant next build — " +
+        "0 slug pré-rendu (jamais de seed hors DEMO_MODE) ; fiches générées à la demande.",
+      e
+    );
+    return [];
+  });
   return vehicles.map((vehicle) => ({ slug: vehicleSlug(vehicle) }));
 }
 
 async function getVehicleForDetail(slug: string) {
-  try {
-    return await getVehicleBySlug(slug);
-  } catch (e) {
-    if (isRepositoryUnavailableError(e) && isNextProductionBuild()) {
-      const seeded = vehiclesSeed.find((vehicle) => vehicleSlug(vehicle) === slug || vehicle.id === slug);
-      if (seeded) {
-        console.error(`[vehicle-detail:${slug}] base indisponible pendant next build — fallback seed`, e);
-        return seeded;
-      }
-    }
-    throw e;
-  }
+  return getVehicleBySlug(slug);
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
