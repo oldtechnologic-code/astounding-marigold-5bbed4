@@ -4,11 +4,8 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import { Eraser } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-// Couleurs FIXES, indépendantes du thème (light/dark) du site :
-// le pad est TOUJOURS blanc et l'encre TOUJOURS foncée, pour que la signature
-// reste lisible une fois intégrée sur le PDF (qui a un fond blanc).
-const INK_COLOR = "#1f2937";
-const PAD_BACKGROUND = "#ffffff";
+// Le pad utilise les tokens de surface et de texte du thème. Les couleurs
+// calculées depuis le canvas servent aussi au bitmap exporté de la signature.
 
 interface SignaturePadProps {
   onChange: (data: string | null) => void;
@@ -20,9 +17,9 @@ export function SignaturePad({ onChange, initialSignature }: SignaturePadProps) 
   const [isDrawing, setIsDrawing] = useState(false);
   const [hasSigned, setHasSigned] = useState(!!initialSignature);
 
-  // Prépare le canvas : taille hi-DPI, encre foncée, et fond blanc OPAQUE.
-  // Le fond blanc est peint sur le canvas lui-même (et pas seulement via CSS),
-  // donc il est conservé dans le PNG exporté -> signature visible sur le PDF.
+  // Prépare le canvas : taille hi-DPI, encre et surface issues du thème.
+  // La surface est peinte sur le canvas lui-même (et pas seulement via CSS),
+  // donc elle est conservée dans le PNG exporté.
   const setupCanvas = useCallback((preserveDrawing = false) => {
     const canvas = canvasRef.current;
     if (!canvas) return null;
@@ -58,8 +55,9 @@ export function SignaturePad({ onChange, initialSignature }: SignaturePadProps) 
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = INK_COLOR;
-    ctx.fillStyle = PAD_BACKGROUND;
+    const theme = getComputedStyle(canvas);
+    ctx.strokeStyle = theme.color;
+    ctx.fillStyle = theme.backgroundColor;
     ctx.fillRect(0, 0, w, h);
     if (previous) ctx.drawImage(previous, 0, 0, w, h);
     return ctx;
@@ -73,7 +71,7 @@ export function SignaturePad({ onChange, initialSignature }: SignaturePadProps) 
     const observer = new ResizeObserver(() => setupCanvas(true));
     observer.observe(canvas);
 
-    // Si signature initiale, l'afficher (par-dessus le fond blanc).
+    // Si signature initiale, l'afficher (par-dessus la surface du thème).
     if (initialSignature) {
       const img = new Image();
       img.onload = () => {
@@ -127,7 +125,7 @@ export function SignaturePad({ onChange, initialSignature }: SignaturePadProps) 
   };
 
   const clear = () => {
-    // Repart d'un canvas blanc (réinitialise taille, encre et fond)
+    // Repart d'un canvas utilisant les couleurs du thème.
     const ctx = setupCanvas();
     if (!ctx) return;
     setHasSigned(false);
@@ -136,10 +134,10 @@ export function SignaturePad({ onChange, initialSignature }: SignaturePadProps) 
 
   return (
     <div className="box-border w-full min-w-0">
-      <div className="relative box-border w-full min-w-0 overflow-hidden rounded-lg border-2 border-border bg-white">
+      <div className="relative box-border w-full min-w-0 overflow-hidden rounded-lg border-2 border-border bg-paper-raised">
         <canvas
           ref={canvasRef}
-          className="block h-32 w-full min-w-0 touch-none cursor-crosshair bg-white"
+          className="block h-32 w-full min-w-0 touch-none cursor-crosshair bg-paper-raised text-ink"
           onPointerDown={startDrawing}
           onPointerMove={draw}
           onPointerUp={stopDrawing}

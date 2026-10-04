@@ -54,9 +54,9 @@ Les seuls hexadécimaux hors tokens de dashboard restent justifiés et isolés :
 
 - `src/lib/email.ts` : HTML d’e-mail, où les variables CSS ne sont pas prises
   en charge par les clients de messagerie.
-- `src/lib/vehicle-photo.ts`, `src/lib/avatar-photo.ts` et
-  `src/components/shared/signature-pad.tsx` : fond blanc/encre fixe pour le
-  rendu canvas ou le document PDF.
+- `src/lib/vehicle-photo.ts` et `src/lib/avatar-photo.ts` : fond blanc fixe
+  pour le rendu canvas des images. Le `SignaturePad` de l'application utilise
+  désormais les tokens du thème, y compris pour son canvas exporté.
 - `src/components/ui/chart.tsx` : `#ccc` et `#fff` sont des sélecteurs visant
   les attributs par défaut de Recharts, pas des couleurs d’interface.
 - `src/app/demo/mock-data.ts` : valeurs de données historiques de démonstration;

@@ -73,7 +73,7 @@ export function VehicleCard({ vehicle, onClick }: { vehicle: Vehicle; onClick?: 
         </div>
         {/* Catégorie — contexte discret sur l'image */}
         <div className="absolute right-3 top-3">
-          <span className="rounded-full bg-n900/75 px-2.5 py-1 text-[11px] font-medium text-white/95 backdrop-blur">
+          <span className="rounded-full bg-ink/75 px-2.5 py-1 text-[11px] font-medium text-paper-raised/95 backdrop-blur">
             {vehicle.category.name}
           </span>
         </div>

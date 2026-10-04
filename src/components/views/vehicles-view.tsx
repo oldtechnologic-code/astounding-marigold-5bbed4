@@ -1327,7 +1327,7 @@ function VehiclePhotoInput({
             aria-label="Retirer la photo"
             title="Retirer la photo"
             onClick={removePhoto}
-            className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-n900/60 text-white"
+            className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-ink/60 text-paper-raised"
           >
             <X className="h-3 w-3" />
           </button>
