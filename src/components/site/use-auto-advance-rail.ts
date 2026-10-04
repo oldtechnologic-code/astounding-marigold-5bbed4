@@ -16,12 +16,15 @@ import { useEffect, type RefObject } from "react";
  * carte cadrable), jamais du nombre de cartes visibles simultanément.
  *
  * Règles de cohabitation geste / automatique :
+ *   · souris qui SURVOLE le rail (sans appui) → auto-défilement suspendu —
+ *     le pointeur ne « lit » jamais une carte qui glisse ; le toucher, lui,
+ *     ne déclenche jamais cette suspension (un doigt posé, c'est un appui) ;
  *   · doigt ou pointeur posé sur le rail  → auto-défilement suspendu ;
  *   · geste terminé                        → reprise différée (grâce courte) ;
- *   · défilement manuel (swipe, molette, clavier, glissière) → 4,5 s de
- *     calme, pendant lesquelles rien ne bouge tout seul ;
- *   · focus clavier à l'intérieur du rail  → jamais d'avance automatique
- *     (le cadre actif ne doit pas fuir sous le curseur) ;
+ *   · défilement manuel (swipe, molette, clavier, glissière, flèches du
+ *     carrousel) → 4,5 s de calme, pendant lesquelles rien ne bouge tout seul ;
+ *   · focus clavier dans la zone du carrousel (cartes OU flèches) → jamais
+ *     d'avance automatique (le cadre actif ne doit pas fuir sous le curseur) ;
  *   · section hors écran ou onglet masqué  → rien ne tourne ;
  *   · `prefers-reduced-motion: reduce`     → aucun mouvement automatique.
  *
@@ -101,9 +104,100 @@ export function nextStopTarget(
   return Math.abs(next - travelled) < STOP_EPSILON ? null : next;
 }
 
+/**
+ * Cibles d'aimantation de chaque carte du rail, en espace « parcouru »
+ * (valeur absolue, donc valable en RTL). Géométrie PARTAGÉE entre
+ * l'avance automatique et les flèches grand écran : un seul endroit à
+ * corriger si le rail change.
+ *
+ * Les dernières cartes, quand il ne reste pas assez de contenu après
+ * elles pour les cadrer à l'amorce, sont bornées à la fin du rail —
+ * exactement là où le navigateur s'arrêterait (les doublons résultants
+ * sont fusionnés par `railStops`).
+ */
+function cardStopTargets(el: HTMLElement): number[] {
+  const rtl = getComputedStyle(el).direction === "rtl";
+  const railRect = el.getBoundingClientRect();
+  const travelled = Math.abs(el.scrollLeft);
+  const railStyle = getComputedStyle(el);
+  const padStart =
+    parseFloat(rtl ? railStyle.scrollPaddingRight : railStyle.scrollPaddingLeft) || 0;
+  const maxScroll = el.scrollWidth - el.clientWidth;
+
+  return Array.from(el.children)
+    .filter((node): node is HTMLElement => node instanceof HTMLElement)
+    .map((card) => {
+      const rect = card.getBoundingClientRect();
+      const fromRailStart = rtl ? railRect.right - rect.right : rect.left - railRect.left;
+      const ideal = travelled + fromRailStart - padStart;
+      return Math.min(Math.max(ideal, 0), maxScroll);
+    });
+}
+
+/**
+ * Fait défiler le rail d'EXACTEMENT un cran (une carte), en avant ou en
+ * arrière, en bouclant : après la dernière carte, retour à la première ;
+ * avant la première, saut à la dernière.
+ *
+ * C'est la mécanique commune de l'avance automatique (`direction = 1`)
+ * et des flèches grand écran (`direction = ±1`) : mêmes arrêts, même
+ * aimantation, même convention RTL — le déplacement s'écrit en relatif
+ * (`scrollLeft` + delta signé) car en RTL l'avance se fait vers les
+ * valeurs décroissantes.
+ *
+ * `onSelfScroll` n'est fourni que par l'avance AUTOMATIQUE, pour marquer
+ * le `scroll` comme le sien (voir `selfScroll` dans le hook) et ne pas le
+ * confondre avec un geste. Les flèches s'en passent volontairement :
+ * leur défilement est un geste utilisateur, donc suivi du même silence
+ * de 4,5 s qu'un swipe.
+ *
+ * Renvoie `false` quand il n'y a rien à faire : rail non défilable
+ * (toutes les cartes tiennent à l'écran), moins de deux arrêts, ou
+ * cible déjà atteinte.
+ */
+export function stepRail(
+  el: HTMLElement,
+  direction: 1 | -1,
+  onSelfScroll?: () => void,
+): boolean {
+  // Rail non défilable : toutes les cartes tiennent à l'écran.
+  if (el.scrollWidth - el.clientWidth <= 1) return false;
+
+  const stops = railStops(cardStopTargets(el));
+  if (stops.length < 2) return false;
+
+  const travelled = Math.abs(el.scrollLeft);
+  let index = 0;
+  let closest = Infinity;
+  stops.forEach((stop, i) => {
+    const distance = Math.abs(stop - travelled);
+    if (distance < closest) {
+      closest = distance;
+      index = i;
+    }
+  });
+
+  const target = stops[(index + direction + stops.length) % stops.length];
+  const delta = target - travelled;
+  if (Math.abs(delta) < 1) return false;
+
+  onSelfScroll?.();
+  const rtl = getComputedStyle(el).direction === "rtl";
+  el.scrollTo({ left: el.scrollLeft + (rtl ? -delta : delta), behavior: "smooth" });
+  return true;
+}
+
 export function useAutoAdvanceRail(
   railRef: RefObject<HTMLDivElement | null>,
   cardCount: number,
+  /**
+   * Zone de focus du carrousel : par défaut le rail seul, mais l'appelant
+   * peut l'étendre à un conteneur englobant aussi ses contrôles (flèches
+   * grand écran) — le focus clavier sur une flèche suspend alors l'avance
+   * exactement comme le focus sur une carte. `focusin` remonte du rail
+   * vers ce conteneur : une seule paire de listeners suffit.
+   */
+  focusZoneRef?: RefObject<HTMLElement | null>,
 ) {
   useEffect(() => {
     const el = railRef.current;
@@ -116,15 +210,21 @@ export function useAutoAdvanceRail(
     let disposed = false;
     /** Doigt / pointeur actuellement posé sur le rail. */
     let holding = false;
+    /** Souris actuellement en SURVOL du rail, sans appui (grand écran). */
+    let hovering = false;
     /** Le rail est visible à l'écran (IntersectionObserver). */
     let inView = false;
-    /** Le focus clavier est à l'intérieur du rail. */
+    /** Le focus clavier est dans la zone du carrousel (rail ou flèches). */
     let focusInside = false;
     /** Horodatage de fin de la fenêtre de calme (interaction manuelle). */
     let pauseUntil = 0;
     /** Vrai pendant notre propre défilement — sert à ne pas le confondre avec un geste. */
     let selfScroll = false;
     let selfScrollTimer: number | null = null;
+
+    // Zone d'écoute du focus : le rail, ou son conteneur de carrousel
+    // lorsque des flèches vivent à côté du rail.
+    const focusRoot = focusZoneRef?.current ?? el;
 
     const clearSelfScroll = () => {
       selfScroll = false;
@@ -146,74 +246,16 @@ export function useAutoAdvanceRail(
       if (until > pauseUntil) pauseUntil = until;
     };
 
-    const cards = () =>
-      Array.from(el.children).filter(
-        (node): node is HTMLElement => node instanceof HTMLElement,
-      );
-
     /**
      * Avance d'exactement un arrêt — donc d'une carte — et ne revient à la
-     * première carte qu'après la dernière (`nextStopTarget`).
-     *
-     * La cible est calculée à partir des positions réelles (rectangles) et du
-     * `scroll-padding` du rail : la carte atteinte s'aligne donc exactement sur
-     * le même point d'aimantation qu'un swipe manuel, quel que soit le sens
-     * d'écriture. On écrit un déplacement relatif (`scrollLeft` courant + delta)
-     * car en RTL l'avance se fait vers les valeurs décroissantes, et cette
-     * convention est la même pour tous les moteurs.
+     * première carte qu'après la dernière. Toute la géométrie (positions
+     * réelles des cartes, `scroll-padding`, borne de fin de rail, sens
+     * d'écriture) vit dans `stepRail`, partagée avec les flèches grand
+     * écran : la carte atteinte s'aligne donc exactement sur le même point
+     * d'aimantation qu'un swipe manuel.
      */
     const advance = () => {
-      const items = cards();
-      if (items.length < 2) return;
-      // Rail non défilable (toutes les cartes tiennent à l'écran) : rien à avancer.
-      if (el.scrollWidth - el.clientWidth <= 1) return;
-
-      const rtl = getComputedStyle(el).direction === "rtl";
-      const railRect = el.getBoundingClientRect();
-      const travelled = Math.abs(el.scrollLeft);
-      const railStyle = getComputedStyle(el);
-      const padStart =
-        parseFloat(
-          rtl ? railStyle.scrollPaddingRight : railStyle.scrollPaddingLeft,
-        ) || 0;
-
-      const maxScroll = el.scrollWidth - el.clientWidth;
-
-      // Position d'aimantation de chaque carte, en espace « parcouru ».
-      // Les dernières cartes peuvent être impossibles à cadrer à gauche
-      // (pas assez de contenu après elles) : leur cible est alors bornée à
-      // la fin du rail, exactement là où le navigateur s'arrêterait.
-      //
-      // `fromRailStart` est mesuré sur la position VISUELLE actuelle de la
-      // carte (donc déjà décalée du défilement courant) : on lui ajoute
-      // `travelled` pour reconstituer la position d'arrêt ABSOLUE. Sans ce
-      // terme, les cibles restaient relatives à la position courante tout
-      // en étant comparées à `travelled` (absolue) : au-delà d'un certain
-      // décalage toutes les cibles tombaient derrière la position courante,
-      // `nextStopTarget` bouclait sur la première — le rail rebouclait
-      // prématurément sans jamais montrer les dernières cartes.
-      const targets = items.map((card) => {
-        const rect = card.getBoundingClientRect();
-        const fromRailStart = rtl ? railRect.right - rect.right : rect.left - railRect.left;
-        const ideal = travelled + fromRailStart - padStart;
-        return Math.min(Math.max(ideal, 0), maxScroll);
-      });
-
-      // Carte affichée = arrêt le plus proche de la position courante ;
-      // l'avance se fait d'un arrêt à l'autre, et la boucle ne repart à la
-      // première carte qu'après la dernière.
-      const target = nextStopTarget(targets, travelled);
-      if (target === null) return;
-
-      const delta = target - travelled;
-      if (Math.abs(delta) < 1) return;
-
-      startSelfScroll();
-      // `smooth` + aimantation CSS : la carte glisse puis se cale, comme au doigt.
-      el.scrollTo({
-        left: el.scrollLeft + (rtl ? -delta : delta),
-        behavior: "smooth",
-      });
+      stepRail(el, 1, startSelfScroll);
     };
 
     const schedule = (delay: number) => {
@@ -227,6 +269,7 @@ export function useAutoAdvanceRail(
       // Une condition bloque l'avance : on ré-évalue bientôt, sans bouger.
       if (
         holding ||
+        hovering ||
         focusInside ||
         !inView ||
         document.visibilityState === "hidden"
@@ -264,6 +307,21 @@ export function useAutoAdvanceRail(
       holding = false;
       // Reprise différée : un appui simple laisse 1,2 s de calme, un vrai
       // swipe a déjà repoussé la reprise de 4,5 s via `onScroll`.
+      calm(RESUME_GRACE_MS);
+    };
+
+    // ——— Survol : la souris posée SANS appui fige aussi l'avance ———
+    // Grand écran uniquement dans les faits : le survol n'existe pas au
+    // doigt, et un stylet posé déclenche déjà `holding` via pointerdown.
+    // La suspension doit être immédiate (on ne lit pas une carte qui
+    // glisse), la reprise laisse la même grâce courte qu'un appui.
+    const onPointerEnter = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") hovering = true;
+    };
+
+    const onPointerLeave = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      hovering = false;
       calm(RESUME_GRACE_MS);
     };
 
@@ -316,10 +374,12 @@ export function useAutoAdvanceRail(
 
     el.addEventListener("pointerdown", onPressStart, { passive: true });
     el.addEventListener("touchstart", onPressStart, { passive: true });
+    el.addEventListener("pointerenter", onPointerEnter, { passive: true });
+    el.addEventListener("pointerleave", onPointerLeave, { passive: true });
     el.addEventListener("wheel", onWheel, { passive: true });
     el.addEventListener("keydown", onKeyDown);
-    el.addEventListener("focusin", onFocusIn);
-    el.addEventListener("focusout", onFocusOut);
+    focusRoot.addEventListener("focusin", onFocusIn);
+    focusRoot.addEventListener("focusout", onFocusOut);
     el.addEventListener("scroll", onScroll, { passive: true });
 
     // Relâchement suivi sur `window` : le doigt peut se lever hors du rail
@@ -361,10 +421,12 @@ export function useAutoAdvanceRail(
       observer?.disconnect();
       el.removeEventListener("pointerdown", onPressStart);
       el.removeEventListener("touchstart", onPressStart);
+      el.removeEventListener("pointerenter", onPointerEnter);
+      el.removeEventListener("pointerleave", onPointerLeave);
       el.removeEventListener("wheel", onWheel);
       el.removeEventListener("keydown", onKeyDown);
-      el.removeEventListener("focusin", onFocusIn);
-      el.removeEventListener("focusout", onFocusOut);
+      focusRoot.removeEventListener("focusin", onFocusIn);
+      focusRoot.removeEventListener("focusout", onFocusOut);
       el.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointerup", onPressEnd);
       window.removeEventListener("pointercancel", onPressEnd);
@@ -373,5 +435,5 @@ export function useAutoAdvanceRail(
       window.removeEventListener("blur", onPressEnd);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [railRef, cardCount]);
+  }, [railRef, cardCount, focusZoneRef]);
 }
