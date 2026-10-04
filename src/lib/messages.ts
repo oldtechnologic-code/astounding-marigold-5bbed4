@@ -95,6 +95,9 @@ export interface Dictionary {
     guaranteeItems: string[];
     scrollHint: string;
     allFleet: string;
+    /** Carrousel « Notre flotte à la une » — flèches grand écran. */
+    fleetPrev: string;
+    fleetNext: string;
   };
   stats: {
     vehicles: string;
@@ -701,6 +704,8 @@ export const fr: Dictionary = {
     ],
     scrollHint: "Faites défiler pour explorer",
     allFleet: "Voir toute la flotte",
+    fleetPrev: "Véhicule précédent",
+    fleetNext: "Véhicule suivant",
   },
   stats: {
     vehicles: "Véhicules récents",
@@ -1386,6 +1391,8 @@ export const ar: Dictionary = {
     guaranteeItems: ["ضريبة 20% مشمولة", "إلغاء مجاني قبل 24 ساعة", "مساعدة على الطريق"],
     scrollHint: "اسحب للاستكشاف",
     allFleet: "عرض كل الأسطول",
+    fleetPrev: "المركبة السابقة",
+    fleetNext: "المركبة التالية",
   },
   stats: { vehicles: "سيارات حديثة", categories: "فئات السيارات", tva: "الضريبة مشمولة", support: "دعم العملاء" },
   advantages: {

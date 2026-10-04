@@ -45,6 +45,8 @@ import {
   CarFront,
   Check,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Crown,
   Fuel,
@@ -82,7 +84,7 @@ import { requestPickupPreset } from "@/lib/pickup-intent";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { useAutoAdvanceRail } from "@/components/site/use-auto-advance-rail";
+import { useAutoAdvanceRail, stepRail } from "@/components/site/use-auto-advance-rail";
 import { useHeroParallax } from "@/components/site/use-hero-parallax";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
@@ -491,7 +493,11 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 // ============================================================
 // LA COLLECTION — showroom, pas catalogue.
 // Mobile : rail à aimantation, grands cadres, le suivant dépasse
-// pour inviter au geste. Desktop : grille de trois.
+// pour inviter au geste. Desktop (≥ 1024 px) : LE MÊME rail reste un
+// rail — trois cartes visibles (largeur = (rail − 2 gouttières) / 3),
+// défilement horizontal aimanté, avance automatique, flèches en boucle.
+// À trois véhicules ou moins, le grand écran renonce au carrousel :
+// cartes centrées, aucune flèche, rien qui défile.
 // ============================================================
 export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
@@ -501,6 +507,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   // la barre sous les cartes. Le scrollLeft peut être négatif en RTL :
   // on travaille en valeur absolue.
   const railRef = useRef<HTMLDivElement | null>(null);
+  // Zone du carrousel : le rail ET ses flèches. Le focus clavier sur
+  // l'un ou l'autre suspend l'avance automatique (voir useAutoAdvanceRail).
+  const railZoneRef = useRef<HTMLDivElement | null>(null);
   const [railProgress, setRailProgress] = useState(0);
 
   useEffect(() => {
@@ -536,11 +545,18 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const shown = available;
   const availableCount = available.length;
 
+  // Grand écran : la flotte ne devient un carrousel que si elle DÉBORDE les
+  // trois cartes visibles. À trois véhicules ou moins : cartes centrées,
+  // pas de flèches, rien qui défile. Le mobile, lui, garde son rail à
+  // aimantation quelle que soit la taille de la flotte.
+  const carouselOnDesktop = shown.length > 3;
+
   // Auto-défilement du rail : une carte toutes les 3 s, boucle sur la
   // première après la dernière, et priorité absolue au geste (appui, swipe,
-  // molette, clavier suspendent l'avance). Comportement uniquement — aucune
-  // classe, aucun repère visuel n'est touché.
-  useAutoAdvanceRail(railRef, shown.length);
+  // survol, molette, clavier suspendent l'avance). Comportement uniquement —
+  // aucune classe, aucun repère visuel n'est touché. Sur grand écran non
+  // défilable (≤ 3 cartes), le hook rend simplement la main.
+  useAutoAdvanceRail(railRef, shown.length, railZoneRef);
 
   return (
     <section className="bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
@@ -568,10 +584,24 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
         {shown.length > 0 ? (
           <>
-            <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap">
+            <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap" ref={railZoneRef}>
               <div
                 ref={railRef}
-                className="snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6 lg:mx-0 lg:!grid lg:grid-cols-3 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0"
+                className={cn(
+                  "snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6",
+                  // Grand écran : le rail RESTE un rail — exactement trois
+                  // cartes visibles (largeur = (rail − 2 gouttières) / 3),
+                  // défilement horizontal aimanté, gouttières alignées sur
+                  // celles de la page. `lg:scroll-p-0` est indispensable :
+                  // sans lui, le `scroll-p-6` hérité de `sm:` décalerait
+                  // chaque arrêt de 24 px et laisserait dépasser une lanère
+                  // de 4ᵉ carte — les arrêts restent affleurants.
+                  "lg:mx-0 lg:px-0 lg:pb-0 lg:gap-6 lg:scroll-p-0",
+                  // Trois véhicules ou moins : pas de carrousel — les cartes
+                  // se posent centrées, même largeur qu'en mode carrousel,
+                  // et le rail renonce à tout défilement.
+                  !carouselOnDesktop && "lg:justify-center lg:!overflow-visible",
+                )}
               >
                 {/* Apparition en cascade : la carte entre au moment où
                     elle devient visible — y compris lorsqu'on la fait
@@ -581,18 +611,57 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                     key={v.id}
                     variant="card"
                     delay={stagger(i)}
-                    className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-auto lg:max-w-none"
+                    className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-[calc((100%-3rem)/3)] lg:max-w-none"
                   >
                     <VehicleCard vehicle={v} className="h-full" />
                   </Reveal>
                 ))}
               </div>
+
+              {/* Flèches grand écran — précédent / suivant d'exactement une
+                  carte, EN BOUCLE (après la dernière, retour à la première ;
+                  avant la première, saut à la dernière). Elles vivent HORS du
+                  rail : le défilement compte les enfants du rail comme des
+                  cartes. Le focus clavier sur une flèche suspend l'avance
+                  automatique (zone de focus `railZoneRef`), et chaque clic
+                  laisse les mêmes 4,5 s de calme qu'un swipe. En RTL, les
+                  positions logiques (`start`/`end`) et `rtl-flip` inversent
+                  le sens : « suivante » regarde vers la gauche. Masquées
+                  sous 1024 px — le mobile garde le geste. */}
+              {carouselOnDesktop && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const rail = railRef.current;
+                      if (rail) stepRail(rail, -1);
+                    }}
+                    aria-label={t.home.fleetPrev}
+                    className="absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                  >
+                    <ChevronLeft className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const rail = railRef.current;
+                      if (rail) stepRail(rail, 1);
+                    }}
+                    aria-label={t.home.fleetNext}
+                    className="absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                  >
+                    <ChevronRight className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Affordance de défilement : barre de progression contrastée
-                (rouge de marque sur piste sable) + points de pagination.
-                Purement indicatif — le geste reste le swipe. */}
-            <div className="mt-3.5 lg:hidden" aria-hidden="true">
+                (rouge de marque sur piste sable) + points de pagination,
+                visible à toutes les tailles — le grand écran a lui aussi
+                son repère de position. Purement indicatif — le geste et
+                les flèches restent maîtres. */}
+            <div className="mt-3.5" aria-hidden="true">
               <div className="relative h-[3px] overflow-hidden rounded-full bg-border-strong/70">
                 <div
                   className="absolute inset-y-0 start-0 rounded-full bg-red transition-[width] duration-150 ease-out"
