@@ -102,23 +102,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
           visible en permanence en haut de l'écran. */}
       <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
 
-      {/* Dégradé d'assise : la barre reste lisible quelle que soit la
-          scène qui passe dessous, sans jamais devenir un aplat. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "arc-header__veil absolute inset-x-0 top-0 -z-10 transition-opacity duration-300",
-          solid ? "opacity-0" : "opacity-100",
-        )}
-      />
-      <div
-        className={cn(
-          "transition-colors duration-300",
-          solid
-            ? "border-b border-white/[0.07] bg-ink/[0.94] backdrop-blur-xl"
-            : "border-b border-transparent bg-transparent",
-        )}
-      >
+      {/* Surface carbone stable : une barre de navigation lisible sur chaque page. */}
+      <div className="border-b border-white/10 bg-carbon-deep">
         {/* Gouttière mobile portée à 20 px (au lieu de 16) : le logo se
             décolle franchement du bord, et l'écart avec FR/AR + ☰ reste
             lisible comme une SÉPARATION, pas comme un tassement.

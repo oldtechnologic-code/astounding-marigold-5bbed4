@@ -1,9 +1,8 @@
 import { cn } from "@/lib/utils";
 
 /**
- * PageBand — bandeau d'ouverture des pages intérieures : encre profonde,
- * filet rouge supérieur, typographie éditoriale ivoire. Référence commune
- * de toutes les pages (flotte, contact, à propos, services, FAQ, légal).
+ * Shared internal-page stage. It deliberately carries only content passed by
+ * the current route; the redesign changes presentation, not page content.
  */
 export function PageBand({
   eyebrow,
@@ -19,30 +18,20 @@ export function PageBand({
   className?: string;
 }) {
   return (
-    <section className={cn("band-dark relative isolate overflow-hidden text-ivory", className)}>
-      <div className="h-0.5 w-full rule-red opacity-80" aria-hidden="true" />
-      {/* Bandeau compact : l'en-tête fixe est compensé au plus juste, la
-          lame d'encre introduit puis s'efface — jamais un réservoir de
-          vide noir avant le contenu. Le bas du bandeau est lui aussi
-          resserré (24 / 28 / 32 px) : c'est le premier vide que l'on
-          rencontre en ouvrant une page intérieure. */}
-      <div className="mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.25rem)] pb-6 sm:px-6 sm:pt-[calc(var(--header-h)+1.5rem)] sm:pb-7 lg:px-8 lg:pt-[calc(var(--header-h)+1.75rem)] lg:pb-8">
+    <section className={cn("band-dark relative isolate overflow-hidden text-white", className)}>
+      <div className="h-px w-full rule-red" aria-hidden="true" />
+      <div className="mx-auto max-w-[1440px] px-5 pb-10 pt-[calc(var(--header-h)+3rem)] sm:px-8 sm:pb-12 sm:pt-[calc(var(--header-h)+4rem)] lg:px-12 lg:pb-14 lg:pt-[calc(var(--header-h)+5rem)]">
         {eyebrow && (
-          <p className="arc-eyebrow mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-red-lift">
-            <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-              <span className="h-full flex-1 bg-red-lift" />
-              <span className="h-full w-[28%] bg-gold-lift/70" />
-            </span>
+          <p className="arc-eyebrow mb-4 flex items-center gap-3 font-display text-[10px] font-bold uppercase tracking-[0.16em] text-red-lift">
+            <span className="h-px w-8 shrink-0 bg-red" aria-hidden="true" />
             {eyebrow}
           </p>
         )}
-        <h1
-          className="arc-hero-title arc-title-rise max-w-3xl font-hero text-[2rem] font-black uppercase leading-[1.02] text-balance text-white sm:text-[2.5rem] lg:text-[2.9rem]"
-        >
+        <h1 className="arc-hero-title arc-title-rise max-w-4xl font-hero text-[clamp(2.5rem,9vw,4.5rem)] font-black uppercase leading-[0.94] tracking-[0.023em] text-balance text-white lg:text-[clamp(4rem,6vw,5rem)]">
           {title}
         </h1>
         {description && (
-          <p className="mt-3 max-w-xl text-[14.5px] leading-7 text-on-night-soft sm:text-[15px] sm:leading-7">
+          <p className="mt-5 max-w-xl text-[14px] leading-7 text-white/70 sm:text-[15px] sm:leading-7">
             {description}
           </p>
         )}

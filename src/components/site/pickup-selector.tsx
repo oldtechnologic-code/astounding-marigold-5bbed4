@@ -193,7 +193,7 @@ export function PickupSelector() {
         <div
           /* Voile champagne en tête de carte, blanc en bas : la seule
               matière du bloc, et elle ne coûte aucune image. */
-          className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-gold-soft/45 via-white to-white p-3.5 shadow-[var(--shadow-soft)] sm:p-4"
+          className="relative overflow-hidden rounded-2xl border border-border bg-white p-3.5 shadow-[var(--shadow-soft)] sm:p-4"
         >
           {/* Liseré de signature : la seule trace d'or du bloc, en haut. */}
           <span className="rule-gold absolute inset-x-0 top-0 h-px" aria-hidden="true" />

@@ -1,14 +1,14 @@
 import { cn } from "@/lib/utils";
 
 /**
- * SectionHeading — hiérarchie éditoriale : eyebrow (filet + petites capitales),
- * titre Manrope resserré, description discrète. Rouge réservé à l'eyebrow.
+ * Editorial section heading: restrained annotation, engineered uppercase
+ * display type, and no decorative card treatment.
  */
 export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = "center",
+  align = "left",
   tone = "light",
   className,
 }: {
@@ -20,44 +20,23 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
+    <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow && (
         <p
           className={cn(
-            "mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em]",
-            // Sur l'encre, le rouge de travail manque de contraste :
-            // on utilise le rouge levé (5,7:1 sur #08080A).
+            "mb-4 inline-flex items-center gap-3 font-display text-[10px] font-bold uppercase tracking-[0.16em]",
             tone === "dark" ? "text-red-lift" : "text-red-deep"
           )}
         >
-          <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-            <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
-            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
-          </span>
+          <span className={cn("h-px w-8 shrink-0", tone === "dark" ? "bg-red-lift" : "bg-red")} aria-hidden="true" />
           {eyebrow}
-          {align === "center" && (
-            <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-              <span className="h-full w-[28%] bg-gold/80" />
-              <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
-            </span>
-          )}
         </p>
       )}
-      <h2
-        className={cn(
-          "arc-section-title",
-          tone === "dark" ? "text-ivory" : "text-foreground"
-        )}
-      >
+      <h2 className={cn("arc-section-title uppercase tracking-[0.023em]", tone === "dark" ? "text-white" : "text-carbon-deep")}>
         {title}
       </h2>
       {description && (
-        <p
-          className={cn(
-            "mt-3.5 text-[14.5px] leading-7",
-            tone === "dark" ? "text-ivory/60" : "text-foreground-soft"
-          )}
-        >
+        <p className={cn("mt-4 max-w-xl text-[14px] leading-7", tone === "dark" ? "text-white/70" : "text-foreground-soft")}>
           {description}
         </p>
       )}

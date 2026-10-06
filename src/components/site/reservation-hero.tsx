@@ -31,8 +31,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
         placeholder="blur"
         className="absolute inset-0 h-full w-full object-cover object-center opacity-70"
       />
-      <div className="absolute inset-0 bg-gradient-to-r from-black/92 via-black/70 to-black/40" aria-hidden="true" />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40" aria-hidden="true" />
+      <div className="absolute inset-0 bg-black/70" aria-hidden="true" />
       <div className="absolute inset-x-0 top-0 h-0.5 rule-duo--night opacity-90" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.75rem)] pb-6 sm:px-6 sm:pt-[calc(var(--header-h)+2.25rem)] sm:pb-7 lg:px-8 lg:pt-[calc(var(--header-h)+2.75rem)] lg:pb-8">
