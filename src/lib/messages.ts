@@ -59,6 +59,22 @@ export interface Dictionary {
     brandName: string;
     geo: string;
     live: string;
+    /**
+     * LES DEUX SCÈNES DU HÉROS — chaque photographie a SON texte.
+     * Elles s'affichent exactement le même temps et se croisent en
+     * fondu (hero-slides.tsx) :
+     *   · [0] « corniche dorée »  → le voyage, la sérénité ;
+     *   · [1] « signature rouge » → le luxe automobile.
+     * `title` de la scène 0 est le H1 de la page d'accueil : il reste
+     * dans le DOM en permanence (référencement). Le titre de la scène 1
+     * est une accroche visuelle, pas un second H1.
+     */
+    slides: {
+      eyebrow: string;
+      title: string;
+      subtitle: string;
+      trust: string[];
+    }[];
     /** Hero « immersion » : scène Rabat au coucher du soleil. */
     immersive: {
       kicker: string;
@@ -662,6 +678,31 @@ export const fr: Dictionary = {
     brandName: "Ahmed Red Cars",
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
+    // ------------------------------------------------------------
+    // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
+    // SCÈNE 02 — « signature rouge » : LE LUXE AUTOMOBILE.
+    // Même longueur de bloc à peu de chose près : les deux scènes se
+    // croisent sans que le bouton de réservation ne bouge d'un pixel.
+    // Aucune promesse nouvelle : chaque garantie annoncée ici existe
+    // déjà ailleurs sur le site (annulation 24 h, livraison aéroport /
+    // hôtel / adresse, véhicules contrôlés et nettoyés, assistance).
+    // ------------------------------------------------------------
+    slides: [
+      {
+        eyebrow: "Location de voiture · Rabat-Salé",
+        title: "Votre voyage commence ici.",
+        subtitle:
+          "Réservez en deux minutes, récupérez vos clés à l'aéroport, à la gare ou devant votre hôtel. La route est à vous.",
+        trust: ["Assistance 24/7", "Annulation gratuite jusqu'à 24 h", "Livraison aéroport & hôtel"],
+      },
+      {
+        eyebrow: "Sélection premium · Berlines & SUV",
+        title: "Le luxe se conduit.",
+        subtitle:
+          "Des véhicules récents, préparés et contrôlés avant chaque départ. Tarifs clairs, caution annoncée, aucune surprise.",
+        trust: ["Berlines & SUV premium", "Préparation soignée", "Livraison à votre adresse"],
+      },
+    ],
     immersive: {
       kicker: "Location de voiture à Rabat et Salé, en toute simplicité.",
       title: "Votre voyage commence ici.",
@@ -1358,6 +1399,24 @@ export const ar: Dictionary = {
     brandName: "Ahmed Red Cars",
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
+    // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
+    // المشهد 02 — السيارة الحمراء في الاستوديو: فخامة السيارات.
+    slides: [
+      {
+        eyebrow: "تأجير السيارات · الرباط سلا",
+        title: "رحلتك تبدأ من هنا.",
+        subtitle:
+          "احجز في دقيقتين، واستلم مفاتيحك في المطار أو المحطة أو أمام فندقك. الطريق لك.",
+        trust: ["مساعدة 24/7", "إلغاء مجاني حتى 24 ساعة", "توصيل إلى المطار والفندق"],
+      },
+      {
+        eyebrow: "اختيار فاخر · سيدان ودفع رباعي",
+        title: "الفخامة تُقاد.",
+        subtitle:
+          "سيارات حديثة، مُجهّزة ومفحوصة قبل كل انطلاقة. أسعار واضحة وضمان معلن مسبقًا، دون أي مفاجأة.",
+        trust: ["سيدان ودفع رباعي فاخرة", "تحضير دقيق قبل التسليم", "توصيل إلى عنوانك"],
+      },
+    ],
     immersive: {
       kicker: "تأجير السيارات في الرباط وسلا، ببساطة.",
       title: "رحلتك تبدأ من هنا.",

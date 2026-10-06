@@ -1601,10 +1601,21 @@
   .hero-scrim {
     /* Le voile suit le visuel actif, au même rythme que le fondu : le
        visuel 02 est déjà très sombre, il n'a pas besoin d'être voilé. */
-    transition: opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
   }
+  /* Scène 02 (studio noir) : le voile se retire presque entièrement —
+     la photographie est DÉJÀ sombre, la voiler deux fois la salirait.
+     Sur téléphone, le cadrage portrait fait passer le texte sur l'aile
+     rouge (la seule zone claire du visuel) : on garde donc assez de
+     voile pour que le blanc reste lisible. Sur grand écran, la colonne
+     de lecture tombe sur le noir pur du studio : presque rien. */
   .hero-scrim[data-plate="02"] {
-    opacity: 0.4;
+    opacity: 0.8;
+  }
+  @media (min-width: 1024px) {
+    .hero-scrim[data-plate="02"] {
+      opacity: 0.45;
+    }
   }
   .hero-scrim {
     background-image: linear-gradient(
@@ -2260,7 +2271,11 @@
     background-size: cover;
     background-position: center 78%;
     background-repeat: no-repeat;
-    transition: opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1);
+    /* La DURÉE DU FONDU vient du JS (`HERO_FADE_MS`, hero-slides.tsx),
+       posée sur le héros en variable CSS : une seule valeur pour la
+       photographie, le voile et le texte — ils ne peuvent pas se
+       désaccorder. Le repli 1400 ms couvre le rendu serveur. */
+    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
   }
   .hero-plate[data-active="true"] {
@@ -2372,6 +2387,63 @@
       0
     );
     opacity: calc(1 - var(--hero-progress, 0) * 0.3);
+  }
+
+  /* ------------------------------------------------------------
+     TEXTE DES SCÈNES — chaque photographie a SES informations, et
+     elles changent EXACTEMENT avec elle (même index, hero-slides.tsx).
+       · 01 « corniche dorée »  → le voyage, la sérénité ;
+       · 02 « signature rouge » → le luxe automobile.
+     LES DEUX SCÈNES OCCUPENT LA MÊME CELLULE DE GRILLE. La hauteur
+     réservée est donc celle de la plus haute, en permanence : au
+     changement, ni le titre ni le bouton de réservation ne bougent
+     d'un pixel (zéro CLS — c'est la condition d'une transition qui
+     paraît « professionnelle » plutôt que sautillante).
+     CHORÉGRAPHIE — la scène qui part s'efface d'abord (520 ms, sans
+     retard), la photographie s'installe, puis la nouvelle se pose
+     (`--enter`, décalé de 380 / 460 / 540 ms selon le bloc : titre,
+     phrase, garanties). Le croisement se LIT, il ne clignote pas.
+     `visibility` sort la scène inactive de l'ordre de tabulation ET de
+     l'arbre d'accessibilité : un lecteur d'écran n'entend jamais les
+     deux textes à la fois.
+     ------------------------------------------------------------ */
+  .hero-copy {
+    display: grid;
+    /* Une seule cellule : toutes les scènes s'y superposent. */
+    grid-template-areas: "scene";
+  }
+  .hero-copy__layer {
+    grid-area: scene;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 520ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 520ms;
+    will-change: opacity, transform;
+  }
+  .hero-copy__layer[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: var(--enter, 380ms), var(--enter, 380ms), 0s;
+  }
+  @media (min-width: 1024px) {
+    .hero-copy__layer {
+      align-items: flex-start;
+    }
+  }
+  /* La scène qui n'est pas au premier écran arrive DÉJÀ POSÉE : elle
+     ne rejoue pas l'ouverture du héros (montée du titre, interlettre
+     qui se resserre), sinon le changement de scène redeviendrait une
+     animation d'entrée. Seul le fondu la porte. */
+  .hero-copy__layer[data-entrance="false"] .hero-rise,
+  .hero-copy__layer[data-entrance="false"] .arc-title-rise {
+    animation: none;
   }
 
   /* ------------------------------------------------------------
@@ -3358,6 +3430,16 @@
   .hero-content {
     transform: none !important;
     opacity: 1 !important;
+  }
+  /* Les scènes de texte se croisent quand même (l'indicateur reste
+     utilisable à la main), mais sans glissement et en un fondu court :
+     l'information change, le mouvement disparaît. */
+  .hero-copy__layer {
+    transform: none !important;
+    transition: opacity 240ms linear, visibility 0s linear 240ms;
+  }
+  .hero-copy__layer[data-active="true"] {
+    transition: opacity 240ms linear, visibility 0s linear 0s;
   }
 }
 

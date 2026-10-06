@@ -1,20 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef } from "react";
 // `getImageProps` sert l'art direction par `<picture>` : un seul fichier
 // téléchargé par format (portrait sur téléphone, paysage à partir de lg),
 // tout en gardant l'optimiseur Next (AVIF/WebP, variantes responsives).
 import { getImageProps } from "next/image";
+import { useHeroSlides } from "@/components/site/hero-slides";
 // ------------------------------------------------------------
-// LES DEUX PHOTOGRAPHIES DU HÉROS — même univers visuel.
+// LES DEUX PHOTOGRAPHIES DU HÉROS — deux scènes, deux récits.
 // 01 — « corniche dorée » : LA PHOTOGRAPHIE HISTORIQUE DU SITE,
 //      inchangée (copie à l'octet près de hero-corniche-*-hd.jpg,
 //      eux-mêmes conservés dans public/, ainsi que
 //      hero-original-corniche-*.jpg et les hero-arche-* d'origine).
+//      Elle porte LE VOYAGE ET LA SÉRÉNITÉ : la côte de Rabat-Salé au
+//      couchant, le véhicule posé face à l'Atlantique.
+//      → texte de scène 01 (lib/messages.ts → hero.slides[0]).
 // 02 — « signature rouge » : le visuel `thecar.jpg` fourni par la
 //      marque (studio sombre, aile et jante en lumière rasante),
 //      recadré ici en 16/9 desktop et en portrait 896 × 1200 mobile
 //      depuis le master 2160 × 3840 (conservé : hero-source-thecar.jpg).
+//      Elle porte LE LUXE AUTOMOBILE.
+//      → texte de scène 02 (lib/messages.ts → hero.slides[1]).
 // RIEN N'A ÉTÉ DÉTRUIT — tous les visuels historiques du hero restent
 // dans public/, intacts et servables :
 //   · hero-corniche-wide-hd.jpg / hero-corniche-mobile-hd.jpg (hero
@@ -25,19 +31,16 @@ import { getImageProps } from "next/image";
 //     (hero « arche mauresque », encore antérieur).
 // Les quatre candidats du visuel 02 sont conservés eux aussi :
 // hero-candidate-01…04.jpg.
-// POUR REVENIR AU HÉRO SIMPLE VISUEL : il suffit de ne garder que
-// l'entrée 01 dans `HERO_BACKDROPS` — rien d'autre à toucher, le
-// fondu, le minuteur et l'indicateur disparaissent d'eux-mêmes.
+// POUR REVENIR AU HÉRO SIMPLE VISUEL : passer `HERO_ROTATE` à `false`
+// dans hero-slides.tsx — le fondu, le minuteur, l'indicateur et le
+// second texte s'effacent d'eux-mêmes.
+// LE MINUTEUR N'EST PAS ICI : il vit dans hero-slides.tsx, au-dessus
+// de la photographie ET du texte, pour qu'ils changent ENSEMBLE.
 // ------------------------------------------------------------
 import bg01Mobile from "@public/hero-bg-01-mobile.jpg";
 import bg01Desktop from "@public/hero-bg-01-wide.jpg";
 import bg02Mobile from "@public/hero-bg-02-mobile.jpg";
 import bg02Desktop from "@public/hero-bg-02-wide.jpg";
-
-/** Temps d'affichage d'un visuel avant le fondu (ms) — lent, premium. */
-const HOLD_MS = 11000;
-/* Le fondu enchaîné dure 1,2 s — il est déclaré une seule fois, dans
-   `.hero-plate` (globals.css) : le JS ne pilote que l'état actif. */
 
 const HERO_BACKDROPS = [
   {
@@ -49,13 +52,13 @@ const HERO_BACKDROPS = [
       "Au coucher du soleil sur la corniche de Rabat-Salé, un SUV compact gris perle garé face à l'océan Atlantique — remparts dorés, maisons blanches de la kasbah et palmiers en arrière-plan",
   },
   {
-    key: "route",
+    key: "signature",
     label: "02",
     mobile: bg02Mobile,
     desktop: bg02Desktop,
-    // Second plan décoratif : le premier visuel porte déjà la
-    // description de la scène. Un alt vide évite de doubler
-    // l'annonce au lecteur d'écran.
+    // Second plan décoratif : la scène 02 porte désormais son propre
+    // texte à l'écran (titre, phrase, garanties). Un alt vide évite de
+    // doubler l'annonce au lecteur d'écran.
     alt: "",
   },
 ] as const;
@@ -76,16 +79,16 @@ function plateSources(index: number) {
 }
 
 /**
- * HERO BACKDROP — système de fond double, strictement interne au héros.
+ * HERO BACKDROP — la photographie du héros, et rien d'autre.
  *
  * Trois principes, et aucun autre :
- *   1. SEUL LE FOND CHANGE. Le contenu du héros (marque, titre, texte,
- *      CTA) est monté une fois et ne rejoue JAMAIS son entrée : ce
- *      composant ne porte que la photographie, le voile, la vignette et
- *      l'indicateur. Rien de ce qu'il fait ne remonte l'arbre React.
- *   2. LE FONDU EST LE SEUL MOUVEMENT DE LA TRANSITION — 1,2 s d'opacité
- *      (donc GPU), aucun glissement, aucun zoom de transition, aucune
- *      bascule de mise en page : zéro CLS, zéro reflow.
+ *   1. LE FOND ET LE TEXTE CHANGENT ENSEMBLE. Ce composant ne décide
+ *      plus du moment : il lit l'index de `HeroSlidesProvider`, le même
+ *      que celui qui pilote le texte de la scène. Le squelette du héros
+ *      (marque, filet, boutons) ne rejoue jamais son entrée.
+ *   2. LE FONDU EST LE SEUL MOUVEMENT DE LA TRANSITION — une opacité
+ *      longue (donc GPU), aucun glissement, aucun zoom de transition,
+ *      aucune bascule de mise en page : zéro CLS, zéro reflow.
  *   3. ON N'ANIME PAS DANS LE VIDE. La rotation s'arrête quand l'onglet
  *      est masqué ou quand le héros est sorti de l'écran, et elle
  *      n'existe pas du tout sous `prefers-reduced-motion`.
@@ -94,97 +97,22 @@ function plateSources(index: number) {
  * la page (idle) — il ne concurrence jamais le LCP du premier.
  */
 export function HeroBackdrop() {
-  const [index, setIndex] = useState(0);
-  /** Le second visuel n'existe dans le DOM qu'une fois la page chargée. */
-  const [secondaryMounted, setSecondaryMounted] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const [reduced, setReduced] = useState(false);
+  const { index, select, armed, paused, secondaryMounted, holdMs, reportVisible } = useHeroSlides();
   const mediaRef = useRef<HTMLDivElement | null>(null);
-  /** Reste à courir du cycle en cours (ms) — survit aux pauses. */
-  const remainingRef = useRef(HOLD_MS);
 
   const plates = useMemo(() => HERO_BACKDROPS.map((_, i) => plateSources(i)), []);
 
-  // --- Mouvement réduit : aucune rotation, aucun Ken Burns. ---
-  useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => setReduced(mq.matches);
-    sync();
-    mq.addEventListener?.("change", sync);
-    return () => mq.removeEventListener?.("change", sync);
-  }, []);
-
-  // --- Le second visuel arrive après le premier rendu, jamais avant. ---
-  useEffect(() => {
-    let timer = 0;
-    const arm = () => {
-      const idle = (window as typeof window & {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      }).requestIdleCallback;
-      if (idle) idle(() => setSecondaryMounted(true), { timeout: 2000 });
-      else timer = window.setTimeout(() => setSecondaryMounted(true), 1200);
-    };
-    if (document.readyState === "complete") arm();
-    else window.addEventListener("load", arm, { once: true });
-    return () => {
-      window.removeEventListener("load", arm);
-      if (timer) window.clearTimeout(timer);
-    };
-  }, []);
-
-  // --- Onglet masqué ou héros hors écran : on ne dépense rien. ---
+  // --- Héros hors écran : l'horloge commune se met en pause. ---
   useEffect(() => {
     const el = mediaRef.current;
-    let onScreen = true;
-    const sync = () => setPaused(document.hidden || !onScreen);
-
-    document.addEventListener("visibilitychange", sync);
-    const observer =
-      el && typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(
-            ([entry]) => {
-              onScreen = entry.isIntersecting;
-              sync();
-            },
-            { threshold: 0.05 },
-          )
-        : null;
-    observer?.observe(el as Element);
-    sync();
-
-    return () => {
-      document.removeEventListener("visibilitychange", sync);
-      observer?.disconnect();
-    };
-  }, []);
-
-  // --- Rotation automatique, reprenable. ---
-  /** Le système est ARMÉ : deux visuels disponibles, mouvement autorisé. */
-  const armed = secondaryMounted && !reduced;
-  /** Il TOURNE : armé, et ni masqué ni sorti de l'écran. */
-  const running = armed && !paused;
-  useEffect(() => {
-    if (!running) return;
-    const start = Date.now();
-    const wait = remainingRef.current;
-    const id = window.setTimeout(() => {
-      remainingRef.current = HOLD_MS;
-      setIndex((i) => (i + 1) % HERO_BACKDROPS.length);
-    }, wait);
-    return () => {
-      window.clearTimeout(id);
-      // Pause : on garde le temps restant pour reprendre où l'on s'était
-      // arrêté (jamais moins d'une demi-seconde, pour ne pas enchaîner).
-      remainingRef.current = Math.max(600, wait - (Date.now() - start));
-    };
-  }, [running, index]);
-
-  // --- Choix manuel : même fondu, timer remis à zéro, rien d'autre. ---
-  const select = useCallback((next: number) => {
-    remainingRef.current = HOLD_MS;
-    setIndex(next);
-  }, []);
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      ([entry]) => reportVisible(entry.isIntersecting),
+      { threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [reportVisible]);
 
   return (
     <>
@@ -243,7 +171,9 @@ export function HeroBackdrop() {
       {/* Voile directionnel — il n'assombrit que là où le texte vit :
           vertical sur mobile (texte sur le ciel, véhicule préservé en
           bas), latéral à partir de lg (colonne de lecture à gauche —
-          à droite en RTL — le véhicule garde sa lumière dorée). */}
+          à droite en RTL — le véhicule garde sa lumière dorée).
+          Il SUIT la scène : le visuel 02 est déjà un studio noir, il
+          n'a presque pas besoin d'être voilé. */}
       <div
         className="hero-scrim absolute inset-0"
         data-plate={HERO_BACKDROPS[index].label}
@@ -258,10 +188,11 @@ export function HeroBackdrop() {
           réservation est portée par la carte elle-même (fond ivoire,
           ombre douce, bordure subtile), pas par un dégradé artificiel. */}
 
-      {/* Indicateur — deux repères, pas un carrousel. Il dit seulement
-          « il y a un second visuel », et le rouge de la charte n'y tient
-          qu'un filet de quelques pixels. Masqué sur téléphone : le
-          premier écran y est déjà dense, et la rotation se suffit. */}
+      {/* Indicateur — deux repères, pas un carrousel. Il dit « il y a une
+          seconde scène », et le filet rouge de la charte avance pendant
+          la pose : les deux scènes durent exactement le même temps, et
+          cela se VOIT. Masqué sur téléphone : le premier écran y est
+          déjà dense, et la rotation se suffit. */}
       <div
         className="hero-dots absolute bottom-[104px] end-5 z-20 hidden items-center gap-2.5 sm:flex lg:bottom-[128px] lg:end-8"
         role="group"
@@ -290,7 +221,7 @@ export function HeroBackdrop() {
                     key={index}
                     className="hero-dot__fill"
                     data-running={armed ? "true" : "false"}
-                    style={{ animationDuration: `${HOLD_MS}ms` }}
+                    style={{ animationDuration: `${holdMs}ms` }}
                   />
                 )}
               </span>
