@@ -85,7 +85,8 @@ API et clés i18n existantes inchangées (5 clés d'accessibilité ajoutées par
   point `--success` qui ne pulse que si le mouvement est permis ; champs 56 px
   rayon 16, focus 2 px `--red-deep` + halo 4 px rouge 20 % ; envoi rouge plein
   56 px pleine largeur ; assistant : étape active `--red-deep`, libellés 12/600
-  casse de phrase ≥ 4,5:1. Chevauchement `--hero-peek` (184/196/214 px) partagé
+  casse de phrase ≥ 4,5:1. Chevauchement `--hero-peek` (208 px en mobile,
+  224 px en `sm` et `lg`) partagé
   avec le padding bas du héros : en-tête **et premier champ au-dessus de la
   ligne de flottaison** à 360×800, 390×844, 430×932, 768×1024 et 1440×900.
 
