@@ -7,8 +7,15 @@ import Link from "next/link";
 // seul moyen de ne télécharger QUE le format utile (portrait sur mobile,
 // paysage sur grand écran) tout en gardant l'optimiseur Next.
 import Image, { getImageProps } from "next/image";
-import heroArcheMobile from "@public/hero-arche-mobile-hd.jpg";
-import heroArcheDesktop from "@public/hero-arche-wide-hd.jpg";
+// Photographie « corniche dorée » : un SUV gris perle sur la corniche de
+// Rabat-Salé au coucher du soleil — kasbah blanche et palmiers derrière.
+// L'ancienne photographie « arche mauresque » reste archivée dans
+// public/ (hero-original-backup-wide.jpg / hero-original-backup-mobile.jpg
+// + les fichiers hero-arche-* d'origine, intacts) : pour restaurer
+// l'ancien hero, il suffit de repointer ces deux imports et les deux
+// `background-image` de `.hero-media` (globals.css).
+import heroCornicheMobile from "@public/hero-corniche-mobile-hd.jpg";
+import heroCornicheDesktop from "@public/hero-corniche-wide-hd.jpg";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
 // véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
@@ -181,12 +188,17 @@ function BrandSignature({
 }
 
 // ============================================================
-// HERO — PREMIUM AUTOMOTIVE STANDARD
-// Photographie « arche mauresque » : deux berlines compactes
-// premium — une noire, une gris métal — sous une arche sculptée,
-// soleil couchant à travers l'arche — Rabat.
-// Mobile-first : composition portrait (3:4) sur mobile, composition
-// paysage (16:9) à partir de lg.
+// HERO — PREMIUM AUTOMOTIVE, COMPOSITION ASYMÉTRIQUE
+// Photographie « corniche dorée » : un SUV gris perle garé sur la
+// corniche de Rabat-Salé au coucher du soleil, kasbah blanche et
+// palmiers en arrière-plan — le véhicule occupe le tiers droit,
+// le ciel océanique laisse une réserve naturelle pour le texte.
+// Mobile-first : composition portrait (3:4) sur mobile (véhicule en
+// bas, texte sur le ciel), composition paysage (16:9) à partir de lg
+// (contenu à gauche sur le ciel, véhicule dominant à droite).
+// En arabe (RTL), la photographie est MIROITÉE à partir de lg
+// (globals.css) : le véhicule passe à gauche, le texte se cale à
+// droite — la hiérarchie de lecture reste identique.
 //
 // La photographie est PERMANENTE, et cela repose sur TROIS
 // garanties qui ne dépendent ni l'une ni l'autre du même mécanisme :
@@ -194,20 +206,18 @@ function BrandSignature({
 //   2. `background-image` peint sur le conteneur (globals.css) : même
 //      si l'optimiseur d'images ou la balise <img> sont indisponibles,
 //      le fond reste une photo ;
-//   3. fond opaque `#2a2119` sous la photo : jamais de trou blanc.
-// Le voile est un dégradé à quatre arrêts (plus dense sous l'en-tête
-// et sous la lame de réservation, mince au centre) : l'architecture
-// garde sa matière, le titre garde son contraste. Une vignette ferme
-// les coins, un contre-jour radial redresse la lisibilité du titre.
+//   3. fond opaque `#2e2618` sous la photo : jamais de trou blanc.
+// Le voile directionnel (globals.css) n'assombrit que le côté du
+// texte : le véhicule et la kasbah gardent toute leur lumière.
 // ============================================================
 const HERO_ALT =
-  "Au coucher du soleil sous une arche mauresque sculptée, une berline compacte noire et une berline compacte gris métal, phares allumés, garées sur un parvis pavé et luisant — tour et palmiers visibles à travers l'arche, Rabat";
+  "Au coucher du soleil sur la corniche de Rabat-Salé, un SUV compact gris perle garé face à l'océan Atlantique — remparts dorés, maisons blanches de la kasbah et palmiers en arrière-plan";
 
 /** Art direction : un seul visuel téléchargé selon le format. */
 function heroImageSources() {
   const common = { alt: HERO_ALT, sizes: "100vw", quality: 74 };
-  const desktop = getImageProps({ ...common, src: heroArcheDesktop });
-  const mobile = getImageProps({ ...common, src: heroArcheMobile });
+  const desktop = getImageProps({ ...common, src: heroCornicheDesktop });
+  const mobile = getImageProps({ ...common, src: heroCornicheMobile });
   return {
     desktop: desktop.props.srcSet,
     mobile: mobile.props.srcSet,
@@ -225,7 +235,7 @@ export function Hero() {
   return (
     <section
       ref={parallaxRef}
-      className="hero relative isolate flex min-h-[500px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[560px] lg:min-h-[640px] xl:min-h-[700px]"
+      className="hero relative isolate flex min-h-[600px] flex-col overflow-hidden bg-[#2e2618] text-white sm:min-h-[580px] lg:min-h-[640px] xl:min-h-[700px]"
     >
       {/* Photographie — permanente. Le conteneur porte la parallaxe ET la
           photo peinte, le cadre intérieur porte la pose d'ouverture puis
@@ -244,97 +254,141 @@ export function Hero() {
             decoding="async"
             fetchPriority="high"
             loading="eager"
-            /* Cadrage téléphone COMPOSÉ (jamais « center » générique) :
-               le point d'ancrage descend à 56 % pour que le pavé et les
-               deux berlines restent entiers sous la typographie — la
-               coupe est prise en haut, sur le mur ornementé. Les valeurs
-               desktop d'origine (lg / xl) sont conservées telles quelles. */
-            className="hero-media__frame absolute inset-0 h-full w-full object-cover object-[50%_56%] lg:object-[50%_45%] xl:object-[50%_48%]"
+            /* Cadrage COMPOSÉ (jamais « center » générique) :
+               · téléphone (portrait) : ancrage à 78 % — le SUV et la
+                 kasbah tiennent la bande basse, entiers, la coupe est
+                 prise sur l'excédent de ciel ;
+               · desktop (paysage) : ancrage à 72 % — le véhicule reste
+                 posé sur la route quel que soit le ratio de l'écran,
+                 l'excédent de ciel part en premier. */
+            className="hero-media__frame absolute inset-0 h-full w-full object-cover object-[50%_78%] lg:object-[50%_72%]"
           />
         </picture>
       </div>
 
-      {/* Voile — plus léger qu'auparavant : l'arche et les voitures
-          gardent leur matière. Un peu plus dense en haut (sous l'en-tête)
-          et en bas (là où le CTA blanc doit rester net). */}
+      {/* Voile directionnel — il n'assombrit que là où le texte vit :
+          vertical sur mobile (texte sur le ciel, véhicule préservé en
+          bas), latéral à partir de lg (colonne de lecture à gauche —
+          à droite en RTL — le véhicule garde sa lumière dorée). */}
       <div className="hero-scrim absolute inset-0" aria-hidden="true" />
       {/* Vignette — elle ferme les quatre coins sans assombrir le centre :
           c'est ce qui donne à la photographie son cadrage de cinéma. */}
       <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
-      {/* Contre-jour radial : garantit le contraste du titre sur le ciel,
-          sans redevenir un aplat. Sa portée est volontairement large
-          pour rester invisible en tant que forme. */}
-      <div
-        className="hero-backlight pointer-events-none absolute inset-x-[-20%] top-[16%] h-[64%] lg:inset-x-[6%]"
-        aria-hidden="true"
-      />
       {/* Aucun fondu blanc en bas du héros — la carte de réservation
           flotte directement sur la photographie. La transition hero →
           réservation est portée par la carte elle-même (fond ivoire,
           ombre douce, bordure subtile), pas par un dégradé artificiel. */}
 
-      {/* Contenu — espacement intentionnel sous le header, véhicules préservés.
-          MOBILE : la réserve basse est resserrée (100 → 76 px). Le bloc
-          textuel reste CENTRÉ dans la hauteur restante, donc ce qui part
-          est du vide pur — le hero se pose ~20 px plus haut, la carte de
-          réservation remonte d'autant, et l'écart entre le CTA et le bord
-          bas reste franc (~56 px) : aucune collision.
-          À partir de 640 px, les paliers d'origine sont repris tels quels. */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[140px]">
-        <div className="flex flex-1 flex-col items-center justify-center text-center">
-          {/* Eyebrow — le repère géographique, discret, qui met le titre
-              en valeur au lieu de le concurrencer. */}
+      {/* Contenu — composition asymétrique premium :
+          · MOBILE : bloc centré dans la hauteur restante, hiérarchie
+            marque → titre → texte → CTA, le véhicule tient la bande
+            basse de la photographie ;
+          · lg et plus : colonne de lecture calée au début de ligne
+            (gauche en FR, droite en AR grâce aux classes logiques et au
+            miroir de la photo), largeur bornée à ~600 px — le véhicule
+            occupe la moitié dominante du cadre, jamais recouvert. */}
+      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px]">
+        <div className="flex w-full flex-1 flex-col items-center justify-center text-center lg:max-w-[600px] lg:items-start lg:text-start xl:max-w-[640px]">
+          {/* Eyebrow — l'offre et le territoire en une ligne : ce que
+              propose l'agence, et où, avant même le titre. */}
           <p
-            className="hero-rise flex max-w-[34ch] items-center gap-2.5 text-[10px] font-medium uppercase leading-4 tracking-[0.19em] text-white/68 sm:max-w-none sm:text-[10.5px] sm:tracking-[0.22em]"
+            className="hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
             style={delay(60)}
           >
-            <span className="hidden h-[2px] w-5 shrink-0 bg-red-lift/80 sm:block" aria-hidden="true" />
-            {t.hero.immersive.kicker}
+            <span className="h-[2px] w-5 shrink-0 bg-red-lift/90" aria-hidden="true" />
+            {t.hero.eyebrow}
           </p>
 
           {/* Headline — focal point éditorial. Archivo, gras extrême,
               interlettre légèrement ouverte : le bloc monte, l'interlettre
               se pose, la lettre se met en place. */}
           <h1
-            className="arc-hero-title arc-title-rise mx-auto mt-5 max-w-[11ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,3rem)] font-black uppercase leading-[0.92] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.4),0_1px_2px_rgba(0,0,0,0.28)] sm:mt-6 sm:max-w-[13ch] sm:text-[clamp(2.75rem,5.5vw,3.75rem)] lg:mt-7 lg:text-[4.1rem] xl:text-[4.6rem]"
+            className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,2.9rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
             style={{ "--d": "140ms" } as CSSProperties}
           >
             {t.hero.immersive.title}
           </h1>
 
-          {/* Signature de marque — juste sous le titre, juste au-dessus
-              du filet. Elle entre avec le reste du bloc (même geste de
-              fondu + montée), à sa place dans la chorégraphie. */}
-          <BrandSignature night className="hero-rise mt-4 sm:mt-5" style={delay(215)} />
+          {/* Signature de marque — AHMEDREDCAR et sa devise, juste sous
+              le titre : la marque se lit avant le texte de soutien. */}
+          <BrandSignature night className="hero-rise mt-4 lg:hidden" style={delay(200)} />
+          <BrandSignature
+            night
+            align="start"
+            className="hero-rise mt-4 hidden lg:inline-flex"
+            style={delay(200)}
+          />
 
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
           <span
-            className="hero-rise mt-5 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:mt-6 sm:w-20"
-            style={delay(260)}
+            className="hero-rise mt-5 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:w-20"
+            style={delay(250)}
             aria-hidden="true"
           >
             <span className="h-full flex-1 bg-red" />
             <span className="h-full w-1/4 bg-gold/80" />
           </span>
 
-          {/* CTA principal — le seul bouton blanc du site. Sa profondeur
-              est construite (trois ombres + filet intérieur), son survol
-              est un geste : la forme se soulève, le cerclage d'or
-              s'allume, un balayage champagne la traverse une seule fois. */}
-          <div className="hero-rise mt-6 flex justify-center sm:mt-7" style={delay(330)}>
+          {/* Texte de soutien — une phrase, pas un paragraphe : la
+              promesse de simplicité, lisible sur le ciel grâce au voile
+              directionnel et à une ombre portée discrète. */}
+          <p
+            className="hero-rise mt-4 max-w-[38ch] text-[14px] font-medium leading-relaxed text-white/88 [text-shadow:0_1px_14px_rgba(0,0,0,0.38)] sm:mt-5 sm:text-[15px] lg:max-w-[42ch]"
+            style={delay(300)}
+          >
+            {t.hero.subtitle}
+          </p>
+
+          {/* CTA — un seul geste principal (le bouton blanc, inchangé
+              dans sa mécanique : ancre #reservation vers la carte de
+              réservation), épaulé d'un lien secondaire discret vers la
+              flotte. Jamais deux boutons de même poids. */}
+          <div
+            className="hero-rise mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-4 lg:justify-start"
+            style={delay(370)}
+          >
             <Link
               href="#reservation"
-              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
+              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
             >
               <span className="btn-luxe__sheen" aria-hidden="true" />
               {t.hero.ctaPrimary}
               <ArrowRight
-                className="h-4 w-4 text-gold-deep transition-transform duration-[400ms] ease-out group-hover:translate-x-1"
+                className="h-4 w-4 text-gold-deep transition-transform duration-[400ms] ease-out group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
+                strokeWidth={2.2}
+              />
+            </Link>
+            <Link
+              href="/vehicules"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
+            >
+              {t.hero.ctaSecondary}
+              <ArrowUpRight
+                className="h-4 w-4 opacity-85 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
                 strokeWidth={2.2}
               />
             </Link>
           </div>
+
+          {/* Preuves — trois garanties existantes (messages.ts), icône +
+              mot : l'information n'est jamais portée par la seule
+              couleur. Masquées sur téléphone : la réassurance y vit déjà
+              sous la carte de réservation, juste en dessous. */}
+          <ul
+            className="hero-rise mt-7 hidden flex-wrap items-center gap-x-5 gap-y-2 sm:flex lg:mt-8"
+            style={delay(440)}
+          >
+            {t.hero.immersive.trust.map((item) => (
+              <li
+                key={item}
+                className="flex items-center gap-1.5 text-[12px] font-medium leading-5 text-white/82 [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]"
+              >
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-gold/95" strokeWidth={2.4} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
