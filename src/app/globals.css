@@ -60,10 +60,12 @@
 @theme {
   /* --- Typographie --- */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Archivo is the licensed in-project substitute for the reference's
-     industrial display face; no proprietary typeface is introduced. */
-  --font-display: "Archivo", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-hero: "Archivo", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Archivo : réservé aux TITRES PRINCIPAUX (hero, bannières de page).
+     Un seul rôle, donc une seule famille à charger : grotesque large,
+     très gras, qui donne au hero son poids cinématographique sans
+     toucher au reste de la hiérarchie. */
+  --font-hero: "Archivo", "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque : le bordeaux, par rôle --- */
@@ -75,12 +77,10 @@
   --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
   /* --- Or champagne : exclusivité, décor uniquement --- */
-  /* Legacy gold utility names now resolve to neutral steel: the reference
-     has one chromatic signal only, translated here to Ahmed Red Cars red. */
-  --color-gold: #b8b8b8;
-  --color-gold-deep: #494949;
-  --color-gold-lift: #e5e5e5;
-  --color-gold-soft: #f5f5f5;
+  --color-gold: #c9a44c;         /* Filets, liserés, cerclages (jamais du texte) */
+  --color-gold-deep: #7a5e1e;    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
+  --color-gold-lift: #e7cf9e;    /* 13,17:1 sur encre — seul or qui écrit sur sombre */
+  --color-gold-soft: #f7f1e0;    /* Encart champagne très clair */
   /* L'or de détail ne sert JAMAIS à écrire : les valeurs ci-dessus
      (gold-deep, gold-lift) sont les seules à porter du texte. Tout le
      reste est un liseré, un halo ou un fond de survol — la nuance est
@@ -88,45 +88,35 @@
      de couleur supplémentaire. */
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
-  --color-ink: #181818;          /* Carbon Deep — navigation and footer */
-  --color-graphite: #202020;     /* Carbony — dark stages */
-  --color-charcoal: #282828;     /* Raised dark surface */
-  --color-smoke: #494949;        /* Graphite hairline */
+  --color-ink: #08080a;          /* Black — scène principale */
+  --color-graphite: #101014;     /* Graphite — surfaces d'encre */
+  --color-charcoal: #1a1a1f;     /* Charcoal — cartes sur encre */
+  --color-smoke: #26262c;        /* Filets sur encre */
 
   /* --- Fondations claires — échelle neutre, plus de beige/crème --- */
-  --color-ivory: #ffffff;
-  --color-warm-white: #ffffff;
+  --color-ivory: #fafafa;        /* Off-white — texte sur encre, encarts */
+  --color-warm-white: #fafafa;   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
-  --color-background: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-muted: #f5f5f5;
-  --color-foreground: #202020;
-  --color-foreground-soft: #313131;
-  --color-foreground-faint: #7d7d7d;
-  --color-border: #d8d8d8;
-  --color-border-strong: #969696;
-  --color-input: #969696;
+  --color-background: #ffffff;      /* fond unique de toutes les sections */
+  --color-surface: #ffffff;         /* cartes */
+  --color-surface-muted: #f4f4f5;   /* gris très clair — pastilles, encarts */
+  --color-foreground: #16151a;
+  --color-foreground-soft: #4e4b53;   /* 8,55:1 sur blanc — plus de gris pâle */
+  --color-foreground-faint: #625e68;  /* 6,32:1 sur blanc */
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+  --color-input: #d4d4d8;
   --color-ring: #801222;
 
-  /* Reference vocabulary — aliases retained alongside the existing semantic
-     names so Tailwind utilities can express the migrated system directly. */
-  --color-carbony-black: #202020;
-  --color-carbon-deep: #181818;
-  --color-pure-black: #000000;
-  --color-pearl-white: #ffffff;
-  --color-marble-gray: #f5f5f5;
-  --color-graphite-border: #494949;
-  --color-steel-mid: #7d7d7d;
-  --color-ash-border: #969696;
-
   /* --- Sémantique sombre (en-tête et bannières) --- */
-  --color-on-night: #ffffff;
-  --color-on-night-soft: #d0d0d0;
-  --color-on-night-faint: #a5a5a5;
-  --color-hairline: rgba(255, 255, 255, 0.16);
-  --color-hairline-strong: rgba(255, 255, 255, 0.3);
-  --color-hairline-gold: rgba(255, 255, 255, 0.2);
+  --color-on-night: #fafafa;
+  --color-on-night-soft: #bfbdb9;   /* 10,67:1 sur encre */
+  --color-on-night-faint: #a5a29e;  /* 7,87:1 sur encre */
+  --color-hairline: rgba(255, 255, 255, 0.09);
+  --color-hairline-strong: rgba(255, 255, 255, 0.16);
+  /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
+  --color-hairline-gold: rgba(201, 164, 76, 0.28);
 
   /* --- États (teintes sourdes, jamais agressives) --- */
   --color-ok: #1f7449;
@@ -151,7 +141,7 @@
      n'ajoute donc aucun bloc opaque, seulement de l'air.
      Tablette et desktop conservent EXACTEMENT leurs valeurs d'origine
      (60 px / 72 px) — voir les media queries plus bas. */
-  --header-h: 4rem; /* 64px — architectural navigation bar */
+  --header-h: 5rem; /* 80px — mobile : la marque doit être lisible */
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
      Trois paliers respirants pour retrouver une lecture premium :
@@ -161,19 +151,19 @@
      leur propre rythme.
      `--section-y-tight` est la version « registre serré » (Services) :
      une seule valeur de base suffit à rééquilibrer tout le site. */
-  --section-y: 3.5rem;
-  --section-y-tight: 2.5rem;
-  --block-gap: 2rem;
-  --block-gap-lg: 3rem;
+  --section-y: 2rem;       /* 32px — mobile */
+  --section-y-tight: calc(var(--section-y) * 0.5); /* 16px — Services */
+  --block-gap: 1rem;   /* écart titre ↔ contenu d'une section */
+  --block-gap-lg: 1.25rem;
 
   /* --- Rayons : échelle courte et cohérente --- */
-  --radius: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
+  --radius: 0.875rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.5rem;
 
   /* --- Ombres (neutres, basses — jamais de halo coloré) ---
      Trois niveaux seulement. `--shadow-card` / `--shadow-card-hover`
@@ -249,15 +239,15 @@
     /* Tablette : hauteur d'en-tête d'origine, inchangée. L'agrandissement
        du logo est une optimisation TÉLÉPHONE — au-delà de 640 px, la
        barre et le lockup restent tels qu'ils étaient. */
-    --header-h: 4rem;
-    --section-y: 4rem;
+    --header-h: 3.75rem; /* 60px */
+    --section-y: 2.5rem; /* 40px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 4rem;
-    --section-y: 5rem; /* 80px editorial rhythm */
+    --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
+    --section-y: 3.5rem; /* 56px — desktop : respiration premium */
   }
 }
 
@@ -4184,420 +4174,3 @@
 }
 
 
-
-/* ========================================================================
-   ARCHITECTURAL AUTOMOTIVE DESIGN MIGRATION
-   ------------------------------------------------------------------------
-   Visual translation of the supplied showroom reference. Its yellow accent
-   is deliberately mapped to Ahmed Red Cars red; its typography, flat
-   surfaces, hard edges and editorial spacing are applied without changing
-   application routes, forms, or data behaviour.
-   ======================================================================== */
-
-:root {
-  --shadow-soft: none;
-  --shadow-lift: none;
-  --shadow-deep: none;
-  --shadow-night: none;
-  --shadow-card: none;
-  --shadow-card-hover: none;
-  --shadow-card-night: none;
-  --shadow-card-night-hover: none;
-  --satin-primary: #801222;
-  --satin-primary-hover: #5e0c18;
-}
-
-html {
-  background: var(--color-carbon-deep);
-}
-
-body {
-  background: var(--color-background);
-  color: var(--color-foreground);
-}
-
-/* The reference has a 1440px editorial grid rather than a soft, narrow card
-   canvas. Existing max-width utilities retain their responsive gutters. */
-.max-w-7xl {
-  max-width: 90rem;
-}
-
-/* Hard-edge rule: no elevated, rounded application surfaces. The exceptions
-   are geometric glyphs such as the QR modules and native status indicators. */
-body :where(
-  button,
-  input,
-  select,
-  textarea,
-  [class*="rounded-"],
-  .panel,
-  .booking-card,
-  .card-vehicle,
-  .vcard,
-  .arc-fleet__panel,
-  .arc-option,
-  .arc-chip,
-  .arc-lockup__mark--plaque
-) {
-  border-radius: 0 !important;
-}
-
-body :where([class*="shadow"], .panel, .booking-card, .card-vehicle, .vcard, .icon-medal) {
-  box-shadow: none !important;
-}
-
-body :where([class*="text-shadow"]) {
-  text-shadow: none !important;
-}
-
-/* Display typography is deliberate and structural. French display text is
-   uppercase; Arabic keeps its native script and relaxed tracking. */
-:where(h1, h2, h3, h4, .arc-section-title, .arc-block-title, .arc-hero-title) {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: 0.023em;
-}
-
-:where(h1, h2, h3, h4, .arc-section-title, .arc-block-title, .arc-hero-title, .arc-eyebrow) {
-  text-transform: uppercase;
-}
-
-[dir="rtl"] :where(h1, h2, h3, h4, .arc-section-title, .arc-block-title, .arc-hero-title, .arc-eyebrow) {
-  letter-spacing: 0 !important;
-  text-transform: none;
-}
-
-:where(.arc-section-title) {
-  font-size: clamp(2.25rem, 5vw, 3.375rem);
-  line-height: 0.98;
-}
-
-:where(.arc-block-title) {
-  font-size: 1rem;
-  line-height: 1.24;
-  letter-spacing: 0.08em;
-}
-
-:where(.arc-eyebrow, .arc-kicker, .vcard__from, .vcard__status, .vcard__category) {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-/* One controlled action color: flat Ahmed Red Cars red, no satin or glow. */
-.btn-satin,
-.btn-luxe {
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: var(--color-red) !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  color: #fff !important;
-  text-shadow: none !important;
-  transition: background-color 160ms ease, opacity 160ms ease !important;
-}
-
-.btn-satin:hover,
-.btn-luxe:hover {
-  background: var(--color-red-deep) !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-.btn-luxe__sheen,
-.card-vehicle__sheen,
-.vcard__veil,
-.vcard__frame {
-  display: none !important;
-}
-
-/* Dark stages alternate with quiet white and marble sections. */
-.band-dark,
-.band-pro {
-  background-color: var(--color-graphite) !important;
-  background-image: none !important;
-}
-
-.legal-wash {
-  background: var(--color-marble-gray) !important;
-}
-
-/* Fixed carbon navigation, restrained at 64px across all breakpoints. */
-.arc-header,
-.arc-header[data-compact="true"] {
-  --header-bar-h: 4rem;
-}
-
-.arc-header__bar {
-  height: 4rem !important;
-  max-width: 90rem !important;
-}
-
-.arc-header__veil {
-  display: none !important;
-}
-
-.arc-header nav a,
-.arc-header [aria-label="Navigation principale"] a {
-  border-radius: 0 !important;
-  font-family: var(--font-display);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.arc-header__bar .btn-satin {
-  min-height: 2.5rem;
-}
-
-/* Hero remains photographic, but moves from decorative gradients to a single
-   cinematic carbon scrim that guarantees readable content. */
-.hero-scrim {
-  background: rgba(0, 0, 0, 0.58) !important;
-}
-
-.hero-vignette,
-.hero-backlight {
-  display: none !important;
-}
-
-.hero-media,
-.hero-media__frame {
-  animation: none !important;
-}
-
-.hero .arc-hero-title {
-  text-shadow: none !important;
-}
-
-@media (min-width: 1024px) {
-  .hero {
-    min-height: min(100svh, 56rem) !important;
-  }
-}
-
-/* Forms retain their precise validation and input logic, but sit as flat
-   architectural panels with graphite hairlines. */
-.panel,
-.booking-card,
-.arc-fleet__panel {
-  border: 1px solid var(--color-border-strong) !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  background-image: none !important;
-  box-shadow: none !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
-.booking-card__header {
-  border-bottom: 1px solid var(--color-border) !important;
-  background: var(--color-marble-gray) !important;
-}
-
-.arc-option,
-.arc-chip {
-  border: 1px solid var(--color-ash-border) !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  box-shadow: none !important;
-}
-
-.arc-option.is-selected,
-.arc-chip {
-  border-color: var(--color-red) !important;
-  background: var(--color-red-soft) !important;
-  box-shadow: none !important;
-}
-
-.arc-option:hover,
-.arc-option.is-selected:hover {
-  border-color: var(--color-red-deep) !important;
-  background: var(--color-red-soft) !important;
-}
-
-/* Vehicle cards become editorial product tiles: image first, factual caption
-   below, without a floating overlay, rounding, shadow or hover elevation. */
-.card-vehicle,
-.card-vehicle.vcard,
-.card-vehicle.vcard.vcard--night {
-  --vcard-bg: #fff;
-  --vcard-border: var(--color-ash-border);
-  --vcard-rule: var(--color-border);
-  --vcard-ink: var(--color-carbon-deep);
-  --vcard-muted: var(--color-steel-mid);
-  --vcard-icon: var(--color-carbon-deep);
-  border: 1px solid var(--color-ash-border) !important;
-  border-radius: 0 !important;
-  background: #fff !important;
-  box-shadow: none !important;
-  color: var(--color-carbon-deep) !important;
-  transform: none !important;
-  transition: border-color 180ms ease !important;
-}
-
-.card-vehicle:hover,
-.card-vehicle.vcard:hover {
-  border-color: var(--color-carbon-deep) !important;
-  box-shadow: none !important;
-  transform: none !important;
-}
-
-.vcard .card-vehicle__media {
-  border-radius: 0 !important;
-  background: var(--color-marble-gray) !important;
-}
-
-.card-vehicle__media img,
-.card-vehicle:hover .card-vehicle__media img {
-  filter: none !important;
-  transform: none !important;
-}
-
-.vcard__name {
-  position: static !important;
-  color: var(--color-carbon-deep) !important;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.065em;
-  text-shadow: none !important;
-  text-transform: uppercase;
-}
-
-.vcard__status,
-.vcard__category {
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 0 !important;
-  background: rgba(24, 24, 24, 0.92) !important;
-  color: #fff !important;
-  font-size: 0.56rem;
-  letter-spacing: 0.1em;
-}
-
-.vcard__category {
-  background: rgba(255, 255, 255, 0.94) !important;
-  color: var(--color-carbon-deep) !important;
-}
-
-.vcard__spec + .vcard__spec {
-  border-color: var(--color-border) !important;
-}
-
-.vcard__spec-icon {
-  color: var(--color-carbon-deep) !important;
-}
-
-.vcard__spec-label,
-.vcard__from,
-.vcard__per,
-.vcard__total {
-  color: var(--color-foreground-faint) !important;
-}
-
-.vcard__price {
-  color: var(--color-carbon-deep) !important;
-  font-family: var(--font-display);
-  letter-spacing: 0 !important;
-}
-
-.vcard__cta {
-  min-height: 2.5rem;
-  border-radius: 0 !important;
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.vcard__cta--ghost {
-  border-color: var(--color-ash-border) !important;
-  color: var(--color-carbon-deep) !important;
-}
-
-/* Flat icon and status treatments replace the previous medal/card chrome. */
-.icon-medal,
-.icon-medal--night {
-  border: 1px solid var(--color-ash-border) !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-  color: var(--color-red) !important;
-}
-
-/* Expansion, errors and utility panels remain legible, while sharing the
-   same hard-edge language as booking and signature flows. */
-.arc-acc__panel,
-[role="alert"] {
-  border-radius: 0 !important;
-}
-
-summary {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-}
-
-[dir="rtl"] summary {
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-/* Footer is a true terminal carbon stage. Existing contact links, QR code,
-   agency data and legal routes remain in place and readable. */
-.site-footer {
-  background: var(--color-carbon-deep) !important;
-  color: #fff !important;
-}
-
-.site-footer :where(.text-foreground, .text-foreground-soft, .text-foreground-faint) {
-  color: rgba(255, 255, 255, 0.72) !important;
-}
-
-.site-footer :where(.bg-background, .bg-surface-muted, .bg-surface) {
-  background-color: transparent !important;
-}
-
-.site-footer :where(.border-border, .border-border\/70, .border-border\/80) {
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-.site-footer .arc-lockup__mark--plaque {
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.site-footer a:hover {
-  color: var(--color-red-lift) !important;
-}
-
-/* Use square, minimal language controls and a compact square contact shortcut. */
-.fixed.right-4[aria-label] {
-  border-radius: 0 !important;
-  background: var(--color-red) !important;
-  box-shadow: none !important;
-}
-
-/* Decorative yellow/champagne source accents are neutralised. Red remains the
-   only brand signal, with semantic success/warning/error colors untouched. */
-.rule-gold,
-.rule-gold--night,
-.rule-duo,
-.rule-duo--night {
-  background: var(--color-red) !important;
-}
-
-/* Respect motion preferences while stripping decorative movement from the new
-   system; route, validation and functional loading feedback still work. */
-@media (prefers-reduced-motion: reduce) {
-  .card-vehicle,
-  .btn-satin,
-  .btn-luxe,
-  .arc-option {
-    transition: none !important;
-  }
-}

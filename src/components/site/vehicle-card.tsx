@@ -148,8 +148,8 @@ export function VehicleImage({
           />
         </>
       ) : (
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-carbon-deep">
-          <div className="hidden" aria-hidden="true" />
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#1d1d1f_0%,#131315_55%,#0d0d0e_100%)]">
+          <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_26%_22%,#ffffff_0,transparent_46%)]" aria-hidden="true" />
           <span className="absolute inset-x-8 top-0 h-px bg-white/10" aria-hidden="true" />
           <div className="relative flex flex-col items-center gap-2">
             <span className="font-display text-[1.5rem] font-extrabold uppercase leading-none tracking-[0.1em] text-ivory/90">
@@ -256,6 +256,20 @@ function UnifiedVehicleCard({
           priority={priority}
           imgClassName="will-change-transform"
         />
+        {/* Balayage de lumière : une seule passe au survol. */}
+        <span className="card-vehicle__sheen z-[1]" aria-hidden="true" />
+        {/* Voile bas : transparent → noir 75 %, 80 px — porte le nom. */}
+        <span className="vcard__veil pointer-events-none absolute inset-x-0 bottom-0 z-[2]" aria-hidden="true" />
+        {/* Filet intérieur : la photo est « montée » dans son cadre. */}
+        <span className="vcard__frame pointer-events-none absolute inset-0 z-[3]" aria-hidden="true" />
+
+        {/* Nom — bas gauche de la photo : 14 px du bord gauche, 14 px du bas.
+            Le dégagement l'empêche de toucher le bas de la voiture. */}
+        <h3 className="vcard__name absolute bottom-[14px] start-[14px] end-[14px] z-[4] flex items-center gap-2 line-clamp-2">
+          <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem shrink-0" />
+          <span className="min-w-0">{vehicleName}</span>
+        </h3>
+
         {/* Pastilles — statut en haut à gauche, catégorie en haut à
             droite, toutes deux à 10 px des bords. La catégorie cède la
             passe sous le statut (toujours à droite) si la carte est trop
@@ -273,15 +287,9 @@ function UnifiedVehicleCard({
       </div>
 
       {/* Zone d'informations — 14 px en haut, 18 px en bas, 16 px sur les côtés. */}
-      <div className="flex flex-1 flex-col px-4 pb-[18px] pt-[18px]">
-        {/* Editorial caption: the vehicle name sits below its full-bleed image. */}
-        <h3 className="vcard__name flex items-center gap-2">
-          <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem shrink-0" />
-          <span className="min-w-0">{vehicleName}</span>
-        </h3>
-
+      <div className="flex flex-1 flex-col px-4 pb-[18px] pt-[14px]">
         {/* Caractéristiques — 3 colonnes égales, icône au-dessus du texte. */}
-        <ul className="vcard__specs mt-5 grid grid-cols-3" aria-label="Caractéristiques">
+        <ul className="vcard__specs grid grid-cols-3" aria-label="Caractéristiques">
           {specs.map(({ key, icon: Icon, label }) => (
             <li key={key} className="vcard__spec flex min-w-0 flex-col items-center text-center">
               <Icon className="vcard__spec-icon h-[22px] w-[22px] shrink-0" strokeWidth={1.5} fill="none" aria-hidden="true" />
@@ -305,7 +313,7 @@ function UnifiedVehicleCard({
             </div>
             <span
               className={cn(
-                "vcard__cta inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-none",
+                "vcard__cta inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full",
                 bookable ? "btn-satin text-white" : "vcard__cta--ghost"
               )}
             >
