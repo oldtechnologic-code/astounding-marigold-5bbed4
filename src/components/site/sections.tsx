@@ -81,15 +81,19 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { useAutoAdvanceRail, stepRail } from "@/components/site/use-auto-advance-rail";
 import { useHeroParallax } from "@/components/site/use-hero-parallax";
-import { HeroBackdrop } from "@/components/site/hero-backdrop";
-import { HERO_FADE_MS, HeroSlidesProvider, useHeroSlides } from "@/components/site/hero-slides";
+import { HeroBackdrop, HeroProgress, HERO_SLIDES } from "@/components/site/hero-backdrop";
+import {
+  HERO_FADE_MS,
+  HERO_HOLD_MS,
+  HeroSlidesProvider,
+  useHeroSlides,
+} from "@/components/site/hero-slides";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
-import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -109,158 +113,37 @@ function categoryIcon(name: string): LucideIcon {
   return Car;
 }
 
-/**
- * SIGNATURE DE MARQUE — le nom public reste toujours « Ahmed Red Cars ».
- * Cette forme-ci est un TIMBRE typographique : elle se lit d'un coup
- * d'œil tout en conservant l'orthographe officielle.
- *
- * Sur la page d'accueil, la marque s'écrit dans DEUX registres, et deux
- * seulement — jamais l'un à la place de l'autre :
- *   · SUR FOND SOMBRE (le verrou empilé ci-dessous, `.sig-lockup--night`) :
- *     dans le hero, entre le titre et le filet de signature, et en tête du
- *     carton de l'affiche de flotte, section « Signature ». Le bordeaux de
- *     la charte n'y donnerait que 1,18:1 : c'est `--color-red-photo` qui
- *     écrit — la même teinte, montée en clarté ;
- *   · SUR FOND CLAIR (la ligne, `BrandSignatureLine`) : le titre de la
- *     section « Signature » et le pied de page, au rouge de la charte.
- * Partout ailleurs, la marque garde sa forme commerciale.
- *
- * LE TIMBRE EMPILÉ lui-même : deux lignes, jamais plus.
- *   — le NOM en rouge signature, semi-gras, légèrement plus grand ;
- *   — la DEVISE en blanc/ivoire, plus légère, en dessous.
- *
- * Ni halo, ni dégradé : c'est un verrou typographique, pas un effet.
- * L'interlettre (1,5 à 2 px) est la seule ornementation, et elle sert la
- * lisibilité du nom en capitales. La seule ombre est celle du variant
- * `night`, posée pour tenir le contraste sur la photographie — pas pour
- * décorer (voir `.sig-lockup--night` dans `globals.css`).
- *
- * LE ROUGE S'ACCORDE AU FOND — c'est la seule chose qui bouge, et elle
- * est décrite dans `.sig-lockup` (`globals.css`). Sur photographie comme
- * sur le carton d'encre, le bordeaux de la charte (`--color-red`) ne
- * donnerait que 1,18:1 : c'est `--color-red-photo` qui écrit. Ce n'est
- * pas une autre couleur — c'est le rouge du thème à sa teinte exacte
- * (20,2° contre 20,3° en OKLCH), simplement monté en clarté jusqu'à
- * 5,39:1 sur l'encre. Le nom porte donc le rouge du site sur les deux
- * fonds ; seule sa clarté s'adapte — `night` le déclare.
- *
- * La devise est traduite (`t.hero.tagline`) : le nom, lui, ne l'est pas.
- */
-function BrandSignature({
-  align = "center",
-  night = false,
-  className,
-  style,
-}: {
-  align?: "center" | "start";
-  /** Fond sombre (photographie, carton d'encre) : rouge levé + ivoire. */
-  night?: boolean;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  const { t } = useI18n();
-  return (
-    <span
-      className={cn(
-        "sig-lockup",
-        align === "start" && "sig-lockup--start",
-        night && "sig-lockup--night",
-        className,
-      )}
-      style={style}
-    >
-      <span className="sig-lockup__brand" dir="ltr">
-        {BRAND_SIGNATURE}
-      </span>
-      <span className="sig-lockup__tagline">— {t.hero.tagline}</span>
-    </span>
-  );
-}
-
 // ============================================================
-// HERO — PREMIUM AUTOMOTIVE, COMPOSITION ASYMÉTRIQUE
-// Photographie « corniche dorée » : un SUV gris perle garé sur la
-// corniche de Rabat-Salé au coucher du soleil, kasbah blanche et
-// palmiers en arrière-plan — le véhicule occupe le tiers droit,
-// le ciel océanique laisse une réserve naturelle pour le texte.
-// Mobile-first : composition portrait (3:4) sur mobile (véhicule en
-// bas, texte sur le ciel), composition paysage (16:9) à partir de lg
-// (contenu à gauche sur le ciel, véhicule dominant à droite).
-// En arabe (RTL), la photographie est MIROITÉE à partir de lg
-// (globals.css) : le véhicule passe à gauche, le texte se cale à
-// droite — la hiérarchie de lecture reste identique.
-//
-// DEPUIS LA REFONTE « double fond » : DEUX photographies du même
-// univers (même heure dorée, même étalonnage, même réserve de ciel)
-// alternent en fondu enchaîné lent — visuel 01 « corniche dorée »
-// (la photographie historique, inchangée), visuel 02 « route
-// côtière ». Le contenu du héros, lui, ne joue son entrée QU'UNE
-// FOIS : seul le fond change ensuite (voir hero-backdrop.tsx).
-//
-// La photographie est PERMANENTE, et cela repose sur TROIS
-// garanties qui ne dépendent ni l'une ni l'autre du même mécanisme :
-//   1. art direction par `<picture>` — un seul fichier par format ;
-//   2. `background-image` peint sur le conteneur (globals.css) : même
-//      si l'optimiseur d'images ou la balise <img> sont indisponibles,
-//      le fond reste une photo ;
-//   3. fond opaque `#2e2618` sous la photo : jamais de trou blanc.
-// Le voile directionnel (globals.css) n'assombrit que le côté du
-// texte : le véhicule et la kasbah gardent toute leur lumière.
+// HERO — « ATLANTIC NOIR » : TROIS ZONES, UNE SEULE ARÊTE.
+// ------------------------------------------------------------
+// (1) MESSAGE   eyebrow + H1 + phrase : <= 40 % de la hauteur ;
+// (2) VÉHICULE  la photographie, dégagée : >= 25 % ;
+// (3) ACTION    progression + pause, puis les CTA — et la carte de
+//               réservation pointe déjà son en-tête et son premier
+//               champ au-dessus de la ligne de flottaison.
+// Logo, eyebrow, titre, phrase, CTA et carte partagent la MÊME arête
+// de début de ligne : propriétés logiques uniquement (padding-inline,
+// text-start), donc l'arête passe à droite en arabe sans rien
+// miroiter — ni la photo, ni le logo.
+// Les deux scènes partagent grille, voile et gabarits : seules la
+// photographie et la copie changent. Zéro CLS, un seul H1.
+// Le bloc « Ahmed Red Cars / La route, c'est nous. » et le filet
+// dégradé ont disparu du héros : le logo porte la marque, le pied de
+// page porte la devise.
 // ============================================================
-/* Les deux photographies, l'art direction `<picture>`, le fondu
-   enchaîné et l'indicateur vivent dans `HeroBackdrop` — un composant
-   STRICTEMENT interne au héros (src/components/site/hero-backdrop.tsx).
-   Ne rien importer d'autre ici : le contenu du héros ne doit jamais
-   remonter de rendu quand le fond change. */
 
-/**
- * UNE SCÈNE DE TEXTE — superposée aux autres, une seule lisible.
- *
- * Les deux scènes occupent LA MÊME CELLULE de grille : la hauteur du
- * bloc est celle de la plus haute, donc rien ne bouge au changement —
- * ni le titre, ni le bouton de réservation (zéro CLS). La scène qui
- * part s'efface d'abord, la nouvelle se pose ensuite (`--enter`) :
- * c'est ce léger décalage qui fait la transition « professionnelle »
- * plutôt qu'un simple clignotement.
- *
- * `visibility: hidden` (globals.css) sort la scène inactive de l'ordre
- * de tabulation et de l'arbre d'accessibilité : un lecteur d'écran
- * n'entend jamais les deux textes à la fois.
- */
-function HeroScene({
-  active,
-  entrance,
-  enterMs,
-  className,
-  children,
-}: {
-  active: boolean;
-  /** Scène présente au premier écran : elle seule joue l'ouverture. */
-  entrance: boolean;
-  enterMs: number;
-  className?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div
-      className={cn("hero-copy__layer", className)}
-      data-active={active ? "true" : "false"}
-      /* `false` coupe les animations d'ouverture (.hero-rise /
-         .arc-title-rise) des scènes qui ne sont pas au premier écran :
-         elles arrivent déjà posées, portées par le seul fondu. */
-      data-entrance={entrance ? "true" : "false"}
-      aria-hidden={active ? undefined : "true"}
-      style={{ "--enter": `${enterMs}ms` } as CSSProperties}
-    >
-      {children}
-    </div>
-  );
+/** Le point final du titre est LE rouge du héros : on le détache. */
+function splitFinalDot(title: string): { body: string; dot: string } {
+  const trimmed = title.trim();
+  return trimmed.endsWith(".")
+    ? { body: trimmed.slice(0, -1), dot: "." }
+    : { body: trimmed, dot: "" };
 }
 
 /**
  * HÉROS — l'horloge d'abord, la scène ensuite.
- * `HeroSlidesProvider` tient le minuteur commun à la photographie et au
- * texte : ils changent ENSEMBLE, à la même seconde, pour la même durée.
+ * `HeroSlidesProvider` tient l'horloge commune (la barre de
+ * progression) : photographie et copie changent ENSEMBLE.
  */
 export function Hero() {
   return (
@@ -272,215 +155,161 @@ export function Hero() {
 
 function HeroStage() {
   const { t } = useI18n();
-  /* Scène visible — la MÊME valeur que celle qui pilote la
-     photographie (hero-slides.tsx). Le texte ne peut pas se
-     désynchroniser du fond : il n'y a qu'un seul index. */
-  const { index } = useHeroSlides();
-  /* Les deux scènes : [0] voyage & sérénité, [1] luxe automobile.
-     Repli sur l'ancien contenu si un dictionnaire ne les porte pas. */
-  const scenes = t.hero.slides?.length
-    ? t.hero.slides
-    : [
-        {
-          eyebrow: t.hero.eyebrow,
-          title: t.hero.immersive.title,
-          subtitle: t.hero.subtitle,
-          trust: t.hero.immersive.trust,
-        },
-      ];
-  /* Garde-fou : si un dictionnaire ne portait qu'une scène, l'index de
-     la photographie resterait valide et le texte ne disparaîtrait pas. */
-  const sceneIndex = index % scenes.length;
-  /* Parallaxe du héros, en un seul endroit :
-       · 26 px de débattement au DÉFILEMENT — la profondeur se sent,
-         elle ne se voit pas ;
-       · 14 px de débattement au POINTEUR (desktop à pointeur fin
-         uniquement, jamais au doigt, jamais sous mouvement réduit).
-     Le hook n'écrit que des variables CSS, une fois par frame. */
+  const { index, count, paused, pauseFor } = useHeroSlides();
+  /* Parallaxe légère (défilement + pointeur fin) : le hook n'écrit que
+     des variables CSS, une fois par frame, et s'efface sous
+     prefers-reduced-motion. */
   const parallaxRef = useHeroParallax<HTMLElement>(26);
-  /* SÉQUENCE D'OUVERTURE — un seul récit, joué UNE fois :
-       0 ms   la photographie se révèle et se dépose (hero-plate-in +
-              arc-settle, globals.css) ;
-       180 ms l'offre et le territoire (eyebrow) ;
-       280 ms le titre — il monte et la lettre se pose ;
-       420 ms AHMEDREDCAR, puis son filet de signature (500 ms) ;
-       560 ms la phrase de soutien ;
-       680 ms le CTA, en dernier : fondu + 4 % d'échelle, aucun rebond ;
-       820 ms les trois preuves.
-     Le décalage est porté par `--d` ; les durées et les courbes vivent
-     dans `.hero-rise` / `.arc-title-rise` (globals.css). */
-  const delay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
+
+  /* PAUSES DE SURVOL / FOCUS / DOIGT — la pose se suspend tant que le
+     visiteur est en train de lire ou de toucher le héros. */
+  useEffect(() => {
+    const el = parallaxRef.current;
+    if (!el) return;
+    const fine =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const enter = () => pauseFor("hover", true);
+    const leave = () => pauseFor("hover", false);
+    const focusIn = () => pauseFor("focus", true);
+    const focusOut = (e: FocusEvent) => {
+      if (!(e.relatedTarget instanceof Node) || !el.contains(e.relatedTarget)) {
+        pauseFor("focus", false);
+      }
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") pauseFor("touch", true);
+    };
+    const up = () => pauseFor("touch", false);
+    if (fine) {
+      el.addEventListener("pointerenter", enter);
+      el.addEventListener("pointerleave", leave);
+    }
+    el.addEventListener("focusin", focusIn);
+    el.addEventListener("focusout", focusOut);
+    el.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", up);
+    return () => {
+      if (fine) {
+        el.removeEventListener("pointerenter", enter);
+        el.removeEventListener("pointerleave", leave);
+      }
+      el.removeEventListener("focusin", focusIn);
+      el.removeEventListener("focusout", focusOut);
+      el.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", up);
+    };
+  }, [pauseFor, parallaxRef]);
+
+  /* Copie de la scène, avec repli si un dictionnaire ne porte pas
+     encore le tableau `slides`. */
+  const copyAt = (i: number) =>
+    t.hero.slides?.[i] ?? {
+      eyebrow: t.hero.eyebrow,
+      title: t.hero.title1,
+      subtitle: t.hero.subtitle,
+      trust: [] as string[],
+    };
+  const sceneIndex = index % Math.max(1, t.hero.slides?.length ?? count);
+
+  const phone = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
+  const waHref = `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+    t.common.whatsappMsg,
+  )}`;
 
   return (
     <section
       ref={parallaxRef}
-      className="hero relative isolate flex min-h-[600px] flex-col overflow-hidden bg-[#2e2618] text-white sm:min-h-[580px] lg:min-h-[640px] xl:min-h-[700px]"
-      /* Durée du fondu : UNE seule valeur, définie en JS
-         (`HERO_FADE_MS`, hero-slides.tsx) et distribuée en CSS à la
-         photographie, au voile et au texte. */
-      style={{ "--hero-fade": `${HERO_FADE_MS}ms` } as CSSProperties}
+      className="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-ivory"
+      style={
+        {
+          "--hero-fade": `${HERO_FADE_MS}ms`,
+          "--hero-hold": `${HERO_HOLD_MS}ms`,
+        } as CSSProperties
+      }
+      aria-roledescription="carousel"
+      aria-label={t.hero.carouselAria}
     >
-      {/* Photographie — permanente, et désormais DOUBLE : deux visuels
-          du même univers qui alternent en fondu enchaîné lent. Le
-          conteneur porte la parallaxe ET la photo peinte, chaque plaque
-          porte son fondu, le cadre intérieur porte la pose d'ouverture
-          puis sa respiration : les mouvements ne se marchent jamais
-          dessus, et le contenu ci-dessous n'est JAMAIS remonté. */}
+      {/* Photographie, voile, lattice — et rien d'autre. */}
       <HeroBackdrop />
 
-      {/* Contenu — composition asymétrique premium :
-          · MOBILE : bloc centré dans la hauteur restante, hiérarchie
-            marque → titre → texte → CTA, le véhicule tient la bande
-            basse de la photographie ;
-          · lg et plus : colonne de lecture calée au début de ligne
-            (gauche en FR, droite en AR grâce aux classes logiques et au
-            miroir de la photo), largeur bornée à ~600 px — le véhicule
-            occupe la moitié dominante du cadre, jamais recouvert. */}
-      <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px]">
-        <div className="flex w-full flex-1 flex-col items-center justify-center text-center lg:max-w-[600px] lg:items-start lg:text-start xl:max-w-[640px]">
-          {/* ----------------------------------------------------------
-              SCÈNES — l'offre + le titre. Les deux scènes sont empilées
-              dans la MÊME cellule : la hauteur réservée est celle de la
-              plus haute, donc le changement ne déplace rien.
-              Scène 01 : le voyage, la sérénité (corniche au couchant).
-              Scène 02 : le luxe automobile (signature rouge, studio).
-              ---------------------------------------------------------- */}
-          <div className="hero-copy w-full">
-            {scenes.map((scene, i) => (
-              <HeroScene key={i} active={i === sceneIndex} entrance={i === 0} enterMs={380}>
-                {/* Eyebrow — l'offre et le territoire en une ligne : ce
-                    que propose l'agence, et où, avant même le titre. */}
-                <p
-                  className="hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
-                  style={delay(180)}
-                >
-                  <span className="h-[2px] w-5 shrink-0 bg-red-lift/90" aria-hidden="true" />
-                  {scene.eyebrow}
-                </p>
-
-                {/* Headline — focal point éditorial. Archivo, gras
-                    extrême, interlettre légèrement ouverte : le bloc
-                    monte, l'interlettre se pose, la lettre se met en
-                    place. La scène 01 porte le H1 de la page (il reste
-                    dans le DOM en permanence, référencement intact) ;
-                    la scène 02 est une accroche visuelle, jamais un
-                    second H1. */}
+      <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-5 pt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+20px)] pb-[calc(var(--hero-peek,208px)+16px)] sm:px-6 lg:px-12">
+        {/* ——— ZONE 1 : LE MESSAGE (<= 40 % de la hauteur) ——— */}
+        <div className="hero-copy w-full lg:max-w-[640px]">
+          {HERO_SLIDES.map((slide, i) => {
+            const active = i === sceneIndex;
+            const copy = copyAt(i);
+            const { body, dot } = splitFinalDot(copy.title);
+            const title = (
+              <>
+                {body}
+                {dot ? <span className="hero-title__dot">{dot}</span> : null}
+              </>
+            );
+            return (
+              <div
+                key={slide.id}
+                className="hero-copy__layer"
+                data-active={active ? "true" : "false"}
+                data-entrance={i === 0 ? "true" : "false"}
+                aria-hidden={active ? undefined : "true"}
+                inert={!active}
+                role="group"
+                aria-roledescription="slide"
+                aria-label={`${i + 1}/${count}`}
+              >
+                <p className="hero-line hero-eyebrow">{copy.eyebrow}</p>
                 {i === 0 ? (
-                  <h1
-                    className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,2.9rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
-                    style={{ "--d": "280ms" } as CSSProperties}
-                  >
-                    {scene.title}
-                  </h1>
+                  <h1 className="hero-line hero-title">{title}</h1>
                 ) : (
-                  <p
-                    className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,2.9rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
-                  >
-                    {scene.title}
-                  </p>
+                  <h2 className="hero-line hero-title">{title}</h2>
                 )}
-              </HeroScene>
-            ))}
-          </div>
+                <p className="hero-line hero-sub">{copy.subtitle}</p>
+              </div>
+            );
+          })}
+        </div>
 
-          {/* Signature de marque — AHMEDREDCAR et sa devise, juste sous
-              le titre : la marque se lit avant le texte de soutien. */}
-          <BrandSignature night className="hero-rise mt-4 lg:hidden" style={delay(420)} />
-          <BrandSignature
-            night
-            align="start"
-            className="hero-rise mt-4 hidden lg:inline-flex"
-            style={delay(420)}
-          />
-
-          {/* Filet de signature : bordeaux prolongé d'un segment
-              champagne — la seule pointe d'or du premier écran. */}
-          <span
-            className="hero-rise mt-5 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:w-20"
-            style={delay(500)}
-            aria-hidden="true"
+        {/* L'horloge visible du carrousel : deux segments + pause, et
+            le glyph WhatsApp officiel (le numéro existe déjà dans la
+            config) — une seule rangée de chrome, jamais de bruit.
+            Ancrée comme l'action : sa place ne dépend ni de la langue
+            (hauteurs de copie différentes) ni de la scène. */}
+        <div className="absolute inset-x-5 bottom-[calc(var(--hero-peek,208px)+80px)] flex items-center gap-2 sm:inset-x-6 lg:inset-x-12 lg:max-w-[680px]">
+          <HeroProgress />
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hero-cta hero-cta--wa ms-auto"
+            aria-label={t.common.a11yWhatsapp}
           >
-            <span className="h-full flex-1 bg-red" />
-            <span className="h-full w-1/4 bg-gold/80" />
-          </span>
+            <WhatsAppGlyph className="h-5 w-5" aria-hidden="true" />
+          </a>
+        </div>
 
-          {/* Texte de soutien — propre à la scène, et il entre juste
-              après le titre (420 ms) : la phrase de la scène 01 parle
-              du voyage, celle de la scène 02 de la flotte premium. */}
-          <div className="hero-copy w-full">
-            {scenes.map((scene, i) => (
-              <HeroScene key={i} active={i === sceneIndex} entrance={i === 0} enterMs={460}>
-                <p
-                  className="hero-rise mt-4 max-w-[38ch] text-[14px] font-medium leading-relaxed text-white/88 [text-shadow:0_1px_14px_rgba(0,0,0,0.38)] sm:mt-5 sm:text-[15px] lg:max-w-[42ch]"
-                  style={delay(560)}
-                >
-                  {scene.subtitle}
-                </p>
-              </HeroScene>
-            ))}
-          </div>
+        {/* ——— ZONE 2 : la photographie, dégagée. Rien ne flotte ici :
+               ni texte, ni contrôle. ——— */}
 
-          {/* CTA — un seul geste principal (le bouton blanc, inchangé
-              dans sa mécanique : ancre #reservation vers la carte de
-              réservation), épaulé d'un lien secondaire discret vers la
-              flotte. Jamais deux boutons de même poids. */}
-          <div
-            className="hero-rise hero-rise--cta mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-4 lg:justify-start"
-            style={delay(680)}
-          >
-            <Link
-              href="#reservation"
-              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
-            >
-              <span className="btn-luxe__sheen" aria-hidden="true" />
+        {/* ——— ZONE 3 : L'ACTION — ancrée au bas du héros (au-dessus de
+               la carte qui pointe), indépendamment du flux du message :
+               sa position ne dépend ni de la langue, ni de la scène. ——— */}
+        <div className="absolute inset-x-5 bottom-[calc(var(--hero-peek,208px)+16px)] sm:inset-x-6 lg:inset-x-12">
+          <div className="flex flex-wrap items-center gap-2.5 lg:max-w-[640px]">
+            {/* Action unique : ivoire sur la photo, pastille rouge. */}
+            <Link href="#reservation" className="hero-cta hero-cta--primary">
               {t.hero.ctaPrimary}
-              <ArrowRight
-                className="h-4 w-4 text-gold-deep transition-transform duration-[400ms] ease-out group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
-                strokeWidth={2.2}
-              />
+              <span className="hero-cta__chip" aria-hidden="true">
+                <ArrowRight className="h-5 w-5 rtl:-scale-x-100" strokeWidth={2.4} />
+              </span>
             </Link>
-            <Link
-              href="/vehicules"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
-            >
+            {/* Lien interne : flèche de direction, jamais de ↗. */}
+            <Link href="/vehicules" className="hero-cta hero-cta--secondary">
               {t.hero.ctaSecondary}
-              <ArrowUpRight
-                className="h-4 w-4 opacity-85 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                strokeWidth={2.2}
-              />
+              <ArrowRight className="rtl-flip h-4 w-4 opacity-90" strokeWidth={2.2} aria-hidden="true" />
             </Link>
-          </div>
-
-          {/* Preuves — trois garanties existantes (messages.ts), icône +
-              mot : l'information n'est jamais portée par la seule
-              couleur. Masquées sur téléphone : la réassurance y vit déjà
-              sous la carte de réservation, juste en dessous. */}
-          {/* `sm:grid` et non `sm:block` : l'utilitaire Tailwind prime sur
-              `.hero-copy` — il doit donc rétablir la grille d'empilement,
-              sinon les deux scènes se suivraient au lieu de se superposer. */}
-          <div className="hero-copy hidden w-full sm:grid">
-            {scenes.map((scene, i) => (
-              <HeroScene key={i} active={i === sceneIndex} entrance={i === 0} enterMs={540}>
-                <ul
-                  className="hero-rise mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 lg:mt-8 lg:justify-start"
-                  style={delay(820)}
-                >
-                  {scene.trust.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-1.5 text-[12px] font-medium leading-5 text-white/82 [text-shadow:0_1px_10px_rgba(0,0,0,0.4)]"
-                    >
-                      <CheckCircle2
-                        className="h-3.5 w-3.5 shrink-0 text-gold/95"
-                        strokeWidth={2.4}
-                        aria-hidden="true"
-                      />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </HeroScene>
-            ))}
           </div>
         </div>
       </div>
@@ -498,7 +327,7 @@ function HeroStage() {
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="relative [--overlap:32px] sm:[--overlap:48px] lg:[--overlap:68px]">
+    <section className="relative [--overlap:var(--hero-peek,132px)]">
       {/* Fond de page : il commence EXACTEMENT au bas du héros, jamais
           au-dessus. La marge négative de la carte fait remonter le bord
           de cette section jusqu'au niveau du haut de la carte ; en
@@ -515,16 +344,11 @@ export function QuickBooking() {
         aria-hidden="true"
       />
 
-      {/* Carte de réservation — chevauche le héros (`--overlap`) :
-            · mobile   : 32 px (cible demandée : 25-35 px) — la carte
-              entre dans le bas du héros et la photographie continue
-              de vivre derrière son bord supérieur ;
-            · tablette : 48 px ;
-            · desktop  : 68 px (chevauchement plus appuyé, toujours dans
-              la fourchette 50-70 px).
-          La carte est la PREMIÈRE chose visible dans cette zone : pas
-          de titre ni d'eyebrow au-dessus, le titre est DANS l'en-tête
-          de la carte. */}
+      {/* Carte de réservation — elle POINTE dans le héros (`--overlap`
+          = --hero-peek) : son en-tête ET son premier champ restent
+          au-dessus de la ligne de flottaison (360×800, 390×844).
+          Ivoire, rayon 28, ombre haute douce : c'est SON élévation qui
+          porte la couture photo / page, aucun dégradé. */}
       <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4">
         <Reveal variant="lead">
           {/* Carte premium intégrée — ivoire neutre légèrement chaud,
@@ -533,7 +357,7 @@ export function QuickBooking() {
               (filet de titre, états actifs). */}
           <div
             id="reservation"
-            className="booking-card scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden rounded-2xl"
+            className="booking-card scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden"
           >
             {/* En-tête de carte — titre d'action + indicateur de disponibilité.
                 MOBILE : tout l'informationnel, rien de plus. Interlignes
@@ -541,17 +365,20 @@ export function QuickBooking() {
                 24) : le premier champ « Lieu de prise en charge » remonte
                 d'environ 14 px sans qu'aucune information ne disparaisse.
                 À partir de 640 px, la ligne redevient horizontale. */}
-            <div className="booking-card__header flex flex-col gap-1 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-3.5">
-              <h2 className="flex items-center gap-2.5 text-[13px] font-bold leading-[1.15] tracking-[-0.01em] text-foreground sm:text-[14px]">
-                <span className="h-[2px] w-5 shrink-0 bg-red-true" aria-hidden="true" />
-                {t.booking.title}
-              </h2>
-              <p className="flex items-center gap-2 text-[11px] font-medium leading-none text-foreground-soft">
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true" />
+            <div className="booking-card__header flex flex-col gap-1 px-5 pt-4 pb-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-7 sm:pt-5 sm:pb-2.5">
+              <h2 className="booking-card__title text-foreground">{t.booking.title}</h2>
+              <p className="flex items-center gap-2 text-[12px] font-medium leading-none text-foreground-soft">
+                <span className="live-dot h-2 w-2 shrink-0 rounded-full" aria-hidden="true" />
                 {t.hero.live}
               </p>
             </div>
             <FleetSearchForm />
+            {/* Promesse tenue — visible en permanence, sous l'envoi :
+                elle ne dépend ni de la scène, ni de l'étape. */}
+            <p className="booking-trust">
+              <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              {t.hero.trustPromise}
+            </p>
           </div>
         </Reveal>
 

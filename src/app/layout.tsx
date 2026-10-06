@@ -2,26 +2,23 @@ import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
-// Archivo (titres principaux) + Manrope (display courant) + Inter
-// (interface) + Tajawal (arabe).
-// (Jost retiré : le wordmark typographique n'existe plus, le lettrage
-//  du logo complet porte seul le nom de marque.)
-import "@fontsource/archivo/700.css";
-import "@fontsource/archivo/800.css";
-import "@fontsource/archivo/900.css";
-import "@fontsource/manrope/500.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
-import "@fontsource/manrope/800.css";
-import "@fontsource/inter/400.css";
-import "@fontsource/inter/500.css";
-import "@fontsource/inter/600.css";
-import "@fontsource/inter/700.css";
-import "@fontsource/tajawal/400.css";
-import "@fontsource/tajawal/500.css";
-import "@fontsource/tajawal/700.css";
-import "@fontsource/tajawal/800.css";
-import "@fontsource/tajawal/900.css";
+// ------------------------------------------------------------
+// TYPOGRAPHIE — « ATLANTIC NOIR », DEUX FAMILLES ET PAS UNE DE TROISIÈME.
+//   · Manrope (variable 200-800) — grotesque ouverte et moderne, chiffres
+//     tabulaires très lisibles pour les prix et les dates ; tout le latin
+//     (FR/EN) passe par elle, du H1 au libellé de champ ;
+//   · Cairo (variable 200-1000) — arabe display géométrique qui tient
+//     parfaitement à côté de Manrope sur mobile.
+// AUTO-HÉBERGÉES : les WOFF2 vivent dans public/fonts/ (copiés depuis
+// @fontsource-variable, OFL) et sont déclarés dans globals.css avec
+// font-display: swap, unicode-range par sous-ensemble (latin pour
+// Manrope ; arabe + latin pour Cairo, afin que les noms de véhicules et
+// les chiffres occidentaux restent DANS Cairo en mode AR — aucune
+// rupture de hauteur d'oeil dans une chaîne mixte) et un fallback
+// MÉTRIQUE ajusté sur Arial (mesuré : scripts/measure-font-fallbacks.mjs).
+// Un seul preload : le fichier critique latin. Archivo, Inter et
+// Tajawal sont retirés : plus aucune police morte.
+// ------------------------------------------------------------
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
@@ -85,10 +82,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#08080A" },
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-  ],
+  // « ATLANTIC NOIR » : une seule teinte de barre, l'encre chaude du
+  // héros, quel que soit le thème système — le premier écran est
+  // toujours sombre.
+  themeColor: "#0B0908",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -99,6 +96,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="fr" dir="ltr" suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
+        {/* Fichier typographique critique (latin, premier écran) :
+            preload explicite, un seul. Cairo arrive au swap, seulement
+            si des glyphes arabes apparaissent (unicode-range). */}
+        <link
+          rel="preload"
+          href="/fonts/manrope-latin-wght-normal.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <I18nProvider>
           <div className="flex min-h-screen flex-col">
             {demoMode ? <DemoBanner /> : null}

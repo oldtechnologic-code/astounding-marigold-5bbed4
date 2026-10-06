@@ -36,3 +36,6 @@ yarn-error.log*
 
 # Preuves visuelles locales (regenerables : python3 scripts/hero-proof.py)
 design-proofs/
+
+# Preuves visuelles locales (régénérables : scripts/hero-shots.mjs)
+shots/
