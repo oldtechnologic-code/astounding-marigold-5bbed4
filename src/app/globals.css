@@ -2170,6 +2170,14 @@
     animation-delay: var(--d, 0ms);
   }
 
+  /* Le CTA entre en DERNIER, et d'un geste à lui : le même fondu
+     montant, plus quatre pour cent d'échelle qui se referment. Aucun
+     rebond, aucun dépassement — un bouton qui se pose, pas qui saute. */
+  .hero-rise--cta {
+    animation-name: hero-cta-rise;
+    animation-duration: 0.9s;
+  }
+
   /* Titre cinématographique : l'apparition ne se contente pas d'un
      déplacement — la lettre se POSE (l'interlettre se resserre sur sa
      valeur de repos) pendant que le bloc monte et se révèle. Une seule
@@ -2201,67 +2209,229 @@
     --title-track: 0em;
   }
 
-  /* Support de la photographie de hero : c'est ce conteneur (et non
-     l'image) qui reçoit le déplacement de parallaxe, afin que le
-     `object-position` de la photo reste intact.
-     L'échelle de 1,1 est la MARGE de la parallaxe : elle donne au
-     déplacement ses 26 px de débattement sans jamais découvrir un bord —
-     et elle amortit les légers recadrages du navigateur.
-     La photographie est AUSSI peinte ici, en `background-image` : si
-     l'optimiseur d'images ou la balise <img> sont indisponibles, le fond
-     reste une photo — jamais un aplat brun. */
+  /* ------------------------------------------------------------
+     SUPPORT DE LA PHOTOGRAPHIE DE HERO — trois étages, trois gestes.
+     C'est ce conteneur (et non l'image) qui reçoit la PARALLAXE, afin
+     que le cadrage `object-position` de la photo reste intact :
+       · `--hero-shift`  défilement (26 px au plus) ;
+       · `--hero-mx/my`  pointeur (±14 px, souris uniquement) ;
+       · `scale(1.1)`    la MARGE qui autorise ces déplacements sans
+                         jamais découvrir un bord — elle amortit aussi
+                         les légers recadrages du navigateur.
+     En dessous : chaque PLAQUE (.hero-plate) porte son fondu enchaîné,
+     et le CADRE intérieur (.hero-media__frame) porte la pose d'ouverture
+     puis sa respiration. Trois étages, trois transformations : elles ne
+     se marchent jamais dessus.
+     Le fond opaque reste peint ici : jamais de trou blanc sous la photo.
+     ------------------------------------------------------------ */
   .hero-media {
     position: absolute;
     inset: 0;
-    transform: translate3d(0, var(--hero-shift, 0px), 0) scale(1.1);
+    transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
+      scale(1.1);
     transform-origin: center 55%;
     will-change: transform;
     background-color: #2e2618;
-    background-image: url("/hero-corniche-mobile-hd.jpg");
+  }
+
+  /* ------------------------------------------------------------
+     DOUBLE FOND — deux plaques superposées, une seule visible.
+     La transition est un FONDU ET RIEN D'AUTRE : 1,2 s d'opacité
+     (donc GPU), aucun glissement, aucun zoom de transition, aucune
+     bascule de mise en page. Le contenu du hero ne bouge pas d'un
+     pixel pendant le changement — zéro CLS.
+     La photographie est AUSSI peinte en `background-image` : si
+     l'optimiseur d'images ou la balise <img> sont indisponibles, le
+     fond reste une photo — jamais un aplat brun. WebP d'abord, JPEG
+     en repli pour les moteurs qui ne connaissent pas `image-set()`.
+     ------------------------------------------------------------ */
+  .hero-plate {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
     background-size: cover;
     background-position: center 78%;
     background-repeat: no-repeat;
+    transition: opacity 1200ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
   }
+  .hero-plate[data-active="true"] {
+    opacity: 1;
+  }
+  /* ENTRÉE — étape 1 de la séquence d'ouverture : la photographie se
+     révèle (0,85 s) pendant que le cadre se dépose. Elle démarre à 0,45
+     d'opacité, jamais à zéro : le premier écran n'est jamais vide, et
+     la mesure du LCP n'est pas repoussée. */
+  .hero-plate--01[data-active="true"] {
+    animation: hero-plate-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* La seconde plaque n'a de photographie QUE lorsqu'elle est montée
+     (après le chargement de la page) : elle ne dispute jamais la bande
+     passante au premier écran. */
+  .hero-plate--01[data-mounted="true"] {
+    background-image: url("/hero-bg-01-mobile.jpg");
+    background-image: image-set(url("/hero-bg-01-mobile.webp") type("image/webp"), url("/hero-bg-01-mobile.jpg") type("image/jpeg"));
+  }
+  .hero-plate--02[data-mounted="true"] {
+    background-image: url("/hero-bg-02-mobile.jpg");
+    background-image: image-set(url("/hero-bg-02-mobile.webp") type("image/webp"), url("/hero-bg-02-mobile.jpg") type("image/jpeg"));
+  }
+
   /* ------------------------------------------------------------
      CADRAGE TÉLÉPHONE — composé, jamais « centré par défaut ».
      L'échelle de 1,1 (marge de parallaxe) recadre l'image : c'est son
      ORIGINE qui décide de ce qui part. Posée à 78 % de la hauteur, elle
      prélève la coupe en HAUT (l'excédent de ciel doré) et rend le BAS :
-     le SUV reste entier, roues et ombre comprises, au-dessus du bord
-     de la carte de réservation.
+     le véhicule reste entier, roues et ombre comprises, au-dessus du
+     bord de la carte de réservation. Les DEUX visuels sont cadrés pour
+     cela : chacun a sa propre version portrait (896 × 1200), jamais un
+     simple recadrage de la version large.
        · le ciel océanique reste derrière la typographie,
-       · le véhicule et la kasbah tiennent la bande basse,
+       · le véhicule et la côte tiennent la bande basse,
        · rien n'est étiré : seul le point de fuite du recadrage change.
      ------------------------------------------------------------ */
   @media (max-width: 639px) {
     .hero-media {
       transform-origin: center 78%;
-      background-position: center 78%;
     }
   }
   @media (min-width: 1024px) {
-    .hero-media {
-      background-image: url("/hero-corniche-wide-hd.jpg");
+    .hero-plate {
       background-position: center 72%;
+    }
+    .hero-plate--01[data-mounted="true"] {
+      background-image: url("/hero-bg-01-wide.jpg");
+      background-image: image-set(url("/hero-bg-01-wide.webp") type("image/webp"), url("/hero-bg-01-wide.jpg") type("image/jpeg"));
+    }
+    .hero-plate--02[data-mounted="true"] {
+      background-image: url("/hero-bg-02-wide.jpg");
+      background-image: image-set(url("/hero-bg-02-wide.webp") type("image/webp"), url("/hero-bg-02-wide.jpg") type("image/jpeg"));
     }
     /* RTL : miroir horizontal de la photographie — le véhicule passe à
        gauche, la réserve de ciel à droite, sous la colonne de lecture
        arabe. Même translation de parallaxe, même échelle : seul
        `scaleX(-1)` s'ajoute, la photo ne contient aucun texte. */
     [dir="rtl"] .hero-media {
-      transform: translate3d(0, var(--hero-shift, 0px), 0) scale(1.1) scaleX(-1);
+      transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
+        scale(1.1) scaleX(-1);
     }
   }
   /* Pose initiale de la photographie : elle se « dépose » très
-     légèrement à l'ouverture, puis une respiration de 30 s prend le
+     légèrement à l'ouverture, puis une respiration de 32 s prend le
      relais — c'est elle qui empêche le premier écran d'être une image
-     fixe posée là. Le défilement reste prioritaire : il s'applique au
-     conteneur, la respiration au cadre, les deux ne se rencontrent
-     jamais. */
+     fixe posée là (Ken Burns : 3 % d'échelle, jamais plus). Le
+     défilement reste prioritaire : il s'applique au conteneur, la
+     respiration au cadre, les deux ne se rencontrent jamais. */
   .hero-media__frame {
     animation:
       arc-settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
       arc-breathe 32s ease-in-out 2.4s infinite alternate;
+  }
+  /* La seconde plaque n'a pas de pose d'ouverture : elle arrive déjà
+     posée, en fondu — un « settle » rejoué serait un mouvement de
+     transition, exactement ce qu'on refuse. */
+  .hero-plate--02 .hero-media__frame {
+    animation: arc-breathe 32s ease-in-out infinite alternate;
+  }
+  /* On n'anime jamais dans le vide : onglet masqué ou hero sorti de
+     l'écran, la respiration se met en pause (et reprend où elle était). */
+  .hero-media[data-paused] .hero-media__frame {
+    animation-play-state: paused;
+  }
+
+  /* ------------------------------------------------------------
+     CONTENU DU HERO — il ne subit QUE deux micro-gestes, et ils sont
+     tous les deux pilotés par le défilement / le pointeur, jamais par
+     le changement de fond :
+       · contre-parallaxe au pointeur, au tiers de l'amplitude du fond
+         (c'est ce décalage de vitesse qui crée la profondeur) ;
+       · en quittant le hero, le bloc s'efface de 30 % au plus et
+         retient 10 px — la lecture n'est jamais gênée, et le raccord
+         avec la carte de réservation reste net.
+     ------------------------------------------------------------ */
+  .hero-content {
+    transform: translate3d(
+      calc(var(--hero-mx, 0px) * -0.3),
+      calc(var(--hero-my, 0px) * -0.3 - var(--hero-progress, 0) * 10px),
+      0
+    );
+    opacity: calc(1 - var(--hero-progress, 0) * 0.3);
+  }
+
+  /* ------------------------------------------------------------
+     INDICATEUR DE VISUEL — deux repères, pas un carrousel.
+     Il dit seulement « il y a un second visuel ». Le rouge de la
+     charte n'y tient qu'un filet de 2 px qui progresse pendant la
+     durée d'affichage : c'est le seul rouge animé du premier écran.
+     ------------------------------------------------------------ */
+  .hero-dots__count {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: rgb(255 255 255 / 0.6);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
+  }
+  .hero-dots__sep {
+    padding-inline: 2px;
+    color: rgb(255 255 255 / 0.35);
+  }
+  .hero-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Cible tactile confortable : 28 px de zone pour 2 px de trait. */
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .hero-dot__track {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.3);
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.3);
+    transition:
+      width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 320ms ease;
+  }
+  .hero-dot[data-active="true"] .hero-dot__track {
+    width: 34px;
+    background: rgb(255 255 255 / 0.22);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-dot:hover .hero-dot__track {
+      background: rgb(255 255 255 / 0.55);
+    }
+  }
+  .hero-dot:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  /* Le filet rouge : il avance pendant la durée d'affichage, et il se
+     met en pause avec la rotation (onglet masqué, hero hors écran). */
+  .hero-dot__fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    border-radius: 999px;
+    background: var(--color-red-photo, #d4374f);
+  }
+  [dir="rtl"] .hero-dot__fill {
+    transform-origin: right center;
+  }
+  .hero-dot__fill[data-running="true"] {
+    animation: hero-dot-fill linear forwards;
+  }
+  .hero-media[data-paused] ~ .hero-dots .hero-dot__fill,
+  .hero-dot__fill[data-running="false"] {
+    animation-play-state: paused;
   }
 
   /* ------------------------------------------------------------
@@ -2878,6 +3048,40 @@
   }
 }
 
+/* CTA du hero : fondu + montée courte + échelle qui se referme. */
+@keyframes hero-cta-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ouverture de la photographie : un voile qui se lève, pas un
+   apparition — elle commence déjà visible. */
+@keyframes hero-plate-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Filet rouge de l'indicateur de visuel : il AVANCE, il ne clignote
+   pas — c'est une information de durée, pas une décoration. */
+@keyframes hero-dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Titre : fondu + montée + interlettre qui SE POSE.
    Le titre arrive légèrement trop ouvert (+0,06 em) et se resserre sur
    sa valeur de repos : la lettre ne « bouge » pas, elle se met en place.
@@ -3116,6 +3320,28 @@
   .sig-cta::after,
   .sig-cta__sheen {
     animation: none !important;
+  }
+  /* HERO — mouvement réduit : la photographie ne respire plus (aucun
+     Ken Burns), le fond ne se déplace plus, le contenu reste posé et
+     parfaitement lisible. La rotation automatique, elle, n'est même
+     pas démarrée (hero-backdrop.tsx). Le visuel reste changeable à la
+     main par l'indicateur : la fonctionnalité est préservée, seul le
+     mouvement disparaît. */
+  .hero-media__frame,
+  .hero-plate--01[data-active="true"],
+  .hero-dot__fill {
+    animation: none !important;
+  }
+  .hero-media,
+  [dir="rtl"] .hero-media {
+    transform: scale(1.1) !important;
+  }
+  [dir="rtl"] .hero-media {
+    transform: scale(1.1) scaleX(-1) !important;
+  }
+  .hero-content {
+    transform: none !important;
+    opacity: 1 !important;
   }
 }
 
