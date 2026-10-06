@@ -1599,6 +1599,14 @@
          un dégradé vertical léger pour l'en-tête et l'assise basse.
      Le véhicule et la kasbah gardent leur lumière dorée. */
   .hero-scrim {
+    /* Le voile suit le visuel actif, au même rythme que le fondu : le
+       visuel 02 est déjà très sombre, il n'a pas besoin d'être voilé. */
+    transition: opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .hero-scrim[data-plate="02"] {
+    opacity: 0.4;
+  }
+  .hero-scrim {
     background-image: linear-gradient(
       180deg,
       rgba(24, 18, 10, 0.58) 0%,
@@ -2252,7 +2260,7 @@
     background-size: cover;
     background-position: center 78%;
     background-repeat: no-repeat;
-    transition: opacity 1200ms cubic-bezier(0.4, 0, 0.2, 1);
+    transition: opacity 1800ms cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
   }
   .hero-plate[data-active="true"] {
@@ -2271,6 +2279,11 @@
   .hero-plate--01[data-mounted="true"] {
     background-image: url("/hero-bg-01-mobile.jpg");
     background-image: image-set(url("/hero-bg-01-mobile.webp") type("image/webp"), url("/hero-bg-01-mobile.jpg") type("image/jpeg"));
+  }
+  /* Le visuel 02 est composé pour être vu entier : pas d'ancrage bas,
+     son cadrage est déjà fait dans le fichier. */
+  .hero-plate--02 {
+    background-position: center center;
   }
   .hero-plate--02[data-mounted="true"] {
     background-image: url("/hero-bg-02-mobile.jpg");
@@ -2303,6 +2316,9 @@
       background-image: url("/hero-bg-01-wide.jpg");
       background-image: image-set(url("/hero-bg-01-wide.webp") type("image/webp"), url("/hero-bg-01-wide.jpg") type("image/jpeg"));
     }
+    .hero-plate--02 {
+      background-position: center center;
+    }
     .hero-plate--02[data-mounted="true"] {
       background-image: url("/hero-bg-02-wide.jpg");
       background-image: image-set(url("/hero-bg-02-wide.webp") type("image/webp"), url("/hero-bg-02-wide.jpg") type("image/jpeg"));
@@ -2325,13 +2341,13 @@
   .hero-media__frame {
     animation:
       arc-settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-      arc-breathe 32s ease-in-out 2.4s infinite alternate;
+      arc-breathe 60s ease-in-out 2.4s infinite alternate;
   }
   /* La seconde plaque n'a pas de pose d'ouverture : elle arrive déjà
      posée, en fondu — un « settle » rejoué serait un mouvement de
      transition, exactement ce qu'on refuse. */
   .hero-plate--02 .hero-media__frame {
-    animation: arc-breathe 32s ease-in-out infinite alternate;
+    animation: arc-breathe 60s ease-in-out infinite alternate;
   }
   /* On n'anime jamais dans le vide : onglet masqué ou hero sorti de
      l'écran, la respiration se met en pause (et reprend où elle était). */
@@ -3044,7 +3060,7 @@
     transform: scale(1);
   }
   to {
-    transform: scale(1.032);
+    transform: scale(1.018);
   }
 }
 
