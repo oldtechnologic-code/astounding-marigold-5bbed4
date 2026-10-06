@@ -2,16 +2,13 @@ import * as React from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-/**
- * Champs — Design System Ahmed Red Cars
- * Surfaces blanches, filet chaud, focus rouge fin (3px de halo).
- */
+/** Architectural, hard-edge form controls shared by every existing form. */
 const base = cn(
-  "w-full min-w-0 max-w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-foreground",
-  "placeholder:text-foreground-faint/80 shadow-[inset_0_1px_0_rgba(28,26,22,0.02)]",
-  "transition-all duration-150 ease-out outline-none",
-  "focus:border-red/60 focus:ring-[3px] focus:ring-red/12",
-  "disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-surface-muted"
+  "w-full min-w-0 max-w-full rounded-none border border-ash-border bg-white px-4 py-3 text-sm text-foreground",
+  "placeholder:text-foreground-faint",
+  "transition-colors duration-150 ease-out outline-none",
+  "focus:border-red focus:ring-1 focus:ring-red",
+  "disabled:cursor-not-allowed disabled:bg-marble-gray disabled:opacity-50"
 );
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
@@ -44,7 +41,7 @@ export function Select({
 export function FieldLabel({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("mb-1.5 block text-[13px] font-medium text-foreground-soft", className)}
+      className={cn("mb-2 block font-display text-[10px] font-bold uppercase tracking-[0.14em] text-foreground-soft", className)}
       {...props}
     />
   );

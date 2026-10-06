@@ -875,7 +875,7 @@ export function BookingForm({
 
           {/* Prix transparent — logique exacte existante */}
           <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
-            <div className="flex items-center justify-between border-b border-border bg-gradient-to-r from-surface-muted/80 to-gold-soft/40 px-5 py-3">
+            <div className="flex items-center justify-between border-b border-border bg-surface-muted px-5 py-3">
               <p className="inline-flex items-center gap-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-gold-deep" />Récapitulatif prix</p>
               {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-red/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
@@ -916,7 +916,7 @@ export function BookingForm({
                     <dt className="text-foreground-faint">TVA {(price.tvaRate * 100).toFixed(0)}%</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-gradient-to-r from-transparent via-gold-soft/30 to-gold-soft/50">
+                  <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-surface-muted">
                     <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</dt>
                     <dd className="flex items-baseline gap-2">
                       {price.totalTTCBeforeDiscount != null && (

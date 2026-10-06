@@ -48,9 +48,9 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   const isAr = locale === "ar";
 
   return (
-    <footer className="relative bg-background text-foreground overflow-hidden">
-      {/* Filet de sortie : un trait d'or rompu reprend la transition entre les sections */}
-      <div className="rule-gold h-px w-full" aria-hidden="true" />
+    <footer className="site-footer relative overflow-hidden bg-carbon-deep text-white">
+      {/* Le rouge reste la seule signature chromatique du pied de page. */}
+      <div className="rule-red h-px w-full" aria-hidden="true" />
 
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pt-13">
         <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">

@@ -225,7 +225,7 @@ export function Hero() {
   return (
     <section
       ref={parallaxRef}
-      className="hero relative isolate flex min-h-[500px] flex-col overflow-hidden bg-[#2a2119] text-white sm:min-h-[560px] lg:min-h-[640px] xl:min-h-[700px]"
+      className="hero relative isolate flex min-h-[560px] flex-col overflow-hidden bg-carbon-deep text-white sm:min-h-[640px] lg:min-h-[760px]"
     >
       {/* Photographie — permanente. Le conteneur porte la parallaxe ET la
           photo peinte, le cadre intérieur porte la pose d'ouverture puis
@@ -281,7 +281,7 @@ export function Hero() {
           bas reste franc (~56 px) : aucune collision.
           À partir de 640 px, les paliers d'origine sont repris tels quels. */}
       <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[140px]">
-        <div className="flex flex-1 flex-col items-center justify-center text-center">
+        <div className="flex flex-1 flex-col items-start justify-end pb-4 text-start sm:justify-center lg:max-w-[52%]">
           {/* Eyebrow — le repère géographique, discret, qui met le titre
               en valeur au lieu de le concurrencer. */}
           <p
@@ -296,7 +296,7 @@ export function Hero() {
               interlettre légèrement ouverte : le bloc monte, l'interlettre
               se pose, la lettre se met en place. */}
           <h1
-            className="arc-hero-title arc-title-rise mx-auto mt-5 max-w-[11ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,3rem)] font-black uppercase leading-[0.92] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.4),0_1px_2px_rgba(0,0,0,0.28)] sm:mt-6 sm:max-w-[13ch] sm:text-[clamp(2.75rem,5.5vw,3.75rem)] lg:mt-7 lg:text-[4.1rem] xl:text-[4.6rem]"
+            className="arc-hero-title arc-title-rise mt-5 max-w-[12ch] text-balance font-hero text-[clamp(2.8rem,11vw,4.25rem)] font-black uppercase leading-[0.9] tracking-[0.023em] text-white sm:mt-6 sm:max-w-[13ch] sm:text-[clamp(3.5rem,7vw,5rem)] lg:mt-7 lg:text-[clamp(5rem,8vw,7.5rem)]"
             style={{ "--d": "140ms" } as CSSProperties}
           >
             {t.hero.immersive.title}
@@ -305,7 +305,7 @@ export function Hero() {
           {/* Signature de marque — juste sous le titre, juste au-dessus
               du filet. Elle entre avec le reste du bloc (même geste de
               fondu + montée), à sa place dans la chorégraphie. */}
-          <BrandSignature night className="hero-rise mt-4 sm:mt-5" style={delay(215)} />
+          <BrandSignature align="start" night className="hero-rise mt-5 sm:mt-6" style={delay(215)} />
 
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
@@ -315,22 +315,21 @@ export function Hero() {
             aria-hidden="true"
           >
             <span className="h-full flex-1 bg-red" />
-            <span className="h-full w-1/4 bg-gold/80" />
+            <span className="h-full w-1/4 bg-red-lift" />
           </span>
 
           {/* CTA principal — le seul bouton blanc du site. Sa profondeur
               est construite (trois ombres + filet intérieur), son survol
               est un geste : la forme se soulève, le cerclage d'or
               s'allume, un balayage champagne la traverse une seule fois. */}
-          <div className="hero-rise mt-6 flex justify-center sm:mt-7" style={delay(330)}>
+          <div className="hero-rise mt-7 flex justify-start" style={delay(330)}>
             <Link
               href="#reservation"
-              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
+              className="btn-satin group inline-flex h-12 items-center justify-center gap-2.5 rounded-none px-7 font-display text-[12px] font-bold uppercase tracking-[0.13em] text-white sm:h-[52px] sm:px-9"
             >
-              <span className="btn-luxe__sheen" aria-hidden="true" />
               {t.hero.ctaPrimary}
               <ArrowRight
-                className="h-4 w-4 text-gold-deep transition-transform duration-[400ms] ease-out group-hover:translate-x-1"
+                className="h-4 w-4 transition-transform duration-[400ms] ease-out group-hover:translate-x-1"
                 strokeWidth={2.2}
               />
             </Link>
@@ -341,9 +340,7 @@ export function Hero() {
   );
 }
 
-// ============================================================
-// RÉSERVATION RAPIDE — carte intégrée au héros.
-// La carte de réservation flotte sur la partie basse du héros,
+// ==================================== héros,
 // sans séparation visuelle. Elle appartient visuellement au héros,
 // pas à une section indépendante. Le fond blanc de la page ne
 // commence qu'après la carte, avec les garanties.
@@ -648,7 +645,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                       if (rail) stepRail(rail, 1);
                     }}
                     aria-label={t.home.fleetNext}
-                    className="absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                    className="absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hovekground/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
                   >
                     <ChevronRight className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
                   </button>
@@ -1278,7 +1275,7 @@ export function SignatureSection() {
                 {/* Dégradé — transparent → noir à 70 %, 90 px de haut :
                     vertical, donc identique en RTL. */}
                 <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[90px] bg-[linear-gradient(180deg,rgba(8,8,10,0)_0%,rgba(8,8,10,0.7)_100%)]"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[90px] bg-black/65"
                   aria-hidden="true"
                 />
                 {/* Légende — coin bas-DÉPART (bas-droite en arabe),
@@ -2301,10 +2298,10 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
         />
         {/* Voile de lisibilité — dense partout : la scène reste lisible
             (main, clés, voiture) sans jamais concurrencer le texte. */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.82)_38%,rgba(8,8,10,0.86)_72%,rgba(8,8,10,0.95)_100%)]" />
+        <div className="absolute inset-0 bg-black/90" />
         {/* Signature rouge de la marque, repeinte AU-DESSUS de la photo :
             la lame garde son halo d'encre malgré le fond photographique. */}
-        <div className="absolute inset-0 bg-[radial-gradient(900px_420px_at_78%_-28%,rgba(140,21,36,0.16),transparent_62%),radial-gradient(700px_380px_at_10%_118%,rgba(140,21,36,0.08),transparent_60%)]" />
+        <div className="hidden" />
       </div>
       {/* Entrée en matière : le blanc de la section précédente se dissout
           sur 24 px — juste de quoi adoucir l'arête. Plus haut, cette
@@ -2312,7 +2309,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
           noir) AVANT le premier mot : c'était une partie du « grand vide
           noir » de la conclusion. */}
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_100%)]"
+        className="hidden"
         aria-hidden="true"
       />
       <div className="relative">
