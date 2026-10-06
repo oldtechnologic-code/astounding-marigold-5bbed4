@@ -4,35 +4,16 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { cn } from "@/lib/utils";
 
 /**
- * Sélecteur de langue — FR / AR toggle clair, état actif visible.
- * Chaque option marie un drapeau SVG (fichier vectoriel statique dans
- * /public/flags — rendu net sur tous les écrans et à toutes les
- * densités, même à 18 × 12 px sur mobile) et son code langue :
- * l'icône seule serait ambiguë, le code seul était froid.
- * La logique (useI18n → setLocale, cookie, dir) et le style pilule
- * restent inchangés.
+ * Sélecteur de langue — contrôle segmenté TEXTUEL « FR | العربية ».
+ *
+ * Un drapeau n'est pas une langue : plus aucun drapeau, et l'arabe
+ * s'écrit EN ARABE. Chaque libellé porte son attribut `lang` pour que
+ * lecteurs d'écran et correcteurs typographiques appliquent la bonne
+ * prononciation et les bonnes coupures. Cibles tactiles de 44 px,
+ * état actif franc (pilule ivoire), aucun miroir en RTL : l'ordre
+ * FR | العربية reste celui-ci dans les deux directions.
+ * La logique (useI18n → setLocale, cookie, dir) est inchangée.
  */
-
-/**
- * Drapeau 3:2 — coins adoucis et filet discret : sans lui, la bande
- * blanche du drapeau français disparaîtrait sur le fond blanc du
- * bouton actif (tone sombre) comme sur la pilule claire.
- * SVG local servi tel quel : l'optimiseur next/image ne traite pas
- * ce format, d'où la balise <img> assumée.
- */
-function Flag({ src, alt }: { src: string; alt: string }) {
-  return (
-    /* eslint-disable-next-line @next/next/no-img-element -- SVG statique local, hors optimiseur */
-    <img
-      src={src}
-      alt={alt}
-      width={21}
-      height={14}
-      className="h-3 w-[18px] shrink-0 rounded-[2px] object-cover ring-1 ring-black/20 sm:h-3.5 sm:w-[21px]"
-    />
-  );
-}
-
 export function LangSwitcher({
   className,
   tone = "light",
@@ -44,64 +25,49 @@ export function LangSwitcher({
 
   const isDark = tone === "dark";
 
+  const option = (active: boolean) =>
+    cn(
+      "inline-flex h-11 min-w-11 items-center justify-center rounded-full px-3 text-[13px] font-bold transition-colors duration-200",
+      active
+        ? isDark
+          ? "bg-ivory text-ink"
+          : "bg-ink text-ivory"
+        : isDark
+          ? "text-ivory/70 hover:text-ivory"
+          : "text-foreground-faint hover:text-foreground",
+    );
+
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-0 rounded-full border p-0.5 text-[11px] font-semibold uppercase tracking-[0.06em] backdrop-blur-sm",
-        isDark
-          ? "border-white/15 bg-white/[0.06]"
-          : "border-black/10 bg-white",
-        className
+        "inline-flex items-center gap-0.5 rounded-full border p-0.5 backdrop-blur-sm",
+        isDark ? "border-ivory/20 bg-ink/35" : "border-black/10 bg-white",
+        className,
       )}
       role="group"
-      aria-label="Language switcher FR / AR"
+      aria-label="Language switcher FR / العربية"
     >
       <button
         type="button"
         onClick={() => setLocale("fr")}
-        aria-label="Français"
         aria-pressed={locale === "fr"}
-        className={cn(
-          "inline-flex h-8 min-w-[2rem] items-center justify-center gap-1 rounded-full px-2 text-[11px] font-bold tracking-[0.04em] transition-all duration-200 sm:h-9 sm:min-w-[2.2rem] sm:gap-1.5 sm:px-2.5",
-          locale === "fr"
-            ? isDark
-              ? "bg-white text-ink shadow-sm"
-              : "bg-ink text-white shadow-sm"
-            : isDark
-              ? "text-white/60 hover:text-white"
-              : "text-foreground-faint hover:text-foreground"
-        )}
+        className={option(locale === "fr")}
       >
-        <Flag src="/flags/fr.svg" alt="Français" />
-        <span>FR</span>
+        <span lang="fr">FR</span>
       </button>
       <span
-        className={cn(
-          "mx-0.5 text-[10px] font-light",
-          isDark ? "text-white/25" : "text-black/20"
-        )}
+        className={cn("text-[11px] font-light", isDark ? "text-ivory/30" : "text-black/20")}
         aria-hidden="true"
       >
-        /
+        |
       </span>
       <button
         type="button"
         onClick={() => setLocale("ar")}
-        aria-label="العربية"
         aria-pressed={locale === "ar"}
-        className={cn(
-          "inline-flex h-8 min-w-[2rem] items-center justify-center gap-1 rounded-full px-2 text-[11px] font-bold tracking-[0.04em] transition-all duration-200 sm:h-9 sm:min-w-[2.2rem] sm:gap-1.5 sm:px-2.5",
-          locale === "ar"
-            ? isDark
-              ? "bg-white text-ink shadow-sm"
-              : "bg-ink text-white shadow-sm"
-            : isDark
-              ? "text-white/60 hover:text-white"
-              : "text-foreground-faint hover:text-foreground"
-        )}
+        className={option(locale === "ar")}
       >
-        <Flag src="/flags/ma.svg" alt="العربية" />
-        <span>AR</span>
+        <span lang="ar">العربية</span>
       </button>
     </div>
   );

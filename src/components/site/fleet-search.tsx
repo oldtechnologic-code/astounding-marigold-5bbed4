@@ -401,7 +401,7 @@ export function FleetSearchForm() {
             {/* Restitution */}
             <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4">
               <div className="mb-2.5 flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-surface-muted text-[11px] font-bold text-foreground-soft ring-1 ring-border">
                   2
                 </span>
                 <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
@@ -508,7 +508,7 @@ export function FleetSearchForm() {
             size="lg"
             disabled={state.kind === "loading"}
             aria-busy={state.kind === "loading"}
-            className="btn-satin h-11 flex-1 rounded-full px-6 text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
+            className="h-14 flex-1 rounded-full px-6 text-[16px] font-bold"
           >
             {state.kind === "loading" ? (
               <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />

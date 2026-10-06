@@ -50,7 +50,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
   );
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -98,24 +98,15 @@ export function Navbar({ agency }: { agency?: Agency }) {
          l'en-tête est `fixed`, donc aucun contenu ne se déplace. */
       data-compact={scrolled && !forceSolid ? "true" : undefined}
     >
-      {/* Filet de marque : UNE seule ligne rouge, la signature ARC,
-          visible en permanence en haut de l'écran. */}
-      <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
-
-      {/* Dégradé d'assise : la barre reste lisible quelle que soit la
-          scène qui passe dessous, sans jamais devenir un aplat. */}
-      <div
-        aria-hidden="true"
-        className={cn(
-          "arc-header__veil absolute inset-x-0 top-0 -z-10 transition-opacity duration-300",
-          solid ? "opacity-0" : "opacity-100",
-        )}
-      />
+      {/* Transparente sur le héros : c'est le dégradé haut du voile de
+          lisibilité (globals.css, .hero-scrim) qui porte le logo. Après
+          24 px de défilement : lame d'encre chaude à 85 %, flou de
+          12 px, filet clair d'un pixel — et rien d'autre. */}
       <div
         className={cn(
           "transition-colors duration-300",
           solid
-            ? "border-b border-white/[0.07] bg-ink/[0.94] backdrop-blur-xl"
+            ? "border-b border-ivory/[0.12] bg-ink/85 backdrop-blur-[12px]"
             : "border-b border-transparent bg-transparent",
         )}
       >
@@ -175,7 +166,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <Phone className="h-3.5 w-3.5" strokeWidth={2} />
               {phone}
             </a>
-            <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-10 px-5 text-[13px] ring-1 ring-gold/40 hover:ring-gold/70 hover:shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
+            <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-10 px-5 text-[13px] ring-1 ring-ivory/25 hover:ring-ivory/50">
               <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
               {t.nav.book}
             </Link>
@@ -228,8 +219,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
           id="arc-mobile-menu"
           className="fixed inset-x-0 bottom-0 top-[calc(var(--header-bar-h)+env(safe-area-inset-top,0px)+2px)] z-40 overflow-y-auto overscroll-contain bg-ink lg:hidden"
         >
-          <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
-
           <div className="flex min-h-full flex-col px-5 pb-safe pt-2">
             <nav className="flex-1" aria-label="Navigation mobile">
               {NAV_LINKS.map((l, i) => (
@@ -244,7 +233,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
                   aria-current={isActive(l.href) ? "page" : undefined}
                 >
                   <span className="flex min-w-0 items-baseline gap-3.5">
-                    <span className="font-display text-[10.5px] font-bold tabular-nums text-red-lift/70">
+                    <span className="font-display text-[10.5px] font-bold tabular-nums text-sand/80">
                       0{i + 1}
                     </span>
                     <span
@@ -270,7 +259,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
                 {t.hero.geo}
               </p>
-              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full ring-1 ring-gold/40 shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
+              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full ring-1 ring-ivory/25">
                 <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                 {t.nav.book}
               </Link>

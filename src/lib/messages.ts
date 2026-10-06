@@ -75,6 +75,16 @@ export interface Dictionary {
       subtitle: string;
       trust: string[];
     }[];
+    /** Promesse tenue, affichée en permanence sous l'envoi de la carte
+     *  de réservation : « Tarifs clairs · Caution annoncée · Aucune
+     *  surprise ». */
+    trustPromise: string;
+    /** Libellés d'accessibilité du carrousel du héros. */
+    carouselAria: string;
+    progressAria: string;
+    slideAria: string;
+    pauseAria: string;
+    playAria: string;
     /** Hero « immersion » : scène Rabat au coucher du soleil. */
     immersive: {
       kicker: string;
@@ -692,17 +702,23 @@ export const fr: Dictionary = {
         eyebrow: "Location de voiture · Rabat-Salé",
         title: "Votre voyage commence ici.",
         subtitle:
-          "Réservez en deux minutes, récupérez vos clés à l'aéroport, à la gare ou devant votre hôtel. La route est à vous.",
+          "Réservez en deux minutes. Récupérez vos clés à l’aéroport, à la gare ou devant votre hôtel.",
         trust: ["Assistance 24/7", "Annulation gratuite jusqu'à 24 h", "Livraison aéroport & hôtel"],
       },
       {
         eyebrow: "Sélection premium · Berlines & SUV",
         title: "Le luxe se conduit.",
         subtitle:
-          "Des véhicules récents, préparés et contrôlés avant chaque départ. Tarifs clairs, caution annoncée, aucune surprise.",
+          "Des véhicules récents, préparés et contrôlés avant chaque départ.",
         trust: ["Berlines & SUV premium", "Préparation soignée", "Livraison à votre adresse"],
       },
     ],
+    trustPromise: "Tarifs clairs · Caution annoncée · Aucune surprise",
+    carouselAria: "Visuels de la page d’accueil",
+    progressAria: "Progression des visuels",
+    slideAria: "Visuel",
+    pauseAria: "Mettre en pause le défilement des visuels",
+    playAria: "Reprendre le défilement des visuels",
     immersive: {
       kicker: "Location de voiture à Rabat et Salé, en toute simplicité.",
       title: "Votre voyage commence ici.",
@@ -1405,18 +1421,24 @@ export const ar: Dictionary = {
       {
         eyebrow: "تأجير السيارات · الرباط سلا",
         title: "رحلتك تبدأ من هنا.",
-        subtitle:
-          "احجز في دقيقتين، واستلم مفاتيحك في المطار أو المحطة أو أمام فندقك. الطريق لك.",
+        // Traduction resserrée de la copie FR — À REVOIR PAR UN NATIF.
+        subtitle: "احجز في دقيقتين. استلم مفاتيحك في المطار أو المحطة أو أمام فندقك.",
         trust: ["مساعدة 24/7", "إلغاء مجاني حتى 24 ساعة", "توصيل إلى المطار والفندق"],
       },
       {
         eyebrow: "اختيار فاخر · سيدان ودفع رباعي",
         title: "الفخامة تُقاد.",
-        subtitle:
-          "سيارات حديثة، مُجهّزة ومفحوصة قبل كل انطلاقة. أسعار واضحة وضمان معلن مسبقًا، دون أي مفاجأة.",
+        // Traduction resserrée de la copie FR — À REVOIR PAR UN NATIF.
+        subtitle: "سيارات حديثة، مُجهّزة ومفحوصة قبل كل انطلاقة.",
         trust: ["سيدان ودفع رباعي فاخرة", "تحضير دقيق قبل التسليم", "توصيل إلى عنوانك"],
       },
     ],
+    trustPromise: "أسعار واضحة · ضمان معلن مسبقًا · لا مفاجآت",
+    carouselAria: "صور الصفحة الرئيسية",
+    progressAria: "تقدّم الصور",
+    slideAria: "صورة",
+    pauseAria: "إيقاف تبديل الصور مؤقتًا",
+    playAria: "استئناف تبديل الصور",
     immersive: {
       kicker: "تأجير السيارات في الرباط وسلا، ببساطة.",
       title: "رحلتك تبدأ من هنا.",
