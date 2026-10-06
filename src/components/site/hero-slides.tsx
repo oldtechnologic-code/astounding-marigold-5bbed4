@@ -12,34 +12,41 @@ import {
 } from "react";
 
 // ============================================================
-// HÉROS — HORLOGE DES DEUX PHOTOGRAPHIES.
+// HÉROS — HORLOGE UNIQUE DES DEUX VISUELS.
 // ------------------------------------------------------------
-// Seul le fond tourne : la marque, le titre, le texte, le CTA et l'offre
-// restent posés pendant les deux transitions. Le changement de visuel ne
-// remonte donc jamais le contenu du Hero et ne rejoue aucune entrée.
+// Le héros raconte DEUX scènes, et une seule horloge les mène :
+//   · 01 « corniche dorée »  — le voyage, la sérénité ;
+//   · 02 « signature rouge » — le luxe automobile.
+// La photographie (hero-backdrop.tsx) ET le texte (sections.tsx →
+// `Hero`) lisent le MÊME index : ils changent ensemble, jamais l'un
+// sans l'autre. C'est ce qui fait qu'une scène a « ses » informations.
 //
-// Un visuel reste pleinement lisible 5 s, puis le fondu croisé dure 1,6 s.
-// Le premier visuel, déjà posé au chargement, attend 5 s avant son premier
-// fondu ; les suivants attendent 5 s après la fin du fondu précédent.
-// La seconde photographie ne lance l'horloge qu'après son chargement.
+// TROIS RÉGLAGES, TROIS LIGNES — tout le reste en découle :
+//   · HERO_HOLD_MS  temps d'affichage d'une scène, IDENTIQUE pour les
+//                   deux (le filet rouge de l'indicateur le dit) ;
+//   · HERO_FADE_MS  durée du fondu enchaîné de la photographie ;
+//   · HERO_TEXT_IN  retard d'entrée du texte de la scène suivante —
+//                   le texte sortant s'efface d'abord, la nouvelle
+//                   photographie s'installe, puis le texte se pose.
+// Pour FIGER le héros sur la seule scène 01 : mettre `HERO_ROTATE` à
+// `false` — rien d'autre à toucher (le fondu, le minuteur et
+// l'indicateur s'effacent d'eux-mêmes).
 // ============================================================
 
-/** Rotation automatique des deux visuels. `false` = fond figé sur 01. */
+/** Rotation automatique des deux scènes. `false` = héros figé sur 01. */
 export const HERO_ROTATE = true;
-/** Temps de pleine visibilité avant le prochain fondu (ms). */
+/** Temps d'affichage d'une scène, identique pour les deux (ms). */
 export const HERO_HOLD_MS = 5000;
-/** Fondu croisé des deux photographies (ms). */
-export const HERO_FADE_MS = 1600;
-/** Intervalle entre les bascules après le premier fondu (pose + fondu). */
-export const HERO_CYCLE_MS = HERO_HOLD_MS + HERO_FADE_MS;
-/** Nombre de visuels — la source de vérité reste `HERO_BACKDROPS`. */
+/** Fondu enchaîné de la photographie (ms) — long, donc imperceptible. */
+export const HERO_FADE_MS = 1400;
+/** Retard d'entrée du texte de la scène qui arrive (ms). */
+export const HERO_TEXT_IN_MS = 420;
+/** Nombre de scènes — la source de vérité reste `HERO_BACKDROPS`. */
 export const HERO_SLIDE_COUNT = 2;
 
 type HeroSlidesValue = {
-  /** Visuel visible (0 ou 1). */
+  /** Scène visible (0 ou 1). */
   index: number;
-  /** Identifiant du cycle, utilisé pour remettre le filet de progression à zéro. */
-  cycle: number;
   count: number;
   holdMs: number;
   /** Deux visuels prêts ET mouvement autorisé : le minuteur peut tourner. */
@@ -48,9 +55,6 @@ type HeroSlidesValue = {
   paused: boolean;
   /** Le second visuel n'entre dans le DOM qu'après le chargement. */
   secondaryMounted: boolean;
-  /** L'horloge attend que la seconde photographie soit réellement chargée. */
-  secondaryReady: boolean;
-  reportSecondaryReady: () => void;
   /** Choix manuel (indicateur) : même fondu, minuteur remis à zéro. */
   select: (next: number) => void;
   /** Le fond signale s'il est à l'écran (IntersectionObserver). */
@@ -60,7 +64,8 @@ type HeroSlidesValue = {
 const HeroSlidesContext = createContext<HeroSlidesValue | null>(null);
 
 /**
- * Horloge du fond du héros — montée une fois ; le texte n'en dépend pas.
+ * Horloge du héros — montée UNE fois, au-dessus de la photographie et
+ * du texte, pour qu'ils ne puissent jamais se désynchroniser.
  *
  * Le minuteur est « reprenable » : une pause (onglet masqué, héros
  * sorti de l'écran) garde le temps restant et la scène reprend où elle
@@ -77,7 +82,6 @@ export function HeroSlidesProvider({ children }: { children: ReactNode }) {
   /** Change à chaque NOUVEAU cycle (fin de pose ou choix manuel). */
   const [cycle, setCycle] = useState(0);
   const [secondaryMounted, setSecondaryMounted] = useState(false);
-  const [secondaryReady, setSecondaryReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [offScreen, setOffScreen] = useState(false);
@@ -125,13 +129,10 @@ export function HeroSlidesProvider({ children }: { children: ReactNode }) {
   const reportVisible = useCallback((visible: boolean) => {
     setOffScreen(!visible);
   }, []);
-  const reportSecondaryReady = useCallback(() => {
-    setSecondaryReady(true);
-  }, []);
 
   const paused = tabHidden || offScreen;
-  /** Armé seulement quand les deux visuels sont disponibles. */
-  const armed = HERO_ROTATE && secondaryReady && !reduced && HERO_SLIDE_COUNT > 1;
+  /** ARMÉ : deux visuels disponibles, rotation permise, mouvement permis. */
+  const armed = HERO_ROTATE && secondaryMounted && !reduced && HERO_SLIDE_COUNT > 1;
   /** IL TOURNE : armé, et ni masqué ni sorti de l'écran. */
   const running = armed && !paused;
 
@@ -141,9 +142,10 @@ export function HeroSlidesProvider({ children }: { children: ReactNode }) {
     const wait = remainingRef.current;
     startedAtRef.current = Date.now();
     const id = window.setTimeout(() => {
-      // Cycle consommé : après ce fondu, la nouvelle image profite bien
-      // de 5 s en pleine visibilité avant le fondu suivant.
-      remainingRef.current = HERO_CYCLE_MS;
+      // Cycle CONSOMMÉ : la pose suivante repart entière, et le
+      // nettoyage qui suit (déclenché par le changement de scène) ne
+      // doit surtout pas recalculer un reliquat.
+      remainingRef.current = HERO_HOLD_MS;
       startedAtRef.current = 0;
       setIndex((i) => (i + 1) % HERO_SLIDE_COUNT);
       setCycle((c) => c + 1);
@@ -159,39 +161,24 @@ export function HeroSlidesProvider({ children }: { children: ReactNode }) {
 
   // --- Choix manuel : même fondu, minuteur remis à zéro, rien d'autre. ---
   const select = useCallback((next: number) => {
-    const selected = ((next % HERO_SLIDE_COUNT) + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT;
-    if (selected === index) return;
-    remainingRef.current = HERO_CYCLE_MS;
+    remainingRef.current = HERO_HOLD_MS;
     startedAtRef.current = 0;
-    setIndex(selected);
+    setIndex(((next % HERO_SLIDE_COUNT) + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT);
     setCycle((c) => c + 1);
-  }, [index]);
+  }, []);
 
   const value = useMemo<HeroSlidesValue>(
     () => ({
       index,
-      cycle,
       count: HERO_SLIDE_COUNT,
       holdMs: HERO_HOLD_MS,
       armed,
       paused,
       secondaryMounted,
-      secondaryReady,
-      reportSecondaryReady,
       select,
       reportVisible,
     }),
-    [
-      index,
-      cycle,
-      armed,
-      paused,
-      secondaryMounted,
-      secondaryReady,
-      reportSecondaryReady,
-      select,
-      reportVisible,
-    ],
+    [index, armed, paused, secondaryMounted, select, reportVisible],
   );
 
   return <HeroSlidesContext.Provider value={value}>{children}</HeroSlidesContext.Provider>;
