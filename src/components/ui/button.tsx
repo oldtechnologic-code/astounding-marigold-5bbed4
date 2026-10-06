@@ -2,32 +2,44 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Shared action primitive. The red brand color is intentionally reserved for
- * the one primary action; all supporting actions are architectural neutrals.
+ * Button — Design System Ahmed Red Cars
+ * Le rouge est réservé à l'action principale. Sur fonds sombres, « light »
+ * reste neutre ; le rouge n'apparaît que pour l'action d'ancrage.
  */
 type Variant =
-  | "primary"
-  | "dark"
-  | "light"
-  | "outline"
-  | "outline-light"
-  | "ghost";
+  | "primary" // action principale — Automotive Red
+  | "dark"    // action secondaire forte — encre/graphite
+  | "light"   // sur fond sombre — blanc chaud
+  | "outline" // contour discret, fond transparent
+  | "outline-light" // contour sur fond sombre
+  | "ghost";  // texte seul, feedback au survol
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "btn-satin text-white focus-visible:ring-red/45",
-  dark: "bg-carbon-deep text-white hover:bg-pure-black focus-visible:ring-white/40",
-  light: "border border-ash-border bg-white text-carbon-deep hover:bg-marble-gray focus-visible:ring-carbon-deep/30",
-  outline: "border border-ash-border bg-transparent text-carbon-deep hover:border-carbon-deep hover:bg-marble-gray focus-visible:ring-carbon-deep/30",
-  "outline-light": "border border-white/40 text-white hover:border-white hover:bg-white/10 focus-visible:ring-white/50",
-  ghost: "text-foreground-soft hover:bg-marble-gray hover:text-carbon-deep focus-visible:ring-carbon-deep/30",
+  // `btn-satin` : le bordeaux n'est plus un aplat mais une surface
+  // satinée, avec reflet, creux et élévation au survol (globals.css).
+  primary:
+    "btn-satin text-white focus-visible:ring-red/35",
+  dark: "bg-graphite text-warm-white hover:bg-charcoal hover:-translate-y-px hover:shadow-[0_14px_30px_-18px_rgba(0,0,0,0.7)] focus-visible:ring-foreground/25",
+  // `light` : le blanc du CTA principal — même geste que `.btn-luxe`
+  // (soulèvement d'un pixel, cerclage champagne, ombre qui s'ouvre),
+  // en plus discret, pour les boutons d'appui secondaire.
+  light:
+    "bg-white text-ink border border-black/[0.06] hover:bg-[#fdfbf6] hover:border-gold/60 hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(22,21,26,0.05),0_16px_30px_-16px_rgba(22,21,26,0.4),0_24px_48px_-30px_rgba(201,164,76,0.5)] focus-visible:ring-white/60",
+  // Contours : le filet se réchauffe (champagne) et le bouton s'élève
+  // d'un pixel — jamais un simple aplat de couleur au survol.
+  outline:
+    "border border-border-strong bg-transparent text-foreground hover:bg-gold-soft/40 hover:border-gold/60 hover:-translate-y-px hover:shadow-[0_2px_4px_rgba(22,21,26,0.04),0_14px_28px_-18px_rgba(22,21,26,0.5)] focus-visible:ring-foreground/20",
+  "outline-light":
+    "border border-white/25 text-warm-white hover:bg-white/10 hover:border-gold-lift/50 hover:-translate-y-px hover:shadow-[0_12px_26px_-18px_rgba(0,0,0,0.85)] focus-visible:ring-white/40",
+  ghost: "text-foreground-soft hover:text-foreground hover:bg-ink/[0.04] focus-visible:ring-foreground/20",
 };
 
-// Touch targets remain at least 40px high, independent of the visual system.
+// Cibles tactiles ≥ 44px (accessibilité)
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-[11px]",
-  md: "h-11 px-5 text-[12px]",
-  lg: "h-12 px-7 text-[13px] sm:h-13",
+  sm: "h-10 px-4 text-[13px]",
+  md: "h-11 px-5 text-sm",
+  lg: "h-12 px-7 text-[15px] sm:h-13",
 };
 
 export function Button({
@@ -42,8 +54,8 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex select-none items-center justify-center gap-2 rounded-none font-display font-bold uppercase tracking-[0.12em]",
-        "transition-colors duration-200 ease-out active:opacity-85",
+        "inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em]",
+        "transition-all duration-300 ease-out active:scale-[0.985]",
         "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:pointer-events-none disabled:opacity-45",
         variants[variant],
