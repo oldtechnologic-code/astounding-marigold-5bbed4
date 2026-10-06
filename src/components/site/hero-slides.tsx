@@ -6,39 +6,42 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 
 // ============================================================
-// HÉROS — L'HORLOGE EST LA BARRE DE PROGRESSION.
+// HÉROS — HORLOGE UNIQUE DES DEUX VISUELS.
 // ------------------------------------------------------------
-// Deux scènes, une seule horloge, et cette horloge n'est PAS un
-// setInterval : c'est l'animation CSS du segment actif de la barre de
-// progression (hero-seg-fill, globals.css). Quand le remplissage
-// termine, `animationend` remonte jusqu'ici et passe à la scène
-// suivante. Conséquences voulues :
-//   · pause VISUELLE = pause RÉELLE (`animation-play-state`) — jamais
-//     de minuteur fantôme qui continue de courir dans le vide ;
-//   · `prefers-reduced-motion` : aucune animation ⇒ aucune rotation
-//     automatique, sans condition supplémentaire ;
-//   · onglet masqué ou héros hors écran : on pause, on ne jette rien.
+// Le héros raconte DEUX scènes, et une seule horloge les mène :
+//   · 01 « corniche dorée »  — le voyage, la sérénité ;
+//   · 02 « signature rouge » — le luxe automobile.
+// La photographie (hero-backdrop.tsx) ET le texte (sections.tsx →
+// `Hero`) lisent le MÊME index : ils changent ensemble, jamais l'un
+// sans l'autre. C'est ce qui fait qu'une scène a « ses » informations.
 //
-// RÉGLAGES — trois valeurs, tout le reste en découle :
-//   · HERO_HOLD_MS  durée d'une scène (7 s : le temps de LIRE ~25 mots,
-//                   contre 5 s auparavant) ;
-//   · HERO_FADE_MS  fondu enchaîné de la photographie (1,2 s) ;
-//   · la pose 1,05 → 1,00 de l'image partage la même durée que la barre.
-// Pour FIGER le héros sur la seule scène 01 : `HERO_ROTATE` à `false`.
+// TROIS RÉGLAGES, TROIS LIGNES — tout le reste en découle :
+//   · HERO_HOLD_MS  temps d'affichage d'une scène, IDENTIQUE pour les
+//                   deux (le filet rouge de l'indicateur le dit) ;
+//   · HERO_FADE_MS  durée du fondu enchaîné de la photographie ;
+//   · HERO_TEXT_IN  retard d'entrée du texte de la scène suivante —
+//                   le texte sortant s'efface d'abord, la nouvelle
+//                   photographie s'installe, puis le texte se pose.
+// Pour FIGER le héros sur la seule scène 01 : mettre `HERO_ROTATE` à
+// `false` — rien d'autre à toucher (le fondu, le minuteur et
+// l'indicateur s'effacent d'eux-mêmes).
 // ============================================================
 
 /** Rotation automatique des deux scènes. `false` = héros figé sur 01. */
 export const HERO_ROTATE = true;
-/** Temps de pose d'une scène, identique pour les deux (ms). */
-export const HERO_HOLD_MS = 7000;
-/** Fondu enchaîné de la photographie (ms). */
-export const HERO_FADE_MS = 1200;
-/** Nombre de scènes — la source de vérité reste `HERO_SLIDES`. */
+/** Temps d'affichage d'une scène, identique pour les deux (ms). */
+export const HERO_HOLD_MS = 5000;
+/** Fondu enchaîné de la photographie (ms) — long, donc imperceptible. */
+export const HERO_FADE_MS = 1400;
+/** Retard d'entrée du texte de la scène qui arrive (ms). */
+export const HERO_TEXT_IN_MS = 420;
+/** Nombre de scènes — la source de vérité reste `HERO_BACKDROPS`. */
 export const HERO_SLIDE_COUNT = 2;
 
 type HeroSlidesValue = {
@@ -46,38 +49,48 @@ type HeroSlidesValue = {
   index: number;
   count: number;
   holdMs: number;
-  /** Deux visuels prêts ET mouvement autorisé : la rotation peut vivre. */
+  /** Deux visuels prêts ET mouvement autorisé : le minuteur peut tourner. */
   armed: boolean;
-  /** Une raison au moins de suspendre la pose (survol, focus, doigt,
-      pause demandée, onglet masqué, héros hors écran). */
+  /** Onglet masqué ou héros hors écran : on n'anime pas dans le vide. */
   paused: boolean;
-  /** Pause explicitement demandée par le visiteur (bouton). */
-  userPaused: boolean;
-  /** Le second visuel est décodé : le premier fondu peut partir. */
-  secondaryReady: boolean;
-  /** Choix manuel (segment de progression) : même fondu, pose neuve. */
+  /** Le second visuel n'entre dans le DOM qu'après le chargement. */
+  secondaryMounted: boolean;
+  /** Choix manuel (indicateur) : même fondu, minuteur remis à zéro. */
   select: (next: number) => void;
-  /** Fin du remplissage CSS : la scène suivante commence. */
-  advance: () => void;
-  /** Bascule pause / lecture du bouton visible. */
-  togglePause: () => void;
-  /** Ajoute ou retire une raison de pause (survol, focus, doigt…). */
-  pauseFor: (reason: string, on: boolean) => void;
   /** Le fond signale s'il est à l'écran (IntersectionObserver). */
   reportVisible: (visible: boolean) => void;
-  /** Le second <img> est décodé — le fondu peut démarrer sans à-coup. */
-  markSecondaryReady: () => void;
 };
 
 const HeroSlidesContext = createContext<HeroSlidesValue | null>(null);
 
+/**
+ * Horloge du héros — montée UNE fois, au-dessus de la photographie et
+ * du texte, pour qu'ils ne puissent jamais se désynchroniser.
+ *
+ * Le minuteur est « reprenable » : une pause (onglet masqué, héros
+ * sorti de l'écran) garde le temps restant et la scène reprend où elle
+ * en était. Deux sentinelles évitent le défaut classique de ce genre de
+ * minuteur — un cycle consommé (fin de pose) ou remis à zéro (clic sur
+ * l'indicateur) ne doit JAMAIS être re-mesuré par le nettoyage de
+ * l'effet, sans quoi le cycle suivant repart sur un reliquat de
+ * quelques centaines de millisecondes et les visuels se mettent à
+ * clignoter. `startedAtRef = 0` signifie exactement : « le temps
+ * restant déjà posé fait foi, ne le recalcule pas ».
+ */
 export function HeroSlidesProvider({ children }: { children: ReactNode }) {
   const [index, setIndex] = useState(0);
-  const [secondaryReady, setSecondaryReady] = useState(false);
+  /** Change à chaque NOUVEAU cycle (fin de pose ou choix manuel). */
+  const [cycle, setCycle] = useState(0);
+  const [secondaryMounted, setSecondaryMounted] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const [pauses, setPauses] = useState<Record<string, boolean>>({});
+  const [tabHidden, setTabHidden] = useState(false);
+  const [offScreen, setOffScreen] = useState(false);
+  /** Reste à courir du cycle en cours (ms) — survit aux pauses. */
+  const remainingRef = useRef(HERO_HOLD_MS);
+  /** Horodatage du départ ; `0` = cycle consommé ou remis à zéro. */
+  const startedAtRef = useRef(0);
 
-  // --- Mouvement réduit : aucune rotation, aucune pose zoomée. ---
+  // --- Mouvement réduit : aucune rotation, aucun Ken Burns. ---
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -87,43 +100,71 @@ export function HeroSlidesProvider({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener?.("change", sync);
   }, []);
 
+  // --- Le second visuel arrive après le premier rendu, jamais avant. ---
+  useEffect(() => {
+    let timer = 0;
+    const arm = () => {
+      const idle = (window as typeof window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      }).requestIdleCallback;
+      if (idle) idle(() => setSecondaryMounted(true), { timeout: 1200 });
+      else timer = window.setTimeout(() => setSecondaryMounted(true), 600);
+    };
+    if (document.readyState === "complete") arm();
+    else window.addEventListener("load", arm, { once: true });
+    return () => {
+      window.removeEventListener("load", arm);
+      if (timer) window.clearTimeout(timer);
+    };
+  }, []);
+
   // --- Onglet masqué : on ne dépense rien. ---
   useEffect(() => {
-    const sync = () => setPauses((p) => ({ ...p, tab: document.hidden }));
+    const sync = () => setTabHidden(document.hidden);
     document.addEventListener("visibilitychange", sync);
     sync();
     return () => document.removeEventListener("visibilitychange", sync);
   }, []);
 
-  const pauseFor = useCallback((reason: string, on: boolean) => {
-    setPauses((p) => (p[reason] === on ? p : { ...p, [reason]: on }));
+  const reportVisible = useCallback((visible: boolean) => {
+    setOffScreen(!visible);
   }, []);
 
-  const reportVisible = useCallback(
-    (visible: boolean) => pauseFor("offscreen", !visible),
-    [pauseFor],
-  );
+  const paused = tabHidden || offScreen;
+  /** ARMÉ : deux visuels disponibles, rotation permise, mouvement permis. */
+  const armed = HERO_ROTATE && secondaryMounted && !reduced && HERO_SLIDE_COUNT > 1;
+  /** IL TOURNE : armé, et ni masqué ni sorti de l'écran. */
+  const running = armed && !paused;
 
-  const markSecondaryReady = useCallback(() => setSecondaryReady(true), []);
+  // --- Rotation automatique, reprenable. ---
+  useEffect(() => {
+    if (!running) return;
+    const wait = remainingRef.current;
+    startedAtRef.current = Date.now();
+    const id = window.setTimeout(() => {
+      // Cycle CONSOMMÉ : la pose suivante repart entière, et le
+      // nettoyage qui suit (déclenché par le changement de scène) ne
+      // doit surtout pas recalculer un reliquat.
+      remainingRef.current = HERO_HOLD_MS;
+      startedAtRef.current = 0;
+      setIndex((i) => (i + 1) % HERO_SLIDE_COUNT);
+      setCycle((c) => c + 1);
+    }, wait);
+    return () => {
+      window.clearTimeout(id);
+      // Cycle consommé ou remis à zéro : le temps restant fait déjà foi.
+      if (startedAtRef.current === 0) return;
+      // Vraie PAUSE : on garde le reste à courir pour reprendre plus tard.
+      remainingRef.current = Math.max(600, wait - (Date.now() - startedAtRef.current));
+    };
+  }, [running, cycle]);
 
-  const paused = useMemo(() => Object.values(pauses).some(Boolean), [pauses]);
-  const userPaused = Boolean(pauses.user);
-
-  /** ARMÉ : deux visuels décodés, rotation permise, mouvement permis. */
-  const armed = HERO_ROTATE && secondaryReady && !reduced && HERO_SLIDE_COUNT > 1;
-
-  /** Choix manuel : même fondu, pose neuve, rien d'autre. */
+  // --- Choix manuel : même fondu, minuteur remis à zéro, rien d'autre. ---
   const select = useCallback((next: number) => {
+    remainingRef.current = HERO_HOLD_MS;
+    startedAtRef.current = 0;
     setIndex(((next % HERO_SLIDE_COUNT) + HERO_SLIDE_COUNT) % HERO_SLIDE_COUNT);
-  }, []);
-
-  /** Fin de pose CSS : la scène suivante. */
-  const advance = useCallback(() => {
-    setIndex((i) => (i + 1) % HERO_SLIDE_COUNT);
-  }, []);
-
-  const togglePause = useCallback(() => {
-    setPauses((p) => ({ ...p, user: !p.user }));
+    setCycle((c) => c + 1);
   }, []);
 
   const value = useMemo<HeroSlidesValue>(
@@ -133,28 +174,11 @@ export function HeroSlidesProvider({ children }: { children: ReactNode }) {
       holdMs: HERO_HOLD_MS,
       armed,
       paused,
-      userPaused,
-      secondaryReady,
+      secondaryMounted,
       select,
-      advance,
-      togglePause,
-      pauseFor,
       reportVisible,
-      markSecondaryReady,
     }),
-    [
-      index,
-      armed,
-      paused,
-      userPaused,
-      secondaryReady,
-      select,
-      advance,
-      togglePause,
-      pauseFor,
-      reportVisible,
-      markSecondaryReady,
-    ],
+    [index, armed, paused, secondaryMounted, select, reportVisible],
   );
 
   return <HeroSlidesContext.Provider value={value}>{children}</HeroSlidesContext.Provider>;
