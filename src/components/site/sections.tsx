@@ -3,19 +3,7 @@
 import type { ComponentType, CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-// `getImageProps` sert l'art direction du hero par `<picture>` : c'est le
-// seul moyen de ne télécharger QUE le format utile (portrait sur mobile,
-// paysage sur grand écran) tout en gardant l'optimiseur Next.
-import Image, { getImageProps } from "next/image";
-// Photographie « corniche dorée » : un SUV gris perle sur la corniche de
-// Rabat-Salé au coucher du soleil — kasbah blanche et palmiers derrière.
-// L'ancienne photographie « arche mauresque » reste archivée dans
-// public/ (hero-original-backup-wide.jpg / hero-original-backup-mobile.jpg
-// + les fichiers hero-arche-* d'origine, intacts) : pour restaurer
-// l'ancien hero, il suffit de repointer ces deux imports et les deux
-// `background-image` de `.hero-media` (globals.css).
-import heroCornicheMobile from "@public/hero-corniche-mobile-hd.jpg";
-import heroCornicheDesktop from "@public/hero-corniche-wide-hd.jpg";
+import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
 // véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
@@ -93,6 +81,7 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { useAutoAdvanceRail, stepRail } from "@/components/site/use-auto-advance-rail";
 import { useHeroParallax } from "@/components/site/use-hero-parallax";
+import { HeroBackdrop } from "@/components/site/hero-backdrop";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
@@ -200,6 +189,13 @@ function BrandSignature({
 // (globals.css) : le véhicule passe à gauche, le texte se cale à
 // droite — la hiérarchie de lecture reste identique.
 //
+// DEPUIS LA REFONTE « double fond » : DEUX photographies du même
+// univers (même heure dorée, même étalonnage, même réserve de ciel)
+// alternent en fondu enchaîné lent — visuel 01 « corniche dorée »
+// (la photographie historique, inchangée), visuel 02 « route
+// côtière ». Le contenu du héros, lui, ne joue son entrée QU'UNE
+// FOIS : seul le fond change ensuite (voir hero-backdrop.tsx).
+//
 // La photographie est PERMANENTE, et cela repose sur TROIS
 // garanties qui ne dépendent ni l'une ni l'autre du même mécanisme :
 //   1. art direction par `<picture>` — un seul fichier par format ;
@@ -210,26 +206,32 @@ function BrandSignature({
 // Le voile directionnel (globals.css) n'assombrit que le côté du
 // texte : le véhicule et la kasbah gardent toute leur lumière.
 // ============================================================
-const HERO_ALT =
-  "Au coucher du soleil sur la corniche de Rabat-Salé, un SUV compact gris perle garé face à l'océan Atlantique — remparts dorés, maisons blanches de la kasbah et palmiers en arrière-plan";
-
-/** Art direction : un seul visuel téléchargé selon le format. */
-function heroImageSources() {
-  const common = { alt: HERO_ALT, sizes: "100vw", quality: 74 };
-  const desktop = getImageProps({ ...common, src: heroCornicheDesktop });
-  const mobile = getImageProps({ ...common, src: heroCornicheMobile });
-  return {
-    desktop: desktop.props.srcSet,
-    mobile: mobile.props.srcSet,
-    mobileFallback: mobile.props.src,
-  };
-}
+/* Les deux photographies, l'art direction `<picture>`, le fondu
+   enchaîné et l'indicateur vivent dans `HeroBackdrop` — un composant
+   STRICTEMENT interne au héros (src/components/site/hero-backdrop.tsx).
+   Ne rien importer d'autre ici : le contenu du héros ne doit jamais
+   remonter de rendu quand le fond change. */
 
 export function Hero() {
   const { t } = useI18n();
-  /* 26 px de débattement : la profondeur se sent, elle ne se voit pas. */
+  /* Parallaxe du héros, en un seul endroit :
+       · 26 px de débattement au DÉFILEMENT — la profondeur se sent,
+         elle ne se voit pas ;
+       · 14 px de débattement au POINTEUR (desktop à pointeur fin
+         uniquement, jamais au doigt, jamais sous mouvement réduit).
+     Le hook n'écrit que des variables CSS, une fois par frame. */
   const parallaxRef = useHeroParallax<HTMLElement>(26);
-  const sources = heroImageSources();
+  /* SÉQUENCE D'OUVERTURE — un seul récit, joué UNE fois :
+       0 ms   la photographie se révèle et se dépose (hero-plate-in +
+              arc-settle, globals.css) ;
+       180 ms l'offre et le territoire (eyebrow) ;
+       280 ms le titre — il monte et la lettre se pose ;
+       420 ms AHMEDREDCAR, puis son filet de signature (500 ms) ;
+       560 ms la phrase de soutien ;
+       680 ms le CTA, en dernier : fondu + 4 % d'échelle, aucun rebond ;
+       820 ms les trois preuves.
+     Le décalage est porté par `--d` ; les durées et les courbes vivent
+     dans `.hero-rise` / `.arc-title-rise` (globals.css). */
   const delay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
 
   return (
@@ -237,47 +239,13 @@ export function Hero() {
       ref={parallaxRef}
       className="hero relative isolate flex min-h-[600px] flex-col overflow-hidden bg-[#2e2618] text-white sm:min-h-[580px] lg:min-h-[640px] xl:min-h-[700px]"
     >
-      {/* Photographie — permanente. Le conteneur porte la parallaxe ET la
-          photo peinte, le cadre intérieur porte la pose d'ouverture puis
-          sa respiration : les mouvements ne se marchent jamais dessus. */}
-      <div className="hero-media">
-        <picture>
-          <source media="(min-width: 1024px)" srcSet={sources.desktop} sizes="100vw" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={sources.mobileFallback}
-            srcSet={sources.mobile}
-            sizes="100vw"
-            alt={HERO_ALT}
-            width={896}
-            height={1200}
-            decoding="async"
-            fetchPriority="high"
-            loading="eager"
-            /* Cadrage COMPOSÉ (jamais « center » générique) :
-               · téléphone (portrait) : ancrage à 78 % — le SUV et la
-                 kasbah tiennent la bande basse, entiers, la coupe est
-                 prise sur l'excédent de ciel ;
-               · desktop (paysage) : ancrage à 72 % — le véhicule reste
-                 posé sur la route quel que soit le ratio de l'écran,
-                 l'excédent de ciel part en premier. */
-            className="hero-media__frame absolute inset-0 h-full w-full object-cover object-[50%_78%] lg:object-[50%_72%]"
-          />
-        </picture>
-      </div>
-
-      {/* Voile directionnel — il n'assombrit que là où le texte vit :
-          vertical sur mobile (texte sur le ciel, véhicule préservé en
-          bas), latéral à partir de lg (colonne de lecture à gauche —
-          à droite en RTL — le véhicule garde sa lumière dorée). */}
-      <div className="hero-scrim absolute inset-0" aria-hidden="true" />
-      {/* Vignette — elle ferme les quatre coins sans assombrir le centre :
-          c'est ce qui donne à la photographie son cadrage de cinéma. */}
-      <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
-      {/* Aucun fondu blanc en bas du héros — la carte de réservation
-          flotte directement sur la photographie. La transition hero →
-          réservation est portée par la carte elle-même (fond ivoire,
-          ombre douce, bordure subtile), pas par un dégradé artificiel. */}
+      {/* Photographie — permanente, et désormais DOUBLE : deux visuels
+          du même univers qui alternent en fondu enchaîné lent. Le
+          conteneur porte la parallaxe ET la photo peinte, chaque plaque
+          porte son fondu, le cadre intérieur porte la pose d'ouverture
+          puis sa respiration : les mouvements ne se marchent jamais
+          dessus, et le contenu ci-dessous n'est JAMAIS remonté. */}
+      <HeroBackdrop />
 
       {/* Contenu — composition asymétrique premium :
           · MOBILE : bloc centré dans la hauteur restante, hiérarchie
@@ -287,13 +255,13 @@ export function Hero() {
             (gauche en FR, droite en AR grâce aux classes logiques et au
             miroir de la photo), largeur bornée à ~600 px — le véhicule
             occupe la moitié dominante du cadre, jamais recouvert. */}
-      <div className="relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px]">
+      <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px]">
         <div className="flex w-full flex-1 flex-col items-center justify-center text-center lg:max-w-[600px] lg:items-start lg:text-start xl:max-w-[640px]">
           {/* Eyebrow — l'offre et le territoire en une ligne : ce que
               propose l'agence, et où, avant même le titre. */}
           <p
             className="hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
-            style={delay(60)}
+            style={delay(180)}
           >
             <span className="h-[2px] w-5 shrink-0 bg-red-lift/90" aria-hidden="true" />
             {t.hero.eyebrow}
@@ -304,26 +272,26 @@ export function Hero() {
               se pose, la lettre se met en place. */}
           <h1
             className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,2.9rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
-            style={{ "--d": "140ms" } as CSSProperties}
+            style={{ "--d": "280ms" } as CSSProperties}
           >
             {t.hero.immersive.title}
           </h1>
 
           {/* Signature de marque — AHMEDREDCAR et sa devise, juste sous
               le titre : la marque se lit avant le texte de soutien. */}
-          <BrandSignature night className="hero-rise mt-4 lg:hidden" style={delay(200)} />
+          <BrandSignature night className="hero-rise mt-4 lg:hidden" style={delay(420)} />
           <BrandSignature
             night
             align="start"
             className="hero-rise mt-4 hidden lg:inline-flex"
-            style={delay(200)}
+            style={delay(420)}
           />
 
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
           <span
             className="hero-rise mt-5 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:w-20"
-            style={delay(250)}
+            style={delay(500)}
             aria-hidden="true"
           >
             <span className="h-full flex-1 bg-red" />
@@ -335,7 +303,7 @@ export function Hero() {
               directionnel et à une ombre portée discrète. */}
           <p
             className="hero-rise mt-4 max-w-[38ch] text-[14px] font-medium leading-relaxed text-white/88 [text-shadow:0_1px_14px_rgba(0,0,0,0.38)] sm:mt-5 sm:text-[15px] lg:max-w-[42ch]"
-            style={delay(300)}
+            style={delay(560)}
           >
             {t.hero.subtitle}
           </p>
@@ -345,8 +313,8 @@ export function Hero() {
               réservation), épaulé d'un lien secondaire discret vers la
               flotte. Jamais deux boutons de même poids. */}
           <div
-            className="hero-rise mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-4 lg:justify-start"
-            style={delay(370)}
+            className="hero-rise hero-rise--cta mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-4 lg:justify-start"
+            style={delay(680)}
           >
             <Link
               href="#reservation"
@@ -377,7 +345,7 @@ export function Hero() {
               sous la carte de réservation, juste en dessous. */}
           <ul
             className="hero-rise mt-7 hidden flex-wrap items-center gap-x-5 gap-y-2 sm:flex lg:mt-8"
-            style={delay(440)}
+            style={delay(820)}
           >
             {t.hero.immersive.trust.map((item) => (
               <li
