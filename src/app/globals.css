@@ -1599,9 +1599,8 @@
          un dégradé vertical léger pour l'en-tête et l'assise basse.
      Le véhicule et la kasbah gardent leur lumière dorée. */
   .hero-scrim {
-    /* Le voile suit le visuel actif, au même rythme que le fondu : le
-       visuel 02 est déjà très sombre, il n'a pas besoin d'être voilé. */
-    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
+    /* Le voile suit le visuel actif, au même rythme que le fondu. */
+    transition: opacity var(--hero-fade, 1600ms) cubic-bezier(0.45, 0, 0.55, 1);
   }
   /* Scène 02 (studio noir) : le voile se retire presque entièrement —
      la photographie est DÉJÀ sombre, la voiler deux fois la salirait.
@@ -2197,6 +2196,91 @@
     animation-duration: 0.9s;
   }
 
+  /* Offre du hero : un verre d'encre discret, avec l'accent rouge de la
+     marque. Seule l'opacité et la transformation entrent en mouvement. */
+  .hero-promotion {
+    border: 1px solid rgba(255, 255, 255, 0.19);
+    padding: 11px 12px;
+    background: rgba(8, 8, 10, 0.76);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 14px 34px rgba(0, 0, 0, 0.24);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    /* Sans prise en charge des animations, l'offre reste visible et utilisable. */
+    opacity: 1;
+    transform: none;
+    animation: hero-promotion-rise 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both;
+  }
+  .hero-promotion__amount {
+    display: inline-block;
+    color: var(--color-red-photo);
+    font-family: var(--font-hero);
+    font-size: clamp(2.25rem, 11vw, 3rem);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.055em;
+    white-space: nowrap;
+    text-shadow: 0 2px 14px rgba(8, 8, 10, 0.55);
+    transform-origin: center;
+    animation: hero-promotion-emphasis 620ms cubic-bezier(0.16, 1, 0.3, 1)
+      calc(var(--d, 0ms) + 100ms) both;
+  }
+  .hero-promotion__divider {
+    width: 1px;
+    height: 52px;
+    flex: 0 0 1px;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      rgba(239, 69, 85, 0.62) 22%,
+      rgba(239, 69, 85, 0.62) 78%,
+      transparent
+    );
+  }
+  .hero-promotion__headline {
+    color: var(--color-ivory);
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+  }
+  [dir="rtl"] .hero-promotion__headline {
+    letter-spacing: 0;
+  }
+  .hero-promotion__terms {
+    margin-top: 3px;
+    color: rgba(250, 250, 250, 0.9);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .hero-promotion__direct {
+    margin-top: 2px;
+    color: var(--color-on-night-soft);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  @media (min-width: 640px) {
+    .hero-promotion {
+      padding: 13px 16px;
+    }
+    .hero-promotion__divider {
+      height: 58px;
+    }
+    .hero-promotion__headline {
+      font-size: 0.75rem;
+    }
+    .hero-promotion__terms {
+      font-size: 0.8rem;
+    }
+    .hero-promotion__direct {
+      font-size: 0.75rem;
+    }
+  }
+
   /* Titre cinématographique : l'apparition ne se contente pas d'un
      déplacement — la lettre se POSE (l'interlettre se resserre sur sa
      valeur de repos) pendant que le bloc monte et se révèle. Une seule
@@ -2254,8 +2338,8 @@
   }
 
   /* ------------------------------------------------------------
-     DOUBLE FOND — deux plaques superposées, une seule visible.
-     La transition est un FONDU ET RIEN D'AUTRE : 1,2 s d'opacité
+     DOUBLE FOND — deux plaques superposées en fondu croisé.
+     La transition est un FONDU ET RIEN D'AUTRE : 1,6 s d'opacité
      (donc GPU), aucun glissement, aucun zoom de transition, aucune
      bascule de mise en page. Le contenu du hero ne bouge pas d'un
      pixel pendant le changement — zéro CLS.
@@ -2271,26 +2355,16 @@
     background-size: cover;
     background-position: center 78%;
     background-repeat: no-repeat;
-    /* La DURÉE DU FONDU vient du JS (`HERO_FADE_MS`, hero-slides.tsx),
-       posée sur le héros en variable CSS : une seule valeur pour la
-       photographie, le voile et le texte — ils ne peuvent pas se
-       désaccorder. Le repli 1400 ms couvre le rendu serveur. */
-    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
+    /* Une valeur partagée avec le voile ; le fondu reste indépendant
+       de toutes les animations du contenu. Le repli couvre le rendu SSR. */
+    transition: opacity var(--hero-fade, 1600ms) cubic-bezier(0.45, 0, 0.55, 1);
     will-change: opacity;
   }
   .hero-plate[data-active="true"] {
     opacity: 1;
   }
-  /* ENTRÉE — étape 1 de la séquence d'ouverture : la photographie se
-     révèle (0,85 s) pendant que le cadre se dépose. Elle démarre à 0,45
-     d'opacité, jamais à zéro : le premier écran n'est jamais vide, et
-     la mesure du LCP n'est pas repoussée. */
-  .hero-plate--01[data-active="true"] {
-    animation: hero-plate-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
-  /* La seconde plaque n'a de photographie QUE lorsqu'elle est montée
-     (après le chargement de la page) : elle ne dispute jamais la bande
-     passante au premier écran. */
+  /* Le premier visuel est peint dès le rendu serveur : il n'attend pas
+     le montage différé de l'image de fond secondaire. */
   .hero-plate--01[data-mounted="true"] {
     background-image: url("/hero-bg-01-mobile.jpg");
     background-image: image-set(url("/hero-bg-01-mobile.webp") type("image/webp"), url("/hero-bg-01-mobile.jpg") type("image/jpeg"));
@@ -2300,6 +2374,7 @@
   .hero-plate--02 {
     background-position: center center;
   }
+  /* Le second fichier n'est demandé qu'après le rendu initial et le chargement différé. */
   .hero-plate--02[data-mounted="true"] {
     background-image: url("/hero-bg-02-mobile.jpg");
     background-image: image-set(url("/hero-bg-02-mobile.webp") type("image/webp"), url("/hero-bg-02-mobile.jpg") type("image/jpeg"));
@@ -2347,11 +2422,8 @@
         scale(1.1) scaleX(-1);
     }
   }
-  /* Pose initiale de la photographie : elle se « dépose » très
-     légèrement à l'ouverture, puis une respiration de 32 s prend le
-     relais — c'est elle qui empêche le premier écran d'être une image
-     fixe posée là (Ken Burns : 3 % d'échelle, jamais plus). Le
-     défilement reste prioritaire : il s'applique au conteneur, la
+  /* Pose initiale limitée à 2 %, puis respiration de 1,8 % très lente.
+     Le défilement reste prioritaire : il s'applique au conteneur, la
      respiration au cadre, les deux ne se rencontrent jamais. */
   .hero-media__frame {
     animation:
@@ -2390,67 +2462,9 @@
   }
 
   /* ------------------------------------------------------------
-     TEXTE DES SCÈNES — chaque photographie a SES informations, et
-     elles changent EXACTEMENT avec elle (même index, hero-slides.tsx).
-       · 01 « corniche dorée »  → le voyage, la sérénité ;
-       · 02 « signature rouge » → le luxe automobile.
-     LES DEUX SCÈNES OCCUPENT LA MÊME CELLULE DE GRILLE. La hauteur
-     réservée est donc celle de la plus haute, en permanence : au
-     changement, ni le titre ni le bouton de réservation ne bougent
-     d'un pixel (zéro CLS — c'est la condition d'une transition qui
-     paraît « professionnelle » plutôt que sautillante).
-     CHORÉGRAPHIE — la scène qui part s'efface d'abord (520 ms, sans
-     retard), la photographie s'installe, puis la nouvelle se pose
-     (`--enter`, décalé de 380 / 460 / 540 ms selon le bloc : titre,
-     phrase, garanties). Le croisement se LIT, il ne clignote pas.
-     `visibility` sort la scène inactive de l'ordre de tabulation ET de
-     l'arbre d'accessibilité : un lecteur d'écran n'entend jamais les
-     deux textes à la fois.
-     ------------------------------------------------------------ */
-  .hero-copy {
-    display: grid;
-    /* Une seule cellule : toutes les scènes s'y superposent. */
-    grid-template-areas: "scene";
-  }
-  .hero-copy__layer {
-    grid-area: scene;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translate3d(0, 12px, 0);
-    transition:
-      opacity 520ms cubic-bezier(0.4, 0, 0.2, 1),
-      transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
-      visibility 0s linear 520ms;
-    will-change: opacity, transform;
-  }
-  .hero-copy__layer[data-active="true"] {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition-delay: var(--enter, 380ms), var(--enter, 380ms), 0s;
-  }
-  @media (min-width: 1024px) {
-    .hero-copy__layer {
-      align-items: flex-start;
-    }
-  }
-  /* La scène qui n'est pas au premier écran arrive DÉJÀ POSÉE : elle
-     ne rejoue pas l'ouverture du héros (montée du titre, interlettre
-     qui se resserre), sinon le changement de scène redeviendrait une
-     animation d'entrée. Seul le fondu la porte. */
-  .hero-copy__layer[data-entrance="false"] .hero-rise,
-  .hero-copy__layer[data-entrance="false"] .arc-title-rise {
-    animation: none;
-  }
-
-  /* ------------------------------------------------------------
      INDICATEUR DE VISUEL — deux repères, pas un carrousel.
      Il dit seulement « il y a un second visuel ». Le rouge de la
-     charte n'y tient qu'un filet de 2 px qui progresse pendant la
-     durée d'affichage : c'est le seul rouge animé du premier écran.
+     charte n'y tient qu'un filet de 2 px, simple repère de progression.
      ------------------------------------------------------------ */
   .hero-dots__count {
     font-size: 10px;
@@ -2473,6 +2487,10 @@
     border: 0;
     background: none;
     cursor: pointer;
+  }
+  .hero-dot:disabled {
+    cursor: wait;
+    opacity: 0.6;
   }
   .hero-dot__track {
     position: relative;
@@ -3117,16 +3135,15 @@
 
 @keyframes arc-settle {
   from {
-    transform: scale(1.045);
+    transform: scale(1.02);
   }
   to {
     transform: scale(1);
   }
 }
 
-/* Respiration de la photographie de hero : trois pour cent d'échelle en
-   trente-deux secondes, en aller-retour. À cette vitesse, personne ne
-   « voit » le mouvement — on voit seulement que l'image est vivante. */
+/* Respiration de la photo du hero : 1,8 % sur 60 s, en aller-retour,
+   presque imperceptible et sans mouvement continu perceptible. */
 @keyframes arc-breathe {
   from {
     transform: scale(1);
@@ -3148,14 +3165,25 @@
   }
 }
 
-/* Ouverture de la photographie : un voile qui se lève, pas un
-   apparition — elle commence déjà visible. */
-@keyframes hero-plate-in {
+/* Promotion : entrée unique, courte et sans rebond. Le pourcentage
+   se pose légèrement à part, puis reste immobile. */
+@keyframes hero-promotion-rise {
   from {
-    opacity: 0.45;
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
   }
   to {
     opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes hero-promotion-emphasis {
+  from {
+    transform: scale(0.98);
+  }
+  to {
+    transform: scale(1);
   }
 }
 
@@ -3412,11 +3440,10 @@
   /* HERO — mouvement réduit : la photographie ne respire plus (aucun
      Ken Burns), le fond ne se déplace plus, le contenu reste posé et
      parfaitement lisible. La rotation automatique, elle, n'est même
-     pas démarrée (hero-backdrop.tsx). Le visuel reste changeable à la
+     pas démarrée (hero-slides.tsx). Le visuel reste changeable à la
      main par l'indicateur : la fonctionnalité est préservée, seul le
      mouvement disparaît. */
   .hero-media__frame,
-  .hero-plate--01[data-active="true"],
   .hero-dot__fill {
     animation: none !important;
   }
@@ -3431,15 +3458,12 @@
     transform: none !important;
     opacity: 1 !important;
   }
-  /* Les scènes de texte se croisent quand même (l'indicateur reste
-     utilisable à la main), mais sans glissement et en un fondu court :
-     l'information change, le mouvement disparaît. */
-  .hero-copy__layer {
+  /* Le contenu du Hero reste visible sans animation d'entrée. */
+  .hero-promotion,
+  .hero-promotion__amount {
+    animation: none !important;
+    opacity: 1 !important;
     transform: none !important;
-    transition: opacity 240ms linear, visibility 0s linear 240ms;
-  }
-  .hero-copy__layer[data-active="true"] {
-    transition: opacity 240ms linear, visibility 0s linear 0s;
   }
 }
 
