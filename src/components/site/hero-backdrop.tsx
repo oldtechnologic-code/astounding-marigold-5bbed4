@@ -11,8 +11,10 @@ import { getImageProps } from "next/image";
 //      inchangée (copie à l'octet près de hero-corniche-*-hd.jpg,
 //      eux-mêmes conservés dans public/, ainsi que
 //      hero-original-corniche-*.jpg et les hero-arche-* d'origine).
-// 02 — « route côtière » : même véhicule, même heure dorée, même
-//      étalonnage, réserve de ciel à l'identique.
+// 02 — « signature rouge » : le visuel `thecar.jpg` fourni par la
+//      marque (studio sombre, aile et jante en lumière rasante),
+//      recadré ici en 16/9 desktop et en portrait 896 × 1200 mobile
+//      depuis le master 2160 × 3840 (conservé : hero-source-thecar.jpg).
 // RIEN N'A ÉTÉ DÉTRUIT — tous les visuels historiques du hero restent
 // dans public/, intacts et servables :
 //   · hero-corniche-wide-hd.jpg / hero-corniche-mobile-hd.jpg (hero
@@ -33,7 +35,7 @@ import bg02Mobile from "@public/hero-bg-02-mobile.jpg";
 import bg02Desktop from "@public/hero-bg-02-wide.jpg";
 
 /** Temps d'affichage d'un visuel avant le fondu (ms) — lent, premium. */
-const HOLD_MS = 7000;
+const HOLD_MS = 11000;
 /* Le fondu enchaîné dure 1,2 s — il est déclaré une seule fois, dans
    `.hero-plate` (globals.css) : le JS ne pilote que l'état actif. */
 
@@ -51,8 +53,8 @@ const HERO_BACKDROPS = [
     label: "02",
     mobile: bg02Mobile,
     desktop: bg02Desktop,
-    // Second plan décoratif : la scène est déjà décrite par le premier
-    // visuel (même lieu, même véhicule). Un alt vide évite de doubler
+    // Second plan décoratif : le premier visuel porte déjà la
+    // description de la scène. Un alt vide évite de doubler
     // l'annonce au lecteur d'écran.
     alt: "",
   },
@@ -226,7 +228,11 @@ export function HeroBackdrop() {
                        sur l'excédent de ciel ;
                      · desktop (paysage) : ancrage à 72 % — le véhicule
                        reste posé sur la route quel que soit le ratio. */
-                  className="hero-media__frame absolute inset-0 h-full w-full object-cover object-[50%_78%] lg:object-[50%_72%]"
+                  className={`hero-media__frame absolute inset-0 h-full w-full object-cover ${
+                    i === 1
+                      ? "object-[50%_50%] lg:object-[50%_50%]"
+                      : "object-[50%_78%] lg:object-[50%_72%]"
+                  }`}
                 />
               </picture>
             </div>
@@ -238,7 +244,11 @@ export function HeroBackdrop() {
           vertical sur mobile (texte sur le ciel, véhicule préservé en
           bas), latéral à partir de lg (colonne de lecture à gauche —
           à droite en RTL — le véhicule garde sa lumière dorée). */}
-      <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+      <div
+        className="hero-scrim absolute inset-0"
+        data-plate={HERO_BACKDROPS[index].label}
+        aria-hidden="true"
+      />
       {/* Vignette — elle ferme les quatre coins sans assombrir le centre :
           c'est ce qui donne à la photographie son cadrage de cinéma. */}
       <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />

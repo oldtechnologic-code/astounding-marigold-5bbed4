@@ -29,7 +29,7 @@ import { useEffect, useRef } from "react";
  *
  * @param max Travel maximal de défilement en pixels (défaut 26).
  */
-export function useHeroParallax<T extends HTMLElement>(max = 26) {
+export function useHeroParallax<T extends HTMLElement>(max = 18) {
   const ref = useRef<T | null>(null);
 
   useEffect(() => {
@@ -45,7 +45,7 @@ export function useHeroParallax<T extends HTMLElement>(max = 26) {
       ? window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches
       : false;
     /** Débattement du pointeur : la moitié de celui du défilement. */
-    const POINTER_MAX = 14;
+    const POINTER_MAX = 6;
 
     let frame = 0;
     let visible = true;
