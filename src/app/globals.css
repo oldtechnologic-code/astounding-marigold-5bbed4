@@ -1,71 +1,6 @@
 @import "tailwindcss";
 
 /* ============================================================
-   POLICES AUTO-HÉBERGÉES — « ATLANTIC NOIR »
-   ------------------------------------------------------------
-   Deux familles variables, pas une troisième (OFL, via
-   @fontsource-variable, copiées dans public/fonts/) :
-     · Manrope 200-800 — latin (FR/EN), tout le site ;
-     · Cairo 200-1000  — arabe + latin (chiffres occidentaux et noms
-       de véhicules restent DANS Cairo en mode AR : aucune rupture de
-       hauteur d'oeil dans une chaîne mixte).
-   font-display: swap partout ; unicode-range par sous-ensemble, donc
-   un visiteur FR ne télécharge JAMAIS Cairo, et inversement.
-   Les faces « Fallback » sont métriquement ajustées sur Arial
-   (x-height, ascent, descent mesurés au navigateur —
-   scripts/measure-font-fallbacks.mjs) : le swap ne déplace aucune
-   ligne (CLS 0).
-   ============================================================ */
-@font-face {
-  font-family: "Manrope";
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: swap;
-  src: url("/fonts/manrope-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Manrope Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Roboto"),
-    local("Liberation Sans");
-  size-adjust: 98.2%;
-  ascent-override: 109%;
-  descent-override: 30.6%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: "Cairo";
-  font-style: normal;
-  font-weight: 200 1000;
-  font-display: swap;
-  src: url("/fonts/cairo-arabic-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0898-08E1,
-    U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF,
-    U+FE70-FE74, U+FE76-FEFC;
-}
-@font-face {
-  font-family: "Cairo";
-  font-style: normal;
-  font-weight: 200 1000;
-  font-display: swap;
-  src: url("/fonts/cairo-latin-wght-normal.woff2") format("woff2-variations");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
-    U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Cairo Fallback";
-  src: local("Arial"), local("Helvetica Neue"), local("Roboto"),
-    local("Liberation Sans");
-  size-adjust: 92.7%;
-  ascent-override: 140.2%;
-  descent-override: 61.5%;
-  line-gap-override: 0%;
-}
-
-/* ============================================================
    Ahmed Red Cars — Design System « Showroom »
    ------------------------------------------------------------
    Le smartphone est la cible primaire (320 / 360 / 390 / 430).
@@ -123,32 +58,22 @@
    ============================================================ */
 
 @theme {
-  /* --- Typographie — « ATLANTIC NOIR » : DEUX familles, pas trois ---
-     Manrope (variable) porte TOUT le latin ; Cairo (variable) porte
-     l'arabe. Les faces sont déclarées plus haut (@font-face auto-
-     hébergés) avec leur fallback métrique « … Fallback », d'où
-     l'absence de saut de mise en page au swap. */
-  --font-sans: "Manrope", "Manrope Fallback", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Manrope", "Manrope Fallback", system-ui, "Segoe UI", Roboto, sans-serif;
-  /* Le hero n'a plus de famille à part : Manrope 700, casse de phrase,
-     suffit à porter le titre. --font-hero reste un alias pour que les
-     classes existantes (.font-hero) héritent sans casse. */
-  --font-hero: "Manrope", "Manrope Fallback", system-ui, "Segoe UI", Roboto, sans-serif;
-  --font-arabic: "Cairo", "Cairo Fallback", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  /* --- Typographie --- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Archivo : réservé aux TITRES PRINCIPAUX (hero, bannières de page).
+     Un seul rôle, donc une seule famille à charger : grotesque large,
+     très gras, qui donne au hero son poids cinématographique sans
+     toucher au reste de la hiérarchie. */
+  --font-hero: "Archivo", "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Marque : UN seul rouge, utilisé avec intention ---
-     Le logo officiel échantillonne #FF011B (teinte 359,6°) : beaucoup
-     trop lumineux pour porter du texte blanc (3,98:1). --color-red en
-     garde EXACTEMENT la teinte, descendue à la clarté qui passe AA avec
-     du texte blanc (5,02:1) — c'est le rouge du logo, rendu utilisable.
-     Rôles stricts : point final du H1, pastille-flèche du CTA principal,
-     boutons d'envoi de réservation, états actifs/sélectionnés, petits
-     badges. Jamais de mot rouge sur photographie. */
-  --color-red: #d91f2a;          /* Rouge signal — action uniquement (5,02:1 avec blanc) */
-  --color-red-deep: #7e1220;     /* Rouge profond — focus rings, étape active, survol */
-  --color-red-lift: #f0a3ad;     /* (hérité) accent bordeaux levé sur fonds d'encre */
-  --color-red-photo: #ef4555;    /* (hérité) rouge monté pour écrire SUR photographie */
-  --color-red-true: #d91f2a;     /* Filets, points, marques de signature */
+  /* --- Marque : le bordeaux, par rôle --- */
+  --color-red: #801222;          /* Bordeaux satiné — actions, CTA, états actifs, liens */
+  --color-red-deep: #5e0c18;     /* Bordeaux profond — survol, eyebrow sur clair */
+  --color-red-lift: #f0a3ad;     /* Bordeaux levé — accent sur fonds d'encre */
+  --color-red-photo: #ef4555;    /* Le rouge du thème, monté pour écrire SUR PHOTOGRAPHIE */
+  --color-red-true: #801222;     /* Filets, points, marques de signature */
   --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
   /* --- Or champagne : exclusivité, décor uniquement --- */
@@ -162,23 +87,15 @@
      posée en rgba() au plus près de son usage, jamais comme un jeton
      de couleur supplémentaire. */
 
-  /* --- Fondations d'encre — « ATLANTIC NOIR » : encre CHAUDE ---
-     Le noir bleuté (#08080a) appartenait au registre « studio froid » ;
-     l'encre devient chaude (#0B0908 → #16110F) pour s'accorder à l'heure
-     dorée marocaine des photographies. */
-  --color-ink: #0b0908;          /* Ink — scène principale, barre de marque */
-  --color-ink-2: #16110f;        /* Ink 2 — surfaces d'encre chaude */
-  --color-graphite: #16110f;     /* (alias hérité) surfaces d'encre */
-  --color-charcoal: #1d1714;     /* Charcoal — cartes sur encre */
-  --color-smoke: #2a221d;        /* Filets sur encre */
-  /* Sable : le seul « or » restant — eyebrow du hero, lattice zellige.
-     Jamais de texte sable sur fond clair. */
-  --color-sand: #c9a66b;
-  --color-sand-deep: #8a6b34;    /* 4,62:1 sur ivoire — seul sable qui écrit sur clair */
+  /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
+  --color-ink: #08080a;          /* Black — scène principale */
+  --color-graphite: #101014;     /* Graphite — surfaces d'encre */
+  --color-charcoal: #1a1a1f;     /* Charcoal — cartes sur encre */
+  --color-smoke: #26262c;        /* Filets sur encre */
 
-  /* --- Fondations claires — ivoire chaud, interface --- */
-  --color-ivory: #f7f2ea;        /* Ivory — texte sur encre, surfaces d'interface */
-  --color-warm-white: #f7f2ea;   /* Encarts et sous-surfaces sur blanc */
+  /* --- Fondations claires — échelle neutre, plus de beige/crème --- */
+  --color-ivory: #fafafa;        /* Off-white — texte sur encre, encarts */
+  --color-warm-white: #fafafa;   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
   --color-background: #ffffff;      /* fond unique de toutes les sections */
@@ -190,7 +107,7 @@
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
   --color-input: #d4d4d8;
-  --color-ring: #7e1220;
+  --color-ring: #801222;
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
   --color-on-night: #fafafa;
@@ -203,7 +120,6 @@
 
   /* --- États (teintes sourdes, jamais agressives) --- */
   --color-ok: #1f7449;
-  --color-success: #2e9e6b;      /* point de disponibilité en direct — et rien d'autre */
   --color-ok-bg: #e8f2ec;
   --color-ok-border: #cbe1d4;
   --color-info: #33556b;
@@ -295,19 +211,13 @@
   /* Satin du bouton rouge : un très léger relief haut → bas. */
   --satin-primary:
     linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, #e2333e 0%, #d91f2a 48%, #b81722 100%);
+    linear-gradient(180deg, #8b1425 0%, #801222 48%, #6d0f1d 100%);
   --satin-primary-hover:
     linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, #c91925 0%, #b81722 48%, #7e1220 100%);
+    linear-gradient(180deg, #7a1120 0%, #6d0f1d 48%, #5e0c18 100%);
 }
 
 :root {
-  /* PEEK DE LA CARTE — combien la carte de réservation entre dans le
-     héros : assez pour que son en-tête ET son premier champ restent
-     au-dessus de la ligne de flottaison (360×800 comme 390×844).
-     Une seule valeur, lue par le héros (padding bas) et par la section
-     de réservation (chevauchement) : elles ne peuvent pas se rater. */
-  --hero-peek: 208px;
   /* Courbe de mouvement partagée : une seule signature temporelle pour
      tous les gestes fins (cartes, liserés, médailles). Sortie douce,
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
@@ -331,7 +241,6 @@
        barre et le lockup restent tels qu'ils étaient. */
     --header-h: 3.75rem; /* 60px */
     --section-y: 2.5rem; /* 40px — tablette */
-    --hero-peek: 224px;
   }
 }
 
@@ -339,7 +248,6 @@
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
     --section-y: 3.5rem; /* 56px — desktop : respiration premium */
-    --hero-peek: 224px;
   }
 }
 
@@ -1628,105 +1536,144 @@
     }
   }
 
+  /* ------------------------------------------------------------
+     VOILE D'EN-TÊTE — le seul contraste du logo.
+     Le logo reste TRANSPARENT : ni pastille, ni cadre, ni carte
+     derrière lui. C'est ce dégradé — et lui seul — qui lui donne son
+     assise. Il n'est donc jamais un rectangle noir : il démarre dense
+     au ras de l'écran puis s'efface complètement sur plus de 130 px,
+     en cinq arrêts, pour que l'œil ne puisse repérer aucune arête.
+     La photographie garde ses couleurs : le voile ne dépasse jamais
+     les deux tiers d'opacité, et seulement sur la première ligne de
+     pixels.
+     ------------------------------------------------------------ */
+  .arc-header__veil {
+    height: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 3.75rem);
+    background-image: linear-gradient(
+      180deg,
+      rgba(8, 8, 10, 0.66) 0%,
+      rgba(8, 8, 10, 0.56) 16%,
+      rgba(8, 8, 10, 0.38) 42%,
+      rgba(8, 8, 10, 0.18) 68%,
+      rgba(8, 8, 10, 0.06) 86%,
+      rgba(8, 8, 10, 0) 100%
+    );
+  }
+  /* Desktop : la lame d'origine, strictement inchangée. */
+  @media (min-width: 1024px) {
+    .arc-header__veil {
+      height: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem);
+      background-image: linear-gradient(
+        180deg,
+        rgba(8, 8, 10, 0.9) 0%,
+        rgba(8, 8, 10, 0.62) 52%,
+        rgba(8, 8, 10, 0) 100%
+      );
+    }
+  }
 
   /* ------------------------------------------------------------
-     HERO — VOILE DE LISIBILITÉ « ATLANTIC NOIR ».
-     UN SEUL voile, IDENTIQUE sur les deux scènes : seules la
-     photographie et la copie changent, jamais l'assise du texte.
-     Trois couches :
-       · haut   : encre 70 % → 0 sur ~160 px — l'en-tête transparent y
-                  prend son contraste (logo, langue, menu) ;
-       · bas    : encre 92 % au bord → 0 à ~45 % de hauteur — la zone
-                  d'action (progression, CTA) et l'assise de la carte ;
-       · teinte : 11 % de --color-red-deep, statique — elle unifie les
-                  deux étalonnages (heure dorée / studio) en UN monde.
-     Le reflet spéculaire de la scène 02 est neutralisé AU CADRAGE
-     (object-position, hero-backdrop.tsx) : rien n'est cuit dans les
-     fichiers ; le dégradé bas mate ce qui en reste.
+     HERO — voile, vignette et contre-jour.
+     Le voile n'est pas un aplat : c'est un dégradé à quatre arrêts,
+     plus dense en haut (sous l'en-tête) et en bas (sous la lame de
+     réservation), et volontairement mince au centre pour que
+     l'architecture et les voitures gardent toute leur matière.
+     La vignette ferme les coins ; le contre-jour redresse le contraste
+     du titre, sans former de tache.
      ------------------------------------------------------------ */
+  /* MOBILE / TABLETTE — le voile d'en-tête (`.arc-header__veil`) prend
+     désormais à sa charge le contraste du logo et de la navigation : le
+     scrim peut donc RENDRE de la lumière à la photographie. Le haut
+     passe de 0,52 à 0,34 (les deux calques se composent : ~0,78 sur la
+     toute première ligne, là où vit le logo, ~0,22 au centre, là où
+     vivent l'arche et le ciel). L'assise basse est allégée elle aussi :
+     les voitures gardent leurs reflets et leurs phares. */
+  /* Voile DIRECTIONNEL de la photographie « corniche dorée ».
+     Le ciel du couchant est clair : le blanc ne s'y lit pas seul. Le
+     voile n'assombrit donc que LÀ OÙ LE TEXTE VIT, jamais le véhicule :
+       · mobile : dégradé vertical — dense sous l'en-tête et sur la
+         bande du titre (le ciel), mince sur le véhicule, raffermi tout
+         en bas pour l'assise de la carte de réservation ;
+       · lg et plus : un dégradé LATÉRAL posé sur la colonne de lecture
+         (gauche en LTR, droite en RTL — la photo y est miroitée), plus
+         un dégradé vertical léger pour l'en-tête et l'assise basse.
+     Le véhicule et la kasbah gardent leur lumière dorée. */
   .hero-scrim {
-    background-image:
-      linear-gradient(
-        180deg,
-        rgba(11, 9, 8, 0.92) 0%,
-        rgba(11, 9, 8, 0.88) 24%,
-        rgba(11, 9, 8, 0.72) 40%,
-        rgba(11, 9, 8, 0.28) 50%,
-        rgba(11, 9, 8, 0) 58%
-      ),
-      linear-gradient(
-        0deg,
-        rgba(11, 9, 8, 0.92) 0%,
-        rgba(11, 9, 8, 0.85) 14%,
-        rgba(11, 9, 8, 0.68) 28%,
-        rgba(11, 9, 8, 0.3) 40%,
-        rgba(11, 9, 8, 0) 52%
-      ),
-      linear-gradient(180deg, rgba(126, 18, 32, 0.11) 0%, rgba(126, 18, 32, 0.11) 100%);
+    /* Le voile suit le visuel actif, au même rythme que le fondu : le
+       visuel 02 est déjà très sombre, il n'a pas besoin d'être voilé. */
+    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  /* Scène 02 (studio noir) : le voile se retire presque entièrement —
+     la photographie est DÉJÀ sombre, la voiler deux fois la salirait.
+     Sur téléphone, le cadrage portrait fait passer le texte sur l'aile
+     rouge (la seule zone claire du visuel) : on garde donc assez de
+     voile pour que le blanc reste lisible. Sur grand écran, la colonne
+     de lecture tombe sur le noir pur du studio : presque rien. */
+  .hero-scrim[data-plate="02"] {
+    opacity: 0.8;
+  }
+  @media (min-width: 1024px) {
+    .hero-scrim[data-plate="02"] {
+      opacity: 0.45;
+    }
+  }
+  .hero-scrim {
+    background-image: linear-gradient(
+      180deg,
+      rgba(24, 18, 10, 0.58) 0%,
+      rgba(24, 18, 10, 0.44) 30%,
+      rgba(24, 18, 10, 0.34) 54%,
+      rgba(24, 18, 10, 0.22) 76%,
+      rgba(24, 18, 10, 0.42) 100%
+    );
   }
   @media (min-width: 1024px) {
     .hero-scrim {
       background-image:
         linear-gradient(
-          180deg,
-          rgba(11, 9, 8, 0.92) 0%,
-          rgba(11, 9, 8, 0.88) 24%,
-          rgba(11, 9, 8, 0.72) 40%,
-          rgba(11, 9, 8, 0.28) 50%,
-          rgba(11, 9, 8, 0) 58%
+          90deg,
+          rgba(22, 16, 9, 0.68) 0%,
+          rgba(22, 16, 9, 0.5) 32%,
+          rgba(22, 16, 9, 0.16) 56%,
+          rgba(22, 16, 9, 0) 72%
         ),
         linear-gradient(
-          0deg,
-          rgba(11, 9, 8, 0.92) 0%,
-          rgba(11, 9, 8, 0.85) 14%,
-          rgba(11, 9, 8, 0.68) 28%,
-          rgba(11, 9, 8, 0.3) 40%,
-          rgba(11, 9, 8, 0) 52%
-        ),
-        /* colonne de lecture calée au début de ligne : voile latéral léger */
-        linear-gradient(90deg, rgba(11, 9, 8, 0.62) 0%, rgba(11, 9, 8, 0) 50%),
-        linear-gradient(180deg, rgba(126, 18, 32, 0.11) 0%, rgba(126, 18, 32, 0.11) 100%);
+          180deg,
+          rgba(22, 16, 9, 0.42) 0%,
+          rgba(22, 16, 9, 0.08) 32%,
+          rgba(22, 16, 9, 0) 58%,
+          rgba(22, 16, 9, 0.26) 100%
+        );
     }
+    /* RTL : la photographie est miroitée (véhicule à gauche), la colonne
+       de lecture passe à droite — le voile latéral suit. */
     [dir="rtl"] .hero-scrim {
       background-image:
         linear-gradient(
-          180deg,
-          rgba(11, 9, 8, 0.92) 0%,
-          rgba(11, 9, 8, 0.88) 24%,
-          rgba(11, 9, 8, 0.72) 40%,
-          rgba(11, 9, 8, 0.28) 50%,
-          rgba(11, 9, 8, 0) 58%
+          270deg,
+          rgba(22, 16, 9, 0.68) 0%,
+          rgba(22, 16, 9, 0.5) 32%,
+          rgba(22, 16, 9, 0.16) 56%,
+          rgba(22, 16, 9, 0) 72%
         ),
         linear-gradient(
-          0deg,
-          rgba(11, 9, 8, 0.92) 0%,
-          rgba(11, 9, 8, 0.85) 14%,
-          rgba(11, 9, 8, 0.68) 28%,
-          rgba(11, 9, 8, 0.3) 40%,
-          rgba(11, 9, 8, 0) 52%
-        ),
-        linear-gradient(270deg, rgba(11, 9, 8, 0.62) 0%, rgba(11, 9, 8, 0) 50%),
-        linear-gradient(180deg, rgba(126, 18, 32, 0.11) 0%, rgba(126, 18, 32, 0.11) 100%);
+          180deg,
+          rgba(22, 16, 9, 0.42) 0%,
+          rgba(22, 16, 9, 0.08) 32%,
+          rgba(22, 16, 9, 0) 58%,
+          rgba(22, 16, 9, 0.26) 100%
+        );
     }
   }
-  /* Vignette : elle ferme les coins sans manger la bande du véhicule. */
+  /* Vignette : elle ferme les coins, jamais le centre — et surtout pas la
+     bande basse où vit le véhicule (0,28 seulement dans l'angle). */
   .hero-vignette {
     background-image: radial-gradient(
       122% 96% at 50% 42%,
-      rgba(11, 9, 8, 0) 46%,
-      rgba(11, 9, 8, 0.08) 70%,
-      rgba(11, 9, 8, 0.22) 100%
+      rgba(8, 8, 10, 0) 42%,
+      rgba(8, 8, 10, 0.1) 68%,
+      rgba(8, 8, 10, 0.3) 100%
     );
-  }
-  /* LATTICE ZELLIGE — UN seul motif, UNE seule fois : étoile à huit
-     branches (khatam), traits de 1 px --sand à 5 %, posés sur la seule
-     bande sombre du bas (masque dégradé). Il ne porte aucune
-     information : le masque le retire du ciel et du véhicule. */
-  .hero-lattice {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C9A66B' stroke-opacity='0.05'%3E%3Cpath d='M48 6 57 39 90 48 57 57 48 90 39 57 6 48 39 39Z'/%3E%3Cpath d='M48 22 66 30 74 48 66 66 48 74 30 66 22 48 30 30Z'/%3E%3C/g%3E%3C/svg%3E");
-    background-size: 96px 96px;
-    -webkit-mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 46%);
-    mask-image: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, 0.55) 22%, transparent 46%);
   }
   /* L'ancien contre-jour radial (`.hero-backlight`) a été retiré : le
      voile directionnel assume seul le contraste du bloc de lecture, la
@@ -2282,86 +2229,143 @@
   }
 
   /* ------------------------------------------------------------
-     SUPPORT DE LA PHOTOGRAPHIE — trois étages, trois gestes.
-       · .hero-media        la parallaxe (défilement + pointeur fin) ;
-       · .hero-plate        LE FONDU : opacité seule, 1,2 s ;
-       · .hero-media__frame LA POSE : échelle 1,05 → 1,00 sur toute la
-         durée de la scène (transform seul), calée sur la même horloge
-         que la barre de progression.
-     Fond opaque --ink sous les plaques : jamais de trou blanc, jamais
-     de flash clair. AUCUNE background-image : le <img> optimisé est la
-     seule source téléchargée (une requête par format, pas deux).
+     SUPPORT DE LA PHOTOGRAPHIE DE HERO — trois étages, trois gestes.
+     C'est ce conteneur (et non l'image) qui reçoit la PARALLAXE, afin
+     que le cadrage `object-position` de la photo reste intact :
+       · `--hero-shift`  défilement (26 px au plus) ;
+       · `--hero-mx/my`  pointeur (±14 px, souris uniquement) ;
+       · `scale(1.1)`    la MARGE qui autorise ces déplacements sans
+                         jamais découvrir un bord — elle amortit aussi
+                         les légers recadrages du navigateur.
+     En dessous : chaque PLAQUE (.hero-plate) porte son fondu enchaîné,
+     et le CADRE intérieur (.hero-media__frame) porte la pose d'ouverture
+     puis sa respiration. Trois étages, trois transformations : elles ne
+     se marchent jamais dessus.
+     Le fond opaque reste peint ici : jamais de trou blanc sous la photo.
      ------------------------------------------------------------ */
   .hero-media {
     position: absolute;
     inset: 0;
     transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
-      scale(1.06);
-    transform-origin: center 60%;
+      scale(1.1);
+    transform-origin: center 55%;
     will-change: transform;
-    background-color: var(--color-ink);
+    background-color: #2e2618;
   }
-  @media (max-width: 639px) {
-    .hero-media {
-      transform-origin: center 70%;
-    }
-  }
+
+  /* ------------------------------------------------------------
+     DOUBLE FOND — deux plaques superposées, une seule visible.
+     La transition est un FONDU ET RIEN D'AUTRE : 1,2 s d'opacité
+     (donc GPU), aucun glissement, aucun zoom de transition, aucune
+     bascule de mise en page. Le contenu du hero ne bouge pas d'un
+     pixel pendant le changement — zéro CLS.
+     La photographie est AUSSI peinte en `background-image` : si
+     l'optimiseur d'images ou la balise <img> sont indisponibles, le
+     fond reste une photo — jamais un aplat brun. WebP d'abord, JPEG
+     en repli pour les moteurs qui ne connaissent pas `image-set()`.
+     ------------------------------------------------------------ */
   .hero-plate {
     position: absolute;
     inset: 0;
     opacity: 0;
-    transition: opacity var(--hero-fade, 1200ms) cubic-bezier(0.4, 0, 0.2, 1);
+    background-size: cover;
+    background-position: center 78%;
+    background-repeat: no-repeat;
+    /* La DURÉE DU FONDU vient du JS (`HERO_FADE_MS`, hero-slides.tsx),
+       posée sur le héros en variable CSS : une seule valeur pour la
+       photographie, le voile et le texte — ils ne peuvent pas se
+       désaccorder. Le repli 1400 ms couvre le rendu serveur. */
+    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
     will-change: opacity;
   }
   .hero-plate[data-active="true"] {
     opacity: 1;
   }
-  /* Entrée : la première photographie se révèle sans jamais laisser le
-     premier écran vide (0,45 → 1). */
+  /* ENTRÉE — étape 1 de la séquence d'ouverture : la photographie se
+     révèle (0,85 s) pendant que le cadre se dépose. Elle démarre à 0,45
+     d'opacité, jamais à zéro : le premier écran n'est jamais vide, et
+     la mesure du LCP n'est pas repoussée. */
   .hero-plate--01[data-active="true"] {
     animation: hero-plate-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
-  /* Cadrage COMPOSÉ par scène : --focal-x / --focal-y sont posées en
-     inline (hero-backdrop.tsx), une valeur portrait et une paysage.
-     En RTL le point de fuite se déplace — la photographie, elle,
-     n'est JAMAIS miroitée. */
-  .hero-plate {
-    --fx: var(--focal-x-m, 50%);
-    --fy: var(--focal-y-m, 62%);
+  /* La seconde plaque n'a de photographie QUE lorsqu'elle est montée
+     (après le chargement de la page) : elle ne dispute jamais la bande
+     passante au premier écran. */
+  .hero-plate--01[data-mounted="true"] {
+    background-image: url("/hero-bg-01-mobile.jpg");
+    background-image: image-set(url("/hero-bg-01-mobile.webp") type("image/webp"), url("/hero-bg-01-mobile.jpg") type("image/jpeg"));
+  }
+  /* Le visuel 02 est composé pour être vu entier : pas d'ancrage bas,
+     son cadrage est déjà fait dans le fichier. */
+  .hero-plate--02 {
+    background-position: center center;
+  }
+  .hero-plate--02[data-mounted="true"] {
+    background-image: url("/hero-bg-02-mobile.jpg");
+    background-image: image-set(url("/hero-bg-02-mobile.webp") type("image/webp"), url("/hero-bg-02-mobile.jpg") type("image/jpeg"));
+  }
+
+  /* ------------------------------------------------------------
+     CADRAGE TÉLÉPHONE — composé, jamais « centré par défaut ».
+     L'échelle de 1,1 (marge de parallaxe) recadre l'image : c'est son
+     ORIGINE qui décide de ce qui part. Posée à 78 % de la hauteur, elle
+     prélève la coupe en HAUT (l'excédent de ciel doré) et rend le BAS :
+     le véhicule reste entier, roues et ombre comprises, au-dessus du
+     bord de la carte de réservation. Les DEUX visuels sont cadrés pour
+     cela : chacun a sa propre version portrait (896 × 1200), jamais un
+     simple recadrage de la version large.
+       · le ciel océanique reste derrière la typographie,
+       · le véhicule et la côte tiennent la bande basse,
+       · rien n'est étiré : seul le point de fuite du recadrage change.
+     ------------------------------------------------------------ */
+  @media (max-width: 639px) {
+    .hero-media {
+      transform-origin: center 78%;
+    }
   }
   @media (min-width: 1024px) {
     .hero-plate {
-      --fx: var(--focal-x-d, 50%);
-      --fy: var(--focal-y-d, 55%);
+      background-position: center 72%;
+    }
+    .hero-plate--01[data-mounted="true"] {
+      background-image: url("/hero-bg-01-wide.jpg");
+      background-image: image-set(url("/hero-bg-01-wide.webp") type("image/webp"), url("/hero-bg-01-wide.jpg") type("image/jpeg"));
+    }
+    .hero-plate--02 {
+      background-position: center center;
+    }
+    .hero-plate--02[data-mounted="true"] {
+      background-image: url("/hero-bg-02-wide.jpg");
+      background-image: image-set(url("/hero-bg-02-wide.webp") type("image/webp"), url("/hero-bg-02-wide.jpg") type("image/jpeg"));
+    }
+    /* RTL : miroir horizontal de la photographie — le véhicule passe à
+       gauche, la réserve de ciel à droite, sous la colonne de lecture
+       arabe. Même translation de parallaxe, même échelle : seul
+       `scaleX(-1)` s'ajoute, la photo ne contient aucun texte. */
+    [dir="rtl"] .hero-media {
+      transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
+        scale(1.1) scaleX(-1);
     }
   }
-  /* Cadre COMPOSÉ : sur téléphone, la boîte de l'image peut dépasser
-     du héros (hauteur > 100 %, décalage haut) — c'est ce qui donne un
-     vrai recadrage VERTICAL (le véhicule remonte dans sa bande) alors
-     que `object-fit: cover` seul ne coupe que l'horizontale. */
-  .hero-plate {
-    --frame-h: var(--frame-h-m, 100%);
-    --frame-top: var(--frame-top-m, 0%);
-  }
-  @media (min-width: 1024px) {
-    .hero-plate {
-      --frame-h: var(--frame-h-d, 100%);
-      --frame-top: var(--frame-top-d, 0%);
-    }
-  }
+  /* Pose initiale de la photographie : elle se « dépose » très
+     légèrement à l'ouverture, puis une respiration de 32 s prend le
+     relais — c'est elle qui empêche le premier écran d'être une image
+     fixe posée là (Ken Burns : 3 % d'échelle, jamais plus). Le
+     défilement reste prioritaire : il s'applique au conteneur, la
+     respiration au cadre, les deux ne se rencontrent jamais. */
   .hero-media__frame {
-    top: var(--frame-top, 0%);
-    height: var(--frame-h, 100%);
-    object-position: var(--fx, 50%) var(--fy, 62%);
+    animation:
+      arc-settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      arc-breathe 60s ease-in-out 2.4s infinite alternate;
   }
-  /* La pose de la scène : 1,05 → 1,00 pendant toute la durée de pose.
-     L'animation redémarre à chaque scène (data-active → true) et se
-     fige exactement avec la barre de progression quand on pause. */
-  .hero-plate[data-active="true"] .hero-media__frame {
-    animation: hero-dwell var(--hero-hold, 7000ms) linear both;
+  /* La seconde plaque n'a pas de pose d'ouverture : elle arrive déjà
+     posée, en fondu — un « settle » rejoué serait un mouvement de
+     transition, exactement ce qu'on refuse. */
+  .hero-plate--02 .hero-media__frame {
+    animation: arc-breathe 60s ease-in-out infinite alternate;
   }
-  /* On n'anime jamais dans le vide : onglet masqué, hero hors écran ou
-     pause demandée — la pose se fige où elle en est. */
+  /* On n'anime jamais dans le vide : onglet masqué ou hero sorti de
+     l'écran, la respiration se met en pause (et reprend où elle était). */
   .hero-media[data-paused] .hero-media__frame {
     animation-play-state: paused;
   }
@@ -2386,12 +2390,22 @@
   }
 
   /* ------------------------------------------------------------
-     TEXTE DES SCÈNES — même cellule de grille, zéro CLS.
-     Sortie : fondu + translateY(-8px) en 300 ms.
-     Entrée : fondu + translateY(12px → 0) en 500 ms, décalage de 60 ms
-     par ligne (eyebrow → titre → phrase).
-     `visibility` (ici) + `inert` (JSX) sortent la scène inactive de
-     l'arbre d'accessibilité ET de la tabulation.
+     TEXTE DES SCÈNES — chaque photographie a SES informations, et
+     elles changent EXACTEMENT avec elle (même index, hero-slides.tsx).
+       · 01 « corniche dorée »  → le voyage, la sérénité ;
+       · 02 « signature rouge » → le luxe automobile.
+     LES DEUX SCÈNES OCCUPENT LA MÊME CELLULE DE GRILLE. La hauteur
+     réservée est donc celle de la plus haute, en permanence : au
+     changement, ni le titre ni le bouton de réservation ne bougent
+     d'un pixel (zéro CLS — c'est la condition d'une transition qui
+     paraît « professionnelle » plutôt que sautillante).
+     CHORÉGRAPHIE — la scène qui part s'efface d'abord (520 ms, sans
+     retard), la photographie s'installe, puis la nouvelle se pose
+     (`--enter`, décalé de 380 / 460 / 540 ms selon le bloc : titre,
+     phrase, garanties). Le croisement se LIT, il ne clignote pas.
+     `visibility` sort la scène inactive de l'ordre de tabulation ET de
+     l'arbre d'accessibilité : un lecteur d'écran n'entend jamais les
+     deux textes à la fois.
      ------------------------------------------------------------ */
   .hero-copy {
     display: grid;
@@ -2402,125 +2416,110 @@
     grid-area: scene;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    visibility: hidden;
-  }
-  .hero-copy__layer[data-active="true"] {
-    visibility: visible;
-  }
-  /* Chaque ligne porte son propre geste : la SORTIE est un fondu court
-     qui monte (transition), l'ENTRÉE est une pose plus longue qui
-     descend de 12 px (animation, décalée par --stagger). */
-  .hero-line {
+    align-items: center;
     opacity: 0;
-    transform: translate3d(0, -8px, 0);
+    visibility: hidden;
+    transform: translate3d(0, 12px, 0);
     transition:
-      opacity 300ms cubic-bezier(0.4, 0, 0.2, 1),
-      transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+      opacity 520ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 520ms;
     will-change: opacity, transform;
   }
-  .hero-copy__layer[data-active="true"] .hero-line {
+  .hero-copy__layer[data-active="true"] {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
-    animation: hero-line-in 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: var(--stagger, 0ms);
+    visibility: visible;
+    transform: none;
+    transition-delay: var(--enter, 380ms), var(--enter, 380ms), 0s;
   }
-  .hero-copy__layer[data-active="true"] .hero-line:nth-child(2) {
-    --stagger: 60ms;
-  }
-  .hero-copy__layer[data-active="true"] .hero-line:nth-child(3) {
-    --stagger: 120ms;
+  @media (min-width: 1024px) {
+    .hero-copy__layer {
+      align-items: flex-start;
+    }
   }
   /* La scène qui n'est pas au premier écran arrive DÉJÀ POSÉE : elle
-     ne rejoue jamais l'ouverture du héros. */
+     ne rejoue pas l'ouverture du héros (montée du titre, interlettre
+     qui se resserre), sinon le changement de scène redeviendrait une
+     animation d'entrée. Seul le fondu la porte. */
   .hero-copy__layer[data-entrance="false"] .hero-rise,
-  .hero-copy__layer[data-entrance="false"] .arc-title-rise,
-  .hero-copy__layer[data-entrance="false"] .hero-line {
+  .hero-copy__layer[data-entrance="false"] .arc-title-rise {
     animation: none;
   }
 
   /* ------------------------------------------------------------
-     PROGRESSION + PAUSE — l'horloge VISIBLE du héros.
-     Deux segments de 2 px qui se remplissent linéairement pendant la
-     pose. Le segment actif porte l'animation qui FAIT tourner le
-     carrousel (animationend → scène suivante, hero-slides.tsx) : la
-     barre EST le minuteur, donc pause visuelle = pause réelle
-     (animation-play-state), sans jamais de setInterval.
-     Cible tactile 44 px pour chaque segment comme pour la pause.
+     INDICATEUR DE VISUEL — deux repères, pas un carrousel.
+     Il dit seulement « il y a un second visuel ». Le rouge de la
+     charte n'y tient qu'un filet de 2 px qui progresse pendant la
+     durée d'affichage : c'est le seul rouge animé du premier écran.
      ------------------------------------------------------------ */
-  .hero-progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .hero-dots__count {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: rgb(255 255 255 / 0.6);
+    text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
   }
-  .hero-progress__seg {
-    position: relative;
-    height: 44px;
-    width: 52px;
+  .hero-dots__sep {
+    padding-inline: 2px;
+    color: rgb(255 255 255 / 0.35);
+  }
+  .hero-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Cible tactile confortable : 28 px de zone pour 2 px de trait. */
+    height: 28px;
     padding: 0;
     border: 0;
     background: none;
     cursor: pointer;
   }
-  .hero-progress__track {
-    position: absolute;
-    inset-inline: 0;
-    top: 50%;
+  .hero-dot__track {
+    position: relative;
+    display: block;
+    width: 14px;
     height: 2px;
-    margin-top: -1px;
-    border-radius: 999px;
-    background: rgb(247 242 234 / 0.28);
     overflow: hidden;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.3);
+    box-shadow: 0 1px 6px rgb(0 0 0 / 0.3);
+    transition:
+      width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 320ms ease;
   }
-  .hero-progress__seg[data-active="true"] .hero-progress__track {
-    background: rgb(247 242 234 / 0.34);
+  .hero-dot[data-active="true"] .hero-dot__track {
+    width: 34px;
+    background: rgb(255 255 255 / 0.22);
   }
-  .hero-progress__fill {
+  @media (hover: hover) and (pointer: fine) {
+    .hero-dot:hover .hero-dot__track {
+      background: rgb(255 255 255 / 0.55);
+    }
+  }
+  .hero-dot:focus-visible {
+    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  /* Le filet rouge : il avance pendant la durée d'affichage, et il se
+     met en pause avec la rotation (onglet masqué, hero hors écran). */
+  .hero-dot__fill {
     position: absolute;
     inset: 0;
     transform: scaleX(0);
     transform-origin: left center;
     border-radius: 999px;
-    background: var(--color-ivory);
+    background: var(--color-red-photo, #d4374f);
   }
-  [dir="rtl"] .hero-progress__fill {
+  [dir="rtl"] .hero-dot__fill {
     transform-origin: right center;
   }
-  .hero-progress__seg[data-active="true"] .hero-progress__fill {
-    animation: hero-seg-fill var(--hero-hold, 7000ms) linear forwards;
+  .hero-dot__fill[data-running="true"] {
+    animation: hero-dot-fill linear forwards;
   }
-  .hero-progress__seg[data-done="true"] .hero-progress__fill {
-    transform: scaleX(1);
-  }
-  .hero-progress[data-paused="true"] .hero-progress__fill,
-  .hero-progress__fill[data-running="false"] {
+  .hero-media[data-paused] ~ .hero-dots .hero-dot__fill,
+  .hero-dot__fill[data-running="false"] {
     animation-play-state: paused;
-  }
-  .hero-progress__seg:focus-visible,
-  .hero-pause:focus-visible {
-    outline: 2px solid rgb(247 242 234 / 0.9);
-    outline-offset: 3px;
-    border-radius: 999px;
-  }
-  .hero-pause {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 44px;
-    width: 44px;
-    border: 0;
-    border-radius: 999px;
-    background: rgb(11 9 8 / 0.45);
-    color: var(--color-ivory);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    cursor: pointer;
-    transition: background-color 200ms ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hero-pause:hover {
-      background: rgb(11 9 8 / 0.62);
-    }
   }
 
   /* ------------------------------------------------------------
@@ -3162,34 +3161,12 @@
 
 /* Filet rouge de l'indicateur de visuel : il AVANCE, il ne clignote
    pas — c'est une information de durée, pas une décoration. */
-/* Barre de progression : elle EST le minuteur du carrousel.
-   (hero-slides.tsx écoute `animationend` sur ce remplissage.) */
-@keyframes hero-seg-fill {
+@keyframes hero-dot-fill {
   from {
     transform: scaleX(0);
   }
   to {
     transform: scaleX(1);
-  }
-}
-/* Pose de la photographie pendant la scène : 1,05 -> 1,00, transform seul. */
-@keyframes hero-dwell {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-/* Entrée d'une ligne de copie : fondu + 12px -> 0. */
-@keyframes hero-line-in {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 12px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -3440,30 +3417,29 @@
      mouvement disparaît. */
   .hero-media__frame,
   .hero-plate--01[data-active="true"],
-  .hero-progress__fill,
-  .hero-copy__layer[data-active="true"] .hero-line {
+  .hero-dot__fill {
     animation: none !important;
-  }
-  /* Mouvement réduit : pas de pose zoomée, pas de remplissage animé —
-     donc pas de rotation automatique (l'horloge EST l'animation). Le
-     visiteur garde la main : segments + pause restent utilisables. */
-  .hero-plate[data-active="true"] .hero-media__frame {
-    transform: none !important;
   }
   .hero-media,
   [dir="rtl"] .hero-media {
-    transform: scale(1.06) !important;
+    transform: scale(1.1) !important;
+  }
+  [dir="rtl"] .hero-media {
+    transform: scale(1.1) scaleX(-1) !important;
   }
   .hero-content {
     transform: none !important;
     opacity: 1 !important;
   }
-  /* Les scènes de texte se croisent quand même (les segments restent
-     utilisables à la main), mais sans glissement et en un fondu court :
+  /* Les scènes de texte se croisent quand même (l'indicateur reste
+     utilisable à la main), mais sans glissement et en un fondu court :
      l'information change, le mouvement disparaît. */
-  .hero-copy__layer .hero-line {
+  .hero-copy__layer {
     transform: none !important;
-    transition: opacity 240ms linear;
+    transition: opacity 240ms linear, visibility 0s linear 240ms;
+  }
+  .hero-copy__layer[data-active="true"] {
+    transition: opacity 240ms linear, visibility 0s linear 0s;
   }
 }
 
@@ -4560,257 +4536,3 @@
 }
 
 
-
-/* ============================================================
-   ATLANTIC NOIR — HÉROS & EN-TÊTE (refonte)
-   ------------------------------------------------------------
-   Tout ce qui suit ne concerne QUE le premier écran et la barre
-   de marque : typographie du message, CTA, progression, carte de
-   réservation flottante. Le reste du site hérite des tokens et des
-   polices, mais n'est pas restylé ici.
-   ============================================================ */
-
-/* --- Message : trois lignes, une seule arête de début de ligne --- */
-.hero-eyebrow {
-  margin-block-end: 12px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-sand);
-}
-.hero-title {
-  margin-block-end: 16px;
-  font-family: var(--font-hero);
-  font-weight: 700;
-  font-size: clamp(2.5rem, 1.6rem + 4.4vw, 5.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.03em;
-  text-transform: none; /* casse de phrase, jamais de capitales */
-  color: var(--color-ivory);
-  text-wrap: balance;
-}
-/* Le point final est LE rouge du titre — et rien d'autre. */
-.hero-title__dot {
-  color: var(--color-red);
-}
-.hero-sub {
-  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
-  line-height: 1.5;
-  font-weight: 500;
-  color: rgb(247 242 234 / 0.88);
-  text-wrap: pretty;
-}
-/* Chiffres (prix, dates, heures) : tabulaires et gras, partout. */
-.hero-num,
-.tnum {
-  font-variant-numeric: tabular-nums;
-  font-weight: 700;
-}
-
-/* --- Arabe : aucune approche, aucune capitale, interlignes aérés --- */
-[dir="rtl"] .hero-eyebrow {
-  letter-spacing: 0;
-  text-transform: none;
-  font-weight: 600;
-}
-[dir="rtl"] .hero-title {
-  letter-spacing: 0;
-  line-height: 1.25;
-  font-weight: 800; /* poids arabe = poids latin + 100 */
-  font-size: clamp(2.1rem, 1.35rem + 3.8vw, 4.75rem);
-}
-[dir="rtl"] .hero-sub {
-  line-height: 1.6;
-}
-
-/* --- CTA : 52 px, pilule, une seule action rouge (la pastille) --- */
-.hero-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  height: 52px;
-  padding-inline: 18px;
-  border: 0;
-  border-radius: 999px;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  transition:
-    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 200ms ease,
-    border-color 200ms ease;
-}
-.hero-cta:active {
-  transform: scale(0.98);
-}
-.hero-cta:focus-visible {
-  outline: 2px solid var(--color-ivory);
-  outline-offset: 3px;
-}
-/* Principal : ivoire sur la photo, texte encre, pastille-flèche rouge.
-   La pastille est rouge (et non le bouton) : un bouton rouge se
-   camouflerait sur la scène de la voiture rouge. */
-.hero-cta--primary {
-  padding-inline-end: 6px;
-  background: var(--color-ivory);
-  color: var(--color-ink);
-  box-shadow:
-    0 1px 2px rgb(11 9 8 / 0.25),
-    0 12px 28px -14px rgb(11 9 8 / 0.55);
-}
-.hero-cta__chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 38px;
-  width: 38px;
-  border-radius: 999px;
-  background: var(--color-red);
-  color: var(--color-ivory);
-  transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-cta--primary:hover .hero-cta__chip {
-    transform: translateX(4px);
-  }
-  [dir="rtl"] .hero-cta--primary:hover .hero-cta__chip {
-    transform: translateX(-4px);
-  }
-}
-/* Secondaire : verre d'encre discret, jamais un second bouton blanc. */
-.hero-cta--secondary {
-  background: rgb(11 9 8 / 0.45);
-  border: 1px solid rgb(247 242 234 / 0.35);
-  color: var(--color-ivory);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-cta--secondary:hover {
-    background: rgb(11 9 8 / 0.6);
-    border-color: rgb(247 242 234 / 0.55);
-  }
-}
-/* WhatsApp : même verre, glyph officiel ivoire. */
-.hero-cta--wa {
-  width: 44px;
-  height: 44px;
-  padding-inline: 0;
-  background: rgb(11 9 8 / 0.45);
-  border: 1px solid rgb(247 242 234 / 0.35);
-  color: var(--color-ivory);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-}
-
-/* --- Carte de réservation : ivoire, rayon 28, ombre haute douce --- */
-.booking-card {
-  background: var(--color-ivory);
-  border: 1px solid rgb(11 9 8 / 0.08);
-  border-radius: 28px;
-  backdrop-filter: none;
-  -webkit-backdrop-filter: none;
-  box-shadow:
-    0 -10px 32px -14px rgb(11 9 8 / 0.5),
-    0 1px 2px rgb(11 9 8 / 0.06),
-    0 20px 44px -26px rgb(11 9 8 / 0.38);
-}
-.booking-card__title {
-  font-size: 18px;
-  line-height: 1.2;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-transform: none;
-}
-/* Point de disponibilité : --success, et il ne pulse QUE si le
-   mouvement est permis. */
-.live-dot {
-  background: var(--color-success);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .live-dot {
-    animation: live-pulse 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-  }
-}
-@keyframes live-pulse {
-  0% {
-    box-shadow: 0 0 0 0 rgb(46 158 107 / 0.45);
-  }
-  70% {
-    box-shadow: 0 0 0 6px rgb(46 158 107 / 0);
-  }
-  100% {
-    box-shadow: 0 0 0 0 rgb(46 158 107 / 0);
-  }
-}
-/* Champs : 56 px, rayon 16, texte >= 16 px (aucun zoom iOS), anneau
-   de focus 2 px --red-deep + halo 4 px rouge à 20 %. */
-.booking-card input,
-.booking-card select {
-  height: 56px;
-  border-radius: 16px;
-  font-size: 16px;
-}
-.booking-card input:focus,
-.booking-card select:focus {
-  border-color: transparent;
-  box-shadow:
-    0 0 0 2px var(--color-red-deep),
-    0 0 0 6px rgb(217 31 42 / 0.2);
-  outline: none;
-}
-/* Envoi : rouge plein, 56 px, pleine largeur. */
-.booking-card button[type="submit"] {
-  height: 56px;
-  width: 100%;
-  border-radius: 999px;
-  background: var(--color-red);
-  color: #ffffff;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0;
-  text-transform: none;
-  background-image: none;
-  box-shadow: none;
-  transition:
-    background-color 200ms ease,
-    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.booking-card button[type="submit"]:hover {
-  background: var(--color-red-deep);
-}
-.booking-card button[type="submit"]:active {
-  transform: scale(0.98);
-}
-/* Assistant : étape active en --red-deep, libellés en casse de phrase
-   12/600 (>= 4,5:1 sur ivoire). */
-.booking-card .arc-step-dot--active {
-  background: var(--color-red-deep);
-}
-.booking-card ol > li > span:last-child {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-/* Promesse tenue, visible en permanence sous l'envoi. */
-.booking-trust {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px 20px 18px;
-  font-size: 13px;
-  line-height: 1.35;
-  font-weight: 600;
-  color: var(--color-foreground-soft);
-  text-align: center;
-}
-.booking-trust svg {
-  color: var(--color-red-deep);
-}
