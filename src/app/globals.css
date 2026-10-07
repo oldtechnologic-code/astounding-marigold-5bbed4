@@ -4609,4 +4609,81 @@
   }
 }
 
+/* ============================================================
+   DESKTOP FORMS — denser desktop grids with wider, clearer controls.
+   ============================================================ */
+@media (min-width: 1024px) {
+  .arc-fleet__panel {
+    margin-top: 1rem;
+    padding-block: 1.2rem 1.35rem;
+    padding-inline: 1.4rem;
+    border-radius: 1.25rem;
+  }
+
+  .arc-fleet__facets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem 1.75rem;
+  }
+
+  .arc-facet__label {
+    font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: 0.14em;
+  }
+
+  .arc-facet__chips {
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .arc-facet__chips .arc-option {
+    min-height: 48px;
+    padding-block: 0.55rem;
+    padding-inline: 0.7rem;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .arc-fleet__active {
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+
+  .arc-chip {
+    min-height: 40px;
+    padding-block: 0.45rem;
+    padding-inline: 0.85rem;
+  }
+
+  .arc-chip__x {
+    width: 20px;
+    height: 20px;
+  }
+
+  .arc-fleet__reset {
+    min-height: 40px;
+    padding-block: 0.4rem;
+    font-size: 13px;
+  }
+
+  .arc-fleet__sep {
+    margin-block: 1.35rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .arc-fleet__panel {
+    padding-inline: 1.5rem;
+  }
+
+  .arc-fleet__facets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .arc-facet--price {
+    max-width: none;
+  }
+}
+
 

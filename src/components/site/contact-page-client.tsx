@@ -166,7 +166,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             <span className="h-full w-1/3 bg-gold/80" />
           </span>
           <p className="mb-4 mt-2.5 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
-          <div className="panel p-5 sm:p-6">
+          <div className="panel p-5 sm:p-6 lg:p-7">
             <ContactForm />
           </div>
         </Reveal>

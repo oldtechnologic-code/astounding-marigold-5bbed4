@@ -92,8 +92,8 @@ export function ProQuoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3.5">
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} className="space-y-3.5 lg:space-y-5">
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:gap-x-5 lg:gap-y-4">
         <div className="sm:col-span-2">
           <FieldLabel htmlFor="pro-company" className={nightLabel}>
             {f.company}
@@ -113,7 +113,7 @@ export function ProQuoteForm() {
               maxLength={160}
               placeholder={f.companyPh}
               autoComplete="organization"
-              className={cn(nightField, "ps-10")}
+              className={cn(nightField, "ps-10 lg:ps-11")}
             />
           </div>
         </div>
@@ -196,7 +196,7 @@ export function ProQuoteForm() {
           <Select
             id="pro-duration"
             className="min-w-0"
-            selectClassName={cn(nightField, "truncate")}
+            selectClassName={cn(nightField, "truncate lg:pe-11")}
             value={duration}
             onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setDuration(e.target.value)}
             required
@@ -243,7 +243,7 @@ export function ProQuoteForm() {
       <button
         type="submit"
         disabled={loading}
-        className="btn-pro inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-ivory transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] disabled:pointer-events-none disabled:opacity-45 sm:w-auto"
+        className="btn-pro inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-ivory transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] disabled:pointer-events-none disabled:opacity-45 sm:w-auto lg:min-h-12 lg:px-6 lg:text-[15px]"
       >
         {loading ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin text-red-lift" strokeWidth={2.2} />

@@ -364,7 +364,7 @@ export function BookingForm({
   const lastStep = WIZARD_STEPS.length - 1;
 
   return (
-    <form onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-10">
+    <form onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
       <div className="min-w-0 space-y-6">
         {/* Indicateur d'étapes — le seul numéroteur du formulaire. */}
         <Stepper
@@ -380,12 +380,12 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5")}>
-            <h3 id="step-lieux" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
+          <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+            <h3 id="step-lieux" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
               Lieux de prise et restitution
             </h3>
 
-            <div className="grid grid-cols-1 gap-4">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               <div id="field-pickup" className="space-y-1.5">
                 <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
                   Lieu de prise en charge *
@@ -398,7 +398,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, pickup: true }))}
                     aria-label={t.booking.pickup}
                     aria-invalid={!!fieldErrors.pickup && touched.pickup}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -418,7 +418,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, dropoff: true }))}
                     aria-label={t.booking.dropoff}
                     aria-invalid={!!fieldErrors.dropoff && touched.dropoff}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -432,9 +432,9 @@ export function BookingForm({
         {/* ——— ÉTAPE 2 : Dates & horaires ———
             Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
         {step === 1 && (
-          <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5")}>
+          <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 id="step-dates" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
+              <h3 id="step-dates" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                 Dates et horaires
               </h3>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-gold-deep">
@@ -470,9 +470,9 @@ export function BookingForm({
               </p>
             )}
 
-            <div className="space-y-4">
+            <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-5 xl:space-y-0">
               {/* Prise en charge — carte alignée date + heure */}
-              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4">
+              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red/10 text-[11px] font-bold text-red ring-1 ring-red/20">
                     1
@@ -481,7 +481,7 @@ export function BookingForm({
                     Prise en charge
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-startDate" className="min-w-0 space-y-1.5">
                     <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
                       Date de prise *
@@ -527,7 +527,7 @@ export function BookingForm({
               </div>
 
               {/* Restitution — carte alignée date + heure */}
-              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4">
+              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
                   <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
                     2
@@ -536,7 +536,7 @@ export function BookingForm({
                     Restitution
                   </p>
                 </div>
-                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-endDate" className="min-w-0 space-y-1.5">
                     <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
                       Date de retour *
@@ -587,9 +587,9 @@ export function BookingForm({
         {/* ——— ÉTAPE 3 : Véhicule choisi + options ——— */}
         {step === 2 && (
           <div key="step-vehicule" className={stepClass("space-y-6")}>
-            <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+            <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-3.5 flex items-center justify-between gap-3">
-                <h3 id="step-vehicle" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
+                <h3 id="step-vehicle" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                   Véhicule choisi
                 </h3>
                 <Badge tone="accent" dot>Votre choix</Badge>
@@ -626,9 +626,9 @@ export function BookingForm({
               </div>
             </section>
 
-            <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5">
+            <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-4 flex items-center justify-between">
-                <h3 id="step-options" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
+                <h3 id="step-options" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                   Options
                 </h3>
                 <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-medium text-foreground-faint">Facultatif</span>
@@ -638,7 +638,7 @@ export function BookingForm({
                 {vehicleOptions.map((o) => {
                   const active = options.includes(o.id);
                   return (
-                    <button type="button" key={o.id} onClick={() => toggleOption(o.id)} aria-pressed={active} className={cn("flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 sm:px-4", active ? "border-red/45 bg-red-soft shadow-[inset_0_0_0_1px_rgba(140,21,36,0.15)]" : "border-border bg-surface hover:border-border-strong")}>
+                    <button type="button" key={o.id} onClick={() => toggleOption(o.id)} aria-pressed={active} className={cn("flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 sm:px-4 lg:min-h-14 lg:px-5 lg:py-3", active ? "border-red/45 bg-red-soft shadow-[inset_0_0_0_1px_rgba(140,21,36,0.15)]" : "border-border bg-surface hover:border-border-strong")}>
                       <span className="flex min-w-0 items-center gap-3">
                         <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors", active ? "border-red bg-red text-white" : "border-border-strong bg-surface")} aria-hidden="true">{active && <Check className="h-3 w-3" strokeWidth={3} />}</span>
                         <span className="min-w-0">
@@ -658,9 +658,9 @@ export function BookingForm({
         {/* ——— ÉTAPE 4 : Vos informations + confirmation ——— */}
         {step === 3 && (
           <div className="space-y-6">
-            <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5")}>
+            <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <div className="mb-5 flex items-center justify-between">
-                <h3 id="step-infos" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground">
+                <h3 id="step-infos" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                   Vos informations
                 </h3>
                 <span className="text-[11px] font-medium text-foreground-faint">Champs * obligatoires</span>
@@ -688,7 +688,7 @@ export function BookingForm({
                     <FieldLabel htmlFor="bk-city" className="text-[13px] font-medium">Ville</FieldLabel>
                     <div className="relative">
                       <Building2 className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-city" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.booking.cityPh} autoComplete="address-level2" className="h-11 rounded-xl py-2 ps-10 text-[14px]" />
+                      <Input id="bk-city" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.booking.cityPh} autoComplete="address-level2" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 " />
                     </div>
                   </div>
                 </div>
@@ -702,7 +702,7 @@ export function BookingForm({
                     <FieldLabel htmlFor="bk-phone" className="text-[13px] font-medium">Téléphone *</FieldLabel>
                     <div className="relative">
                       <Phone className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-phone" type="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setTouched((p) => ({ ...p, phone: true })); }} onBlur={() => setTouched((p) => ({ ...p, phone: true }))} required placeholder="+212 6 61 23 45 67" autoComplete="tel" dir="ltr" aria-invalid={!!fieldErrors.phone && touched.phone} className={cn("h-11 rounded-xl py-2 ps-10 text-[14px] tabular-nums", fieldErrors.phone && touched.phone ? "border-danger" : "border-border")} />
+                      <Input id="bk-phone" type="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setTouched((p) => ({ ...p, phone: true })); }} onBlur={() => setTouched((p) => ({ ...p, phone: true }))} required placeholder="+212 6 61 23 45 67" autoComplete="tel" dir="ltr" aria-invalid={!!fieldErrors.phone && touched.phone} className={cn("h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11 tabular-nums", fieldErrors.phone && touched.phone ? "border-danger" : "border-border")} />
                     </div>
                     {fieldErrors.phone && touched.phone && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.phone}</p>}
                   </div>
@@ -710,14 +710,14 @@ export function BookingForm({
                     <FieldLabel htmlFor="bk-email" className="text-[13px] font-medium">Email</FieldLabel>
                     <div className="relative">
                       <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@email.com" autoComplete="email" dir="ltr" className="h-11 rounded-xl py-2 ps-10 text-[14px]" />
+                      <Input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@email.com" autoComplete="email" dir="ltr" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11" />
                     </div>
                   </div>
                   <div className="sm:col-span-2 space-y-1.5">
                     <FieldLabel htmlFor="bk-address" className="text-[13px] font-medium">Adresse</FieldLabel>
                     <div className="relative">
                       <Home className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-address" value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t.booking.addressPh} autoComplete="street-address" className="h-11 rounded-xl py-2 ps-10 text-[14px]" />
+                      <Input id="bk-address" value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t.booking.addressPh} autoComplete="street-address" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 " />
                     </div>
                   </div>
                 </div>
@@ -747,14 +747,14 @@ export function BookingForm({
                     <FieldLabel htmlFor="bk-message" className="text-[13px] font-medium">Message <span className="font-normal text-foreground-faint">— {t.booking.optional}</span></FieldLabel>
                     <div className="relative">
                       <FileText className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-foreground-faint" />
-                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12 outline-none" />
+                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12 outline-none" />
                     </div>
                   </div>
                 </div>
               </div>
             </section>
 
-            <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5")}>
+            <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <h3 id="step-confirm" className="font-display text-[16px] font-bold tracking-[-0.02em] text-foreground">
                 Confirmation finale
               </h3>
@@ -847,7 +847,7 @@ export function BookingForm({
 
       {/* ——— Rail latéral: véhicule + prix transparent ——— */}
       <aside className="order-first space-y-5 lg:order-none">
-        <div className="lg:sticky lg:top-24 lg:space-y-5">
+        <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:space-y-5">
           {/* Véhicule — état sélectionné clair */}
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
             <div className="relative">

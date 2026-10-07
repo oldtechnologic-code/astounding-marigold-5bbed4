@@ -57,7 +57,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-5">
       <input
         type="text"
         name="website"
@@ -68,7 +68,7 @@ export function ContactForm() {
         className="hidden"
         aria-hidden="true"
       />
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-x-5 lg:gap-y-4">
         <div>
           <FieldLabel>{t.contact.form.name}</FieldLabel>
           <Input value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} placeholder={t.contact.form.namePh} autoComplete="name" />

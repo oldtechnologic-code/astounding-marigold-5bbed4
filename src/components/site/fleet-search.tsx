@@ -275,7 +275,7 @@ export function FleetSearchForm() {
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <div className="space-y-4">
+          <div className="space-y-4 lg:grid lg:grid-cols-2 lg:gap-6 lg:space-y-0">
             <div className="space-y-1.5">
               <FieldLabel htmlFor="hero-pickup" className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
                 {t.booking.pickup}
@@ -289,7 +289,7 @@ export function FleetSearchForm() {
                   aria-label={t.booking.pickup}
                   aria-invalid={!!errors.pickup && touched.pickup}
                   selectClassName={cn(
-                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
+                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium lg:ps-12 lg:pe-11 shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
                     errors.pickup && touched.pickup ? "border-danger" : "border-border",
                   )}
                 >
@@ -316,7 +316,7 @@ export function FleetSearchForm() {
                   aria-label={t.booking.dropoff}
                   aria-invalid={!!errors.dropoff && touched.dropoff}
                   selectClassName={cn(
-                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
+                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium lg:ps-12 lg:pe-11 shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
                     errors.dropoff && touched.dropoff ? "border-danger" : "border-border",
                   )}
                 >
@@ -341,9 +341,9 @@ export function FleetSearchForm() {
         {/* ——— ÉTAPE 2 : Dates & horaires ———
             Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
         {step === 1 && (
-          <div className="space-y-4">
+          <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-6 xl:space-y-0">
             {/* Prise en charge */}
-            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4">
+            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4 lg:p-5">
               <div className="mb-2.5 flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red/10 text-[11px] font-bold text-red ring-1 ring-red/20">
                   1
@@ -352,7 +352,7 @@ export function FleetSearchForm() {
                   {isAr ? "الاستلام" : "Prise en charge"}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-5">
                 <div className="min-w-0 space-y-1.5">
                   <FieldLabel htmlFor="hero-start-date" className="mb-0 text-[11px] font-semibold text-foreground-soft">
                     {isAr ? t.booking.startDate : "Date de prise *"}
@@ -399,7 +399,7 @@ export function FleetSearchForm() {
             </div>
 
             {/* Restitution */}
-            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4">
+            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
               <div className="mb-2.5 flex items-center gap-2">
                 <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
                   2
@@ -408,7 +408,7 @@ export function FleetSearchForm() {
                   {isAr ? "الإرجاع" : "Restitution"}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:gap-5">
                 <div className="min-w-0 space-y-1.5">
                   <FieldLabel htmlFor="hero-end-date" className="mb-0 text-[11px] font-semibold text-foreground-soft">
                     {isAr ? t.booking.endDate : "Date de retour *"}
