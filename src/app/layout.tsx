@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 /* Police arabe (OFL) — @font-face avec unicode-range : le subset arabe
    (~162 Ko) ne se télécharge QUE si l'écran contient des glyphes arabes.

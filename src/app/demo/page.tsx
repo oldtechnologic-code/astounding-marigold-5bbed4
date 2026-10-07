@@ -55,13 +55,61 @@ function shiftDates<T>(value: T): T {
   return value;
 }
 
-type DemoReservation = Record<string, unknown> & { createdAt: string; status: string };
+type DemoReservation = Record<string, any> & { createdAt: string; status: string };
 
-/** Réservations recalées puis étalées dans le temps (une toutes les ~20 h). */
-const RESERVATIONS: DemoReservation[] = (shiftDates(M.RESERVATIONS) as DemoReservation[])
+/**
+ * Démo de réservation : 19 dossiers, avec la répartition présentée dans la
+ * maquette (2 à traiter, 10 confirmés, 6 en cours, 1 terminé). Les véhicules,
+ * clients et montants restent dérivés des fixtures de l'application.
+ */
+const BASE_RESERVATIONS = (shiftDates(M.RESERVATIONS) as DemoReservation[])
   .slice()
-  .sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))
-  .map((r, i) => ({ ...r, createdAt: new Date(Date.now() - (i * 20 * HOUR + 15 * 60_000)).toISOString() }));
+  .sort((a, b) => String(a.reference).localeCompare(String(b.reference)));
+const DEMO_STATUS_SEQUENCE = [
+  "pending", "pending",
+  ...Array.from({ length: 10 }, () => "confirmed"),
+  ...Array.from({ length: 6 }, () => "active"),
+  "completed",
+];
+const RESERVATIONS: DemoReservation[] = DEMO_STATUS_SEQUENCE.map((status, index) => {
+  const base = BASE_RESERVATIONS[index % BASE_RESERVATIONS.length];
+  const sourceVehicle = base.vehicle as Record<string, any>;
+  const vehicle = index === 0
+    ? { ...sourceVehicle, brand: "Peugeot", model: "208", plate: "24680-L-856" }
+    : index === 1
+      ? { ...sourceVehicle, brand: "Opel", model: "Corsa", plate: "13579-P-4" }
+      : sourceVehicle;
+  const client = base.client as Record<string, any>;
+  const days = index === 0 ? 16 : index === 1 ? 5 : 3 + (index % 8);
+  const startOffsetDays = index === 0 ? 0 : index === 1 ? 4 : index >= 12 && index <= 17 ? -1 : index === 18 ? -12 : 5 + index;
+  const start = new Date(Date.UTC(2026, 9, 7 + startOffsetDays, 10, 0, 0));
+  const end = new Date(start.getTime() + days * 24 * HOUR);
+  const dailyPriceHT = Number(base.dailyPriceHT) || 320;
+  const subtotalHT = dailyPriceHT * days;
+  const tvaAmount = Math.round(subtotalHT * 0.2);
+  const createdAt = index === 0
+    ? new Date(Date.now() - 47 * HOUR).toISOString()
+    : new Date(Date.now() - (3 + index * 2) * 24 * HOUR).toISOString();
+
+  return {
+    ...base,
+    id: index < BASE_RESERVATIONS.length ? base.id : `${base.id}-demo-${index}`,
+    reference: `RES-2026-${String(index + 1).padStart(4, "0")}`,
+    status,
+    vehicle,
+    client,
+    startDate: start.toISOString(),
+    endDate: end.toISOString(),
+    days,
+    dailyPriceHT,
+    subtotalHT,
+    tvaAmount,
+    totalTTC: subtotalHT + tvaAmount,
+    depositAmount: Number(base.depositAmount) || dailyPriceHT * 2,
+    createdAt,
+    updatedAt: createdAt,
+  };
+});
 
 const MAINTENANCE = shiftDates(M.MAINTENANCE) as Array<Record<string, unknown>>;
 const VEHICLES = shiftDates(M.VEHICLES) as Array<Record<string, unknown>>;
@@ -131,7 +179,25 @@ function mockFetch(input: RequestInfo | URL, init?: RequestInit): Promise<Resp> 
   const p = u.pathname;
   const q = (k: string) => u.searchParams.get(k);
 
-  // Toute mutation : on simule un succès (l'aperçu est en lecture seule).
+  // Les décisions de statut et la suppression restent interactives dans la démo.
+  if (init?.method === "PUT" || init?.method === "DELETE") {
+    const reservationMatch = p.match(/^\/api\/reservations\/([^/]+)$/);
+    if (reservationMatch) {
+      const index = RESERVATIONS.findIndex((reservation) => reservation.id === reservationMatch[1]);
+      if (index >= 0 && init.method === "PUT") {
+        let update: Record<string, unknown> = {};
+        try { update = JSON.parse(String(init.body || "{}")); } catch {}
+        RESERVATIONS[index] = { ...RESERVATIONS[index], ...update, updatedAt: new Date().toISOString() };
+        return Promise.resolve(okJson(RESERVATIONS[index]));
+      }
+      if (index >= 0 && init.method === "DELETE") {
+        RESERVATIONS.splice(index, 1);
+        return Promise.resolve(okJson({ ok: true }));
+      }
+    }
+  }
+
+  // Autres mutations : succès simulé (l'aperçu ne persiste pas ces données).
   if (init?.method && init.method !== "GET") {
     // Profil : on renvoie la forme réelle pour que le menu utilisateur se
     // comporte comme en production (toasts, rafraîchissement du bandeau).
@@ -240,7 +306,7 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 export default function DemoPage() {
-  const [tab, setTab] = useState<TabId>("dashboard");
+  const [tab, setTab] = useState<TabId>("reservations");
 
   return (
     <div className="min-h-dvh bg-surface-canvas">

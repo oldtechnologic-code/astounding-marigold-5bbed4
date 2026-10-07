@@ -2708,6 +2708,13 @@ html[lang="ar"] body * {
 
 /* Contrastes forcés (Windows) : les paliers de ton sont réécrits par le
    système — on rétablit des contours système, jamais des couleurs figées. */
+/* La vue Réservations reprend la typographie Inter demandée sans modifier
+   le ton typographique des autres écrans de gestion. */
+.reservations-ui {
+  font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
 @media (forced-colors: active) {
   .app-sheet {
     border: 1px solid CanvasText;
