@@ -37,7 +37,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
           {/* Galerie — ratio 16/9, le même que toutes les cartes du site :

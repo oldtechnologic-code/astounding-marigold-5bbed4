@@ -271,7 +271,7 @@ export function FleetExplorer({
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               className="w-auto"
-              selectClassName="!h-10 !py-1 !pe-9 !ps-3.5 !text-[13px] !rounded-full"
+              selectClassName="!h-10 !py-1 !pe-9 !ps-3.5 !text-[13px] !rounded-full lg:!h-12 lg:!py-2 lg:!pe-10 lg:!ps-4 lg:!text-[14px]"
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
@@ -315,7 +315,7 @@ export function FleetExplorer({
               value={maxPrice || ""}
               placeholder="MAD"
               onChange={(e) => setMaxPrice(Number(e.target.value))}
-              className="!h-11 !rounded-lg !text-[13px]"
+              className="!h-11 !rounded-lg !text-[13px] lg:!h-12 lg:!text-[14px]"
             />
           </div>
         </div>

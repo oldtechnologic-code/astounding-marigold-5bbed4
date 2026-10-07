@@ -15,7 +15,7 @@ export function AboutClient() {
       <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.desc} />
 
       <section className="section-y bg-background">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <SectionHeading
             eyebrow={t.about.sectionEyebrow}
             title={t.about.sectionTitle}
@@ -39,7 +39,7 @@ export function AboutClient() {
       </section>
 
       <section className="band-dark section-y text-ivory">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <SectionHeading eyebrow={t.about.stepsEyebrow} title={t.about.stepsTitle} tone="dark" />
           <ol className="section-gap grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-8">
             {t.about.steps.map((s, idx) => {

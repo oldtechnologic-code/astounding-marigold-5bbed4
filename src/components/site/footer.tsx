@@ -52,7 +52,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
       {/* Filet de sortie : un trait d'or rompu reprend la transition entre les sections */}
       <div className="rule-gold h-px w-full" aria-hidden="true" />
 
-      <div className="mx-auto max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pt-13">
+      <div className="mx-auto max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pt-13 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <div className="grid grid-cols-1 gap-9 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
           {/* ——— COLONNE 1 : MARQUE & PRÉSENTATION LUXE (7 colonnes) ——— */}
           <div className="min-w-0 md:col-span-2 lg:col-span-7">

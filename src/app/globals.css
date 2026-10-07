@@ -4535,4 +4535,155 @@
     linear-gradient(180deg, #ffffff 0%, #fdfaf4 26%, #fbf6ee 74%, #ffffff 100%);
 }
 
+/* ============================================================
+   DESKTOP REFINEMENT — additive above 1024 px only.
+   Ivory & Ink tokens and the mobile/tablet cascade stay untouched.
+   ============================================================ */
+@media (min-width: 1024px) {
+  body {
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1 {
+    font-size: clamp(44px, 3.9vw, 56px);
+    line-height: 1.12;
+  }
+
+  [dir="rtl"] h1 {
+    line-height: 1.22;
+  }
+
+  .arc-section-title {
+    font-size: clamp(32px, 2.75vw, 44px);
+    line-height: 1.14;
+  }
+
+  [dir="rtl"] .arc-section-title {
+    font-size: clamp(32px, 2.75vw, 44px);
+    line-height: 1.34;
+  }
+
+  .arc-block-title {
+    font-size: clamp(20px, 1.55vw, 24px);
+    line-height: 1.3;
+  }
+
+  [dir="rtl"] .arc-block-title {
+    font-size: clamp(20px, 1.55vw, 24px);
+    line-height: 1.45;
+  }
+
+  .arc-lede {
+    max-width: 70ch;
+    font-size: clamp(18px, 1.3vw, 20px);
+    line-height: 1.65;
+  }
+
+  [dir="rtl"] .arc-lede {
+    max-width: 65ch;
+    font-size: clamp(18px, 1.3vw, 20px);
+    line-height: 1.75;
+  }
+
+  .arc-eyebrow,
+  .arc-kicker {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  [data-arc-console] label {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  [data-arc-console] input:not([type="date"]):not([type="time"]),
+  [data-arc-console] select,
+  [data-arc-console] textarea {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  [data-arc-console] textarea {
+    min-height: 140px;
+  }
+}
+
+/* ============================================================
+   DESKTOP FORMS — denser desktop grids with wider, clearer controls.
+   ============================================================ */
+@media (min-width: 1024px) {
+  .arc-fleet__panel {
+    margin-top: 1rem;
+    padding-block: 1.2rem 1.35rem;
+    padding-inline: 1.4rem;
+    border-radius: 1.25rem;
+  }
+
+  .arc-fleet__facets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.1rem 1.75rem;
+  }
+
+  .arc-facet__label {
+    font-size: 11px;
+    line-height: 1.25;
+    letter-spacing: 0.14em;
+  }
+
+  .arc-facet__chips {
+    gap: 0.5rem;
+    margin-top: 0.7rem;
+  }
+
+  .arc-facet__chips .arc-option {
+    min-height: 48px;
+    padding-block: 0.55rem;
+    padding-inline: 0.7rem;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+
+  .arc-fleet__active {
+    gap: 0.55rem;
+    margin-top: 1rem;
+  }
+
+  .arc-chip {
+    min-height: 40px;
+    padding-block: 0.45rem;
+    padding-inline: 0.85rem;
+  }
+
+  .arc-chip__x {
+    width: 20px;
+    height: 20px;
+  }
+
+  .arc-fleet__reset {
+    min-height: 40px;
+    padding-block: 0.4rem;
+    font-size: 13px;
+  }
+
+  .arc-fleet__sep {
+    margin-block: 1.35rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .arc-fleet__panel {
+    padding-inline: 1.5rem;
+  }
+
+  .arc-fleet__facets {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.15rem;
+  }
+
+  .arc-facet--price {
+    max-width: none;
+  }
+}
+
 

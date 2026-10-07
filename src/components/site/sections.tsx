@@ -336,7 +336,7 @@ function HeroStage() {
             (gauche en FR, droite en AR grâce aux classes logiques et au
             miroir de la photo), largeur bornée à ~600 px — le véhicule
             occupe la moitié dominante du cadre, jamais recouvert. */}
-      <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px]">
+      <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px] xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <div className="flex w-full flex-1 flex-col items-center justify-center text-center lg:max-w-[600px] lg:items-start lg:text-start xl:max-w-[640px]">
           {/* ----------------------------------------------------------
               SCÈNES — l'offre + le titre. Les deux scènes sont empilées
@@ -525,7 +525,7 @@ export function QuickBooking() {
           La carte est la PREMIÈRE chose visible dans cette zone : pas
           de titre ni d'eyebrow au-dessus, le titre est DANS l'en-tête
           de la carte. */}
-      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4">
+      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           {/* Carte premium intégrée — ivoire neutre légèrement chaud,
               bordure fine, ombre douce : elle flotte sur la photographie
@@ -603,7 +603,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 
   return (
     <section className="trust-row bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="line">
           <dl className="trust-row__grid">
             <div className="trust-row__item trust-row__item--rating">
@@ -1382,7 +1382,7 @@ export function SignatureSection() {
 
   return (
     <section className="relative isolate overflow-hidden bg-background">
-      <div className="section-y relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="section-y relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* ——— EN-TÊTE DE SECTION ——— */}
         <Reveal variant="lead">
           <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
@@ -1539,7 +1539,7 @@ export function AdvantagesSection() {
   const { t } = useI18n();
   return (
     <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <Eyebrow>{t.advantages.eyebrow}</Eyebrow>
           <h2 className="arc-section-title mt-2.5 max-w-2xl text-foreground">
@@ -1786,7 +1786,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
 
   return (
     <section className="arc-advisor">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
 
         {/* ── LE CHAPITRE ────────────────────────────────────────────────
             Le titre ouvre le récit ; il reste volontairement plus bas que
@@ -2085,7 +2085,7 @@ export function PickupSection() {
        Ni photo, ni fond : le site a déjà son hero et sa section
        « Signature » pour l'image. Ici, on choisit et on réserve. */
     <section className="section-y section-y--tight bg-background text-foreground">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* ÉTAPE 0 de la lecture — la carte sombre annonce les trois
             étapes du parcours ; elle fait partie intégrante de la
             section, dont le sélecteur est l'étape 1. */}
@@ -2145,7 +2145,7 @@ export function ProSection({
       {/* Entrée de lame : le filet champagne qui encadre les surfaces
           d'encre du site (voir la conclusion de page). */}
       <div className="rule-gold rule-gold--night absolute inset-x-0 top-0 h-px w-full" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead" className="min-w-0">
           <Eyebrow tone="dark">{t.pro.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -2281,7 +2281,7 @@ export function ProcessSection() {
   const { t } = useI18n();
   return (
     <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <Eyebrow>{t.process.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -2330,7 +2330,7 @@ export function TestimonialsSection() {
   const isAr = locale === "ar";
   return (
     <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <Eyebrow>{t.testimonials.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -2364,7 +2364,7 @@ export function FaqSection() {
   const { t } = useI18n();
   return (
     <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10">
           {/* Rail gauche — la question posée au lecteur, pas un titre
               solitaire : chapeau, mesure, et une porte de sortie
@@ -2465,7 +2465,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
       <div className="relative">
         {/* Le contenu remonte au plus près du bord (20 / 24 / 28 px) :
             une conclusion de page se lit, elle ne s'attend pas. */}
-        <div className="mx-auto max-w-7xl px-4 pt-5 pb-7 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-7 lg:pb-9">
+        <div className="mx-auto max-w-7xl px-4 pt-5 pb-7 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-7 lg:pb-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <Reveal variant="lead">
             <Eyebrow tone="dark">{t.contact.eyebrow}</Eyebrow>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">

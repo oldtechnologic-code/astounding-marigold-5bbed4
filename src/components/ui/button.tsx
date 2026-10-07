@@ -37,9 +37,9 @@ const variants: Record<Variant, string> = {
 
 // Cibles tactiles ≥ 44px (accessibilité)
 const sizes: Record<Size, string> = {
-  sm: "h-10 px-4 text-[13px]",
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-[15px] sm:h-13",
+  sm: "h-10 px-4 text-[13px] lg:h-11 lg:px-5 lg:text-[14px]",
+  md: "h-11 px-5 text-sm lg:h-12 lg:px-6 lg:text-[15px]",
+  lg: "h-12 px-7 text-[15px] sm:h-13 lg:h-14 lg:px-8 lg:text-base",
 };
 
 export function Button({
