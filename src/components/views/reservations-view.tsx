@@ -231,18 +231,19 @@ export function ReservationsView({ initialSearch }: { initialSearch?: { query: s
       )}
 
       {/* Filtres */}
-      <FilterBar>
-          <div className="relative flex-1">
-            <AppIcon name="search" tone="neutral" size="sm" className="absolute start-3 top-1/2 -translate-y-1/2" />
-            <Input
-              placeholder="Rechercher (référence, véhicule, client)..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="ps-9"
-            />
-          </div>
+      <FilterBar className="sticky top-0 z-20 bg-white dark:bg-surface-card">
+        <div className="relative min-w-0 flex-1">
+          <AppIcon name="search" tone="neutral" size="sm" className="absolute start-3 top-1/2 -translate-y-1/2" />
+          <Input
+            placeholder="Rechercher (référence, véhicule, client)..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="ps-9"
+          />
+        </div>
+        <div className="flex min-w-0 gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide md:contents">
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full md:w-52">
+            <SelectTrigger className="w-max min-w-[10rem] shrink-0 rounded-full border border-slate-200 bg-white shadow-sm dark:border-surface-card-hover dark:bg-surface-card md:w-52">
               <SelectValue placeholder="Statut" />
             </SelectTrigger>
             <SelectContent>
@@ -254,7 +255,7 @@ export function ReservationsView({ initialSearch }: { initialSearch?: { query: s
           </Select>
           {/* Ordre d'affichage — « Nouvelles d'abord » par défaut */}
           <Select value={sortBy} onValueChange={(v) => setSortBy(v as SortKey)}>
-            <SelectTrigger className="w-full md:w-56">
+            <SelectTrigger className="w-max min-w-[12rem] shrink-0 rounded-full border border-slate-200 bg-white shadow-sm dark:border-surface-card-hover dark:bg-surface-card md:w-56">
               <AppIcon name="sort" tone="neutral" size="sm" className="mr-1.5 shrink-0" />
               <SelectValue placeholder="Trier" />
             </SelectTrigger>
@@ -264,6 +265,7 @@ export function ReservationsView({ initialSearch }: { initialSearch?: { query: s
               ))}
             </SelectContent>
           </Select>
+        </div>
       </FilterBar>
 
       {/* Liste */}
@@ -327,12 +329,7 @@ function ReservationRow({ reservation: r, onClick }: { reservation: Reservation;
       animate={{ opacity: 1, y: 0 }}
     >
       <Card
-        className={cn(
-          "cursor-pointer transition-colors duration-150 hover:bg-surface-card-hover",
-          // Nouvelle réservation : teinte de ligne ambre (jamais une barre
-          // verticale ni un filet) — même lecture que « non lu ».
-          isNew && "bg-warning-bg/70 dark:bg-warning/10"
-        )}
+        className="cursor-pointer transition-colors duration-150 hover:bg-surface-card-hover"
         onClick={onClick}
       >
         <CardContent className="flex items-center gap-3 p-3 sm:gap-4 sm:p-4">

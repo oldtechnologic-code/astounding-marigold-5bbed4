@@ -242,11 +242,11 @@ export function VehiclesView({ initialSearch }: { initialSearch?: { query: strin
         title="Flotte de véhicules"
         description={<><span className="h-subtitle-data">{vehicles.length} véhicules</span> · Gérez votre parc automobile et les documents associés</>}
         actions={<>
-          <Button onClick={handleSyncSite} className="flex-1 gap-2 sm:flex-none" variant="outline" disabled={syncing} title="Vérifier la liaison avec le site public et purger ses caches">
+          <Button onClick={handleSyncSite} className="flex-1 gap-1.5 px-2 text-xs sm:flex-none sm:px-3" variant="outline" size="sm" disabled={syncing} title="Vérifier la liaison avec le site public et purger ses caches">
             <AppIcon name="refresh" size="sm" className={cn(syncing && "animate-spin")} />
             {syncing ? "Vérification…" : "Synchro site public"}
           </Button>
-          <Button onClick={() => setShowCategories(true)} className="flex-1 gap-2 sm:flex-none" variant="outline">
+          <Button onClick={() => setShowCategories(true)} className="flex-1 gap-1.5 px-2 text-xs sm:flex-none sm:px-3" variant="outline" size="sm">
             <AppIcon name="tags" size="sm" /> Tarifs & catégories
           </Button>
           <Button onClick={() => { setEditingVehicle(null); setShowForm(true); }} className="flex-1 gap-2 sm:flex-none" variant="brand">
@@ -281,18 +281,19 @@ export function VehiclesView({ initialSearch }: { initialSearch?: { query: strin
       )}
 
       {/* Filtres */}
-      <FilterBar>
-          <div className="relative flex-1">
-            <AppIcon name="search" tone="neutral" size="sm" className="absolute start-3 top-1/2 -translate-y-1/2" />
-            <Input
-              placeholder="Rechercher (immatriculation, marque, modèle)..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="ps-9"
-            />
-          </div>
+      <FilterBar className="sticky top-0 z-20 bg-white dark:bg-surface-card">
+        <div className="relative min-w-0 flex-1">
+          <AppIcon name="search" tone="neutral" size="sm" className="absolute start-3 top-1/2 -translate-y-1/2" />
+          <Input
+            placeholder="Rechercher un véhicule..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="ps-9"
+          />
+        </div>
+        <div className="flex min-w-0 gap-2 overflow-x-auto whitespace-nowrap scrollbar-hide md:contents">
           <Select value={statusFilter} onValueChange={setStatusFilter}>
-            <SelectTrigger className="w-full md:w-44">
+            <SelectTrigger className="w-max min-w-[10rem] shrink-0 rounded-full border border-slate-200 bg-white shadow-sm dark:border-surface-card-hover dark:bg-surface-card md:w-44">
               <SelectValue placeholder="Statut" />
             </SelectTrigger>
             <SelectContent>
@@ -303,7 +304,7 @@ export function VehiclesView({ initialSearch }: { initialSearch?: { query: strin
             </SelectContent>
           </Select>
           <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-            <SelectTrigger className="w-full md:w-44">
+            <SelectTrigger className="w-max min-w-[10rem] shrink-0 rounded-full border border-slate-200 bg-white shadow-sm dark:border-surface-card-hover dark:bg-surface-card md:w-44">
               <SelectValue placeholder="Catégorie" />
             </SelectTrigger>
             <SelectContent>
@@ -318,11 +319,12 @@ export function VehiclesView({ initialSearch }: { initialSearch?: { query: strin
               variant="ghost"
               size="sm"
               onClick={() => { setSearch(""); setStatusFilter("all"); setCategoryFilter("all"); }}
-              className="gap-1"
+              className="shrink-0 gap-1"
             >
               <AppIcon name="close" size="sm" /> Réinitialiser
             </Button>
           )}
+        </div>
       </FilterBar>
 
       {/* Grille véhicules */}

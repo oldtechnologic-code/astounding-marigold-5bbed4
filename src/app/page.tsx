@@ -196,7 +196,7 @@ export default function Home() {
           uniquement sous `lg` (comportement tiroir mobile). */}
       <aside
         className={cn(
-          "fixed inset-y-0 start-0 z-50 flex w-[85vw] max-w-[272px] flex-col bg-transparent transition-transform duration-300 lg:translate-x-0",
+          "fixed inset-y-0 start-0 z-50 flex w-[85vw] max-w-[272px] flex-col border-e border-slate-200 bg-white shadow-xl transition-transform duration-300 dark:border-surface-card-hover dark:bg-surface-sheet lg:translate-x-0",
           sidebarOpen
             ? "translate-x-0"
             : "max-lg:ltr:-translate-x-full max-lg:rtl:translate-x-full"
@@ -403,7 +403,7 @@ export default function Home() {
             de 1024 px. Elle défile EN ELLE-MÊME : l'en-tête et la barre
             latérale ne bougent jamais. Sous 1024 px elle est pleine largeur
             (aucun inset, aucun rayon). Padding intérieur inchangé. */}
-        <main className="app-sheet page-bottom-safe min-h-0 flex-1 p-4 lg:p-8">
+        <main className="app-sheet page-bottom-safe min-h-0 flex-1 bg-slate-100 p-4 pb-28 lg:p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={effectiveTab}

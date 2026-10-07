@@ -12,7 +12,7 @@
    rare, couleurs sémantiques et data nettes et modernes.
 
    Hiérarchie des surfaces (ordre d'importance) :
-   1. FOND          `--paper`        (#F5F5F7) → fond général
+   1. FOND          `--paper`        (#F1F5F9) → fond général
    2. CARTE         `--paper-raised` (#FFFFFF) → cartes, modales, popovers
    3. SECONDAIRE    `--paper-deep`   (#F8F7FA) → champs, zones secondaires
    4. BORDURE       `--border`       (#DDDCE1) → séparateurs et contours
@@ -286,7 +286,7 @@
      ------------------------------------------------------------
      Deux zones distinctes :
      • Chrome (100–400) : gris QUASI-BLANCS neutres, référence Apple —
-       canvas #f5f5f7, filets #e4e4e7. À cette luminosité la nuance est
+       canevas slate-100 #f1f5f9, filets #e4e4e7. À cette luminosité la nuance est
        imperceptible en tant que « gris » : le fond lit comme un blanc
        doux, et les cartes #ffffff se détachent par leur filet + ombre
        (technique apple.com), jamais par un fond assombri.
@@ -299,7 +299,7 @@
        écrits dans les composants.
      ════════════════════════════════════════════════════════════ */
   --neutral-50:  #ffffff; /* surface pure — cartes */
-  --neutral-100: #f5f5f7; /* canevas quasi-blanc — canvas Apple */
+  --neutral-100: #f5f5f7; /* palier de neutre quasi-blanc */
   --neutral-200: #ececee; /* séparateurs */
   --neutral-300: #e4e4e7; /* bordures de surface — filet neutre */
   --neutral-400: #d7d7db; /* bordures de champs */
@@ -353,7 +353,7 @@
      field < canvas < hover < card < sheet(=blanc).
      Aucune valeur de TEXTE ne change : les contrastes AA sont
      conservés (cf. qa/ notes du rapport). */
-  --paper: #edf0f5;               /* canevas — fond général de la page */
+  --paper: #f1f5f9;               /* canevas — fond général slate-100 */
   --paper-raised: #ffffff;        /* feuille + surfaces surélevées */
   --paper-deep: #eff1f6;          /* surface des champs (creusée) */
   --surface-hover: #dfe4ec;       /* survol listes/tableaux */
@@ -364,7 +364,7 @@
   /* --- Paliers de surface canoniques (vocabulaire du design system) --- */
   --surface-canvas: var(--paper);
   --surface-sheet: #ffffff;
-  --surface-card: #f5f7fa;
+  --surface-card: #ffffff;
   --surface-card-hover: #eaeef3;
   --surface-field: var(--paper-deep);
   --surface-overlay: #ffffff;
@@ -1390,6 +1390,12 @@
   .scrollbar-thin::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--ink) 22%, transparent); border-radius: 999px; }
   .scrollbar-thin::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--ink) 34%, transparent); }
 
+  .scrollbar-hide {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+
   /* Anneau de focus clavier partagé (exception : concentrique, 2 px, accent). */
   .focus-ring {
     @apply outline-none ring-2 ring-ring/60 ring-offset-2 ring-offset-surface-sheet;
@@ -1406,7 +1412,7 @@
      Sous ce seuil : pleine largeur, aucun rayon, aucun inset.
      ============================================================ */
   .app-sheet {
-    background-color: var(--surface-sheet);
+    background-color: var(--surface-canvas);
     overflow: auto;
     overscroll-behavior: contain;
   }
@@ -2564,9 +2570,9 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .page-bottom-safe {
-  padding-bottom: calc(6rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
 }
-@media (min-width: 640px) {
+@media (min-width: 1024px) {
   .page-bottom-safe {
     padding-bottom: 2rem;
   }

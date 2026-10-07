@@ -2,22 +2,18 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * CARTE — surface tonale posée SUR la feuille.
+ * CARTE — surface blanche posée sur le canevas slate-100.
  *
- * Modèle « feuille » : aucun filet, aucun anneau, aucun biseau. La carte
- * se détache par son TON (`--surface-card`, un palier d'écart avec la
- * feuille), un rayon de 16 px et l'espacement entre cartes (16–20 px) —
- * le ton de la feuille doit rester lisible entre deux tuiles.
- *
- * Les cartes interactives changent UNIQUEMENT de fond au survol
- * (`--surface-card-hover`), en 150 ms.
+ * En thème clair, les cartes partagent un fond blanc, un filet slate-200,
+ * une ombre légère et un rayon 2xl. Le thème sombre conserve ses surfaces
+ * dédiées. Les cartes interactives peuvent nuancer leur fond au survol.
  */
 function Card({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card"
       className={cn(
-        "bg-surface-card text-card-foreground flex flex-col gap-6 rounded-card",
+        "bg-white text-card-foreground flex flex-col gap-6 rounded-2xl border border-slate-200 shadow-sm dark:bg-surface-card dark:border-surface-card-hover",
         "transition-colors duration-150",
         className
       )}

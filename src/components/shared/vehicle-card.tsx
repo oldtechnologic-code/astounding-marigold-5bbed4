@@ -50,9 +50,8 @@ export function VehicleCard({ vehicle, onClick }: { vehicle: Vehicle; onClick?: 
     <div
       onClick={onClick}
       className={cn(
-        // Carte véhicule : aplat tonal, AUCUN filet ni ombre de contour.
-        // Le survol ne change que le fond (modèle feuille).
-        "group relative cursor-pointer overflow-hidden rounded-card bg-surface-card transition-colors duration-150 hover:bg-surface-card-hover",
+        // Carte véhicule — surface blanche avec filet et ombre discrets.
+        "group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors duration-150 hover:bg-surface-card-hover dark:border-surface-card-hover dark:bg-surface-card",
         "flex flex-col"
       )}
     >
@@ -84,9 +83,9 @@ export function VehicleCard({ vehicle, onClick }: { vehicle: Vehicle; onClick?: 
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             {/* N2 — le nom du véhicule est LA donnée de la carte + emblème officiel si dispo */}
-            <h3 className="h-data-1 flex items-center gap-1.5 truncate">
+            <h3 className="h-data-1 flex min-w-0 items-center gap-1.5">
               <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem vehicle-card-brand-emblem" />
-              <span className="truncate">{vehicle.brand} {vehicle.model}</span>
+              <span className="min-w-0 break-words">{vehicle.brand} {vehicle.model}</span>
             </h3>
             {/* N4 — année · couleur : contexte */}
             <p className="h-meta mt-1">
