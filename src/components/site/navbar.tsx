@@ -123,7 +123,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
             décolle franchement du bord, et l'écart avec FR/AR + ☰ reste
             lisible comme une SÉPARATION, pas comme un tassement.
             Au-delà de 640 px, les gouttières d'origine reprennent. */}
-        <div className="arc-header__bar mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:gap-3 sm:px-6 lg:px-8">
+        <div className="arc-header__bar mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 sm:gap-3 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           {/* — Marque : le lockup officiel, posé à même la scène. Aucun
               texte de marque à côté : le logo EST l'identité. — */}
           <BrandLockup variant="bare" name={agency?.name} />

@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Surfaces blanches, filet chaud, focus rouge fin (3px de halo).
  */
 const base = cn(
-  "w-full min-w-0 max-w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-foreground",
+  "w-full min-w-0 max-w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-foreground lg:min-h-12 lg:px-4 lg:text-[15px]",
   "placeholder:text-foreground-faint/80 shadow-[inset_0_1px_0_rgba(28,26,22,0.02)]",
   "transition-all duration-150 ease-out outline-none",
   "focus:border-red/60 focus:ring-[3px] focus:ring-red/12",
@@ -19,7 +19,7 @@ export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInp
 }
 
 export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
-  return <textarea className={cn(base, "min-h-[110px]", className)} {...props} />;
+  return <textarea className={cn(base, "min-h-[110px] lg:min-h-[140px]", className)} {...props} />;
 }
 
 export function Select({
@@ -44,7 +44,7 @@ export function Select({
 export function FieldLabel({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("mb-1.5 block text-[13px] font-medium text-foreground-soft", className)}
+      className={cn("mb-1.5 block text-[13px] font-medium text-foreground-soft lg:text-[13px] lg:font-semibold", className)}
       {...props}
     />
   );

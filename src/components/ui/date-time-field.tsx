@@ -38,10 +38,10 @@ type SharedProps = {
 };
 
 const fieldBase =
-  "h-11 w-full min-w-0 rounded-xl border border-border bg-surface pe-3 ps-10 text-[14px] font-medium tabular-nums text-foreground outline-none transition-all duration-150 ease-out placeholder:font-normal placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12";
+  "h-11 w-full min-w-0 rounded-xl border border-border bg-surface pe-3 ps-10 text-[14px] font-medium tabular-nums text-foreground outline-none transition-all duration-150 ease-out placeholder:font-normal placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12 lg:h-12 lg:pe-4 lg:ps-12 lg:text-[15px]";
 
 const iconBtn =
-  "absolute inset-y-0 start-0 z-10 flex w-10 items-center justify-center rounded-s-xl text-red";
+  "absolute inset-y-0 start-0 z-10 flex w-10 items-center justify-center rounded-s-xl text-red lg:w-11";
 
 /* Champ masqué mais rendu : c'est le seul moyen d'ouvrir le sélecteur natif. */
 const shadowInput = "pointer-events-none absolute start-0 top-0 h-px w-px opacity-0";
