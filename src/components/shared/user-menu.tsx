@@ -161,9 +161,8 @@ export function LogoutButton({
       onClick={signOut}
       disabled={busy}
       className={cn(
-        // Bouton tonal (plus de contour) : aplat teinté danger, survol par
-        // changement de fond uniquement.
-        "w-full justify-center gap-2 bg-danger-soft text-destructive hover:bg-danger/20 hover:text-destructive",
+        // Bouton neutre assorti au fond sombre de la barre latérale.
+        "w-full justify-center gap-2 bg-white/10 text-white/85 hover:bg-white/15 hover:text-white",
         className,
       )}
     >

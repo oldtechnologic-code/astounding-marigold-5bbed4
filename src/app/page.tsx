@@ -334,14 +334,9 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Bandeau réglementaire — une ligne, contexte discret */}
-        <div className={cn("space-y-2 p-2", sidebarCollapsed && "lg:flex lg:flex-col lg:items-center")}>
-          <p className={cn("h-meta flex items-center gap-2 !text-white/60", sidebarCollapsed && "lg:hidden")}>
-            <AppIcon name="tax" tone="current" size="sm" className="shrink-0 !text-white/60" />
-            {t("drawer.tva_line")}
-          </p>
-          {/* Déconnexion toujours accessible, y compris sur mobile (le menu
-              utilisateur du bandeau reste le chemin principal). */}
+        {/* Déconnexion toujours accessible, y compris sur mobile (le menu
+            utilisateur du bandeau reste le chemin principal). */
+        <div className="p-2">
           <LogoutButton
             className={cn(sidebarCollapsed && "lg:w-10 lg:gap-0 lg:px-0")}
             labelClassName={cn(sidebarCollapsed && "lg:hidden")}
