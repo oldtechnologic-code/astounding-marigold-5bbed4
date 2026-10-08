@@ -333,10 +333,11 @@ export function DashboardView({ onNavigate }: { onNavigate?: (tab: Tab) => void 
   return (
     <PageShell
       className="dashboard-view"
+      headerClassName="bg-gradient-to-br from-[#0B1F4D] via-[#12338A] to-[#1D4ED8] dark:from-[#0B1F4D] dark:via-[#12338A] dark:to-[#1D4ED8] text-white [&_h1]:!text-white"
       size="large"
       title={greeting}
       description={<>
-        {contextSentence}<span className="h-ref ms-2 inline-block">{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</span>
+        <span className="!text-white/85">{contextSentence}</span><span className="h-ref ms-2 inline-block !text-white/60">{new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</span>
       </>}
       actions={
         <Button
@@ -348,20 +349,20 @@ export function DashboardView({ onNavigate }: { onNavigate?: (tab: Tab) => void 
         </Button>
       }
       aside={
-        <div className="w-full rounded-2xl border border-[#DBE6F7] bg-white/70 px-5 py-4 backdrop-blur-sm dark:border-white/10 dark:bg-white/5 md:w-64">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[#475569] dark:text-slate-300">
+        <div className="w-full rounded-2xl border border-white/15 bg-white/10 px-5 py-4 backdrop-blur-sm md:w-64">
+          <p className="text-xs font-semibold uppercase tracking-wide text-white/70">
             Revenus du mois
           </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#0F172A] dark:text-white">
+          <p className="mt-1 text-2xl font-extrabold tabular-nums text-white !text-white">
             {formatMAD(kpis.revenueThisMonth)}
           </p>
-          <p className="mt-1.5 flex items-center gap-2 text-xs font-medium text-[#475569] dark:text-slate-300">
+          <p className="mt-1.5 flex items-center gap-2 text-xs font-medium text-white/70">
             <span
               className={cn(
                 "inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold tabular-nums",
                 revenueUp
-                  ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300"
-                  : "bg-slate-100 text-slate-600 dark:bg-white/10 dark:text-slate-300",
+                  ? "bg-emerald-50 text-emerald-700"
+                  : "bg-white/15 text-white/85",
               )}
             >
               <AppIcon name={revenueUp ? "arrow-up-right" : "arrow-down-right"} size="sm" />
