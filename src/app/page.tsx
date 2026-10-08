@@ -335,7 +335,7 @@ export default function Home() {
         </div>
 
         {/* Déconnexion toujours accessible, y compris sur mobile (le menu
-            utilisateur du bandeau reste le chemin principal). */
+            utilisateur du bandeau reste le chemin principal). */}
         <div className="p-2">
           <LogoutButton
             className={cn(sidebarCollapsed && "lg:w-10 lg:gap-0 lg:px-0")}
