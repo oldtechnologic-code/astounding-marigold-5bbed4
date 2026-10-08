@@ -796,10 +796,19 @@ export function ReservationsView({
   initialSearch,
   createForVehicle,
   onCreateForVehicleHandled,
+  createFormIntent,
+  onCreateFormIntentHandled,
 }: {
   initialSearch?: { query: string; nonce: number };
   createForVehicle?: { vehicleId: string; nonce: number } | null;
   onCreateForVehicleHandled?: () => void;
+  /**
+   * Ouverture directe du formulaire de création, demandée depuis n'importe
+   * quelle section (bouton « + » de la barre de navigation mobile). Appliquée
+   * une seule fois par `nonce`, comme `createForVehicle`.
+   */
+  createFormIntent?: { nonce: number } | null;
+  onCreateFormIntentHandled?: () => void;
 } = {}) {
   const [allReservations, setAllReservations] = useState<Reservation[]>([]);
   const [vehicles, setVehicles] = useState<any[]>([]);
@@ -813,6 +822,7 @@ export function ReservationsView({
   const [editing, setEditing] = useState<Reservation | null>(null);
   const [formVehicleId, setFormVehicleId] = useState("");
   const intentHandledRef = useRef<number | null>(null);
+  const createFormHandledRef = useRef<number | null>(null);
   const [viewMode, setViewMode] = useState<ViewMode>("list");
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [calendarMonth, setCalendarMonth] = useState(() => {
@@ -861,6 +871,17 @@ export function ReservationsView({
     setShowForm(true);
     onCreateForVehicleHandled?.();
   }, [createForVehicle, onCreateForVehicleHandled]);
+
+  // Demande d'ouverture du formulaire vide (bouton « + » mobile) : même
+  // chemin que le bouton desktop « Nouvelle réservation » → `openForm()`.
+  useEffect(() => {
+    if (!createFormIntent || createFormHandledRef.current === createFormIntent.nonce) return;
+    createFormHandledRef.current = createFormIntent.nonce;
+    setEditing(null);
+    setFormVehicleId("");
+    setShowForm(true);
+    onCreateFormIntentHandled?.();
+  }, [createFormIntent, onCreateFormIntentHandled]);
 
   const reservations = useMemo(() => {
     const normalizedSearch = search.trim().toLocaleLowerCase("fr-FR");
@@ -1116,9 +1137,10 @@ export function ReservationsView({
         />
       )}
 
-      <div className="fixed bottom-[calc(5rem_+_env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 lg:hidden">
-        <Button type="button" onClick={() => openForm()} aria-label="Nouvelle réservation" title="Nouvelle réservation" className="size-14 rounded-full bg-brand p-0 text-brand-foreground shadow-[0_8px_24px_rgba(15,35,66,.28)] hover:bg-brand-hover"><Plus className="size-6" /><span className="sr-only">Nouvelle réservation</span></Button>
-      </div>
+      {/* Le bouton flottant mobile « Nouvelle réservation » a été retiré :
+          sur mobile, la création passe par le menu de choix du « + » de la
+          barre de navigation inférieure (cf. src/app/page.tsx). Le bouton
+          desktop de l'en-tête (`hidden lg:inline-flex`) est inchangé. */}
     </PageShell>
   );
 }

@@ -43,6 +43,14 @@ const translations: Record<string, { fr: string; ar: string }> = {
   "nav.group.finance": { fr: "Finance", ar: "المالية" },
   "nav.group.management": { fr: "Gestion", ar: "الإدارة" },
 
+  // Menu de choix du « + » de la barre de navigation inférieure (mobile)
+  "quickadd.trigger": { fr: "Ajouter", ar: "إضافة" },
+  "quickadd.title": { fr: "Que souhaitez-vous ajouter ?", ar: "ماذا تريد أن تضيف؟" },
+  "quickadd.reservation.title": { fr: "Nouvelle réservation", ar: "حجز جديد" },
+  "quickadd.reservation.subtitle": { fr: "Créer une réservation pour un client", ar: "إنشاء حجز لأحد العملاء" },
+  "quickadd.vehicle.title": { fr: "Nouveau véhicule", ar: "مركبة جديدة" },
+  "quickadd.vehicle.subtitle": { fr: "Ajouter un véhicule à la flotte", ar: "إضافة مركبة إلى الأسطول" },
+
   // Login
   "login.title": { fr: "Connexion", ar: "تسجيل الدخول" },
   "login.subtitle": { fr: "Connectez-vous à votre espace de gestion", ar: "سجل الدخول إلى مساحة الإدارة الخاصة بك" },

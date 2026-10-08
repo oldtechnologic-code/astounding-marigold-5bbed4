@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowDown,
   ArrowDownUp,
@@ -159,9 +159,18 @@ function availabilityLabel(vehicle: Vehicle) {
 export function FleetManagementView({
   initialSearch,
   onCreateReservation,
+  createFormIntent,
+  onCreateFormIntentHandled,
 }: {
   initialSearch?: { query: string; nonce: number };
   onCreateReservation?: (vehicleId: string) => void;
+  /**
+   * Ouverture directe du formulaire d'ajout de véhicule, demandée depuis
+   * n'importe quelle section (bouton « + » de la barre de navigation mobile).
+   * Appliquée une seule fois par `nonce`.
+   */
+  createFormIntent?: { nonce: number } | null;
+  onCreateFormIntentHandled?: () => void;
 } = {}) {
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
@@ -185,6 +194,9 @@ export function FleetManagementView({
   const [deleting, setDeleting] = useState(false);
   const [syncing, setSyncing] = useState(false);
   const [savingStatus, setSavingStatus] = useState(false);
+  // Garde-fou de l'intention « ouvrir le formulaire » (bouton « + » mobile) :
+  // une même intention (nonce) n'est appliquée qu'une fois.
+  const createFormHandledRef = useRef<number | null>(null);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -212,6 +224,16 @@ export function FleetManagementView({
     const timer = window.setTimeout(() => { void loadData(); }, 80);
     return () => window.clearTimeout(timer);
   }, [loadData]);
+
+  // Demande d'ouverture du formulaire d'ajout (bouton « + » mobile) : même
+  // chemin que le bouton desktop « Ajouter un véhicule » → `addVehicle()`.
+  useEffect(() => {
+    if (!createFormIntent || createFormHandledRef.current === createFormIntent.nonce) return;
+    createFormHandledRef.current = createFormIntent.nonce;
+    setEditingVehicle(null);
+    setShowForm(true);
+    onCreateFormIntentHandled?.();
+  }, [createFormIntent, onCreateFormIntentHandled]);
 
   const statusCounts = useMemo(() => ({
     available: vehicles.filter((vehicle) => vehicle.status === "available").length,
@@ -554,9 +576,10 @@ export function FleetManagementView({
         </SheetContent>
       </Sheet>
 
-      <div className="fixed bottom-[calc(5.25rem_+_env(safe-area-inset-bottom))] left-1/2 z-40 -translate-x-1/2 lg:hidden">
-        <Button type="button" onClick={addVehicle} className="h-12 gap-2 rounded-full bg-brand px-5 text-sm font-semibold text-brand-foreground shadow-[0_8px_24px_rgba(15,35,66,.25)] hover:bg-brand-hover"><Plus className="size-4" /> Ajouter</Button>
-      </div>
+      {/* Le bouton flottant mobile « Ajouter » a été retiré : sur mobile,
+          l'ajout passe par le menu de choix du « + » de la barre de navigation
+          inférieure (cf. src/app/page.tsx). Le bouton desktop de l'en-tête
+          (`hidden lg:inline-flex`) est inchangé. */}
 
       {showForm && <VehicleFormDialog vehicle={editingVehicle} categories={categories} onClose={() => setShowForm(false)} onSaved={() => { setShowForm(false); void loadData(); }} />}
       {showCategories && <CategoriesDialog categories={categories} onClose={() => setShowCategories(false)} onChanged={() => { void loadData(); }} />}

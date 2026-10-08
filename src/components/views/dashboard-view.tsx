@@ -101,29 +101,10 @@ function SectionEyebrow({
   );
 }
 
-/* ============================================================
-   CTA PRINCIPAL — « Nouvelle réservation »
-   ------------------------------------------------------------
-   Action n° 1 de l'écran : aplat rouge AHMED RED (#D90429),
-   texte blanc, icône Plus (lucide, via <AppIcon name="add" />)
-   à gauche. Il vit dans la barre collante en bas de l'écran sur
-   mobile (cf. la fin du corps de DashboardView) : pleine largeur,
-   toujours sous le pouce, au-dessus de la barre de navigation.
-   L'en-tête de page (bannière bleue) utilise son propre bouton bleu.
-   ============================================================ */
-function NewReservationCta({ onClick, className }: { onClick?: () => void; className?: string }) {
-  return (
-    <Button
-      variant="cta"
-      size="none"
-      onClick={onClick}
-      className={cn("w-full sm:w-auto", className)}
-    >
-      <AppIcon name="add" size="sm" />
-      Nouvelle réservation
-    </Button>
-  );
-}
+/* Le CTA mobile « Nouvelle réservation » (aplat rouge #D90429, pleine
+   largeur, collé au bas de l'écran) a été supprimé : sur mobile, la création
+   passe par le menu de choix du « + » de la barre de navigation inférieure
+   (cf. src/app/page.tsx). La bannière d'en-tête conserve son bouton bleu. */
 
 /* ============================================================
    CARTE « RETOUR PRÉVU » — un véhicule, un état, une couleur.
@@ -659,20 +640,11 @@ export function DashboardView({ onNavigate }: { onNavigate?: (tab: Tab) => void 
       {/* ============ 9. FINANCE — indicateurs + évolution + détails ============ */}
       <FinanceSection />
 
-      {/* === CTA MOBILE — barre collante en bas de l'écran ===
-          Moins de 640 px : « Nouvelle réservation » quitte l'en-tête et
-          devient une barre pleine largeur collée au bas de la zone de
-          défilement (position: sticky — insensible aux transformations du
-          parent animé, contrairement à `fixed`). Le décalage la place
-          AU-DESSUS de la barre de navigation inférieure (h-16) et respecte
-          la zone de sécurité iOS. */}
-      <div
-        className="sticky z-30 -mx-3 -mb-3 mt-1 px-3 pb-3 pt-2 sm:hidden"
-        style={{ bottom: "calc(4rem + env(safe-area-inset-bottom, 0px))" }}
-      >
-        <div className="pointer-events-none absolute inset-0 bg-[#F8FAFC]/95 backdrop-blur-sm" aria-hidden="true" />
-        <NewReservationCta onClick={() => onNavigate?.("reservations")} className="relative" />
-      </div>
+      {/* La barre collante mobile « Nouvelle réservation » (CTA rouge pleine
+          largeur) a été retirée : sur mobile, la création passe par le menu de
+          choix du « + » de la barre de navigation inférieure
+          (cf. src/app/page.tsx). Le bouton bleu de la bannière d'en-tête
+          (`hidden sm:inline-flex`) est inchangé. */}
     </PageShell>
   );
 }
