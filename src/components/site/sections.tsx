@@ -762,17 +762,18 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
         <Reveal variant="lead">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
             <div className="max-w-xl">
-              <Eyebrow>{t.fleet.eyebrow}</Eyebrow>
-              <h2 className="arc-section-title !text-[1.35rem] leading-[1.15] sm:!text-[1.85rem] lg:!text-[2.1rem] mt-1.5 text-foreground">
-                {t.common.fleetPreviewTitle}
+              <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>
+              <h2 className="arc-section-title !text-[1.35rem] max-sm:!text-[2.5rem] leading-[1.15] sm:!text-[1.85rem] lg:!text-[2.1rem] mt-1.5 text-foreground">
+                <span className="fleet-section__title-mobile sm:hidden">{t.home.vehiclesPhotoTitle}</span>
+                <span className="fleet-section__title-desktop hidden sm:inline">{t.common.fleetPreviewTitle}</span>
               </h2>
-              <p className="mt-1.5 max-w-lg text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-foreground-soft sm:text-[14.5px] sm:leading-6">
+              <p className="fleet-section__description mt-1.5 max-w-lg text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-foreground-soft sm:text-[14.5px] sm:leading-6">
                 {t.common.fleetPreviewDesc}
               </p>
             </div>
             <Link
               href="/vehicules"
-              className="link-accent inline-flex items-center gap-1.5 text-[13px] font-semibold sm:mb-0.5 sm:text-[13.5px]"
+              className="fleet-section__all link-accent inline-flex items-center gap-1.5 text-[13px] font-semibold sm:mb-0.5 sm:text-[13.5px]"
             >
               {t.home.allFleet}
               <ArrowRight className="rtl-flip h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" strokeWidth={2.2} />
@@ -811,7 +812,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                     delay={stagger(i)}
                     className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-[calc((100%-3rem)/3)] lg:max-w-none"
                   >
-                    <VehicleCard vehicle={v} className="h-full" />
+                    <VehicleCard vehicle={v} className="h-full fleet-showroom-card" mobileShowroom />
                   </Reveal>
                 ))}
               </div>

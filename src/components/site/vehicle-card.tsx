@@ -207,6 +207,8 @@ interface UnifiedCardProps {
   // Optional badge override (for availability search)
   availabilityLabel?: string;
   availabilityTone?: "success" | "info" | "amber" | "violet" | "danger";
+  /** Alternate presentation used only by the home-page fleet carousel on mobile. */
+  mobileShowroom?: boolean;
 }
 
 function UnifiedVehicleCard({
@@ -217,6 +219,7 @@ function UnifiedVehicleCard({
   priority = false,
   pricing = null,
   availabilityLabel,
+  mobileShowroom = false,
 }: UnifiedCardProps) {
   const { t } = useI18n();
   const bookable = isVehicleBookable(vehicle.status);
@@ -274,7 +277,7 @@ function UnifiedVehicleCard({
             droite, toutes deux à 10 px des bords. La catégorie cède la
             passe sous le statut (toujours à droite) si la carte est trop
             étroite pour les deux — jamais tronquée. */}
-        <div className="absolute inset-x-[10px] top-[10px] z-10 flex flex-wrap items-start justify-between gap-1.5">
+        <div className="vcard__badges absolute inset-x-[10px] top-[10px] z-10 flex flex-wrap items-start justify-between gap-1.5">
           <span className="vcard__status shrink-0">
             <span
               className={cn("arc-badge-status__dot vcard__dot shrink-0 rounded-full", statusDot(vehicle.status))}
@@ -286,8 +289,35 @@ function UnifiedVehicleCard({
         </div>
       </div>
 
+      {mobileShowroom && (
+        <div className="vcard__mobile-showroom">
+          <div className="vcard__mobile-showroom-head">
+            <h3 className="vcard__mobile-showroom-name">{vehicleName}</h3>
+            <p className="vcard__mobile-showroom-price tnum">
+              <span>{formatMAD(dailyPrice)}</span>
+              <span className="vcard__mobile-showroom-per">{t.home.fleetCardPerDay}</span>
+            </p>
+          </div>
+          <p className="vcard__mobile-showroom-specs" lang="fr">
+            <span>{transLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{seatsLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{fuelLabel}</span>
+          </p>
+          <span
+            className={cn(
+              "vcard__mobile-showroom-cta btn-satin",
+              !bookable && "vcard__cta--ghost",
+            )}
+          >
+            {bookable ? t.common.reserve : t.common.seeDetails}
+          </span>
+        </div>
+      )}
+
       {/* Zone d'informations — 14 px en haut, 18 px en bas, 16 px sur les côtés. */}
-      <div className="flex flex-1 flex-col px-4 pb-[18px] pt-[14px]">
+      <div className="vcard__desktop-info flex flex-1 flex-col px-4 pb-[18px] pt-[14px]">
         {/* Caractéristiques — 3 colonnes égales, icône au-dessus du texte. */}
         <ul className="vcard__specs grid grid-cols-3" aria-label="Caractéristiques">
           {specs.map(({ key, icon: Icon, label }) => (
@@ -338,9 +368,28 @@ function UnifiedVehicleCard({
 }
 
 // Primary card used across site (fleet explorer, showroom)
-export function VehicleCard({ vehicle, className, priority = false }: { vehicle: VehicleForCard; className?: string; priority?: boolean }) {
+export function VehicleCard({
+  vehicle,
+  className,
+  priority = false,
+  mobileShowroom = false,
+}: {
+  vehicle: VehicleForCard;
+  className?: string;
+  priority?: boolean;
+  mobileShowroom?: boolean;
+}) {
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
-  return <UnifiedVehicleCard vehicle={vehicle} href={href} variant="light" className={className} priority={priority} />;
+  return (
+    <UnifiedVehicleCard
+      vehicle={vehicle}
+      href={href}
+      variant="light"
+      className={className}
+      priority={priority}
+      mobileShowroom={mobileShowroom}
+    />
+  );
 }
 
 // Light variant with pricing for search results — keeps same hierarchy but shows daily + total

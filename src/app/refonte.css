@@ -332,3 +332,150 @@ footer ul a:focus-visible {
 footer h3 {
   letter-spacing: 0.14em;
 }
+
+/* ============================================================
+   FLOTTE — présentation mobile uniquement.
+   Le carrousel, les destinations des cartes et leurs données restent
+   inchangés : seule la hiérarchie visuelle passe en format compact.
+   ============================================================ */
+.fleet-section .fleet-showroom-card .vcard__mobile-showroom {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .fleet-section {
+    background-color: #ffffff;
+    padding-top: 28px !important;
+    padding-bottom: 28px !important;
+  }
+
+  .fleet-section .fleet-section__eyebrow {
+    display: none;
+  }
+
+  .fleet-section h2.arc-section-title {
+    margin-top: 0 !important;
+    color: #08080a;
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .fleet-section .fleet-section__description {
+    margin-top: 6px;
+    color: #4b4b53;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: 0;
+  }
+
+  .fleet-section .fleet-showroom-card {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .fleet-section .fleet-showroom-card:hover {
+    transform: none !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .fleet-section .fleet-showroom-card .card-vehicle__media {
+    overflow: hidden;
+    border-radius: 16px !important;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__name,
+  .fleet-section .fleet-showroom-card .vcard__badges,
+  .fleet-section .fleet-showroom-card .vcard__veil,
+  .fleet-section .fleet-showroom-card .card-vehicle__sheen,
+  .fleet-section .fleet-showroom-card .vcard__desktop-info {
+    display: none !important;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__frame {
+    border-radius: 16px;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 12px 1px 0;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom-name {
+    min-width: 0;
+    color: #111114;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    overflow-wrap: anywhere;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom-price {
+    display: flex;
+    align-items: baseline;
+    justify-self: end;
+    gap: 4px;
+    color: #111114;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    white-space: nowrap;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom-per {
+    color: #4b4b53;
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom-specs {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 6px;
+    color: #48484f;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .fleet-section .fleet-showroom-card .vcard__mobile-showroom-cta {
+    display: inline-flex;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 3px;
+    border-radius: 12px;
+    padding-inline: 16px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
