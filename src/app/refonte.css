@@ -258,3 +258,55 @@ a:focus-visible {
     flex: 1 1 auto;
   }
 }
+
+/* ============================================================
+   TÉMOIGNAGES, FAQ, CONTACT — finitions de la page d'accueil.
+   ============================================================ */
+
+/* Témoignages : cartes à élévation douce, citation plus aérée. */
+.snap-rail article[class*="max-w-[26rem]"] {
+  border-radius: var(--refonte-radius-card) !important;
+  border-color: rgba(8, 8, 10, 0.07) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .snap-rail article[class*="max-w-[26rem]"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift) !important;
+  }
+}
+
+/* FAQ : un élément ouvert devient une surface nette, sans bordure dure. */
+details.group {
+  transition: background-color 300ms ease;
+  border-radius: 14px;
+}
+details.group[open] {
+  background-color: rgba(128, 18, 34, 0.035);
+}
+details.group summary {
+  padding-inline: 14px;
+  transition: padding 300ms ease, background-color 300ms ease;
+}
+details.group summary:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+details.group[open] > summary span[class*="rounded-full"] {
+  background-color: var(--color-red-soft);
+}
+details.group > div {
+  padding-inline: 14px;
+}
+
+/* Bloc contact (fond encre) : cartes et boutons alignés sur le système. */
+.band-dark [class*="rounded-xl"][class*="border-hairline"] {
+  border-radius: 18px !important;
+}
+.band-dark [class*="bg-[#1FA855]"] {
+  border-radius: var(--refonte-radius-control) !important;
+}
+.band-dark [class*="rounded-xl"][class*="border-hairline-gold"] {
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+}
