@@ -1,0 +1,334 @@
+/* ============================================================
+   Ahmed Red Cars — Refonte visuelle moderne (2026)
+   ------------------------------------------------------------
+   Couche de style AU-DESSUS de globals.css. Elle ne touche ni à la
+   logique, ni aux données, ni aux parcours de réservation : elle
+   redéfinit uniquement la matière, les rayons, les ombres, la
+   typographie des titres et les états de survol / focus.
+
+   Principes (ui-ux-pro-max : hiérarchie, contraste, mouvement
+   réduit, cibles tactiles) :
+     · identité inchangée : bordeaux #801222 pour l'action, encre
+       pour les bandeaux, or champagne en filet uniquement ;
+     · rayons plus doux : 12 px pour les contrôles, 20 px pour les
+       cartes (au lieu de pilules partout) ;
+     · ombres diffuses et teintées, élévation au survol ;
+     · titres plus serrés et plus lourds (Manrope 800) ;
+     · mouvements courts et désactivés sous prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --refonte-radius-control: 12px;
+  --refonte-radius-card: 20px;
+  --refonte-shadow-soft: 0 1px 2px rgba(8, 8, 10, 0.04), 0 8px 24px -12px rgba(8, 8, 10, 0.14);
+  --refonte-shadow-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 24px 48px -20px rgba(8, 8, 10, 0.28);
+}
+
+/* ---------- Titres : plus denses, plus d'autorité ---------- */
+h2 {
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+h3 {
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Boutons : rayon « contrôle » (ni pilule, ni carré) ---------- */
+.btn-satin,
+.btn-luxe,
+.btn-pro {
+  border-radius: var(--refonte-radius-control) !important;
+  letter-spacing: -0.005em;
+}
+.btn-satin {
+  background-image: linear-gradient(180deg, #92152a 0%, #801222 55%, #6f0f1d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(94, 12, 24, 0.25),
+    0 12px 24px -14px rgba(128, 18, 34, 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-satin:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 2px 4px rgba(94, 12, 24, 0.28),
+      0 20px 34px -16px rgba(128, 18, 34, 0.75);
+  }
+}
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ---------- Cartes véhicule : surface nette, élévation au survol ---------- */
+.card-vehicle {
+  border-radius: var(--refonte-radius-card) !important;
+  border: 1px solid rgba(8, 8, 10, 0.06) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+  overflow: hidden;
+}
+.card-vehicle__media {
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-vehicle:hover {
+    box-shadow: var(--refonte-shadow-lift) !important;
+    transform: translateY(-4px);
+  }
+}
+.vcard__cta {
+  border-radius: var(--refonte-radius-control) !important;
+  letter-spacing: -0.005em;
+}
+.vcard__cta--ghost {
+  border-radius: var(--refonte-radius-control) !important;
+}
+.vcard__price {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Mouvement réduit : rien ne flotte, rien ne tourne ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-vehicle:hover,
+  .btn-satin:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   HERO — titre plus affirmé, eyebrow en pastille, CTA homogènes.
+   La mécanique (animations, diaporama, parallaxe) n'est pas touchée.
+   ============================================================ */
+
+/* Eyebrow : une pastille verre dépoli au lieu d'une ligne d'ornement. */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.14em;
+}
+
+/* Titre : plus grand et plus serré sur ordinateur, lecture plus nette. */
+.arc-hero-title {
+  letter-spacing: -0.012em;
+}
+@media (min-width: 1024px) {
+  .arc-hero-title {
+    font-size: clamp(3rem, 4.6vw, 4.5rem);
+    line-height: 0.95;
+    max-width: 17ch;
+  }
+}
+@media (max-width: 380px) {
+  .arc-hero-title {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================================
+   BARRE DE NAVIGATION — survol doux, état actif lisible, ombre
+   quand la barre devient opaque au défilement.
+   ============================================================ */
+.arc-header nav[aria-label="Navigation principale"] a {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.arc-header nav[aria-label="Navigation principale"] a:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.arc-header nav[aria-label="Navigation principale"] a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.arc-header [class*="backdrop-blur-xl"] {
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+}
+.arc-header a:focus-visible,
+.arc-header button:focus-visible {
+  outline: 2px solid rgba(231, 207, 158, 0.8);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   SECTIONS D'ACCUEIL — flotte, avantages, processus.
+   ============================================================ */
+
+/* Flotte : flèches du carrousel en carrés arrondis, plus nettes. */
+.fleet-arrow {
+  border-radius: var(--refonte-radius-control) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--refonte-shadow-soft);
+  transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-arrow:hover {
+    background-color: var(--color-red) !important;
+    color: #fff;
+    box-shadow: var(--refonte-shadow-lift);
+  }
+}
+.fleet-section h2 {
+  letter-spacing: -0.03em;
+}
+
+/* Avantages : grille de tuiles, icône mise en avant, survol élevé. */
+.adv-card {
+  border-radius: var(--refonte-radius-card) !important;
+  border-color: rgba(8, 8, 10, 0.07) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+  padding: 22px !important;
+}
+@media (min-width: 1024px) {
+  .adv-grid {
+    gap: 20px !important;
+  }
+  .adv-card {
+    min-height: 11rem !important;
+  }
+}
+/* Quatre atouts : une seule rangée sur grand écran, jamais une case
+   orpheline (3 + 1). */
+@media (min-width: 1280px) {
+  .adv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .adv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift) !important;
+  }
+}
+
+/* Processus : trois étapes lues comme des cartes numérotées (bureau).
+   Mobile : la ligne verticale de fuite est conservée. */
+@media (min-width: 640px) {
+  .process-step .sm\:border-t {
+    border-top: 0 !important;
+    background: var(--color-surface);
+    border: 1px solid rgba(8, 8, 10, 0.07);
+    border-radius: var(--refonte-radius-card);
+    box-shadow: var(--refonte-shadow-soft);
+    padding: 24px !important;
+    height: 100%;
+    transition: box-shadow 300ms ease, transform 300ms ease;
+  }
+  .process-step .sm\:border-t p.tnum {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--color-red);
+  }
+  .process-step .sm\:border-t h3 {
+    font-size: 1.15rem;
+  }
+  .process-step {
+    padding-bottom: 0 !important;
+  }
+  .process-step > span[aria-hidden="true"] {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+  .process-step:hover .sm\:border-t {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift);
+  }
+}
+
+/* Les trois cartes du processus ont la même hauteur (l'enveloppe de
+   révélation doit s'étirer avec la rangée). */
+@media (min-width: 640px) {
+  .process-steps {
+    align-items: stretch;
+  }
+  .process-step {
+    display: flex;
+    flex-direction: column;
+  }
+  .process-step > * {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .process-step > * > * {
+    flex: 1 1 auto;
+  }
+}
+
+/* ============================================================
+   TÉMOIGNAGES, FAQ, CONTACT — finitions de la page d'accueil.
+   ============================================================ */
+
+/* Témoignages : cartes à élévation douce, citation plus aérée. */
+.snap-rail article[class*="max-w-[26rem]"] {
+  border-radius: var(--refonte-radius-card) !important;
+  border-color: rgba(8, 8, 10, 0.07) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .snap-rail article[class*="max-w-[26rem]"]:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift) !important;
+  }
+}
+
+/* FAQ : un élément ouvert devient une surface nette, sans bordure dure. */
+details.group {
+  transition: background-color 300ms ease;
+  border-radius: 14px;
+}
+details.group[open] {
+  background-color: rgba(128, 18, 34, 0.035);
+}
+details.group summary {
+  padding-inline: 14px;
+  transition: padding 300ms ease, background-color 300ms ease;
+}
+details.group summary:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+details.group[open] > summary span[class*="rounded-full"] {
+  background-color: var(--color-red-soft);
+}
+details.group > div {
+  padding-inline: 14px;
+}
+
+/* Bloc contact (fond encre) : cartes et boutons alignés sur le système. */
+.band-dark [class*="rounded-xl"][class*="border-hairline"] {
+  border-radius: 18px !important;
+}
+.band-dark [class*="bg-[#1FA855]"] {
+  border-radius: var(--refonte-radius-control) !important;
+}
+.band-dark [class*="rounded-xl"][class*="border-hairline-gold"] {
+  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+}
+
+/* ============================================================
+   PIED DE PAGE — même langage que le reste : rayons, filets,
+   liens avec cible tactile et survol clair.
+   ============================================================ */
+footer ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border-radius: 8px;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+footer ul a:hover {
+  color: var(--color-red);
+}
+footer ul a:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+footer h3 {
+  letter-spacing: 0.14em;
+}

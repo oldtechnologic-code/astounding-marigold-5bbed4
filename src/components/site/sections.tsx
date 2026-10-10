@@ -351,7 +351,7 @@ function HeroStage() {
                 {/* Eyebrow — l'offre et le territoire en une ligne : ce
                     que propose l'agence, et où, avant même le titre. */}
                 <p
-                  className="hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
+                  className="hero-eyebrow hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
                   style={delay(180)}
                 >
                   <span className="h-[2px] w-5 shrink-0 bg-red-lift/90" aria-hidden="true" />
@@ -430,7 +430,7 @@ function HeroStage() {
           >
             <Link
               href="#reservation"
-              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
+              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
             >
               <span className="btn-luxe__sheen" aria-hidden="true" />
               {t.hero.ctaPrimary}
@@ -441,7 +441,7 @@ function HeroStage() {
             </Link>
             <Link
               href="/vehicules"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
             >
               {t.hero.ctaSecondary}
               <ArrowUpRight
@@ -706,7 +706,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   useAutoAdvanceRail(railRef, shown.length, railZoneRef);
 
   return (
-    <section className="bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
+    <section className="fleet-section bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="lead">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
@@ -784,7 +784,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                       if (rail) stepRail(rail, -1);
                     }}
                     aria-label={t.home.fleetPrev}
-                    className="absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                    className="fleet-arrow absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
                   >
                     <ChevronLeft className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
                   </button>
@@ -795,7 +795,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                       if (rail) stepRail(rail, 1);
                     }}
                     aria-label={t.home.fleetNext}
-                    className="absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                    className="fleet-arrow absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
                   >
                     <ChevronRight className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
                   </button>
@@ -1548,12 +1548,12 @@ export function AdvantagesSection() {
           {t.advantages.desc ? <p className="arc-lede mt-2">{t.advantages.desc}</p> : null}
         </Reveal>
 
-        <div className="section-gap grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
+        <div className="adv-grid section-gap grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
           {t.advantages.items.map((a, idx) => {
             const Icon = advantages[idx]?.icon;
             return (
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
-                <article className="group relative flex h-full min-h-[8.75rem] gap-3.5 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:gap-4 sm:p-5">
+                <article className="adv-card group relative flex h-full min-h-[8.75rem] gap-3.5 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:gap-4 sm:p-5">
                   <div className="shrink-0 pt-0.5">
                     <AdvantagePictogram Icon={Icon} index={idx} />
                   </div>
@@ -2290,11 +2290,11 @@ export function ProcessSection() {
           </div>
         </Reveal>
 
-        <ol className="section-gap sm:grid sm:grid-cols-3 sm:gap-x-8 lg:gap-8">
+        <ol className="process-steps section-gap sm:grid sm:grid-cols-3 sm:gap-x-8 lg:gap-8">
           {t.process.steps.map((p, i) => (
             <li
               key={i}
-              className="group relative border-s border-border pb-5 ps-6 last:pb-0 sm:border-s-0 sm:pb-0 sm:ps-0"
+              className="process-step group relative border-s border-border pb-5 ps-6 last:pb-0 sm:border-s-0 sm:pb-0 sm:ps-0"
             >
               {/* Marqueur : sur la ligne de fuite verticale (mobile),
                   à cheval sur le filet supérieur (desktop). */}

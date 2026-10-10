@@ -138,7 +138,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
                 key={l.href}
                 href={l.href}
                 className={cn(
-                  "group relative rounded-full px-4 py-2 text-[13.5px] font-medium transition-colors duration-200",
+                  "group relative rounded-lg px-4 py-2 text-[13.5px] font-medium transition-colors duration-200",
                   isActive(l.href)
                     ? "text-ivory"
                     : "text-on-night-soft hover:text-ivory",
@@ -175,7 +175,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <Phone className="h-3.5 w-3.5" strokeWidth={2} />
               {phone}
             </a>
-            <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-10 px-5 text-[13px] ring-1 ring-gold/40 hover:ring-gold/70 hover:shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
+            <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-10 px-5 text-[13px] ring-1 ring-gold/40 hover:ring-gold/70 hover:shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
               <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
               {t.nav.book}
             </Link>
@@ -270,7 +270,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
                 {t.hero.geo}
               </p>
-              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full ring-1 ring-gold/40 shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
+              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-12 px-7 text-[15px] sm:h-13 w-full ring-1 ring-gold/40 shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
                 <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                 {t.nav.book}
               </Link>

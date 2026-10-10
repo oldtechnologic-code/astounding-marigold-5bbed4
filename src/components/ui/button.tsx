@@ -54,7 +54,7 @@ export function Button({
   return (
     <button
       className={cn(
-        "inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em]",
+        "inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold tracking-[-0.01em]",
         "transition-all duration-300 ease-out active:scale-[0.985]",
         "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "disabled:pointer-events-none disabled:opacity-45",
