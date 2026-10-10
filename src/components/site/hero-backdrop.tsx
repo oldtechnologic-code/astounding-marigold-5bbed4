@@ -183,6 +183,16 @@ export function HeroBackdrop() {
           c'est ce qui donne à la photographie son cadrage de cinéma. */}
       <div className="hero-vignette pointer-events-none absolute inset-0" aria-hidden="true" />
 
+      {/* Dégradé de lisibilité — transparent en haut, NOIR à 65 % en bas.
+          Il appartient au FOND, jamais au contenu : il reste donc en place
+          quelle que soit la diapo affichée (les deux visuels le portent),
+          et il ne participe à aucun fondu. Il assoit la carte de
+          réservation sur la photographie et détache le bas de l'image.
+          TÉLÉPHONE UNIQUEMENT (≤ 639 px) : au-delà, le voile directionnel
+          et la vignette tiennent déjà ce rôle — rien ne change sur grand
+          écran. Toute la règle vit dans `globals.css` (`.hero-bottom-shade`). */}
+      <div className="hero-bottom-shade" aria-hidden="true" />
+
       {/* Aucun fondu blanc en bas du héros — la carte de réservation
           flotte directement sur la photographie. La transition hero →
           réservation est portée par la carte elle-même (fond ivoire,
