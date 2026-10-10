@@ -1,0 +1,96 @@
+/* ============================================================
+   Ahmed Red Cars — Refonte visuelle moderne (2026)
+   ------------------------------------------------------------
+   Couche de style AU-DESSUS de globals.css. Elle ne touche ni à la
+   logique, ni aux données, ni aux parcours de réservation : elle
+   redéfinit uniquement la matière, les rayons, les ombres, la
+   typographie des titres et les états de survol / focus.
+
+   Principes (ui-ux-pro-max : hiérarchie, contraste, mouvement
+   réduit, cibles tactiles) :
+     · identité inchangée : bordeaux #801222 pour l'action, encre
+       pour les bandeaux, or champagne en filet uniquement ;
+     · rayons plus doux : 12 px pour les contrôles, 20 px pour les
+       cartes (au lieu de pilules partout) ;
+     · ombres diffuses et teintées, élévation au survol ;
+     · titres plus serrés et plus lourds (Manrope 800) ;
+     · mouvements courts et désactivés sous prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --refonte-radius-control: 12px;
+  --refonte-radius-card: 20px;
+  --refonte-shadow-soft: 0 1px 2px rgba(8, 8, 10, 0.04), 0 8px 24px -12px rgba(8, 8, 10, 0.14);
+  --refonte-shadow-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 24px 48px -20px rgba(8, 8, 10, 0.28);
+}
+
+/* ---------- Titres : plus denses, plus d'autorité ---------- */
+h2 {
+  letter-spacing: -0.028em;
+  line-height: 1.08;
+}
+h3 {
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Boutons : rayon « contrôle » (ni pilule, ni carré) ---------- */
+.btn-satin,
+.btn-luxe,
+.btn-pro {
+  border-radius: var(--refonte-radius-control) !important;
+  letter-spacing: -0.005em;
+}
+.btn-satin {
+  background-image: linear-gradient(180deg, #92152a 0%, #801222 55%, #6f0f1d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 1px 2px rgba(94, 12, 24, 0.25),
+    0 12px 24px -14px rgba(128, 18, 34, 0.7);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-satin:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.2),
+      0 2px 4px rgba(94, 12, 24, 0.28),
+      0 20px 34px -16px rgba(128, 18, 34, 0.75);
+  }
+}
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ---------- Cartes véhicule : surface nette, élévation au survol ---------- */
+.card-vehicle {
+  border-radius: var(--refonte-radius-card) !important;
+  border: 1px solid rgba(8, 8, 10, 0.06) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+  overflow: hidden;
+}
+.card-vehicle__media {
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-vehicle:hover {
+    box-shadow: var(--refonte-shadow-lift) !important;
+    transform: translateY(-4px);
+  }
+}
+.vcard__cta {
+  border-radius: var(--refonte-radius-control) !important;
+  letter-spacing: -0.005em;
+}
+.vcard__cta--ghost {
+  border-radius: var(--refonte-radius-control) !important;
+}
+.vcard__price {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Mouvement réduit : rien ne flotte, rien ne tourne ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-vehicle:hover,
+  .btn-satin:hover {
+    transform: none !important;
+  }
+}
