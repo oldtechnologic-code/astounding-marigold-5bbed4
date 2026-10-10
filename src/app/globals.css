@@ -1843,6 +1843,26 @@
       font-size: 2.2rem;
     }
   }
+  /* Titre XXL des deux sections mobiles (« Plus qu'une location »,
+     « Roulez en 3 étapes ») : volontairement AU-DESSUS de l'échelle
+     des titres de section — seul registre qui casse le plafond de
+     2,2 rem, parce que ces deux titres ne vivent qu'en dessous de
+     640 px (`sm:hidden`) où ils occupent seuls leur écran. Fond
+     blanc, encre franche : le titre EST la décoration. */
+  .arc-title-jumbo {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 2.45rem; /* 39,2 px — mobile */
+    line-height: 1.02;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+    color: var(--color-foreground);
+  }
+  @media (min-width: 480px) {
+    .arc-title-jumbo {
+      font-size: 2.85rem;
+    }
+  }
   /* Titre à l'intérieur d'un bloc (carte, ligne de service) : un cran
      plus bas encore, sans capitale forcée. Le demi-pixel d'interlettre
      négative supplémentaire suffit à faire « tenir » le mot. */
@@ -2699,6 +2719,19 @@
   }
 
   /* 2. Titres H2 de section */
+  [dir="rtl"] .arc-title-jumbo {
+    font-family: var(--font-arabic);
+    font-weight: 800;
+    font-size: 2.35rem;
+    line-height: 1.28;
+    letter-spacing: 0 !important;
+    text-wrap: balance;
+  }
+  @media (min-width: 480px) {
+    [dir="rtl"] .arc-title-jumbo {
+      font-size: 2.7rem;
+    }
+  }
   [dir="rtl"] .arc-section-title {
     font-family: var(--font-arabic);
     font-weight: 800;
