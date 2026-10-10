@@ -4735,10 +4735,38 @@
      navigateur est déployée. Le premier écran ne dépend donc pas de la
      barre d'outils, et ne dépasse jamais 60 % de la fenêtre. */
   .hero {
-    height: auto;
-    min-height: 60vh;
-    min-height: 60svh;
-    max-height: none;
+    height: 60vh;
+    height: 60svh;
+    min-height: 0;
+    max-height: 60vh;
+    max-height: 60svh;
+  }
+
+  /* 1 bis · TÉLÉPHONE — HÉROS ÉPURÉ : titre, UNE phrase, UN bouton rouge.
+     L'étiquette d'offre (eyebrow) quitte le premier écran : le titre
+     porte seul le message. Le filet et la signature « Ahmed Red Cars »
+     sont masqués dans sections.tsx (classes `max-sm:hidden`) ; l'eyebrow
+     est masqué ICI car sa pastille (refonte.css) impose son propre
+     `display`, qui l'emporterait sur une utilitaire. */
+  .hero .hero-eyebrow {
+    display: none;
+  }
+
+  /* 1 ter · HAUTEUR D'ÉCRAN COURTE — on resserre le haut du bloc pour que
+     le titre, la phrase et le bouton tiennent dans 60 % de l'écran sans
+     être rognés (le héros est `overflow: hidden`). */
+  @media (max-height: 700px) {
+    .hero-content {
+      padding-top: calc(var(--header-h) + 4px);
+      padding-bottom: 44px;
+    }
+    .hero .arc-hero-title {
+      max-width: 18ch;
+      margin-top: 10px;
+    }
+    .hero .hero-rise--cta {
+      margin-top: 16px;
+    }
   }
 
   /* 2 · LE BLOC DE TEXTE SE POSE SUR LA CARTE.
@@ -4781,12 +4809,17 @@
     position: absolute;
     inset-inline: 0;
     bottom: 0;
-    height: 46%;
+    height: 100%;
     pointer-events: none;
+    /* Voile sombre dégradé sur TOUT le héros : léger en haut (le logo
+       et les boutons de l'en-tête restent lisibles), plus dense au pied
+       où vivent le titre, la phrase et le bouton. */
     background-image: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0) 0%,
-      rgba(0, 0, 0, 0.65) 100%
+      rgba(0, 0, 0, 0.42) 0%,
+      rgba(0, 0, 0, 0.3) 30%,
+      rgba(0, 0, 0, 0.58) 65%,
+      rgba(0, 0, 0, 0.8) 100%
     );
   }
 
@@ -4806,12 +4839,8 @@
   }
 }
 
-/* NOTE — pourquoi pas de « max-height: 60vh » littéral.
-   Avec un plafond strict, les boutons (qui passent sur deux lignes sous
-   390 px de large) débordaient de la réserve basse et la carte de
-   réservation recouvrait le second. La hauteur de 60 % reste la règle
-   visible sur tous les téléphones courants (≥ 390 px) ; elle n'est
-   dépassée que du strict nécessaire sur les écrans courts et étroits,
-   là où le contenu ne peut pas tenir autrement. Aucune autre valeur du
-   héros — position du titre, taille, dégradés — ne dépend de cette
-   marge. */
+/* NOTE — hauteur du héros sur téléphone : 60 % de l'écran, en plafond
+   strict (`height` + `max-height` : 60vh puis 60svh). Le titre est
+   dimensionné en fonction de la HAUTEUR d'écran (`min(13vw, 6.6vh)`,
+   sections.tsx) et le haut du bloc se resserre sur les écrans courts :
+   le contenu tient dans le cadre au lieu d'être rogné. */

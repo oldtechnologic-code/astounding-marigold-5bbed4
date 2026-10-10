@@ -383,7 +383,7 @@ function HeroStage() {
                 {/* Eyebrow — l'offre et le territoire en une ligne : ce
                     que propose l'agence, et où, avant même le titre. */}
                 <p
-                  className="hero-eyebrow hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
+                  className="hero-eyebrow hero-rise max-sm:hidden flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
                   style={delay(180)}
                 >
                   <span className="h-[2px] w-5 shrink-0 bg-red-lift/90" aria-hidden="true" />
@@ -399,14 +399,14 @@ function HeroStage() {
                     second H1. */}
                 {i === 0 ? (
                   <h1
-                    className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,2.9rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
+                    className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.1rem,min(12.5vw,5.8vh),3.5rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
                     style={{ "--d": "280ms" } as CSSProperties}
                   >
                     {scene.title}
                   </h1>
                 ) : (
                   <p
-                    className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.25rem,9.5vw,2.9rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
+                    className="arc-hero-title arc-title-rise mt-4 max-w-[15ch] text-balance font-hero text-[clamp(2.1rem,min(12.5vw,5.8vh),3.5rem)] font-black uppercase leading-[0.97] text-white [text-shadow:0_2px_28px_rgba(0,0,0,0.42),0_1px_2px_rgba(0,0,0,0.3)] sm:mt-5 sm:max-w-none sm:text-[clamp(2.7rem,5.4vw,3.55rem)] lg:mt-6 lg:text-[3.9rem] xl:text-[4.3rem]"
                   >
                     {scene.title}
                   </p>
@@ -417,7 +417,7 @@ function HeroStage() {
 
           {/* Signature de marque — AHMEDREDCAR et sa devise, juste sous
               le titre : la marque se lit avant le texte de soutien. */}
-          <BrandSignature night className="hero-rise mt-4 lg:hidden" style={delay(420)} />
+          <BrandSignature night className="hero-rise mt-4 max-sm:hidden lg:hidden" style={delay(420)} />
           <BrandSignature
             night
             align="start"
@@ -428,7 +428,7 @@ function HeroStage() {
           {/* Filet de signature : bordeaux prolongé d'un segment
               champagne — la seule pointe d'or du premier écran. */}
           <span
-            className="hero-rise mt-5 flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:w-20"
+            className="hero-rise mt-5 max-sm:hidden flex h-[2px] w-16 items-stretch overflow-hidden rounded-full sm:w-20"
             style={delay(500)}
             aria-hidden="true"
           >
@@ -457,6 +457,16 @@ function HeroStage() {
             ))}
           </div>
 
+          {/* Téléphone uniquement : UNE phrase courte, la même pour les deux
+              scènes (`t.hero.subtitle`). Le paragraphe long de chaque scène
+              reste ci-dessus, réservé à partir de 640 px. */}
+          <p
+            className="hero-rise mt-4 text-[15px] font-medium leading-snug text-white/92 [text-shadow:0_1px_14px_rgba(0,0,0,0.45)] sm:hidden"
+            style={delay(560)}
+          >
+            {t.hero.subtitle}
+          </p>
+
           {/* CTA — un seul geste principal (le bouton clair qui conduit à
               la carte de réservation, ancre #reservation — défilement
               fluide pris en main au clic, voir `scrollToBooking`),
@@ -469,7 +479,7 @@ function HeroStage() {
             <a
               href="#reservation"
               onClick={scrollToBooking}
-              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
+              className="btn-luxe group max-sm:hidden inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
             >
               <span className="btn-luxe__sheen" aria-hidden="true" />
               {t.hero.ctaPrimary}
@@ -480,7 +490,7 @@ function HeroStage() {
             </a>
             <Link
               href="/vehicules"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
+              className="group inline-flex h-[52px] w-full max-w-[280px] items-center justify-center gap-2 rounded-xl border border-red bg-red px-8 text-[15px] font-semibold tracking-[-0.01em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-red-deep hover:bg-red-deep focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/35 focus-visible:ring-offset-2 sm:h-[50px] sm:w-auto sm:max-w-none sm:border-white/35 sm:bg-white/[0.06] sm:px-8 sm:text-[13px] sm:font-semibold sm:uppercase sm:tracking-[0.06em] sm:hover:border-white/70 sm:hover:bg-white/[0.12] sm:focus-visible:ring-white/45 sm:focus-visible:ring-offset-0"
             >
               {t.hero.ctaSecondary}
               <ArrowUpRight
