@@ -310,3 +310,25 @@ details.group > div {
 .band-dark [class*="rounded-xl"][class*="border-hairline-gold"] {
   box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
 }
+
+/* ============================================================
+   PIED DE PAGE — même langage que le reste : rayons, filets,
+   liens avec cible tactile et survol clair.
+   ============================================================ */
+footer ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border-radius: 8px;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+footer ul a:hover {
+  color: var(--color-red);
+}
+footer ul a:focus-visible {
+  outline: 2px solid var(--color-red);
+  outline-offset: 2px;
+}
+footer h3 {
+  letter-spacing: 0.14em;
+}
