@@ -152,3 +152,109 @@ a:focus-visible {
   outline: 2px solid rgba(231, 207, 158, 0.8);
   outline-offset: 3px;
 }
+
+/* ============================================================
+   SECTIONS D'ACCUEIL — flotte, avantages, processus.
+   ============================================================ */
+
+/* Flotte : flèches du carrousel en carrés arrondis, plus nettes. */
+.fleet-arrow {
+  border-radius: var(--refonte-radius-control) !important;
+  background-color: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: var(--refonte-shadow-soft);
+  transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-arrow:hover {
+    background-color: var(--color-red) !important;
+    color: #fff;
+    box-shadow: var(--refonte-shadow-lift);
+  }
+}
+.fleet-section h2 {
+  letter-spacing: -0.03em;
+}
+
+/* Avantages : grille de tuiles, icône mise en avant, survol élevé. */
+.adv-card {
+  border-radius: var(--refonte-radius-card) !important;
+  border-color: rgba(8, 8, 10, 0.07) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+  padding: 22px !important;
+}
+@media (min-width: 1024px) {
+  .adv-grid {
+    gap: 20px !important;
+  }
+  .adv-card {
+    min-height: 11rem !important;
+  }
+}
+/* Quatre atouts : une seule rangée sur grand écran, jamais une case
+   orpheline (3 + 1). */
+@media (min-width: 1280px) {
+  .adv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .adv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift) !important;
+  }
+}
+
+/* Processus : trois étapes lues comme des cartes numérotées (bureau).
+   Mobile : la ligne verticale de fuite est conservée. */
+@media (min-width: 640px) {
+  .process-step .sm\:border-t {
+    border-top: 0 !important;
+    background: var(--color-surface);
+    border: 1px solid rgba(8, 8, 10, 0.07);
+    border-radius: var(--refonte-radius-card);
+    box-shadow: var(--refonte-shadow-soft);
+    padding: 24px !important;
+    height: 100%;
+    transition: box-shadow 300ms ease, transform 300ms ease;
+  }
+  .process-step .sm\:border-t p.tnum {
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--color-red);
+  }
+  .process-step .sm\:border-t h3 {
+    font-size: 1.15rem;
+  }
+  .process-step {
+    padding-bottom: 0 !important;
+  }
+  .process-step > span[aria-hidden="true"] {
+    display: none;
+  }
+}
+@media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+  .process-step:hover .sm\:border-t {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift);
+  }
+}
+
+/* Les trois cartes du processus ont la même hauteur (l'enveloppe de
+   révélation doit s'étirer avec la rangée). */
+@media (min-width: 640px) {
+  .process-steps {
+    align-items: stretch;
+  }
+  .process-step {
+    display: flex;
+    flex-direction: column;
+  }
+  .process-step > * {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .process-step > * > * {
+    flex: 1 1 auto;
+  }
+}
