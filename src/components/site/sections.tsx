@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, CSSProperties, ReactNode } from "react";
+import type { ComponentType, CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -311,6 +311,32 @@ function HeroStage() {
      dans `.hero-rise` / `.arc-title-rise` (globals.css). */
   const delay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
 
+  /* RÉSERVER — DÉFILEMENT FLUIDE VERS LA CARTE.
+     Le bouton reste une ANCRE (`href="#reservation"`) : sans JavaScript,
+     ou si la carte n'était pas dans le document, c'est le navigateur qui
+     fait le travail, exactement comme avant. Avec JavaScript, le clic est
+     pris en main — `preventDefault` puis `scrollIntoView` en douceur — et
+     l'ancre est réécrite dans l'URL (`pushState`, l'API que Next
+     synchronise avec son routeur).
+     POURQUOI PAS LE COMPORTEMENT NATIF : un second clic sur la même ancre
+     (l'URL porte déjà `#reservation`) n'était plus défilé par Next —
+     l'ancre identique ne déclenche aucune navigation. Ici, chaque clic
+     refait le geste.
+     Le défilement s'arrête SOUS l'en-tête fixe : `scroll-margin-top`
+     (posé sur la carte, `--header-h` + 1 rem) ménage la place du titre de
+     la carte, qui n'est jamais caché. Sous `prefers-reduced-motion`, le
+     déplacement est immédiat : aucun mouvement imposé. */
+  const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    const card = document.getElementById("reservation");
+    if (!card) return;
+    event.preventDefault();
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    if (window.location.hash !== "#reservation") {
+      window.history.pushState(null, "", "#reservation");
+    }
+  };
+
   return (
     <section
       ref={parallaxRef}
@@ -337,7 +363,13 @@ function HeroStage() {
             miroir de la photo), largeur bornée à ~600 px — le véhicule
             occupe la moitié dominante du cadre, jamais recouvert. */}
       <div className="hero-content relative z-20 mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 pt-[calc(var(--header-h)+16px)] pb-[76px] sm:px-6 sm:pt-[calc(var(--header-h)+32px)] sm:pb-[120px] lg:px-8 lg:pt-[calc(var(--header-h)+44px)] lg:pb-[150px] xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-        <div className="flex w-full flex-1 flex-col items-center justify-center text-center lg:max-w-[600px] lg:items-start lg:text-start xl:max-w-[640px]">
+        {/* `hero-copy-stack` ne porte aucune règle « desktop » : c'est le
+            point d'accroche, en CSS, de l'alignement TÉLÉPHONE. Sur mobile
+            le bloc se pose sur la carte de réservation (`justify-end`) au
+            lieu de flotter au centre : l'espace vide entre les boutons et
+            la carte disparaît (voir globals.css, « PREMIER ÉCRAN
+            TÉLÉPHONE »). À partir de 640 px, `justify-center` reste maître. */}
+        <div className="hero-copy-stack flex w-full flex-1 flex-col items-center justify-center text-center lg:max-w-[600px] lg:items-start lg:text-start xl:max-w-[640px]">
           {/* ----------------------------------------------------------
               SCÈNES — l'offre + le titre. Les deux scènes sont empilées
               dans la MÊME cellule : la hauteur réservée est celle de la
@@ -406,12 +438,17 @@ function HeroStage() {
 
           {/* Texte de soutien — propre à la scène, et il entre juste
               après le titre (420 ms) : la phrase de la scène 01 parle
-              du voyage, celle de la scène 02 de la flotte premium. */}
+              du voyage, celle de la scène 02 de la flotte premium.
+              TÉLÉPHONE : il s'efface (`hidden sm:block`). Le premier
+              écran d'un téléphone garde le titre et les deux boutons,
+              rien de plus : la carte de réservation remonte donc dans
+              l'écran. À partir de 640 px, la phrase est là, inchangée
+              — dans les deux scènes, elle est rendue par le même bloc. */}
           <div className="hero-copy w-full">
             {scenes.map((scene, i) => (
               <HeroScene key={i} active={i === sceneIndex} entrance={i === 0} enterMs={460}>
                 <p
-                  className="hero-rise mt-4 max-w-[38ch] text-[14px] font-medium leading-relaxed text-white/88 [text-shadow:0_1px_14px_rgba(0,0,0,0.38)] sm:mt-5 sm:text-[15px] lg:max-w-[42ch]"
+                  className="hero-rise mt-4 hidden max-w-[38ch] text-[14px] font-medium leading-relaxed text-white/88 [text-shadow:0_1px_14px_rgba(0,0,0,0.38)] sm:mt-5 sm:block sm:text-[15px] lg:max-w-[42ch]"
                   style={delay(560)}
                 >
                   {scene.subtitle}
@@ -420,16 +457,18 @@ function HeroStage() {
             ))}
           </div>
 
-          {/* CTA — un seul geste principal (le bouton blanc, inchangé
-              dans sa mécanique : ancre #reservation vers la carte de
-              réservation), épaulé d'un lien secondaire discret vers la
-              flotte. Jamais deux boutons de même poids. */}
+          {/* CTA — un seul geste principal (le bouton clair qui conduit à
+              la carte de réservation, ancre #reservation — défilement
+              fluide pris en main au clic, voir `scrollToBooking`),
+              épaulé d'un lien secondaire discret vers la flotte. Jamais
+              deux boutons de même poids. */}
           <div
             className="hero-rise hero-rise--cta mt-6 flex flex-wrap items-center justify-center gap-3 sm:mt-7 sm:gap-4 lg:justify-start"
             style={delay(680)}
           >
-            <Link
+            <a
               href="#reservation"
+              onClick={scrollToBooking}
               className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
             >
               <span className="btn-luxe__sheen" aria-hidden="true" />
@@ -438,7 +477,7 @@ function HeroStage() {
                 className="h-4 w-4 text-gold-deep transition-transform duration-[400ms] ease-out group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1"
                 strokeWidth={2.2}
               />
-            </Link>
+            </a>
             <Link
               href="/vehicules"
               className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
@@ -498,7 +537,7 @@ function HeroStage() {
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="relative [--overlap:32px] sm:[--overlap:48px] lg:[--overlap:68px]">
+    <section className="relative [--overlap:40px] sm:[--overlap:48px] lg:[--overlap:68px]">
       {/* Fond de page : il commence EXACTEMENT au bas du héros, jamais
           au-dessus. La marge négative de la carte fait remonter le bord
           de cette section jusqu'au niveau du haut de la carte ; en
@@ -516,9 +555,11 @@ export function QuickBooking() {
       />
 
       {/* Carte de réservation — chevauche le héros (`--overlap`) :
-            · mobile   : 32 px (cible demandée : 25-35 px) — la carte
-              entre dans le bas du héros et la photographie continue
-              de vivre derrière son bord supérieur ;
+            · mobile   : 40 px — le bas de la photographie passe SOUS la
+              carte (cible demandée) ; la réserve basse du héros est
+              calée sur cette même valeur (`globals.css`, « PREMIER ÉCRAN
+              TÉLÉPHONE » : 40 px + 8 px d'air), donc les boutons du héros
+              ne sont jamais recouverts ;
             · tablette : 48 px ;
             · desktop  : 68 px (chevauchement plus appuyé, toujours dans
               la fourchette 50-70 px).

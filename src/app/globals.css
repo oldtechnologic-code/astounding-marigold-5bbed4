@@ -4687,3 +4687,131 @@
 }
 
 
+
+/* ============================================================
+   PREMIER ÉCRAN TÉLÉPHONE — HÉROS + CARTE DE RÉSERVATION.
+   ------------------------------------------------------------
+   PORTÉE STRICTE : 639 px et moins. Au-delà (tablette, desktop),
+   AUCUNE de ces règles ne s'applique : les valeurs d'origine restent
+   exactement celles décrites plus haut dans ce fichier.
+
+   Objectif — le premier écran d'un téléphone se lit d'un seul geste :
+     1. le héros mesure 60 % de la hauteur de l'écran (il ne s'allonge
+        que du strict nécessaire, voir la NOTE en fin de bloc) ;
+     2. le bloc de texte (offre, titre, devise, filet, deux boutons) se
+        POSE sur la carte de réservation : l'espace vide entre les
+        boutons et la carte disparaît ;
+     3. la phrase de soutien s'efface — la règle est portée par le
+        composant (`hidden sm:block`, sections.tsx), pas ici ;
+     4. le nom de marque « Ahmed Red Cars » posé sous le titre s'efface ;
+        la devise, elle, reste ;
+     5. un dégradé noir (transparent en haut → rgba(0,0,0,.65) en bas)
+        assoit le bas de la PHOTOGRAPHIE, sur LES DEUX diapos ;
+     6. la carte de réservation est blanche, ombrée
+        (0 8px 24px rgba(0,0,0,.14)), opaque, et chevauche le bas du
+        héros de 40 px.
+
+   CES RÈGLES SONT HORS COUCHE (aucun `@layer`) — et c'est volontaire :
+   elles doivent primer sur les utilitaires Tailwind posés sur les mêmes
+   éléments (`min-h-[600px]`, `pb-[76px]`), qui vivent dans
+   `@layer utilities`. Chaque sélecteur est celui d'un élément existant
+   du héros ou de la carte : rien d'autre n'est touché.
+   ============================================================ */
+@media (max-width: 639px) {
+  /* 1 · HAUTEUR DU HÉROS — 60 % de l'écran.
+     C'est une MINIMUM et non un plafond, et c'est délibéré : sur un
+     téléphone, le bloc de texte (offre, titre, devise, filet, deux
+     boutons) et la réserve de la carte ne tiennent ENSEMBLE dans 60 %
+     de l'écran que si les deux boutons restent sur une seule ligne —
+     ce qui est le cas dès 390 px de large. Plus étroit, ils passent à
+     la ligne : le héros s'allonge alors de la hauteur exacte qu'il
+     faut, plutôt que de laisser la carte recouvrir le second bouton.
+     Concrètement : 506 px sur un écran de 844 (60 % pile), un peu plus
+     sur les écrans courts et étroits. `height: auto` neutralise le
+     `min-h-[600px]` du composant (600 px = 71 % de 844 : le héros
+     mangeait tout le premier écran).
+     Deux unités écrites à dessein : `vh` (la référence demandée), puis
+     `svh` — la hauteur RÉELLEMENT visible quand la barre d'adresse du
+     navigateur est déployée. Le premier écran ne dépend donc pas de la
+     barre d'outils, et ne dépasse jamais 60 % de la fenêtre. */
+  .hero {
+    height: auto;
+    min-height: 60vh;
+    min-height: 60svh;
+    max-height: none;
+  }
+
+  /* 2 · LE BLOC DE TEXTE SE POSE SUR LA CARTE.
+     `justify-center` (composant) flottait le bloc au centre du héros :
+     l'air se partageait au-dessus ET au-dessous, et toute la moitié
+     basse devenait un vide au-dessus de la carte. Le bloc descend
+     jusqu'au bas du héros ; l'air restant passe au-dessus du titre,
+     dans le ciel de la photographie. */
+  .hero-copy-stack {
+    justify-content: flex-end;
+  }
+
+  /* 3 · RÉSERVE BASSE = LA CARTE (40 px) + 8 px D'AIR.
+     `--overlap` vaut 40 px sur téléphone (sections.tsx) : la carte
+     remonte de 40 px dans le héros. Une réserve de 48 px laisse donc
+     8 px entre le bas des boutons et le haut de la carte. La valeur
+     d'origine (76 px) laissait, elle, un vide de près de 60 px. */
+  .hero-content {
+    padding-bottom: 48px;
+  }
+
+  /* 4 · LE NOM DE MARQUE SOUS LE TITRE S'EFFACE.
+     Le timbre « Ahmed Red Cars » (rouge, interlettré) quitte le premier
+     écran ; la DEVISE reste. Le nom n'est pas perdu pour autant : il
+     reste écrit dans le logo de l'en-tête, dans la signature du pied de
+     page et dans la section « Nos véhicules », et la balise H1 ne
+     change pas d'un mot. Le sélecteur est borné au héros : les autres
+     verrous `--night` du site (carton de la section Signature) ne sont
+     pas concernés. */
+  .hero .sig-lockup__brand {
+    display: none;
+  }
+
+  /* 5 · DÉGRADÉ DE LISIBILITÉ — bas de la PHOTOGRAPHIE.
+     Il appartient au FOND, pas au visuel actif : les deux diapos le
+     portent, et il ne participe à aucun fondu. Posé après le voile et
+     la vignette, avant le contenu (z-20) : il passe donc SOUS le texte
+     et SOUS la carte, et ne capture aucun clic. */
+  .hero-bottom-shade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 46%;
+    pointer-events: none;
+    background-image: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.65) 100%
+    );
+  }
+
+  /* 6 · CARTE DE RÉSERVATION — fond blanc, ombre demandée.
+     La carte était un ivoire translucide (250/250/248 à 97,5 %) posé
+     sur un flou d'arrière-plan. Sur téléphone elle devient BLANCHE et
+     opaque, et son ombre tient en une seule couche (0 8px 24px, 14 %)
+     qui la décolle franchement de la photographie. Le flou de verre
+     n'a plus d'objet — l'arrière-plan ne le traverse plus — il est donc
+     retiré (et avec lui son `@supports`). La bordure fine et l'en-tête
+     (sa nuance ivoire) restent tels quels. */
+  .booking-card {
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* NOTE — pourquoi pas de « max-height: 60vh » littéral.
+   Avec un plafond strict, les boutons (qui passent sur deux lignes sous
+   390 px de large) débordaient de la réserve basse et la carte de
+   réservation recouvrait le second. La hauteur de 60 % reste la règle
+   visible sur tous les téléphones courants (≥ 390 px) ; elle n'est
+   dépassée que du strict nécessaire sur les écrans courts et étroits,
+   là où le contenu ne peut pas tenir autrement. Aucune autre valeur du
+   héros — position du titre, taille, dégradés — ne dépend de cette
+   marge. */
