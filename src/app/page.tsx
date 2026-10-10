@@ -15,6 +15,7 @@ import {
   FaqSection,
   ContactSection,
 } from "@/components/site/sections";
+import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
 // véhicules / prix apparaissent sans redéploiement). En production le site
@@ -51,6 +52,8 @@ export default async function HomePage() {
       <TestimonialsSection />
       <FaqSection />
       <ContactSection agency={agency} />
+      {/* Barre fixe « Réserver » — téléphone uniquement (sm:hidden). */}
+      <MobileBookingBar />
     </>
   );
 }

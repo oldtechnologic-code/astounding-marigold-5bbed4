@@ -91,6 +91,8 @@ export interface Dictionary {
   /** Libellés propres à la page d'accueil (aucune donnée commerciale). */
   home: {
     available: string;
+    /** Barre fixe mobile (accueil) : prix d'appel affiché à côté du bouton. */
+    stickyPrice: string;
     /** Section « NOS VÉHICULES » (ex-« Signature ») : en-tête, photo de la
      *  flotte et carte d'offre de bienvenue. `vehiclesBrand` porte la même
      *  orthographe que le logo : 3 mots, avec le S final de « Cars ». */
@@ -725,6 +727,7 @@ export const fr: Dictionary = {
   },
   home: {
     available: "Disponibles",
+    stickyPrice: "À partir de 300 MAD / jour",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesBrand: "Ahmed Red Cars",
     vehiclesTitle: "La route, c'est nous.",
@@ -1434,6 +1437,7 @@ export const ar: Dictionary = {
   },
   home: {
     available: "متوفرة الآن",
+    stickyPrice: "ابتداءً من 300 درهم / يوم",
     vehiclesEyebrow: "سياراتنا",
     vehiclesBrand: "Ahmed Red Cars",
     vehiclesTitle: "الطريق هو نحن.",

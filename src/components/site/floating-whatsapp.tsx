@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { cn } from "@/lib/utils";
 import type { Dictionary } from "@/lib/messages";
 
 const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
@@ -43,6 +44,7 @@ export function FloatingWhatsApp({ phone }: { phone?: string }) {
  */
 function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname: string; t: Dictionary }) {
   const [yields, setYields] = useState(false);
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const evaluate = () => {
@@ -82,12 +84,15 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
       // z-40 : sous l'en-tête et son menu (z-50), jamais par-dessus la navigation.
       // 52 × 52 px, à 16 px du bord droit — la MÊME position sur mobile et
       // sur grand écran (plus de `sm:right-6` qui l'éloignait du bord).
-      className="fixed right-4 z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#1FA855] text-white shadow-[0_2px_4px_rgba(8,8,10,0.16),0_12px_28px_-14px_rgba(8,8,10,0.5)] ring-1 ring-black/10 ring-inset transition-[filter,box-shadow,transform,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] hover:shadow-[0_4px_8px_rgba(8,8,10,0.18),0_20px_40px_-16px_rgba(8,8,10,0.6)] active:scale-95 active:translate-y-0"
-      style={{
-        // 16 px du bas, plus la safe-area iOS (0 px ailleurs).
-        bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
-        ...(yields ? { opacity: 0, pointerEvents: "none" } : null),
-      }}
+      className={cn(
+        "fixed right-4 z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#1FA855] text-white shadow-[0_2px_4px_rgba(8,8,10,0.16),0_12px_28px_-14px_rgba(8,8,10,0.5)] ring-1 ring-black/10 ring-inset transition-[filter,box-shadow,transform,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] hover:shadow-[0_4px_8px_rgba(8,8,10,0.18),0_20px_40px_-16px_rgba(8,8,10,0.6)] active:scale-95 active:translate-y-0",
+        // Accueil sur téléphone : le bouton passe AU-DESSUS de la barre
+        // fixe « Réserver » (76 px + 16 px d'air). Ailleurs : 16 px du bas.
+        isHome
+          ? "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))] max-sm:bottom-[calc(92px_+_env(safe-area-inset-bottom,_0px))]"
+          : "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))]",
+      )}
+      style={yields ? { opacity: 0, pointerEvents: "none" } : undefined}
     >
       <WhatsAppGlyph className="h-6 w-6" />
     </a>
