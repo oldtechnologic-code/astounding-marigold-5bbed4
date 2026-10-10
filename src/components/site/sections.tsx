@@ -351,7 +351,7 @@ function HeroStage() {
                 {/* Eyebrow — l'offre et le territoire en une ligne : ce
                     que propose l'agence, et où, avant même le titre. */}
                 <p
-                  className="hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
+                  className="hero-eyebrow hero-rise flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.19em] text-white/78 sm:text-[11px] sm:tracking-[0.22em]"
                   style={delay(180)}
                 >
                   <span className="h-[2px] w-5 shrink-0 bg-red-lift/90" aria-hidden="true" />
@@ -430,7 +430,7 @@ function HeroStage() {
           >
             <Link
               href="#reservation"
-              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-full border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
+              className="btn-luxe group inline-flex h-11 items-center justify-center gap-2.5 rounded-xl border border-gold/45 px-7 text-[13px] font-bold uppercase tracking-[0.06em] text-ink hover:border-gold/90 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/60 sm:h-[50px] sm:px-9 sm:text-[13.5px]"
             >
               <span className="btn-luxe__sheen" aria-hidden="true" />
               {t.hero.ctaPrimary}
@@ -441,7 +441,7 @@ function HeroStage() {
             </Link>
             <Link
               href="/vehicules"
-              className="group inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
+              className="group inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-white/35 bg-white/[0.06] px-6 text-[12.5px] font-semibold uppercase tracking-[0.06em] text-white backdrop-blur-[2px] transition-all duration-300 ease-out hover:border-white/70 hover:bg-white/[0.12] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/45 sm:h-[50px] sm:px-8 sm:text-[13px]"
             >
               {t.hero.ctaSecondary}
               <ArrowUpRight

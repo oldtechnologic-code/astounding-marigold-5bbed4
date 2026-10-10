@@ -94,3 +94,61 @@ a:focus-visible {
     transform: none !important;
   }
 }
+
+/* ============================================================
+   HERO — titre plus affirmé, eyebrow en pastille, CTA homogènes.
+   La mécanique (animations, diaporama, parallaxe) n'est pas touchée.
+   ============================================================ */
+
+/* Eyebrow : une pastille verre dépoli au lieu d'une ligne d'ornement. */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 7px 12px;
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  letter-spacing: 0.14em;
+}
+
+/* Titre : plus grand et plus serré sur ordinateur, lecture plus nette. */
+.arc-hero-title {
+  letter-spacing: -0.012em;
+}
+@media (min-width: 1024px) {
+  .arc-hero-title {
+    font-size: clamp(3rem, 4.6vw, 4.5rem);
+    line-height: 0.95;
+    max-width: 17ch;
+  }
+}
+@media (max-width: 380px) {
+  .arc-hero-title {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ============================================================
+   BARRE DE NAVIGATION — survol doux, état actif lisible, ombre
+   quand la barre devient opaque au défilement.
+   ============================================================ */
+.arc-header nav[aria-label="Navigation principale"] a {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.arc-header nav[aria-label="Navigation principale"] a:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+.arc-header nav[aria-label="Navigation principale"] a[aria-current="page"] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+.arc-header [class*="backdrop-blur-xl"] {
+  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+}
+.arc-header a:focus-visible,
+.arc-header button:focus-visible {
+  outline: 2px solid rgba(231, 207, 158, 0.8);
+  outline-offset: 3px;
+}
