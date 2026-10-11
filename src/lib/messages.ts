@@ -96,15 +96,11 @@ export interface Dictionary {
     /** Barre fixe mobile (accueil) : prix d'appel affiché à côté du bouton. */
     stickyPrice: string;
     /** Section « NOS VÉHICULES » (ex-« Signature ») : en-tête, photo de la
-     *  flotte et carte d'offre de bienvenue. `vehiclesBrand` porte la même
-     *  orthographe que le logo : 3 mots, avec le S final de « Cars ». */
+     *  flotte, prix d'appel et offre de bienvenue (bande séparée). */
     vehiclesEyebrow: string;
-    vehiclesBrand: string;
     vehiclesTitle: string;
     vehiclesSubtitle: string;
     vehiclesPhotoTitle: string;
-    vehiclesPhotoSub: string;
-    offerKicker: string;
     offerTitle: string;
     offerTerms: string;
     /** Cadre de présentation de la flotte (photo des véhicules 2026). */
@@ -747,12 +743,9 @@ export const fr: Dictionary = {
     available: "Disponibles",
     stickyPrice: "À partir de 300 MAD / jour",
     vehiclesEyebrow: "Nos véhicules",
-    vehiclesBrand: "Ahmed Red Cars",
     vehiclesTitle: "La route, c'est nous.",
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoTitle: "Notre flotte",
-    vehiclesPhotoSub: "Citadines prêtes à partir",
-    offerKicker: "Offre exceptionnelle",
     offerTitle: "-10 % sur votre première réservation.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
     fleetCardPerDay: "/ jour",
@@ -1474,12 +1467,9 @@ export const ar: Dictionary = {
     available: "متوفرة الآن",
     stickyPrice: "ابتداءً من 300 درهم / يوم",
     vehiclesEyebrow: "سياراتنا",
-    vehiclesBrand: "Ahmed Red Cars",
     vehiclesTitle: "الطريق هو نحن.",
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoTitle: "أسطولنا",
-    vehiclesPhotoSub: "سيارات المدينة جاهزة للانطلاق",
-    offerKicker: "عرض استثنائي",
     offerTitle: "خصم 10% على حجزك الأول.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
     fleetCardPerDay: "/ يوم",

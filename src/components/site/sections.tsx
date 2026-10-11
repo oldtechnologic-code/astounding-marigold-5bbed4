@@ -1030,39 +1030,15 @@ export function PromoBanner() {
 const FLEET_FROM_PRICE = 300;
 
 /**
- * SECTION « NOS VÉHICULES » — l'en-tête, la photo, la carte d'offre.
+ * « LA ROUTE, C'EST NOUS. » — photo de la flotte posée directement sur la
+ * page (aucun cadre, aucune légende, aucun dégradé), texte à côté sur le
+ * fond de la page. La photo est un fichier statique (public/flotte/) ;
+ * plaques non retouchées ici.
  *
- * EN-TÊTE — l'Eyebrow « NOS VÉHICULES » (majuscules, interlettre, trait
- * bordeaux à gauche : la grammaire de toutes les sections du site), puis
- * le titre sur DEUX lignes : le nom « Ahmed Red Cars » (l'orthographe
- * exacte du logo : trois mots, avec le S final de « Cars » ; `dir="ltr"` garde l'ordre
- * latin des mots même en arabe) au rouge de la charte, et la devise en
- * grand dans l'encre du titre. Le sous-titre reste générique.
- *
- * LA PHOTO ET LA CARTE forment UN SEUL BLOC : le même `rounded-2xl`
- * (jeton cartes du site) englobe les deux, la coupe entre elles est
- * nette — un objet, pas deux cartes empilées.
- *
- *   · La photo est un FICHIER STATIQUE (public/flotte/ — importé plus
- *     haut) : les cinq véhicules 2026 de l'agence, plaques floutées à
- *     la source, AUCUN texte ni logo incrusté. La légende (« Notre
- *     flotte ») est posée EN HTML dans le coin bas-DÉPART (bas-droite
- *     en arabe via `start`/inset logiques) : traduite, sélectionnable,
- *     repositionnable. Un dégradé sombre de 90 px (transparent → noir
- *     à 70 %) porte son contraste — vertical, donc identique en RTL.
- *
- *   · La carte d'offre, fond noir : sourcil rose/rouge levé (`red-lift`,
- *     la teinte « sur encre » de la charte), titre de l'offre, ligne de
- *     conditions, puis le prix d'appel et le CTA « Voir toute la
- *     flotte » (dégradé bordeaux satiné `btn-satin`, bordure rouge,
- *     pilule — le style des actions principales). Sous 360 px, le
- *     bouton passe SOUS le prix, en pleine largeur ; sa hauteur reste
- *     ≥ 44 px (cible tactile) à toute largeur.
- *
- * RTL — les utilitaires logiques (`start`, `ms`, `rtl-flip`, flexbox)
- * portent toute la symétrie : la légende passe bas-droite, le bloc
- * prix s'inverse, la flèche du bouton pointe vers la gauche. Rien à
- * retourner à la main.
+ * Mobile : photo (4/3) puis texte, gap-6. Desktop (lg) : grille 5 colonnes,
+ * photo 3/5 (16/10) et texte 2/5, gap-10, centrés verticalement.
+ * L'offre -10 % vit dans une bande fine séparée sous la section.
+ * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
  */
 export function SignatureSection() {
   const { t } = useI18n();
@@ -1070,110 +1046,57 @@ export function SignatureSection() {
   return (
     <section className="relative isolate overflow-hidden bg-background">
       <div className="section-y relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-        {/* ——— EN-TÊTE DE SECTION ——— */}
-        <Reveal variant="lead">
-          <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
-          <h2 className="mt-2.5 text-foreground">
-            {/* Ligne 1 — le nom, orthographe du LOGO (3 mots, avec le S
-                final de « Cars »), au rouge de la charte. `dir="ltr"` : l'ordre des
-                mots reste latin en arabe, l'alignement suit le flux. */}
-            <span
-              dir="ltr"
-              className="block text-[22px] font-bold leading-tight tracking-[0.02em] text-red"
-            >
-              {t.home.vehiclesBrand}
-            </span>
-            {/* Ligne 2 — la devise, en grand, dans l'encre du titre. */}
-            <span className="mt-1 block font-display text-[clamp(1.75rem,7.5vw,2rem)] font-extrabold leading-[1.12] tracking-[-0.02em]">
-              {t.home.vehiclesTitle}
-            </span>
-          </h2>
-          <p className="mt-2 max-w-xl text-[14px] font-medium leading-snug tracking-[-0.01em] text-foreground-soft sm:text-[15px]">
-            {t.home.vehiclesSubtitle}
-          </p>
-        </Reveal>
+        <Reveal variant="card">
+          <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
+            <div className="lg:col-span-3">
+              <Image
+                src={fleetPhoto2026}
+                alt={t.home.fleetPhotoAlt}
+                width={1376}
+                height={768}
+                sizes="(max-width: 1024px) 100vw, 720px"
+                quality={82}
+                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl lg:aspect-[16/10]"
+              />
+            </div>
 
-        {/* ——— LE BLOC : photo + carte d'offre, un seul cadre ——— */}
-        <div className="section-gap">
-          <Reveal variant="card">
-            <div className="overflow-hidden rounded-2xl border border-white/[0.08] bg-ink shadow-[var(--shadow-card-night)]">
-              {/* PHOTO — la légende est posée en HTML (jamais cuite dans
-                  l'image), sur un dégradé sombre de 90 px. */}
-              <div className="relative">
-                <Image
-                  src={fleetPhoto2026}
-                  alt={t.home.fleetPhotoAlt}
-                  width={1376}
-                  height={768}
-                  sizes="(max-width: 1280px) 100vw, 1216px"
-                  quality={82}
-                  className="h-auto w-full"
-                />
-                {/* Dégradé — transparent → noir à 70 %, 90 px de haut :
-                    vertical, donc identique en RTL. */}
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-[90px] bg-[linear-gradient(180deg,rgba(8,8,10,0)_0%,rgba(8,8,10,0.7)_100%)]"
+            <div className="min-w-0 lg:col-span-2">
+              <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
+              <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] text-foreground md:text-4xl">
+                {t.home.vehiclesTitle}
+              </h2>
+              <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-foreground-soft">
+                {t.home.vehiclesSubtitle}
+              </p>
+              <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <span className="text-[13px] font-semibold text-foreground-soft">{t.common.from}</span>
+                <span className="tnum font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-[#8B1224]">
+                  {formatMAD(FLEET_FROM_PRICE)}
+                </span>
+                <span className="text-[13px] font-medium text-foreground-soft">{t.home.fleetCardPerDay}</span>
+              </p>
+              <Link
+                href="/vehicules"
+                className="group mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#8B1224] px-6 py-3 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#6F0E1C] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#8B1224]/40 focus-visible:ring-offset-2 sm:w-auto"
+              >
+                {t.home.allFleet}
+                <ArrowRight
+                  className="rtl-flip h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                  strokeWidth={2.2}
                   aria-hidden="true"
                 />
-                {/* Légende — coin bas-DÉPART (bas-droite en arabe),
-                    marge 12 px. Aucune autre écriture sur la photo. */}
-                <div className="absolute inset-x-0 bottom-0 z-10 p-3">
-                  <p className="text-[15px] font-bold leading-tight text-white">
-                    {t.home.vehiclesPhotoTitle}
-                  </p>
-                  <p className="mt-0.5 text-[14px] leading-tight text-white/90">
-                    {t.home.vehiclesPhotoSub}
-                  </p>
-                </div>
-              </div>
-
-              {/* CARTE D'OFFRE — fond noir, même cadre que la photo :
-                  elle forme un seul bloc avec elle. */}
-              <div className="bg-ink p-5 sm:p-7">
-                <p className="text-[10.5px] font-semibold uppercase tracking-[0.22em] text-red-lift">
-                  {t.home.offerKicker}
-                </p>
-                <h3 className="mt-2 max-w-[26ch] font-display text-[clamp(1.25rem,5.2vw,1.5rem)] font-extrabold leading-tight tracking-[-0.02em] text-white">
-                  {t.home.offerTitle}
-                </h3>
-                <p className="mt-1.5 text-[13px] font-medium leading-relaxed text-on-night-soft">
-                  {t.home.offerTerms}
-                </p>
-
-                {/* Prix d'appel + CTA — côte à côte dès 360 px ; en
-                    dessous, le bouton passe SOUS le prix, en pleine
-                    largeur (le point de rupture DEMANDÉ). Hauteur du
-                    bouton ≥ 44 px à toute largeur. */}
-                <div className="mt-4 flex flex-col gap-3 min-[360px]:flex-row min-[360px]:items-end min-[360px]:justify-between min-[360px]:gap-6">
-                  <p className="shrink-0">
-                    <span className="block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-ivory/70">
-                      {t.common.from}
-                    </span>
-                    <span className="mt-1.5 flex items-baseline gap-1.5">
-                      <span className="tnum font-display text-[1.7rem] font-extrabold leading-none tracking-[-0.03em] text-ivory sm:text-[2rem]">
-                        {formatMAD(FLEET_FROM_PRICE)}
-                      </span>
-                      <span className="text-[12px] font-medium text-ivory/60">
-                        {t.home.fleetCardPerDay}
-                      </span>
-                    </span>
-                  </p>
-                  <Link
-                    href="/vehicules"
-                    className="btn-satin group inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-full border border-red-photo/50 px-5 py-2.5 text-[13px] font-semibold text-white transition-all duration-300 ease-out hover:-translate-y-px min-[360px]:w-auto"
-                  >
-                    {t.home.allFleet}
-                    <ArrowRight
-                      className="rtl-flip h-4 w-4 shrink-0 transition-transform duration-300 ease-out group-hover:translate-x-0.5"
-                      strokeWidth={2.2}
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              </div>
+              </Link>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
+
+        {/* BANDE D'OFFRE — séparée, sous la section */}
+        <Reveal variant="card">
+          <p className="mt-6 rounded-2xl bg-[#8B1224] px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
+            {t.home.offerTitle}{" "}
+            <span className="font-medium text-white/85">{t.home.offerTerms}</span>
+          </p>
+        </Reveal>
       </div>
     </section>
   );
