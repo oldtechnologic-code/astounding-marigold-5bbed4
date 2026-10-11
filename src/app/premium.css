@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Chargée APRÈS globals.css et refonte.css. Elle ne contient que des
    règles de style : aucune logique, aucune donnée, aucun parcours.
-   Identité conservée : bordeaux #801222 (action), encre (bandeaux),
+   Identité conservée : bordeaux #8B1224 (action), encre (bandeaux),
    or champagne (filets). Compatible FR (LTR) et AR (RTL) : uniquement
    des propriétés logiques (inline / block) pour les espacements.
    ============================================================ */
@@ -44,12 +44,12 @@ p {
   letter-spacing: 0;
 }
 ::selection {
-  background: rgba(128, 18, 34, 0.18);
+  background: rgba(139, 18, 36, 0.18);
 }
 
 /* ---------- Focus clavier : visible et homogène ---------- */
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid #801222;
+  outline: 2px solid #8B1224;
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -79,7 +79,7 @@ p {
   background: #fff;
 }
 .card-vehicle__media {
-  aspect-ratio: 7 / 5;
+  aspect-ratio: 4 / 3;
   background: linear-gradient(135deg, #f4f2ee 0%, #ebe8e1 100%);
   contain: layout paint;
 }
@@ -95,7 +95,7 @@ p {
 .vcard__price {
   font-variant-numeric: tabular-nums;
   font-weight: 800;
-  color: #08080a;
+  color: var(--color-primary);
 }
 .vcard__from {
   letter-spacing: 0.08em;
@@ -146,8 +146,8 @@ p {
     box-shadow 0.2s var(--premium-ease);
 }
 .booking-card :where(input, select):focus {
-  border-color: #801222;
-  box-shadow: 0 0 0 4px rgba(128, 18, 34, 0.12);
+  border-color: #8B1224;
+  box-shadow: 0 0 0 4px rgba(139, 18, 36, 0.12);
 }
 
 /* ---------- Rythme vertical des sections ---------- */
@@ -241,10 +241,8 @@ p {
   padding-inline: 14px;
   border-radius: 14px;
   color: #fff;
-  background-image: linear-gradient(180deg, #92152a 0%, #801222 55%, #6f0f1d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 10px 22px -12px rgba(128, 18, 34, 0.75);
+  background-color: #8B1224;
+  box-shadow: 0 1px 2px rgba(94, 12, 24, 0.25);
   line-height: 1.1;
   text-align: center;
 }
