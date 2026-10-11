@@ -3,6 +3,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./refonte.css";
+import "./premium.css";
 // Archivo (titres principaux) + Manrope (display courant) + Inter
 // (interface) + Tajawal (arabe).
 // (Jost retiré : le wordmark typographique n'existe plus, le lettrage

@@ -709,15 +709,15 @@ export const fr: Dictionary = {
         eyebrow: "Location de voiture · Rabat-Salé",
         title: "Votre voyage commence ici.",
         subtitle:
-          "Réservez en deux minutes, récupérez vos clés à l'aéroport, à la gare ou devant votre hôtel. La route est à vous.",
-        trust: ["Assistance 24/7", "Annulation gratuite jusqu'à 24 h", "Livraison aéroport & hôtel"],
+          "Réservez en deux minutes, récupérez vos clés à l'aéroport, à la gare ou devant votre hôtel. Dès 300 MAD / jour.",
+        trust: ["Sans carte de crédit", "Annulation gratuite jusqu'à 24 h", "Assistance 24/7", "Livraison aéroport & hôtel"],
       },
       {
         eyebrow: "Sélection premium · Berlines & SUV",
         title: "Le luxe se conduit.",
         subtitle:
-          "Des véhicules récents, préparés et contrôlés avant chaque départ. Tarifs clairs, caution annoncée, aucune surprise.",
-        trust: ["Berlines & SUV premium", "Préparation soignée", "Livraison à votre adresse"],
+          "Des véhicules récents, préparés et contrôlés avant chaque départ. Dès 300 MAD / jour, caution annoncée, aucune surprise.",
+        trust: ["Sans carte de crédit", "Annulation gratuite jusqu'à 24 h", "Berlines & SUV premium", "Livraison à votre adresse"],
       },
     ],
     immersive: {
@@ -1440,15 +1440,15 @@ export const ar: Dictionary = {
         eyebrow: "تأجير السيارات · الرباط سلا",
         title: "رحلتك تبدأ من هنا.",
         subtitle:
-          "احجز في دقيقتين، واستلم مفاتيحك في المطار أو المحطة أو أمام فندقك. الطريق لك.",
-        trust: ["مساعدة 24/7", "إلغاء مجاني حتى 24 ساعة", "توصيل إلى المطار والفندق"],
+          "احجز في دقيقتين، واستلم مفاتيحك في المطار أو المحطة أو أمام فندقك. ابتداءً من 300 درهم / يوم.",
+        trust: ["بدون بطاقة ائتمان", "إلغاء مجاني حتى 24 ساعة", "مساعدة 24/7", "توصيل إلى المطار والفندق"],
       },
       {
         eyebrow: "اختيار فاخر · سيدان ودفع رباعي",
         title: "الفخامة تُقاد.",
         subtitle:
-          "سيارات حديثة، مُجهّزة ومفحوصة قبل كل انطلاقة. أسعار واضحة وضمان معلن مسبقًا، دون أي مفاجأة.",
-        trust: ["سيدان ودفع رباعي فاخرة", "تحضير دقيق قبل التسليم", "توصيل إلى عنوانك"],
+          "سيارات حديثة، مُجهّزة ومفحوصة قبل كل انطلاقة. ابتداءً من 300 درهم / يوم، وضمان معلن مسبقًا، دون أي مفاجأة.",
+        trust: ["بدون بطاقة ائتمان", "إلغاء مجاني حتى 24 ساعة", "سيدان ودفع رباعي فاخرة", "توصيل إلى عنوانك"],
       },
     ],
     immersive: {

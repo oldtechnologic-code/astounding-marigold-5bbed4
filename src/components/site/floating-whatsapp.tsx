@@ -88,8 +88,10 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
         "fixed right-4 z-40 inline-flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#1FA855] text-white shadow-[0_2px_4px_rgba(8,8,10,0.16),0_12px_28px_-14px_rgba(8,8,10,0.5)] ring-1 ring-black/10 ring-inset transition-[filter,box-shadow,transform,opacity] duration-300 ease-out hover:-translate-y-0.5 hover:brightness-[1.06] hover:shadow-[0_4px_8px_rgba(8,8,10,0.18),0_20px_40px_-16px_rgba(8,8,10,0.6)] active:scale-95 active:translate-y-0",
         // Accueil sur téléphone : le bouton passe AU-DESSUS de la barre
         // fixe « Réserver » (76 px + 16 px d'air). Ailleurs : 16 px du bas.
+        // Le raccourci WhatsApp vit désormais dans la barre fixe mobile :
+        // on masque le bouton flottant en doublon sur téléphone.
         isHome
-          ? "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))] max-sm:bottom-[calc(92px_+_env(safe-area-inset-bottom,_0px))]"
+          ? "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))] max-sm:hidden"
           : "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))]",
       )}
       style={yields ? { opacity: 0, pointerEvents: "none" } : undefined}

@@ -2,28 +2,32 @@
 
 import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
+import { Phone } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+
+const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
 /**
- * BARRE DE RÉSERVATION FIXE — TÉLÉPHONE UNIQUEMENT, PAGE D'ACCUEIL.
+ * BARRE D'ACTIONS FIXE — TÉLÉPHONE UNIQUEMENT, PAGE D'ACCUEIL.
  * ------------------------------------------------------------
- * Un seul geste visible en permanence : le bouton rouge « Réserver »
- * (52 px) accompagné du prix d'appel. Il conduit au formulaire existant
- * (carte `#reservation`) par le même défilement que le héros.
+ * Trois gestes toujours à portée de pouce : Appeler, WhatsApp et le bouton
+ * principal « Réserver » (avec le prix d'appel). « Réserver » conduit au
+ * formulaire existant (carte `#reservation`) par le même défilement que le
+ * héros. Présentation uniquement : aucune logique de réservation ici.
  * Cachée à partir de 640 px (`sm:hidden`) : le bureau est inchangé.
  */
-export function MobileBookingBar() {
-  const { t } = useI18n();
-  /* Rendu dans <body> (portail) : un ancêtre de la page peut créer un bloc
-     englobant pour les éléments `fixed` et ancrer la barre au bas du
-     document au lieu de l'écran. Montée côté client uniquement. */
+export function MobileBookingBar({ phone }: { phone?: string }) {
+  const { t, locale } = useI18n();
+  const callLabel = locale === "ar" ? "اتصل بالوكالة" : "Appeler l'agence";
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  /* Même logique que le bouton du héros : ancre conservée (sans JS ou si
-     le formulaire est absent, le navigateur fait le travail), défilement
-     en douceur avec JS, et réécriture de l'URL pour que chaque clic
-     refasse le geste. */
+  const raw = phone || FALLBACK_PHONE;
+  const digits = raw.replace(/[^0-9]/g, "");
+  const telHref = `tel:+${digits.replace(/^\+/, "")}`;
+  const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+
   const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
     const card = document.getElementById("reservation");
     if (!card) return;
@@ -39,19 +43,27 @@ export function MobileBookingBar() {
 
   return createPortal(
     <div
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-black/[0.06] bg-white/[0.97] shadow-[0_-8px_24px_-12px_rgba(8,8,10,0.18)] backdrop-blur-md sm:hidden"
+      className="premium-sticky-bar fixed inset-x-0 bottom-0 z-30 sm:hidden"
       style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
     >
-      <div className="mx-auto flex h-[76px] max-w-md items-center justify-between gap-4 px-5">
-        <p className="min-w-0 text-[14px] leading-tight text-ink" dir="auto">
-          {t.home.stickyPrice}
-        </p>
+      <div className="mx-auto flex h-[76px] max-w-md items-center gap-2.5 px-4">
+        <a href={telHref} aria-label={callLabel} className="premium-sticky-bar__icon">
+          <Phone className="h-5 w-5" aria-hidden="true" />
+        </a>
         <a
-          href="#reservation"
-          onClick={scrollToBooking}
-          className="inline-flex h-[52px] shrink-0 items-center justify-center rounded-xl bg-red px-8 text-[15px] font-semibold tracking-[-0.01em] text-white transition-colors duration-200 active:bg-red-deep focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/35 focus-visible:ring-offset-2"
+          href={waHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={t.common.a11yWhatsapp}
+          className="premium-sticky-bar__icon premium-sticky-bar__icon--wa"
         >
-          {t.common.reserve}
+          <WhatsAppGlyph className="h-5 w-5" />
+        </a>
+        <a href="#reservation" onClick={scrollToBooking} className="premium-sticky-bar__cta">
+          <span className="premium-sticky-bar__price" dir="auto">
+            {t.home.stickyPrice}
+          </span>
+          <span className="premium-sticky-bar__label">{t.common.reserve}</span>
         </a>
       </div>
     </div>,
