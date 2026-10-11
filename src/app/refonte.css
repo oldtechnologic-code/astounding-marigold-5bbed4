@@ -8,7 +8,7 @@
 
    Principes (ui-ux-pro-max : hiérarchie, contraste, mouvement
    réduit, cibles tactiles) :
-     · identité inchangée : bordeaux #801222 pour l'action, encre
+     · identité inchangée : bordeaux #8B1224 pour l'action, encre
        pour les bandeaux, or champagne en filet uniquement ;
      · rayons plus doux : 12 px pour les contrôles, 20 px pour les
        cartes (au lieu de pilules partout) ;
@@ -25,6 +25,9 @@
 }
 
 /* ---------- Titres : plus denses, plus d'autorité ---------- */
+h1, h2, h3 {
+  font-weight: 800;
+}
 h2 {
   letter-spacing: -0.028em;
   line-height: 1.08;
@@ -39,21 +42,6 @@ h3 {
 .btn-pro {
   border-radius: var(--refonte-radius-control) !important;
   letter-spacing: -0.005em;
-}
-.btn-satin {
-  background-image: linear-gradient(180deg, #92152a 0%, #801222 55%, #6f0f1d 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 1px 2px rgba(94, 12, 24, 0.25),
-    0 12px 24px -14px rgba(128, 18, 34, 0.7);
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn-satin:hover {
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 2px 4px rgba(94, 12, 24, 0.28),
-      0 20px 34px -16px rgba(128, 18, 34, 0.75);
-  }
 }
 button:focus-visible,
 a:focus-visible {
@@ -75,13 +63,6 @@ a:focus-visible {
     box-shadow: var(--refonte-shadow-lift) !important;
     transform: translateY(-4px);
   }
-}
-.vcard__cta {
-  border-radius: var(--refonte-radius-control) !important;
-  letter-spacing: -0.005em;
-}
-.vcard__cta--ghost {
-  border-radius: var(--refonte-radius-control) !important;
 }
 .vcard__price {
   letter-spacing: -0.02em;
@@ -282,7 +263,7 @@ details.group {
   border-radius: 14px;
 }
 details.group[open] {
-  background-color: rgba(128, 18, 34, 0.035);
+  background-color: rgba(139, 18, 36, 0.035);
 }
 details.group summary {
   padding-inline: 14px;
@@ -434,7 +415,7 @@ footer h3 {
     align-items: baseline;
     justify-self: end;
     gap: 4px;
-    color: #111114;
+    color: var(--color-primary);
     font-family: var(--font-display);
     font-size: 18px;
     font-weight: 800;
@@ -467,7 +448,7 @@ footer h3 {
   .fleet-section .fleet-showroom-card .vcard__mobile-showroom-cta {
     display: inline-flex;
     width: 100%;
-    min-height: 46px;
+    min-height: 48px;
     align-items: center;
     justify-content: center;
     margin-top: 3px;
