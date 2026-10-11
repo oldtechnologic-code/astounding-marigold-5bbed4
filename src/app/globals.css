@@ -20,10 +20,11 @@
    1. FOND          `--paper`        (#F2F5FA) → canevas général
    2. CARTE         `--paper-raised` (#FFFFFF) → cartes, modales, popovers
    3. SECONDAIRE    `--paper-deep`   (#EDF1F8) → champs, zones secondaires
-   4. BORDURE       `--border`       (#DDE3EC) → séparateurs et contours
-   5. GRILLE        `--neutral-200`  (#EAEFF7) → grilles internes calendrier/table
-   6. TEXTE         `--ink`          (#0F172A) → titres et données clés
-   7. MARQUE        `--brand`        (#2563EB) → CTA, actif, identité (bleu)
+   4. BORDURE       `--border`       (#DDE3EC) → cartes et séparateurs
+   5. CHAMPS        `--field-border` (#808A9A) → filets de saisie ≥ 3:1
+   6. GRILLE        `--neutral-200`  (#EAEFF7) → grilles internes calendrier/table
+   7. TEXTE         `--ink`          (#0F172A) → titres et données clés
+   8. MARQUE        `--brand`        (#2563EB) → CTA, actif, identité (bleu)
 
    Principes fonctionnels :
    - Le bleu de marque ne véhicule jamais un statut d'erreur.
@@ -143,6 +144,7 @@
   --color-separator: var(--separator);
   --color-form-background: var(--form-background);
   --color-form-border: var(--form-border);
+  --color-field-border: var(--field-border);
   --color-text: var(--text);
   --color-text-secondary: var(--text-secondary);
   --color-text-muted: var(--text-muted);
@@ -484,10 +486,11 @@
   --accent: var(--surface-hover);
   --accent-foreground: var(--ink);
 
-  /* Lignes — bordures de surfaces, séparateurs et champs.
+  /* Lignes de surfaces et séparateurs.
      Valeur = filet #DDE3EC : c'est LUI qui détache les cartes blanches du
      canevas #F2F5FA, avec l'ombre --elevation-* (0 1px 2px
-     rgba(15,23,42,0.06)). Grilles internes : #EAEFF7. */
+     rgba(15,23,42,0.06)). Les champs ont leur propre --field-border ;
+     les grilles internes restent #EAEFF7. */
   --border: #DDE3EC;
   --input: var(--form-border);
   --ring: var(--brand);
@@ -2840,17 +2843,25 @@ html[lang="ar"] body * {
 }
 
 /* ============================================================
-   ACCESSIBILITÉ — REPLI DES SURFACES SANS FILET
+   ACCESSIBILITÉ — FILETS DES CHAMPS ET CONTRASTES RENFORCÉS
    ------------------------------------------------------------
-   Le modèle « feuille » remplace les filets par des paliers de ton.
-   Deux contextes ne peuvent pas s'appuyer sur la nuance :
+   Les surfaces et cartes s'appuient sur les paliers de ton ; les champs
+   gardent désormais un contour 3:1 même au repos. Les deux contextes
+   suivants demandent des contours renforcés ou système :
      • `forced-colors: active` (Windows contraste élevé) : le système
-       réécrit les couleurs de fond, les paliers disparaissent ;
+       réécrit les couleurs de fond et les paliers disparaissent ;
      • `prefers-contrast: more` : l'utilisateur demande explicitement
        des contours francs.
-   Dans ces deux cas (et EUX SEULS) on restaure un filet 1 px sur la
-   feuille, les cartes, les champs et les éléments de navigation.
    ============================================================ */
+:where(
+  [data-slot="input"]:not(:focus-visible):not([aria-invalid="true"]),
+  [data-slot="textarea"]:not(:focus-visible):not([aria-invalid="true"]),
+  [data-slot="select-trigger"]:not(:focus-visible):not([aria-invalid="true"]),
+  select:not(:focus-visible):not([aria-invalid="true"]):not([multiple])
+) {
+  border: 1px solid var(--field-border);
+}
+
 @media (prefers-contrast: more) {
   /* Les libellés de colonnes sont posés en --neutral-500 (repère
      discret) : à la demande explicite de l'utilisateur, ils repassent
@@ -2945,7 +2956,8 @@ html[lang="ar"] body * {
   --surface-field: #EDF1F8;
   --separator: #DDE3EC;
   --border: #DDE3EC;
-  --form-border: #C3CCD9;
+  --field-border: #808A9A;
+  --form-border: var(--field-border);
   --neutral-400: #C3CCD9;
   --neutral-500: #94A3B8;
   --neutral-600: #5B6678;
@@ -3220,7 +3232,8 @@ html.dark {
   --surface-field: var(--th-raised);
   --separator: var(--th-line);
   --border: var(--th-line);
-  --form-border: var(--th-line-strong);
+  --field-border: #69778D;
+  --form-border: var(--field-border);
   --neutral-400: var(--th-faint);
   --neutral-500: var(--th-faint);
   --neutral-600: var(--th-muted);

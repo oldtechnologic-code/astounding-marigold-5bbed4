@@ -38,7 +38,7 @@ function SelectTrigger({
       data-size={size}
       className={cn(
         "data-[placeholder]:text-text-faint [&_svg:not([class*='text-'])]:text-muted-foreground",
-        "flex w-fit items-center justify-between gap-2 rounded-lg bg-surface-field px-3 py-2 text-sm whitespace-nowrap",
+        "flex w-fit items-center justify-between gap-2 rounded-lg border border-field-border bg-surface-field px-3 py-2 text-sm whitespace-nowrap",
         "transition-colors duration-150 outline-none",
         "hover:bg-surface-card-hover",
         "focus-visible:ring-2 focus-visible:ring-ring/60",
