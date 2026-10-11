@@ -135,6 +135,9 @@ export default function Home() {
   const quickAddTriggerRef = useRef<HTMLButtonElement>(null);
   const quickAddMenuRef = useRef<HTMLDivElement>(null);
   const quickAddFirstActionRef = useRef<HTMLButtonElement>(null);
+  // Scrollport de la zone de contenu (`main`) : remis en haut à chaque
+  // changement d'onglet, sinon la vue entrante s'affiche déjà défilée.
+  const mainRef = useRef<HTMLElement>(null);
   const [reservationCreateIntent, setReservationCreateIntent] = useState<{ nonce: number } | null>(null);
   const [vehicleCreateIntent, setVehicleCreateIntent] = useState<{ nonce: number } | null>(null);
 
@@ -232,6 +235,16 @@ export default function Home() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [quickAddOpen]);
+
+  // Remise en haut du scrollport à chaque changement d'onglet : sans cela la
+  // vue entrante hérite du défilement de la vue quittée, puis la barre mobile
+  // rebascule quand l'IntersectionObserver de son bloc titre se déclenche.
+  // Placé dans un effet (et non dans `requestTab`) : `handleNavigate` est
+  // passé en prop à des vues, donc la règle `react-hooks/refs` interdit d'y
+  // lire une ref. Après le commit, la vue cible est déjà montée.
+  useEffect(() => {
+    mainRef.current?.scrollTo(0, 0);
+  }, [effectiveTab]);
 
   const requestTab = (tab: Tab) => {
     // Bascule immédiate : l'en-tête, la barre du bas et la Sidebar (layout
@@ -424,6 +437,7 @@ export default function Home() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.15, ease: "easeOut" }}
             onClick={() => setSidebarOpen(false)}
             className="fixed inset-0 z-40 bg-overlay lg:hidden"
           />
@@ -705,6 +719,7 @@ export default function Home() {
             (`p-3`) : la zone de données utile couvre 80-85 % de l'écran.
             Sur mobile, le bas dégage la barre de navigation inférieure. */}
         <main
+          ref={mainRef}
           className={cn(
             "relative min-h-0 min-w-0 flex-1 overflow-auto p-3 pb-[calc(8rem+env(safe-area-inset-bottom,0px))] lg:pb-3",
             // La barre mobile partagée est le premier enfant de ce scrollport.
@@ -729,9 +744,11 @@ export default function Home() {
           {renderedTabs.map((tab) => (
             <motion.div
               key={tab}
-              // Fondu de 100 ms maximum (opacity seule) à l'apparition de la
-              // vue : retour visuel immédiat, aucun autre mouvement d'entrée.
-              initial={{ opacity: 0 }}
+              // Aucun fondu depuis 0 : `initial={false}` rend la vue
+              // directement à son état final. L'ancienne vue est démontée
+              // dans le même commit — un départ à opacity 0 laissait voir le
+              // fond nu de `main` pendant 100 ms (effet de clignotement).
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.1, ease: "easeOut" }}
               className="min-w-0"
