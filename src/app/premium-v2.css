@@ -1,0 +1,199 @@
+/* ============================================================
+   Ahmed Red Cars — Couche « Premium v2 » (présentation uniquement)
+   Chargée APRÈS premium.css. Aucune logique, aucune donnée, aucun
+   champ modifié. Bordeaux #801222 conservé comme couleur principale.
+   Propriétés logiques (inline/block) : compatible FR (LTR) et AR (RTL).
+   Principes retenus : contraste 4.5:1, cibles tactiles ≥ 44 px,
+   transform/opacity pour les animations, prefers-reduced-motion respecté.
+   ============================================================ */
+
+:root {
+  --v2-red: #801222;
+  --v2-red-hi: #9c1a2e;
+  --v2-red-deep: #5e0c18;
+  --v2-ink: #0b0b0e;
+  --v2-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --v2-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 22px 44px -22px rgba(94, 12, 24, 0.38);
+  --v2-glow: 0 10px 30px -10px rgba(128, 18, 34, 0.65);
+}
+
+/* ---------- Rythme vertical : sections plus aérées ---------- */
+.section-y { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+.section-y--tight { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+
+/* ---------- En-tête : verre dépoli + filet bordeaux ---------- */
+.arc-header__veil {
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0.78), rgba(8, 8, 10, 0.28)) !important;
+  border-block-end: 1px solid rgba(255, 255, 255, 0.07);
+}
+.arc-header__bar nav a,
+.arc-header__bar nav button {
+  position: relative;
+  transition: color 0.2s var(--v2-ease);
+}
+.arc-header__bar nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -6px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ef4555, #801222);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s var(--v2-ease);
+}
+.arc-header__bar nav a:hover::after,
+.arc-header__bar nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Hero : voile plus cinéma, titre plus affirmé ---------- */
+.hero-title {
+  text-wrap: balance;
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
+}
+.hero-backdrop::after,
+[class*="hero-backdrop"]::after {
+  background:
+    radial-gradient(120% 80% at 20% 30%, rgba(8, 8, 10, 0.0) 0%, rgba(8, 8, 10, 0.55) 100%),
+    linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.12) 38%, rgba(94, 12, 24, 0.55) 100%) !important;
+}
+
+/* ---------- Boutons : CTA principal bordeaux lumineux ---------- */
+.btn-satin,
+.btn-pro {
+  background-image: linear-gradient(180deg, var(--v2-red-hi) 0%, var(--v2-red) 55%, var(--v2-red-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), var(--v2-glow);
+  transition: transform 0.22s var(--v2-ease), box-shadow 0.22s var(--v2-ease), filter 0.22s var(--v2-ease);
+}
+.btn-luxe {
+  background-image: linear-gradient(180deg, var(--v2-red-hi) 0%, var(--v2-red) 60%, var(--v2-red-deep) 100%) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), var(--v2-glow);
+  transition: transform 0.22s var(--v2-ease), box-shadow 0.22s var(--v2-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-satin:hover, .btn-pro:hover, .btn-luxe:hover {
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 16px 34px -12px rgba(128, 18, 34, 0.85);
+  }
+}
+.btn-satin:active, .btn-pro:active, .btn-luxe:active { transform: translateY(0) scale(0.985); }
+
+/* ---------- Titres de section : hiérarchie nette + filet signature ---------- */
+.arc-section-title {
+  font-weight: 800;
+  letter-spacing: -0.032em;
+  text-wrap: balance;
+  line-height: 1.08;
+}
+.eyebrow, [class*="eyebrow"] { letter-spacing: 0.2em; }
+
+/* ---------- Bande de confiance : cartes-stats plus lisibles ---------- */
+.trust-row__grid { gap: 0; }
+.trust-row__item {
+  transition: background-color 0.25s var(--v2-ease);
+}
+.trust-row__value {
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--v2-red);
+}
+.trust-row__item--rating .trust-row__value { color: inherit; }
+@media (hover: hover) and (pointer: fine) {
+  .trust-row__item:hover { background-color: #fbf5f6; }
+}
+
+/* ---------- Cartes véhicules / flotte : relief et survol ---------- */
+.card-vehicle {
+  border-radius: 22px;
+  border: 1px solid rgba(8, 8, 10, 0.07);
+  background: #fff;
+  box-shadow: var(--premium-shadow-1);
+  overflow: hidden;
+  transition: transform 0.3s var(--v2-ease), box-shadow 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease);
+}
+.card-vehicle__media { background: linear-gradient(160deg, #f6f2f2 0%, #ece6e7 100%); }
+.card-vehicle__media img { transition: transform 0.6s var(--v2-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .card-vehicle:hover {
+    transform: translateY(-6px);
+    border-color: rgba(128, 18, 34, 0.28);
+    box-shadow: var(--v2-lift);
+  }
+  .card-vehicle:hover .card-vehicle__media img { transform: scale(1.045); }
+}
+.fleet-showroom-card {
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -28px rgba(8, 8, 10, 0.55);
+}
+
+/* ---------- Réservation : habillage visuel seulement ---------- */
+.booking-card {
+  border-radius: 28px;
+  border: 1px solid rgba(128, 18, 34, 0.14);
+  background: linear-gradient(180deg, #ffffff 0%, #fbf7f7 100%);
+  box-shadow: 0 2px 6px rgba(8, 8, 10, 0.05), 0 40px 80px -36px rgba(94, 12, 24, 0.5);
+}
+.booking-card__header {
+  background: linear-gradient(90deg, #5e0c18 0%, #801222 60%, #9c1a2e 100%) !important;
+  color: #fff;
+  border-block-end: 0 !important;
+}
+.booking-card__header * { color: #fff !important; }
+.booking-card__header [class*="bg-"][class*="rounded-full"] { background: #7fe0a8 !important; }
+.booking-card label {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--v2-red-deep);
+}
+.booking-card :where(input, select, textarea) {
+  min-block-size: 52px;
+  border-radius: 14px;
+  border: 1.5px solid #ddd3d5;
+  background: #fff;
+  transition: border-color 0.2s var(--v2-ease), box-shadow 0.2s var(--v2-ease);
+}
+.booking-card :where(input, select, textarea):hover { border-color: #b9a3a7; }
+.booking-card :where(input, select, textarea):focus,
+.booking-card :where(input, select, textarea):focus-visible {
+  border-color: var(--v2-red);
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(128, 18, 34, 0.16);
+}
+.booking-card :where(button[type="submit"], button.btn-satin, .btn-satin) {
+  min-block-size: 54px;
+  border-radius: 16px;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.booking-card :where(button):disabled { opacity: 0.55; filter: saturate(0.7); }
+
+/* ---------- Pied de page : plus sobre, filet bordeaux ---------- */
+footer { border-block-start: 3px solid var(--v2-red); }
+footer a { transition: color 0.2s var(--v2-ease); }
+footer a:hover { color: var(--v2-red); }
+
+/* ---------- Focus clavier visible partout ---------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(239, 69, 85, 0.85);
+  outline-offset: 3px;
+}
+
+/* ---------- Mobile : cibles ≥ 44 px, sections compactes ---------- */
+@media (max-width: 639px) {
+  .section-y { padding-block: 3.25rem; }
+  .card-vehicle { border-radius: 18px; }
+  .booking-card { border-radius: 22px; }
+  a, button { -webkit-tap-highlight-color: rgba(128, 18, 34, 0.15); }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-vehicle, .card-vehicle__media img, .btn-satin, .btn-pro, .btn-luxe,
+  .arc-header__bar nav a::after, .trust-row__item { transition: none !important; }
+  .card-vehicle:hover, .btn-satin:hover, .btn-pro:hover, .btn-luxe:hover { transform: none !important; }
+}
