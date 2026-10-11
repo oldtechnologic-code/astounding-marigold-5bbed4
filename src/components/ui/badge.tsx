@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
+import { cva } from "class-variance-authority";
 
 /**
  * Badge — pastilles d'état sobres : teinte de fond basse saturation,
@@ -9,7 +10,7 @@ type Tone = "neutral" | "success" | "info" | "violet" | "amber" | "danger" | "ac
 
 const tones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-foreground-soft border-border-strong/60",
-  success: "bg-ok-bg text-ok border-ok-border",
+  success: "bg-ok-bg text-ok border-ok-border", // « Disponible » : vert discret
   info: "bg-info-bg text-info border-info-border",
   violet: "bg-[#efeff6] text-[#54508a] border-[#dddae9]",
   amber: "bg-amber-bg text-amber border-amber-border",
@@ -17,6 +18,11 @@ const tones: Record<Tone, string> = {
   accent: "bg-red-soft text-red-deep border-red/20",
   gold: "bg-gold-soft text-gold-deep border-gold/40 shadow-xs",
 };
+
+const badgeVariants = cva(
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.01em]",
+  { variants: { tone: tones }, defaultVariants: { tone: "neutral" } }
+);
 
 const dots: Record<Tone, string> = {
   neutral: "bg-foreground-faint",
@@ -42,11 +48,8 @@ export function Badge({
 }) {
   return (
     <span
-      className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.01em]",
-        tones[tone],
-        className
-      )}
+      data-slot="badge"
+      className={cn(badgeVariants({ tone }), className)}
     >
       {dot && <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", dots[tone])} aria-hidden="true" />}
       {children}
@@ -79,4 +82,5 @@ export function BadgeOnDark({
   );
 }
 
+export { badgeVariants };
 export type { Tone };
