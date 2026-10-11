@@ -320,6 +320,21 @@ export interface Dictionary {
     desc: string;
     steps: { title: string; desc: string }[];
   };
+  /**
+   * DEUX SECTIONS MOBILES UNIQUEMENT (`sm:hidden`) — le bureau reste
+   * porté par `advantages` et `process`. Titres XXL sur fond blanc,
+   * registre éditorial : d'abord la PROMESSE (« Plus qu'une location »,
+   * trois blocs numérotés 01–03), puis le PARCOURS (« Roulez en
+   * 3 étapes », trois cartes à pastille rouge).
+   */
+  moreThanARental: {
+    title: string;
+    items: { title: string; desc: string }[];
+  };
+  ride3Steps: {
+    title: string;
+    steps: { title: string; desc: string }[];
+  };
   testimonials: {
     eyebrow: string;
     title: string;
@@ -1003,6 +1018,22 @@ export const fr: Dictionary = {
       { title: "Choisissez le lieu et les dates", desc: "Aéroport, gare, centre-ville ou hôtel." },
       { title: "Choisissez votre voiture", desc: "Le prix total TTC s'affiche immédiatement." },
       { title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
+    ],
+  },
+  moreThanARental: {
+    title: "Plus qu'une location",
+    items: [
+      { title: "Tarifs transparents", desc: "Le prix TTC est affiché d'avance, sans frais cachés." },
+      { title: "Disponibilité en temps réel", desc: "Les véhicules et leurs créneaux se mettent à jour en direct." },
+      { title: "Assistance 7j/7", desc: "Une équipe joignable sur WhatsApp avant, pendant et après la location." },
+    ],
+  },
+  ride3Steps: {
+    title: "Roulez en 3 étapes",
+    steps: [
+      { title: "Choisissez vos lieux et dates", desc: "Aéroport, gare, hôtel ou adresse : à vous de choisir." },
+      { title: "Sélectionnez votre véhicule", desc: "Comparez les modèles et leurs prix TTC en toute simplicité." },
+      { title: "Récupérez vos clés", desc: "Le véhicule vous attend, prêt à prendre la route." },
     ],
   },
   testimonials: {
@@ -1701,6 +1732,22 @@ export const ar: Dictionary = {
       { title: "حدد المكان والتواريخ", desc: "المطار، محطة القطار، وسط المدينة أو الفندق." },
       { title: "اختر سيارتك", desc: "يظهر السعر الإجمالي شامل الضريبة فوراً." },
       { title: "أكّد وانطلق", desc: "أرسل بطاقة التعريف الوطنية أو جواز السفر ورخصة السياقة. نؤكد الحجز عبر واتساب." },
+    ],
+  },
+  moreThanARental: {
+    title: "أكثر من مجرد تأجير",
+    items: [
+      { title: "أسعار شفافة", desc: "السعر شامل الضريبة معروض مسبقاً، دون رسوم خفية." },
+      { title: "التوفر في الوقت الحقيقي", desc: "تُحدَّث السيارات ومواعيدها مباشرة." },
+      { title: "مساعدة 7 أيام في الأسبوع", desc: "فريق متاح على واتساب قبل وأثناء وبعد الإيجار." },
+    ],
+  },
+  ride3Steps: {
+    title: "انطلق في 3 خطوات",
+    steps: [
+      { title: "اختر الأماكن والتواريخ", desc: "المطار، محطة القطار، الفندق أو العنوان : أنت تختار." },
+      { title: "اختر سيارتك", desc: "قارن بين الموديلات وأسعارها النهائية بكل سهولة." },
+      { title: "استلم مفاتيحك", desc: "سيارتك بانتظارك، جاهزة للانطلاق." },
     ],
   },
   testimonials: {
