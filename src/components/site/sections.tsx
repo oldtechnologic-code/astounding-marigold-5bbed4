@@ -19,7 +19,7 @@ import promoBannerBg from "@public/banners/reservations-bg.jpg";
 import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
-import brandLogo from "@public/fertugf-transparent.png";
+import { Logo } from "@/components/logo";
 // Photo officielle de la flotte 2026 (section « Nos véhicules ») : les cinq
 // véhicules de l'agence — Opel Corsa grise, Peugeot noire, Peugeot grise,
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
@@ -881,15 +881,9 @@ export function PromoBanner() {
             {/* Le logo ferme la ligne, à contre-photo : il signe la carte
                 sans jamais recouvrir la voiture. */}
             <div className="flex justify-end">
-              <Image
-                src={brandLogo}
-                alt="Ahmed Red Cars"
-                width={2046}
-                height={566}
-                sizes="90px"
-                className="promo-el h-[24px] w-auto"
-                style={promoDelay(300)}
-              />
+              <div className="promo-el" style={promoDelay(300)}>
+                <Logo alt="Ahmed Red Cars" sizes="90px" className="h-[24px] w-auto" />
+              </div>
             </div>
             {/* LE STEPPER — sous le sous-titre, en pleine largeur : l'ordre
                 de lecture est titre → promesse → parcours → réassurance.
@@ -922,13 +916,7 @@ export function PromoBanner() {
           {/* Le logo, en plaque d'encre translucide posée sur le ciel :
               net à toute résolution, jamais cuit dans la photo. */}
           <div className="absolute end-3.5 top-3.5 z-10 rounded-lg bg-ink/70 px-2.5 py-1.5 backdrop-blur-[2px]">
-            <Image
-              src={brandLogo}
-              alt="Ahmed Red Cars"
-              width={2046}
-              height={566}
-              className="h-[22px] w-auto"
-            />
+            <Logo alt="Ahmed Red Cars" className="h-[22px] w-auto" />
           </div>
           <div className="relative grid min-h-[420px] grid-cols-[minmax(0,54%)_minmax(0,46%)] lg:min-h-[452px]">
             <div className="flex flex-col justify-center py-9 pe-4 ps-8 lg:py-11 lg:ps-11">
