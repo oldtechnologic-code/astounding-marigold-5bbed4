@@ -59,6 +59,8 @@ export interface Dictionary {
     brandName: string;
     geo: string;
     live: string;
+    /** Sous-titre court du diaporama du héros. */
+    sliderSub: string;
     /**
      * LES DEUX SCÈNES DU HÉROS — chaque photographie a SON texte.
      * Elles s'affichent exactement le même temps et se croisent en
@@ -695,6 +697,7 @@ export const fr: Dictionary = {
     brandName: "Ahmed Red Cars",
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
+    sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
     // SCÈNE 02 — « famille » : LES VOYAGES EN FAMILLE (photo client).
@@ -1433,6 +1436,7 @@ export const ar: Dictionary = {
     brandName: "Ahmed Red Cars",
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
+    sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — السيارة الحمراء في الاستوديو: فخامة السيارات.
     slides: [
