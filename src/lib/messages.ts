@@ -64,7 +64,7 @@ export interface Dictionary {
      * Elles s'affichent exactement le même temps et se croisent en
      * fondu (hero-slides.tsx) :
      *   · [0] « corniche dorée »  → le voyage, la sérénité ;
-     *   · [1] « signature rouge » → le luxe automobile.
+     *   · [1] « famille »           → les voyages en famille.
      * `title` de la scène 0 est le H1 de la page d'accueil : il reste
      * dans le DOM en permanence (référencement). Le titre de la scène 1
      * est une accroche visuelle, pas un second H1.
@@ -697,7 +697,7 @@ export const fr: Dictionary = {
     live: "Disponibilité en temps réel",
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
-    // SCÈNE 02 — « signature rouge » : LE LUXE AUTOMOBILE.
+    // SCÈNE 02 — « famille » : LES VOYAGES EN FAMILLE (photo client).
     // Même longueur de bloc à peu de chose près : les deux scènes se
     // croisent sans que le bouton de réservation ne bouge d'un pixel.
     // Aucune promesse nouvelle : chaque garantie annoncée ici existe
@@ -713,11 +713,11 @@ export const fr: Dictionary = {
         trust: ["Sans carte de crédit", "Annulation gratuite jusqu'à 24 h", "Assistance 24/7", "Livraison aéroport & hôtel"],
       },
       {
-        eyebrow: "Sélection premium · Berlines & SUV",
-        title: "Le luxe se conduit.",
+        eyebrow: "Voyages en famille · Rabat-Salé",
+        title: "Voyagez en famille.",
         subtitle:
-          "Des véhicules récents, préparés et contrôlés avant chaque départ. Dès 300 MAD / jour, caution annoncée, aucune surprise.",
-        trust: ["Sans carte de crédit", "Annulation gratuite jusqu'à 24 h", "Berlines & SUV premium", "Livraison à votre adresse"],
+          "Partez l'esprit léger : SUV et berlines confortables pour toute la famille, siège bébé en option, livraison à l'aéroport, à l'hôtel ou à votre adresse. Dès 300 MAD / jour.",
+        trust: ["Sans carte de crédit", "Annulation gratuite jusqu'à 24 h", "Siège bébé en option", "Livraison à votre adresse"],
       },
     ],
     immersive: {
@@ -1444,11 +1444,11 @@ export const ar: Dictionary = {
         trust: ["بدون بطاقة ائتمان", "إلغاء مجاني حتى 24 ساعة", "مساعدة 24/7", "توصيل إلى المطار والفندق"],
       },
       {
-        eyebrow: "اختيار فاخر · سيدان ودفع رباعي",
-        title: "الفخامة تُقاد.",
+        eyebrow: "رحلات عائلية · الرباط سلا",
+        title: "سافروا مع عائلتكم، بكل راحة بال.",
         subtitle:
-          "سيارات حديثة، مُجهّزة ومفحوصة قبل كل انطلاقة. ابتداءً من 300 درهم / يوم، وضمان معلن مسبقًا، دون أي مفاجأة.",
-        trust: ["بدون بطاقة ائتمان", "إلغاء مجاني حتى 24 ساعة", "سيدان ودفع رباعي فاخرة", "توصيل إلى عنوانك"],
+          "سيارات دفع رباعي وسيدان مريحة لكل أفراد العائلة، مع مقعد أطفال اختياري، وتوصيل إلى المطار أو الفندق أو عنوانك. ابتداءً من 300 درهم / يوم.",
+        trust: ["بدون بطاقة ائتمان", "إلغاء مجاني حتى 24 ساعة", "مقعد أطفال اختياري", "توصيل إلى عنوانك"],
       },
     ],
     immersive: {

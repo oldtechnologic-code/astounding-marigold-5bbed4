@@ -16,7 +16,7 @@ import { useI18n } from "@/components/site/i18n-provider";
 //      Elle porte LE VOYAGE ET LA SÉRÉNITÉ : la côte de Rabat-Salé au
 //      couchant, le véhicule posé face à l'Atlantique.
 //      → texte de scène 01 (lib/messages.ts → hero.slides[0]).
-// 02 — « signature rouge » : le visuel `thecar.jpg` fourni par la
+// 02 — « famille » (PHOTO FOURNIE PAR LE CLIENT, voir plus bas). Ancien visuel 02 « signature rouge » : `thecar.jpg` fourni par la
 //      marque (studio sombre, aile et jante en lumière rasante),
 //      recadré ici en 16/9 desktop et en portrait 896 × 1200 mobile
 //      depuis le master 2160 × 3840 (conservé : hero-source-thecar.jpg).
@@ -40,8 +40,8 @@ import { useI18n } from "@/components/site/i18n-provider";
 // ------------------------------------------------------------
 import bg01Mobile from "@public/hero-rabat-01-mobile.webp";
 import bg01Desktop from "@public/hero-rabat-01-wide.webp";
-import bg02Mobile from "@public/hero-rabat-02-mobile.webp";
-import bg02Desktop from "@public/hero-rabat-02-wide.webp";
+import bg02Mobile from "@public/hero-famille-mobile.webp";
+import bg02Desktop from "@public/hero-famille-wide.webp";
 
 const HERO_BACKDROPS = [
   {
@@ -54,14 +54,16 @@ const HERO_BACKDROPS = [
     altAr: "واجهة سيارة سيدان رمادية متوقفة في أحد شوارع الرباط مع انعكاسات المدينة على غطاء المحرك",
   },
   {
-    key: "signature",
+    key: "famille",
     label: "02",
     mobile: bg02Mobile,
     desktop: bg02Desktop,
-    // Second plan décoratif : la scène 02 porte désormais son propre
-    // texte à l'écran (titre, phrase, garanties). Un alt vide évite de
-    // doubler l'annonce au lecteur d'écran.
-    alt: "",
+    // Photographie fournie par le client (famille sur la plage, SUV
+    // blanc). Master agrandi en Lanczos : 2560 × 1151 (desktop) et
+    // 1200 × 1600 (mobile, ciel prolongé en haut pour loger le texte).
+    alt:
+      "Une famille joue sur une plage au bord de l'océan : le père soulève sa fille, la mère ouvre les bras, à côté d'un SUV blanc au coffre ouvert",
+    altAr: "عائلة تلهو على شاطئ البحر: الأب يرفع ابنته والأم تفتح ذراعيها بجانب سيارة دفع رباعي بيضاء وصندوقها مفتوح",
   },
 ] as const;
 
@@ -138,7 +140,7 @@ export function HeroBackdrop() {
               className={`hero-plate hero-plate--0${i + 1}`}
               data-active={active ? "true" : "false"}
               data-mounted="true"
-              aria-hidden={i === 1 ? "true" : undefined}
+              aria-hidden={i === 1 && !active ? "true" : undefined}
             >
               <picture>
                 <source media="(min-width: 1024px)" srcSet={plates[i].desktop} sizes="100vw" />
@@ -161,7 +163,7 @@ export function HeroBackdrop() {
                        reste posé sur la route quel que soit le ratio. */
                   className={`hero-media__frame absolute inset-0 h-full w-full object-cover ${
                     i === 1
-                      ? "object-[50%_50%] lg:object-[50%_50%]"
+                      ? "object-[50%_62%] lg:object-[42%_50%]"
                       : "object-[50%_55%] lg:object-[50%_45%]"
                   }`}
                 />

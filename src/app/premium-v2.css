@@ -185,3 +185,22 @@ footer a:hover { color: var(--v2-red); }
   .arc-header__bar nav a::after, .trust-row__item { transition: none !important; }
   .card-vehicle:hover, .btn-satin:hover, .btn-pro:hover, .btn-luxe:hover { transform: none !important; }
 }
+
+/* ---------- Hero scène 02 « famille » : voile de lisibilité léger, sans flou ---------- */
+.hero-scrim[data-plate="02"] {
+  opacity: 1 !important;
+  background-image:
+    linear-gradient(180deg, rgba(10, 18, 32, 0.5) 0%, rgba(10, 18, 32, 0.34) 38%, rgba(10, 18, 32, 0.12) 62%, rgba(10, 18, 32, 0.36) 100%) !important;
+}
+@media (min-width: 1024px) {
+  .hero-scrim[data-plate="02"] {
+    background-image:
+      linear-gradient(90deg, rgba(10, 18, 32, 0.66) 0%, rgba(10, 18, 32, 0.46) 34%, rgba(10, 18, 32, 0.12) 58%, rgba(10, 18, 32, 0) 74%),
+      linear-gradient(180deg, rgba(10, 18, 32, 0.34) 0%, rgba(10, 18, 32, 0) 30%, rgba(10, 18, 32, 0.28) 100%) !important;
+  }
+  [dir="rtl"] .hero-scrim[data-plate="02"] {
+    background-image:
+      linear-gradient(270deg, rgba(10, 18, 32, 0.66) 0%, rgba(10, 18, 32, 0.46) 34%, rgba(10, 18, 32, 0.12) 58%, rgba(10, 18, 32, 0) 74%),
+      linear-gradient(180deg, rgba(10, 18, 32, 0.34) 0%, rgba(10, 18, 32, 0) 30%, rgba(10, 18, 32, 0.28) 100%) !important;
+  }
+}
