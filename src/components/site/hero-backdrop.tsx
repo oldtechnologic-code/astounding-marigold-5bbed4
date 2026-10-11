@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef } from "react";
 // tout en gardant l'optimiseur Next (AVIF/WebP, variantes responsives).
 import { getImageProps } from "next/image";
 import { useHeroSlides } from "@/components/site/hero-slides";
+import { useI18n } from "@/components/site/i18n-provider";
 // ------------------------------------------------------------
 // LES DEUX PHOTOGRAPHIES DU HÉROS — deux scènes, deux récits.
 // 01 — « corniche dorée » : LA PHOTOGRAPHIE HISTORIQUE DU SITE,
@@ -37,10 +38,10 @@ import { useHeroSlides } from "@/components/site/hero-slides";
 // LE MINUTEUR N'EST PAS ICI : il vit dans hero-slides.tsx, au-dessus
 // de la photographie ET du texte, pour qu'ils changent ENSEMBLE.
 // ------------------------------------------------------------
-import bg01Mobile from "@public/hero-bg-01-mobile.jpg";
-import bg01Desktop from "@public/hero-bg-01-wide.jpg";
-import bg02Mobile from "@public/hero-bg-02-mobile.jpg";
-import bg02Desktop from "@public/hero-bg-02-wide.jpg";
+import bg01Mobile from "@public/hero-rabat-01-mobile.webp";
+import bg01Desktop from "@public/hero-rabat-01-wide.webp";
+import bg02Mobile from "@public/hero-rabat-02-mobile.webp";
+import bg02Desktop from "@public/hero-rabat-02-wide.webp";
 
 const HERO_BACKDROPS = [
   {
@@ -49,7 +50,8 @@ const HERO_BACKDROPS = [
     mobile: bg01Mobile,
     desktop: bg01Desktop,
     alt:
-      "Au coucher du soleil sur la corniche de Rabat-Salé, un SUV compact gris perle garé face à l'océan Atlantique — remparts dorés, maisons blanches de la kasbah et palmiers en arrière-plan",
+      "Calandre d'une berline grise garée dans une rue de Rabat, reflets de la ville sur le capot — photographie : HamZa NOUASRIA / Unsplash",
+    altAr: "واجهة سيارة سيدان رمادية متوقفة في أحد شوارع الرباط مع انعكاسات المدينة على غطاء المحرك",
   },
   {
     key: "signature",
@@ -98,6 +100,7 @@ function plateSources(index: number) {
  */
 export function HeroBackdrop() {
   const { index, select, armed, paused, secondaryMounted, holdMs, reportVisible } = useHeroSlides();
+  const { locale } = useI18n();
   const mediaRef = useRef<HTMLDivElement | null>(null);
 
   const plates = useMemo(() => HERO_BACKDROPS.map((_, i) => plateSources(i)), []);
@@ -144,7 +147,7 @@ export function HeroBackdrop() {
                   src={plates[i].mobileFallback}
                   srcSet={plates[i].mobile}
                   sizes="100vw"
-                  alt={plate.alt}
+                  alt={locale === "ar" && "altAr" in plate ? plate.altAr : plate.alt}
                   width={896}
                   height={1200}
                   decoding="async"
@@ -159,7 +162,7 @@ export function HeroBackdrop() {
                   className={`hero-media__frame absolute inset-0 h-full w-full object-cover ${
                     i === 1
                       ? "object-[50%_50%] lg:object-[50%_50%]"
-                      : "object-[50%_78%] lg:object-[50%_72%]"
+                      : "object-[50%_55%] lg:object-[50%_45%]"
                   }`}
                 />
               </picture>
