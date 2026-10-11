@@ -205,6 +205,7 @@
   --color-brand-deep: var(--brand-deep);
   --color-brand-soft: var(--brand-soft);
   --color-brand-border: var(--brand-border);
+  --color-ink-strong: var(--ink-strong);
   --color-brand-blue: var(--brand-blue);
   --color-amber-token-500: var(--amber-500);
   --color-brand-strong: var(--brand-strong);
@@ -2952,6 +2953,7 @@ html[lang="ar"] body * {
   --neutral-800: #334155;
   --neutral-900: #0F172A;
   --ink: #0F172A;
+  --ink-strong: #0F172A;
   --brand-blue: #1D4ED8;
   --amber-500: #F59E0B;
   --brand-strong: #1A365D;

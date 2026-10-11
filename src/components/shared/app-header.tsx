@@ -100,10 +100,10 @@ const HEADER_TOKENS = {
   radius: "lg:rounded-2xl",
   /** Dégradé vertical adouci de la bannière — DESKTOP UNIQUEMENT
       (sur mobile le bloc titre est transparent : plus de bloc bleu). */
-  gradientDown: "lg:bg-gradient-to-b lg:from-[#0B1F4D] lg:to-[#14307F]",
+  gradientDown: "lg:bg-gradient-to-b lg:from-brand-navy lg:to-[#14307F]",
   /** Même palette, en diagonal, pour la bannière desktop. */
   gradientDiagonal:
-    "lg:bg-gradient-to-br lg:from-[#0B1F4D] lg:to-[#14307F]",
+    "lg:bg-gradient-to-br lg:from-brand-navy lg:to-[#14307F]",
   /**
    * Lueur radiale du bandeau desktop — calque dédié `hidden lg:block`
    * (aucun halo sur mobile : le bloc y est transparent). Sans blur.
@@ -434,7 +434,7 @@ export function AppHeader({
         </div>
 
         {/* — Revenu du mois (hero) : carte marine mobile / panneau verre desktop —
-            Mobile : UNE carte `mx-4 mt-4 rounded-3xl bg-[#0B1F4D] p-5`,
+            Mobile : UNE carte `mx-4 mt-4 rounded-3xl bg-brand-navy p-5`,
             halo radial sans blur en calque dédié (desktop : `lg:hidden`).
             Pas de mini-courbe des 30 derniers jours : aucune donnée
             journalière n'existe dans /api/dashboard — la courbe n'est
@@ -442,7 +442,7 @@ export function AppHeader({
         {hero && (highlight || loading) ? (
           <div
             className={cn(
-              "relative mx-4 mt-4 max-lg:overflow-hidden rounded-3xl bg-[#0B1F4D] p-5 dark:bg-[#0E2158] dark:bg-gradient-to-br dark:from-[#16337A] dark:to-[#0E2158] max-lg:dark:border max-lg:dark:border-white/10",
+              "relative mx-4 mt-4 max-lg:overflow-hidden rounded-3xl bg-brand-navy p-5 dark:bg-[#0E2158] dark:bg-gradient-to-br dark:from-[#16337A] dark:to-[#0E2158] max-lg:dark:border max-lg:dark:border-white/10",
               "lg:mx-0 lg:mt-0 lg:min-w-[280px] lg:rounded-2xl lg:border lg:border-white/15 lg:bg-th-surface/10 lg:p-5",
             )}
           >
