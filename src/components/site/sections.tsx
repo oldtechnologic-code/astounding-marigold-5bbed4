@@ -741,7 +741,6 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
     [liveVehicles],
   );
   const shown = available;
-  const availableCount = available.length;
 
   // Grand écran : la flotte ne devient un carrousel que si elle DÉBORDE les
   // trois cartes visibles. À trois véhicules ou moins : cartes centrées,
@@ -760,23 +759,19 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
     <section className="fleet-section bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal variant="lead">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-            <div className="max-w-xl">
+          <div className="fleet-head">
+            <div className="fleet-head__text">
               <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>
-              <h2 className="arc-section-title !text-[1.35rem] max-sm:!text-[2.5rem] leading-[1.15] sm:!text-[1.85rem] lg:!text-[2.1rem] mt-1.5 text-foreground">
-                <span className="fleet-section__title-mobile sm:hidden">{t.home.vehiclesPhotoTitle}</span>
-                <span className="fleet-section__title-desktop hidden sm:inline">{t.common.fleetPreviewTitle}</span>
+              <h2 className="arc-section-title fleet-head__title text-foreground">
+                {t.home.vehiclesPhotoTitle}
               </h2>
-              <p className="fleet-section__description mt-1.5 max-w-lg text-[13.5px] font-medium leading-snug tracking-[-0.01em] text-foreground-soft sm:text-[14.5px] sm:leading-6">
+              <p className="fleet-section__description fleet-head__desc">
                 {t.common.fleetPreviewDesc}
               </p>
             </div>
-            <Link
-              href="/vehicules"
-              className="fleet-section__all link-accent inline-flex items-center gap-1.5 text-[13px] font-semibold sm:mb-0.5 sm:text-[13.5px]"
-            >
+            <Link href="/vehicules" className="fleet-section__all fleet-head__link">
               {t.home.allFleet}
-              <ArrowRight className="rtl-flip h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" strokeWidth={2.2} />
+              <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} />
             </Link>
           </div>
         </Reveal>
@@ -855,19 +850,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
               )}
             </div>
 
-            {/* Affordance de défilement : barre de progression contrastée
-                (rouge de marque sur piste sable) + points de pagination,
-                visible à toutes les tailles — le grand écran a lui aussi
-                son repère de position. Purement indicatif — le geste et
-                les flèches restent maîtres. */}
+            {/* Points de pagination seuls (barre de défilement retirée). */}
             <div className="mt-3.5" aria-hidden="true">
-              <div className="relative h-[3px] overflow-hidden rounded-full bg-border-strong/70">
-                <div
-                  className="absolute inset-y-0 start-0 rounded-full bg-red transition-[width] duration-150 ease-out"
-                  style={{ width: `${Math.max(railProgress * 100, 12)}%` }}
-                />
-              </div>
-              <div className="mt-2.5 flex items-center justify-center gap-1.5">
+              <div className="fleet-dots flex items-center justify-center gap-1.5">
                 {shown.map((v, i) => {
                   const active =
                     shown.length > 1 &&
@@ -880,17 +865,6 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   );
                 })}
               </div>
-            </div>
-
-            <div className="mt-3 flex items-center justify-between gap-4">
-              <p className="text-[11.5px] font-medium text-foreground-faint">
-                <span className="tnum">{availableCount}</span>{" "}
-                <span className="lowercase">{t.home.available}</span>
-              </p>
-              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-foreground-faint lg:hidden">
-                {t.home.scrollHint}
-                <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-              </p>
             </div>
 
             {/* (Rangée de filtres par catégorie retirée — la découverte
