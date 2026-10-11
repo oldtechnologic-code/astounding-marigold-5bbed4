@@ -181,7 +181,10 @@ export function InvoicesView({ initialSearch }: { initialSearch?: { query: strin
     <PageShell
       header={<>
         <div className="contents lg:hidden">
-          <AppHeader variant="page" title="Factures" subtitle={headerSubtitle} mobileActions={headerActions} className="max-lg:mt-1" />
+          {/* Mobile (< 768 px) : sous-titre sur 2 lignes max (line-clamp-2 +
+              break-words) — plus de « … ». Desktop : line-clamp-1 historique
+              (md:line-clamp-1, puis lg:line-clamp-none dans AppHeader). */}
+          <AppHeader variant="page" title="Factures" subtitle={headerSubtitle} subtitleClassName="line-clamp-2 break-words md:line-clamp-1" mobileActions={headerActions} className="max-lg:mt-1" />
         </div>
         <div className="hidden lg:contents">
           <PageHeaderBanner title="Factures" subtitle={headerSubtitle} actions={headerActions} />

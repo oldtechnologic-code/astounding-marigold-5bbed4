@@ -97,12 +97,20 @@ function SectionEyebrow({
       <div className="flex min-w-0 items-center gap-2.5">
         {informationType ? <TypeIcon type={informationType} /> : <IconTile name={icon} tone={iconTone} />}
         <div className="min-w-0">
-          <h2 className="h-data-1 truncate">{label}</h2>
-          {description && <p className="h-meta mt-0.5 truncate">{description}</p>}
+          {/* Mobile (< 768 px) : titre et sous-titre passent sur 2 lignes
+              maximum (line-clamp-2), mots longs coupés proprement
+              (break-words) — le texte passe à la ligne au lieu d'être
+              tronqué par « … ». Desktop (≥ 768 px) : rendu historique,
+              une ligne tronquée (md:truncate). */}
+          <h2 className="h-data-1 line-clamp-2 break-words md:truncate">{label}</h2>
+          {description && <p className="h-meta mt-0.5 line-clamp-2 break-words md:truncate">{description}</p>}
         </div>
       </div>
+      {/* Mobile : le bouton « Voir tout » reste visible en haut à droite
+          (self-start, shrink-0) — c'est le titre qui s'adapte, pas le
+          bouton. Desktop : centrage vertical historique (md:self-auto). */}
       {action && (
-        <LinkAction className="shrink-0" onClick={onAction}>
+        <LinkAction className="shrink-0 self-start md:self-auto" onClick={onAction}>
           {action}
         </LinkAction>
       )}
@@ -239,8 +247,10 @@ function ReturnCard({ rental, onOpen, isFirst = false }: { rental: ActiveRental;
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            {/* Nom du véhicule — gras, #0F172A (posé par .h-data-1) */}
-            <span className="h-data-1 truncate font-bold">
+            {/* Nom du véhicule — gras, #0F172A (posé par .h-data-1). Mobile :
+                2 lignes max (line-clamp-2 + break-words, min-w-0 pour
+                l'élément flex) — plus de « … ». Desktop : md:truncate. */}
+            <span className="h-data-1 min-w-0 line-clamp-2 break-words font-bold md:truncate">
               {rental.vehicle.brand} {rental.vehicle.model}
             </span>
             {/* Plaque — pastille, police principale (jamais mono) */}

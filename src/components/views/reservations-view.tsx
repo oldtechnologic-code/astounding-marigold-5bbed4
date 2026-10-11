@@ -1047,6 +1047,10 @@ export function ReservationsView({
             title="Réservations"
             typeIcon="date"
             subtitle={headerSubtitle}
+            // Mobile (< 768 px) : sous-titre sur 2 lignes max (line-clamp-2 +
+            // break-words) — plus de « … ». Desktop : line-clamp-1 historique
+            // (md:line-clamp-1, puis lg:line-clamp-none dans AppHeader).
+            subtitleClassName="line-clamp-2 break-words md:line-clamp-1"
             // Compense uniquement le gap-3 de PageShell (AppHeader attend gap-4).
             className="max-lg:mt-1"
           />
