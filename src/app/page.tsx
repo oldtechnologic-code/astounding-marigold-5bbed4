@@ -60,7 +60,7 @@ export default async function HomePage() {
       <FaqSection />
       <ContactSection agency={agency} />
       {/* Barre fixe « Réserver » — téléphone uniquement (sm:hidden). */}
-      <MobileBookingBar />
+      <MobileBookingBar phone={agency.phone} />
     </>
   );
 }

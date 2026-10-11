@@ -1,0 +1,283 @@
+/* ============================================================
+   Ahmed Red Cars — Couche « Premium » (présentation uniquement)
+   ------------------------------------------------------------
+   Chargée APRÈS globals.css et refonte.css. Elle ne contient que des
+   règles de style : aucune logique, aucune donnée, aucun parcours.
+   Identité conservée : bordeaux #801222 (action), encre (bandeaux),
+   or champagne (filets). Compatible FR (LTR) et AR (RTL) : uniquement
+   des propriétés logiques (inline / block) pour les espacements.
+   ============================================================ */
+
+:root {
+  --premium-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --premium-ring: 0 0 0 1px rgba(8, 8, 10, 0.06);
+  --premium-shadow-1: 0 1px 2px rgba(8, 8, 10, 0.05), 0 10px 28px -16px rgba(8, 8, 10, 0.18);
+  --premium-shadow-2: 0 2px 4px rgba(8, 8, 10, 0.06), 0 28px 56px -24px rgba(8, 8, 10, 0.32);
+  --premium-gold-line: linear-gradient(90deg, transparent, rgba(201, 164, 76, 0.75), transparent);
+}
+
+/* ---------- Base : rendu typographique plus fin ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga";
+}
+h1 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+/* L'arabe n'a pas de crénage négatif : on neutralise l'espacement serré. */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  letter-spacing: 0;
+}
+::selection {
+  background: rgba(128, 18, 34, 0.18);
+}
+
+/* ---------- Focus clavier : visible et homogène ---------- */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid #801222;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ---------- Boutons : un principal (bordeaux), un secondaire (contour) ---------- */
+.btn-satin,
+.btn-luxe,
+.btn-pro {
+  min-block-size: 48px;
+  font-weight: 650;
+  transition:
+    transform 0.25s var(--premium-ease),
+    box-shadow 0.25s var(--premium-ease),
+    filter 0.25s var(--premium-ease);
+}
+.btn-satin:active,
+.btn-luxe:active,
+.btn-pro:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* ---------- Cartes véhicule : cadre image fixe (zéro saut de mise en page) ---------- */
+.card-vehicle {
+  transition:
+    transform 0.35s var(--premium-ease),
+    box-shadow 0.35s var(--premium-ease);
+  background: #fff;
+}
+.card-vehicle__media {
+  aspect-ratio: 7 / 5;
+  background: linear-gradient(135deg, #f4f2ee 0%, #ebe8e1 100%);
+  contain: layout paint;
+}
+.card-vehicle__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.vcard__name {
+  letter-spacing: -0.02em;
+}
+/* Le prix « à partir de » devient le point focal de la carte. */
+.vcard__price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+  color: #08080a;
+}
+.vcard__from {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  color: #6b6b73;
+}
+.vcard__per {
+  color: #6b6b73;
+}
+/* Filet champagne discret sous la zone prix. */
+.vcard__row {
+  position: relative;
+}
+.vcard__row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -10px;
+  block-size: 1px;
+  background: var(--premium-gold-line);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Bloc de confiance : lecture plus nette ---------- */
+.trust-row {
+  border-block: 1px solid rgba(8, 8, 10, 0.06);
+}
+.trust-row__value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.trust-row__label {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Console de réservation : surface premium ---------- */
+.booking-card {
+  border-radius: 24px;
+  box-shadow: var(--premium-shadow-2);
+  border: 1px solid rgba(8, 8, 10, 0.06);
+}
+.booking-card :where(input, select) {
+  border-radius: 12px;
+  transition:
+    border-color 0.2s var(--premium-ease),
+    box-shadow 0.2s var(--premium-ease);
+}
+.booking-card :where(input, select):focus {
+  border-color: #801222;
+  box-shadow: 0 0 0 4px rgba(128, 18, 34, 0.12);
+}
+
+/* ---------- Rythme vertical des sections ---------- */
+.section-y {
+  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+}
+
+/* ---------- Mobile : lisibilité et confort tactile ---------- */
+@media (max-width: 639px) {
+  body {
+    font-size: 16px; /* évite le zoom automatique iOS dans les champs */
+  }
+  :where(input, select, textarea) {
+    font-size: 16px;
+  }
+  .card-vehicle {
+    border-radius: 18px !important;
+  }
+  /* Dégagement pour que la barre fixe ne masque jamais le pied de page. */
+  footer {
+    padding-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ---------- Desktop : respiration et hiérarchie ---------- */
+@media (min-width: 1024px) {
+  .card-vehicle:hover {
+    transform: translateY(-6px);
+  }
+  .card-vehicle:hover .card-vehicle__media img {
+    transform: scale(1.035);
+  }
+  .card-vehicle__media img {
+    transition: transform 0.7s var(--premium-ease);
+  }
+}
+
+/* ============================================================
+   BARRE D'ACTIONS FIXE MOBILE — Appeler · WhatsApp · Réserver
+   ============================================================ */
+.premium-sticky-bar {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: saturate(1.6) blur(14px);
+  backdrop-filter: saturate(1.6) blur(14px);
+  border-block-start: 1px solid rgba(8, 8, 10, 0.07);
+  box-shadow: 0 -10px 30px -14px rgba(8, 8, 10, 0.22);
+}
+.premium-sticky-bar::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -1px;
+  block-size: 1px;
+  background: var(--premium-gold-line);
+}
+.premium-sticky-bar__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 52px;
+  block-size: 52px;
+  border-radius: 14px;
+  color: #08080a;
+  background: #fff;
+  border: 1px solid rgba(8, 8, 10, 0.12);
+  transition:
+    transform 0.2s var(--premium-ease),
+    background-color 0.2s var(--premium-ease);
+}
+.premium-sticky-bar__icon:active {
+  transform: scale(0.95);
+  background: #f4f2ee;
+}
+.premium-sticky-bar__icon--wa {
+  color: #fff;
+  background: #1fa855;
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.premium-sticky-bar__icon--wa:active {
+  background: #198f48;
+}
+.premium-sticky-bar__cta {
+  display: flex;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  block-size: 52px;
+  padding-inline: 14px;
+  border-radius: 14px;
+  color: #fff;
+  background-image: linear-gradient(180deg, #92152a 0%, #801222 55%, #6f0f1d 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 10px 22px -12px rgba(128, 18, 34, 0.75);
+  line-height: 1.1;
+  text-align: center;
+}
+.premium-sticky-bar__cta:active {
+  filter: brightness(0.94);
+}
+.premium-sticky-bar__label {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.premium-sticky-bar__price {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-inline-size: 100%;
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-vehicle,
+  .card-vehicle__media img,
+  .btn-satin,
+  .btn-luxe,
+  .btn-pro,
+  .premium-sticky-bar__icon {
+    transition: none !important;
+  }
+  .card-vehicle:hover,
+  .card-vehicle:hover .card-vehicle__media img {
+    transform: none !important;
+  }
+}
