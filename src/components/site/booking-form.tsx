@@ -380,7 +380,7 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+          <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-3xl border border-border bg-white/[0.94] p-4 shadow-sm backdrop-blur-sm sm:p-5 lg:p-6")}>
             <h3 id="step-lieux" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
               Lieux de prise et restitution
             </h3>
@@ -398,7 +398,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, pickup: true }))}
                     aria-label={t.booking.pickup}
                     aria-invalid={!!fieldErrors.pickup && touched.pickup}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] bg-white focus:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/30", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -418,7 +418,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, dropoff: true }))}
                     aria-label={t.booking.dropoff}
                     aria-invalid={!!fieldErrors.dropoff && touched.dropoff}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] bg-white focus:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/30", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -432,7 +432,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 2 : Dates & horaires ———
             Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
         {step === 1 && (
-          <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+          <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-3xl border border-border bg-white/[0.94] p-4 shadow-sm backdrop-blur-sm sm:p-5 lg:p-6")}>
             <div className="mb-4 flex items-center justify-between">
               <h3 id="step-dates" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                 Dates et horaires
@@ -587,7 +587,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 3 : Véhicule choisi + options ——— */}
         {step === 2 && (
           <div key="step-vehicule" className={stepClass("space-y-6")}>
-            <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
+            <section aria-labelledby="step-vehicle" className="rounded-3xl border border-border bg-white/[0.94] p-4 shadow-sm backdrop-blur-sm sm:p-5 lg:p-6">
               <div className="mb-3.5 flex items-center justify-between gap-3">
                 <h3 id="step-vehicle" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                   Véhicule choisi
@@ -626,7 +626,7 @@ export function BookingForm({
               </div>
             </section>
 
-            <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
+            <section aria-labelledby="step-options" className="rounded-3xl border border-border bg-white/[0.94] p-4 shadow-sm backdrop-blur-sm sm:p-5 lg:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h3 id="step-options" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                   Options
@@ -658,7 +658,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 4 : Vos informations + confirmation ——— */}
         {step === 3 && (
           <div className="space-y-6">
-            <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+            <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-3xl border border-border bg-white/[0.94] p-4 shadow-sm backdrop-blur-sm sm:p-5 lg:p-6")}>
               <div className="mb-5 flex items-center justify-between">
                 <h3 id="step-infos" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
                   Vos informations
@@ -747,7 +747,7 @@ export function BookingForm({
                     <FieldLabel htmlFor="bk-message" className="text-[13px] font-medium">Message <span className="font-normal text-foreground-faint">— {t.booking.optional}</span></FieldLabel>
                     <div className="relative">
                       <FileText className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-foreground-faint" />
-                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12 outline-none" />
+                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 bg-white focus:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/30 outline-none" />
                     </div>
                   </div>
                 </div>
