@@ -9,6 +9,8 @@ import { formatMAD } from "@/lib/format";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
+import { buttonVariants } from "@/components/ui/button";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { BrandEmblem } from "@/components/site/brand-emblem";
@@ -31,14 +33,6 @@ export const TRANS_LABEL: Record<string, string> = {
   manuelle: "Manuelle",
   automatique: "Automatique",
 };
-
-function statusDot(status: string): string {
-  if (status === "available") return "bg-[#35c46f]";
-  if (status === "rented") return "bg-[#9CBED8]";
-  if (status === "maintenance") return "bg-[#E3BE7C]";
-  if (status === "reserved") return "bg-[#BFAFDE]";
-  return "bg-white/50";
-}
 
 export function statusTone(status: string): "success" | "info" | "amber" | "violet" | "danger" {
   if (status === "available") return "success";
@@ -240,18 +234,22 @@ function UnifiedVehicleCard({
   ];
 
   return (
-    <Link
-      href={href}
+    <Card
       className={cn(
-        "card-vehicle vcard group relative flex flex-col overflow-hidden",
+        "card-vehicle vcard group relative gap-0 overflow-hidden py-0 shadow-none",
         isDark && "vcard--night",
-        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30",
+        "focus-within:ring-[3px] focus-within:ring-primary/45",
         className
       )}
-      aria-label={`${vehicleName} — ${statusLabel}`}
     >
+      {/* Lien étiré : toute la carte reste cliquable, un seul arrêt de tabulation. */}
+      <Link
+        href={href}
+        className="absolute inset-0 z-20 rounded-[inherit] outline-none"
+        aria-label={`${vehicleName} — ${statusLabel}`}
+      />
       {/* Photo — 7:5, object-cover, cadrage centré inchangé pour TOUTE la flotte. */}
-      <div className="card-vehicle__media relative aspect-[7/5] w-full overflow-hidden">
+      <div className="card-vehicle__media relative aspect-[4/3] w-full overflow-hidden">
         <VehicleImage
           vehicle={vehicle}
           className="h-full w-full"
@@ -278,14 +276,12 @@ function UnifiedVehicleCard({
             passe sous le statut (toujours à droite) si la carte est trop
             étroite pour les deux — jamais tronquée. */}
         <div className="vcard__badges absolute inset-x-[10px] top-[10px] z-10 flex flex-wrap items-start justify-between gap-1.5">
-          <span className="vcard__status shrink-0">
-            <span
-              className={cn("arc-badge-status__dot vcard__dot shrink-0 rounded-full", statusDot(vehicle.status))}
-              aria-hidden="true"
-            />
+          <Badge tone={statusTone(vehicle.status)} dot className="shrink-0 bg-white/95">
             {statusLabel}
-          </span>
-          <span className="vcard__category ms-auto">{vehicle.category.name}</span>
+          </Badge>
+          <Badge tone="neutral" className="ms-auto bg-white/95 text-foreground">
+            {vehicle.category.name}
+          </Badge>
         </div>
       </div>
 
@@ -308,7 +304,7 @@ function UnifiedVehicleCard({
           <span
             className={cn(
               "vcard__mobile-showroom-cta btn-satin",
-              !bookable && "vcard__cta--ghost",
+              !bookable && "border border-primary bg-transparent text-primary",
             )}
           >
             {bookable ? t.common.reserve : t.common.seeDetails}
@@ -343,8 +339,8 @@ function UnifiedVehicleCard({
             </div>
             <span
               className={cn(
-                "vcard__cta inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full",
-                bookable ? "btn-satin text-white" : "vcard__cta--ghost"
+                "vcard__cta shrink-0",
+                buttonVariants({ variant: bookable ? "primary" : "outline", size: "md" })
               )}
             >
               {bookable ? t.common.reserve : t.common.seeDetails}
@@ -363,7 +359,7 @@ function UnifiedVehicleCard({
           )}
         </div>
       </div>
-    </Link>
+    </Card>
   );
 }
 

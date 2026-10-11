@@ -5,21 +5,15 @@ import "./globals.css";
 import "./refonte.css";
 import "./premium.css";
 import "./premium-v2.css";
-// Archivo (titres principaux) + Manrope (display courant) + Inter
-// (interface) + Tajawal (arabe).
+// Une seule famille : Inter (latin) + Tajawal (arabe).
 // (Jost retiré : le wordmark typographique n'existe plus, le lettrage
 //  du logo complet porte seul le nom de marque.)
-import "@fontsource/archivo/700.css";
-import "@fontsource/archivo/800.css";
-import "@fontsource/archivo/900.css";
-import "@fontsource/manrope/500.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
-import "@fontsource/manrope/800.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/inter/900.css";
 import "@fontsource/tajawal/400.css";
 import "@fontsource/tajawal/500.css";
 import "@fontsource/tajawal/700.css";
