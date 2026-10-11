@@ -21,13 +21,7 @@
 .section-y { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
 .section-y--tight { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
 
-/* ---------- En-tête : verre dépoli + filet bordeaux ---------- */
-.arc-header__veil {
-  backdrop-filter: saturate(160%) blur(14px);
-  -webkit-backdrop-filter: saturate(160%) blur(14px);
-  background: linear-gradient(180deg, rgba(8, 8, 10, 0.78), rgba(8, 8, 10, 0.28)) !important;
-  border-block-end: 1px solid rgba(255, 255, 255, 0.07);
-}
+/* ---------- En-tête : liens (le voile d'origine est conservé, sans flou) ---------- */
 .arc-header__bar nav a,
 .arc-header__bar nav button {
   position: relative;
@@ -48,17 +42,11 @@
 .arc-header__bar nav a:hover::after,
 .arc-header__bar nav a[aria-current="page"]::after { transform: scaleX(1); }
 
-/* ---------- Hero : voile plus cinéma, titre plus affirmé ---------- */
+/* ---------- Hero : titre plus net (photo non assombrie, pas de flou) ---------- */
 .hero-title {
   text-wrap: balance;
   letter-spacing: -0.04em;
-  text-shadow: 0 2px 30px rgba(0, 0, 0, 0.45);
-}
-.hero-backdrop::after,
-[class*="hero-backdrop"]::after {
-  background:
-    radial-gradient(120% 80% at 20% 30%, rgba(8, 8, 10, 0.0) 0%, rgba(8, 8, 10, 0.55) 100%),
-    linear-gradient(180deg, rgba(8, 8, 10, 0.55) 0%, rgba(8, 8, 10, 0.12) 38%, rgba(94, 12, 24, 0.55) 100%) !important;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
 }
 
 /* ---------- Boutons : CTA principal bordeaux lumineux ---------- */
