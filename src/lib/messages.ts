@@ -214,21 +214,10 @@ export interface Dictionary {
    * bénéfices SPÉCIFIQUES au lieu choisi — pas de doublon.
    */
   promo: {
-    kicker: string;
-    titleA: string;
-    titleB: string;
-    desc: string;
-    /** Nom accessible du stepper (annoncé avant les trois étapes). */
-    stepsLabel: string;
-    /** Accroche CUITE dans l'écran du téléphone de la photographie
-     *  (deux lignes) : le fond existe en variant FR et AR, ces clés en
-     *  sont la source de traduction — voir public/banners/. */
-    screenClaimA: string;
-    screenClaimB: string;
-    /** Les trois étapes du stepper : prise en charge, dates, confirmation. */
-    steps: string[];
-    /** Exactement trois badges de réassurance. */
-    badges: string[];
+    /** Titre de la bande de réassurance (une seule ligne). */
+    title: string;
+    /** Quatre mentions, dans l'ordre des icônes : carte, annulation, WhatsApp, livraison. */
+    items: string[];
   };
   /**
    * SÉLECTEUR DE LIEU DE PRISE EN CHARGE (page d'accueil) — ÉTAPE 1 du
@@ -855,15 +844,13 @@ export const fr: Dictionary = {
     },
   },
   promo: {
-    kicker: "Simple · Rapide · Sécurisé",
-    titleA: "Réservez en 3 étapes,",
-    titleB: "en 2 minutes",
-    desc: "Choisissez votre lieu, vos dates et votre voiture. Nous nous occupons du reste.",
-    stepsLabel: "Les 3 étapes de la réservation",
-    screenClaimA: "Réservez en",
-    screenClaimB: "2 minutes",
-    steps: ["Prise en charge", "Dates et voiture", "Confirmation"],
-    badges: ["3 étapes seulement", "Sans carte de crédit", "Confirmation immédiate"],
+    title: "Réservez en 2 minutes",
+    items: [
+      "Sans carte de crédit",
+      "Annulation gratuite jusqu'à 24 h",
+      "Assistance WhatsApp 7j/7",
+      "Livraison aéroport & hôtel",
+    ],
   },
   pickupZone: {
     eyebrow: "Votre arrivée, notre priorité",
@@ -1570,15 +1557,13 @@ export const ar: Dictionary = {
     },
   },
   promo: {
-    kicker: "بسيط · سريع · آمن",
-    titleA: "احجزوا في 3 خطوات،",
-    titleB: "في دقيقتين",
-    desc: "اختاروا المكان والتواريخ والسيارة، ونحن نتكفّل بالباقي.",
-    stepsLabel: "خطوات الحجز الثلاث",
-    screenClaimA: "احجزوا في",
-    screenClaimB: "دقيقتين",
-    steps: ["الاستلام", "التواريخ والسيارة", "التأكيد"],
-    badges: ["3 خطوات فقط", "بدون بطاقة بنكية", "تأكيد فوري"],
+    title: "احجزوا في دقيقتين",
+    items: [
+      "بدون بطاقة بنكية",
+      "إلغاء مجاني حتى 24 ساعة",
+      "مساعدة عبر WhatsApp 7/7",
+      "توصيل إلى المطار والفندق",
+    ],
   },
   pickupZone: {
     eyebrow: "وصولكم، أولويتنا",

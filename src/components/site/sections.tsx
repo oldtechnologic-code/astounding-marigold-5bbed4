@@ -4,21 +4,9 @@ import type { ComponentType, CSSProperties, MouseEvent as ReactMouseEvent, React
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-// Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
-// en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
-// véhicules lues en base : supprimer ou remplacer la photo d'un véhicule
-// (ex. la BMW Série 3) n'a aucun effet sur cette bannière.
-// LA PHOTO : coucher de soleil sur l'esplanade de la Tour Hassan, à Rabat —
-// un SUV bordeaux (même teinte que la charte) et une main qui tient un
-// téléphone dont l'écran PORTE le parcours : l'accroche « 2 minutes » et
-// les trois étapes, dans la langue du visiteur. Deux variants du fond
-// (FR / AR) sont donc importés : l'écran fait partie du contenu traduit,
-// pas du décor (voir `promo.screenClaim*` dans lib/messages.ts).
-import promoBannerBg from "@public/banners/reservations-bg.jpg";
-import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
-import brandLogo from "@public/fertugf-transparent.png";
+import { Logo } from "@/components/logo";
 // Photo officielle de la flotte 2026 (section « Nos véhicules ») : les cinq
 // véhicules de l'agence — Opel Corsa grise, Peugeot noire, Peugeot grise,
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
@@ -67,6 +55,9 @@ import {
   UsersRound,
   Wallet,
   Zap,
+  CreditCard,
+  CalendarX2,
+  MessageCircle,
 } from "lucide-react";
 import { advantages, bookingProcess } from "@/lib/content";
 import { FleetSearchForm } from "@/components/site/fleet-search";
@@ -548,465 +539,55 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 }
 
 // ============================================================
-// BANNIÈRE PROMO — « Réservez en 3 étapes, en 2 minutes »
-// Bloc de conversion qui FAIT PARTIE de la section « LIEU DE PRISE
-// EN CHARGE » : elle ouvre le bloc, et le titre « Votre arrivée,
-// notre priorité » se lit juste en dessous (voir PickupSection).
-//
-// ELLE ANNONCE LE PARCOURS — les deux blocs ne font plus qu'un seul
-// enchaînement : la carte sombre pose les TROIS ÉTAPES (stepper), la
-// section qui suit est l'ÉTAPE 1 (choix du lieu, barre de progression
-// et badge « Étape 1 sur 3 »), le module de réservation porte les
-// étapes 2 et 3. La maquette de smartphone a donc laissé la place au
-// stepper : le parcours se lit, il ne se met plus en scène.
-//
-// TOUT EST HTML NATIF — plus d'affiche exportée en pixels : le
-// sourcil, le titre, le chrono, la description, le stepper et les
-// trois pictos sont de vrais éléments (sélectionnables, traduits
-// FR/AR, lus par les lecteurs d'écran). Seule la photographie reste
-// une image : coucher de soleil sur la Tour Hassan (SUV bordeaux,
-// main tenant le téléphone aux trois pastilles, logo dans le ciel),
-// posée en fond derrière un voile d'encre — le même registre nuit
-// que l'ancienne affiche, sans la coupure « image exportée vs page ».
-//
-// HARMONISATION avec la section qui suit (même grammaire visuelle) :
-//   · TYPOGRAPHIE — `font-display` extrabold, interlettre resserré :
-//     la même famille et la même graisse que le titre « Où
-//     souhaitez-vous récupérer votre voiture ? » (`.arc-section-title`,
-//     `pickup-selector.tsx`) ; seul le corps diffère (c'est un bandeau) ;
-//   · ICÔNES — un seul style sur toute la zone : pictos de trait
-//     (lucide, strokeWidth 2, bouts ronds) pour la liste cochée, la
-//     carte barrée, le bouclier — les mêmes que les boutons
-//     Aéroport/Gare/Centre Rabat/Centre Salé ; coches en pastille
-//     ronde remplie (Check strokeWidth 3) — les mêmes que la carte
-//     crème ;
-//   · RAYONS — les jetons du site et rien qu'eux : `rounded-2xl`
-//     (bandeau, cartes, boutons de lieu), `rounded-full` (disques du
-//     stepper, CTA, pastilles) ;
-//   · TRANSITION — sous le bandeau, une bande dégradée
-//     (`.promo-fade`) dissout l'encre dans le blanc de la page au
-//     lieu d'une coupure nette.
-//
-// MISE EN SCÈNE (une seule fois, au défilement) : chaque élément
-// porte `promo-el` + un délai `--d` ; l'aiguille du chrono balaye
-// une fois (`.promo-hand`). Chronologie : 0 / 220 / 300 / 380 /
-// 460 ms (stepper) / 540-760 ms (badges en cascade).
-// Sous `prefers-reduced-motion` ou sans JavaScript, tout est
-// simplement visible — l'information ne dépend jamais du mouvement.
+// BANDE DE RÉASSURANCE — « Réservez en 2 minutes »
+// Remplace l'ancienne grande bannière sombre (photo, maquette,
+// stepper, logos). Le formulaire a déjà son propre stepper : la
+// bande ne fait que rassurer. Fond bordeaux uni (#8B1224) : seul
+// bloc plein de la zone, il tranche sur le blanc de la page et
+// reprend l'en-tête de la carte de réservation. Grille 2×2 sur
+// mobile, 4 colonnes dès `sm`. Propriétés logiques uniquement
+// (RTL natif). Les quatre mentions existent déjà dans les textes
+// du site (voir `promo.items` dans lib/messages.ts).
 // ============================================================
-
-/** Délai d'apparition d'un élément (`--d`, en ms). */
-const promoDelay = (ms: number) => ({ "--d": `${ms}ms` } as CSSProperties);
-
-/**
- * CHRONO — le temps qui passe, une seule fois.
- * Dessiné aux conventions lucide (24 × 24, trait 2, bouts ronds) pour
- * rester dans le même style que les pictos du bandeau ; l'aiguille est
- * un groupe séparé (`.promo-hand`) que l'animation fait balayer.
- */
-function ChronoGlyph({ delay = 380 }: { delay?: number }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className="inline-block h-[0.72em] w-[0.72em] align-[-0.04em] text-white"
-    >
-      <path d="M9.5 2h5" />
-      <path d="M12 2v2.5" />
-      <circle cx="12" cy="14" r="8" />
-      {/* L'aiguille — le seul élément animé du chrono (balayage unique). */}
-      <g className="promo-hand stroke-red-photo" style={promoDelay(delay)}>
-        <path d="M12 14l3.4-2.9" />
-      </g>
-    </svg>
-  );
-}
-
-/**
- * CARTE BARRÉE — « sans carte de crédit ».
- * Les conventions lucide (trait 2, bouts ronds) avec la barre oblique
- * de l'interdiction universelle. Seul picto en rouge : il porte le
- * « non » — le rouge marque, il ne décore pas.
- */
-function CardSlashGlyph({ className, strokeWidth = 2 }: { className?: string; strokeWidth?: number }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={strokeWidth}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <rect x="2" y="5" width="20" height="14" rx="2.5" />
-      <path d="M2 10h20" />
-      <path d="M6 15h4" />
-      <path d="M4.2 19.8 19.8 4.2" className="stroke-red-photo" />
-    </svg>
-  );
-}
-
-/**
- * STEPPER DU BANDEAU — les trois étapes du parcours, annoncées.
- *
- * Il REMPLACE la maquette de téléphone : le parcours se LIT au lieu
- * d'être mis en scène dans un faux écran. Trois disques numérotés
- * 1 · 2 · 3, reliés par un filet gris fin, dans cet ordre :
- *   1 « Prise en charge » — ACTIF : la section qui suit immédiatement
- *     (le sélecteur de lieu) est cette étape ;
- *   2 « Dates et voiture » — en attente ;
- *   3 « Confirmation » — en attente.
- *
- * COULEURS — sur l'encre, le bordeaux de la charte ne tracerait qu'un
- * contour à 1,18:1 : le disque actif est donc REMPLI de `--color-red`
- * (le chiffre blanc y monte à 10,4:1) et cerné d'un halo
- * `--color-red-photo` qui détache sa silhouette du fond. Les disques en
- * attente sont au trait gris (`white/25`) et leur chiffre en
- * `--color-on-night-soft` (10,67:1 sur encre) ; le filet est au gris le
- * plus fin. Aucune couleur nouvelle : les jetons de la marque.
- *
- * RTL — la ligne est une flexbox de propriétés logiques : elle
- * s'inverse toute seule avec `dir="rtl"` (le 1 se lit à droite), sans
- * position absolue ni marge physique à retourner.
- *
- * ACCESSIBILITÉ — `<ol>` nommé, `aria-current="step"` sur l'étape en
- * cours. Ce n'est pas un contrôle : rien n'est cliquable ici, le
- * sélecteur de la section suivante est l'action.
- */
-function PromoStepper({
-  steps,
-  label,
-  className,
-}: {
-  steps: string[];
-  label: string;
-  className?: string;
-}) {
-  const last = steps.length - 1;
-  return (
-    <ol
-      aria-label={label}
-      className={cn("promo-el flex w-full items-start", className)}
-      style={promoDelay(460)}
-    >
-      {steps.map((step, i) => {
-        const active = i === 0;
-        return (
-          <li
-            key={step}
-            className="flex min-w-0 flex-1 flex-col items-center gap-1.5 sm:gap-2"
-            aria-current={active ? "step" : undefined}
-          >
-            {/* Disque + filets : les demi-filets extérieurs sont masqués,
-                la ligne ne relie que les disques entre eux. */}
-            <div className="flex w-full items-center">
-              <span
-                className={cn("h-px flex-1 bg-white/20", i === 0 && "opacity-0")}
-                aria-hidden="true"
-              />
-              <span
-                className={cn(
-                  "mx-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold tabular-nums sm:h-8 sm:w-8 sm:text-[13px]",
-                  active
-                    ? "bg-red text-white shadow-[0_0_0_3px_rgba(239,69,85,0.22),0_8px_18px_-10px_rgba(239,69,85,0.85)]"
-                    : "border border-white/25 bg-white/[0.05] text-on-night-soft",
-                )}
-                aria-hidden="true"
-              >
-                {i + 1}
-              </span>
-              <span
-                className={cn("h-px flex-1 bg-white/20", i === last && "opacity-0")}
-                aria-hidden="true"
-              />
-            </div>
-            {/* Libellé : blanc gras pour l'étape en cours, gris pour les
-                deux suivantes. Il peut passer sur deux lignes à 360 px. */}
-            <span
-              className={cn(
-                "w-full text-center text-[10.5px] leading-[1.25] break-words hyphens-auto sm:text-[12px]",
-                active ? "font-bold text-white" : "font-medium text-on-night-soft",
-              )}
-            >
-              {step}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/**
- * LES TROIS BADGES — réassurance GÉNÉRIQUE du parcours (« 3 étapes
- * seulement », sans carte, confirmation immédiate) : ils reprennent le
- * stepper au lieu de le doubler. Le panneau du sélecteur porte, lui, les
- * bénéfices SPÉCIFIQUES au lieu choisi — pas de doublon.
- * Pictos au trait (strokeWidth 2), comme partout dans la section ;
- * la carte barrée est le seul accent rouge.
- * Le premier picto est une LISTE COCHÉE (`ListChecks`) : il compte les
- * étapes, là où le calendrier promettait autrefois un délai.
- */
-const PROMO_BADGE_ICONS: ComponentType<{ className?: string; strokeWidth?: number }>[] = [
-  ListChecks,
-  CardSlashGlyph,
-  ShieldCheck,
+const PROMO_ITEM_ICONS: ComponentType<{ className?: string; strokeWidth?: number }>[] = [
+  CreditCard,
+  CalendarX2,
+  MessageCircle,
+  Plane,
 ];
 
-function PromoBadges({ labels, mobile = false }: { labels: string[]; mobile?: boolean }) {
-  return (
-    <ul className="flex w-full items-stretch">
-      {labels.map((label, i) => {
-        const Icon = PROMO_BADGE_ICONS[i] ?? ListChecks;
-        return (
-          <li
-            key={label}
-            className={cn(
-              "promo-el flex flex-1 items-center gap-1.5 sm:gap-2.5",
-              i > 0 && "border-s border-white/[0.12] ps-2.5 sm:ps-4",
-              !mobile && "px-1 sm:px-0",
-            )}
-            style={promoDelay(560 + i * 100)}
-          >
-            <Icon
-              className={cn(
-                "shrink-0",
-                mobile ? "h-[17px] w-[17px]" : "h-5 w-5",
-                i === 1 ? "text-red-photo" : "text-white/90",
-              )}
-              strokeWidth={2}
-            />
-            <span
-              className={cn(
-                "font-medium leading-[1.3] text-on-night-soft",
-                mobile ? "text-[9.5px]" : "max-w-[9.5rem] text-[11.5px]",
-              )}
-            >
-              {label}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
-
 export function PromoBanner() {
-  const { t, locale } = useI18n();
-  /* L'écran du téléphone est traduit : chaque langue a son fond, le
-     reste de la carte (textes HTML) bascule comme partout ailleurs. */
-  const bannerBg = locale === "ar" ? promoBannerBgAr : promoBannerBg;
-  // « armed » : la bannière attend le déclenchement (ou la réduction de
-  // mouvement / l'absence de JS, où elle s'affiche telle quelle) ;
-  // « play » : les animations uniques se déclenchent, puis tout reste
-  // définitivement statique.
-  const [promo, setPromo] = useState<"armed" | "play">("armed");
-  const promoRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const el = promoRef.current;
-    if (!el) return;
-    if (typeof IntersectionObserver === "undefined") {
-      setPromo("play");
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setPromo("play");
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.18 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
+  const { t } = useI18n();
   return (
-    <>
-      {/* Bandeau — rayon `rounded-2xl` (le jeton cartes du site), ombre
-          nuit existante, fond d'encre sous la photo (jamais de flash). */}
-      <div
-        ref={promoRef}
-        data-promo={promo}
-        className="promo-banner relative mx-auto mb-1.5 w-full max-w-5xl overflow-hidden rounded-2xl border border-black/[0.07] bg-ink shadow-[var(--shadow-card-night)] sm:mb-2"
+    <section
+      aria-labelledby="promo-strip-title"
+      className="promo-strip mx-auto mb-3 w-full max-w-5xl rounded-[20px] bg-[#8B1224] p-5 text-white sm:mb-4"
+    >
+      <h2
+        id="promo-strip-title"
+        className="m-0 whitespace-nowrap font-display text-[clamp(1.125rem,5.4vw,1.5rem)] font-extrabold leading-tight tracking-[-0.02em]"
       >
-        {/* ---------- MOBILE — bande photo en tête, encre dessous ----------
-            La photographie vit dans une BANDE : le ciel porte le chapeau
-            (sourcil, titre, une phrase) sous un voile VERTICAL qui s'efface
-            vers le bas — la voiture, la tour et le téléphone restent SOUS
-            le voile, pleinement visibles. Le stepper, les avantages et le
-            logo descendent sur l'encre nue de la carte : leur contraste est
-            garanti sans rien assombrir de la photo. */}
-        <div className="relative sm:hidden">
-          <div className="relative min-h-[212px] overflow-hidden">
-            <Image
-              src={bannerBg}
-              alt=""
-              aria-hidden="true"
-              fill
-              quality={82}
-              sizes="(max-width: 640px) 100vw, 1024px"
-              className="object-cover object-[62%_100%]"
-            />
-            {/* Voile vertical seul : fort sur le ciel où écrit le chapeau,
-                quasi nul sur la voiture. Symétrique : rien à retourner
-                en RTL. */}
-            <div className="promo-scrim promo-scrim--m absolute inset-0" aria-hidden="true" />
-            <div className="relative p-4 pt-5 pb-7">
-              {/* Même Eyebrow que la section du dessous (ton nuit). */}
-              <div className="promo-el" style={promoDelay(220)}>
-                <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
-              </div>
-            {/* Même grammaire typographique que « Où souhaitez-vous
-                récupérer votre voiture ? » (font-display extrabold). */}
-            <p
-              className="promo-el mt-2 font-display text-[clamp(1.5rem,7vw,1.75rem)] font-extrabold leading-[1.08] tracking-[-0.034em] text-on-night"
-              style={promoDelay(300)}
-            >
-              <span className="block">{t.promo.titleA}</span>
-              <span className="block whitespace-nowrap">
-                {t.promo.titleB}
-                {/* Traits de vitesse + chrono (retournés en RTL). */}
-                <span
-                  aria-hidden="true"
-                  className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
-                >
-                  <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-red-photo/85" />
-                  <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-red-photo/55" />
-                  <ChronoGlyph />
-                </span>
+        {t.promo.title}
+      </h2>
+      <ul className="m-0 mt-4 grid list-none grid-cols-2 gap-x-3 gap-y-3.5 p-0 sm:grid-cols-4 sm:gap-x-5">
+        {t.promo.items.map((label, i) => {
+          const Icon = PROMO_ITEM_ICONS[i] ?? ShieldCheck;
+          return (
+            <li key={label} className="flex min-w-0 items-center gap-2.5">
+              <span
+                aria-hidden="true"
+                className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white/15"
+              >
+                <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
               </span>
-            </p>
-              <p
-                className="promo-el mt-2 max-w-[26ch] text-[12px] leading-[1.5] text-on-night-soft"
-                style={promoDelay(380)}
-              >
-                {t.promo.desc}
-              </p>
-            </div>
-          </div>
-
-          {/* ZONE ENCRE — parcours, réassurance et marque sur l'encre nue :
-              aucun voile à arbitrer, la photo garde toute sa lumière. */}
-          <div className="relative px-4 pb-4 pt-3">
-            {/* Le logo ferme la ligne, à contre-photo : il signe la carte
-                sans jamais recouvrir la voiture. */}
-            <div className="flex justify-end">
-              <Image
-                src={brandLogo}
-                alt="Ahmed Red Cars"
-                width={2046}
-                height={566}
-                sizes="90px"
-                className="promo-el h-[24px] w-auto"
-                style={promoDelay(300)}
-              />
-            </div>
-            {/* LE STEPPER — sous le sous-titre, en pleine largeur : l'ordre
-                de lecture est titre → promesse → parcours → réassurance.
-                L'étape 1 est active, c'est la section qui suit. */}
-            <PromoStepper
-              steps={t.promo.steps}
-              label={t.promo.stepsLabel}
-              className="mt-2.5"
-            />
-            <div className="mt-3.5">
-              <PromoBadges mobile labels={t.promo.badges} />
-            </div>
-          </div>
-        </div>
-
-        {/* ---- TABLETTE & DESKTOP — texte + stepper / photographie ---- */}
-        <div className="relative hidden sm:block">
-          <Image
-            src={bannerBg}
-            alt=""
-            aria-hidden="true"
-            fill
-            quality={82}
-            sizes="(max-width: 640px) 100vw, 1024px"
-            className="object-cover object-[50%_60%]"
-          />
-          {/* Voile d'encre côté texte (retourné en RTL avec la grille) :
-              il s'efface avant la voiture, qui reste pleinement lisible. */}
-          <div className="promo-scrim promo-scrim--d absolute inset-0" aria-hidden="true" />
-          {/* Le logo, en plaque d'encre translucide posée sur le ciel :
-              net à toute résolution, jamais cuit dans la photo. */}
-          <div className="absolute end-3.5 top-3.5 z-10 rounded-lg bg-ink/70 px-2.5 py-1.5 backdrop-blur-[2px]">
-            <Image
-              src={brandLogo}
-              alt="Ahmed Red Cars"
-              width={2046}
-              height={566}
-              className="h-[22px] w-auto"
-            />
-          </div>
-          <div className="relative grid min-h-[420px] grid-cols-[minmax(0,54%)_minmax(0,46%)] lg:min-h-[452px]">
-            <div className="flex flex-col justify-center py-9 pe-4 ps-8 lg:py-11 lg:ps-11">
-              <div className="promo-el" style={promoDelay(220)}>
-                <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
-              </div>
-              <p
-                className="promo-el mt-3 font-display text-[clamp(2.1rem,3.4vw,2.7rem)] font-extrabold leading-[1.06] tracking-[-0.034em] text-on-night"
-                style={promoDelay(300)}
-              >
-                <span className="block">{t.promo.titleA}</span>
-                <span className="block whitespace-nowrap">
-                  {t.promo.titleB}
-                  <span
-                    aria-hidden="true"
-                    className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
-                  >
-                    <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-red-photo/85" />
-                    <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-red-photo/55" />
-                    <ChronoGlyph />
-                  </span>
-                </span>
-              </p>
-              <p
-                className="promo-el mt-3.5 max-w-[40ch] text-[13.5px] leading-[1.6] text-on-night-soft"
-                style={promoDelay(380)}
-              >
-                {t.promo.desc}
-              </p>
-              {/* LE STEPPER — sous le sous-titre, comme sur mobile : la
-                  même grammaire aux deux largeurs, dans la colonne de
-                  texte (la photographie respire à droite). */}
-              <PromoStepper
-                steps={t.promo.steps}
-                label={t.promo.stepsLabel}
-                className="mt-8 max-w-sm lg:mt-9"
-              />
-              <div className="promo-el mt-7 max-w-sm lg:mt-8" style={promoDelay(540)}>
-                <PromoBadges labels={t.promo.badges} />
-              </div>
-            </div>
-            {/* Colonne de droite : la maquette de téléphone n'y est plus,
-                la photographie de nuit y respire (le voile d'encre porte
-                le texte à gauche). Cellule vide volontaire — elle garde
-                la composition 54 / 46 du bandeau, retournée en RTL. */}
-            <div aria-hidden="true" />
-          </div>
-        </div>
-      </div>
-
-      {/* BANDE DE TRANSITION — l'encre du bandeau se dissout dans le
-          blanc de la page (dégradé flouté) au lieu d'une coupure nette. */}
-      <div aria-hidden="true" className="mx-auto w-full max-w-5xl">
-        <div className="promo-fade h-5 w-[86%] sm:h-6" />
-      </div>
-    </>
+              <span className="min-w-0 text-[12.5px] font-semibold leading-[1.3] sm:text-[13.5px]">
+                {label}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 
