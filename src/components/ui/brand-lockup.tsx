@@ -1,6 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
-import brandLogo from "@public/fertugf-transparent.png";
+import { Logo } from "@/components/logo";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -60,12 +59,9 @@ export function BrandLockup({
           variant === "bare" && "arc-lockup__mark--bare",
         )}
       >
-        <Image
-          src={brandLogo}
-          alt="Ahmed Red Cars — logo voiture rouge"
+        <Logo
+          variant="dark"
           priority={priority}
-          loading={priority ? "eager" : "lazy"}
-          quality={82}
           sizes="(max-width: 359px) 120px, (max-width: 639px) 130px, 150px"
         />
       </span>
