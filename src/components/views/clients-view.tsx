@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { useInitialSearch } from "@/hooks/use-initial-search";
+import { useQuery, useQueryClient, keepPreviousData } from "@tanstack/react-query";
 import { motion } from "framer-motion";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -76,12 +77,45 @@ interface Client {
   infractions?: ClientInfraction[];
 }
 
+// Préfixe de la clé de la liste des clients (la clé complète de la requête est
+// ["clients", recherche]) — sert à l'invalidation après écriture.
+const CLIENTS_QUERY_KEY = ["clients"] as const;
+// Clé du tableau de bord, reprise à l'identique de dashboard-view.tsx (const
+// locale `DASHBOARD_QUERY_KEY`), pour rafraîchir les compteurs après écriture.
+const DASHBOARD_QUERY_KEY = ["dashboard", "/api/dashboard"] as const;
+
 export function ClientsView({ focusClientId, initialSearch }: { focusClientId?: string | null; initialSearch?: { query: string; nonce: number } } = {}) {
-  const [clients, setClients] = useState<Client[]>([]);
-  const [loading, setLoading] = useState(true);
-  useNavigationReady(!loading);
   // Pré-rempli par la recherche globale de l'en-tête (client choisi).
   const [search, setSearch] = useInitialSearch(initialSearch);
+  // Debounce appliqué à la seule saisie : la valeur initiale de la recherche
+  // est reprise telle quelle, le premier chargement part donc immédiatement.
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search), 250);
+    return () => clearTimeout(t);
+  }, [search]);
+
+  const queryClient = useQueryClient();
+  // Données servies par le cache de requêtes : même URL et même paramètre
+  // `search` qu'avant ; l'API renvoie une liste brute (jamais un objet
+  // { items }) et une réponse non-ok devient une erreur de requête.
+  // `keepPreviousData` garde les lignes affichées pendant une recherche : le
+  // squelette n'apparaît donc que lorsqu'il n'y a aucune donnée.
+  const { data, isPending } = useQuery({
+    queryKey: ["clients", debouncedSearch],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (debouncedSearch) params.set("search", debouncedSearch);
+      const res = await fetch(`/api/clients?${params.toString()}`);
+      if (!res.ok) throw new Error(`Clients request failed: ${res.status}`);
+      return (await res.json()) as Client[];
+    },
+    placeholderData: keepPreviousData,
+  });
+
+  const clients = data ?? [];
+  const loading = isPending;
+  useNavigationReady(!loading);
   const [selected, setSelected] = useState<Client | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Client | null>(null);
@@ -99,14 +133,6 @@ export function ClientsView({ focusClientId, initialSearch }: { focusClientId?: 
       } catch {}
     })();
   }, []);
-
-
-  const firstLoad = useRef(true);
-  useEffect(() => {
-    if (firstLoad.current) { firstLoad.current = false; loadData(); return; }
-    const t = setTimeout(loadData, 250);
-    return () => clearTimeout(t);
-  }, [loadData]);
 
   // Infractions déjà liées au client (relation existante `driverClientId`,
   // via l'API existante du module Infractions — aucun nouvel endpoint).
@@ -163,13 +189,20 @@ export function ClientsView({ focusClientId, initialSearch }: { focusClientId?: 
     [loadClientInfractions]
   );
 
+  // Toute écriture sur un client invalide la liste des clients ET les
+  // compteurs du tableau de bord (même clé que dashboard-view.tsx).
+  const invalidateClientsCaches = () => {
+    void queryClient.invalidateQueries({ queryKey: CLIENTS_QUERY_KEY });
+    void queryClient.invalidateQueries({ queryKey: DASHBOARD_QUERY_KEY });
+  };
+
   const handleDelete = async (id: string) => {
     if (!confirm("Supprimer ce client ?")) return;
     const res = await fetch(`/api/clients/${id}`, { method: "DELETE" });
     if (res.ok) {
       toast.success("Client supprimé");
       setSelected(null);
-      loadData();
+      invalidateClientsCaches();
     } else {
       toast.error("Impossible de supprimer (réservations liées)");
     }
@@ -334,7 +367,7 @@ export function ClientsView({ focusClientId, initialSearch }: { focusClientId?: 
         <ClientFormDialog
           client={editing}
           onClose={() => setShowForm(false)}
-          onSaved={() => { setShowForm(false); loadData(); }}
+          onSaved={() => { setShowForm(false); invalidateClientsCaches(); }}
         />
       )}
 
