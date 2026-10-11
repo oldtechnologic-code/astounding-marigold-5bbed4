@@ -205,6 +205,13 @@
   --color-brand-deep: var(--brand-deep);
   --color-brand-soft: var(--brand-soft);
   --color-brand-border: var(--brand-border);
+  --color-brand-blue: var(--brand-blue);
+  --color-amber-token-500: var(--amber-500);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-navy: var(--brand-navy);
+  --color-line: var(--line);
+  --color-ink-subtle: var(--ink-subtle);
+  --spacing-touch-min: var(--touch-min);
   /* === Aplat de marque porteur de TEXTE BLANC (boutons, pastilles) ===
      Distinct de --brand : en thème sombre, --brand (#9ec0ea) est la teinte
      TEXTE/ICÔNE (9,2:1 sur carte) mais un aplat portant du texte blanc
@@ -2945,6 +2952,13 @@ html[lang="ar"] body * {
   --neutral-800: #334155;
   --neutral-900: #0F172A;
   --ink: #0F172A;
+  --brand-blue: #1D4ED8;
+  --amber-500: #F59E0B;
+  --brand-strong: #1A365D;
+  --brand-navy: #0B1F4D;
+  --line: #E5EAF2;
+  --ink-subtle: #94A3B8;
+  --touch-min: 44px;
   --ink-soft: #334155;
   --ink-mute: #475569;
   --text-title: #0F172A;
