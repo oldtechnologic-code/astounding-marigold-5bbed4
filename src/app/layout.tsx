@@ -32,12 +32,13 @@ import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
 import { DemoBanner } from "@/components/site/demo-banner";
 import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
+import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
 import { isDemoMode } from "@/lib/demo-mode";
 import { getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 
 const siteName = OFFICIAL_BRAND_NAME;
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
+const siteUrl = SITE_URL;
 // Mode démo (DEMO_MODE=true) : bannière sur toutes les pages + noindex.
 // NB : DEMO_MODE doit être identique au build et au runtime pour que les
 // pages statiques et la bannière restent cohérentes.
@@ -54,7 +55,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteName}`,
   },
   description:
-    "Ahmed Red Cars, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Tarifs transparents, TVA 20%.",
+    "Ahmed Red Cars, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Prix TTC (TVA 20 % incluse).",
   keywords: [
     "location voiture Maroc",
     "location voiture Casablanca",
@@ -71,9 +72,15 @@ export const metadata: Metadata = {
     locale: "fr_MA",
     url: siteUrl,
     siteName,
+    images: [OG_IMAGE],
     title: `${siteName} — Location de voitures au Maroc`,
     description:
       "Réservez en ligne votre véhicule premium auprès d'Ahmed Red Cars : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteName} — Location de voitures au Maroc`,
+    images: [OG_IMAGE.url],
   },
   // MODE DÉMO : noindex strict (meta robots noindex, nofollow) — le site
   // de démonstration ne doit jamais être indexé. En mode réel, indexation
@@ -88,10 +95,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#08080A" },
-    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
-  ],
+  themeColor: "#8B1224",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

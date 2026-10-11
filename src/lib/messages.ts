@@ -325,6 +325,10 @@ export interface Dictionary {
    * trois blocs numérotés 01–03), puis le PARCOURS (« Roulez en
    * 3 étapes », trois cartes à pastille rouge).
    */
+  reassurance: {
+    label: string;
+    items: string[];
+  };
   moreThanARental: {
     title: string;
     items: { title: string; desc: string }[];
@@ -753,7 +757,7 @@ export const fr: Dictionary = {
     locations: "Lieux de prise en charge",
     guarantees: "Garanties",
     guaranteeItems: [
-      "Tarifs HT clairs, TVA détaillée",
+      "Prix TTC clairs, TVA 20 % incluse",
       "Annulation gratuite jusqu'à 24 h",
       "Assistance routière",
     ],
@@ -1016,6 +1020,10 @@ export const fr: Dictionary = {
       { title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
     ],
   },
+  reassurance: {
+    label: "Nos engagements",
+    items: ["Prix TTC affichés d'avance", "Annulation gratuite jusqu'à 24 h", "Assistance WhatsApp 7j/7", "Sans carte de crédit"],
+  },
   moreThanARental: {
     title: "Plus qu'une location",
     items: [
@@ -1058,7 +1066,7 @@ export const fr: Dictionary = {
   finalCta: {
     eyebrow: "Prêt à prendre la route ?",
     title: "Réservez votre véhicule",
-    desc: "Choisissez parmi notre flotte récente. Tarifs HT affichés, TVA 20 % et total TTC détaillés.",
+    desc: "Choisissez parmi notre flotte récente. Prix TTC affichés (TVA 20 % incluse), détail HT et TVA avant la confirmation.",
     cta: "Voir la flotte et réserver",
   },
   contact: {
@@ -1073,8 +1081,8 @@ export const fr: Dictionary = {
     email: "E-mail",
     hours: "Horaires",
     deliveryTitle: "Livraison et prise en charge",
-    deliveryDesc: "Livraison à l'aéroport, à l'hôtel ou à domicile à Casablanca, Rabat et dans les grandes villes, selon disponibilité.",
-    zones: ["Aéroport Mohammed V", "Aéroport Rabat-Salé", "Centre-ville Casablanca", "Centre-ville Rabat", "Gare Casa-Voyageurs", "Gare de Rabat"],
+    deliveryDesc: "Livraison à l'aéroport, à la gare, à l'hôtel ou à domicile à Rabat et Salé. Casablanca sur demande.",
+    zones: ["Aéroport Rabat-Salé", "Centre-ville Rabat", "Gare de Rabat", "Casablanca (sur demande)"],
     whatsappQr: "WhatsApp",
     whatsappScan: "Scannez le code pour nous écrire sur WhatsApp ou appelez-nous directement.",
     mapTitle: "Où nous trouver",
@@ -1101,7 +1109,7 @@ export const fr: Dictionary = {
   about: {
     eyebrow: "À propos",
     title: "Votre partenaire mobilité au Maroc",
-    desc: "Ahmed Red Cars vous accompagne avec une flotte récente et un service soigné, à Casablanca, Rabat et partout au Maroc.",
+    desc: "Ahmed Red Cars vous accompagne avec une flotte récente et un service soigné, à Rabat et Salé. Casablanca sur demande.",
     sectionEyebrow: "Qui sommes-nous",
     sectionTitle: "Une agence exigeante sur la qualité",
     sectionDesc: "Une agence de location construite autour de valeurs simples : transparence, qualité et attention portée au client.",
@@ -1452,7 +1460,7 @@ export const ar: Dictionary = {
       kicker: "تأجير السيارات في الرباط وسلا، ببساطة.",
       title: "رحلتك تبدأ من هنا.",
       sub: "فخامة، شفافية، طمأنينة.",
-      trust: ["مساعدة 24/7", "سيارات حديثة", "رضا 4.8/5 (250+ تقييم)"],
+      trust: ["مساعدة 24/7", "سيارات حديثة"],
       testimonialQuote: "تجربة ممتازة! السيارة المثالية وخدمة لا تشوبها شائبة.",
       testimonialName: "ياسر ب.",
       premiumTitle: "اكتشف الرباط بأناقة",
@@ -1728,6 +1736,10 @@ export const ar: Dictionary = {
       { title: "أكّد وانطلق", desc: "أرسل بطاقة التعريف الوطنية أو جواز السفر ورخصة السياقة. نؤكد الحجز عبر واتساب." },
     ],
   },
+  reassurance: {
+    label: "ضمانات",
+    items: ["الأسعار شاملة الضريبة ومعروضة مسبقًا", "إلغاء مجاني حتى 24 ساعة", "مساعدة عبر واتساب 7/7", "بدون بطاقة ائتمان"],
+  },
   moreThanARental: {
     title: "أكثر من مجرد تأجير",
     items: [
@@ -1785,8 +1797,8 @@ export const ar: Dictionary = {
     email: "البريد الإلكتروني",
     hours: "أوقات العمل",
     deliveryTitle: "التوصيل والاستلام",
-    deliveryDesc: "نوصل سيارتك إلى المطار أو الفندق أو المنزل في الدار البيضاء والرباط والمدن الكبرى حسب التوفر.",
-    zones: ["مطار محمد الخامس", "مطار الرباط-سلا", "وسط الدار البيضاء", "وسط الرباط", "محطة القطار كازا-فواياجور", "محطة الرباط"],
+    deliveryDesc: "نوصل سيارتك إلى المطار أو محطة القطار أو الفندق أو المنزل في الرباط وسلا. الدار البيضاء عند الطلب.",
+    zones: ["مطار الرباط-سلا", "وسط الرباط", "محطة الرباط", "الدار البيضاء (عند الطلب)"],
     whatsappQr: "واتساب",
     whatsappScan: "امسح الرمز للدردشة معنا عبر واتساب، أو اتصل بنا مباشرة.",
     mapTitle: "أين تجدنا",
@@ -1813,7 +1825,7 @@ export const ar: Dictionary = {
   about: {
     eyebrow: "من نحن",
     title: "شريكك في التنقل بالمغرب",
-    desc: "ترافقكم Ahmed Red Cars بأسطول حديث وخدمة راقية في الدار البيضاء والرباط وكل أنحاء المغرب.",
+    desc: "ترافقكم Ahmed Red Cars بأسطول حديث وخدمة راقية في الرباط وسلا. الدار البيضاء عند الطلب.",
     sectionEyebrow: "من نحن",
     sectionTitle: "وكالة تهدف إلى التميّز",
     sectionDesc: "بنينا وكالة كراء السيارات على قيم بسيطة: الشفافية، الجودة، والاهتمام بالعميل.",

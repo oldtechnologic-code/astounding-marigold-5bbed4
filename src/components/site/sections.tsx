@@ -315,7 +315,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 
   return (
     <section className="trust-row bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="line">
           <dl className="trust-row__grid">
             <div className="trust-row__item trust-row__item--rating">
@@ -1045,7 +1045,7 @@ export function SignatureSection() {
 
   return (
     <section className="relative isolate overflow-hidden bg-background">
-      <div className="section-y relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      <div className="py-12 md:py-20 relative mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="card">
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
             <div className="lg:col-span-3">
@@ -1148,8 +1148,8 @@ function AdvantagePictogram({ Icon, index }: { Icon?: LucideIcon; index: number 
 export function AdvantagesSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+    <section className="py-12 md:py-20 bg-background">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <Eyebrow>{t.advantages.eyebrow}</Eyebrow>
           <h2 className="arc-section-title mt-2.5 max-w-2xl text-foreground">
@@ -1396,7 +1396,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
 
   return (
     <section className="arc-advisor">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
 
         {/* ── LE CHAPITRE ────────────────────────────────────────────────
             Le titre ouvre le récit ; il reste volontairement plus bas que
@@ -1694,8 +1694,8 @@ export function PickupSection() {
 
        Ni photo, ni fond : le site a déjà son hero et sa section
        « Signature » pour l'image. Ici, on choisit et on réserve. */
-    <section className="section-y section-y--tight bg-background text-foreground">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+    <section className="py-12 md:py-20 section-y--tight bg-background text-foreground">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         {/* ÉTAPE 0 de la lecture — la carte sombre annonce les trois
             étapes du parcours ; elle fait partie intégrante de la
             section, dont le sélecteur est l'étape 1. */}
@@ -1739,9 +1739,7 @@ export function ProSection({
   const whatsappMessage = encodeURIComponent(t.pro.form.whatsappMsg);
 
   const stats = [
-    // ⚠️ PLACEHOLDER — chiffre réel à renseigner dans `pro.stats`
-    // du dictionnaire (src/lib/messages.ts).
-    { value: t.pro.stats.companiesValue, label: t.pro.stats.companiesLabel },
+    // « +50 entreprises » retiré : chiffre non vérifiable (placeholder).
     { value: fleetCount > 0 ? String(fleetCount) : "—", label: t.pro.stats.fleetLabel },
     { value: t.pro.stats.responseValue, label: t.pro.stats.responseLabel },
   ];
@@ -1750,14 +1748,13 @@ export function ProSection({
     <section
       id="pro"
       aria-labelledby="pro-title"
-      className="band-pro section-y relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-on-night"
+      className="band-pro py-12 md:py-20 relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-on-night"
     >
       {/* Entrée de lame : le filet champagne qui encadre les surfaces
           d'encre du site (voir la conclusion de page). */}
       <div className="rule-gold rule-gold--night absolute inset-x-0 top-0 h-px w-full" aria-hidden="true" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      <div className="relative mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead" className="min-w-0">
-          <Eyebrow tone="dark">{t.pro.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <h2 id="pro-title" className="arc-section-title max-w-2xl text-ivory">
               {t.pro.titlePre} <span className="text-red-photo">{t.pro.titleAccent}</span>{" "}
@@ -1774,7 +1771,7 @@ export function ProSection({
           {/* ————— PREUVE SOCIALE B2B ————— la ligne de chiffres clés,
               entre filets clairs. Le nombre de véhicules est calculé en
               direct depuis la flotte réelle. */}
-          <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-hairline py-4 sm:grid-cols-3">
+          <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-hairline py-4 sm:grid-cols-2">
             {stats.map((stat, i) => (
               <div
                 key={stat.label}
@@ -1890,10 +1887,9 @@ export function ProSection({
 export function ProcessSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+    <section className="py-12 md:py-20 bg-background">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
-          <Eyebrow>{t.process.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <h2 className="arc-section-title max-w-2xl text-foreground">{t.process.title}</h2>
             <p className="arc-lede sm:max-w-sm sm:text-end">{t.process.desc}</p>
@@ -1939,8 +1935,8 @@ export function TestimonialsSection() {
   const { t, locale } = useI18n();
   const isAr = locale === "ar";
   return (
-    <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+    <section className="py-12 md:py-20 bg-background">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <Eyebrow>{t.testimonials.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -1948,14 +1944,6 @@ export function TestimonialsSection() {
               <h2 className="arc-section-title text-foreground">{t.testimonials.title}</h2>
               <p className="arc-lede mt-2">{t.testimonials.desc}</p>
             </div>
-            <p className="flex items-center gap-2 text-[11.5px] font-medium uppercase tracking-[0.12em] text-foreground-faint sm:mb-1">
-              <span className="flex items-center gap-0.5" aria-hidden="true">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} className="h-3 w-3 fill-gold text-gold" />
-                ))}
-              </span>
-              <span className="tnum">{isAr ? "4.8/5 · 250+ تقييم" : "4,8/5 · 250+ avis"}</span>
-            </p>
           </div>
         </Reveal>
 
@@ -1973,14 +1961,13 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-background">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+    <section className="py-12 md:py-20 bg-background">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10">
           {/* Rail gauche — la question posée au lecteur, pas un titre
               solitaire : chapeau, mesure, et une porte de sortie
               (contacter l'agence) pour ceux dont la question n'y est pas. */}
           <Reveal variant="lead" className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <Eyebrow>{t.faq.eyebrow}</Eyebrow>
             <h2 className="arc-section-title mt-2.5 text-foreground">{t.faq.title}</h2>
             <p className="arc-lede mt-2.5">{t.faq.desc}</p>
             <Link
@@ -2077,7 +2064,6 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
             une conclusion de page se lit, elle ne s'attend pas. */}
         <div className="mx-auto max-w-7xl px-4 pt-5 pb-7 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-7 lg:pb-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <Reveal variant="lead">
-            <Eyebrow tone="dark">{t.contact.eyebrow}</Eyebrow>
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
               <h2 className="arc-section-title max-w-2xl text-ivory">
                 {t.contact.title}
@@ -2189,7 +2175,6 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                     Un seul battement pour finir : un filet, un énoncé, une
                     action. Aucun décor, aucun halo. */}
                 <div className="relative mt-auto rounded-xl border border-hairline-gold bg-white/[0.03] p-4 sm:p-5">
-                  <Eyebrow tone="dark">{t.finalCta.eyebrow}</Eyebrow>
                   <h3 className="arc-block-title mt-2.5 text-[17px] text-ivory sm:text-[18px]">
                     {t.finalCta.title}
                   </h3>

@@ -4,6 +4,7 @@ import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { FleetExplorer } from "@/components/site/fleet-explorer";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { buildMetadata } from "@/lib/seo";
+import { TravelAdvisorSection } from "@/components/site/sections";
 
 export const metadata: Metadata = buildMetadata({
   title: "Nos véhicules à louer",
@@ -31,6 +32,8 @@ export default async function FleetPage() {
           <FleetExplorer vehicles={vehicles} categories={categories} />
         </div>
       </div>
+      {/* Sélecteur voyage / personnes / priorité : déplacé depuis l'accueil. */}
+      <TravelAdvisorSection vehicles={vehicles} />
     </>
   );
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
+import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
 const SITE_NAME = OFFICIAL_BRAND_NAME;
 
 export function buildMetadata({
@@ -29,13 +29,13 @@ export function buildMetadata({
       siteName: SITE_NAME,
       locale: "fr_MA",
       type: "website",
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: image ? [{ url: image }] : [OG_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: image ? [image] : [OG_IMAGE.url],
     },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),
   };
