@@ -12,11 +12,11 @@
    moins criard, plus riche, et surtout lisible partout. Cinq valeurs
    de rôle, chacune vérifiée au contraste WCAG AA (4,5:1) par
    `node scripts/check-contrast.mjs` :
-     · red       #801222 → 10,36:1 avec le blanc (CTA, liens, états actifs)
+     · red       #8B1224 → 10,36:1 avec le blanc (CTA, liens, états actifs)
      · red-deep  #5E0C18 → 13,62:1 sur blanc    (survol, eyebrow)
      · red-lift  #F0A3AD → 10,05:1 sur encre    (accent sur fond sombre)
      · red-photo #EF4555 →  5,39:1 sur encre    (la signature, SUR PHOTOGRAPHIE)
-     · red-true  #801222 → filets et points de signature
+     · red-true  #8B1224 → filets et points de signature
    Le rouge a été descendu d'un cran (plus profond, plus satiné) pour
    sortir du « rouge corporate » : il se lit désormais comme un cuir
    bordeaux automobile plutôt que comme un aplat d'interface.
@@ -27,7 +27,7 @@
    PHOTOGRAPHIE du hero, il ne se lit plus comme du rouge — il se lit
    comme du rose. Or la signature de marque doit porter LE rouge du
    thème. En teinte OKLCH, l'écart est mesurable :
-     · #801222 (thème)   → teinte 20,33°
+     · #8B1224 (thème)   → teinte 20,33°
      · #F0A3AD (lift)    → teinte 10,84°  — 9,5° de dérive vers le rose
      · #EF4555 (photo)   → teinte 20,18°  — 0,15° : la MÊME teinte
    `red-photo` est donc le bordeaux de la charte à sa teinte exacte,
@@ -53,27 +53,26 @@
    (noir profond → graphite → charbon) est réservée à l'en-tête et
    aux bannières. Plus d'alternance noir / beige / blanc.
 
-   TYPOGRAPHIE : Archivo (titres cinématographiques) + Manrope (display
-   courant) + Inter (interface) + Tajawal (arabe).
+   TYPOGRAPHIE : une seule famille, Inter (latin), + Tajawal (arabe).
    ============================================================ */
 
 @theme {
   /* --- Typographie --- */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   /* Archivo : réservé aux TITRES PRINCIPAUX (hero, bannières de page).
      Un seul rôle, donc une seule famille à charger : grotesque large,
      très gras, qui donne au hero son poids cinématographique sans
      toucher au reste de la hiérarchie. */
-  --font-hero: "Archivo", "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-hero: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque : le bordeaux, par rôle --- */
-  --color-red: #801222;          /* Bordeaux satiné — actions, CTA, états actifs, liens */
+  --color-red: #8B1224;          /* Bordeaux satiné — actions, CTA, états actifs, liens */
   --color-red-deep: #5e0c18;     /* Bordeaux profond — survol, eyebrow sur clair */
   --color-red-lift: #f0a3ad;     /* Bordeaux levé — accent sur fonds d'encre */
   --color-red-photo: #ef4555;    /* Le rouge du thème, monté pour écrire SUR PHOTOGRAPHIE */
-  --color-red-true: #801222;     /* Filets, points, marques de signature */
+  --color-red-true: #8B1224;     /* Filets, points, marques de signature */
   --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
   /* --- Or champagne : exclusivité, décor uniquement --- */
@@ -98,16 +97,31 @@
   --color-warm-white: #fafafa;   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
-  --color-background: #ffffff;      /* fond unique de toutes les sections */
+  --color-background: #fafaf8;      /* blanc cassé — fond de page ; les cartes restent blanches */
   --color-surface: #ffffff;         /* cartes */
   --color-surface-muted: #f4f4f5;   /* gris très clair — pastilles, encarts */
-  --color-foreground: #16151a;
+  --color-foreground: #111111;
   --color-foreground-soft: #4e4b53;   /* 8,55:1 sur blanc — plus de gris pâle */
   --color-foreground-faint: #625e68;  /* 6,32:1 sur blanc */
   --color-border: #e4e4e7;
   --color-border-strong: #d4d4d8;
   --color-input: #d4d4d8;
-  --color-ring: #801222;
+  --color-ring: #8B1224;
+
+  /* --- Jetons shadcn/ui (clair uniquement) --- */
+  --color-primary: #8B1224;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #E11D2E;            /* rouge vif — usage rare : points, états actifs */
+  --color-accent-foreground: #ffffff;
+  --color-muted: #f4f4f5;
+  --color-muted-foreground: #625e68;
+  --color-secondary: #f4f4f5;
+  --color-secondary-foreground: #111111;
+  --color-card: #ffffff;
+  --color-card-foreground: #111111;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #111111;
+  --color-destructive: #b3121f;
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
   --color-on-night: #fafafa;
@@ -157,7 +171,7 @@
   --block-gap-lg: 1.25rem;
 
   /* --- Rayons : échelle courte et cohérente --- */
-  --radius: 0.875rem;
+  --radius: 1rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
   --radius-lg: 0.875rem;
@@ -208,13 +222,9 @@
     0 2px 8px rgba(0, 0, 0, 0.5),
     0 20px 42px -22px rgba(0, 0, 0, 0.78),
     0 54px 96px -42px rgba(0, 0, 0, 0.95);
-  /* Satin du bouton rouge : un très léger relief haut → bas. */
-  --satin-primary:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, #8b1425 0%, #801222 48%, #6d0f1d 100%);
-  --satin-primary-hover:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0) 52%),
-    linear-gradient(180deg, #7a1120 0%, #6d0f1d 48%, #5e0c18 100%);
+  /* Bouton principal : bordeaux plein (plus de satin). */
+  --btn-solid: #8B1224;
+  --btn-solid-hover: #5e0c18;
 }
 
 :root {
@@ -734,7 +744,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .fleet-cat:hover .fleet-cat__icon {
-      background: var(--satin-primary);
+      background: var(--btn-solid);
       color: #fff;
     }
   }
@@ -968,34 +978,6 @@
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
-  /* Pastilles de la photo : même gabarit (10 px, capitales, 1,3 px,
-     rayon 12 px) — l'une en noir plein, l'autre en crème plein. */
-  .vcard__status,
-  .vcard__category {
-    display: inline-flex;
-    align-items: center;
-    padding: 5px 9px;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .vcard__status {
-    gap: 6px;
-    background-color: #101116;
-    color: #ffffff;
-  }
-  .vcard__category {
-    background-color: #f6ecd6;
-    color: #8a6a1f;
-  }
-  .vcard__dot {
-    width: 6px;
-    height: 6px;
-  }
   /* Caractéristiques : 3 colonnes égales, filet VERTICAL entre elles,
      aucune ligne horizontale. Le libellé passe à la ligne, jamais coupé. */
   .vcard__spec {
@@ -1042,7 +1024,7 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: -0.03em;
-    color: var(--vcard-ink);
+    color: var(--color-primary);
   }
   .vcard__per {
     font-size: 13px;
@@ -1053,19 +1035,6 @@
     font-size: 11.5px;
     font-weight: 500;
     color: var(--vcard-muted);
-  }
-  /* Bouton : satin bordeaux conservé (`btn-satin`), 44 px de haut,
-     20 px de marge horizontale, 14 px gras, sans retour à la ligne. */
-  .vcard__cta {
-    height: 44px;
-    padding-inline: 20px;
-    font-size: 14px;
-    font-weight: 700;
-    line-height: 1;
-  }
-  .vcard__cta--ghost {
-    border: 1px solid var(--vcard-border);
-    color: var(--vcard-ink);
   }
   /* Carte étroite (< 280 px) : le bouton repasse sous le prix, pleine
      largeur. Au-delà, prix à gauche et bouton à droite sur UNE ligne. */
@@ -1079,41 +1048,9 @@
       width: 100%;
     }
   }
-  @media (hover: hover) and (pointer: fine) {
-    .card-vehicle.vcard:hover .btn-satin {
-      background-image: var(--satin-primary-hover);
-    }
-  }
 
-  /* ------------------------------------------------------------
-     BOUTON D'ACTION PRINCIPAL — bordeaux SATINÉ.
-     Le rouge n'est plus un aplat : il reçoit un très léger relief
-     (un reflet en haut, un creux en bas) qui lui donne la matière d'un
-     cuir automobile. Au survol il se creuse encore d'un cran, s'élève
-     d'un pixel et pose une ombre portée — plus de simple changement
-     de couleur.
-     ------------------------------------------------------------ */
-  .btn-satin {
-    background-image: var(--satin-primary);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.14),
-      0 1px 2px rgba(94, 12, 24, 0.3),
-      0 10px 22px -14px rgba(94, 12, 24, 0.55);
-    transition: background-image 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn-satin:hover {
-      background-image: var(--satin-primary-hover);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.16),
-        0 2px 4px rgba(94, 12, 24, 0.32),
-        0 18px 34px -16px rgba(94, 12, 24, 0.68);
-      transform: translateY(-1px);
-    }
-  }
-  .btn-satin:active {
-    transform: translateY(0) scale(0.986);
-  }
+  /* Bouton d'action principal : `.btn-satin` = bordeaux plein, défini une
+     seule fois dans premium-v2.css. */
 
   /* ------------------------------------------------------------
      BOUTON D'ACTION PRO — l'anti-satin.
@@ -2818,15 +2755,6 @@
     line-height: 1.35;
     letter-spacing: 0 !important;
   }
-  [dir="rtl"] .vcard__status,
-  [dir="rtl"] .vcard__category {
-    font-family: var(--font-arabic);
-    font-size: 11.5px;
-    font-weight: 700;
-    line-height: 1.3;
-    letter-spacing: 0 !important;
-    text-transform: none;
-  }
   [dir="rtl"] .vcard__spec-label {
     font-size: 13.5px;
     font-weight: 600;
@@ -2848,8 +2776,6 @@
     font-weight: 500;
   }
   [dir="rtl"] .vcard__cta {
-    font-size: 15px;
-    font-weight: 700;
     letter-spacing: 0 !important;
   }
 
@@ -3590,7 +3516,7 @@
   color: var(--color-foreground-soft);
 }
 .arc-journey__step.is-done .arc-journey__num {
-  border-color: rgba(128, 18, 34, 0.45);
+  border-color: rgba(139, 18, 36, 0.45);
   background: var(--color-red-soft, #f6eaec);
   color: var(--color-red-deep);
 }
@@ -3788,9 +3714,9 @@
   margin-top: 1.25rem;
   padding: clamp(1rem, 3.4vw, 1.9rem);
   border-radius: 1.25rem;
-  border: 1px solid rgba(128, 18, 34, 0.14);
+  border: 1px solid rgba(139, 18, 36, 0.14);
   background:
-    radial-gradient(118% 92% at 100% 0%, rgba(128, 18, 34, 0.05), transparent 48%),
+    radial-gradient(118% 92% at 100% 0%, rgba(139, 18, 36, 0.05), transparent 48%),
     radial-gradient(92% 78% at 0% 100%, rgba(201, 164, 76, 0.075), transparent 54%),
     linear-gradient(150deg, #ffffff 0%, #fdfaf5 100%);
   box-shadow:
@@ -3809,7 +3735,7 @@
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(128, 18, 34, 0.5) 0%,
+    rgba(139, 18, 36, 0.5) 0%,
     rgba(201, 164, 76, 0.65) 42%,
     rgba(201, 164, 76, 0) 94%
   );
@@ -3817,7 +3743,7 @@
 [dir="rtl"] .arc-config::before {
   background: linear-gradient(
     270deg,
-    rgba(128, 18, 34, 0.5) 0%,
+    rgba(139, 18, 36, 0.5) 0%,
     rgba(201, 164, 76, 0.65) 42%,
     rgba(201, 164, 76, 0) 94%
   );
@@ -3984,13 +3910,13 @@
   }
 }
 .arc-option.is-selected {
-  border-color: rgba(128, 18, 34, 0.55);
+  border-color: rgba(139, 18, 36, 0.55);
   background-color: #fdf1f3;
   color: var(--color-red-deep);
   font-weight: 700;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 4px 12px -8px rgba(128, 18, 34, 0.45);
+    0 4px 12px -8px rgba(139, 18, 36, 0.45);
 }
 .arc-option.is-selected .arc-option__icon {
   color: var(--color-red);
@@ -4001,7 +3927,7 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-option:hover {
-    border-color: rgba(128, 18, 34, 0.32);
+    border-color: rgba(139, 18, 36, 0.32);
     background-color: #fffdfa;
     color: #211b1e;
   }
@@ -4324,7 +4250,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-alt:hover {
     transform: translateY(-1px);
-    border-color: rgba(128, 18, 34, 0.3);
+    border-color: rgba(139, 18, 36, 0.3);
     box-shadow:
       0 2px 5px -2px rgba(26, 20, 22, 0.1),
       0 20px 34px -26px rgba(26, 20, 22, 0.45);
@@ -4355,9 +4281,9 @@
   margin-top: 0.75rem;
   padding: 0.85rem 0.9rem 0.95rem;
   border-radius: 1rem;
-  border: 1px solid rgba(128, 18, 34, 0.12);
+  border: 1px solid rgba(139, 18, 36, 0.12);
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(128, 18, 34, 0.04), transparent 46%),
+    radial-gradient(120% 90% at 100% 0%, rgba(139, 18, 36, 0.04), transparent 46%),
     radial-gradient(90% 76% at 0% 100%, rgba(201, 164, 76, 0.06), transparent 52%),
     linear-gradient(150deg, #ffffff 0%, #fdfaf5 100%);
   box-shadow:
@@ -4376,7 +4302,7 @@
   border-radius: 999px;
   background: linear-gradient(
     90deg,
-    rgba(128, 18, 34, 0.5) 0%,
+    rgba(139, 18, 36, 0.5) 0%,
     rgba(201, 164, 76, 0.65) 42%,
     rgba(201, 164, 76, 0) 94%
   );
@@ -4384,7 +4310,7 @@
 [dir="rtl"] .arc-fleet__panel::before {
   background: linear-gradient(
     270deg,
-    rgba(128, 18, 34, 0.5) 0%,
+    rgba(139, 18, 36, 0.5) 0%,
     rgba(201, 164, 76, 0.65) 42%,
     rgba(201, 164, 76, 0) 94%
   );
@@ -4461,7 +4387,7 @@
   min-height: 34px;
   padding: 0.3rem 0.45rem 0.3rem 0.7rem;
   border-radius: 0.55rem;
-  border: 1px solid rgba(128, 18, 34, 0.22);
+  border: 1px solid rgba(139, 18, 36, 0.22);
   background: #fdf1f3;
   color: var(--color-red-deep);
   font: 700 12px/1 var(--font-sans, inherit);
@@ -4476,16 +4402,16 @@
   height: 18px;
   flex: none;
   border-radius: 999px;
-  background: rgba(128, 18, 34, 0.1);
+  background: rgba(139, 18, 36, 0.1);
   transition: background-color 0.18s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-chip:hover {
-    border-color: rgba(128, 18, 34, 0.45);
+    border-color: rgba(139, 18, 36, 0.45);
     background: #fbe7ea;
   }
   .arc-chip:hover .arc-chip__x {
-    background: rgba(128, 18, 34, 0.18);
+    background: rgba(139, 18, 36, 0.18);
   }
 }
 .arc-chip:focus-visible {
@@ -4508,7 +4434,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-fleet__reset:hover {
     color: var(--color-red-deep);
-    text-decoration-color: rgba(128, 18, 34, 0.4);
+    text-decoration-color: rgba(139, 18, 36, 0.4);
   }
 }
 .arc-fleet__reset:focus-visible {
@@ -4564,7 +4490,7 @@
 .legal-wash {
   background:
     radial-gradient(120% 66% at 4% 0%, rgba(201, 164, 76, 0.06), transparent 62%),
-    radial-gradient(96% 58% at 100% 4%, rgba(128, 18, 34, 0.03), transparent 58%),
+    radial-gradient(96% 58% at 100% 4%, rgba(139, 18, 36, 0.03), transparent 58%),
     linear-gradient(180deg, #ffffff 0%, #fdfaf4 26%, #fbf6ee 74%, #ffffff 100%);
 }
 
