@@ -1,9 +1,10 @@
+import { SITE_URL } from "@/lib/site-url";
 import type { MetadataRoute } from "next";
 import { getVehicles, resolveFleetSlugs } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { vehicleSlug } from "@/lib/utils";
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
+const BASE = SITE_URL;
 
 export const revalidate = 3600;
 

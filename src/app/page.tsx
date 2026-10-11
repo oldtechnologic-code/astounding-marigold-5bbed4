@@ -2,20 +2,16 @@ import { getVehicles, getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import {
   Hero,
-  TrustRow,
   QuickBooking,
   FleetShowroom,
   SignatureSection,
-  AdvantagesSection,
-  TravelAdvisorSection,
-  PickupSection,
   ProSection,
   ProcessSection,
   TestimonialsSection,
   FaqSection,
   ContactSection,
 } from "@/components/site/sections";
-import { MoreThanARentalSection, Ride3StepsSection } from "@/components/site/mobile-sections";
+import { ReassuranceStrip } from "@/components/site/reassurance-strip";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
@@ -35,31 +31,27 @@ export default async function HomePage() {
 
   return (
     <>
+      {/* 1. Hero + formulaire (#reservation) — son stepper est le seul de la page */}
       <Hero />
       <QuickBooking />
-      <TrustRow vehicles={vehicles} />
-      {/* Deux sections MOBILES uniquement (sm:hidden) : la promesse
-          numérotée (« Plus qu'une location ») puis le parcours en
-          cartes (« Roulez en 3 étapes »), juste avant la collection —
-          le récit mène droit aux véhicules. */}
-      <MoreThanARentalSection />
-      <Ride3StepsSection />
+      {/* 2. Bande de réassurance unique */}
+      <ReassuranceStrip />
+      {/* 3. Flotte (carrousel) */}
       <FleetShowroom vehicles={vehicles} />
-      {/* La carte sombre « Réservez en 3 étapes, en 2 minutes » vit DANS
-          la section de prise en charge : elle ouvre le bloc en annonçant
-          le parcours, et le sélecteur qui suit en est l'étape 1 (barre de
-          progression + badge « Étape 1 sur 3 » au-dessus du titre
-          « Votre arrivée, notre priorité »). */}
-      <PickupSection />
+      {/* 4. « La route, c'est nous. » */}
       <SignatureSection />
-      <AdvantagesSection />
-      <TravelAdvisorSection vehicles={vehicles} />
-      <ProSection vehicles={vehicles} agency={agency} />
+      {/* 5. Comment ça marche (une seule version) */}
       <ProcessSection />
+      {/* 6. Avis clients */}
       <TestimonialsSection />
+      {/* 7. FAQ */}
       <FaqSection />
+      {/* 8. Espace Pro (#pro) */}
+      <ProSection vehicles={vehicles} agency={agency} />
+      {/* 9. Contact + CTA final, puis footer (layout) */}
       <ContactSection agency={agency} />
-      {/* Barre fixe « Réserver » — téléphone uniquement (sm:hidden). */}
+      {/* Barre fixe « Réserver » — téléphone uniquement (sm:hidden) ; porte le
+          seul raccourci WhatsApp de l'accueil sur mobile. */}
       <MobileBookingBar phone={agency.phone} />
     </>
   );

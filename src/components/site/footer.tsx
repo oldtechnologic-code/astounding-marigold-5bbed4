@@ -86,7 +86,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
                   <ShieldCheck className="h-3 w-3" strokeWidth={2.2} />
                 </span>
-                {isAr ? "تأمين شامل وعقود واضحة" : "Assurance tous risques incluse"}
+                {isAr ? "عقود واضحة وضمان محدد مسبقًا" : "Contrat clair, caution indiquée à l'avance"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
@@ -98,7 +98,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={2.2} />
                 </span>
-                {isAr ? "أسعار واضحة بدون رسوم خفية" : "0 frais cachés · TVA 20% détaillée"}
+                {isAr ? "الأسعار شاملة الضريبة (TVA 20%)" : "Prix TTC (TVA 20 % incluse)"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
