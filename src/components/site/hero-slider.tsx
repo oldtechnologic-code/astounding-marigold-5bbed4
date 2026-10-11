@@ -19,8 +19,8 @@ import bg01Mobile from "@public/hero-rabat-01-mobile.webp";
 import bg01Desktop from "@public/hero-rabat-01-wide.webp";
 import bg02Mobile from "@public/hero-famille-mobile.webp";
 import bg02Desktop from "@public/hero-famille-wide.webp";
-import bg03Mobile from "@public/hero-rabat-02-mobile.webp";
-import bg03Desktop from "@public/hero-rabat-02-wide.webp";
+import bg03Mobile from "@public/hero-sunset-fleet-mobile.webp";
+import bg03Desktop from "@public/hero-sunset-fleet-wide.webp";
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
@@ -44,12 +44,13 @@ const SLIDES = [
     altAr: "عائلة تلهو على الشاطئ: الأب يرفع ابنته والأم تفتح ذراعيها بجانب سيارة دفع رباعي بيضاء",
   },
   {
-    key: "rabat-feu",
+    key: "flotte-coucher-soleil",
     mobile: bg03Mobile,
     desktop: bg03Desktop,
-    position: "object-[50%_50%] lg:object-[50%_50%]",
-    alt: "Feu arrière rouge d'une voiture dans une avenue de Rabat",
-    altAr: "المصباح الخلفي الأحمر لسيارة في أحد شوارع الرباط",
+    // Mobile : recadrage portrait déjà centré sur la BMW noire (à gauche).
+    position: "object-[0%_50%] lg:object-[50%_50%]",
+    alt: "Une file de berlines BMW alignées sur une route au coucher du soleil, la berline noire au premier plan",
+    altAr: "صف من سيارات بي إم دبليو سيدان على طريق عند الغروب، والسيارة السوداء في المقدمة",
   },
 ] as const;
 
