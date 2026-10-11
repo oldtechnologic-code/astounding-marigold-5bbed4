@@ -1,7 +1,8 @@
 "use client";
 
 import type { ComponentType, CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import Link from "next/link";
 import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
@@ -79,7 +80,6 @@ import { requestPickupPreset } from "@/lib/pickup-intent";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { useAutoAdvanceRail, stepRail } from "@/components/site/use-auto-advance-rail";
 import { HeroSlider } from "@/components/site/hero-slider";
 import { BookingCard } from "@/components/site/booking-card";
 import { Reveal, stagger } from "@/components/site/reveal";
@@ -354,7 +354,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 // Mobile : rail à aimantation, grands cadres, le suivant dépasse
 // pour inviter au geste. Desktop (≥ 1024 px) : LE MÊME rail reste un
 // rail — trois cartes visibles (largeur = (rail − 2 gouttières) / 3),
-// défilement horizontal aimanté, avance automatique, flèches en boucle.
+// défilement horizontal aimanté (Embla), flèches, sans avance automatique.
 // À trois véhicules ou moins, le grand écran renonce au carrousel :
 // cartes centrées, aucune flèche, rien qui défile.
 // ============================================================
@@ -362,36 +362,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
 
-  // Affordance du rail : progression réelle du défilement (0 → 1) pour
-  // la barre sous les cartes. Le scrollLeft peut être négatif en RTL :
-  // on travaille en valeur absolue.
-  const railRef = useRef<HTMLDivElement | null>(null);
-  // Zone du carrousel : le rail ET ses flèches. Le focus clavier sur
-  // l'un ou l'autre suspend l'avance automatique (voir useAutoAdvanceRail).
-  const railZoneRef = useRef<HTMLDivElement | null>(null);
-  const [railProgress, setRailProgress] = useState(0);
-
-  useEffect(() => {
-    const el = railRef.current;
-    if (!el) return;
-    const update = () => {
-      const max = el.scrollWidth - el.clientWidth;
-      if (max <= 1) {
-        setRailProgress(1);
-        return;
-      }
-      setRailProgress(Math.min(1, Math.max(0, Math.abs(el.scrollLeft) / max)));
-    };
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    const ro =
-      typeof ResizeObserver !== "undefined" ? new ResizeObserver(update) : null;
-    ro?.observe(el);
-    return () => {
-      el.removeEventListener("scroll", update);
-      ro?.disconnect();
-    };
-  }, [vehicles.length]);
+  const { dir } = useI18n();
   // Sélection : les véhicules réellement disponibles, dans l'ordre de la
   // flotte. Aucun classement « populaire » inventé.
   // TOUTE la flotte disponible est dans le rail : le défilement automatique
@@ -409,12 +380,36 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   // aimantation quelle que soit la taille de la flotte.
   const carouselOnDesktop = shown.length > 3;
 
-  // Auto-défilement du rail : une carte toutes les 3 s, boucle sur la
-  // première après la dernière, et priorité absolue au geste (appui, swipe,
-  // survol, molette, clavier suspendent l'avance). Comportement uniquement —
-  // aucune classe, aucun repère visuel n'est touché. Sur grand écran non
-  // défilable (≤ 3 cartes), le hook rend simplement la main.
-  useAutoAdvanceRail(railRef, shown.length, railZoneRef);
+  // Carrousel Embla : aimantation, glissement au doigt, sens de lecture
+  // piloté par `direction`. Pas d'avance automatique. Sous 4 véhicules,
+  // le grand écran désactive le carrousel (cartes centrées).
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    containScroll: "trimSnaps",
+    direction: dir,
+    breakpoints: { "(min-width: 1024px)": { active: carouselOnDesktop } },
+  });
+  const [selected, setSelected] = useState(0);
+  const [snapCount, setSnapCount] = useState(0);
+  useEffect(() => {
+    if (!emblaApi) return;
+    const sync = () => {
+      setSelected(emblaApi.selectedScrollSnap());
+      setSnapCount(emblaApi.scrollSnapList().length);
+    };
+    sync();
+    emblaApi.on("select", sync).on("reInit", sync);
+    return () => {
+      emblaApi.off("select", sync).off("reInit", sync);
+    };
+  }, [emblaApi]);
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  // Clavier : ← / → suivent le sens de lecture (Embla gère l'inversion RTL).
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "ArrowLeft") (dir === "rtl" ? scrollNext : scrollPrev)();
+    else if (e.key === "ArrowRight") (dir === "rtl" ? scrollPrev : scrollNext)();
+  };
 
   return (
     <section className="fleet-section bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
@@ -439,38 +434,27 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
 
         {shown.length > 0 ? (
           <>
-            <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap" ref={railZoneRef}>
+            <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap">
               <div
-                ref={railRef}
-                className={cn(
-                  "snap-rail hide-scrollbar -mx-4 gap-3 scroll-p-4 px-4 pb-1 sm:-mx-6 sm:px-6 sm:scroll-p-6",
-                  // Grand écran : le rail RESTE un rail — exactement trois
-                  // cartes visibles (largeur = (rail − 2 gouttières) / 3),
-                  // défilement horizontal aimanté, gouttières alignées sur
-                  // celles de la page. `lg:scroll-p-0` est indispensable :
-                  // sans lui, le `scroll-p-6` hérité de `sm:` décalerait
-                  // chaque arrêt de 24 px et laisserait dépasser une lanère
-                  // de 4ᵉ carte — les arrêts restent affleurants.
-                  "lg:mx-0 lg:px-0 lg:pb-0 lg:gap-6 lg:scroll-p-0",
-                  // Trois véhicules ou moins : pas de carrousel — les cartes
-                  // se posent centrées, même largeur qu'en mode carrousel,
-                  // et le rail renonce à tout défilement.
-                  !carouselOnDesktop && "lg:justify-center lg:!overflow-visible",
-                )}
+                ref={emblaRef}
+                role="region"
+                aria-roledescription="carousel"
+                tabIndex={0}
+                onKeyDown={onKeyDown}
+                className="-mx-4 overflow-hidden rounded-2xl px-4 pb-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/40 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pb-0"
               >
-                {/* Apparition en cascade : la carte entre au moment où
-                    elle devient visible — y compris lorsqu'on la fait
-                    venir au doigt dans le rail. */}
-                {shown.map((v, i) => (
-                  <Reveal
-                    key={v.id}
-                    variant="card"
-                    delay={stagger(i)}
-                    className="w-[80%] max-w-[20rem] shrink-0 sm:w-[62%] md:w-[46%] lg:w-[calc((100%-3rem)/3)] lg:max-w-none"
-                  >
-                    <VehicleCard vehicle={v} className="h-full fleet-showroom-card" mobileShowroom />
-                  </Reveal>
-                ))}
+                <div className={cn("flex gap-3 lg:gap-6", !carouselOnDesktop && "lg:justify-center")}>
+                  {shown.map((v, i) => (
+                    <Reveal
+                      key={v.id}
+                      variant="card"
+                      delay={stagger(i)}
+                      className="min-w-0 w-[85vw] max-w-[22rem] shrink-0 sm:w-[62%] sm:max-w-none md:w-[46%] lg:w-[calc((100%-3rem)/3)]"
+                    >
+                      <VehicleCard vehicle={v} className="h-full fleet-showroom-card" mobileShowroom />
+                    </Reveal>
+                  ))}
+                </div>
               </div>
 
               {/* Flèches grand écran — précédent / suivant d'exactement une
@@ -478,7 +462,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   avant la première, saut à la dernière). Elles vivent HORS du
                   rail : le défilement compte les enfants du rail comme des
                   cartes. Le focus clavier sur une flèche suspend l'avance
-                  automatique (zone de focus `railZoneRef`), et chaque clic
+                  automatique, et chaque clic
                   laisse les mêmes 4,5 s de calme qu'un swipe. En RTL, les
                   positions logiques (`start`/`end`) et `rtl-flip` inversent
                   le sens : « suivante » regarde vers la gauche. Masquées
@@ -487,10 +471,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 <>
                   <button
                     type="button"
-                    onClick={() => {
-                      const rail = railRef.current;
-                      if (rail) stepRail(rail, -1);
-                    }}
+                    onClick={scrollPrev}
                     aria-label={t.home.fleetPrev}
                     className="fleet-arrow absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
                   >
@@ -498,10 +479,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      const rail = railRef.current;
-                      if (rail) stepRail(rail, 1);
-                    }}
+                    onClick={scrollNext}
                     aria-label={t.home.fleetNext}
                     className="fleet-arrow absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
                   >
@@ -511,21 +489,21 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
               )}
             </div>
 
-            {/* Points de pagination seuls (barre de défilement retirée). */}
-            <div className="mt-3.5" aria-hidden="true">
-              <div className="fleet-dots flex items-center justify-center gap-1.5">
-                {shown.map((v, i) => {
-                  const active =
-                    shown.length > 1 &&
-                    Math.round(railProgress * (shown.length - 1)) === i;
-                  return (
-                    <span
-                      key={v.id}
-                      className={`h-1.5 rounded-full transition-all duration-200 ${active ? "w-4 bg-red" : "w-1.5 bg-border-strong"}`}
-                    />
-                  );
-                })}
-              </div>
+            {/* Points de pagination (boutons, cible 44 px). */}
+            <div className="fleet-dots mt-2 flex items-center justify-center lg:hidden" role="tablist" aria-label={t.home.allFleet}>
+              {Array.from({ length: snapCount }).map((_, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === selected}
+                  aria-label={`${i + 1} / ${snapCount}`}
+                  onClick={() => emblaApi?.scrollTo(i)}
+                  className="flex h-11 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/40"
+                >
+                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-primary" : "w-1.5 bg-border-strong"}`} />
+                </button>
+              ))}
             </div>
 
             {/* (Rangée de filtres par catégorie retirée — la découverte
