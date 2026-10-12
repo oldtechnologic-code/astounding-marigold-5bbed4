@@ -97,18 +97,13 @@ a:focus-visible {
 
 /* Titre : plus grand et plus serré sur ordinateur, lecture plus nette. */
 .arc-hero-title {
-  letter-spacing: -0.012em;
+  letter-spacing: var(--tracking-display);
 }
 @media (min-width: 1024px) {
   .arc-hero-title {
-    font-size: clamp(3rem, 4.6vw, 4.5rem);
-    line-height: 0.95;
+    font-size: var(--text-page-title);
+    line-height: var(--text-page-title--line-height);
     max-width: 17ch;
-  }
-}
-@media (max-width: 380px) {
-  .arc-hero-title {
-    letter-spacing: -0.02em;
   }
 }
 
@@ -199,7 +194,7 @@ a:focus-visible {
     transition: box-shadow 300ms ease, transform 300ms ease;
   }
   .process-step .sm\:border-t p.tnum {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 13px;
     color: var(--color-red);
   }
@@ -338,9 +333,9 @@ footer h3 {
     margin-top: 0 !important;
     color: #08080a;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 400;
     line-height: 1.02;
-    letter-spacing: -0.045em;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
   }
 
@@ -402,11 +397,11 @@ footer h3 {
   .fleet-section .fleet-showroom-card .vcard__mobile-showroom-name {
     min-width: 0;
     color: #111114;
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-size: 16px;
     font-weight: 700;
     line-height: 1.2;
-    letter-spacing: -0.025em;
+    letter-spacing: var(--tracking-heading);
     overflow-wrap: anywhere;
   }
 
@@ -416,7 +411,7 @@ footer h3 {
     justify-self: end;
     gap: 4px;
     color: var(--color-primary);
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 800;
     line-height: 1;

@@ -62,7 +62,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           {/* Description — bloc éditorial ouvert */}
           {liveVehicle.description && (
             <section className="mt-6">
-              <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.about}</h2>
+              <h2 className="font-heading text-[22px] font-bold tracking-heading text-foreground">{t.vehicleDetail.about}</h2>
               <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
               <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{liveVehicle.description}</p>
             </section>
@@ -70,7 +70,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
           {/* Équipements */}
           <section className="mt-6">
-            <h2 className="font-display text-lg font-bold tracking-[-0.02em] text-foreground">{t.vehicleDetail.equip}</h2>
+            <h2 className="font-heading text-[22px] font-bold tracking-heading text-foreground">{t.vehicleDetail.equip}</h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">
               {t.vehicleDetail.equipList.map((f) => (
@@ -88,7 +88,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
             <div className="panel overflow-hidden">
               <div className="flex items-start justify-between gap-3 px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">
-                  <h2 className="font-display text-[21px] font-extrabold leading-tight tracking-[-0.025em] text-foreground">
+                  <h2 className="font-heading text-vehicle font-extrabold leading-tight tracking-heading text-foreground">
                     {liveVehicle.brand} {liveVehicle.model}
                   </h2>
                   <p className="mt-1 text-xs tabular-nums text-foreground-faint">
@@ -105,7 +105,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                     <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-faint">
                       {t.vehicleDetail.tarif}
                     </p>
-                    <p className="mt-1 font-display text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
+                    <p className="mt-1 font-sans text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
                       {formatMAD(liveVehicle.category.basePriceDay)}
                     </p>
                     <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
@@ -145,7 +145,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
             {/* Conditions */}
             <div className="panel mt-5 p-5 sm:p-6">
-              <h3 className="flex items-center gap-2.5 font-display text-[15px] font-bold tracking-[-0.015em] text-foreground">
+              <h3 className="flex items-center gap-2.5 font-heading text-[17px] font-bold tracking-heading text-foreground">
                 <ShieldCheck className="h-[18px] w-[18px] text-ok" strokeWidth={2} /> {t.vehicleDetail.terms}
               </h3>
               <ul className="mt-4 space-y-2.5 text-[13px] text-foreground-soft">

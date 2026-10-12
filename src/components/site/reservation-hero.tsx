@@ -48,7 +48,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
               <span className="h-px w-7 bg-red/60" aria-hidden="true" />
               {t.booking.eyebrow}
             </p>
-            <h1 className="font-display text-[1.75rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-balance text-white sm:text-[2.25rem]">
+            <h1 className="font-display text-page-title font-normal tracking-display text-balance text-white">
               {t.booking.title} · {vehicle.brand} {vehicle.model}
             </h1>
             <p className="mt-3 text-[13.5px] tabular-nums text-ivory/65">

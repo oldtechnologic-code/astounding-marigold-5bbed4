@@ -286,8 +286,8 @@ footer a:hover { color: var(--v2-red); }
 }
 .hero-slider__title {
   margin: 0; max-inline-size: 100%; text-align: start; text-transform: uppercase;
-  font-size: clamp(2rem, 9vw, 3.25rem); font-weight: 800; line-height: 1.02;
-  letter-spacing: -0.03em; text-wrap: balance; color: #fff;
+  font-size: var(--text-display); font-weight: 400; line-height: var(--text-display--line-height);
+  letter-spacing: var(--tracking-display); text-wrap: balance; color: #fff;
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .hero-slider__lower { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
@@ -320,11 +320,9 @@ footer a:hover { color: var(--v2-red); }
 }
 .hero-slider__dot[data-active="true"]::before { background: #fff; transform: scale(1.35); }
 .hero-slider__dot:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 8px; }
-/* Téléphone : 7,6 vw au lieu de 9 vw, sinon « LOUEZ SIMPLEMENT. » ne tient pas
-   sur une ligne et le titre FR passe à 4 lignes (3 maximum demandées). */
-@media (max-width: 639px) {
-  .hero-slider__title { font-size: clamp(1.7rem, 7.6vw, 2.4rem); }
-}
+/* Téléphone : la taille vient de --text-display (36 px à 390 px), Anton étant
+   étroite « LOUEZ SIMPLEMENT. » tient sur une ligne. */
+
 @media (min-width: 640px) {
   .hero-slider { min-block-size: 580px; }
   .hero-slider__content { padding-block-end: calc(3rem + 48px); }

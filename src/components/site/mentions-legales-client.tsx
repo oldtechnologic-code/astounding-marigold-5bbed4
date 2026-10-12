@@ -100,7 +100,7 @@ function LegalSection({
         className="arc-block-title flex items-baseline gap-3 text-[17px] text-foreground sm:text-[18px]"
       >
         <span
-          className="font-display text-[12.5px] font-extrabold tabular-nums text-red-deep"
+          className="font-sans text-[12.5px] font-extrabold tabular-nums text-red-deep"
           aria-hidden="true"
         >
           {number}

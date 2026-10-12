@@ -381,7 +381,7 @@ export function BookingForm({
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
           <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-            <h3 id="step-lieux" className="mb-4 font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
+            <h3 id="step-lieux" className="mb-4 font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
               Lieux de prise et restitution
             </h3>
 
@@ -434,7 +434,7 @@ export function BookingForm({
         {step === 1 && (
           <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 id="step-dates" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
+              <h3 id="step-dates" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
                 Dates et horaires
               </h3>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-gold-deep">
@@ -589,7 +589,7 @@ export function BookingForm({
           <div key="step-vehicule" className={stepClass("space-y-6")}>
             <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-3.5 flex items-center justify-between gap-3">
-                <h3 id="step-vehicle" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
+                <h3 id="step-vehicle" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
                   Véhicule choisi
                 </h3>
                 <Badge tone="accent" dot>Votre choix</Badge>
@@ -601,7 +601,7 @@ export function BookingForm({
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{vehicle.category.name} · {vehicle.year}</p>
-                  <h4 className="mt-1 font-display text-[16px] font-bold leading-tight tracking-[-0.02em] text-foreground">{vehicle.brand} {vehicle.model}</h4>
+                  <h4 className="mt-1 font-heading text-[20px] font-bold leading-tight tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h4>
                   <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{vehicle.transmission === "automatique" ? "Automatique" : "Manuelle"}</span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{vehicle.fuelType}</span>
@@ -613,22 +613,22 @@ export function BookingForm({
               <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-surface-muted/60 p-3 ring-1 ring-border">
                 <div className="text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Tarif journalier</p>
-                  <p className="mt-0.5 font-display text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT) : formatMAD(vehicle.category.basePriceDay)}<span className="text-[10px] font-medium text-foreground-faint"> HT</span></p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT) : formatMAD(vehicle.category.basePriceDay)}<span className="text-[10px] font-medium text-foreground-faint"> HT</span></p>
                 </div>
                 <div className="border-x border-border text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Durée</p>
-                  <p className="mt-0.5 font-display text-[14px] font-bold tnum text-foreground">{price ? `${price.days} j` : "—"}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? `${price.days} j` : "—"}</p>
                 </div>
                 <div className="text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Total TTC</p>
-                  <p className="mt-0.5 font-display text-[14px] font-bold tnum text-red">{price ? formatMAD(price.totalTTC) : "—"}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-red">{price ? formatMAD(price.totalTTC) : "—"}</p>
                 </div>
               </div>
             </section>
 
             <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-4 flex items-center justify-between">
-                <h3 id="step-options" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
+                <h3 id="step-options" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
                   Options
                 </h3>
                 <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-medium text-foreground-faint">Facultatif</span>
@@ -660,7 +660,7 @@ export function BookingForm({
           <div className="space-y-6">
             <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <div className="mb-5 flex items-center justify-between">
-                <h3 id="step-infos" className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground lg:text-base">
+                <h3 id="step-infos" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
                   Vos informations
                 </h3>
                 <span className="text-[11px] font-medium text-foreground-faint">Champs * obligatoires</span>
@@ -755,7 +755,7 @@ export function BookingForm({
             </section>
 
             <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-              <h3 id="step-confirm" className="font-display text-[16px] font-bold tracking-[-0.02em] text-foreground">
+              <h3 id="step-confirm" className="font-heading text-[18px] font-bold tracking-heading text-foreground">
                 Confirmation finale
               </h3>
               <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">Vérifiez votre récapitulatif avant de confirmer. Aucun frais caché.</p>
@@ -795,7 +795,7 @@ export function BookingForm({
                     {price?.totalTTCBeforeDiscount != null && (
                       <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
                     )}
-                    <span className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
+                    <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
                   </span>
                 </div>
               </div>
@@ -863,7 +863,7 @@ export function BookingForm({
               </div>
             </div>
             <div className="p-4">
-              <h2 className="font-display text-[18px] font-bold tracking-[-0.015em] text-foreground">{vehicle.brand} {vehicle.model}</h2>
+              <h2 className="font-heading text-vehicle font-bold tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h2>
               <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{vehicle.transmission === "automatique" ? "Automatique" : "Manuelle"}</span>
                 <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{vehicle.fuelType}</span>
@@ -876,7 +876,7 @@ export function BookingForm({
           {/* Prix transparent — logique exacte existante */}
           <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
             <div className="flex items-center justify-between border-b border-border bg-gradient-to-r from-surface-muted/80 to-gold-soft/40 px-5 py-3">
-              <p className="inline-flex items-center gap-2 font-display text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-gold-deep" />Récapitulatif prix</p>
+              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-gold-deep" />Récapitulatif prix</p>
               {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-red/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
 
@@ -922,7 +922,7 @@ export function BookingForm({
                       {price.totalTTCBeforeDiscount != null && (
                         <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
                       )}
-                      <span className="font-display text-[22px] font-extrabold tracking-[-0.02em] text-red-deep tnum">{formatMAD(price.totalTTC)}</span>
+                      <span className="font-sans text-[22px] font-extrabold tracking-[-0.02em] text-red-deep tnum">{formatMAD(price.totalTTC)}</span>
                     </dd>
                   </div>
                 </dl>

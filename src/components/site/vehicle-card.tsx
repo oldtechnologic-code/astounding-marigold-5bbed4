@@ -146,7 +146,7 @@ export function VehicleImage({
           <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_26%_22%,#ffffff_0,transparent_46%)]" aria-hidden="true" />
           <span className="absolute inset-x-8 top-0 h-px bg-white/10" aria-hidden="true" />
           <div className="relative flex flex-col items-center gap-2">
-            <span className="font-display text-[1.5rem] font-extrabold uppercase leading-none tracking-[0.1em] text-ivory/90">
+            <span className="font-heading text-[1.5rem] font-extrabold uppercase leading-none tracking-[0.06em] text-ivory/90">
               {vehicle.brand.charAt(0)}
               {vehicle.model.charAt(0)}
             </span>

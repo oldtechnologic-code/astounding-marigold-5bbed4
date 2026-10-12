@@ -5,9 +5,9 @@ import "./globals.css";
 import "./refonte.css";
 import "./premium.css";
 import "./premium-v2.css";
-// Une seule famille : Inter (latin) + Tajawal (arabe).
-// (Jost retiré : le wordmark typographique n'existe plus, le lettrage
-//  du logo complet porte seul le nom de marque.)
+// Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
+// Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
+// auto-hébergées par next/font (aucune requête vers Google au runtime).
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -19,6 +19,7 @@ import "@fontsource/tajawal/500.css";
 import "@fontsource/tajawal/700.css";
 import "@fontsource/tajawal/800.css";
 import "@fontsource/tajawal/900.css";
+import { Anton, Barlow_Condensed } from "next/font/google";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
@@ -30,6 +31,19 @@ import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
 import { isDemoMode } from "@/lib/demo-mode";
 import { getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-anton",
+});
+const barlowCondensed = Barlow_Condensed({
+  weight: ["500", "600", "700", "800"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-barlow-condensed",
+});
 
 const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = SITE_URL;
@@ -98,7 +112,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const agency = await getAgencyForLayout();
   return (
-    <html lang="fr" dir="ltr" suppressHydrationWarning>
+    <html lang="fr" dir="ltr" className={`${anton.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
         <I18nProvider>
           <div className="flex min-h-screen flex-col">

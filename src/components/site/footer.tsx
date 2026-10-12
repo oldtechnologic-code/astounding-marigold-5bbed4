@@ -62,7 +62,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 effet décoratif concurrent avec la signature de marque. */}
             <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-background px-3.5 py-1.5 transition-colors duration-300 hover:border-gold/70">
               <span className="h-2 w-2 shrink-0 rounded-full bg-gold-deep" />
-              <span className="font-display text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold-deep">
+              <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold-deep">
                 {isAr ? "تأجير سيارات فاخرة بالمغرب" : "Location de voitures premium au Maroc"}
               </span>
             </div>

@@ -244,12 +244,12 @@ export function Navbar({ agency }: { agency?: Agency }) {
                   aria-current={isActive(l.href) ? "page" : undefined}
                 >
                   <span className="flex min-w-0 items-baseline gap-3.5">
-                    <span className="font-display text-[10.5px] font-bold tabular-nums text-red-lift/70">
+                    <span className="font-sans text-[10.5px] font-bold tabular-nums text-red-lift/70">
                       0{i + 1}
                     </span>
                     <span
                       className={cn(
-                        "truncate font-display text-[21px] font-bold tracking-[-0.02em]",
+                        "truncate font-sans text-[21px] font-bold tracking-[-0.02em]",
                         isActive(l.href) ? "text-ivory" : "text-ivory/85",
                       )}
                     >
