@@ -47,6 +47,14 @@ const TOKENS = {
   graphite: "#101014",
   charcoal: "#1a1a1f",
 
+  // Encre des BOUTONS — valeur exacte de `--color-ink` / `--color-ink-hover`
+  // et de `--btn-solid` / `--btn-solid-hover` dans `globals.css` (#0A0A0A,
+  // #262626). Volontairement distincts de `ink` ci-dessus (#08080a), qui est
+  // le noir littéral des surfaces d'en-tête : la géométrie des boutons ne
+  // doit jamais être vérifiée contre une valeur approchée.
+  "ink-solid": "#0A0A0A",
+  "ink-solid-hover": "#262626",
+
   // Texte
   foreground: "#16151a",
   "foreground-soft": "#4e4b53",
@@ -111,6 +119,17 @@ const PAIRS = [
   ["on-night-soft", "charcoal", 4.5, "texte secondaire sur carte sombre"],
   ["on-night-faint", "charcoal", 4.5, "mention sur carte sombre"],
   ["white", "ink", 4.5, "blanc sur encre"],
+
+  // Hiérarchie des boutons — plein (action principale) / contour (secondaire).
+  // Quatre paires, une par état réellement rendu par `src/app/buttons.css` :
+  //   · plein   : blanc sur #0A0A0A, survol blanc sur #262626 ;
+  //   · contour : texte et bordure #0A0A0A sur blanc — la bordure porte
+  //     l'identification du composant (WCAG 1.4.11), elle est donc testée
+  //     au seuil d'interface de 3:1, pas à celui du texte.
+  ["white", "ink-solid", 4.5, "bouton principal plein : blanc sur encre #0A0A0A"],
+  ["white", "ink-solid-hover", 4.5, "survol du bouton plein : blanc sur #262626"],
+  ["ink-solid", "background", 4.5, "bouton secondaire contour : texte encre sur blanc"],
+  ["ink-solid", "background", 3, "bouton secondaire contour : bordure encre sur blanc (1.4.11)"],
 
   // États
   ["ok", "background", 4.5, "statut disponible"],

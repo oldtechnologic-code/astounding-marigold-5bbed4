@@ -35,7 +35,10 @@ bougent d'un pixel.
 **19,80:1** · blanc sur #262626 **15,13:1** · contour #0A0A0A sur blanc
 **19,80:1** (seuil interface 3:1) · anneau de focus #8B1224 sur blanc
 **9,50:1**. Tout est au-dessus de 4,5:1.
-`node scripts/check-contrast.mjs` → **40/40 paires conformes**.
+`node scripts/check-contrast.mjs` → **44/44 paires conformes** : les quatre
+paires de la hiérarchie (plein #0A0A0A, survol #262626, texte et bordure du
+contour) ont été ajoutées à l'outil, sous les jetons exacts `ink-solid` /
+`ink-solid-hover`.
 
 **Règle appliquée** : un seul bouton noir plein par carte **et** par écran
 visible (l'action principale) ; tout le reste passe en contour.
@@ -150,7 +153,7 @@ node scripts/test/buttons-hierarchy-e2e.mjs
 Captures : `/home/user/verification-boutons/` (accueil à 390 et 360 px,
 page véhicules, rapport JSON chiffré).
 `npx tsc --noEmit` : aucune erreur. `node scripts/check-contrast.mjs` :
-40/40 paires conformes.
+44/44 paires conformes (40 d'origine + les 4 paires des boutons).
 
 ---
 
@@ -176,6 +179,9 @@ page véhicules, rapport JSON chiffré).
 - `src/components/site/pickup-selector.tsx`
 - `src/components/site/contact-form.tsx`
 - `src/components/site/mentions-legales-client.tsx`
+
+**Outillage**
+- `scripts/check-contrast.mjs` (4 paires boutons ajoutées — 40 → 44)
 
 **Styles**
 - `src/app/layout.tsx` (import de `buttons.css` en dernier — un seul ajout)
