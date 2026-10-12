@@ -464,3 +464,61 @@ footer a:hover { color: var(--color-ink); }
 .premium-sticky-bar__cta { border-radius: var(--btn-radius, 12px); }
 .premium-sticky-bar__icon { border-radius: 10px; }
 .premium-sticky-bar__label { font-weight: 600; }
+
+/* ==================================================================
+   NOS VÉHICULES — « La route, c'est nous. » sur la photo de la flotte.
+   · Image : <picture> (mobile 870×1087 / desktop 1447×1087), en
+     position absolue, object-fit: cover — équivalent de
+     background-size: cover, mais chargée en différé (loading="lazy").
+     Jamais de background-attachment: fixed (cassé sur iOS).
+   · Cadrage : mobile 25 % center (calandre + phares), desktop center 60 %.
+   · Voile : dégradé noir 75 % → 92 % + léger vignettage radial.
+     Exception explicite à la règle « pas de dégradés », pour cette
+     section uniquement.
+   · Raccords : fondu de 64 px vers le blanc des sections voisines,
+     en haut et en bas ; le padding (96 / 128 px) garde tout texte
+     hors des fondus.
+   ================================================================== */
+.nos-vehicules { background-color: var(--color-ink); }
+.nos-vehicules__bg,
+.nos-vehicules__img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.nos-vehicules__bg { z-index: -2; }
+.nos-vehicules__img {
+  object-fit: cover;
+  object-position: 25% center;
+}
+@media (min-width: 768px) {
+  .nos-vehicules__img { object-position: center 60%; }
+}
+.nos-vehicules::before,
+.nos-vehicules::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.nos-vehicules::before {
+  background:
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(10, 10, 10, 0.4) 100%),
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.92));
+}
+.nos-vehicules::after {
+  background: linear-gradient(
+    to bottom,
+    var(--color-background) 0,
+    transparent 64px,
+    transparent calc(100% - 64px),
+    var(--color-background) 100%
+  );
+}
+/* Bandeau -10 % : noir semi-transparent, fine bordure or. */
+.nos-vehicules__offer {
+  background-color: rgba(10, 10, 10, 0.6);
+  border-color: rgba(201, 164, 76, 0.7);
+}

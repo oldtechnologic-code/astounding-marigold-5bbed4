@@ -1025,10 +1025,18 @@ function GoldPercent({ text }: { text: string }) {
 }
 
 /**
- * « LA ROUTE, C'EST NOUS. » — photo de la flotte posée directement sur la
- * page (aucun cadre, aucune légende, aucun dégradé), texte à côté sur le
- * fond de la page. La photo est un fichier statique (public/flotte/) ;
- * plaques non retouchées ici.
+ * « LA ROUTE, C'EST NOUS. » — section sombre posée sur la photo de la
+ * flotte (Peugeot 208 au coucher du soleil), en fond plein cadre.
+ *
+ * FOND : <picture> + <img loading="lazy"> (section sous la ligne de
+ * flottaison) — une seule image téléchargée, choisie par media query :
+ * mobile 870×1087 portrait (< 768 px), desktop 1447×1087 (≥ 768 px).
+ * L'image est en position absolue (object-fit: cover) : elle ne réserve
+ * aucune place, donc aucun décalage de mise en page (CLS nul). Voile
+ * dégradé noir 75 % → 92 % + léger vignettage, fondus haut/bas vers le
+ * fond blanc des sections voisines : voir `.nos-vehicules` (premium-v2.css).
+ * Exception explicite et limitée à cette section à la règle « pas de
+ * dégradés » (demande du 12/10/2026).
  *
  * Mobile : photo (4/3) puis texte, gap-6. Desktop (lg) : grille 5 colonnes,
  * photo 3/5 (16/10) et texte 2/5, gap-10, centrés verticalement.
@@ -1040,8 +1048,28 @@ export function SignatureSection() {
   const photoOverlay = t.home.selectionPhotoOverlay;
 
   return (
-    <section className="relative isolate overflow-hidden bg-background">
-      <div className="py-12 md:py-20 relative mx-auto max-w-6xl px-4 md:px-6">
+    <section className="nos-vehicules relative isolate overflow-hidden">
+      {/* Fond décoratif : alt vide + aria-hidden (aucune information). */}
+      <picture className="nos-vehicules__bg" aria-hidden="true">
+        <source
+          media="(min-width: 768px)"
+          srcSet="/images/flotte-208-desktop.webp"
+          type="image/webp"
+          width={1447}
+          height={1087}
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element -- direction artistique par media query, fichiers WebP déjà optimisés */}
+        <img
+          src="/images/flotte-208-mobile.webp"
+          alt=""
+          width={870}
+          height={1087}
+          loading="lazy"
+          decoding="async"
+          className="nos-vehicules__img"
+        />
+      </picture>
+      <div className="relative mx-auto max-w-6xl px-4 py-24 md:px-6 md:py-32">
         <Reveal variant="card">
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
             {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
@@ -1105,27 +1133,29 @@ export function SignatureSection() {
             </div>
 
             <div className="min-w-0 lg:col-span-2">
-              <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
-              <h2 className="arc-section-title mt-2.5 text-foreground">
+              <Eyebrow tone="dark">{t.home.vehiclesEyebrow}</Eyebrow>
+              <h2 className="arc-section-title mt-2.5 text-white">
                 {t.home.vehiclesTitle}
               </h2>
-              <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-foreground-soft">
+              <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-[#d1d1d1]">
                 {t.home.vehiclesSubtitle}
               </p>
-              {/* Prix d'appel du hero : « 300 MAD » porte la signature
-                  (`--color-brand`, graisse forte) — 10,36:1 sur blanc,
-                  largement au-dessus du seuil 3:1 pour un texte de cette
-                  taille. « / jour » reste en texte atténué (`--color-muted-foreground`). */}
+              {/* Prix d'appel : « 300 MAD » en or (`--color-gold`) sur fond
+                  sombre — le bordeaux `--color-brand` n'y tient que ~2:1.
+                  « À partir de » et « / jour » en gris clair #d1d1d1. */}
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-[13px] font-semibold text-foreground-soft">{t.common.from}</span>
-                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-brand">
+                <span className="text-[13px] font-semibold text-[#d1d1d1]">{t.common.from}</span>
+                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-gold">
                   {formatMAD(FLEET_FROM_PRICE)}
                 </span>
-                <span className="text-[13px] font-medium text-muted-foreground">{t.home.fleetCardPerDay}</span>
+                <span className="text-[13px] font-medium text-[#d1d1d1]">{t.home.fleetCardPerDay}</span>
               </p>
+              {/* Contour blanc, fond transparent, rempli blanc au survol :
+                  variante existante `.btn-secondary--on-dark` (buttons.css),
+                  même boîte 52 px / rayon 10 px / focus que `.btn-secondary`. */}
               <Link
                 href="/vehicules"
-                className="btn-secondary group mt-6 w-full whitespace-nowrap sm:w-auto"
+                className="btn-secondary btn-secondary--on-dark group mt-6 w-full whitespace-nowrap sm:w-auto"
               >
                 {t.home.allFleet}
                 <ArrowRight
@@ -1140,7 +1170,7 @@ export function SignatureSection() {
 
         {/* BANDE D'OFFRE — séparée, sous la section */}
         <Reveal variant="card">
-          <p className="mt-6 rounded-2xl bg-ink px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
+          <p className="nos-vehicules__offer mt-6 rounded-2xl border px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
             <GoldPercent text={t.home.offerTitle} />{" "}
             <span className="font-medium text-white">{t.home.offerTerms}</span>
           </p>
