@@ -103,7 +103,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#8B1224",
+  themeColor: "#0A0A0A",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -125,7 +125,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 WhatsApp (52 px + 16 px de bord) ne recouvre jamais la
                 dernière action de la page. Même fond que la page, donc
                 invisible : il n'ajoute que de la hauteur de défilement. */}
-            <div aria-hidden="true" className="h-[90px] shrink-0 bg-background" />
+            <div aria-hidden="true" className="h-[164px] shrink-0 bg-background" />
             <FloatingWhatsApp phone={agency.phone} />
             <script
               type="application/ld+json"

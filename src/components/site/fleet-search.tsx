@@ -590,7 +590,7 @@ function ResultsList({
   return (
     <div>
       <div className="mb-5 flex items-center gap-2">
-        <h3 className="font-heading text-[18px] font-bold tracking-heading text-foreground sm:text-[20px]">Choisissez votre véhicule</h3>
+        <h3 className="font-heading text-[18px] font-extrabold tracking-heading text-foreground sm:text-[20px]">Choisissez votre véhicule</h3>
         <span className="ms-2 inline-flex items-baseline gap-1 text-[12.5px] font-medium text-foreground-soft tnum">
           <strong className="font-sans text-[16px] font-extrabold text-foreground">{shown.length}</strong> {t.fleet.results}
         </span>

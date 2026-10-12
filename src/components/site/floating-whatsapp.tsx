@@ -19,9 +19,9 @@ const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * ne doit jamais coûter un clic.
  *
  * GABARIT — 52 × 52 px (au-dessus de la cible tactile minimale de 44 px),
- * à 16 px du bord droit et à 16 px du bas, quelle que soit la largeur :
+ * à 16 px du bord droit et à 96 px du bas (au-dessus de la barre fixe) :
  * il ne recouvre jamais le bouton principal d'une section. En bas de
- * page, un dégagement de 90 px (voir `app/layout.tsx`) garantit que la
+ * page, un dégagement de 164 px (voir `app/layout.tsx`) garantit que la
  * dernière action peut être amenée au-dessus de lui.
  */
 export function FloatingWhatsApp({ phone }: { phone?: string }) {
@@ -54,8 +54,8 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
         return;
       }
       const rect = consoleEl.getBoundingClientRect();
-      // Bande du bouton : bas de l'écran (bouton 52 px + marge 16 px + air).
-      const bandTop = window.innerHeight - 84;
+      // Bande du bouton : bas de l'écran (96 px + bouton 52 px + air 16 px).
+      const bandTop = window.innerHeight - 164;
       setYields(rect.top < window.innerHeight && rect.bottom > bandTop);
     };
     let raf = 0;
@@ -91,8 +91,8 @@ function FloatingWhatsAppButton({ href, pathname, t }: { href: string; pathname:
         // Le raccourci WhatsApp vit désormais dans la barre fixe mobile :
         // on masque le bouton flottant en doublon sur téléphone.
         isHome
-          ? "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))] max-sm:hidden"
-          : "bottom-[calc(16px_+_env(safe-area-inset-bottom,_0px))]",
+          ? "bottom-[calc(96px_+_env(safe-area-inset-bottom,_0px))] max-sm:hidden"
+          : "bottom-[calc(96px_+_env(safe-area-inset-bottom,_0px))]",
       )}
       style={yields ? { opacity: 0, pointerEvents: "none" } : undefined}
     >

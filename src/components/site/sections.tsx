@@ -849,7 +849,7 @@ export function PromoBanner() {
             {/* Même grammaire typographique que « Où souhaitez-vous
                 récupérer votre voiture ? » (font-display extrabold). */}
             <p
-              className="promo-el mt-2 font-display text-page-title font-normal tracking-display text-on-night"
+              className="promo-el mt-2 font-heading text-page-title font-extrabold tracking-heading text-on-night"
               style={promoDelay(300)}
             >
               <span className="block">{t.promo.titleA}</span>
@@ -936,7 +936,7 @@ export function PromoBanner() {
                 <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
               </div>
               <p
-                className="promo-el mt-3 font-display text-page-title font-normal tracking-display text-on-night"
+                className="promo-el mt-3 font-heading text-page-title font-extrabold tracking-heading text-on-night"
                 style={promoDelay(300)}
               >
                 <span className="block">{t.promo.titleA}</span>
@@ -1007,6 +1007,20 @@ export function PromoBanner() {
 // commercial, pas le tarif d'une catégorie.
 const FLEET_FROM_PRICE = 300;
 
+
+/** Met en or le seul pourcentage (« -10 % », « 10% ») d'un texte, sans le modifier. */
+function GoldPercent({ text }: { text: string }) {
+  const m = text.match(/-?\d+\s?%/);
+  if (!m || m.index === undefined) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, m.index)}
+      <span className="text-gold">{m[0]}</span>
+      {text.slice(m.index + m[0].length)}
+    </>
+  );
+}
+
 /**
  * « LA ROUTE, C'EST NOUS. » — photo de la flotte posée directement sur la
  * page (aucun cadre, aucune légende, aucun dégradé), texte à côté sur le
@@ -1058,7 +1072,7 @@ export function SignatureSection() {
 
             <div className="min-w-0 lg:col-span-2">
               <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
-              <h2 className="mt-2.5 font-heading text-section font-extrabold tracking-heading text-foreground">
+              <h2 className="arc-section-title mt-2.5 text-foreground">
                 {t.home.vehiclesTitle}
               </h2>
               <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-foreground-soft">
@@ -1089,8 +1103,8 @@ export function SignatureSection() {
         {/* BANDE D'OFFRE — séparée, sous la section */}
         <Reveal variant="card">
           <p className="mt-6 rounded-2xl bg-ink px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
-            {t.home.offerTitle}{" "}
-            <span className="font-medium text-white/85">{t.home.offerTerms}</span>
+            <GoldPercent text={t.home.offerTitle} />{" "}
+            <span className="font-medium text-white">{t.home.offerTerms}</span>
           </p>
         </Reveal>
       </div>
