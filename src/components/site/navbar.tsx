@@ -14,6 +14,9 @@ import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
+/** Seuil de défilement de l'en-tête mobile : transparent au-dessus, barre flottante au-delà. */
+const SCROLL_THRESHOLD = 40;
+
 /**
  * Navbar — la barre de marque.
  *
@@ -49,8 +52,14 @@ export function Navbar({ agency }: { agency?: Agency }) {
     [t],
   );
 
+  // Seuil unique (40 px) : un booléen, mis à jour seulement quand il
+  // change. Calculé au montage (rechargement en milieu de page), écouteur
+  // passif retiré au démontage.
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const next = window.scrollY >= SCROLL_THRESHOLD;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -89,9 +98,14 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
   const solid = scrolled || open || forceSolid;
 
+  // Seul l'accueil pose l'en-tête sur une photo plein écran. Ailleurs, la
+  // barre mobile est sombre d'emblée (aucune icône blanche sur fond clair).
+  const overHero = pathname === "/";
+
   return (
     <header
-      className="arc-header fixed inset-x-0 top-0 z-50 pt-safe"
+      className={cn("arc-header fixed inset-x-0 top-0 z-50 pt-safe", scrolled && "is-scrolled")}
+      data-bar={solid || !overHero ? "dark" : "clear"}
       /* Au premier écran, la barre offre au logo toute sa place (80 px
          sur téléphone). Dès que la page défile, elle se resserre : la
          lame d'encre reste une lame, jamais un bloc. Purement visuel —

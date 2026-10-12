@@ -391,9 +391,13 @@ footer a:hover { color: var(--color-ink); }
 
 
 /* ==================================================================
-   EN-TÊTE FLOTTANT (mobile et tablette, < 1024 px) + BOUTONS PRINCIPAUX
-   Styles et positionnement uniquement : le menu, le sélecteur de
-   langue et la navigation gardent leur logique.
+   EN-TÊTE MOBILE (< 1024 px) — deux états, une seule géométrie.
+   · data-bar="clear" (accueil, scrollY < 40) : aucun fond, aucune
+     bordure, aucune ombre ; logo et icônes blancs posés sur la photo.
+   · data-bar="dark" (scrollY ≥ 40, menu ouvert, pages sans hero) :
+     barre flottante d'encre, rayon 20 px, ombre légère.
+   La boîte (top, left/right, hauteur, padding) est IDENTIQUE dans les
+   deux états : seuls fond, ombre et opacité changent — aucun saut.
    ================================================================== */
 @media (max-width: 1023px) {
   :root {
@@ -401,7 +405,8 @@ footer a:hover { color: var(--color-ink); }
        d'air. Pilote tous les paddings et scroll-margin existants. */
     --header-h: 84px;
   }
-  html { scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px); }
+  /* Ancres : hauteur de la barre (10 + 64) + 12 px de marge. */
+  html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 10px + 64px + 12px); }
   .arc-header {
     top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
     left: 12px !important;
@@ -412,17 +417,30 @@ footer a:hover { color: var(--color-ink); }
   .arc-header__rule,
   .arc-header__veil { display: none !important; }
   .arc-header .arc-header__shell {
-    background-color: var(--color-ink) !important;
+    background-color: transparent !important;
     border: 0 !important;
     border-radius: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    opacity: 1;
+    transform: none;
+    transition: opacity 250ms ease, background-color 250ms ease, box-shadow 250ms ease, transform 250ms ease !important;
+  }
+  .arc-header[data-bar="dark"] .arc-header__shell {
+    background-color: var(--color-ink) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
   }
   .arc-header .arc-header__bar {
     height: 64px !important;
     padding-inline: 20px !important;
     gap: 12px;
+  }
+  /* État transparent : ombre portée douce sous le logo et les icônes
+     pour qu'ils restent nets sur n'importe quelle photo. */
+  .arc-header[data-bar="clear"] .arc-lockup__mark--bare img,
+  .arc-header[data-bar="clear"] button[aria-controls="arc-mobile-menu"] {
+    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
   }
   /* Panneau du menu : il s'ouvre sous la barre flottante, pleine largeur. */
   #arc-mobile-menu {
@@ -430,9 +448,63 @@ footer a:hover { color: var(--color-ink); }
     left: 0 !important;
     right: 0 !important;
   }
-  .hero-slider__content {
-    padding-block-start: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 18px);
-  }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .arc-header .arc-header__shell { transition: none !important; }
+}
+
+/* ==================================================================
+   SÉLECTEUR DE LANGUE — deux drapeaux indépendants.
+   ================================================================== */
+.lang-flags {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.lang-flag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  margin: 0;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lang-flag__img {
+  display: block;
+  inline-size: 28px;
+  block-size: 20px;
+  border-radius: 3px;
+  object-fit: cover;
+  opacity: 0.5;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
+  transition: opacity 200ms ease;
+}
+@media (hover: hover) {
+  .lang-flag:not([aria-current="true"]):hover .lang-flag__img { opacity: 0.85; }
+}
+.lang-flag[aria-current="true"] .lang-flag__img {
+  opacity: 1;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+.lang-flags--light .lang-flag[aria-current="true"] .lang-flag__img {
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+.lang-flag:focus-visible,
+.arc-header .lang-flag:focus-visible {
+  outline: 2px solid var(--color-gold) !important;
+  outline-offset: 2px !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-flag__img { transition: none; }
 }
 
 /* Boutons principaux : encre, 52 px, rayon 10 px, graisse 600. */
