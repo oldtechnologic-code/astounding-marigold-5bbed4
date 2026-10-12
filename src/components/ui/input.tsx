@@ -10,7 +10,7 @@ const base = cn(
   "w-full min-w-0 max-w-full rounded-xl border-[1.5px] border-input bg-surface px-3.5 py-2.5 text-sm text-foreground lg:min-h-12 lg:px-4 lg:text-[15px]",
   "placeholder:text-foreground-faint/80 shadow-[inset_0_1px_0_rgba(28,26,22,0.02)]",
   "transition-all duration-150 ease-out outline-none",
-  "focus:border-red focus:ring-[3px] focus:ring-red/15",
+  "focus:border-ink focus:ring-[3px] focus:ring-ink/10",
   "disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-foreground-soft disabled:opacity-70"
 );
 

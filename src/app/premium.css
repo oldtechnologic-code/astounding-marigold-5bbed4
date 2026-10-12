@@ -13,7 +13,7 @@
   --premium-ring: 0 0 0 1px rgba(8, 8, 10, 0.06);
   --premium-shadow-1: 0 1px 2px rgba(8, 8, 10, 0.05), 0 10px 28px -16px rgba(8, 8, 10, 0.18);
   --premium-shadow-2: 0 2px 4px rgba(8, 8, 10, 0.06), 0 28px 56px -24px rgba(8, 8, 10, 0.32);
-  --premium-gold-line: linear-gradient(90deg, transparent, rgba(201, 164, 76, 0.75), transparent);
+  --premium-gold-line: var(--color-border);
 }
 
 /* ---------- Base : rendu typographique plus fin ---------- */
@@ -44,12 +44,12 @@ p {
   letter-spacing: 0;
 }
 ::selection {
-  background: rgba(139, 18, 36, 0.18);
+  background: rgba(10, 10, 10, 0.14);
 }
 
 /* ---------- Focus clavier : visible et homogène ---------- */
 :where(a, button, input, select, textarea, summary):focus-visible {
-  outline: 2px solid #8B1224;
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
   border-radius: 8px;
 }
@@ -80,7 +80,7 @@ p {
 }
 .card-vehicle__media {
   aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, #f4f2ee 0%, #ebe8e1 100%);
+  background: var(--color-surface-muted);
   contain: layout paint;
 }
 .card-vehicle__media img {
@@ -95,7 +95,7 @@ p {
 .vcard__price {
   font-variant-numeric: tabular-nums;
   font-weight: 800;
-  color: var(--color-primary);
+  color: var(--color-ink);
 }
 .vcard__from {
   letter-spacing: 0.08em;
@@ -146,8 +146,8 @@ p {
     box-shadow 0.2s var(--premium-ease);
 }
 .booking-card :where(input, select):focus {
-  border-color: #8B1224;
-  box-shadow: 0 0 0 4px rgba(139, 18, 36, 0.12);
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
 }
 
 /* ---------- Rythme vertical des sections ---------- */

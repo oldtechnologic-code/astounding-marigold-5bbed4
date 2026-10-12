@@ -35,7 +35,7 @@ interface LegalField {
  *  clairement identifiable, jamais confondue avec une valeur publiée. */
 function ToComplete({ label }: { label: string }) {
   return (
-    <span className="inline-flex max-w-full items-center rounded-md border border-dashed border-red/40 bg-red-soft/70 px-2 py-[3px] text-[12px] font-semibold leading-5 text-red-deep">
+    <span className="inline-flex max-w-full items-center rounded-md border border-dashed border-ink/40 bg-surface-muted/70 px-2 py-[3px] text-[12px] font-semibold leading-5 text-ink">
       {label}
     </span>
   );
@@ -61,7 +61,7 @@ function FieldList({ rows, placeholder }: { rows: LegalField[]; placeholder: str
               <a
                 href={row.href}
                 dir={row.ltr ? "ltr" : undefined}
-                className="break-words transition-colors duration-200 hover:text-red-deep"
+                className="break-words transition-colors duration-200 hover:text-ink"
               >
                 {row.value}
               </a>
@@ -100,7 +100,7 @@ function LegalSection({
         className="arc-block-title flex items-baseline gap-3 text-[17px] text-foreground sm:text-[18px]"
       >
         <span
-          className="font-sans text-[12.5px] font-extrabold tabular-nums text-red-deep"
+          className="font-sans text-[12.5px] font-extrabold tabular-nums text-ink"
           aria-hidden="true"
         >
           {number}
@@ -181,7 +181,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
             aria-label={t.legal.breadcrumbA11y}
             className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] font-medium text-foreground-faint"
           >
-            <Link href="/" className="transition-colors duration-200 hover:text-red-deep">
+            <Link href="/" className="transition-colors duration-200 hover:text-ink">
               {t.common.home}
             </Link>
             <ChevronRight
@@ -235,7 +235,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                     className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-surface-muted/30 px-3.5 py-2.5 text-[13px] font-medium leading-6 text-foreground-soft"
                   >
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-red"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-ink"
                       strokeWidth={2}
                       aria-hidden="true"
                     />
@@ -287,7 +287,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                       className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border/80 bg-surface-muted/40 px-4 py-2.5 text-[13px] font-semibold text-foreground transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
                     >
                       <c.icon
-                        className="h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-200 group-hover:text-gold-deep"
+                        className="h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-200 group-hover:text-ink"
                         strokeWidth={1.9}
                         aria-hidden="true"
                       />
@@ -299,7 +299,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                 <div className="mt-6">
                   <Link
                     href="/contact"
-                    className="btn-satin inline-flex h-11 select-none items-center justify-center gap-2 rounded-full px-6 text-[13.5px] font-semibold tracking-[-0.01em] text-white ring-1 ring-gold/40 transition-all duration-200 ease-out hover:ring-gold/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.985]"
+                    className="btn-satin btn-ink inline-flex h-11 select-none items-center justify-center gap-2 rounded-full px-6 text-[13.5px] font-semibold tracking-[-0.01em] text-white ring-1 ring-gold/40 transition-all duration-200 ease-out hover:ring-gold/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.985]"
                   >
                     {t.legal.contactCta}
                     <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />

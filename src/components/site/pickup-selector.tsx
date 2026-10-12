@@ -92,7 +92,7 @@ export function PickupSelector() {
         aria-valuemin={1}
         aria-valuemax={3}
       >
-        <span className="h-1 flex-1 rounded-full bg-red" aria-hidden="true" />
+        <span className="h-1 flex-1 rounded-full bg-ink" aria-hidden="true" />
         <span className="h-1 flex-1 rounded-full bg-border" aria-hidden="true" />
         <span className="h-1 flex-1 rounded-full bg-border" aria-hidden="true" />
       </div>
@@ -100,7 +100,7 @@ export function PickupSelector() {
       {/* 1 — BADGE « ÉTAPE 1 SUR 3 » : la même information, écrite,
           dans le plus petit registre de la charte (bordeaux profond
           sur la teinte `red-soft`, liseré bordeaux). */}
-      <p className="mt-2.5 inline-flex items-center rounded-full border border-red/25 bg-red-soft px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-red-deep">
+      <p className="mt-2.5 inline-flex items-center rounded-full border border-ink/25 bg-surface-muted px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-ink">
         {t.pickupZone.stepBadge}
       </p>
 
@@ -144,12 +144,12 @@ export function PickupSelector() {
                 /* Cible tactile : 44 px minimum, jamais moins. */
                 "group/tab flex min-h-[44px] w-full flex-col items-center justify-center gap-1 rounded-2xl border px-3 py-2.5 text-center",
                 "transition-all duration-200 ease-out",
-                "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/25 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/25 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                 isActive
                   ? /* ÉTAT ACTIF — une teinte, pas un aplat : le bordeaux
                        reste un liseré et un texte, le fond n'est que le
                        voile le plus clair de la charte (red-soft). */
-                    "border-red/45 bg-red-soft text-red-deep shadow-[0_1px_2px_rgba(94,12,24,0.08),0_8px_18px_-14px_rgba(94,12,24,0.45)]"
+                    "border-ink/45 bg-surface-muted text-ink shadow-[0_1px_2px_rgba(10,10,10,0.08),0_8px_18px_-14px_rgba(10,10,10,0.45)]"
                   : "border-border bg-white text-foreground-soft hover:border-gold/55 hover:text-foreground",
               )}
             >
@@ -159,8 +159,8 @@ export function PickupSelector() {
                     className={cn(
                       "h-3.5 w-3.5 shrink-0 transition-colors duration-200",
                       isActive
-                        ? "text-red-deep"
-                        : "text-foreground-faint group-hover/tab:text-gold-deep",
+                        ? "text-ink"
+                        : "text-foreground-faint group-hover/tab:text-ink",
                     )}
                     strokeWidth={2}
                     aria-hidden="true"
@@ -193,7 +193,7 @@ export function PickupSelector() {
         <div
           /* Voile champagne en tête de carte, blanc en bas : la seule
               matière du bloc, et elle ne coûte aucune image. */
-          className="relative overflow-hidden rounded-2xl border border-border bg-gradient-to-b from-gold-soft/45 via-white to-white p-3.5 shadow-[var(--shadow-soft)] sm:p-4"
+          className="relative overflow-hidden rounded-2xl border border-border bg-background p-3.5 shadow-[var(--shadow-soft)] sm:p-4"
         >
           {/* Liseré de signature : la seule trace d'or du bloc, en haut. */}
           <span className="rule-gold absolute inset-x-0 top-0 h-px" aria-hidden="true" />
@@ -203,7 +203,7 @@ export function PickupSelector() {
               poussé en bas par `mt-auto` : le reste se répartit en air,
               jamais en décalage. */}
           <div key={spot?.id} className="pickup-swap flex min-h-[252px] flex-col sm:min-h-[224px]">
-            <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase leading-none tracking-[0.18em] text-red-deep">
+            <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase leading-none tracking-[0.18em] text-ink">
               {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
               {spot?.name}
             </p>
@@ -219,10 +219,10 @@ export function PickupSelector() {
               {spot?.benefits.map((b) => (
                 <li key={b} className="flex items-center gap-2 text-[12.5px] leading-[1.35] text-foreground">
                   <span
-                    className="flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-red-soft ring-1 ring-red/20"
+                    className="flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-surface-muted ring-1 ring-ink/20"
                     aria-hidden="true"
                   >
-                    <Check className="h-2.5 w-2.5 text-red-deep" strokeWidth={3.2} aria-hidden="true" />
+                    <Check className="h-2.5 w-2.5 text-ink" strokeWidth={3.2} aria-hidden="true" />
                   </span>
                   {b}
                 </li>
@@ -238,7 +238,7 @@ export function PickupSelector() {
               <Link
                 href="#reservation"
                 onClick={() => requestPickupPreset(meta?.bookingIndex ?? -1)}
-                className="btn-satin inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="btn-satin btn-ink inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
               >
                 {t.pickupZone.cta}
                 <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />

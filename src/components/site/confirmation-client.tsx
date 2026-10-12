@@ -32,7 +32,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
           </h1>
           <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-7 text-foreground-soft">{t.confirmation.lead}</p>
           <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 shadow-soft">
-            <FileCheck2 className="h-4 w-4 text-red" strokeWidth={2.2} />
+            <FileCheck2 className="h-4 w-4 text-ink" strokeWidth={2.2} />
             <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-foreground-faint">
               {t.confirmation.reference}
             </span>
@@ -94,14 +94,14 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
                 <Phone className="h-4 w-4 shrink-0 text-foreground-faint" />
                 {t.confirmation.question}
               </p>
-              <a href={`tel:${PHONE}`} dir="ltr" className="text-sm font-bold tabular-nums text-foreground transition-colors hover:text-red-deep">
+              <a href={`tel:${PHONE}`} dir="ltr" className="text-sm font-bold tabular-nums text-foreground transition-colors hover:text-ink">
                 {PHONE}
               </a>
             </div>
 
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-surface-muted hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.viewFleet}</Link>
-              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
+              <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-ink/35 h-11 px-5 text-sm w-full sm:w-auto">{t.confirmation.backHome}</Link>
             </div>
           </div>
         ) : (
@@ -131,7 +131,7 @@ function FactLine({
         <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
         {label}
       </dt>
-      <dd className={strong ? "font-sans text-[15px] font-extrabold text-red tnum" : "text-[13.5px] font-semibold text-foreground"}>
+      <dd className={strong ? "font-sans text-[15px] font-extrabold text-ink tnum" : "text-[13.5px] font-semibold text-foreground"}>
         {value}
       </dd>
     </div>
@@ -217,7 +217,7 @@ function PricingDetail({ reservation, selected, t }: { reservation: any; selecte
           {discount?.totalTTCBeforeDiscount != null && (
             <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount)}</s>
           )}
-          <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{formatMAD(reservation.totalTTC)}</span>
+          <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(reservation.totalTTC)}</span>
         </dd>
       </div>
     </dl>

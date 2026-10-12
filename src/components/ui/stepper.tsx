@@ -66,9 +66,9 @@ export function Stepper({
               "flex shrink-0 items-center justify-center rounded-full font-bold transition-colors duration-300",
               compact ? "h-5 w-5 text-[10px] sm:h-7 sm:w-7 sm:text-[11px] lg:h-9 lg:w-9 lg:text-[13px]" : "h-6 w-6 text-[11px] sm:h-7 sm:w-7 lg:h-9 lg:w-9 lg:text-[13px]",
               active
-                ? "arc-step-dot--active bg-red text-white shadow-[0_1px_3px_rgba(140,21,36,0.35)]"
+                ? "arc-step-dot--active bg-ink text-white shadow-[0_1px_3px_rgba(10,10,10,0.35)]"
                 : done
-                  ? "border border-red/40 bg-red-soft text-red"
+                  ? "border border-ink/40 bg-surface-muted text-ink"
                   : "border border-border-strong bg-surface text-foreground-faint",
             )}
             aria-hidden="true"
@@ -83,7 +83,7 @@ export function Stepper({
               <span
                 className={cn(
                   "h-px flex-1 transition-colors duration-500",
-                  i === 0 ? "opacity-0" : done || active ? "bg-red/35" : "bg-border-strong",
+                  i === 0 ? "opacity-0" : done || active ? "bg-ink/35" : "bg-border-strong",
                 )}
                 aria-hidden="true"
               />
@@ -91,7 +91,7 @@ export function Stepper({
                 <button
                   type="button"
                   onClick={() => onSelect?.(i)}
-                  className="mx-1 shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30"
+                  className="mx-1 shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/30"
                   aria-label={`${word} ${i + 1} — ${step.fullLabel ?? step.label}`}
                 >
                   {dot}
@@ -102,7 +102,7 @@ export function Stepper({
               <span
                 className={cn(
                   "h-px flex-1 transition-colors duration-500",
-                  i === last ? "opacity-0" : done ? "bg-red/35" : "bg-border-strong",
+                  i === last ? "opacity-0" : done ? "bg-ink/35" : "bg-border-strong",
                 )}
                 aria-hidden="true"
               />

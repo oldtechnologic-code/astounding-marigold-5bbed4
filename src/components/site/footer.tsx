@@ -62,7 +62,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 effet décoratif concurrent avec la signature de marque. */}
             <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-background px-3.5 py-1.5 transition-colors duration-300 hover:border-gold/70">
               <span className="h-2 w-2 shrink-0 rounded-full bg-gold-deep" />
-              <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.16em] text-gold-deep">
+              <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.16em] text-ink">
                 {isAr ? "تأجير سيارات فاخرة بالمغرب" : "Location de voitures premium au Maroc"}
               </span>
             </div>
@@ -71,11 +71,11 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             <p className="mt-4 max-w-lg text-[13.5px] font-normal leading-relaxed text-foreground-soft sm:text-[14px]">
               {isAr ? (
                 <>
-                  <strong className="font-bold text-foreground">Ahmed Red Cars</strong> خياركم الأول للتميز في تأجير السيارات الفاخرة في <strong className="font-bold text-foreground">المغرب</strong>. تجربة حصرية تجمع بين <span className="font-semibold text-red-deep">الأسطول الحديث</span> والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة.
+                  <strong className="font-bold text-foreground">Ahmed Red Cars</strong> خياركم الأول للتميز في تأجير السيارات الفاخرة في <strong className="font-bold text-foreground">المغرب</strong>. تجربة حصرية تجمع بين <span className="font-semibold text-ink">الأسطول الحديث</span> والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة.
                 </>
               ) : (
                 <>
-                  <strong className="font-bold text-foreground">Ahmed Red Cars</strong> vous garantit l&apos;excellence de la location automobile au <strong className="font-bold text-foreground">Maroc</strong>. Profitez d&apos;une <span className="font-semibold text-red-deep">flotte récente et soignée</span>, d&apos;une réservation instantanée sans intermédiaire, d&apos;une <strong className="font-semibold text-foreground">transparence tarifaire absolue</strong> et d&apos;un accueil personnalisé à Casablanca, Rabat et dans les principaux aéroports du Royaume.
+                  <strong className="font-bold text-foreground">Ahmed Red Cars</strong> vous garantit l&apos;excellence de la location automobile au <strong className="font-bold text-foreground">Maroc</strong>. Profitez d&apos;une <span className="font-semibold text-ink">flotte récente et soignée</span>, d&apos;une réservation instantanée sans intermédiaire, d&apos;une <strong className="font-semibold text-foreground">transparence tarifaire absolue</strong> et d&apos;un accueil personnalisé à Casablanca, Rabat et dans les principaux aéroports du Royaume.
                 </>
               )}
             </p>
@@ -83,25 +83,25 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             {/* Points d'engagement avec touches or champagne */}
             <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <ShieldCheck className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {isAr ? "عقود واضحة وضمان محدد مسبقًا" : "Contrat clair, caution indiquée à l'avance"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <Sparkles className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {isAr ? "تسليم VIP للمطار والفنادق" : "Livraison VIP aéroport & hôtel"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {isAr ? "الأسعار شاملة الضريبة (TVA 20%)" : "Prix TTC (TVA 20 % incluse)"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-gold-deep ring-1 ring-gold/30">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <Clock className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {isAr ? "خدمة ومساعدة 7/7 أيام" : "Assistance & conciergerie 7j/7"}
@@ -138,7 +138,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               grand écran : la colonne reste courte, jamais un vide. */}
           <div className="min-w-0 md:col-span-2 lg:col-span-5">
             <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-red-true" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
               {t.contact.coordinates}
             </h3>
 
@@ -151,14 +151,14 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   rel="noopener noreferrer"
                   className="group flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-gold-deep transition-transform duration-200 group-hover:scale-105">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink transition-transform duration-200 group-hover:scale-105">
                     <MapPin className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
                       {isAr ? "المقر الرئيسي" : "Agence principale"}
                     </p>
-                    <p className="font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-red-deep">
+                    <p className="font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-ink">
                       {address}
                     </p>
                   </div>
@@ -171,14 +171,14 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   href={`tel:${phone}`}
                   className="group flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-gold-deep transition-transform duration-200 group-hover:scale-105">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink transition-transform duration-200 group-hover:scale-105">
                     <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
                       {isAr ? "الهاتف والحجوزات" : "Réservations directes"}
                     </p>
-                    <p dir="ltr" className="font-bold tabular-nums text-foreground transition-colors duration-200 group-hover:text-red-deep">
+                    <p dir="ltr" className="font-bold tabular-nums text-foreground transition-colors duration-200 group-hover:text-ink">
                       {phone}
                     </p>
                   </div>
@@ -191,14 +191,14 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   href={`mailto:${email}`}
                   className="group flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-gold-deep transition-transform duration-200 group-hover:scale-105">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink transition-transform duration-200 group-hover:scale-105">
                     <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
                       {isAr ? "البريد الإلكتروني" : "Courriel"}
                     </p>
-                    <p className="break-all font-semibold text-foreground transition-colors duration-200 group-hover:text-red-deep">
+                    <p className="break-all font-semibold text-foreground transition-colors duration-200 group-hover:text-ink">
                       {email}
                     </p>
                   </div>
@@ -208,7 +208,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               {/* Horaires avec statut live */}
               <li>
                 <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-gold-deep">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink">
                     <Clock className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -249,7 +249,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             </p>
             <Link
               href="/mentions-legales"
-              className="mt-1.5 inline-flex items-center text-[11.5px] font-semibold text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-red-deep hover:decoration-red/45"
+              className="mt-1.5 inline-flex items-center text-[11.5px] font-semibold text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
             >
               {isAr ? "الإشعارات القانونية" : "Mentions légales"}
             </Link>

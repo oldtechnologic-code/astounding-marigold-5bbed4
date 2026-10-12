@@ -250,14 +250,14 @@ export function FleetExplorer({
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-3.5 text-[13px] font-semibold text-foreground transition-colors duration-200 hover:border-red/40 hover:text-red-deep lg:hidden"
+            className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-3.5 text-[13px] font-semibold text-foreground transition-colors duration-200 hover:border-ink/40 hover:text-ink lg:hidden"
             aria-expanded={showFilters}
             aria-controls="arc-fleet-filters"
           >
             <SlidersHorizontal className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             {t.fleet.filters}
             {hasFilters && (
-              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-red px-1 text-[10px] font-bold text-white tnum">
+              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-white tnum">
                 {activeChips.length}
               </span>
             )}
@@ -389,7 +389,7 @@ export function FleetExplorer({
           <button
             type="button"
             onClick={reset}
-            className="mt-6 inline-flex h-11 items-center rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-red/40 hover:text-red-deep"
+            className="mt-6 inline-flex h-11 items-center rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-ink/40 hover:text-ink"
           >
             {t.fleet.reset}
           </button>

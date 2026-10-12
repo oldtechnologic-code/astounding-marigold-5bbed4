@@ -44,8 +44,8 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
         </Link>
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
           <div className="min-w-0">
-            <p className="mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-red-lift">
-              <span className="h-px w-7 bg-red/60" aria-hidden="true" />
+            <p className="mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+              <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
               {t.booking.eyebrow}
             </p>
             <h1 className="font-display text-page-title font-normal tracking-display text-balance text-white">

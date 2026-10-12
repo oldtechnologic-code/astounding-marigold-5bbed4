@@ -61,14 +61,14 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             {t.contact.coordinates}
           </h2>
           <span className="mt-2.5 flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
-            <span className="h-full flex-1 bg-red-true" />
+            <span className="h-full flex-1 bg-ink" />
             <span className="h-full w-1/3 bg-gold/80" />
           </span>
 
           <dl className="mt-4 border-t border-border">
             {rows.map((r) => (
               <div key={r.key} className="group flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-gold/45">
-                <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-300 group-hover:text-gold-deep" strokeWidth={1.8} aria-hidden="true" />
+                <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-300 group-hover:text-ink" strokeWidth={1.8} aria-hidden="true" />
                 <dt className={`w-[4.75rem] shrink-0 pt-0.5 sm:w-[5.5rem] ${labelCls}`}>{r.label}</dt>
                 <dd className="min-w-0 flex-1 text-end text-[13.5px] font-medium leading-6 text-foreground">
                   {"href" in r && r.href ? (
@@ -76,7 +76,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
                       href={r.href}
                       dir={"ltr" in r && r.ltr ? "ltr" : undefined}
                       {...("external" in r && r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="break-words transition-colors duration-200 hover:text-red-deep"
+                      className="break-words transition-colors duration-200 hover:text-ink"
                     >
                       {r.value}
                     </a>
@@ -136,7 +136,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground-soft transition-colors duration-200 hover:text-red-deep"
+                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground-soft transition-colors duration-200 hover:text-ink"
               >
                 {t.contact.openInMaps}
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -162,7 +162,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             {t.contact.sectionTitle}
           </h2>
           <span className="mt-2.5 flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
-            <span className="h-full flex-1 bg-red-true" />
+            <span className="h-full flex-1 bg-ink" />
             <span className="h-full w-1/3 bg-gold/80" />
           </span>
           <p className="mb-4 mt-2.5 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>

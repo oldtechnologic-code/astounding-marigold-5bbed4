@@ -40,7 +40,7 @@ export function ProQuoteForm() {
     "border-hairline-strong bg-white/[0.04] text-ivory",
     "placeholder:text-on-night-faint",
     "shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]",
-    "focus:border-red-lift/60 focus:ring-red-lift/15",
+    "focus:border-gold/60 focus:ring-gold/15",
   );
   const nightLabel = "text-on-night-soft";
 
@@ -243,12 +243,12 @@ export function ProQuoteForm() {
       <button
         type="submit"
         disabled={loading}
-        className="btn-pro inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-ivory transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] disabled:pointer-events-none disabled:opacity-45 sm:w-auto lg:min-h-12 lg:px-6 lg:text-[15px]"
+        className="btn-pro inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-ivory transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] disabled:pointer-events-none disabled:opacity-45 sm:w-auto lg:min-h-12 lg:px-6 lg:text-[15px]"
       >
         {loading ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-red-lift" strokeWidth={2.2} />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-gold" strokeWidth={2.2} />
         ) : (
-          <Send className="h-4 w-4 shrink-0 text-red-lift" strokeWidth={2.2} aria-hidden="true" />
+          <Send className="h-4 w-4 shrink-0 text-gold" strokeWidth={2.2} aria-hidden="true" />
         )}
         {loading ? f.sending : f.submit}
       </button>

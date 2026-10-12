@@ -25,7 +25,7 @@ import brandLogo from "@public/fertugf-transparent.png";
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
 // texte ni logo incrusté (les textes de la photo sont posés en HTML).
 // Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
-import fleetPhoto2026 from "@public/flotte/flotte-2026-a.jpg";
+import peugeot208Photo from "@public/images/peugeot-208-2026.webp";
 import {
   Armchair,
   ArrowRight,
@@ -441,7 +441,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 aria-roledescription="carousel"
                 tabIndex={0}
                 onKeyDown={onKeyDown}
-                className="-mx-4 overflow-hidden rounded-2xl px-4 pb-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/40 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pb-0"
+                className="-mx-4 overflow-hidden rounded-2xl px-4 pb-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pb-0"
               >
                 <div className={cn("flex gap-3 lg:gap-6", !carouselOnDesktop && "lg:justify-center")}>
                   {shown.map((v, i) => (
@@ -473,7 +473,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                     type="button"
                     onClick={scrollPrev}
                     aria-label={t.home.fleetPrev}
-                    className="fleet-arrow absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                    className="fleet-arrow absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/30 lg:flex"
                   >
                     <ChevronLeft className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
                   </button>
@@ -481,7 +481,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                     type="button"
                     onClick={scrollNext}
                     aria-label={t.home.fleetNext}
-                    className="fleet-arrow absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-red hover:bg-red hover:text-white focus-visible:border-red focus-visible:bg-red focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/30 lg:flex"
+                    className="fleet-arrow absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/30 lg:flex"
                   >
                     <ChevronRight className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
                   </button>
@@ -499,9 +499,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   aria-selected={i === selected}
                   aria-label={`${i + 1} / ${snapCount}`}
                   onClick={() => emblaApi?.scrollTo(i)}
-                  className="flex h-11 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-primary/40"
+                  className="flex h-11 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40"
                 >
-                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-primary" : "w-1.5 bg-border-strong"}`} />
+                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-ink" : "w-1.5 bg-border-strong"}`} />
                 </button>
               ))}
             </div>
@@ -514,7 +514,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
             <p className="text-sm font-medium text-foreground-soft">{t.common.noVehicle}</p>
             <Link
               href="/contact"
-              className="mt-4 inline-flex text-sm font-semibold text-red-deep hover:text-red"
+              className="mt-4 inline-flex text-sm font-semibold text-ink hover:text-ink"
             >
               {t.contact.send} <ArrowRight className="rtl-flip h-4 w-4" />
             </Link>
@@ -598,7 +598,7 @@ function ChronoGlyph({ delay = 380 }: { delay?: number }) {
       <path d="M12 2v2.5" />
       <circle cx="12" cy="14" r="8" />
       {/* L'aiguille — le seul élément animé du chrono (balayage unique). */}
-      <g className="promo-hand stroke-red-photo" style={promoDelay(delay)}>
+      <g className="promo-hand stroke-gold" style={promoDelay(delay)}>
         <path d="M12 14l3.4-2.9" />
       </g>
     </svg>
@@ -626,7 +626,7 @@ function CardSlashGlyph({ className, strokeWidth = 2 }: { className?: string; st
       <rect x="2" y="5" width="20" height="14" rx="2.5" />
       <path d="M2 10h20" />
       <path d="M6 15h4" />
-      <path d="M4.2 19.8 19.8 4.2" className="stroke-red-photo" />
+      <path d="M4.2 19.8 19.8 4.2" className="stroke-gold" />
     </svg>
   );
 }
@@ -693,7 +693,7 @@ function PromoStepper({
                 className={cn(
                   "mx-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold tabular-nums sm:h-8 sm:w-8 sm:text-[13px]",
                   active
-                    ? "bg-red text-white shadow-[0_0_0_3px_rgba(239,69,85,0.22),0_8px_18px_-10px_rgba(239,69,85,0.85)]"
+                    ? "bg-ink text-white shadow-[0_0_0_3px_rgba(10,10,10,0.22),0_8px_18px_-10px_rgba(10,10,10,0.85)]"
                     : "border border-white/25 bg-white/[0.05] text-on-night-soft",
                 )}
                 aria-hidden="true"
@@ -757,7 +757,7 @@ function PromoBadges({ labels, mobile = false }: { labels: string[]; mobile?: bo
               className={cn(
                 "shrink-0",
                 mobile ? "h-[17px] w-[17px]" : "h-5 w-5",
-                i === 1 ? "text-red-photo" : "text-white/90",
+                i === 1 ? "text-gold" : "text-white/90",
               )}
               strokeWidth={2}
             />
@@ -860,8 +860,8 @@ export function PromoBanner() {
                   aria-hidden="true"
                   className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
                 >
-                  <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-red-photo/85" />
-                  <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-red-photo/55" />
+                  <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-gold/85" />
+                  <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-gold/55" />
                   <ChronoGlyph />
                 </span>
               </span>
@@ -946,8 +946,8 @@ export function PromoBanner() {
                     aria-hidden="true"
                     className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
                   >
-                    <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-red-photo/85" />
-                    <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-red-photo/55" />
+                    <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-gold/85" />
+                    <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-gold/55" />
                     <ChronoGlyph />
                   </span>
                 </span>
@@ -1026,16 +1026,34 @@ export function SignatureSection() {
       <div className="py-12 md:py-20 relative mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="card">
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
-            <div className="lg:col-span-3">
+            {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
+                vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
               <Image
-                src={fleetPhoto2026}
-                alt={t.home.fleetPhotoAlt}
-                width={1376}
-                height={768}
+                src={peugeot208Photo}
+                alt="Peugeot 208 2026 noire, vue de face"
+                fill
                 sizes="(max-width: 1024px) 100vw, 720px"
                 quality={82}
-                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl lg:aspect-[16/10]"
+                className="object-cover object-center"
               />
+              <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+              <div className="absolute inset-x-0 top-0 p-5 sm:p-6">
+                <h3 className="font-heading text-[30px] font-bold uppercase leading-none tracking-heading text-white sm:text-[36px]">
+                  PEUGEOT 208 2026.
+                </h3>
+                <p className="mt-2 text-[15px] font-medium text-white sm:text-base">
+                  À partir de {FLEET_FROM_PRICE} MAD / jour
+                </p>
+              </div>
+              <div className="absolute inset-x-0 bottom-6 flex justify-center px-4">
+                <Link
+                  href="/vehicules/peugeot-208"
+                  className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full bg-white px-10 text-base font-medium text-ink transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                >
+                  En savoir plus
+                </Link>
+              </div>
             </div>
 
             <div className="min-w-0 lg:col-span-2">
@@ -1048,14 +1066,14 @@ export function SignatureSection() {
               </p>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-foreground-soft">{t.common.from}</span>
-                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-[#8B1224]">
+                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-ink">
                   {formatMAD(FLEET_FROM_PRICE)}
                 </span>
                 <span className="text-[13px] font-medium text-foreground-soft">{t.home.fleetCardPerDay}</span>
               </p>
               <Link
                 href="/vehicules"
-                className="group mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#8B1224] px-6 py-3 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#6F0E1C] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-[#8B1224]/40 focus-visible:ring-offset-2 sm:w-auto"
+                className="group mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-charcoal focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40 focus-visible:ring-offset-2 sm:w-auto"
               >
                 {t.home.allFleet}
                 <ArrowRight
@@ -1070,7 +1088,7 @@ export function SignatureSection() {
 
         {/* BANDE D'OFFRE — séparée, sous la section */}
         <Reveal variant="card">
-          <p className="mt-6 rounded-2xl bg-[#8B1224] px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
+          <p className="mt-6 rounded-2xl bg-ink px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
             {t.home.offerTitle}{" "}
             <span className="font-medium text-white/85">{t.home.offerTerms}</span>
           </p>
@@ -1096,7 +1114,7 @@ function AdvantagePictogram({ Icon, index }: { Icon?: LucideIcon; index: number 
 
       {isRecentCar && (
         <span
-          className="absolute -bottom-1 -right-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-red-deep text-white ring-2 ring-surface"
+          className="absolute -bottom-1 -right-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-ink text-white ring-2 ring-surface"
           aria-hidden="true"
         >
           <Check className="h-2.5 w-2.5" strokeWidth={3} />
@@ -1106,11 +1124,11 @@ function AdvantagePictogram({ Icon, index }: { Icon?: LucideIcon; index: number 
       {isWithoutCreditCard && (
         <>
           <span
-            className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-red-deep/70"
+            className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/70"
             aria-hidden="true"
           />
           <span
-            className="absolute left-1/2 top-1/2 h-[1.5px] w-7 -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-full bg-red-deep/80"
+            className="absolute left-1/2 top-1/2 h-[1.5px] w-7 -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-full bg-ink/80"
             aria-hidden="true"
           />
         </>
@@ -1147,7 +1165,7 @@ export function AdvantagesSection() {
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="arc-block-title text-[1.03rem] text-foreground transition-colors duration-300 group-hover:text-red-deep sm:text-[1.07rem]">
+                    <h3 className="arc-block-title text-[1.03rem] text-foreground transition-colors duration-300 group-hover:text-ink sm:text-[1.07rem]">
                       {a.title}
                     </h3>
                     <p className="mt-1.5 text-[13.5px] leading-[1.6] text-foreground-soft sm:text-[14px]">{a.desc}</p>
@@ -1526,7 +1544,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
             </ul>
             <button
               type="button"
-              className="arc-config__cta btn-satin"
+              className="arc-config__cta btn-satin btn-ink"
               onClick={choose}
               aria-controls="arc-advisor-results"
             >
@@ -1735,7 +1753,7 @@ export function ProSection({
         <Reveal variant="lead" className="min-w-0">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <h2 id="pro-title" className="arc-section-title max-w-2xl text-ivory">
-              {t.pro.titlePre} <span className="text-red-photo">{t.pro.titleAccent}</span>{" "}
+              {t.pro.titlePre} <span className="text-gold">{t.pro.titleAccent}</span>{" "}
               {t.pro.titlePost}
             </h2>
             {/* `arc-lede` écrit en gris clair par défaut : la lame d'encre
@@ -1888,7 +1906,7 @@ export function ProcessSection() {
               />
               <Reveal variant="line" delay={stagger(i)}>
                 <div className="sm:border-t sm:border-border sm:pt-4">
-                  <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-gold-deep">
+                  <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-ink">
                     {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 className="arc-block-title mt-1.5 text-foreground lg:mt-2">{p.title}</h3>
@@ -1950,7 +1968,7 @@ export function FaqSection() {
             <p className="arc-lede mt-2.5">{t.faq.desc}</p>
             <Link
               href="/contact"
-              className="group/faq mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-red-deep transition-colors duration-200 hover:text-red"
+              className="group/faq mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-ink transition-colors duration-200 hover:text-ink"
             >
               {t.contact.send}
               <ArrowUpRight
@@ -2026,7 +2044,6 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.82)_38%,rgba(8,8,10,0.86)_72%,rgba(8,8,10,0.95)_100%)]" />
         {/* Signature rouge de la marque, repeinte AU-DESSUS de la photo :
             la lame garde son halo d'encre malgré le fond photographique. */}
-        <div className="absolute inset-0 bg-[radial-gradient(900px_420px_at_78%_-28%,rgba(140,21,36,0.16),transparent_62%),radial-gradient(700px_380px_at_10%_118%,rgba(140,21,36,0.08),transparent_60%)]" />
       </div>
       {/* Entrée en matière : le blanc de la section précédente se dissout
           sur 24 px — juste de quoi adoucir l'arête. Plus haut, cette
@@ -2075,7 +2092,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                           href={r.href}
                           dir={r.ltr ? "ltr" : undefined}
                           {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="transition-colors hover:text-red-lift"
+                          className="transition-colors hover:text-gold"
                         >
                           {r.value}
                         </a>
@@ -2118,7 +2135,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
               <div className="flex h-full flex-col gap-4">
                 <div className="group relative overflow-hidden rounded-xl border border-hairline-strong bg-charcoal p-4 transition-colors duration-500 hover:border-hairline-gold sm:p-5">
                   <span className="flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
-                    <span className="h-full flex-1 bg-red-lift" />
+                    <span className="h-full flex-1 bg-gold" />
                     <span className="h-full w-1/3 bg-gold-lift/80" />
                   </span>
                   <h3 className="arc-block-title mt-3 text-[16.5px] text-ivory">
@@ -2161,7 +2178,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   </p>
                   <Link
                     href="/vehicules"
-                    className="btn-satin mt-3.5 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red-lift/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
+                    className="btn-satin btn-ink mt-3.5 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
                   >
                     <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                     {t.finalCta.cta}

@@ -391,7 +391,7 @@ export function BookingForm({
                   Lieu de prise en charge *
                 </FieldLabel>
                 <div className="relative group">
-                  <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2.2} aria-hidden="true" />
+                  <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
                   <Select
                     value={pickup}
                     onChange={(e) => { setPickup(e.target.value); setTouched((p) => ({ ...p, pickup: true })); }}
@@ -411,7 +411,7 @@ export function BookingForm({
                   Lieu de restitution *
                 </FieldLabel>
                 <div className="relative group">
-                  <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2.2} aria-hidden="true" />
+                  <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
                   <Select
                     value={dropoff}
                     onChange={(e) => { setDropoff(e.target.value); setTouched((p) => ({ ...p, dropoff: true })); }}
@@ -437,7 +437,7 @@ export function BookingForm({
               <h3 id="step-dates" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
                 Dates et horaires
               </h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-gold-deep">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                 Disponibilité en direct
               </span>
@@ -464,7 +464,7 @@ export function BookingForm({
               </div>
             )}
             {discountMissingLabel && (
-              <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-semibold text-gold-deep">
+              <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-semibold text-ink">
                 <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 {discountMissingLabel}
               </p>
@@ -472,9 +472,9 @@ export function BookingForm({
 
             <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-5 xl:space-y-0">
               {/* Prise en charge — carte alignée date + heure */}
-              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4 lg:p-5">
+              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-ink/40 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red/10 text-[11px] font-bold text-red ring-1 ring-red/20">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-[11px] font-bold text-ink ring-1 ring-ink/20">
                     1
                   </span>
                   <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
@@ -529,7 +529,7 @@ export function BookingForm({
               {/* Restitution — carte alignée date + heure */}
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-ink ring-1 ring-gold/30">
                     2
                   </span>
                   <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
@@ -621,7 +621,7 @@ export function BookingForm({
                 </div>
                 <div className="text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Total TTC</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-red">{price ? formatMAD(price.totalTTC) : "—"}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-ink">{price ? formatMAD(price.totalTTC) : "—"}</p>
                 </div>
               </div>
             </section>
@@ -638,15 +638,15 @@ export function BookingForm({
                 {vehicleOptions.map((o) => {
                   const active = options.includes(o.id);
                   return (
-                    <button type="button" key={o.id} onClick={() => toggleOption(o.id)} aria-pressed={active} className={cn("flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 sm:px-4 lg:min-h-14 lg:px-5 lg:py-3", active ? "border-red/45 bg-red-soft shadow-[inset_0_0_0_1px_rgba(140,21,36,0.15)]" : "border-border bg-surface hover:border-border-strong")}>
+                    <button type="button" key={o.id} onClick={() => toggleOption(o.id)} aria-pressed={active} className={cn("flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 sm:px-4 lg:min-h-14 lg:px-5 lg:py-3", active ? "border-ink/45 bg-surface-muted shadow-[inset_0_0_0_1px_rgba(10,10,10,0.15)]" : "border-border bg-surface hover:border-border-strong")}>
                       <span className="flex min-w-0 items-center gap-3">
-                        <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors", active ? "border-red bg-red text-white" : "border-border-strong bg-surface")} aria-hidden="true">{active && <Check className="h-3 w-3" strokeWidth={3} />}</span>
+                        <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors", active ? "border-ink bg-ink text-white" : "border-border-strong bg-surface")} aria-hidden="true">{active && <Check className="h-3 w-3" strokeWidth={3} />}</span>
                         <span className="min-w-0">
                           <span className={cn("block text-[13.5px] font-semibold leading-snug", active ? "text-foreground" : "text-foreground/85")}>{optionLabel(o.id, t)}</span>
                           {o.description && <span className="mt-0.5 block text-[11px] leading-snug text-foreground-faint">{o.description}</span>}
                         </span>
                       </span>
-                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-bold tabular-nums", active ? "bg-red text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT)}{t.common.jul}</span>
+                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-bold tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT)}{t.common.jul}</span>
                     </button>
                   );
                 })}
@@ -747,7 +747,7 @@ export function BookingForm({
                     <FieldLabel htmlFor="bk-message" className="text-[13px] font-medium">Message <span className="font-normal text-foreground-faint">— {t.booking.optional}</span></FieldLabel>
                     <div className="relative">
                       <FileText className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-foreground-faint" />
-                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-red/60 focus:ring-[3px] focus:ring-red/12 outline-none" />
+                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none" />
                     </div>
                   </div>
                 </div>
@@ -795,7 +795,7 @@ export function BookingForm({
                     {price?.totalTTCBeforeDiscount != null && (
                       <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
                     )}
-                    <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
+                    <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
                   </span>
                 </div>
               </div>
@@ -836,7 +836,7 @@ export function BookingForm({
               variant="primary"
               size="lg"
               onClick={goNext}
-              className="btn-satin h-11 flex-1 rounded-full text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
+              className="btn-satin btn-ink h-11 flex-1 rounded-full text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
             >
               {t.booking.wizard.next}
               <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
@@ -853,7 +853,7 @@ export function BookingForm({
             <div className="relative">
               <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 380px" />
               <div className="absolute left-3 top-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-red px-3 py-1 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(140,21,36,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />Sélectionné</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(10,10,10,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />Sélectionné</span>
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                 <span className="rounded-full border border-gold/40 bg-black/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gold-lift backdrop-blur-md">
@@ -875,8 +875,8 @@ export function BookingForm({
 
           {/* Prix transparent — logique exacte existante */}
           <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
-            <div className="flex items-center justify-between border-b border-border bg-gradient-to-r from-surface-muted/80 to-gold-soft/40 px-5 py-3">
-              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-gold-deep" />Récapitulatif prix</p>
+            <div className="flex items-center justify-between border-b border-border bg-surface-muted px-5 py-3">
+              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />Récapitulatif prix</p>
               {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-red/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
 
@@ -916,19 +916,19 @@ export function BookingForm({
                     <dt className="text-foreground-faint">TVA {(price.tvaRate * 100).toFixed(0)}%</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-gradient-to-r from-transparent via-gold-soft/30 to-gold-soft/50">
+                  <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-surface-muted">
                     <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</dt>
                     <dd className="flex items-baseline gap-2">
                       {price.totalTTCBeforeDiscount != null && (
                         <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
                       )}
-                      <span className="font-sans text-[22px] font-extrabold tracking-[-0.02em] text-red-deep tnum">{formatMAD(price.totalTTC)}</span>
+                      <span className="font-sans text-[22px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC)}</span>
                     </dd>
                   </div>
                 </dl>
 
                 <div className="mt-3.5 rounded-xl border border-border bg-surface-muted px-3.5 py-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-red" />Caution</p>
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />Caution</p>
                   <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount)}</strong> — {t.booking.returned} · Aucun frais caché</p>
                 </div>
 

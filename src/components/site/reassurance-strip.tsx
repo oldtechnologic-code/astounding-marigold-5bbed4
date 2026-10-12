@@ -23,7 +23,7 @@ export function ReassuranceStrip() {
               const Icon = ICONS[i] ?? Receipt;
               return (
                 <li key={label} className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#8B1224]/10 text-[#8B1224]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink/10 text-ink">
                     <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <span className="text-[13px] font-semibold leading-snug text-foreground md:text-[14px]">{label}</span>
