@@ -7,8 +7,9 @@ import { useI18n } from "@/components/site/i18n-provider";
  * Carte de réservation du héros.
  * Enveloppe uniquement : titre, pastille de disponibilité et formulaire
  * existant (`FleetSearchForm`, inchangé : champs, validation, état, appels).
- * Tout l'habillage (verre dépoli, en-tête bordeaux, champs opaques) vit
- * dans `premium-v2.css`, section « Carte de réservation ».
+ * Tout l'habillage (en-tête noir à zellige rouge, bande zellige, double
+ * filet rouge, champs opaques) vit dans `premium-v2.css`, section
+ * « Carte de réservation ».
  */
 export function BookingCard() {
   const { t } = useI18n();
@@ -24,6 +25,9 @@ export function BookingCard() {
           {t.hero.live}
         </p>
       </div>
+      {/* Bande zellige décorative entre l'en-tête et le formulaire :
+          aucune information, invisible pour les lecteurs d'écran. */}
+      <div className="booking-card__band" aria-hidden="true" />
       <FleetSearchForm />
     </div>
   );
