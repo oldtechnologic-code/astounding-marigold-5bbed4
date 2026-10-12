@@ -70,7 +70,7 @@ visible (l'action principale) ; tout le reste passe en contour.
 |---|---|---|---|
 | `src/components/site/sections.tsx` | **« Voir toute la flotte »** (section « Nos véhicules », au-dessus du bandeau « -10 % ») | **Plein** (`btn-main`) — alors que `premium-v2.css` le dessinait déjà en contour, écrasé par l'alias plein | **Contour** 1,5 px encre, 52 px, rayon 12 px |
 | `src/components/site/sections.tsx` | **« Voir toute la flotte »** (section « Notre flotte », sous le bloc Peugeot 208) | **Plein** (`btn-main`) | **Contour** 1,5 px encre, 52 px |
-| `src/components/site/sections.tsx` | **« En savoir plus »** du bloc Peugeot 208 | Plein (`btn-main btn-main--on-dark`) | **Contour blanc**, texte blanc (`btn-secondary--on-dark`) — le bouton est posé sur une **photo sombre** ; survol : fond blanc, texte encre |
+| `src/components/site/sections.tsx` | **« En savoir plus »** du bloc Peugeot 208 | Plein (`btn-main btn-main--on-dark`, puis aplat encre `bg-ink` après la refonte du bloc en PR #296) | **Contour noir**, texte encre, 52 px, rayon 12 px — le bloc est passé en **photo studio sur carte blanche** (#296) : le bouton n'est plus posé sur une photo sombre, le contour encre est donc la bonne variante (le contour blanc `--on-dark` reste réservé aux fonds sombres) ; survol : fond encre, texte blanc |
 | `src/components/site/vehicle-card.tsx` | **« Voir le détail »** des cartes indisponibles (bureau) | Contour 48 px, rayon 12 px, hauteur différente du plein | **Contour 48 px**, rayon 12 px, graisse 600 — **aligné sur les nouvelles valeurs** : les deux variantes de la carte mesurent exactement la même boîte |
 | `src/components/site/vehicle-card.tsx` | **« Voir le détail »** des cartes indisponibles (téléphone) | Contour sans mesures propres (héritait de `border border-ink`) | **Contour 48 px**, rayon 12 px, texte encre (l'ancienne règle mobile forçait `color:#fff`) |
 | `src/components/site/fleet-search.tsx` | **« Modifier la recherche »** | Contour gris 36 px, rayon pilule | **Contour** 1,5 px encre, **52 px**, rayon 12 px |
@@ -103,7 +103,10 @@ visible (l'action principale) ; tout le reste passe en contour.
 
 - **« Réserver » du hero sur photo sombre** : liseré `1px rgba(255,255,255,0.35)`
   posé en `box-shadow inset` — le bouton se détache de la photo et sa boîte ne
-  change pas (aucun décalage de mise en page).
+  change pas (aucun décalage de mise en page). Le **contour blanc**
+  (`.btn-secondary--on-dark`) reste armé pour tout bouton secondaire posé sur
+  une photo sombre : la branche d'intégration a remis le bloc Peugeot 208 sur
+  fond blanc (PR #296), ce bouton-là est donc en **contour noir**.
 - **Carte sans véhicule disponible** : aucun bouton plein ; « Voir le détail »
   en contour. Vérifié sur la flotte réelle : Dacia Logan, Clio 5, i10, 208,
   Mégane, Tucson, Sportage, Classe C, Série 3 et Kangoo → plein ;
