@@ -23,6 +23,13 @@ const TOKENS = {
   "red-true": "#801222",
   "red-soft": "#f6eaec",
 
+  // Signature fine (touches ponctuelles) — alias de `red` / `red-photo`,
+  // repris ici à la valeur exacte de `globals.css` (#8B1224) pour vérifier
+  // les usages ajoutés : filet d'en-tête, mot « Red », prix d'appel,
+  // pastille active du carrousel, anneau de focus des boutons noirs.
+  brand: "#8B1224",
+  "brand-night": "#ef4555",
+
   // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
   gold: "#c9a44c",
   "gold-deep": "#7a5e1e",
@@ -79,6 +86,14 @@ const PAIRS = [
   // ce que `red-lift` ne fait PAS (10,8° — il vire au rose).
   ["red-photo", "ink", 4.5, "signature Ahmed Red Cars sur photo / encre"],
   ["red-photo", "charcoal", 4.5, "signature Ahmed Red Cars sur carton d'encre"],
+
+  // Touches de signature fine (réintroduction du rouge, sans surface)
+  ["brand", "background", 4.5, "mot « Red » / prix d'appel « 300 MAD » : texte sur blanc"],
+  ["brand", "surface-muted", 3, "pastille active du carrousel flotte sur fond clair"],
+  ["brand-night", "ink", 3, "filet de marque sous l'en-tête (élément d'interface) sur encre"],
+  ["brand-night", "charcoal", 3, "eyebrow nuit (bannière « La flotte ») sur carte d'encre"],
+  // L'anneau de focus des boutons noirs (`--color-brand`) se lit sur la
+  // page claire qui les entoure : même paire que le prix d'appel ci-dessus.
 
   // Encre sur clair
   ["foreground", "background", 4.5, "texte principal sur fond de page"],

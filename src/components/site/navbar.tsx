@@ -113,8 +113,12 @@ export function Navbar({ agency }: { agency?: Agency }) {
       data-compact={scrolled && !forceSolid ? "true" : undefined}
     >
       {/* Filet de marque : UNE seule ligne rouge, la signature ARC,
-          visible en permanence en haut de l'écran. */}
-      <div className="arc-header__rule h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
+          visible en permanence en haut de l'écran — à l'état transparent
+          comme au défilement (l'opacité n'est jamais conditionnée à
+          `solid`). L'or reste sur les autres filets du site (pied de
+          page, bannières intérieures, panneau mobile) : seul celui-ci,
+          collé sous la barre, porte le rouge de signature. */}
+      <div className="arc-header__rule h-[2px] w-full rule-brand-night opacity-90" aria-hidden="true" />
 
       {/* Dégradé d'assise : la barre reste lisible quelle que soit la
           scène qui passe dessous, sans jamais devenir un aplat. */}
