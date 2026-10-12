@@ -101,6 +101,14 @@ export interface Dictionary {
     vehiclesTitle: string;
     vehiclesSubtitle: string;
     vehiclesPhotoTitle: string;
+    /** Textes superposés sur la photo de la Peugeot 208 2026. */
+    selectionPhotoOverlay: {
+      brandPrefix: string;
+      brandAccent: string;
+      brandSuffix: string;
+      slogan: string;
+      proofs: string[];
+    };
     offerTitle: string;
     offerTerms: string;
     /** Cadre de présentation de la flotte (photo des véhicules 2026). */
@@ -750,6 +758,17 @@ export const fr: Dictionary = {
     vehiclesTitle: "La route, c'est nous.",
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoTitle: "Notre flotte",
+    selectionPhotoOverlay: {
+      brandPrefix: "AHMED",
+      brandAccent: "RED",
+      brandSuffix: "CARS",
+      slogan: "Des voitures soignées. Un service irréprochable.",
+      proofs: [
+        "Prix TTC affichés d'avance",
+        "Annulation gratuite 24 h",
+        "Assistance WhatsApp 7j/7",
+      ],
+    },
     offerTitle: "-10 % sur votre première réservation.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
     fleetCardPerDay: "/ jour",
@@ -1478,6 +1497,17 @@ export const ar: Dictionary = {
     vehiclesTitle: "الطريق هو نحن.",
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoTitle: "أسطولنا",
+    selectionPhotoOverlay: {
+      brandPrefix: "أحمد",
+      brandAccent: "RED",
+      brandSuffix: "كارز",
+      slogan: "سيارات مُعتنى بها. خدمة لا تشوبها شائبة.",
+      proofs: [
+        "الأسعار شاملة الضريبة ومعلنة مسبقًا",
+        "إلغاء مجاني خلال 24 ساعة",
+        "مساعدة عبر واتساب 7 أيام في الأسبوع",
+      ],
+    },
     offerTitle: "خصم 10% على حجزك الأول.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
     fleetCardPerDay: "/ يوم",

@@ -1036,7 +1036,8 @@ function GoldPercent({ text }: { text: string }) {
  * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
  */
 export function SignatureSection() {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
+  const photoOverlay = t.home.selectionPhotoOverlay;
 
   return (
     <section className="relative isolate overflow-hidden bg-background">
@@ -1046,16 +1047,35 @@ export function SignatureSection() {
             {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
                 vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
             <div className="w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] border border-border bg-white lg:col-span-3">
-              <Image
-                src={peugeot208Studio}
-                alt="Peugeot 208 2026 noire, vue de profil"
-                width={1122}
-                height={1402}
-                loading="lazy"
-                sizes="(max-width: 1024px) 100vw, 720px"
-                quality={82}
-                className="aspect-[4/5] w-full rounded-none object-cover object-bottom shadow-none lg:aspect-[4/3]"
-              />
+              <div className="peugeot-selection-photo">
+                <Image
+                  src={peugeot208Studio}
+                  alt="Peugeot 208 2026 noire, vue de profil"
+                  width={1122}
+                  height={1402}
+                  loading="lazy"
+                  sizes="(max-width: 1024px) 100vw, 720px"
+                  quality={82}
+                  className="peugeot-selection-photo__image aspect-[4/5] w-full rounded-none object-cover object-bottom shadow-none"
+                />
+                <div className="peugeot-selection-photo__overlay" dir={dir}>
+                  <p className="peugeot-selection-photo__brand">
+                    <span>{photoOverlay.brandPrefix}</span>{" "}
+                    <span className="peugeot-selection-photo__brand-accent">{photoOverlay.brandAccent}</span>{" "}
+                    <span>{photoOverlay.brandSuffix}</span>
+                  </p>
+                  <div className="peugeot-selection-photo__lower">
+                    <p className="peugeot-selection-photo__slogan">
+                      {photoOverlay.slogan}
+                    </p>
+                    <ul className="peugeot-selection-photo__proofs">
+                      {photoOverlay.proofs.map((proof) => (
+                        <li key={proof}>{proof}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
               <div className="px-5 pb-6 pt-5 sm:px-6">
                 <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink">
                   <span className="flex items-center" aria-hidden="true">
