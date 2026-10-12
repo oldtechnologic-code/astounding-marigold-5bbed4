@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Button — base shadcn/ui (cva + Slot), charte Ahmed Red Cars.
- * `primary` (alias `default`) = bordeaux plein ; `outline` = contour bordeaux.
+ * `primary` (alias `default`) = encre pleine (#0A0A0A) ; `outline` = contour d'encre.
  * Les variantes historiques (dark, light, outline-light, ghost) et les tailles
  * sm / md / lg restent disponibles pour ne rien casser sur le site.
  * Cibles tactiles : 48 px sur mobile (44 px pour `sm`).
@@ -21,8 +21,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground shadow-xs hover:bg-red-deep",
-        default: "bg-primary text-primary-foreground shadow-xs hover:bg-red-deep",
+        primary: "bg-ink text-white shadow-xs hover:bg-ink-hover",
+        default: "bg-ink text-white shadow-xs hover:bg-ink-hover",
         outline: "border border-ink bg-transparent text-ink hover:bg-ink/[0.05]",
         dark: "bg-graphite text-warm-white hover:bg-charcoal focus-visible:ring-foreground/25",
         light: "border border-black/[0.06] bg-white text-ink hover:bg-warm-white focus-visible:ring-white/60",

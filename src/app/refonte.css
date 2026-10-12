@@ -332,10 +332,10 @@ footer h3 {
   .fleet-section h2.arc-section-title {
     margin-top: 0 !important;
     color: #08080a;
-    font-family: var(--font-display);
-    font-weight: 400;
+    font-family: var(--font-heading);
+    font-weight: 800;
     line-height: 1.02;
-    letter-spacing: var(--tracking-display);
+    letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
 

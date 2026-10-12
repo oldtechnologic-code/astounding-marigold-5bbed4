@@ -398,7 +398,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, pickup: true }))}
                     aria-label={t.booking.pickup}
                     aria-invalid={!!fieldErrors.pickup && touched.pickup}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -418,7 +418,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, dropoff: true }))}
                     aria-label={t.booking.dropoff}
                     aria-invalid={!!fieldErrors.dropoff && touched.dropoff}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/50 focus:ring-[3px] focus:ring-red/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -877,7 +877,7 @@ export function BookingForm({
           <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
             <div className="flex items-center justify-between border-b border-border bg-surface-muted px-5 py-3">
               <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />Récapitulatif prix</p>
-              {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-red/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
+              {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
 
             {available === false ? (

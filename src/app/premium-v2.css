@@ -8,13 +8,10 @@
    ============================================================ */
 
 :root {
-  --v2-red: #8B1224;
-  --v2-red-hi: #9c1a2e;
-  --v2-red-deep: #5e0c18;
   --v2-ink: var(--color-ink);
   --v2-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  --v2-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 22px 44px -22px rgba(94, 12, 24, 0.38);
-  --v2-glow: 0 10px 30px -10px rgba(139, 18, 36, 0.65);
+  --v2-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 22px 44px -22px rgba(10, 10, 10, 0.3);
+  --v2-glow: 0 10px 30px -10px rgba(10, 10, 10, 0.45);
 }
 
 /* ---------- Rythme vertical : sections plus aérées ---------- */
@@ -56,31 +53,33 @@
 .btn-pro,
 .btn-luxe {
   background-image: none !important;
-  background-color: var(--v2-red) !important;
+  background-color: var(--color-ink) !important;
   color: #fff !important;
-  border: 1px solid var(--v2-red) !important;
+  border: 1px solid var(--color-ink) !important;
   border-radius: 12px;
   min-block-size: 44px;
   font-weight: 700;
   letter-spacing: 0.005em;
-  box-shadow: 0 1px 2px rgba(94, 12, 24, 0.25);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25);
   transition: background-color 0.2s var(--v2-ease), border-color 0.2s var(--v2-ease), box-shadow 0.2s var(--v2-ease), transform 0.2s var(--v2-ease);
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-satin:hover, .btn-pro:hover, .btn-luxe:hover {
-    background-color: var(--v2-red-deep) !important;
-    border-color: var(--v2-red-deep) !important;
+    background-color: var(--color-ink-hover) !important;
+    border-color: var(--color-ink-hover) !important;
     transform: translateY(-1px);
-    box-shadow: 0 8px 18px -10px rgba(94, 12, 24, 0.55);
+    box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.5);
   }
 }
-.btn-satin:active, .btn-pro:active, .btn-luxe:active { transform: translateY(0); box-shadow: 0 1px 2px rgba(94, 12, 24, 0.25); }
+.btn-satin:active, .btn-pro:active, .btn-luxe:active { transform: translateY(0); box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25); }
 .btn-satin:focus-visible, .btn-pro:focus-visible, .btn-luxe:focus-visible {
-  outline: 3px solid rgba(139, 18, 36, 0.35);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
+  /* liseré blanc dans l'écart : le focus reste visible sur fond d'encre */
+  box-shadow: 0 0 0 2px #fff;
 }
-/* CTA hors « Réserver » : aplat d'encre. Le bordeaux reste réservé à
-   « Réserver » et au logo. */
+/* Tous les CTA, « Réserver » compris : aplat d'encre. Le bordeaux ne
+   vit plus que dans le logo. */
 .btn-satin.btn-ink {
   background-color: var(--color-ink) !important;
   border-color: var(--color-ink) !important;
@@ -88,12 +87,12 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .btn-satin.btn-ink:hover {
-    background-color: var(--color-charcoal) !important;
-    border-color: var(--color-charcoal) !important;
+    background-color: var(--color-ink-hover) !important;
+    border-color: var(--color-ink-hover) !important;
     box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.5);
   }
 }
-.btn-satin.btn-ink:focus-visible { outline-color: rgba(10, 10, 10, 0.35); }
+.btn-satin.btn-ink:focus-visible { outline-color: var(--color-ink); }
 /* Bouton secondaire : contour, fond transparent */
 .btn-outline, .btn-ghost {
   background: transparent;
@@ -106,7 +105,7 @@
 
 /* ---------- Titres de section : hiérarchie nette + filet signature ---------- */
 .arc-section-title {
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
   line-height: 1.08;
@@ -142,7 +141,7 @@
 @media (hover: hover) and (pointer: fine) {
   .card-vehicle:hover {
     transform: translateY(-6px);
-    border-color: rgba(139, 18, 36, 0.28);
+    border-color: rgba(10, 10, 10, 0.2);
     box-shadow: var(--v2-lift);
   }
   .card-vehicle:hover .card-vehicle__media img { transform: scale(1.045); }
@@ -213,7 +212,7 @@ footer a:hover { color: var(--color-ink); }
   .section-y { padding-block: 3.25rem; }
   .card-vehicle { border-radius: 18px; }
   .booking-card { border-radius: 22px; }
-  a, button { -webkit-tap-highlight-color: rgba(139, 18, 36, 0.15); }
+  a, button { -webkit-tap-highlight-color: rgba(10, 10, 10, 0.12); }
 }
 
 /* ---------- Mouvement réduit ---------- */
