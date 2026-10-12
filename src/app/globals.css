@@ -97,15 +97,15 @@
   --color-warm-white: #fafafa;   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
-  --color-background: #fafaf8;      /* blanc cassé — fond de page ; les cartes restent blanches */
+  --color-background: #ffffff;      /* blanc pur — fond de page et surfaces */
   --color-surface: #ffffff;         /* cartes */
-  --color-surface-muted: #f4f4f5;   /* gris très clair — pastilles, encarts */
-  --color-foreground: #111111;
-  --color-foreground-soft: #4e4b53;   /* 8,55:1 sur blanc — plus de gris pâle */
+  --color-surface-muted: #f5f5f5;   /* zones secondaires : filtres, groupes de contrôles, panneaux (avec parcimonie) */
+  --color-foreground: #171717;
+  --color-foreground-soft: #737373;   /* texte secondaire — 4,74:1 sur blanc */
   --color-foreground-faint: #625e68;  /* 6,32:1 sur blanc */
-  --color-border: #e4e4e7;
-  --color-border-strong: #d4d4d8;
-  --color-input: #d4d4d8;
+  --color-border: #e5e5e5;          /* séparateurs */
+  --color-border-strong: #cbd5e1;   /* bordures des champs et cartes */
+  --color-input: #cbd5e1;
   --color-ring: #8B1224;
 
   /* --- Jetons shadcn/ui (clair uniquement) --- */
@@ -113,14 +113,14 @@
   --color-primary-foreground: #ffffff;
   --color-accent: #E11D2E;            /* rouge vif — usage rare : points, états actifs */
   --color-accent-foreground: #ffffff;
-  --color-muted: #f4f4f5;
-  --color-muted-foreground: #625e68;
-  --color-secondary: #f4f4f5;
-  --color-secondary-foreground: #111111;
+  --color-muted: #f5f5f5;
+  --color-muted-foreground: #737373;
+  --color-secondary: #f5f5f5;
+  --color-secondary-foreground: #171717;
   --color-card: #ffffff;
-  --color-card-foreground: #111111;
+  --color-card-foreground: #171717;
   --color-popover: #ffffff;
-  --color-popover-foreground: #111111;
+  --color-popover-foreground: #171717;
   --color-destructive: #b3121f;
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
