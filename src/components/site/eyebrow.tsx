@@ -26,7 +26,7 @@ export function Eyebrow({
       )}
     >
       <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-        <span className={cn("h-full flex-1", tone === "dark" ? "bg-gold" : "bg-ink")} />
+        <span className={cn("h-full flex-1", "bg-red")} />
         <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
       </span>
       {children}

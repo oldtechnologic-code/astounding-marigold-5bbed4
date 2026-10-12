@@ -501,7 +501,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   onClick={() => emblaApi?.scrollTo(i)}
                   className="flex h-11 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40"
                 >
-                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-ink" : "w-1.5 bg-border-strong"}`} />
+                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-red" : "w-1.5 bg-border"}`} />
                 </button>
               ))}
             </div>
@@ -1042,7 +1042,7 @@ export function SignatureSection() {
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
             {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
                 vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
+            <div className="relative aspect-[4/5] w-full scroll-mt-24 overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
               <Image
                 src={peugeot208Photo}
                 alt="Peugeot 208 2026 noire, vue de face"
@@ -1080,7 +1080,7 @@ export function SignatureSection() {
               </p>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-foreground-soft">{t.common.from}</span>
-                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-ink">
+                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-red">
                   {formatMAD(FLEET_FROM_PRICE)}
                 </span>
                 <span className="text-[13px] font-medium text-foreground-soft">{t.home.fleetCardPerDay}</span>
