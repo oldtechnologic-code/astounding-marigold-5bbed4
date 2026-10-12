@@ -196,7 +196,7 @@ export function HeroSlider() {
 
       <div className="hero-slider__content relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* Titre FIXE : seules les images changent. */}
-        <h1 className="hero-slider__title font-hero">{t.hero.subtitle}</h1>
+        <h1 className="hero-slider__title font-display tracking-display">{t.hero.subtitle}</h1>
 
         <div className="hero-slider__lower">
           <p className="hero-slider__sub">{t.hero.sliderSub}</p>

@@ -17,12 +17,12 @@ export default function NotFound() {
           <span className="h-px w-7 bg-red/60" aria-hidden="true" />
         </p>
         <p
-          className="mt-6 font-display text-[4.5rem] font-extrabold leading-none tracking-[-0.05em] text-white/90 tnum sm:text-[5.5rem]"
+          className="mt-6 font-display text-[4.5rem] font-normal leading-none tracking-display text-white/90 tnum sm:text-[5.5rem]"
           aria-hidden="true"
         >
           404
         </p>
-        <h1 className="mt-4 font-display text-[1.6rem] font-bold tracking-[-0.025em] text-white sm:text-[1.9rem]">
+        <h1 className="mt-4 font-heading text-page-title font-bold tracking-heading text-white">
           Page introuvable
         </h1>
         <p className="mt-3 text-[14.5px] leading-7 text-ivory/60">

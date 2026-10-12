@@ -167,7 +167,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
             />
 
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-display text-[12.5px] font-bold tracking-[0.02em] text-ivory ring-1 ring-gold/35">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-sans text-[12.5px] font-bold tracking-[0.02em] text-ivory ring-1 ring-gold/35">
                 {initials(tm.name)}
               </span>
               <div className="min-w-0">
@@ -182,7 +182,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               </div>
             </div>
 
-            <blockquote className="relative mt-4 font-display text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
+            <blockquote className="relative mt-4 font-sans text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
               « {tm.quote} »
             </blockquote>
 

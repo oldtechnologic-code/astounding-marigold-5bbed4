@@ -37,7 +37,7 @@ export function PageBand({
           </p>
         )}
         <h1
-          className="arc-hero-title arc-title-rise max-w-3xl font-hero text-[2rem] font-black uppercase leading-[1.02] text-balance text-white sm:text-[2.5rem] lg:text-[2.9rem]"
+          className="arc-hero-title arc-title-rise max-w-3xl font-display tracking-display text-page-title font-normal uppercase text-balance text-white"
         >
           {title}
         </h1>

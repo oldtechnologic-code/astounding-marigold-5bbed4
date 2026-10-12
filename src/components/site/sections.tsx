@@ -849,7 +849,7 @@ export function PromoBanner() {
             {/* Même grammaire typographique que « Où souhaitez-vous
                 récupérer votre voiture ? » (font-display extrabold). */}
             <p
-              className="promo-el mt-2 font-display text-[clamp(1.5rem,7vw,1.75rem)] font-extrabold leading-[1.08] tracking-[-0.034em] text-on-night"
+              className="promo-el mt-2 font-display text-page-title font-normal tracking-display text-on-night"
               style={promoDelay(300)}
             >
               <span className="block">{t.promo.titleA}</span>
@@ -936,7 +936,7 @@ export function PromoBanner() {
                 <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
               </div>
               <p
-                className="promo-el mt-3 font-display text-[clamp(2.1rem,3.4vw,2.7rem)] font-extrabold leading-[1.06] tracking-[-0.034em] text-on-night"
+                className="promo-el mt-3 font-display text-page-title font-normal tracking-display text-on-night"
                 style={promoDelay(300)}
               >
                 <span className="block">{t.promo.titleA}</span>
@@ -1040,7 +1040,7 @@ export function SignatureSection() {
 
             <div className="min-w-0 lg:col-span-2">
               <Eyebrow>{t.home.vehiclesEyebrow}</Eyebrow>
-              <h2 className="mt-2.5 font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] text-foreground md:text-4xl">
+              <h2 className="mt-2.5 font-heading text-section font-extrabold tracking-heading text-foreground">
                 {t.home.vehiclesTitle}
               </h2>
               <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-foreground-soft">
@@ -1048,7 +1048,7 @@ export function SignatureSection() {
               </p>
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-foreground-soft">{t.common.from}</span>
-                <span className="tnum font-display text-4xl font-extrabold leading-none tracking-[-0.03em] text-[#8B1224]">
+                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-[#8B1224]">
                   {formatMAD(FLEET_FROM_PRICE)}
                 </span>
                 <span className="text-[13px] font-medium text-foreground-soft">{t.home.fleetCardPerDay}</span>
@@ -1763,7 +1763,7 @@ export function ProSection({
                 <dt className="order-2 text-[11.5px] font-medium leading-4 text-on-night-faint">
                   {stat.label}
                 </dt>
-                <dd className="tnum order-1 font-display text-[26px] font-bold leading-none tracking-[-0.02em] text-ivory sm:text-[30px]">
+                <dd className="tnum order-1 font-heading text-[26px] font-bold leading-none tracking-heading text-ivory sm:text-[30px]">
                   {stat.value}
                 </dd>
               </div>

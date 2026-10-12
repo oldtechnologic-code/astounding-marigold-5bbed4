@@ -27,7 +27,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ok-border bg-ok-bg">
             <CircleCheck className="h-8 w-8 text-ok" strokeWidth={2} />
           </div>
-          <h1 className="mt-6 font-display text-[1.9rem] font-extrabold tracking-[-0.03em] text-foreground sm:text-[2.3rem]">
+          <h1 className="mt-6 font-display text-page-title font-normal tracking-display text-foreground">
             {t.confirmation.title}
           </h1>
           <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-7 text-foreground-soft">{t.confirmation.lead}</p>
@@ -45,7 +45,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
         {reservation ? (
           <div className="mt-12">
             {/* Récapitulatif */}
-            <h2 className="font-display text-[15px] font-bold uppercase tracking-[0.12em] text-foreground/80">
+            <h2 className="font-heading text-[17px] font-bold uppercase tracking-[0.06em] text-foreground/80">
               {t.confirmation.summary}
             </h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
@@ -57,7 +57,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
                   <Car className="h-5 w-5 text-foreground" strokeWidth={1.9} />
                 </span>
                 <div className="min-w-0">
-                  <p className="truncate font-display text-[15.5px] font-bold tracking-[-0.015em] text-foreground">
+                  <p className="truncate font-heading text-[18px] font-bold tracking-heading text-foreground">
                     {reservation.vehicle ? `${reservation.vehicle.brand} ${reservation.vehicle.model}` : t.confirmation.vehicle}
                   </p>
                   <p className="mt-0.5 text-xs text-foreground-faint">
@@ -82,7 +82,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
 
             {/* Détail tarifaire */}
             <div className="panel mt-6 p-6">
-              <p className="font-display text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/70">
+              <p className="font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/70">
                 {t.booking.vehicleHT}
               </p>
               <PricingDetail reservation={reservation} selected={selected} t={t} />
@@ -131,7 +131,7 @@ function FactLine({
         <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
         {label}
       </dt>
-      <dd className={strong ? "font-display text-[15px] font-extrabold text-red tnum" : "text-[13.5px] font-semibold text-foreground"}>
+      <dd className={strong ? "font-sans text-[15px] font-extrabold text-red tnum" : "text-[13.5px] font-semibold text-foreground"}>
         {value}
       </dd>
     </div>
@@ -212,12 +212,12 @@ function PricingDetail({ reservation, selected, t }: { reservation: any; selecte
         <dd className="tabular-nums text-foreground-soft">{formatMAD(reservation.tvaAmount)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
-        <dt className="font-display text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">{t.confirmation.totalTTC}</dt>
+        <dt className="font-sans text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">{t.confirmation.totalTTC}</dt>
         <dd className="flex items-baseline gap-2">
           {discount?.totalTTCBeforeDiscount != null && (
             <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount)}</s>
           )}
-          <span className="font-display text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{formatMAD(reservation.totalTTC)}</span>
+          <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-red tnum">{formatMAD(reservation.totalTTC)}</span>
         </dd>
       </div>
     </dl>

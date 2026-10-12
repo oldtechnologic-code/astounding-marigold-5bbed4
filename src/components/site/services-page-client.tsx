@@ -60,7 +60,7 @@ export function ServicesPageClient() {
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
                 <div className="group relative h-full bg-graphite/95 p-4 transition-colors duration-300 hover:bg-charcoal sm:p-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-display text-[13px] font-extrabold tracking-[0.08em] text-red-lift tnum">
+                    <span className="font-sans text-[13px] font-extrabold tracking-[0.08em] text-red-lift tnum">
                       {bookingProcess[idx]?.step ?? String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-gold/60 transition-transform duration-500 ease-out group-hover:scale-150" aria-hidden="true" />
