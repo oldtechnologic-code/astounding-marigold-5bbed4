@@ -25,7 +25,7 @@ import brandLogo from "@public/fertugf-transparent.png";
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
 // texte ni logo incrusté (les textes de la photo sont posés en HTML).
 // Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
-import fleetPhoto2026 from "@public/flotte/flotte-2026-a.jpg";
+import peugeot208Photo from "@public/images/peugeot-208-2026.webp";
 import {
   Armchair,
   ArrowRight,
@@ -1026,16 +1026,34 @@ export function SignatureSection() {
       <div className="py-12 md:py-20 relative mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="card">
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
-            <div className="lg:col-span-3">
+            {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
+                vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
               <Image
-                src={fleetPhoto2026}
-                alt={t.home.fleetPhotoAlt}
-                width={1376}
-                height={768}
+                src={peugeot208Photo}
+                alt="Peugeot 208 2026 noire, vue de face"
+                fill
                 sizes="(max-width: 1024px) 100vw, 720px"
                 quality={82}
-                className="aspect-[4/3] w-full rounded-3xl object-cover shadow-xl lg:aspect-[16/10]"
+                className="object-cover object-center"
               />
+              <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
+              <div className="absolute inset-x-0 top-0 p-5 sm:p-6">
+                <h3 className="font-heading text-[30px] font-bold uppercase leading-none tracking-heading text-white sm:text-[36px]">
+                  PEUGEOT 208 2026.
+                </h3>
+                <p className="mt-2 text-[15px] font-medium text-white sm:text-base">
+                  À partir de {FLEET_FROM_PRICE} MAD / jour
+                </p>
+              </div>
+              <div className="absolute inset-x-0 bottom-6 flex justify-center px-4">
+                <Link
+                  href="/vehicules/peugeot-208"
+                  className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full bg-white px-10 text-base font-medium text-ink transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                >
+                  En savoir plus
+                </Link>
+              </div>
             </div>
 
             <div className="min-w-0 lg:col-span-2">
