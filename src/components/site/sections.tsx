@@ -1053,7 +1053,7 @@ export function SignatureSection() {
                 height={1402}
                 loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 720px"
-                quality={80}
+                quality={82}
                 className="aspect-[4/5] w-full rounded-none object-cover object-bottom shadow-none lg:aspect-[4/3]"
               />
               <div className="px-5 pb-6 pt-5 sm:px-6">
