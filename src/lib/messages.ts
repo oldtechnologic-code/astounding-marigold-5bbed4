@@ -157,7 +157,11 @@ export interface Dictionary {
    */
   pro: {
     eyebrow: string;
-    /** Titre en trois morceaux : pré + accent rouge + suite. */
+    /** Texte alternatif de la photo d'en-tête de la section Pro. */
+    photoAlt: string;
+    /** Bouton principal d'ancrage vers le formulaire de devis Pro. */
+    cta: string;
+    /** Titre en trois morceaux : pré + accent + suite. */
     titlePre: string;
     titleAccent: string;
     titlePost: string;
@@ -816,7 +820,9 @@ export const fr: Dictionary = {
     ],
   },
   pro: {
-    eyebrow: "Espace Entreprises & Pro",
+    eyebrow: "ESPACE PRO",
+    photoAlt: "Remise de clés pour une flotte professionnelle à Rabat",
+    cta: "Demander un devis Pro",
     titlePre: "Solutions Mobilité",
     titleAccent: "Pro",
     titlePost: "à Rabat",
@@ -861,7 +867,7 @@ export const fr: Dictionary = {
       ],
       message: "Message (optionnel)",
       messagePh: "Catégories de véhicules, lieux de livraison, contraintes…",
-      submit: "Demander un Devis Pro",
+      submit: "Demander un devis Pro",
       sending: "Envoi en cours…",
       sent: "Demande envoyée",
       sentDesc: "Merci {company}. Notre équipe Pro revient vers vous sous 2 h ouvrées.",
@@ -1547,6 +1553,8 @@ export const ar: Dictionary = {
   },
   pro: {
     eyebrow: "فضاء الشركات والمهنيين",
+    photoAlt: "تسليم مفاتيح أسطول مهني بالرباط",
+    cta: "اطلبوا تسعيرة للمهنيين",
     titlePre: "حلول التنقل",
     titleAccent: "للمهنيين",
     titlePost: "بالرباط",

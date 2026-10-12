@@ -20,6 +20,18 @@ import { cn } from "@/lib/utils";
  * même rayon, même focus (halo 3 px), même grammage : seule la matière
  * change, exactement comme `.icon-medal--night`.
  */
+function renderProLabel(label: string) {
+  const starIdx = label.lastIndexOf("*");
+  if (starIdx === -1) return label;
+  return (
+    <>
+      {label.slice(0, starIdx)}
+      <span className="pro-field-asterisk">*</span>
+      {label.slice(starIdx + 1)}
+    </>
+  );
+}
+
 export function ProQuoteForm() {
   const { t } = useI18n();
   const f = t.pro.form;
@@ -35,14 +47,10 @@ export function ProQuoteForm() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
-  // Champs du design system, inversés pour la lame d'encre.
-  const nightField = cn(
-    "border-hairline-strong bg-white/[0.04] text-ivory",
-    "placeholder:text-on-night-faint",
-    "shadow-[inset_0_1px_0_rgba(255,255,255,0.03)]",
-    "focus:border-gold/60 focus:ring-gold/15",
-  );
-  const nightLabel = "text-on-night-soft";
+  // Champs exclusifs de la section Pro : fond #1A1A1A, bordure 1px #3A3A3A,
+  // rayon 10px, hauteur 52px, texte blanc, placeholder #8A8A8A, focus or.
+  const nightField = "pro-field";
+  const nightLabel = "pro-field-label";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -78,13 +86,13 @@ export function ProQuoteForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-center rounded-2xl border border-hairline-gold bg-white/[0.03] px-6 py-12 text-center"
+        className="flex flex-col items-center border border-[#2A2A2A] bg-[#1A1A1A] px-6 py-12 text-center"
       >
-        <CircleCheck className="h-10 w-10 text-gold-lift" strokeWidth={1.8} />
-        <h3 className="mt-4 font-heading text-lg font-bold tracking-heading text-ivory">
+        <CircleCheck className="h-10 w-10 text-gold" strokeWidth={1.8} />
+        <h3 className="mt-4 font-heading text-lg font-bold tracking-heading text-white">
           {f.sent}
         </h3>
-        <p className="mt-2 max-w-sm text-[13px] leading-6 text-on-night-soft">
+        <p className="mt-2 max-w-sm text-[13px] leading-6 text-[#A3A3A3]">
           {f.sentDesc.replace("{company}", company)}
         </p>
       </div>
@@ -92,15 +100,15 @@ export function ProQuoteForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3.5 lg:space-y-5">
-      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:gap-x-5 lg:gap-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-x-5 lg:gap-y-4">
         <div className="sm:col-span-2">
           <FieldLabel htmlFor="pro-company" className={nightLabel}>
-            {f.company}
+            {renderProLabel(f.company)}
           </FieldLabel>
           <div className="relative">
             <Building2
-              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-on-night-faint"
+              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8A8A]"
               strokeWidth={1.8}
               aria-hidden="true"
             />
@@ -120,7 +128,7 @@ export function ProQuoteForm() {
 
         <div className="sm:col-span-2">
           <FieldLabel htmlFor="pro-contact" className={nightLabel}>
-            {f.contactName}
+            {renderProLabel(f.contactName)}
           </FieldLabel>
           <Input
             id="pro-contact"
@@ -137,7 +145,7 @@ export function ProQuoteForm() {
 
         <div>
           <FieldLabel htmlFor="pro-phone" className={nightLabel}>
-            {f.phone}
+            {renderProLabel(f.phone)}
           </FieldLabel>
           <Input
             id="pro-phone"
@@ -156,7 +164,7 @@ export function ProQuoteForm() {
 
         <div>
           <FieldLabel htmlFor="pro-email" className={nightLabel}>
-            {f.email}
+            {renderProLabel(f.email)}
           </FieldLabel>
           <Input
             id="pro-email"
@@ -173,7 +181,7 @@ export function ProQuoteForm() {
 
         <div>
           <FieldLabel htmlFor="pro-fleet" className={nightLabel}>
-            {f.fleetSize}
+            {renderProLabel(f.fleetSize)}
           </FieldLabel>
           <Input
             id="pro-fleet"
@@ -191,7 +199,7 @@ export function ProQuoteForm() {
 
         <div>
           <FieldLabel htmlFor="pro-duration" className={nightLabel}>
-            {f.duration}
+            {renderProLabel(f.duration)}
           </FieldLabel>
           <Select
             id="pro-duration"
@@ -202,11 +210,11 @@ export function ProQuoteForm() {
             required
             aria-label={f.duration}
           >
-            <option value="" disabled className="bg-white text-foreground">
+            <option value="" disabled className="bg-[#1A1A1A] text-[#8A8A8A]">
               {f.durationPh}
             </option>
             {f.durations.map((d) => (
-              <option key={d.value} value={d.value} className="bg-white text-foreground">
+              <option key={d.value} value={d.value} className="bg-[#1A1A1A] text-white">
                 {d.label}
               </option>
             ))}
@@ -216,7 +224,7 @@ export function ProQuoteForm() {
 
       <div>
         <FieldLabel htmlFor="pro-message" className={nightLabel}>
-          {f.message}
+          {renderProLabel(f.message)}
         </FieldLabel>
         <Textarea
           id="pro-message"
@@ -225,30 +233,29 @@ export function ProQuoteForm() {
           maxLength={2000}
           placeholder={f.messagePh}
           rows={3}
-          className={cn(nightField, "min-h-[84px]")}
+          className={cn(nightField, "min-h-[96px]")}
         />
       </div>
 
       {error && (
         <p
           role="alert"
-          className="flex items-center gap-2 rounded-lg border border-red-lift/35 bg-red-lift/10 px-4 py-3 text-[13px] font-medium text-red-lift"
+          className="flex items-center gap-2 rounded-[10px] border border-[var(--color-gold)] bg-[#1A1A1A] px-4 py-3 text-[13px] font-medium text-white"
         >
-          <TriangleAlert className="h-4 w-4 shrink-0" strokeWidth={2} /> {error}
+          <TriangleAlert className="h-4 w-4 shrink-0 text-[var(--color-gold)]" strokeWidth={2} /> {error}
         </p>
       )}
 
-      {/* CTA différencié : anthracite + liseré et icône bordeaux levé —
-          jamais le satin rouge des CTA grand public (`btn-satin`). */}
+      {/* Bouton d'envoi : fond blanc, texte --color-ink, même style que le bouton principal. */}
       <button
         type="submit"
         disabled={loading}
-        className="btn-pro inline-flex min-h-[44px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 py-2.5 text-[13.5px] font-semibold tracking-[-0.01em] text-ivory transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] disabled:pointer-events-none disabled:opacity-45 sm:w-auto lg:min-h-12 lg:px-6 lg:text-[15px]"
+        className="pro-btn-primary"
       >
         {loading ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-gold" strokeWidth={2.2} />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--color-ink)]" strokeWidth={2.2} />
         ) : (
-          <Send className="h-4 w-4 shrink-0 text-gold" strokeWidth={2.2} aria-hidden="true" />
+          <Send className="h-4 w-4 shrink-0 text-[var(--color-ink)]" strokeWidth={2.2} aria-hidden="true" />
         )}
         {loading ? f.sending : f.submit}
       </button>

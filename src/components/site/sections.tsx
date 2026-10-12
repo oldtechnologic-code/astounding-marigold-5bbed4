@@ -1787,136 +1787,140 @@ export function ProSection({
   const whatsappMessage = encodeURIComponent(t.pro.form.whatsappMsg);
 
   const stats = [
-    // « +50 entreprises » retiré : chiffre non vérifiable (placeholder).
-    { value: fleetCount > 0 ? String(fleetCount) : "—", label: t.pro.stats.fleetLabel },
+    { value: fleetCount > 0 ? String(fleetCount) : "11", label: t.pro.stats.fleetLabel },
     { value: t.pro.stats.responseValue, label: t.pro.stats.responseLabel },
   ];
+
+  const handleScrollToForm = (e: ReactMouseEvent<HTMLAnchorElement>) => {
+    const formEl = document.getElementById("pro-quote-form");
+    if (!formEl) return;
+    e.preventDefault();
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    formEl.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    if (window.location.hash !== "#pro-quote-form") {
+      window.history.replaceState(null, "", "#pro-quote-form");
+    }
+    const firstInput = formEl.querySelector<HTMLElement>("input, select, textarea");
+    firstInput?.focus({ preventScroll: true });
+  };
 
   return (
     <section
       id="pro"
       aria-labelledby="pro-title"
-      className="band-pro py-12 md:py-20 relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-on-night"
+      className="band-pro pro-section relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-white"
     >
-      {/* Entrée de lame : le filet champagne qui encadre les surfaces
-          d'encre du site (voir la conclusion de page). */}
-      <div className="rule-gold rule-gold--night absolute inset-x-0 top-0 h-px w-full" aria-hidden="true" />
-      <div className="relative mx-auto max-w-6xl px-4 md:px-6">
+      {/* 1. Photo d'en-tête pleine largeur, sans voile ni filtre, filet 2px or en bas */}
+      <div className="pro-section__photo-wrap">
+        <Image
+          src="/contact-remise-cles.jpg"
+          alt={t.pro.photoAlt}
+          width={2688}
+          height={1536}
+          quality={82}
+          sizes="100vw"
+          className="pro-section__photo"
+        />
+      </div>
+
+      {/* Bloc titre sous la photo, sur fond sombre, padding 24px */}
+      <div className="mx-auto max-w-6xl">
         <Reveal variant="lead" className="min-w-0">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <h2 id="pro-title" className="arc-section-title max-w-2xl text-ivory">
-              {t.pro.titlePre} <span className="text-gold">{t.pro.titleAccent}</span>{" "}
-              {t.pro.titlePost}
+          <div className="pro-section__header">
+            <p className="pro-section__eyebrow">
+              <span className="pro-section__eyebrow-rule" aria-hidden="true">
+                <span className="pro-section__eyebrow-brand" />
+                <span className="pro-section__eyebrow-gold" />
+              </span>
+              <span>{t.pro.eyebrow}</span>
+            </p>
+            <h2 id="pro-title" className="pro-section__title arc-section-title">
+              {t.pro.titlePre} {t.pro.titleAccent} {t.pro.titlePost}
             </h2>
-            {/* `arc-lede` écrit en gris clair par défaut : la lame d'encre
-                impose son équivalent de nuit (`text-on-night-soft`), comme
-                la conclusion de page. */}
-            <p className="arc-lede text-on-night-soft sm:mb-1 sm:max-w-sm sm:text-end">
+            <p className="pro-section__lede">
               {t.pro.lede}
             </p>
           </div>
 
-          {/* ————— PREUVE SOCIALE B2B ————— la ligne de chiffres clés,
-              entre filets clairs. Le nombre de véhicules est calculé en
-              direct depuis la flotte réelle. */}
-          <dl className="mt-6 grid grid-cols-1 gap-x-8 gap-y-4 border-y border-hairline py-4 sm:grid-cols-2">
-            {stats.map((stat, i) => (
-              <div
-                key={stat.label}
-                className={cn(
-                  "flex flex-col gap-1",
-                  i > 0 && "sm:border-s sm:border-hairline sm:ps-8",
-                )}
-              >
-                {/* `dt` précède `dd` dans le source (spec) ; l'ordre VISUEL
-                    est porté par order-1 / order-2 : la valeur au-dessus. */}
-                <dt className="order-2 text-[11.5px] font-medium leading-4 text-on-night-faint">
-                  {stat.label}
-                </dt>
-                <dd className="tnum order-1 font-heading text-[26px] font-bold leading-none tracking-heading text-ivory sm:text-[30px]">
-                  {stat.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          {/* 2. Chiffres clés : deux colonnes sur une seule ligne, filet vertical 1px #2A2A2A */}
+          <div className="px-6">
+            <dl className="pro-section__stats">
+              {stats.map((stat, i) => (
+                <div
+                  key={stat.label}
+                  className={cn(
+                    "pro-section__stat",
+                    i > 0 && "pro-section__stat--divider",
+                  )}
+                >
+                  <dt className="pro-section__stat-label order-2">
+                    {stat.label}
+                  </dt>
+                  <dd className="pro-section__stat-value tnum order-1">
+                    {stat.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </Reveal>
 
-        {/* ————— BÉNÉFICES + FORMULAIRE ————— deux colonnes sur desktop :
-            les arguments à gauche (la facturation centralisée EN TÊTE),
-            le devis à droite. Sur mobile : arguments, puis formulaire. */}
-        <div className="section-gap grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10">
-          <div className="flex min-w-0 flex-col gap-3">
-            {t.pro.benefits.map((benefit, i) => {
-              const Icon = PRO_BENEFIT_ICONS[i] ?? FileText;
-              return (
-                <Reveal key={benefit.title} variant="card" delay={stagger(i)} className="min-w-0">
-                  <article
-                    className={cn(
-                      "group relative flex h-full items-start gap-3.5 overflow-hidden rounded-2xl border bg-white/[0.03] p-4 transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-hairline-gold sm:p-5",
-                      // L'argument comptable ouvre le bal : filet champagne
-                      // au repos pour le distinguer des deux suivants.
-                      i === 0 ? "border-hairline-gold" : "border-hairline",
-                    )}
-                  >
-                    <span
-                      className="icon-medal--night h-11 w-11 shrink-0 transition-transform duration-500 ease-out group-hover:-translate-y-0.5"
-                      aria-hidden="true"
-                    >
-                      <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="arc-block-title text-ivory transition-colors duration-300 group-hover:text-gold-lift">
-                        {benefit.title}
-                      </h3>
-                      <p className="mt-1.5 text-[13.5px] leading-[1.6] text-on-night-soft">
-                        {benefit.desc}
-                      </p>
+        {/* 3. Trois avantages + 4. Boutons + 5. Formulaire de devis */}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:px-6 lg:pb-12">
+          <div className="flex min-w-0 flex-col px-6 pb-6 lg:px-0 lg:pb-0">
+            <div className="pro-section__benefits">
+              {t.pro.benefits.map((benefit, i) => {
+                const Icon = PRO_BENEFIT_ICONS[i] ?? FileText;
+                return (
+                  <Reveal key={benefit.title} variant="card" delay={stagger(i)} className="min-w-0">
+                    <div className="pro-section__benefit">
+                      <Icon
+                        className="pro-section__benefit-icon"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <h3 className="pro-section__benefit-title arc-block-title">
+                          {benefit.title}
+                        </h3>
+                        <p className="pro-section__benefit-desc">
+                          {benefit.desc}
+                        </p>
+                      </div>
                     </div>
-                    <span
-                      className="rule-gold absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                      aria-hidden="true"
-                    />
-                  </article>
-                </Reveal>
-              );
-            })}
+                  </Reveal>
+                );
+              })}
+            </div>
 
-            {/* Réassurance + issue de secours WhatsApp : le B2B marocain
-                se traite aussi par messagerie. */}
-            <Reveal variant="line" delay={stagger(3)} className="mt-auto min-w-0 pt-2">
-              <ul className="space-y-2">
-                {t.pro.reassurance.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 text-[13px] font-medium text-on-night-soft"
-                  >
-                    <Check
-                      className="h-3.5 w-3.5 shrink-0 text-gold-lift"
-                      strokeWidth={2.6}
-                      aria-hidden="true"
-                    />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            <Reveal variant="line" delay={stagger(3)} className="pro-section__actions">
+              <a
+                href="#pro-quote-form"
+                onClick={handleScrollToForm}
+                className="pro-btn-primary"
+              >
+                {t.pro.cta}
+              </a>
               <a
                 href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.04] px-4 text-[13px] font-semibold text-ivory/85 transition-colors duration-300 hover:border-white/20 hover:text-ivory"
+                className="pro-btn-whatsapp"
               >
-                <WhatsAppGlyph className="h-3.5 w-3.5 shrink-0" />
+                <WhatsAppGlyph className="h-4 w-4 shrink-0" />
                 {t.pro.form.orWhatsapp}
               </a>
             </Reveal>
           </div>
 
-          {/* ————— MINI-FORMULAIRE DE DEVIS ————— envoi par email via
-              /api/public/quote-pro (aucun stockage en base). */}
+          {/* 5. Formulaire de devis — conteneur #121212, padding 24px, coins à 0 */}
           <Reveal variant="card" delay={stagger(4)} className="min-w-0">
-            <div className="h-full rounded-2xl border border-hairline-strong bg-charcoal/60 p-4 sm:p-6">
-              <h3 className="arc-block-title text-[17px] text-ivory">{t.pro.formTitle}</h3>
-              <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">{t.pro.formDesc}</p>
+            <div
+              id="pro-quote-form"
+              className="pro-form-container scroll-mt-[calc(var(--header-h)+1rem)]"
+            >
+              <h3 className="arc-block-title text-[18px] text-white">{t.pro.formTitle}</h3>
+              <p className="mt-1.5 text-[13px] leading-6 text-[#A3A3A3]">{t.pro.formDesc}</p>
               <div className="mt-5">
                 <ProQuoteForm />
               </div>
