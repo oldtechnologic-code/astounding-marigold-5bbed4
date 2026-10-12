@@ -100,7 +100,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
     >
       {/* Filet de marque : UNE seule ligne rouge, la signature ARC,
           visible en permanence en haut de l'écran. */}
-      <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
+      <div className="arc-header__rule h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
 
       {/* Dégradé d'assise : la barre reste lisible quelle que soit la
           scène qui passe dessous, sans jamais devenir un aplat. */}
@@ -113,7 +113,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
       />
       <div
         className={cn(
-          "transition-colors duration-300",
+          "arc-header__shell transition-colors duration-300",
           solid
             ? "border-b border-white/[0.07] bg-ink/[0.94] backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
@@ -270,7 +270,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
                 {t.hero.geo}
               </p>
-              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-gold h-12 px-7 text-[15px] sm:h-13 w-full ring-1 ring-gold/40 shadow-[0_4px_16px_-4px_rgba(201,164,76,0.35)]">
+              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin btn-main btn-main--on-dark text-white px-7 text-[15px] w-full">
                 <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                 {t.nav.book}
               </Link>

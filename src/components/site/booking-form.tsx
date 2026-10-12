@@ -836,7 +836,7 @@ export function BookingForm({
               variant="primary"
               size="lg"
               onClick={goNext}
-              className="btn-satin btn-ink h-11 flex-1 rounded-full text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
+              className="btn-satin btn-ink btn-main flex-1 text-[14px] tracking-[-0.01em] sm:text-[15px]"
             >
               {t.booking.wizard.next}
               <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />

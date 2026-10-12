@@ -425,7 +425,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {t.common.fleetPreviewDesc}
               </p>
             </div>
-            <Link href="/vehicules" className="fleet-section__all fleet-head__link">
+            <Link href="/vehicules" className="fleet-section__all fleet-head__link btn-main">
               {t.home.allFleet}
               <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} />
             </Link>
@@ -1042,7 +1042,7 @@ export function SignatureSection() {
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
             {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
                 vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
-            <div className="relative aspect-[4/5] w-full scroll-mt-24 overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
+            <div className="relative aspect-[4/5] w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
               <Image
                 src={peugeot208Photo}
                 alt="Peugeot 208 2026 noire, vue de face"
@@ -1063,7 +1063,7 @@ export function SignatureSection() {
               <div className="absolute inset-x-0 bottom-6 flex justify-center px-4">
                 <Link
                   href="/vehicules/peugeot-208"
-                  className="inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full bg-white px-10 text-base font-medium text-ink transition-colors duration-200 hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  className="btn-main btn-main--on-dark whitespace-nowrap px-10 text-base"
                 >
                   En savoir plus
                 </Link>
@@ -1087,7 +1087,7 @@ export function SignatureSection() {
               </p>
               <Link
                 href="/vehicules"
-                className="group mt-6 inline-flex min-h-[48px] w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-ink px-6 py-3 text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-charcoal focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40 focus-visible:ring-offset-2 sm:w-auto"
+                className="btn-main group mt-6 w-full whitespace-nowrap px-6 text-[14.5px] sm:w-auto"
               >
                 {t.home.allFleet}
                 <ArrowRight
