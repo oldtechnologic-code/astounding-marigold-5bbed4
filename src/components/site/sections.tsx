@@ -25,7 +25,7 @@ import brandLogo from "@public/fertugf-transparent.png";
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
 // texte ni logo incrusté (les textes de la photo sont posés en HTML).
 // Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
-import peugeot208Photo from "@public/images/peugeot-208-2026.webp";
+import peugeot208Studio from "@public/images/peugeot-208-studio.webp";
 import {
   Armchair,
   ArrowRight,
@@ -1045,28 +1045,34 @@ export function SignatureSection() {
           <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
             {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
                 vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
-            <div className="relative aspect-[4/5] w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] overflow-hidden rounded-3xl shadow-xl lg:col-span-3 lg:aspect-[4/3]">
+            <div className="w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] border border-border bg-white lg:col-span-3">
               <Image
-                src={peugeot208Photo}
-                alt="Peugeot 208 2026 noire, vue de face"
-                fill
+                src={peugeot208Studio}
+                alt="Peugeot 208 2026 noire, vue de profil"
+                width={1122}
+                height={1402}
+                loading="lazy"
                 sizes="(max-width: 1024px) 100vw, 720px"
-                quality={82}
-                className="object-cover object-center"
+                quality={80}
+                className="aspect-[4/5] w-full rounded-none object-cover object-bottom shadow-none lg:aspect-[4/3]"
               />
-              <div className="absolute inset-0 bg-black/55" aria-hidden="true" />
-              <div className="absolute inset-x-0 top-0 p-5 sm:p-6">
-                <h3 className="font-heading text-[30px] font-bold uppercase leading-none tracking-heading text-white sm:text-[36px]">
+              <div className="px-5 pb-6 pt-5 sm:px-6">
+                <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink">
+                  <span className="flex items-center" aria-hidden="true">
+                    <span className="h-0.5 w-4 bg-brand" />
+                    <span className="h-0.5 w-4 bg-gold" />
+                  </span>
+                  NOTRE SÉLECTION
+                </p>
+                <h3 className="mt-3 font-heading text-[30px] font-bold uppercase leading-none tracking-heading text-ink sm:text-[36px]">
                   PEUGEOT 208 2026.
                 </h3>
-                <p className="mt-2 text-[15px] font-medium text-white sm:text-base">
+                <p className="mt-2 text-[15px] font-medium text-foreground-soft sm:text-base">
                   À partir de {FLEET_FROM_PRICE} MAD / jour
                 </p>
-              </div>
-              <div className="absolute inset-x-0 bottom-6 flex justify-center px-4">
                 <Link
                   href="/vehicules/peugeot-208"
-                  className="btn-main btn-main--on-dark whitespace-nowrap px-10 text-base"
+                  className="mt-5 inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-[10px] bg-ink px-10 text-base font-semibold text-white transition-colors hover:bg-[#262626] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   En savoir plus
                 </Link>
