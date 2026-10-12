@@ -388,3 +388,92 @@ footer a:hover { color: var(--color-ink); }
   background-color: #fff !important; border: 1px solid #d6d1d1;
 }
 @media (min-width: 640px) { .booking-card__header { padding: 16px 24px; } .booking-card__title { font-size: 16px; } }
+
+
+/* ==================================================================
+   EN-TÊTE FLOTTANT (mobile et tablette, < 1024 px) + BOUTONS PRINCIPAUX
+   Styles et positionnement uniquement : le menu, le sélecteur de
+   langue et la navigation gardent leur logique.
+   ================================================================== */
+@media (max-width: 1023px) {
+  :root {
+    /* Réserve sous l'en-tête : 10 px de marge + 64 px de barre + 10 px
+       d'air. Pilote tous les paddings et scroll-margin existants. */
+    --header-h: 84px;
+  }
+  html { scroll-padding-top: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 12px); }
+  .arc-header {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    left: 12px !important;
+    right: 12px !important;
+    padding-top: 0 !important;
+    --header-bar-h: 64px !important;
+  }
+  .arc-header__rule,
+  .arc-header__veil { display: none !important; }
+  .arc-header .arc-header__shell {
+    background-color: var(--color-ink) !important;
+    border: 0 !important;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .arc-header .arc-header__bar {
+    height: 64px !important;
+    padding-inline: 20px !important;
+    gap: 12px;
+  }
+  /* Panneau du menu : il s'ouvre sous la barre flottante, pleine largeur. */
+  #arc-mobile-menu {
+    top: calc(env(safe-area-inset-top, 0px) + var(--header-h)) !important;
+    left: 0 !important;
+    right: 0 !important;
+  }
+  .hero-slider__content {
+    padding-block-start: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 18px);
+  }
+}
+
+/* Boutons principaux : encre, 52 px, rayon 10 px, graisse 600. */
+.btn-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  block-size: 52px !important;
+  min-block-size: 52px !important;
+  border-radius: 10px !important;
+  background-image: none !important;
+  background-color: var(--color-ink) !important;
+  border: 1px solid var(--color-ink) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  box-shadow: none;
+  transform: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) {
+  .btn-main:hover {
+    background-color: var(--color-ink-hover) !important;
+    border-color: var(--color-ink-hover) !important;
+    color: #fff !important;
+    transform: none !important;
+  }
+}
+.btn-main:focus-visible {
+  outline: 2px solid var(--color-ink) !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 2px #fff !important;
+}
+/* Sur photo ou fond sombre : liseré clair pour détacher l'encre, focus blanc. */
+.btn-main--on-dark { border-color: rgba(255, 255, 255, 0.28) !important; }
+.btn-main--on-dark:focus-visible {
+  outline-color: #fff !important;
+  box-shadow: 0 0 0 2px var(--color-ink) !important;
+}
+
+/* Barre inférieure : coins des boutons à 10 px, comme les boutons principaux. */
+.premium-sticky-bar__cta,
+.premium-sticky-bar__icon { border-radius: 10px; }
+.premium-sticky-bar__label { font-weight: 600; }

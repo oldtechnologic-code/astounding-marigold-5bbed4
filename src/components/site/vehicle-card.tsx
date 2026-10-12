@@ -303,6 +303,7 @@ function UnifiedVehicleCard({
           <span
             className={cn(
               "vcard__mobile-showroom-cta btn-satin",
+              bookable && "btn-main",
               !bookable && "border border-ink bg-transparent text-ink",
             )}
           >
@@ -339,7 +340,8 @@ function UnifiedVehicleCard({
             <span
               className={cn(
                 "vcard__cta shrink-0",
-                buttonVariants({ variant: bookable ? "primary" : "outline", size: "md" })
+                buttonVariants({ variant: bookable ? "primary" : "outline", size: "md" }),
+                bookable && "btn-main"
               )}
             >
               {bookable ? t.common.reserve : t.common.seeDetails}
