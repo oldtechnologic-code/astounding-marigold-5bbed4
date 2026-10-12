@@ -11,10 +11,10 @@ export default function NotFound() {
     <section className="band-dark relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-28 text-center text-ivory sm:px-6">
       <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-80" aria-hidden="true" />
       <div className="relative mx-auto max-w-md">
-        <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-red-lift">
-          <span className="h-px w-7 bg-red/60" aria-hidden="true" />
+        <p className="inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-gold">
+          <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
           Erreur 404
-          <span className="h-px w-7 bg-red/60" aria-hidden="true" />
+          <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
         </p>
         <p
           className="mt-6 font-display text-[4.5rem] font-normal leading-none tracking-display text-white/90 tnum sm:text-[5.5rem]"

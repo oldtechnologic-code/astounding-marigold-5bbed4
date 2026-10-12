@@ -44,7 +44,7 @@ export function MoreThanARentalSection() {
               <Reveal variant="line" delay={stagger(idx)} className={idx > 0 ? "border-t border-border" : ""}>
                 <div className="flex items-start gap-4 py-5">
                   <span
-                    className="tnum w-[2.6rem] shrink-0 pt-[3px] text-[1.85rem] font-extrabold leading-none tracking-[-0.03em] text-red"
+                    className="tnum w-[2.6rem] shrink-0 pt-[3px] text-[1.85rem] font-extrabold leading-none tracking-[-0.03em] text-ink"
                     aria-hidden="true"
                   >
                     {String(idx + 1).padStart(2, "0")}
@@ -88,7 +88,7 @@ export function Ride3StepsSection() {
                 <Reveal variant="card" delay={stagger(idx)}>
                   <article className="flex items-start gap-3.5 rounded-2xl bg-surface-muted p-4 shadow-soft">
                     <span
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red text-white"
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-white"
                       aria-hidden="true"
                     >
                       <Icon className="h-[18px] w-[18px]" strokeWidth={2} />

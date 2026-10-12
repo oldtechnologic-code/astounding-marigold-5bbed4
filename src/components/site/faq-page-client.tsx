@@ -15,7 +15,7 @@ export function FaqPageClient() {
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <FaqAccordion items={t.faq.items} />
           <div className="mt-6 text-center">
-            <Link href="/contact" className="link-accent text-sm text-red">
+            <Link href="/contact" className="link-accent text-sm text-ink">
               {t.contact.send}
               <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />
             </Link>

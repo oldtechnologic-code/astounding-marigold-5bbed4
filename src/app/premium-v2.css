@@ -11,15 +11,15 @@
   --v2-red: #8B1224;
   --v2-red-hi: #9c1a2e;
   --v2-red-deep: #5e0c18;
-  --v2-ink: #0b0b0e;
+  --v2-ink: var(--color-ink);
   --v2-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --v2-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 22px 44px -22px rgba(94, 12, 24, 0.38);
   --v2-glow: 0 10px 30px -10px rgba(139, 18, 36, 0.65);
 }
 
 /* ---------- Rythme vertical : sections plus aérées ---------- */
-.section-y { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
-.section-y--tight { padding-block: clamp(2.5rem, 5vw, 4.25rem); }
+.section-y { padding-block: clamp(4rem, 8vw, 7.5rem); }
+.section-y--tight { padding-block: clamp(3rem, 6vw, 5rem); }
 
 /* ---------- En-tête : liens (le voile d'origine est conservé, sans flou) ---------- */
 .arc-header__bar nav a,
@@ -34,7 +34,7 @@
   inset-block-end: -6px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, #ef4555, #8B1224);
+  background: var(--color-gold);
   transform: scaleX(0);
   transform-origin: center;
   transition: transform 0.28s var(--v2-ease);
@@ -79,20 +79,35 @@
   outline: 3px solid rgba(139, 18, 36, 0.35);
   outline-offset: 2px;
 }
+/* CTA hors « Réserver » : aplat d'encre. Le bordeaux reste réservé à
+   « Réserver » et au logo. */
+.btn-satin.btn-ink {
+  background-color: var(--color-ink) !important;
+  border-color: var(--color-ink) !important;
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-satin.btn-ink:hover {
+    background-color: var(--color-charcoal) !important;
+    border-color: var(--color-charcoal) !important;
+    box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.5);
+  }
+}
+.btn-satin.btn-ink:focus-visible { outline-color: rgba(10, 10, 10, 0.35); }
 /* Bouton secondaire : contour, fond transparent */
 .btn-outline, .btn-ghost {
   background: transparent;
-  color: var(--v2-red);
-  border: 1.5px solid var(--v2-red);
+  color: var(--color-ink);
+  border: 1.5px solid var(--color-ink);
   border-radius: 12px;
   min-block-size: 44px;
 }
-.btn-outline:hover, .btn-ghost:hover { background: rgba(139, 18, 36, 0.07); }
+.btn-outline:hover, .btn-ghost:hover { background: rgba(10, 10, 10, 0.05); }
 
 /* ---------- Titres de section : hiérarchie nette + filet signature ---------- */
 .arc-section-title {
-  font-weight: 800;
-  letter-spacing: -0.032em;
+  font-weight: 700;
+  letter-spacing: var(--tracking-heading);
   text-wrap: balance;
   line-height: 1.08;
 }
@@ -105,8 +120,8 @@
 }
 .trust-row__value {
   font-weight: 800;
-  letter-spacing: -0.02em;
-  color: var(--v2-red);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-ink);
 }
 .trust-row__item--rating .trust-row__value { color: inherit; }
 @media (hover: hover) and (pointer: fine) {
@@ -122,7 +137,7 @@
   overflow: hidden;
   transition: transform 0.3s var(--v2-ease), box-shadow 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease);
 }
-.card-vehicle__media { background: linear-gradient(160deg, #f6f2f2 0%, #ece6e7 100%); }
+.card-vehicle__media { background: var(--color-surface-muted); }
 .card-vehicle__media img { transition: transform 0.6s var(--v2-ease); }
 @media (hover: hover) and (pointer: fine) {
   .card-vehicle:hover {
@@ -140,12 +155,12 @@
 /* ---------- Réservation : habillage visuel seulement ---------- */
 .booking-card {
   border-radius: 28px;
-  border: 1px solid rgba(139, 18, 36, 0.14);
-  background: linear-gradient(180deg, #ffffff 0%, #fbf7f7 100%);
-  box-shadow: 0 2px 6px rgba(8, 8, 10, 0.05), 0 40px 80px -36px rgba(94, 12, 24, 0.5);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  box-shadow: 0 2px 6px rgba(10, 10, 10, 0.05), 0 30px 60px -36px rgba(10, 10, 10, 0.35);
 }
 .booking-card__header {
-  background: linear-gradient(90deg, #5e0c18 0%, #8B1224 60%, #9c1a2e 100%) !important;
+  background: var(--color-ink) !important;
   color: #fff;
   border-block-end: 0 !important;
 }
@@ -154,7 +169,7 @@
 .booking-card label {
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: var(--v2-red-deep);
+  color: var(--color-ink);
 }
 .booking-card :where(input, select, textarea) {
   min-block-size: 52px;
@@ -166,9 +181,9 @@
 .booking-card :where(input, select, textarea):hover { border-color: #b9a3a7; }
 .booking-card :where(input, select, textarea):focus,
 .booking-card :where(input, select, textarea):focus-visible {
-  border-color: var(--v2-red);
+  border-color: var(--color-ink);
   outline: none;
-  box-shadow: 0 0 0 4px rgba(139, 18, 36, 0.16);
+  box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
 }
 .booking-card :where(button[type="submit"], button.btn-satin, .btn-satin) {
   min-block-size: 52px;
@@ -179,14 +194,18 @@
 .booking-card :where(button):disabled { opacity: 0.55; filter: saturate(0.7); }
 
 /* ---------- Pied de page : plus sobre, filet bordeaux ---------- */
-footer { border-block-start: 3px solid var(--v2-red); }
+footer { border-block-start: 1px solid var(--color-border); }
 footer a { transition: color 0.2s var(--v2-ease); }
-footer a:hover { color: var(--v2-red); }
+footer a:hover { color: var(--color-ink); }
 
 /* ---------- Focus clavier visible partout ---------- */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline: 3px solid rgba(239, 69, 85, 0.85);
+  outline: 2px solid var(--color-ink);
   outline-offset: 3px;
+}
+/* Focus discret en or sur les surfaces d'encre (8,39:1). */
+:where(.arc-header, .band-dark, .band-pro, .page-band) :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline-color: var(--color-gold);
 }
 
 /* ---------- Mobile : cibles ≥ 44 px, sections compactes ---------- */
@@ -233,14 +252,14 @@ footer a:hover { color: var(--v2-red); }
 }
 .fleet-head::after {
   content: ""; position: absolute; inset-inline-start: 0; inset-block-end: -1px;
-  inline-size: 56px; block-size: 3px; background: var(--v2-red); border-radius: 3px;
+  inline-size: 56px; block-size: 2px; background: var(--color-ink); border-radius: 2px;
 }
 .fleet-head__text { max-inline-size: 40rem; text-align: start; }
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
 .fleet-section .fleet-head__title {
   margin: 8px 0 0 !important; text-align: start;
   font-size: clamp(1.7rem, 4.6vw, 2.35rem) !important; line-height: 1.1 !important;
-  letter-spacing: -0.035em; text-wrap: balance;
+  letter-spacing: var(--tracking-heading); text-wrap: balance;
 }
 .fleet-section .fleet-head__desc {
   margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: #4b4b53;
@@ -248,11 +267,11 @@ footer a:hover { color: var(--v2-red); }
 .fleet-head__link {
   display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
   min-block-size: 44px; padding-inline: 18px; border-radius: 12px;
-  border: 1.5px solid var(--v2-red); color: var(--v2-red);
+  border: 1.5px solid var(--color-ink); color: var(--color-ink);
   font-size: 14px; font-weight: 700; white-space: nowrap;
   transition: background-color 0.2s var(--v2-ease), color 0.2s var(--v2-ease);
 }
-.fleet-head__link:hover { background: var(--v2-red); color: #fff; }
+.fleet-head__link:hover { background: var(--color-ink); color: #fff; }
 @media (min-width: 640px) {
   .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 24px; }
   .fleet-head__link { align-self: flex-end; }
@@ -260,7 +279,7 @@ footer a:hover { color: var(--v2-red); }
 .fleet-section .fleet-dots { margin-block-start: 18px; }
 .fleet-section .fleet-dots > span { block-size: 8px !important; }
 .fleet-section .fleet-dots > span:not(.w-4) { inline-size: 8px !important; background: rgba(8, 8, 10, 0.18) !important; }
-.fleet-section .fleet-dots > span.w-4 { inline-size: 26px !important; background: var(--v2-red) !important; }
+.fleet-section .fleet-dots > span.w-4 { inline-size: 26px !important; background: var(--color-ink) !important; }
 .fleet-section .snap-rail { padding-block-start: 22px; }
 @media (prefers-reduced-motion: reduce) {
   .fleet-head__link, .fleet-section .fleet-dots > span { transition: none !important; }
@@ -357,7 +376,7 @@ footer a:hover { color: var(--v2-red); }
 .booking-card__header {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
   padding: 14px 18px;
-  background: linear-gradient(135deg, #8b1224 0%, #6a0e1b 100%) !important;
+  background: var(--color-ink) !important;
 }
 .booking-card__title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
 .booking-card__live {

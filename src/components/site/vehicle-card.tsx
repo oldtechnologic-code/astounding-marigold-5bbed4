@@ -142,15 +142,14 @@ export function VehicleImage({
           />
         </>
       ) : (
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-[linear-gradient(155deg,#1d1d1f_0%,#131315_55%,#0d0d0e_100%)]">
-          <div className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(circle_at_26%_22%,#ffffff_0,transparent_46%)]" aria-hidden="true" />
+        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-graphite">
           <span className="absolute inset-x-8 top-0 h-px bg-white/10" aria-hidden="true" />
           <div className="relative flex flex-col items-center gap-2">
             <span className="font-heading text-[1.5rem] font-extrabold uppercase leading-none tracking-[0.06em] text-ivory/90">
               {vehicle.brand.charAt(0)}
               {vehicle.model.charAt(0)}
             </span>
-            <span className="h-px w-6 bg-red/70" aria-hidden="true" />
+            <span className="h-px w-6 bg-ink/70" aria-hidden="true" />
             <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ivory/35">
               {vehicle.color || vehicle.category.name}
             </span>
@@ -238,7 +237,7 @@ function UnifiedVehicleCard({
       className={cn(
         "card-vehicle vcard group relative gap-0 overflow-hidden py-0 shadow-none",
         isDark && "vcard--night",
-        "focus-within:ring-[3px] focus-within:ring-primary/45",
+        "focus-within:ring-[3px] focus-within:ring-ink/45",
         className
       )}
     >
@@ -304,7 +303,7 @@ function UnifiedVehicleCard({
           <span
             className={cn(
               "vcard__mobile-showroom-cta btn-satin",
-              !bookable && "border border-primary bg-transparent text-primary",
+              !bookable && "border border-ink bg-transparent text-ink",
             )}
           >
             {bookable ? t.common.reserve : t.common.seeDetails}

@@ -27,18 +27,18 @@ export function SectionHeading({
             "mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em]",
             // Sur l'encre, le rouge de travail manque de contraste :
             // on utilise le rouge levé (5,7:1 sur #08080A).
-            tone === "dark" ? "text-red-lift" : "text-red-deep"
+            tone === "dark" ? "text-gold" : "text-ink"
           )}
         >
           <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-            <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
+            <span className={cn("h-full flex-1", tone === "dark" ? "bg-gold" : "bg-ink")} />
             <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
           </span>
           {eyebrow}
           {align === "center" && (
             <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
               <span className="h-full w-[28%] bg-gold/80" />
-              <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
+              <span className={cn("h-full flex-1", tone === "dark" ? "bg-gold" : "bg-ink")} />
             </span>
           )}
         </p>
