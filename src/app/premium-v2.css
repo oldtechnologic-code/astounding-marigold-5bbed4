@@ -335,6 +335,56 @@ footer a:hover { color: var(--color-ink); }
 }
 @media (min-width: 640px) { .booking-card__header { padding: 16px 24px; } .booking-card__title { font-size: 16px; } }
 
+/* ------------------------------------------------------------------
+   ZELLIGE ROUGE — carte de réservation (demande du 12/10/2026).
+   Exception explicite à la règle « rouge rare » (#291/#292) pour cette
+   carte uniquement. Couleurs locales au composant (tokens globaux
+   inchangés) ; SVG en data URI inline, aucune image externe.
+   · En-tête : #0a0a0a + tuile 40×40 répétée, centrée (symétrique RTL).
+   · Bande : 14 px de motif + filets 1 px haut/bas, box-sizing
+     content-box → hauteur totale fixe de 16 px (pas de CLS).
+   · Cadre : filet extérieur 1 px #b3182d + filet intérieur à 6 px
+     (::after, pointer-events: none, rayon 24 − 6 = 18 px).
+   · Formulaire : blanc uni, aucun motif ; libellés et icônes de lieu
+     en bordeaux #8b1021 (9,6:1 sur blanc). Erreurs et boutons inchangés.
+   ------------------------------------------------------------------ */
+.booking-card {
+  --bk-zellige-red: #d0152f;
+  --bk-frame-red: #b3182d;
+  --bk-frame-inner: rgba(179, 24, 45, 0.55);
+  --bk-label: #8b1021;
+  --bk-tile-header: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke='%23d0152f' stroke-opacity='.6' stroke-width='.7'%3E%3Crect x='8' y='8' width='24' height='24'/%3E%3Crect x='8' y='8' width='24' height='24' transform='rotate(45 20 20)'/%3E%3Ccircle cx='20' cy='20' r='4'/%3E%3Cpath d='M0 0L8 8M40 0L32 8M0 40L8 32M40 40L32 32'/%3E%3C/g%3E%3C/svg%3E");
+  --bk-tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cg fill='none' stroke='%23d0152f' stroke-width='.7'%3E%3Crect x='4' y='4' width='6' height='6'/%3E%3Crect x='4' y='4' width='6' height='6' transform='rotate(45 7 7)'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--bk-frame-red);
+  background: #fff;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Filet intérieur à 6 px : décor pur, ne capte ni clic ni focus. */
+.booking-card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  z-index: 1;
+  border: 1px solid var(--bk-frame-inner);
+  border-radius: calc(24px - 6px);
+  pointer-events: none;
+}
+.booking-card > .booking-card__header {
+  background: var(--bk-tile-header) center top / 40px 40px repeat, #0a0a0a !important;
+}
+.booking-card__band {
+  box-sizing: content-box;
+  block-size: 14px;
+  border-block: 1px solid var(--bk-frame-red);
+  background: var(--bk-tile-band) center center / 14px 14px repeat-x, #0a0a0a;
+}
+.booking-card form { background: #fff; }
+.booking-card label { color: var(--bk-label); }
+.booking-card .lucide-map-pin { color: var(--bk-label); }
+
 
 /* ==================================================================
    EN-TÊTE MOBILE (< 1024 px) — deux états, une seule géométrie.
