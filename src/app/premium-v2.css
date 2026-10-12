@@ -46,63 +46,14 @@
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.4);
 }
 
-/* ---------- Boutons : style plat « marque premium » ----------
-   Aplat bordeaux, léger assombrissement au survol, relief de 1 px,
-   anneau de focus net. Plus de dégradé ni de biseau 3D. */
-.btn-satin,
-.btn-pro,
-.btn-luxe {
-  background-image: none !important;
-  background-color: var(--color-ink) !important;
-  color: #fff !important;
-  border: 1px solid var(--color-ink) !important;
-  border-radius: 12px;
-  min-block-size: 44px;
-  font-weight: 700;
-  letter-spacing: 0.005em;
-  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25);
-  transition: background-color 0.2s var(--v2-ease), border-color 0.2s var(--v2-ease), box-shadow 0.2s var(--v2-ease), transform 0.2s var(--v2-ease);
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn-satin:hover, .btn-pro:hover, .btn-luxe:hover {
-    background-color: var(--color-ink-hover) !important;
-    border-color: var(--color-ink-hover) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.5);
-  }
-}
-.btn-satin:active, .btn-pro:active, .btn-luxe:active { transform: translateY(0); box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25); }
-.btn-satin:focus-visible, .btn-pro:focus-visible, .btn-luxe:focus-visible {
-  /* Boutons noirs : l'anneau de focus porte la signature de marque. */
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-  /* liseré blanc dans l'écart : le focus reste visible sur fond d'encre */
-  box-shadow: 0 0 0 2px #fff;
-}
-/* Tous les CTA, « Réserver » compris : aplat d'encre. Le bordeaux ne
-   vit plus que dans le logo. */
-.btn-satin.btn-ink {
-  background-color: var(--color-ink) !important;
-  border-color: var(--color-ink) !important;
-  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25);
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn-satin.btn-ink:hover {
-    background-color: var(--color-ink-hover) !important;
-    border-color: var(--color-ink-hover) !important;
-    box-shadow: 0 8px 18px -10px rgba(10, 10, 10, 0.5);
-  }
-}
-.btn-satin.btn-ink:focus-visible { outline-color: var(--color-brand); }
-/* Bouton secondaire : contour, fond transparent */
-.btn-outline, .btn-ghost {
-  background: transparent;
-  color: var(--color-ink);
-  border: 1.5px solid var(--color-ink);
-  border-radius: 12px;
-  min-block-size: 44px;
-}
-.btn-outline:hover, .btn-ghost:hover { background: rgba(10, 10, 10, 0.05); }
+/* ---------- Boutons : DEUX variantes, une seule géométrie ----------
+   Tout le système (plein encre / contour 1,5 px, hauteurs 52 px et 48 px,
+   survols, focus 2 px --color-brand) vit désormais dans `buttons.css`,
+   chargé après ce fichier. Les classes historiques `btn-satin`,
+   `btn-main`, `btn-ink`, `btn-luxe`, `btn-pro`, `btn-outline` et
+   `btn-ghost` y sont conservées en ALIAS de cette même géométrie : les
+   boutons de l'en-tête flottant, du menu mobile et de la barre d'actions
+   gardent donc exactement leur matière, sans seconde source de vérité. */
 
 /* ---------- Titres de section : hiérarchie nette + filet signature ---------- */
 .arc-section-title {
@@ -185,12 +136,8 @@
   outline: none;
   box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
 }
-.booking-card :where(button[type="submit"], button.btn-satin, .btn-satin) {
-  min-block-size: 52px;
-  border-radius: 12px;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-}
+/* Les boutons de la carte de réservation lisent la géométrie partagée
+   (`.btn-primary`, 52 px, graisse 600) : plus de règle locale. */
 .booking-card :where(button):disabled { opacity: 0.55; filter: saturate(0.7); }
 
 /* ---------- Pied de page : plus sobre, filet bordeaux ---------- */
@@ -264,14 +211,12 @@ footer a:hover { color: var(--color-ink); }
 .fleet-section .fleet-head__desc {
   margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: #4b4b53;
 }
+/* « Voir toute la flotte » : la mise en page seulement — la matière et
+   la variante (contour) viennent de `.btn-secondary` (buttons.css). */
 .fleet-head__link {
   display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
-  min-block-size: 44px; padding-inline: 18px; border-radius: 12px;
-  border: 1.5px solid var(--color-ink); color: var(--color-ink);
-  font-size: 14px; font-weight: 700; white-space: nowrap;
-  transition: background-color 0.2s var(--v2-ease), color 0.2s var(--v2-ease);
+  white-space: nowrap;
 }
-.fleet-head__link:hover { background: var(--color-ink); color: #fff; }
 @media (min-width: 640px) {
   .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 24px; }
   .fleet-head__link { align-self: flex-end; }
@@ -508,46 +453,14 @@ footer a:hover { color: var(--color-ink); }
   .lang-flag__img { transition: none; }
 }
 
-/* Boutons principaux : encre, 52 px, rayon 10 px, graisse 600. */
-.btn-main {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  block-size: 52px !important;
-  min-block-size: 52px !important;
-  border-radius: 10px !important;
-  background-image: none !important;
-  background-color: var(--color-ink) !important;
-  border: 1px solid var(--color-ink) !important;
-  color: #fff !important;
-  font-weight: 600 !important;
-  box-shadow: none;
-  transform: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-@media (hover: hover) {
-  .btn-main:hover {
-    background-color: var(--color-ink-hover) !important;
-    border-color: var(--color-ink-hover) !important;
-    color: #fff !important;
-    transform: none !important;
-  }
-}
-.btn-main:focus-visible {
-  /* Boutons noirs : l'anneau de focus porte la signature de marque. */
-  outline: 2px solid var(--color-brand) !important;
-  outline-offset: 2px !important;
-  box-shadow: 0 0 0 2px #fff !important;
-}
-/* Sur photo ou fond sombre : liseré clair pour détacher l'encre, focus blanc. */
-.btn-main--on-dark { border-color: rgba(255, 255, 255, 0.28) !important; }
-.btn-main--on-dark:focus-visible {
-  outline-color: #fff !important;
-  box-shadow: 0 0 0 2px var(--color-ink) !important;
-}
+/* `btn-main` / `btn-main--on-dark` : alias de la variante PRIMAIRE, avec
+   la géométrie partagée (52 px, rayon 12 px, graisse 600, liseré clair de
+   1 px sur photo) — définis dans buttons.css, chargé après ce fichier. */
 
-/* Barre inférieure : coins des boutons à 10 px, comme les boutons principaux. */
-.premium-sticky-bar__cta,
+/* Barre d'actions du téléphone : le bouton « Réserver » est l'action
+   principale de l'écran (52 px, plein encre, même rayon que les autres
+   boutons principaux) ; les deux boutons ronds (téléphone, WhatsApp)
+   gardent leurs coins à 10 px — ils ne font pas partie du système. */
+.premium-sticky-bar__cta { border-radius: var(--btn-radius, 12px); }
 .premium-sticky-bar__icon { border-radius: 10px; }
 .premium-sticky-bar__label { font-weight: 600; }

@@ -440,18 +440,14 @@ footer h3 {
     white-space: nowrap;
   }
 
+  /* Le bouton de la carte (48 px, plein si le véhicule est disponible,
+     contour sinon) vient de `.vcard__mobile-showroom-cta` + la variante
+     partagée (buttons.css) : ici, la mise en page seulement. */
   .fleet-section .fleet-showroom-card .vcard__mobile-showroom-cta {
     display: inline-flex;
     width: 100%;
-    min-height: 48px;
     align-items: center;
     justify-content: center;
     margin-top: 3px;
-    border-radius: 12px;
-    padding-inline: 16px;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    line-height: 1;
   }
 }

@@ -5,6 +5,9 @@ import "./globals.css";
 import "./refonte.css";
 import "./premium.css";
 import "./premium-v2.css";
+// Système de boutons (deux variantes, une seule géométrie) — chargé en
+// DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
+import "./buttons.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).

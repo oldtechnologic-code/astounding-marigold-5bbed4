@@ -426,7 +426,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {t.common.fleetPreviewDesc}
               </p>
             </div>
-            <Link href="/vehicules" className="fleet-section__all fleet-head__link btn-main">
+            <Link href="/vehicules" className="fleet-section__all fleet-head__link btn-secondary">
               {t.home.allFleet}
               <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} />
             </Link>
@@ -1066,7 +1066,7 @@ export function SignatureSection() {
               <div className="absolute inset-x-0 bottom-6 flex justify-center px-4">
                 <Link
                   href="/vehicules/peugeot-208"
-                  className="btn-main btn-main--on-dark whitespace-nowrap px-10 text-base"
+                  className="btn-secondary btn-secondary--on-dark whitespace-nowrap"
                 >
                   En savoir plus
                 </Link>
@@ -1094,7 +1094,7 @@ export function SignatureSection() {
               </p>
               <Link
                 href="/vehicules"
-                className="btn-main group mt-6 w-full whitespace-nowrap px-6 text-[14.5px] sm:w-auto"
+                className="btn-secondary group mt-6 w-full whitespace-nowrap sm:w-auto"
               >
                 {t.home.allFleet}
                 <ArrowRight
@@ -1565,7 +1565,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
             </ul>
             <button
               type="button"
-              className="arc-config__cta btn-satin btn-ink"
+              className="arc-config__cta btn-primary"
               onClick={choose}
               aria-controls="arc-advisor-results"
             >
@@ -2199,7 +2199,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   </p>
                   <Link
                     href="/vehicules"
-                    className="btn-satin btn-ink mt-3.5 inline-flex h-11 w-full select-none items-center justify-center gap-2 rounded-full px-6 text-[14.5px] font-semibold tracking-[-0.01em] text-white transition-all duration-300 ease-out hover:-translate-y-px focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-gold/45 focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-[0.985] sm:h-12"
+                    className="btn-primary btn-primary--on-dark mt-3.5 w-full sm:w-auto"
                   >
                     <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                     {t.finalCta.cta}

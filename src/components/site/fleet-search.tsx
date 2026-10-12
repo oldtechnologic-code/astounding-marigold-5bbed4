@@ -493,10 +493,9 @@ export function FleetSearchForm() {
           {step > 0 && (
             <Button
               type="button"
-              variant="outline"
-              size="md"
+              variant="secondary"
               onClick={() => goTo(step - 1)}
-              className="h-11 shrink-0 rounded-full px-5 text-[14px] font-semibold sm:h-12"
+              className="shrink-0"
             >
               <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
               {t.booking.wizard.back}
@@ -505,10 +504,9 @@ export function FleetSearchForm() {
           <Button
             type="submit"
             variant="primary"
-            size="lg"
             disabled={state.kind === "loading"}
             aria-busy={state.kind === "loading"}
-            className="btn-satin btn-ink btn-main flex-1 px-6 text-[14px] tracking-[-0.01em] sm:text-[15px]"
+            className="flex-1"
           >
             {state.kind === "loading" ? (
               <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />
@@ -617,8 +615,9 @@ function ResultsList({
           </p>
           <p className="mt-1 text-[11px] text-foreground-faint truncate">{data.pickupLocation}{oneWay && ` → ${data.dropoffLocation}`}</p>
         </div>
-        <button type="button" onClick={onEdit} className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-black/10 bg-white px-3.5 text-[12.5px] font-semibold text-foreground transition-colors hover:border-black/20">
-          <CalendarCheck className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+        {/* Action secondaire : contour, jamais de second aplat noir. */}
+        <button type="button" onClick={onEdit} className="btn-secondary shrink-0">
+          <CalendarCheck className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
           {t.booking.editSearch}
         </button>
       </div>

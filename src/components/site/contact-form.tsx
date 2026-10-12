@@ -97,7 +97,7 @@ export function ContactForm() {
         </p>
       )}
 
-      <Button type="submit" variant="primary" size="lg" disabled={loading} className="w-full sm:w-auto">
+      <Button type="submit" variant="primary" disabled={loading} className="w-full sm:w-auto">
         {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" strokeWidth={2.2} />}
         {loading ? t.contact.form.sending : t.contact.form.send}
       </Button>
