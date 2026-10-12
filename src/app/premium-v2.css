@@ -472,14 +472,21 @@ footer a:hover { color: var(--color-ink); }
      background-size: cover, mais chargée en différé (loading="lazy").
      Jamais de background-attachment: fixed (cassé sur iOS).
    · Cadrage : mobile 25 % center (calandre + phares), desktop center 60 %.
-   · Voile : dégradé noir 75 % → 92 % + léger vignettage radial.
+   · Voile : dégradé noir 80 % → 92 % + léger vignettage radial (80 % en
+     haut au lieu de 75 % : sans fondu haut, l'étiquette or tombait à
+     4,39:1 sur la photo à 1440 px).
      Exception explicite à la règle « pas de dégradés », pour cette
      section uniquement.
-   · Raccords : fondu de 64 px vers le blanc des sections voisines,
-     en haut et en bas ; le padding (96 / 128 px) garde tout texte
-     hors des fondus.
+   · Section SŒUR de `.notre-selection` (carte 208, fond uni clair) :
+     aucune photo ni dégradé ne déborde sur la carte.
+   · Raccords : en haut, fine ligne or 1 px (coupure nette, pas de
+     fondu) ; en bas seulement, fondu de 64 px vers le blanc de
+     « Réservez en 3 étapes ». Padding haut 80 / 96 px, bas 96 / 128 px.
    ================================================================== */
-.nos-vehicules { background-color: var(--color-ink); }
+.nos-vehicules {
+  background-color: var(--color-ink);
+  border-top: 1px solid var(--color-gold);
+}
 .nos-vehicules__bg,
 .nos-vehicules__img {
   position: absolute;
@@ -506,13 +513,11 @@ footer a:hover { color: var(--color-ink); }
 .nos-vehicules::before {
   background:
     radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(10, 10, 10, 0.4) 100%),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.75), rgba(10, 10, 10, 0.92));
+    linear-gradient(to bottom, rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.92));
 }
 .nos-vehicules::after {
   background: linear-gradient(
     to bottom,
-    var(--color-background) 0,
-    transparent 64px,
     transparent calc(100% - 64px),
     var(--color-background) 100%
   );

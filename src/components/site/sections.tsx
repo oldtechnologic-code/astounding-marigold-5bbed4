@@ -1033,14 +1033,17 @@ function GoldPercent({ text }: { text: string }) {
  * mobile 870×1087 portrait (< 768 px), desktop 1447×1087 (≥ 768 px).
  * L'image est en position absolue (object-fit: cover) : elle ne réserve
  * aucune place, donc aucun décalage de mise en page (CLS nul). Voile
- * dégradé noir 75 % → 92 % + léger vignettage, fondus haut/bas vers le
- * fond blanc des sections voisines : voir `.nos-vehicules` (premium-v2.css).
+ * dégradé noir 80 % → 92 % + léger vignettage, fondu en BAS seulement vers
+ * « Réservez en 3 étapes » : voir `.nos-vehicules` (premium-v2.css).
  * Exception explicite et limitée à cette section à la règle « pas de
  * dégradés » (demande du 12/10/2026).
  *
- * Mobile : photo (4/3) puis texte, gap-6. Desktop (lg) : grille 5 colonnes,
- * photo 3/5 (16/10) et texte 2/5, gap-10, centrés verticalement.
- * L'offre -10 % vit dans une bande fine séparée sous la section.
+ * STRUCTURE (correctif) : deux sections SŒURS, jamais imbriquées —
+ *   1. `.notre-selection` : carte Peugeot 208, fond uni clair, aucune photo
+ *      ni dégradé derrière ;
+ *   2. `.nos-vehicules` : photo + voile sombre, titre, prix, bouton, -10 %.
+ * Transition : fine ligne or de 1 px en haut de la section sombre.
+ * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
  * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
  */
 export function SignatureSection() {
@@ -1048,33 +1051,16 @@ export function SignatureSection() {
   const photoOverlay = t.home.selectionPhotoOverlay;
 
   return (
-    <section className="nos-vehicules relative isolate overflow-hidden">
-      {/* Fond décoratif : alt vide + aria-hidden (aucune information). */}
-      <picture className="nos-vehicules__bg" aria-hidden="true">
-        <source
-          media="(min-width: 768px)"
-          srcSet="/images/flotte-208-desktop.webp"
-          type="image/webp"
-          width={1447}
-          height={1087}
-        />
-        {/* eslint-disable-next-line @next/next/no-img-element -- direction artistique par media query, fichiers WebP déjà optimisés */}
-        <img
-          src="/images/flotte-208-mobile.webp"
-          alt=""
-          width={870}
-          height={1087}
-          loading="lazy"
-          decoding="async"
-          className="nos-vehicules__img"
-        />
-      </picture>
-      <div className="relative mx-auto max-w-6xl px-4 py-24 md:px-6 md:py-32">
-        <Reveal variant="card">
-          <div className="grid items-center gap-6 lg:grid-cols-5 lg:gap-10">
+    <>
+      {/* 1. NOTRE SÉLECTION — fond uni clair, aucune photo derrière. */}
+      <section className="notre-selection bg-background">
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-20 md:pt-20">
+          <Reveal variant="card">
             {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
-                vérifiable en base) ; prix = FLEET_FROM_PRICE existant. */}
-            <div className="w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] border border-border bg-white lg:col-span-3">
+                vérifiable en base) ; prix = FLEET_FROM_PRICE existant.
+                Largeur desktop identique à l'ancienne colonne 3/5 (≈ 40 rem),
+                centrée maintenant qu'elle est seule dans sa section. */}
+            <div className="mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] border border-border bg-white lg:max-w-[40rem]">
               <div className="peugeot-selection-photo">
                 <Image
                   src={peugeot208Studio}
@@ -1131,8 +1117,35 @@ export function SignatureSection() {
                 </Link>
               </div>
             </div>
+          </Reveal>
+        </div>
+      </section>
 
-            <div className="min-w-0 lg:col-span-2">
+      {/* 2. NOS VÉHICULES — photo + voile sombre, sur cette section seule. */}
+      <section className="nos-vehicules relative isolate overflow-hidden">
+        {/* Fond décoratif : alt vide + aria-hidden (aucune information). */}
+        <picture className="nos-vehicules__bg" aria-hidden="true">
+          <source
+            media="(min-width: 768px)"
+            srcSet="/images/flotte-208-desktop.webp"
+            type="image/webp"
+            width={1447}
+            height={1087}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element -- direction artistique par media query, fichiers WebP déjà optimisés */}
+          <img
+            src="/images/flotte-208-mobile.webp"
+            alt=""
+            width={870}
+            height={1087}
+            loading="lazy"
+            decoding="async"
+            className="nos-vehicules__img"
+          />
+        </picture>
+        <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 md:px-6 md:pb-32 md:pt-24">
+          <Reveal variant="card">
+            <div className="min-w-0 max-w-xl">
               <Eyebrow tone="dark">{t.home.vehiclesEyebrow}</Eyebrow>
               <h2 className="arc-section-title mt-2.5 text-white">
                 {t.home.vehiclesTitle}
@@ -1165,18 +1178,18 @@ export function SignatureSection() {
                 />
               </Link>
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        {/* BANDE D'OFFRE — séparée, sous la section */}
-        <Reveal variant="card">
-          <p className="nos-vehicules__offer mt-6 rounded-2xl border px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
-            <GoldPercent text={t.home.offerTitle} />{" "}
-            <span className="font-medium text-white">{t.home.offerTerms}</span>
-          </p>
-        </Reveal>
-      </div>
-    </section>
+          {/* BANDE D'OFFRE — séparée, sous la section */}
+          <Reveal variant="card">
+            <p className="nos-vehicules__offer mt-6 rounded-2xl border px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
+              <GoldPercent text={t.home.offerTitle} />{" "}
+              <span className="font-medium text-white">{t.home.offerTerms}</span>
+            </p>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }
 
