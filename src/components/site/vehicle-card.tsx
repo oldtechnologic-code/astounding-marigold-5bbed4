@@ -10,7 +10,6 @@ import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
-import { buttonVariants } from "@/components/ui/button";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { BrandEmblem } from "@/components/site/brand-emblem";
@@ -300,11 +299,12 @@ function UnifiedVehicleCard({
             <span aria-hidden="true">·</span>
             <span>{fuelLabel}</span>
           </p>
+          {/* Variante pilotée par le STATUT, jamais par la place : une seule
+              action pleine par carte (48 px, bouton de carte partagé). */}
           <span
             className={cn(
-              "vcard__mobile-showroom-cta btn-satin",
-              bookable && "btn-main",
-              !bookable && "border border-ink bg-transparent text-ink",
+              "vcard__mobile-showroom-cta btn-card",
+              bookable ? "btn-primary" : "btn-secondary",
             )}
           >
             {bookable ? t.common.reserve : t.common.seeDetails}
@@ -339,9 +339,8 @@ function UnifiedVehicleCard({
             </div>
             <span
               className={cn(
-                "vcard__cta shrink-0",
-                buttonVariants({ variant: bookable ? "primary" : "outline", size: "md" }),
-                bookable && "btn-main"
+                "vcard__cta btn-card shrink-0",
+                bookable ? "btn-primary" : "btn-secondary"
               )}
             >
               {bookable ? t.common.reserve : t.common.seeDetails}

@@ -299,7 +299,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                 <div className="mt-6">
                   <Link
                     href="/contact"
-                    className="btn-satin btn-ink inline-flex h-11 select-none items-center justify-center gap-2 rounded-full px-6 text-[13.5px] font-semibold tracking-[-0.01em] text-white ring-1 ring-gold/40 transition-all duration-200 ease-out hover:ring-gold/70 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.985]"
+                    className="btn-primary"
                   >
                     {t.legal.contactCta}
                     <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />

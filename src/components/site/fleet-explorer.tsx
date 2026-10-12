@@ -250,7 +250,7 @@ export function FleetExplorer({
           <button
             type="button"
             onClick={() => setShowFilters((v) => !v)}
-            className="inline-flex h-10 min-w-10 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-3.5 text-[13px] font-semibold text-foreground transition-colors duration-200 hover:border-ink/40 hover:text-ink lg:hidden"
+            className="btn-secondary lg:hidden"
             aria-expanded={showFilters}
             aria-controls="arc-fleet-filters"
           >
@@ -339,7 +339,7 @@ export function FleetExplorer({
               </span>
             </button>
           ))}
-          <button type="button" onClick={reset} className="arc-fleet__reset">
+          <button type="button" onClick={reset} className="btn-secondary">
             {t.fleet.reset}
           </button>
         </div>
@@ -389,7 +389,7 @@ export function FleetExplorer({
           <button
             type="button"
             onClick={reset}
-            className="mt-6 inline-flex h-11 items-center rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-ink/40 hover:text-ink"
+            className="btn-secondary mt-6"
           >
             {t.fleet.reset}
           </button>

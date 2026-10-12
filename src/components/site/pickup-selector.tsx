@@ -238,7 +238,7 @@ export function PickupSelector() {
               <Link
                 href="#reservation"
                 onClick={() => requestPickupPreset(meta?.bookingIndex ?? -1)}
-                className="btn-satin btn-ink inline-flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-[13px] font-semibold text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/35 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                className="btn-primary w-full"
               >
                 {t.pickupZone.cta}
                 <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />

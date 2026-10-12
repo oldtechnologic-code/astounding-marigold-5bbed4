@@ -800,7 +800,7 @@ export function BookingForm({
                 </div>
               </div>
 
-              <Button type="submit" variant="primary" size="lg" disabled={submitting || available === false} aria-busy={submitting || checking} className="btn-satin mt-5 h-[52px] w-full rounded-full text-[15px] font-bold tracking-[-0.01em] sm:text-[16px]">
+              <Button type="submit" variant="primary" disabled={submitting || available === false} aria-busy={submitting || checking} className="mt-5 w-full">
                 {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (<><ShieldCheck className="h-5 w-5" strokeWidth={2.2} />{t.booking.confirm} · {price ? formatMAD(price.totalTTC) : ""}</>)}
               </Button>
 
@@ -821,10 +821,9 @@ export function BookingForm({
           {step > 0 && (
             <Button
               type="button"
-              variant="outline"
-              size="md"
+              variant="secondary"
               onClick={() => goTo(step - 1)}
-              className="h-11 shrink-0 rounded-full px-5 text-[14px] font-semibold sm:h-12"
+              className="shrink-0"
             >
               <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
               {t.booking.wizard.back}
@@ -834,9 +833,8 @@ export function BookingForm({
             <Button
               type="button"
               variant="primary"
-              size="lg"
               onClick={goNext}
-              className="btn-satin btn-ink btn-main flex-1 text-[14px] tracking-[-0.01em] sm:text-[15px]"
+              className="flex-1"
             >
               {t.booking.wizard.next}
               <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />

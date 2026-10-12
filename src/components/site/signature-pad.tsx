@@ -121,10 +121,14 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
             t.signature.padEmpty
           )}
         </p>
+        {/* Action secondaire de l'outil (effacer) : contour, comme tout
+            le registre secondaire du site. Version compacte : 44 px — le
+            plancher tactile du site — et non 52 px, pour rester posée sur
+            la ligne de texte du pavé. */}
         <button
           type="button"
           onClick={clear}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-[11.5px] font-medium text-foreground-soft transition-colors hover:bg-ink/[0.05] hover:text-foreground"
+          className="btn-secondary btn-secondary--compact"
         >
           <Eraser className="h-3.5 w-3.5" aria-hidden="true" /> {t.signature.padClear}
         </button>

@@ -4404,29 +4404,9 @@
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
-.arc-fleet__reset {
-  margin-inline-start: 0.15rem;
-  padding: 0.3rem 0.2rem;
-  border: 0;
-  background: none;
-  color: var(--color-foreground-soft);
-  font: 700 12.5px/1 var(--font-sans, inherit);
-  text-decoration: underline;
-  text-decoration-color: var(--color-border-strong);
-  text-underline-offset: 4px;
-  cursor: pointer;
-  transition: color 0.18s ease, text-decoration-color 0.18s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .arc-fleet__reset:hover {
-    color: var(--color-ink);
-    text-decoration-color: rgba(10, 10, 10, 0.4);
-  }
-}
-.arc-fleet__reset:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
+/* « Réinitialiser » : plus de style propre — c'est une action SECONDAIRE
+   du site, elle porte donc `.btn-secondary` (contour, 52 px, focus 2 px
+   --color-brand), défini une seule fois dans buttons.css. */
 
 /* --- Séparation champagne entre les critères et la flotte. --- */
 .arc-fleet__sep {
@@ -4594,12 +4574,6 @@
   .arc-chip__x {
     width: 20px;
     height: 20px;
-  }
-
-  .arc-fleet__reset {
-    min-height: 40px;
-    padding-block: 0.4rem;
-    font-size: 13px;
   }
 
   .arc-fleet__sep {

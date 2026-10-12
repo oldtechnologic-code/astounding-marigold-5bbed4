@@ -201,7 +201,7 @@ export function HeroSlider() {
         <div className="hero-slider__lower">
           <p className="hero-slider__sub">{t.hero.sliderSub}</p>
           <div className="hero-slider__actions">
-            <a href="#reservation" onClick={scrollToBooking} className="btn-satin btn-main btn-main--on-dark hero-slider__cta">
+            <a href="#reservation" onClick={scrollToBooking} className="btn-primary btn-primary--on-dark hero-slider__cta">
               {t.hero.ctaPrimary}
               <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
             </a>

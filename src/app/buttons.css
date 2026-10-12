@@ -1,0 +1,397 @@
+/* ============================================================
+   Ahmed Red Cars — SYSTÈME DE BOUTONS
+   DEUX VARIANTES, UNE SEULE GÉOMÉTRIE.
+   ------------------------------------------------------------
+   Chargée EN DERNIER (layout.tsx, après premium-v2.css) : c'est la
+   seule source de vérité des boutons d'action du site. Aucune logique,
+   aucune donnée : uniquement des styles.
+
+   POURQUOI UNE SEULE GÉOMÉTRIE.
+   `.btn-primary` (encre pleine) et `.btn-secondary` (contour) sortent du
+   MÊME bloc de mesures : hauteur, padding horizontal, rayon, graisse,
+   épaisseur de bordure et taille de texte identiques. Une carte qui
+   change d'état — « Réserver » quand le véhicule est disponible, « Voir
+   le détail » quand il ne l'est pas — échange donc la variante SANS
+   déplacer un seul pixel : ni la largeur du texte, ni la hauteur de la
+   ligne ne bougent. C'est la règle qui rend la hiérarchie lisible : plein
+   = action principale, contour = tout le reste.
+
+     1 · PRIMAIRE  (plein)
+         fond    --color-ink       (#0A0A0A)
+         texte   #ffffff           (17,0:1 — AA large dépassé, AAA texte)
+         survol  --color-ink-hover (#262626) + texte blanc (14,5:1)
+     2 · SECONDAIRE (contour)
+         fond    transparent       (ou blanc sur photo claire)
+         bordure 1,5 px --color-ink (12,1:1 avec le fond blanc — très
+                 au-dessus des 3:1 exigés pour un élément d'interface)
+         texte   --color-ink       (17,0:1 sur blanc)
+         survol  fond --color-ink + texte blanc (bascule franche, jamais
+                 d'état intermédiaire gris qui laisserait croire à un
+                 troisième niveau d'action)
+     FOCUS (les deux) : outline 2 px --color-brand, décalé de 2 px —
+        même anneau pour tout le site, clavier compris.
+     CIBLE TACTILE : 52 px de haut (48 px dans une carte), jamais moins
+        de 44 px d'aire cliquable.
+
+   SUR FOND SOMBRE / PHOTOGRAPHIE : deux modificateurs seulement.
+     · `.btn-primary--on-dark`  : le bouton reste plein ; un liseré blanc
+       de 1 px (posé en `box-shadow` — il ne change donc pas la boîte) le
+       détache de la photo.
+     · `.btn-secondary--on-dark` : contour et texte blancs, survol blanc
+       sur encre (bascule inverse), pour être lisible sur une photo sombre.
+   Le reste de la charte ne bouge pas : statuts (vert / bleu), bouton
+   WhatsApp vert, bouton téléphone, en-tête flottant, sélecteur de langue
+   et touches rouges de marque (filet, titre, prix du hero, carrousel)
+   gardent leurs styles d'origine.
+
+   ALIAS HISTORIQUES : `.btn-main`, `.btn-satin`, `.btn-ink`, `.btn-luxe`
+   désignent tous la variante PRIMAIRE (mêmes couleurs, mêmes mesures).
+   `.btn-pro` (espace Pro) est la variante primaire elle aussi, avec le
+   même gabarit et un liseré champagne : c'est la seule nuance admise sur
+   un aplat plein — elle change la couleur d'un filet, jamais la boîte.
+   `.btn-outline` devient la variante secondaire. Ils ne servent qu'aux
+   boutons laissés volontairement tels quels (barre mobile, en-tête
+   flottant, menu) — les composants du site utilisent les deux classes
+   partagées ci-dessus.
+   ============================================================ */
+
+:root {
+  /* Mesures partagées — une seule valeur par rôle. */
+  --btn-h: 52px;          /* hauteur de référence (hors carte) */
+  --btn-h-card: 48px;     /* hauteur DANS une carte */
+  --btn-px: 24px;         /* padding horizontal de référence */
+  --btn-px-card: 20px;    /* padding horizontal dans une carte */
+  --btn-radius: 12px;     /* rayon des contrôles (refonte.css) */
+  --btn-border: 1.5px;    /* contour : épaisseur commune aux deux variantes */
+  --btn-font-size: 15px;
+  --btn-font-size-card: 14px;
+  --btn-weight: 600;      /* graisse 600 — les deux variantes */
+  --btn-gap: 8px;         /* icône ↔ libellé */
+}
+
+/* ------------------------------------------------------------------
+   LA BOÎTE — identique pour les deux variantes.
+   La bordure de 1,5 px existe sur les DEUX (transparente sur le plein) :
+   sans cela, le contenu du bouton se décalerait de 1,5 px en changeant
+   de variante.
+   ------------------------------------------------------------------ */
+.btn-primary,
+.btn-secondary,
+.btn-pro {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  block-size: var(--btn-h);
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: var(--btn-px);
+  border: var(--btn-border) solid transparent;
+  border-radius: var(--btn-radius);
+  background-image: none;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-weight);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ------------------------------------------------------------------
+   1 · PRIMAIRE — encre pleine, texte blanc.
+   ------------------------------------------------------------------ */
+.btn-primary {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+
+/* ------------------------------------------------------------------
+   2 · SECONDAIRE — contour, texte encre.
+   ------------------------------------------------------------------ */
+.btn-secondary {
+  background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    background-color: var(--color-ink-hover);
+    border-color: var(--color-ink-hover);
+    color: #ffffff;
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #ffffff;
+  }
+}
+
+/* Retour tactile : le même sur les deux variantes. */
+.btn-primary:active,
+.btn-secondary:active {
+  background-color: var(--color-ink-hover);
+  border-color: var(--color-ink-hover);
+}
+.btn-secondary:active {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-pro:disabled,
+.btn-primary[aria-disabled="true"],
+.btn-secondary[aria-disabled="true"],
+.btn-pro[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------
+   FOCUS CLAVIER — un seul anneau pour tout le site.
+   `box-shadow: none` neutralise l'anneau (ring) qu'une utilitaire
+   Tailwind aurait laissé sur le bouton : le cerclage EST l'outline.
+   ------------------------------------------------------------------ */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------
+   SUR FOND SOMBRE / PHOTOGRAPHIE.
+   · primaire : plein encre + liseré blanc de 1 px (en `box-shadow` :
+     la boîte ne change pas, le liseré ne pousse rien) ;
+   · secondaire : contour et texte blancs, survol blanc sur encre.
+   ------------------------------------------------------------------ */
+.btn-primary--on-dark {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.btn-primary--on-dark:focus-visible {
+  outline-color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 2px var(--color-ink);
+}
+.btn-secondary--on-dark {
+  background-color: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary--on-dark:hover {
+    background-color: #ffffff;
+    border-color: #ffffff;
+    color: var(--color-ink);
+  }
+}
+.btn-secondary--on-dark:active {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--color-ink);
+}
+.btn-secondary--on-dark:focus-visible {
+  outline-color: #ffffff;
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+/* ------------------------------------------------------------------
+   MODIFICATEUR COMPACT — pour les OUTILS posés SUR une ligne de texte
+   (ex. « Effacer » sous le pavé de signature). Même matière que la
+   variante secondaire (contour d'encre, texte encre, survol encre
+   pleine) : seuls l'échelle et le rayon changent. La hauteur descend
+   jusqu'au PLANCHER tactile du site, 44 px — jamais en dessous, WCAG
+   2.5.5 (cible 24 px) et le confort au pouce (44 px) sont tenus.
+   C'est la seule exception de taille, et elle ne concerne QUE ces
+   outils : jamais une action de page, qui reste à 52 px (48 px dans une
+   carte). Un outil ne change jamais de variante — aucun saut possible.
+   ------------------------------------------------------------------ */
+.btn-secondary--compact {
+  --btn-h: 44px;
+  padding-inline: 12px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+/* ------------------------------------------------------------------
+   DANS UNE CARTE — 48 px, padding resserré, texte 14 px.
+   MÊME règle pour les deux variantes : la carte véhicule échange
+   « Réserver » (plein) et « Voir le détail » (contour) sans bouger.
+   `!important` : les couches antérieures (refonte.css / premium-v2.css)
+   fixaient déjà ces valeurs sur `.vcard__mobile-showroom-cta` avec une
+   spécificité supérieure — on les remplace ici, une fois pour toutes.
+   ------------------------------------------------------------------ */
+.vcard__cta,
+.vcard__mobile-showroom-cta,
+.btn-card {
+  --btn-h: var(--btn-h-card);
+  --btn-px: var(--btn-px-card);
+  block-size: var(--btn-h-card) !important;
+  min-block-size: var(--btn-h-card) !important;
+  padding-inline: var(--btn-px-card) !important;
+  border-radius: var(--btn-radius) !important;
+  border-width: var(--btn-border) !important;
+  font-size: var(--btn-font-size-card) !important;
+  font-weight: var(--btn-weight) !important;
+  line-height: 1 !important;
+}
+/* Les deux variantes de la carte gardent leurs couleurs propres : la
+   refonte mobile fixait `color: #fff` sur la carte de la section
+   « Nos véhicules » — la variante contour y serait invisible. */
+.vcard__cta.btn-secondary,
+.vcard__mobile-showroom-cta.btn-secondary {
+  background-color: transparent !important;
+  border-color: var(--color-ink) !important;
+  color: var(--color-ink) !important;
+}
+.vcard__cta.btn-primary,
+.vcard__mobile-showroom-cta.btn-primary {
+  background-color: var(--color-ink) !important;
+  border-color: var(--color-ink) !important;
+  color: #ffffff !important;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vcard__cta.btn-secondary:hover,
+  .vcard__mobile-showroom-cta.btn-secondary:hover {
+    background-color: var(--color-ink) !important;
+    border-color: var(--color-ink) !important;
+    color: #ffffff !important;
+  }
+  .vcard__cta.btn-primary:hover,
+  .vcard__mobile-showroom-cta.btn-primary:hover {
+    background-color: var(--color-ink-hover) !important;
+    border-color: var(--color-ink-hover) !important;
+    color: #ffffff !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   ALIAS HISTORIQUES — même boîte, mêmes couleurs que la variante
+   primaire. Ils ne servent plus qu'aux boutons volontairement laissés
+   en place (en-tête flottant, menu mobile, barre d'actions).
+   ------------------------------------------------------------------ */
+.btn-main,
+.btn-satin,
+.btn-ink,
+.btn-luxe,
+.btn-pro {
+  background-image: none;
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #ffffff;
+}
+.btn-main {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  block-size: var(--btn-h);
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: var(--btn-px);
+  border: var(--btn-border) solid var(--color-ink);
+  border-radius: var(--btn-radius);
+  font-family: var(--font-sans, inherit);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-weight);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-main:hover,
+  .btn-satin:hover,
+  .btn-ink:hover,
+  .btn-luxe:hover {
+    background-color: var(--color-ink-hover);
+    border-color: var(--color-ink-hover);
+    color: #ffffff;
+  }
+}
+/* Matière d'origine des alias (relief plat de 1 px) : les boutons laissés
+   tels quels (en-tête flottant, menu) gardent exactement leur rendu. */
+.btn-satin,
+.btn-ink,
+.btn-luxe {
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25);
+}
+/* Focus : l'anneau de marque du système, doublé d'un liseré blanc dans
+   l'écart — ces boutons vivent sur l'encre ou sur photographie. */
+.btn-satin:focus-visible,
+.btn-ink:focus-visible,
+.btn-luxe:focus-visible,
+.btn-pro:focus-visible,
+.btn-main:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #ffffff;
+}
+/* Sur photo / encre : liseré clair, jamais un changement de boîte. */
+.btn-main--on-dark {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.btn-main--on-dark:focus-visible {
+  outline-color: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 2px var(--color-ink);
+}
+/* Espace Pro : la variante primaire, cerclée de champagne — c'est la
+   seule nuance admise sur un bouton plein (elle ne change ni la boîte ni
+   la hiérarchie : un seul bouton plein par écran). */
+.btn-pro {
+  border-color: rgba(201, 164, 76, 0.55);
+  color: #fafafa;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-pro:hover {
+    background-color: var(--color-ink-hover);
+    border-color: rgba(201, 164, 76, 0.85);
+    color: #ffffff;
+  }
+}
+/* Bouton secondaire générique (dialogue, outils) : alias de la variante
+   secondaire, mêmes mesures. */
+.btn-outline,
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--color-ink);
+  color: var(--color-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover,
+  .btn-ghost:hover {
+    background-color: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #ffffff;
+  }
+}
+
+/* Mouvement réduit : aucune bascule animée, l'état reste lisible. */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-secondary,
+  .btn-main,
+  .btn-satin,
+  .btn-ink,
+  .btn-luxe,
+  .btn-outline,
+  .btn-ghost,
+  .btn-pro {
+    transition: none !important;
+  }
+}
