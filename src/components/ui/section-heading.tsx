@@ -2,7 +2,10 @@ import { cn } from "@/lib/utils";
 
 /**
  * SectionHeading — hiérarchie éditoriale : eyebrow (filet + petites capitales),
- * titre Manrope resserré, description discrète. Rouge réservé à l'eyebrow.
+ * titre Manrope resserré, description discrète. Rouge réservé à l'eyebrow :
+ * le segment extérieur du filet porte la signature (`--color-brand`, ou sa
+ * variante nuit `--color-brand-night` sur fond d'encre), le segment proche
+ * du texte reste en or champagne.
  */
 export function SectionHeading({
   eyebrow,
@@ -31,14 +34,14 @@ export function SectionHeading({
           )}
         >
           <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-            <span className={cn("h-full flex-1", tone === "dark" ? "bg-gold" : "bg-ink")} />
+            <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
             <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
           </span>
           {eyebrow}
           {align === "center" && (
             <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
               <span className="h-full w-[28%] bg-gold/80" />
-              <span className={cn("h-full flex-1", tone === "dark" ? "bg-gold" : "bg-ink")} />
+              <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
             </span>
           )}
         </p>

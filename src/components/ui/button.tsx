@@ -19,10 +19,14 @@ const buttonVariants = cva(
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
   {
-    variants: {
+      variants: {
       variant: {
-        primary: "bg-ink text-white shadow-xs hover:bg-ink-hover",
-        default: "bg-ink text-white shadow-xs hover:bg-ink-hover",
+        // Boutons noirs : focus visible en rouge de signature (outline
+        // littéral, pas l'anneau générique en ink/40 de la base ci-dessus).
+        primary:
+          "bg-ink text-white shadow-xs hover:bg-ink-hover focus-visible:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
+        default:
+          "bg-ink text-white shadow-xs hover:bg-ink-hover focus-visible:ring-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
         outline: "border border-ink bg-transparent text-ink hover:bg-ink/[0.05]",
         dark: "bg-graphite text-warm-white hover:bg-charcoal focus-visible:ring-foreground/25",
         light: "border border-black/[0.06] bg-white text-ink hover:bg-warm-white focus-visible:ring-white/60",

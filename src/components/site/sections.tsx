@@ -89,6 +89,7 @@ import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
+import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatMAD } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -169,7 +170,7 @@ function BrandSignature({
       style={style}
     >
       <span className="sig-lockup__brand" dir="ltr">
-        {BRAND_SIGNATURE}
+        <BrandNameText name={BRAND_SIGNATURE} brandClassName={night ? "text-brand-night" : "text-brand"} />
       </span>
       <span className="sig-lockup__tagline">— {t.hero.tagline}</span>
     </span>
@@ -501,7 +502,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                   onClick={() => emblaApi?.scrollTo(i)}
                   className="flex h-11 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40"
                 >
-                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-red" : "w-1.5 bg-border"}`} />
+                  {/* Pastille active = barre de progression courte : rouge de
+                      signature. Pastilles inactives : --color-border. */}
+                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-brand" : "w-1.5 bg-border"}`} />
                 </button>
               ))}
             </div>
@@ -1078,12 +1081,16 @@ export function SignatureSection() {
               <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-foreground-soft">
                 {t.home.vehiclesSubtitle}
               </p>
+              {/* Prix d'appel du hero : « 300 MAD » porte la signature
+                  (`--color-brand`, graisse forte) — 10,36:1 sur blanc,
+                  largement au-dessus du seuil 3:1 pour un texte de cette
+                  taille. « / jour » reste en texte atténué (`--color-muted-foreground`). */}
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-foreground-soft">{t.common.from}</span>
-                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-red">
+                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-brand">
                   {formatMAD(FLEET_FROM_PRICE)}
                 </span>
-                <span className="text-[13px] font-medium text-foreground-soft">{t.home.fleetCardPerDay}</span>
+                <span className="text-[13px] font-medium text-muted-foreground">{t.home.fleetCardPerDay}</span>
               </p>
               <Link
                 href="/vehicules"

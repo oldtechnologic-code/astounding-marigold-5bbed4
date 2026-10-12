@@ -91,6 +91,21 @@
   --color-red-true: #8B1224;     /* Filets, points, marques de signature */
   --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
+  /* --- Signature de marque (touches fines, JAMAIS de surface) ---
+     `--color-brand` est le jeton public des touches ponctuelles demandées
+     par la direction artistique (filet d'en-tête, prix d'appel, mot « Red »
+     du nom, pastille active du carrousel) : c'est un alias du bordeaux de
+     la charte (`--color-red`), 10,36:1 sur blanc — largement au-dessus des
+     seuils 4,5:1 (texte) et 3:1 (prix en grand format / filets) sur fond
+     clair. `--color-brand-night` est le même rouge, à sa teinte exacte,
+     simplement monté en clarté (`--color-red-photo`, 5,39:1 sur encre) pour
+     les emplacements où la touche de marque se pose sur un fond sombre ou
+     une photographie (le filet sous l'en-tête, toujours posé sur l'encre
+     ou sur le voile du héros) — jamais un rouge différent, juste assez de
+     clarté pour rester lisible. */
+  --color-brand: var(--color-red);
+  --color-brand-night: var(--color-red-photo);
+
   /* --- Or champagne : exclusivité, décor uniquement --- */
   --color-gold: #c9a44c;         /* Accent de détail, SUR ENCRE UNIQUEMENT : 8,39:1 sur #0A0A0A, 2,36:1 sur blanc (échoue 3:1) */
   --color-gold-deep: #7a5e1e;    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
@@ -490,6 +505,16 @@
   /* Filet rouge — signature de marque (une ligne, jamais plus) */
   .rule-red {
     background-color: var(--color-gold);
+  }
+
+  /* Filet de marque — bas de l'en-tête UNIQUEMENT. Toujours posé sur
+     l'encre (voile du héros ou lame pleine au défilement) : c'est donc
+     la variante « nuit » du rouge de signature (`--color-brand-night`,
+     5,39:1 sur encre) qui l'écrit, jamais `--color-brand` seul (1,18:1
+     sur encre — invisible). L'or de la charte reste sur tous les autres
+     filets (pied de page, bannières de page, panneau mobile). */
+  .rule-brand-night {
+    background-color: var(--color-brand-night);
   }
 
   /* ------------------------------------------------------------
@@ -1192,7 +1217,9 @@
     font-weight: 600; /* semi-gras */
     font-size: 12.5px;
     letter-spacing: 1.7px;
-    color: var(--color-red);
+    /* Couleur normale du bloc : seul le mot « Red » (`BrandNameText`)
+       porte `--color-brand` / `--color-brand-night`. */
+    color: var(--color-foreground);
   }
   .sig-lockup__tagline {
     font-family: var(--font-sans);
@@ -1222,7 +1249,10 @@
      C'est exactement le traitement que porte déjà le H1 juste au-dessus,
      à la même échelle : la signature suit le titre, elle n'invente rien. */
   .sig-lockup--night .sig-lockup__brand {
-    color: var(--color-red-photo);
+    /* Couleur normale sur photo : ivoire, comme la devise. Seul le mot
+       « Red » (`BrandNameText`, classe `text-brand-night`) porte le rouge
+       du thème monté en clarté (`--color-brand-night`). */
+    color: rgba(250, 250, 250, 0.96);
     text-shadow:
       0 1px 2px rgba(8, 8, 10, 0.6),
       0 2px 14px rgba(8, 8, 10, 0.45);
@@ -1237,9 +1267,10 @@
      les pieds de page posés sur le FOND CLAIR : titre de la section
      « Signature », bas de page.
 
-     UN SEUL JET DE ROUGE : le nom prend celui de la charte — le rouge
-     des titres de section (`--color-red`), exactement la valeur qui
-     écrit les eyebrows, les liens et les actions du site. Le tiret et
+     UNE TOUCHE FINE, PAS UNE MENTION ENTIÈRE : seul le mot « Red »
+     (`BrandNameText`) prend le rouge de signature (`--color-brand`),
+     exactement la valeur qui écrit les eyebrows, le prix d'appel et les
+     autres touches de marque du site. « Ahmed », « Cars », le tiret et
      la devise n'ont pas de couleur propre : ils héritent de l'encre de
      la ligne qui les accueille (titre de section, mention de pied de
      page). Rien à accorder, donc : la signature se pose telle quelle
@@ -1254,7 +1285,9 @@
     font-family: var(--font-sans);
     font-weight: 600; /* semi-gras — un timbre, pas un titre */
     letter-spacing: 0.04em;
-    color: var(--color-red);
+    /* Couleur héritée du texte qui l'accueille : seul le mot « Red »
+       (voir `BrandNameText`) porte `--color-brand` — une touche fine,
+       jamais toute la mention. */
     white-space: nowrap;
   }
   /* Arabe : le nom reste latin, donc dans l'ordre de lecture d'origine. */
