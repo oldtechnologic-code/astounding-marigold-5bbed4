@@ -79,8 +79,8 @@
   --text-section--line-height: 1.08;
   --text-vehicle: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);     /* 20 → 28 px */
   --text-vehicle--line-height: 1.1;
-  --tracking-display: 0.01em;
-  --tracking-heading: 0.005em;
+  --tracking-display: -0.01em;
+  --tracking-heading: -0.01em;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque : le bordeaux, par rôle --- */
@@ -92,7 +92,7 @@
   --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
 
   /* --- Or champagne : exclusivité, décor uniquement --- */
-  --color-gold: #c9a44c;         /* Filets, liserés, cerclages (jamais du texte) */
+  --color-gold: #c9a44c;         /* Accent de détail, SUR ENCRE UNIQUEMENT : 8,39:1 sur #0A0A0A, 2,36:1 sur blanc (échoue 3:1) */
   --color-gold-deep: #7a5e1e;    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
   --color-gold-lift: #e7cf9e;    /* 13,17:1 sur encre — seul or qui écrit sur sombre */
   --color-gold-soft: #f7f1e0;    /* Encart champagne très clair */
@@ -103,7 +103,7 @@
      de couleur supplémentaire. */
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
-  --color-ink: #08080a;          /* Black — scène principale */
+  --color-ink: #0A0A0A;          /* Encre — titres, prix, boutons secondaires, icônes, en-tête */
   --color-graphite: #101014;     /* Graphite — surfaces d'encre */
   --color-charcoal: #1a1a1f;     /* Charcoal — cartes sur encre */
   --color-smoke: #26262c;        /* Filets sur encre */
@@ -122,7 +122,7 @@
   --color-border: #e5e5e5;          /* séparateurs */
   --color-border-strong: #cbd5e1;   /* bordures des champs et cartes */
   --color-input: #cbd5e1;
-  --color-ring: #8B1224;
+  --color-ring: var(--color-ink);
 
   /* --- Jetons shadcn/ui (clair uniquement) --- */
   --color-primary: #8B1224;
@@ -375,6 +375,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
+    font-weight: 700;
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
@@ -414,7 +415,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-red);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
     border-radius: 4px;
   }
@@ -470,9 +471,7 @@
      ------------------------------------------------------------ */
   .band-dark {
     background-color: var(--color-ink);
-    background-image:
-      radial-gradient(900px 420px at 78% -28%, rgba(140, 21, 36, 0.16), transparent 62%),
-      radial-gradient(700px 380px at 10% 118%, rgba(140, 21, 36, 0.08), transparent 60%);
+    background-image: none;
   }
 
   /* LAME PRO — la rupture visuelle de l'espace B2B.
@@ -484,15 +483,12 @@
      sa matière ; les halos rappellent la signature de marque. */
   .band-pro {
     background-color: var(--color-graphite);
-    background-image:
-      radial-gradient(1000px 460px at 82% -30%, rgba(140, 21, 36, 0.22), transparent 62%),
-      radial-gradient(760px 400px at 6% 118%, rgba(140, 21, 36, 0.1), transparent 60%),
-      linear-gradient(180deg, var(--color-charcoal) 0%, var(--color-graphite) 100%);
+    background-image: none;
   }
 
   /* Filet rouge — signature de marque (une ligne, jamais plus) */
   .rule-red {
-    background-color: var(--color-red-true);
+    background-color: var(--color-gold);
   }
 
   /* ------------------------------------------------------------
@@ -677,11 +673,9 @@
     justify-content: center;
     flex: none;
     border-radius: 0.75rem;
-    border: 1px solid rgba(201, 164, 76, 0.32);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0) 58%),
-      linear-gradient(180deg, #f8f3e6 0%, #f2ebd6 100%);
-    color: var(--color-gold-deep);
+    border: 1px solid rgba(10, 10, 10, 0.14);
+    background: var(--color-background);
+    color: var(--color-ink);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.65),
       0 1px 2px rgba(122, 94, 30, 0.08),
@@ -707,10 +701,8 @@
      contours et les jetons restent ceux de la charte. */
   .icon-medal--night {
     border-color: rgba(201, 164, 76, 0.3);
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 58%),
-      linear-gradient(180deg, var(--color-smoke) 0%, var(--color-charcoal) 100%);
-    color: var(--color-gold-lift);
+    background: var(--color-ink);
+    color: var(--color-gold);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.09),
       0 3px 10px -4px rgba(0, 0, 0, 0.55);
@@ -732,9 +724,7 @@
     display: none;
   }
   .fleet-cat__icon {
-    background:
-      linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 55%),
-      var(--color-ink);
+    background: var(--color-ink);
   }
   .fleet-cat__icon::after {
     content: "";
@@ -767,7 +757,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .fleet-cat:hover .fleet-cat__icon {
-      background: var(--btn-solid);
+      background: var(--color-ink);
       color: #fff;
     }
   }
@@ -827,7 +817,7 @@
 
   .card-vehicle__media {
     overflow: hidden;
-    background-image: linear-gradient(160deg, #ececee 0%, #e2e2e6 58%, #d8d8dd 100%);
+    background-color: var(--color-surface-muted);
   }
   /* Fondu de chargement de la photo — AVANT la règle de la carte, donc
      toujours battu par elle (même couche, spécificité supérieure).
@@ -842,7 +832,7 @@
     transition: opacity 0.5s ease;
   }
   .card-vehicle--night .card-vehicle__media {
-    background-image: linear-gradient(160deg, #17171b 0%, #101013 60%, #0b0b0d 100%);
+    background-color: var(--color-graphite);
   }
   .card-vehicle--night {
     border-color: rgba(255, 255, 255, 0.08);
@@ -887,13 +877,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(
-      104deg,
-      transparent 33%,
-      rgba(255, 255, 255, 0.13) 47%,
-      rgba(231, 207, 158, 0.14) 53%,
-      transparent 67%
-    );
+    display: none;
     opacity: 0;
     transform: translateX(-42%);
     transition: opacity 0.5s ease, transform 1.05s var(--ease-soft);
@@ -935,7 +919,7 @@
     --vcard-rule: #ececec;
     --vcard-ink: var(--color-foreground);
     --vcard-muted: #6b6671;
-    --vcard-icon: var(--color-red);
+    --vcard-icon: var(--color-ink);
     /* La carte est un conteneur : la ligne prix + bouton se replie selon
        la largeur RÉELLE de la carte, pas celle de la fenêtre. */
     container-type: inline-size;
@@ -1047,7 +1031,7 @@
     font-weight: 800;
     line-height: 1;
     letter-spacing: var(--tracking-heading);
-    color: var(--color-primary);
+    color: var(--color-ink);
   }
   .vcard__per {
     font-size: 13px;
@@ -1085,8 +1069,9 @@
      la matière change. Réservé au CTA « Demander un Devis Pro ».
      ------------------------------------------------------------ */
   .btn-pro {
-    border: 1px solid rgba(240, 163, 173, 0.38);
-    background-image: linear-gradient(180deg, var(--color-smoke) 0%, var(--color-charcoal) 100%);
+    border: 1px solid rgba(201, 164, 76, 0.55);
+    background-image: none;
+    background-color: var(--color-ink);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.08),
       0 1px 2px rgba(0, 0, 0, 0.4),
@@ -1123,7 +1108,8 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-image: linear-gradient(180deg, #ffffff 0%, #ffffff 58%, #f8f6f1 100%);
+    background-image: none;
+    background-color: var(--color-background);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.95),
       inset 0 0 0 1px rgba(255, 255, 255, 0.6),
@@ -1140,13 +1126,7 @@
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(
-      104deg,
-      transparent 34%,
-      rgba(201, 164, 76, 0.28) 47%,
-      rgba(231, 207, 158, 0.4) 53%,
-      transparent 66%
-    );
+    display: none;
     opacity: 0;
     transform: translateX(-130%);
   }
@@ -1405,11 +1385,7 @@
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    background: radial-gradient(
-      closest-side,
-      rgba(201, 164, 76, 0.24),
-      rgba(201, 164, 76, 0) 76%
-    );
+    background: none;
     transition: opacity 0.4s ease;
   }
   /* Anneau d'appel : il naît sur le contour du bouton, s'élargit et
@@ -1435,13 +1411,7 @@
     /* Sous le texte, au-dessus du satin bordeaux du bouton. */
     z-index: -1;
     pointer-events: none;
-    background: linear-gradient(
-      104deg,
-      transparent 34%,
-      rgba(255, 255, 255, 0.24) 47%,
-      rgba(246, 231, 198, 0.4) 53%,
-      transparent 66%
-    );
+    display: none;
     transform: translateX(-130%);
     animation: sig-cta-sheen 6.4s cubic-bezier(0.35, 0, 0.15, 1) 2.4s infinite;
   }
@@ -1732,7 +1702,7 @@
      d'un pixel et ravive l'or.
      ------------------------------------------------------------ */
   .arc-badge-status {
-    background: linear-gradient(180deg, rgba(9, 9, 11, 0.62), rgba(9, 9, 11, 0.46));
+    background: rgba(10, 10, 10, 0.58);
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
@@ -1746,7 +1716,7 @@
   /* Variante champagne : réservée aux marqueurs de durée / de sélection,
      où l'or porte l'information au lieu de la décorer. */
   .arc-badge-status--accent {
-    background: linear-gradient(180deg, rgba(201, 164, 76, 0.22), rgba(122, 94, 30, 0.24));
+    background: rgba(10, 10, 10, 0.72);
     border-color: rgba(231, 207, 158, 0.34);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
@@ -1853,39 +1823,24 @@
      LISERÉ CHAMPAGNE — filet d'or d'un pixel, posé uniquement là
      où il sépare deux matières (et jamais deux fois de suite).
      ------------------------------------------------------------ */
+  /* Sur blanc, l'or échoue à 3:1 : le filet devient encre. L'or reste
+     réservé à la variante night (fond d'encre, 8,39:1). */
   .rule-gold {
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--color-gold) 18%,
-      var(--color-gold) 82%,
-      transparent
-    );
-    opacity: 0.5;
+    background: var(--color-ink);
+    opacity: 0.16;
   }
   .rule-gold--night {
-    opacity: 0.38;
+    background: var(--color-gold);
+    opacity: 1;
   }
   /* Filet à deux tons : trois quarts bordeaux, un quart champagne.
      UN seul élément, donc utilisable sur les barres de signature déjà
      posées sous les titres — la pointe d'or ne coûte aucun nœud DOM. */
   .rule-duo {
-    background: linear-gradient(
-      90deg,
-      var(--color-red-true) 0%,
-      var(--color-red-true) 70%,
-      var(--color-gold) 70%,
-      var(--color-gold) 100%
-    );
+    background: var(--color-ink);
   }
   .rule-duo--night {
-    background: linear-gradient(
-      90deg,
-      var(--color-red-lift) 0%,
-      var(--color-red-lift) 70%,
-      var(--color-gold-lift) 70%,
-      var(--color-gold-lift) 100%
-    );
+    background: var(--color-gold);
   }
 
   /* Lien souligné animé */
@@ -1905,7 +1860,7 @@
     bottom: -3px;
     height: 1.5px;
     width: 100%;
-    background-color: var(--color-red);
+    background-color: var(--color-ink);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.32s var(--ease-soft);
@@ -1915,7 +1870,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .link-accent:hover {
-      color: var(--color-red-deep);
+      color: var(--color-ink);
     }
   }
   .link-accent:hover::after {
@@ -1939,7 +1894,7 @@
     bottom: -3px;
     height: 1.5px;
     width: 100%;
-    background-color: var(--color-red-lift);
+    background-color: var(--color-gold);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.32s var(--ease-soft);
@@ -1949,7 +1904,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .link-night:hover {
-      color: var(--color-red-lift);
+      color: var(--color-gold);
     }
   }
   .link-night:hover::after {
@@ -2489,7 +2444,7 @@
     transform: scaleX(0);
     transform-origin: left center;
     border-radius: 999px;
-    background: var(--color-red-photo, #d4374f);
+    background: var(--color-gold);
   }
   [dir="rtl"] .hero-dot__fill {
     transform-origin: right center;
@@ -2621,7 +2576,7 @@
     z-index: 90;
     height: 2px;
     pointer-events: none;
-    background: linear-gradient(90deg, var(--color-gold) 0%, var(--color-red) 62%, var(--color-red-deep) 100%);
+    background: var(--color-ink);
     transform-origin: left center;
     animation: arc-route-progress 0.72s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -3060,7 +3015,7 @@
     inset-inline: 0;
     top: 0;
     height: 2px;
-    background-color: var(--color-red-true);
+    background-color: var(--color-ink);
     opacity: 0.9;
   }
 
@@ -3474,7 +3429,7 @@
   text-wrap: balance;
 }
 .arc-advisor__title-accent {
-  color: var(--color-red);
+  color: var(--color-ink);
 }
 @media (min-width: 900px) {
   .arc-advisor__head {
@@ -3525,7 +3480,7 @@
   width: 12px;
   height: 1px;
   margin-inline-end: 0.15rem;
-  background: linear-gradient(90deg, rgba(43, 37, 39, 0.2), rgba(201, 164, 76, 0.6));
+  background: rgba(10, 10, 10, 0.2);
 }
 /* Très petits écrans : les trois temps tiennent sur UNE ligne — les
    connecteurs s'effacent plutôt que de faire passer « Choisir » seul
@@ -3539,16 +3494,16 @@
   color: var(--color-foreground-soft);
 }
 .arc-journey__step.is-done .arc-journey__num {
-  border-color: rgba(139, 18, 36, 0.45);
-  background: var(--color-red-soft, #f6eaec);
-  color: var(--color-red-deep);
+  border-color: rgba(10, 10, 10, 0.45);
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
 }
 .arc-journey__step.is-current {
   color: var(--color-foreground);
 }
 .arc-journey__step.is-current .arc-journey__num {
-  border-color: var(--color-red);
-  background: var(--color-red);
+  border-color: var(--color-ink);
+  background: var(--color-ink);
   color: #fff;
 }
 
@@ -3694,7 +3649,7 @@
   z-index: 1;
   height: 1px;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+  background: var(--color-ink);
   opacity: 0;
   transition: opacity 0.35s var(--ease-soft);
 }
@@ -3709,8 +3664,8 @@
     transform: scale(1.045);
   }
   .arc-intent:hover .arc-intent__go {
-    background: var(--color-red);
-    border-color: var(--color-red);
+    background: var(--color-ink);
+    border-color: var(--color-ink);
     transform: translateX(2px);
   }
   [dir="rtl"] .arc-intent:hover .arc-intent__go {
@@ -3737,11 +3692,8 @@
   margin-top: 1.25rem;
   padding: clamp(1rem, 3.4vw, 1.9rem);
   border-radius: 1.25rem;
-  border: 1px solid rgba(139, 18, 36, 0.14);
-  background:
-    radial-gradient(118% 92% at 100% 0%, rgba(139, 18, 36, 0.05), transparent 48%),
-    radial-gradient(92% 78% at 0% 100%, rgba(201, 164, 76, 0.075), transparent 54%),
-    linear-gradient(150deg, #ffffff 0%, #fdfaf5 100%);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 1px 3px -1px rgba(26, 20, 22, 0.08),
@@ -3756,20 +3708,10 @@
   inset-inline: clamp(1rem, 3.4vw, 1.9rem);
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    rgba(139, 18, 36, 0.5) 0%,
-    rgba(201, 164, 76, 0.65) 42%,
-    rgba(201, 164, 76, 0) 94%
-  );
+  background: var(--color-ink);
 }
 [dir="rtl"] .arc-config::before {
-  background: linear-gradient(
-    270deg,
-    rgba(139, 18, 36, 0.5) 0%,
-    rgba(201, 164, 76, 0.65) 42%,
-    rgba(201, 164, 76, 0) 94%
-  );
+  background: var(--color-ink);
 }
 .arc-config__intro,
 .arc-config__groups,
@@ -3848,8 +3790,8 @@
   height: 24px;
   flex: none;
   border-radius: 0.4rem;
-  background: var(--color-red-soft, #f6eaec);
-  color: var(--color-red);
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
 }
 .arc-group__label {
   min-width: 0;
@@ -3922,7 +3864,7 @@
   display: none;
   margin-inline-start: auto;
   flex: none;
-  color: var(--color-red);
+  color: var(--color-ink);
   opacity: 0;
   transform: scale(0.82);
   transition: opacity 0.16s ease, transform 0.16s var(--ease-soft);
@@ -3933,16 +3875,16 @@
   }
 }
 .arc-option.is-selected {
-  border-color: rgba(139, 18, 36, 0.55);
+  border-color: rgba(10, 10, 10, 0.55);
   background-color: #fdf1f3;
-  color: var(--color-red-deep);
+  color: var(--color-ink);
   font-weight: 700;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 4px 12px -8px rgba(139, 18, 36, 0.45);
+    0 4px 12px -8px rgba(10, 10, 10, 0.45);
 }
 .arc-option.is-selected .arc-option__icon {
-  color: var(--color-red);
+  color: var(--color-ink);
 }
 .arc-option.is-selected .arc-option__check {
   opacity: 1;
@@ -3950,12 +3892,12 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-option:hover {
-    border-color: rgba(139, 18, 36, 0.32);
+    border-color: rgba(10, 10, 10, 0.32);
     background-color: #fffdfa;
     color: #211b1e;
   }
   .arc-option:hover .arc-option__icon {
-    color: var(--color-red);
+    color: var(--color-ink);
   }
   .arc-option.is-selected:hover {
     background-color: #fbeaed;
@@ -3965,7 +3907,7 @@
   transform: scale(0.985);
 }
 .arc-option:focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 /* Très petits écrans : le pictogramme se retire (le libellé passe
@@ -4081,7 +4023,7 @@
 .arc-results__rule {
   flex: 1 1 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 164, 76, 0.6), transparent);
+  background: var(--color-border);
 }
 .arc-results__label {
   font: 700 11px/1 var(--font-sans, inherit);
@@ -4147,7 +4089,7 @@
 }
 .arc-featured__why svg {
   flex: none;
-  color: var(--color-red);
+  color: var(--color-ink);
 }
 .arc-featured__why b {
   font-weight: 700;
@@ -4246,7 +4188,7 @@
 }
 .arc-alt__go {
   flex: none;
-  color: var(--color-red);
+  color: var(--color-ink);
   transition: transform 0.25s var(--ease-soft);
 }
 @media (min-width: 900px) {
@@ -4273,7 +4215,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-alt:hover {
     transform: translateY(-1px);
-    border-color: rgba(139, 18, 36, 0.3);
+    border-color: rgba(10, 10, 10, 0.3);
     box-shadow:
       0 2px 5px -2px rgba(26, 20, 22, 0.1),
       0 20px 34px -26px rgba(26, 20, 22, 0.45);
@@ -4286,7 +4228,7 @@
   }
 }
 .arc-alt:focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -4304,11 +4246,8 @@
   margin-top: 0.75rem;
   padding: 0.85rem 0.9rem 0.95rem;
   border-radius: 1rem;
-  border: 1px solid rgba(139, 18, 36, 0.12);
-  background:
-    radial-gradient(120% 90% at 100% 0%, rgba(139, 18, 36, 0.04), transparent 46%),
-    radial-gradient(90% 76% at 0% 100%, rgba(201, 164, 76, 0.06), transparent 52%),
-    linear-gradient(150deg, #ffffff 0%, #fdfaf5 100%);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 1px 3px -1px rgba(26, 20, 22, 0.07),
@@ -4323,20 +4262,10 @@
   inset-inline: 0.9rem;
   height: 2px;
   border-radius: 999px;
-  background: linear-gradient(
-    90deg,
-    rgba(139, 18, 36, 0.5) 0%,
-    rgba(201, 164, 76, 0.65) 42%,
-    rgba(201, 164, 76, 0) 94%
-  );
+  background: var(--color-ink);
 }
 [dir="rtl"] .arc-fleet__panel::before {
-  background: linear-gradient(
-    270deg,
-    rgba(139, 18, 36, 0.5) 0%,
-    rgba(201, 164, 76, 0.65) 42%,
-    rgba(201, 164, 76, 0) 94%
-  );
+  background: var(--color-ink);
 }
 .arc-fleet__facets {
   display: grid;
@@ -4372,7 +4301,7 @@
 }
 .arc-facet__icon {
   flex: none;
-  color: var(--color-red);
+  color: var(--color-ink);
 }
 .arc-facet__chips {
   display: flex;
@@ -4410,9 +4339,9 @@
   min-height: 34px;
   padding: 0.3rem 0.45rem 0.3rem 0.7rem;
   border-radius: 0.55rem;
-  border: 1px solid rgba(139, 18, 36, 0.22);
+  border: 1px solid rgba(10, 10, 10, 0.22);
   background: #fdf1f3;
-  color: var(--color-red-deep);
+  color: var(--color-ink);
   font: 700 12px/1 var(--font-sans, inherit);
   letter-spacing: -0.005em;
   cursor: pointer;
@@ -4425,20 +4354,20 @@
   height: 18px;
   flex: none;
   border-radius: 999px;
-  background: rgba(139, 18, 36, 0.1);
+  background: rgba(10, 10, 10, 0.1);
   transition: background-color 0.18s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-chip:hover {
-    border-color: rgba(139, 18, 36, 0.45);
+    border-color: rgba(10, 10, 10, 0.45);
     background: #fbe7ea;
   }
   .arc-chip:hover .arc-chip__x {
-    background: rgba(139, 18, 36, 0.18);
+    background: rgba(10, 10, 10, 0.18);
   }
 }
 .arc-chip:focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 .arc-fleet__reset {
@@ -4456,12 +4385,12 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-fleet__reset:hover {
-    color: var(--color-red-deep);
-    text-decoration-color: rgba(139, 18, 36, 0.4);
+    color: var(--color-ink);
+    text-decoration-color: rgba(10, 10, 10, 0.4);
   }
 }
 .arc-fleet__reset:focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 
@@ -4470,13 +4399,7 @@
   height: 1px;
   margin-top: 1.15rem;
   margin-bottom: 1.15rem;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(201, 164, 76, 0.55) 18%,
-    rgba(201, 164, 76, 0.55) 82%,
-    transparent
-  );
+  background: var(--color-border);
 }
 
 /* Flash « réservation ouverte » — quand l'une des cartes destinations
@@ -4511,10 +4434,7 @@
    symétrique — rien à retourner en RTL.
    ============================================================ */
 .legal-wash {
-  background:
-    radial-gradient(120% 66% at 4% 0%, rgba(201, 164, 76, 0.06), transparent 62%),
-    radial-gradient(96% 58% at 100% 4%, rgba(139, 18, 36, 0.03), transparent 58%),
-    linear-gradient(180deg, #ffffff 0%, #fdfaf4 26%, #fbf6ee 74%, #ffffff 100%);
+  background: var(--color-background);
 }
 
 /* ============================================================

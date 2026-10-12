@@ -14,7 +14,7 @@ const buttonVariants = cva(
   [
     "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-xl font-semibold tracking-[-0.01em]",
     "transition-colors duration-200 motion-reduce:transition-none active:scale-[0.985] motion-reduce:active:scale-100",
-    "outline-none focus-visible:ring-[3px] focus-visible:ring-primary/45 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+    "outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     "disabled:pointer-events-none disabled:opacity-45",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0",
   ].join(" "),
@@ -23,7 +23,7 @@ const buttonVariants = cva(
       variant: {
         primary: "bg-primary text-primary-foreground shadow-xs hover:bg-red-deep",
         default: "bg-primary text-primary-foreground shadow-xs hover:bg-red-deep",
-        outline: "border border-primary bg-transparent text-primary hover:bg-primary/[0.06]",
+        outline: "border border-ink bg-transparent text-ink hover:bg-ink/[0.05]",
         dark: "bg-graphite text-warm-white hover:bg-charcoal focus-visible:ring-foreground/25",
         light: "border border-black/[0.06] bg-white text-ink hover:bg-warm-white focus-visible:ring-white/60",
         "outline-light": "border border-white/30 text-warm-white hover:bg-white/10 focus-visible:ring-white/40",

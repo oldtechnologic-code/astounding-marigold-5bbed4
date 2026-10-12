@@ -21,12 +21,12 @@ export function Eyebrow({
     <p
       className={cn(
         "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em]",
-        tone === "dark" ? "text-red-lift" : "text-red-deep",
+        tone === "dark" ? "text-gold" : "text-ink",
         className,
       )}
     >
       <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-        <span className={cn("h-full flex-1", tone === "dark" ? "bg-red-lift" : "bg-red-true")} />
+        <span className={cn("h-full flex-1", tone === "dark" ? "bg-gold" : "bg-ink")} />
         <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
       </span>
       {children}

@@ -132,7 +132,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   if (slides.length === 0) return null;
 
   const control =
-    "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground-soft transition-all duration-300 hover:-translate-y-px hover:border-gold/50 hover:text-foreground hover:shadow-[0_10px_22px_-14px_rgba(22,21,26,0.5)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/25 disabled:opacity-40 disabled:hover:translate-y-0";
+    "flex h-10 w-10 items-center justify-center rounded-full border border-border bg-surface text-foreground-soft transition-all duration-300 hover:-translate-y-px hover:border-gold/50 hover:text-foreground hover:shadow-[0_10px_22px_-14px_rgba(22,21,26,0.5)] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/25 disabled:opacity-40 disabled:hover:translate-y-0";
 
   return (
     <div
@@ -190,7 +190,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               <span className="rule-gold absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
               <p className="truncate text-[13.5px] font-semibold text-foreground">{tm.name}</p>
               <span className="flex h-[2px] w-12 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-                <span className="h-full flex-1 bg-red-true" />
+                <span className="h-full flex-1 bg-ink" />
                 <span className="h-full w-[30%] bg-gold/80" />
               </span>
             </div>
@@ -212,8 +212,8 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
                 scrollToSlide(i);
               }}
               className={cn(
-                "h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-red/25",
-                i === index ? "w-7 bg-red" : "w-1.5 bg-border-strong hover:bg-gold/60",
+                "h-1.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/25",
+                i === index ? "w-7 bg-ink" : "w-1.5 bg-border-strong hover:bg-gold/60",
               )}
             />
           ))}

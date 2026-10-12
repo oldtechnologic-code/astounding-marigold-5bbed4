@@ -281,7 +281,7 @@ export function FleetSearchForm() {
                 {t.booking.pickup}
               </FieldLabel>
               <div className="relative">
-                <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
+                <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2} aria-hidden="true" />
                 <Select
                   id="hero-pickup"
                   value={pickup}
@@ -289,7 +289,7 @@ export function FleetSearchForm() {
                   aria-label={t.booking.pickup}
                   aria-invalid={!!errors.pickup && touched.pickup}
                   selectClassName={cn(
-                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium lg:ps-12 lg:pe-11 shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
+                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium lg:ps-12 lg:pe-11 shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/40 focus:ring-[3px] focus:ring-ink/10 truncate",
                     errors.pickup && touched.pickup ? "border-danger" : "border-border",
                   )}
                 >
@@ -308,7 +308,7 @@ export function FleetSearchForm() {
                 {t.booking.dropoff}
               </FieldLabel>
               <div className="relative">
-                <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-red" strokeWidth={2} aria-hidden="true" />
+                <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2} aria-hidden="true" />
                 <Select
                   id="hero-dropoff"
                   value={dropoff}
@@ -316,7 +316,7 @@ export function FleetSearchForm() {
                   aria-label={t.booking.dropoff}
                   aria-invalid={!!errors.dropoff && touched.dropoff}
                   selectClassName={cn(
-                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium lg:ps-12 lg:pe-11 shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-red/40 focus:ring-[3px] focus:ring-red/10 truncate",
+                    "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] font-medium lg:ps-12 lg:pe-11 shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/40 focus:ring-[3px] focus:ring-ink/10 truncate",
                     errors.dropoff && touched.dropoff ? "border-danger" : "border-border",
                   )}
                 >
@@ -330,7 +330,7 @@ export function FleetSearchForm() {
               )}
               {oneWay && (
                 <p className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-muted px-3.5 py-2.5 text-[12px] leading-5 text-foreground-soft">
-                  <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-red" strokeWidth={2} aria-hidden="true" />
+                  <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
                   {t.booking.oneWayNote}
                 </p>
               )}
@@ -343,9 +343,9 @@ export function FleetSearchForm() {
         {step === 1 && (
           <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-6 xl:space-y-0">
             {/* Prise en charge */}
-            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-red/40 sm:p-4 lg:p-5">
+            <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-ink/40 sm:p-4 lg:p-5">
               <div className="mb-2.5 flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-red/10 text-[11px] font-bold text-red ring-1 ring-red/20">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-[11px] font-bold text-ink ring-1 ring-ink/20">
                   1
                 </span>
                 <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
@@ -401,7 +401,7 @@ export function FleetSearchForm() {
             {/* Restitution */}
             <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
               <div className="mb-2.5 flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-gold-deep ring-1 ring-gold/30">
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-ink ring-1 ring-gold/30">
                   2
                 </span>
                 <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
@@ -481,7 +481,7 @@ export function FleetSearchForm() {
             </dl>
             {oneWay && (
               <p className="flex items-start gap-2.5 rounded-xl border border-border bg-surface-muted px-3.5 py-2.5 text-[12px] leading-5 text-foreground-soft">
-                <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-red" strokeWidth={2} aria-hidden="true" />
+                <ShieldCheck className="mt-px h-3.5 w-3.5 shrink-0 text-ink" strokeWidth={2} aria-hidden="true" />
                 {t.booking.oneWayNote}
               </p>
             )}
@@ -508,7 +508,7 @@ export function FleetSearchForm() {
             size="lg"
             disabled={state.kind === "loading"}
             aria-busy={state.kind === "loading"}
-            className="btn-satin h-11 flex-1 rounded-full px-6 text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
+            className="btn-satin btn-ink h-11 flex-1 rounded-full px-6 text-[14px] font-bold tracking-[-0.01em] sm:h-12 sm:text-[15px]"
           >
             {state.kind === "loading" ? (
               <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-[2px] border-white/70 border-t-transparent" aria-hidden="true" />
@@ -650,7 +650,7 @@ function ResultsList({
           <p className="font-heading text-[17px] font-bold text-foreground">{t.booking.resultsEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-foreground-soft">{t.booking.resultsEmptyDesc}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/vehicules" className="inline-flex text-[13.5px] font-semibold text-red hover:text-red-deep">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
+            <Link href="/vehicules" className="inline-flex text-[13.5px] font-semibold text-ink hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
             <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
           </div>
         </div>
@@ -681,7 +681,7 @@ function ResultsSkeleton() {
   return (
     <div role="status" className="text-center sm:text-start">
       <p className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-foreground-soft">
-        <span className="h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-red/60 border-t-transparent" aria-hidden="true" />
+        <span className="h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-ink/60 border-t-transparent" aria-hidden="true" />
         {t.booking.searching}
       </p>
       <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -708,7 +708,7 @@ function ResultsError({ message }: { message: string }) {
     <div role="alert" className="rounded-2xl border border-danger-border bg-danger-bg px-5 py-6 text-center">
       <p className="flex items-center justify-center gap-2 text-[13.5px] font-semibold text-danger"><AlertCircle className="h-4 w-4" />{message}</p>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
-        <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground hover:text-red-deep">{t.nav.fleet}<ArrowRight className="rtl-flip h-4 w-4" /></Link>
+        <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip h-4 w-4" /></Link>
         <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
       </div>
     </div>

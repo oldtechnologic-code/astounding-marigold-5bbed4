@@ -142,7 +142,7 @@ a:focus-visible {
 }
 @media (hover: hover) and (pointer: fine) {
   .fleet-arrow:hover {
-    background-color: var(--color-red) !important;
+    background-color: var(--color-ink) !important;
     color: #fff;
     box-shadow: var(--refonte-shadow-lift);
   }
@@ -196,7 +196,7 @@ a:focus-visible {
   .process-step .sm\:border-t p.tnum {
     font-family: var(--font-sans);
     font-size: 13px;
-    color: var(--color-red);
+    color: var(--color-ink);
   }
   .process-step .sm\:border-t h3 {
     font-size: 1.15rem;
@@ -258,19 +258,19 @@ details.group {
   border-radius: 14px;
 }
 details.group[open] {
-  background-color: rgba(139, 18, 36, 0.035);
+  background-color: var(--color-surface-muted);
 }
 details.group summary {
   padding-inline: 14px;
   transition: padding 300ms ease, background-color 300ms ease;
 }
 details.group summary:focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
   border-radius: 10px;
 }
 details.group[open] > summary span[class*="rounded-full"] {
-  background-color: var(--color-red-soft);
+  background-color: var(--color-surface-muted);
 }
 details.group > div {
   padding-inline: 14px;
@@ -299,10 +299,10 @@ footer ul a {
   transition: color 200ms ease, background-color 200ms ease;
 }
 footer ul a:hover {
-  color: var(--color-red);
+  color: var(--color-ink);
 }
 footer ul a:focus-visible {
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 footer h3 {
@@ -410,7 +410,7 @@ footer h3 {
     align-items: baseline;
     justify-self: end;
     gap: 4px;
-    color: var(--color-primary);
+    color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 18px;
     font-weight: 800;

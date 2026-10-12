@@ -82,7 +82,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
             </p>
           )}
           <div className="mt-9">
-                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-red/35 h-11 px-5 text-sm">
+                        <Link href="/" className="inline-flex select-none items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin text-white focus-visible:ring-ink/35 h-11 px-5 text-sm">
               {t.signature.back}
             </Link>
           </div>
@@ -161,7 +161,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 <Money label={t.signature.deposit} value={formatMAD(data.depositAmount)} />
                 <div>
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{t.signature.total}</p>
-                  <p className="mt-1 font-sans text-[15px] font-extrabold text-red tnum">{formatMAD(data.totalTTC)}</p>
+                  <p className="mt-1 font-sans text-[15px] font-extrabold text-ink tnum">{formatMAD(data.totalTTC)}</p>
                 </div>
               </div>
             </div>
