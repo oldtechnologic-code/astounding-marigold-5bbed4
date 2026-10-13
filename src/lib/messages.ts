@@ -343,6 +343,7 @@ export interface Dictionary {
     cardFleet: { text: string; aria: string; imgAlt: string };
     cardBooking: { title: string; text: string; aria: string };
     cardWhatsapp: { title: string; text: string; aria: string };
+    brands: { label: string; note: string };
   };
   /**
    * DEUX SECTIONS MOBILES UNIQUEMENT (`sm:hidden`) — le bureau reste
@@ -1076,6 +1077,10 @@ export const fr: Dictionary = {
       title: "Confort et tranquillité",
       text: "Assistance WhatsApp 7j/7, à chaque étape de votre location.",
       aria: "Contacter l'agence sur WhatsApp",
+    },
+    brands: {
+      label: "Marques disponibles",
+      note: "Marques citées à titre indicatif ; elles appartiennent à leurs propriétaires respectifs.",
     },
   },
   reassurance: {
@@ -1824,6 +1829,10 @@ export const ar: Dictionary = {
       title: "راحة وطمأنينة",
       text: "مساعدة عبر واتساب 7/7 في كل مرحلة من الكراء.",
       aria: "تواصل مع الوكالة عبر واتساب",
+    },
+    brands: {
+      label: "العلامات المتوفرة",
+      note: "العلامات المذكورة للتوضيح فقط، وهي ملك لأصحابها.",
     },
   },
   reassurance: {

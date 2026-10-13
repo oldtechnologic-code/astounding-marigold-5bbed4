@@ -44,7 +44,7 @@ export default async function HomePage() {
       {/* 5. Comment ça marche (une seule version) */}
       <ProcessSection />
       {/* 5b. « Des atouts qui font la différence » (3 cartes-liens) */}
-      <AtoutsSection agency={agency} />
+      <AtoutsSection agency={agency} vehicles={vehicles} />
       {/* 6. Avis clients */}
       <TestimonialsSection />
       {/* 7. FAQ */}
