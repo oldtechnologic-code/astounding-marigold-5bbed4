@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useMemo, type CSSProperties } from "react";
-import { Phone, CalendarCheck, ArrowUpRight } from "lucide-react";
+import { useState, useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
 import { LangSwitcher } from "@/components/site/lang-switcher";
@@ -32,11 +32,14 @@ const SCROLL_THRESHOLD = 40;
  * changement de route. Seule la présentation est réinventée.
  */
 export function Navbar({ agency }: { agency?: Agency }) {
-  const { t } = useI18n();
+  const { t, locale, setLocale } = useI18n();
   const phone = agency?.phone || PHONE;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const wasOpenRef = useRef(false);
 
   const NAV_LINKS = useMemo(
     () => [
@@ -79,14 +82,54 @@ export function Navbar({ agency }: { agency?: Agency }) {
     };
   }, [open]);
 
-  // Échap referme le panneau (clavier / lecteurs d'écran).
+  // Échap referme le panneau ; Tab reste piégé dans l'en-tête (barre +
+  // panneau, donc bouton fermer inclus) tant que le menu est ouvert.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        return;
+      }
+      if (e.key !== "Tab" || !headerRef.current) return;
+      const focusables = Array.from(
+        headerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      ).filter((el) => el.getClientRects().length > 0);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement as HTMLElement | null;
+      if (!active || !focusables.includes(active)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Ouverture : le focus entre dans le panneau (premier lien).
+  // Fermeture : il revient au bouton hamburger.
+  useEffect(() => {
+    if (open) {
+      wasOpenRef.current = true;
+      const raf = requestAnimationFrame(() => {
+        headerRef.current
+          ?.querySelector<HTMLElement>("#arc-mobile-menu a[href], #arc-mobile-menu button")
+          ?.focus();
+      });
+      return () => cancelAnimationFrame(raf);
+    }
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      toggleRef.current?.focus({ preventScroll: true });
+    }
   }, [open]);
 
   const isActive = (href: string) =>
@@ -104,6 +147,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
   return (
     <header
+      ref={headerRef}
       className={cn("arc-header fixed inset-x-0 top-0 z-50 pt-safe", scrolled && "is-scrolled")}
       data-bar={solid || !overHero ? "dark" : "clear"}
       /* Au premier écran, la barre offre au logo toute sa place (80 px
@@ -206,6 +250,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
             {/* Bascule mobile : deux filets de 22 px qui se croisent en X.
                 Zone tactile 44 × 44, jamais collée au bord. */}
             <button
+              ref={toggleRef}
               type="button"
               className="inline-flex h-11 w-11 items-center justify-center text-ivory transition-opacity hover:opacity-70"
               onClick={() => setOpen((v) => !v)}
@@ -237,19 +282,24 @@ export function Navbar({ agency }: { agency?: Agency }) {
       </div>
 
       {/* ------------------------------------------------------------
-          PANNEAU MOBILE — une interface automobile, pas un menu de
-          site : index numéroté, filets clairs, typographie de
-          display, actions groupées en pied à portée du pouce.
+          PANNEAU MOBILE — menu plein écran épuré, esprit automobile
+          haut de gamme : liens légers sans séparateurs ni numéros,
+          pied ancré (ville, filet d'or, « Réserver », contacts ronds,
+          langue en texte). Habillage : `.arc-mobile-menu*` dans
+          premium-v2.css (filigrane zellige inclus).
           ------------------------------------------------------------ */}
       {open && (
         <div
           id="arc-mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[calc(var(--header-bar-h)+env(safe-area-inset-top,0px)+2px)] z-40 overflow-y-auto overscroll-contain bg-ink lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.common.a11yMenu}
+          className="arc-mobile-menu fixed inset-x-0 bottom-0 top-[calc(var(--header-bar-h)+env(safe-area-inset-top,0px)+2px)] z-40 lg:hidden"
         >
-          <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
+          <div className="arc-mobile-menu__inner">
+            <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
 
-          <div className="flex min-h-full flex-col px-5 pb-safe pt-2">
-            <nav className="flex-1" aria-label="Navigation mobile">
+            <nav className="arc-mobile-menu__nav" aria-label="Navigation mobile">
               {NAV_LINKS.map((l, i) => (
                 <Link
                   key={l.href}
@@ -257,66 +307,71 @@ export function Navbar({ agency }: { agency?: Agency }) {
                   /* Sur l'accueil, un lien d'ancre (#pro) ne change pas de
                      route : le panneau doit donc se refermer au clic. */
                   onClick={() => setOpen(false)}
-                  className="fade-up group flex min-h-[62px] items-center justify-between gap-4 border-b border-white/[0.07]"
-                  style={{ "--d": `${i * 45}ms` } as CSSProperties}
+                  className={cn("arc-mobile-menu__link", isActive(l.href) && "is-active")}
+                  style={{ "--d": `${i * 40}ms` } as CSSProperties}
                   aria-current={isActive(l.href) ? "page" : undefined}
                 >
-                  <span className="flex min-w-0 items-baseline gap-3.5">
-                    <span className="font-sans text-[10.5px] font-bold tabular-nums text-gold/70">
-                      0{i + 1}
-                    </span>
-                    <span
-                      className={cn(
-                        "truncate font-sans text-[21px] font-bold tracking-[-0.02em]",
-                        isActive(l.href) ? "text-ivory" : "text-ivory/85",
-                      )}
-                    >
-                      {l.label}
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="h-5 w-5 shrink-0 text-white/25 transition-transform duration-300 group-hover:translate-x-0.5 rtl-flip"
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
+                  {/* Trait d'état actif (12 × 1 px) : l'espace est réservé
+                      sur TOUS les liens, actif ou non — aucun saut. En RTL,
+                      le flux le place à droite automatiquement. */}
+                  <span className="arc-mobile-menu__tick" aria-hidden="true" />
+                  <span className="arc-mobile-menu__label">{l.label}</span>
                 </Link>
               ))}
             </nav>
 
-            {/* Pied du panneau : l'action d'abord, les coordonnées ensuite. */}
-            <div className="mt-7">
-              <p className="arc-kicker mb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-on-night-faint">
-                {t.hero.geo}
-              </p>
-              <Link href="/vehicules" className="inline-flex select-none items-center justify-center gap-2 rounded-xl font-semibold tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 btn-satin btn-main btn-main--on-dark text-white px-7 text-[15px] w-full">
-                <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
+            {/* Pied du panneau : ancrage géographique, action, contacts. */}
+            <div className="arc-mobile-menu__foot">
+              <p className="arc-mobile-menu__geo">{t.hero.geo}</p>
+              <div className="arc-mobile-menu__rule" aria-hidden="true" />
+              <Link
+                href="/vehicules"
+                onClick={() => setOpen(false)}
+                className="arc-mobile-menu__cta"
+              >
+                <CalendarCheck className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
                 {t.nav.book}
               </Link>
 
-              <div className="mt-4 grid grid-cols-2 gap-3">
-                <a
-                  href={`tel:${phone}`}
-                  dir="ltr"
-                  className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3 text-[13px] font-semibold tabular-nums text-ivory/85 transition-colors hover:border-white/20 hover:text-ivory"
-                >
-                  <Phone className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
-                  {phone}
-                </a>
-                <a
-                  href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                    t.common.whatsappMsg,
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/[0.09] bg-white/[0.04] px-3 text-[13px] font-semibold text-ivory/85 transition-colors hover:border-white/20 hover:text-ivory"
-                >
-                  <WhatsAppGlyph className="h-3.5 w-3.5 shrink-0" />
-                  WhatsApp
-                </a>
+              <div className="arc-mobile-menu__row">
+                <div className="arc-mobile-menu__actions">
+                  <a
+                    href={`tel:${phone}`}
+                    aria-label={`Appeler ${phone}`}
+                    className="arc-mobile-menu__icon-btn"
+                  >
+                    <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                  </a>
+                  <a
+                    href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                      t.common.whatsappMsg,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="WhatsApp"
+                    className="arc-mobile-menu__icon-btn"
+                  >
+                    <WhatsAppGlyph className="h-[18px] w-[18px]" />
+                  </a>
+                </div>
+
+                {/* Langue en texte, à l'opposé des contacts (à gauche en RTL
+                    par inversion du flux). Même logique que les drapeaux de
+                    la barre, qui restent inchangés. */}
+                <div className="arc-mobile-menu__langs" role="group" aria-label="Language switcher FR / AR">
+                  {(["fr", "ar"] as const).map((code) => (
+                    <button
+                      key={code}
+                      type="button"
+                      onClick={() => setLocale(code)}
+                      aria-current={locale === code ? "true" : undefined}
+                      className={cn("arc-mobile-menu__lang", locale === code && "is-active")}
+                    >
+                      {code.toUpperCase()}
+                    </button>
+                  ))}
+                </div>
               </div>
-              <p className="mt-6 text-center text-[11px] text-on-night-faint">
-                {t.hero.eyebrow}
-              </p>
             </div>
           </div>
         </div>
