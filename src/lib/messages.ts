@@ -331,6 +331,20 @@ export interface Dictionary {
     steps: { title: string; desc: string }[];
   };
   /**
+   * Section « Atouts » (accueil, juste après « Réservez en 3 étapes ») :
+   * trois cartes-liens — photo de flotte, carte rouge réservation, carte
+   * blanche assistance WhatsApp. Chaque affirmation (300 MAD/jour, sans
+   * carte de crédit, annulation 24 h, WhatsApp 7j/7) est déjà présente
+   * ailleurs sur le site (héros, bande de réassurance).
+   */
+  atouts: {
+    title: string;
+    subtitle: string;
+    cardFleet: { text: string; aria: string; imgAlt: string };
+    cardBooking: { title: string; text: string; aria: string };
+    cardWhatsapp: { title: string; text: string; aria: string };
+  };
+  /**
    * DEUX SECTIONS MOBILES UNIQUEMENT (`sm:hidden`) — le bureau reste
    * porté par `advantages` et `process`. Titres XXL sur fond blanc,
    * registre éditorial : d'abord la PROMESSE (« Plus qu'une location »,
@@ -1044,6 +1058,25 @@ export const fr: Dictionary = {
       { title: "Choisissez votre voiture", desc: "Le prix total TTC s'affiche immédiatement." },
       { title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
     ],
+  },
+  atouts: {
+    title: "Des atouts qui font la différence",
+    subtitle: "Prix transparents, réservation simple et assistance rapide, à chaque étape de votre location.",
+    cardFleet: {
+      text: "Des voitures soignées, des prix clairs",
+      aria: "Voir la flotte de véhicules",
+      imgAlt: "Peugeot 208 noire de la flotte Ahmed Red Cars, vue de face",
+    },
+    cardBooking: {
+      title: "Réservez sans carte de crédit",
+      text: "Dès 300 MAD / jour. Annulation gratuite jusqu'à 24 h.",
+      aria: "Réserver une voiture sans carte de crédit",
+    },
+    cardWhatsapp: {
+      title: "Confort et tranquillité",
+      text: "Assistance WhatsApp 7j/7, à chaque étape de votre location.",
+      aria: "Contacter l'agence sur WhatsApp",
+    },
   },
   reassurance: {
     label: "Nos engagements",
@@ -1773,6 +1806,25 @@ export const ar: Dictionary = {
       { title: "اختر سيارتك", desc: "يظهر السعر الإجمالي شامل الضريبة فوراً." },
       { title: "أكّد وانطلق", desc: "أرسل بطاقة التعريف الوطنية أو جواز السفر ورخصة السياقة. نؤكد الحجز عبر واتساب." },
     ],
+  },
+  atouts: {
+    title: "مزايا تصنع الفرق",
+    subtitle: "أسعار شفافة، حجز بسيط، ومساعدة سريعة في كل خطوة من خطوات الكراء.",
+    cardFleet: {
+      text: "سيارات مُعتنى بها وأسعار واضحة",
+      aria: "عرض أسطول السيارات",
+      imgAlt: "سيارة بيجو 208 سوداء من أسطول Ahmed Red Cars، من الأمام",
+    },
+    cardBooking: {
+      title: "احجز بدون بطاقة ائتمان",
+      text: "ابتداءً من 300 درهم لليوم، مع إلغاء مجاني حتى 24 ساعة.",
+      aria: "احجز سيارة بدون بطاقة ائتمان",
+    },
+    cardWhatsapp: {
+      title: "راحة وطمأنينة",
+      text: "مساعدة عبر واتساب 7/7 في كل مرحلة من الكراء.",
+      aria: "تواصل مع الوكالة عبر واتساب",
+    },
   },
   reassurance: {
     label: "ضمانات",

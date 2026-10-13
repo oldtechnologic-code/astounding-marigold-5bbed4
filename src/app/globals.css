@@ -5049,3 +5049,234 @@ textarea.pro-field {
   letter-spacing: 0;
 }
 
+
+/* ------------------------------------------------------------
+   ATOUTS — section « Des atouts qui font la différence »
+   (accueil, juste après « Réservez en 3 étapes »).
+   Lame d'encre + trois cartes-liens (photo / rouge #d0152f /
+   blanche), esprit « smart features ». Tous les sélecteurs sont
+   préfixés `.atouts-` : aucune incidence sur les autres sections.
+   ------------------------------------------------------------ */
+.atouts-section {
+  background-color: var(--color-ink);
+}
+
+.atouts-subtitle {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-size: 15px; /* dans la fourchette 14–16 px demandée */
+  line-height: 1.6;
+  color: #b5b5b5;
+  text-align: center;
+}
+
+/* Grille : une colonne sur mobile ; 1.6fr 1fr 1fr à partir de
+   900 px. `direction: rtl` inverse automatiquement l'ordre des
+   colonnes en arabe. Les enfants (wrappers Reveal) s'étirent pour
+   que les cartes d'une même ligne aient la même hauteur. */
+.atouts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .atouts-grid {
+    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 16px;
+  }
+}
+.atouts-reveal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* Glissement de 12 px (variante maison, la course `card` du site
+   est de 16 px) — même fondu et même durée que le reste du site. */
+.atouts-reveal.reveal {
+  transform: translateY(12px);
+}
+.atouts-reveal.reveal[data-visible="true"] {
+  transform: none;
+}
+
+.atouts-card {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 240px;
+  overflow: hidden;
+  border-radius: 16px;
+  text-decoration: none;
+  transition: transform 200ms ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (min-width: 900px) {
+  .atouts-card {
+    min-height: 264px;
+  }
+}
+/* Survol ET tap (mobile) : la carte se lève de 3 px, la flèche se
+   décale de 2 px vers le coin. */
+.atouts-card:hover,
+.atouts-card:active {
+  transform: translateY(-3px);
+}
+.atouts-card:focus-visible {
+  outline: 2px solid #c9a24b; /* or */
+  outline-offset: 3px;
+}
+
+.atouts-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: start;
+}
+.atouts-card__title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.atouts-card__text {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.atouts-card__arrow {
+  transition: transform 200ms ease-out;
+}
+.atouts-card:hover .atouts-card__arrow,
+.atouts-card:active .atouts-card__arrow {
+  transform: translate(2px, -2px);
+}
+/* RTL : la flèche ↗ est reflétée en ↖, et son décalage de survol
+   devient haut-gauche (miroir exact du comportement LTR). */
+[dir="rtl"] .atouts-card__arrow {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .atouts-card:hover .atouts-card__arrow,
+[dir="rtl"] .atouts-card:active .atouts-card__arrow {
+  transform: scaleX(-1) translate(2px, -2px);
+}
+
+/* Carte 1 — photo plein cadre + dégradé de lisibilité. */
+.atouts-card--photo {
+  justify-content: flex-end;
+  background-color: var(--color-ink);
+}
+.atouts-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.atouts-card__scrim {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 62%;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.65), transparent);
+  pointer-events: none;
+}
+.atouts-card__caption {
+  position: relative;
+  padding: 16px;
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: start;
+}
+@media (min-width: 900px) {
+  .atouts-card__caption {
+    padding: 20px;
+  }
+}
+
+/* Carte 2 — rouge : pastille blanche fléchée en haut (côté
+   logique « start » : gauche en FR, droite en AR), texte en bas. */
+.atouts-card--booking {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px;
+  background-color: #d0152f;
+  color: #ffffff;
+}
+.atouts-card__pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #d0152f;
+}
+.atouts-card--booking .atouts-card__title,
+.atouts-card--booking .atouts-card__text {
+  color: #ffffff;
+}
+@media (min-width: 900px) {
+  .atouts-card--booking {
+    padding: 20px;
+  }
+}
+
+/* Carte 3 — blanche : titre bordeaux vif, texte bordeaux, bouton
+   carré rouge en bas côté « end » (droite en FR, gauche en AR). */
+.atouts-card--whatsapp {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px;
+  background-color: #ffffff;
+}
+.atouts-card--whatsapp .atouts-card__title {
+  color: #d0152f;
+}
+.atouts-card--whatsapp .atouts-card__text {
+  color: #8b1021;
+}
+.atouts-card__square {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background-color: #d0152f;
+  color: #ffffff;
+}
+@media (min-width: 900px) {
+  .atouts-card--whatsapp {
+    padding: 20px;
+  }
+}
+
+/* Aucune animation ni décalage de survol sous prefers-reduced-motion
+   (l'apparition `reveal` est déjà neutralisée par la règle globale). */
+@media (prefers-reduced-motion: reduce) {
+  .atouts-card,
+  .atouts-card__arrow {
+    transition: none !important;
+  }
+  .atouts-card:hover,
+  .atouts-card:active {
+    transform: none;
+  }
+  .atouts-card:hover .atouts-card__arrow,
+  .atouts-card:active .atouts-card__arrow {
+    transform: none;
+  }
+  /* En RTL on conserve toutefois le miroir ↖ (état de repos). */
+  [dir="rtl"] .atouts-card:hover .atouts-card__arrow,
+  [dir="rtl"] .atouts-card:active .atouts-card__arrow {
+    transform: scaleX(-1);
+  }
+}
