@@ -509,6 +509,213 @@ footer a:hover { color: var(--color-ink); }
 }
 
 /* ==================================================================
+   MENU MOBILE PLEIN ÉCRAN — panneau épuré, esprit automobile haut de
+   gamme : texte léger, beaucoup d'air, aucun séparateur. Le panneau
+   ne défile pas à 375 × 667 ; en dessous, le contenu interne défile
+   sans barre visible. Barre du haut (logo, drapeaux, fermer) et ses
+   styles : inchangés.
+   ================================================================== */
+.arc-mobile-menu {
+  --zl-menu-opacity: .08;
+  background: #0a0a0a;
+  overflow: hidden;
+}
+/* Filigrane zellige : grande étoile à 8 branches (deux contours
+   concentriques, tuile SVG inline sans dépendance), coupée par le
+   bord bas-droite du panneau — bas-gauche en RTL. Purement décoratif
+   (pseudo-élément, aucun nœud DOM), jamais de scroll ni de décalage. */
+.arc-mobile-menu::after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  aspect-ratio: 1;
+  right: -90px;
+  bottom: -70px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d0152f' stroke-width='.5' stroke-linejoin='round'%3E%3Cpath d='M46 28L40.73 22.73L40.73 15.27L33.27 15.27L28 10L22.73 15.27L15.27 15.27L15.27 22.73L10 28L15.27 33.27L15.27 40.73L22.73 40.73L28 46L33.27 40.73L40.73 40.73L40.73 33.27Z'/%3E%3Cpath transform='translate(28 28) scale(.55) translate(-28 -28)' d='M46 28L40.73 22.73L40.73 15.27L33.27 15.27L28 10L22.73 15.27L15.27 15.27L15.27 22.73L10 28L15.27 33.27L15.27 40.73L22.73 40.73L28 46L33.27 40.73L40.73 40.73L40.73 33.27Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  opacity: var(--zl-menu-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+[dir="rtl"] .arc-mobile-menu::after {
+  right: auto;
+  left: -90px;
+}
+.arc-mobile-menu__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  padding: 0 20px max(28px, env(safe-area-inset-bottom));
+}
+.arc-mobile-menu__inner::-webkit-scrollbar {
+  display: none;
+}
+.arc-mobile-menu__nav {
+  display: flex;
+  flex-direction: column;
+  padding-top: 16px;
+}
+.arc-mobile-menu__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding-inline-end: 8px;
+  color: #e6e6e6;
+  animation: arc-menu-link-in 220ms ease-out both;
+  animation-delay: var(--d, 0ms);
+}
+[dir="rtl"] .arc-mobile-menu__link {
+  animation-name: arc-menu-link-in-rtl;
+}
+.arc-mobile-menu__label {
+  font-size: clamp(22px, 6vw, 26px);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+/* Trait d'état actif : 12 × 1 px rouge devant le libellé (à droite en
+   RTL par le flux). Réservé sur tous les liens (fond transparent hors
+   actif) : l'alignement des libellés ne bouge jamais. */
+.arc-mobile-menu__tick {
+  flex: 0 0 12px;
+  width: 12px;
+  height: 1px;
+  background: transparent;
+}
+.arc-mobile-menu__link.is-active {
+  color: #fff;
+}
+.arc-mobile-menu__link.is-active .arc-mobile-menu__tick {
+  background: #d0152f;
+}
+.arc-mobile-menu__foot {
+  margin-top: auto;
+  padding-top: 28px;
+}
+.arc-mobile-menu__geo {
+  margin: 0 0 14px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #7a7a7a;
+}
+/* L'arabe ne supporte ni l'interlettre (lettres liées) ni la casse. */
+[dir="rtl"] .arc-mobile-menu__geo {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.arc-mobile-menu__rule {
+  height: 1px;
+  background: rgba(201, 162, 75, .4);
+  margin-bottom: 18px;
+}
+.arc-mobile-menu__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  background: #8b1021;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color 200ms ease;
+}
+.arc-mobile-menu__cta:hover {
+  background: #9c1226;
+}
+.arc-mobile-menu__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+.arc-mobile-menu__actions {
+  display: flex;
+  gap: 12px;
+}
+.arc-mobile-menu__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  color: #e6e6e6;
+  transition: border-color 200ms ease, color 200ms ease;
+}
+.arc-mobile-menu__icon-btn:hover {
+  border-color: rgba(255, 255, 255, .4);
+  color: #fff;
+}
+.arc-mobile-menu__langs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.arc-mobile-menu__lang {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7a7a7a;
+  border-bottom: 1.5px solid transparent;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.arc-mobile-menu__lang.is-active {
+  color: #fff;
+  border-bottom-color: #d0152f;
+}
+#arc-mobile-menu :focus-visible {
+  outline: 2px solid #c9a24b;
+  outline-offset: 3px;
+}
+@keyframes arc-menu-link-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes arc-menu-link-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-mobile-menu__link {
+    animation: none;
+  }
+  .arc-mobile-menu__cta,
+  .arc-mobile-menu__icon-btn,
+  .arc-mobile-menu__lang {
+    transition: none;
+  }
+}
+
+/* ==================================================================
    SÉLECTEUR DE LANGUE — deux drapeaux indépendants.
    ================================================================== */
 .lang-flags {
