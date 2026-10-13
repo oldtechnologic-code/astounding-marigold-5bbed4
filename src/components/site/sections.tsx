@@ -2023,6 +2023,131 @@ export function ProcessSection() {
 }
 
 // ============================================================
+// ATOUTS — « Des atouts qui font la différence ». Trois cartes
+// (photo de flotte / rouge réservation / blanche WhatsApp) dans
+// l'esprit des sections « smart features » des sites de location
+// modernes, posées sur UNE lame d'encre entre « Réservez en
+// 3 étapes » et les avis.
+//
+// CHAQUE CARTE EST UN SEUL LIEN (<a> entier cliquable) vers une
+// destination qui existe déjà : la flotte, la console de
+// réservation (#reservation) et le WhatsApp de l'agence. Aucune
+// affirmation nouvelle : 300 MAD/jour, sans carte de crédit,
+// annulation 24 h et WhatsApp 7j/7 figurent déjà sur le site
+// (héros, bande de réassurance). Pas de bandeau de marques.
+//
+// Interactions (CSS `atouts-*` à la fin de globals.css) : survol
+// et tap = carte levée de 3 px, flèche décalée de 2 px ; focus
+// clavier = contour or ; apparition au défilement via `Reveal`
+// (IntersectionObserver) en cascade de 80 ms ; aucun mouvement
+// sous `prefers-reduced-motion`.
+// ============================================================
+const ATOUTS_WHATSAPP_FALLBACK = "+212661412759";
+
+function AtoutsArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+export function AtoutsSection({ agency }: { agency?: Agency | null }) {
+  const { t } = useI18n();
+  const waNumber = (agency?.phone?.trim() || process.env.NEXT_PUBLIC_WHATSAPP || ATOUTS_WHATSAPP_FALLBACK)
+    .replace(/[^0-9]/g, "");
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+
+  return (
+    <section aria-labelledby="atouts-title" className="atouts-section py-12 md:py-20">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
+        <Reveal variant="lead">
+          <div className="text-center">
+            <h2 id="atouts-title" className="arc-section-title text-white">
+              {t.atouts.title}
+            </h2>
+            <p className="atouts-subtitle">{t.atouts.subtitle}</p>
+          </div>
+        </Reveal>
+
+        <div className="atouts-grid section-gap">
+          {/* Carte 1 — photo de flotte → page flotte */}
+          <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal min-w-0">
+            <Link
+              href="/vehicules"
+              aria-label={t.atouts.cardFleet.aria}
+              className="atouts-card atouts-card--photo"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
+              <img
+                src="/images/atouts-flotte-208-1200.webp"
+                srcSet="/images/atouts-flotte-208-640.webp 640w, /images/atouts-flotte-208-1200.webp 1200w"
+                sizes="(min-width: 900px) 480px, calc(100vw - 32px)"
+                alt=""
+                width={1200}
+                height={800}
+                loading="lazy"
+                decoding="async"
+                className="atouts-card__img"
+              />
+              <span className="atouts-card__scrim" aria-hidden="true" />
+              <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
+            </Link>
+          </Reveal>
+
+          {/* Carte 2 — rouge → réservation */}
+          <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal min-w-0">
+            <a
+              href="#reservation"
+              aria-label={t.atouts.cardBooking.aria}
+              className="atouts-card atouts-card--booking"
+            >
+              <span className="atouts-card__pill">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
+              </span>
+              <span className="atouts-card__body">
+                <span className="atouts-card__title">{t.atouts.cardBooking.title}</span>
+                <span className="atouts-card__text">{t.atouts.cardBooking.text}</span>
+              </span>
+            </a>
+          </Reveal>
+
+          {/* Carte 3 — blanche → WhatsApp de l'agence */}
+          <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal min-w-0">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t.atouts.cardWhatsapp.aria}
+              className="atouts-card atouts-card--whatsapp"
+            >
+              <span className="atouts-card__body">
+                <span className="atouts-card__title">{t.atouts.cardWhatsapp.title}</span>
+                <span className="atouts-card__text">{t.atouts.cardWhatsapp.text}</span>
+              </span>
+              <span className="atouts-card__square">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
+              </span>
+            </a>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// ============================================================
 // TÉMOIGNAGES — rail éditorial sur mobile, trois colonnes sur
 // desktop. Les citations sont celles du projet.
 // ============================================================
