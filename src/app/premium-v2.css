@@ -264,6 +264,13 @@ footer a:hover { color: var(--color-ink); }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-block-size: 48px; padding-inline: 26px; font-size: 14.5px;
 }
+/* « Réserver » du hero : le liseré clair du système « on dark »
+   (`box-shadow: inset 0 0 0 1px rgba(255,255,255,.35)`) se lisait comme un
+   anneau gris à l'intérieur de la pastille noire. On le retire ici
+   uniquement ; la boîte ne bouge pas et le contour de focus reste celui du
+   système (outline blanc + halo encre, pour rester visible sur la photo). */
+.hero-slider__cta.btn-primary--on-dark { box-shadow: none; }
+.hero-slider__cta.btn-primary--on-dark:focus-visible { box-shadow: 0 0 0 2px var(--color-ink); }
 .hero-slider__link {
   display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px;
   font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, 0.92);
@@ -337,21 +344,31 @@ footer a:hover { color: var(--color-ink); }
 
 /* ------------------------------------------------------------------
    ZELLIGE ROUGE — carte de réservation.
-   Motifs SVG inline, propres à la carte ; le formulaire et les tokens
-   globaux restent inchangés.
-   · En-tête noir : étoile à 8 branches, tuile 56×56 et fondu directionnel.
-   · Bande : 8 px, rangée de losanges 24×8, filets bordeaux haut/bas.
-   · Cadre : filet extérieur 1 px + filet intérieur à 6 px.
+   Principe : « moins, mais mieux ». Le motif se sent plus qu'il ne se
+   voit ; une seule étoile par tuile de 80 px, donc très espacée.
+   · En-tête noir : étoile à 8 branches en UN SEUL contour (aucun carré
+     superposé, ni cercle central, ni traits de coin), trait 0,8 px.
+     La tuile est un MASQUE : elle ne peint rien, la couleur vient de
+     --zl-line. mask-composite superpose le fondu directionnel ; un
+     navigateur sans composition ignore le fondu sans rien casser.
+   · Bande : simple double filet — 6 px d'encre, aucun motif à l'intérieur.
+   · Cadre : filet extérieur 1 px #b3182d + filet intérieur à 6 px discret.
    · Formulaire : blanc uni, aucun motif ; libellés et icônes de lieu
      en bordeaux #8b1021. Erreurs et boutons inchangés.
+   Trois réglages, une ligne chacun :
+     —zl-line        : couleur du trait de l'étoile (#d0152f)
+     —zl-opacity     : opacité du trait (.45) — .3 plus discret, .55 plus net
+     —zl-fade-start  : début du fondu, côté titre (35 %)
    ------------------------------------------------------------------ */
 .booking-card {
-  --bk-zellige-red: #d0152f;
+  --zl-line: #d0152f;
+  --zl-opacity: 0.45;
+  --zl-fade-start: 35%;
+  /* Tuile 80×80, une étoile à 8 branches par tuile (un seul contour). */
+  --zl-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' stroke-width='.8' d='M46 28L40.73 22.73L40.73 15.27L33.27 15.27L28 10L22.73 15.27L15.27 15.27L15.27 22.73L10 28L15.27 33.27L15.27 40.73L22.73 40.73L28 46L33.27 40.73L40.73 40.73L40.73 33.27Z'/%3E%3C/svg%3E");
   --bk-frame-red: #b3182d;
-  --bk-frame-inner: rgba(179, 24, 45, 0.28);
+  --bk-frame-inner: rgba(179, 24, 45, 0.2);
   --bk-label: #8b1021;
-  --bk-tile-header: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d0152f' stroke-opacity='.4' stroke-width='.6'%3E%3Crect x='14' y='14' width='28' height='28'/%3E%3Crect x='14' y='14' width='28' height='28' transform='rotate(45 28 28)'/%3E%3C/g%3E%3C/svg%3E");
-  --bk-tile-band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='8' viewBox='0 0 24 8'%3E%3Cpath d='M12 1.2L15.8 4L12 6.8L8.2 4Z' fill='none' stroke='%23d0152f' stroke-width='.7'/%3E%3C/svg%3E");
   position: relative;
   isolation: isolate;
   border: 1px solid var(--bk-frame-red);
@@ -379,31 +396,49 @@ footer a:hover { color: var(--color-ink); }
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: var(--bk-tile-header) center top / 56px 56px repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent 15%, #000 85%);
-  mask-image: linear-gradient(90deg, transparent 15%, #000 85%);
+  /* Aplat de couleur : c'est le masque (la tuile) qui dessine l'étoile. */
+  background-color: var(--zl-line);
+  /* La tuile porte 45 % d'opacité : le rapport rend --zl-opacity lisible
+     comme l'opacité FINALE du trait (.45 par défaut → facteur 1). */
+  opacity: calc(var(--zl-opacity) / 0.45);
+  -webkit-mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), #000 90%);
+  mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), #000 90%);
+  -webkit-mask-size: 80px 80px, 100% 100%;
+  mask-size: 80px 80px, 100% 100%;
+  /* Ancre le pavage sur le bord opposé au titre : l'étoile la plus proche
+     de ce bord est toujours entière (jamais rognée par le coin arrondi). */
+  -webkit-mask-position: 100% 50%, 0 0;
+  mask-position: 100% 50%, 0 0;
+  -webkit-mask-repeat: repeat, no-repeat;
+  mask-repeat: repeat, no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   pointer-events: none;
 }
 .booking-card__title,
 .booking-card__live {
+  /* Jamais de motif derrière du texte : les deux prennent un fond uni. */
   position: relative;
   z-index: 1;
   background-color: #0a0a0a;
 }
 .booking-card__live {
-  /* Opaque backing keeps the motif out while preserving the green pill's
-     original tint composited against the black header. */
-  background: linear-gradient(rgba(34, 197, 94, 0.2), rgba(34, 197, 94, 0.2)), #0a0a0a;
+  /* Pastille verte sur aplat d'encre : fond uni, aucun motif dessous. */
+  background: #0a0a0a;
 }
 [dir="rtl"] .booking-card__header::before {
-  -webkit-mask-image: linear-gradient(270deg, transparent 15%, #000 85%);
-  mask-image: linear-gradient(270deg, transparent 15%, #000 85%);
+  /* Même géométrie, vue en miroir : fondu vers la droite, pavage ancré à
+     gauche, donc la symétrie est exacte. */
+  -webkit-mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), #000 90%);
+  mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), #000 90%);
+  -webkit-mask-position: 0 50%, 0 0;
+  mask-position: 0 50%, 0 0;
 }
 .booking-card__band {
   box-sizing: border-box;
-  block-size: 8px;
-  border-block: 1px solid rgba(179, 24, 45, 0.7);
-  background: var(--bk-tile-band) center center / 24px 8px repeat-x, #0a0a0a;
+  block-size: 6px;
+  border-block: 1px solid rgba(179, 24, 45, 0.6);
+  background: #0a0a0a;
 }
 .booking-card form { background: #fff; }
 .booking-card label { color: var(--bk-label); }

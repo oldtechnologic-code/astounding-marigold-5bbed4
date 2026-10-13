@@ -1,0 +1,1509 @@
+{
+  "label": "after",
+  "shots": [
+    {
+      "id": "375-fr-card",
+      "kind": "card",
+      "viewport": {
+        "w": 375,
+        "h": 812,
+        "dpr": 1,
+        "lang": "fr"
+      },
+      "file": "after/375-fr-card.png",
+      "clip": {
+        "x": 12,
+        "y": 554.3,
+        "w": 351,
+        "h": 456.8,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "ltr",
+        "lang": "fr",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "card": {
+          "x": 12,
+          "y": 554.27,
+          "w": 351,
+          "h": 456.84
+        },
+        "header": {
+          "x": 13,
+          "y": 555.27,
+          "w": 349,
+          "h": 77.5
+        },
+        "band": {
+          "x": 13,
+          "y": 632.77,
+          "w": 349,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 31,
+          "y": 569.27,
+          "w": 177.56,
+          "h": 18
+        },
+        "titleText": "Réservez votre véhicule",
+        "titleFont": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Ar",
+        "fontsOk": true,
+        "liveText": "Disponibilité en temps réel",
+        "liveRect": {
+          "x": 31,
+          "y": 595.27,
+          "w": 184.86,
+          "h": 23.5
+        },
+        "cls": 0.000024931960950708562,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00002,
+            "sources": [
+              "svg",
+              ".absolute.inline-flex",
+              ".relative.inline-flex"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "[error] Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=208&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=384&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=384&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/images/flotte-208-mobile.webp :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "375-ar-card",
+      "kind": "card",
+      "viewport": {
+        "w": 375,
+        "h": 812,
+        "dpr": 1,
+        "lang": "ar"
+      },
+      "file": "after/375-ar-card.png",
+      "clip": {
+        "x": 12,
+        "y": 554.3,
+        "w": 351,
+        "h": 435.6,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "rtl",
+        "lang": "ar",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "card": {
+          "x": 12,
+          "y": 554.27,
+          "w": 351,
+          "h": 435.63
+        },
+        "header": {
+          "x": 13,
+          "y": 555.27,
+          "w": 349,
+          "h": 51.5
+        },
+        "band": {
+          "x": 13,
+          "y": 606.77,
+          "w": 349,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 257.39,
+          "y": 572.02,
+          "w": 86.61,
+          "h": 18
+        },
+        "titleText": "احجز سيارتك",
+        "titleFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, syste",
+        "fontsOk": true,
+        "liveText": "التوفّر في الوقت الحقيقي",
+        "liveRect": {
+          "x": 31,
+          "y": 569.27,
+          "w": 160.63,
+          "h": 23.5
+        },
+        "cls": 0.09448895119460908,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00001,
+            "sources": [
+              "svg",
+              ".relative.inline-flex",
+              ".absolute.inline-flex"
+            ]
+          },
+          {
+            "value": 0.08642,
+            "sources": [
+              ".hero-slider__sub",
+              ".hero-slider__actions",
+              ".flex.items-center",
+              "IMG",
+              ".hero-slider__dots"
+            ]
+          },
+          {
+            "value": 0.00742,
+            "sources": [
+              "?",
+              "?",
+              "?",
+              ".absolute.inline-flex",
+              ".relative.inline-flex"
+            ]
+          },
+          {
+            "value": 0.00064,
+            "sources": [
+              "?",
+              "svg",
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=208&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=384&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "375-fr-card-dpr3",
+      "kind": "card",
+      "viewport": {
+        "w": 375,
+        "h": 812,
+        "dpr": 3,
+        "lang": "fr"
+      },
+      "file": "after/375-fr-card-dpr3.png",
+      "clip": {
+        "x": 12,
+        "y": 554.3,
+        "w": 351,
+        "h": 456.8,
+        "scale": 3
+      },
+      "metrics": {
+        "dir": "ltr",
+        "lang": "fr",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "card": {
+          "x": 12,
+          "y": 554.27,
+          "w": 351,
+          "h": 456.84
+        },
+        "header": {
+          "x": 13,
+          "y": 555.27,
+          "w": 349,
+          "h": 77.5
+        },
+        "band": {
+          "x": 13,
+          "y": 632.77,
+          "w": 349,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 31,
+          "y": 569.27,
+          "w": 173.8,
+          "h": 18
+        },
+        "titleText": "Réservez votre véhicule",
+        "titleFont": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Ar",
+        "fontsOk": true,
+        "liveText": "Disponibilité en temps réel",
+        "liveRect": {
+          "x": 31,
+          "y": 595.27,
+          "w": 184.86,
+          "h": 23.5
+        },
+        "cls": 0.00001233675693820929,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00001,
+            "sources": [
+              "svg",
+              ".absolute.inline-flex"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "[error] Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=414&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=1200&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=1200&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/images/flotte-208-mobile.webp :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "375-ar-card-dpr3",
+      "kind": "card",
+      "viewport": {
+        "w": 375,
+        "h": 812,
+        "dpr": 3,
+        "lang": "ar"
+      },
+      "file": "after/375-ar-card-dpr3.png",
+      "clip": {
+        "x": 12,
+        "y": 554.3,
+        "w": 351,
+        "h": 435.6,
+        "scale": 3
+      },
+      "metrics": {
+        "dir": "rtl",
+        "lang": "ar",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "card": {
+          "x": 12,
+          "y": 554.27,
+          "w": 351,
+          "h": 435.63
+        },
+        "header": {
+          "x": 13,
+          "y": 555.27,
+          "w": 349,
+          "h": 51.5
+        },
+        "band": {
+          "x": 13,
+          "y": 606.77,
+          "w": 349,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 257.39,
+          "y": 572.02,
+          "w": 86.61,
+          "h": 18
+        },
+        "titleText": "احجز سيارتك",
+        "titleFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, syste",
+        "fontsOk": true,
+        "liveText": "التوفّر في الوقت الحقيقي",
+        "liveRect": {
+          "x": 31,
+          "y": 569.27,
+          "w": 160.63,
+          "h": 23.5
+        },
+        "cls": 0.09487789387395802,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00001,
+            "sources": [
+              "svg",
+              ".absolute.inline-flex"
+            ]
+          },
+          {
+            "value": 0.08679,
+            "sources": [
+              ".hero-slider__sub",
+              ".hero-slider__actions",
+              ".flex.items-center",
+              "IMG",
+              ".hero-slider__dots"
+            ]
+          },
+          {
+            "value": 0.00804,
+            "sources": [
+              "?",
+              "?",
+              "?",
+              "?",
+              ".absolute.inline-flex"
+            ]
+          },
+          {
+            "value": 0.00004,
+            "sources": [
+              "svg",
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "[error] Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=414&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=1200&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=1200&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/images/flotte-208-mobile.webp :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "768-fr-card",
+      "kind": "card",
+      "viewport": {
+        "w": 768,
+        "h": 1024,
+        "dpr": 1,
+        "lang": "fr"
+      },
+      "file": "after/768-fr-card.png",
+      "clip": {
+        "x": 24,
+        "y": 567.3,
+        "w": 720,
+        "h": 449.1,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "ltr",
+        "lang": "fr",
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "bodyScrollWidth": 768,
+        "card": {
+          "x": 24,
+          "y": 567.25,
+          "w": 720,
+          "h": 449.14
+        },
+        "header": {
+          "x": 25,
+          "y": 568.25,
+          "w": 718,
+          "h": 55.5
+        },
+        "band": {
+          "x": 25,
+          "y": 623.75,
+          "w": 718,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 49,
+          "y": 586.41,
+          "w": 183.33,
+          "h": 19.19
+        },
+        "titleText": "Réservez votre véhicule",
+        "titleFont": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Ar",
+        "fontsOk": true,
+        "liveText": "Disponibilité en temps réel",
+        "liveRect": {
+          "x": 534.14,
+          "y": 584.25,
+          "w": 184.86,
+          "h": 23.5
+        },
+        "cls": 0.0000028445695837338767,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0,
+            "sources": [
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "[error] Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=208&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=828&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=828&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/images/flotte-208-desktop.webp :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "768-ar-card",
+      "kind": "card",
+      "viewport": {
+        "w": 768,
+        "h": 1024,
+        "dpr": 1,
+        "lang": "ar"
+      },
+      "file": "after/768-ar-card.png",
+      "clip": {
+        "x": 24,
+        "y": 567.3,
+        "w": 720,
+        "h": 453.9,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "rtl",
+        "lang": "ar",
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "bodyScrollWidth": 768,
+        "card": {
+          "x": 24,
+          "y": 567.25,
+          "w": 720,
+          "h": 453.92
+        },
+        "header": {
+          "x": 25,
+          "y": 568.25,
+          "w": 718,
+          "h": 55.5
+        },
+        "band": {
+          "x": 25,
+          "y": 623.75,
+          "w": 718,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 626.63,
+          "y": 586.41,
+          "w": 92.38,
+          "h": 19.19
+        },
+        "titleText": "احجز سيارتك",
+        "titleFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, syste",
+        "fontsOk": true,
+        "liveText": "التوفّر في الوقت الحقيقي",
+        "liveRect": {
+          "x": 49,
+          "y": 584.25,
+          "w": 160.63,
+          "h": 23.5
+        },
+        "cls": 0.2576698181646861,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0,
+            "sources": [
+              "svg"
+            ]
+          },
+          {
+            "value": 0.25286,
+            "sources": [
+              ".hero-slider__title.font-display",
+              ".hero-slider__sub",
+              ".hero-slider__actions",
+              ".flex.items-center",
+              "IMG"
+            ]
+          },
+          {
+            "value": 0.00481,
+            "sources": [
+              "?",
+              "?",
+              "?",
+              "?",
+              ".absolute.inline-flex"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=208&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=828&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "1440-fr-card",
+      "kind": "card",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1,
+        "lang": "fr"
+      },
+      "file": "after/1440-fr-card.png",
+      "clip": {
+        "x": 120,
+        "y": 607.3,
+        "w": 1200,
+        "h": 385.8,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "ltr",
+        "lang": "fr",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "card": {
+          "x": 120,
+          "y": 607.25,
+          "w": 1200,
+          "h": 385.83
+        },
+        "header": {
+          "x": 121,
+          "y": 608.25,
+          "w": 1198,
+          "h": 55.5
+        },
+        "band": {
+          "x": 121,
+          "y": 663.75,
+          "w": 1198,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 145,
+          "y": 626.41,
+          "w": 183.33,
+          "h": 19.19
+        },
+        "titleText": "Réservez votre véhicule",
+        "titleFont": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Ar",
+        "fontsOk": true,
+        "liveText": "Disponibilité en temps réel",
+        "liveRect": {
+          "x": 1110.14,
+          "y": 624.25,
+          "w": 184.86,
+          "h": 23.5
+        },
+        "cls": 0.00042651266718107,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00043,
+            "sources": [
+              ".hidden.items-center",
+              ".hidden.items-center",
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "[error] Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=208&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-wide.add70c99.webp&w=1920&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=750&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/images/flotte-208-desktop.webp :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "1440-ar-card",
+      "kind": "card",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1,
+        "lang": "ar"
+      },
+      "file": "after/1440-ar-card.png",
+      "clip": {
+        "x": 120,
+        "y": 607.3,
+        "w": 1200,
+        "h": 382.6,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "rtl",
+        "lang": "ar",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "card": {
+          "x": 120,
+          "y": 607.25,
+          "w": 1200,
+          "h": 382.58
+        },
+        "header": {
+          "x": 121,
+          "y": 608.25,
+          "w": 1198,
+          "h": 55.5
+        },
+        "band": {
+          "x": 121,
+          "y": 663.75,
+          "w": 1198,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 1202.63,
+          "y": 626.41,
+          "w": 92.38,
+          "h": 19.19
+        },
+        "titleText": "احجز سيارتك",
+        "titleFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, syste",
+        "fontsOk": true,
+        "liveText": "التوفّر في الوقت الحقيقي",
+        "liveRect": {
+          "x": 145,
+          "y": 624.25,
+          "w": 160.63,
+          "h": 23.5
+        },
+        "cls": 0.3824907038642873,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00043,
+            "sources": [
+              ".hidden.items-center",
+              ".hidden.items-center",
+              "svg"
+            ]
+          },
+          {
+            "value": 0.37805,
+            "sources": [
+              ".hero-slider__title.font-display",
+              ".hero-slider__sub",
+              ".hidden.items-center",
+              ".hero-slider__actions",
+              ".hidden.items-center"
+            ]
+          },
+          {
+            "value": 0.00401,
+            "sources": [
+              "?",
+              "?",
+              ".hidden.items-center",
+              "?",
+              ".lang-flags.lang-flags--dark"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] Failed to load resource: net::ERR_FAILED",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+        "[error] Failed to load resource: net::ERR_FAILED"
+      ],
+      "failedReqs": [
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=208&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-wide.add70c99.webp&w=1920&q=74 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/fr.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/flags/ma.svg :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=750&q=82 :: net::ERR_FAILED",
+        "http://127.0.0.1:3000/images/flotte-208-desktop.webp :: net::ERR_FAILED"
+      ],
+      "issues": []
+    },
+    {
+      "id": "375-fr-hero",
+      "kind": "hero",
+      "viewport": {
+        "w": 375,
+        "h": 812,
+        "dpr": 1,
+        "lang": "fr"
+      },
+      "file": "after/375-fr-hero.png",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 812,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "ltr",
+        "lang": "fr",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "card": {
+          "x": 12,
+          "y": 554.27,
+          "w": 351,
+          "h": 456.84
+        },
+        "header": {
+          "x": 13,
+          "y": 555.27,
+          "w": 349,
+          "h": 77.5
+        },
+        "band": {
+          "x": 13,
+          "y": 632.77,
+          "w": 349,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 31,
+          "y": 569.27,
+          "w": 177.56,
+          "h": 18
+        },
+        "titleText": "Réservez votre véhicule",
+        "titleFont": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Ar",
+        "fontsOk": true,
+        "liveText": "Disponibilité en temps réel",
+        "liveRect": {
+          "x": 31,
+          "y": 595.27,
+          "w": 184.86,
+          "h": 23.5
+        },
+        "cls": 0.000012633769322235432,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00001,
+            "sources": [
+              "svg",
+              ".relative.inline-flex",
+              ".absolute.inline-flex"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "failedReqs": [],
+      "issues": []
+    },
+    {
+      "id": "375-ar-hero",
+      "kind": "hero",
+      "viewport": {
+        "w": 375,
+        "h": 812,
+        "dpr": 1,
+        "lang": "ar"
+      },
+      "file": "after/375-ar-hero.png",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "w": 375,
+        "h": 812,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "rtl",
+        "lang": "ar",
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "bodyScrollWidth": 375,
+        "card": {
+          "x": 12,
+          "y": 554.27,
+          "w": 351,
+          "h": 435.63
+        },
+        "header": {
+          "x": 13,
+          "y": 555.27,
+          "w": 349,
+          "h": 51.5
+        },
+        "band": {
+          "x": 13,
+          "y": 606.77,
+          "w": 349,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 257.39,
+          "y": 572.02,
+          "w": 86.61,
+          "h": 18
+        },
+        "titleText": "احجز سيارتك",
+        "titleFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, syste",
+        "fontsOk": true,
+        "liveText": "التوفّر في الوقت الحقيقي",
+        "liveRect": {
+          "x": 31,
+          "y": 569.27,
+          "w": 160.63,
+          "h": 23.5
+        },
+        "cls": 0.08384360499626826,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00001,
+            "sources": [
+              "svg",
+              ".relative.inline-flex",
+              ".absolute.inline-flex"
+            ]
+          },
+          {
+            "value": 0.07708,
+            "sources": [
+              ".hero-slider__sub",
+              ".hero-slider__actions",
+              ".flex.items-center",
+              "IMG",
+              ".hero-slider__dots"
+            ]
+          },
+          {
+            "value": 0.00675,
+            "sources": [
+              "?",
+              "?",
+              ".absolute.inline-flex",
+              "svg",
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "failedReqs": [],
+      "issues": []
+    },
+    {
+      "id": "1440-fr-hero",
+      "kind": "hero",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1,
+        "lang": "fr"
+      },
+      "file": "after/1440-fr-hero.png",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "ltr",
+        "lang": "fr",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "card": {
+          "x": 120,
+          "y": 607.25,
+          "w": 1200,
+          "h": 385.83
+        },
+        "header": {
+          "x": 121,
+          "y": 608.25,
+          "w": 1198,
+          "h": 55.5
+        },
+        "band": {
+          "x": 121,
+          "y": 663.75,
+          "w": 1198,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 145,
+          "y": 626.41,
+          "w": 183.33,
+          "h": 19.19
+        },
+        "titleText": "Réservez votre véhicule",
+        "titleFont": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Ar",
+        "fontsOk": true,
+        "liveText": "Disponibilité en temps réel",
+        "liveRect": {
+          "x": 1110.14,
+          "y": 624.25,
+          "w": 184.86,
+          "h": 23.5
+        },
+        "cls": 0.00042689445087448557,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00043,
+            "sources": [
+              ".hidden.items-center",
+              ".hidden.items-center",
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "failedReqs": [],
+      "issues": []
+    },
+    {
+      "id": "1440-ar-hero",
+      "kind": "hero",
+      "viewport": {
+        "w": 1440,
+        "h": 900,
+        "dpr": 1,
+        "lang": "ar"
+      },
+      "file": "after/1440-ar-hero.png",
+      "clip": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900,
+        "scale": 1
+      },
+      "metrics": {
+        "dir": "rtl",
+        "lang": "ar",
+        "scrollWidth": 1440,
+        "innerWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "card": {
+          "x": 120,
+          "y": 607.25,
+          "w": 1200,
+          "h": 382.58
+        },
+        "header": {
+          "x": 121,
+          "y": 608.25,
+          "w": 1198,
+          "h": 55.5
+        },
+        "band": {
+          "x": 121,
+          "y": 663.75,
+          "w": 1198,
+          "h": 6
+        },
+        "cardFrame": "rgb(179, 24, 45) 1px",
+        "headerBg": "rgb(10, 10, 10)",
+        "headerBeforeBg": "none",
+        "headerMask": "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' ",
+        "headerBeforeSize": "auto",
+        "headerBeforeRepeat": "repeat",
+        "bandH": "6px",
+        "bandBg": "rgb(10, 10, 10)",
+        "bandBgImage": "none",
+        "bandBorders": "top 1px rgba(179, 24, 45, 0.6) | bottom 1px rgba(179, 24, 45, 0.6)",
+        "innerFrame": "1px rgba(179, 24, 45, 0.2)",
+        "innerFrameInset": "6px",
+        "liveBg": "rgb(10, 10, 10)",
+        "liveBgImage": "none",
+        "liveColor": "rgb(255, 255, 255)",
+        "liveZ": "1",
+        "titleColor": "rgb(255, 255, 255)",
+        "titleZ": "1",
+        "titleBg": "rgb(10, 10, 10)",
+        "formBg": "rgb(255, 255, 255)",
+        "cta": {
+          "boxShadow": "none",
+          "outline": "rgb(255, 255, 255) none 3px",
+          "outlineOffset": "0px",
+          "border": "1px solid rgb(10, 10, 10)",
+          "bg": "rgb(10, 10, 10)",
+          "color": "rgb(255, 255, 255)"
+        },
+        "title": {
+          "x": 1202.63,
+          "y": 626.41,
+          "w": 92.38,
+          "h": 19.19
+        },
+        "titleText": "احجز سيارتك",
+        "titleFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, syste",
+        "fontsOk": true,
+        "liveText": "التوفّر في الوقت الحقيقي",
+        "liveRect": {
+          "x": 145,
+          "y": 624.25,
+          "w": 160.63,
+          "h": 23.5
+        },
+        "cls": 0.3597222080392929,
+        "clsCard": 0,
+        "shifts": [
+          {
+            "value": 0.00043,
+            "sources": [
+              ".hidden.items-center",
+              ".hidden.items-center",
+              "svg"
+            ]
+          },
+          {
+            "value": 0.3575,
+            "sources": [
+              ".hero-slider__title.font-display",
+              ".hero-slider__sub",
+              ".hidden.items-center",
+              ".hero-slider__actions",
+              ".hidden.items-center"
+            ]
+          },
+          {
+            "value": 0.00179,
+            "sources": [
+              "?",
+              ".hidden.items-center",
+              "?",
+              ".lang-flags.lang-flags--dark",
+              "svg"
+            ]
+          }
+        ]
+      },
+      "consoleMsgs": [
+        "[error] The Content Security Policy directive 'upgrade-insecure-requests' is ignored when delivered in a report-only policy.",
+        "[error] WebSocket connection to 'ws://127.0.0.1:3000/_next/webpack-hmr' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+      ],
+      "failedReqs": [],
+      "issues": []
+    }
+  ],
+  "issues": []
+}
