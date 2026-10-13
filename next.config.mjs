@@ -193,8 +193,11 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     // Largeurs générées pour srcset — les paliers bas (360/390/414 px et
     // leurs variantes densité) évitent qu'un mobile télécharge le fichier
-    // desktop pleine résolution.
-    deviceSizes: [360, 414, 640, 750, 828, 1080, 1200, 1920, 2048, 3840],
+    // desktop pleine résolution. 480 et 800 px sont les deux paliers du
+    // carrousel « Notre flotte » à focus central (slide ≈ 240-300 px au
+    // téléphone en 2×, 380 px au bureau en 2×) : le navigateur y trouve
+    // exactement le fichier qu'il affiche, sans palier intermédiaire.
+    deviceSizes: [360, 414, 480, 640, 750, 800, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 208, 256, 384],
     // Qualités utilisées dans le site — requis dès Next.js 16
     qualities: [70, 72, 74, 82],

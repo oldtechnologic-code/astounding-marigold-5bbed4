@@ -8,6 +8,10 @@ import "./premium-v2.css";
 // Système de boutons (deux variantes, une seule géométrie) — chargé en
 // DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
 import "./buttons.css";
+// Carrousel « Notre flotte » à focus central — chargé après tout le reste :
+// ses règles (états de slide, flèches, pastilles) priment sur les habillages
+// historiques de la section (refonte.css, premium-v2.css).
+import "./fleet-focus.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).
@@ -17,6 +21,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "@fontsource/inter/800.css";
 import "@fontsource/inter/900.css";
+import "@fontsource/tajawal/300.css";
 import "@fontsource/tajawal/400.css";
 import "@fontsource/tajawal/500.css";
 import "@fontsource/tajawal/700.css";
@@ -42,7 +47,7 @@ const anton = Anton({
   variable: "--font-anton",
 });
 const barlowCondensed = Barlow_Condensed({
-  weight: ["500", "600", "700", "800"],
+  weight: ["300", "500", "600", "700", "800"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-barlow-condensed",
