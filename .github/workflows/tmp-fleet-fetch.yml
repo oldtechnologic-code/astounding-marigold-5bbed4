@@ -25,14 +25,34 @@ jobs:
           do
             name="${pair%%=*}"
             path="${pair#*=}"
-            curl -sSL "$BASE/api/public/vehicles/$path" -o "fleet-real/$name.jpg"
+            curl -sSL "$BASE/api/public/vehicles/$path" -o "fleet-real/$name.orig.jpg"
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1], safe=''))" "/api/public/vehicles/$path")
+            curl -sSL "$BASE/_next/image?url=$enc&w=750&q=82" -o "fleet-real/$name.jpg"
           done
-          for f in fleet-real/*.jpg; do
-            identify -format "%f %wx%h %b\n" "$f" || true
-            convert "$f" -resize '900x900>' -quality 82 "$f.small.jpg"
-            mv "$f.small.jpg" "$f"
-          done
-          identify -format "%f %wx%h %b\n" fleet-real/*.jpg || true
+          python3 - <<'PY' > fleet-real/dimensions.txt
+          import glob, struct
+          def size(path):
+              with open(path, "rb") as fh:
+                  data = fh.read()
+              i = 2
+              while i < len(data):
+                  if data[i] != 0xFF:
+                      i += 1
+                      continue
+                  marker = data[i + 1]
+                  if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                      h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                      return w, h
+                  if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                      i += 2
+                      continue
+                  length = struct.unpack(">H", data[i + 2 : i + 4])[0]
+                  i += 2 + length
+              return None
+          for path in sorted(glob.glob("fleet-real/*.jpg")):
+              print(path, size(path))
+          PY
+          cat fleet-real/dimensions.txt
           ls -la fleet-real
       - name: Commit the fetched bytes back to this branch
         run: |
