@@ -2,12 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
 import { LangSwitcher } from "@/components/site/lang-switcher";
-import { Button } from "@/components/ui/button";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import type { Agency } from "@/lib/types";
@@ -36,10 +35,15 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const phone = agency?.phone || PHONE;
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const headerRef = useRef<HTMLElement>(null);
+  const [currentHash, setCurrentHash] = useState("");
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  const closeTimerRef = useRef<number | null>(null);
+  const openingFrameRef = useRef<number | null>(null);
 
   const NAV_LINKS = useMemo(
     () => [
@@ -68,32 +72,116 @@ export function Navbar({ agency }: { agency?: Agency }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
+  const openMenu = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    if (openingFrameRef.current !== null) {
+      window.cancelAnimationFrame(openingFrameRef.current);
+    }
+    wasOpenRef.current = true;
+    setMenuVisible(true);
     setOpen(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOpen(true);
+      return;
+    }
+    // Flush the initial opacity:0 style before starting the 180 ms fade-in;
+    // links begin only after that fade has completed.
+    openingFrameRef.current = window.requestAnimationFrame(() => {
+      openingFrameRef.current = null;
+      void menuRef.current?.offsetWidth;
+      setOpen(true);
+    });
+  }, []);
+
+  const closeMenu = useCallback(() => {
+    if (!wasOpenRef.current) return;
+    wasOpenRef.current = false;
+    if (openingFrameRef.current !== null) {
+      window.cancelAnimationFrame(openingFrameRef.current);
+      openingFrameRef.current = null;
+    }
+    setOpen(false);
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    const fadeMs = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      setMenuVisible(false);
+      window.requestAnimationFrame(() => {
+        toggleRef.current?.focus({ preventScroll: true });
+      });
+    }, fadeMs);
+  }, []);
+
+  useEffect(() => {
+    if (wasOpenRef.current) closeMenu();
+  }, [pathname, closeMenu]);
+
+  useEffect(() => {
+    const syncHash = () => setCurrentHash(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  useEffect(() => {
+    setCurrentHash(window.location.hash);
   }, [pathname]);
 
-  // Menu ouvert : le contenu derrière ne défile plus.
+  // L'ancre #pro est aussi courante quand on y arrive par défilement,
+  // pas uniquement quand le hash est présent dans l'URL.
   useEffect(() => {
-    if (!open) return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = previous;
-    };
-  }, [open]);
+    if (pathname !== "/") {
+      setActiveSection(null);
+      return;
+    }
+    const target = document.getElementById("pro");
+    if (!target || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setActiveSection(entry?.isIntersecting ? "pro" : null),
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0 },
+    );
+    observer.observe(target);
+    return () => observer.disconnect();
+  }, [pathname]);
 
-  // Échap referme le panneau ; Tab reste piégé dans l'en-tête (barre +
-  // panneau, donc bouton fermer inclus) tant que le menu est ouvert.
+  // Le verrou reste en place pendant le fondu de fermeture ; ni le document
+  // ni le menu lui-même ne peuvent faire défiler la page en arrière-plan.
   useEffect(() => {
-    if (!open) return;
+    if (!menuVisible) return;
+    const body = document.body;
+    const root = document.documentElement;
+    const previousBodyOverflow = body.style.overflow;
+    const previousRootOverflow = root.style.overflow;
+    const previousBodyOverscroll = body.style.overscrollBehavior;
+    const previousRootOverscroll = root.style.overscrollBehavior;
+    body.style.overflow = "hidden";
+    root.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
+    root.style.overscrollBehavior = "none";
+    return () => {
+      body.style.overflow = previousBodyOverflow;
+      root.style.overflow = previousRootOverflow;
+      body.style.overscrollBehavior = previousBodyOverscroll;
+      root.style.overscrollBehavior = previousRootOverscroll;
+    };
+  }, [menuVisible]);
+
+  // Échap ferme le menu ; Tab reste piégé dans le dialogue plein écran.
+  useEffect(() => {
+    if (!menuVisible) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpen(false);
+        closeMenu();
         return;
       }
-      if (e.key !== "Tab" || !headerRef.current) return;
+      if (e.key !== "Tab" || !menuRef.current) return;
       const focusables = Array.from(
-        headerRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+        menuRef.current.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
       ).filter((el) => el.getClientRects().length > 0);
       if (focusables.length === 0) return;
       const first = focusables[0];
@@ -112,28 +200,37 @@ export function Navbar({ agency }: { agency?: Agency }) {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [menuVisible, closeMenu]);
 
-  // Ouverture : le focus entre dans le panneau (premier lien).
-  // Fermeture : il revient au bouton hamburger.
+  // À l'ouverture, le focus entre dans le premier lien ; après le fondu de
+  // fermeture, closeMenu le rend au bouton hamburger d'origine.
   useEffect(() => {
-    if (open) {
-      wasOpenRef.current = true;
-      const raf = requestAnimationFrame(() => {
-        headerRef.current
-          ?.querySelector<HTMLElement>("#arc-mobile-menu a[href], #arc-mobile-menu button")
-          ?.focus();
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-    if (wasOpenRef.current) {
-      wasOpenRef.current = false;
-      toggleRef.current?.focus({ preventScroll: true });
-    }
-  }, [open]);
+    if (!open || !menuVisible) return;
+    const frame = window.requestAnimationFrame(() => {
+      menuRef.current
+        ?.querySelector<HTMLElement>(".arc-mobile-menu__link")
+        ?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [open, menuVisible]);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  useEffect(
+    () => () => {
+      if (closeTimerRef.current !== null) window.clearTimeout(closeTimerRef.current);
+      if (openingFrameRef.current !== null) window.cancelAnimationFrame(openingFrameRef.current);
+    },
+    [],
+  );
+
+  const isActive = (href: string) => {
+    const hashIndex = href.indexOf("#");
+    if (hashIndex >= 0) {
+      const path = href.slice(0, hashIndex) || "/";
+      const section = href.slice(hashIndex + 1);
+      return pathname === path && (currentHash === `#${section}` || activeSection === section);
+    }
+    return href === "/" ? pathname === "/" : pathname.startsWith(href);
+  };
 
   // Pages claires (confirmation, portail de signature) : lame opaque d'emblée.
   const forceSolid =
@@ -146,10 +243,12 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const overHero = pathname === "/";
 
   return (
+    <>
     <header
-      ref={headerRef}
       className={cn("arc-header fixed inset-x-0 top-0 z-50 pt-safe", scrolled && "is-scrolled")}
       data-bar={solid || !overHero ? "dark" : "clear"}
+      data-menu-visible={menuVisible ? "true" : undefined}
+      aria-hidden={menuVisible ? true : undefined}
       /* Au premier écran, la barre offre au logo toute sa place (80 px
          sur téléphone). Dès que la page défile, elle se resserre : la
          lame d'encre reste une lame, jamais un bloc. Purement visuel —
@@ -243,8 +342,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
             </Link>
           </div>
 
-          {/* Contrôles mobiles — le sélecteur de langue vit dans la barre,
-              à côté de la bascule de menu (jamais dans le panneau). */}
+          {/* En-tête fermé : drapeaux et bascule. À l'ouverture, cette
+              barre est masquée et le sélecteur texte vit dans le dialogue. */}
           <div className="flex items-center gap-1 lg:hidden">
             <LangSwitcher tone="dark" />
             {/* Bascule mobile : deux filets de 22 px qui se croisent en X.
@@ -253,8 +352,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
               ref={toggleRef}
               type="button"
               className="inline-flex h-11 w-11 items-center justify-center text-ivory transition-opacity hover:opacity-70"
-              onClick={() => setOpen((v) => !v)}
-              aria-label={t.common.a11yMenu}
+              onClick={() => (open ? closeMenu() : openMenu())}
+              aria-label={open ? (locale === "ar" ? "إغلاق القائمة" : "Fermer le menu") : t.common.a11yMenu}
               aria-expanded={open}
               aria-controls="arc-mobile-menu"
             >
@@ -281,101 +380,126 @@ export function Navbar({ agency }: { agency?: Agency }) {
         </div>
       </div>
 
-      {/* ------------------------------------------------------------
-          PANNEAU MOBILE — menu plein écran épuré, esprit automobile
-          haut de gamme : liens légers sans séparateurs ni numéros,
-          pied ancré (ville, filet d'or, « Réserver », contacts ronds,
-          langue en texte). Habillage : `.arc-mobile-menu*` dans
-          premium-v2.css (filigrane zellige inclus).
-          ------------------------------------------------------------ */}
-      {open && (
+    </header>
+
+    {/* Dialogue mobile plein écran : l’en-tête y est intégré, sans pilule,
+        et reprend exactement les coordonnées du logo et du bouton fermés. */}
+    {menuVisible && (
+      <div
+        ref={menuRef}
+        id="arc-mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label={t.common.a11yMenu}
+        className={cn("arc-mobile-menu lg:hidden", open && "is-open")}
+      >
         <div
-          id="arc-mobile-menu"
-          role="dialog"
-          aria-modal="true"
-          aria-label={t.common.a11yMenu}
-          className="arc-mobile-menu fixed inset-x-0 bottom-0 top-[calc(var(--header-bar-h)+env(safe-area-inset-top,0px)+2px)] z-40 lg:hidden"
+          className="arc-mobile-menu__header"
+          data-compact={scrolled && !forceSolid ? "true" : undefined}
         >
-          <div className="arc-mobile-menu__inner">
-            <div className="h-[2px] w-full rule-red opacity-90" aria-hidden="true" />
+          <div className="arc-mobile-menu__header-bar">
+            <BrandLockup variant="bare" name={agency?.name} />
+            <button
+              type="button"
+              className="arc-mobile-menu__close"
+              onClick={closeMenu}
+              aria-label={locale === "ar" ? "إغلاق القائمة" : "Fermer le menu"}
+            >
+              <span className="relative block h-[9px] w-[22px]" aria-hidden="true">
+                <span
+                  className="absolute inset-x-0 top-0 h-[1.5px] rounded-full bg-current"
+                  style={{ transform: "translateY(3.75px) rotate(45deg)" }}
+                />
+                <span
+                  className="absolute inset-x-0 bottom-0 h-[1.5px] rounded-full bg-current"
+                  style={{ transform: "translateY(-3.75px) rotate(-45deg)" }}
+                />
+              </span>
+            </button>
+          </div>
+        </div>
 
-            <nav className="arc-mobile-menu__nav" aria-label="Navigation mobile">
-              {NAV_LINKS.map((l, i) => (
-                <Link
-                  key={l.href}
-                  href={l.href}
-                  /* Sur l'accueil, un lien d'ancre (#pro) ne change pas de
-                     route : le panneau doit donc se refermer au clic. */
-                  onClick={() => setOpen(false)}
-                  className={cn("arc-mobile-menu__link", isActive(l.href) && "is-active")}
-                  style={{ "--d": `${i * 40}ms` } as CSSProperties}
-                  aria-current={isActive(l.href) ? "page" : undefined}
-                >
-                  {/* Trait d'état actif (12 × 1 px) : l'espace est réservé
-                      sur TOUS les liens, actif ou non — aucun saut. En RTL,
-                      le flux le place à droite automatiquement. */}
-                  <span className="arc-mobile-menu__tick" aria-hidden="true" />
-                  <span className="arc-mobile-menu__label">{l.label}</span>
-                </Link>
-              ))}
-            </nav>
+        <div className="arc-mobile-menu__header-rule" aria-hidden="true" />
 
-            {/* Pied du panneau : ancrage géographique, action, contacts. */}
-            <div className="arc-mobile-menu__foot">
-              <p className="arc-mobile-menu__geo">{t.hero.geo}</p>
-              <div className="arc-mobile-menu__rule" aria-hidden="true" />
+        <div className="arc-mobile-menu__inner">
+          <nav className="arc-mobile-menu__nav" aria-label="Navigation mobile">
+            {NAV_LINKS.map((l, i) => (
               <Link
-                href="/vehicules"
-                onClick={() => setOpen(false)}
-                className="arc-mobile-menu__cta"
+                key={l.href}
+                href={l.href}
+                onClick={() => {
+                  const hashIndex = l.href.indexOf("#");
+                  const hash = hashIndex >= 0 ? `#${l.href.slice(hashIndex + 1)}` : "";
+                  setCurrentHash(hash);
+                  setActiveSection(hash ? hash.slice(1) : null);
+                  closeMenu();
+                }}
+                className={cn("arc-mobile-menu__link", isActive(l.href) && "is-active")}
+                style={{ "--d": `${i * 40}ms` } as CSSProperties}
+                aria-current={isActive(l.href) ? (l.href.includes("#") ? "location" : "page") : undefined}
               >
-                <CalendarCheck className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
-                {t.nav.book}
+                <span className="arc-mobile-menu__label">{l.label}</span>
               </Link>
+            ))}
+          </nav>
 
-              <div className="arc-mobile-menu__row">
-                <div className="arc-mobile-menu__actions">
-                  <a
-                    href={`tel:${phone}`}
-                    aria-label={`Appeler ${phone}`}
-                    className="arc-mobile-menu__icon-btn"
-                  >
-                    <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-                  </a>
-                  <a
-                    href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                      t.common.whatsappMsg,
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp"
-                    className="arc-mobile-menu__icon-btn"
-                  >
-                    <WhatsAppGlyph className="h-[18px] w-[18px]" />
-                  </a>
-                </div>
+          {/* Cet espace reste libre pour le filigrane, sans le faire passer
+              sous les liens ni sous les commandes du pied. */}
+          <div className="arc-mobile-menu__spacer" aria-hidden="true">
+            <span className="arc-mobile-menu__watermark" />
+          </div>
 
-                {/* Langue en texte, à l'opposé des contacts (à gauche en RTL
-                    par inversion du flux). Même logique que les drapeaux de
-                    la barre, qui restent inchangés. */}
-                <div className="arc-mobile-menu__langs" role="group" aria-label="Language switcher FR / AR">
-                  {(["fr", "ar"] as const).map((code) => (
-                    <button
-                      key={code}
-                      type="button"
-                      onClick={() => setLocale(code)}
-                      aria-current={locale === code ? "true" : undefined}
-                      className={cn("arc-mobile-menu__lang", locale === code && "is-active")}
-                    >
-                      {code.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
+          <div className="arc-mobile-menu__foot">
+            <p className="arc-mobile-menu__geo">{t.hero.geo}</p>
+            <Link
+              href="/vehicules"
+              onClick={closeMenu}
+              className="arc-mobile-menu__cta"
+            >
+              <CalendarCheck className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+              {t.nav.book}
+            </Link>
+
+            <div className="arc-mobile-menu__row">
+              <div className="arc-mobile-menu__actions">
+                <a
+                  href={`tel:${phone}`}
+                  aria-label={`Appeler ${phone}`}
+                  className="arc-mobile-menu__icon-btn"
+                >
+                  <Phone className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
+                </a>
+                <a
+                  href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                    t.common.whatsappMsg,
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="arc-mobile-menu__icon-btn"
+                >
+                  <WhatsAppGlyph className="h-[18px] w-[18px]" />
+                </a>
+              </div>
+
+              <div className="arc-mobile-menu__langs" role="group" aria-label="Language switcher FR / AR">
+                {(["fr", "ar"] as const).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setLocale(code)}
+                    aria-current={locale === code ? "true" : undefined}
+                    className={cn("arc-mobile-menu__lang", locale === code && "is-active")}
+                  >
+                    <span className="arc-mobile-menu__lang-label">{code.toUpperCase()}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
         </div>
-      )}
-    </header>
+      </div>
+    )}
+    </>
   );
 }
