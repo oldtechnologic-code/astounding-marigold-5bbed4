@@ -1,0 +1,35 @@
+name: tmp-fleet-fetch
+on:
+  push:
+    paths:
+      - ".github/workflows/tmp-fleet-fetch.yml"
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch the public fleet payload + photos
+        run: |
+          mkdir -p fleet-real
+          BASE="https://redcars-git-site-public-oldtechnologic-8691.vercel.app"
+          curl -sSL "$BASE/api/public/vehicles?limit=50" -o fleet-real/fleet.json
+          for pair in \
+            "tucson=cmtp4mh77000jr0xhmu28bzzo/image/1791425967744" \
+            "peugeot-308=cmtp4mh78000lr0xhogjdvejk/image/1791426200854" \
+            "peugeot-208-2024=cmtp4mh76000hr0xh9oyhttto/image/1791426143972" \
+            "peugeot-208-2026=cmuc375cg0003jt04dsgom8p1/image/1791652176300" \
+            "seat-ateca-2026=cmtp4mh75000fr0xhxvbimgf9/image/1791327058394" \
+            "seat-ateca-2025=cmtp4mh7f000xr0xhk814k549/image/1790291385051"
+          do
+            name="${pair%%=*}"
+            path="${pair#*=}"
+            curl -sSL "$BASE/api/public/vehicles/$path" -o "fleet-real/$name.jpg"
+          done
+          file fleet-real/* || true
+          du -sh fleet-real
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fleet-real
+          path: fleet-real
+          retention-days: 3
