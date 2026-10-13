@@ -191,15 +191,12 @@ footer a:hover { color: var(--color-ink); }
 
 /* ---------- Flotte : en-tête structuré, points seuls ---------- */
 .fleet-section { background: #fff; }
+/* Le filet d'encre de 56 px et la bordure basse ont cédé la place à
+   l'en-tête de piste du carrousel à focus central (« Nos véhicules » +
+   compteur + filet 1 px, fleet-focus.css). */
 .fleet-head {
   display: flex; flex-direction: column; gap: 14px;
   padding-block-end: 20px;
-  border-block-end: 1px solid rgba(8, 8, 10, 0.1);
-  position: relative;
-}
-.fleet-head::after {
-  content: ""; position: absolute; inset-inline-start: 0; inset-block-end: -1px;
-  inline-size: 56px; block-size: 2px; background: var(--color-ink); border-radius: 2px;
 }
 .fleet-head__text { max-inline-size: 40rem; text-align: start; }
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
@@ -221,13 +218,8 @@ footer a:hover { color: var(--color-ink); }
   .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 24px; }
   .fleet-head__link { align-self: flex-end; }
 }
-.fleet-section .fleet-dots { margin-block-start: 18px; }
-.fleet-section .fleet-dots > span { block-size: 8px !important; }
-.fleet-section .fleet-dots > span:not(.w-4) { inline-size: 8px !important; background: rgba(8, 8, 10, 0.18) !important; }
-.fleet-section .fleet-dots > span.w-4 { inline-size: 26px !important; background: var(--color-ink) !important; }
-.fleet-section .snap-rail { padding-block-start: 22px; }
 @media (prefers-reduced-motion: reduce) {
-  .fleet-head__link, .fleet-section .fleet-dots > span { transition: none !important; }
+  .fleet-head__link { transition: none !important; }
 }
 
 /* ============================================================

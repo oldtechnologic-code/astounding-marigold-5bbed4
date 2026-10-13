@@ -1,8 +1,7 @@
 "use client";
 
 import type { ComponentType, CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from "react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import useEmblaCarousel from "embla-carousel-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
@@ -41,8 +40,6 @@ import {
   CarFront,
   Check,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Crown,
   Fuel,
@@ -87,6 +84,7 @@ import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import { FleetFocusCarousel } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
@@ -353,65 +351,25 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 
 // ============================================================
 // LA COLLECTION — showroom, pas catalogue.
-// Mobile : rail à aimantation, grands cadres, le suivant dépasse
-// pour inviter au geste. Desktop (≥ 1024 px) : LE MÊME rail reste un
-// rail — trois cartes visibles (largeur = (rail − 2 gouttières) / 3),
-// défilement horizontal aimanté (Embla), flèches, sans avance automatique.
-// À trois véhicules ou moins, le grand écran renonce au carrousel :
-// cartes centrées, aucune flèche, rien qui défile.
+// Carrousel à FOCUS CENTRAL (fleet-focus-carousel.tsx) : le véhicule actif
+// est au centre, en grand ; ses voisins, réduits et estompés, débordent de
+// part et d'autre et invitent au geste. Piste à défilement NATIF +
+// scroll-snap : le glissement au doigt reste la commande première, flèches
+// et pastilles l'assistent. Aucune avance automatique.
+// Les données des véhicules, les prix, les traductions et les destinations
+// de réservation sont inchangés : seule la mise en scène change.
 // ============================================================
 export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
 
-  const { dir } = useI18n();
   // Sélection : les véhicules réellement disponibles, dans l'ordre de la
   // flotte. Aucun classement « populaire » inventé.
-  // TOUTE la flotte disponible est dans le rail : le défilement automatique
-  // doit passer par chaque véhicule, le nombre de cartes visibles à l'écran
-  // ne limite jamais le nombre de positions.
   const available = useMemo(
     () => liveVehicles.filter((v) => v.status === "available"),
     [liveVehicles],
   );
   const shown = available;
-
-  // Grand écran : la flotte ne devient un carrousel que si elle DÉBORDE les
-  // trois cartes visibles. À trois véhicules ou moins : cartes centrées,
-  // pas de flèches, rien qui défile. Le mobile, lui, garde son rail à
-  // aimantation quelle que soit la taille de la flotte.
-  const carouselOnDesktop = shown.length > 3;
-
-  // Carrousel Embla : aimantation, glissement au doigt, sens de lecture
-  // piloté par `direction`. Pas d'avance automatique. Sous 4 véhicules,
-  // le grand écran désactive le carrousel (cartes centrées).
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
-    direction: dir,
-    breakpoints: { "(min-width: 1024px)": { active: carouselOnDesktop } },
-  });
-  const [selected, setSelected] = useState(0);
-  const [snapCount, setSnapCount] = useState(0);
-  useEffect(() => {
-    if (!emblaApi) return;
-    const sync = () => {
-      setSelected(emblaApi.selectedScrollSnap());
-      setSnapCount(emblaApi.scrollSnapList().length);
-    };
-    sync();
-    emblaApi.on("select", sync).on("reInit", sync);
-    return () => {
-      emblaApi.off("select", sync).off("reInit", sync);
-    };
-  }, [emblaApi]);
-  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
-  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
-  // Clavier : ← / → suivent le sens de lecture (Embla gère l'inversion RTL).
-  const onKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") (dir === "rtl" ? scrollNext : scrollPrev)();
-    else if (e.key === "ArrowRight") (dir === "rtl" ? scrollPrev : scrollNext)();
-  };
 
   return (
     <section className="fleet-section bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10">
@@ -435,84 +393,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
         </Reveal>
 
         {shown.length > 0 ? (
-          <>
-            <div className="mt-2.5 relative sm:mt-3.5 lg:section-gap">
-              <div
-                ref={emblaRef}
-                role="region"
-                aria-roledescription="carousel"
-                tabIndex={0}
-                onKeyDown={onKeyDown}
-                className="-mx-4 overflow-hidden rounded-2xl px-4 pb-1 focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:pb-0"
-              >
-                <div className={cn("flex gap-3 lg:gap-6", !carouselOnDesktop && "lg:justify-center")}>
-                  {shown.map((v, i) => (
-                    <Reveal
-                      key={v.id}
-                      variant="card"
-                      delay={stagger(i)}
-                      className="min-w-0 w-[85vw] max-w-[22rem] shrink-0 sm:w-[62%] sm:max-w-none md:w-[46%] lg:w-[calc((100%-3rem)/3)]"
-                    >
-                      <VehicleCard vehicle={v} className="h-full fleet-showroom-card" mobileShowroom />
-                    </Reveal>
-                  ))}
-                </div>
-              </div>
-
-              {/* Flèches grand écran — précédent / suivant d'exactement une
-                  carte, EN BOUCLE (après la dernière, retour à la première ;
-                  avant la première, saut à la dernière). Elles vivent HORS du
-                  rail : le défilement compte les enfants du rail comme des
-                  cartes. Le focus clavier sur une flèche suspend l'avance
-                  automatique, et chaque clic
-                  laisse les mêmes 4,5 s de calme qu'un swipe. En RTL, les
-                  positions logiques (`start`/`end`) et `rtl-flip` inversent
-                  le sens : « suivante » regarde vers la gauche. Masquées
-                  sous 1024 px — le mobile garde le geste. */}
-              {carouselOnDesktop && (
-                <>
-                  <button
-                    type="button"
-                    onClick={scrollPrev}
-                    aria-label={t.home.fleetPrev}
-                    className="fleet-arrow absolute start-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/30 lg:flex"
-                  >
-                    <ChevronLeft className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={scrollNext}
-                    aria-label={t.home.fleetNext}
-                    className="fleet-arrow absolute end-3 top-1/2 z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border-strong/60 bg-background/90 text-foreground shadow-[0_10px_28px_rgba(20,14,14,0.25)] backdrop-blur-sm transition-colors duration-200 hover:border-ink hover:bg-ink hover:text-white focus-visible:border-ink focus-visible:bg-ink focus-visible:text-white focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/30 lg:flex"
-                  >
-                    <ChevronRight className="rtl-flip h-5 w-5" strokeWidth={2.4} aria-hidden="true" />
-                  </button>
-                </>
-              )}
-            </div>
-
-            {/* Points de pagination (boutons, cible 44 px). */}
-            <div className="fleet-dots mt-2 flex items-center justify-center lg:hidden" role="tablist" aria-label={t.home.allFleet}>
-              {Array.from({ length: snapCount }).map((_, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === selected}
-                  aria-label={`${i + 1} / ${snapCount}`}
-                  onClick={() => emblaApi?.scrollTo(i)}
-                  className="flex h-11 w-6 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ink/40"
-                >
-                  {/* Pastille active = barre de progression courte : rouge de
-                      signature. Pastilles inactives : --color-border. */}
-                  <span className={`h-1.5 rounded-full transition-all duration-200 motion-reduce:transition-none ${i === selected ? "w-4 bg-brand" : "w-1.5 bg-border"}`} />
-                </button>
-              ))}
-            </div>
-
-            {/* (Rangée de filtres par catégorie retirée — la découverte
-                de la flotte passe par « Voir toute la flotte ».) */}
-          </>
+          <div className="mt-4 sm:mt-5 lg:mt-6">
+            <FleetFocusCarousel vehicles={shown} />
+          </div>
         ) : (
           <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-12 text-center">
             <p className="text-sm font-medium text-foreground-soft">{t.common.noVehicle}</p>

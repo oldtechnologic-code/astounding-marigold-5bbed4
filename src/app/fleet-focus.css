@@ -1,0 +1,376 @@
+/* ============================================================
+   CARROUSEL « NOTRE FLOTTE » À FOCUS CENTRAL
+   ------------------------------------------------------------
+   Styles de `fleet-focus-carousel.tsx` (section « Notre flotte »
+   de l'accueil). PRÉSENTATION SEULE : ni les données, ni les prix,
+   ni les traductions, ni les destinations de réservation ne vivent
+   ici.
+
+   Géométrie : la piste est un défilement horizontal NATIF avec
+   scroll-snap (`x mandatory`, `center`). Le padding latéral
+   `calc(50% - slide/2)` laisse la première et la dernière slide se
+   centrer exactement ; l'état visuel (échelle / opacité) est porté
+   par `data-state` posé en JS depuis la position RÉELLE du rail.
+   Seuls `transform` et `opacity` sont animés : aucun reflow.
+   ============================================================ */
+
+.fleet-focus {
+  /* Téléphone : slide 236 → 300 px, gouttière 12 px. */
+  --fleet-slide-w: clamp(236px, 64vw, 300px);
+  --fleet-gap: 12px;
+  --fleet-media-h: calc(var(--fleet-slide-w) * 4 / 3);
+  /* Teintes du brief : bordeaux du prix et de la pastille active,
+     or du contour de focus clavier (proches des jetons de la charte,
+     --color-red #8B1224 et --color-gold #C9A44C). */
+  --fleet-red: #8b1021;
+  --fleet-gold: #c9a24b;
+}
+
+/* ---------- En-tête de piste : libellé · compteur · filet ---------- */
+.fleet-rail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block-end: 12px;
+  border-block-end: 1px solid #d4d4d4;
+  margin-block-end: 18px;
+}
+.fleet-rail-head__label {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: #3a3a3a;
+}
+/* Compteur « 02/07 » : toujours lu de gauche à droite (dir="ltr"),
+   même en arabe — le courant en encre, le total en gris. */
+.fleet-rail-head__count {
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.fleet-rail-head__now { color: #0a0a0a; font-weight: 500; }
+.fleet-rail-head__sep { color: #a3a3a3; margin-inline: 2px; }
+.fleet-rail-head__total { color: #a3a3a3; }
+
+/* ---------- Piste ---------- */
+.fleet-rail-wrap {
+  position: relative;
+  /* Pleine largeur sur téléphone : les voisines débordent du cadre
+     de la page, le geste est invité. */
+  margin-inline: -16px;
+}
+@media (min-width: 640px) {
+  .fleet-rail-wrap { margin-inline: -24px; }
+}
+@media (min-width: 900px) {
+  .fleet-focus {
+    --fleet-slide-w: 380px;
+    --fleet-gap: 24px;
+  }
+  .fleet-rail-wrap {
+    margin-inline: auto;
+    max-inline-size: 1100px;
+  }
+}
+
+.fleet-rail {
+  position: relative;
+  display: flex;
+  gap: var(--fleet-gap);
+  inline-size: 100%;
+  padding-inline: calc(50% - var(--fleet-slide-w) / 2);
+  /* Dégagement sous le bouton : l'anneau de focus n'est jamais rogné. */
+  padding-block-end: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.fleet-rail::-webkit-scrollbar { display: none; }
+
+/* Positionnement initial : la piste est masquée jusqu'à ce que la slide
+   de départ soit centrée (useLayoutEffect, avant le premier rendu
+   visible) — aucun saut perceptible au chargement. Filet de sécurité :
+   même si l'effet ne s'exécute jamais (JS coupé), la piste réapparaît. */
+.fleet-rail[data-ready="false"] {
+  visibility: hidden;
+  animation: fleet-rail-reveal 0s linear 1.2s forwards;
+}
+@keyframes fleet-rail-reveal {
+  to { visibility: visible; }
+}
+
+/* ---------- Slides : le focus central ---------- */
+.fleet-slide {
+  flex: 0 0 auto;
+  inline-size: var(--fleet-slide-w);
+  scroll-snap-align: center;
+  cursor: pointer;
+  transform: scale(0.82);
+  opacity: 0;
+  transition:
+    transform 450ms cubic-bezier(0.3, 0.7, 0.2, 1),
+    opacity 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  will-change: transform, opacity;
+}
+.fleet-slide[data-state="active"] {
+  transform: scale(1);
+  opacity: 1;
+  cursor: auto;
+}
+.fleet-slide[data-state="near"] {
+  transform: scale(0.82);
+  opacity: 0.6;
+}
+.fleet-slide[data-state="far"] {
+  transform: scale(0.82);
+  opacity: 0;
+}
+/* Sur grand écran les slides lointaines sont hors cadre : une ombre
+   d'opacité évite tout clignotement si le cadre s'élargit. */
+@media (min-width: 900px) {
+  .fleet-slide[data-state="far"] { opacity: 0.45; }
+}
+
+/* ---------- Photo : portrait 3:4, recadrage couvert ---------- */
+.fleet-slide__media {
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #101014;
+}
+.fleet-slide__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+/* Dégradé de lisibilité : noir 55 % → transparent, 55 % de la hauteur. */
+.fleet-slide__scrim {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 55%;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+  pointer-events: none;
+}
+/* Toute la photo mène à la fiche du véhicule (comportement des cartes),
+   sans ajouter d'arrêt de tabulation : le libellé accessible vit sur le
+   bouton « Réserver ». Inerte hors slide active. */
+.fleet-slide__hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: 22px;
+}
+.fleet-slide:not([data-state="active"]) .fleet-slide__hit {
+  pointer-events: none;
+}
+/* Marque + modèle, posés sur le dégradé, à l'amorce de la photo. */
+.fleet-slide__caption {
+  position: absolute;
+  inset-inline: 16px;
+  inset-block-end: 14px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  pointer-events: none;
+}
+.fleet-slide__brand {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.fleet-slide__model {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 9vw, 38px);
+  font-weight: 300;
+  line-height: 1.06;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Bloc de détails (sous la photo) ---------- */
+.fleet-slide__details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-block-start: 14px;
+  transition: opacity 260ms ease, visibility 0s linear 0s;
+}
+/* Invisible hors slide active — mais l'espace est CONSERVÉ : aucune
+   hauteur ne change quand une slide prend le centre. */
+.fleet-slide:not([data-state="active"]) .fleet-slide__details {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+.fleet-slide__specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 6px;
+  row-gap: 2px;
+  font-size: 14px;
+  color: #6b6b6b;
+}
+.fleet-slide__spec-sep { color: #bdbdbd; margin-inline-end: 6px; }
+.fleet-slide__price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fleet-slide__price-value {
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--fleet-red);
+}
+.fleet-slide__price-unit { font-size: 14px; color: #6b6b6b; }
+/* « Réserver » : pleine largeur de la slide, encre, rayon 14 px. */
+.fleet-slide__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: #0a0a0a;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: background-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-slide__cta:hover { background: #262626; }
+}
+
+/* ---------- Flèches : 44 px, centrées sur la PHOTO ---------- */
+.fleet-rail-arrow {
+  position: absolute;
+  z-index: 4;
+  inset-block-start: calc(var(--fleet-media-h) / 2);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  color: #0a0a0a;
+  transition: opacity 200ms ease, background-color 200ms ease;
+}
+.fleet-rail-arrow svg { inline-size: 20px; block-size: 20px; }
+.fleet-rail-arrow:disabled { opacity: 0.35; }
+.fleet-rail-arrow--prev { inset-inline-start: 10px; }
+.fleet-rail-arrow--next { inset-inline-end: 10px; }
+@media (min-width: 900px) {
+  .fleet-rail-arrow--prev { inset-inline-start: 14px; }
+  .fleet-rail-arrow--next { inset-inline-end: 14px; }
+}
+/* Grand écran : 22 px À L'EXTÉRIEUR du conteneur de 1100 px
+   (44 px de bouton + 22 px de retrait). */
+@media (min-width: 1240px) {
+  .fleet-rail-arrow--prev { inset-inline-start: -66px; }
+  .fleet-rail-arrow--next { inset-inline-end: -66px; }
+}
+
+/* ---------- Indicateurs ---------- */
+.fleet-rail-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-block-start: 6px;
+}
+/* Pastille 14×4 (active : 30×4, bordeaux) — le bouton, lui, garde une
+   cible tactile de 44 px sans épaissir la rangée (marges négatives). */
+.fleet-rail-dot {
+  display: grid;
+  place-items: center;
+  block-size: 44px;
+  padding-inline: 4px;
+  margin-block: -12px;
+  background: transparent;
+}
+.fleet-rail-dot__pill {
+  inline-size: 14px;
+  block-size: 4px;
+  border-radius: 2px;
+  background: #cfcfcf;
+  transition: inline-size 300ms ease, background-color 300ms ease;
+}
+.fleet-rail-dot[data-active="true"] .fleet-rail-dot__pill {
+  inline-size: 30px;
+  background: var(--fleet-red);
+}
+/* Plus de 8 véhicules : une ligne de progression de 120 px. */
+.fleet-rail-progress {
+  inline-size: 120px;
+  block-size: 4px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: #cfcfcf;
+  overflow: hidden;
+}
+.fleet-rail-progress__fill {
+  display: block;
+  block-size: 100%;
+  border-radius: 2px;
+  background: var(--fleet-red);
+  transition: width 300ms ease;
+}
+
+/* ---------- Annonce du véhicule actif (lecteurs d'écran) ---------- */
+.fleet-rail-live {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  border: 0;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Focus clavier : contour or ---------- */
+.fleet-focus :where(a, button):focus-visible,
+.fleet-region:focus-visible {
+  outline: 2px solid var(--fleet-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fleet-rail { scroll-behavior: auto; }
+  .fleet-slide,
+  .fleet-slide__details,
+  .fleet-slide__cta,
+  .fleet-rail-arrow,
+  .fleet-rail-dot__pill,
+  .fleet-rail-progress__fill {
+    transition: none !important;
+  }
+  /* `fleet-rail-reveal` reste actif : c'est un filet de sécurité, pas
+     une décoration. */
+}

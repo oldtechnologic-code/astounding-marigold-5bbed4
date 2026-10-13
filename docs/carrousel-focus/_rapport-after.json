@@ -1,0 +1,905 @@
+{
+  "phase": "after",
+  "baseUrl": "http://localhost:3000",
+  "generatedAt": "2026-10-13T17:25:33.658Z",
+  "captures": [
+    {
+      "file": "docs/carrousel-focus/after/375-fr.png",
+      "viewport": "375",
+      "lang": "fr",
+      "phase": "after",
+      "centeredIndexAtLoad": 1,
+      "centeredDeltaAtLoad": 0,
+      "pageHorizontalOverflow": 0,
+      "cls": 0,
+      "initialScrollY": 0
+    },
+    {
+      "file": "docs/carrousel-focus/after/768-fr.png",
+      "viewport": "768",
+      "lang": "fr",
+      "phase": "after",
+      "centeredIndexAtLoad": 1,
+      "centeredDeltaAtLoad": 0,
+      "pageHorizontalOverflow": 0,
+      "cls": 0,
+      "initialScrollY": 0
+    },
+    {
+      "file": "docs/carrousel-focus/after/1440-fr.png",
+      "viewport": "1440",
+      "lang": "fr",
+      "phase": "after",
+      "centeredIndexAtLoad": 1,
+      "centeredDeltaAtLoad": 0,
+      "pageHorizontalOverflow": 0,
+      "cls": 0.000712672104070216,
+      "initialScrollY": 0
+    },
+    {
+      "file": "docs/carrousel-focus/after/375-ar.png",
+      "viewport": "375",
+      "lang": "ar",
+      "phase": "after",
+      "centeredIndexAtLoad": 1,
+      "centeredDeltaAtLoad": 0,
+      "pageHorizontalOverflow": 0,
+      "cls": 0.08403089869250804,
+      "initialScrollY": 0
+    },
+    {
+      "file": "docs/carrousel-focus/after/768-ar.png",
+      "viewport": "768",
+      "lang": "ar",
+      "phase": "after",
+      "centeredIndexAtLoad": 1,
+      "centeredDeltaAtLoad": 0,
+      "pageHorizontalOverflow": 0,
+      "cls": 0.08762985880919891,
+      "initialScrollY": 0
+    },
+    {
+      "file": "docs/carrousel-focus/after/1440-ar.png",
+      "viewport": "1440",
+      "lang": "ar",
+      "phase": "after",
+      "centeredIndexAtLoad": 1,
+      "centeredDeltaAtLoad": 0,
+      "pageHorizontalOverflow": 0,
+      "cls": 0.37032093260546606,
+      "initialScrollY": 0
+    },
+    {
+      "file": "docs/carrousel-focus/after/375-fr-fleche-suivante.png",
+      "viewport": "375",
+      "lang": "fr",
+      "phase": "after",
+      "note": "clic flèche suivante → 03/10"
+    },
+    {
+      "file": "docs/carrousel-focus/after/375-fr-premiere.png",
+      "viewport": "375",
+      "lang": "fr",
+      "phase": "after",
+      "note": "première slide centrée (01/10)"
+    },
+    {
+      "file": "docs/carrousel-focus/after/375-fr-derniere.png",
+      "viewport": "375",
+      "lang": "fr",
+      "phase": "after",
+      "note": "dernière slide centrée (10/10)"
+    },
+    {
+      "file": "docs/carrousel-focus/after/1440-fr-detail.png",
+      "viewport": "1440",
+      "lang": "fr",
+      "phase": "after",
+      "note": "desktop, 2e véhicule centré au chargement"
+    },
+    {
+      "file": "docs/carrousel-focus/after/768-ar-detail.png",
+      "viewport": "768",
+      "lang": "ar",
+      "phase": "after",
+      "note": "RTL, 2e véhicule centré"
+    },
+    {
+      "file": "docs/carrousel-focus/after/1440-ar-detail.png",
+      "viewport": "1440",
+      "lang": "ar",
+      "phase": "after",
+      "note": "RTL, 2e véhicule centré"
+    },
+    {
+      "file": "docs/carrousel-focus/after/375-fr-7vehicules.png",
+      "viewport": "375",
+      "lang": "fr",
+      "phase": "after",
+      "note": "7 véhicules → pastilles 14×4 / active 30×4"
+    },
+    {
+      "file": "docs/carrousel-focus/after/375-fr-reduced-motion.png",
+      "viewport": "375",
+      "lang": "fr",
+      "phase": "after",
+      "note": "prefers-reduced-motion"
+    }
+  ],
+  "checks": [
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px FR — 2e véhicule centré",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px FR — la page ne défile pas verticalement",
+      "ok": true,
+      "details": "scrollY 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px FR — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px FR — CLS non dégradé vs avant",
+      "ok": true,
+      "details": "CLS après 0.0000 / avant 0.0000 (aucun déplacement)"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px FR — 2e véhicule centré",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px FR — la page ne défile pas verticalement",
+      "ok": true,
+      "details": "scrollY 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px FR — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px FR — CLS non dégradé vs avant",
+      "ok": true,
+      "details": "CLS après 0.0000 / avant 0.0000 (aucun déplacement)"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px FR — 2e véhicule centré",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px FR — la page ne défile pas verticalement",
+      "ok": true,
+      "details": "scrollY 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px FR — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px FR — CLS non dégradé vs avant",
+      "ok": true,
+      "details": "CLS après 0.0007 / avant 0.0007 (0.0007 @727ms)"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px AR — 2e véhicule centré",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px AR — la page ne défile pas verticalement",
+      "ok": true,
+      "details": "scrollY 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px AR — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 375px AR — CLS non dégradé vs avant",
+      "ok": true,
+      "details": "CLS après 0.0840 / avant 0.0805 (0.0806 @2051ms, 0.0034 @2217ms, 0.0001 @2344ms)"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px AR — 2e véhicule centré",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px AR — la page ne défile pas verticalement",
+      "ok": true,
+      "details": "scrollY 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px AR — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 768px AR — CLS non dégradé vs avant",
+      "ok": true,
+      "details": "CLS après 0.0876 / avant 0.0859 (0.0808 @2274ms, 0.0068 @2324ms)"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px AR — 2e véhicule centré",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px AR — la page ne défile pas verticalement",
+      "ok": true,
+      "details": "scrollY 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px AR — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement à froid 1440px AR — CLS non dégradé vs avant",
+      "ok": true,
+      "details": "CLS après 0.3703 / avant 0.3703 (0.0007 @700ms, 0.3649 @1498ms, 0.0047 @2054ms)"
+    },
+    {
+      "phase": "after",
+      "name": "En-tête de rail — libellé « Nos véhicules »",
+      "ok": true,
+      "details": "Nos véhicules"
+    },
+    {
+      "phase": "after",
+      "name": "Compteur au chargement — 02/10",
+      "ok": true,
+      "details": "02/10"
+    },
+    {
+      "phase": "after",
+      "name": "Compteur — dir=ltr",
+      "ok": true,
+      "details": "ltr"
+    },
+    {
+      "phase": "after",
+      "name": "10 véhicules (> 8) — ligne de progression 120 px au lieu des pastilles",
+      "ok": true,
+      "details": "{\"trackWidth\":120,\"fillWidth\":13.3,\"bg\":\"rgb(139, 16, 33)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Flèche précédente ACTIVE au chargement (2e slide centrée)",
+      "ok": true,
+      "details": "disabled=false opacity=1"
+    },
+    {
+      "phase": "after",
+      "name": "États — active scale 1 / opacité 1, voisines scale .82 / opacité .6, lointaines opacité 0",
+      "ok": true,
+      "details": "[[0,\"near\",0.82,0.6],[1,\"active\",1,1],[2,\"near\",0.82,0.6],[3,\"far\",0.82,0]]"
+    },
+    {
+      "phase": "after",
+      "name": "Photo — portrait 3:4, rayon 22 px, object-fit cover",
+      "ok": true,
+      "details": "ratio 0.75, rayon 22px, fit cover"
+    },
+    {
+      "phase": "after",
+      "name": "Bouton Réserver — pleine largeur, fond #0a0a0a, rayon 14 px, href fiche véhicule",
+      "ok": true,
+      "details": "240px vs slide 240px, rgb(10, 10, 10), r=14px, /vehicules/renault-clio-5-hicle3"
+    },
+    {
+      "phase": "after",
+      "name": "Slides non actives — CTA hors active non focusables (tabindex -1)",
+      "ok": true,
+      "details": "CTA focusables hors active : 0"
+    },
+    {
+      "phase": "after",
+      "name": "Images — srcset/sizes, width/height définis, 3 premières eager, fetchpriority high sur la 2e",
+      "ok": true,
+      "details": "w=480 h=640 srcset=256w|360w|384w|414w|480w|640w|750w|800w|828w|1080w|1200w|1920w|2048w|3840w loading=eager"
+    },
+    {
+      "phase": "after",
+      "name": "Chargement des images — 3 premières eager (2e en fetchpriority high), autres lazy",
+      "ok": true,
+      "details": "[{\"loading\":\"eager\",\"fetchpriority\":null,\"srcsetW\":[\"256w\",\"360w\",\"384w\",\"414w\",\"480w\",\"640w\",\"750w\",\"800w\",\"828w\",\"1080w\",\"1200w\",\"1920w\",\"2048w\",\"3840w\"]},{\"loading\":\"eager\",\"fetchpriority\":\"high\",\"srcsetW\":[\"256w\",\"360w\",\"384w\",\"414w\",\"480w\",\"640w\",\"750w\",\"800w\",\"828w\",\"1080w\",\"1200w\",\"1920w\",\"2048w\",\"3840w\"]},{\"loading\":\"eager\",\"fetchpriority\":null,\"srcsetW\":[\"256w\",\"360w\",\"384w\",\"414w\",\"480w\",\"640w\",\"750w\",\"800w\",\"828w\",\"1080w\",\"1200w\",\"1920w\",\"2048w\",\"3840w\"]},{\"loading\":\"lazy\",\"fetchpriority\":null,\"srcsetW\":[\"256w\",\"360w\",\"384w\",\"414w\",\"480w\",\"640w\",\"750w\",\"800w\",\"828w\",\"1080w\",\"1200w\",\"1920w\",\"2048w\",\"3840w\"]}]"
+    },
+    {
+      "phase": "after",
+      "name": "Piste — scroll-snap x mandatory / align center, barre de défilement masquée",
+      "ok": true,
+      "details": "x mandatory / center"
+    },
+    {
+      "phase": "after",
+      "name": "Flèche suivante — avance d'une slide et recentre",
+      "ok": true,
+      "details": "index 2, compteur 03/10"
+    },
+    {
+      "phase": "after",
+      "name": "Ligne de progression — le remplissage suit (≈ 2/9 de 120 px)",
+      "ok": true,
+      "details": "{\"trackWidth\":120,\"fillWidth\":26.7,\"bg\":\"rgb(139, 16, 33)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Hauteurs stables quand l'active change — aucun décalage de mise en page",
+      "ok": true,
+      "details": "avant 463/463/463/463 → après 463/463/463/463"
+    },
+    {
+      "phase": "after",
+      "name": "Extrémité début — flèche précédente à opacity .35 (disabled)",
+      "ok": true,
+      "details": "disabled=true opacity=0.35"
+    },
+    {
+      "phase": "after",
+      "name": "Extrémité début — compteur 01/10",
+      "ok": true,
+      "details": "01/10"
+    },
+    {
+      "phase": "after",
+      "name": "Extrémité fin — flèche suivante désactivée, compteur 10/10",
+      "ok": true,
+      "details": "disabled=true, 10/10"
+    },
+    {
+      "phase": "after",
+      "name": "Extrémité fin — dernière slide centrée, aucune coupure de piste",
+      "ok": true,
+      "details": "index 9, Δ 0"
+    },
+    {
+      "phase": "after",
+      "name": "Slide voisine touchée — recentrée, aucun lien ouvert",
+      "ok": true,
+      "details": "index 4, URL / → / (lien voisin /vehicules/renault-megane-hicle7)"
+    },
+    {
+      "phase": "after",
+      "name": "Glissement au doigt (gauche) — avance d'une slide (± fling), compteur synchronisé",
+      "ok": true,
+      "details": "5 → 6, compteur 07/10"
+    },
+    {
+      "phase": "after",
+      "name": "Glissement au doigt (droite) — recule d'une slide (± fling), compteur synchronisé",
+      "ok": true,
+      "details": "6 → 5, compteur 06/10"
+    },
+    {
+      "phase": "after",
+      "name": "Clavier → — slide suivante",
+      "ok": true,
+      "details": "5 → 6"
+    },
+    {
+      "phase": "after",
+      "name": "Clavier ← — slide précédente",
+      "ok": true,
+      "details": "6 → 5"
+    },
+    {
+      "phase": "after",
+      "name": "Clavier End — dernière slide",
+      "ok": true,
+      "details": "index 9"
+    },
+    {
+      "phase": "after",
+      "name": "Clavier Home — première slide",
+      "ok": true,
+      "details": "index 0"
+    },
+    {
+      "phase": "after",
+      "name": ":focus-visible — contour or 2 px",
+      "ok": true,
+      "details": "{\"tag\":\"A\",\"cls\":\"fleet-slide__cta\",\"color\":\"rgb(201, 162, 75)\",\"width\":\"2px\",\"style\":\"solid\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Bouton Réserver — mène à la fiche du véhicule actif",
+      "ok": true,
+      "details": "Dacia Logan → /vehicules/dacia-logan-hicle1"
+    },
+    {
+      "phase": "after",
+      "name": "Fiche véhicule — la destination répond 200 avec le bon véhicule",
+      "ok": true,
+      "details": "200 — Dacia Logan — Location 2023 | Ahmed Red Cars | Ahmed Red Cars"
+    },
+    {
+      "phase": "after",
+      "name": "Erreurs console (mobile, parcours complet)",
+      "ok": true,
+      "details": "aucune"
+    },
+    {
+      "phase": "after",
+      "name": "Desktop — slide 380 px, conteneur ≤ 1100 px",
+      "ok": true,
+      "details": "slide 380px, piste 1100px"
+    },
+    {
+      "phase": "after",
+      "name": "Desktop — trois slides visibles",
+      "ok": true,
+      "details": "3 slides dans le cadre"
+    },
+    {
+      "phase": "after",
+      "name": "Desktop — flèches à 22 px à l'extérieur du conteneur",
+      "ok": true,
+      "details": "prev right 148 vs piste left 170; next left 1292 vs piste right 1270"
+    },
+    {
+      "phase": "after",
+      "name": "Flèches — centrées verticalement sur la photo",
+      "ok": true,
+      "details": "flèches 468.1/468.1 vs photo 468.1"
+    },
+    {
+      "phase": "after",
+      "name": "Desktop — plus de 8 véhicules : ligne de progression 120 px",
+      "ok": true,
+      "details": "{\"trackWidth\":120,\"fillWidth\":13.3,\"bg\":\"rgb(139, 16, 33)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Desktop — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Erreurs console (desktop)",
+      "ok": true,
+      "details": "aucune"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — 2e véhicule centré au chargement",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — 1re slide à droite, 2e au centre, 3e à gauche",
+      "ok": true,
+      "details": "[{\"i\":0,\"left\":573,\"state\":\"near\"},{\"i\":1,\"left\":234,\"state\":\"active\"},{\"i\":2,\"left\":-51,\"state\":\"near\"}]"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — compteur toujours lu 02/10 (dir=ltr)",
+      "ok": true,
+      "details": "02/10 dir=ltr"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — en-tête inversé (libellé à droite, compteur à gauche)",
+      "ok": true,
+      "details": "{\"labelLeft\":675,\"countLeft\":24}"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — chevrons inversés",
+      "ok": true,
+      "details": "{\"prev\":\"matrix(-1, 0, 0, 1, 0, 0)\",\"next\":\"matrix(-1, 0, 0, 1, 0, 0)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — flèche « précédente » à droite",
+      "ok": true,
+      "details": "{\"prevIsRight\":true,\"trackCenter\":384,\"prevCenter\":736}"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 768px — aucun débord horizontal",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — 2e véhicule centré au chargement",
+      "ok": true,
+      "details": "index 1, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — 1re slide à droite, 2e au centre, 3e à gauche",
+      "ok": true,
+      "details": "[{\"i\":0,\"left\":798,\"state\":\"near\"},{\"i\":1,\"left\":360,\"state\":\"active\"},{\"i\":2,\"left\":-10,\"state\":\"near\"}]"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — compteur toujours lu 02/10 (dir=ltr)",
+      "ok": true,
+      "details": "02/10 dir=ltr"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — en-tête inversé (libellé à droite, compteur à gauche)",
+      "ok": true,
+      "details": "{\"labelLeft\":1259,\"countLeft\":112}"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — chevrons inversés",
+      "ok": true,
+      "details": "{\"prev\":\"matrix(-1, 0, 0, 1, 0, 0)\",\"next\":\"matrix(-1, 0, 0, 1, 0, 0)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — flèche « précédente » à droite",
+      "ok": true,
+      "details": "{\"prevIsRight\":true,\"trackCenter\":720,\"prevCenter\":1314}"
+    },
+    {
+      "phase": "after",
+      "name": "RTL 1440px — aucun débord horizontal",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=7 — centré sur la slide 2 au chargement",
+      "ok": true,
+      "details": "index 1, compteur 02/07"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=7 — pastilles (7) avec la 2 active",
+      "ok": true,
+      "details": "7 pastilles, active index 1"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=7 — flèche précédente active",
+      "ok": true,
+      "details": "disabled=false"
+    },
+    {
+      "phase": "after",
+      "name": "Pastilles (≤ 8) — 14×4 px, rayon 2, #cfcfcf ; aria-label « Véhicule n »",
+      "ok": true,
+      "details": "7 pastilles, inactive {\"w\":14,\"h\":4,\"bg\":\"rgb(207, 207, 207)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Pastilles (≤ 8) — active 30×4 bordeaux #8b1021",
+      "ok": true,
+      "details": "{\"w\":30,\"h\":4,\"bg\":\"rgb(139, 16, 33)\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Pastille 6 cliquable — recentre la 6e slide, compteur 06/07",
+      "ok": true,
+      "details": "index 5, 06/07"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=3 — centré sur la slide 2 au chargement",
+      "ok": true,
+      "details": "index 1, compteur 02/03"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=3 — pastilles (3) avec la 2 active",
+      "ok": true,
+      "details": "3 pastilles, active index 1"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=3 — flèche précédente active",
+      "ok": true,
+      "details": "disabled=false"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=1 — centré sur la slide 1 au chargement",
+      "ok": true,
+      "details": "index 0, compteur 01/01"
+    },
+    {
+      "phase": "after",
+      "name": "fleet-test n=1 — une seule slide : reste sur 0, flèches désactivées",
+      "ok": true,
+      "details": "index 0"
+    },
+    {
+      "phase": "after",
+      "name": "Reduced motion — 2e véhicule toujours centré au chargement",
+      "ok": true,
+      "details": "index 1"
+    },
+    {
+      "phase": "after",
+      "name": "Reduced motion — scroll-behavior auto, aucune transition",
+      "ok": true,
+      "details": "{\"trackBehavior\":\"auto\",\"slideTransition\":\"none\",\"detailsTransition\":\"none\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Reduced motion — les commandes fonctionnent sans animation",
+      "ok": true,
+      "details": "index 2"
+    },
+    {
+      "phase": "after",
+      "name": "Rotation (375×812 → 812×375) — la slide active reste centrée",
+      "ok": true,
+      "details": "index 5, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Redimensionnement bureau (1024 → 1440) — la slide active reste centrée",
+      "ok": true,
+      "details": "index 5, Δ 0px"
+    },
+    {
+      "phase": "after",
+      "name": "Redimensionnement — aucun débord horizontal de page",
+      "ok": true,
+      "details": "0px"
+    },
+    {
+      "phase": "after",
+      "name": "Région — role=region, aria-roledescription=carrousel, aria-label « Notre flotte », focusable",
+      "ok": true,
+      "details": "{\"role\":\"region\",\"roledescription\":\"carrousel\",\"label\":\"Notre flotte\",\"tabindex\":\"0\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Slides — role=group, aria-roledescription=diapositive, aria-label « n sur N »",
+      "ok": true,
+      "details": "[{\"role\":\"group\",\"roledescription\":\"diapositive\",\"label\":\"1 sur 10\"},{\"role\":\"group\",\"roledescription\":\"diapositive\",\"label\":\"2 sur 10\"},{\"role\":\"group\",\"roledescription\":\"diapositive\",\"label\":\"3 sur 10\"}]"
+    },
+    {
+      "phase": "after",
+      "name": "Région aria-live=polite — annonce le véhicule actif",
+      "ok": true,
+      "details": "{\"polite\":\"polite\",\"text\":\"Renault Clio 5\"}"
+    },
+    {
+      "phase": "after",
+      "name": "Détails — aria-hidden + tabindex -1 sur les slides non actives, visibles sur l'active",
+      "ok": true,
+      "details": "[{\"state\":\"near\",\"ariaHidden\":\"true\",\"tabIndex\":-1,\"visibility\":\"hidden\",\"opacity\":\"0\"},{\"state\":\"active\",\"ariaHidden\":null,\"tabIndex\":0,\"visibility\":\"visible\",\"opacity\":\"1\"},{\"state\":\"near\",\"ariaHidden\":\"true\",\"tabIndex\":-1,\"visibility\":\"hidden\",\"opacity\":\"0\"}]"
+    }
+  ],
+  "imageRequests": [
+    {
+      "url": "url=%2F_next%2Fstatic%2Fmedia%2Ffertugf-transparent.876296b4.png&w=360&q=82",
+      "bytes": 0,
+      "type": "link"
+    },
+    {
+      "url": "url=%2F_next%2Fstatic%2Fmedia%2Fhero-rabat-01-mobile.b7e62de9.webp&w=750&q=74",
+      "bytes": 0,
+      "type": "img"
+    },
+    {
+      "url": "url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=750&q=82",
+      "bytes": 0,
+      "type": "img"
+    },
+    {
+      "url": "url=%2Fflotte%2Fflotte-2026-b.jpg&w=480&q=74",
+      "bytes": 0,
+      "type": "link"
+    },
+    {
+      "url": "url=%2Fflotte%2Fflotte-2026-a.jpg&w=480&q=74",
+      "bytes": 0,
+      "type": "img"
+    },
+    {
+      "url": "url=%2Fflotte%2Fflotte-2026-c.jpg&w=480&q=74",
+      "bytes": 0,
+      "type": "img"
+    },
+    {
+      "url": "url=%2F_next%2Fstatic%2Fmedia%2Fhero-famille-mobile.a30e7c83.webp&w=750&q=74",
+      "bytes": 0,
+      "type": "img"
+    }
+  ],
+  "focusRing": {
+    "tag": "A",
+    "cls": "fleet-slide__cta",
+    "color": "rgb(201, 162, 75)",
+    "width": "2px",
+    "style": "solid"
+  },
+  "cta": {
+    "active": {
+      "name": "Dacia Logan",
+      "href": "/vehicules/dacia-logan-hicle1"
+    },
+    "first": {
+      "name": "Dacia Logan",
+      "href": "/vehicules/dacia-logan-hicle1"
+    },
+    "resolved": {
+      "status": 200,
+      "title": "Dacia Logan — Location 2023 | Ahmed Red Cars | Ahmed Red Cars"
+    }
+  },
+  "consoleErrors": {
+    "filtered": [],
+    "raw": 1
+  },
+  "a11y": {
+    "region": {
+      "role": "region",
+      "roledescription": "carrousel",
+      "label": "Notre flotte",
+      "tabindex": "0"
+    },
+    "slides": [
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "1 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "2 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "3 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "4 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "5 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "6 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "7 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "8 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "9 sur 10"
+      },
+      {
+        "role": "group",
+        "roledescription": "diapositive",
+        "label": "10 sur 10"
+      }
+    ],
+    "live": {
+      "polite": "polite",
+      "text": "Renault Clio 5"
+    },
+    "details": [
+      {
+        "state": "near",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "active",
+        "ariaHidden": null,
+        "tabIndex": 0,
+        "visibility": "visible",
+        "opacity": "1"
+      },
+      {
+        "state": "near",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      },
+      {
+        "state": "far",
+        "ariaHidden": "true",
+        "tabIndex": -1,
+        "visibility": "hidden",
+        "opacity": "0"
+      }
+    ]
+  }
+}
