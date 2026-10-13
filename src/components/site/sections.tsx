@@ -79,6 +79,7 @@ import { vehicleSlug } from "@/lib/utils";
 import { requestPickupPreset } from "@/lib/pickup-intent";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { getBrandEmblem, type ResolvedBrandEmblem } from "@/components/site/brand-emblem";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { HeroSlider } from "@/components/site/hero-slider";
 import { BookingCard } from "@/components/site/booking-card";
@@ -2034,7 +2035,8 @@ export function ProcessSection() {
 // réservation (#reservation) et le WhatsApp de l'agence. Aucune
 // affirmation nouvelle : 300 MAD/jour, sans carte de crédit,
 // annulation 24 h et WhatsApp 7j/7 figurent déjà sur le site
-// (héros, bande de réassurance). Pas de bandeau de marques.
+// (héros, bande de réassurance). Dernier élément : le bandeau
+// « Marques disponibles », tiré des marques réelles de la flotte.
 //
 // Interactions (CSS `atouts-*` à la fin de globals.css) : survol
 // et tap = carte levée de 3 px, flèche décalée de 2 px ; focus
@@ -2063,14 +2065,36 @@ function AtoutsArrowIcon({ className }: { className?: string }) {
   );
 }
 
-export function AtoutsSection({ agency }: { agency?: Agency | null }) {
+export function AtoutsSection({
+  agency,
+  vehicles = [],
+}: {
+  agency?: Agency | null;
+  vehicles?: PublicVehicle[];
+}) {
   const { t } = useI18n();
   const waNumber = (agency?.phone?.trim() || process.env.NEXT_PUBLIC_WHATSAPP || ATOUTS_WHATSAPP_FALLBACK)
     .replace(/[^0-9]/g, "");
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
 
+  // Bandeau « Marques disponibles » : les marques RÉELLEMENT présentes dans
+  // la flotte (Vehicle.brand), avec leur emblème officiel du registre. Une
+  // marque sans emblème connu n'apparaît pas ; sans aucune marque, le
+  // bandeau entier disparaît (aucune liste vide, aucun libellé orphelin).
+  const brandItems = useMemo(() => {
+    const byKey = new Map<string, { label: string; Emblem: ResolvedBrandEmblem["Emblem"]; count: number }>();
+    for (const v of vehicles) {
+      const resolved = getBrandEmblem(v.brand);
+      if (!resolved) continue;
+      const entry = byKey.get(resolved.key);
+      if (entry) entry.count += 1;
+      else byKey.set(resolved.key, { label: resolved.label, Emblem: resolved.Emblem, count: 1 });
+    }
+    return [...byKey.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  }, [vehicles]);
+
   return (
-    <section aria-labelledby="atouts-title" className="atouts-section py-12 md:py-20">
+    <section id="atouts" aria-labelledby="atouts-title" className="atouts-section">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <div className="text-center">
@@ -2142,6 +2166,23 @@ export function AtoutsSection({ agency }: { agency?: Agency | null }) {
             </a>
           </Reveal>
         </div>
+
+        {/* Bandeau « Marques disponibles » — dernier élément de la section.
+            Pas de fond propre : il vit sur le noir de la lame. */}
+        {brandItems.length > 0 && (
+          <Reveal variant="line" delay={stagger(3, 80)} className="atouts-brands">
+            <p className="atouts-brands__label">{t.atouts.brands.label}</p>
+            <ul className="atouts-brands__list">
+              {brandItems.map(({ label, Emblem }) => (
+                <li key={label} className="atouts-brands__item">
+                  <Emblem className="atouts-brands__logo" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="atouts-brands__note">{t.atouts.brands.note}</p>
+          </Reveal>
+        )}
       </div>
     </section>
   );
