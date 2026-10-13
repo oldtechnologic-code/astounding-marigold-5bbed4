@@ -1,0 +1,258 @@
+{
+  "phase": "after",
+  "generatedAt": "2026-10-13T23:40:31.434Z",
+  "captures": [
+    {
+      "file": "375-fr-chargement.png",
+      "tag": "fr",
+      "view": "chargement",
+      "viewport": 375,
+      "direction": "ltr",
+      "slideWidth": 224,
+      "gap": 12,
+      "neighbourVisible": 63.5,
+      "arrows": [
+        {
+          "w": 40,
+          "h": 40,
+          "left": 8,
+          "right": 48,
+          "insetStart": 8,
+          "insetEnd": 327
+        },
+        {
+          "w": 40,
+          "h": 40,
+          "left": 327,
+          "right": 367,
+          "insetStart": 327,
+          "insetEnd": 8
+        }
+      ],
+      "dotsToNextSection": null,
+      "nextSectionTag": null,
+      "nextSectionPaddingTop": null,
+      "sectionPaddingBottom": 28,
+      "focals": [
+        {
+          "alt": "HYUNDAI Tucson  ",
+          "natural": "217×145",
+          "objectPosition": "38% 58%"
+        },
+        {
+          "alt": "Peugeot 308",
+          "natural": "217×119",
+          "objectPosition": "34% 55%"
+        },
+        {
+          "alt": "PEUGEOT  208",
+          "natural": "217×163",
+          "objectPosition": "62% 55%"
+        },
+        {
+          "alt": "PEUGEOT  208",
+          "natural": "0×0",
+          "objectPosition": "62% 55%"
+        },
+        {
+          "alt": "SEAT ATECA",
+          "natural": "0×0",
+          "objectPosition": "40% 58%"
+        },
+        {
+          "alt": "SEAT ATECA",
+          "natural": "0×0",
+          "objectPosition": "40% 58%"
+        }
+      ]
+    },
+    {
+      "file": "375-fr-peugeot-208.png",
+      "tag": "fr",
+      "view": "peugeot-208",
+      "viewport": 375,
+      "direction": "ltr",
+      "slideWidth": 183.7,
+      "gap": 12,
+      "neighbourVisible": 83.7,
+      "arrows": [
+        {
+          "w": 40,
+          "h": 40,
+          "left": 8,
+          "right": 48,
+          "insetStart": 8,
+          "insetEnd": 327
+        },
+        {
+          "w": 40,
+          "h": 40,
+          "left": 327,
+          "right": 367,
+          "insetStart": 327,
+          "insetEnd": 8
+        }
+      ],
+      "dotsToNextSection": null,
+      "nextSectionTag": null,
+      "nextSectionPaddingTop": null,
+      "sectionPaddingBottom": 28,
+      "focals": [
+        {
+          "alt": "HYUNDAI Tucson  ",
+          "natural": "217×145",
+          "objectPosition": "38% 58%"
+        },
+        {
+          "alt": "Peugeot 308",
+          "natural": "217×119",
+          "objectPosition": "34% 55%"
+        },
+        {
+          "alt": "PEUGEOT  208",
+          "natural": "217×163",
+          "objectPosition": "62% 55%"
+        },
+        {
+          "alt": "PEUGEOT  208",
+          "natural": "217×163",
+          "objectPosition": "62% 55%"
+        },
+        {
+          "alt": "SEAT ATECA",
+          "natural": "217×145",
+          "objectPosition": "40% 58%"
+        },
+        {
+          "alt": "SEAT ATECA",
+          "natural": "0×0",
+          "objectPosition": "40% 58%"
+        }
+      ]
+    },
+    {
+      "file": "375-fr-vehicule-1.png",
+      "tag": "fr",
+      "view": "vehicule-1",
+      "focal": {
+        "alt": "HYUNDAI Tucson  ",
+        "natural": "217×145",
+        "objectPosition": "38% 58%"
+      }
+    },
+    {
+      "file": "375-fr-vehicule-2.png",
+      "tag": "fr",
+      "view": "vehicule-2",
+      "focal": {
+        "alt": "Peugeot 308",
+        "natural": "217×119",
+        "objectPosition": "34% 55%"
+      }
+    },
+    {
+      "file": "375-fr-vehicule-3.png",
+      "tag": "fr",
+      "view": "vehicule-3",
+      "focal": {
+        "alt": "PEUGEOT  208",
+        "natural": "217×163",
+        "objectPosition": "62% 55%"
+      }
+    },
+    {
+      "file": "375-fr-vehicule-4.png",
+      "tag": "fr",
+      "view": "vehicule-4",
+      "focal": {
+        "alt": "PEUGEOT  208",
+        "natural": "217×163",
+        "objectPosition": "62% 55%"
+      }
+    },
+    {
+      "file": "375-fr-vehicule-5.png",
+      "tag": "fr",
+      "view": "vehicule-5",
+      "focal": {
+        "alt": "SEAT ATECA",
+        "natural": "217×145",
+        "objectPosition": "40% 58%"
+      }
+    },
+    {
+      "file": "375-fr-vehicule-6.png",
+      "tag": "fr",
+      "view": "vehicule-6",
+      "focal": {
+        "alt": "SEAT ATECA",
+        "natural": "217×145",
+        "objectPosition": "40% 58%"
+      }
+    },
+    {
+      "file": "375-ar-chargement.png",
+      "tag": "ar",
+      "view": "chargement",
+      "viewport": 375,
+      "direction": "rtl",
+      "slideWidth": 224,
+      "gap": 12,
+      "neighbourVisible": 63.5,
+      "arrows": [
+        {
+          "w": 40,
+          "h": 40,
+          "left": 327,
+          "right": 367,
+          "insetStart": 327,
+          "insetEnd": 8
+        },
+        {
+          "w": 40,
+          "h": 40,
+          "left": 8,
+          "right": 48,
+          "insetStart": 8,
+          "insetEnd": 327
+        }
+      ],
+      "dotsToNextSection": null,
+      "nextSectionTag": null,
+      "nextSectionPaddingTop": null,
+      "sectionPaddingBottom": 28,
+      "focals": [
+        {
+          "alt": "HYUNDAI Tucson  ",
+          "natural": "217×145",
+          "objectPosition": "38% 58%"
+        },
+        {
+          "alt": "Peugeot 308",
+          "natural": "217×119",
+          "objectPosition": "34% 55%"
+        },
+        {
+          "alt": "PEUGEOT  208",
+          "natural": "217×163",
+          "objectPosition": "62% 55%"
+        },
+        {
+          "alt": "PEUGEOT  208",
+          "natural": "0×0",
+          "objectPosition": "62% 55%"
+        },
+        {
+          "alt": "SEAT ATECA",
+          "natural": "0×0",
+          "objectPosition": "40% 58%"
+        },
+        {
+          "alt": "SEAT ATECA",
+          "natural": "0×0",
+          "objectPosition": "40% 58%"
+        }
+      ]
+    }
+  ]
+}

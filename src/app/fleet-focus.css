@@ -15,8 +15,10 @@
    ============================================================ */
 
 .fleet-focus {
-  /* Téléphone : slide 236 → 300 px, gouttière 12 px. */
-  --fleet-slide-w: clamp(236px, 64vw, 300px);
+  /* Téléphone : slide 224 → 290 px (58vw à 375 px = 217,5 px), gouttière
+     12 px. La slide laisse ainsi ~21 % du cadre à chaque voisine : environ
+     18 % de la photo voisine, une fois la gouttière de 12 px déduite. */
+  --fleet-slide-w: clamp(224px, 58vw, 290px);
   --fleet-gap: 12px;
   --fleet-media-h: calc(var(--fleet-slide-w) * 4 / 3);
   /* Teintes du brief : bordeaux du prix et de la pastille active,
@@ -260,7 +262,7 @@
   .fleet-slide__cta:hover { background: #262626; }
 }
 
-/* ---------- Flèches : 44 px, centrées sur la PHOTO ---------- */
+/* ---------- Flèches : 40 px, centrées sur la PHOTO ---------- */
 .fleet-rail-arrow {
   position: absolute;
   z-index: 4;
@@ -268,8 +270,8 @@
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  inline-size: 44px;
-  block-size: 44px;
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.88);
   -webkit-backdrop-filter: blur(6px);
@@ -280,8 +282,9 @@
 }
 .fleet-rail-arrow svg { inline-size: 20px; block-size: 20px; }
 .fleet-rail-arrow:disabled { opacity: 0.35; }
-.fleet-rail-arrow--prev { inset-inline-start: 10px; }
-.fleet-rail-arrow--next { inset-inline-end: 10px; }
+/* 8 px du bord : la flèche ne recouvre la photo voisine que de 40 px. */
+.fleet-rail-arrow--prev { inset-inline-start: 8px; }
+.fleet-rail-arrow--next { inset-inline-end: 8px; }
 @media (min-width: 900px) {
   .fleet-rail-arrow--prev { inset-inline-start: 14px; }
   .fleet-rail-arrow--next { inset-inline-end: 14px; }
@@ -294,12 +297,21 @@
 }
 
 /* ---------- Indicateurs ---------- */
+/* Écart avec la section suivante : la marge s'ajoute au padding bas de la
+   section (28 / 32 / 40 px) → 48 px au mobile, 64 px à partir de 900 px.
+   Le padding bas de la section est neutralisé à partir de 640 px pour que
+   la cible reste exacte : 48 px (téléphone) puis 64 px (bureau). */
 .fleet-rail-dots {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
   margin-block-start: 6px;
+  margin-block-end: 20px;
+}
+@media (min-width: 640px) {
+  .fleet-section { padding-block-end: 0; }
+  .fleet-rail-dots { margin-block-end: 64px; }
 }
 /* Pastille 14×4 (active : 30×4, bordeaux) — le bouton, lui, garde une
    cible tactile de 44 px sans épaissir la rangée (marges négatives). */
@@ -326,10 +338,13 @@
 .fleet-rail-progress {
   inline-size: 120px;
   block-size: 4px;
-  margin: 10px auto 0;
+  margin: 10px auto 20px;
   border-radius: 2px;
   background: #cfcfcf;
   overflow: hidden;
+}
+@media (min-width: 640px) {
+  .fleet-rail-progress { margin-block-end: 64px; }
 }
 .fleet-rail-progress__fill {
   display: block;

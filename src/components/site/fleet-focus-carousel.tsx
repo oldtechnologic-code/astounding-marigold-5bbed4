@@ -55,12 +55,53 @@ export const MAX_DOTS = 8;
  */
 const useBeforeFirstPaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/** Cadrage portrait 3:4 d'une photo de flotte (souvent paysage 16:9).
- *  La fenêtre de recadrage se déplace ici, VÉHICULE PAR VÉHICULE, sans
- *  jamais toucher aux données : clé « Marque Modèle » → object-position. */
-const OBJECT_POSITION: Record<string, string> = {};
+/* Cadrage d'une photo de flotte dans la fenêtre portrait 3:4 de la slide.
+ *  Champ « focal » : `'x% y%'`, appliqué tel quel en `object-position` — le
+ *  cadrage est recalculé par le navigateur à chaque largeur, aucun calcul ici.
+ *
+ *  Clé « Marque Modèle » normalisée (minuscules, espaces multiples réduits,
+ *  accents retirés) : les libellés de la base portent des espaces parasites
+ *  (« PEUGEOT  208 », « Tucson  ») qu'une comparaison stricte manquerait.
+ *
+ *  Valeurs réglées sur les PHOTOS RÉELLES de la flotte (clichés paysage,
+ *  1536×1024 / 1448×1086) : une photo paysage dans une fenêtre 3:4 est
+ *  rognée en LARGEUR (~45 % visible au mobile), jamais en hauteur — seul x%
+ *  déplace donc réellement le cadrage (y% cale l'horizon). Chaque valeur
+ *  garde l'AVANT DU VÉHICULE entier, centré, avec de l'air autour :
+ *    · 34-40 % : véhicule en trois-quarts avant ouvert sur la gauche ;
+ *    · 62 %     : avant droit (Peugeot 208) ramené au centre de la fenêtre.
+ *
+ *  Deux cas à connaître (détaillés dans
+ *  docs/carrousel-focus-retouches/RAPPORT.md) :
+ *    · Peugeot 208 : DEUX clichés cohabitent (une face avant, un trois-quarts
+ *      plus serré) — 62 % 55 % garde l'avant ET la plaque entiers sur les deux ;
+ *    · Peugeot 308 : le cliché de la flotte est un PROFIL COMPLET, de bout en
+ *      bout ; en fenêtre 3:4 aucun cadrage ne peut le montrer entier sans
+ *      écraser l'image. 34 % 55 % montre la moitié avant (roue et capot) —
+ *      un cliché de trois-quarts serait nécessaire pour un cadrage idéal.
+ *
+ *  Repli : 50 % 62 % (centre, un peu bas) pour un véhicule absent de la table.
+ */
+const OBJECT_POSITION: Record<string, string> = {
+  "hyundai tucson": "38% 58%",
+  "peugeot 308": "34% 55%",
+  "peugeot 208": "62% 55%",
+  "seat ateca": "40% 58%",
+};
+
+/** Clé de la table : « Marque Modèle » en minuscules, sans accent ni espace double. */
+function focalKey(brand: string, model: string): string {
+  return `${brand} ${model}`
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const DEFAULT_OBJECT_POSITION = "50% 62%";
 function objectPositionFor(vehicle: PublicVehicle): string {
-  return OBJECT_POSITION[`${vehicle.brand} ${vehicle.model}`] ?? "50% 62%";
+  return OBJECT_POSITION[focalKey(vehicle.brand, vehicle.model)] ?? DEFAULT_OBJECT_POSITION;
 }
 
 function pad(value: number): string {
@@ -142,7 +183,7 @@ const FleetSlide = memo(function FleetSlide({
             alt={`${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} Ahmed Red Cars`}
             width={480}
             height={640}
-            sizes="(max-width: 899px) 64vw, 380px"
+            sizes="(max-width: 899px) 58vw, 380px"
             quality={74}
             /* Les trois premières slides sont à l'écran au chargement
                (la 1re en voisine) : eager ; la 2e porte l'affichage
