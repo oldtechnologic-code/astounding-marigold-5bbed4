@@ -24,7 +24,7 @@ try {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(BASE_URL, { waitUntil: 'networkidle2' });
-    await page.waitForSelector(`${root} [role="radio"]`);
+    await page.waitForSelector(`${root} .booking-location__trigger`);
     assert.equal(await page.$eval('html', el => el.lang), rtl ? 'ar' : 'fr');
     await page.$eval(root, el => el.scrollIntoView({ behavior: 'instant', block: 'start' }));
     await wait(300);
@@ -38,24 +38,65 @@ try {
       await (await page.$(root)).screenshot({ path: `design-proofs/booking/${width}-${rtl ? 'ar' : 'fr'}-${step}.png` });
     };
     assert.equal(await page.$(back), null, 'no back button on first step');
-    assert.equal(await page.$eval('.booking-onboarding__track span', el => el.style.width), '33%');
-    await page.focus('#hero-pickup [aria-checked="true"]');
+    assert.equal(await page.$eval('.booking-onboarding__stepper [aria-current="step"]', el => el.dataset.status), 'current');
+    await page.focus('#hero-pickup');
     await screenshot(1);
-    // Keyboard selection is roving, including mirrored horizontal arrows in RTL.
-    await page.focus('#hero-pickup [aria-checked="true"]');
-    const initial = await page.$eval('#hero-pickup [aria-checked="true"]', el => el.textContent);
-    await page.keyboard.press(rtl ? 'ArrowLeft' : 'ArrowRight');
-    assert.equal(await page.$eval('#hero-pickup [aria-checked="true"]', el => getComputedStyle(el).outlineWidth), '2px', 'keyboard focus has a 2px outline');
-    assert.notEqual(await page.$eval('#hero-pickup [aria-checked="true"]', el => el.textContent), initial);
-    assert.equal(await page.$$eval('#hero-pickup button[tabindex="0"]', el => el.length), 1);
-    await page.click('#hero-dropoff button:first-child');
+    const surfaces = await page.evaluate(() => ({
+      card: getComputedStyle(document.querySelector('#reservation')).backgroundColor,
+      showroom: getComputedStyle(document.querySelector('.showroom')).backgroundColor,
+      width: document.querySelector('#reservation').getBoundingClientRect().width,
+      height: document.querySelector('#reservation').getBoundingClientRect().height,
+      headerHeight: document.querySelector('.reservation-widget__header').getBoundingClientRect().height,
+      dots: [...document.querySelectorAll('.booking-onboarding__step-dot')].map(el => el.getBoundingClientRect().width),
+    }));
+    assert.equal(surfaces.card, 'rgb(239, 239, 239)');
+    assert.equal(surfaces.card, surfaces.showroom, 'card uses unchanged Showroom background');
+    assert.deepEqual(surfaces.dots, [30, 30, 30]);
+    if (width === 390) {
+      assert.equal(surfaces.width, 362, '14px mobile gutters');
+      assert.ok(surfaces.height <= 570, `compact mobile card: ${surfaces.height}px`);
+      assert.ok(surfaces.headerHeight < 65, 'header fits on one line');
+    }
+    const initial = await page.$eval('#hero-pickup-value', el => el.textContent);
+    await page.keyboard.press('ArrowDown');
+    await page.waitForSelector('#hero-pickup-listbox');
+    assert.equal(await page.$eval('#hero-pickup-listbox', el => document.activeElement === el), true);
+    assert.equal(await page.$eval('#hero-pickup-listbox', el => el.scrollHeight > el.clientHeight && el.clientHeight <= 204), true, 'scrollable list');
+    await page.keyboard.press('End');
+    assert.equal(await page.$eval('#hero-pickup-value', el => el.textContent), initial, 'arrows do not commit a booking value');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.$('#hero-pickup-listbox'), null);
+    assert.notEqual(await page.$eval('#hero-pickup-value', el => el.textContent), initial);
+    assert.equal(await page.$eval('#hero-pickup', el => document.activeElement === el), true, 'selection restores trigger focus');
+    // Escape, outside click and Tab close without committing a draft option.
+    const chosenPickup = await page.$eval('#hero-pickup-value', el => el.textContent);
+    await page.click('#hero-pickup');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Escape');
+    assert.equal(await page.$('#hero-pickup-listbox'), null);
+    assert.equal(await page.$eval('#hero-pickup-value', el => el.textContent), chosenPickup);
+    await page.click('#hero-pickup');
+    await page.click('.booking-onboarding__heading');
+    assert.equal(await page.$('#hero-pickup-listbox'), null);
+    await page.click('#hero-pickup');
+    await page.keyboard.press('Tab');
+    assert.equal(await page.$('#hero-pickup-listbox'), null);
+    await page.click('#hero-dropoff');
+    await page.click('#hero-dropoff-option-0');
     assert.equal(await page.$('.booking-onboarding__note'), null, 'same place hides one-way notice');
-    await page.click('#hero-dropoff button:nth-child(2)');
+    // Same-location coupling must still follow a pickup change.
+    await page.click('#hero-pickup');
+    await page.keyboard.press('Home');
+    await page.keyboard.press('Enter');
+    assert.equal(await page.$('.booking-onboarding__note'), null);
+    await page.click('#hero-dropoff');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
     assert.ok(await page.$('.booking-onboarding__note'), 'different dropoff shows agency confirmation');
-    const pickup = await page.$eval('#hero-pickup [aria-checked="true"]', el => el.textContent);
-    const dropoff = await page.$eval('#hero-dropoff [aria-checked="true"]', el => el.textContent);
+    const pickup = await page.$eval('#hero-pickup-value', el => el.textContent);
+    const dropoff = await page.$eval('#hero-dropoff-value', el => el.textContent);
     await page.click(next);
-    assert.equal(await page.$eval('.booking-onboarding__track span', el => el.style.width), '66%');
+    assert.equal(await page.$eval('.booking-onboarding__stepper li:nth-child(2)', el => el.getAttribute('aria-current')), 'step');
     assert.equal(await page.$eval('.booking-onboarding__heading h1', el => el === document.activeElement), true, 'step heading receives focus');
     await screenshot(2);
     // Empty text drafts disable Next without altering the shared fields' state semantics.
@@ -64,7 +105,7 @@ try {
     await page.keyboard.press('Backspace');
     assert.equal(await page.$eval(next, el => el.disabled), true, 'empty required draft disables Next');
     await page.keyboard.press('Enter');
-    assert.equal(await page.$eval('.booking-onboarding__track span', el => el.style.width), '66%');
+    assert.equal(await page.$eval('.booking-onboarding__stepper li:nth-child(2)', el => el.getAttribute('aria-current')), 'step');
     await page.keyboard.press('Tab');
     assert.equal(await page.$eval(next, el => el.disabled), false, 'existing blur restoration re-enables Next');
     // The existing API rejects departures before now (date-only means 10:00 UTC).
@@ -88,12 +129,12 @@ try {
     await page.click(next);
     await page.waitForSelector('#hero-end-date[aria-invalid="true"]');
     assert.ok(await page.$('#hero-endDate-error'));
-    assert.equal(await page.$eval('.booking-onboarding__track span', el => el.style.width), '66%');
+    assert.equal(await page.$eval('.booking-onboarding__stepper li:nth-child(2)', el => el.getAttribute('aria-current')), 'step');
     await page.click('#hero-duration button:last-child');
     await page.waitForFunction(expected => document.querySelector('#hero-end-date').value === expected, {}, originalEnd);
     const chosenDates = await page.$$eval('.booking-onboarding__date-row input[type="text"]', els => els.map(el => el.value));
     await page.click(next);
-    assert.equal(await page.$eval('.booking-onboarding__track span', el => el.style.width), '100%');
+    assert.equal(await page.$eval('.booking-onboarding__stepper li:nth-child(3)', el => el.getAttribute('aria-current')), 'step');
     assert.deepEqual(await page.$$eval('.booking-onboarding__stop strong', els => els.map(el => el.textContent)), [pickup, dropoff]);
     await screenshot(3);
     await page.click(back);
@@ -129,7 +170,9 @@ try {
       // Existing pickup-intent integration must still return to step 1.
       await page.evaluate(() => window.dispatchEvent(new CustomEvent('arc:pickup-preset', { detail: { index: 5 } })));
       await page.waitForSelector('#hero-pickup');
-      assert.equal(await page.$eval('#hero-pickup button:last-child', el => el.getAttribute('aria-checked')), 'true');
+      await page.click('#hero-pickup');
+      assert.equal(await page.$eval('#hero-pickup-option-5', el => el.getAttribute('aria-selected')), 'true');
+      await page.keyboard.press('Escape');
       await page.click(next);
       await page.click(next);
       // Exercise loading, API error and retry without touching production routes.
@@ -154,7 +197,7 @@ try {
       await page.waitForSelector(`${root} a[href^="/reservation/"]`);
       console.log('PASS pickup preset integration, loading, API error, retry');
     }
-    console.log(`PASS ${width}px ${rtl ? 'AR / RTL' : 'FR'}: steps, chips, durations, validation, search, filters, links, state, touch targets, reduced motion`);
+    console.log(`PASS ${width}px ${rtl ? 'AR / RTL' : 'FR'}: steps, dropdowns, surfaces, durations, validation, search, filters, links, state, touch targets, reduced motion`);
     await page.close();
   }
 } finally {

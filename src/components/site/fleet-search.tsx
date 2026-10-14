@@ -20,6 +20,7 @@ import {
   isPickupPresetEvent,
 } from "@/lib/pickup-intent";
 import { useI18n } from "@/components/site/i18n-provider";
+import { BookingLocationSelect } from "@/components/site/booking-location-select";
 import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { VehicleCardWithPricing } from "@/components/site/vehicle-card";
@@ -28,13 +29,12 @@ import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort }
 const VEHICLE_FILTERS = ["all", "economy", "suv", "automatic"] as const;
 type VehicleFilter = (typeof VEHICLE_FILTERS)[number];
 
-function ChipGroup({ id, label, value, options, onChange, location = false, invalid, describedBy, disabled = false }: {
+function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, disabled = false }: {
   id: string;
   label: string;
   value: string;
   options: { value: string; label: string }[];
   onChange: (value: string) => void;
-  location?: boolean;
   invalid?: boolean;
   describedBy?: string;
   disabled?: boolean;
@@ -78,7 +78,6 @@ function ChipGroup({ id, label, value, options, onChange, location = false, inva
             onClick={() => onChange(option.value)}
             className="booking-onboarding__chip"
           >
-            {location && option.value === value && <span className="booking-onboarding__check"><Check size={11} strokeWidth={3} aria-hidden="true" /></span>}
             {option.label}
           </button>
         ))}
@@ -339,15 +338,16 @@ export function FleetSearchForm() {
         className="booking-onboarding__form"
         aria-label={t.booking.title}
       >
-        <div className="booking-onboarding__progress">
-          <p aria-live="polite" aria-atomic="true">
-            {t.booking.wizard.step} <bdi>{step + 1}/3</bdi>
-            <span className="sr-only"> — {WIZARD_STEPS[step].label}</span>
-          </p>
-          <div className="booking-onboarding__track" aria-hidden="true">
-            <span style={{ width: `${[33, 66, 100][step]}%` }} />
-          </div>
-        </div>
+        <ol className="booking-onboarding__stepper" aria-label={t.booking.wizard.step}>
+          {WIZARD_STEPS.map((item, index) => (
+            <li key={item.label} data-status={index < step ? "done" : index === step ? "current" : "upcoming"} aria-current={index === step ? "step" : undefined}>
+              <span className="booking-onboarding__step-dot" aria-hidden="true">
+                {index < step ? <Check size={15} strokeWidth={3} /> : index + 1}
+              </span>
+              <span className="booking-onboarding__step-label">{item.label}</span>
+            </li>
+          ))}
+        </ol>
 
         <div key={step} className="booking-onboarding__step">
           <header className="booking-onboarding__heading">
@@ -358,7 +358,7 @@ export function FleetSearchForm() {
           {step === 0 && (
             <div className="booking-onboarding__locations">
               <div>
-                <ChipGroup
+                <BookingLocationSelect
                   id="hero-pickup"
                   label={t.booking.pickup}
                   value={String(pickupIdx)}
@@ -371,12 +371,11 @@ export function FleetSearchForm() {
                   }}
                   invalid={!!errors.pickup && touched.pickup}
                   describedBy={errors.pickup && touched.pickup ? "hero-pickup-error" : undefined}
-                  location
                 />
                 {fieldError("pickup")}
               </div>
               <div>
-                <ChipGroup
+                <BookingLocationSelect
                   id="hero-dropoff"
                   label={t.booking.dropoff}
                   value={pickupIdx === dropoffIdx ? "same" : String(dropoffIdx)}
@@ -390,7 +389,6 @@ export function FleetSearchForm() {
                   }}
                   invalid={!!errors.dropoff && touched.dropoff}
                   describedBy={errors.dropoff && touched.dropoff ? "hero-dropoff-error" : undefined}
-                  location
                 />
                 {fieldError("dropoff")}
                 {oneWayNote}
