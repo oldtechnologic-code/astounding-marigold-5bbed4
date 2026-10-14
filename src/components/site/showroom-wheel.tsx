@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, Pause, Play } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { VehicleImage, FUEL_LABEL, TRANS_LABEL } from "@/components/site/vehicle-card";
@@ -35,11 +35,13 @@ import type { PublicVehicle } from "@/lib/types";
    carrousel « Notre flotte », mêmes prix, même destination du
    bouton « Réserver » (`/vehicules/[slug]`).
    Rotation = transform + opacité uniquement, aucune mesure de
-   mise en page ; aucune rotation automatique, aucun geste
-   détourné (le défilement de la page reste libre).
+   mise en page ; rotation automatique uniquement à l’écran, hors
+   interaction et mouvement réduit. Le défilement de la page reste libre.
    ============================================================ */
 
 const MIN_VEHICLES = 3;
+const AUTOPLAY_DELAY = 3_000;
+const INTERACTION_DELAY = 5_000;
 /** Les deux premiers panneaux sont chargés tout de suite, les autres en lazy. */
 const EAGER_PANELS = 2;
 
@@ -89,6 +91,43 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   const [changed, setChanged] = useState(false);
   const [failed, setFailed] = useState<Record<string, boolean>>({});
   const wheelRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const [paused, setPaused] = useState(false);
+  // Désactivé jusqu'à la lecture de la préférence client (SSR inclus).
+  const [reducedMotion, setReducedMotion] = useState(true);
+  const [visible, setVisible] = useState(false);
+  const [pageVisible, setPageVisible] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [touching, setTouching] = useState(false);
+  const [keyboardFocus, setKeyboardFocus] = useState(false);
+  const [resumeAt, setResumeAt] = useState(0);
+  const hasVehicles = count >= MIN_VEHICLES;
+  const autoplay = hasVehicles && visible && pageVisible && !paused && !reducedMotion
+    && !hovered && !touching && !keyboardFocus;
+  const resetTimer = useCallback(() => setResumeAt(Date.now() + INTERACTION_DELAY), []);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReducedMotion(preference.matches);
+    const updateVisibility = () => setPageVisible(!document.hidden);
+    update();
+    updateVisibility();
+    preference.addEventListener("change", update);
+    document.addEventListener("visibilitychange", updateVisibility);
+    return () => {
+      preference.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!hasVehicles || !section) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasVehicles]);
 
   useEffect(() => {
     setReady(false);
@@ -102,21 +141,31 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
     };
   }, [dir]);
 
-  if (count < MIN_VEHICLES) return null;
-
-  const step = 360 / count;
-  const leanSign = dir === "rtl" ? -1 : 1;
-  const active = ((pos % count) + count) % count;
-  const current = shown[active];
-
-  const go = (delta: number) => {
+  const go = useCallback((delta: number, automatic = false) => {
+    if (!automatic) resetTimer();
     setPos((p) => p + delta);
     setChanged(true);
     // Mouvement réduit : pas de rotation animée, un simple fondu de 150 ms.
     if (prefersReducedMotion()) {
       wheelRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "linear" });
     }
-  };
+  }, [resetTimer]);
+
+  useEffect(() => {
+    if (!autoplay) return;
+    const timer = window.setTimeout(
+      () => go(1, true),
+      Math.max(AUTOPLAY_DELAY, resumeAt - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [autoplay, resumeAt, pos, go]);
+
+  if (!hasVehicles) return null;
+
+  const step = 360 / count;
+  const leanSign = dir === "rtl" ? -1 : 1;
+  const active = ((pos % count) + count) % count;
+  const current = shown[active];
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowDown") go(1);
@@ -133,7 +182,23 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   ].join(" · ");
 
   return (
-    <section id="showroom" className="showroom" aria-labelledby="showroom-title">
+    <section
+      ref={sectionRef}
+      id="showroom"
+      className="showroom"
+      aria-labelledby="showroom-title"
+      onFocusCapture={(event) => {
+        // Le focus clavier suspend aussi la rotation, sans bloquer la reprise après un clic.
+        if (event.target.matches(":focus-visible")) setKeyboardFocus(true);
+        resetTimer();
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setKeyboardFocus(false);
+          resetTimer();
+        }
+      }}
+    >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="showroom__head">
           <Eyebrow>{t.showroom.eyebrow}</Eyebrow>
@@ -151,6 +216,40 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
           aria-label={t.showroom.wheelLabel}
           tabIndex={0}
           onKeyDown={onKeyDown}
+          onPointerEnter={(event) => {
+            if (event.pointerType !== "touch") setHovered(true);
+          }}
+          onPointerLeave={(event) => {
+            if (event.pointerType !== "touch") {
+              setHovered(false);
+              resetTimer();
+            }
+          }}
+          onTouchStart={(event) => {
+            const touch = event.touches[0];
+            touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+            setTouching(true);
+            resetTimer();
+          }}
+          onTouchEnd={(event) => {
+            const start = touchStart.current;
+            const touch = event.changedTouches[0];
+            touchStart.current = null;
+            setTouching(event.touches.length > 0);
+            resetTimer();
+            if (!start || event.touches.length > 0) return;
+            const dx = touch.clientX - start.x;
+            const dy = touch.clientY - start.y;
+            // Swipe horizontal seulement : le scroll vertical natif reste libre.
+            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+              go((dx < 0 ? 1 : -1) * leanSign);
+            }
+          }}
+          onTouchCancel={() => {
+            touchStart.current = null;
+            setTouching(false);
+            resetTimer();
+          }}
         >
           <span className="showroom__shadow" aria-hidden="true" />
           <div className="showroom__wheel" ref={wheelRef}>
@@ -218,9 +317,24 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
           >
             <ArrowDown strokeWidth={1.8} aria-hidden="true" />
           </button>
+          <button
+            type="button"
+            className="showroom__btn showroom__btn--autoplay"
+            aria-label={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
+            title={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
+            disabled={reducedMotion}
+            onClick={() => {
+              setPaused((value) => !value);
+              resetTimer();
+            }}
+          >
+            {paused || reducedMotion
+              ? <Play strokeWidth={1.8} aria-hidden="true" />
+              : <Pause strokeWidth={1.8} aria-hidden="true" />}
+          </button>
         </div>
 
-        <div className="showroom__details" aria-live="polite">
+        <div className="showroom__details" aria-live={autoplay ? "off" : "polite"}>
           <div key={pos} className="showroom__details-inner" data-animate={changed || undefined}>
             <p className="showroom__name">
               {clean(current.brand)} {clean(current.model)}

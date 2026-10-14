@@ -332,6 +332,8 @@ export interface Dictionary {
     subtitle: string;
     /** Libellé accessible de la roue (role="group"). */
     wheelLabel: string;
+    pause: string;
+    play: string;
   };
   process: {
     eyebrow: string;
@@ -1063,6 +1065,8 @@ export const fr: Dictionary = {
     eyebrow: "Showroom",
     title: "Faites tourner la flotte.",
     subtitle: "Un tour de roue, et voilà la voiture suivante. Choisissez celle qui vous ressemble.",
+    pause: "Mettre le défilement automatique en pause",
+    play: "Reprendre le défilement automatique",
     wheelLabel: "Showroom : roue des véhicules disponibles. Flèches haut et bas pour changer de véhicule.",
   },
   process: {
@@ -1821,6 +1825,8 @@ export const ar: Dictionary = {
     eyebrow: "المعرض",
     title: "أدِر الأسطول بيدك.",
     subtitle: "بلمسة واحدة تظهر السيارة التالية. اختر السيارة التي تشبهك.",
+    pause: "إيقاف التمرير التلقائي مؤقتًا",
+    play: "استئناف التمرير التلقائي",
     wheelLabel: "المعرض: عجلة السيارات المتاحة. استعمل السهمين للأعلى وللأسفل لتغيير السيارة.",
   },
   process: {
