@@ -389,3 +389,44 @@
   /* `fleet-rail-reveal` reste actif : c'est un filet de sécurité, pas
      une décoration. */
 }
+
+/* Mobile uniquement : resserrer les espaces cumulés, sans modifier les
+   photos, les textes ou les cibles tactiles. Pas de hauteur imposée : la
+   carte garde toute sa place, même si ses détails passent sur deux lignes. */
+@media (width < 768px) {
+  .fleet-section {
+    min-block-size: 0;
+    /* Surcharge les padding !important historiques de refonte.css. */
+    padding-block: 16px !important;
+  }
+  .fleet-section .fleet-head {
+    gap: 8px;
+    padding-block-end: 0;
+  }
+  .fleet-section .fleet-head__desc { margin-block-start: 6px; }
+  .fleet-section__carousel { margin-block-start: 8px; }
+  .fleet-focus,
+  .fleet-region,
+  .fleet-rail { min-block-size: 0; }
+  .fleet-rail-head {
+    padding-block-end: 6px;
+    margin-block-end: 10px;
+  }
+  .fleet-rail { padding-block-end: 10px; }
+  .fleet-slide__details {
+    padding-block-start: 10px;
+    gap: 6px;
+  }
+  .fleet-rail-dots,
+  .fleet-rail-progress {
+    margin-block-start: 6px;
+    margin-block-end: 8px;
+  }
+  /* Le défilement vers une carte ou son CTA tient compte de la barre
+     fixe (76 px), de la zone sûre iOS et de 8 px de dégagement. Cela
+     n'ajoute aucun espace vide au flux de la section. */
+  .fleet-slide,
+  .fleet-slide__cta {
+    scroll-margin-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}

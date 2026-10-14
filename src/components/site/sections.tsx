@@ -393,7 +393,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
         </Reveal>
 
         {shown.length > 0 ? (
-          <div className="mt-4 sm:mt-5 lg:mt-6">
+          <div className="fleet-section__carousel mt-4 sm:mt-5 lg:mt-6">
             <FleetFocusCarousel vehicles={shown} />
           </div>
         ) : (
