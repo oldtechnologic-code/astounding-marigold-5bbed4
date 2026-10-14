@@ -13,6 +13,7 @@ import {
   ContactSection,
 } from "@/components/site/sections";
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
+import { ShowroomWheel } from "@/components/site/showroom-wheel";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
@@ -41,6 +42,8 @@ export default async function HomePage() {
       <FleetShowroom vehicles={vehicles} />
       {/* 4. « La route, c'est nous. » */}
       <SignatureSection />
+      {/* 4b. Showroom — roue 3D des véhicules disponibles */}
+      <ShowroomWheel vehicles={vehicles} />
       {/* 5. Comment ça marche (une seule version) */}
       <ProcessSection />
       {/* 5b. « Des atouts qui font la différence » (3 cartes-liens) */}

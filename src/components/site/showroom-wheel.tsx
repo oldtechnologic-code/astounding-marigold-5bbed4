@@ -1,0 +1,245 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowUp } from "lucide-react";
+import { useI18n } from "@/components/site/i18n-provider";
+import { Eyebrow } from "@/components/site/eyebrow";
+import { VehicleImage, FUEL_LABEL, TRANS_LABEL } from "@/components/site/vehicle-card";
+import { objectPositionFor } from "@/components/site/fleet-focus-carousel";
+import { useLiveVehicles } from "@/components/site/use-live-vehicles";
+import { vehicleSlug } from "@/lib/utils";
+import { isVehicleBookable } from "@/lib/vehicle-status";
+import { formatNumber } from "@/lib/format";
+import type { PublicVehicle } from "@/lib/types";
+
+/* ============================================================
+   SHOWROOM — roue de panneaux en 3D (CSS 3D + un peu de JS).
+   ------------------------------------------------------------
+   Chaque véhicule disponible est un panneau dont le bord BAS est
+   posé sur un axe horizontal ; la roue tourne autour de cet axe :
+     transform = rotateX(φ) rotateZ(lean),  φ = (index − pos) × 360/N
+   `pos` est un entier CUMULATIF (jamais ramené à zéro) : la roue
+   tourne sans fin et sans saut. Véhicule actif = ((pos % N) + N) % N.
+
+   Zones (angle normalisé φn ∈ ]−180, 180]) :
+     φn = 0          actif, à plat              lean 0     voile 0
+     0 < φn < 90     arrière, dépasse en V      lean +24°  voile .18
+     90 ≤ φn < 150   sous l'axe, en retrait     lean −22°  voile .35
+     φn ≥ 150        retourné = reflet          lean +14°  voile .45
+     φn < 0          invisible (opacité 0)      lean 0
+   Sous 4 véhicules, la zone 90-150 est fusionnée dans le reflet.
+   RTL : lean × −1, boutons à gauche de l'axe.
+
+   PRÉSENTATION SEULEMENT : mêmes véhicules (disponibles) que le
+   carrousel « Notre flotte », mêmes prix, même destination du
+   bouton « Réserver » (`/vehicules/[slug]`).
+   Rotation = transform + opacité uniquement, aucune mesure de
+   mise en page ; aucune rotation automatique, aucun geste
+   détourné (le défilement de la page reste libre).
+   ============================================================ */
+
+const MIN_VEHICLES = 3;
+/** Les deux premiers panneaux sont chargés tout de suite, les autres en lazy. */
+const EAGER_PANELS = 2;
+
+type Zone = { lean: number; veil: number; opacity: number };
+
+function normalize(angle: number): number {
+  let a = ((angle % 360) + 360) % 360;
+  if (a > 180) a -= 360;
+  return a;
+}
+
+function zoneFor(phiN: number, count: number): Zone {
+  if (Math.abs(phiN) < 0.001) return { lean: 0, veil: 0, opacity: 1 };
+  if (phiN < 0) return { lean: 0, veil: 0, opacity: 0 };
+  if (phiN < 90) return { lean: 24, veil: 0.18, opacity: 1 };
+  if (phiN < 150 && count >= 4) return { lean: -22, veil: 0.35, opacity: 1 };
+  return { lean: 14, veil: 0.45, opacity: 1 };
+}
+
+/** URL de l'optimiseur d'images Next (chargeur par défaut) : WebP/AVIF négocié, paliers 480 / 800 px. */
+function optimized(src: string, width: number): string {
+  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=74`;
+}
+
+/** Libellés de la base : espaces parasites (« PEUGEOT  », « Tucson  ») retirés à l'affichage. */
+function clean(label: string): string {
+  return label.replace(/\s+/g, " ").trim();
+}
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
+  const { t, dir } = useI18n();
+  const liveVehicles = useLiveVehicles(vehicles);
+  const shown = useMemo(() => liveVehicles.filter((v) => v.status === "available"), [liveVehicles]);
+  const count = shown.length;
+
+  const [pos, setPos] = useState(0);
+  /** Transitions coupées au premier rendu (et au changement de sens d'écriture). */
+  const [ready, setReady] = useState(false);
+  const [changed, setChanged] = useState(false);
+  const [failed, setFailed] = useState<Record<string, boolean>>({});
+  const wheelRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setReady(false);
+    let inner = 0;
+    const outer = window.requestAnimationFrame(() => {
+      inner = window.requestAnimationFrame(() => setReady(true));
+    });
+    return () => {
+      window.cancelAnimationFrame(outer);
+      if (inner) window.cancelAnimationFrame(inner);
+    };
+  }, [dir]);
+
+  if (count < MIN_VEHICLES) return null;
+
+  const step = 360 / count;
+  const leanSign = dir === "rtl" ? -1 : 1;
+  const active = ((pos % count) + count) % count;
+  const current = shown[active];
+
+  const go = (delta: number) => {
+    setPos((p) => p + delta);
+    setChanged(true);
+    // Mouvement réduit : pas de rotation animée, un simple fondu de 150 ms.
+    if (prefersReducedMotion()) {
+      wheelRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "linear" });
+    }
+  };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "ArrowDown") go(1);
+    else if (event.key === "ArrowUp") go(-1);
+    else return;
+    event.preventDefault();
+  };
+
+  const href = `/vehicules/${vehicleSlug(current)}`;
+  const specs = [
+    TRANS_LABEL[current.transmission] ?? current.transmission,
+    `${current.seats} places`,
+    FUEL_LABEL[current.fuelType] ?? current.fuelType,
+  ].join(" · ");
+
+  return (
+    <section id="showroom" className="showroom" aria-labelledby="showroom-title">
+      <div className="mx-auto max-w-6xl px-4 md:px-6">
+        <div className="showroom__head">
+          <Eyebrow>{t.showroom.eyebrow}</Eyebrow>
+          <h2 id="showroom-title" className="arc-section-title showroom__title">
+            {t.showroom.title}
+          </h2>
+          <p className="showroom__sub">{t.showroom.subtitle}</p>
+        </div>
+
+        <div
+          className="showroom__stage"
+          data-ready={ready}
+          role="group"
+          aria-roledescription="carrousel"
+          aria-label={t.showroom.wheelLabel}
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+        >
+          <span className="showroom__shadow" aria-hidden="true" />
+          <div className="showroom__wheel" ref={wheelRef}>
+            {shown.map((vehicle, index) => {
+              const phi = (index - pos) * step;
+              const zone = zoneFor(normalize(phi), count);
+              const isActive = index === active;
+              const style = {
+                "--sr-phi": `${phi}deg`,
+                "--sr-lean": `${zone.lean * leanSign}deg`,
+                "--sr-veil": zone.veil,
+                "--sr-op": zone.opacity,
+              } as CSSProperties;
+              const src = vehicle.imageUrl;
+              return (
+                <div
+                  key={vehicle.id}
+                  className="showroom__panel"
+                  style={style}
+                  aria-hidden={isActive ? undefined : true}
+                >
+                  {src && !failed[vehicle.id] ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- srcset 480/800 manuel sur l'optimiseur Next ; panneau transformé en 3D
+                    <img
+                      src={optimized(src, 480)}
+                      srcSet={`${optimized(src, 480)} 480w, ${optimized(src, 800)} 800w`}
+                      sizes="(min-width: 1024px) 220px, 160px"
+                      alt={isActive ? `${clean(vehicle.brand)} ${clean(vehicle.model)}` : ""}
+                      width={480}
+                      height={630}
+                      loading={index < EAGER_PANELS ? "eager" : "lazy"}
+                      decoding="async"
+                      draggable={false}
+                      className="showroom__img"
+                      style={{ objectPosition: objectPositionFor(vehicle) }}
+                      onError={() => setFailed((f) => ({ ...f, [vehicle.id]: true }))}
+                    />
+                  ) : (
+                    <VehicleImage vehicle={{ ...vehicle, imageUrl: null }} className="absolute inset-0 h-full w-full" />
+                  )}
+                  <span className="showroom__scrim" aria-hidden="true" />
+                  <span className="showroom__label">
+                    <span className="showroom__brand">{clean(vehicle.brand)}</span>
+                    <span className="showroom__model">{clean(vehicle.model)}</span>
+                  </span>
+                  <span className="showroom__veil" aria-hidden="true" />
+                </div>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            className="showroom__btn showroom__btn--up"
+            aria-label={t.home.fleetPrev}
+            onClick={() => go(-1)}
+          >
+            <ArrowUp strokeWidth={1.8} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="showroom__btn showroom__btn--down"
+            aria-label={t.home.fleetNext}
+            onClick={() => go(1)}
+          >
+            <ArrowDown strokeWidth={1.8} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="showroom__details" aria-live="polite">
+          <div key={pos} className="showroom__details-inner" data-animate={changed || undefined}>
+            <p className="showroom__name">
+              {clean(current.brand)} {clean(current.model)}
+            </p>
+            <p className="showroom__specs" lang="fr">
+              {specs}
+            </p>
+            <p className="showroom__price">
+              <span className="tnum">{formatNumber(current.category.basePriceDay)}</span>{" "}
+              <span className="showroom__unit">
+                {t.common.mad} {t.home.fleetCardPerDay}
+              </span>
+            </p>
+            <Link className="showroom__cta" href={href}>
+              {isVehicleBookable(current.status) ? t.common.reserve : t.common.seeDetails}
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
