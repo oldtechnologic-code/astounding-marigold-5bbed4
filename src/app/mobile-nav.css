@@ -36,7 +36,6 @@
     --mnav-bg-compact: rgba(10, 10, 12, 0.8);
     --mnav-bg-fallback: rgba(10, 10, 12, 0.92);
     --mnav-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-    --mnav-red: #e11d2e;
     --mnav-gold: #c9a96e;
     --mnav-wa: #1a9a4f;
     /* Motif zellige — tuile 32 × 32 : carré 16 × 16 centré, le même
@@ -59,16 +58,10 @@
     right: var(--mnav-inset);
     z-index: 50;
     padding-top: 0;
-    /* Masquage au défilement : translation pure (pas de `display`,
-       donc aucun reflow et aucun décalage de contenu).
-       PAS de `will-change: transform` ni de transformation permanente :
-       un ancêtre transformé devient un « backdrop root » et le verre
-       dépoli de la pilule ne flouterait plus la page. La translation
-       n'existe donc QUE dans l'état masqué. */
-    transition: transform 250ms var(--mnav-ease);
-  }
-  .arc-header[data-hidden="true"] {
-    transform: translateY(-120%);
+    /* La pilule reste TOUJOURS visible : aucun masquage au défilement,
+       aucun seuil d'apparition, aucune translation permanente. Aucune
+       transformation non plus (un ancêtre transformé devient un
+       « backdrop root » et le verre dépoli ne flouterait plus la page). */
   }
   /* Le voile et le filet rouges du desktop n'existent pas sur mobile :
      la pilule porte seule le contraste (le logo reçoit une ombre
@@ -424,7 +417,7 @@
   }
 
   /* --- Motif zellige du panneau : dense en haut à droite, estompé en
-         diagonale ; halo rouge en bas à droite. --- */
+         diagonale. Fond uni #0b0b0f, aucun halo, aucun dégradé. --- */
   .arc-menu__pattern {
     position: absolute;
     inset: 0;
@@ -436,23 +429,10 @@
     -webkit-mask-image: radial-gradient(130% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
     mask-image: radial-gradient(130% 100% at 100% 0%, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
   }
-  .arc-menu__halo {
-    position: absolute;
-    inset-block-end: -12%;
-    inset-inline-end: -18%;
-    z-index: 0;
-    inline-size: 78%;
-    block-size: 46%;
-    pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, rgba(225, 29, 46, 0.3), transparent 68%);
-  }
+
   [dir="rtl"] .arc-menu__pattern {
     -webkit-mask-image: radial-gradient(130% 100% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
     mask-image: radial-gradient(130% 100% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
-  }
-  [dir="rtl"] .arc-menu__halo {
-    inset-inline-end: auto;
-    inset-inline-start: -18%;
   }
 
   /* --- Les liens existants, numérotés et mis en cascade --- */
@@ -462,14 +442,16 @@
     display: flex;
     flex: 1 1 auto;
     flex-direction: column;
-    justify-content: center;
-    justify-content: safe center;
+    /* La liste se pose JUSTE sous la pilule (32 px d'air), elle ne
+       descend plus au milieu de l'écran. Elle reste défilable si la
+       fenêtre est très courte. */
+    justify-content: flex-start;
     min-block-size: 0;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    padding-block: calc(var(--mnav-top) + var(--mnav-h) + 20px) 16px;
+    padding-block: calc(var(--mnav-top) + var(--mnav-h) + 32px) 16px;
     padding-inline: 24px;
     /* Le focus clavier ne doit jamais s'arrêter derrière la pilule. */
     scroll-padding-block: calc(var(--mnav-top) + var(--mnav-h) + 8px) 12px;
@@ -479,9 +461,9 @@
   }
   .arc-menu__link {
     display: flex;
-    align-items: baseline;
+    align-items: center;
     gap: 14px;
-    padding-block: 14px;
+    padding-block: 16px;
     border-block-end: 1px solid rgba(255, 255, 255, 0.1);
     color: #fff;
     text-decoration: none;
@@ -492,8 +474,9 @@
   }
   .arc-menu__index {
     flex: none;
+    inline-size: 28px; /* largeur fixe : les cinq numéros s'alignent */
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0.2em;
@@ -503,12 +486,14 @@
   .arc-menu__label {
     display: inline-block;
     font-family: var(--font-heading);
-    font-size: 48px;
+    font-size: 30px;
     font-weight: 600;
-    line-height: 1.05;
-    letter-spacing: -0.01em;
+    line-height: 1.1;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    overflow-wrap: anywhere;
+    /* UNE seule ligne, sur tous les libellés (y compris « PRO /
+       ENTREPRISES ») et à toutes les largeurs mobiles. */
+    white-space: nowrap;
   }
   /* Le rouge de marque, monté en clarté pour rester ≥ 4,5:1 sur
      l'encre #0b0b0f (le #e11d2e pur n'y donne que 4,1:1). */
@@ -539,28 +524,24 @@
       transform: none;
     }
   }
-  /* L'arabe ne porte ni casse ni interlettre : on lui rend une taille
-     qui ne déborde pas d'un écran de 360 px (deux lignes autorisées). */
+  /* L'arabe ne porte ni casse ni interlettre (les lettres sont liées) :
+     même corps de 30 px, interlignage légèrement ouvert, toujours sur
+     UNE seule ligne. */
   [dir="rtl"] .arc-menu__label {
-    font-size: 40px;
-    line-height: 1.25;
+    font-size: 30px;
+    line-height: 1.3;
+    letter-spacing: 0;
     text-transform: none;
   }
   /* Téléphone court (≤ 720 px de haut, ex. 360 × 640) : les cinq liens
-     doivent tenir sous la pilule sans défilement. On resserre le corps
-     et la gouttière verticale — la hiérarchie reste identique. */
+     doivent tenir sous la pilule sans défilement. On resserre la
+     gouttière verticale — le corps des libellés ne change pas. */
   @media (max-height: 720px) {
     .arc-menu__nav {
-      padding-block-start: calc(var(--mnav-top) + var(--mnav-h) + 8px);
+      padding-block-start: calc(var(--mnav-top) + var(--mnav-h) + 24px);
     }
     .arc-menu__link {
-      padding-block: 11px;
-    }
-    .arc-menu__label {
-      font-size: 38px;
-    }
-    [dir="rtl"] .arc-menu__label {
-      font-size: 34px;
+      padding-block: 12px;
     }
     .arc-menu__price {
       margin-block-end: 8px;
@@ -587,6 +568,10 @@
     align-items: center;
     gap: 12px;
   }
+  /* Bouton RÉSERVER — style d'origine (commit b7cf869, avant la refonte) :
+     fond blanc, texte #0a0a0a, rayon 14 px, min-height 52 px, 16 px / 500,
+     survol et appui #ececec. Seule adaptation : il partage sa ligne avec
+     WhatsApp et le téléphone (flex 1), ces deux boutons ne changent pas. */
   .arc-menu__cta {
     display: inline-flex;
     flex: 1 1 auto;
@@ -594,22 +579,23 @@
     justify-content: center;
     gap: 8px;
     min-inline-size: 0;
-    block-size: 56px;
-    border-radius: 16px;
-    background: var(--mnav-red);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
+    min-block-size: 52px;
+    border: 0;
+    border-radius: 14px;
+    background: #fff;
+    color: #0a0a0a;
+    font-size: 16px;
+    font-weight: 500;
     line-height: 1;
     text-decoration: none;
     transition: background-color 180ms var(--mnav-ease);
   }
   .arc-menu__cta:active {
-    background: #c01827;
+    background: #ececec;
   }
   @media (hover: hover) {
     .arc-menu__cta:hover {
-      background: #ee3546;
+      background: #ececec;
     }
   }
   .arc-menu__icon {
@@ -649,12 +635,8 @@
     .arc-burger__bar {
       transition: none;
     }
-    /* La pilule ne se retire plus : un masquage sans transition serait un
-       saut, exactement ce que ce réglage demande d'éviter. Elle reste en
-       place (comme la barre de bureau) et change d'état instantanément. */
-    .arc-header[data-hidden="true"] {
-      transform: none;
-    }
+    /* La pilule ne se retire jamais (aucun masquage au défilement) : elle
+       reste en place et change d'état instantanément. */
     .arc-nav__shine {
       display: none;
     }
