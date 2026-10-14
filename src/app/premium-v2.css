@@ -298,8 +298,48 @@ footer a:hover { color: var(--color-ink); }
   .hero-slider__title { max-inline-size: 18ch; }
   .hero-slider__dots { inset-block-end: calc(4.25rem + 48px); }
 }
+/* Visuel 03 « Coming soon » — photo déjà sombre : AUCUN voile global
+   (le voile commun s'efface en même temps que le fondu de la photo).
+   Pas de zoom lent : les visuels 01 et 02 n'en ont pas non plus. */
+.hero-slider__overlay { transition: opacity 1000ms ease; }
+.hero-slider[data-coming-soon="true"] .hero-slider__overlay { opacity: 0; }
+.hero-slider__layer { transition: opacity 600ms ease; }
+.hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
+.hero-cs__img { object-position: 50% 50%; opacity: 1; }
+@media (max-width: 1023px) {
+  /* Mobile : la photo très sombre paraît terne → plafond autorisé. */
+  .hero-cs__img { filter: brightness(1.2) contrast(1.05); }
+}
+.hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: nowrap; }
+/* Desktop : la bande des voitures (37–57 % de la photo) occupe le centre
+   du héros → kicker + titre remontés sous l'en-tête, texte + boutons
+   descendus juste au-dessus de la carte de réservation (--overlap 68 px). */
+@media (min-width: 1024px) {
+  .hero-slider__content.hero-cs {
+    padding-block-start: calc(var(--header-h) + 4px);
+    padding-block-end: calc(4.25rem + 16px);
+  }
+}
+/* Très grands écrans (≥ 1600 px) : à 50 % 50 % la bande des voitures
+   remonterait sous le titre ; un cadrage 50 % 45 % la garde libre. */
+@media (min-width: 1600px) {
+  .hero-cs__img { object-position: 50% 45%; }
+}
+.hero-cs__cta {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-block-size: 48px; padding-inline: 24px;
+  border: 1.5px solid #fff; border-radius: var(--btn-radius, 12px);
+  background-color: #fff; color: var(--color-ink);
+  font-size: 14.5px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-cs__cta:hover { background-color: #ececec; border-color: #ececec; }
+}
+.hero-cs__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   .hero-slider__slide, .hero-slider__dot::before, .hero-slider__link { transition: none !important; }
+  .hero-slider__overlay, .hero-slider__layer, .hero-cs__cta { transition: none !important; }
 }
 
 /* ============================================================
@@ -842,56 +882,123 @@ footer a:hover { color: var(--color-ink); }
 .premium-sticky-bar__label { font-weight: 600; }
 
 /* ==================================================================
-   NOS VÉHICULES — « La route, c'est nous. » sur la photo de la flotte.
-   · Image : <picture> (mobile 870×1087 / desktop 1447×1087), en
-     position absolue, object-fit: cover — équivalent de
-     background-size: cover, mais chargée en différé (loading="lazy").
-     Jamais de background-attachment: fixed (cassé sur iOS).
-   · Cadrage : mobile 25 % center (calandre + phares), desktop center 60 %.
-   · Voile : dégradé noir 80 % → 92 % + léger vignettage radial (80 % en
-     haut au lieu de 75 % : sans fondu haut, l'étiquette or tombait à
-     4,39:1 sur la photo à 1440 px).
-     Exception explicite à la règle « pas de dégradés », pour cette
-     section uniquement.
-   · Section SŒUR de `.notre-selection` (carte 208, fond uni clair) :
-     aucune photo ni dégradé ne déborde sur la carte.
-   · Raccords : en haut, fine ligne or 1 px (coupure nette, pas de
-     fondu) ; en bas seulement, fondu de 64 px vers le blanc de
-     « Réservez en 3 étapes ». Padding haut 80 / 96 px, bas 96 / 128 px.
+   NOS VÉHICULES — « La route, c'est nous. » sur la photo de famille.
+   · Photo OPAQUE : vraie <img> en position absolue, object-fit: cover,
+     aucun voile global, aucune opacité, aucun filtre, aucun blend-mode.
+   · Mobile / tablette (< 1024 px) : la photo n'occupe que le HAUT de la
+     section (440 px, cadrage 62 % 30 % : les 4 visages entiers) ; le reste
+     est un aplat #0B0B0C, contenu aligné en bas (≈ 700 px au total).
+     Dégradé UNIQUEMENT sur le bas de la photo, de y = 230 à 440 px.
+   · Desktop (≥ 1024 px) : photo pleine hauteur côté fin de ligne (droite
+     en FR, gauche en AR), cadrage 60 % 35 %, texte côté début de ligne ;
+     fondu latéral vers l'aplat + léger fondu bas, rien sur le haut.
+   · Raccord haut : fine ligne or 1 px (inchangée).
    ================================================================== */
 .nos-vehicules {
-  background-color: var(--color-ink);
+  --nv-ink: #0b0b0c;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-block-size: 700px;
+  background-color: var(--nv-ink);
   border-top: 1px solid var(--color-gold);
 }
-.nos-vehicules__bg,
+.nos-vehicules__media {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: 0;
+  block-size: 440px;
+}
 .nos-vehicules__img {
   position: absolute;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
-}
-.nos-vehicules__bg { z-index: -2; }
-.nos-vehicules__img {
   object-fit: cover;
-  object-position: 25% center;
+  object-position: 62% 30%;
 }
-@media (min-width: 768px) {
-  .nos-vehicules__img { object-position: center 60%; }
-}
-.nos-vehicules::before {
-  content: "";
+.nos-vehicules__fade {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  inset-inline: 0;
+  inset-block-start: 230px;
+  block-size: 210px;
   pointer-events: none;
+  background: linear-gradient(to top, var(--nv-ink) 0%, rgba(11, 11, 12, 0.75) 45%, rgba(11, 11, 12, 0) 100%);
 }
-.nos-vehicules::before {
-  background:
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(10, 10, 10, 0.4) 100%),
-    linear-gradient(to bottom, rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.92));
+/* Le contenu ne remonte jamais au-dessus de y = 352 px : les visages
+   restent libres et le kicker or, posé sur le dégradé (≥ 77 % d'encre),
+   garde ≥ 4,5:1 même si le texte s'allonge (la section grandit). */
+.nos-vehicules__inner {
+  padding-block-start: 352px;
+  padding-block-end: 24px;
 }
-/* Bandeau -10 % : noir semi-transparent, fine bordure or. */
+.nos-vehicules__title {
+  margin-block-end: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.nos-vehicules__price {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 400;
+  line-height: 1;
+  color: #c9a44c;
+}
+/* « Voir toute la flotte » : plein blanc, texte encre, ≥ 48 px. */
+.nos-vehicules .nos-vehicules__cta {
+  min-block-size: 48px;
+  background-color: #fff;
+  border-color: #fff;
+  color: var(--color-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nos-vehicules .nos-vehicules__cta:hover {
+    background-color: #ececec;
+    border-color: #ececec;
+    color: var(--color-ink);
+  }
+}
+.nos-vehicules .nos-vehicules__cta:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+/* Bandeau -10 % : noir plein opaque, bordure or 1 px, rayon inchangé. */
 .nos-vehicules__offer {
-  background-color: rgba(10, 10, 10, 0.6);
-  border-color: rgba(201, 164, 76, 0.7);
+  background-color: var(--nv-ink);
+  border-color: var(--color-gold);
+}
+@media (min-width: 1024px) {
+  .nos-vehicules {
+    justify-content: center;
+    min-block-size: 600px;
+  }
+  .nos-vehicules__media {
+    inset-block: 0;
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+    inline-size: 58%;
+    block-size: auto;
+  }
+  .nos-vehicules__img { object-position: 60% 35%; }
+  .nos-vehicules__fade {
+    inset: 0;
+    block-size: auto;
+    background:
+      linear-gradient(to right, var(--nv-ink) 0%, rgba(11, 11, 12, 0) 32%),
+      linear-gradient(to top, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 28%);
+  }
+  [dir="rtl"] .nos-vehicules__fade {
+    background:
+      linear-gradient(to left, var(--nv-ink) 0%, rgba(11, 11, 12, 0) 32%),
+      linear-gradient(to top, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 28%);
+  }
+  .nos-vehicules__inner { padding-block: 96px; }
+  .nos-vehicules__content,
+  .nos-vehicules__offer { max-inline-size: 30rem; }
 }

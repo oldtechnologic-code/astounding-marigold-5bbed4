@@ -11,16 +11,17 @@ import {
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-// Visuels déjà présents dans le dépôt (aucune nouvelle image) :
+import { Eyebrow } from "@/components/site/eyebrow";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+// Visuels du diaporama :
 //   01 — Rabat, calandre d'une berline grise (Unsplash, HamZa NOUASRIA) ;
 //   02 — famille sur la plage (photo fournie par le client) ;
-//   03 — Rabat, feu arrière rouge dans l'avenue.
+//   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
+//        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import bg01Mobile from "@public/hero-rabat-01-mobile.webp";
 import bg01Desktop from "@public/hero-rabat-01-wide.webp";
 import bg02Mobile from "@public/hero-famille-mobile.webp";
 import bg02Desktop from "@public/hero-famille-wide.webp";
-import bg03Mobile from "@public/hero-sunset-fleet-mobile.webp";
-import bg03Desktop from "@public/hero-sunset-fleet-wide.webp";
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
@@ -43,16 +44,22 @@ const SLIDES = [
     alt: "Une famille joue sur une plage : le père soulève sa fille, la mère ouvre les bras, à côté d'un SUV blanc",
     altAr: "عائلة تلهو على الشاطئ: الأب يرفع ابنته والأم تفتح ذراعيها بجانب سيارة دفع رباعي بيضاء",
   },
-  {
-    key: "flotte-coucher-soleil",
-    mobile: bg03Mobile,
-    desktop: bg03Desktop,
-    // Mobile : recadrage portrait déjà centré sur la BMW noire (à gauche).
-    position: "object-[0%_50%] lg:object-[50%_50%]",
-    alt: "Une file de berlines BMW alignées sur une route au coucher du soleil, la berline noire au premier plan",
-    altAr: "صف من سيارات بي إم دبليو سيدان على طريق عند الغروب، والسيارة السوداء في المقدمة",
-  },
 ] as const;
+
+/** Visuel 03 « Coming soon » : il a SON propre contenu (voir `ComingSoonContent`). */
+const COMING_SOON_KEY = "coming-soon";
+const COMING_SOON_INDEX = SLIDES.length;
+const COMING_SOON_SRCSET = [
+  "/images/hero-coming-soon-828.webp 828w",
+  "/images/hero-coming-soon-1280.webp 1280w",
+  "/images/hero-coming-soon-1920.webp 1920w",
+  "/images/hero-coming-soon.webp 2560w",
+].join(", ");
+/** Même numéro WhatsApp que le bouton flottant du site. */
+const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
+
+const SLIDE_KEYS = [...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
+const SLIDE_COUNT = SLIDE_KEYS.length;
 
 /** Art direction : un seul fichier téléchargé selon le format (portrait / paysage). */
 function sources(index: number) {
@@ -136,7 +143,10 @@ function useHeroSlideshow(count: number) {
 
 export function HeroSlider() {
   const { t, locale } = useI18n();
-  const { index, mounted, select, setPaused } = useHeroSlideshow(SLIDES.length);
+  const { index, mounted, select, setPaused } = useHeroSlideshow(SLIDE_COUNT);
+  const comingSoon = index === COMING_SOON_INDEX;
+  const cs = t.hero.comingSoon;
+  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const plates = useMemo(() => SLIDES.map((_, i) => sources(i)), []);
 
   /* Même défilement fluide que l'ancien héros : l'ancre reste un vrai lien. */
@@ -154,6 +164,7 @@ export function HeroSlider() {
   return (
     <section
       className="hero-slider relative isolate overflow-hidden bg-[#1a1416] text-white"
+      data-coming-soon={comingSoon ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -189,13 +200,39 @@ export function HeroSlider() {
             </div>
           );
         })}
+        {mounted.includes(COMING_SOON_INDEX) && (
+          <div
+            key={COMING_SOON_KEY}
+            className="hero-slider__slide"
+            data-active={comingSoon ? "true" : "false"}
+            aria-hidden={comingSoon ? undefined : "true"}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 828/1280/1920/2560 déjà optimisés */}
+            <img
+              src="/images/hero-coming-soon-1280.webp"
+              srcSet={COMING_SOON_SRCSET}
+              sizes="100vw"
+              alt={cs.alt}
+              width={2560}
+              height={1707}
+              loading="lazy"
+              decoding="async"
+              className="hero-cs__img absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+        )}
       </div>
 
-      {/* Voile de lisibilité : 35 % en haut → 60 % en bas. Aucun flou. */}
+      {/* Voile de lisibilité : 35 % en haut → 60 % en bas. Aucun flou.
+          Retiré sur le visuel 03 (photo déjà sombre, voir premium-v2.css). */}
       <div className="hero-slider__overlay" aria-hidden="true" />
 
-      <div className="hero-slider__content relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-        {/* Titre FIXE : seules les images changent. */}
+      <div
+        className="hero-slider__content hero-slider__layer relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12"
+        data-active={comingSoon ? "false" : "true"}
+        inert={comingSoon}
+      >
+        {/* Titre FIXE sur les visuels 01 et 02. */}
         <h1 className="hero-slider__title font-display tracking-display">{t.hero.subtitle}</h1>
 
         <div className="hero-slider__lower">
@@ -213,19 +250,45 @@ export function HeroSlider() {
         </div>
       </div>
 
+      {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
+          texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
+      <div
+        className="hero-slider__content hero-slider__layer hero-cs absolute inset-0 z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12"
+        data-active={comingSoon ? "true" : "false"}
+        inert={!comingSoon}
+      >
+        <div className="hero-cs__upper">
+          <Eyebrow tone="dark" className="hero-cs__kicker">{cs.kicker}</Eyebrow>
+          <p className="hero-slider__title hero-cs__title font-display tracking-display">{cs.title}</p>
+        </div>
+        <div className="hero-slider__lower">
+          <p className="hero-slider__sub">{cs.text}</p>
+          <div className="hero-slider__actions">
+            <a href={waHref} target="_blank" rel="noopener noreferrer" className="hero-cs__cta">
+              <WhatsAppGlyph className="h-5 w-5 shrink-0" />
+              {cs.cta}
+            </a>
+            <Link href="/vehicules" className="hero-slider__link">
+              {t.hero.ctaSecondary}
+              <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
       <div
         className="hero-slider__dots"
         role="group"
         aria-label={locale === "ar" ? "صور الواجهة" : "Visuels du héros"}
       >
-        {SLIDES.map((slide, i) => (
+        {SLIDE_KEYS.map((key, i) => (
           <button
-            key={slide.key}
+            key={key}
             type="button"
             className="hero-slider__dot"
             data-active={i === index ? "true" : "false"}
             aria-label={
-              locale === "ar" ? `الصورة ${i + 1} من ${SLIDES.length}` : `Visuel ${i + 1} sur ${SLIDES.length}`
+              locale === "ar" ? `الصورة ${i + 1} من ${SLIDE_COUNT}` : `Visuel ${i + 1} sur ${SLIDE_COUNT}`
             }
             aria-pressed={i === index}
             onClick={() => select(i)}

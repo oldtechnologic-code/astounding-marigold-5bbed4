@@ -869,23 +869,19 @@ function GoldPercent({ text }: { text: string }) {
 }
 
 /**
- * « LA ROUTE, C'EST NOUS. » — section sombre posée sur la photo de la
- * flotte (Peugeot 208 au coucher du soleil), en fond plein cadre.
+ * « LA ROUTE, C'EST NOUS. » — section sombre avec la photo de famille en
+ * voiture (/images/famille-route*.webp), 100 % opaque, sans voile global.
  *
- * FOND : <picture> + <img loading="lazy"> (section sous la ligne de
- * flottaison) — une seule image téléchargée, choisie par media query :
- * mobile 870×1087 portrait (< 768 px), desktop 1447×1087 (≥ 768 px).
- * L'image est en position absolue (object-fit: cover) : elle ne réserve
- * aucune place, donc aucun décalage de mise en page (CLS nul). Voile
- * dégradé noir 80 % → 92 % + léger vignettage, fondu en BAS seulement vers
- * « Réservez en 3 étapes » : voir `.nos-vehicules` (premium-v2.css).
- * Exception explicite et limitée à cette section à la règle « pas de
- * dégradés » (demande du 12/10/2026).
+ * FOND : <img srcset> lazy en position absolue (object-fit: cover) : elle
+ * ne réserve aucune place (CLS nul). Mobile : photo en haut (440 px) puis
+ * aplat #0B0B0C ; desktop : photo côté fin de ligne, texte côté début.
+ * Dégradé sur le bas de la photo uniquement : voir `.nos-vehicules`
+ * (premium-v2.css).
  *
  * STRUCTURE (correctif) : deux sections SŒURS, jamais imbriquées —
  *   1. `.notre-selection` : carte Peugeot 208, fond uni clair, aucune photo
  *      ni dégradé derrière ;
- *   2. `.nos-vehicules` : photo + voile sombre, titre, prix, bouton, -10 %.
+ *   2. `.nos-vehicules` : photo de famille, titre, prix, bouton, -10 %.
  * Transition : fine ligne or de 1 px en haut de la section sombre.
  * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
  * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
@@ -965,54 +961,49 @@ export function SignatureSection() {
         </div>
       </section>
 
-      {/* 2. NOS VÉHICULES — photo + voile sombre, sur cette section seule. */}
+      {/* 2. NOS VÉHICULES — photo de famille opaque (aucun voile global),
+          dégradé sur le BAS de la photo seulement (voir premium-v2.css). */}
       <section className="nos-vehicules relative isolate overflow-hidden">
-        {/* Fond décoratif : alt vide + aria-hidden (aucune information). */}
-        <picture className="nos-vehicules__bg" aria-hidden="true">
-          <source
-            media="(min-width: 768px)"
-            srcSet="/images/flotte-208-desktop.webp"
-            type="image/webp"
-            width={1447}
-            height={1087}
-          />
-          {/* eslint-disable-next-line @next/next/no-img-element -- direction artistique par media query, fichiers WebP déjà optimisés */}
+        <div className="nos-vehicules__media">
+          {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 640/1080/1360/1600 déjà optimisés */}
           <img
-            src="/images/flotte-208-mobile.webp"
-            alt=""
-            width={870}
-            height={1087}
+            src="/images/famille-route-1080.webp"
+            srcSet="/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w"
+            sizes="(min-width: 1024px) 58vw, 100vw"
+            alt={t.home.vehiclesPhotoAlt}
+            width={1360}
+            height={752}
             loading="lazy"
             decoding="async"
             className="nos-vehicules__img"
           />
-        </picture>
-        <div className="relative mx-auto max-w-6xl px-4 pb-24 pt-20 md:px-6 md:pb-32 md:pt-24">
+          <span className="nos-vehicules__fade" aria-hidden="true" />
+        </div>
+        <div className="nos-vehicules__inner relative mx-auto w-full max-w-6xl px-4 md:px-6">
           <Reveal variant="card">
-            <div className="min-w-0 max-w-xl">
+            <div className="nos-vehicules__content min-w-0 max-w-xl">
               <Eyebrow tone="dark">{t.home.vehiclesEyebrow}</Eyebrow>
-              <h2 className="arc-section-title mt-2.5 text-white">
+              <h2 className="nos-vehicules__title mt-2.5 text-white">
                 {t.home.vehiclesTitle}
               </h2>
               <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-[#d1d1d1]">
                 {t.home.vehiclesSubtitle}
               </p>
-              {/* Prix d'appel : « 300 MAD » en or (`--color-gold`) sur fond
-                  sombre — le bordeaux `--color-brand` n'y tient que ~2:1.
+              {/* Prix d'appel : « 300 MAD » en Anton 44 px, or #C9A44C
+                  (`--color-gold`) sur fond sombre.
                   « À partir de » et « / jour » en gris clair #d1d1d1. */}
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-[#d1d1d1]">{t.common.from}</span>
-                <span className="tnum font-heading text-4xl font-extrabold leading-none tracking-heading text-gold">
+                <span className="nos-vehicules__price tnum text-gold">
                   {formatMAD(FLEET_FROM_PRICE)}
                 </span>
                 <span className="text-[13px] font-medium text-[#d1d1d1]">{t.home.fleetCardPerDay}</span>
               </p>
-              {/* Contour blanc, fond transparent, rempli blanc au survol :
-                  variante existante `.btn-secondary--on-dark` (buttons.css),
-                  même boîte 52 px / rayon 10 px / focus que `.btn-secondary`. */}
+              {/* Bouton plein BLANC, texte encre (≥ 48 px) : plus aucun bouton
+                  transparent posé sur la photo. */}
               <Link
                 href="/vehicules"
-                className="btn-secondary btn-secondary--on-dark group mt-6 w-full whitespace-nowrap sm:w-auto"
+                className="btn-primary nos-vehicules__cta group mt-6 w-full whitespace-nowrap sm:w-auto"
               >
                 {t.home.allFleet}
                 <ArrowRight

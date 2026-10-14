@@ -61,6 +61,16 @@ export interface Dictionary {
     live: string;
     /** Sous-titre court du diaporama du héros. */
     sliderSub: string;
+    /** Visuel 03 du diaporama : « Coming soon » (nouvel arrivage). */
+    comingSoon: {
+      kicker: string;
+      title: string;
+      text: string;
+      cta: string;
+      /** Message prérempli du bouton WhatsApp « Être prévenu ». */
+      whatsappMsg: string;
+      alt: string;
+    };
     /**
      * LES DEUX SCÈNES DU HÉROS — chaque photographie a SON texte.
      * Elles s'affichent exactement le même temps et se croisent en
@@ -100,6 +110,8 @@ export interface Dictionary {
     vehiclesEyebrow: string;
     vehiclesTitle: string;
     vehiclesSubtitle: string;
+    /** Texte alternatif de la photo de fond (famille en voiture). */
+    vehiclesPhotoAlt: string;
     vehiclesPhotoTitle: string;
     /** Textes superposés sur la photo de la Peugeot 208 2026. */
     selectionPhotoOverlay: {
@@ -750,6 +762,14 @@ export const fr: Dictionary = {
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
     sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+    comingSoon: {
+      kicker: "Nouvel arrivage",
+      title: "Coming soon",
+      text: "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
+      cta: "Être prévenu",
+      whatsappMsg: "Bonjour, je souhaite être informé des prochains arrivages de véhicules.",
+      alt: "Trois voitures dans la pénombre, phares allumés",
+    },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
     // SCÈNE 02 — « famille » : LES VOYAGES EN FAMILLE (photo client).
@@ -801,6 +821,7 @@ export const fr: Dictionary = {
     vehiclesEyebrow: "Nos véhicules",
     vehiclesTitle: "La route, c'est nous.",
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
+    vehiclesPhotoAlt: "Famille souriante en voiture sur une route de montagne",
     vehiclesPhotoTitle: "Notre flotte",
     selectionPhotoOverlay: {
       brandPrefix: "AHMED",
@@ -1557,6 +1578,14 @@ export const ar: Dictionary = {
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
     sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
+    comingSoon: {
+      kicker: "وصول جديد",
+      title: "قريباً",
+      text: "سيارات جديدة تنضم قريباً إلى أسطولنا. كونوا أول من يعلم.",
+      cta: "أعلموني عبر واتساب",
+      whatsappMsg: "مرحباً، أرغب في أن أكون على علم بوصول السيارات الجديدة القادمة.",
+      alt: "ثلاث سيارات في العتمة، مصابيحها مضاءة",
+    },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — السيارة الحمراء في الاستوديو: فخامة السيارات.
     slides: [
@@ -1596,6 +1625,7 @@ export const ar: Dictionary = {
     vehiclesEyebrow: "سياراتنا",
     vehiclesTitle: "الطريق هو نحن.",
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
+    vehiclesPhotoAlt: "عائلة مبتسمة في سيارة على طريق جبلي",
     vehiclesPhotoTitle: "أسطولنا",
     selectionPhotoOverlay: {
       brandPrefix: "أحمد",
