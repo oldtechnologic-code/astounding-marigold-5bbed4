@@ -1,0 +1,195 @@
+/* Google Fonts, self-hosted under their OFL licenses. Scoped to this widget. */
+@font-face {
+  font-family: "Booking Bricolage";
+  src: url("/fonts/booking/BricolageGrotesque.ttf") format("truetype");
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Booking DM Sans";
+  src: url("/fonts/booking/DMSans.ttf") format("truetype");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+.reservation-section__background {
+  background: linear-gradient(160deg, #edeef0, #d6d8dc);
+}
+.reservation-widget {
+  --booking-ink: #0b0b0c;
+  --booking-accent: #e11d2e;
+  --booking-border: #d5d7db;
+  --booking-muted: #7a7e85;
+  /* The requested muted token is 4.07:1 on white. This text variant is
+     >= 4.5:1 on white, fields and even the darker end of the page gradient. */
+  --booking-secondary: #585d65;
+  max-inline-size: 820px;
+  margin-inline: auto;
+  background: #fff;
+  color: var(--booking-ink);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
+  font-family: "Booking DM Sans", "Tajawal", sans-serif;
+  overflow: clip;
+}
+.reservation-widget.is-flash { outline: 2px solid var(--booking-ink); outline-offset: 5px; }
+.reservation-reassurance {
+  margin: 20px auto 16px;
+  max-inline-size: 820px;
+  text-align: center;
+  font: 400 12px/1.85 "Booking DM Sans", "Tajawal", sans-serif;
+  color: #585d65;
+  text-wrap: balance;
+}
+.booking-onboarding__form { padding: 22px 20px; }
+.booking-onboarding__progress > p {
+  margin: 0 0 10px;
+  color: var(--booking-secondary);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.booking-onboarding__track { height: 4px; border-radius: 4px; background: #ecedef; overflow: hidden; }
+.booking-onboarding__track > span {
+  display: block;
+  height: 100%;
+  background: var(--booking-ink);
+  border-radius: inherit;
+  transition: width 300ms ease;
+}
+.booking-onboarding__heading { margin-block: 27px 28px; }
+.booking-onboarding__heading h1 {
+  margin: 0;
+  color: var(--booking-ink);
+  font-family: "Booking Bricolage", "Tajawal", sans-serif;
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-transform: none;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.booking-onboarding__heading > p { margin-block-start: 10px; color: var(--booking-secondary); font-size: 14px; line-height: 1.6; }
+.booking-onboarding__step { animation: booking-step-enter 200ms ease-out both; }
+@keyframes booking-step-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.booking-onboarding__locations, .booking-onboarding__schedule, .booking-onboarding__date-groups, .booking-onboarding__vehicle { display: grid; gap: 26px; }
+.booking-onboarding__label, .booking-onboarding__date-group legend {
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--booking-ink);
+}
+.booking-onboarding__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.booking-onboarding__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  max-inline-size: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--booking-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--booking-ink);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.booking-onboarding__chip[aria-checked="true"] { background: var(--booking-ink); border-color: var(--booking-ink); color: #fff; }
+.booking-onboarding__check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--booking-accent);
+  color: #fff;
+}
+.booking-onboarding__note { display: flex; align-items: start; gap: 8px; margin-block-start: 16px; color: var(--booking-secondary); font-size: 12px; line-height: 1.7; }
+.booking-onboarding__note svg { flex-shrink: 0; margin-block-start: 1px; color: var(--booking-ink); }
+.booking-onboarding__date-group { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.booking-onboarding__date-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
+.booking-onboarding__date-row > div { min-inline-size: 0; }
+.booking-onboarding__form label { margin-bottom: 7px; color: var(--booking-secondary); font-size: 12px; font-weight: 500; }
+.booking-onboarding__form input[type="text"] {
+  height: 48px;
+  min-height: 48px;
+  border: 1px solid var(--booking-border);
+  border-radius: 14px;
+  background: #f6f7f8;
+  color: var(--booking-ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: none;
+  padding-inline: 44px 8px;
+}
+/* Numeric fields remain LTR in both locales. Mirror the icon physically,
+   rather than inheriting the input's explicit LTR padding direction. */
+[dir="rtl"] .booking-onboarding__form input[type="text"] { padding-inline: 8px 44px; text-align: right; }
+.booking-onboarding__date-row button { width: 44px; min-height: 44px; color: var(--booking-ink); }
+.booking-onboarding__form input[aria-invalid="true"],
+.booking-onboarding__chips[aria-invalid="true"] { border: 1px solid var(--booking-accent); }
+.booking-onboarding__error { margin-block-start: 8px; font-size: 12px; line-height: 1.6; color: #bb1524; }
+.booking-onboarding__notice { display: flex; align-items: start; gap: 8px; margin-block-start: 16px; }
+.booking-onboarding__notice svg { flex-shrink: 0; margin-block-start: 1px; }
+.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: 18px; background: var(--booking-ink); color: #fff; }
+.booking-onboarding__stop { display: flex; gap: 12px; align-items: baseline; }
+.booking-onboarding__dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--booking-accent); }
+.booking-onboarding__stop dt { flex-shrink: 0; }
+.booking-onboarding__stop dd { margin: 0; min-width: 0; }
+.booking-onboarding__stop strong { display: block; font-size: 14px; line-height: 1.5; font-weight: 700; }
+.booking-onboarding__stop dd > span { display: block; margin-block-start: 4px; font-size: 13px; color: #b9bdc4; }
+.booking-onboarding__vehicle > .booking-onboarding__note { margin: -10px 0 0; }
+.booking-onboarding__actions { display: flex; justify-content: flex-end; align-items: stretch; gap: 10px; margin-block-start: 30px; }
+.booking-onboarding__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 12px 21px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+.booking-onboarding__next { background: var(--booking-ink); color: #fff; }
+.booking-onboarding__back { background: #f0f1f3; color: var(--booking-ink); flex-shrink: 0; }
+.booking-onboarding__search { flex: 1; }
+.booking-onboarding__actions svg { flex-shrink: 0; }
+.booking-onboarding button:disabled { background: #ecedef; border-color: #ecedef; color: #7a7e85; cursor: not-allowed; }
+.booking-onboarding :is(button, input, select, a):focus-visible,
+.booking-onboarding__heading h1:focus-visible {
+  outline: 2px solid var(--booking-ink);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .booking-onboarding__chip:not(:disabled):hover { background: #f0f1f3; border-color: #0b0b0c; }
+  .booking-onboarding__chip[aria-checked="true"]:hover,
+  .booking-onboarding__next:not(:disabled):hover { background: #29292d; color: #fff; }
+  .booking-onboarding__back:not(:disabled):hover { background: #e2e4e8; }
+}
+@media (min-width: 700px) {
+  .booking-onboarding__locations, .booking-onboarding__date-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-onboarding *, .booking-onboarding *::before, .booking-onboarding *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* The existing mobile shortcut must not cover fields while editing the widget. */
+@media (max-width: 639px) {
+  body:has(.booking-onboarding:focus-within) .premium-sticky-bar { visibility: hidden; pointer-events: none; }
+}

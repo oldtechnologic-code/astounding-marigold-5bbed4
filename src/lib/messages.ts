@@ -560,6 +560,20 @@ export interface Dictionary {
     discountMissingDays: string;
     discountLine: string;
     /** Assistant de réservation : étapes et navigation. */
+    onboarding: {
+      titles: [string, string, string];
+      subtitles: [string, string, string];
+      sameLocation: string;
+      duration: string;
+      durations: [string, string, string, string];
+      filters: [string, string, string, string];
+      date: string;
+      time: string;
+      search: string;
+      reassurance: [string, string];
+      confirmed: string;
+      errors: Record<string, string>;
+    };
     wizard: {
       locations: string;
       schedule: string;
@@ -1337,6 +1351,29 @@ export const fr: Dictionary = {
     discountBadge: "-10 % appliqué",
     discountMissingDays: "Plus que {n} jour(s) pour profiter de -10 %",
     discountLine: "Réduction première réservation : -10 %",
+    onboarding: {
+      titles: ["Où voulez-vous rouler ?", "Quand partez-vous ?", "Votre trajet est prêt"],
+      subtitles: ["Choisissez vos lieux de départ et de retour.", "Un week-end ou plus ? À vous de choisir.", "Il ne reste qu’à trouver votre véhicule."],
+      sameLocation: "Même lieu",
+      duration: "Durée de location",
+      durations: ["1 jour", "2 jours", "3 jours", "1 semaine"],
+      filters: ["Tous", "Économique", "SUV", "Automatique"],
+      date: "Date",
+      time: "Heure",
+      search: "Voir les véhicules",
+      reassurance: ["Annulation gratuite jusqu’à 24 h · Assistance 7j/7", "Aucun frais caché · Sans carte de crédit"],
+      confirmed: "Période confirmée",
+      errors: {
+        pickup: "Veuillez sélectionner un lieu de prise en charge.",
+        dropoff: "Veuillez sélectionner un lieu de restitution.",
+        startDate: "Veuillez sélectionner une date de prise en charge.",
+        endDate: "Veuillez sélectionner une date de restitution.",
+        startTime: "Veuillez sélectionner une heure de prise en charge.",
+        endTime: "Veuillez sélectionner une heure de restitution.",
+        dateOrder: "La date de restitution doit être après la date de prise en charge.",
+        timeOrder: "L’heure de restitution doit être après l’heure de prise en charge.",
+      },
+    },
     wizard: {
       locations: "Lieux",
       schedule: "Dates & horaires",
@@ -2097,6 +2134,29 @@ export const ar: Dictionary = {
     discountBadge: "تم تطبيق خصم 10%",
     discountMissingDays: "بقي {n} يوم (أيام) فقط للاستفادة من خصم 10%",
     discountLine: "خصم الحجز الأول: -10%",
+    onboarding: {
+      titles: ["إلى أين تريد الانطلاق؟", "متى تنطلق؟", "رحلتك جاهزة"],
+      subtitles: ["اختر مكان الاستلام والإرجاع.", "عطلة قصيرة أم رحلة أطول؟ الخيار لك.", "بقي فقط اختيار سيارتك."],
+      sameLocation: "نفس المكان",
+      duration: "مدة الإيجار",
+      durations: ["يوم واحد", "يومان", "3 أيام", "أسبوع"],
+      filters: ["الكل", "اقتصادية", "دفع رباعي", "أوتوماتيكية"],
+      date: "التاريخ",
+      time: "الوقت",
+      search: "عرض السيارات",
+      reassurance: ["إلغاء مجاني حتى 24 ساعة · مساعدة طوال الأسبوع", "بدون رسوم خفية · بدون بطاقة ائتمان"],
+      confirmed: "الفترة مؤكدة",
+      errors: {
+        pickup: "يرجى اختيار مكان الاستلام.",
+        dropoff: "يرجى اختيار مكان الإرجاع.",
+        startDate: "يرجى اختيار تاريخ الاستلام.",
+        endDate: "يرجى اختيار تاريخ الإرجاع.",
+        startTime: "يرجى اختيار وقت الاستلام.",
+        endTime: "يرجى اختيار وقت الإرجاع.",
+        dateOrder: "يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.",
+        timeOrder: "يجب أن يكون وقت الإرجاع بعد وقت الاستلام.",
+      },
+    },
     wizard: {
       locations: "الأماكن",
       schedule: "التواريخ والأوقات",

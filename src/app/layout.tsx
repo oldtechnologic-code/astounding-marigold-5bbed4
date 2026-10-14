@@ -14,6 +14,7 @@ import "./buttons.css";
 import "./fleet-focus.css";
 // Section « Showroom » (roue de panneaux 3D) — styles propres, préfixés `showroom`.
 import "./showroom.css";
+import "./booking-onboarding.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).
