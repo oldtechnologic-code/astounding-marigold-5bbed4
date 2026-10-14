@@ -229,67 +229,25 @@ export function Hero() {
 export function QuickBooking() {
   const { t } = useI18n();
   return (
-    <section className="relative [--overlap:3rem] lg:[--overlap:4.25rem]">
-      {/* Fond de page : il commence EXACTEMENT au bas du héros, jamais
-          au-dessus. La marge négative de la carte fait remonter le bord
-          de cette section jusqu'au niveau du haut de la carte ; en
-          donnant à ce calque la même valeur de chevauchement, le blanc
-          ne mord jamais sur la photographie. Conséquence voulue : dans
-          les gouttières, toute la bande de chevauchement reste de la
-          photo, et la couture « photo / blanc » se confond avec la fin
-          naturelle du héros — pas une bande, pas une ligne décorative,
-          pas de dégradé. C'est la carte, avec son élévation, qui porte
-          la transition. Une seule source de vérité : `--overlap`. */}
+    <section className="reservation-section relative [--overlap:3rem] lg:[--overlap:4.25rem]">
+      {/* Le dégradé reste local au widget et commence au pied du héros. */}
       <div
-        className="absolute inset-x-0 bottom-0 bg-background"
+        className="reservation-section__background absolute inset-x-0 bottom-0"
         style={{ top: "var(--overlap)" }}
         aria-hidden="true"
       />
 
-      {/* Carte de réservation — chevauche le héros (`--overlap`) :
-            · mobile   : 40 px — le bas de la photographie passe SOUS la
-              carte (cible demandée) ; la réserve basse du héros est
-              calée sur cette même valeur (`globals.css`, « PREMIER ÉCRAN
-              TÉLÉPHONE » : 40 px + 8 px d'air), donc les boutons du héros
-              ne sont jamais recouverts ;
-            · tablette : 48 px ;
-            · desktop  : 68 px (chevauchement plus appuyé, toujours dans
-              la fourchette 50-70 px).
-          La carte est la PREMIÈRE chose visible dans cette zone : pas
-          de titre ni d'eyebrow au-dessus, le titre est DANS l'en-tête
-          de la carte. */}
+      {/* Ancre et chevauchement du héros inchangés. */}
       <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
-          {/* Carte premium intégrée — ivoire neutre légèrement chaud,
-              bordure fine, ombre douce : elle flotte sur la photographie
-              et lui appartient. Le rouge n'apparaît que dans les accents
-              (filet de titre, états actifs). */}
           <BookingCard />
         </Reveal>
 
-        {/* Réassurance compacte — sous la carte, sur le fond de page.
-            Une seule rangée légère et condensée : preuves principales puis
-            filet secondaire, sans répétition. */}
         <Reveal delay={120} variant="line">
-          <div className="mt-2.5 sm:mt-3">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-              <span className="flex items-center gap-1.5 text-[11.5px] font-medium leading-tight text-foreground-soft sm:text-[12px] sm:leading-5">
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
-                  <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
-                </span>
-                Tarifs transparents · TVA détaillée
-              </span>
-              <span className="flex items-center gap-1.5 text-[11.5px] font-medium leading-tight text-foreground-soft sm:text-[12px] sm:leading-5">
-                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-ok-bg ring-1 ring-ok-border">
-                  <Check className="h-2.5 w-2.5 shrink-0 text-ok" strokeWidth={3} aria-hidden="true" />
-                </span>
-                Annulation gratuite jusqu&apos;à 24 h · Assistance 7j/7
-              </span>
-            </div>
-            <p className="mt-1 text-[10.5px] leading-tight text-foreground-faint">
-              Aucun frais caché · Sans carte de crédit
-            </p>
-          </div>
+          <p className="reservation-reassurance">
+            {t.booking.onboarding.reassurance[0]}<br />
+            {t.booking.onboarding.reassurance[1]}
+          </p>
         </Reveal>
       </div>
     </section>

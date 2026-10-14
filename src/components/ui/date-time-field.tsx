@@ -26,6 +26,8 @@ type SharedProps = {
   value: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
+  /** Optional UI hint; does not change parsing or the committed value. */
+  onDraftEmptyChange?: (empty: boolean) => void;
   min?: string;
   max?: string;
   step?: number;
@@ -74,7 +76,7 @@ function openPicker(el: HTMLInputElement | null): void {
   }
 }
 
-export function DateField({ value, onChange, onBlur, className, min, max, ...props }: SharedProps) {
+export function DateField({ value, onChange, onBlur, onDraftEmptyChange, className, min, max, ...props }: SharedProps) {
   const [text, setText] = useState(() => formatFrDate(value));
   const nativeRef = useRef<HTMLInputElement | null>(null);
   const lastIso = useRef(value);
@@ -123,12 +125,14 @@ export function DateField({ value, onChange, onBlur, className, min, max, ...pro
         onChange={(e) => {
           const next = autoformatDate(e.target.value);
           setText(next);
+          onDraftEmptyChange?.(!next);
           const iso = parseFrDate(next);
           if (iso && iso !== lastIso.current) emit(iso);
         }}
         onBlur={() => {
           const iso = parseFrDate(text);
           setText(iso ? formatFrDate(iso) : formatFrDate(currentValue.current));
+          onDraftEmptyChange?.(!iso && !currentValue.current);
           onBlur?.();
         }}
         className={cn(fieldBase, className)}
@@ -145,6 +149,7 @@ export function DateField({ value, onChange, onBlur, className, min, max, ...pro
         onBlur={() => setNativeFocused(false)}
         onChange={(e) => {
           if (!e.target.value) return;
+          onDraftEmptyChange?.(false);
           setText(formatFrDate(e.target.value));
           emit(e.target.value);
         }}
@@ -154,7 +159,7 @@ export function DateField({ value, onChange, onBlur, className, min, max, ...pro
   );
 }
 
-export function TimeField({ value, onChange, onBlur, className, min, max, step, ...props }: SharedProps) {
+export function TimeField({ value, onChange, onBlur, onDraftEmptyChange, className, min, max, step, ...props }: SharedProps) {
   const [text, setText] = useState(() => value);
   const nativeRef = useRef<HTMLInputElement | null>(null);
   const lastIso = useRef(value);
@@ -198,12 +203,14 @@ export function TimeField({ value, onChange, onBlur, className, min, max, step, 
         onChange={(e) => {
           const next = autoformatTime(e.target.value);
           setText(next);
+          onDraftEmptyChange?.(!next);
           const hhmm = parse24h(next);
           if (hhmm && hhmm !== lastIso.current) emit(hhmm);
         }}
         onBlur={() => {
           const hhmm = parse24h(text);
           setText(hhmm ?? currentValue.current);
+          onDraftEmptyChange?.(!hhmm && !currentValue.current);
           onBlur?.();
         }}
         className={cn(fieldBase, className)}
@@ -221,6 +228,7 @@ export function TimeField({ value, onChange, onBlur, className, min, max, step, 
         onBlur={() => setNativeFocused(false)}
         onChange={(e) => {
           if (!e.target.value) return;
+          onDraftEmptyChange?.(false);
           const hhmm = parse24h(e.target.value);
           if (!hhmm) return;
           setText(hhmm);
