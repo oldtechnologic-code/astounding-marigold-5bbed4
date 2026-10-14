@@ -18,7 +18,7 @@ import promoBannerBg from "@public/banners/reservations-bg.jpg";
 import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
-import brandLogo from "@public/fertugf-transparent.png";
+import brandLogo from "@public/logo-ahmed-red-cars.png";
 // Photo officielle de la flotte 2026 (section « Nos véhicules ») : les cinq
 // véhicules de l'agence — Opel Corsa grise, Peugeot noire, Peugeot grise,
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
@@ -771,8 +771,8 @@ export function PromoBanner() {
               <Image
                 src={brandLogo}
                 alt="Ahmed Red Cars"
-                width={2046}
-                height={566}
+                width={1157}
+                height={286}
                 sizes="90px"
                 className="promo-el h-[24px] w-auto"
                 style={promoDelay(300)}
@@ -812,8 +812,8 @@ export function PromoBanner() {
             <Image
               src={brandLogo}
               alt="Ahmed Red Cars"
-              width={2046}
-              height={566}
+              width={1157}
+              height={286}
               className="h-[22px] w-auto"
             />
           </div>

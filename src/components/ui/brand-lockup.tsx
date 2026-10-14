@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import brandLogo from "@public/fertugf-transparent.png";
+import brandLogo from "@public/logo-ahmed-red-cars.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -10,10 +10,10 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (coupé rouge + mot-symbole « AHMED RED CARS »).
  *
- * Le fichier PNG 32 bits transparent (2046 × 566, détouré depuis
- * « fertugf.png ») porte le coupé rouge de profil et le mot-symbole posé
- * sous la voiture : « Ahmed » et « Cars » en blanc, « Red » en rouge de
- * marque, puis la ligne secondaire « RENTAL CAR ». La
+ * Le fichier PNG 32 bits transparent (1157 × 286, « logo-ahmed-red-cars.png »)
+ * porte la silhouette rouge de la voiture et le mot-symbole posé dessous :
+ * « Ahmed » et « Cars » en lettres blanches détourées, « Red » en rouge de
+ * marque. La
  * carrosserie rouge et le lettrage clair se lisent posés sur l'encre — le
  * site ne montre le logo que sur des surfaces sombres (voile d'en-tête,
  * pastille noire, photographies). Deux traitements :
