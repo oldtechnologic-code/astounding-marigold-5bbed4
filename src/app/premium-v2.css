@@ -306,10 +306,10 @@ footer a:hover { color: var(--color-ink); }
 .hero-slider__layer { transition: opacity 600ms ease; }
 .hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
 .hero-cs__img { object-position: 50% 50%; opacity: 1; }
-/* Mobile (photo portrait) : la BMW remplit le cadre ; ancrée en bas, la
-   plaque remonte au-dessus du texte (sinon le texte arabe la recouvre). */
+/* Mobile (affiche portrait 9:16, voir hero-slider.tsx) : la BMW entière est
+   au centre de l'image, le texte reste au-dessus et en dessous. */
 @media (max-width: 1023px) {
-  .hero-cs__img { object-position: 50% 100%; }
+  .hero-cs__img { object-position: 50% 50%; }
 }
 /* BMW X5 (paysage ≥ 1024 px / portrait mobile) : couleurs d'origine, aucun filtre. */
 /* La neige est claire : un dégradé local (bas + côté du texte) garde le
