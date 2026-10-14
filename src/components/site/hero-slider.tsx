@@ -57,11 +57,12 @@ const COMING_SOON_SRCSET_WIDE = [
   "/images/hero-coming-soon-bmw-1920.webp 1920w",
   "/images/hero-coming-soon-bmw-2560.webp 2560w",
 ].join(", ");
+// Portrait 9:16 : la BMW entière est dans la bande centrale, fond flouté autour.
 const COMING_SOON_SRCSET_MOBILE = [
-  "/images/hero-coming-soon-bmw-mobile-640.webp 640w",
-  "/images/hero-coming-soon-bmw-mobile-828.webp 828w",
-  "/images/hero-coming-soon-bmw-mobile-1080.webp 1080w",
-  "/images/hero-coming-soon-bmw-mobile-1440.webp 1440w",
+  "/images/hero-coming-soon-bmw-portrait-640.webp 640w",
+  "/images/hero-coming-soon-bmw-portrait-828.webp 828w",
+  "/images/hero-coming-soon-bmw-portrait-1080.webp 1080w",
+  "/images/hero-coming-soon-bmw-portrait-1440.webp 1440w",
 ].join(", ");
 /** Même numéro WhatsApp que le bouton flottant du site. */
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
@@ -240,10 +241,10 @@ export function HeroSlider() {
             aria-hidden={comingSoon ? undefined : "true"}
           >
             <picture>
-              <source media="(min-width: 1024px)" srcSet={COMING_SOON_SRCSET_WIDE} sizes="100vw" width={2560} height={1440} />
+              <source media="(min-width: 1024px), (orientation: landscape)" srcSet={COMING_SOON_SRCSET_WIDE} sizes="100vw" width={2560} height={1440} />
               {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisés */}
               <img
-                src="/images/hero-coming-soon-bmw-mobile-828.webp"
+                src="/images/hero-coming-soon-bmw-portrait-828.webp"
                 srcSet={COMING_SOON_SRCSET_MOBILE}
                 sizes="100vw"
                 alt={cs.alt}
