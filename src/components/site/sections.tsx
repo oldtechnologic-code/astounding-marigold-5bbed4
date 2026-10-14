@@ -238,7 +238,7 @@ export function QuickBooking() {
       />
 
       {/* Ancre et chevauchement du héros inchangés. */}
-      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-3 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-[14px] pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <BookingCard />
         </Reveal>

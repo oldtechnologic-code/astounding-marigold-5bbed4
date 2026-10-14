@@ -13,6 +13,12 @@ export function BookingCard() {
       role="region"
       aria-label={t.booking.title}
     >
+      <header className="reservation-widget__header">
+        <p className="reservation-widget__title">{t.booking.title}</p>
+        <span className="reservation-widget__live">
+          <span aria-hidden="true" />{t.hero.live}
+        </span>
+      </header>
       <FleetSearchForm />
     </div>
   );
