@@ -62,6 +62,8 @@ export interface Dictionary {
     /** Sous-titre court du diaporama du héros. */
     sliderSub: string;
     /** Visuel 03 du diaporama : « Coming soon » (nouvel arrivage). */
+    /** Texte alternatif de la photo du visuel 01 du héros (SUV rouge). */
+    slide1Alt: string;
     comingSoon: {
       kicker: string;
       title: string;
@@ -762,13 +764,14 @@ export const fr: Dictionary = {
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
     sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+    slide1Alt: "SUV sportif rouge dans un studio sombre",
     comingSoon: {
-      kicker: "Nouvel arrivage",
+      kicker: "Nouvel arrivage cet hiver",
       title: "Coming soon",
       text: "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
       cta: "Être prévenu",
       whatsappMsg: "Bonjour, je souhaite être informé des prochains arrivages de véhicules.",
-      alt: "Trois voitures dans la pénombre, phares allumés",
+      alt: "BMW X5 noir sur une route enneigée, phares allumés",
     },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
@@ -1578,13 +1581,14 @@ export const ar: Dictionary = {
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
     sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
+    slide1Alt: "سيارة دفع رباعي رياضية حمراء في استوديو مظلم",
     comingSoon: {
-      kicker: "وصول جديد",
+      kicker: "وصول جديد هذا الشتاء",
       title: "قريباً",
       text: "سيارات جديدة تنضم قريباً إلى أسطولنا. كونوا أول من يعلم.",
       cta: "أعلموني عبر واتساب",
       whatsappMsg: "مرحباً، أرغب في أن أكون على علم بوصول السيارات الجديدة القادمة.",
-      alt: "ثلاث سيارات في العتمة، مصابيحها مضاءة",
+      alt: "سيارة BMW X5 سوداء على طريق مكسو بالثلج، مصابيحها مضاءة",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — السيارة الحمراء في الاستوديو: فخامة السيارات.

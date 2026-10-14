@@ -306,9 +306,33 @@ footer a:hover { color: var(--color-ink); }
 .hero-slider__layer { transition: opacity 600ms ease; }
 .hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
 .hero-cs__img { object-position: 50% 50%; opacity: 1; }
+/* Mobile (photo portrait) : la BMW remplit le cadre ; ancrée en bas, la
+   plaque remonte au-dessus du texte (sinon le texte arabe la recouvre). */
 @media (max-width: 1023px) {
-  /* Mobile : la photo très sombre paraît terne → plafond autorisé. */
-  .hero-cs__img { filter: brightness(1.2) contrast(1.05); }
+  .hero-cs__img { object-position: 50% 100%; }
+}
+/* BMW X5 (paysage ≥ 1024 px / portrait mobile) : couleurs d'origine, aucun filtre. */
+/* La neige est claire : un dégradé local (bas + côté du texte) garde le
+   texte ≥ 4,5:1. Pas de voile global : le haut et la voiture restent intacts. */
+.hero-cs__shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(11, 11, 12, 0.8) 0%, rgba(11, 11, 12, 0.62) 26%, rgba(11, 11, 12, 0) 40%),
+    linear-gradient(to top, rgba(11, 11, 12, 0.8) 0%, rgba(11, 11, 12, 0.55) 22%, rgba(11, 11, 12, 0) 48%);
+}
+@media (min-width: 1024px) {
+  .hero-cs__shade {
+    background:
+      linear-gradient(to bottom, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 32%),
+      linear-gradient(to top, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 45%),
+      linear-gradient(to right, rgba(11, 11, 12, 0.78) 0%, rgba(11, 11, 12, 0.5) 24%, rgba(11, 11, 12, 0) 36%);
+  }
+  [dir="rtl"] .hero-cs__shade {
+    background:
+      linear-gradient(to bottom, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 32%),
+      linear-gradient(to top, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 45%),
+      linear-gradient(to left, rgba(11, 11, 12, 0.78) 0%, rgba(11, 11, 12, 0.5) 24%, rgba(11, 11, 12, 0) 36%);
+  }
 }
 .hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: nowrap; }
 /* Desktop : la bande des voitures (37–57 % de la photo) occupe le centre
@@ -337,7 +361,40 @@ footer a:hover { color: var(--color-ink); }
   .hero-cs__cta:hover { background-color: #ececec; border-color: #ececec; }
 }
 .hero-cs__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* Visuel 01 — SUV rouge en studio. Le voile commun (35 → 60 %) est retiré ;
+   seul un dégradé léger, hors voiture, porte le texte. Image jamais
+   retournée en RTL (la plaque resterait lisible) : seul le dégradé s'inverse.
+   Pas de zoom lent : le héros n'en a pas. Aucun filtre, opacité 100 %. */
+/* Mobile : à 56 % 50 % la calandre et le phare droit sortent du cadre
+   (photo paysage dans un héros portrait) ; 70 % 50 % les garde entiers. */
+.hero-s1__img { object-position: 70% 50%; opacity: 1; }
+.hero-slider[data-first-slide="true"] .hero-slider__overlay { opacity: 0; }
+.hero-s1__shade {
+  position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
+  transition: opacity 1000ms ease;
+  background: linear-gradient(to top, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 45%);
+}
+.hero-slider[data-first-slide="true"] .hero-s1__shade { opacity: 1; }
+.hero-slider[data-first-slide="true"] .hero-slider__title { text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45); }
+@media (min-width: 1024px) {
+  .hero-s1__img { object-position: 50% 50%; }
+  .hero-s1__shade { background: linear-gradient(to right, rgba(11, 11, 12, 0.55) 0%, rgba(11, 11, 12, 0) 55%); }
+  [dir="rtl"] .hero-s1__shade { background: linear-gradient(to left, rgba(11, 11, 12, 0.55) 0%, rgba(11, 11, 12, 0) 55%); }
+  /* Colonne de texte ≈ 46 % de la largeur (titre, sous-titre, boutons). */
+  .hero-slider__content:not(.hero-cs) > * { max-inline-size: min(100%, 46vw); }
+}
+/* « Réserver » : blanc plein, texte noir, flèche conservée — sur tous les visuels. */
+.hero-slider__cta.btn-primary,
+.hero-slider__cta.btn-primary--on-dark {
+  background-color: #fff; color: var(--color-ink); border-color: #fff; box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-slider__cta.btn-primary:hover { background-color: #ececec; border-color: #ececec; color: var(--color-ink); }
+}
+.hero-slider__cta.btn-primary:active { background-color: #e2e2e2; border-color: #e2e2e2; color: var(--color-ink); }
+.hero-slider__cta.btn-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: none; }
 @media (prefers-reduced-motion: reduce) {
+  .hero-s1__shade { transition: none !important; }
   .hero-slider__slide, .hero-slider__dot::before, .hero-slider__link { transition: none !important; }
   .hero-slider__overlay, .hero-slider__layer, .hero-cs__cta { transition: none !important; }
 }

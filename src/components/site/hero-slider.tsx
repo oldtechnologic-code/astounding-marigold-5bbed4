@@ -18,23 +18,25 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //   02 — famille sur la plage (photo fournie par le client) ;
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
-import bg01Mobile from "@public/hero-rabat-01-mobile.webp";
-import bg01Desktop from "@public/hero-rabat-01-wide.webp";
 import bg02Mobile from "@public/hero-famille-mobile.webp";
 import bg02Desktop from "@public/hero-famille-wide.webp";
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
 
+/** Visuel 01 : SUV rouge en studio — photo paysage 16:9, même fichier
+ *  desktop ET mobile (cadrage en CSS, voir `.hero-s1__img`). Alt via i18n. */
+const HERO1_KEY = "suv-rouge";
+const HERO1_SRCSET = [
+  "/images/hero-1-640.webp 640w",
+  "/images/hero-1-828.webp 828w",
+  "/images/hero-1-1080.webp 1080w",
+  "/images/hero-1-1440.webp 1440w",
+  "/images/hero-1-1920.webp 1920w",
+  "/images/hero-1-2560.webp 2560w",
+].join(", ");
+
 const SLIDES = [
-  {
-    key: "rabat-berline",
-    mobile: bg01Mobile,
-    desktop: bg01Desktop,
-    position: "object-[50%_55%] lg:object-[50%_45%]",
-    alt: "Calandre d'une berline grise garée dans une rue de Rabat",
-    altAr: "واجهة سيارة سيدان رمادية متوقفة في أحد شوارع الرباط",
-  },
   {
     key: "famille",
     mobile: bg02Mobile,
@@ -46,19 +48,25 @@ const SLIDES = [
   },
 ] as const;
 
-/** Visuel 03 « Coming soon » : il a SON propre contenu (voir `ComingSoonContent`). */
+/** Visuel 03 « Coming soon » : il a SON propre contenu (voir `ComingSoonContent`).
+ *  Art direction : BMW X5 en paysage (≥ 1024 px) / en portrait (mobile). */
 const COMING_SOON_KEY = "coming-soon";
-const COMING_SOON_INDEX = SLIDES.length;
-const COMING_SOON_SRCSET = [
-  "/images/hero-coming-soon-828.webp 828w",
-  "/images/hero-coming-soon-1280.webp 1280w",
-  "/images/hero-coming-soon-1920.webp 1920w",
-  "/images/hero-coming-soon.webp 2560w",
+const COMING_SOON_INDEX = SLIDES.length + 1;
+const COMING_SOON_SRCSET_WIDE = [
+  "/images/hero-coming-soon-bmw-1280.webp 1280w",
+  "/images/hero-coming-soon-bmw-1920.webp 1920w",
+  "/images/hero-coming-soon-bmw-2560.webp 2560w",
+].join(", ");
+const COMING_SOON_SRCSET_MOBILE = [
+  "/images/hero-coming-soon-bmw-mobile-640.webp 640w",
+  "/images/hero-coming-soon-bmw-mobile-828.webp 828w",
+  "/images/hero-coming-soon-bmw-mobile-1080.webp 1080w",
+  "/images/hero-coming-soon-bmw-mobile-1440.webp 1440w",
 ].join(", ");
 /** Même numéro WhatsApp que le bouton flottant du site. */
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
 
-const SLIDE_KEYS = [...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
+const SLIDE_KEYS = [HERO1_KEY, ...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
 const SLIDE_COUNT = SLIDE_KEYS.length;
 
 /** Art direction : un seul fichier téléchargé selon le format (portrait / paysage). */
@@ -148,6 +156,7 @@ export function HeroSlider() {
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const plates = useMemo(() => SLIDES.map((_, i) => sources(i)), []);
+  const firstSlide = index === 0;
 
   /* Même défilement fluide que l'ancien héros : l'ancre reste un vrai lien. */
   const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -165,13 +174,36 @@ export function HeroSlider() {
     <section
       className="hero-slider relative isolate overflow-hidden bg-[#1a1416] text-white"
       data-coming-soon={comingSoon ? "true" : undefined}
+      data-first-slide={firstSlide ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
       <div className="hero-slider__media" aria-hidden={undefined}>
-        {SLIDES.map((slide, i) => {
+        {/* Visuel 01 : image visible au chargement → eager + fetchpriority high. */}
+        <div
+          key={HERO1_KEY}
+          className="hero-slider__slide"
+          data-active={firstSlide ? "true" : "false"}
+          aria-hidden={firstSlide ? undefined : "true"}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 640→2560 déjà optimisés */}
+          <img
+            src="/images/hero-1-1080.webp"
+            srcSet={HERO1_SRCSET}
+            sizes="100vw"
+            alt={t.hero.slide1Alt}
+            width={1360}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="hero-s1__img absolute inset-0 h-full w-full object-cover"
+          />
+        </div>
+        {SLIDES.map((slide, si) => {
+          const i = si + 1;
           if (!mounted.includes(i)) return null;
           const active = i === index;
           return (
@@ -182,18 +214,18 @@ export function HeroSlider() {
               aria-hidden={active ? undefined : "true"}
             >
               <picture>
-                <source media="(min-width: 1024px)" srcSet={plates[i].desktop} sizes="100vw" />
+                <source media="(min-width: 1024px)" srcSet={plates[si].desktop} sizes="100vw" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={plates[i].fallback}
-                  srcSet={plates[i].mobile}
+                  src={plates[si].fallback}
+                  srcSet={plates[si].mobile}
                   sizes="100vw"
                   alt={locale === "ar" ? slide.altAr : slide.alt}
                   width={896}
                   height={1200}
                   decoding="async"
-                  loading={i === 0 ? "eager" : "lazy"}
-                  fetchPriority={i === 0 ? "high" : "low"}
+                  loading="lazy"
+                  fetchPriority="low"
                   className={`absolute inset-0 h-full w-full object-cover ${slide.position}`}
                 />
               </picture>
@@ -207,18 +239,23 @@ export function HeroSlider() {
             data-active={comingSoon ? "true" : "false"}
             aria-hidden={comingSoon ? undefined : "true"}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 828/1280/1920/2560 déjà optimisés */}
-            <img
-              src="/images/hero-coming-soon-1280.webp"
-              srcSet={COMING_SOON_SRCSET}
-              sizes="100vw"
-              alt={cs.alt}
-              width={2560}
-              height={1707}
-              loading="lazy"
-              decoding="async"
-              className="hero-cs__img absolute inset-0 h-full w-full object-cover"
-            />
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={COMING_SOON_SRCSET_WIDE} sizes="100vw" width={2560} height={1440} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisés */}
+              <img
+                src="/images/hero-coming-soon-bmw-mobile-828.webp"
+                srcSet={COMING_SOON_SRCSET_MOBILE}
+                sizes="100vw"
+                alt={cs.alt}
+                width={1440}
+                height={2560}
+                loading="lazy"
+                decoding="async"
+                className="hero-cs__img absolute inset-0 h-full w-full object-cover"
+              />
+            </picture>
+            {/* Neige claire sous le texte : dégradé local, jamais sur la voiture. */}
+            <div className="hero-cs__shade" aria-hidden="true" />
           </div>
         )}
       </div>
@@ -226,6 +263,8 @@ export function HeroSlider() {
       {/* Voile de lisibilité : 35 % en haut → 60 % en bas. Aucun flou.
           Retiré sur le visuel 03 (photo déjà sombre, voir premium-v2.css). */}
       <div className="hero-slider__overlay" aria-hidden="true" />
+      {/* Visuel 01 : pas de voile global, seulement un dégradé léger hors voiture. */}
+      <div className="hero-s1__shade" aria-hidden="true" />
 
       <div
         className="hero-slider__content hero-slider__layer relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12"
