@@ -1998,12 +1998,12 @@ export function AtoutsSection({
             >
               {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
               <img
-                src="/images/atouts-flotte-208-1200.webp"
-                srcSet="/images/atouts-flotte-208-640.webp 640w, /images/atouts-flotte-208-1200.webp 1200w"
+                src="/images/atouts-flotte-4-voitures-1200.webp"
+                srcSet="/images/atouts-flotte-4-voitures-640.webp 640w, /images/atouts-flotte-4-voitures-1200.webp 1200w"
                 sizes="(min-width: 900px) 480px, calc(100vw - 32px)"
                 alt=""
                 width={1200}
-                height={800}
+                height={900}
                 loading="lazy"
                 decoding="async"
                 className="atouts-card__img"
