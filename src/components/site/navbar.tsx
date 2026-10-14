@@ -17,10 +17,6 @@ const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 const SCROLL_THRESHOLD = 40;
 /** Seuil de compacité : la pilule passe de 64 à 56 px. */
 const COMPACT_THRESHOLD = 50;
-/** Aucun masquage dans le premier écran (évite tout clignotement au chargement). */
-const HIDE_AFTER = 96;
-/** Amplitude minimale du geste (px) avant de décider de masquer/révéler. */
-const HIDE_DELTA = 8;
 /** Plage mobile — même seuil que `mobile-nav.css` (le menu desktop prend le relais à 1024 px). */
 const MOBILE_MAX = 1023;
 
@@ -31,9 +27,9 @@ const MOBILE_MAX = 1023;
  * liseré dégradé d'un pixel, motif zellige estompé côté fin de ligne,
  * reflet de carrosserie qui ne traverse qu'UNE fois. Transparente sur la
  * scène du hero, elle prend son encre et son flou dès que la page défile
- * (40 px), se resserre à 56 px (50 px de défilement), se retire en
- * descendant et revient en remontant — jamais pendant que le menu est
- * ouvert.
+ * (40 px) et se resserre à 56 px (50 px de défilement). Elle reste
+ * TOUJOURS visible : aucun retrait au défilement, aucun seuil
+ * d'apparition, aucun état caché au premier rendu.
  *
  * Le menu burger est un panneau plein écran #0b0b0f qui se déploie en
  * cercle DEPUIS le burger : la pilule reste au-dessus (z-50 > z-45), le
@@ -54,7 +50,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
-  const [hidden, setHidden] = useState(false);
   /** Origine du déploiement circulaire (centre du burger, en coordonnées de fenêtre). */
   const [menuOrigin, setMenuOrigin] = useState({ x: 0, y: 0 });
   /** Le reflet de carrosserie n'est joué qu'une fois par visite. */
@@ -85,10 +80,10 @@ export function Navbar({ agency }: { agency?: Agency }) {
   );
 
   // Défilement : un seul écouteur passif, une seule lecture par frame
-  // (requestAnimationFrame). Trois booléens seulement — pilule d'encre
-  // (40 px), pilule compacte (50 px), barre masquée (descente après 96 px).
+  // (requestAnimationFrame). Deux booléens seulement — pilule d'encre
+  // (40 px) et pilule compacte (50 px) — et rien d'autre : la pilule ne
+  // se retire jamais, quelle que soit la position de défilement.
   useEffect(() => {
-    let lastY = window.scrollY;
     let frame = 0;
 
     const read = () => {
@@ -98,25 +93,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
       const nextCompact = y >= COMPACT_THRESHOLD;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
       setCompact((prev) => (prev === nextCompact ? prev : nextCompact));
-
-      // Le retrait n'existe que sur la plage mobile ; au-delà, la barre
-      // de bureau reste en place (comportement d'origine).
-      if (window.innerWidth > MOBILE_MAX) {
-        setHidden((prev) => (prev ? false : prev));
-        lastY = y;
-        return;
-      }
-      const delta = y - lastY;
-      if (y <= 16) {
-        // Tout en haut, la pilule est toujours là.
-        setHidden((prev) => (prev ? false : prev));
-        lastY = y;
-        return;
-      }
-      if (Math.abs(delta) < HIDE_DELTA) return;
-      // On descend : la barre s'efface. On remonte : elle revient.
-      setHidden(delta > 0 && y > HIDE_AFTER);
-      lastY = y;
     };
 
     const onScroll = () => {
@@ -159,7 +135,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
     // (le panneau est `position: fixed` — les repères coïncident).
     const rect = toggleRef.current?.getBoundingClientRect();
     if (rect) setMenuOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
-    setHidden(false);
     wasOpenRef.current = true;
     setMenuVisible(true);
     setOpen(false);
@@ -184,7 +159,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
       openingFrameRef.current = null;
     }
     setOpen(false);
-    setHidden(false);
     if (closeTimerRef.current !== null) {
       window.clearTimeout(closeTimerRef.current);
     }
@@ -343,10 +317,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
   // barre mobile est sombre d'emblée (aucune icône blanche sur fond clair).
   const overHero = pathname === "/";
 
-  // La barre ne se retire JAMAIS quand le menu est ouvert : c'est elle qui
-  // porte la croix de fermeture.
-  const barHidden = hidden && !menuVisible;
-
   return (
     <>
     <header
@@ -354,7 +324,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
       className={cn("arc-header fixed inset-x-0 top-0 z-50 pt-safe", scrolled && "is-scrolled")}
       data-bar={solid || !overHero ? "dark" : "clear"}
       data-menu-visible={menuVisible ? "true" : undefined}
-      data-hidden={barHidden ? "true" : undefined}
       data-shine={shine ? "true" : undefined}
       /* Au premier écran, la barre offre au logo toute sa place. Dès que
          la page défile, elle se resserre (56 px) : la pilule reste une
@@ -493,7 +462,6 @@ export function Navbar({ agency }: { agency?: Agency }) {
         }
       >
         <span className="arc-menu__pattern" aria-hidden="true" />
-        <span className="arc-menu__halo" aria-hidden="true" />
 
         <nav className="arc-menu__nav" aria-label={t.common.a11yMenu}>
           {NAV_LINKS.map((l, i) => (
