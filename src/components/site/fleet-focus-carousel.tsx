@@ -100,7 +100,7 @@ function focalKey(brand: string, model: string): string {
 }
 
 const DEFAULT_OBJECT_POSITION = "50% 62%";
-function objectPositionFor(vehicle: PublicVehicle): string {
+export function objectPositionFor(vehicle: PublicVehicle): string {
   return OBJECT_POSITION[focalKey(vehicle.brand, vehicle.model)] ?? DEFAULT_OBJECT_POSITION;
 }
 

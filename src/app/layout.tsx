@@ -12,6 +12,8 @@ import "./buttons.css";
 // ses règles (états de slide, flèches, pastilles) priment sur les habillages
 // historiques de la section (refonte.css, premium-v2.css).
 import "./fleet-focus.css";
+// Section « Showroom » (roue de panneaux 3D) — styles propres, préfixés `showroom`.
+import "./showroom.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).

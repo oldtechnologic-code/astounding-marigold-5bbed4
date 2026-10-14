@@ -324,6 +324,15 @@ export interface Dictionary {
     perDay: string;
     viewAllFleet: string;
   };
+  /** Section « Showroom » (accueil, entre « Nos véhicules » et « Réservez
+   *  en 3 étapes ») : roue de panneaux 3D des véhicules disponibles. */
+  showroom: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+    /** Libellé accessible de la roue (role="group"). */
+    wheelLabel: string;
+  };
   process: {
     eyebrow: string;
     title: string;
@@ -1049,6 +1058,12 @@ export const fr: Dictionary = {
     alsoAvailable: "Également disponibles",
     perDay: "/ jour",
     viewAllFleet: "Voir toute la flotte",
+  },
+  showroom: {
+    eyebrow: "Showroom",
+    title: "Faites tourner la flotte.",
+    subtitle: "Un tour de roue, et voilà la voiture suivante. Choisissez celle qui vous ressemble.",
+    wheelLabel: "Showroom : roue des véhicules disponibles. Flèches haut et bas pour changer de véhicule.",
   },
   process: {
     eyebrow: "Comment ça marche",
@@ -1801,6 +1816,12 @@ export const ar: Dictionary = {
     alsoAvailable: "خيارات أخرى متاحة",
     perDay: "/ يوم",
     viewAllFleet: "عرض كل الأسطول",
+  },
+  showroom: {
+    eyebrow: "المعرض",
+    title: "أدِر الأسطول بيدك.",
+    subtitle: "بلمسة واحدة تظهر السيارة التالية. اختر السيارة التي تشبهك.",
+    wheelLabel: "المعرض: عجلة السيارات المتاحة. استعمل السهمين للأعلى وللأسفل لتغيير السيارة.",
   },
   process: {
     eyebrow: "كيف تعمل الخدمة",
