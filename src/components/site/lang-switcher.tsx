@@ -15,6 +15,12 @@ import { cn } from "@/lib/utils";
  * inactif : 0,5, 0,85 au survol. Voir `.lang-flag` (premium-v2.css).
  * SVG local servi tel quel : l'optimiseur next/image ne traite pas
  * ce format, d'où la balise <img> assumée.
+ *
+ * `variant="segmented"` — variante mobile : les deux drapeaux sont
+ * réunis dans une pastille de 44 px (fond clair à 8 %, option active
+ * sur pastille claire). Même composant, même logique, mêmes libellés :
+ * seule l'enveloppe change (voir `.lang-flags--segmented`,
+ * mobile-nav.css). Le desktop garde la variante d'origine.
  */
 function Flag({ src }: { src: string }) {
   return (
@@ -33,9 +39,12 @@ function Flag({ src }: { src: string }) {
 export function LangSwitcher({
   className,
   tone = "light",
+  variant = "plain",
 }: {
   className?: string;
   tone?: "light" | "dark";
+  /** `segmented` : les deux drapeaux dans une pastille (barre mobile). */
+  variant?: "plain" | "segmented";
 }) {
   const { locale, setLocale } = useI18n();
 
@@ -46,7 +55,12 @@ export function LangSwitcher({
 
   return (
     <div
-      className={cn("lang-flags", tone === "dark" ? "lang-flags--dark" : "lang-flags--light", className)}
+      className={cn(
+        "lang-flags",
+        tone === "dark" ? "lang-flags--dark" : "lang-flags--light",
+        variant === "segmented" && "lang-flags--segmented",
+        className,
+      )}
       role="group"
       aria-label="Language switcher FR / AR"
     >
