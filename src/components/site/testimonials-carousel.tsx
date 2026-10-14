@@ -1,10 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import { BadgeCheck, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/site/i18n-provider";
 
-export type Testimonial = { name: string; role: string; quote: string };
+export type Testimonial = {
+  name: string;
+  role: string;
+  quote: string;
+  avatarUrl?: string;
+  vehicle?: string;
+};
 
 const AUTO_ADVANCE_MS = 7000;
 /** Après une action manuelle, on laisse le visiteur tranquille un moment. */
@@ -20,6 +27,40 @@ function initials(name: string): string {
     .toUpperCase();
 }
 
+/** Les photos sont facultatives ; une image indisponible revient aux initiales. */
+function TestimonialAvatar({ name, avatarUrl }: Pick<Testimonial, "name" | "avatarUrl">) {
+  const [failedUrl, setFailedUrl] = useState<string>();
+  return (
+    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold bg-ink font-sans text-sm font-semibold text-ivory" aria-hidden="true">
+      {initials(name)}
+      {avatarUrl && failedUrl !== avatarUrl && (
+        <img
+          src={avatarUrl}
+          alt=""
+          width={48}
+          height={48}
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+          onError={() => setFailedUrl(avatarUrl)}
+        />
+      )}
+    </span>
+  );
+}
+
+/** Icône Google locale : aucun script ni traceur Elfsight n'est chargé. */
+function GoogleIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5 shrink-0" aria-hidden="true">
+      <path fill="#4285F4" d="M21.6 12.23c0-.71-.06-1.39-.18-2.05H12v3.88h5.38a4.6 4.6 0 0 1-1.99 3.02v2.51h3.23c1.89-1.74 2.98-4.3 2.98-7.36Z" />
+      <path fill="#34A853" d="M12 22c2.7 0 4.96-.9 6.62-2.41l-3.23-2.51c-.9.6-2.04.96-3.39.96-2.6 0-4.81-1.76-5.6-4.12H3.06v2.59A10 10 0 0 0 12 22Z" />
+      <path fill="#FBBC05" d="M6.4 13.92a6 6 0 0 1 0-3.84V7.49H3.06a10 10 0 0 0 0 9.02l3.34-2.59Z" />
+      <path fill="#EA4335" d="M12 5.96c1.47 0 2.79.51 3.82 1.51l2.87-2.87A9.6 9.6 0 0 0 12 2a10 10 0 0 0-8.94 5.49l3.34 2.59C7.19 7.72 9.4 5.96 12 5.96Z" />
+    </svg>
+  );
+}
+
 /**
  * CARROUSEL DE TÉMOIGNAGES — un seul avis à la fois, mis en scène.
  *
@@ -33,6 +74,8 @@ function initials(name: string): string {
  * · les commandes sont de vraies `<button>` avec libellés accessibles.
  */
 export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
+  const { locale } = useI18n();
+  const isAr = locale === "ar";
   const railRef = useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -151,47 +194,50 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
     >
       <div
         ref={railRef}
-        className="snap-rail hide-scrollbar -mx-4 gap-4 px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:gap-5 lg:px-0"
+        className="snap-rail hide-scrollbar mx-0 gap-4 pb-2 lg:gap-5"
       >
         {slides.map((tm, i) => (
           <figure
             key={`${tm.name}-${i}`}
-            className="group relative w-[86%] max-w-[26rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all duration-500 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:w-[64%] sm:p-6 lg:w-[58%] lg:max-w-[40rem]"
+            className="group relative flex w-[86%] flex-col max-w-[26rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all duration-500 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:w-[64%] sm:p-6 lg:w-[58%] lg:max-w-[40rem]"
             aria-label={`${i + 1} sur ${slides.length}`}
           >
             {/* Citation fantôme : la ponctuation éditoriale du bloc. */}
             <Quote
-              className="pointer-events-none absolute -top-1 end-4 h-14 w-14 rotate-180 text-gold/20"
+              className="pointer-events-none absolute top-5 end-4 h-10 w-10 rotate-180 text-gold opacity-15"
               strokeWidth={1.2}
               aria-hidden="true"
             />
 
-            <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink font-sans text-[12.5px] font-bold tracking-[0.02em] text-ivory ring-1 ring-gold/35">
-                {initials(tm.name)}
-              </span>
+            <figcaption className="relative flex items-start gap-3 pe-10">
+              <TestimonialAvatar name={tm.name} avatarUrl={tm.avatarUrl} />
               <div className="min-w-0">
-                <div className="flex items-center gap-0.5" aria-hidden="true">
+                <p className="break-words text-sm font-semibold leading-5 text-foreground">{tm.name}</p>
+                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={isAr ? "٥ من ٥ نجوم" : "5 étoiles sur 5"}>
                   {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className="h-3.5 w-3.5 fill-gold text-gold" />
+                    <Star key={s} className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
                   ))}
                 </div>
-                <figcaption className="mt-1 truncate text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">
-                  {tm.role}
-                </figcaption>
+                <p className="mt-1.5 break-words text-xs leading-5 text-foreground-faint">
+                  {tm.role}{tm.vehicle ? ` · ${tm.vehicle}` : ""}
+                </p>
               </div>
-            </div>
+            </figcaption>
 
-            <blockquote className="relative mt-4 font-sans text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
-              « {tm.quote} »
+            <blockquote className="relative mt-5 flex-1 pb-5 font-sans text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
+              {"«\u00a0"}{tm.quote}{"\u00a0»"}
             </blockquote>
 
-            <div className="relative mt-4 flex items-center justify-between gap-4 border-t border-border pt-3.5">
+            {/* Provenance Google confirmée par le propriétaire ; présentation locale, sans widget tiers. */}
+            <div className="relative flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
               <span className="rule-gold absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
-              <p className="truncate text-[13.5px] font-semibold text-foreground">{tm.name}</p>
-              <span className="flex h-[2px] w-12 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-                <span className="h-full flex-1 bg-ink" />
-                <span className="h-full w-[30%] bg-gold/80" />
+              <span className="flex items-center gap-2 text-xs font-medium text-foreground-soft">
+                <GoogleIcon />
+                {isAr ? "تقييم Google" : "Avis Google"}
+              </span>
+              <span className="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-gold-soft px-2 py-1 text-[11px] font-medium text-gold-deep">
+                <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                {isAr ? "موثّق" : "Vérifié"}
               </span>
             </div>
           </figure>
