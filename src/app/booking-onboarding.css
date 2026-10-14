@@ -12,8 +12,11 @@
   font-display: swap;
 }
 
+/* Sous le héros, le fond de la carte est le BLANC UNIQUE du site — le même
+   jeton que les sections qui suivent (« Prix TTC affichés », « Notre
+   flotte » : `bg-background`). Plus de dégradé gris. */
 .reservation-section__background {
-  background: linear-gradient(160deg, #edeef0, #d6d8dc);
+  background: var(--color-background);
 }
 .reservation-widget {
   --booking-ink: #0b0b0c;
@@ -21,13 +24,15 @@
   --booking-border: #d5d7db;
   --booking-muted: #7a7e85;
   /* The requested muted token is 4.07:1 on white. This text variant is
-     >= 4.5:1 on white, fields and even the darker end of the page gradient. */
+     >= 4.5:1 on white and on the fields. */
   --booking-secondary: #585d65;
   max-inline-size: 820px;
   margin-inline: auto;
   /* Match the existing Showroom surface without changing that section. */
   background: #efefef;
   color: var(--booking-ink);
+  /* Carte claire sur page blanche : l'ombre ET un filet de 1 px la détachent. */
+  border: 1px solid #ecedef;
   border-radius: 28px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
   font-family: "Booking DM Sans", "Tajawal", sans-serif;
@@ -61,26 +66,37 @@
   line-height: 1.4;
 }
 [dir="rtl"] .reservation-widget__title { font-family: "Tajawal", sans-serif; }
+/* « Disponibilité en temps réel » : seul le POINT est vert — ni bordure,
+   ni fond teinté, texte blanc. Le halo pulse lentement (le point, lui, ne
+   bouge pas) ; aucune animation sous prefers-reduced-motion. */
 .reservation-widget__live {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
   flex-shrink: 0;
-  padding: 5px 7px;
-  border: 1px solid #22a559;
-  border-radius: 999px;
-  background: rgba(34, 165, 89, .14);
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
   color: #fff;
   font-size: 10.5px;
   line-height: 1.4;
   white-space: nowrap;
 }
 .reservation-widget__live > span {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   flex-shrink: 0;
   border-radius: 50%;
   background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, .25);
+  animation: reservation-live-pulse 2.4s ease-in-out infinite;
+}
+@keyframes reservation-live-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, .25); }
+  50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, .12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reservation-widget__live > span { animation: none; }
 }
 .booking-onboarding__form { padding: 20px 18px 22px; }
 .booking-onboarding__stepper {

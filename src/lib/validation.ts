@@ -2,6 +2,8 @@ export const RENTAL_PAST_TOLERANCE_MS = 4 * 60 * 60 * 1000;
 export const MAX_RENTAL_DAYS = 90;
 export const MAX_RENTAL_AHEAD_DAYS = 365;
 export const PHONE_REGEX = /^\+?[0-9][0-9 ()+.-]{4,19}$/;
+/** Message « dans le passé » — le même côté serveur et dans le widget du héros. */
+export const RENTAL_PAST_ERROR = "La date de départ ne peut pas être dans le passé.";
 
 export interface RentalPeriod {
   start: Date;
@@ -21,12 +23,24 @@ export function rentalDays(start: Date, end: Date): number {
   return Math.ceil((end.getTime() - start.getTime()) / 86_400_000);
 }
 
-export function validateRentalPeriod(start: Date, end: Date, now = new Date()): RentalPeriod | RentalPeriodError {
-  if (!validDate(start) || !validDate(end)) {
+/**
+ * `pickupAt` — instant RÉEL de prise en charge, s'il est connu, pour le
+ * contrôle « dans le passé » ; par défaut `start`. La recherche d'accueil
+ * tarife une période calendaire (bornes à PICKUP_HOUR) mais connaît l'heure
+ * choisie : sans ce paramètre, toute recherche du jour était refusée dès
+ * 14 h UTC (10 h + tolérance), quelle que soit l'heure demandée.
+ */
+export function validateRentalPeriod(
+  start: Date,
+  end: Date,
+  now = new Date(),
+  pickupAt: Date = start
+): RentalPeriod | RentalPeriodError {
+  if (!validDate(start) || !validDate(end) || !validDate(pickupAt)) {
     return { error: "Dates invalides" };
   }
-  if (start.getTime() < now.getTime() - RENTAL_PAST_TOLERANCE_MS) {
-    return { error: "La date de départ ne peut pas être dans le passé." };
+  if (pickupAt.getTime() < now.getTime() - RENTAL_PAST_TOLERANCE_MS) {
+    return { error: RENTAL_PAST_ERROR };
   }
   if (end.getTime() <= start.getTime()) {
     return { error: "La date de retour doit être après le départ." };

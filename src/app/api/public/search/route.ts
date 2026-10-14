@@ -3,6 +3,7 @@ import { z } from "zod";
 import { searchFleetAvailability, isRepositoryUnavailableError } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { parseDateOnly, validateRentalPeriod } from "@/lib/validation";
+import { moroccoDateTimeToMs } from "@/lib/morocco-time";
 import type { AvailabilitySearchResponse } from "@/lib/types";
 
 /**
@@ -13,6 +14,10 @@ export const dynamic = "force-dynamic";
 const schema = z.object({
   startDate: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "date attendue"),
   endDate: z.string().trim().regex(/^\d{4}-\d{2}-\d{2}$/, "date attendue"),
+  /* Heure de prise en charge choisie (HH:MM, heure du Maroc), facultative :
+     elle ne sert QU'AU contrôle « dans le passé ». La période tarifée et la
+     disponibilité restent calendaires (PICKUP_HOUR), comme avant. */
+  startTime: z.string().trim().regex(/^\d{2}:\d{2}$/, "heure attendue").optional(),
   pickup: z.string().trim().max(200).optional().default(""),
   dropoff: z.string().trim().max(200).optional().default(""),
   sort: z.enum(["price_asc", "price_desc", "year_desc"]).optional().default("price_asc"),
@@ -23,6 +28,7 @@ export async function GET(req: Request) {
   const parsed = schema.safeParse({
     startDate: searchParams.get("startDate"),
     endDate: searchParams.get("endDate"),
+    startTime: searchParams.get("startTime") ?? undefined,
     pickup: searchParams.get("pickup") ?? "",
     dropoff: searchParams.get("dropoff") ?? "",
     sort: searchParams.get("sort") ?? undefined,
@@ -40,10 +46,18 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Trop de requêtes" }, { status: 429 });
   }
 
-  const { startDate, endDate, pickup, dropoff, sort } = parsed.data;
+  const { startDate, endDate, startTime, pickup, dropoff, sort } = parsed.data;
   const start = parseDateOnly(startDate);
   const end = parseDateOnly(endDate);
-  const period = start && end ? validateRentalPeriod(start, end) : { error: "Dates invalides" };
+  /* Instant réel de prise en charge (date + heure, heure du Maroc = UTC +
+     MOROCCO_UTC_OFFSET_MINUTES) : c'est lui qui est comparé à « maintenant ».
+     Sans heure, l'ancien comportement (borne calendaire) est conservé ; une
+     heure impossible (25:00) donne un Date invalide, refusé par la validation. */
+  const pickupAt = startTime ? new Date(moroccoDateTimeToMs(startDate, startTime)) : start;
+  const period =
+    start && end && pickupAt
+      ? validateRentalPeriod(start, end, new Date(), pickupAt)
+      : { error: "Dates invalides" };
   if ("error" in period) {
     return NextResponse.json({ error: period.error }, { status: 400 });
   }
