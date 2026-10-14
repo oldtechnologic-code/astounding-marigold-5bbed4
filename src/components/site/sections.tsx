@@ -223,14 +223,16 @@ export function Hero() {
 // RÉSERVATION RAPIDE — carte intégrée au héros.
 // La carte de réservation flotte sur la partie basse du héros,
 // sans séparation visuelle. Elle appartient visuellement au héros,
-// pas à une section indépendante. Le fond blanc de la page ne
-// commence qu'après la carte, avec les garanties.
+// pas à une section indépendante. Sous le héros, le fond est le
+// blanc unique du site (même jeton que les sections suivantes) :
+// la carte s'en détache par son ombre et son filet de 1 px.
 // ============================================================
 export function QuickBooking() {
   const { t } = useI18n();
   return (
     <section className="reservation-section relative [--overlap:3rem] lg:[--overlap:4.25rem]">
-      {/* Le dégradé reste local au widget et commence au pied du héros. */}
+      {/* Fond de page (var(--color-background)) à partir du pied du héros —
+          la bande au-dessus reste transparente pour laisser voir la photo. */}
       <div
         className="reservation-section__background absolute inset-x-0 bottom-0"
         style={{ top: "var(--overlap)" }}

@@ -43,6 +43,12 @@ try {
     await screenshot(1);
     const surfaces = await page.evaluate(() => ({
       card: getComputedStyle(document.querySelector('#reservation')).backgroundColor,
+      cardBorder: getComputedStyle(document.querySelector('#reservation')).border,
+      cardShadow: getComputedStyle(document.querySelector('#reservation')).boxShadow,
+      underCard: (({ backgroundImage, backgroundColor }) => ({ backgroundImage, backgroundColor }))(getComputedStyle(document.querySelector('.reservation-section__background'))),
+      page: getComputedStyle(document.querySelector('.fleet-section')).backgroundColor,
+      live: (({ borderStyle, backgroundColor, color }) => ({ borderStyle, backgroundColor, color }))(getComputedStyle(document.querySelector('.reservation-widget__live'))),
+      dot: (({ width, backgroundColor, boxShadow, animationName }) => ({ width, backgroundColor, boxShadow, animationName }))(getComputedStyle(document.querySelector('.reservation-widget__live > span'))),
       showroom: getComputedStyle(document.querySelector('.showroom')).backgroundColor,
       width: document.querySelector('#reservation').getBoundingClientRect().width,
       height: document.querySelector('#reservation').getBoundingClientRect().height,
@@ -51,6 +57,19 @@ try {
     }));
     assert.equal(surfaces.card, 'rgb(239, 239, 239)');
     assert.equal(surfaces.card, surfaces.showroom, 'card uses unchanged Showroom background');
+    // Under the card: the site's single white (same token as the next sections), no gradient.
+    assert.equal(surfaces.underCard.backgroundImage, 'none');
+    assert.equal(surfaces.underCard.backgroundColor, surfaces.page, 'background under the card = « Notre flotte » background');
+    assert.equal(surfaces.cardBorder, '1px solid rgb(236, 237, 239)');
+    assert.equal(surfaces.cardShadow, 'rgba(0, 0, 0, 0.12) 0px 20px 50px 0px');
+    // « Disponibilité en temps réel » : only the dot is green (reduced motion → halo at rest).
+    assert.equal(surfaces.live.borderStyle, 'none');
+    assert.equal(surfaces.live.backgroundColor, 'rgba(0, 0, 0, 0)');
+    assert.equal(surfaces.live.color, 'rgb(255, 255, 255)');
+    assert.equal(surfaces.dot.width, '7px');
+    assert.equal(surfaces.dot.backgroundColor, 'rgb(34, 197, 94)');
+    assert.equal(surfaces.dot.boxShadow, 'rgba(34, 197, 94, 0.25) 0px 0px 0px 3px');
+    assert.equal(surfaces.dot.animationName, 'none', 'reduced motion disables the halo pulse');
     assert.deepEqual(surfaces.dots, [30, 30, 30]);
     if (width === 390) {
       assert.equal(surfaces.width, 362, '14px mobile gutters');
@@ -99,6 +118,20 @@ try {
     assert.equal(await page.$eval('.booking-onboarding__stepper li:nth-child(2)', el => el.getAttribute('aria-current')), 'step');
     assert.equal(await page.$eval('.booking-onboarding__heading h1', el => el === document.activeElement), true, 'step heading receives focus');
     await screenshot(2);
+    // Default pickup = now + 60 min, seconds zeroed, rounded UP to 5 min, Morocco time (= UTC,
+    // never the device clock) — so it is never already in the past. Return keeps 48 h.
+    const seeded = await page.evaluate(() => ({
+      date: document.querySelector('input[type="date"]').value, time: document.querySelector('#hero-start-time').value,
+      endDate: document.querySelectorAll('input[type="date"]')[1].value, endTime: document.querySelector('#hero-end-time').value,
+      min: document.querySelector('input[type="date"]').min, now: Date.now(),
+    }));
+    const slotAt = ms => { const lead = Math.floor((ms + 3600000) / 60000) * 60000; return new Date(Math.ceil(lead / 300000) * 300000); };
+    // The clock may have crossed a 5-min mark between seeding and reading: accept the previous slot too.
+    const expectedSlots = [slotAt(seeded.now), slotAt(seeded.now - 300000)].map(d => `${d.toISOString().slice(0, 10)} ${d.toISOString().slice(11, 16)}`);
+    assert.ok(expectedSlots.includes(`${seeded.date} ${seeded.time}`), `default pickup ${seeded.date} ${seeded.time} ∈ ${expectedSlots.join(' | ')}`);
+    assert.equal(seeded.endTime, seeded.time, 'return mirrors the pickup time');
+    assert.equal((Date.parse(seeded.endDate) - Date.parse(seeded.date)) / 86400000, 2, 'return date = pickup + 2 days');
+    assert.equal(seeded.min, new Date().toISOString().slice(0, 10), 'date min = UTC today');
     // Empty text drafts disable Next without altering the shared fields' state semantics.
     await page.focus('#hero-start-time');
     await page.keyboard.down('Control'); await page.keyboard.press('A'); await page.keyboard.up('Control');
@@ -108,8 +141,8 @@ try {
     assert.equal(await page.$eval('.booking-onboarding__stepper li:nth-child(2)', el => el.getAttribute('aria-current')), 'step');
     await page.keyboard.press('Tab');
     assert.equal(await page.$eval(next, el => el.disabled), false, 'existing blur restoration re-enables Next');
-    // The existing API rejects departures before now (date-only means 10:00 UTC).
-    // Use a future departure instead of changing that business rule.
+    // A departure a few days ahead keeps the duration / ordering checks below independent
+    // of the clock (same-day departures are accepted since the API checks the real pickup time).
     const future = new Date(Date.now() + 3 * 86400000);
     await page.focus('#hero-start-date');
     await page.keyboard.down('Control'); await page.keyboard.press('A'); await page.keyboard.up('Control');
@@ -148,6 +181,7 @@ try {
     assert.equal(params.get('pickup'), pickup);
     assert.equal(params.get('dropoff'), dropoff);
     assert.equal(params.has('startDate') && params.has('endDate'), true);
+    assert.match(params.get('startTime'), /^\d{2}:\d{2}$/, 'search carries the chosen pickup time (Morocco time)');
     await page.waitForSelector(`${root} a[href^="/reservation/"]`);
     const responseData = await response.json();
     const results = () => page.$$eval(`${root} li a[href^="/reservation/"]`, els => [...new Set(els.map(el => el.getAttribute('href')))]);

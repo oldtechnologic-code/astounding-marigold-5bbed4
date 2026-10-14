@@ -53,16 +53,9 @@ export function parseFrDate(text: string): string | null {
   return `${y}-${pad2(m)}-${pad2(d)}`;
 }
 
-/**
- * Heure locale courante au format "HH:MM" (24 h) — celle du VISITEUR, pas
- * celle du serveur (qui tourne en UTC). Sert à pré-remplir les champs
- * « heure » des formulaires avec l'heure exacte d'ouverture, côté client
- * uniquement (jamais pendant le rendu, sinon erreur d'hydratation).
- * `now` est injectable pour tester à horloge simulée.
- */
-export function nowTime24h(now = new Date()): string {
-  return `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
-}
+/* Le pré-remplissage des heures des formulaires ne lit plus l'horloge
+   locale de l'appareil : voir `defaultPickupSlot()` dans lib/morocco-time.ts
+   (heure du Maroc = UTC, maintenant + 60 min arrondies aux 5 min). */
 
 /** "2026-09-20" → "20/09/2026" (chaîne vide inchangée). */
 export function formatFrDate(iso: string): string {

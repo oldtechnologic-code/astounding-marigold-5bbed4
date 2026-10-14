@@ -34,7 +34,13 @@ import {
   FIRST_BOOKING_MIN_DAYS,
   meetsFirstBookingDuration,
 } from "@/lib/first-reservation";
-import { nowTime24h } from "@/lib/fr-datetime";
+import {
+  addCalendarDays,
+  defaultPickupSlot,
+  isoToMoroccoDateTime,
+  moroccoDate,
+  moroccoDateTimeToISO,
+} from "@/lib/morocco-time";
 import { vehicleOptions, locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
@@ -51,19 +57,12 @@ function optionLabel(id: string, t: any): string {
   return t?.booking?.optionLabels?.[id] ?? (opt ? opt.label : id);
 }
 
-function buildISO(date: string, time: string) {
-  return new Date(`${date}T${time}`).toISOString();
-}
-
-function addDays(date: Date, n: number): Date {
-  const d = new Date(date);
-  d.setDate(d.getDate() + n);
-  return d;
-}
-
-function toDateInput(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
+/* TOUTES les dates du formulaire sont en HEURE DU MAROC (= UTC, voir
+   lib/morocco-time.ts) : l'instant envoyé à l'API vient de Date.UTC, jamais
+   du fuseau de l'appareil — un touriste dont le téléphone est resté à
+   l'heure française réserve bien à l'heure qu'il a saisie. */
+const buildISO = moroccoDateTimeToISO;
+const addDays = addCalendarDays;
 
 /** Récapitulatifs : jj/mm/aaaa, comme le reste de l'interface. */
 function formatDateDisplay(dateStr: string): string {
@@ -90,8 +89,10 @@ export function BookingForm({
   const router = useRouter();
   const locations = t.booking.pickupLocations;
 
-  const [startDate, setStartDate] = useState(toDateInput(new Date()));
-  const [endDate, setEndDate] = useState(toDateInput(addDays(new Date(), 2)));
+  /* Graines neutres (date du jour, « 09:00 »), identiques au rendu serveur :
+     la prise en charge réelle est posée côté client, au montage (plus bas). */
+  const [startDate, setStartDate] = useState(() => moroccoDate());
+  const [endDate, setEndDate] = useState(() => addDays(moroccoDate(), 2));
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("09:00");
   const [pickup, setPickup] = useState(preset?.pickup || locationAt(locations, DEFAULT_PICKUP_INDEX));
@@ -135,35 +136,38 @@ export function BookingForm({
   const [stepDir, setStepDir] = useState<"forward" | "back">("forward");
   const [maxVisited, setMaxVisited] = useState(0);
 
+  /* Preset transmis par la recherche d'accueil (?start=…&end=…, instants
+     ISO) : relu en heure du Maroc — la même heure que celle affichée dans
+     le widget du héros, quel que soit le fuseau du téléphone. */
   useEffect(() => {
-    if (preset?.start) {
-      const d = new Date(preset.start);
-      setStartDate(toDateInput(d));
-      setStartTime(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
+    const start = preset?.start ? isoToMoroccoDateTime(preset.start) : null;
+    if (start) {
+      setStartDate(start.date);
+      setStartTime(start.time);
     }
-    if (preset?.end) {
-      const d = new Date(preset.end);
-      setEndDate(toDateInput(d));
-      setEndTime(`${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`);
+    const end = preset?.end ? isoToMoroccoDateTime(preset.end) : null;
+    if (end) {
+      setEndDate(end.date);
+      setEndTime(end.time);
     }
   }, [preset?.start, preset?.end]);
 
-  /* HEURE RÉELLE DU VISITEUR — semée une seule fois, à l'ouverture du
-     formulaire (donc côté navigateur seulement). Les initialiseurs de
-     useState restent à « 09:00 », valeur neutre identique au rendu
-     serveur : le serveur tourne en UTC et une heure calculée pendant le
-     rendu produirait un HTML différent du premier rendu client (erreur
-     d'hydratation). Départ et retour portent la même heure : avec la
-     date de retour à J+2, la période proposée fait exactement 48 h.
-     Un preset (?start=…&end=…) garde la priorité et n'est jamais
-     écrasé ; une heure déjà modifiée par le visiteur (touched) non
-     plus ; et l'heure ne suit pas l'horloge — elle est figée à
-     l'ouverture, aucun re-rendu ne la fait avancer. */
+  /* PRISE EN CHARGE PAR DÉFAUT — `defaultPickupSlot()` (lib/morocco-time.ts) :
+     maintenant + 60 min, secondes à zéro, arrondie aux 5 minutes
+     supérieures, en heure du Maroc (= UTC), date et heure du même instant.
+     Semée une seule fois, au montage (donc côté navigateur seulement) :
+     les initialiseurs de useState restent neutres et identiques au rendu
+     serveur (pas d'écart d'hydratation, pas de valeur figée par le cache).
+     Le retour garde 48 h : même heure, date à J+2. Un preset
+     (?start=…&end=…) garde la priorité et n'est jamais écrasé ; une
+     valeur déjà modifiée par le visiteur (touched) non plus. */
   useEffect(() => {
     if (preset?.start || preset?.end) return;
-    const now = nowTime24h();
-    setStartTime((v) => (touched.startTime ? v : now));
-    setEndTime((v) => (touched.endTime ? v : now));
+    const slot = defaultPickupSlot();
+    setStartDate((v) => (touched.startDate ? v : slot.date));
+    setStartTime((v) => (touched.startTime ? v : slot.time));
+    setEndDate((v) => (touched.endDate ? v : addDays(slot.date, 2)));
+    setEndTime((v) => (touched.endTime ? v : slot.time));
     // Dépendances vides volontaires : graine posée UNE fois au montage,
     // « touched » étant lu tel qu'à l'ouverture (il est alors vide).
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -360,7 +364,8 @@ export function BookingForm({
         )
       : null;
 
-  const today = toDateInput(new Date());
+  /* `min` du champ date : la date du jour au Maroc (= date UTC). */
+  const today = moroccoDate();
   const lastStep = WIZARD_STEPS.length - 1;
 
   return (

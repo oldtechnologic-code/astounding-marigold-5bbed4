@@ -13,7 +13,15 @@ import {
   AlertCircle,
 } from "lucide-react";
 import { cn, vehicleSlug } from "@/lib/utils";
-import { nowTime24h } from "@/lib/fr-datetime";
+import {
+  addCalendarDays,
+  calendarDaysBetween,
+  defaultPickupSlot,
+  isPickupInPast,
+  moroccoDate,
+  moroccoDateTimeToISO,
+} from "@/lib/morocco-time";
+import { RENTAL_PAST_ERROR } from "@/lib/validation";
 import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/content";
 import {
   PICKUP_PRESET_EVENT,
@@ -91,23 +99,21 @@ function formatDay(dateStr: string): string {
   return d && m && y ? `${d}/${m}/${y}` : dateStr;
 }
 
-function toDateInput(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-}
+/* TOUTES les dates du widget sont en HEURE DU MAROC (= UTC, voir
+   lib/morocco-time.ts) : rien ne lit le fuseau de l'appareil. */
+const addDays = addCalendarDays;
 
-function addDays(dateStr: string, n: number): string {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  return toDateInput(new Date(Date.UTC(y, m - 1, d + n)));
-}
-
+/** Date du jour au Maroc (`AAAA-MM-JJ`) — `min` du champ date, graine neutre des champs. */
 function todayInput(): string {
-  return toDateInput(new Date());
+  return moroccoDate();
 }
 
-function dateTimeToISO(dateStr: string, timeStr: string): string {
-  const [y, m, d] = dateStr.split("-").map(Number);
-  const [hh, mm] = timeStr.split(":").map(Number);
-  return new Date(y, m - 1, d, hh || 0, mm || 0).toISOString();
+/** Date + heure choisies → instant ISO (Date.UTC, jamais new Date(a, m, j, h, min)). */
+const dateTimeToISO = moroccoDateTimeToISO;
+
+/** Message « dans le passé » si la prise en charge choisie est déjà passée, sinon `null`. */
+function pastPickupError(startDate: string, startTime: string): string | null {
+  return startDate && startTime && isPickupInPast(startDate, startTime) ? RENTAL_PAST_ERROR : null;
 }
 
 type SearchState =
@@ -121,6 +127,9 @@ export function FleetSearchForm() {
   const copy = t.booking.onboarding;
   const locations = t.booking.pickupLocations;
 
+  /* Graines NEUTRES et déterministes (date du jour, « 09:00 ») : identiques
+     au rendu serveur, elles n'ont qu'un rôle de placeholder — la prise en
+     charge réelle est calculée côté client, au montage (voir plus bas). */
   const [startDate, setStartDate] = useState(todayInput);
   const [endDate, setEndDate] = useState(() => addDays(todayInput(), 2));
   const [startTime, setStartTime] = useState("09:00");
@@ -130,6 +139,12 @@ export function FleetSearchForm() {
   const [state, setState] = useState<SearchState>({ kind: "idle" });
   const [notice, setNotice] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  /* Champs MODIFIÉS par le visiteur lui-même (saisie ou sélecteur natif) —
+     distinct de `touched`, qui se pose aussi au simple blur. Seule une
+     valeur jamais modifiée peut être recalculée automatiquement. */
+  const edited = useRef({ startDate: false, startTime: false, endDate: false, endTime: false });
+  /** Première graine posée (montage) — ensuite, seul le retour sur l'étape 2 recalcule. */
+  const seeded = useRef(false);
   // UI-only draft tracking: DateField/TimeField retain their existing parsing
   // and restore-on-blur behavior. An empty visible draft disables navigation
   // without replacing the validated date/time in booking state.
@@ -180,27 +195,44 @@ export function FleetSearchForm() {
     if (startDate && endDate && startDate === endDate && startTime && endTime && endTime <= startTime) {
       e.endTime = copy.errors.timeOrder;
     }
+    /* Prise en charge déjà passée : l'instant choisi (Date.UTC, heure du
+       Maroc) est comparé à Date.now(). Le message est celui que l'API
+       renvoyait déjà — il n'apparaît plus que pour une heure RÉELLEMENT
+       passée (goNext/runSearch refont ce contrôle à l'instant du clic). */
+    const past = pastPickupError(startDate, startTime);
+    if (past) e.startTime = past;
     return e;
   }, [pickup, dropoff, startDate, endDate, startTime, endTime, copy.errors]);
 
-  /* HEURE RÉELLE DU VISITEUR — semée une seule fois, à l'ouverture du
-     formulaire (donc côté navigateur seulement). Les initialiseurs de
-     useState restent à « 09:00 », valeur neutre identique au rendu
-     serveur : le serveur tourne en UTC et une heure calculée pendant le
-     rendu produirait un HTML différent du premier rendu client (erreur
-     d'hydratation). Départ et retour portent la même heure : avec la
-     date de retour à J+2, la période proposée fait exactement 48 h.
-     Une heure déjà modifiée par le visiteur (touched) n'est jamais
-     écrasée, et l'heure ne suit pas l'horloge — elle est figée à
-     l'ouverture, aucun re-rendu ne la fait avancer. */
+  /* PRISE EN CHARGE PAR DÉFAUT — `defaultPickupSlot()` : maintenant + 60 min,
+     secondes à zéro, arrondie aux 5 minutes supérieures (13:29 → 14:30), en
+     HEURE DU MAROC (= UTC, lib/morocco-time.ts), sans jamais lire le fuseau
+     de l'appareil. Date et heure sortent du même instant : passé minuit, la
+     date passe au lendemain.
+     Calcul CÔTÉ CLIENT uniquement, dans cet effet (jamais au rendu serveur
+     ni au build : la page est mise en cache 60 s et une valeur rendue côté
+     serveur serait à la fois périmée et source d'écart d'hydratation).
+     Il tourne au montage, puis à chaque arrivée sur l'étape « Dates &
+     horaires », TANT QUE le visiteur n'a pas modifié lui-même la date ou
+     l'heure de prise en charge — une valeur qu'il a saisie n'est jamais
+     écrasée. Le retour garde la durée en cours (48 h par défaut, ou la
+     durée choisie) : il se décale avec la prise en charge, sauf si le
+     visiteur l'a lui-même fixé. */
   useEffect(() => {
-    const now = nowTime24h();
-    setStartTime((v) => (touched.startTime ? v : now));
-    setEndTime((v) => (touched.endTime ? v : now));
-    // Dépendances vides volontaires : graine posée UNE fois au montage,
-    // « touched » étant lu tel qu'à l'ouverture (il est alors vide).
+    if (seeded.current && step !== 1) return; // montage, puis chaque arrivée sur « Dates & horaires »
+    seeded.current = true;
+    if (edited.current.startDate || edited.current.startTime) return;
+    const slot = defaultPickupSlot();
+    const shiftDays = calendarDaysBetween(startDate, slot.date);
+    setStartDate(slot.date);
+    setStartTime(slot.time);
+    if (!edited.current.endDate && shiftDays !== 0) setEndDate(addDays(endDate, shiftDays));
+    if (!edited.current.endTime) setEndTime(slot.time);
+    // Dépendances volontairement limitées à l'étape : les dates sont lues
+    // telles qu'au changement d'étape, l'effet ne doit pas se relancer à
+    // chaque saisie (il écraserait ce que le visiteur vient de taper).
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [step]);
 
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
@@ -238,6 +270,13 @@ export function FleetSearchForm() {
       setNotice(t.booking.errorDates);
       return;
     }
+    /* Contrôle « dans le passé » refait à l'instant du clic (Date.now()),
+       pas à la dernière saisie : le visiteur a pu laisser l'onglet ouvert. */
+    const past = pastPickupError(startDate, startTime);
+    if (past) {
+      setNotice(past);
+      return;
+    }
     setNotice(null);
     const token = ++tokenRef.current;
     abortRef.current?.abort();
@@ -245,7 +284,9 @@ export function FleetSearchForm() {
     abortRef.current = ctrl;
 
     setState({ kind: "loading" });
-    const params = new URLSearchParams({ startDate, endDate, pickup, dropoff });
+    /* `startTime` (heure du Maroc) : l'API ne s'en sert que pour vérifier
+       que la prise en charge n'est pas passée ; la période reste calendaire. */
+    const params = new URLSearchParams({ startDate, endDate, startTime, pickup, dropoff });
     try {
       const res = await fetch(`/api/public/search?${params.toString()}`, {
         cache: "no-store",
@@ -269,7 +310,7 @@ export function FleetSearchForm() {
       if (ctrl.signal.aborted || token !== tokenRef.current) return;
       setState({ kind: "error", message: t.booking.searchError });
     }
-  }, [dropoff, endDate, minEnd, pickup, startDate, errors, t.booking.errorDates, t.booking.searchError]);
+  }, [dropoff, endDate, minEnd, pickup, startDate, startTime, errors, t.booking.errorDates, t.booking.searchError]);
 
   /* Champs vérifiés à chaque étape : on n'avance pas sur une erreur. */
   const STEP_FIELDS: string[][] = [
@@ -293,7 +334,9 @@ export function FleetSearchForm() {
       for (const f of fields) next[f] = true;
       return next;
     });
-    const firstError = fields.map((f) => errors[f]).find(Boolean);
+    /* À l'instant du clic : une heure valide il y a vingt minutes peut
+       être passée maintenant (`errors` n'est recalculé qu'à la saisie). */
+    const firstError = fields.map((f) => errors[f]).find(Boolean) ?? (step === 1 ? pastPickupError(startDate, startTime) : null);
     if (firstError) {
       setNotice(firstError);
       return;
@@ -425,7 +468,7 @@ export function FleetSearchForm() {
                           value={group.date}
                           onDraftEmptyChange={(empty) => setEmptyDrafts((prev) => ({ ...prev, [`${group.key}Date`]: empty }))}
                           min={group.min}
-                          onChange={(v) => { group.setDate(v); setTouched((p) => ({ ...p, [`${group.key}Date`]: true })); }}
+                          onChange={(v) => { edited.current[`${group.key}Date`] = true; group.setDate(v); setTouched((p) => ({ ...p, [`${group.key}Date`]: true })); }}
                           onBlur={() => setTouched((p) => ({ ...p, [`${group.key}Date`]: true }))}
                           aria-label={group.dateLabel}
                           aria-invalid={!!errors[`${group.key}Date`] && touched[`${group.key}Date`]}
@@ -440,7 +483,7 @@ export function FleetSearchForm() {
                           value={group.time}
                           onDraftEmptyChange={(empty) => setEmptyDrafts((prev) => ({ ...prev, [`${group.key}Time`]: empty }))}
                           step={900}
-                          onChange={(v) => { group.setTime(v); setTouched((p) => ({ ...p, [`${group.key}Time`]: true })); }}
+                          onChange={(v) => { edited.current[`${group.key}Time`] = true; group.setTime(v); setTouched((p) => ({ ...p, [`${group.key}Time`]: true })); }}
                           onBlur={() => setTouched((p) => ({ ...p, [`${group.key}Time`]: true }))}
                           aria-label={group.timeLabel}
                           aria-invalid={!!errors[`${group.key}Time`] && touched[`${group.key}Time`]}
