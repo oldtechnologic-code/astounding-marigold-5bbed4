@@ -1,0 +1,38 @@
+[
+  {
+    "file": "375-fr-vehicule-1.png",
+    "vehicle": "HYUNDAI Tucson",
+    "natural": "217×145",
+    "focal": "38% 58%"
+  },
+  {
+    "file": "375-fr-vehicule-2.png",
+    "vehicle": "Peugeot 308",
+    "natural": "217×119",
+    "focal": "34% 55%"
+  },
+  {
+    "file": "375-fr-vehicule-3.png",
+    "vehicle": "PEUGEOT  208",
+    "natural": "217×163",
+    "focal": "62% 55%"
+  },
+  {
+    "file": "375-fr-vehicule-4.png",
+    "vehicle": "PEUGEOT  208",
+    "natural": "217×163",
+    "focal": "62% 55%"
+  },
+  {
+    "file": "375-fr-vehicule-5.png",
+    "vehicle": "SEAT ATECA",
+    "natural": "217×145",
+    "focal": "40% 58%"
+  },
+  {
+    "file": "375-fr-vehicule-6.png",
+    "vehicle": "SEAT ATECA",
+    "natural": "217×145",
+    "focal": "40% 58%"
+  }
+]

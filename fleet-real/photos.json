@@ -1,0 +1,11 @@
+{
+  "_note": "Correspondance ID de véhicule → photo de la flotte réelle, pour la page de vérification /fleet-test?source=real (jamais servie hors développement) et pour les scripts de capture. Les mêmes clichés sont servis depuis public/fleet-real/.",
+  "photos": {
+    "cmtp4mh77000jr0xhmu28bzzo": "/fleet-real/tucson.jpg",
+    "cmtp4mh78000lr0xhogjdvejk": "/fleet-real/peugeot-308.jpg",
+    "cmtp4mh76000hr0xh9oyhttto": "/fleet-real/peugeot-208-2024.jpg",
+    "cmuc375cg0003jt04dsgom8p1": "/fleet-real/peugeot-208-2026.jpg",
+    "cmtp4mh75000fr0xhxvbimgf9": "/fleet-real/seat-ateca-2026.jpg",
+    "cmtp4mh7f000xr0xhk814k549": "/fleet-real/seat-ateca-2025.jpg"
+  }
+}

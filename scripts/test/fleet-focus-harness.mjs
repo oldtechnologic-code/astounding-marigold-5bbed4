@@ -17,7 +17,7 @@
  * portrait 2160×3840) SANS toucher aux données du site.
  */
 
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import chromium, { inflate } from "@sparticuz/chromium";
@@ -32,19 +32,22 @@ export const RAIL = `.fleet-rail, .fleet-section [aria-roledescription="carousel
 /** Images des slides du nouveau carrousel. */
 export const RAIL_IMG = `.fleet-rail img`;
 
-/** Photos injectées dans la flotte de démonstration (10 véhicules disponibles). */
-const PHOTOS = [
-  "/flotte/flotte-2026-a.jpg",
-  "/flotte/flotte-2026-b.jpg",
-  "/flotte/flotte-2026-c.jpg",
-  "/veh-mercedes-classe-c.jpg",
-  "/veh-bmw-serie-5.jpg",
-  "/hero-livraison-208.jpg",
-  "/hero-arche-208-corsa.jpg",
-  "/hero-candidate-01.jpg",
-  "/thecar.jpg",
-  "/hero-candidate-03.jpg",
-];
+/**
+ * PHOTOS DE LA FLOTTE RÉELLE — les mêmes clichés que la base Supabase de
+ * production, rapatriés dans `fleet-real/` puis servis depuis
+ * `public/fleet-real/` (l'optimiseur d'images de Next ne sert que ce qui
+ * vit sous `public/`). La correspondance se fait par IDENTIFIANT de
+ * véhicule, jamais par position : une photo ne peut pas glisser d'un
+ * véhicule à l'autre.
+ */
+const PHOTO_BY_VEHICLE_ID = {
+  cmtp4mh77000jr0xhmu28bzzo: "/fleet-real/tucson.jpg",            // HYUNDAI Tucson 2026
+  cmtp4mh78000lr0xhogjdvejk: "/fleet-real/peugeot-308.jpg",       // Peugeot 308 2024
+  cmtp4mh76000hr0xh9oyhttto: "/fleet-real/peugeot-208-2024.jpg",  // PEUGEOT 208 2024
+  cmuc375cg0003jt04dsgom8p1: "/fleet-real/peugeot-208-2026.jpg",  // PEUGEOT 208 2026
+  cmtp4mh75000fr0xhxvbimgf9: "/fleet-real/seat-ateca-2026.jpg",   // SEAT ATECA 2026
+  cmtp4mh7f000xr0xhk814k549: "/fleet-real/seat-ateca-2025.jpg",   // SEAT ATECA 2025
+};
 
 async function ensureChromium() {
   const bin = join(tmpdir(), "chromium");
@@ -72,14 +75,15 @@ export async function launchBrowser() {
  * mise en scène).
  */
 export async function demoFleetWithPhotos() {
-  const response = await fetch(`${BASE_URL}/api/public/vehicles`);
-  const vehicles = await response.json();
-  let photo = 0;
-  return vehicles.map((vehicle) =>
-    vehicle.status === "available"
-      ? { ...vehicle, imageUrl: PHOTOS[photo++ % PHOTOS.length] }
-      : vehicle,
-  );
+  /* FLOTTE RÉELLE rapatriée dans `fleet-real/` (la base Supabase de
+     production n'est pas joignable depuis le bac à sable) : 11 véhicules,
+     6 disponibles avec leur photo. La photo est posée par IDENTIFIANT de
+     véhicule — jamais par position. */
+  const real = JSON.parse(readFileSync(join(process.cwd(), "fleet-real/fleet.json"), "utf8"));
+  return real.map((vehicle) => ({
+    ...vehicle,
+    imageUrl: vehicle.imageUrl ? PHOTO_BY_VEHICLE_ID[vehicle.id] ?? null : null,
+  }));
 }
 
 /**
@@ -93,13 +97,16 @@ export async function newPage(browser, { width, height = 900, dpr = 1, rtl = fal
      navigateur, or `arc_lang` (localStorage + cookie) est la vraie clé de
      langue du site — une page arabe ne doit pas fuir vers la suivante.
      On repart donc d'un stockage vierge à chaque document. */
-  await page.evaluateOnNewDocument(() => {
+  await page.deleteCookie({ name: "arc_lang", url: BASE_URL }).catch(() => {});
+  await page.goto(BASE_URL, { waitUntil: "domcontentloaded" }).catch(() => {});
+  await page.evaluate(() => {
     try {
       window.localStorage.removeItem("arc_lang");
     } catch {
       /* stockage indisponible */
     }
   });
+  await page.deleteCookie({ name: "arc_lang", url: BASE_URL }).catch(() => {});
   try {
     await page.deleteCookie({ name: "arc_lang", url: BASE_URL });
   } catch {

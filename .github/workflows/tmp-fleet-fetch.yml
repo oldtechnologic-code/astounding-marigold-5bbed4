@@ -1,0 +1,63 @@
+name: tmp-fleet-fetch
+on:
+  push:
+    paths:
+      - ".github/workflows/tmp-fleet-fetch.yml"
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the public fleet payload + photos
+        run: |
+          mkdir -p fleet-real
+          BASE="https://redcars-git-site-public-oldtechnologic-8691.vercel.app"
+          curl -sSL "$BASE/api/public/vehicles?limit=50" -o fleet-real/fleet.json
+          for pair in \
+            "tucson=cmtp4mh77000jr0xhmu28bzzo/image/1791425967744" \
+            "peugeot-308=cmtp4mh78000lr0xhogjdvejk/image/1791426200854" \
+            "peugeot-208-2024=cmtp4mh76000hr0xh9oyhttto/image/1791426143972" \
+            "peugeot-208-2026=cmuc375cg0003jt04dsgom8p1/image/1791652176300" \
+            "seat-ateca-2026=cmtp4mh75000fr0xhxvbimgf9/image/1791327058394" \
+            "seat-ateca-2025=cmtp4mh7f000xr0xhk814k549/image/1790291385051"
+          do
+            name="${pair%%=*}"
+            path="${pair#*=}"
+            curl -sSL "$BASE/api/public/vehicles/$path" -o "fleet-real/$name.orig.jpg"
+            enc=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1], safe=''))" "/api/public/vehicles/$path")
+            curl -sSL "$BASE/_next/image?url=$enc&w=750&q=82" -o "fleet-real/$name.jpg"
+          done
+          python3 - <<'PY' > fleet-real/dimensions.txt
+          import glob, struct
+          def size(path):
+              with open(path, "rb") as fh:
+                  data = fh.read()
+              i = 2
+              while i < len(data):
+                  if data[i] != 0xFF:
+                      i += 1
+                      continue
+                  marker = data[i + 1]
+                  if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                      h, w = struct.unpack(">HH", data[i + 5 : i + 9])
+                      return w, h
+                  if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7:
+                      i += 2
+                      continue
+                  length = struct.unpack(">H", data[i + 2 : i + 4])[0]
+                  i += 2 + length
+              return None
+          for path in sorted(glob.glob("fleet-real/*.jpg")):
+              print(path, size(path))
+          PY
+          cat fleet-real/dimensions.txt
+          ls -la fleet-real
+      - name: Commit the fetched bytes back to this branch
+        run: |
+          git config user.name "arena-ci"
+          git config user.email "arena-ci@users.noreply.github.com"
+          git add fleet-real
+          git commit -m "chore(ci): bytes réels de la flotte pour vérification (temporaire)" || echo "rien à committer"
+          git push
