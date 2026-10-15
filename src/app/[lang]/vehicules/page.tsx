@@ -6,7 +6,6 @@ import { ClientPageHeader } from "@/components/site/client-page-header";
 import { buildMetadata } from "@/lib/seo";
 import { dictionaries } from "@/lib/messages";
 import { toRouteLocale } from "@/lib/i18n-routing";
-import { TravelAdvisorSection } from "@/components/site/sections";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const locale = toRouteLocale((await params).lang);
@@ -33,8 +32,6 @@ export default async function FleetPage() {
           <FleetExplorer vehicles={vehicles} categories={categories} />
         </div>
       </div>
-      {/* Sélecteur voyage / personnes / priorité : déplacé depuis l'accueil. */}
-      <TravelAdvisorSection vehicles={vehicles} />
     </>
   );
 }
