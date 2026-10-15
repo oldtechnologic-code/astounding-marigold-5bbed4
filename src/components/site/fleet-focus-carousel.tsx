@@ -13,7 +13,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleImage, FUEL_LABEL, TRANS_LABEL } from "@/components/site/vehicle-card";
+import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
+import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatNumber } from "@/lib/format";
@@ -127,11 +128,11 @@ function stateOf(index: number, active: number): SlideState {
    carrousel de témoignages (testimonials-carousel.tsx), ce sont des
    nombres et des rôles, pas du contenu éditorial — aucune clé du
    dictionnaire de traduction n'est créée ni modifiée. */
-function slideLabel(index: number, total: number): string {
-  return `${index + 1} sur ${total}`;
+function slideLabel(t: Dictionary, index: number, total: number): string {
+  return fill(t.a11y.slideN, { n: index + 1, total });
 }
-function dotLabel(index: number): string {
-  return `Véhicule ${index + 1}`;
+function dotLabel(t: Dictionary, index: number): string {
+  return fill(t.a11y.vehicleN, { n: index + 1 });
 }
 
 const FleetSlide = memo(function FleetSlide({
@@ -150,17 +151,18 @@ const FleetSlide = memo(function FleetSlide({
   priority: boolean;
   onCenter: (index: number) => void;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [failed, setFailed] = useState(false);
   const isActive = state === "active";
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
   const bookable = isVehicleBookable(vehicle.status);
   const hasPhoto = !!vehicle.imageUrl && !failed;
 
+  const labels = specLabels(locale);
   const specs = [
-    TRANS_LABEL[vehicle.transmission] ?? vehicle.transmission,
-    `${vehicle.seats} places`,
-    FUEL_LABEL[vehicle.fuelType] ?? vehicle.fuelType,
+    labels.trans(vehicle.transmission),
+    labels.seats(vehicle.seats),
+    labels.fuel(vehicle.fuelType),
   ];
 
   return (
@@ -168,8 +170,8 @@ const FleetSlide = memo(function FleetSlide({
       className="fleet-slide"
       data-state={state}
       role="group"
-      aria-roledescription="diapositive"
-      aria-label={slideLabel(index, total)}
+      aria-roledescription={t.a11y.slide}
+      aria-label={slideLabel(t, index, total)}
       onClick={() => {
         /* Toucher une slide voisine la ramène au centre — sans ouvrir
            de lien (le seul lien cliquable d'une voisine est masqué). */
@@ -180,7 +182,7 @@ const FleetSlide = memo(function FleetSlide({
         {hasPhoto ? (
           <Image
             src={vehicle.imageUrl!}
-            alt={`${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} Ahmed Red Cars`}
+            alt={vehicleAlt(vehicle, locale)}
             width={480}
             height={640}
             sizes="(max-width: 899px) 58vw, 380px"
@@ -219,7 +221,7 @@ const FleetSlide = memo(function FleetSlide({
           hauteur : aucun décalage de mise en page quand une slide
           devient active. */}
       <div className="fleet-slide__details" aria-hidden={isActive ? undefined : true}>
-        <p className="fleet-slide__specs" lang="fr">
+        <p className="fleet-slide__specs" lang={labels.lang}>
           {specs.map((spec, i) => (
             <span className="fleet-slide__spec" key={spec}>
               {i > 0 && (
@@ -233,7 +235,7 @@ const FleetSlide = memo(function FleetSlide({
         </p>
         <p className="fleet-slide__price">
           <span className="fleet-slide__price-value tnum">
-            {formatNumber(vehicle.category.basePriceDay)}
+            {formatNumber(vehicle.category.basePriceDay, locale)}
           </span>
           <span className="fleet-slide__price-unit">
             {t.common.mad} {t.home.fleetCardPerDay}
@@ -429,7 +431,7 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
         <div
           className="fleet-region"
           role="region"
-          aria-roledescription="carrousel"
+          aria-roledescription={t.a11y.carousel}
           aria-label={t.home.vehiclesPhotoTitle}
           tabIndex={0}
           onKeyDown={onKeyDown}
@@ -482,7 +484,7 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
               className="fleet-rail-dot"
               data-active={index === active}
               aria-current={index === active ? "true" : undefined}
-              aria-label={dotLabel(index)}
+              aria-label={dotLabel(t, index)}
               onClick={() => centerOn(index)}
             >
               <span className="fleet-rail-dot__pill" aria-hidden="true" />

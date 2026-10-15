@@ -3,7 +3,9 @@
 // Langues : fr (par défaut), ar (RTL)
 // ============================================================
 
-export type Locale = "fr" | "ar";
+import { en } from "./messages-en";
+
+export type Locale = "fr" | "ar" | "en";
 
 export interface Dictionary {
   nav: {
@@ -713,6 +715,156 @@ export interface Dictionary {
     contactQuestion: string;
     contactText: string;
     contactCta: string;
+  };
+  // ------------------------------------------------------------
+  // Textes auparavant écrits en dur dans les composants (déplacés ici).
+  // Variables entre accolades : {n}, {total}, {phone}, {label}, {name},
+  // {category}, {price}.
+  // ------------------------------------------------------------
+  /** Pied de page. `lead` : paragraphe découpé en segments (mise en forme conservée). */
+  footer: {
+    badge: string;
+    lead: { text: string; tone?: "brand" | "strong" | "strongSemi" | "ink" }[];
+    commitments: string[];
+    conciergeTitle: string;
+    conciergeText: string;
+    conciergeCta: string;
+    mainAgency: string;
+    directBookings: string;
+    email: string;
+    serviceActive: string;
+    hours: string;
+    legal: string;
+  };
+  /** Accessibilité (aria-label, alt, placeholder) et petits libellés. */
+  a11y: {
+    carousel: string;
+    slide: string;
+    slideN: string;
+    heroImages: string;
+    heroImageN: string;
+    mainNav: string;
+    closeMenu: string;
+    callAgency: string;
+    callNumber: string;
+    removeFilter: string;
+    vehicleN: string;
+    specs: string;
+    vehicleAlt: string;
+    logoAlt: string;
+    reservationHeroAlt: string;
+    datePlaceholder: string;
+  };
+  /** Carrousel d'avis. */
+  testimonialsUi: {
+    region: string;
+    choose: string;
+    itemN: string;
+    prev: string;
+    next: string;
+    stars: string;
+    source: string;
+    verified: string;
+    quoteOpen: string;
+    quoteClose: string;
+  };
+  /** Accueil : note, sélection Peugeot, horaires. */
+  homeExtra: {
+    ratingAria: string;
+    ratingCount: string;
+    selectionKicker: string;
+    selectionAlt: string;
+    fromPricePerDay: string;
+    hoursValue: string;
+  };
+  /** Formulaire de réservation détaillé (/reservation/[slug]). */
+  bookingForm: {
+    stepLocations: string;
+    pickupRequired: string;
+    dropoffRequired: string;
+    stepDates: string;
+    liveAvailability: string;
+    startDateShort: string;
+    startTimeShort: string;
+    endDateShort: string;
+    endTimeShort: string;
+    chosenVehicle: string;
+    yourChoice: string;
+    dailyRate: string;
+    ht: string;
+    dayShort: string;
+    requiredFields: string;
+    identity: string;
+    contactGroup: string;
+    email: string;
+    emailPh: string;
+    /** Valeurs pré-remplies (modifiables) : pays du permis et nationalité. */
+    defaultLicenseCountry: string;
+    defaultNationality: string;
+    documents: string;
+    message: string;
+    finalConfirmation: string;
+    finalCheck: string;
+    pickupShort: string;
+    returnShort: string;
+    securePayment: string;
+    formNav: string;
+    selected: string;
+    priceSummary: string;
+    dailyRateHT: string;
+    vat: string;
+    deposit: string;
+    noHiddenFees: string;
+    finalSummary: string;
+    pickupLabel: string;
+    returnLabel: string;
+    vehicleLabel: string;
+    guarantees: string[];
+    errors: { firstName: string; lastName: string; phone: string; timeOrder: string };
+    optionDescriptions: Record<string, string>;
+  };
+  /** Erreurs réseau / serveur affichées dans les formulaires (FR : message du serveur inchangé). */
+  errors: {
+    network: string;
+    generic: string;
+    send: string;
+    tooManyRequests: string;
+    invalidRequest: string;
+    serviceUnavailable: string;
+    notFound: string;
+    blacklisted: string;
+  };
+  /** Page 404. */
+  notFound: { kicker: string; title: string; text: string; home: string; fleet: string };
+  /** Page de signature : états d'erreur + libellé TVA. */
+  signaturePage: {
+    tooManyTitle: string;
+    tooManyText: string;
+    unavailableTitle: string;
+    unavailableText: string;
+    invalidTitle: string;
+    invalidText: string;
+    contactAgency: string;
+    vat: string;
+  };
+  /** Données de la base (catégories, couleurs) : libellé affiché par langue, repli sur la valeur d'origine. */
+  vehicleData: { categories: Record<string, string>; colors: Record<string, string> };
+  /** Référencement : titres, descriptions et mots-clés par page (balises title, meta, Open Graph). */
+  seo: {
+    siteTitleSuffix: string;
+    siteDescription: string;
+    ogDescription: string;
+    keywords: string[];
+    about: { title: string; description: string };
+    contact: { title: string; description: string };
+    faq: { title: string; description: string };
+    legal: { title: string; description: string };
+    services: { title: string; description: string };
+    fleet: { title: string; description: string };
+    vehicle: { title: string; description: string; fallbackTitle: string; jsonLdDescription: string };
+    reservation: { title: string; description: string; fallbackTitle: string };
+    confirmation: { title: string; description: string };
+    signature: { title: string; description: string };
   };
 }
 
@@ -1540,6 +1692,227 @@ export const fr: Dictionary = {
       "L'équipe Ahmed Red Cars reste à votre disposition pour toute précision relative aux informations publiées sur cette page.",
     contactCta: "Nous contacter",
   },
+
+  // ------------------------------------------------------------
+  // Textes auparavant écrits en dur dans les composants.
+  // ------------------------------------------------------------
+  footer: {
+    badge: "Location de voitures premium au Maroc",
+    lead: [
+      { text: "Ahmed Red Cars", tone: "brand" },
+      { text: " vous garantit l'excellence de la location automobile au " },
+      { text: "Maroc", tone: "strong" },
+      { text: ". Profitez d'une " },
+      { text: "flotte récente et soignée", tone: "ink" },
+      { text: ", d'une réservation instantanée sans intermédiaire, d'une " },
+      { text: "transparence tarifaire absolue", tone: "strongSemi" },
+      { text: " et d'un accueil personnalisé à Casablanca, Rabat et dans les principaux aéroports du Royaume." },
+    ],
+    commitments: [
+      "Contrat clair, caution indiquée à l'avance",
+      "Livraison VIP aéroport & hôtel",
+      "Prix TTC (TVA 20 % incluse)",
+      "Assistance & conciergerie 7j/7",
+    ],
+    conciergeTitle: "Conciergerie WhatsApp",
+    conciergeText: "Scannez le QR code ou écrivez-nous directement",
+    conciergeCta: "Discuter sur WhatsApp →",
+    mainAgency: "Agence principale",
+    directBookings: "Réservations directes",
+    email: "Courriel",
+    serviceActive: "Service actif 7j/7",
+    hours: "8h00 – 20h00",
+    legal: "Mentions légales",
+  },
+  a11y: {
+    carousel: "carrousel",
+    slide: "diapositive",
+    slideN: "{n} sur {total}",
+    heroImages: "Visuels du héros",
+    heroImageN: "Visuel {n} sur {total}",
+    mainNav: "Navigation principale",
+    closeMenu: "Fermer le menu",
+    callAgency: "Appeler l'agence",
+    callNumber: "Appeler {phone}",
+    removeFilter: "{label} — retirer",
+    vehicleN: "Véhicule {n}",
+    specs: "Caractéristiques",
+    vehicleAlt: "{name} — location {category} Ahmed Red Cars",
+    logoAlt: "Ahmed Red Cars — logo voiture rouge",
+    reservationHeroAlt: "Supercar au crépuscule sur une route mouillée — flotte premium Ahmed Red Cars",
+    datePlaceholder: "JJ/MM/AAAA",
+  },
+  testimonialsUi: {
+    region: "Témoignages clients",
+    choose: "Choisir un témoignage",
+    itemN: "Témoignage {n} sur {total}",
+    prev: "Témoignage précédent",
+    next: "Témoignage suivant",
+    stars: "5 étoiles sur 5",
+    source: "Avis Google",
+    verified: "Vérifié",
+    quoteOpen: "« ",
+    quoteClose: " »",
+  },
+  homeExtra: {
+    ratingAria: "Note de 4,8 sur 5, plus de 250 avis",
+    ratingCount: "250+ avis",
+    selectionKicker: "NOTRE SÉLECTION",
+    selectionAlt: "Peugeot 208 2026 noire, vue de profil",
+    fromPricePerDay: "À partir de {price} MAD / jour",
+    hoursValue: "8h – 20h",
+  },
+  bookingForm: {
+    stepLocations: "Lieux de prise et restitution",
+    pickupRequired: "Lieu de prise en charge *",
+    dropoffRequired: "Lieu de restitution *",
+    stepDates: "Dates et horaires",
+    liveAvailability: "Disponibilité en direct",
+    startDateShort: "Date de prise *",
+    startTimeShort: "Heure de prise *",
+    endDateShort: "Date de retour *",
+    endTimeShort: "Heure de retour *",
+    chosenVehicle: "Véhicule choisi",
+    yourChoice: "Votre choix",
+    dailyRate: "Tarif journalier",
+    ht: "HT",
+    dayShort: "j",
+    requiredFields: "Champs * obligatoires",
+    identity: "Identité",
+    contactGroup: "Contact",
+    email: "Email",
+    emailPh: "vous@email.com",
+    defaultLicenseCountry: "Maroc",
+    defaultNationality: "Marocaine",
+    documents: "Documents",
+    message: "Message",
+    finalConfirmation: "Confirmation finale",
+    finalCheck: "Vérifiez votre récapitulatif avant de confirmer. Aucun frais caché.",
+    pickupShort: "Prise",
+    returnShort: "Retour",
+    securePayment: "Paiement sécurisé · TVA 20 % détaillée · Aucun frais caché",
+    formNav: "Navigation du formulaire",
+    selected: "Sélectionné",
+    priceSummary: "Récapitulatif prix",
+    dailyRateHT: "Tarif journalier HT",
+    vat: "TVA",
+    deposit: "Caution",
+    noHiddenFees: "Aucun frais caché",
+    finalSummary: "Résumé final",
+    pickupLabel: "Prise:",
+    returnLabel: "Retour:",
+    vehicleLabel: "Véhicule:",
+    guarantees: [
+      "TVA 20 % détaillée, tarif transparent",
+      "Annulation libre 24h",
+      "Assistance routière 7j/7",
+    ],
+    errors: {
+      firstName: "Veuillez renseigner votre prénom.",
+      lastName: "Veuillez renseigner votre nom.",
+      phone: "Veuillez renseigner votre numéro de téléphone.",
+      timeOrder: "L'heure de restitution doit être après l'heure de prise en charge.",
+    },
+    optionDescriptions: {
+      gps: "Système de navigation",
+      baby_seat: "Siège bébé sécurisé homologué",
+      additional_driver: "Second conducteur autorisé",
+      unlimited_km: "Sans limite de kilométrage",
+      full_insurance: "Franchise réduite, couverture étendue",
+      airport_pickup: "Prise en charge à l'aéroport",
+      roof_box: "Espace de chargement supplémentaire",
+    },
+  },
+  errors: {
+    network: "Erreur de connexion. Réessayez.",
+    generic: "Une erreur est survenue. Réessayez.",
+    send: "Erreur lors de l'envoi. Réessayez.",
+    tooManyRequests: "Trop de requêtes. Réessayez dans quelques instants.",
+    invalidRequest: "Champs manquants ou invalides",
+    serviceUnavailable: "Service de réservation temporairement indisponible. Réessayez dans quelques minutes.",
+    notFound: "Véhicule introuvable",
+    blacklisted: "Cette demande ne peut pas être finalisée en ligne. Contactez l'agence.",
+  },
+  notFound: {
+    kicker: "Erreur 404",
+    title: "Page introuvable",
+    text: "La page que vous cherchez n'existe pas ou a été déplacée.",
+    home: "Retour à l'accueil",
+    fleet: "Voir la flotte",
+  },
+  signaturePage: {
+    tooManyTitle: "Trop de requêtes",
+    tooManyText: "Veuillez patienter quelques instants avant de réessayer.",
+    unavailableTitle: "Service indisponible",
+    unavailableText: "Le service de signature est temporairement indisponible. Contactez l'agence.",
+    invalidTitle: "Lien invalide",
+    invalidText: "Ce lien de signature est invalide ou a expiré. Contactez l'agence pour recevoir un nouveau lien.",
+    contactAgency: "Contacter l'agence",
+    vat: "TVA",
+  },
+  vehicleData: {
+    categories: {
+      "Citadine": "Citadine",
+      "Berline": "Berline",
+      "SUV": "SUV",
+      "Premium": "Premium",
+      "Utilitaire": "Utilitaire",
+      "Économique": "Économique",
+      "Compacte": "Compacte",
+      "Monospace": "Monospace",
+      "Luxe": "Luxe",
+      "4x4": "4x4",
+    },
+    colors: {
+      "noir": "Noir",
+      "noire": "Noire",
+      "blanc": "Blanc",
+      "blanche": "Blanche",
+      "blanc alpin": "Blanc alpin",
+      "gris": "Gris",
+      "grise": "Grise",
+      "gris métallisé": "Gris métallisé",
+      "bleu nuit": "Bleu nuit",
+      "bleu": "Bleu",
+      "bleue": "Bleue",
+      "rouge": "Rouge",
+      "argent": "Argent",
+      "argenté": "Argenté",
+      "argentée": "Argentée",
+      "beige": "Beige",
+      "marron": "Marron",
+      "vert": "Vert",
+      "verte": "Verte",
+      "orange": "Orange",
+      "jaune": "Jaune",
+      "bordeaux": "Bordeaux",
+    },
+  },
+  seo: {
+    siteTitleSuffix: "Location de voitures au Maroc",
+    siteDescription: "Ahmed Red Cars, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Prix TTC (TVA 20 % incluse).",
+    ogDescription: "Réservez en ligne votre véhicule premium auprès d'Ahmed Red Cars : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
+    keywords: ["location voiture Maroc", "location voiture Casablanca", "location voiture Rabat", "agence location voiture", "rent a car maroc", "location voiture économique", "location SUV maroc", "location voiture premium maroc", "Ahmed Red Cars"],
+    about: { title: "À propos de notre agence", description: "Ahmed Red Cars, agence de location de voitures au Maroc. Une flotte récente, un service premium et des tarifs transparents à Casablanca, Rabat et au-delà." },
+    contact: { title: "Contact", description: "Contactez Ahmed Red Cars : réservation, informations, livraison. Téléphone, WhatsApp, email et adresse au Maroc." },
+    faq: { title: "FAQ — Questions fréquentes", description: "Réponses aux questions fréquentes sur la location de voiture chez Ahmed Red Cars : documents, âge minimum, TVA, annulation, kilométrage, livraison." },
+    legal: { title: "Mentions légales", description: "Mentions légales du site Ahmed Red Cars : éditeur, activité, directeur de publication, hébergement, propriété intellectuelle, données personnelles, cookies et contact." },
+    services: { title: "Nos services de location", description: "Découvrez les services Ahmed Red Cars : location à la journée ou longue durée, livraison aéroport, options (siège bébé, GPS), assistance et support." },
+    fleet: { title: "Nos véhicules à louer", description: "Découvrez la flotte Ahmed Red Cars : citadines, berlines, SUV, utilitaires et véhicules premium. Filtrez par catégorie, carburant, transmission et prix." },
+    vehicle: {
+      title: "{name} — Location {year}",
+      description: "Louez la {name} ({year}) chez Ahmed Red Cars. {category} · {fuel} · {transmission} · {seats} places. À partir de {price}/jour.",
+      fallbackTitle: "Véhicule",
+      jsonLdDescription: "{category} {year}",
+    },
+    reservation: {
+      title: "Réserver {name}",
+      description: "Réservez en ligne votre {name} ({year}) chez Ahmed Red Cars. {price}/jour HT.",
+      fallbackTitle: "Réserver",
+    },
+    confirmation: { title: "Réservation {reference}", description: "Votre demande de réservation a été enregistrée. Merci !" },
+    signature: { title: "Signature du contrat de location", description: "Signez électroniquement votre contrat de location de voiture." },
+  },
 };
 
 export const ar: Dictionary = {
@@ -1612,7 +1985,7 @@ export const ar: Dictionary = {
       kicker: "تأجير السيارات في الرباط وسلا، ببساطة.",
       title: "رحلتك تبدأ من هنا.",
       sub: "فخامة، شفافية، طمأنينة.",
-      trust: ["مساعدة 24/7", "سيارات حديثة"],
+      trust: ["مساعدة 24/7", "سيارات حديثة", "فريق في خدمتكم"],
       testimonialQuote: "تجربة ممتازة! السيارة المثالية وخدمة لا تشوبها شائبة.",
       testimonialName: "ياسر ب.",
       premiumTitle: "اكتشف الرباط بأناقة",
@@ -2333,6 +2706,230 @@ export const ar: Dictionary = {
       "فريق Ahmed Red Cars في خدمتكم لأي توضيح يتعلق بالمعلومات المنشورة في هذه الصفحة.",
     contactCta: "تواصلوا معنا",
   },
+
+  // ------------------------------------------------------------
+  // Textes auparavant écrits en dur dans les composants.
+  // ------------------------------------------------------------
+  footer: {
+    badge: "تأجير سيارات فاخرة بالمغرب",
+    lead: [
+      { text: "Ahmed Red Cars", tone: "brand" },
+      { text: " خياركم الأول للتميز في تأجير السيارات الفاخرة في " },
+      { text: "المغرب", tone: "strong" },
+      { text: ". تجربة حصرية تجمع بين " },
+      { text: "الأسطول الحديث", tone: "ink" },
+      { text: " والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة." },
+    ],
+    commitments: [
+      "عقود واضحة وضمان محدد مسبقًا",
+      "تسليم VIP للمطار والفنادق",
+      "الأسعار شاملة الضريبة (TVA 20%)",
+      "خدمة ومساعدة 7/7 أيام",
+    ],
+    conciergeTitle: "خدمة العملاء والكونسيرج",
+    conciergeText: "مسح الرمز أو محادثة مباشرة عبر واتساب",
+    conciergeCta: "بدء المحادثة على واتساب ←",
+    mainAgency: "المقر الرئيسي",
+    directBookings: "الهاتف والحجوزات",
+    email: "البريد الإلكتروني",
+    serviceActive: "خدمة نشطة 7/7",
+    hours: "8:00 – 20:00",
+    legal: "الإشعارات القانونية",
+  },
+  a11y: {
+    carousel: "عرض دوّار",
+    slide: "شريحة",
+    slideN: "{n} من {total}",
+    heroImages: "صور الواجهة",
+    heroImageN: "الصورة {n} من {total}",
+    mainNav: "التنقل الرئيسي",
+    closeMenu: "إغلاق القائمة",
+    callAgency: "اتصل بالوكالة",
+    callNumber: "اتصل بالرقم {phone}",
+    removeFilter: "إزالة الفلتر: {label}",
+    vehicleN: "السيارة {n}",
+    specs: "المواصفات",
+    vehicleAlt: "{name} — كراء سيارة {category} لدى Ahmed Red Cars",
+    logoAlt: "Ahmed Red Cars — شعار سيارة حمراء",
+    reservationHeroAlt: "سيارة رياضية فاخرة عند الغسق على طريق مبلل — أسطول Ahmed Red Cars الفاخر",
+    datePlaceholder: "يوم/شهر/سنة",
+  },
+  testimonialsUi: {
+    region: "آراء العملاء",
+    choose: "اختيار رأي",
+    itemN: "الرأي {n} من {total}",
+    prev: "الرأي السابق",
+    next: "الرأي التالي",
+    stars: "٥ من ٥ نجوم",
+    source: "تقييم Google",
+    verified: "موثّق",
+    quoteOpen: "« ",
+    quoteClose: " »",
+  },
+  homeExtra: {
+    ratingAria: "تقييم 4.8 من 5، أكثر من 250 تقييماً",
+    ratingCount: "250+ تقييم",
+    selectionKicker: "اختيارنا",
+    selectionAlt: "بيجو 208 موديل 2026 سوداء، منظر جانبي",
+    fromPricePerDay: "ابتداءً من {price} درهم / يوم",
+    hoursValue: "8:00 – 20:00",
+  },
+  bookingForm: {
+    stepLocations: "أماكن الاستلام والإرجاع",
+    pickupRequired: "مكان الاستلام *",
+    dropoffRequired: "مكان الإرجاع *",
+    stepDates: "التواريخ والأوقات",
+    liveAvailability: "التوفر المباشر",
+    startDateShort: "تاريخ الاستلام *",
+    startTimeShort: "وقت الاستلام *",
+    endDateShort: "تاريخ الإرجاع *",
+    endTimeShort: "وقت الإرجاع *",
+    chosenVehicle: "السيارة المختارة",
+    yourChoice: "اختياركم",
+    dailyRate: "السعر اليومي",
+    ht: "بدون ضريبة",
+    dayShort: "يوم",
+    requiredFields: "الحقول المميزة بـ * إلزامية",
+    identity: "الهوية",
+    contactGroup: "التواصل",
+    email: "البريد الإلكتروني",
+    emailPh: "name@email.com",
+    defaultLicenseCountry: "المغرب",
+    defaultNationality: "مغربية",
+    documents: "الوثائق",
+    message: "رسالة",
+    finalConfirmation: "التأكيد النهائي",
+    finalCheck: "راجعوا ملخص الحجز قبل التأكيد. بدون أي رسوم خفية.",
+    pickupShort: "الاستلام",
+    returnShort: "الإرجاع",
+    securePayment: "دفع آمن · ضريبة 20% مفصّلة · بدون رسوم خفية",
+    formNav: "التنقل بين خطوات الاستمارة",
+    selected: "مختارة",
+    priceSummary: "ملخص السعر",
+    dailyRateHT: "السعر اليومي (بدون ضريبة)",
+    vat: "الضريبة",
+    deposit: "الضمان",
+    noHiddenFees: "بدون رسوم خفية",
+    finalSummary: "الملخص النهائي",
+    pickupLabel: "الاستلام:",
+    returnLabel: "الإرجاع:",
+    vehicleLabel: "السيارة:",
+    guarantees: [
+      "ضريبة 20% مفصّلة وسعر شفاف",
+      "إلغاء مجاني حتى 24 ساعة قبل الموعد",
+      "مساعدة على الطريق طوال أيام الأسبوع",
+    ],
+    errors: {
+      firstName: "يرجى إدخال الاسم الشخصي.",
+      lastName: "يرجى إدخال الاسم العائلي.",
+      phone: "يرجى إدخال رقم الهاتف.",
+      timeOrder: "يجب أن يكون وقت الإرجاع بعد وقت الاستلام.",
+    },
+    optionDescriptions: {
+      gps: "نظام ملاحة",
+      baby_seat: "مقعد أطفال آمن ومعتمد",
+      additional_driver: "سائق ثانٍ مرخّص له",
+      unlimited_km: "بدون حد للمسافة المقطوعة",
+      full_insurance: "تحمّل مخفّض وتغطية موسّعة",
+      airport_pickup: "الاستلام في المطار",
+      roof_box: "مساحة إضافية للأمتعة",
+    },
+  },
+  errors: {
+    network: "خطأ في الاتصال. حاولوا مرة أخرى.",
+    generic: "حدث خطأ. حاولوا مرة أخرى.",
+    send: "حدث خطأ أثناء الإرسال. حاولوا مرة أخرى.",
+    tooManyRequests: "طلبات كثيرة جدًا. حاولوا مجددًا بعد لحظات.",
+    invalidRequest: "حقول ناقصة أو غير صالحة",
+    serviceUnavailable: "خدمة الحجز غير متاحة مؤقتًا. حاولوا مجددًا بعد بضع دقائق.",
+    notFound: "السيارة غير موجودة",
+    blacklisted: "لا يمكن إتمام هذا الطلب عبر الإنترنت. يرجى التواصل مع الوكالة.",
+  },
+  notFound: {
+    kicker: "خطأ 404",
+    title: "الصفحة غير موجودة",
+    text: "الصفحة التي تبحثون عنها غير موجودة أو تم نقلها.",
+    home: "العودة إلى الرئيسية",
+    fleet: "عرض الأسطول",
+  },
+  signaturePage: {
+    tooManyTitle: "طلبات كثيرة جدًا",
+    tooManyText: "يرجى الانتظار لحظات قبل المحاولة من جديد.",
+    unavailableTitle: "الخدمة غير متاحة",
+    unavailableText: "خدمة التوقيع غير متاحة مؤقتًا. يرجى التواصل مع الوكالة.",
+    invalidTitle: "رابط غير صالح",
+    invalidText: "رابط التوقيع هذا غير صالح أو منتهي الصلاحية. تواصلوا مع الوكالة للحصول على رابط جديد.",
+    contactAgency: "التواصل مع الوكالة",
+    vat: "الضريبة",
+  },
+  vehicleData: {
+    categories: {
+      "Citadine": "سيارة مدينة",
+      "Berline": "سيدان",
+      "SUV": "SUV",
+      "Premium": "فاخرة",
+      "Utilitaire": "نفعية",
+      "Économique": "اقتصادية",
+      "Compacte": "مدمجة",
+      "Monospace": "عائلية",
+      "Luxe": "فخمة",
+      "4x4": "رباعية الدفع",
+    },
+    colors: {
+      "noir": "أسود",
+      "noire": "أسود",
+      "blanc": "أبيض",
+      "blanche": "أبيض",
+      "blanc alpin": "أبيض ألبي",
+      "gris": "رمادي",
+      "grise": "رمادي",
+      "gris métallisé": "رمادي معدني",
+      "bleu nuit": "أزرق داكن",
+      "bleu": "أزرق",
+      "bleue": "أزرق",
+      "rouge": "أحمر",
+      "argent": "فضي",
+      "argenté": "فضي",
+      "argentée": "فضي",
+      "beige": "بيج",
+      "marron": "بني",
+      "vert": "أخضر",
+      "verte": "أخضر",
+      "orange": "برتقالي",
+      "jaune": "أصفر",
+      "bordeaux": "عنابي",
+    },
+  },
+  seo: {
+    siteTitleSuffix: "كراء السيارات في المغرب",
+    siteDescription: "Ahmed Red Cars، وكالة لكراء السيارات الفاخرة في المغرب. احجزوا سيارتكم عبر الإنترنت: سيارة مدينة، سيدان، SUV، نفعية، فاخرة. الأسعار شاملة الضريبة (20%).",
+    ogDescription: "احجزوا سيارتكم الفاخرة عبر الإنترنت لدى Ahmed Red Cars: سيارة مدينة، سيدان، SUV، نفعية. أسعار شفافة وخدمة راقية في المغرب.",
+    keywords: ["كراء سيارة المغرب", "كراء سيارة الدار البيضاء", "كراء سيارة الرباط", "وكالة كراء السيارات", "rent a car maroc", "كراء سيارة اقتصادية", "كراء SUV المغرب", "كراء سيارة فاخرة المغرب", "Ahmed Red Cars"],
+    about: { title: "من نحن", description: "Ahmed Red Cars، وكالة لكراء السيارات في المغرب. أسطول حديث وخدمة راقية وأسعار شفافة في الدار البيضاء والرباط وغيرهما." },
+    contact: { title: "اتصل بنا", description: "تواصلوا مع Ahmed Red Cars: الحجز، المعلومات، التوصيل. الهاتف وواتساب والبريد الإلكتروني والعنوان في المغرب." },
+    faq: { title: "الأسئلة الشائعة", description: "أجوبة عن الأسئلة الشائعة حول كراء سيارة لدى Ahmed Red Cars: الوثائق، السن الأدنى، الضريبة، الإلغاء، المسافة المقطوعة، التوصيل." },
+    legal: { title: "الإشعارات القانونية", description: "الإشعارات القانونية لموقع Ahmed Red Cars: الناشر، النشاط، مدير النشر، الاستضافة، الملكية الفكرية، المعطيات الشخصية، ملفات تعريف الارتباط والتواصل." },
+    services: { title: "خدمات الكراء لدينا", description: "اكتشفوا خدمات Ahmed Red Cars: الكراء باليوم أو لمدة طويلة، التوصيل إلى المطار، الخيارات (مقعد أطفال، GPS)، المساعدة والدعم." },
+    fleet: { title: "سياراتنا للكراء", description: "اكتشفوا أسطول Ahmed Red Cars: سيارات المدينة، سيدان، SUV، نفعية وسيارات فاخرة. صفّوا حسب الفئة والوقود وناقل الحركة والسعر." },
+    vehicle: {
+      title: "{name} — كراء {year}",
+      description: "استأجروا {name} ({year}) لدى Ahmed Red Cars. {category} · {fuel} · {transmission} · {seats} مقاعد. ابتداءً من {price} / يوم.",
+      fallbackTitle: "سيارة",
+      jsonLdDescription: "{category} {year}",
+    },
+    reservation: {
+      title: "احجز {name}",
+      description: "احجزوا {name} ({year}) عبر الإنترنت لدى Ahmed Red Cars. {price} / يوم (بدون ضريبة).",
+      fallbackTitle: "احجز",
+    },
+    confirmation: { title: "الحجز {reference}", description: "تم تسجيل طلب الحجز الخاص بكم. شكرًا!" },
+    signature: { title: "توقيع عقد الكراء", description: "وقّعوا عقد كراء السيارة إلكترونيًا." },
+  },
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { fr, ar };
+export const dictionaries: Record<Locale, Dictionary> = { fr, ar, en };
+
+/** Remplace les variables `{nom}` d'un libellé : fill("{n} sur {total}", { n: 1, total: 3 }). */
+export function fill(template: string, vars: Record<string, string | number>): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in vars ? String(vars[key]) : match));
+}

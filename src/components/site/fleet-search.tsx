@@ -28,6 +28,7 @@ import {
   isPickupPresetEvent,
 } from "@/lib/pickup-intent";
 import { useI18n } from "@/components/site/i18n-provider";
+import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
 import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
@@ -298,7 +299,7 @@ export function FleetSearchForm() {
       if (!res.ok) {
         setState({
           kind: "error",
-          message: (data && typeof data.error === "string" && data.error) || t.booking.searchError,
+          message: apiErrorMessage(t, locale, res.status, data, t.booking.searchError),
         });
         return;
       }

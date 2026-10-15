@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { stripLocale } from "@/lib/i18n-routing";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
@@ -26,7 +27,8 @@ const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  */
 export function FloatingWhatsApp({ phone }: { phone?: string }) {
   const { t } = useI18n();
-  const pathname = usePathname();
+  // Chemin sans préfixe de langue (/en/vehicules → /vehicules).
+  const pathname = stripLocale(usePathname());
   const number = (phone || PHONE).replace(/[^0-9]/g, "");
   const href = `https://wa.me/${number}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
 

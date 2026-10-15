@@ -16,6 +16,7 @@ import Image from "next/image";
 // pas du décor (voir `promo.screenClaim*` dans lib/messages.ts).
 import promoBannerBg from "@public/banners/reservations-bg.jpg";
 import promoBannerBgAr from "@public/banners/reservations-bg-ar.jpg";
+import promoBannerBgEn from "@public/banners/reservations-bg-en.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
 import brandLogo from "@public/logo-ahmed-red-cars.png";
@@ -71,7 +72,8 @@ import { FleetSearchForm } from "@/components/site/fleet-search";
 import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleCard, VehicleImage, FUEL_LABEL, TRANS_LABEL } from "@/components/site/vehicle-card";
+import { VehicleCard, VehicleImage, FUEL_LABEL, specLabels } from "@/components/site/vehicle-card";
+import { fill } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { requestPickupPreset } from "@/lib/pickup-intent";
 import type { Agency, PublicVehicle } from "@/lib/types";
@@ -282,7 +284,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
               <dt className="sr-only">{t.testimonials.eyebrow}</dt>
               <dd
                 className="trust-row__rating"
-                aria-label={locale === "ar" ? "تقييم 4.8 من 5، أكثر من 250 تقييماً" : "Note de 4,8 sur 5, plus de 250 avis"}
+                aria-label={t.homeExtra.ratingAria}
               >
                 <span className="trust-row__stars" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, index) => (
@@ -291,7 +293,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
                 </span>
                 <span className="trust-row__rating-value tnum">4,8/5</span>
                 <span className="trust-row__rating-count tnum">
-                  {locale === "ar" ? "250+ تقييم" : "250+ avis"}
+                  {t.homeExtra.ratingCount}
                 </span>
               </dd>
             </div>
@@ -627,7 +629,7 @@ export function PromoBanner() {
   const { t, locale } = useI18n();
   /* L'écran du téléphone est traduit : chaque langue a son fond, le
      reste de la carte (textes HTML) bascule comme partout ailleurs. */
-  const bannerBg = locale === "ar" ? promoBannerBgAr : promoBannerBg;
+  const bannerBg = locale === "ar" ? promoBannerBgAr : locale === "en" ? promoBannerBgEn : promoBannerBg;
   // « armed » : la bannière attend le déclenchement (ou la réduction de
   // mouvement / l'absence de JS, où elle s'affiche telle quelle) ;
   // « play » : les animations uniques se déclenchent, puis tout reste
@@ -887,7 +889,7 @@ function GoldPercent({ text }: { text: string }) {
  * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
  */
 export function SignatureSection() {
-  const { t, dir } = useI18n();
+  const { t, dir, locale } = useI18n();
   const photoOverlay = t.home.selectionPhotoOverlay;
 
   return (
@@ -904,7 +906,7 @@ export function SignatureSection() {
               <div className="peugeot-selection-photo">
                 <Image
                   src={peugeot208Studio}
-                  alt="Peugeot 208 2026 noire, vue de profil"
+                  alt={t.homeExtra.selectionAlt}
                   width={1122}
                   height={1402}
                   loading="lazy"
@@ -936,13 +938,13 @@ export function SignatureSection() {
                     <span className="h-0.5 w-4 bg-brand" />
                     <span className="h-0.5 w-4 bg-gold" />
                   </span>
-                  NOTRE SÉLECTION
+                  {t.homeExtra.selectionKicker}
                 </p>
                 <h3 className="mt-3 font-heading text-[30px] font-bold uppercase leading-none tracking-heading text-ink sm:text-[36px]">
                   PEUGEOT 208 2026.
                 </h3>
                 <p className="mt-2 text-[15px] font-medium text-foreground-soft sm:text-base">
-                  À partir de {FLEET_FROM_PRICE} MAD / jour
+                  {fill(t.homeExtra.fromPricePerDay, { price: FLEET_FROM_PRICE })}
                 </p>
                 {/* Action SECONDAIRE : contour. Le bloc a été refait en photo
                     studio sur carte BLANCHE (PR #296) — le bouton n'est donc
@@ -953,7 +955,7 @@ export function SignatureSection() {
                   href="/vehicules/peugeot-208"
                   className="btn-secondary mt-5 whitespace-nowrap"
                 >
-                  En savoir plus
+                  {t.common.readMore}
                 </Link>
               </div>
             </div>
@@ -995,7 +997,7 @@ export function SignatureSection() {
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-[#d1d1d1]">{t.common.from}</span>
                 <span className="nos-vehicules__price tnum text-gold">
-                  {formatMAD(FLEET_FROM_PRICE)}
+                  {formatMAD(FLEET_FROM_PRICE, locale)}
                 </span>
                 <span className="text-[13px] font-medium text-[#d1d1d1]">{t.home.fleetCardPerDay}</span>
               </p>
@@ -1195,7 +1197,7 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
 ];
 
 export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [trip, setTrip] = useState<string>(ADVISOR_DEFAULTS.trip);
   const [people, setPeople] = useState<string>(ADVISOR_DEFAULTS.people);
   const [priority, setPriority] = useState<string>(ADVISOR_DEFAULTS.priority);
@@ -1560,10 +1562,10 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                                     </span>
                                   </span>
                                   <span className="arc-alt__meta">
-                                    {vehicle.category.name} · {transText} · {fuelText} · {seatsText}
+                                    {specLabels(locale).category(vehicle.category.name)} · {transText} · {fuelText} · {seatsText}
                                   </span>
                                   <span className="arc-alt__price">
-                                    <b className="tnum">{formatMAD(vehicle.category.basePriceDay)}</b>
+                                    <b className="tnum">{formatMAD(vehicle.category.basePriceDay, locale)}</b>
                                     <small> {t.travelAdvisor.perDay}</small>
                                   </span>
                                 </span>
@@ -2113,7 +2115,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
     },
     { icon: Phone, label: t.contact.phone, value: phone, href: `tel:${phone}`, ltr: true },
     { icon: Mail, label: t.contact.email, value: email, href: `mailto:${email}` },
-    { icon: Clock, label: t.contact.hours, value: "8h – 20h", ltr: true },
+    { icon: Clock, label: t.contact.hours, value: t.homeExtra.hoursValue, ltr: true },
   ];
 
   return (

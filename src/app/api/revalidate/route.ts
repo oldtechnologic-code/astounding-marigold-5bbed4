@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { timingSafeEqualString } from "@/lib/security";
+import { LOCALES } from "@/lib/i18n-routing";
 
 /**
  * POST /api/revalidate?secret=...
@@ -15,8 +16,12 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
   }
   const paths = ["/", "/vehicules", "/contact", "/sitemap.xml"];
-  for (const p of paths) revalidatePath(p);
-  revalidatePath("/vehicules/[slug]", "page");
-  revalidatePath("/reservation/[slug]", "page");
+  // Une page en cache par langue (routes /[lang]/… — voir src/middleware.ts).
+  for (const lang of LOCALES) {
+    for (const p of ["", "/vehicules", "/contact"]) revalidatePath(`/${lang}${p}`);
+  }
+  revalidatePath("/sitemap.xml");
+  revalidatePath("/[lang]/vehicules/[slug]", "page");
+  revalidatePath("/[lang]/reservation/[slug]", "page");
   return NextResponse.json({ ok: true, revalidated: paths, at: new Date().toISOString() });
 }

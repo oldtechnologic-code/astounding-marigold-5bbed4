@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
+import { fill } from "@/lib/messages";
 
 export type Testimonial = {
   name: string;
@@ -74,8 +75,8 @@ function GoogleIcon() {
  * · les commandes sont de vraies `<button>` avec libellés accessibles.
  */
 export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
-  const { locale } = useI18n();
-  const isAr = locale === "ar";
+  const { t } = useI18n();
+  const ui = t.testimonialsUi;
   const railRef = useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -181,8 +182,8 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
     <div
       className="section-gap relative"
       role="group"
-      aria-roledescription="carrousel"
-      aria-label="Témoignages clients"
+      aria-roledescription={t.a11y.carousel}
+      aria-label={ui.region}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -200,7 +201,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
           <figure
             key={`${tm.name}-${i}`}
             className="group relative flex w-[86%] flex-col max-w-[26rem] shrink-0 overflow-hidden rounded-2xl border border-border bg-surface p-5 shadow-[var(--shadow-card)] transition-all duration-500 hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:w-[64%] sm:p-6 lg:w-[58%] lg:max-w-[40rem]"
-            aria-label={`${i + 1} sur ${slides.length}`}
+            aria-label={fill(t.a11y.slideN, { n: i + 1, total: slides.length })}
           >
             {/* Citation fantôme : la ponctuation éditoriale du bloc. */}
             <Quote
@@ -213,7 +214,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               <TestimonialAvatar name={tm.name} avatarUrl={tm.avatarUrl} />
               <div className="min-w-0">
                 <p className="break-words text-sm font-semibold leading-5 text-foreground">{tm.name}</p>
-                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={isAr ? "٥ من ٥ نجوم" : "5 étoiles sur 5"}>
+                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={ui.stars}>
                   {Array.from({ length: 5 }).map((_, s) => (
                     <Star key={s} className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
                   ))}
@@ -225,7 +226,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
             </figcaption>
 
             <blockquote className="relative mt-5 flex-1 pb-5 font-sans text-[15px] font-medium leading-7 text-foreground-soft sm:text-[16.5px] sm:leading-8">
-              {"«\u00a0"}{tm.quote}{"\u00a0»"}
+              {ui.quoteOpen}{tm.quote}{ui.quoteClose}
             </blockquote>
 
             {/* Provenance Google confirmée par le propriétaire ; présentation locale, sans widget tiers. */}
@@ -233,11 +234,11 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               <span className="rule-gold absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
               <span className="flex items-center gap-2 text-xs font-medium text-foreground-soft">
                 <GoogleIcon />
-                {isAr ? "تقييم Google" : "Avis Google"}
+                {ui.source}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-gold-soft px-2 py-1 text-[11px] font-medium text-gold-deep">
                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                {isAr ? "موثّق" : "Vérifié"}
+                {ui.verified}
               </span>
             </div>
           </figure>
@@ -246,13 +247,13 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
 
       {/* Commandes — sous le rail, alignées sur la gouttière de la page. */}
       <div className="mt-4 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-1.5" role="group" aria-label="Choisir un témoignage">
+        <div className="flex items-center gap-1.5" role="group" aria-label={ui.choose}>
           {slides.map((tm, i) => (
             <button
               key={`dot-${tm.name}-${i}`}
               type="button"
               aria-current={i === index}
-              aria-label={`Témoignage ${i + 1} sur ${slides.length}`}
+              aria-label={fill(ui.itemN, { n: i + 1, total: slides.length })}
               onClick={() => {
                 holdOff();
                 scrollToSlide(i);
@@ -273,7 +274,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               holdOff();
               scrollToSlide(index - 1);
             }}
-            aria-label="Témoignage précédent"
+            aria-label={ui.prev}
           >
             <ChevronLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
           </button>
@@ -284,7 +285,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               holdOff();
               scrollToSlide(index + 1);
             }}
-            aria-label="Témoignage suivant"
+            aria-label={ui.next}
           >
             <ChevronRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
           </button>

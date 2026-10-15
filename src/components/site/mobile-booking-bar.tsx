@@ -18,8 +18,8 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * Cachée à partir de 640 px (`sm:hidden`) : le bureau est inchangé.
  */
 export function MobileBookingBar({ phone }: { phone?: string }) {
-  const { t, locale } = useI18n();
-  const callLabel = locale === "ar" ? "اتصل بالوكالة" : "Appeler l'agence";
+  const { t } = useI18n();
+  const callLabel = t.a11y.callAgency;
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 

@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
+import { useI18n } from "@/components/site/i18n-provider";
 import brandLogo from "@public/logo-ahmed-red-cars.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
@@ -44,6 +47,7 @@ export function BrandLockup({
    *  Logo sous la ligne de flottaison (footer) : false → lazy. */
   priority?: boolean;
 }) {
+  const { t } = useI18n();
   const accessibleName = normalizeBrandName(name);
 
   return (
@@ -62,7 +66,7 @@ export function BrandLockup({
       >
         <Image
           src={brandLogo}
-          alt="Ahmed Red Cars — logo voiture rouge"
+          alt={t.a11y.logoAlt}
           priority={priority}
           loading={priority ? "eager" : "lazy"}
           quality={82}

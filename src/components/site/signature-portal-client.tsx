@@ -32,7 +32,7 @@ interface ContractData {
  * tableau récapitulatif à filets, encre sombre, action rouge unique.
  */
 export function SignaturePortalClient({ token, data }: { token: string; data: ContractData }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [signature, setSignature] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [signed, setSigned] = useState(data.alreadySigned);
@@ -78,7 +78,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
           </p>
           {data.signedAt && (
             <p className="mt-3 text-[11.5px] tabular-nums text-foreground-faint">
-              {formatDate(data.signedAt)}
+              {formatDate(data.signedAt, locale)}
             </p>
           )}
           <div className="mt-9">
@@ -138,7 +138,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                     <Calendar className="h-4 w-4" strokeWidth={1.9} /> {t.signature.period}
                   </dt>
                   <dd className="text-end font-semibold tabular-nums text-foreground">
-                    {formatDate(data.startDate)} <span className="text-foreground-faint">→</span> {formatDate(data.endDate)}
+                    {formatDate(data.startDate, locale)} <span className="text-foreground-faint">→</span> {formatDate(data.endDate, locale)}
                   </dd>
                 </div>
                 {(data.pickupLocation || data.dropoffLocation) && (
@@ -156,12 +156,12 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 )}
               </dl>
               <div className="grid grid-cols-2 gap-4 border-t border-border bg-surface-muted/40 px-5 py-4 text-[13px] sm:grid-cols-4">
-                <Money label={t.vehicleDetail.tarif} value={formatMAD(data.subtotalHT)} />
-                <Money label="TVA" value={formatMAD(data.tvaAmount)} />
-                <Money label={t.signature.deposit} value={formatMAD(data.depositAmount)} />
+                <Money label={t.vehicleDetail.tarif} value={formatMAD(data.subtotalHT, locale)} />
+                <Money label={t.signaturePage.vat} value={formatMAD(data.tvaAmount, locale)} />
+                <Money label={t.signature.deposit} value={formatMAD(data.depositAmount, locale)} />
                 <div>
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{t.signature.total}</p>
-                  <p className="mt-1 font-sans text-[15px] font-extrabold text-ink tnum">{formatMAD(data.totalTTC)}</p>
+                  <p className="mt-1 font-sans text-[15px] font-extrabold text-ink tnum">{formatMAD(data.totalTTC, locale)}</p>
                 </div>
               </div>
             </div>
@@ -204,7 +204,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 )}
               </Button>
               <p className="mt-3 text-center text-[11px] leading-5 text-foreground-faint">
-                {data.days} {t.booking.days} · {formatMAD(data.totalTTC)}
+                {data.days} {t.booking.days} · {formatMAD(data.totalTTC, locale)}
               </p>
             </div>
           </div>

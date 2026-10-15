@@ -2,6 +2,7 @@
 
 import { useI18n } from "@/components/site/i18n-provider";
 import { PageBand } from "@/components/site/page-band";
+import { specLabels } from "@/components/site/vehicle-card";
 
 type Page = "fleet" | "booking" | "detail" | "contact" | "about" | "services" | "faq";
 
@@ -13,13 +14,16 @@ export function ClientPageHeader({
   title,
   description,
   eyebrow,
+  vehicle,
 }: {
   page: Page;
   title?: string;
   description?: string;
   eyebrow?: string;
+  /** Fiche véhicule : « catégorie · année · boîte », traduit dans la langue active. */
+  vehicle?: { categoryName: string; year: number; transmission: string };
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   let e = eyebrow ?? "";
   let ti = title ?? "";
   let de = description ?? "";
@@ -34,7 +38,12 @@ export function ClientPageHeader({
   } else if (page === "detail") {
     e = t.vehicleDetail.vehicleOf;
     ti = title ?? "";
-    de = description ?? "";
+    if (vehicle) {
+      const labels = specLabels(locale);
+      de = `${labels.category(vehicle.categoryName)} · ${vehicle.year} · ${labels.trans(vehicle.transmission)}`;
+    } else {
+      de = description ?? "";
+    }
   } else if (page === "contact") {
     e = t.contact.eyebrow;
     ti = t.contact.title;

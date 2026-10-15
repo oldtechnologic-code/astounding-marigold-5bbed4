@@ -660,3 +660,123 @@
     display: none;
   }
 }
+
+/* ------------------------------------------------------------
+   SÉLECTEUR DE LANGUE — 3 drapeaux (FR · AR · EN) sur la barre mobile.
+   ≥ 390 px : 32 × 22, 8 px d'écart (règles ci-dessus).
+   370–389 px : 28 × 20, 6 px d'écart pour garder logo + drapeaux + burger
+   sur une ligne. < 370 px : un seul bouton « FR ▾ » ouvrant la liste.
+   ------------------------------------------------------------ */
+.lang-compact {
+  display: none;
+  position: relative;
+  flex: none;
+}
+.lang-compact__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-inline-size: 44px;
+  block-size: 44px;
+  padding-inline: 4px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.lang-compact__btn .lang-flag__img {
+  inline-size: 24px;
+  block-size: 17px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.lang-compact__chevron {
+  inline-size: 14px;
+  block-size: 14px;
+  transition: transform 200ms ease;
+}
+.lang-compact__btn[aria-expanded="true"] .lang-compact__chevron {
+  transform: rotate(180deg);
+}
+.lang-compact__btn:focus-visible,
+.lang-compact__option:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.lang-compact__list {
+  /* Rendue dans <body>, placée sous le bouton (top / left / right en JS). */
+  position: fixed;
+  z-index: 80;
+  min-inline-size: 172px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 14px;
+  background: #0f0f10;
+  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.lang-compact__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding-inline: 10px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+.lang-compact__option .lang-flag__img {
+  inline-size: 28px;
+  block-size: 20px;
+  border-radius: 5px;
+  object-fit: cover;
+}
+.lang-compact__option[aria-current="true"] {
+  background: rgba(255, 255, 255, 0.1);
+}
+.lang-compact__option[aria-current="true"] .lang-flag__img {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-compact__chevron {
+    transition: none;
+  }
+}
+@media (min-width: 370px) and (max-width: 389px) {
+  .arc-mnav .lang-flags,
+  .lang-flags--segmented {
+    gap: 6px;
+  }
+  .arc-mnav .lang-flag,
+  .lang-flags--segmented .lang-flag {
+    margin-inline: -8px;
+  }
+  .arc-mnav .lang-flag__img,
+  .lang-flags--segmented .lang-flag__img,
+  .arc-mnav .lang-flag:not([aria-current="true"]):hover .lang-flag__img,
+  .lang-flags--segmented .lang-flag:not([aria-current="true"]):hover .lang-flag__img {
+    inline-size: 28px;
+    block-size: 20px;
+  }
+}
+@media (max-width: 369px) {
+  .arc-header .lang-flags--segmented {
+    display: none !important;
+  }
+  .arc-header .lang-compact {
+    display: inline-flex;
+  }
+}

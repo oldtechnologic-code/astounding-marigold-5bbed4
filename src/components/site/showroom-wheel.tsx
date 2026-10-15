@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUp, Pause, Play } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Eyebrow } from "@/components/site/eyebrow";
-import { VehicleImage, FUEL_LABEL, TRANS_LABEL } from "@/components/site/vehicle-card";
+import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
 import { objectPositionFor } from "@/components/site/fleet-focus-carousel";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { vehicleSlug } from "@/lib/utils";
@@ -80,7 +80,7 @@ function prefersReducedMotion(): boolean {
 }
 
 export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t, dir } = useI18n();
+  const { t, dir, locale } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
   const shown = useMemo(() => liveVehicles.filter((v) => v.status === "available"), [liveVehicles]);
   const count = shown.length;
@@ -175,10 +175,11 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   };
 
   const href = `/vehicules/${vehicleSlug(current)}`;
+  const labels = specLabels(locale);
   const specs = [
-    TRANS_LABEL[current.transmission] ?? current.transmission,
-    `${current.seats} places`,
-    FUEL_LABEL[current.fuelType] ?? current.fuelType,
+    labels.trans(current.transmission),
+    labels.seats(current.seats),
+    labels.fuel(current.fuelType),
   ].join(" · ");
 
   return (
@@ -212,7 +213,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
           className="showroom__stage"
           data-ready={ready}
           role="group"
-          aria-roledescription="carrousel"
+          aria-roledescription={t.a11y.carousel}
           aria-label={t.showroom.wheelLabel}
           tabIndex={0}
           onKeyDown={onKeyDown}
@@ -339,11 +340,11 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
             <p className="showroom__name">
               {clean(current.brand)} {clean(current.model)}
             </p>
-            <p className="showroom__specs" lang="fr">
+            <p className="showroom__specs" lang={labels.lang}>
               {specs}
             </p>
             <p className="showroom__price">
-              <span className="tnum">{formatNumber(current.category.basePriceDay)}</span>{" "}
+              <span className="tnum">{formatNumber(current.category.basePriceDay, locale)}</span>{" "}
               <span className="showroom__unit">
                 {t.common.mad} {t.home.fleetCardPerDay}
               </span>

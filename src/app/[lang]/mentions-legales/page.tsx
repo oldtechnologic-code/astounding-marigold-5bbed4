@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { MentionsLegalesClient } from "@/components/site/mentions-legales-client";
 import { getAgency } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
+import { dictionaries } from "@/lib/messages";
+import { toRouteLocale } from "@/lib/i18n-routing";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Mentions légales",
-  description:
-    "Mentions légales du site Ahmed Red Cars : éditeur, activité, directeur de publication, hébergement, propriété intellectuelle, données personnelles, cookies et contact.",
-  path: "/mentions-legales",
-});
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const locale = toRouteLocale((await params).lang);
+  const { title, description } = dictionaries[locale].seo.legal;
+  return buildMetadata({ title, description, path: "/mentions-legales", locale });
+}
 
 // ISR : revalide la page toutes les 60 s pour suivre les coordonnées
 // de l'agence maintenues dans l'application de gestion (comme /contact).

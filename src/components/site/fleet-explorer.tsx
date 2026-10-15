@@ -15,7 +15,8 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, VehicleCategory } from "@/lib/types";
-import { VehicleCard, FUEL_LABEL } from "@/components/site/vehicle-card";
+import { VehicleCard, specLabels } from "@/components/site/vehicle-card";
+import { fill } from "@/lib/messages";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Select, Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
@@ -125,7 +126,8 @@ export function FleetExplorer({
   vehicles: PublicVehicle[];
   categories: VehicleCategory[];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const labels = specLabels(locale);
   const liveVehicles = useLiveVehicles(vehicles);
   const [category, setCategory] = useState("");
   const [transmission, setTransmission] = useState("");
@@ -169,11 +171,11 @@ export function FleetExplorer({
   };
 
   const activeChips = [
-    category ? { key: "cat", label: category, clear: () => setCategory("") } : null,
+    category ? { key: "cat", label: labels.category(category), clear: () => setCategory("") } : null,
     transmission
       ? { key: "tr", label: transmission === "manuelle" ? t.fleet.manual : t.fleet.automatic, clear: () => setTransmission("") }
       : null,
-    fuel ? { key: "fu", label: FUEL_LABEL[fuel] ?? fuel.charAt(0).toUpperCase() + fuel.slice(1), clear: () => setFuel("") } : null,
+    fuel ? { key: "fu", label: labels.fuel(fuel) === fuel ? fuel.charAt(0).toUpperCase() + fuel.slice(1) : labels.fuel(fuel), clear: () => setFuel("") } : null,
     seats > 0 ? { key: "se", label: `${seats} ${t.vehicleDetail.seats}`, clear: () => setSeats(0) } : null,
     maxPrice > 0 ? { key: "pr", label: `≤ ${maxPrice} MAD`, clear: () => setMaxPrice(0) } : null,
   ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
@@ -192,7 +194,7 @@ export function FleetExplorer({
         onSelect: setCategory,
         options: [
           { value: "", label: t.fleet.all },
-          ...categories.map((c) => ({ value: c.name, label: c.name })),
+          ...categories.map((c) => ({ value: c.name, label: labels.category(c.name) })),
         ] satisfies FacetOption[],
       },
       {
@@ -219,7 +221,7 @@ export function FleetExplorer({
           { value: "", label: t.fleet.allFuel },
           ...FUELS.map((f) => ({
             value: f,
-            label: FUEL_LABEL[f] ?? f.charAt(0).toUpperCase() + f.slice(1),
+            label: labels.fuel(f) === f ? f.charAt(0).toUpperCase() + f.slice(1) : labels.fuel(f),
           })),
         ] satisfies FacetOption[],
       },
@@ -331,7 +333,7 @@ export function FleetExplorer({
               type="button"
               onClick={chip.clear}
               className="arc-chip"
-              aria-label={`${chip.label} — retirer`}
+              aria-label={fill(t.a11y.removeFilter, { label: chip.label })}
             >
               {chip.label}
               <span className="arc-chip__x" aria-hidden="true">

@@ -1,9 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, useMemo, useCallback } from "react";
+import { createContext, useContext, useEffect, useState, useMemo, useCallback } from "react";
+import { useRouter } from "next/navigation";
 import { dictionaries, type Locale, type Dictionary } from "@/lib/messages";
+import { LOCALE_COOKIE, localeFromPath, localizedPath } from "@/lib/i18n-routing";
 
-const COOKIE = "arc_lang";
+const COOKIE = LOCALE_COOKIE;
 
 interface I18nContextValue {
   locale: Locale;
@@ -16,17 +18,18 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 function toLocale(value: string | null | undefined): Locale {
-  return value === "ar" ? "ar" : "fr";
+  return value === "ar" || value === "en" ? value : "fr";
 }
 
-function readStoredLocale(): Locale {
-  if (typeof document === "undefined") return "fr";
+function readStoredLocale(): Locale | null {
+  if (typeof document === "undefined") return null;
   const cookieValue = document.cookie.match(new RegExp(`${COOKIE}=([^;]+)`))?.[1];
   if (cookieValue) return toLocale(decodeURIComponent(cookieValue));
   try {
-    return toLocale(window.localStorage.getItem(COOKIE));
+    const stored = window.localStorage.getItem(COOKIE);
+    return stored ? toLocale(stored) : null;
   } catch {
-    return "fr";
+    return null;
   }
 }
 
@@ -46,32 +49,53 @@ function persistLocale(locale: Locale) {
   }
 }
 
-export function I18nProvider({ children }: { children: React.ReactNode }) {
-  // SSR et première hydratation toujours en français : le cookie/localStorage
-  // n'est lu qu'après montage pour éviter un mismatch React.
-  const [locale, setLocaleState] = useState<Locale>("fr");
-  const didSkipInitialPersist = useRef(false);
+/**
+ * Langue du site. Le serveur rend déjà la page dans la bonne langue
+ * (`initialLocale`, issue de l'URL : /en/…, /ar/…, ou de la langue
+ * mémorisée pour une URL sans préfixe — voir src/middleware.ts) : pas de
+ * bascule après coup, donc ni flash ni décalage d'hydratation.
+ */
+export function I18nProvider({ children, initialLocale = "fr" }: { children: React.ReactNode; initialLocale?: Locale }) {
+  const router = useRouter();
+  const [locale, setLocaleState] = useState<Locale>(initialLocale);
 
   useEffect(() => {
-    const stored = readStoredLocale();
-    applyDocumentLocale(stored);
-    setLocaleState(stored);
-  }, []);
-
-  useEffect(() => {
-    if (!didSkipInitialPersist.current) {
-      didSkipInitialPersist.current = true;
+    if (localeFromPath(window.location.pathname)) {
+      // URL portant une langue (lien partagé, moteur de recherche) : elle
+      // devient la langue mémorisée pour la suite de la visite.
+      persistLocale(initialLocale);
       return;
     }
-    applyDocumentLocale(locale);
-    persistLocale(locale);
-  }, [locale]);
+    // URL sans préfixe : cookie déjà lu par le middleware. Seul cas restant,
+    // une langue gardée dans le localStorage sans cookie (cookie effacé).
+    const stored = readStoredLocale();
+    if (stored && stored !== initialLocale) {
+      persistLocale(stored);
+      applyDocumentLocale(stored);
+      setLocaleState(stored);
+    }
+    // Lecture unique au montage.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-  const setLocale = useCallback((l: Locale) => setLocaleState(l), []);
-  const toggle = useCallback(
-    () => setLocaleState((p) => (p === "fr" ? "ar" : "fr")),
-    []
+  const setLocale = useCallback(
+    (next: Locale) => {
+      setLocaleState(next);
+      persistLocale(next);
+      applyDocumentLocale(next);
+      const { pathname, search, hash } = window.location;
+      if (localeFromPath(pathname)) {
+        // Page à URL préfixée : on rejoint la même page dans l'autre langue.
+        router.replace(`${localizedPath(pathname, next)}${search}${hash}`, { scroll: false });
+      } else {
+        // URL sans préfixe : bascule immédiate, puis contenu serveur
+        // (titre, métadonnées) et cache de navigation dans la nouvelle langue.
+        router.refresh();
+      }
+    },
+    [router],
   );
+  const toggle = useCallback(() => setLocale(locale === "fr" ? "ar" : locale === "ar" ? "en" : "fr"), [locale, setLocale]);
 
   const value = useMemo<I18nContextValue>(
     () => ({

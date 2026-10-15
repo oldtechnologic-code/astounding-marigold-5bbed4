@@ -1,0 +1,195 @@
+import type { Metadata, Viewport } from "next";
+import { notFound } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import "../globals.css";
+import "../refonte.css";
+import "../premium.css";
+import "../premium-v2.css";
+// Système de boutons (deux variantes, une seule géométrie) — chargé en
+// DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
+import "../buttons.css";
+// Carrousel « Notre flotte » à focus central — chargé après tout le reste :
+// ses règles (états de slide, flèches, pastilles) priment sur les habillages
+// historiques de la section (refonte.css, premium-v2.css).
+import "../fleet-focus.css";
+// Section « Showroom » (roue de panneaux 3D) — styles propres, préfixés `showroom`.
+import "../showroom.css";
+import "../booking-onboarding.css";
+// En-tête mobile (≤ 1023 px) et menu burger — chargé EN DERNIER : c'est la
+// source de vérité de la pilule mobile et du panneau plein écran. Le
+// desktop (≥ 1024 px) n'y est pas touché.
+import "../mobile-nav.css";
+// Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
+// Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
+// auto-hébergées par next/font (aucune requête vers Google au runtime).
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/inter/800.css";
+import "@fontsource/inter/900.css";
+import "@fontsource/tajawal/300.css";
+import "@fontsource/tajawal/400.css";
+import "@fontsource/tajawal/500.css";
+import "@fontsource/tajawal/700.css";
+import "@fontsource/tajawal/800.css";
+import "@fontsource/tajawal/900.css";
+import { Anton, Barlow_Condensed } from "next/font/google";
+import { Navbar } from "@/components/site/navbar";
+import { Footer } from "@/components/site/footer";
+import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
+import { I18nProvider } from "@/components/site/i18n-provider";
+import { RouteTransition } from "@/components/site/route-transition";
+import { DemoBanner } from "@/components/site/demo-banner";
+import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
+import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
+import { isDemoMode } from "@/lib/demo-mode";
+import { getAgency } from "@/lib/repo";
+import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
+import { dictionaries, type Locale } from "@/lib/messages";
+import { LOCALES, isLocale } from "@/lib/i18n-routing";
+import { languageAlternates, OG_LOCALES } from "@/lib/seo";
+
+const anton = Anton({
+  weight: "400",
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-anton",
+});
+const barlowCondensed = Barlow_Condensed({
+  weight: ["300", "500", "600", "700", "800"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-barlow-condensed",
+});
+
+const siteName = OFFICIAL_BRAND_NAME;
+const siteUrl = SITE_URL;
+// Mode démo (DEMO_MODE=true) : bannière sur toutes les pages + noindex.
+// NB : DEMO_MODE doit être identique au build et au runtime pour que les
+// pages statiques et la bannière restent cohérentes.
+const demoMode = isDemoMode();
+
+async function getAgencyForLayout() {
+  return getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "layout"));
+}
+
+type LayoutParams = Promise<{ lang: string }>;
+
+/** Une version de chaque page par langue : /…, /ar/…, /en/… (voir src/middleware.ts). */
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
+
+function layoutLocale(lang: string): Locale {
+  return isLocale(lang) ? lang : "fr";
+}
+
+export async function generateMetadata({ params }: { params: LayoutParams }): Promise<Metadata> {
+  const locale = layoutLocale((await params).lang);
+  const seo = dictionaries[locale].seo;
+  const title = `${siteName} — ${seo.siteTitleSuffix}`;
+  const alternates = languageAlternates("/", locale);
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: title,
+      template: `%s | ${siteName}`,
+    },
+    description: seo.siteDescription,
+    keywords: seo.keywords,
+    alternates,
+    openGraph: {
+      type: "website",
+      locale: OG_LOCALES[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALES[l]),
+      url: alternates.canonical,
+      siteName,
+      images: [OG_IMAGE],
+      title,
+      description: seo.ogDescription,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      images: [OG_IMAGE.url],
+    },
+    // MODE DÉMO : noindex strict (meta robots noindex, nofollow) — le site
+    // de démonstration ne doit jamais être indexé. En mode réel, indexation
+    // complète inchangée.
+    robots: demoMode
+      ? { index: false, follow: false }
+      : {
+          index: true,
+          follow: true,
+          googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+        },
+  };
+}
+
+export const viewport: Viewport = {
+  themeColor: "#0A0A0A",
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
+
+export default async function RootLayout({ children, params }: { children: React.ReactNode; params: LayoutParams }) {
+  const { lang } = await params;
+  // Segment inconnu (ex. /fichier-absent.jpg, que le middleware ne réécrit pas) : 404 globale.
+  if (!isLocale(lang)) notFound();
+  const locale = layoutLocale(lang);
+  const agency = await getAgencyForLayout();
+  return (
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${anton.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
+      <body className="bg-background font-sans text-foreground antialiased">
+        <I18nProvider initialLocale={locale}>
+          <div className="flex min-h-screen flex-col">
+            {demoMode ? <DemoBanner /> : null}
+            <RouteTransition />
+            <Navbar agency={agency} />
+            <main className="flex-1">{children}</main>
+            <Footer agency={agency} />
+            {/* DÉGAGEMENT DE BAS DE PAGE — 90 px : le bouton flottant
+                WhatsApp (52 px + 16 px de bord) ne recouvre jamais la
+                dernière action de la page. Même fond que la page, donc
+                invisible : il n'ajoute que de la hauteur de défilement. */}
+            <div aria-hidden="true" className="h-[164px] shrink-0 bg-background" />
+            <FloatingWhatsApp phone={agency.phone} />
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "AutoRental",
+                  name: agency.name,
+                  url: siteUrl,
+                  logo: PUBLIC_LOGO_URL,
+                  telephone: agency.phone,
+                  email: agency.email,
+                  address: {
+                    "@type": "PostalAddress",
+                    streetAddress: agency.address,
+                    addressLocality: agency.city,
+                    addressCountry: "MA",
+                  },
+                }),
+              }}
+            />
+          </div>
+        </I18nProvider>
+        {/* Statistiques de visites — étape 5 : @vercel/analytics et
+            @vercel/speed-insights ne posent aucun cookie. Jamais chargés en
+            mode démo (DEMO_MODE=true), pour ne jamais faire remonter de
+            données d'un environnement de démonstration. */}
+        {!demoMode ? (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        ) : null}
+      </body>
+    </html>
+  );
+}

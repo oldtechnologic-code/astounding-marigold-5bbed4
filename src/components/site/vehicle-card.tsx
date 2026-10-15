@@ -7,6 +7,7 @@ import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { useI18n } from "@/components/site/i18n-provider";
+import { specLabels, vehicleAlt } from "@/lib/vehicle-labels";
 import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -32,6 +33,8 @@ export const TRANS_LABEL: Record<string, string> = {
   manuelle: "Manuelle",
   automatique: "Automatique",
 };
+
+export { specLabels, vehicleAlt } from "@/lib/vehicle-labels";
 
 export function statusTone(status: string): "success" | "info" | "amber" | "violet" | "danger" {
   if (status === "available") return "success";
@@ -83,6 +86,8 @@ export function VehicleImage({
   // pour ne jamais rogner les 3 voitures ni le logo).
   onMeasure?: (w: number, h: number) => void;
 }) {
+  const { locale } = useI18n();
+  const labels = specLabels(locale);
   const photoUrl = vehicle.imageUrl;
   // `loaded` est lié à l'URL : quand l'app de gestion remplace la photo,
   // l'URL versionnée change et l'ancienne image ne doit pas rester affichée
@@ -109,7 +114,7 @@ export function VehicleImage({
           <Image
             key={photoUrl}
             src={photoUrl!}
-            alt={alt ?? `${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} Ahmed Red Cars`}
+            alt={alt ?? vehicleAlt(vehicle, locale)}
             fill
             priority={priority}
             loading={priority ? "eager" : "lazy"}
@@ -150,7 +155,7 @@ export function VehicleImage({
             </span>
             <span className="h-px w-6 bg-ink/70" aria-hidden="true" />
             <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ivory/35">
-              {vehicle.color || vehicle.category.name}
+              {labels.color(vehicle.color) || labels.category(vehicle.category.name)}
             </span>
           </div>
         </div>
@@ -213,13 +218,14 @@ function UnifiedVehicleCard({
   availabilityLabel,
   mobileShowroom = false,
 }: UnifiedCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const bookable = isVehicleBookable(vehicle.status);
   const isDark = variant === "dark";
 
-  const transLabel = TRANS_LABEL[vehicle.transmission] || vehicle.transmission;
-  const fuelLabel = FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType;
-  const seatsLabel = `${vehicle.seats} places`;
+  const labels = specLabels(locale);
+  const transLabel = labels.trans(vehicle.transmission) || vehicle.transmission;
+  const fuelLabel = labels.fuel(vehicle.fuelType) || vehicle.fuelType;
+  const seatsLabel = labels.seats(vehicle.seats);
 
   const dailyPrice = pricing?.dailyPriceHT ?? vehicle.category.basePriceDay;
   const statusLabel = availabilityLabel ?? statusLabelFrom(vehicle.status, t);
@@ -278,7 +284,7 @@ function UnifiedVehicleCard({
             {statusLabel}
           </Badge>
           <Badge tone="neutral" className="ms-auto bg-white/95 text-foreground">
-            {vehicle.category.name}
+            {labels.category(vehicle.category.name)}
           </Badge>
         </div>
       </div>
@@ -288,11 +294,11 @@ function UnifiedVehicleCard({
           <div className="vcard__mobile-showroom-head">
             <h3 className="vcard__mobile-showroom-name">{vehicleName}</h3>
             <p className="vcard__mobile-showroom-price tnum">
-              <span>{formatMAD(dailyPrice)}</span>
+              <span>{formatMAD(dailyPrice, locale)}</span>
               <span className="vcard__mobile-showroom-per">{t.home.fleetCardPerDay}</span>
             </p>
           </div>
-          <p className="vcard__mobile-showroom-specs" lang="fr">
+          <p className="vcard__mobile-showroom-specs" lang={labels.lang}>
             <span>{transLabel}</span>
             <span aria-hidden="true">·</span>
             <span>{seatsLabel}</span>
@@ -315,11 +321,11 @@ function UnifiedVehicleCard({
       {/* Zone d'informations — 14 px en haut, 18 px en bas, 16 px sur les côtés. */}
       <div className="vcard__desktop-info flex flex-1 flex-col px-4 pb-[18px] pt-[14px]">
         {/* Caractéristiques — 3 colonnes égales, icône au-dessus du texte. */}
-        <ul className="vcard__specs grid grid-cols-3" aria-label="Caractéristiques">
+        <ul className="vcard__specs grid grid-cols-3" aria-label={t.a11y.specs}>
           {specs.map(({ key, icon: Icon, label }) => (
             <li key={key} className="vcard__spec flex min-w-0 flex-col items-center text-center">
               <Icon className="vcard__spec-icon h-[22px] w-[22px] shrink-0" strokeWidth={1.5} fill="none" aria-hidden="true" />
-              <span className="vcard__spec-label" lang="fr">{label}</span>
+              <span className="vcard__spec-label" lang={labels.lang}>{label}</span>
             </li>
           ))}
         </ul>
@@ -331,10 +337,10 @@ function UnifiedVehicleCard({
               (globals.css) repasse le bouton sous le prix, en pleine largeur. */}
           <div className="vcard__row flex items-center justify-between gap-x-3">
             <div className="vcard__pricing min-w-0">
-              <p className="vcard__from">À partir de</p>
+              <p className="vcard__from">{t.common.from}</p>
               <p className="mt-1 flex items-baseline gap-x-1 whitespace-nowrap leading-none">
-                <span className="vcard__price tnum">{formatMAD(dailyPrice)}</span>
-                <span className="vcard__per">/ jour</span>
+                <span className="vcard__price tnum">{formatMAD(dailyPrice, locale)}</span>
+                <span className="vcard__per">{t.home.fleetCardPerDay}</span>
               </p>
             </div>
             <span
@@ -354,7 +360,7 @@ function UnifiedVehicleCard({
           {/* Total pour les résultats de recherche (dates connues). */}
           {pricing?.totalTTC && pricing?.days && (
             <p className="vcard__total tnum mt-2">
-              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.totalTTC)} TTC
+              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.totalTTC, locale)} TTC
             </p>
           )}
         </div>

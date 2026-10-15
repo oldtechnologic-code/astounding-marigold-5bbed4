@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { stripLocale } from "@/lib/i18n-routing";
 import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
 import { LangSwitcher } from "@/components/site/lang-switcher";
+import { fill } from "@/lib/messages";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import type { Agency } from "@/lib/types";
@@ -45,7 +47,8 @@ const MOBILE_MAX = 1023;
 export function Navbar({ agency }: { agency?: Agency }) {
   const { t, locale, setLocale } = useI18n();
   const phone = agency?.phone || PHONE;
-  const pathname = usePathname();
+  // Chemin sans préfixe de langue (/en/vehicules → /vehicules).
+  const pathname = stripLocale(usePathname());
   const [open, setOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -365,7 +368,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
           {/* Navigation desktop */}
           <nav
             className="hidden items-center gap-1 lg:flex"
-            aria-label="Navigation principale"
+            aria-label={t.a11y.mainNav}
           >
             {NAV_LINKS.map((l) => (
               <Link
@@ -420,6 +423,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               c'est le même bouton qui devient croix. */}
           <div className="arc-mnav lg:hidden">
             <LangSwitcher tone="dark" variant="segmented" />
+            <LangSwitcher tone="dark" variant="compact" />
             {/* Burger 44 × 44 : deux traits de 2 px (22 px / 14 px),
                 alignés sur le bord de fin de ligne, gouttière de 6 px.
                 L'ouverture les transforme en croix (rotation ±45°). */}
@@ -428,7 +432,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               type="button"
               className="arc-burger"
               onClick={() => (open ? closeMenu() : openMenu())}
-              aria-label={open ? (locale === "ar" ? "إغلاق القائمة" : "Fermer le menu") : t.common.a11yMenu}
+              aria-label={open ? t.a11y.closeMenu : t.common.a11yMenu}
               aria-expanded={open}
               aria-controls="arc-mobile-menu"
             >
@@ -506,7 +510,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
               <a
                 href={`tel:${phone}`}
-                aria-label={`Appeler ${phone}`}
+                aria-label={fill(t.a11y.callNumber, { phone })}
                 className="arc-menu__icon"
               >
                 <Phone className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden="true" />

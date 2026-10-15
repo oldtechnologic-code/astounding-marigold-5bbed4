@@ -6,33 +6,33 @@ import { Fuel, Settings2, Users, DoorOpen, Calendar, Gauge, ShieldCheck, Check, 
 import { useI18n } from "@/components/site/i18n-provider";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD, formatNumber } from "@/lib/format";
-import { VehicleImage, VehicleStatusBadge } from "@/components/site/vehicle-card";
+import { VehicleImage, VehicleStatusBadge, specLabels } from "@/components/site/vehicle-card";
+import { localizedVehicleDescription } from "@/lib/vehicle-description";
 import { Button } from "@/components/ui/button";
 import type { PublicVehicle } from "@/lib/types";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-
-const FUEL: Record<string, string> = { essence: "Essence", diesel: "Diesel", hybride: "Hybride", électrique: "Électrique" };
-const TRANS: Record<string, string> = { manuelle: "Manuelle", automatique: "Automatique" };
 
 /**
  * Fiche véhicule — composition éditoriale : galerie, spécifications en
  * tableau à filets, tarifs en bandeau, panneau d'action collant.
  */
 export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const labels = specLabels(locale);
   const initialVehicles = useMemo(() => [vehicle], [vehicle]);
   const liveVehicle = useLiveVehicles(initialVehicles)[0] ?? vehicle;
   const s = vehicleSlug(liveVehicle);
   const bookable = isVehicleBookable(liveVehicle.status);
+  const description = localizedVehicleDescription(liveVehicle, locale);
 
   const specs = [
-    { label: t.vehicleDetail.fuel, value: FUEL[liveVehicle.fuelType] || liveVehicle.fuelType, icon: Fuel },
-    { label: t.vehicleDetail.transmission, value: TRANS[liveVehicle.transmission] || liveVehicle.transmission, icon: Settings2 },
+    { label: t.vehicleDetail.fuel, value: labels.fuel(liveVehicle.fuelType) || liveVehicle.fuelType, icon: Fuel },
+    { label: t.vehicleDetail.transmission, value: labels.trans(liveVehicle.transmission) || liveVehicle.transmission, icon: Settings2 },
     { label: t.vehicleDetail.seats, value: `${liveVehicle.seats}`, icon: Users },
     { label: t.vehicleDetail.doors, value: `${liveVehicle.doors}`, icon: DoorOpen },
     { label: t.vehicleDetail.year, value: `${liveVehicle.year}`, icon: Calendar },
-    { label: t.vehicleDetail.mileage, value: `${formatNumber(liveVehicle.mileage)} km`, icon: Gauge },
+    { label: t.vehicleDetail.mileage, value: `${formatNumber(liveVehicle.mileage, locale)} km`, icon: Gauge },
   ];
 
   return (
@@ -60,11 +60,11 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           </dl>
 
           {/* Description — bloc éditorial ouvert */}
-          {liveVehicle.description && (
+          {description && (
             <section className="mt-6">
               <h2 className="font-heading text-[22px] font-bold tracking-heading text-foreground">{t.vehicleDetail.about}</h2>
               <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
-              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{liveVehicle.description}</p>
+              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{description}</p>
             </section>
           )}
 
@@ -92,7 +92,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                     {liveVehicle.brand} {liveVehicle.model}
                   </h2>
                   <p className="mt-1 text-xs tabular-nums text-foreground-faint">
-                    {liveVehicle.year} · {liveVehicle.color || "—"} · <span dir="ltr">{liveVehicle.plate}</span>
+                    {liveVehicle.year} · {labels.color(liveVehicle.color) || "—"} · <span dir="ltr">{liveVehicle.plate}</span>
                   </p>
                 </div>
                 <VehicleStatusBadge status={liveVehicle.status} />
@@ -106,7 +106,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                       {t.vehicleDetail.tarif}
                     </p>
                     <p className="mt-1 font-sans text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
-                      {formatMAD(liveVehicle.category.basePriceDay)}
+                      {formatMAD(liveVehicle.category.basePriceDay, locale)}
                     </p>
                     <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
                   </div>
@@ -115,13 +115,13 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
                     </dt>
                     <dd className="text-[13px] font-semibold tabular-nums text-foreground">
-                      {liveVehicle.category.price3to6Days ? `${formatMAD(liveVehicle.category.price3to6Days)} ${t.common.jul}` : "—"}
+                      {liveVehicle.category.price3to6Days ? `${formatMAD(liveVehicle.category.price3to6Days, locale)} ${t.common.jul}` : "—"}
                     </dd>
                     <dt className="mt-2 flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days7}
                     </dt>
                     <dd className="text-[13px] font-semibold tabular-nums text-foreground">
-                      {liveVehicle.category.price7plusDays ? `${formatMAD(liveVehicle.category.price7plusDays)} ${t.common.jul}` : "—"}
+                      {liveVehicle.category.price7plusDays ? `${formatMAD(liveVehicle.category.price7plusDays, locale)} ${t.common.jul}` : "—"}
                     </dd>
                   </dl>
                 </div>

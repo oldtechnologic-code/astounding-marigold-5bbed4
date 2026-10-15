@@ -1,10 +1,13 @@
 "use client";
 
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
+import { ChevronDown } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { cn } from "@/lib/utils";
 
 /**
- * Sélecteur de langue — deux drapeaux indépendants (France, Maroc).
+ * Sélecteur de langue — trois drapeaux indépendants (France, Maroc, Royaume-Uni).
  * Aucun conteneur visuel commun : ni pilule, ni bordure, ni séparateur.
  * Le nom de la langue est porté par aria-label et title ; la langue
  * active par aria-current. La logique (useI18n → setLocale, cookie,
@@ -36,6 +39,103 @@ function Flag({ src }: { src: string }) {
   );
 }
 
+const LANG_OPTIONS = [
+  { code: "fr" as const, short: "FR", label: "Français", src: "/flags/fr.svg" },
+  { code: "ar" as const, short: "AR", label: "العربية", src: "/flags/ma.svg" },
+  { code: "en" as const, short: "EN", label: "English", src: "/flags/gb.svg" },
+];
+const options = LANG_OPTIONS;
+
+/** Variante compacte : bouton « FR ▾ » + liste de 3 langues (aria-expanded, Échap, clic extérieur). */
+function CompactLangSwitcher({ className }: { className?: string }) {
+  const { t, locale, setLocale } = useI18n();
+  const [open, setOpen] = useState(false);
+  /** Position de la liste : rendue dans <body> (la pilule de l'en-tête rogne son contenu). */
+  const [place, setPlace] = useState<CSSProperties | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const listRef = useRef<HTMLUListElement | null>(null);
+  const listId = useId();
+  const current = LANG_OPTIONS.find((o) => o.code === locale) ?? LANG_OPTIONS[0];
+
+  useEffect(() => {
+    if (!open) return;
+    // Placement sous le bouton, recalculé au défilement / redimensionnement
+    // (la barre d'adresse mobile qui se replie ne doit pas fermer la liste).
+    const place = () => {
+      const button = buttonRef.current;
+      if (!button) return;
+      const r = button.getBoundingClientRect();
+      const rtl = getComputedStyle(button).direction === "rtl";
+      setPlace(rtl ? { top: r.bottom + 8, left: r.left } : { top: r.bottom + 8, right: window.innerWidth - r.right });
+    };
+    place();
+    const close = () => setOpen(false);
+    const onPointer = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!rootRef.current?.contains(target) && !listRef.current?.contains(target)) close();
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        close();
+        buttonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", onPointer);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", place);
+    window.addEventListener("scroll", place, { passive: true });
+    return () => {
+      document.removeEventListener("pointerdown", onPointer);
+      document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", place);
+      window.removeEventListener("scroll", place);
+    };
+  }, [open]);
+
+  return (
+    <div ref={rootRef} className={cn("lang-compact", className)}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="lang-compact__btn"
+        aria-label={`${t.common.a11yLangue} : ${current.label}`}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <Flag src={current.src} />
+        <span className="lang-compact__code">{current.short}</span>
+        <ChevronDown className="lang-compact__chevron" aria-hidden="true" />
+      </button>
+      {open && place && createPortal(
+        <ul ref={listRef} id={listId} className="lang-compact__list" style={place} role="group" aria-label={t.common.a11yLangue}>
+          {LANG_OPTIONS.map((o) => (
+            <li key={o.code}>
+              <button
+                type="button"
+                className="lang-compact__option"
+                lang={o.code}
+                aria-pressed={locale === o.code}
+                aria-current={locale === o.code ? "true" : undefined}
+                onClick={() => {
+                  setLocale(o.code);
+                  setOpen(false);
+                }}
+              >
+                <Flag src={o.src} />
+                <span>{o.label}</span>
+              </button>
+            </li>
+          ))}
+        </ul>,
+        document.body,
+      )}
+    </div>
+  );
+}
+
 export function LangSwitcher({
   className,
   tone = "light",
@@ -43,15 +143,14 @@ export function LangSwitcher({
 }: {
   className?: string;
   tone?: "light" | "dark";
-  /** `segmented` : les deux drapeaux dans une pastille (barre mobile). */
-  variant?: "plain" | "segmented";
+  /** `segmented` : les drapeaux sur la barre mobile. `compact` : un seul
+   *  bouton « FR ▾ » ouvrant la liste des langues (très petits écrans,
+   *  voir mobile-nav.css — la barre affiche l'une OU l'autre variante). */
+  variant?: "plain" | "segmented" | "compact";
 }) {
-  const { locale, setLocale } = useI18n();
+  const { t, locale, setLocale } = useI18n();
 
-  const options = [
-    { code: "fr" as const, label: "Français", src: "/flags/fr.svg" },
-    { code: "ar" as const, label: "العربية", src: "/flags/ma.svg" },
-  ];
+  if (variant === "compact") return <CompactLangSwitcher className={className} />;
 
   return (
     <div
@@ -62,7 +161,7 @@ export function LangSwitcher({
         className,
       )}
       role="group"
-      aria-label="Language switcher FR / AR"
+      aria-label={t.common.a11yLangue}
     >
       {options.map((o) => (
         <button
