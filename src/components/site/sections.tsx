@@ -282,7 +282,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
               <dt className="sr-only">{t.testimonials.eyebrow}</dt>
               <dd
                 className="trust-row__rating"
-                aria-label={locale === "ar" ? "تقييم 4.8 من 5، أكثر من 250 تقييماً" : "Note de 4,8 sur 5, plus de 250 avis"}
+                aria-label={locale === "ar" ? "تقييم 4.8 من 5، أكثر من 250 تقييماً" : locale === "en" ? "Rated 4.8 out of 5, more than 250 reviews" : "Note de 4,8 sur 5, plus de 250 avis"}
               >
                 <span className="trust-row__stars" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, index) => (
@@ -291,7 +291,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
                 </span>
                 <span className="trust-row__rating-value tnum">4,8/5</span>
                 <span className="trust-row__rating-count tnum">
-                  {locale === "ar" ? "250+ تقييم" : "250+ avis"}
+                  {locale === "ar" ? "250+ تقييم" : locale === "en" ? "250+ reviews" : "250+ avis"}
                 </span>
               </dd>
             </div>

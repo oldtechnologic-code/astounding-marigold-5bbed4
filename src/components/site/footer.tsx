@@ -47,6 +47,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   const waClean = phone.replace(/[^0-9]/g, "");
 
   const isAr = locale === "ar";
+  const isEn = locale === "en";
 
   return (
     <footer className="relative bg-background text-foreground overflow-hidden">
@@ -64,7 +65,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-background px-3.5 py-1.5 transition-colors duration-300 hover:border-gold/70">
               <span className="h-2 w-2 shrink-0 rounded-full bg-gold-deep" />
               <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.16em] text-ink">
-                {isAr ? "تأجير سيارات فاخرة بالمغرب" : "Location de voitures premium au Maroc"}
+                {isAr ? "تأجير سيارات فاخرة بالمغرب" : isEn ? "Premium car rental in Morocco" : "Location de voitures premium au Maroc"}
               </span>
             </div>
 
@@ -73,6 +74,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               {isAr ? (
                 <>
                   <strong className="font-bold text-foreground"><BrandNameText name="Ahmed Red Cars" /></strong> خياركم الأول للتميز في تأجير السيارات الفاخرة في <strong className="font-bold text-foreground">المغرب</strong>. تجربة حصرية تجمع بين <span className="font-semibold text-ink">الأسطول الحديث</span> والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة.
+                </>
+              ) : isEn ? (
+                <>
+                  <strong className="font-bold text-foreground"><BrandNameText name="Ahmed Red Cars" /></strong> brings you the very best of car rental in <strong className="font-bold text-foreground">Morocco</strong>. Enjoy a <span className="font-semibold text-ink">recent, well-kept fleet</span>, instant booking with no middleman, <strong className="font-semibold text-foreground">complete price transparency</strong> and a personal welcome in Casablanca, Rabat and the Kingdom&apos;s main airports.
                 </>
               ) : (
                 <>
@@ -87,25 +92,25 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <ShieldCheck className="h-3 w-3" strokeWidth={2.2} />
                 </span>
-                {isAr ? "عقود واضحة وضمان محدد مسبقًا" : "Contrat clair, caution indiquée à l'avance"}
+                {isAr ? "عقود واضحة وضمان محدد مسبقًا" : isEn ? "Clear contract, deposit stated upfront" : "Contrat clair, caution indiquée à l'avance"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <Sparkles className="h-3 w-3" strokeWidth={2.2} />
                 </span>
-                {isAr ? "تسليم VIP للمطار والفنادق" : "Livraison VIP aéroport & hôtel"}
+                {isAr ? "تسليم VIP للمطار والفنادق" : isEn ? "VIP airport & hotel delivery" : "Livraison VIP aéroport & hôtel"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={2.2} />
                 </span>
-                {isAr ? "الأسعار شاملة الضريبة (TVA 20%)" : "Prix TTC (TVA 20 % incluse)"}
+                {isAr ? "الأسعار شاملة الضريبة (TVA 20%)" : isEn ? "Prices incl. VAT (20% VAT included)" : "Prix TTC (TVA 20 % incluse)"}
               </div>
               <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <Clock className="h-3 w-3" strokeWidth={2.2} />
                 </span>
-                {isAr ? "خدمة ومساعدة 7/7 أيام" : "Assistance & conciergerie 7j/7"}
+                {isAr ? "خدمة ومساعدة 7/7 أيام" : isEn ? "Assistance & concierge 7 days a week" : "Assistance & conciergerie 7j/7"}
               </div>
             </div>
 
@@ -116,10 +121,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-[12.5px] font-bold text-foreground">
-                  {isAr ? "خدمة العملاء والكونسيرج" : "Conciergerie WhatsApp"}
+                  {isAr ? "خدمة العملاء والكونسيرج" : isEn ? "WhatsApp concierge" : "Conciergerie WhatsApp"}
                 </p>
                 <p className="mt-0.5 text-[11px] font-medium text-foreground-faint">
-                  {isAr ? "مسح الرمز أو محادثة مباشرة عبر واتساب" : "Scannez le QR code ou écrivez-nous directement"}
+                  {isAr ? "مسح الرمز أو محادثة مباشرة عبر واتساب" : isEn ? "Scan the QR code or message us directly" : "Scannez le QR code ou écrivez-nous directement"}
                 </p>
                 <a
                   href={`https://wa.me/${waClean}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
@@ -128,7 +133,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-bold text-ok transition-all duration-200 hover:translate-x-0.5 hover:text-ok/80"
                 >
                   <WhatsAppGlyph className="h-3.5 w-3.5" />
-                  {isAr ? "بدء المحادثة على واتساب ←" : "Discuter sur WhatsApp →"}
+                  {isAr ? "بدء المحادثة على واتساب ←" : isEn ? "Chat on WhatsApp →" : "Discuter sur WhatsApp →"}
                 </a>
               </div>
             </div>
@@ -157,7 +162,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
-                      {isAr ? "المقر الرئيسي" : "Agence principale"}
+                      {isAr ? "المقر الرئيسي" : isEn ? "Main agency" : "Agence principale"}
                     </p>
                     <p className="font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-ink">
                       {address}
@@ -177,7 +182,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
-                      {isAr ? "الهاتف والحجوزات" : "Réservations directes"}
+                      {isAr ? "الهاتف والحجوزات" : isEn ? "Direct bookings" : "Réservations directes"}
                     </p>
                     <p dir="ltr" className="font-bold tabular-nums text-foreground transition-colors duration-200 group-hover:text-ink">
                       {phone}
@@ -197,7 +202,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   </span>
                   <div className="min-w-0">
                     <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
-                      {isAr ? "البريد الإلكتروني" : "Courriel"}
+                      {isAr ? "البريد الإلكتروني" : isEn ? "Email" : "Courriel"}
                     </p>
                     <p className="break-all font-semibold text-foreground transition-colors duration-200 group-hover:text-ink">
                       {email}
@@ -216,7 +221,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                     <div className="flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-ok animate-pulse" aria-hidden="true" />
                       <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ok">
-                        {isAr ? "خدمة نشطة 7/7" : "Service actif 7j/7"}
+                        {isAr ? "خدمة نشطة 7/7" : isEn ? "Service open 7 days a week" : "Service actif 7j/7"}
                       </p>
                     </div>
                     <p className="font-semibold tabular-nums text-foreground">
@@ -252,7 +257,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               href="/mentions-legales"
               className="mt-1.5 inline-flex items-center text-[11.5px] font-semibold text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
             >
-              {isAr ? "الإشعارات القانونية" : "Mentions légales"}
+              {isAr ? "الإشعارات القانونية" : isEn ? "Legal notice" : "Mentions légales"}
             </Link>
           </div>
           <p className="text-[12.5px] font-medium tracking-[0.005em] text-foreground-soft">

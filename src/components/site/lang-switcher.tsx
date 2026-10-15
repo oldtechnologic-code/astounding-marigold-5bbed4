@@ -4,7 +4,7 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { cn } from "@/lib/utils";
 
 /**
- * Sélecteur de langue — deux drapeaux indépendants (France, Maroc).
+ * Sélecteur de langue — trois drapeaux indépendants (France, Maroc, Royaume-Uni).
  * Aucun conteneur visuel commun : ni pilule, ni bordure, ni séparateur.
  * Le nom de la langue est porté par aria-label et title ; la langue
  * active par aria-current. La logique (useI18n → setLocale, cookie,
@@ -51,6 +51,7 @@ export function LangSwitcher({
   const options = [
     { code: "fr" as const, label: "Français", src: "/flags/fr.svg" },
     { code: "ar" as const, label: "العربية", src: "/flags/ma.svg" },
+    { code: "en" as const, label: "English", src: "/flags/gb.svg" },
   ];
 
   return (
@@ -62,7 +63,7 @@ export function LangSwitcher({
         className,
       )}
       role="group"
-      aria-label="Language switcher FR / AR"
+      aria-label="Language switcher FR / AR / EN"
     >
       {options.map((o) => (
         <button

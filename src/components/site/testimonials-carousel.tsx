@@ -76,6 +76,7 @@ function GoogleIcon() {
 export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   const { locale } = useI18n();
   const isAr = locale === "ar";
+  const isEn = locale === "en";
   const railRef = useRef<HTMLDivElement | null>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -213,7 +214,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               <TestimonialAvatar name={tm.name} avatarUrl={tm.avatarUrl} />
               <div className="min-w-0">
                 <p className="break-words text-sm font-semibold leading-5 text-foreground">{tm.name}</p>
-                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={isAr ? "٥ من ٥ نجوم" : "5 étoiles sur 5"}>
+                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={isAr ? "٥ من ٥ نجوم" : isEn ? "5 out of 5 stars" : "5 étoiles sur 5"}>
                   {Array.from({ length: 5 }).map((_, s) => (
                     <Star key={s} className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
                   ))}
@@ -233,11 +234,11 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               <span className="rule-gold absolute inset-x-0 -top-px h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
               <span className="flex items-center gap-2 text-xs font-medium text-foreground-soft">
                 <GoogleIcon />
-                {isAr ? "تقييم Google" : "Avis Google"}
+                {isAr ? "تقييم Google" : isEn ? "Google review" : "Avis Google"}
               </span>
               <span className="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-gold-soft px-2 py-1 text-[11px] font-medium text-gold-deep">
                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                {isAr ? "موثّق" : "Vérifié"}
+                {isAr ? "موثّق" : isEn ? "Verified" : "Vérifié"}
               </span>
             </div>
           </figure>

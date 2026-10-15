@@ -19,7 +19,7 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  */
 export function MobileBookingBar({ phone }: { phone?: string }) {
   const { t, locale } = useI18n();
-  const callLabel = locale === "ar" ? "اتصل بالوكالة" : "Appeler l'agence";
+  const callLabel = locale === "ar" ? "اتصل بالوكالة" : locale === "en" ? "Call the agency" : "Appeler l'agence";
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 

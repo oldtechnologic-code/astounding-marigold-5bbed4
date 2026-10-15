@@ -21,7 +21,9 @@ export function buildMetadata({
   return {
     title: title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`,
     description,
-    alternates: { canonical: url },
+    // Langue choisie côté client (cookie `arc_lang`), une seule URL par page :
+    // le HTML servi est en français, d'où fr + x-default uniquement.
+    alternates: { canonical: url, languages: { fr: url, "x-default": url } },
     openGraph: {
       title,
       description,

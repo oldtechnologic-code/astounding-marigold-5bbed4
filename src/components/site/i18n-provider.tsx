@@ -16,7 +16,7 @@ interface I18nContextValue {
 const I18nContext = createContext<I18nContextValue | null>(null);
 
 function toLocale(value: string | null | undefined): Locale {
-  return value === "ar" ? "ar" : "fr";
+  return value === "ar" || value === "en" ? value : "fr";
 }
 
 function readStoredLocale(): Locale {
@@ -69,7 +69,7 @@ export function I18nProvider({ children }: { children: React.ReactNode }) {
 
   const setLocale = useCallback((l: Locale) => setLocaleState(l), []);
   const toggle = useCallback(
-    () => setLocaleState((p) => (p === "fr" ? "ar" : "fr")),
+    () => setLocaleState((p) => (p === "fr" ? "ar" : p === "ar" ? "en" : "fr")),
     []
   );
 

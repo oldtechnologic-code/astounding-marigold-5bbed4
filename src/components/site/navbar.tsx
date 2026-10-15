@@ -428,7 +428,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               type="button"
               className="arc-burger"
               onClick={() => (open ? closeMenu() : openMenu())}
-              aria-label={open ? (locale === "ar" ? "إغلاق القائمة" : "Fermer le menu") : t.common.a11yMenu}
+              aria-label={open ? (locale === "ar" ? "إغلاق القائمة" : locale === "en" ? "Close menu" : "Fermer le menu") : t.common.a11yMenu}
               aria-expanded={open}
               aria-controls="arc-mobile-menu"
             >

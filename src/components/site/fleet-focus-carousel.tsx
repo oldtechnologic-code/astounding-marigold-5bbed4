@@ -13,7 +13,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleImage, FUEL_LABEL, TRANS_LABEL } from "@/components/site/vehicle-card";
+import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatNumber } from "@/lib/format";
@@ -150,17 +150,18 @@ const FleetSlide = memo(function FleetSlide({
   priority: boolean;
   onCenter: (index: number) => void;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [failed, setFailed] = useState(false);
   const isActive = state === "active";
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
   const bookable = isVehicleBookable(vehicle.status);
   const hasPhoto = !!vehicle.imageUrl && !failed;
 
+  const labels = specLabels(locale);
   const specs = [
-    TRANS_LABEL[vehicle.transmission] ?? vehicle.transmission,
-    `${vehicle.seats} places`,
-    FUEL_LABEL[vehicle.fuelType] ?? vehicle.fuelType,
+    labels.trans(vehicle.transmission),
+    labels.seats(vehicle.seats),
+    labels.fuel(vehicle.fuelType),
   ];
 
   return (
@@ -219,7 +220,7 @@ const FleetSlide = memo(function FleetSlide({
           hauteur : aucun décalage de mise en page quand une slide
           devient active. */}
       <div className="fleet-slide__details" aria-hidden={isActive ? undefined : true}>
-        <p className="fleet-slide__specs" lang="fr">
+        <p className="fleet-slide__specs" lang={labels.lang}>
           {specs.map((spec, i) => (
             <span className="fleet-slide__spec" key={spec}>
               {i > 0 && (

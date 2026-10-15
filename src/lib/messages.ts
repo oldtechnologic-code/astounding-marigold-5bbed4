@@ -3,7 +3,9 @@
 // Langues : fr (par défaut), ar (RTL)
 // ============================================================
 
-export type Locale = "fr" | "ar";
+import { en } from "./messages-en";
+
+export type Locale = "fr" | "ar" | "en";
 
 export interface Dictionary {
   nav: {
@@ -2335,4 +2337,4 @@ export const ar: Dictionary = {
   },
 };
 
-export const dictionaries: Record<Locale, Dictionary> = { fr, ar };
+export const dictionaries: Record<Locale, Dictionary> = { fr, ar, en };

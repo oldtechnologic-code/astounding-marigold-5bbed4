@@ -33,6 +33,27 @@ export const TRANS_LABEL: Record<string, string> = {
   automatique: "Automatique",
 };
 
+/** Caractéristiques en anglais (EN). FR et AR gardent les libellés français ci-dessus. */
+const FUEL_LABEL_EN: Record<string, string> = {
+  essence: "Petrol",
+  diesel: "Diesel",
+  hybride: "Hybrid",
+  électrique: "Electric",
+  electric: "Electric",
+};
+const TRANS_LABEL_EN: Record<string, string> = { manuelle: "Manual", automatique: "Automatic" };
+
+/** Libellés des caractéristiques selon la langue (EN : anglais ; FR / AR : français, inchangé). */
+export function specLabels(locale: string) {
+  const en = locale === "en";
+  return {
+    fuel: (value: string) => (en ? FUEL_LABEL_EN : FUEL_LABEL)[value] ?? value,
+    trans: (value: string) => (en ? TRANS_LABEL_EN : TRANS_LABEL)[value] ?? value,
+    seats: (count: number) => `${count} ${en ? "seats" : "places"}`,
+    lang: en ? "en" : "fr",
+  };
+}
+
 export function statusTone(status: string): "success" | "info" | "amber" | "violet" | "danger" {
   if (status === "available") return "success";
   if (status === "rented") return "info";
@@ -213,13 +234,14 @@ function UnifiedVehicleCard({
   availabilityLabel,
   mobileShowroom = false,
 }: UnifiedCardProps) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const bookable = isVehicleBookable(vehicle.status);
   const isDark = variant === "dark";
 
-  const transLabel = TRANS_LABEL[vehicle.transmission] || vehicle.transmission;
-  const fuelLabel = FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType;
-  const seatsLabel = `${vehicle.seats} places`;
+  const labels = specLabels(locale);
+  const transLabel = labels.trans(vehicle.transmission) || vehicle.transmission;
+  const fuelLabel = labels.fuel(vehicle.fuelType) || vehicle.fuelType;
+  const seatsLabel = labels.seats(vehicle.seats);
 
   const dailyPrice = pricing?.dailyPriceHT ?? vehicle.category.basePriceDay;
   const statusLabel = availabilityLabel ?? statusLabelFrom(vehicle.status, t);
@@ -292,7 +314,7 @@ function UnifiedVehicleCard({
               <span className="vcard__mobile-showroom-per">{t.home.fleetCardPerDay}</span>
             </p>
           </div>
-          <p className="vcard__mobile-showroom-specs" lang="fr">
+          <p className="vcard__mobile-showroom-specs" lang={labels.lang}>
             <span>{transLabel}</span>
             <span aria-hidden="true">·</span>
             <span>{seatsLabel}</span>
@@ -319,7 +341,7 @@ function UnifiedVehicleCard({
           {specs.map(({ key, icon: Icon, label }) => (
             <li key={key} className="vcard__spec flex min-w-0 flex-col items-center text-center">
               <Icon className="vcard__spec-icon h-[22px] w-[22px] shrink-0" strokeWidth={1.5} fill="none" aria-hidden="true" />
-              <span className="vcard__spec-label" lang="fr">{label}</span>
+              <span className="vcard__spec-label" lang={labels.lang}>{label}</span>
             </li>
           ))}
         </ul>

@@ -52,6 +52,7 @@ const HERO_BACKDROPS = [
     alt:
       "Calandre d'une berline grise garée dans une rue de Rabat, reflets de la ville sur le capot — photographie : HamZa NOUASRIA / Unsplash",
     altAr: "واجهة سيارة سيدان رمادية متوقفة في أحد شوارع الرباط مع انعكاسات المدينة على غطاء المحرك",
+    altEn: "Grille of a grey saloon parked on a street in Rabat, the city reflected on the bonnet — photograph: HamZa NOUASRIA / Unsplash",
   },
   {
     key: "famille",
@@ -64,6 +65,7 @@ const HERO_BACKDROPS = [
     alt:
       "Une famille joue sur une plage au bord de l'océan : le père soulève sa fille, la mère ouvre les bras, à côté d'un SUV blanc au coffre ouvert",
     altAr: "عائلة تلهو على شاطئ البحر: الأب يرفع ابنته والأم تفتح ذراعيها بجانب سيارة دفع رباعي بيضاء وصندوقها مفتوح",
+    altEn: "A family playing on a beach by the ocean: the father lifts his daughter, the mother opens her arms, next to a white SUV with its boot open",
   },
 ] as const;
 
@@ -149,7 +151,7 @@ export function HeroBackdrop() {
                   src={plates[i].mobileFallback}
                   srcSet={plates[i].mobile}
                   sizes="100vw"
-                  alt={locale === "ar" && "altAr" in plate ? plate.altAr : plate.alt}
+                  alt={locale === "ar" && "altAr" in plate ? plate.altAr : locale === "en" && "altEn" in plate ? plate.altEn : plate.alt}
                   width={896}
                   height={1200}
                   decoding="async"
