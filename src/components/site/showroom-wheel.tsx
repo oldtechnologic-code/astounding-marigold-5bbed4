@@ -93,6 +93,9 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   const wheelRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const ctaRef = useRef<HTMLAnchorElement | null>(null);
+  /** Bouton « Réserver » de la section à l'écran : la barre fixe mobile s'efface (showroom.css). */
+  const [ctaVisible, setCtaVisible] = useState(false);
   const [paused, setPaused] = useState(false);
   // Désactivé jusqu'à la lecture de la préférence client (SSR inclus).
   const [reducedMotion, setReducedMotion] = useState(true);
@@ -128,6 +131,15 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
     observer.observe(section);
     return () => observer.disconnect();
   }, [hasVehicles]);
+
+  // Le lien est remonté à chaque rotation (key={pos}) : observation relancée.
+  useEffect(() => {
+    const cta = ctaRef.current;
+    if (!cta) return;
+    const observer = new IntersectionObserver(([entry]) => setCtaVisible(entry.isIntersecting));
+    observer.observe(cta);
+    return () => observer.disconnect();
+  }, [pos, hasVehicles]);
 
   useEffect(() => {
     setReady(false);
@@ -186,6 +198,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
       ref={sectionRef}
       id="showroom"
       className="showroom"
+      data-cta-visible={ctaVisible || undefined}
       aria-labelledby="showroom-title"
       onFocusCapture={(event) => {
         // Le focus clavier suspend aussi la rotation, sans bloquer la reprise après un clic.
@@ -276,7 +289,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
                     <img
                       src={optimized(src, 480)}
                       srcSet={`${optimized(src, 480)} 480w, ${optimized(src, 800)} 800w`}
-                      sizes="(min-width: 1024px) 220px, 160px"
+                      sizes="(min-width: 1024px) 220px, (max-width: 768px) 280px, 160px"
                       alt={isActive ? `${clean(vehicle.brand)} ${clean(vehicle.model)}` : ""}
                       width={480}
                       height={630}
@@ -301,37 +314,43 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
             })}
           </div>
 
-          <button
-            type="button"
-            className="showroom__btn showroom__btn--up"
-            aria-label={t.home.fleetPrev}
-            onClick={() => go(-1)}
-          >
-            <ArrowUp strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="showroom__btn showroom__btn--down"
-            aria-label={t.home.fleetNext}
-            onClick={() => go(1)}
-          >
-            <ArrowDown strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="showroom__btn showroom__btn--autoplay"
-            aria-label={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
-            title={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
-            disabled={reducedMotion}
-            onClick={() => {
-              setPaused((value) => !value);
-              resetTimer();
-            }}
-          >
-            {paused || reducedMotion
-              ? <Play strokeWidth={1.8} aria-hidden="true" />
-              : <Pause strokeWidth={1.8} aria-hidden="true" />}
-          </button>
+          {/* Bureau : `display: contents`, boutons en colonne inchangés. Mobile : rangée sous la carte. */}
+          <div className="showroom__controls">
+            <button
+              type="button"
+              className="showroom__btn showroom__btn--up"
+              aria-label={t.home.fleetPrev}
+              onClick={() => go(-1)}
+            >
+              <ArrowUp strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="showroom__btn showroom__btn--down"
+              aria-label={t.home.fleetNext}
+              onClick={() => go(1)}
+            >
+              <ArrowDown strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="showroom__btn showroom__btn--autoplay"
+              aria-label={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
+              title={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
+              disabled={reducedMotion}
+              onClick={() => {
+                setPaused((value) => !value);
+                resetTimer();
+              }}
+            >
+              {paused || reducedMotion
+                ? <Play strokeWidth={1.8} aria-hidden="true" />
+                : <Pause strokeWidth={1.8} aria-hidden="true" />}
+            </button>
+            <span className="showroom__count tnum">
+              {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
+          </div>
         </div>
 
         <div className="showroom__details" aria-live={autoplay ? "off" : "polite"}>
@@ -348,7 +367,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {t.common.mad} {t.home.fleetCardPerDay}
               </span>
             </p>
-            <Link className="showroom__cta" href={href}>
+            <Link ref={ctaRef} className="showroom__cta" href={href}>
               {isVehicleBookable(current.status) ? t.common.reserve : t.common.seeDetails}
             </Link>
           </div>

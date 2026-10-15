@@ -315,3 +315,184 @@
     opacity: 1;
   }
 }
+
+/* Contrôles : groupe neutre au bureau (boutons en colonne ci-dessus). */
+.showroom__controls {
+  display: contents;
+}
+.showroom__count {
+  display: none;
+}
+
+/* ============================================================
+   MOBILE (≤ 768 px) — taille, agencement et espacement seulement.
+   Carte ≈ 65 % de la largeur, contrôles en rangée sous la carte,
+   prix + « Réserver » sur une ligne, section calée sur un écran.
+   ============================================================ */
+@media (max-width: 768px) {
+  .showroom {
+    /* Ratio d'origine conservé (210 / 160). */
+    --sr-panel-w: clamp(234px, 65vw, 280px);
+    --sr-panel-h: calc(var(--sr-panel-w) * 1.3125);
+    /* Carte + reflet fondu (16) + rangée de contrôles (44) + 6. */
+    --sr-stage-h: calc(var(--sr-panel-h) + 66px);
+    --sr-btn: 44px;
+    /* Voisines inclinées rapprochées : l'ensemble tient dans la largeur. */
+    --sr-lean-k: 0.65;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: 24px;
+    /* Barre fixe du bas déduite. */
+    padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  }
+  .showroom__title {
+    margin-top: 8px;
+  }
+  .showroom__sub {
+    margin-top: 8px;
+    max-width: none;
+    font-size: clamp(14px, 3.85vw, 15px);
+    line-height: 1.5;
+  }
+  .showroom__stage {
+    margin-top: 16px;
+    /* Le reflet s'arrête sous la carte : rien ne déborde sur les infos. */
+    overflow: hidden;
+    overflow: clip;
+    perspective-origin: 50% var(--sr-panel-h);
+  }
+  /* Axe juste sous la carte active. */
+  .showroom__wheel {
+    top: var(--sr-panel-h);
+  }
+  .showroom__panel {
+    transform: rotateX(var(--sr-phi, 0deg)) rotateZ(calc(var(--sr-lean, 0deg) * var(--sr-lean-k)));
+  }
+  /* Rangée centrée : précédent · pause/lecture · suivant (miroir en RTL). */
+  .showroom__controls {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 6px;
+    background: linear-gradient(to bottom, rgba(239, 239, 239, 0), #efefef 16px);
+  }
+  .showroom__btn {
+    position: static;
+    width: 44px;
+    height: 44px;
+  }
+  .showroom__btn--up {
+    order: 1;
+  }
+  .showroom__btn--autoplay {
+    order: 2;
+    margin-inline-start: 0;
+  }
+  .showroom__btn--down {
+    order: 3;
+  }
+  /* ↑ ↓ deviennent ← → (précédent / suivant), inversés en RTL. */
+  .showroom__btn--up svg,
+  .showroom__btn--down svg {
+    transform: rotate(-90deg);
+  }
+  [dir="rtl"] .showroom__btn--up svg,
+  [dir="rtl"] .showroom__btn--down svg {
+    transform: rotate(90deg);
+  }
+  .showroom__count {
+    position: absolute;
+    bottom: 6px;
+    /* À côté du groupe (3 × 44 + 2 × 12 = 156 px), sans le décentrer. */
+    inset-inline-start: calc(50% + 78px + 12px);
+    display: flex;
+    align-items: center;
+    height: 44px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    color: #6b6b6b;
+  }
+  .showroom__details {
+    margin-top: 10px;
+    min-height: 76px;
+  }
+  /* Nom déjà écrit sur la carte : gardé pour les lecteurs d'écran. */
+  .showroom__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  .showroom__details-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  .showroom__specs {
+    flex: 0 0 100%;
+    margin-top: 0;
+  }
+  .showroom__price {
+    margin-top: 0;
+    white-space: nowrap;
+  }
+  .showroom__cta {
+    flex: none;
+    height: 48px;
+    margin-top: 0;
+  }
+
+  /* Barre fixe du bas : effacée tant que « Réserver » de la section est visible. */
+  .premium-sticky-bar {
+    transition:
+      transform 300ms ease,
+      opacity 300ms ease,
+      visibility 0s linear 0s;
+  }
+  body:has(.showroom[data-cta-visible]) .premium-sticky-bar {
+    transform: translateY(100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform 300ms ease,
+      opacity 300ms ease,
+      visibility 0s linear 300ms;
+  }
+}
+/* Petits écrans courts : la carte rétrécit plutôt que de pousser « Réserver » hors écran. */
+@supports (height: 100svh) {
+  @media (max-width: 768px) {
+    .showroom {
+      --sr-panel-w: max(160px, min(clamp(234px, 65vw, 280px), calc((100svh - 430px) / 1.3125)));
+    }
+  }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .premium-sticky-bar {
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 0s;
+  }
+  body:has(.showroom[data-cta-visible]) .premium-sticky-bar {
+    transform: none;
+    transition:
+      opacity 150ms linear,
+      visibility 0s linear 150ms;
+  }
+}
