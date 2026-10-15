@@ -885,7 +885,7 @@ export const fr: Dictionary = {
   },
   pro: {
     eyebrow: "ESPACE PRO",
-    photoAlt: "Remise de clés pour une flotte professionnelle à Rabat",
+    photoAlt: "Intérieur cuir noir d'une berline premium",
     cta: "Demander un devis Pro",
     titlePre: "Solutions Mobilité",
     titleAccent: "Pro",
@@ -1681,7 +1681,7 @@ export const ar: Dictionary = {
   },
   pro: {
     eyebrow: "فضاء الشركات والمهنيين",
-    photoAlt: "تسليم مفاتيح أسطول مهني بالرباط",
+    photoAlt: "مقصورة جلدية سوداء لسيارة سيدان فاخرة",
     cta: "اطلبوا تسعيرة للمهنيين",
     titlePre: "حلول التنقل",
     titleAccent: "للمهنيين",
