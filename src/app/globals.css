@@ -4999,6 +4999,12 @@
   box-shadow: none !important;
 }
 
+@media (max-width: 768px) {
+  .pro-form-container {
+    padding-bottom: 56px !important;
+  }
+}
+
 .pro-field {
   height: 52px;
   min-height: 52px;
