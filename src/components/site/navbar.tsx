@@ -443,82 +443,78 @@ export function Navbar({ agency }: { agency?: Agency }) {
 
     </header>
 
-    {/* Panneau plein écran, SOUS la pilule (z-45 < z-50) : le logo et la
-        croix gardent exactement leurs coordonnées fermées, et le panneau
-        se déploie en cercle depuis le burger. */}
+    {/* Voile d'assombrissement (clic = fermer) + carte flottante sous la pilule */}
     {menuVisible && (
-      <div
-        ref={menuRef}
-        id="arc-mobile-menu"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t.common.a11yMenu}
-        className={cn("arc-menu lg:hidden", open && "is-open")}
-        style={
-          {
-            "--menu-x": `${menuOrigin.x}px`,
-            "--menu-y": `${menuOrigin.y}px`,
-          } as CSSProperties
-        }
-      >
-        <span className="arc-menu__pattern" aria-hidden="true" />
+      <>
+        <div
+          className={cn("arc-menu-backdrop lg:hidden", open && "is-open")}
+          onClick={closeMenu}
+          aria-hidden="true"
+        />
+        <div
+          ref={menuRef}
+          id="arc-mobile-menu"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t.common.a11yMenu}
+          className={cn("arc-menu lg:hidden", open && "is-open")}
+        >
+          <span className="arc-menu__pattern" aria-hidden="true" />
 
-        <nav className="arc-menu__nav" aria-label={t.common.a11yMenu}>
-          {NAV_LINKS.map((l, i) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => {
-                const hashIndex = l.href.indexOf("#");
-                const hash = hashIndex >= 0 ? `#${l.href.slice(hashIndex + 1)}` : "";
-                setCurrentHash(hash);
-                setActiveSection(hash ? hash.slice(1) : null);
-                closeMenu();
-              }}
-              className={cn("arc-menu__link", isActive(l.href) && "is-active")}
-              /* Cascade : 60 ms d'écart entre les liens. */
-              style={{ "--d": `${i * 60}ms` } as CSSProperties}
-              aria-current={isActive(l.href) ? (l.href.includes("#") ? "location" : "page") : undefined}
-            >
-              <span className="arc-menu__index" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="arc-menu__label">{l.label}</span>
-            </Link>
-          ))}
-        </nav>
+          <nav className="arc-menu__nav" aria-label={t.common.a11yMenu}>
+            {NAV_LINKS.map((l, i) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => {
+                  const hashIndex = l.href.indexOf("#");
+                  const hash = hashIndex >= 0 ? `#${l.href.slice(hashIndex + 1)}` : "";
+                  setCurrentHash(hash);
+                  setActiveSection(hash ? hash.slice(1) : null);
+                  closeMenu();
+                }}
+                className={cn("arc-menu__link", isActive(l.href) && "is-active")}
+                /* Cascade : 40 ms d'écart entre les liens. */
+                style={{ "--d": `${i * 40}ms` } as CSSProperties}
+                aria-current={isActive(l.href) ? (l.href.includes("#") ? "location" : "page") : undefined}
+              >
+                <span className="arc-menu__label">{l.label}</span>
+              </Link>
+            ))}
+          </nav>
 
-        <div className="arc-menu__foot">
-          <p className="arc-menu__price">{t.home.stickyPrice}</p>
+          <div className="arc-menu__foot">
+            <p className="arc-menu__price">{t.home.stickyPrice}</p>
 
-          <div className="arc-menu__row">
-            <Link href="/vehicules" onClick={closeMenu} className="arc-menu__cta">
-              <CalendarCheck className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
-              {t.nav.book}
-            </Link>
+            <div className="arc-menu__row">
+              <Link href="/vehicules" onClick={closeMenu} className="arc-menu__cta">
+                <CalendarCheck className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
+                {t.nav.book}
+              </Link>
 
-            <a
-              href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                t.common.whatsappMsg,
-              )}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp"
-              className="arc-menu__icon arc-menu__icon--wa"
-            >
-              <WhatsAppGlyph className="h-[22px] w-[22px]" />
-            </a>
+              <a
+                href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                  t.common.whatsappMsg,
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="arc-menu__icon arc-menu__icon--wa"
+              >
+                <WhatsAppGlyph className="h-[22px] w-[22px]" />
+              </a>
 
-            <a
-              href={`tel:${phone}`}
-              aria-label={`Appeler ${phone}`}
-              className="arc-menu__icon"
-            >
-              <Phone className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden="true" />
-            </a>
+              <a
+                href={`tel:${phone}`}
+                aria-label={`Appeler ${phone}`}
+                className="arc-menu__icon"
+              >
+                <Phone className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
-      </div>
+      </>
     )}
     </>
   );

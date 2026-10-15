@@ -234,51 +234,60 @@
     flex: none;
   }
 
-  /* --- Sélecteur de langue : contrôle segmenté de 44 px --- */
+  /* --- Sélecteur de langue : deux drapeaux côte à côte sur la barre --- */
+  .arc-mnav .lang-flags,
   .lang-flags--segmented {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    block-size: 44px;
-    padding: 4px;
-    border-radius: 999px;
-    background-color: rgba(255, 255, 255, 0.08);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    gap: 8px;
+    block-size: auto;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 0;
+    background: none !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
+  .arc-mnav .lang-flag,
   .lang-flags--segmented .lang-flag {
-    inline-size: 36px;
-    block-size: 36px;
-    border-radius: 999px;
-    transition: background-color 200ms var(--mnav-ease);
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 44px;
+    block-size: 44px;
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    padding: 11px 6px;
+    margin-inline: -6px;
+    border: 0 !important;
+    border-radius: 8px;
+    background: none !important;
+    box-shadow: none !important;
   }
-  /* La pastille claire de l'option active. `.lang-flag` interdit tout
-     fond en `!important` (les drapeaux du desktop sont nus, sans
-     pastille) : la variante segmentée est le seul endroit qui rouvre
-     explicitement cette exception. */
-  .lang-flags--segmented .lang-flag[aria-current="true"] {
-    background-color: rgba(255, 255, 255, 0.9) !important;
-  }
-  .lang-flags--segmented .lang-flag__img {
-    inline-size: 24px;
-    block-size: 17px;
+  .arc-mnav .lang-flag__img,
+  .lang-flags--segmented .lang-flag__img,
+  .arc-mnav .lang-flag:not([aria-current="true"]):hover .lang-flag__img,
+  .lang-flags--segmented .lang-flag:not([aria-current="true"]):hover .lang-flag__img {
+    display: block;
+    inline-size: 32px;
+    block-size: 22px;
+    border-radius: 5px;
+    object-fit: cover;
+    opacity: 1 !important;
     filter: none;
+    box-shadow: none !important;
+    outline: none;
   }
+  .arc-mnav .lang-flag[aria-pressed="true"] .lang-flag__img,
+  .arc-mnav .lang-flag[aria-current="true"] .lang-flag__img,
+  .lang-flags--segmented .lang-flag[aria-pressed="true"] .lang-flag__img,
   .lang-flags--segmented .lang-flag[aria-current="true"] .lang-flag__img {
-    opacity: 1;
-    box-shadow: none; /* la pastille remplace l'anneau blanc */
-  }
-  @media (hover: hover) {
-    .lang-flags--segmented .lang-flag:not([aria-current="true"]):hover {
-      background-color: rgba(255, 255, 255, 0.12);
-    }
-  }
-  /* Au premier écran (barre transparente), le contrôle segmenté prend
-     une assise d'encre translucide : sur une photographie claire, un
-     fond blanc à 8 % ne suffirait pas à détacher les drapeaux. */
-  .arc-header[data-bar="clear"] .lang-flags--segmented {
-    background-color: rgba(10, 10, 12, 0.42);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    opacity: 1 !important;
+    box-shadow: none !important;
+    outline: 2px solid #fff;
+    outline-offset: 2px;
   }
 
   /* --- Burger 44 × 44 : deux traits (22 px / 14 px), alignés au bord --- */
@@ -372,56 +381,78 @@
   }
 
   /* ============================================================
-     2. LE MENU — panneau plein écran
-     Le panneau vit SOUS la pilule (z-index 45 < 50) : le burger
-     reste à sa place et se transforme en croix, son pendant exact.
+     2. LE MENU — voile d'assombrissement + carte flottante
+     La carte vit SOUS la pilule (z-index 45 < 50) : la navbar
+     reste visible et le burger se transforme en croix.
      ============================================================ */
-  .arc-menu {
+  .arc-menu-backdrop {
     position: fixed;
     inset: 0;
-    z-index: 45;
-    display: flex;
-    flex-direction: column;
-    block-size: 100vh;
-    block-size: 100dvh;
-    min-block-size: 100dvh;
-    overflow: hidden;
-    isolation: isolate;
-    background: #0b0b0f;
-    color: #fff;
+    z-index: 44;
+    background: rgba(0, 0, 0, 0.55);
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
     opacity: 0;
     pointer-events: none;
-    /* Déploiement circulaire depuis le burger (coordonnées posées par
-       React en variables CSS : le centre exact du bouton). */
-    clip-path: circle(0px at var(--menu-x, 90%) var(--menu-y, 40px));
-    transition: clip-path 260ms cubic-bezier(0.4, 0, 0.2, 1), opacity 260ms ease;
+    transition: opacity 200ms ease;
+  }
+  .arc-menu-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .arc-menu {
+    position: fixed;
+    top: calc(var(--mnav-top) + var(--mnav-h) + 8px);
+    left: 16px;
+    right: 16px;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    max-block-size: calc(
+      100dvh - var(--mnav-top) - var(--mnav-h) - 8px - 16px - env(safe-area-inset-bottom, 0px)
+    );
+    z-index: 45;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    border-radius: 28px;
+    background: #0b0b0f;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    isolation: isolate;
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+    transform-origin: top right;
+    pointer-events: none;
+    transition:
+      opacity 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .arc-header[data-compact="true"] ~ .arc-menu {
+    top: calc(var(--mnav-top) + var(--mnav-h-compact) + 8px);
+    max-block-size: calc(
+      100dvh - var(--mnav-top) - var(--mnav-h-compact) - 8px - 16px - env(safe-area-inset-bottom, 0px)
+    );
+  }
+  [dir="rtl"] .arc-menu {
+    transform-origin: top left;
   }
   .arc-menu.is-open {
     opacity: 1;
+    transform: translateY(0) scale(1);
     pointer-events: auto;
-    clip-path: circle(150% at var(--menu-x, 90%) var(--menu-y, 40px));
-    transition: clip-path 450ms var(--mnav-ease), opacity 180ms ease;
-  }
-  /* Navigateurs sans `clip-path` : fondu + léger glissement. */
-  @supports not (clip-path: circle(50%)) {
-    .arc-menu {
-      clip-path: none;
-      transform: translateY(12px);
-      transition: opacity 260ms ease, transform 260ms ease;
-    }
-    .arc-menu.is-open {
-      clip-path: none;
-      transform: none;
-      transition: opacity 180ms ease, transform 320ms var(--mnav-ease);
-    }
   }
 
-  /* --- Motif zellige du panneau : dense en haut à droite, estompé en
-         diagonale. Fond uni #0b0b0f, aucun halo, aucun dégradé. --- */
+  /* --- Motif zellige de la carte : discret, clippé dans la carte (coin supérieur droit) --- */
   .arc-menu__pattern {
     position: absolute;
     inset: 0;
     z-index: 0;
+    border-radius: inherit;
     background-image: var(--mnav-zellige);
     background-size: 32px 32px;
     opacity: 0.05;
@@ -435,126 +466,89 @@
     mask-image: radial-gradient(130% 100% at 0% 0%, #000 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
   }
 
-  /* --- Les liens existants, numérotés et mis en cascade --- */
+  /* --- Liens du menu : sans-serif, casse normale, 20px / 500, ligne 52px --- */
   .arc-menu__nav {
     position: relative;
     z-index: 1;
     display: flex;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     flex-direction: column;
-    /* La liste se pose JUSTE sous la pilule (32 px d'air), elle ne
-       descend plus au milieu de l'écran. Elle reste défilable si la
-       fenêtre est très courte. */
     justify-content: flex-start;
-    min-block-size: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: none;
-    padding-block: calc(var(--mnav-top) + var(--mnav-h) + 32px) 16px;
-    padding-inline: 24px;
-    /* Le focus clavier ne doit jamais s'arrêter derrière la pilule. */
-    scroll-padding-block: calc(var(--mnav-top) + var(--mnav-h) + 8px) 12px;
-  }
-  .arc-menu__nav::-webkit-scrollbar {
-    display: none;
+    padding: 0;
+    margin: 0;
   }
   .arc-menu__link {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding-block: 16px;
-    border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+    block-size: 52px;
+    min-block-size: 52px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: 14px;
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
+    white-space: nowrap;
     color: #fff;
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
-  }
-  .arc-menu__link:last-child {
-    border-block-end: 0;
-  }
-  .arc-menu__index {
-    flex: none;
-    inline-size: 28px; /* largeur fixe : les cinq numéros s'alignent */
-    font-family: var(--font-sans);
-    font-size: 11px;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: 0.2em;
-    color: var(--mnav-gold);
-    font-variant-numeric: tabular-nums;
+    transition: background-color 150ms ease, color 150ms ease;
   }
   .arc-menu__label {
     display: inline-block;
-    font-family: var(--font-heading);
-    font-size: 30px;
-    font-weight: 600;
-    line-height: 1.1;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    /* UNE seule ligne, sur tous les libellés (y compris « PRO /
-       ENTREPRISES ») et à toutes les largeurs mobiles. */
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-transform: none;
     white-space: nowrap;
   }
-  /* Le rouge de marque, monté en clarté pour rester ≥ 4,5:1 sur
-     l'encre #0b0b0f (le #e11d2e pur n'y donne que 4,1:1). */
-  .arc-menu__link.is-active .arc-menu__label,
-  .arc-menu__link.is-active .arc-menu__index {
+  .arc-menu__link:active {
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+  .arc-menu__link.is-active,
+  .arc-menu__link.is-active .arc-menu__label {
     color: #ef4555;
   }
-  .arc-menu__link:active .arc-menu__label {
-    color: #ef4555;
-  }
-  @media (hover: hover) {
-    .arc-menu__link:hover .arc-menu__label {
-      color: #ef4555;
-    }
-  }
-  /* Cascade : 350 ms, 60 ms d'écart entre les liens (--d posé par React). */
+  /* Cascade discrète : 40 ms d'écart entre les liens (--d posé par React). */
   .arc-menu.is-open .arc-menu__link {
-    animation: arc-menu-link-in 350ms var(--mnav-ease) both;
-    animation-delay: calc(90ms + var(--d, 0ms));
+    animation: arc-menu-link-in 240ms var(--mnav-ease) both;
+    animation-delay: var(--d, 0ms);
   }
   @keyframes arc-menu-link-in {
     from {
       opacity: 0;
-      transform: translateY(16px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
-      transform: none;
+      transform: translateY(0);
     }
   }
-  /* L'arabe ne porte ni casse ni interlettre (les lettres sont liées) :
-     même corps de 30 px, interlignage légèrement ouvert, toujours sur
-     UNE seule ligne. */
+  [dir="rtl"] .arc-menu__link,
   [dir="rtl"] .arc-menu__label {
-    font-size: 30px;
+    font-family: var(--font-arabic);
+    font-size: 20px;
+    font-weight: 500;
     line-height: 1.3;
     letter-spacing: 0;
     text-transform: none;
-  }
-  /* Téléphone court (≤ 720 px de haut, ex. 360 × 640) : les cinq liens
-     doivent tenir sous la pilule sans défilement. On resserre la
-     gouttière verticale — le corps des libellés ne change pas. */
-  @media (max-height: 720px) {
-    .arc-menu__nav {
-      padding-block-start: calc(var(--mnav-top) + var(--mnav-h) + 24px);
-    }
-    .arc-menu__link {
-      padding-block: 12px;
-    }
-    .arc-menu__price {
-      margin-block-end: 8px;
-    }
+    white-space: nowrap;
   }
 
-  /* --- Pied du panneau : prix d'appel, réservation, WhatsApp, téléphone --- */
+  /* --- Pied de la carte : prix d'appel, réservation, WhatsApp, téléphone --- */
   .arc-menu__foot {
     position: relative;
     z-index: 1;
     flex: 0 0 auto;
-    padding-block: 0 calc(32px + env(safe-area-inset-bottom, 0px));
-    padding-inline: 24px;
+    margin-block-start: auto;
+    padding-block: 16px 0;
+    padding-inline: 0;
   }
   .arc-menu__price {
     margin: 0 0 12px;
@@ -640,10 +634,14 @@
     .arc-nav__shine {
       display: none;
     }
-    /* Le panneau apparaît en FONDU simple : pas de déploiement circulaire. */
+    /* La carte et le voile apparaissent en FONDU simple. */
+    .arc-menu-backdrop,
+    .arc-menu-backdrop.is-open {
+      transition: opacity 160ms ease;
+    }
     .arc-menu,
     .arc-menu.is-open {
-      clip-path: none;
+      transform: none;
       transition: opacity 160ms ease;
     }
     .arc-menu.is-open .arc-menu__link {
@@ -657,7 +655,8 @@
 /* Le panneau n'existe pas au-delà de 1023 px (filet de sécurité si la
    fenêtre est redimensionnée alors qu'il était ouvert). */
 @media (min-width: 1024px) {
-  #arc-mobile-menu {
+  #arc-mobile-menu,
+  .arc-menu-backdrop {
     display: none;
   }
 }
