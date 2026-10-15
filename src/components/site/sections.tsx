@@ -1691,12 +1691,13 @@ export function ProSection({
       {/* 1. Photo d'en-tête pleine largeur, sans voile ni filtre, filet 2px or en bas */}
       <div className="pro-section__photo-wrap">
         <Image
-          src="/contact-remise-cles.jpg"
+          src="/images/espace-pro-interieur.jpg"
           alt={t.pro.photoAlt}
-          width={2688}
-          height={1536}
+          width={1600}
+          height={1068}
           quality={82}
           sizes="100vw"
+          loading="lazy"
           className="pro-section__photo"
         />
       </div>
