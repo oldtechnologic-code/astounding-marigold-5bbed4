@@ -45,7 +45,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
     },
     { key: "phone", icon: Phone, label: t.contact.phone, value: phone, href: `tel:${phone}`, ltr: true },
     { key: "email", icon: Mail, label: t.contact.email, value: email, href: `mailto:${email}` },
-    { key: "hours", icon: Clock, label: t.contact.hours, value: "8h – 20h", ltr: true },
+    { key: "hours", icon: Clock, label: t.contact.hours, value: t.homeExtra.hoursValue, ltr: true },
   ] as const;
 
   const labelCls = "text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint";

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { stripLocale } from "@/lib/i18n-routing";
 import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -46,7 +47,8 @@ const MOBILE_MAX = 1023;
 export function Navbar({ agency }: { agency?: Agency }) {
   const { t, locale, setLocale } = useI18n();
   const phone = agency?.phone || PHONE;
-  const pathname = usePathname();
+  // Chemin sans préfixe de langue (/en/vehicules → /vehicules).
+  const pathname = stripLocale(usePathname());
   const [open, setOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);

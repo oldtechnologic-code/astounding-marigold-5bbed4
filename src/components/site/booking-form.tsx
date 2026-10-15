@@ -107,8 +107,9 @@ export function BookingForm({
   const [cin, setCin] = useState("");
   const [passport, setPassport] = useState("");
   const [license, setLicense] = useState("");
-  const [licenseCountry, setLicenseCountry] = useState("Maroc");
-  const [nationality, setNationality] = useState("Marocaine");
+  // Valeurs pré-remplies dans la langue de la page (FR : « Maroc », « Marocaine », inchangées).
+  const [licenseCountry, setLicenseCountry] = useState(t.bookingForm.defaultLicenseCountry);
+  const [nationality, setNationality] = useState(t.bookingForm.defaultNationality);
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [options, setOptions] = useState<string[]>([]);
@@ -465,9 +466,9 @@ export function BookingForm({
                 </span>
                 {price.totalTTCBeforeDiscount != null && (
                   <span className="tnum inline-flex items-center gap-1.5">
-                    <s className="font-medium opacity-75">{formatMAD(price.totalTTCBeforeDiscount)}</s>
+                    <s className="font-medium opacity-75">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
                     <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-                    <span>{formatMAD(price.totalTTC)}</span>
+                    <span>{formatMAD(price.totalTTC, locale)}</span>
                   </span>
                 )}
               </div>
@@ -622,7 +623,7 @@ export function BookingForm({
               <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-surface-muted/60 p-3 ring-1 ring-border">
                 <div className="text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.dailyRate}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT) : formatMAD(vehicle.category.basePriceDay)}<span className="text-[10px] font-medium text-foreground-faint"> {t.bookingForm.ht}</span></p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT, locale) : formatMAD(vehicle.category.basePriceDay, locale)}<span className="text-[10px] font-medium text-foreground-faint"> {t.bookingForm.ht}</span></p>
                 </div>
                 <div className="border-x border-border text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.duration}</p>
@@ -630,7 +631,7 @@ export function BookingForm({
                 </div>
                 <div className="text-center">
                   <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.totalTTC}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-ink">{price ? formatMAD(price.totalTTC) : "—"}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-ink">{price ? formatMAD(price.totalTTC, locale) : "—"}</p>
                 </div>
               </div>
             </section>
@@ -655,7 +656,7 @@ export function BookingForm({
                           {o.description && <span className="mt-0.5 block text-[11px] leading-snug text-foreground-faint">{t.bookingForm.optionDescriptions[o.id] ?? o.description}</span>}
                         </span>
                       </span>
-                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-bold tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT)}{t.common.jul}</span>
+                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-bold tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT, locale)}{t.common.jul}</span>
                     </button>
                   );
                 })}
@@ -795,22 +796,22 @@ export function BookingForm({
                       <BadgePercent className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                       {t.booking.discountLine}
                     </span>
-                    <span className="font-bold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0)}</span>
+                    <span className="font-bold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
                   <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</span>
                   <span className="flex items-baseline gap-2">
                     {price?.totalTTCBeforeDiscount != null && (
-                      <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
+                      <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
                     )}
-                    <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC) : "—"}</span>
+                    <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC, locale) : "—"}</span>
                   </span>
                 </div>
               </div>
 
               <Button type="submit" variant="primary" disabled={submitting || available === false} aria-busy={submitting || checking} className="mt-5 w-full">
-                {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (<><ShieldCheck className="h-5 w-5" strokeWidth={2.2} />{t.booking.confirm} · {price ? formatMAD(price.totalTTC) : ""}</>)}
+                {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (<><ShieldCheck className="h-5 w-5" strokeWidth={2.2} />{t.booking.confirm} · {price ? formatMAD(price.totalTTC, locale) : ""}</>)}
               </Button>
 
               {available === false && <p className="mt-3 text-center text-[13px] text-foreground-soft">{t.booking.unavailableMsg}</p>}
@@ -895,15 +896,15 @@ export function BookingForm({
                 <dl className="space-y-2.5 text-[13px]">
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-foreground-soft">{t.booking.vehicle} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day}</dt>
-                    <dd className="font-semibold text-foreground tnum">{formatMAD(price.subtotalHT)}</dd>
+                    <dd className="font-semibold text-foreground tnum">{formatMAD(price.subtotalHT, locale)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-[12px] text-foreground-faint">{t.bookingForm.dailyRateHT}</dt>
-                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT)} {t.common.jul}</dd>
+                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT, locale)} {t.common.jul}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-foreground-faint">{t.booking.optionsHT}</dt>
-                    <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.optionsHT)}</dd>
+                    <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.optionsHT, locale)}</dd>
                   </div>
                   {/* Réduction première réservation : elle n'apparaît que si
                       le calcul serveur porte la remise (première réservation
@@ -911,32 +912,32 @@ export function BookingForm({
                   {price.firstBookingDiscount && (
                     <div className="flex items-baseline justify-between gap-3">
                       <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
-                      <dd className="font-semibold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0)}</dd>
+                      <dd className="font-semibold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</dd>
                     </div>
                   )}
                   {selectedOptionDetails.length > 0 && (
                     <dd className="flex flex-wrap gap-1.5">
-                      {selectedOptionDetails.map((o) => (<span key={o.id} className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-foreground-soft">{optionLabel(o.id, t)} · +{formatMAD(o.pricePerDayHT)}/j</span>))}
+                      {selectedOptionDetails.map((o) => (<span key={o.id} className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-foreground-soft">{optionLabel(o.id, t)} · +{formatMAD(o.pricePerDayHT, locale)}/j</span>))}
                     </dd>
                   )}
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-foreground-faint">{t.bookingForm.vat} {(price.tvaRate * 100).toFixed(0)}%</dt>
-                    <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount)}</dd>
+                    <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount, locale)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-surface-muted">
                     <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</dt>
                     <dd className="flex items-baseline gap-2">
                       {price.totalTTCBeforeDiscount != null && (
-                        <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
+                        <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
                       )}
-                      <span className="font-sans text-[22px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC)}</span>
+                      <span className="font-sans text-[22px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC, locale)}</span>
                     </dd>
                   </div>
                 </dl>
 
                 <div className="mt-3.5 rounded-xl border border-border bg-surface-muted px-3.5 py-3">
                   <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />{t.bookingForm.deposit}</p>
-                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount)}</strong> — {t.booking.returned} · {t.bookingForm.noHiddenFees}</p>
+                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount, locale)}</strong> — {t.booking.returned} · {t.bookingForm.noHiddenFees}</p>
                 </div>
 
                 <div className="mt-4 rounded-xl bg-surface-muted p-3.5">

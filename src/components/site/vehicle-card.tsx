@@ -7,7 +7,7 @@ import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { useI18n } from "@/components/site/i18n-provider";
-import { dictionaries, fill, type Locale } from "@/lib/messages";
+import { specLabels, vehicleAlt } from "@/lib/vehicle-labels";
 import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -34,35 +34,7 @@ export const TRANS_LABEL: Record<string, string> = {
   automatique: "Automatique",
 };
 
-/**
- * Libellés des données véhicule dans la langue active (dictionnaire) :
- * carburant, boîte, places, catégorie et couleur. En français, les libellés
- * sont identiques aux tables ci-dessus ; catégorie et couleur restent la
- * valeur saisie en base. Valeur inconnue : repli sur la valeur d'origine.
- */
-export function specLabels(locale: Locale) {
-  const d = dictionaries[locale];
-  return {
-    fuel: (value: string) => d.travelAdvisor.fuelLabels[value] ?? FUEL_LABEL[value] ?? value,
-    trans: (value: string) =>
-      value === "automatique" ? d.fleet.automatic : value === "manuelle" ? d.fleet.manual : value,
-    seats: (count: number) => `${count} ${d.travelAdvisor.seatsLabel}`,
-    category: (name: string) => (locale === "fr" ? name : d.vehicleData.categories[name.trim()] ?? name),
-    color: (value: string | null | undefined) => {
-      if (!value || locale === "fr") return value;
-      return d.vehicleData.colors[value.trim().toLocaleLowerCase("fr")] ?? value;
-    },
-    lang: locale,
-  };
-}
-
-/** Texte alternatif par défaut d'une photo de véhicule, dans la langue active. */
-export function vehicleAlt(vehicle: { brand: string; model: string; category: { name: string } }, locale: Locale): string {
-  return fill(dictionaries[locale].a11y.vehicleAlt, {
-    name: `${vehicle.brand} ${vehicle.model}`,
-    category: specLabels(locale).category(vehicle.category.name),
-  });
-}
+export { specLabels, vehicleAlt } from "@/lib/vehicle-labels";
 
 export function statusTone(status: string): "success" | "info" | "amber" | "violet" | "danger" {
   if (status === "available") return "success";
@@ -322,7 +294,7 @@ function UnifiedVehicleCard({
           <div className="vcard__mobile-showroom-head">
             <h3 className="vcard__mobile-showroom-name">{vehicleName}</h3>
             <p className="vcard__mobile-showroom-price tnum">
-              <span>{formatMAD(dailyPrice)}</span>
+              <span>{formatMAD(dailyPrice, locale)}</span>
               <span className="vcard__mobile-showroom-per">{t.home.fleetCardPerDay}</span>
             </p>
           </div>
@@ -367,7 +339,7 @@ function UnifiedVehicleCard({
             <div className="vcard__pricing min-w-0">
               <p className="vcard__from">{t.common.from}</p>
               <p className="mt-1 flex items-baseline gap-x-1 whitespace-nowrap leading-none">
-                <span className="vcard__price tnum">{formatMAD(dailyPrice)}</span>
+                <span className="vcard__price tnum">{formatMAD(dailyPrice, locale)}</span>
                 <span className="vcard__per">{t.home.fleetCardPerDay}</span>
               </p>
             </div>
@@ -388,7 +360,7 @@ function UnifiedVehicleCard({
           {/* Total pour les résultats de recherche (dates connues). */}
           {pricing?.totalTTC && pricing?.days && (
             <p className="vcard__total tnum mt-2">
-              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.totalTTC)} TTC
+              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.totalTTC, locale)} TTC
             </p>
           )}
         </div>

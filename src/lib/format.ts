@@ -4,8 +4,10 @@
 export type DateLocale = "fr" | "ar" | "en";
 const DATE_LOCALES: Record<DateLocale, string> = { fr: "fr-FR", ar: "ar-MA", en: "en-GB" };
 
-export function formatMAD(amount: number | null | undefined): string {
+export function formatMAD(amount: number | null | undefined, locale: DateLocale = "fr"): string {
   if (amount === null || amount === undefined) return "—";
+  // Anglais : séparateur de milliers anglais (6,300), montant toujours suivi de « MAD ».
+  if (locale === "en") return `${new Intl.NumberFormat("en-GB", { maximumFractionDigits: 0 }).format(amount)}\u00a0MAD`;
   return new Intl.NumberFormat("fr-MA", {
     style: "currency",
     currency: "MAD",
@@ -13,9 +15,9 @@ export function formatMAD(amount: number | null | undefined): string {
   }).format(amount);
 }
 
-export function formatNumber(n: number | null | undefined): string {
+export function formatNumber(n: number | null | undefined, locale: DateLocale = "fr"): string {
   if (n === null || n === undefined) return "—";
-  return new Intl.NumberFormat("fr-MA").format(n);
+  return new Intl.NumberFormat(locale === "en" ? "en-GB" : "fr-MA").format(n);
 }
 
 export function formatDate(date: Date | string | null | undefined, locale: DateLocale = "fr"): string {

@@ -156,12 +156,12 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 )}
               </dl>
               <div className="grid grid-cols-2 gap-4 border-t border-border bg-surface-muted/40 px-5 py-4 text-[13px] sm:grid-cols-4">
-                <Money label={t.vehicleDetail.tarif} value={formatMAD(data.subtotalHT)} />
-                <Money label={t.signaturePage.vat} value={formatMAD(data.tvaAmount)} />
-                <Money label={t.signature.deposit} value={formatMAD(data.depositAmount)} />
+                <Money label={t.vehicleDetail.tarif} value={formatMAD(data.subtotalHT, locale)} />
+                <Money label={t.signaturePage.vat} value={formatMAD(data.tvaAmount, locale)} />
+                <Money label={t.signature.deposit} value={formatMAD(data.depositAmount, locale)} />
                 <div>
                   <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{t.signature.total}</p>
-                  <p className="mt-1 font-sans text-[15px] font-extrabold text-ink tnum">{formatMAD(data.totalTTC)}</p>
+                  <p className="mt-1 font-sans text-[15px] font-extrabold text-ink tnum">{formatMAD(data.totalTTC, locale)}</p>
                 </div>
               </div>
             </div>
@@ -204,7 +204,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 )}
               </Button>
               <p className="mt-3 text-center text-[11px] leading-5 text-foreground-faint">
-                {data.days} {t.booking.days} · {formatMAD(data.totalTTC)}
+                {data.days} {t.booking.days} · {formatMAD(data.totalTTC, locale)}
               </p>
             </div>
           </div>

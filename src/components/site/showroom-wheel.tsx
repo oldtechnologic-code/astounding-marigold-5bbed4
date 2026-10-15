@@ -344,7 +344,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
               {specs}
             </p>
             <p className="showroom__price">
-              <span className="tnum">{formatNumber(current.category.basePriceDay)}</span>{" "}
+              <span className="tnum">{formatNumber(current.category.basePriceDay, locale)}</span>{" "}
               <span className="showroom__unit">
                 {t.common.mad} {t.home.fleetCardPerDay}
               </span>

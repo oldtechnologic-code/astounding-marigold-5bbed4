@@ -889,7 +889,7 @@ function GoldPercent({ text }: { text: string }) {
  * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
  */
 export function SignatureSection() {
-  const { t, dir } = useI18n();
+  const { t, dir, locale } = useI18n();
   const photoOverlay = t.home.selectionPhotoOverlay;
 
   return (
@@ -997,7 +997,7 @@ export function SignatureSection() {
               <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-[13px] font-semibold text-[#d1d1d1]">{t.common.from}</span>
                 <span className="nos-vehicules__price tnum text-gold">
-                  {formatMAD(FLEET_FROM_PRICE)}
+                  {formatMAD(FLEET_FROM_PRICE, locale)}
                 </span>
                 <span className="text-[13px] font-medium text-[#d1d1d1]">{t.home.fleetCardPerDay}</span>
               </p>
@@ -1565,7 +1565,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                                     {specLabels(locale).category(vehicle.category.name)} · {transText} · {fuelText} · {seatsText}
                                   </span>
                                   <span className="arc-alt__price">
-                                    <b className="tnum">{formatMAD(vehicle.category.basePriceDay)}</b>
+                                    <b className="tnum">{formatMAD(vehicle.category.basePriceDay, locale)}</b>
                                     <small> {t.travelAdvisor.perDay}</small>
                                   </span>
                                 </span>

@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getVehicleBySlug, getVehicles, isRepositoryUnavailableError, resolveFleetSlugs } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
+import { dictionaries, fill } from "@/lib/messages";
+import { toRouteLocale } from "@/lib/i18n-routing";
+import { specLabels } from "@/lib/vehicle-labels";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { VehicleDetailClient } from "@/components/site/vehicle-detail-client";
 
-type Params = Promise<{ slug: string }>;
+type Params = Promise<{ slug: string; lang: string }>;
 
 // ISR 60 s : fiche synchronisée avec la base de gestion (photo, statut, prix).
 export const revalidate = 60;
@@ -21,8 +24,6 @@ export const revalidate = 60;
 // explicite ici pour qu'elle ne puisse pas être désactivée par inadvertance.
 export const dynamicParams = true;
 
-const FUEL_LABEL: Record<string, string> = { essence: "Essence", diesel: "Diesel", hybride: "Hybride", électrique: "Électrique" };
-const TRANS_LABEL: Record<string, string> = { manuelle: "Manuelle", automatique: "Automatique" };
 
 /**
  * Slugs pré-rendus au build.
@@ -56,18 +57,32 @@ async function getVehicleForDetail(slug: string) {
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, lang } = await params;
+  const locale = toRouteLocale(lang);
+  const seo = dictionaries[locale].seo.vehicle;
   const vehicle = await getVehicleForDetail(slug);
-  if (!vehicle) return buildMetadata({ title: "Véhicule", description: "" });
+  if (!vehicle) return buildMetadata({ title: seo.fallbackTitle, description: "", locale });
+  const labels = specLabels(locale);
+  const name = `${vehicle.brand} ${vehicle.model}`;
   return buildMetadata({
-    title: `${vehicle.brand} ${vehicle.model} — Location ${vehicle.year}`,
-    description: `Louez la ${vehicle.brand} ${vehicle.model} (${vehicle.year}) chez Ahmed Red Cars. ${vehicle.category.name} · ${FUEL_LABEL[vehicle.fuelType] || vehicle.fuelType} · ${TRANS_LABEL[vehicle.transmission] || vehicle.transmission} · ${vehicle.seats} places. À partir de ${formatMAD(vehicle.category.basePriceDay)}/jour.`,
+    title: fill(seo.title, { name, year: vehicle.year }),
+    description: fill(seo.description, {
+      name,
+      year: vehicle.year,
+      category: labels.category(vehicle.category.name),
+      fuel: labels.fuel(vehicle.fuelType),
+      transmission: labels.trans(vehicle.transmission),
+      seats: vehicle.seats,
+      price: formatMAD(vehicle.category.basePriceDay, locale),
+    }),
     path: `/vehicules/${slug}`,
+    locale,
   });
 }
 
 export default async function VehicleDetailPage({ params }: { params: Params }) {
-  const { slug } = await params;
+  const { slug, lang } = await params;
+  const locale = toRouteLocale(lang);
   const vehicle = await getVehicleForDetail(slug);
   if (!vehicle) notFound();
 
@@ -75,7 +90,7 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
     "@context": "https://schema.org",
     "@type": "Product",
     name: `${vehicle.brand} ${vehicle.model}`,
-    description: `${vehicle.category.name} ${vehicle.year}`,
+    description: fill(dictionaries[locale].seo.vehicle.jsonLdDescription, { category: specLabels(locale).category(vehicle.category.name), year: vehicle.year }),
     image: vehicle.imageUrl
       ? [vehicle.imageUrl.startsWith("/") ? `${process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma"}${vehicle.imageUrl}` : vehicle.imageUrl]
       : undefined,

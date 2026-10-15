@@ -3,17 +3,22 @@ import { headers } from "next/headers";
 import { verifySignatureToken } from "@/lib/signature-token";
 import { getReservationForSignatureToken, isRepositoryUnavailableError } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
+import { dictionaries } from "@/lib/messages";
+import { toRouteLocale } from "@/lib/i18n-routing";
 import { SignaturePortalClient } from "@/components/site/signature-portal-client";
 import { SignatureMessageCard } from "@/components/site/signature-message-card";
 import { rateLimit, getClientIpFromHeaders } from "@/lib/rate-limit";
 
-type Params = Promise<{ token: string }>;
+type Params = Promise<{ token: string; lang: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const locale = toRouteLocale((await params).lang);
+  const { title, description } = dictionaries[locale].seo.signature;
   return buildMetadata({
-    title: "Signature du contrat de location",
-    description: "Signez électroniquement votre contrat de location de voiture.",
+    title,
+    description,
     noIndex: true,
+    locale,
   });
 }
 

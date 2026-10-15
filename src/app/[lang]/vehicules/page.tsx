@@ -4,14 +4,15 @@ import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { FleetExplorer } from "@/components/site/fleet-explorer";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { buildMetadata } from "@/lib/seo";
+import { dictionaries } from "@/lib/messages";
+import { toRouteLocale } from "@/lib/i18n-routing";
 import { TravelAdvisorSection } from "@/components/site/sections";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Nos véhicules à louer",
-  description:
-    "Découvrez la flotte Ahmed Red Cars : citadines, berlines, SUV, utilitaires et véhicules premium. Filtrez par catégorie, carburant, transmission et prix.",
-  path: "/vehicules",
-});
+export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
+  const locale = toRouteLocale((await params).lang);
+  const { title, description } = dictionaries[locale].seo.fleet;
+  return buildMetadata({ title, description, path: "/vehicules", locale });
+}
 
 // Revalidation 60s : la flotte reflète la base en continu (nouveaux véhicules,
 // changement de catégorie/prix) sans redéploiement. Si la base est absente au

@@ -733,6 +733,7 @@ export interface Dictionary {
     directBookings: string;
     email: string;
     serviceActive: string;
+    hours: string;
     legal: string;
   };
   /** Accessibilité (aria-label, alt, placeholder) et petits libellés. */
@@ -797,6 +798,9 @@ export interface Dictionary {
     contactGroup: string;
     email: string;
     emailPh: string;
+    /** Valeurs pré-remplies (modifiables) : pays du permis et nationalité. */
+    defaultLicenseCountry: string;
+    defaultNationality: string;
     documents: string;
     message: string;
     finalConfirmation: string;
@@ -845,6 +849,23 @@ export interface Dictionary {
   };
   /** Données de la base (catégories, couleurs) : libellé affiché par langue, repli sur la valeur d'origine. */
   vehicleData: { categories: Record<string, string>; colors: Record<string, string> };
+  /** Référencement : titres, descriptions et mots-clés par page (balises title, meta, Open Graph). */
+  seo: {
+    siteTitleSuffix: string;
+    siteDescription: string;
+    ogDescription: string;
+    keywords: string[];
+    about: { title: string; description: string };
+    contact: { title: string; description: string };
+    faq: { title: string; description: string };
+    legal: { title: string; description: string };
+    services: { title: string; description: string };
+    fleet: { title: string; description: string };
+    vehicle: { title: string; description: string; fallbackTitle: string; jsonLdDescription: string };
+    reservation: { title: string; description: string; fallbackTitle: string };
+    confirmation: { title: string; description: string };
+    signature: { title: string; description: string };
+  };
 }
 
 export const fr: Dictionary = {
@@ -1700,6 +1721,7 @@ export const fr: Dictionary = {
     directBookings: "Réservations directes",
     email: "Courriel",
     serviceActive: "Service actif 7j/7",
+    hours: "8h00 – 20h00",
     legal: "Mentions légales",
   },
   a11y: {
@@ -1760,6 +1782,8 @@ export const fr: Dictionary = {
     contactGroup: "Contact",
     email: "Email",
     emailPh: "vous@email.com",
+    defaultLicenseCountry: "Maroc",
+    defaultNationality: "Marocaine",
     documents: "Documents",
     message: "Message",
     finalConfirmation: "Confirmation finale",
@@ -1863,6 +1887,31 @@ export const fr: Dictionary = {
       "jaune": "Jaune",
       "bordeaux": "Bordeaux",
     },
+  },
+  seo: {
+    siteTitleSuffix: "Location de voitures au Maroc",
+    siteDescription: "Ahmed Red Cars, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Prix TTC (TVA 20 % incluse).",
+    ogDescription: "Réservez en ligne votre véhicule premium auprès d'Ahmed Red Cars : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
+    keywords: ["location voiture Maroc", "location voiture Casablanca", "location voiture Rabat", "agence location voiture", "rent a car maroc", "location voiture économique", "location SUV maroc", "location voiture premium maroc", "Ahmed Red Cars"],
+    about: { title: "À propos de notre agence", description: "Ahmed Red Cars, agence de location de voitures au Maroc. Une flotte récente, un service premium et des tarifs transparents à Casablanca, Rabat et au-delà." },
+    contact: { title: "Contact", description: "Contactez Ahmed Red Cars : réservation, informations, livraison. Téléphone, WhatsApp, email et adresse au Maroc." },
+    faq: { title: "FAQ — Questions fréquentes", description: "Réponses aux questions fréquentes sur la location de voiture chez Ahmed Red Cars : documents, âge minimum, TVA, annulation, kilométrage, livraison." },
+    legal: { title: "Mentions légales", description: "Mentions légales du site Ahmed Red Cars : éditeur, activité, directeur de publication, hébergement, propriété intellectuelle, données personnelles, cookies et contact." },
+    services: { title: "Nos services de location", description: "Découvrez les services Ahmed Red Cars : location à la journée ou longue durée, livraison aéroport, options (siège bébé, GPS), assistance et support." },
+    fleet: { title: "Nos véhicules à louer", description: "Découvrez la flotte Ahmed Red Cars : citadines, berlines, SUV, utilitaires et véhicules premium. Filtrez par catégorie, carburant, transmission et prix." },
+    vehicle: {
+      title: "{name} — Location {year}",
+      description: "Louez la {name} ({year}) chez Ahmed Red Cars. {category} · {fuel} · {transmission} · {seats} places. À partir de {price}/jour.",
+      fallbackTitle: "Véhicule",
+      jsonLdDescription: "{category} {year}",
+    },
+    reservation: {
+      title: "Réserver {name}",
+      description: "Réservez en ligne votre {name} ({year}) chez Ahmed Red Cars. {price}/jour HT.",
+      fallbackTitle: "Réserver",
+    },
+    confirmation: { title: "Réservation {reference}", description: "Votre demande de réservation a été enregistrée. Merci !" },
+    signature: { title: "Signature du contrat de location", description: "Signez électroniquement votre contrat de location de voiture." },
   },
 };
 
@@ -2684,6 +2733,7 @@ export const ar: Dictionary = {
     directBookings: "الهاتف والحجوزات",
     email: "البريد الإلكتروني",
     serviceActive: "خدمة نشطة 7/7",
+    hours: "8:00 – 20:00",
     legal: "الإشعارات القانونية",
   },
   a11y: {
@@ -2744,6 +2794,8 @@ export const ar: Dictionary = {
     contactGroup: "التواصل",
     email: "البريد الإلكتروني",
     emailPh: "name@email.com",
+    defaultLicenseCountry: "المغرب",
+    defaultNationality: "مغربية",
     documents: "الوثائق",
     message: "رسالة",
     finalConfirmation: "التأكيد النهائي",
@@ -2847,6 +2899,31 @@ export const ar: Dictionary = {
       "jaune": "أصفر",
       "bordeaux": "عنابي",
     },
+  },
+  seo: {
+    siteTitleSuffix: "كراء السيارات في المغرب",
+    siteDescription: "Ahmed Red Cars، وكالة لكراء السيارات الفاخرة في المغرب. احجزوا سيارتكم عبر الإنترنت: سيارة مدينة، سيدان، SUV، نفعية، فاخرة. الأسعار شاملة الضريبة (20%).",
+    ogDescription: "احجزوا سيارتكم الفاخرة عبر الإنترنت لدى Ahmed Red Cars: سيارة مدينة، سيدان، SUV، نفعية. أسعار شفافة وخدمة راقية في المغرب.",
+    keywords: ["كراء سيارة المغرب", "كراء سيارة الدار البيضاء", "كراء سيارة الرباط", "وكالة كراء السيارات", "rent a car maroc", "كراء سيارة اقتصادية", "كراء SUV المغرب", "كراء سيارة فاخرة المغرب", "Ahmed Red Cars"],
+    about: { title: "من نحن", description: "Ahmed Red Cars، وكالة لكراء السيارات في المغرب. أسطول حديث وخدمة راقية وأسعار شفافة في الدار البيضاء والرباط وغيرهما." },
+    contact: { title: "اتصل بنا", description: "تواصلوا مع Ahmed Red Cars: الحجز، المعلومات، التوصيل. الهاتف وواتساب والبريد الإلكتروني والعنوان في المغرب." },
+    faq: { title: "الأسئلة الشائعة", description: "أجوبة عن الأسئلة الشائعة حول كراء سيارة لدى Ahmed Red Cars: الوثائق، السن الأدنى، الضريبة، الإلغاء، المسافة المقطوعة، التوصيل." },
+    legal: { title: "الإشعارات القانونية", description: "الإشعارات القانونية لموقع Ahmed Red Cars: الناشر، النشاط، مدير النشر، الاستضافة، الملكية الفكرية، المعطيات الشخصية، ملفات تعريف الارتباط والتواصل." },
+    services: { title: "خدمات الكراء لدينا", description: "اكتشفوا خدمات Ahmed Red Cars: الكراء باليوم أو لمدة طويلة، التوصيل إلى المطار، الخيارات (مقعد أطفال، GPS)، المساعدة والدعم." },
+    fleet: { title: "سياراتنا للكراء", description: "اكتشفوا أسطول Ahmed Red Cars: سيارات المدينة، سيدان، SUV، نفعية وسيارات فاخرة. صفّوا حسب الفئة والوقود وناقل الحركة والسعر." },
+    vehicle: {
+      title: "{name} — كراء {year}",
+      description: "استأجروا {name} ({year}) لدى Ahmed Red Cars. {category} · {fuel} · {transmission} · {seats} مقاعد. ابتداءً من {price} / يوم.",
+      fallbackTitle: "سيارة",
+      jsonLdDescription: "{category} {year}",
+    },
+    reservation: {
+      title: "احجز {name}",
+      description: "احجزوا {name} ({year}) عبر الإنترنت لدى Ahmed Red Cars. {price} / يوم (بدون ضريبة).",
+      fallbackTitle: "احجز",
+    },
+    confirmation: { title: "الحجز {reference}", description: "تم تسجيل طلب الحجز الخاص بكم. شكرًا!" },
+    signature: { title: "توقيع عقد الكراء", description: "وقّعوا عقد كراء السيارة إلكترونيًا." },
   },
 };
 

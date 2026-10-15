@@ -223,7 +223,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                       </p>
                     </div>
                     <p className="font-semibold tabular-nums text-foreground">
-                      8h00 – 20h00
+                      {t.footer.hours}
                     </p>
                   </div>
                 </div>

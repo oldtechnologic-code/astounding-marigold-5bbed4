@@ -53,7 +53,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
               {t.booking.title} · {vehicle.brand} {vehicle.model}
             </h1>
             <p className="mt-3 text-[13.5px] tabular-nums text-ivory/65">
-              {specLabels(locale).category(vehicle.category.name)} · {vehicle.year} · {formatMAD(vehicle.category.basePriceDay)}
+              {specLabels(locale).category(vehicle.category.name)} · {vehicle.year} · {formatMAD(vehicle.category.basePriceDay, locale)}
               <span className="text-ivory/45"> {t.common.perDay}</span>
             </p>
           </div>

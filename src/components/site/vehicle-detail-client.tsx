@@ -32,7 +32,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
     { label: t.vehicleDetail.seats, value: `${liveVehicle.seats}`, icon: Users },
     { label: t.vehicleDetail.doors, value: `${liveVehicle.doors}`, icon: DoorOpen },
     { label: t.vehicleDetail.year, value: `${liveVehicle.year}`, icon: Calendar },
-    { label: t.vehicleDetail.mileage, value: `${formatNumber(liveVehicle.mileage)} km`, icon: Gauge },
+    { label: t.vehicleDetail.mileage, value: `${formatNumber(liveVehicle.mileage, locale)} km`, icon: Gauge },
   ];
 
   return (
@@ -106,7 +106,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                       {t.vehicleDetail.tarif}
                     </p>
                     <p className="mt-1 font-sans text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
-                      {formatMAD(liveVehicle.category.basePriceDay)}
+                      {formatMAD(liveVehicle.category.basePriceDay, locale)}
                     </p>
                     <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
                   </div>
@@ -115,13 +115,13 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
                     </dt>
                     <dd className="text-[13px] font-semibold tabular-nums text-foreground">
-                      {liveVehicle.category.price3to6Days ? `${formatMAD(liveVehicle.category.price3to6Days)} ${t.common.jul}` : "—"}
+                      {liveVehicle.category.price3to6Days ? `${formatMAD(liveVehicle.category.price3to6Days, locale)} ${t.common.jul}` : "—"}
                     </dd>
                     <dt className="mt-2 flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days7}
                     </dt>
                     <dd className="text-[13px] font-semibold tabular-nums text-foreground">
-                      {liveVehicle.category.price7plusDays ? `${formatMAD(liveVehicle.category.price7plusDays)} ${t.common.jul}` : "—"}
+                      {liveVehicle.category.price7plusDays ? `${formatMAD(liveVehicle.category.price7plusDays, locale)} ${t.common.jul}` : "—"}
                     </dd>
                   </dl>
                 </div>

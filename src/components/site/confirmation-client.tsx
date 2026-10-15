@@ -78,7 +78,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
                   label={t.confirmation.duration}
                   value={`${reservation.days} ${reservation.days > 1 ? t.booking.days : t.booking.day}`}
                 />
-                <FactLine icon={FileCheck2} label={t.confirmation.totalTTC} value={formatMAD(reservation.totalTTC)} strong />
+                <FactLine icon={FileCheck2} label={t.confirmation.totalTTC} value={formatMAD(reservation.totalTTC, locale)} strong />
               </dl>
             </div>
 
@@ -187,39 +187,39 @@ function PricingDetail({ reservation, selected, t, locale }: { reservation: any;
         <dt className="text-foreground-soft">
           {t.confirmation.vehicle} · {formatDateShort(reservation.startDate, locale)} → {formatDateShort(reservation.endDate, locale)}
         </dt>
-        <dd className="font-semibold tabular-nums text-foreground">{formatMAD(vehicleHT)}</dd>
+        <dd className="font-semibold tabular-nums text-foreground">{formatMAD(vehicleHT, locale)}</dd>
       </div>
       {selected.length > 0 && (
         <>
           {selected.map((o) => (
             <div key={o.id} className="flex items-baseline justify-between gap-3">
               <dt className="text-foreground-faint">{o.label}</dt>
-              <dd className="tabular-nums text-foreground-soft">{formatMAD(o.totalHT)}</dd>
+              <dd className="tabular-nums text-foreground-soft">{formatMAD(o.totalHT, locale)}</dd>
             </div>
           ))}
           <div className="flex items-baseline justify-between gap-3">
             <dt className="text-foreground-faint">{t.confirmation.optionsHT}</dt>
-            <dd className="tabular-nums text-foreground-soft">{formatMAD(optionsHT)}</dd>
+            <dd className="tabular-nums text-foreground-soft">{formatMAD(optionsHT, locale)}</dd>
           </div>
         </>
       )}
       {discount && (
         <div className="flex items-baseline justify-between gap-3">
           <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
-          <dd className="font-semibold tabular-nums text-ok">-{formatMAD(discount.ht)}</dd>
+          <dd className="font-semibold tabular-nums text-ok">-{formatMAD(discount.ht, locale)}</dd>
         </div>
       )}
       <div className="flex items-baseline justify-between gap-3">
         <dt className="text-foreground-faint">{t.booking.tva}</dt>
-        <dd className="tabular-nums text-foreground-soft">{formatMAD(reservation.tvaAmount)}</dd>
+        <dd className="tabular-nums text-foreground-soft">{formatMAD(reservation.tvaAmount, locale)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
         <dt className="font-sans text-[13px] font-bold uppercase tracking-[0.08em] text-foreground">{t.confirmation.totalTTC}</dt>
         <dd className="flex items-baseline gap-2">
           {discount?.totalTTCBeforeDiscount != null && (
-            <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount)}</s>
+            <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount, locale)}</s>
           )}
-          <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(reservation.totalTTC)}</span>
+          <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(reservation.totalTTC, locale)}</span>
         </dd>
       </div>
     </dl>

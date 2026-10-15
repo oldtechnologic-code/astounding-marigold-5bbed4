@@ -235,7 +235,7 @@ const FleetSlide = memo(function FleetSlide({
         </p>
         <p className="fleet-slide__price">
           <span className="fleet-slide__price-value tnum">
-            {formatNumber(vehicle.category.basePriceDay)}
+            {formatNumber(vehicle.category.basePriceDay, locale)}
           </span>
           <span className="fleet-slide__price-unit">
             {t.common.mad} {t.home.fleetCardPerDay}

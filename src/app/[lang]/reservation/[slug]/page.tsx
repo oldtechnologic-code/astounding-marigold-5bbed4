@@ -2,24 +2,30 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getVehicleBySlug } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
+import { dictionaries, fill } from "@/lib/messages";
+import { toRouteLocale } from "@/lib/i18n-routing";
 import { BookingForm } from "@/components/site/booking-form";
 import { ReservationHero } from "@/components/site/reservation-hero";
 import { formatMAD } from "@/lib/format";
 
-type Params = Promise<{ slug: string }>;
+type Params = Promise<{ slug: string; lang: string }>;
 
 // ISR 60 s : fiche synchronisée avec la base de gestion (photo, statut, prix).
 export const revalidate = 60;
 type Search = Promise<{ start?: string; end?: string; pickup?: string; dropoff?: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const { slug } = await params;
+  const { slug, lang } = await params;
+  const locale = toRouteLocale(lang);
+  const seo = dictionaries[locale].seo.reservation;
   const vehicle = await getVehicleBySlug(slug);
-  if (!vehicle) return buildMetadata({ title: "Réserver", description: "" });
+  if (!vehicle) return buildMetadata({ title: seo.fallbackTitle, description: "", locale });
+  const name = `${vehicle.brand} ${vehicle.model}`;
   return buildMetadata({
-    title: `Réserver ${vehicle.brand} ${vehicle.model}`,
-    description: `Réservez en ligne votre ${vehicle.brand} ${vehicle.model} (${vehicle.year}) chez Ahmed Red Cars. ${formatMAD(vehicle.category.basePriceDay)}/jour HT.`,
+    title: fill(seo.title, { name }),
+    description: fill(seo.description, { name, year: vehicle.year, price: formatMAD(vehicle.category.basePriceDay, locale) }),
     path: `/reservation/${slug}`,
+    locale,
   });
 }
 
