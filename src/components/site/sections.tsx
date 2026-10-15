@@ -2123,7 +2123,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
        La lame est COMPACTE : la dissolution blanc → encre est courte,
        les paddings serrés — la conclusion de page est dense, pas un
        réservoir de vide noir. */
-    <section className="band-dark relative isolate overflow-hidden text-on-night">
+    <section className="band-dark relative isolate overflow-hidden border-t border-white/10 text-on-night">
       {/* Fond photographique — la remise de clés (photo retenue : main qui
           tend les clés, voiture blanche en arrière-plan). La photo dit
           « location de voitures » ; le voile d'encre garantit que chaque
@@ -2141,34 +2141,29 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
         {/* Voile de lisibilité — dense partout : la scène reste lisible
             (main, clés, voiture) sans jamais concurrencer le texte. */}
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.82)_38%,rgba(8,8,10,0.86)_72%,rgba(8,8,10,0.95)_100%)]" />
-        {/* Signature rouge de la marque, repeinte AU-DESSUS de la photo :
-            la lame garde son halo d'encre malgré le fond photographique. */}
+        {/* Dégradé supérieur — fondu progressif de l'image sans coupure franche */}
+        <div className="absolute inset-x-0 top-0 h-[120px] bg-[linear-gradient(180deg,#0b0b0f_0%,transparent_100%)]" />
       </div>
-      {/* Entrée en matière : le blanc de la section précédente se dissout
-          sur 24 px — juste de quoi adoucir l'arête. Plus haut, cette
-          transition devenait elle-même une zone vide (blanc dégradé puis
-          noir) AVANT le premier mot : c'était une partie du « grand vide
-          noir » de la conclusion. */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-[linear-gradient(180deg,#ffffff_0%,rgba(255,255,255,0)_100%)]"
-        aria-hidden="true"
-      />
       <div className="relative">
-        {/* Le contenu remonte au plus près du bord (20 / 24 / 28 px) :
-            une conclusion de page se lit, elle ne s'attend pas. */}
-        <div className="mx-auto max-w-7xl px-4 pt-5 pb-7 sm:px-6 sm:pt-6 sm:pb-8 lg:px-8 lg:pt-7 lg:pb-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+        <div className="mx-auto max-w-7xl px-4 pt-[56px] pb-[56px] sm:px-6 md:pt-6 md:pb-8 lg:px-8 lg:pt-7 lg:pb-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <Reveal variant="lead">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-              <h2 className="arc-section-title max-w-2xl text-ivory">
-                {t.contact.title}
-              </h2>
-              <p className="max-w-md text-[13.5px] leading-6 text-on-night-soft sm:mb-1 sm:text-end">
+            <div className="flex flex-col md:flex-row md:items-end md:justify-between md:gap-8">
+              <div className="min-w-0">
+                <span
+                  className="mb-3 block h-[2px] w-8 rounded-full bg-[linear-gradient(90deg,var(--color-brand),var(--color-gold))] rtl:bg-[linear-gradient(270deg,var(--color-brand),var(--color-gold))]"
+                  aria-hidden="true"
+                />
+                <h2 className="arc-section-title max-w-2xl text-ivory">
+                  {t.contact.title}
+                </h2>
+              </div>
+              <p className="mt-2 max-w-md text-start text-[13.5px] leading-6 text-white/70 md:mt-0 md:mb-1 md:text-end md:text-on-night-soft">
                 {t.contact.desc}
               </p>
             </div>
           </Reveal>
 
-          <div className="mt-4 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
             {/* Coordonnées — registre à filets, une seule hiérarchie. */}
             <Reveal variant="line" delay={60}>
               <dl className="border-t border-hairline-strong">
@@ -2205,7 +2200,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 ))}
               </dl>
 
-              <div className="mt-4 flex flex-wrap items-center gap-3">
+              <div className="mt-6 flex flex-wrap items-center gap-3">
                 <a href={`tel:${phone}`} className="inline-flex focus-visible:outline-none">
                   <Button variant="outline-light" size="md" className="focus-visible:ring-offset-ink">
                     <PhoneCall className="h-4 w-4" strokeWidth={2} />
@@ -2231,7 +2226,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 la DERNIÈRE ACTION. Les deux se répondent au lieu d'être
                 séparés par un grand vide noir. */}
             <Reveal variant="line" delay={120} className="min-w-0">
-              <div className="flex h-full flex-col gap-4">
+              <div className="flex h-full flex-col gap-6 lg:gap-4">
                 <div className="group relative overflow-hidden rounded-xl border border-hairline-strong bg-charcoal p-4 transition-colors duration-500 hover:border-hairline-gold sm:p-5">
                   <span className="flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
                     <span className="h-full flex-1 bg-gold" />
@@ -2268,7 +2263,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 {/* ————— DERNIÈRE ACTION —————
                     Un seul battement pour finir : un filet, un énoncé, une
                     action. Aucun décor, aucun halo. */}
-                <div className="relative mt-auto rounded-xl border border-hairline-gold bg-white/[0.03] p-4 sm:p-5">
+                <div className="relative mt-0 md:mt-auto rounded-xl border border-hairline-gold bg-white/[0.03] p-4 sm:p-5">
                   <h3 className="arc-block-title mt-2.5 text-[17px] text-ivory sm:text-[18px]">
                     {t.finalCta.title}
                   </h3>
