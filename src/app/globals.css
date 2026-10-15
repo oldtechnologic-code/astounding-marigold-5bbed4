@@ -5382,6 +5382,41 @@ textarea.pro-field {
   object-fit: cover;
   object-position: center;
 }
+/* Mobile (< 768 px) : carte plus haute (ratio --atouts-photo-ratio,
+   réservé dès le rendu serveur → aucun CLS) pour la vidéo verticale.
+   La photo reste la couche de base ; la vidéo (atouts-fleet-video.tsx)
+   la recouvre en fondu seulement quand elle joue. Desktop inchangé. */
+.atouts-card--photo {
+  --atouts-photo-ratio: 4 / 5;
+}
+@media (max-width: 767px) {
+  .atouts-card--photo {
+    aspect-ratio: var(--atouts-photo-ratio);
+  }
+  .atouts-card--photo .atouts-card__img {
+    object-position: 50% 50%;
+  }
+}
+.atouts-card__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Bas du plan : logo et slogan incrustés du clip au-dessus de la légende. */
+  object-position: 50% 100%;
+  opacity: 0;
+  transition: opacity 400ms ease-out;
+  pointer-events: none;
+}
+.atouts-card__video[data-visible="true"] {
+  opacity: 1;
+}
+@media (min-width: 768px) {
+  .atouts-card__video {
+    display: none;
+  }
+}
 .atouts-card__scrim {
   position: absolute;
   inset-inline: 0;

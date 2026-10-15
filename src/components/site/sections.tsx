@@ -89,6 +89,7 @@ import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FleetFocusCarousel } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
+import { AtoutsFleetVideo } from "@/components/site/atouts-fleet-video";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
@@ -1962,6 +1963,8 @@ export function AtoutsSection({
                 decoding="async"
                 className="atouts-card__img"
               />
+              {/* Mobile (< 768 px) : vidéo décorative par-dessus la photo, montée après hydratation */}
+              <AtoutsFleetVideo />
               <span className="atouts-card__scrim" aria-hidden="true" />
               <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
             </Link>
