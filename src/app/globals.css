@@ -3806,12 +3806,10 @@
 .arc-group {
   min-width: 0;
   padding: 0.8rem 0.85rem 0.9rem;
-  border-radius: 0.9rem;
-  border: 1px solid rgba(43, 37, 39, 0.1);
-  background: rgba(255, 255, 255, 0.74);
-  box-shadow:
-    0 1px 2px rgba(26, 20, 22, 0.035),
-    0 12px 24px -22px rgba(26, 20, 22, 0.3);
+  border-radius: 22px;
+  border: 1px solid rgba(11, 11, 15, 0.08);
+  background: #ffffff;
+  box-shadow: 0 2px 10px rgba(11, 11, 15, 0.04);
 }
 .arc-group__head {
   display: flex;
@@ -3825,8 +3823,8 @@
   height: 24px;
   flex: none;
   border-radius: 0.4rem;
-  background: var(--color-surface-muted);
-  color: var(--color-ink);
+  background: #f1f1f3;
+  color: #0b0b0f;
 }
 .arc-group__label {
   min-width: 0;
@@ -3839,7 +3837,7 @@
   margin-inline-start: auto;
   font: 700 10px/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
-  color: var(--color-gold-deep, #7a5e1e);
+  color: #8a6a28;
 }
 
 /* --- PRIMITIVE PARTAGÉE — la pastille de choix. ---
@@ -3945,6 +3943,86 @@
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
+
+/* --- ACCENTUATION NOIR / ROUGE / OR — configurateur UNIQUEMENT. ---
+   La pastille `.arc-option` est une primitive PARTAGÉE avec les facettes
+   de la page « Nos véhicules » : chaque règle ci-dessous est scopingée à
+   `.arc-config__groups` (le configurateur) pour laisser les facettes en
+   l'état. Rouge #e11d2e : non défini comme token du site (la charte porte
+   le bordeaux #8B1224), valeur littérale de la spec. Contrastes vérifiés
+   ≥ 4,5:1 sur leurs fonds. --- */
+.arc-config__groups .arc-option {
+  min-height: 48px;
+  border-radius: 16px;
+  border-color: rgba(11, 11, 15, 0.12);
+  background-color: #ffffff;
+  color: #0b0b0f;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.2s ease,
+    transform 150ms var(--ease-soft);
+}
+.arc-config__groups .arc-option__icon {
+  color: #6b6b73;
+}
+.arc-config__groups .arc-option.is-selected {
+  border-color: #0b0b0f;
+  background-color: #0b0b0f;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(11, 11, 15, 0.28);
+}
+.arc-config__groups .arc-option.is-selected .arc-option__icon {
+  color: #ffffff;
+}
+/* La coche : un rond rouge de 20 px (rayon 10) portant une coche blanche
+   de 3 px, à l'extrémité en ligne — droite en LTR, gauche en RTL
+   (margin-inline-start:auto héritée de la base). L'ancienne coupure de
+   visibilité à 400 px est levée ici : la coche est l'état, elle reste
+   lisible à toute largeur du configurateur. */
+.arc-config__groups .arc-option__check {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e11d2e;
+  color: #ffffff;
+  stroke-width: 3.6; /* → 3 px rendus : viewBox 24 dans un rond de 20 px */
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-config__groups .arc-option:hover {
+    border-color: rgba(11, 11, 15, 0.26);
+    background-color: #ffffff;
+    color: #0b0b0f;
+  }
+  .arc-config__groups .arc-option:hover .arc-option__icon {
+    color: #0b0b0f;
+  }
+  .arc-config__groups .arc-option.is-selected:hover {
+    border-color: #0b0b0f;
+    background-color: #0b0b0f;
+    color: #ffffff;
+  }
+}
+/* Rebond au choix : écrasé à 0,97 à l'appui (instantané), retour à 1 en
+   150 ms au relâchement (transition de base). */
+.arc-config__groups .arc-option:active {
+  transform: scale(0.97);
+  transition: transform 0s;
+}
+.arc-config__groups .arc-option:focus-visible {
+  outline: 2px solid #e11d2e;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-config__groups .arc-option {
+    transition-property: border-color, background-color, color, box-shadow;
+  }
+  .arc-config__groups .arc-option:active {
+    transform: none;
+  }
+}
 /* Très petits écrans : le pictogramme se retire (le libellé passe
    devant) plutôt que de se comprimer dans la pastille. */
 @media (max-width: 359px) {
@@ -3988,20 +4066,33 @@
   min-width: 0;
   padding: 0.32rem 0.55rem;
   border-radius: 0.5rem;
-  border: 1px solid rgba(43, 37, 39, 0.1);
-  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(11, 11, 15, 0.12);
+  background: #ffffff;
   box-shadow: 0 1px 2px rgba(26, 20, 22, 0.04);
 }
 .arc-criteria__key {
   font: 700 9.5px/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-foreground-faint);
+  color: #6b6b73;
+}
+/* Petit point rouge de 6 px entre le libellé gris et la valeur :
+   pseudo-élément (aucun changement de DOM), centré verticalement sur le
+   texte, hors flux de la largeur du libellé. */
+.arc-criteria__key::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-start: 0.2rem;
+  border-radius: 50%;
+  background: #e11d2e;
+  vertical-align: middle;
 }
 .arc-criteria__value {
   font: 700 12px/1 var(--font-sans, inherit);
   letter-spacing: -0.01em;
-  color: var(--color-foreground);
+  color: #0b0b0f;
 }
 .arc-config__cta {
   display: inline-flex;
@@ -4027,7 +4118,15 @@
     min-width: 16rem;
   }
 }
+/* La flèche dans son rond rouge de 32 px (flèche blanche) — le reste du
+   bouton (noir, forme, largeur) reste piloté par `.btn-primary`. */
 .arc-config__cta svg {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e11d2e;
+  color: #ffffff;
   transition: transform 0.22s var(--ease-soft);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -4037,6 +4136,11 @@
   [dir="rtl"] .arc-config__cta:hover svg {
     transform: translateX(-3px);
   }
+}
+.arc-config__decision .arc-config__cta:focus-visible {
+  outline: 2px solid #e11d2e;
+  outline-offset: 2px;
+  box-shadow: none;
 }
 
 /* --- 4 · CHOISIR -------------------------------------------
