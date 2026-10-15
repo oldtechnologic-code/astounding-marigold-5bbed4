@@ -213,7 +213,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
           className="showroom__stage"
           data-ready={ready}
           role="group"
-          aria-roledescription="carrousel"
+          aria-roledescription={t.a11y.carousel}
           aria-label={t.showroom.wheelLabel}
           tabIndex={0}
           onKeyDown={onKeyDown}

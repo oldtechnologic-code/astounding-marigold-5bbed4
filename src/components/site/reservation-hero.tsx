@@ -5,6 +5,7 @@ import Image from "next/image";
 import heroArcWide from "@public/hero-arc-wide.jpg";
 import { ChevronLeft } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
+import { specLabels } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { VehicleImage } from "@/components/site/vehicle-card";
@@ -15,14 +16,14 @@ import type { PublicVehicle } from "@/lib/types";
  * hiérarchie : retour → titre → métadonnées réelles du véhicule.
  */
 export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
     <div className="relative overflow-hidden bg-ink text-ivory">
       {/* Bandeau au-dessus de la ligne de flottaison : prioritaire,
           AVIF/WebP responsive, placeholder flou sur fond d'encre. */}
       <Image
         src={heroArcWide}
-        alt="Supercar au crépuscule sur une route mouillée — flotte premium Ahmed Red Cars"
+        alt={t.a11y.reservationHeroAlt}
         fill
         priority
         fetchPriority="high"
@@ -52,7 +53,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
               {t.booking.title} · {vehicle.brand} {vehicle.model}
             </h1>
             <p className="mt-3 text-[13.5px] tabular-nums text-ivory/65">
-              {vehicle.category.name} · {vehicle.year} · {formatMAD(vehicle.category.basePriceDay)}
+              {specLabels(locale).category(vehicle.category.name)} · {vehicle.year} · {formatMAD(vehicle.category.basePriceDay)}
               <span className="text-ivory/45"> {t.common.perDay}</span>
             </p>
           </div>

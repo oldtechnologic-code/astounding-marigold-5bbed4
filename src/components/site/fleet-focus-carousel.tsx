@@ -13,7 +13,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
+import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
+import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { formatNumber } from "@/lib/format";
@@ -127,11 +128,11 @@ function stateOf(index: number, active: number): SlideState {
    carrousel de témoignages (testimonials-carousel.tsx), ce sont des
    nombres et des rôles, pas du contenu éditorial — aucune clé du
    dictionnaire de traduction n'est créée ni modifiée. */
-function slideLabel(index: number, total: number): string {
-  return `${index + 1} sur ${total}`;
+function slideLabel(t: Dictionary, index: number, total: number): string {
+  return fill(t.a11y.slideN, { n: index + 1, total });
 }
-function dotLabel(index: number): string {
-  return `Véhicule ${index + 1}`;
+function dotLabel(t: Dictionary, index: number): string {
+  return fill(t.a11y.vehicleN, { n: index + 1 });
 }
 
 const FleetSlide = memo(function FleetSlide({
@@ -169,8 +170,8 @@ const FleetSlide = memo(function FleetSlide({
       className="fleet-slide"
       data-state={state}
       role="group"
-      aria-roledescription="diapositive"
-      aria-label={slideLabel(index, total)}
+      aria-roledescription={t.a11y.slide}
+      aria-label={slideLabel(t, index, total)}
       onClick={() => {
         /* Toucher une slide voisine la ramène au centre — sans ouvrir
            de lien (le seul lien cliquable d'une voisine est masqué). */
@@ -181,7 +182,7 @@ const FleetSlide = memo(function FleetSlide({
         {hasPhoto ? (
           <Image
             src={vehicle.imageUrl!}
-            alt={`${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} Ahmed Red Cars`}
+            alt={vehicleAlt(vehicle, locale)}
             width={480}
             height={640}
             sizes="(max-width: 899px) 58vw, 380px"
@@ -430,7 +431,7 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
         <div
           className="fleet-region"
           role="region"
-          aria-roledescription="carrousel"
+          aria-roledescription={t.a11y.carousel}
           aria-label={t.home.vehiclesPhotoTitle}
           tabIndex={0}
           onKeyDown={onKeyDown}
@@ -483,7 +484,7 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
               className="fleet-rail-dot"
               data-active={index === active}
               aria-current={index === active ? "true" : undefined}
-              aria-label={dotLabel(index)}
+              aria-label={dotLabel(t, index)}
               onClick={() => centerOn(index)}
             >
               <span className="fleet-rail-dot__pill" aria-hidden="true" />

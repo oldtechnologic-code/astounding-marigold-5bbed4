@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { CircleCheck, Calendar, MapPin, Car, Clock, Phone, FileCheck2 } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
+import { specLabels } from "@/components/site/vehicle-card";
+import type { Locale } from "@/lib/messages";
 import { formatMAD, formatDateShort, formatDateTime } from "@/lib/format";
 import { vehicleOptions } from "@/lib/content";
 import { readFirstBookingDiscount } from "@/lib/first-reservation";
@@ -16,7 +18,7 @@ import type { ConfirmationReservationDto } from "@/lib/public-reservation";
  * en monospace, récapitulatif en tableau à filets, détail tarifaire en reçu.
  */
 export function ConfirmationClient({ reservation, reference }: { reservation: ConfirmationReservationDto | null; reference: string }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const selected = parseSelectedOptions(reservation?.options ?? null, t);
 
   return (
@@ -61,14 +63,14 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
                     {reservation.vehicle ? `${reservation.vehicle.brand} ${reservation.vehicle.model}` : t.confirmation.vehicle}
                   </p>
                   <p className="mt-0.5 text-xs text-foreground-faint">
-                    {reservation.vehicle ? `${reservation.vehicle.category.name} · ${reservation.vehicle.year}` : ""}
+                    {reservation.vehicle ? `${specLabels(locale).category(reservation.vehicle.category.name)} · ${reservation.vehicle.year}` : ""}
                   </p>
                 </div>
               </div>
 
               <dl className="grid grid-cols-1 gap-x-8 sm:grid-cols-2">
-                <FactLine icon={Calendar} label={t.confirmation.depart} value={formatDateTime(reservation.startDate)} />
-                <FactLine icon={Clock} label={t.confirmation.retour} value={formatDateTime(reservation.endDate)} />
+                <FactLine icon={Calendar} label={t.confirmation.depart} value={formatDateTime(reservation.startDate, locale)} />
+                <FactLine icon={Clock} label={t.confirmation.retour} value={formatDateTime(reservation.endDate, locale)} />
                 <FactLine icon={MapPin} label={t.confirmation.pickup} value={reservation.pickupLocation || "—"} />
                 <FactLine icon={MapPin} label={t.confirmation.dropoff} value={reservation.dropoffLocation || "—"} />
                 <FactLine
@@ -85,7 +87,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
               <p className="font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/70">
                 {t.booking.vehicleHT}
               </p>
-              <PricingDetail reservation={reservation} selected={selected} t={t} />
+              <PricingDetail reservation={reservation} selected={selected} t={t} locale={locale} />
             </div>
 
             {/* Support */}
@@ -164,7 +166,7 @@ function parseSelectedOptions(optionsRaw: string | null, t: any): { id: string; 
   return [];
 }
 
-function PricingDetail({ reservation, selected, t }: { reservation: any; selected: { id: string; label: string; totalHT: number }[]; t: any }) {
+function PricingDetail({ reservation, selected, t, locale }: { reservation: any; selected: { id: string; label: string; totalHT: number }[]; t: any; locale: Locale }) {
   const optionsHT = (() => {
     try {
       const parsed = JSON.parse(reservation.options || "{}");
@@ -183,7 +185,7 @@ function PricingDetail({ reservation, selected, t }: { reservation: any; selecte
     <dl className="mt-4 space-y-2.5 text-[13.5px]">
       <div className="flex items-baseline justify-between gap-3">
         <dt className="text-foreground-soft">
-          {t.confirmation.vehicle} · {formatDateShort(reservation.startDate)} → {formatDateShort(reservation.endDate)}
+          {t.confirmation.vehicle} · {formatDateShort(reservation.startDate, locale)} → {formatDateShort(reservation.endDate, locale)}
         </dt>
         <dd className="font-semibold tabular-nums text-foreground">{formatMAD(vehicleHT)}</dd>
       </div>

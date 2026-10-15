@@ -35,10 +35,10 @@ export function ContactForm() {
       if (res.ok) {
         setSent(true);
       } else {
-        setError("Erreur lors de l'envoi. Réessayez.");
+        setError(t.errors.send);
       }
     } catch {
-      setError("Erreur de connexion. Réessayez.");
+      setError(t.errors.network);
     } finally {
       setLoading(false);
     }

@@ -1,5 +1,9 @@
 /** Formats de base — Agence de location Maroc */
 
+/** Langue d'affichage des dates (par défaut : français, comme avant). */
+export type DateLocale = "fr" | "ar" | "en";
+const DATE_LOCALES: Record<DateLocale, string> = { fr: "fr-FR", ar: "ar-MA", en: "en-GB" };
+
 export function formatMAD(amount: number | null | undefined): string {
   if (amount === null || amount === undefined) return "—";
   return new Intl.NumberFormat("fr-MA", {
@@ -14,30 +18,30 @@ export function formatNumber(n: number | null | undefined): string {
   return new Intl.NumberFormat("fr-MA").format(n);
 }
 
-export function formatDate(date: Date | string | null | undefined): string {
+export function formatDate(date: Date | string | null | undefined, locale: DateLocale = "fr"): string {
   if (!date) return "—";
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(DATE_LOCALES[locale], {
     day: "2-digit",
     month: "long",
     year: "numeric",
   }).format(d);
 }
 
-export function formatDateShort(date: Date | string | null | undefined): string {
+export function formatDateShort(date: Date | string | null | undefined, locale: DateLocale = "fr"): string {
   if (!date) return "—";
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(DATE_LOCALES[locale], {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
   }).format(d);
 }
 
-export function formatDateTime(date: Date | string | null | undefined): string {
+export function formatDateTime(date: Date | string | null | undefined, locale: DateLocale = "fr"): string {
   if (!date) return "—";
   const d = typeof date === "string" ? new Date(date) : date;
-  return new Intl.DateTimeFormat("fr-FR", {
+  return new Intl.DateTimeFormat(DATE_LOCALES[locale], {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",

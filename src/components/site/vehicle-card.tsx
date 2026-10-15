@@ -7,6 +7,7 @@ import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import { useI18n } from "@/components/site/i18n-provider";
+import { dictionaries, fill, type Locale } from "@/lib/messages";
 import type { PublicVehicle } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -33,25 +34,34 @@ export const TRANS_LABEL: Record<string, string> = {
   automatique: "Automatique",
 };
 
-/** Caractéristiques en anglais (EN). FR et AR gardent les libellés français ci-dessus. */
-const FUEL_LABEL_EN: Record<string, string> = {
-  essence: "Petrol",
-  diesel: "Diesel",
-  hybride: "Hybrid",
-  électrique: "Electric",
-  electric: "Electric",
-};
-const TRANS_LABEL_EN: Record<string, string> = { manuelle: "Manual", automatique: "Automatic" };
-
-/** Libellés des caractéristiques selon la langue (EN : anglais ; FR / AR : français, inchangé). */
-export function specLabels(locale: string) {
-  const en = locale === "en";
+/**
+ * Libellés des données véhicule dans la langue active (dictionnaire) :
+ * carburant, boîte, places, catégorie et couleur. En français, les libellés
+ * sont identiques aux tables ci-dessus ; catégorie et couleur restent la
+ * valeur saisie en base. Valeur inconnue : repli sur la valeur d'origine.
+ */
+export function specLabels(locale: Locale) {
+  const d = dictionaries[locale];
   return {
-    fuel: (value: string) => (en ? FUEL_LABEL_EN : FUEL_LABEL)[value] ?? value,
-    trans: (value: string) => (en ? TRANS_LABEL_EN : TRANS_LABEL)[value] ?? value,
-    seats: (count: number) => `${count} ${en ? "seats" : "places"}`,
-    lang: en ? "en" : "fr",
+    fuel: (value: string) => d.travelAdvisor.fuelLabels[value] ?? FUEL_LABEL[value] ?? value,
+    trans: (value: string) =>
+      value === "automatique" ? d.fleet.automatic : value === "manuelle" ? d.fleet.manual : value,
+    seats: (count: number) => `${count} ${d.travelAdvisor.seatsLabel}`,
+    category: (name: string) => (locale === "fr" ? name : d.vehicleData.categories[name.trim()] ?? name),
+    color: (value: string | null | undefined) => {
+      if (!value || locale === "fr") return value;
+      return d.vehicleData.colors[value.trim().toLocaleLowerCase("fr")] ?? value;
+    },
+    lang: locale,
   };
+}
+
+/** Texte alternatif par défaut d'une photo de véhicule, dans la langue active. */
+export function vehicleAlt(vehicle: { brand: string; model: string; category: { name: string } }, locale: Locale): string {
+  return fill(dictionaries[locale].a11y.vehicleAlt, {
+    name: `${vehicle.brand} ${vehicle.model}`,
+    category: specLabels(locale).category(vehicle.category.name),
+  });
 }
 
 export function statusTone(status: string): "success" | "info" | "amber" | "violet" | "danger" {
@@ -104,6 +114,8 @@ export function VehicleImage({
   // pour ne jamais rogner les 3 voitures ni le logo).
   onMeasure?: (w: number, h: number) => void;
 }) {
+  const { locale } = useI18n();
+  const labels = specLabels(locale);
   const photoUrl = vehicle.imageUrl;
   // `loaded` est lié à l'URL : quand l'app de gestion remplace la photo,
   // l'URL versionnée change et l'ancienne image ne doit pas rester affichée
@@ -130,7 +142,7 @@ export function VehicleImage({
           <Image
             key={photoUrl}
             src={photoUrl!}
-            alt={alt ?? `${vehicle.brand} ${vehicle.model} — location ${vehicle.category.name} Ahmed Red Cars`}
+            alt={alt ?? vehicleAlt(vehicle, locale)}
             fill
             priority={priority}
             loading={priority ? "eager" : "lazy"}
@@ -171,7 +183,7 @@ export function VehicleImage({
             </span>
             <span className="h-px w-6 bg-ink/70" aria-hidden="true" />
             <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ivory/35">
-              {vehicle.color || vehicle.category.name}
+              {labels.color(vehicle.color) || labels.category(vehicle.category.name)}
             </span>
           </div>
         </div>
@@ -300,7 +312,7 @@ function UnifiedVehicleCard({
             {statusLabel}
           </Badge>
           <Badge tone="neutral" className="ms-auto bg-white/95 text-foreground">
-            {vehicle.category.name}
+            {labels.category(vehicle.category.name)}
           </Badge>
         </div>
       </div>
@@ -337,7 +349,7 @@ function UnifiedVehicleCard({
       {/* Zone d'informations — 14 px en haut, 18 px en bas, 16 px sur les côtés. */}
       <div className="vcard__desktop-info flex flex-1 flex-col px-4 pb-[18px] pt-[14px]">
         {/* Caractéristiques — 3 colonnes égales, icône au-dessus du texte. */}
-        <ul className="vcard__specs grid grid-cols-3" aria-label="Caractéristiques">
+        <ul className="vcard__specs grid grid-cols-3" aria-label={t.a11y.specs}>
           {specs.map(({ key, icon: Icon, label }) => (
             <li key={key} className="vcard__spec flex min-w-0 flex-col items-center text-center">
               <Icon className="vcard__spec-icon h-[22px] w-[22px] shrink-0" strokeWidth={1.5} fill="none" aria-hidden="true" />
@@ -353,10 +365,10 @@ function UnifiedVehicleCard({
               (globals.css) repasse le bouton sous le prix, en pleine largeur. */}
           <div className="vcard__row flex items-center justify-between gap-x-3">
             <div className="vcard__pricing min-w-0">
-              <p className="vcard__from">À partir de</p>
+              <p className="vcard__from">{t.common.from}</p>
               <p className="mt-1 flex items-baseline gap-x-1 whitespace-nowrap leading-none">
                 <span className="vcard__price tnum">{formatMAD(dailyPrice)}</span>
-                <span className="vcard__per">/ jour</span>
+                <span className="vcard__per">{t.home.fleetCardPerDay}</span>
               </p>
             </div>
             <span

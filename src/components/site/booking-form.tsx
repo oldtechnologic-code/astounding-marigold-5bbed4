@@ -49,7 +49,8 @@ import { Input, Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { Stepper } from "@/components/ui/stepper";
 import { Badge } from "@/components/ui/badge";
-import { VehicleImage } from "@/components/site/vehicle-card";
+import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
+import { apiErrorMessage } from "@/lib/api-error";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 
 function optionLabel(id: string, t: any): string {
@@ -85,7 +86,8 @@ export function BookingForm({
   vehicle: PublicVehicle;
   preset?: { start?: string; end?: string; pickup?: string; dropoff?: string };
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const labels = specLabels(locale);
   const router = useRouter();
   const locations = t.booking.pickupLocations;
 
@@ -181,21 +183,23 @@ export function BookingForm({
   // Validation précise par champ
   const fieldErrors = useMemo(() => {
     const e: Record<string, string> = {};
-    if (!pickup) e.pickup = "Veuillez sélectionner un lieu de prise en charge.";
-    if (!dropoff) e.dropoff = "Veuillez sélectionner un lieu de restitution.";
-    if (!startDate) e.startDate = "Veuillez sélectionner une date de prise en charge.";
-    if (!endDate) e.endDate = "Veuillez sélectionner une date de restitution.";
-    if (!startTime) e.startTime = "Veuillez sélectionner une heure de prise en charge.";
-    if (!endTime) e.endTime = "Veuillez sélectionner une heure de restitution.";
+    const msg = t.booking.onboarding.errors;
+    const own = t.bookingForm.errors;
+    if (!pickup) e.pickup = msg.pickup;
+    if (!dropoff) e.dropoff = msg.dropoff;
+    if (!startDate) e.startDate = msg.startDate;
+    if (!endDate) e.endDate = msg.endDate;
+    if (!startTime) e.startTime = msg.startTime;
+    if (!endTime) e.endTime = msg.endTime;
     if (startDate && endDate) {
-      if (endDate < startDate) e.endDate = "La date de restitution doit être après la date de prise en charge.";
-      else if (endDate === startDate && startTime && endTime && endTime <= startTime) e.endTime = "L'heure de restitution doit être après l'heure de prise en charge.";
+      if (endDate < startDate) e.endDate = msg.dateOrder;
+      else if (endDate === startDate && startTime && endTime && endTime <= startTime) e.endTime = own.timeOrder;
     }
-    if (!firstName.trim()) e.firstName = "Veuillez renseigner votre prénom.";
-    if (!lastName.trim()) e.lastName = "Veuillez renseigner votre nom.";
-    if (!phone.trim()) e.phone = "Veuillez renseigner votre numéro de téléphone.";
+    if (!firstName.trim()) e.firstName = own.firstName;
+    if (!lastName.trim()) e.lastName = own.lastName;
+    if (!phone.trim()) e.phone = own.phone;
     return e;
-  }, [pickup, dropoff, startDate, endDate, startTime, endTime, firstName, lastName, phone]);
+  }, [pickup, dropoff, startDate, endDate, startTime, endTime, firstName, lastName, phone, t]);
 
   useEffect(() => {
     if (!vehicle) return;
@@ -336,12 +340,12 @@ export function BookingForm({
       if (res.ok && data.reservation) {
         router.push(`/reservation/confirme/${data.reservation.reference}`);
       } else if (res.status === 409) {
-        setError(data.error || "Ce véhicule n'est pas disponible sur cette période.");
+        setError(apiErrorMessage(t, locale, res.status, data, t.booking.unavailableMsg));
       } else {
-        setError(data.error || "Une erreur est survenue. Réessayez.");
+        setError(apiErrorMessage(t, locale, res.status, data, t.errors.generic));
       }
     } catch {
-      setError("Erreur de connexion. Réessayez.");
+      setError(t.errors.network);
     } finally {
       setSubmitting(false);
     }
@@ -387,13 +391,13 @@ export function BookingForm({
         {step === 0 && (
           <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
             <h3 id="step-lieux" className="mb-4 font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
-              Lieux de prise et restitution
+              {t.bookingForm.stepLocations}
             </h3>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               <div id="field-pickup" className="space-y-1.5">
                 <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-                  Lieu de prise en charge *
+                  {t.bookingForm.pickupRequired}
                 </FieldLabel>
                 <div className="relative group">
                   <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
@@ -413,7 +417,7 @@ export function BookingForm({
 
               <div id="field-dropoff" className="space-y-1.5">
                 <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-                  Lieu de restitution *
+                  {t.bookingForm.dropoffRequired}
                 </FieldLabel>
                 <div className="relative group">
                   <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
@@ -440,11 +444,11 @@ export function BookingForm({
           <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
             <div className="mb-4 flex items-center justify-between">
               <h3 id="step-dates" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
-                Dates et horaires
+                {t.bookingForm.stepDates}
               </h3>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
-                Disponibilité en direct
+                {t.bookingForm.liveAvailability}
               </span>
             </div>
 
@@ -483,20 +487,20 @@ export function BookingForm({
                     1
                   </span>
                   <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
-                    Prise en charge
+                    {t.booking.depart}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-startDate" className="min-w-0 space-y-1.5">
                     <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
-                      Date de prise *
+                      {t.bookingForm.startDateShort}
                     </FieldLabel>
                     <DateField
                       value={startDate}
                       min={today}
                       onChange={(v) => { setStartDate(v); setTouched((p) => ({ ...p, startDate: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
-                      aria-label="Date de prise en charge"
+                      aria-label={t.booking.startDate}
                       aria-invalid={!!fieldErrors.startDate && touched.startDate}
                       className={fieldErrors.startDate && touched.startDate ? "border-danger" : undefined}
                     />
@@ -510,14 +514,14 @@ export function BookingForm({
 
                   <div id="field-startTime" className="min-w-0 space-y-1.5">
                     <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
-                      Heure de prise *
+                      {t.bookingForm.startTimeShort}
                     </FieldLabel>
                     <TimeField
                       value={startTime}
                       step={900}
                       onChange={(v) => { setStartTime(v); setTouched((p) => ({ ...p, startTime: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
-                      aria-label="Heure de prise en charge"
+                      aria-label={t.booking.startTime}
                       aria-invalid={!!fieldErrors.startTime && touched.startTime}
                       className={fieldErrors.startTime && touched.startTime ? "border-danger" : undefined}
                     />
@@ -538,20 +542,20 @@ export function BookingForm({
                     2
                   </span>
                   <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
-                    Restitution
+                    {t.booking.retour}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-endDate" className="min-w-0 space-y-1.5">
                     <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
-                      Date de retour *
+                      {t.bookingForm.endDateShort}
                     </FieldLabel>
                     <DateField
                       value={endDate}
                       min={startDate}
                       onChange={(v) => { setEndDate(v); setTouched((p) => ({ ...p, endDate: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
-                      aria-label="Date de restitution"
+                      aria-label={t.booking.endDate}
                       aria-invalid={!!fieldErrors.endDate && touched.endDate}
                       className={fieldErrors.endDate && touched.endDate ? "border-danger" : undefined}
                     />
@@ -565,14 +569,14 @@ export function BookingForm({
 
                   <div id="field-endTime" className="min-w-0 space-y-1.5">
                     <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
-                      Heure de retour *
+                      {t.bookingForm.endTimeShort}
                     </FieldLabel>
                     <TimeField
                       value={endTime}
                       step={900}
                       onChange={(v) => { setEndTime(v); setTouched((p) => ({ ...p, endTime: true })); }}
                       onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
-                      aria-label="Heure de restitution"
+                      aria-label={t.booking.endTime}
                       aria-invalid={!!fieldErrors.endTime && touched.endTime}
                       className={fieldErrors.endTime && touched.endTime ? "border-danger" : undefined}
                     />
@@ -595,9 +599,9 @@ export function BookingForm({
             <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-3.5 flex items-center justify-between gap-3">
                 <h3 id="step-vehicle" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
-                  Véhicule choisi
+                  {t.bookingForm.chosenVehicle}
                 </h3>
-                <Badge tone="accent" dot>Votre choix</Badge>
+                <Badge tone="accent" dot>{t.bookingForm.yourChoice}</Badge>
               </div>
 
               <div className="flex gap-3.5 rounded-xl border border-border bg-surface-muted/40 p-3">
@@ -605,27 +609,27 @@ export function BookingForm({
                   <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="112px" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{vehicle.category.name} · {vehicle.year}</p>
+                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{labels.category(vehicle.category.name)} · {vehicle.year}</p>
                   <h4 className="mt-1 font-heading text-[20px] font-bold leading-tight tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h4>
                   <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{vehicle.transmission === "automatique" ? "Automatique" : "Manuelle"}</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{vehicle.fuelType}</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Users className="h-3 w-3" />{vehicle.seats} places</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
+                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
                   </div>
                 </div>
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-surface-muted/60 p-3 ring-1 ring-border">
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Tarif journalier</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT) : formatMAD(vehicle.category.basePriceDay)}<span className="text-[10px] font-medium text-foreground-faint"> HT</span></p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.dailyRate}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT) : formatMAD(vehicle.category.basePriceDay)}<span className="text-[10px] font-medium text-foreground-faint"> {t.bookingForm.ht}</span></p>
                 </div>
                 <div className="border-x border-border text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Durée</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? `${price.days} j` : "—"}</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.duration}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? `${price.days} ${t.bookingForm.dayShort}` : "—"}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">Total TTC</p>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.totalTTC}</p>
                   <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-ink">{price ? formatMAD(price.totalTTC) : "—"}</p>
                 </div>
               </div>
@@ -634,9 +638,9 @@ export function BookingForm({
             <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-4 flex items-center justify-between">
                 <h3 id="step-options" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
-                  Options
+                  {t.booking.options}
                 </h3>
-                <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-medium text-foreground-faint">Facultatif</span>
+                <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-medium text-foreground-faint">{t.booking.optional}</span>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -648,7 +652,7 @@ export function BookingForm({
                         <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors", active ? "border-ink bg-ink text-white" : "border-border-strong bg-surface")} aria-hidden="true">{active && <Check className="h-3 w-3" strokeWidth={3} />}</span>
                         <span className="min-w-0">
                           <span className={cn("block text-[13.5px] font-semibold leading-snug", active ? "text-foreground" : "text-foreground/85")}>{optionLabel(o.id, t)}</span>
-                          {o.description && <span className="mt-0.5 block text-[11px] leading-snug text-foreground-faint">{o.description}</span>}
+                          {o.description && <span className="mt-0.5 block text-[11px] leading-snug text-foreground-faint">{t.bookingForm.optionDescriptions[o.id] ?? o.description}</span>}
                         </span>
                       </span>
                       <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-bold tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT)}{t.common.jul}</span>
@@ -666,31 +670,31 @@ export function BookingForm({
             <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <div className="mb-5 flex items-center justify-between">
                 <h3 id="step-infos" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
-                  Vos informations
+                  {t.booking.yourInfo}
                 </h3>
-                <span className="text-[11px] font-medium text-foreground-faint">Champs * obligatoires</span>
+                <span className="text-[11px] font-medium text-foreground-faint">{t.bookingForm.requiredFields}</span>
               </div>
 
               {/* Identité */}
               <div className="mb-5">
-                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><User className="h-3.5 w-3.5" />Identité</p>
+                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><User className="h-3.5 w-3.5" />{t.bookingForm.identity}</p>
                 <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                   <div id="field-firstName" className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-first-name" className="text-[13px] font-medium">Prénom *</FieldLabel>
+                    <FieldLabel htmlFor="bk-first-name" className="text-[13px] font-medium">{t.booking.firstName}</FieldLabel>
                     <Input id="bk-first-name" value={firstName} onChange={(e) => { setFirstName(e.target.value); setTouched((p) => ({ ...p, firstName: true })); }} onBlur={() => setTouched((p) => ({ ...p, firstName: true }))} required placeholder="Youssef" autoComplete="given-name" aria-invalid={!!fieldErrors.firstName && touched.firstName} className={cn("h-11 rounded-xl py-2 text-[14px]", fieldErrors.firstName && touched.firstName ? "border-danger" : "border-border")} />
                     {fieldErrors.firstName && touched.firstName && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.firstName}</p>}
                   </div>
                   <div id="field-lastName" className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-last-name" className="text-[13px] font-medium">Nom *</FieldLabel>
+                    <FieldLabel htmlFor="bk-last-name" className="text-[13px] font-medium">{t.booking.lastName}</FieldLabel>
                     <Input id="bk-last-name" value={lastName} onChange={(e) => { setLastName(e.target.value); setTouched((p) => ({ ...p, lastName: true })); }} onBlur={() => setTouched((p) => ({ ...p, lastName: true }))} required placeholder="El Amrani" autoComplete="family-name" aria-invalid={!!fieldErrors.lastName && touched.lastName} className={cn("h-11 rounded-xl py-2 text-[14px]", fieldErrors.lastName && touched.lastName ? "border-danger" : "border-border")} />
                     {fieldErrors.lastName && touched.lastName && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.lastName}</p>}
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-nationality" className="text-[13px] font-medium">Nationalité</FieldLabel>
+                    <FieldLabel htmlFor="bk-nationality" className="text-[13px] font-medium">{t.booking.nationality}</FieldLabel>
                     <Input id="bk-nationality" value={nationality} onChange={(e) => setNationality(e.target.value)} className="h-11 rounded-xl py-2 text-[14px]" />
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-city" className="text-[13px] font-medium">Ville</FieldLabel>
+                    <FieldLabel htmlFor="bk-city" className="text-[13px] font-medium">{t.booking.city}</FieldLabel>
                     <div className="relative">
                       <Building2 className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
                       <Input id="bk-city" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.booking.cityPh} autoComplete="address-level2" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 " />
@@ -701,10 +705,10 @@ export function BookingForm({
 
               {/* Contact */}
               <div className="mb-5">
-                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><Phone className="h-3.5 w-3.5" />Contact</p>
+                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><Phone className="h-3.5 w-3.5" />{t.bookingForm.contactGroup}</p>
                 <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                   <div id="field-phone" className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-phone" className="text-[13px] font-medium">Téléphone *</FieldLabel>
+                    <FieldLabel htmlFor="bk-phone" className="text-[13px] font-medium">{t.booking.phone}</FieldLabel>
                     <div className="relative">
                       <Phone className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
                       <Input id="bk-phone" type="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setTouched((p) => ({ ...p, phone: true })); }} onBlur={() => setTouched((p) => ({ ...p, phone: true }))} required placeholder="+212 6 61 23 45 67" autoComplete="tel" dir="ltr" aria-invalid={!!fieldErrors.phone && touched.phone} className={cn("h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11 tabular-nums", fieldErrors.phone && touched.phone ? "border-danger" : "border-border")} />
@@ -712,14 +716,14 @@ export function BookingForm({
                     {fieldErrors.phone && touched.phone && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.phone}</p>}
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-email" className="text-[13px] font-medium">Email</FieldLabel>
+                    <FieldLabel htmlFor="bk-email" className="text-[13px] font-medium">{t.bookingForm.email}</FieldLabel>
                     <div className="relative">
                       <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="vous@email.com" autoComplete="email" dir="ltr" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11" />
+                      <Input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.bookingForm.emailPh} autoComplete="email" dir="ltr" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11" />
                     </div>
                   </div>
                   <div className="sm:col-span-2 space-y-1.5">
-                    <FieldLabel htmlFor="bk-address" className="text-[13px] font-medium">Adresse</FieldLabel>
+                    <FieldLabel htmlFor="bk-address" className="text-[13px] font-medium">{t.booking.address}</FieldLabel>
                     <div className="relative">
                       <Home className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
                       <Input id="bk-address" value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t.booking.addressPh} autoComplete="street-address" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 " />
@@ -730,26 +734,26 @@ export function BookingForm({
 
               {/* Documents */}
               <div>
-                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><IdCard className="h-3.5 w-3.5" />Documents</p>
+                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><IdCard className="h-3.5 w-3.5" />{t.bookingForm.documents}</p>
                 <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-cin" className="text-[13px] font-medium">CIN</FieldLabel>
+                    <FieldLabel htmlFor="bk-cin" className="text-[13px] font-medium">{t.booking.cin}</FieldLabel>
                     <Input id="bk-cin" value={cin} onChange={(e) => setCin(e.target.value)} placeholder={t.booking.cinPh} className="h-11 rounded-xl py-2 text-[14px]" />
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-passport" className="text-[13px] font-medium">Passeport</FieldLabel>
+                    <FieldLabel htmlFor="bk-passport" className="text-[13px] font-medium">{t.booking.passport}</FieldLabel>
                     <Input id="bk-passport" value={passport} onChange={(e) => setPassport(e.target.value)} placeholder={t.booking.passportPh} className="h-11 rounded-xl py-2 text-[14px]" />
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-license" className="text-[13px] font-medium">N° permis</FieldLabel>
+                    <FieldLabel htmlFor="bk-license" className="text-[13px] font-medium">{t.booking.license}</FieldLabel>
                     <Input id="bk-license" value={license} onChange={(e) => setLicense(e.target.value)} placeholder={t.booking.licensePh} className="h-11 rounded-xl py-2 text-[14px]" />
                   </div>
                   <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-license-country" className="text-[13px] font-medium">Pays du permis</FieldLabel>
+                    <FieldLabel htmlFor="bk-license-country" className="text-[13px] font-medium">{t.booking.licenseCountry}</FieldLabel>
                     <Input id="bk-license-country" value={licenseCountry} onChange={(e) => setLicenseCountry(e.target.value)} className="h-11 rounded-xl py-2 text-[14px]" />
                   </div>
                   <div className="sm:col-span-2 space-y-1.5">
-                    <FieldLabel htmlFor="bk-message" className="text-[13px] font-medium">Message <span className="font-normal text-foreground-faint">— {t.booking.optional}</span></FieldLabel>
+                    <FieldLabel htmlFor="bk-message" className="text-[13px] font-medium">{t.bookingForm.message} <span className="font-normal text-foreground-faint">— {t.booking.optional}</span></FieldLabel>
                     <div className="relative">
                       <FileText className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-foreground-faint" />
                       <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none" />
@@ -761,26 +765,26 @@ export function BookingForm({
 
             <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <h3 id="step-confirm" className="font-heading text-[18px] font-bold tracking-heading text-foreground">
-                Confirmation finale
+                {t.bookingForm.finalConfirmation}
               </h3>
-              <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">Vérifiez votre récapitulatif avant de confirmer. Aucun frais caché.</p>
+              <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">{t.bookingForm.finalCheck}</p>
 
               <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-surface-muted/60 p-3.5 ring-1 ring-border">
                 <div className="flex items-start justify-between gap-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><MapPin className="h-3.5 w-3.5" />Prise</span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint"><MapPin className="h-3.5 w-3.5" />{t.bookingForm.pickupShort}</span>
                   <span className="text-end font-medium text-foreground"><span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span><br /><span className="text-[12px] text-foreground-soft">{pickup}</span></span>
                 </div>
                 <div className="flex items-start justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><MapPin className="h-3.5 w-3.5" />Retour</span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint"><MapPin className="h-3.5 w-3.5" />{t.bookingForm.returnShort}</span>
                   <span className="text-end font-medium text-foreground"><span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span><br /><span className="text-[12px] text-foreground-soft">{dropoff}</span></span>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><Car className="h-3.5 w-3.5" />Véhicule</span>
-                  <span className="text-end font-medium text-foreground">{vehicle.brand} {vehicle.model} · {vehicle.category.name}</span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint"><Car className="h-3.5 w-3.5" />{t.booking.vehicle}</span>
+                  <span className="text-end font-medium text-foreground">{vehicle.brand} {vehicle.model} · {labels.category(vehicle.category.name)}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />Durée</span>
-                  <span className="font-bold text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? "jours" : "jour"}` : "—"}</span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />{t.booking.duration}</span>
+                  <span className="font-bold text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
                 </div>
                 {/* Réduction première réservation — la ligne demandée dans le
                     récapitulatif de l'étape « Confirmation ». Elle ne peut
@@ -795,7 +799,7 @@ export function BookingForm({
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                  <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</span>
+                  <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</span>
                   <span className="flex items-baseline gap-2">
                     {price?.totalTTCBeforeDiscount != null && (
                       <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
@@ -810,7 +814,7 @@ export function BookingForm({
               </Button>
 
               {available === false && <p className="mt-3 text-center text-[13px] text-foreground-soft">{t.booking.unavailableMsg}</p>}
-              <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5" />Paiement sécurisé · TVA 20 % détaillée · Aucun frais caché</p>
+              <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5" />{t.bookingForm.securePayment}</p>
             </section>
           </div>
         )}
@@ -822,7 +826,7 @@ export function BookingForm({
         )}
 
         {/* ——— Navigation de l'assistant ——— */}
-        <nav aria-label="Navigation du formulaire" className="flex items-stretch gap-2.5">
+        <nav aria-label={t.bookingForm.formNav} className="flex items-stretch gap-2.5">
           {step > 0 && (
             <Button
               type="button"
@@ -856,11 +860,11 @@ export function BookingForm({
             <div className="relative">
               <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 380px" />
               <div className="absolute left-3 top-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(10,10,10,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />Sélectionné</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(10,10,10,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />{t.bookingForm.selected}</span>
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
                 <span className="rounded-full border border-gold/40 bg-black/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gold-lift backdrop-blur-md">
-                  {vehicle.category.name}
+                  {labels.category(vehicle.category.name)}
                 </span>
                 <span className="rounded-full bg-black/60 px-2.5 py-1 text-[10.5px] font-semibold text-white backdrop-blur-md">{vehicle.year}</span>
               </div>
@@ -868,10 +872,10 @@ export function BookingForm({
             <div className="p-4">
               <h2 className="font-heading text-vehicle font-bold tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h2>
               <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{vehicle.transmission === "automatique" ? "Automatique" : "Manuelle"}</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{vehicle.fuelType}</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Users className="h-3 w-3" />{vehicle.seats} places</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Car className="h-3 w-3" />{vehicle.color || "Premium"}</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Car className="h-3 w-3" />{labels.color(vehicle.color) || "Premium"}</span>
               </div>
             </div>
           </div>
@@ -879,7 +883,7 @@ export function BookingForm({
           {/* Prix transparent — logique exacte existante */}
           <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
             <div className="flex items-center justify-between border-b border-border bg-surface-muted px-5 py-3">
-              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />Récapitulatif prix</p>
+              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />{t.bookingForm.priceSummary}</p>
               {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
 
@@ -890,15 +894,15 @@ export function BookingForm({
                 {/* Détail transparent */}
                 <dl className="space-y-2.5 text-[13px]">
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-soft">Véhicule · {price.days} {price.days > 1 ? "jours" : "jour"}</dt>
+                    <dt className="text-foreground-soft">{t.booking.vehicle} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day}</dt>
                     <dd className="font-semibold text-foreground tnum">{formatMAD(price.subtotalHT)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-[12px] text-foreground-faint">Tarif journalier HT</dt>
-                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT)} /j</dd>
+                    <dt className="text-[12px] text-foreground-faint">{t.bookingForm.dailyRateHT}</dt>
+                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT)} {t.common.jul}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-faint">Options HT</dt>
+                    <dt className="text-foreground-faint">{t.booking.optionsHT}</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.optionsHT)}</dd>
                   </div>
                   {/* Réduction première réservation : elle n'apparaît que si
@@ -916,11 +920,11 @@ export function BookingForm({
                     </dd>
                   )}
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-faint">TVA {(price.tvaRate * 100).toFixed(0)}%</dt>
+                    <dt className="text-foreground-faint">{t.bookingForm.vat} {(price.tvaRate * 100).toFixed(0)}%</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-surface-muted">
-                    <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">Total TTC</dt>
+                    <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</dt>
                     <dd className="flex items-baseline gap-2">
                       {price.totalTTCBeforeDiscount != null && (
                         <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount)}</s>
@@ -931,16 +935,16 @@ export function BookingForm({
                 </dl>
 
                 <div className="mt-3.5 rounded-xl border border-border bg-surface-muted px-3.5 py-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />Caution</p>
-                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount)}</strong> — {t.booking.returned} · Aucun frais caché</p>
+                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />{t.bookingForm.deposit}</p>
+                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount)}</strong> — {t.booking.returned} · {t.bookingForm.noHiddenFees}</p>
                 </div>
 
                 <div className="mt-4 rounded-xl bg-surface-muted p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-foreground-faint">Résumé final</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.finalSummary}</p>
                   <div className="mt-2 space-y-1.5 text-[12px] leading-5 text-foreground-soft">
-                    <p><span className="font-semibold text-foreground">Prise:</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
-                    <p><span className="font-semibold text-foreground">Retour:</span> <span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span> — {dropoff}</p>
-                    <p><span className="font-semibold text-foreground">Véhicule:</span> {vehicle.brand} {vehicle.model} · {price.days} jours</p>
+                    <p><span className="font-semibold text-foreground">{t.bookingForm.pickupLabel}</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
+                    <p><span className="font-semibold text-foreground">{t.bookingForm.returnLabel}</span> <span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span> — {dropoff}</p>
+                    <p><span className="font-semibold text-foreground">{t.bookingForm.vehicleLabel}</span> {vehicle.brand} {vehicle.model} · {price.days} {t.booking.days}</p>
                   </div>
                 </div>
               </div>
@@ -954,11 +958,11 @@ export function BookingForm({
 
           {/* Trust */}
           <div className="hidden rounded-2xl border border-border bg-surface-muted/50 p-4 lg:block">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5 text-ok" />Garanties</p>
+            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5 text-ok" />{t.home.guarantees}</p>
             <ul className="mt-3 space-y-2 text-[12px] leading-5 text-foreground-soft">
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />TVA 20 % détaillée, tarif transparent</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />Annulation libre 24h</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />Assistance routière 7j/7</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[0]}</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[1]}</li>
+              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[2]}</li>
             </ul>
           </div>
         </div>

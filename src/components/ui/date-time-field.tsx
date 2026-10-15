@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Calendar, Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useI18n } from "@/components/site/i18n-provider";
 import { autoformatDate, autoformatTime, formatFrDate, parse24h, parseFrDate } from "@/lib/fr-datetime";
 
 /**
@@ -77,6 +78,7 @@ function openPicker(el: HTMLInputElement | null): void {
 }
 
 export function DateField({ value, onChange, onBlur, onDraftEmptyChange, className, min, max, ...props }: SharedProps) {
+  const { t } = useI18n();
   const [text, setText] = useState(() => formatFrDate(value));
   const nativeRef = useRef<HTMLInputElement | null>(null);
   const lastIso = useRef(value);
@@ -120,7 +122,7 @@ export function DateField({ value, onChange, onBlur, onDraftEmptyChange, classNa
         spellCheck={false}
         dir="ltr"
         maxLength={10}
-        placeholder="JJ/MM/AAAA"
+        placeholder={t.a11y.datePlaceholder}
         value={text}
         onChange={(e) => {
           const next = autoformatDate(e.target.value);

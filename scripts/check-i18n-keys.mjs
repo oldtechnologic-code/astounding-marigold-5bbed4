@@ -22,7 +22,14 @@ const enModule = load("src/lib/messages-en.ts");
 const { fr, ar, dictionaries } = load("src/lib/messages.ts", { "./messages-en": enModule });
 const en = dictionaries.en;
 
+/** Tableaux de segments de texte riche : leur découpage suit la phrase de chaque langue. */
+const FREE_LENGTH = new Set(["footer.lead"]);
+
 function compare(ref, other, path, problems) {
+  if (FREE_LENGTH.has(path)) {
+    if (!Array.isArray(other) || other.length === 0) problems.push(`${path} : tableau vide ou manquant`);
+    return;
+  }
   if (Array.isArray(ref)) {
     if (!Array.isArray(other)) return problems.push(`${path} : tableau attendu`);
     if (other.length !== ref.length) problems.push(`${path} : ${other.length} élément(s) au lieu de ${ref.length}`);

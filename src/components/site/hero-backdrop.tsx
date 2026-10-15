@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef } from "react";
 import { getImageProps } from "next/image";
 import { useHeroSlides } from "@/components/site/hero-slides";
 import { useI18n } from "@/components/site/i18n-provider";
+import { fill } from "@/lib/messages";
 // ------------------------------------------------------------
 // LES DEUX PHOTOGRAPHIES DU HÉROS — deux scènes, deux récits.
 // 01 — « corniche dorée » : LA PHOTOGRAPHIE HISTORIQUE DU SITE,
@@ -104,7 +105,7 @@ function plateSources(index: number) {
  */
 export function HeroBackdrop() {
   const { index, select, armed, paused, secondaryMounted, holdMs, reportVisible } = useHeroSlides();
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
   const mediaRef = useRef<HTMLDivElement | null>(null);
 
   const plates = useMemo(() => HERO_BACKDROPS.map((_, i) => plateSources(i)), []);
@@ -213,7 +214,7 @@ export function HeroBackdrop() {
       <div
         className="hero-dots absolute bottom-[104px] end-5 z-20 hidden items-center gap-2.5 sm:flex lg:bottom-[128px] lg:end-8"
         role="group"
-        aria-label="Visuels du héros"
+        aria-label={t.a11y.heroImages}
       >
         {HERO_BACKDROPS.map((plate, i) => {
           const active = i === index;
@@ -224,7 +225,7 @@ export function HeroBackdrop() {
               className="hero-dot"
               data-active={active ? "true" : "false"}
               aria-pressed={active}
-              aria-label={`Visuel ${plate.label} sur 0${HERO_BACKDROPS.length}`}
+              aria-label={fill(t.a11y.heroImageN, { n: plate.label, total: `0${HERO_BACKDROPS.length}` })}
               onClick={() => select(i)}
             >
               <span className="hero-dot__track" aria-hidden="true">

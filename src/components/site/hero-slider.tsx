@@ -11,6 +11,7 @@ import {
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
+import { fill } from "@/lib/messages";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 // Visuels du diaporama :
@@ -320,7 +321,7 @@ export function HeroSlider() {
       <div
         className="hero-slider__dots"
         role="group"
-        aria-label={locale === "ar" ? "صور الواجهة" : locale === "en" ? "Hero images" : "Visuels du héros"}
+        aria-label={t.a11y.heroImages}
       >
         {SLIDE_KEYS.map((key, i) => (
           <button
@@ -329,7 +330,7 @@ export function HeroSlider() {
             className="hero-slider__dot"
             data-active={i === index ? "true" : "false"}
             aria-label={
-              locale === "ar" ? `الصورة ${i + 1} من ${SLIDE_COUNT}` : locale === "en" ? `Image ${i + 1} of ${SLIDE_COUNT}` : `Visuel ${i + 1} sur ${SLIDE_COUNT}`
+              fill(t.a11y.heroImageN, { n: i + 1, total: SLIDE_COUNT })
             }
             aria-pressed={i === index}
             onClick={() => select(i)}

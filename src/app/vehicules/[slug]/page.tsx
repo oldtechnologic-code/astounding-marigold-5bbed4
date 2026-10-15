@@ -93,7 +93,7 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
       <ClientPageHeader
         page="detail"
         title={`${vehicle.brand} ${vehicle.model}`}
-        description={`${vehicle.category.name} · ${vehicle.year} · ${TRANS_LABEL[vehicle.transmission] || vehicle.transmission}`}
+        vehicle={{ categoryName: vehicle.category.name, year: vehicle.year, transmission: vehicle.transmission }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <VehicleDetailClient vehicle={vehicle} />
