@@ -8,6 +8,7 @@ import {
   ProSection,
   ProcessSection,
   AtoutsSection,
+  TravelAdvisorSection,
   TestimonialsSection,
   FaqSection,
   ContactSection,
@@ -48,6 +49,8 @@ export default async function HomePage() {
       <ProcessSection />
       {/* 5b. « Des atouts qui font la différence » (3 cartes-liens) */}
       <AtoutsSection agency={agency} vehicles={vehicles} />
+      {/* 5c. « Votre voyage commence ici » (4 intentions + configurateur) */}
+      <TravelAdvisorSection vehicles={vehicles} />
       {/* 6. Avis clients */}
       <TestimonialsSection />
       {/* 7. FAQ */}
