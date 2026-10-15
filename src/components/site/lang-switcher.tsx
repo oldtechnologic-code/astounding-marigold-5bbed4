@@ -71,6 +71,7 @@ export function LangSwitcher({
           onClick={() => setLocale(o.code)}
           aria-label={o.label}
           title={o.label}
+          aria-pressed={locale === o.code}
           aria-current={locale === o.code ? "true" : undefined}
           className="lang-flag"
         >
