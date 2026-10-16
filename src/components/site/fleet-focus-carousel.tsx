@@ -11,7 +11,7 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Fuel, Gauge, Users } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
 import { fill, type Dictionary } from "@/lib/messages";
@@ -155,15 +155,7 @@ const FleetSlide = memo(function FleetSlide({
   const [failed, setFailed] = useState(false);
   const isActive = state === "active";
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
-  const bookable = isVehicleBookable(vehicle.status);
   const hasPhoto = !!vehicle.imageUrl && !failed;
-
-  const labels = specLabels(locale);
-  const specs = [
-    labels.trans(vehicle.transmission),
-    labels.seats(vehicle.seats),
-    labels.fuel(vehicle.fuelType),
-  ];
 
   return (
     <article
@@ -216,46 +208,13 @@ const FleetSlide = memo(function FleetSlide({
           <span className="fleet-slide__model">{vehicle.model}</span>
         </div>
       </div>
-
-      {/* Bloc de détails — invisible hors slide active, mais il GARDE sa
-          hauteur : aucun décalage de mise en page quand une slide
-          devient active. */}
-      <div className="fleet-slide__details" aria-hidden={isActive ? undefined : true}>
-        <p className="fleet-slide__specs" lang={labels.lang}>
-          {specs.map((spec, i) => (
-            <span className="fleet-slide__spec" key={spec}>
-              {i > 0 && (
-                <span className="fleet-slide__spec-sep" aria-hidden="true">
-                  ·
-                </span>
-              )}
-              {spec}
-            </span>
-          ))}
-        </p>
-        <p className="fleet-slide__price">
-          <span className="fleet-slide__price-value tnum">
-            {formatNumber(vehicle.category.basePriceDay, locale)}
-          </span>
-          <span className="fleet-slide__price-unit">
-            {t.common.mad} {t.home.fleetCardPerDay}
-          </span>
-        </p>
-        <Link
-          className="fleet-slide__cta"
-          href={href}
-          tabIndex={isActive ? 0 : -1}
-          onClick={(event) => event.stopPropagation()}
-        >
-          {bookable ? t.common.reserve : t.common.seeDetails}
-        </Link>
-      </div>
     </article>
   );
 });
 
 export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t, dir } = useI18n();
+  const { t, dir, locale } = useI18n();
+  const labels = specLabels(locale);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
   /** Positionnement initial fait (avant : piste masquée, aucun saut visible). */
@@ -450,9 +409,49 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Flèches — centrées sur la PHOTO, chevauchant les voisines ;
-            désactivées (opacity .35) aux deux extrémités. */}
+      {/* Bloc d'infos du véhicule actif — pleine largeur du conteneur de
+          la section (plus limitée à la carte), centré : 3 pastilles de
+          caractéristiques sur une seule ligne, prix à gauche + bouton
+          « Réserver » à droite sur la même ligne, puis la réassurance
+          discrète. */}
+      {activeVehicle ? (
+        <div className="fleet-slide__info">
+          <p className="fleet-slide__specs" lang={labels.lang}>
+            <span className="fleet-slide__spec-pill">
+              <Gauge className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+              {labels.trans(activeVehicle.transmission)}
+            </span>
+            <span className="fleet-slide__spec-pill">
+              <Users className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+              {labels.seats(activeVehicle.seats)}
+            </span>
+            <span className="fleet-slide__spec-pill">
+              <Fuel className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+              {labels.fuel(activeVehicle.fuelType)}
+            </span>
+          </p>
+          <div className="fleet-slide__buy">
+            <p className="fleet-slide__price">
+              <span className="fleet-slide__price-value tnum">
+                {formatNumber(activeVehicle.category.basePriceDay, locale)}
+              </span>
+              <span className="fleet-slide__price-unit">
+                {t.common.mad} {t.home.fleetCardPerDay}
+              </span>
+            </p>
+            <Link className="fleet-slide__cta" href={`/vehicules/${vehicleSlug(activeVehicle)}`}>
+              {isVehicleBookable(activeVehicle.status) ? t.common.reserve : t.common.seeDetails}
+            </Link>
+          </div>
+          <p className="fleet-slide__reassure">{t.home.fleetReassurance}</p>
+        </div>
+      ) : null}
+
+      {/* Flèches + pastilles, sur la même ligne (« ‹ ●●●●●●● › ») :
+          les flèches ne chevauchent plus les cartes voisines. */}
+      <div className="fleet-rail-nav">
         <button
           type="button"
           className="fleet-rail-arrow fleet-rail-arrow--prev"
@@ -462,6 +461,30 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
         >
           <ChevronLeft className="rtl-flip" strokeWidth={2.4} aria-hidden="true" />
         </button>
+        {count <= MAX_DOTS ? (
+          <div className="fleet-rail-dots">
+            {vehicles.map((vehicle, index) => (
+              <button
+                key={vehicle.id}
+                type="button"
+                className="fleet-rail-dot"
+                data-active={index === active}
+                aria-current={index === active ? "true" : undefined}
+                aria-label={dotLabel(t, index)}
+                onClick={() => centerOn(index)}
+              >
+                <span className="fleet-rail-dot__pill" aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="fleet-rail-progress" aria-hidden="true">
+            <span
+              className="fleet-rail-progress__fill"
+              style={{ width: `${count > 1 ? (active / (count - 1)) * 100 : 100}%` }}
+            />
+          </div>
+        )}
         <button
           type="button"
           className="fleet-rail-arrow fleet-rail-arrow--next"
@@ -472,33 +495,6 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
           <ChevronRight className="rtl-flip" strokeWidth={2.4} aria-hidden="true" />
         </button>
       </div>
-
-      {/* Indicateurs : une pastille par véhicule (cliquable) ; au-delà de
-          MAX_DOTS, une ligne de progression de 120 px. */}
-      {count <= MAX_DOTS ? (
-        <div className="fleet-rail-dots">
-          {vehicles.map((vehicle, index) => (
-            <button
-              key={vehicle.id}
-              type="button"
-              className="fleet-rail-dot"
-              data-active={index === active}
-              aria-current={index === active ? "true" : undefined}
-              aria-label={dotLabel(t, index)}
-              onClick={() => centerOn(index)}
-            >
-              <span className="fleet-rail-dot__pill" aria-hidden="true" />
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="fleet-rail-progress" aria-hidden="true">
-          <span
-            className="fleet-rail-progress__fill"
-            style={{ width: `${count > 1 ? (active / (count - 1)) * 100 : 100}%` }}
-          />
-        </div>
-      )}
 
       {/* Annonce discrète du véhicule actif. */}
       <p className="fleet-rail-live" aria-live="polite">

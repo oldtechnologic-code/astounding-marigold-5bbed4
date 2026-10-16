@@ -134,6 +134,7 @@ export const en: Dictionary = {
     allFleet: "View the whole fleet",
     fleetPrev: "Previous vehicle",
     fleetNext: "Next vehicle",
+    fleetReassurance: "Free cancellation up to 24 h · No credit card",
   },
   stats: {
     vehicles: "Recent vehicles",
