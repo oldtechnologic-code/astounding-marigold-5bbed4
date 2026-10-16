@@ -27,9 +27,16 @@
   display: block;
   margin-block-start: 14px;
 }
+/* Le prix Showroom (`.showroom__price`, showroom.css) est pensé en pile
+   verticale (marge haute 8 px) : ici il est dans la ligne prix + bouton,
+   on le remet à zéro — le style du prix lui-même n'est pas dupliqué. */
+.vdm-section .showroom__price { margin-top: 0; }
 
-/* ---------- Zone image : toujours LTR (même en arabe) ---------- */
+/* ---------- Zone image : toujours LTR (même en arabe) ----------
+   --vdm-p posé à 50 dans le CSS (ET en JS, même valeur) : pas de saut
+   ni de flash au chargement, et le comparateur reste lisible sans JS. */
 .vdm-stage {
+  --vdm-p: 50;
   position: relative;
   aspect-ratio: 1 / 0.96;
   max-block-size: 380px;
