@@ -887,10 +887,8 @@ const FLEET_FROM_PRICE = 300;
  *      début de ligne, gutter du site). Dégradés CSS (bas + haut 120 px)
  *      pour le contraste du texte, mesurés (voir CSS). Le SEUL rouge de
  *      la section : le point final du titre (`--nv-red`). Textes TOUJORS
- *      visibles par défaut (jamais masqués sans JS) ; apparition en UNE
- *      FOIS si le JS est actif (`.is-anim`, puis `.is-in` à 25 % via
- *      IntersectionObserver) : scale 1.05→1 de la photo + fondu des 3
- *      textes (stagger 60 ms), opacité/transform uniquement, CLS nul.
+ *      visibles : aucune dépendance JS/CSS à leur affichage (aucune
+ *      animation d'apparition sur ce bloc).
  *
  * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
  * RTL : propriétés logiques + utilitaires globaux (`.rtl-flip` pour la
@@ -900,7 +898,6 @@ const FLEET_FROM_PRICE = 300;
 export function SignatureSection() {
   const { t, locale } = useI18n();
   const sectionRef = useRef<HTMLElement | null>(null);
-  const vehiculesRef = useRef<HTMLElement | null>(null);
 
   // Boucle « maquette » du pan (9 s, pure CSS : clé `ns-pan-move`) :
   // elle ne TOURNE que quand la section est visible à l'écran
@@ -917,44 +914,6 @@ export function SignatureSection() {
     const io = new IntersectionObserver(
       ([entry]) => {
         section.classList.toggle("is-visible", entry.isIntersecting);
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
-
-  // Apparition en UNE FOIS de la section « Nos véhicules » : scale 1.05→1
-  // de la photo + fondu/translation des 3 textes (stagger 60 ms, CSS
-  // premium-v2.css). Les textes sont TOUJORS visibles par défaut :
-  // l'état caché n'est posé que si le JS est actif (`.is-anim`) et jamais
-  // sous prefers-reduced-motion ; l'observateur (≥ 25 %, se déconnecte à
-  // la première intersection) pose `.is-in` qui déclenche le fondu. Sans
-  // JS, la section est statique et entièrement visible.
-  useEffect(() => {
-    const section = vehiculesRef.current;
-    if (!section) return;
-    const reducedMotion =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (typeof IntersectionObserver === "undefined" || reducedMotion) {
-      section.classList.add("is-in");
-      return;
-    }
-    // Déjà visible au chargement → afficher sans animation (évite tout
-    // flash masqué→visible) ; sinon, animation au défilement.
-    const rect = section.getBoundingClientRect();
-    if (rect.top < window.innerHeight && rect.bottom > 0) {
-      section.classList.add("is-in");
-      return;
-    }
-    section.classList.add("is-anim");
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          section.classList.add("is-in");
-          io.disconnect();
-        }
       },
       { threshold: 0.25 }
     );
@@ -1034,10 +993,9 @@ export function SignatureSection() {
           (eyebrow, titre, sous-titre) est aligné au début de ligne, ancré
           au bas de la photo sur le dégradé bas. Le SEUL rouge de la
           section = le point final du titre (`--nv-red`). Textes TOUJORS
-          visibles par défaut ; apparition en UNE FOIS si le JS est actif
-          (`.is-anim` puis `.is-in` à 25 % via IntersectionObserver) :
-          scale 1.05→1 de la photo + fondu des 3 textes (stagger 60 ms). */}
-      <section ref={vehiculesRef} className="nos-vehicules relative">
+          visibles : aucune dépendance JS/CSS à leur affichage (aucune
+          animation d'apparition sur ce bloc). */}
+      <section className="nos-vehicules relative">
         <div className="nos-vehicules__media">
           {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 640/1080/1360/1600 déjà optimisés */}
           <img
