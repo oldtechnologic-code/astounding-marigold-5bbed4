@@ -348,15 +348,11 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {t.common.fleetPreviewDesc}
               </p>
             </div>
-            <Link href="/vehicules" className="fleet-section__all fleet-head__link btn-secondary">
-              {t.home.allFleet}
-              <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} />
-            </Link>
           </div>
         </Reveal>
 
         {shown.length > 0 ? (
-          <div className="fleet-section__carousel mt-4 sm:mt-5 lg:mt-6">
+          <div className="fleet-section__carousel mt-2 sm:mt-3 lg:mt-4">
             <FleetFocusCarousel vehicles={shown} />
           </div>
         ) : (
@@ -370,6 +366,13 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
             </Link>
           </div>
         )}
+
+        {/* « Voir toute la flotte » : retiré du haut de la section, il
+            passe sous la pagination — pleine largeur, même style outline. */}
+        <Link href="/vehicules" className="fleet-section__all fleet-section__all-cta btn-secondary">
+          {t.home.allFleet}
+          <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} />
+        </Link>
       </div>
     </section>
   );
