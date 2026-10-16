@@ -1,0 +1,5 @@
+/* Run after family-journeys.cjs; samples real background pixels with copy temporarily hidden. */
+const{PNG}=require(process.env.PNGJS_MODULE || 'pngjs'),fs=require('fs');const data=require(process.cwd()+'/docs/family-journeys/checks.json');
+const lum=c=>c.map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const ratio=(a,b)=>{let l=[lum(a),lum(b)].sort((a,b)=>a-b);return(l[1]+.05)/(l[0]+.05)};let out=[];
+for(const d of data.results.filter(x=>x.js)){const im=PNG.sync.read(fs.readFileSync(`/tmp/family-bg-${d.lang}-${d.width}.png`));let item={lang:d.lang,width:d.width};for(const[k,alpha]of[['eyebrow',.82],['title',1],['sub',.82]]){let min=100;const r=d[k];for(let y=Math.ceil(r.y);y<Math.floor(r.y+r.height);y++)for(let x=Math.ceil(r.x);x<Math.floor(r.x+r.width);x++){let i=(y*im.width+x)*4,p=[im.data[i],im.data[i+1],im.data[i+2]];min=Math.min(min,ratio([247,242,234].map((v,j)=>v*alpha+p[j]*(1-alpha)),p))}item[k]=+min.toFixed(2)}out.push(item)}
+fs.writeFileSync('docs/family-journeys/contrast.json',JSON.stringify(out,null,2));console.log(out);
