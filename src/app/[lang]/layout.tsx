@@ -40,7 +40,6 @@ import "@fontsource/tajawal/900.css";
 import { Anton, Barlow_Condensed } from "next/font/google";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
-import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
 import { DemoBanner } from "@/components/site/demo-banner";
@@ -153,12 +152,6 @@ export default async function RootLayout({ children, params }: { children: React
             <Navbar agency={agency} />
             <main className="flex-1">{children}</main>
             <Footer agency={agency} />
-            {/* DÉGAGEMENT DE BAS DE PAGE — 90 px : le bouton flottant
-                WhatsApp (52 px + 16 px de bord) ne recouvre jamais la
-                dernière action de la page. Même fond que la page, donc
-                invisible : il n'ajoute que de la hauteur de défilement. */}
-            <div aria-hidden="true" className="h-[164px] shrink-0 bg-background" />
-            <FloatingWhatsApp phone={agency.phone} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{

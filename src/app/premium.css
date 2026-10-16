@@ -166,9 +166,10 @@ p {
   .card-vehicle {
     border-radius: 18px !important;
   }
-  /* Dégagement pour que la barre fixe ne masque jamais le pied de page. */
+  /* Dégagement pour que la pilule flottante (62 px + 14 px de bas +
+     marge) ne masque jamais le pied de page. */
   footer {
-    padding-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
+    padding-block-end: calc(100px + env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -186,101 +187,163 @@ p {
 }
 
 /* ============================================================
-   BARRE D'ACTIONS FIXE MOBILE — Appeler · WhatsApp · Réserver
+   BARRE D'ACTIONS MOBILE — PILULE FLOTTANTE, ACCUEIL UNIQUEMENT
+   Appeler · WhatsApp · Réserver (préfixe `mbp`).
+   Même langage visuel que la pilule de la navbar (mobile-nav.css) :
+   tokens `--mnav-*` (fond opaque, tuile zellige, inset 16 px),
+   même liseré dégradé (technique mask-composite, même dégradé) et
+   même ombre que la navbar en état sombre. Vivit SOUS le menu
+   mobile (z-index 40 < voile 44 / carte 45) : le menu ouvert ne
+   passe jamais dessous.
    ============================================================ */
-.premium-sticky-bar {
-  background: rgba(255, 255, 255, 0.92);
-  -webkit-backdrop-filter: saturate(1.6) blur(14px);
-  backdrop-filter: saturate(1.6) blur(14px);
-  border-block-start: 1px solid rgba(8, 8, 10, 0.07);
-  box-shadow: 0 -10px 30px -14px rgba(8, 8, 10, 0.22);
+.mbp {
+  inset-inline: var(--mnav-inset, 16px);
+  inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
 }
-.premium-sticky-bar::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: -1px;
-  block-size: 1px;
-  background: var(--premium-gold-line);
-}
-.premium-sticky-bar__icon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  inline-size: 52px;
-  block-size: 52px;
-  border-radius: 14px;
-  color: #08080a;
-  background: #fff;
-  border: 1px solid rgba(8, 8, 10, 0.12);
-  transition:
-    transform 0.2s var(--premium-ease),
-    background-color 0.2s var(--premium-ease);
-}
-.premium-sticky-bar__icon:active {
-  transform: scale(0.95);
-  background: #f4f2ee;
-}
-.premium-sticky-bar__icon--wa {
-  color: #fff;
-  background: #1fa855;
-  border-color: rgba(0, 0, 0, 0.08);
-}
-.premium-sticky-bar__icon--wa:active {
-  background: #198f48;
-}
-.premium-sticky-bar__cta {
+.mbp__pill {
+  position: relative;
+  isolation: isolate;
   display: flex;
-  flex: 1 1 auto;
-  min-inline-size: 0;
+  align-items: stretch;
+  block-size: 62px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--mnav-bg, rgba(10, 10, 12, 1));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+}
+/* Motif zellige : la classe de la NAVBAR (même tuile `--mnav-zellige`,
+   même masquage) — seule l'opacité est posée ici (la navbar impose la
+   sienne, dans son propre contexte). */
+.mbp__pill .arc-nav__zellige { opacity: 0.05; }
+/* Liseré dégradé : la technique même de la navbar (anneau intérieur de
+   1 px par mask-composite, même dégradé, mirroir en RTL). */
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .mbp__pill::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(120deg, #e11d2e, transparent 42%, rgba(255, 255, 255, 0.28));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  [dir="rtl"] .mbp__pill::before {
+    background: linear-gradient(240deg, #e11d2e, transparent 42%, rgba(255, 255, 255, 0.28));
+  }
+}
+/* --- Segments Appeler / WhatsApp : icône + libellé, colonne centrée --- */
+.mbp__seg {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  block-size: 52px;
-  padding-inline: 14px;
-  /* Même bordure de 1,5 px que les deux variantes partagées (elle est de
-     la couleur du fond : elle sert la géométrie, pas le dessin) et même
-     rayon que les boutons principaux — voir premium-v2.css. */
-  border: 1.5px solid var(--color-ink);
-  border-radius: 14px;
-  color: #fff;
-  background-color: var(--color-ink);
-  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.25);
-  transition: background-color 0.2s var(--premium-ease);
+  gap: 3px;
+  inline-size: 68px;
+  text-decoration: none;
+}
+.mbp__seg--wa { inline-size: 80px; }
+.mbp__seg:active { opacity: 0.75; }
+.mbp__seg-icon { flex: none; color: #fff; }
+.mbp__seg-label {
+  font-size: 10.5px;
+  font-weight: 600;
   line-height: 1.1;
-  text-align: center;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
 }
-.premium-sticky-bar__cta:active {
-  filter: brightness(0.94);
-  background-color: var(--color-ink-hover);
+/* Filet vertical entre les deux gestes. */
+.mbp__sep {
+  flex: none;
+  align-self: center;
+  inline-size: 1px;
+  block-size: 30px;
+  background: rgba(255, 255, 255, 0.14);
 }
-@media (hover: hover) {
-  .premium-sticky-bar__cta:hover {
-    background-color: var(--color-ink-hover);
-  }
+/* WhatsApp : glyphe officiel (composant existant, jamais redessiné)
+   teinté vert clair + point « en ligne » de 8 px en haut à droite
+   de l'icône (pulsation douce, 2,2 s). */
+.mbp__wa-ico { position: relative; display: grid; place-items: center; }
+.mbp__wa-glyph { inline-size: 22px; block-size: 22px; color: #5dff9d; }
+.mbp__dot {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: #5dff9d;
+  animation: mbp-pulse 2.2s ease-out infinite;
 }
-.premium-sticky-bar__cta:focus-visible {
-  /* Même anneau que les boutons pleins du site (2 px --color-brand,
-     décalé de 2 px) : sur la barre blanche, il se détache nettement du
-     noir du bouton. */
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-  box-shadow: inset 0 0 0 2px var(--color-gold);
+@keyframes mbp-pulse {
+  from { box-shadow: 0 0 0 0 rgba(93, 255, 157, 0.6); }
+  to { box-shadow: 0 0 0 6px rgba(93, 255, 157, 0); }
 }
-.premium-sticky-bar__label {
-  font-size: 15px;
+/* --- Réserver : tout l'espace restant, bord en diagonale côté segments --- */
+.mbp__cta {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-inline-start: -2px;
+  padding-block: 0;
+  /* 30 px côté diagonale (dégagement), 16 px côté arrondi de la pilule. */
+  padding-inline: 30px 16px;
+  /* Rouge existant du site (liseré de la navbar) → teinte plus sombre. */
+  background: linear-gradient(135deg, #e11d2e, #a30f22);
+  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
+  color: #fff;
+  text-decoration: none;
+}
+[dir="rtl"] .mbp__cta {
+  /* Diagonale inversée (la flèche, elle, est tournée par `.rtl-flip`). */
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+}
+.mbp__cta:active { filter: brightness(0.94); }
+.mbp__cta-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.mbp__cta-price {
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.85);
+  max-inline-size: 100%;
+  /* Sur écran étroit (360 px) le prix passe sur deux lignes plutôt que
+     d'être tronqué — toutes les valeurs typographiques restent intactes. */
+}
+.mbp__cta-label {
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.01em;
-}
-.premium-sticky-bar__price {
-  font-size: 11px;
-  font-weight: 500;
+  line-height: 1.15;
   color: #fff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-inline-size: 100%;
+}
+.mbp__cta-arrow { flex: none; color: #fff; }
+/* Focus visible : anneau or DANS la pilule (overflow hidden : un offset
+   positif serait rogné). */
+.mbp a:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mbp__dot { animation: none; }
 }
 
 /* ---------- Mouvement réduit ---------- */
@@ -289,8 +352,7 @@ p {
   .card-vehicle__media img,
   .btn-satin,
   .btn-luxe,
-  .btn-pro,
-  .premium-sticky-bar__icon {
+  .btn-pro {
     transition: none !important;
   }
   .card-vehicle:hover,

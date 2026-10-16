@@ -606,14 +606,6 @@ footer a:hover { color: var(--color-ink); }
    la géométrie partagée (52 px, rayon 12 px, graisse 600, liseré clair de
    1 px sur photo) — définis dans buttons.css, chargé après ce fichier. */
 
-/* Barre d'actions du téléphone : le bouton « Réserver » est l'action
-   principale de l'écran (52 px, plein encre, même rayon que les autres
-   boutons principaux) ; les deux boutons ronds (téléphone, WhatsApp)
-   gardent leurs coins à 10 px — ils ne font pas partie du système. */
-.premium-sticky-bar__cta { border-radius: var(--btn-radius, 12px); }
-.premium-sticky-bar__icon { border-radius: 10px; }
-.premium-sticky-bar__label { font-weight: 600; }
-
 /* ==================================================================
    NOS VÉHICULES — « La route, c'est nous. » sur la photo de famille.
    · Photo OPAQUE : vraie <img> en position absolue, object-fit: cover,

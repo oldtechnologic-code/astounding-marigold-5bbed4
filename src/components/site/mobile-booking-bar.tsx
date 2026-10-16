@@ -2,19 +2,20 @@
 
 import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
-import { Phone } from "lucide-react";
+import { ArrowRight, Phone } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 
 const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
 /**
- * BARRE D'ACTIONS FIXE — TÉLÉPHONE UNIQUEMENT, PAGE D'ACCUEIL.
+ * BARRE D'ACTIONS MOBILE — PILULE FLOTTANTE, TÉLÉPHONE UNIQUEMENT, ACCUEIL.
  * ------------------------------------------------------------
- * Trois gestes toujours à portée de pouce : Appeler, WhatsApp et le bouton
- * principal « Réserver » (avec le prix d'appel). « Réserver » conduit au
- * formulaire existant (carte `#reservation`) par le même défilement que le
- * héros. Présentation uniquement : aucune logique de réservation ici.
+ * Trois gestes à portée de pouce : Appeler, WhatsApp et « Réserver »
+ * (avec le prix d'appel). Même langue visuelle que la pilule de la
+ * navbar (tokens `--mnav-*` : fond, zellige, liseré dégradé, ombre) —
+ * voir premium.css (préfixe `mbp`). « Réserver » conduit au formulaire
+ * existant (carte `#reservation`) par le même défilement que le héros.
  * Cachée à partir de 640 px (`sm:hidden`) : le bureau est inchangé.
  */
 export function MobileBookingBar({ phone }: { phone?: string }) {
@@ -42,28 +43,36 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   if (!mounted) return null;
 
   return createPortal(
-    <div
-      className="premium-sticky-bar fixed inset-x-0 bottom-0 z-30 sm:hidden"
-      style={{ paddingBottom: "env(safe-area-inset-bottom, 0px)" }}
-    >
-      <div className="mx-auto flex h-[76px] max-w-md items-center gap-2.5 px-4">
-        <a href={telHref} aria-label={callLabel} className="premium-sticky-bar__icon">
-          <Phone className="h-5 w-5" aria-hidden="true" />
+    <div className="mbp fixed z-40 sm:hidden">
+      <div className="mbp__pill">
+        {/* Motif zellige : MÊME classe (et même tuile) que la pilule de la navbar. */}
+        <i className="arc-nav__zellige" aria-hidden="true" />
+        <a href={telHref} aria-label={callLabel} className="mbp__seg">
+          <Phone size={22} strokeWidth={1.8} className="mbp__seg-icon" aria-hidden="true" />
+          <span className="mbp__seg-label">{t.common.callLabel}</span>
         </a>
+        <span className="mbp__sep" aria-hidden="true" />
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
           aria-label={t.common.a11yWhatsapp}
-          className="premium-sticky-bar__icon premium-sticky-bar__icon--wa"
+          className="mbp__seg mbp__seg--wa"
         >
-          <WhatsAppGlyph className="h-5 w-5" />
-        </a>
-        <a href="#reservation" onClick={scrollToBooking} className="premium-sticky-bar__cta">
-          <span className="premium-sticky-bar__price" dir="auto">
-            {t.home.stickyPrice}
+          <span className="mbp__wa-ico">
+            <WhatsAppGlyph className="mbp__wa-glyph" />
+            <i className="mbp__dot" aria-hidden="true" />
           </span>
-          <span className="premium-sticky-bar__label">{t.common.reserve}</span>
+          <span className="mbp__seg-label">{t.common.whatsappLabel}</span>
+        </a>
+        <a href="#reservation" onClick={scrollToBooking} className="mbp__cta">
+          <span className="mbp__cta-text">
+            <span className="mbp__cta-price" dir="auto">
+              {t.home.stickyPrice}
+            </span>
+            <span className="mbp__cta-label">{t.common.reserve}</span>
+          </span>
+          <ArrowRight size={22} strokeWidth={2.3} className="mbp__cta-arrow rtl-flip" aria-hidden="true" />
         </a>
       </div>
     </div>,
