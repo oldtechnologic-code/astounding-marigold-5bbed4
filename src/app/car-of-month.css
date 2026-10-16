@@ -1,21 +1,31 @@
 /* ============================================================
    VOITURE DU MOIS (accueil, sous « Notre flotte ») — préfixe `vdm`.
-   Couleurs, polices et bouton : variables et classes du site
-   (--color-ink, --color-gold, --color-red-photo, --font-display,
-   .btn-primary). Composant : components/site/car-of-month.tsx.
+   Même langage visuel que la section « Notre flotte » : en-tête
+   `.fleet-head` (trait + eyebrow, titre, sous-titre), photo à coins
+   arrondis 22 px avec le nom en superposition, et bloc d'infos
+   `.fleet-slide__info` (défini dans fleet-focus.css) sur fond blanc.
+   Composant : components/site/car-of-month.tsx.
    ============================================================ */
 
 .vdm-section *,
 .vdm-section *::before,
 .vdm-section *::after { box-sizing: border-box; }
 
+/* ---------- En-tête de section : mêmes règles que « Notre flotte » ---------- */
+.vdm-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
+.vdm-section .fleet-head__title {
+  margin: 8px 0 0 !important; text-align: start;
+  font-size: clamp(1.7rem, 4.6vw, 2.35rem) !important; line-height: 1.1 !important;
+  letter-spacing: var(--tracking-heading); text-wrap: balance;
+}
+.vdm-section .fleet-head__desc {
+  margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: #4b4b53;
+}
+
+/* ---------- Conteneur : fond blanc, la photo porte le rayon ---------- */
 .vdm-card {
-  display: grid;
-  overflow: hidden;
-  border: 1px solid var(--color-smoke);
-  border-radius: var(--btn-radius, 12px);
-  background: var(--color-graphite);
-  color: var(--color-on-night);
+  display: block;
+  margin-block-start: 14px;
 }
 
 /* ---------- Zone image : toujours LTR (même en arabe) ---------- */
@@ -25,6 +35,7 @@
   max-block-size: 380px;
   inline-size: 100%;
   overflow: hidden;
+  border-radius: 22px;
   touch-action: pan-y;
   cursor: ew-resize;
   user-select: none;
@@ -49,16 +60,17 @@
     calc(var(--vdm-p) * 1% + 7%) 0, 100% 0, 100% 100%, calc(var(--vdm-p) * 1% - 7%) 100%
   );
 }
+
+/* Trait de séparation : FIN ET NEUTRE (blanc), plus de rouge épais. */
 .vdm-line {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  filter: drop-shadow(0 0 7px rgba(239, 69, 85, 0.95));
 }
 .vdm-line i {
   position: absolute;
   inset: 0;
-  background: var(--color-red-photo);
+  background: #ffffff;
   clip-path: polygon(
     calc(var(--vdm-p) * 1% + 7%) 0,
     calc(var(--vdm-p) * 1% + 7% + 2px) 0,
@@ -95,9 +107,12 @@
   to { box-shadow: 0 0 0 18px rgba(239, 69, 85, 0); }
 }
 
+/* ---------- Pastilles sur la photo (même style) ----------
+   « ★ La plus demandée » (haut à gauche), l'invite (haut à droite),
+   et le petit sélecteur Extérieur / Intérieur (en bas, aux deux coins). */
+.vdm-badge,
 .vdm-hint,
-.vdm-labels span {
-  position: absolute;
+.vdm-pill {
   margin: 0;
   padding: 7px 12px;
   border-radius: 999px;
@@ -111,127 +126,71 @@
   line-height: 1.2;
   pointer-events: none;
 }
-.vdm-hint { top: 14px; left: 14px; max-inline-size: calc(100% - 130px); transition: opacity 0.5s; }
+.vdm-badge { position: absolute; top: 14px; left: 14px; }
+/* L'invite passe sous le badge (haut à gauche) : à 360 px les deux ne
+   doivent pas se toucher (badge + invite sur une même ligne y tiennent
+   à peine). */
+.vdm-hint { position: absolute; top: 54px; left: 14px; max-inline-size: calc(100% - 28px); transition: opacity 0.5s; }
 .vdm-stage.is-touched .vdm-hint { opacity: 0; }
-.vdm-labels span { bottom: 14px; }
-.vdm-labels span:first-child { left: 14px; }
-.vdm-labels span:last-child { right: 14px; }
-
-/* Badge rotatif « N°1 » */
-.vdm-seal {
+.vdm-labels {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  inline-size: 92px;
-  block-size: 92px;
-  pointer-events: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.5));
-}
-.vdm-seal svg { inline-size: 100%; block-size: 100%; animation: vdm-spin 24s linear infinite; }
-.vdm-seal__disc { fill: var(--color-ink); stroke: var(--color-gold); stroke-width: 1.5; }
-.vdm-seal__text {
-  fill: var(--color-gold);
-  font-family: var(--font-sans);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 1.4px;
-}
-.vdm-seal b {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 27px;
-  font-weight: 400;
-}
-@keyframes vdm-spin { to { transform: rotate(360deg); } }
-
-/* ---------- Texte ---------- */
-.vdm-info {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 12px;
-  padding: 18px 18px 20px;
-}
-.vdm-kicker {
+  inset-block-end: 14px;
+  inset-inline: 14px;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin: 0;
-  color: var(--color-on-night-soft);
-  font-size: 13px;
-  font-weight: 600;
+  justify-content: space-between;
+  pointer-events: none;
 }
-.vdm-kicker i {
-  flex: none;
-  inline-size: 36px;
-  block-size: 2px;
-  background: linear-gradient(90deg, var(--color-red-photo), var(--color-gold));
+/* Le sélecteur est discret mais cliquable (et au clavier). */
+.vdm-pill {
+  pointer-events: auto;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-[dir="rtl"] .vdm-kicker i { background: linear-gradient(-90deg, var(--color-red-photo), var(--color-gold)); }
-.vdm-month { text-transform: capitalize; }
-.vdm-title {
-  margin: 0;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: clamp(32px, 9.5vw, 56px);
-  font-weight: 400;
-  line-height: 0.95;
-  letter-spacing: var(--tracking-display);
-  text-transform: uppercase;
-}
-.vdm-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; }
-.vdm-price { margin: 0; }
-.vdm-price small { display: block; color: var(--color-on-night-faint); font-size: 12px; }
-.vdm-price b { font-family: var(--font-display); font-size: 34px; font-weight: 400; line-height: 1; }
-.vdm-price span { margin-inline-start: 5px; color: var(--color-on-night-soft); font-size: 13px; }
-.vdm-cta { flex: none; }
-.vdm-perks {
+.vdm-pill:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+
+/* Nom en superposition en bas de photo, comme sur les cartes du carrousel. */
+.vdm-caption {
+  position: absolute;
+  inset-block-end: 14px;
+  inset-inline: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 16px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--color-on-night-faint);
-  font-size: 12px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  pointer-events: none;
 }
-.vdm-perks li::before {
-  content: "";
-  display: inline-block;
-  inline-size: 5px;
-  block-size: 5px;
-  margin-inline-end: 7px;
-  border-radius: 50%;
-  background: var(--color-gold);
-  vertical-align: middle;
+.vdm-caption__brand {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.vdm-caption__model {
+  font-family: var(--font-heading);
+  font-size: clamp(34px, 9vw, 38px);
+  font-weight: 300;
+  line-height: 1.06;
+  color: #ffffff;
 }
 
 /* Arabe : pas d'espacement entre lettres (ligatures), police arabe du site. */
 [dir="rtl"] .vdm-section,
 [dir="rtl"] .vdm-section *,
-.vdm-info[dir="rtl"],
-.vdm-info[dir="rtl"] *,
-.vdm-stage [dir="rtl"],
-html[lang="ar"] .vdm-seal__text {
+html[lang="ar"] .vdm-section {
   letter-spacing: 0;
+  font-family: var(--font-arabic);
 }
-html[lang="ar"] .vdm-section,
-html[lang="ar"] .vdm-seal__text,
-html[lang="ar"] .vdm-title,
-html[lang="ar"] .vdm-price b { font-family: var(--font-arabic); }
-html[lang="ar"] .vdm-title { text-transform: none; }
-html[lang="ar"] .vdm-title span[dir="ltr"],
-html[lang="ar"] .vdm-price b,
-html[lang="ar"] .vdm-seal b { font-family: var(--font-display); }
+/* Le nom du véhicule (latin) garde son tracé, comme sur les cartes du carrousel. */
+html[lang="ar"] .vdm-caption { font-family: var(--font-heading); }
+html[lang="ar"] .vdm-caption__brand { letter-spacing: 0.14em; font-family: var(--font-sans); }
+html[lang="ar"] .vdm-caption__model { font-family: var(--font-heading); }
 
 @media (min-width: 768px) {
-  .vdm-card { grid-template-columns: 1.05fr 1fr; }
-  .vdm-stage { aspect-ratio: auto; max-block-size: none; min-block-size: 480px; }
-  .vdm-info { padding: 36px; gap: 14px; }
+  .vdm-stage { aspect-ratio: 2.4 / 1; min-block-size: 0; max-block-size: 440px; }
+  .vdm-card { margin-block-start: 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
