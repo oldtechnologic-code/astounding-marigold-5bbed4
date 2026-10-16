@@ -5,20 +5,24 @@
    #c6c5c0, largeur 100 % du conteneur (marges des sections
    voisines), centrée et bornée à 560 px sur ≥768 px.
    Le wrapper « pan » (ratio 358/482 = affiche 402 + sol 80)
-   glisse verticalement de 0 à -37.76 % de SA HAUTEUR au scroll
-   (vue triptyque → vue de profil, le sol prolongé passe
-   derrière la capsule) — le pourcentage est relatif au pan,
-   donc identique à toutes les largeurs.
-   Animation : @keyframes + animation-timeline: view() (démarre
-   quand la carte entre par le bas de l'écran, finit quand elle
-   approche du centre) ; sinon fallback IntersectionObserver +
-   rAF dans le composant (pose --ns-p). prefers-reduced-motion :
-   pas d'animation, position fixe à mi-parcours (-18.88 %).
-   will-change: transform UNIQUEMENT sur le pan.
-   RTL : propriétés logiques (pastille à droite, bouton à
-   gauche, texte aligné), flèche miroitée par `.rtl-flip`,
-   police arabe via `--font-heading` (redirigée par les
-   globales), interlettre neutralisé par les globales.
+   glisse VERTICALEMENT EN AUTONOMIE (mouvement de maquette,
+   indépendant du scroll) : boucle 9 s ease-in-out alternate de
+   translateY(0) (vue triptyque des 3 angles) à translateY(-37.76 %)
+   (vue de profil, le sol prolongé passe derrière la capsule), avec
+   ~14 % d'arrêt à chaque extrémité. Le pourcentage est relatif à
+   la hauteur du pan, donc identique à toutes les largeurs.
+   L'animation est en PAUSE hors écran : un petit script pose la
+   classe `.is-visible` sur la section (IntersectionObserver,
+   seuil 25 %) ; elle ne tourne que quand la carte est visible
+   (batterie). Sans IntersectionObserver, la classe est posée
+   directement.
+   prefers-reduced-motion : aucune animation, position fixe à
+   mi-parcours (-18.88 %). will-change: transform UNIQUEMENT sur
+   le pan.
+   RTL : propriétés logiques (pastille à droite, bouton à gauche,
+   texte aligné), flèche miroitée par `.rtl-flip`, police arabe
+   via `--font-heading` (redirigée par les globales), interlettre
+   neutralisé par les globales.
    ============================================================ */
 
 /* --- Fenêtre (la carte) --- */
@@ -32,16 +36,23 @@
   background-color: #c6c5c0;
 }
 
-/* --- Pan : l'unique élément animé (affiche + sol) --- */
+/* --- Pan : l'unique élément animé (affiche + sol) ---
+    Animation TEMPORELLE en boucle (mouvement de maquette) : en
+    pause au repos, lancée par `.is-visible` sur la section
+    (posée par IntersectionObserver dans le composant). */
 .ns-pan {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
   width: 100%;
   aspect-ratio: 358 / 482;
-  /* Fallback JS : --ns-p (0→1) posé par le composant. */
-  transform: translateY(calc(var(--ns-p, 0) * -37.76%));
+  animation: ns-pan-move 9s ease-in-out infinite alternate;
+  animation-play-state: paused;
   will-change: transform;
+}
+/* La carte est à l'écran (≥ 25 % visible) : le mouvement tourne. */
+.notre-selection.is-visible .ns-pan {
+  animation-play-state: running;
 }
 .ns-pan__poster {
   height: 83.4025%; /* 402 / 482 — l'image y est en object-cover
@@ -197,30 +208,24 @@
   text-transform: none;
 }
 
-/* --- Parallaxe : CSS moderne (débute à l'entrée par le bas de
-     l'écran, finit quand la carte approche du centre ; linéaire,
-     fill both). En son absence, le composant pose --ns-p (cf.
-     .ns-pan ci-dessus). --- */
+/* --- Mouvement du pan : boucle 9 s, ease-in-out, aller-retour
+     (alternate) ; ~14 % d'arrêt à chaque extrémité pour que le
+     regard pose sur la vue avant de repartir. --- */
 @keyframes ns-pan-move {
-  from {
+  0%,
+  14% {
     transform: translateY(0);
   }
-  to {
+  86%,
+  100% {
     transform: translateY(-37.76%);
-  }
-}
-@supports (animation-timeline: view()) {
-  .ns-pan {
-    animation: ns-pan-move linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 50%;
   }
 }
 
 /* --- Mouvement réduit : aucune animation, mi-parcours fixe --- */
 @media (prefers-reduced-motion: reduce) {
   .ns-pan {
-    animation: none !important;
+    animation: none;
     transform: translateY(-18.88%);
   }
 }

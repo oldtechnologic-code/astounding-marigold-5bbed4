@@ -886,15 +886,17 @@ function GoldPercent({ text }: { text: string }) {
  * STRUCTURE (correctif) : deux sections SŒURS, jamais imbriquées —
  *   1. `.notre-selection` : FENÊTRE PARALLAXE (ratio 358/300, rayon 28 px,
  *      fond #c6c5c0) — le wrapper « pan » (affiche 402/482 + prolongement
- *      de sol 80/482) glisse verticalement de 0 à -37.76 % de sa hauteur
- *      quand la carte monte du bas de l'écran vers son centre : vue
- *      triptyque → vue de profil, le sol passe derrière la capsule.
- *      `animation-timeline: view()` si supporté, sinon fallback
- *      IntersectionObserver + rAF (le composant pose `--ns-p`) ; sous
- *      prefers-reduced-motion, position fixe à mi-parcours (-18.88 %).
- *      Pastille « Notre sélection » en haut ; capsule d'infos (titre,
- *      prix, lien) en bas, au langage de la navbar (zellige, liseré
- *      dégradé) ;
+ *      de sol 80/482) glisse verticalement EN AUTONOMIE (mouvement de
+ *      maquette, indépendant du scroll) : boucle 9 s ease-in-out
+ *      alternate de translateY(0) (triptyque) à translateY(-37.76 %)
+ *      (profil, le sol passe derrière la capsule), ~14 % d'arrêt à
+ *      chaque extrémité. L'animation est en PAUSE hors écran : un petit
+ *      script (IntersectionObserver, seuil 25 %) pose/retire
+ *      `.is-visible` sur la section ; sans IntersectionObserver, la
+ *      classe est posée directement. Sous prefers-reduced-motion,
+ *      position fixe à mi-parcours (-18.88 %). Pastille « Notre
+ *      sélection » en haut ; capsule d'infos (titre, prix, lien) en
+ *      bas, au langage de la navbar (zellige, liseré dégradé) ;
  *   2. `.nos-vehicules` : photo de famille, titre, prix, bouton, -10 %.
  * Transition : fine ligne or de 1 px en haut de la section sombre.
  * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
@@ -903,62 +905,43 @@ function GoldPercent({ text }: { text: string }) {
  */
 export function SignatureSection() {
   const { t, locale } = useI18n();
-  const windowRef = useRef<HTMLDivElement | null>(null);
-  const panRef = useRef<HTMLDivElement | null>(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
-  // Parallaxe « fenêtre » — uniquement si le CSS moderne
-  // (animation-timeline: view()) n'est PAS supporté : sinon la clé
-  // `ns-pan-move` + `animation-range` fait tout. Progression 0→1 calculée
-  // comme le range CSS (entrée par le bas → centre de l'écran = cover 50 %),
-  // posée dans `--ns-p`. IntersectionObserver + rAF uniquement : aucun
-  // listener de scroll/resize (boucle inactive hors viewport).
+  // Boucle « maquette » du pan (9 s, pure CSS : clé `ns-pan-move`) :
+  // elle ne TOURNE que quand la section est visible à l'écran
+  // (≥ 25 % — `.is-visible` posé/retiré ici) ; sinon l'animation reste
+  // en pause (batterie). Sans IntersectionObserver, la classe est posée
+  // directement (mouvement toujours actif).
   useEffect(() => {
-    const win = windowRef.current;
-    const pan = panRef.current;
-    if (!win || !pan) return;
-    if (typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()")) return;
-    if (typeof IntersectionObserver === "undefined") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0;
-    let inView = false;
-    const tick = () => {
-      const r = win.getBoundingClientRect();
-      const vh = window.innerHeight;
-      // cover 50 % : le centre du pan (= la carte, mêmes bords) atteint le
-      // centre de l'écran. `pan.offsetHeight` ignore le transform.
-      const p = Math.min(1, Math.max(0, (2 * (vh - r.top)) / (vh + pan.offsetHeight)));
-      pan.style.setProperty("--ns-p", p.toFixed(4));
-      raf = inView ? requestAnimationFrame(tick) : 0;
-    };
-    const io = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (inView && !raf) raf = requestAnimationFrame(tick);
-      if (!inView && raf) {
-        cancelAnimationFrame(raf);
-        raf = 0;
-      }
-    });
-    io.observe(win);
-    return () => {
-      io.disconnect();
-      if (raf) cancelAnimationFrame(raf);
-    };
+    const section = sectionRef.current;
+    if (!section) return;
+    if (typeof IntersectionObserver === "undefined") {
+      section.classList.add("is-visible");
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        section.classList.toggle("is-visible", entry.isIntersecting);
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(section);
+    return () => io.disconnect();
   }, []);
 
   return (
     <>
-      {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300). */}
-      <section className="notre-selection bg-background">
+      {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300) ;
+          `.is-visible` (IntersectionObserver ci-dessus) lance la boucle
+          du pan tant que la section est à l'écran. */}
+      <section ref={sectionRef} className="notre-selection bg-background">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-20 md:pt-20">
           <Reveal variant="card">
-            <div
-              ref={windowRef}
-              className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]"
-            >
+            <div className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]">
               {/* Pan : affiche (402/482, ratio d'origine conservé, pas de
                   déformation — object-cover) + prolongement de sol (80/482).
-                  Seul élément animé (will-change: transform). */}
-              <div ref={panRef} className="ns-pan">
+                  Seul élément animé (will-change: transform, boucle 9 s). */}
+              <div className="ns-pan">
                 <div className="ns-pan__poster">
                   <Image
                     src={peugeot208Studio}
