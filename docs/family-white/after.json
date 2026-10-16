@@ -1,0 +1,3692 @@
+[
+  {
+    "lang": "fr",
+    "width": 375,
+    "viewport": 375,
+    "scrollWidth": 375,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1120ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Votre voyage, notre passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"La route est plus belle en famille.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">La</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">route</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">est</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">plus</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">belle</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">en</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:420ms\">famille.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Des véhicules modernes pour tous vos déplacements.</p><p class=\"family-price mt-5\"><span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">Voir toute la flotte<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1012.34375,
+        "bottom": 1012.34375
+      },
+      {
+        "x": 0,
+        "y": 91.84375,
+        "width": 375,
+        "height": 468.75,
+        "bottom": 560.59375
+      },
+      {
+        "x": 0,
+        "y": 560.59375,
+        "width": 375,
+        "height": 451.75,
+        "bottom": 1012.34375
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 343,
+        "height": 59.84375,
+        "bottom": 67.84375
+      },
+      {
+        "x": 20,
+        "y": 602.59375,
+        "width": 335,
+        "height": 84,
+        "bottom": 686.59375
+      },
+      {
+        "x": 20,
+        "y": 812.34375,
+        "width": 335,
+        "height": 52,
+        "bottom": 864.34375
+      },
+      {
+        "x": 20,
+        "y": 888.34375,
+        "width": 335,
+        "height": 76,
+        "bottom": 964.34375
+      },
+      {
+        "x": 0,
+        "y": 1012.34375,
+        "width": 375,
+        "height": 833.265625,
+        "bottom": 1845.609375
+      },
+      {
+        "x": 16,
+        "y": 1068.34375,
+        "width": 343,
+        "height": 113.640625,
+        "bottom": 1181.984375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3165,
+      "width": 375,
+      "height": 1263
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1120ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Votre voyage, notre passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"La route est plus belle en famille.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">La</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">route</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">est</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">plus</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">belle</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">en</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:420ms\">famille.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Des véhicules modernes pour tous vos déplacements.</p><p class=\"family-price mt-5\"><span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">Voir toute la flotte<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1031.09375,
+        "bottom": 1031.09375
+      },
+      {
+        "x": 0,
+        "y": 91.84375,
+        "width": 390,
+        "height": 487.5,
+        "bottom": 579.34375
+      },
+      {
+        "x": 0,
+        "y": 579.34375,
+        "width": 390,
+        "height": 451.75,
+        "bottom": 1031.09375
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 358,
+        "height": 59.84375,
+        "bottom": 67.84375
+      },
+      {
+        "x": 20,
+        "y": 621.34375,
+        "width": 350,
+        "height": 84,
+        "bottom": 705.34375
+      },
+      {
+        "x": 20,
+        "y": 831.09375,
+        "width": 350,
+        "height": 52,
+        "bottom": 883.09375
+      },
+      {
+        "x": 20,
+        "y": 907.09375,
+        "width": 350,
+        "height": 76,
+        "bottom": 983.09375
+      },
+      {
+        "x": 0,
+        "y": 1031.09375,
+        "width": 390,
+        "height": 833.484375,
+        "bottom": 1864.578125
+      },
+      {
+        "x": 16,
+        "y": 1087.09375,
+        "width": 358,
+        "height": 113.640625,
+        "bottom": 1200.734375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3181,
+      "width": 390,
+      "height": 1282
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 430,
+    "viewport": 430,
+    "scrollWidth": 430,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1120ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Votre voyage, notre passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"La route est plus belle en famille.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">La</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">route</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">est</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">plus</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">belle</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">en</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:420ms\">famille.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Des véhicules modernes pour tous vos déplacements.</p><p class=\"family-price mt-5\"><span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">Voir toute la flotte<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 1026.796875,
+        "bottom": 1026.796875
+      },
+      {
+        "x": 0,
+        "y": 61.921875,
+        "width": 430,
+        "height": 537.5,
+        "bottom": 599.421875
+      },
+      {
+        "x": 0,
+        "y": 599.421875,
+        "width": 430,
+        "height": 427.375,
+        "bottom": 1026.796875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 398,
+        "height": 29.921875,
+        "bottom": 37.921875
+      },
+      {
+        "x": 20,
+        "y": 641.421875,
+        "width": 390,
+        "height": 84,
+        "bottom": 725.421875
+      },
+      {
+        "x": 20,
+        "y": 826.796875,
+        "width": 390,
+        "height": 52,
+        "bottom": 878.796875
+      },
+      {
+        "x": 20,
+        "y": 902.796875,
+        "width": 390,
+        "height": 76,
+        "bottom": 978.796875
+      },
+      {
+        "x": 0,
+        "y": 1026.796875,
+        "width": 430,
+        "height": 834.96875,
+        "bottom": 1861.765625
+      },
+      {
+        "x": 16,
+        "y": 1082.796875,
+        "width": 398,
+        "height": 113.640625,
+        "bottom": 1196.4375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3268,
+      "width": 430,
+      "height": 1277
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 768,
+    "viewport": 768,
+    "scrollWidth": 768,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1120ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Votre voyage, notre passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"La route est plus belle en famille.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">La</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">route</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">est</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">plus</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">belle</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">en</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:420ms\">famille.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Des véhicules modernes pour tous vos déplacements.</p><p class=\"family-price mt-5\"><span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">Voir toute la flotte<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1029.234375,
+        "bottom": 1029.234375
+      },
+      {
+        "x": 0,
+        "y": 78.859375,
+        "width": 768,
+        "height": 512,
+        "bottom": 590.859375
+      },
+      {
+        "x": 48,
+        "y": 590.859375,
+        "width": 672,
+        "height": 438.375,
+        "bottom": 1029.234375
+      },
+      {
+        "x": 24,
+        "y": 8,
+        "width": 720,
+        "height": 38.859375,
+        "bottom": 46.859375
+      },
+      {
+        "x": 72,
+        "y": 648.859375,
+        "width": 576,
+        "height": 84,
+        "bottom": 732.859375
+      },
+      {
+        "x": 72,
+        "y": 834.234375,
+        "width": 576,
+        "height": 52,
+        "bottom": 886.234375
+      },
+      {
+        "x": 72,
+        "y": 918.234375,
+        "width": 624,
+        "height": 55,
+        "bottom": 973.234375
+      },
+      {
+        "x": 0,
+        "y": 1029.234375,
+        "width": 768,
+        "height": 881.59375,
+        "bottom": 1910.828125
+      },
+      {
+        "x": 24,
+        "y": 1098.34375,
+        "width": 720,
+        "height": 118.828125,
+        "bottom": 1217.171875
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 56,
+    "offerToShowroomHeading": 125.109375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3404,
+      "width": 768,
+      "height": 1280
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 1024,
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1120ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Votre voyage, notre passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"La route est plus belle en famille.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">La</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">route</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">est</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">plus</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">belle</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">en</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:420ms\">famille.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Des véhicules modernes pour tous vos déplacements.</p><p class=\"family-price mt-5\"><span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">Voir toute la flotte<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 582.09375,
+        "bottom": 582.09375
+      },
+      {
+        "x": 0,
+        "y": 81.34375,
+        "width": 524.484375,
+        "height": 500.75,
+        "bottom": 582.09375
+      },
+      {
+        "x": 524.484375,
+        "y": 81.34375,
+        "width": 499.515625,
+        "height": 500.75,
+        "bottom": 582.09375
+      },
+      {
+        "x": 32,
+        "y": 8,
+        "width": 960,
+        "height": 41.34375,
+        "bottom": 49.34375
+      },
+      {
+        "x": 558.671875,
+        "y": 164.03125,
+        "width": 431.140625,
+        "height": 84,
+        "bottom": 248.03125
+      },
+      {
+        "x": 558.671875,
+        "y": 349.40625,
+        "width": 431.140625,
+        "height": 52,
+        "bottom": 401.40625
+      },
+      {
+        "x": 558.671875,
+        "y": 433.40625,
+        "width": 431.140625,
+        "height": 76,
+        "bottom": 509.40625
+      },
+      {
+        "x": 0,
+        "y": 582.09375,
+        "width": 1024,
+        "height": 1063.6875,
+        "bottom": 1645.78125
+      },
+      {
+        "x": 24,
+        "y": 674.25,
+        "width": 976,
+        "height": 125.125,
+        "bottom": 799.375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 72.6875,
+    "offerToShowroomHeading": 164.84375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3694,
+      "width": 1024,
+      "height": 833
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 1440,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1120ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Votre voyage, notre passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"La route est plus belle en famille.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">La</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">route</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">est</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">plus</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">belle</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">en</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:420ms\">famille.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Des véhicules modernes pour tous vos déplacements.</p><p class=\"family-price mt-5\"><span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">Voir toute la flotte<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 714.9375,
+        "bottom": 714.9375
+      },
+      {
+        "x": 0,
+        "y": 81.34375,
+        "width": 737.546875,
+        "height": 633.59375,
+        "bottom": 714.9375
+      },
+      {
+        "x": 752.765625,
+        "y": 147.765625,
+        "width": 672,
+        "height": 500.75,
+        "bottom": 648.515625
+      },
+      {
+        "x": 112,
+        "y": 8,
+        "width": 1216,
+        "height": 41.34375,
+        "bottom": 49.34375
+      },
+      {
+        "x": 800.765625,
+        "y": 230.453125,
+        "width": 576,
+        "height": 84,
+        "bottom": 314.453125
+      },
+      {
+        "x": 800.765625,
+        "y": 415.828125,
+        "width": 576,
+        "height": 52,
+        "bottom": 467.828125
+      },
+      {
+        "x": 800.765625,
+        "y": 499.828125,
+        "width": 576,
+        "height": 76,
+        "bottom": 575.828125
+      },
+      {
+        "x": 0,
+        "y": 714.9375,
+        "width": 1440,
+        "height": 1080.21875,
+        "bottom": 1795.15625
+      },
+      {
+        "x": 168,
+        "y": 810.9375,
+        "width": 1104,
+        "height": 133.328125,
+        "bottom": 944.265625
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 139.109375,
+    "offerToShowroomHeading": 235.109375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3766,
+      "width": 1440,
+      "height": 965
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 375,
+    "viewport": 375,
+    "scrollWidth": 375,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1050ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Your journey, our passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"The road is better with family.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">The</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">road</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">is</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">better</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">with</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">family.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Modern vehicles for every journey.</p><p class=\"family-price mt-5\"><span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">View the whole fleet<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 987.96875,
+        "bottom": 987.96875
+      },
+      {
+        "x": 0,
+        "y": 91.84375,
+        "width": 375,
+        "height": 468.75,
+        "bottom": 560.59375
+      },
+      {
+        "x": 0,
+        "y": 560.59375,
+        "width": 375,
+        "height": 427.375,
+        "bottom": 987.96875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 343,
+        "height": 59.84375,
+        "bottom": 67.84375
+      },
+      {
+        "x": 20,
+        "y": 602.59375,
+        "width": 335,
+        "height": 84,
+        "bottom": 686.59375
+      },
+      {
+        "x": 20,
+        "y": 787.96875,
+        "width": 335,
+        "height": 52,
+        "bottom": 839.96875
+      },
+      {
+        "x": 20,
+        "y": 863.96875,
+        "width": 335,
+        "height": 76,
+        "bottom": 939.96875
+      },
+      {
+        "x": 0,
+        "y": 987.96875,
+        "width": 375,
+        "height": 833.265625,
+        "bottom": 1821.234375
+      },
+      {
+        "x": 16,
+        "y": 1043.96875,
+        "width": 343,
+        "height": 113.640625,
+        "bottom": 1157.609375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3197,
+      "width": 375,
+      "height": 1238
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1050ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Your journey, our passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"The road is better with family.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">The</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">road</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">is</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">better</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">with</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">family.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Modern vehicles for every journey.</p><p class=\"family-price mt-5\"><span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">View the whole fleet<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 976.796875,
+        "bottom": 976.796875
+      },
+      {
+        "x": 0,
+        "y": 61.921875,
+        "width": 390,
+        "height": 487.5,
+        "bottom": 549.421875
+      },
+      {
+        "x": 0,
+        "y": 549.421875,
+        "width": 390,
+        "height": 427.375,
+        "bottom": 976.796875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 358,
+        "height": 29.921875,
+        "bottom": 37.921875
+      },
+      {
+        "x": 20,
+        "y": 591.421875,
+        "width": 350,
+        "height": 84,
+        "bottom": 675.421875
+      },
+      {
+        "x": 20,
+        "y": 776.796875,
+        "width": 350,
+        "height": 52,
+        "bottom": 828.796875
+      },
+      {
+        "x": 20,
+        "y": 852.796875,
+        "width": 350,
+        "height": 76,
+        "bottom": 928.796875
+      },
+      {
+        "x": 0,
+        "y": 976.796875,
+        "width": 390,
+        "height": 833.484375,
+        "bottom": 1810.28125
+      },
+      {
+        "x": 16,
+        "y": 1032.796875,
+        "width": 358,
+        "height": 113.640625,
+        "bottom": 1146.4375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3227,
+      "width": 390,
+      "height": 1227
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 430,
+    "viewport": 430,
+    "scrollWidth": 430,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1050ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Your journey, our passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"The road is better with family.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">The</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">road</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">is</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">better</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">with</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">family.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Modern vehicles for every journey.</p><p class=\"family-price mt-5\"><span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">View the whole fleet<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 1026.796875,
+        "bottom": 1026.796875
+      },
+      {
+        "x": 0,
+        "y": 61.921875,
+        "width": 430,
+        "height": 537.5,
+        "bottom": 599.421875
+      },
+      {
+        "x": 0,
+        "y": 599.421875,
+        "width": 430,
+        "height": 427.375,
+        "bottom": 1026.796875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 398,
+        "height": 29.921875,
+        "bottom": 37.921875
+      },
+      {
+        "x": 20,
+        "y": 641.421875,
+        "width": 390,
+        "height": 84,
+        "bottom": 725.421875
+      },
+      {
+        "x": 20,
+        "y": 826.796875,
+        "width": 390,
+        "height": 52,
+        "bottom": 878.796875
+      },
+      {
+        "x": 20,
+        "y": 902.796875,
+        "width": 390,
+        "height": 76,
+        "bottom": 978.796875
+      },
+      {
+        "x": 0,
+        "y": 1026.796875,
+        "width": 430,
+        "height": 834.96875,
+        "bottom": 1861.765625
+      },
+      {
+        "x": 16,
+        "y": 1082.796875,
+        "width": 398,
+        "height": 113.640625,
+        "bottom": 1196.4375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3282,
+      "width": 430,
+      "height": 1277
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 768,
+    "viewport": 768,
+    "scrollWidth": 768,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1050ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Your journey, our passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"The road is better with family.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">The</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">road</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">is</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">better</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">with</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">family.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Modern vehicles for every journey.</p><p class=\"family-price mt-5\"><span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">View the whole fleet<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 987.234375,
+        "bottom": 987.234375
+      },
+      {
+        "x": 0,
+        "y": 78.859375,
+        "width": 768,
+        "height": 512,
+        "bottom": 590.859375
+      },
+      {
+        "x": 48,
+        "y": 590.859375,
+        "width": 672,
+        "height": 396.375,
+        "bottom": 987.234375
+      },
+      {
+        "x": 24,
+        "y": 8,
+        "width": 720,
+        "height": 38.859375,
+        "bottom": 46.859375
+      },
+      {
+        "x": 72,
+        "y": 648.859375,
+        "width": 576,
+        "height": 42,
+        "bottom": 690.859375
+      },
+      {
+        "x": 72,
+        "y": 792.234375,
+        "width": 576,
+        "height": 52,
+        "bottom": 844.234375
+      },
+      {
+        "x": 72,
+        "y": 876.234375,
+        "width": 624,
+        "height": 55,
+        "bottom": 931.234375
+      },
+      {
+        "x": 0,
+        "y": 987.234375,
+        "width": 768,
+        "height": 881.59375,
+        "bottom": 1868.828125
+      },
+      {
+        "x": 24,
+        "y": 1056.34375,
+        "width": 720,
+        "height": 118.828125,
+        "bottom": 1175.171875
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 56,
+    "offerToShowroomHeading": 125.109375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3404,
+      "width": 768,
+      "height": 1238
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 1024,
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1050ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Your journey, our passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"The road is better with family.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">The</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">road</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">is</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">better</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">with</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">family.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Modern vehicles for every journey.</p><p class=\"family-price mt-5\"><span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">View the whole fleet<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 582.09375,
+        "bottom": 582.09375
+      },
+      {
+        "x": 0,
+        "y": 81.34375,
+        "width": 524.484375,
+        "height": 500.75,
+        "bottom": 582.09375
+      },
+      {
+        "x": 524.484375,
+        "y": 81.34375,
+        "width": 499.515625,
+        "height": 500.75,
+        "bottom": 582.09375
+      },
+      {
+        "x": 32,
+        "y": 8,
+        "width": 960,
+        "height": 41.34375,
+        "bottom": 49.34375
+      },
+      {
+        "x": 558.671875,
+        "y": 164.03125,
+        "width": 431.140625,
+        "height": 84,
+        "bottom": 248.03125
+      },
+      {
+        "x": 558.671875,
+        "y": 349.40625,
+        "width": 431.140625,
+        "height": 52,
+        "bottom": 401.40625
+      },
+      {
+        "x": 558.671875,
+        "y": 433.40625,
+        "width": 431.140625,
+        "height": 76,
+        "bottom": 509.40625
+      },
+      {
+        "x": 0,
+        "y": 582.09375,
+        "width": 1024,
+        "height": 1063.6875,
+        "bottom": 1645.78125
+      },
+      {
+        "x": 24,
+        "y": 674.25,
+        "width": 976,
+        "height": 125.125,
+        "bottom": 799.375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 72.6875,
+    "offerToShowroomHeading": 164.84375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3694,
+      "width": 1024,
+      "height": 833
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:1050ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">Your journey, our passion.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"The road is better with family.\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">The</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">road</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">is</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">better</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:280ms\">with</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:350ms\">family.</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">Modern vehicles for every journey.</p><p class=\"family-price mt-5\"><span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">View the whole fleet<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\"><span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 714.9375,
+        "bottom": 714.9375
+      },
+      {
+        "x": 0,
+        "y": 81.34375,
+        "width": 737.546875,
+        "height": 633.59375,
+        "bottom": 714.9375
+      },
+      {
+        "x": 752.765625,
+        "y": 179.265625,
+        "width": 672,
+        "height": 437.75,
+        "bottom": 617.015625
+      },
+      {
+        "x": 112,
+        "y": 8,
+        "width": 1216,
+        "height": 41.34375,
+        "bottom": 49.34375
+      },
+      {
+        "x": 800.765625,
+        "y": 261.953125,
+        "width": 576,
+        "height": 42,
+        "bottom": 303.953125
+      },
+      {
+        "x": 800.765625,
+        "y": 405.328125,
+        "width": 576,
+        "height": 52,
+        "bottom": 457.328125
+      },
+      {
+        "x": 800.765625,
+        "y": 489.328125,
+        "width": 576,
+        "height": 55,
+        "bottom": 544.328125
+      },
+      {
+        "x": 0,
+        "y": 714.9375,
+        "width": 1440,
+        "height": 1080.21875,
+        "bottom": 1795.15625
+      },
+      {
+        "x": 168,
+        "y": 810.9375,
+        "width": 1104,
+        "height": 133.328125,
+        "bottom": 944.265625
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 170.609375,
+    "offerToShowroomHeading": 266.609375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3727,
+      "width": 1440,
+      "height": 965
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 375,
+    "viewport": 375,
+    "scrollWidth": 375,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:910ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">رحلتكم، شغفنا.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"الطريق أجمل مع العائلة\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">الطريق</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">أجمل</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">مع</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">العائلة</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">سيارات حديثة لجميع تنقلاتك.</p><p class=\"family-price mt-5\"><span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">عرض كل الأسطول<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\">خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 958.046875,
+        "bottom": 958.046875
+      },
+      {
+        "x": 0,
+        "y": 61.921875,
+        "width": 375,
+        "height": 468.75,
+        "bottom": 530.671875
+      },
+      {
+        "x": 0,
+        "y": 530.671875,
+        "width": 375,
+        "height": 427.375,
+        "bottom": 958.046875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 343,
+        "height": 29.921875,
+        "bottom": 37.921875
+      },
+      {
+        "x": 20,
+        "y": 572.671875,
+        "width": 335,
+        "height": 84,
+        "bottom": 656.671875
+      },
+      {
+        "x": 20,
+        "y": 758.046875,
+        "width": 335,
+        "height": 52,
+        "bottom": 810.046875
+      },
+      {
+        "x": 20,
+        "y": 834.046875,
+        "width": 335,
+        "height": 76,
+        "bottom": 910.046875
+      },
+      {
+        "x": 0,
+        "y": 958.046875,
+        "width": 375,
+        "height": 838.9375,
+        "bottom": 1796.984375
+      },
+      {
+        "x": 16,
+        "y": 1014.046875,
+        "width": 343,
+        "height": 118.421875,
+        "bottom": 1132.46875
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3182,
+      "width": 375,
+      "height": 1209
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 390,
+    "viewport": 390,
+    "scrollWidth": 390,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:910ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">رحلتكم، شغفنا.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"الطريق أجمل مع العائلة\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">الطريق</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">أجمل</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">مع</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">العائلة</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">سيارات حديثة لجميع تنقلاتك.</p><p class=\"family-price mt-5\"><span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">عرض كل الأسطول<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\">خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 976.796875,
+        "bottom": 976.796875
+      },
+      {
+        "x": 0,
+        "y": 61.921875,
+        "width": 390,
+        "height": 487.5,
+        "bottom": 549.421875
+      },
+      {
+        "x": 0,
+        "y": 549.421875,
+        "width": 390,
+        "height": 427.375,
+        "bottom": 976.796875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 358,
+        "height": 29.921875,
+        "bottom": 37.921875
+      },
+      {
+        "x": 20,
+        "y": 591.421875,
+        "width": 350,
+        "height": 84,
+        "bottom": 675.421875
+      },
+      {
+        "x": 20,
+        "y": 776.796875,
+        "width": 350,
+        "height": 52,
+        "bottom": 828.796875
+      },
+      {
+        "x": 20,
+        "y": 852.796875,
+        "width": 350,
+        "height": 76,
+        "bottom": 928.796875
+      },
+      {
+        "x": 0,
+        "y": 976.796875,
+        "width": 390,
+        "height": 839.15625,
+        "bottom": 1815.953125
+      },
+      {
+        "x": 16,
+        "y": 1032.796875,
+        "width": 358,
+        "height": 118.421875,
+        "bottom": 1151.21875
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3194,
+      "width": 390,
+      "height": 1227
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 430,
+    "viewport": 430,
+    "scrollWidth": 430,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:910ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">رحلتكم، شغفنا.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"الطريق أجمل مع العائلة\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">الطريق</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">أجمل</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">مع</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">العائلة</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">سيارات حديثة لجميع تنقلاتك.</p><p class=\"family-price mt-5\"><span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">عرض كل الأسطول<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\">خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 430,
+        "height": 984.796875,
+        "bottom": 984.796875
+      },
+      {
+        "x": 0,
+        "y": 61.921875,
+        "width": 430,
+        "height": 537.5,
+        "bottom": 599.421875
+      },
+      {
+        "x": 0,
+        "y": 599.421875,
+        "width": 430,
+        "height": 385.375,
+        "bottom": 984.796875
+      },
+      {
+        "x": 16,
+        "y": 8,
+        "width": 398,
+        "height": 29.921875,
+        "bottom": 37.921875
+      },
+      {
+        "x": 20,
+        "y": 641.421875,
+        "width": 390,
+        "height": 42,
+        "bottom": 683.421875
+      },
+      {
+        "x": 20,
+        "y": 784.796875,
+        "width": 390,
+        "height": 52,
+        "bottom": 836.796875
+      },
+      {
+        "x": 20,
+        "y": 860.796875,
+        "width": 390,
+        "height": 76,
+        "bottom": 936.796875
+      },
+      {
+        "x": 0,
+        "y": 984.796875,
+        "width": 430,
+        "height": 840.640625,
+        "bottom": 1825.4375
+      },
+      {
+        "x": 16,
+        "y": 1040.796875,
+        "width": 398,
+        "height": 118.421875,
+        "bottom": 1159.21875
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 48,
+    "offerToShowroomHeading": 104,
+    "headingToPhoto": 24,
+    "clip": {
+      "x": 0,
+      "y": 3275,
+      "width": 430,
+      "height": 1235
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 768,
+    "viewport": 768,
+    "scrollWidth": 768,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:910ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">رحلتكم، شغفنا.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"الطريق أجمل مع العائلة\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">الطريق</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">أجمل</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">مع</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">العائلة</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">سيارات حديثة لجميع تنقلاتك.</p><p class=\"family-price mt-5\"><span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">عرض كل الأسطول<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\">خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 987.234375,
+        "bottom": 987.234375
+      },
+      {
+        "x": 0,
+        "y": 78.859375,
+        "width": 768,
+        "height": 512,
+        "bottom": 590.859375
+      },
+      {
+        "x": 48,
+        "y": 590.859375,
+        "width": 672,
+        "height": 396.375,
+        "bottom": 987.234375
+      },
+      {
+        "x": 24,
+        "y": 8,
+        "width": 720,
+        "height": 38.859375,
+        "bottom": 46.859375
+      },
+      {
+        "x": 120,
+        "y": 648.859375,
+        "width": 576,
+        "height": 42,
+        "bottom": 690.859375
+      },
+      {
+        "x": 120,
+        "y": 792.234375,
+        "width": 576,
+        "height": 52,
+        "bottom": 844.234375
+      },
+      {
+        "x": 72,
+        "y": 876.234375,
+        "width": 624,
+        "height": 55,
+        "bottom": 931.234375
+      },
+      {
+        "x": 0,
+        "y": 987.234375,
+        "width": 768,
+        "height": 888.125,
+        "bottom": 1875.359375
+      },
+      {
+        "x": 24,
+        "y": 1056.34375,
+        "width": 720,
+        "height": 124.46875,
+        "bottom": 1180.8125
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 56,
+    "offerToShowroomHeading": 125.109375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3436,
+      "width": 768,
+      "height": 1238
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 1024,
+    "viewport": 1024,
+    "scrollWidth": 1024,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:910ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">رحلتكم، شغفنا.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"الطريق أجمل مع العائلة\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">الطريق</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">أجمل</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">مع</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">العائلة</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">سيارات حديثة لجميع تنقلاتك.</p><p class=\"family-price mt-5\"><span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">عرض كل الأسطول<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\">خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 561.34375,
+        "bottom": 561.34375
+      },
+      {
+        "x": 499.515625,
+        "y": 81.34375,
+        "width": 524.484375,
+        "height": 480,
+        "bottom": 561.34375
+      },
+      {
+        "x": 0,
+        "y": 102.46875,
+        "width": 499.515625,
+        "height": 437.75,
+        "bottom": 540.21875
+      },
+      {
+        "x": 32,
+        "y": 8,
+        "width": 960,
+        "height": 41.34375,
+        "bottom": 49.34375
+      },
+      {
+        "x": 34.1875,
+        "y": 185.15625,
+        "width": 431.140625,
+        "height": 42,
+        "bottom": 227.15625
+      },
+      {
+        "x": 34.1875,
+        "y": 328.53125,
+        "width": 431.140625,
+        "height": 52,
+        "bottom": 380.53125
+      },
+      {
+        "x": 34.1875,
+        "y": 412.53125,
+        "width": 431.140625,
+        "height": 55,
+        "bottom": 467.53125
+      },
+      {
+        "x": 0,
+        "y": 561.34375,
+        "width": 1024,
+        "height": 1046.421875,
+        "bottom": 1607.765625
+      },
+      {
+        "x": 24,
+        "y": 653.5,
+        "width": 976,
+        "height": 107.859375,
+        "bottom": 761.359375
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 93.8125,
+    "offerToShowroomHeading": 185.96875,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3666,
+      "width": 1024,
+      "height": 812
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 1440,
+    "viewport": 1440,
+    "scrollWidth": 1440,
+    "background": "rgb(255, 255, 255)",
+    "reference": "rgb(255, 255, 255)",
+    "markup": "<section class=\"nos-vehicules family-journeys is-revealed\" style=\"--detail-delay:910ms\"><div class=\"family-heading bg-background\"><div class=\"mx-auto max-w-7xl px-4 sm:px-6 lg:px-8\"><h2 class=\"family-heading__title arc-section-title fleet-head__title text-foreground\">رحلتكم، شغفنا.</h2></div></div><div class=\"family-card\"><div class=\"family-photo\"><div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div></div><div class=\"family-copy\"><div class=\"nos-vehicules__content min-w-0 max-w-xl\"><h3 class=\"nos-vehicules__title mt-2.5\" aria-label=\"الطريق أجمل مع العائلة\"><span aria-hidden=\"true\"><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:0ms\">الطريق</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:70ms\">أجمل</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:140ms\">مع</span></span> </span><span><span class=\"family-word\"><span class=\"family-word__inner\" style=\"--word-delay:210ms\">العائلة</span></span></span></span></h3><p class=\"family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed\">سيارات حديثة لجميع تنقلاتك.</p><p class=\"family-price mt-5\"><span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span></p><a class=\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\" href=\"/vehicules\">عرض كل الأسطول<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right rtl-flip h-4 w-4 shrink-0\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg></a></div><div class=\"family-offer-motion\"><p class=\"nos-vehicules__offer mt-6 sm:mt-8\">خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span></p></div></div></div></section>",
+    "geometry": [
+      {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 714.9375,
+        "bottom": 714.9375
+      },
+      {
+        "x": 702.453125,
+        "y": 81.34375,
+        "width": 737.546875,
+        "height": 633.59375,
+        "bottom": 714.9375
+      },
+      {
+        "x": 15.234375,
+        "y": 179.265625,
+        "width": 672,
+        "height": 437.75,
+        "bottom": 617.015625
+      },
+      {
+        "x": 112,
+        "y": 8,
+        "width": 1216,
+        "height": 41.34375,
+        "bottom": 49.34375
+      },
+      {
+        "x": 63.234375,
+        "y": 261.953125,
+        "width": 576,
+        "height": 42,
+        "bottom": 303.953125
+      },
+      {
+        "x": 63.234375,
+        "y": 405.328125,
+        "width": 576,
+        "height": 52,
+        "bottom": 457.328125
+      },
+      {
+        "x": 63.234375,
+        "y": 489.328125,
+        "width": 576,
+        "height": 55,
+        "bottom": 544.328125
+      },
+      {
+        "x": 0,
+        "y": 714.9375,
+        "width": 1440,
+        "height": 1064.921875,
+        "bottom": 1779.859375
+      },
+      {
+        "x": 168,
+        "y": 810.9375,
+        "width": 1104,
+        "height": 118.03125,
+        "bottom": 928.96875
+      }
+    ],
+    "surfaces": [
+      [
+        ".family-card",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".family-copy",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__content",
+        "rgb(255, 255, 255)"
+      ],
+      [
+        ".nos-vehicules__offer",
+        "rgb(255, 255, 255)"
+      ]
+    ],
+    "texts": [
+      {
+        "selector": "family-heading__title arc-section-title fleet-head__title text-foreground",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__title mt-2.5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+        "color": "rgb(98, 94, 104)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 6.32
+      },
+      {
+        "selector": "family-price mt-5",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "nos-vehicules__offer mt-6 sm:mt-8",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      },
+      {
+        "selector": "family-offer-percent",
+        "color": "rgb(139, 18, 36)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 9.5
+      },
+      {
+        "selector": "family-offer-terms",
+        "color": "rgb(23, 23, 23)",
+        "bg": "rgb(255, 255, 255)",
+        "contrast": 17.93
+      }
+    ],
+    "offer": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderTop": "1px",
+      "borderBottom": "1px",
+      "borderColor": "rgb(203, 213, 225)",
+      "shadow": "none"
+    },
+    "family": {
+      "background": "rgb(255, 255, 255)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "showroom": {
+      "background": "rgb(239, 239, 239)",
+      "borderTop": "0px",
+      "borderBottom": "0px",
+      "borderColor": "rgb(229, 229, 229)",
+      "shadow": "none"
+    },
+    "borderToken": "#cbd5e1",
+    "offerToShowroom": 170.609375,
+    "offerToShowroomHeading": 266.609375,
+    "headingToPhoto": 32,
+    "clip": {
+      "x": 0,
+      "y": 3706,
+      "width": 1440,
+      "height": 965
+    },
+    "states": {
+      "normal": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "hover": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "active": {
+        "background": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(255, 255, 255)",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "focusVisible": false
+      },
+      "focus": {
+        "background": "rgb(255, 255, 255)",
+        "color": "rgb(10, 10, 10)",
+        "border": "rgb(10, 10, 10)",
+        "outline": "rgb(139, 18, 36)",
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "focusVisible": true
+      }
+    }
+  }
+]
