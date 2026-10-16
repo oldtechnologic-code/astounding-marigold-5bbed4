@@ -8,7 +8,7 @@
   position: relative;
   isolation: isolate;
   margin-block-start: 48px;
-  padding-inline: 20px;
+  padding-inline: 0;
   background: #efefef;
 }
 .family-journeys::before {
@@ -47,26 +47,23 @@
   border-radius: 50%;
   background: var(--red);
 }
+/* Historic class name retained for the observer; this is no longer a card. */
 .family-card {
-  --media-h: clamp(300px, 85vw, 460px);
+  --family-photo-ratio: 4 / 5; /* Mobile crop: one configurable constant. */
   --focal-x: 54%;
   --focal-y: 50%;
   position: relative;
-  isolation: isolate;
   inline-size: 100%;
-  overflow: hidden;
-  border-radius: 28px;
-  border: 1px solid rgba(247,242,234,.08);
-  box-shadow: 0 12px 32px rgba(11,9,8,.18);
-  background: var(--ink);
-  color: var(--ivory);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--color-foreground);
 }
 .family-photo {
-  position: absolute;
-  z-index: 0;
-  inset-block-start: 0;
-  inset-inline: 0;
-  block-size: var(--media-h);
+  position: relative;
+  inline-size: 100%;
+  aspect-ratio: var(--family-photo-ratio);
   overflow: hidden;
 }
 .family-photo__parallax, .family-photo__overscan { position: absolute; inset: 0; }
@@ -77,25 +74,19 @@
   object-fit: cover;
   object-position: var(--focal-x) var(--focal-y);
 }
-.family-scrim {
-  position: absolute;
-  z-index: 1;
-  inset-inline: 0;
-  inset-block-start: 0;
-  block-size: var(--media-h);
-  pointer-events: none;
-  /* Stops are tied to the PHOTO, not the content/card height. Last pixel = ink. */
-  background: linear-gradient(to bottom, transparent 60%, rgba(11,9,8,.62) 68%,
-    rgba(11,9,8,.94) 76%, rgba(11,9,8,.985) 88%, var(--ink) 100%);
-}
+/* No image veil, gradient, filter or text overlay. The image reserves its space. */
 .family-copy {
-  position: relative;
-  z-index: 2;
-  padding-block-start: calc(var(--media-h) * .78);
-  padding-block-end: 24px;
+  min-inline-size: 0;
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding-block: 32px 48px;
   padding-inline: 20px;
   text-align: start;
 }
+.family-copy .arc-eyebrow { color: var(--color-brand); }
+.family-copy .arc-eyebrow > span > span { background: var(--color-brand); }
+.family-copy .arc-eyebrow > span { transform-origin: left; }
+.family-journeys:dir(rtl) .arc-eyebrow > span { transform-origin: right; }
 .family-title__accessible {
   position: absolute;
   inline-size: 1px;
@@ -114,67 +105,73 @@
   margin-block: -.12em;
 }
 .family-word__inner { display: inline-block; }
-.family-journeys:dir(rtl) .arc-eyebrow > span { transform-origin: right; }
-.family-journeys .arc-eyebrow > span { transform-origin: left; }
-@media (min-width: 768px) {
-  .family-journeys { padding-inline: 24px; margin-block-start: 64px; }
-  .family-journeys::before { block-size: 120px; }
-  .family-road { inset-block-start: -84px; }
-}
-@media (min-width: 1024px) {
-  .family-journeys { padding-inline: max(48px, calc((100vw - 1440px) / 2)); }
-  .family-card { min-block-size: 640px; display: flex; align-items: end; }
-  .family-photo, .family-scrim { block-size: 100%; }
-  .family-copy { inline-size: 100%; max-inline-size: 520px; padding-block-start: 80px; }
-  .family-scrim {
-    --scrim-direction: to right;
-    background: linear-gradient(var(--scrim-direction), rgba(11,9,8,.99) 0%,
-      rgba(11,9,8,.96) 38%, rgba(11,9,8,.7) 48%, transparent 76%),
-      linear-gradient(to top, rgba(11,9,8,.9), transparent 48%);
-  }
-  .family-journeys:dir(rtl) .family-scrim { --scrim-direction: to left; }
-}
-
-/* Original content styles, recovered verbatim from 96b60ba^. */
-.nos-vehicules__title {
+.family-journeys .nos-vehicules__title {
   margin-block-end: 0;
   font-family: var(--font-display);
   font-size: 40px;
   font-weight: 400;
   line-height: 1.05;
   letter-spacing: var(--tracking-display);
-  color: #fff;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  color: var(--color-foreground);
+  text-shadow: none;
 }
-.nos-vehicules__price {
-  font-family: var(--font-display);
-  font-size: 44px;
-  font-weight: 400;
-  line-height: 1;
-  color: #c9a44c;
+.family-subtitle { color: var(--color-foreground-faint); }
+.family-price {
+  display: flex;
+  align-items: baseline;
+  gap: .35em;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-foreground);
 }
-/* « Voir toute la flotte » : plein blanc, texte encre, ≥ 48 px. */
-.nos-vehicules .nos-vehicules__cta {
-  min-block-size: 48px;
-  background-color: #fff;
-  border-color: #fff;
-  color: var(--color-ink);
+.family-journeys .nos-vehicules__price { font: inherit; font-weight: 700; color: inherit; }
+/* Shared Button geometry/focus, with a LOCAL existing-brand red surface.
+   Shared primary is currently ink, so do not recolor it site-wide. */
+.family-journeys .nos-vehicules__cta {
+  background-color: var(--color-brand);
+  border-color: var(--color-brand);
+  color: var(--color-primary-foreground);
 }
 @media (hover: hover) and (pointer: fine) {
-  .nos-vehicules .nos-vehicules__cta:hover {
-    background-color: #ececec;
-    border-color: #ececec;
-    color: var(--color-ink);
+  .family-journeys .nos-vehicules__cta:hover {
+    background-color: var(--color-red-deep);
+    border-color: var(--color-red-deep);
   }
 }
-.nos-vehicules .nos-vehicules__cta:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 3px;
+.family-journeys .nos-vehicules__cta:active {
+  background-color: var(--color-red-deep);
+  border-color: var(--color-red-deep);
 }
-/* Bandeau -10 % : noir plein opaque, bordure or 1 px, rayon inchangé. */
-.nos-vehicules__offer {
-  background-color: var(--nv-ink);
-  border-color: var(--color-gold);
+.family-journeys .nos-vehicules__offer {
+  padding-block: 16px;
+  border-block: 1px solid var(--color-border-strong);
+  border-inline: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-foreground);
+}
+.family-offer-percent { color: var(--color-brand); font-weight: 600; }
+@media (min-width: 768px) {
+  .family-journeys { margin-block-start: 64px; }
+  .family-journeys::before { block-size: 120px; }
+  .family-road { inset-block-start: -84px; }
+  .family-card { --family-photo-ratio: 3 / 2; }
+  .family-copy { padding-block: 48px 56px; padding-inline: 24px; }
+}
+@media (min-width: 1024px) {
+  .family-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+  .family-photo { aspect-ratio: auto; min-block-size: clamp(480px, 44vw, 680px); }
+  .family-copy {
+    align-self: center;
+    inline-size: 100%;
+    padding-block: 64px;
+    padding-inline: clamp(24px, 3.34vw, 48px);
+  }
 }
 @keyframes family-show { from { opacity: 0; } to { opacity: 1; } }
 @keyframes family-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -206,17 +203,6 @@
   .is-revealed .nos-vehicules__content > p:nth-of-type(3) { animation-delay: calc(var(--detail-delay) + 80ms); }
   .is-revealed .nos-vehicules__content > a { animation: family-rise 320ms calc(var(--detail-delay) + 160ms) both; }
   .is-revealed .family-offer-motion { animation: family-rise 320ms calc(var(--detail-delay) + 240ms) both; }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    @keyframes family-parallax { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
-    .family-photo__overscan { transform: scale(1.1); transform-origin: center bottom; }
-    .family-photo__parallax {
-      animation: family-parallax linear both;
-      animation-timeline: view();
-      animation-range: entry 0% exit 100%;
-    }
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-card,
