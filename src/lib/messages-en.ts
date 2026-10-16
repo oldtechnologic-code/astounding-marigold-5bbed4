@@ -387,6 +387,7 @@ export const en: Dictionary = {
   },
   carOfMonth: {
     eyebrow: "Car of the month",
+    subtitle: "Our pick of the moment.",
     hint: "Drag to see the interior",
     exterior: "Exterior",
     interior: "Interior",

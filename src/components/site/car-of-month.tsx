@@ -11,9 +11,12 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
+import { Fuel, Gauge, Users } from "lucide-react";
+import { Eyebrow } from "@/components/site/eyebrow";
 import { useI18n } from "@/components/site/i18n-provider";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { carOfMonth, carOfMonthPrice } from "@/lib/car-of-month";
+import { specLabels } from "@/components/site/vehicle-card";
+import { carOfMonth, carOfMonthPrice, carOfMonthVehicle } from "@/lib/car-of-month";
 import { fill } from "@/lib/messages";
 import { formatNumber } from "@/lib/format";
 import type { PublicVehicle } from "@/lib/types";
@@ -57,6 +60,8 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const [touched, setTouched] = useState(false);
   const touchedRef = useRef(false);
   const [month, setMonth] = useState("");
+  /** Côté affiché par le comparateur : pilote les pastilles-sélecteurs. */
+  const [side, setSide] = useState<"ext" | "int">(P_START > 50 ? "ext" : "int");
 
   // Mois courant, dans la langue active, chiffres latins (après hydratation :
   // aucun écart serveur / navigateur au changement de mois).
@@ -70,6 +75,8 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     pos.current = clamp(v);
     stageRef.current?.style.setProperty("--vdm-p", String(pos.current));
     handleRef.current?.setAttribute("aria-valuenow", String(Math.round(pos.current)));
+    const nextSide: "ext" | "int" = pos.current > 50 ? "ext" : "int";
+    if (nextSide !== side) setSide(nextSide);
   };
 
   const animateTo = (to: number, ms: number, done?: () => void) => {
@@ -173,17 +180,39 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const digits = (phone || FALLBACK_PHONE).replace(/[^0-9]/g, "");
   const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(fill(c.whatsappMsg, { car: carOfMonth.name }))}`;
 
-  const sealWord = locale === "ar" ? c.mostRequested : c.mostRequested.toLocaleUpperCase(locale);
-  const sealText = locale === "ar" ? `${sealWord} ✦ ${sealWord} ✦ ${sealWord} ✦ ` : `${sealWord} ✦ ${sealWord} ✦ `;
-  const comma = locale === "ar" ? "،" : ",";
+  /* Véhicule correspondant dans la flotte (pastilles specs) — repli
+     neutre si la base est indisponible. */
+  const vdm = useMemo(() => carOfMonthVehicle(liveVehicles), [liveVehicles]);
+  const labels = specLabels(locale);
+  const spec =
+    vdm ?? { transmission: "manuelle", seats: 5, fuelType: "essence" };
+
+  /* Superposition en bas de photo, comme sur les cartes du carrousel. */
+  const [brand = "", model = ""] = carOfMonth.name.split(" ");
+
+  const switchSide = (p: number) => {
+    markUsed();
+    animateTo(p, 700);
+  };
 
   return (
     <section
       id="voiture-du-mois"
       aria-labelledby="vdm-title"
-      className="vdm-section bg-background pt-[22px] pb-6 sm:pt-6 sm:pb-8 lg:pt-8 lg:pb-10"
+      className="vdm-section bg-background pt-0 pb-6 sm:pb-8 lg:pb-10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* En-tête de section, même langage que « Notre flotte ». */}
+        <div className="fleet-head">
+          <div className="fleet-head__text">
+            <Eyebrow className="fleet-section__eyebrow">{month}</Eyebrow>
+            <h2 id="vdm-title" className="arc-section-title fleet-head__title text-foreground">
+              {c.eyebrow}
+            </h2>
+            <p className="fleet-section__description fleet-head__desc">{c.subtitle}</p>
+          </div>
+        </div>
+
         <div className="vdm-card">
           <div
             ref={stageRef}
@@ -203,7 +232,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 alt={c.exteriorAlt}
                 loading="lazy"
                 decoding="async"
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes="100vw"
                 draggable={false}
               />
             </div>
@@ -215,7 +244,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 alt={c.interiorAlt}
                 loading="lazy"
                 decoding="async"
-                sizes="(min-width: 768px) 50vw, 100vw"
+                sizes="100vw"
                 draggable={false}
               />
             </div>
@@ -238,45 +267,62 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
               </svg>
             </div>
+            <p className="vdm-badge" dir={dir}>
+              <span aria-hidden="true">★</span> {c.mostRequested}
+            </p>
             <p className="vdm-hint" dir={dir} aria-hidden={touched}>
               {c.hint}
             </p>
-            <div className="vdm-labels" aria-hidden="true">
-              <span dir={dir}>{c.exterior}</span>
-              <span dir={dir}>{c.interior}</span>
+            <div className="vdm-labels">
+              <button
+                type="button"
+                className="vdm-pill"
+                dir={dir}
+                aria-pressed={side === "ext"}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => switchSide(82)}
+              >
+                {c.exterior}
+              </button>
+              <button
+                type="button"
+                className="vdm-pill"
+                dir={dir}
+                aria-pressed={side === "int"}
+                onPointerDown={(e) => e.stopPropagation()}
+                onClick={() => switchSide(18)}
+              >
+                {c.interior}
+              </button>
             </div>
-            <div className="vdm-seal" aria-hidden="true">
-              <svg viewBox="0 0 100 100">
-                <defs>
-                  <path id="vdm-seal-path" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1-74 0" />
-                </defs>
-                <circle cx="50" cy="50" r="48" className="vdm-seal__disc" />
-                <text className="vdm-seal__text">
-                  <textPath href="#vdm-seal-path">{sealText}</textPath>
-                </text>
-              </svg>
-              <b>N°1</b>
+            <div className="vdm-caption" dir="ltr" aria-hidden="true">
+              <span className="vdm-caption__brand">{brand}</span>
+              <span className="vdm-caption__model">{model}</span>
             </div>
           </div>
 
-          <div className="vdm-info" dir={dir}>
-            <p className="vdm-kicker">
-              <i aria-hidden="true" />
-              <span>
-                {c.eyebrow}
-                {month ? `${comma} ` : ""}
-                <span className="vdm-month">{month}</span>
+          {/* Bloc d'infos : MÊMES classes que sous le carrousel « Notre flotte ». */}
+          <div className="fleet-slide__info" dir={dir}>
+            <p className="fleet-slide__specs" lang={labels.lang}>
+              <span className="fleet-slide__spec-pill">
+                <Gauge className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+                {labels.trans(spec.transmission)}
+              </span>
+              <span className="fleet-slide__spec-pill">
+                <Users className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+                {labels.seats(spec.seats)}
+              </span>
+              <span className="fleet-slide__spec-pill">
+                <Fuel className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+                {labels.fuel(spec.fuelType)}
               </span>
             </p>
-            <h2 id="vdm-title" className="vdm-title">
-              <span dir="ltr">{carOfMonth.name}</span>
-            </h2>
-            <span className="sr-only">{c.mostRequested}</span>
-            <div className="vdm-row">
-              <p className="vdm-price">
-                <small>{t.common.from}</small>
-                <b className="tnum">{formatNumber(price, locale)}</b>
-                <span>
+            <div className="fleet-slide__buy">
+              <p className="fleet-slide__price">
+                <span className="fleet-slide__price-value tnum">
+                  {formatNumber(price, locale)}
+                </span>
+                <span className="fleet-slide__price-unit">
                   {t.common.mad} {t.home.fleetCardPerDay}
                 </span>
               </p>
@@ -285,16 +331,12 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 onClick={scrollToBooking}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary btn-primary--on-dark vdm-cta"
+                className="fleet-slide__cta"
               >
                 {t.common.reserve}
               </a>
             </div>
-            <ul className="vdm-perks">
-              {t.home.selectionPhotoOverlay.proofs.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
+            <p className="fleet-slide__reassure">{t.home.fleetReassurance}</p>
           </div>
         </div>
       </div>

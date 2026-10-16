@@ -49,6 +49,21 @@ export const carOfMonth: CarOfMonth = {
 
 const norm = (s: string) => s.trim().toLowerCase();
 
+/** Véhicule de la flotte correspondant à la voiture du mois (même logique
+ *  de rapprochement que le prix) — sert aux pastilles de caractéristiques. */
+export function carOfMonthVehicle(vehicles: PublicVehicle[], car: CarOfMonth = carOfMonth): PublicVehicle | null {
+  const { brand, model, year } = car.fleetMatch;
+  return (
+    vehicles.find(
+      (v) =>
+        norm(v.brand) === norm(brand) &&
+        norm(v.model) === norm(model) &&
+        (year === undefined || v.year === year) &&
+        typeof v.category?.basePriceDay === "number",
+    ) ?? null
+  );
+}
+
 /** Prix par jour de la voiture du mois, lu dans la flotte (même source que « Notre flotte »). */
 export function carOfMonthPrice(vehicles: PublicVehicle[], car: CarOfMonth = carOfMonth): number {
   const { brand, model, year } = car.fleetMatch;

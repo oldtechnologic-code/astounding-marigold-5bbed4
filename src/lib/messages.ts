@@ -357,6 +357,8 @@ export interface Dictionary {
    *  La voiture elle-même (nom, prix, photos) vit dans lib/car-of-month.ts. */
   carOfMonth: {
     eyebrow: string;
+    /** Sous-titre de la section (même en-tête que « Notre flotte »). */
+    subtitle: string;
     hint: string;
     exterior: string;
     interior: string;
@@ -1279,6 +1281,7 @@ export const fr: Dictionary = {
   },
   carOfMonth: {
     eyebrow: "Voiture du mois",
+    subtitle: "Notre sélection du moment.",
     hint: "Glissez pour voir l'intérieur",
     exterior: "Extérieur",
     interior: "Intérieur",
@@ -2305,6 +2308,7 @@ export const ar: Dictionary = {
   },
   carOfMonth: {
     eyebrow: "سيارة الشهر",
+    subtitle: "اختيارنا لهذا الشهر.",
     hint: "اسحب لرؤية المقصورة",
     exterior: "الخارج",
     interior: "الداخل",
