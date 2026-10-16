@@ -332,5 +332,5 @@
 
 /* The existing mobile shortcut must not cover fields while editing the widget. */
 @media (max-width: 639px) {
-  body:has(.booking-onboarding:focus-within) .premium-sticky-bar { visibility: hidden; pointer-events: none; }
+  body:has(.booking-onboarding:focus-within) .mbp { visibility: hidden; pointer-events: none; }
 }

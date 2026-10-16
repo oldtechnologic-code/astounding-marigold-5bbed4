@@ -37,6 +37,8 @@ export const en: Dictionary = {
     categories: ["CITY CAR", "SALOON", "SUV", "PREMIUM", "VAN"],
     a11yMenu: "Menu",
     a11yWhatsapp: "Contact us on WhatsApp",
+    callLabel: "Call",
+    whatsappLabel: "WhatsApp",
     a11yLangue: "Language",
     whatsappMsg: "Hello Ahmed Red Cars, I would like some information about renting a car.",
     fleetPreviewTitle: "Our available vehicles",

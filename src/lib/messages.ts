@@ -44,6 +44,9 @@ export interface Dictionary {
     categories: string[];
     a11yMenu: string;
     a11yWhatsapp: string;
+    /** Libellé court visible (pilule d'actions mobile) : Appeler / WhatsApp. */
+    callLabel: string;
+    whatsappLabel: string;
     a11yLangue: string;
     whatsappMsg: string;
     fleetPreviewTitle: string;
@@ -917,6 +920,8 @@ export const fr: Dictionary = {
     categories: ["CITADINE", "BERLINE", "SUV", "PREMIUM", "UTILITAIRE"],
     a11yMenu: "Menu",
     a11yWhatsapp: "Contacter sur WhatsApp",
+    callLabel: "Appeler",
+    whatsappLabel: "WhatsApp",
     a11yLangue: "Langue",
     whatsappMsg: "Bonjour Ahmed Red Cars, je souhaite des informations sur une location de voiture.",
     fleetPreviewTitle: "Nos véhicules disponibles",
@@ -1968,6 +1973,8 @@ export const ar: Dictionary = {
     categories: ["سيارات المدينة", "سيدان", "SUV", "فاخرة", "نفعية"],
     a11yMenu: "القائمة",
     a11yWhatsapp: "تواصل معنا عبر واتساب",
+    callLabel: "اتصال",
+    whatsappLabel: "واتساب",
     a11yLangue: "اللغة",
     whatsappMsg: "مرحبًا Ahmed Red Cars، أود الحصول على معلومات حول استئجار سيارة.",
     fleetPreviewTitle: "سياراتنا المتاحة",
