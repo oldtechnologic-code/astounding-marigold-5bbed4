@@ -1951,22 +1951,30 @@ export function AtoutsSection({
               aria-label={t.atouts.cardFleet.aria}
               className="atouts-card atouts-card--photo"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
-              <img
-                src="/images/atouts-flotte-4-voitures-1200.webp"
-                srcSet="/images/atouts-flotte-4-voitures-640.webp 640w, /images/atouts-flotte-4-voitures-1200.webp 1200w"
-                sizes="(min-width: 900px) 480px, calc(100vw - 32px)"
-                alt=""
-                width={1200}
-                height={900}
-                loading="lazy"
-                decoding="async"
-                className="atouts-card__img"
-              />
-              {/* Mobile (< 768 px) : vidéo décorative par-dessus la photo, montée après hydratation */}
-              <AtoutsFleetVideo />
-              <span className="atouts-card__scrim" aria-hidden="true" />
-              <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
+              {/* Zone média : photo de base, vidéo par-dessus (mobile,
+                  montée après hydratation). PLEINE LUMINOSITÉ — aucun
+                  overlay, aucun dégradé : le logo incrusté reste net. */}
+              <div className="atouts-card__media">
+                {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
+                <img
+                  src="/images/atouts-flotte-4-voitures-1200.webp"
+                  srcSet="/images/atouts-flotte-4-voitures-640.webp 640w, /images/atouts-flotte-4-voitures-1200.webp 1200w"
+                  sizes="(min-width: 900px) 480px, calc(100vw - 32px)"
+                  alt=""
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="atouts-card__img"
+                />
+                <AtoutsFleetVideo />
+              </div>
+              {/* Bande quasi noire collée SOUS la vidéo, dans la même
+                  carte aux coins arrondis : le titre ne recouvre plus
+                  l'image. */}
+              <div className="atouts-card__band">
+                <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
+              </div>
             </Link>
           </Reveal>
 

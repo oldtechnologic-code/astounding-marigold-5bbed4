@@ -5371,8 +5371,15 @@ textarea.pro-field {
 
 /* Carte 1 — photo plein cadre + dégradé de lisibilité. */
 .atouts-card--photo {
-  justify-content: flex-end;
   background-color: var(--color-ink);
+}
+/* Zone média (photo de base + vidéo par-dessus sur mobile) : le ratio
+   vertical vit ici — la bande du titre est un bloc distinct, EN DESSOUS. */
+.atouts-card__media {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 180px;
+  min-width: 0;
 }
 .atouts-card__img {
   position: absolute;
@@ -5390,8 +5397,9 @@ textarea.pro-field {
   --atouts-photo-ratio: 4 / 5;
 }
 @media (max-width: 767px) {
-  .atouts-card--photo {
+  .atouts-card--photo .atouts-card__media {
     aspect-ratio: var(--atouts-photo-ratio);
+    min-height: 0;
   }
   .atouts-card--photo .atouts-card__img {
     object-position: 50% 50%;
@@ -5420,33 +5428,26 @@ textarea.pro-field {
     display: none;
   }
 }
-/* Ombre réduite à la SEULE zone du titre : 25 % de la hauteur, du bas
-   (rgba(0,0,0,.7)) vers le haut (transparent). La zone du logo et du
-   slogan incrustés (~55–85 % de la hauteur) n'est plus voilée. */
-.atouts-card__scrim {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 25%;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, transparent 100%);
-  pointer-events: none;
+/* Bande de fond quasi noire (#0a0a0a = var(--color-ink)) collée SOUS la
+   zone média, dans la même carte aux coins arrondis (l'overflow:hidden de
+   la carte arrondit ses angles bas). Le titre ne recouvre plus la vidéo :
+   celle-ci s'affiche à pleine luminosité, sans aucun dégradé. */
+.atouts-card__band {
+  flex: none;
+  background-color: var(--color-ink);
+  padding: 16px;
 }
 .atouts-card__caption {
-  position: relative;
-  padding: 16px;
+  display: block;
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: 500;
   line-height: 1.25;
   text-align: start;
-  /* Lisibilité sans dégradé fort : halo léger, jamais d'aplat. */
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.5),
-    0 2px 14px rgba(0, 0, 0, 0.35);
 }
 @media (min-width: 900px) {
-  .atouts-card__caption {
+  .atouts-card__band {
     padding: 20px;
   }
 }

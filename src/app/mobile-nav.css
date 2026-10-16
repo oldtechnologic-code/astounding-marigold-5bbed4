@@ -32,9 +32,13 @@
     --mnav-h-compact: 56px;
     --mnav-radius: 32px;
     --mnav-gutter: 22px; /* retrait du contenu dans la pilule */
-    --mnav-bg: rgba(10, 10, 12, 0.62);
-    --mnav-bg-compact: rgba(10, 10, 12, 0.8);
-    --mnav-bg-fallback: rgba(10, 10, 12, 0.92);
+    /* Fond PLEIN (opacité 1) : le texte de la section qui passe sous la
+       pilule ne doit plus apparaître « coupé » derrière elle. La pilule
+       elle-même (forme, liseré, motif, reflet, ombre) est inchangée —
+       seul son fond devient opaque. */
+    --mnav-bg: rgba(10, 10, 12, 1);
+    --mnav-bg-compact: rgba(10, 10, 12, 1);
+    --mnav-bg-fallback: rgba(10, 10, 12, 1);
     --mnav-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --mnav-gold: #c9a96e;
     --mnav-wa: #1a9a4f;
