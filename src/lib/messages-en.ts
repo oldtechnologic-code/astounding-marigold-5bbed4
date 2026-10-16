@@ -108,6 +108,7 @@ export const en: Dictionary = {
     vehiclesEyebrow: "Our vehicles",
     vehiclesSectionEyebrow: "Your peace of mind",
     familyPhotoAlt: "A family with two children in a car on a mountain road",
+    familyJourneyHeading: "Your journey, our passion.",
     familyFleetTitle: "The road is better with family.",
     familyJourneyTitle: "The road is better with family.",
     familyJourneySubtitle: "Your car is ready. All that's missing is you.",

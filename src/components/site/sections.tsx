@@ -841,60 +841,16 @@ export function PromoBanner() {
   );
 }
 
-// ============================================================
-// NOS VÉHICULES — la vitrine et l'offre (ex-section « SIGNATURE »).
-// Un seul bloc, deux registers : la PHOTO DE LA FLOTTE 2026 (les cinq
-// véhicules de l'agence devant un décor rabatis, textes posés en HTML —
-// jamais cuits dans l'image) et la CARTE D'ENCRE qui porte le prix
-// d'appel et l'offre de bienvenue. La photo et la carte partagent le
-// même cadre arrondi (`rounded-2xl`, coupe nette entre les deux) et
-// forment visuellement UN seul objet.
-//
-// La section ne dit que trois choses : voici les voitures, voici le
-// prix de départ, voici l'offre. Aucune pastille d'avantages, aucune
-// répétition des sections voisines.
-// ============================================================
-
 // Tarif d'appel affiché sous l'offre (consigne de l'agence : « à partir
 // de 300 MAD / jour »). Volontairement fixe : c'est un prix d'appel
 // commercial, pas le tarif d'une catégorie.
 const FLEET_FROM_PRICE = 300;
 
 /**
- * « NOTRE SÉLECTION » + « NOS VÉHICULES » — deux sections SŒURS, jamais
- * imbriquées.
- *
- *   1. `.notre-selection` : FENÊTRE PARALLAXE (ratio 358/300, rayon 28 px,
- *      fond #c6c5c0) — le wrapper « pan » (affiche 402/482 + prolongement
- *      de sol 80/482) glisse verticalement EN AUTONOMIE (mouvement de
- *      maquette, indépendant du scroll) : boucle 9 s ease-in-out
- *      alternate de translateY(0) (triptyque) à translateY(-37.76 %)
- *      (profil, le sol passe derrière la capsule), ~14 % d'arrêt à
- *      chaque extrémité. L'animation est en PAUSE hors écran : un petit
- *      script (IntersectionObserver, seuil 25 %) pose/retire
- *      `.is-visible` sur la section ; sans IntersectionObserver, la
- *      classe est posée directement. Sous prefers-reduced-motion,
- *      position fixe à mi-parcours (-18.88 %). Pastille « Notre
- *      sélection » en haut ; capsule d'infos (titre, prix, lien) en
- *      bas, au langage de la navbar (zellige, liseré dégradé). Fond
- *      ivoire chaud (`--nv-ivory`) : c'est lui qui forme le raccord
- *      avec la section photo.
- *   2. `.nos-vehicules` (voir premium-v2.css) : photo de famille en
- *      voiture PLEINE LARGEUR (/images/famille-route*.webp, <img srcset>
- *      lazy, aucun voile global, aucun filtre). La photo remonte de
- *      28 px sur l'ivoire (rayons 28 px, `--nv-ink` derrière l'image)
- *      et recadre les 50 px haut de ciel vide (object-position y = 100 %)
- *      : les visages restent au-dessus du texte (32 px en bas, aligné au
- *      début de ligne, gutter du site). Dégradés CSS (bas + haut 120 px)
- *      pour le contraste du texte, mesurés (voir CSS). Le SEUL rouge de
- *      la section : le point final du titre (`--nv-red`). Textes TOUJORS
- *      visibles : aucune dépendance JS/CSS à leur affichage (aucune
- *      animation d'apparition sur ce bloc).
- *
- * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
- * RTL : propriétés logiques + utilitaires globaux (`.rtl-flip` pour la
- * flèche, neutralisation de l'interlettre, `--font-heading` → arabe) ;
- * la photo n'est JAMAIS miroirée — object-position posé par breakpoint.
+ * Deux sections sœurs : vitrine Peugeot existante sur le blanc de Voiture
+ * du mois, puis FamilyJourneys (introduction h2 blanche et chapitre plat).
+ * Le visuel, son pan autonome, badge, légende et lien restent inchangés.
+ * FamilyJourneys possède ses styles, son h3 animé et son CTA btn-secondary.
  */
 export function SignatureSection() {
   const { t, locale } = useI18n();
@@ -927,7 +883,7 @@ export function SignatureSection() {
       {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300) ;
           `.is-visible` (IntersectionObserver ci-dessus) lance la boucle
           du pan tant que la section est à l'écran. */}
-      <section ref={sectionRef} className="notre-selection bg-[var(--nv-ivory)]">
+      <section ref={sectionRef} className="notre-selection bg-background">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-14 md:pt-20">
           <Reveal variant="card">
             <div className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]">
