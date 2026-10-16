@@ -73,7 +73,6 @@ import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleCard, VehicleImage, FUEL_LABEL, specLabels } from "@/components/site/vehicle-card";
-import { fill } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { requestPickupPreset } from "@/lib/pickup-intent";
 import type { Agency, PublicVehicle } from "@/lib/types";
@@ -885,81 +884,120 @@ function GoldPercent({ text }: { text: string }) {
  * (premium-v2.css).
  *
  * STRUCTURE (correctif) : deux sections SŒURS, jamais imbriquées —
- *   1. `.notre-selection` : carte Peugeot 208, fond uni clair, aucune photo
- *      ni dégradé derrière ;
+ *   1. `.notre-selection` : FENÊTRE PARALLAXE (ratio 358/300, rayon 28 px,
+ *      fond #c6c5c0) — le wrapper « pan » (affiche 402/482 + prolongement
+ *      de sol 80/482) glisse verticalement de 0 à -37.76 % de sa hauteur
+ *      quand la carte monte du bas de l'écran vers son centre : vue
+ *      triptyque → vue de profil, le sol passe derrière la capsule.
+ *      `animation-timeline: view()` si supporté, sinon fallback
+ *      IntersectionObserver + rAF (le composant pose `--ns-p`) ; sous
+ *      prefers-reduced-motion, position fixe à mi-parcours (-18.88 %).
+ *      Pastille « Notre sélection » en haut ; capsule d'infos (titre,
+ *      prix, lien) en bas, au langage de la navbar (zellige, liseré
+ *      dégradé) ;
  *   2. `.nos-vehicules` : photo de famille, titre, prix, bouton, -10 %.
  * Transition : fine ligne or de 1 px en haut de la section sombre.
  * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
- * RTL : utilitaires logiques uniquement (`rtl-flip` pour la flèche).
+ * RTL : propriétés logiques + utilitaires globaux (`.rtl-flip` pour la
+ * flèche, neutralisation de l'interlettre, `--font-heading` → arabe).
  */
 export function SignatureSection() {
-  const { t, dir, locale } = useI18n();
-  const photoOverlay = t.home.selectionPhotoOverlay;
+  const { t, locale } = useI18n();
+  const windowRef = useRef<HTMLDivElement | null>(null);
+  const panRef = useRef<HTMLDivElement | null>(null);
+
+  // Parallaxe « fenêtre » — uniquement si le CSS moderne
+  // (animation-timeline: view()) n'est PAS supporté : sinon la clé
+  // `ns-pan-move` + `animation-range` fait tout. Progression 0→1 calculée
+  // comme le range CSS (entrée par le bas → centre de l'écran = cover 50 %),
+  // posée dans `--ns-p`. IntersectionObserver + rAF uniquement : aucun
+  // listener de scroll/resize (boucle inactive hors viewport).
+  useEffect(() => {
+    const win = windowRef.current;
+    const pan = panRef.current;
+    if (!win || !pan) return;
+    if (typeof CSS !== "undefined" && CSS.supports("animation-timeline: view()")) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let inView = false;
+    const tick = () => {
+      const r = win.getBoundingClientRect();
+      const vh = window.innerHeight;
+      // cover 50 % : le centre du pan (= la carte, mêmes bords) atteint le
+      // centre de l'écran. `pan.offsetHeight` ignore le transform.
+      const p = Math.min(1, Math.max(0, (2 * (vh - r.top)) / (vh + pan.offsetHeight)));
+      pan.style.setProperty("--ns-p", p.toFixed(4));
+      raf = inView ? requestAnimationFrame(tick) : 0;
+    };
+    const io = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (inView && !raf) raf = requestAnimationFrame(tick);
+      if (!inView && raf) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      }
+    });
+    io.observe(win);
+    return () => {
+      io.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, []);
 
   return (
     <>
-      {/* 1. NOTRE SÉLECTION — fond uni clair, aucune photo derrière. */}
+      {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300). */}
       <section className="notre-selection bg-background">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-20 md:pt-20">
           <Reveal variant="card">
-            {/* Carte Peugeot 208 — données codées en dur (aucune 208 2026 noire
-                vérifiable en base) ; prix = FLEET_FROM_PRICE existant.
-                Largeur desktop identique à l'ancienne colonne 3/5 (≈ 40 rem),
-                centrée maintenant qu'elle est seule dans sa section. */}
-            <div className="mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] border border-border bg-white lg:max-w-[40rem]">
-              <div className="peugeot-selection-photo">
-                <Image
-                  src={peugeot208Studio}
-                  alt={t.homeExtra.selectionAlt}
-                  width={1122}
-                  height={1402}
-                  loading="lazy"
-                  sizes="(max-width: 1024px) 100vw, 720px"
-                  quality={82}
-                  className="peugeot-selection-photo__image aspect-[4/5] w-full rounded-none object-cover object-bottom shadow-none"
-                />
-                <div className="peugeot-selection-photo__overlay" dir={dir}>
-                  <p className="peugeot-selection-photo__brand">
-                    <span>{photoOverlay.brandPrefix}</span>{" "}
-                    <span className="peugeot-selection-photo__brand-accent">{photoOverlay.brandAccent}</span>{" "}
-                    <span>{photoOverlay.brandSuffix}</span>
-                  </p>
-                  <div className="peugeot-selection-photo__lower">
-                    <p className="peugeot-selection-photo__slogan">
-                      {photoOverlay.slogan}
-                    </p>
-                    <ul className="peugeot-selection-photo__proofs">
-                      {photoOverlay.proofs.map((proof) => (
-                        <li key={proof}>{proof}</li>
-                      ))}
-                    </ul>
-                  </div>
+            <div
+              ref={windowRef}
+              className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]"
+            >
+              {/* Pan : affiche (402/482, ratio d'origine conservé, pas de
+                  déformation — object-cover) + prolongement de sol (80/482).
+                  Seul élément animé (will-change: transform). */}
+              <div ref={panRef} className="ns-pan">
+                <div className="ns-pan__poster">
+                  <Image
+                    src={peugeot208Studio}
+                    alt={t.homeExtra.selectionAlt}
+                    width={1122}
+                    height={1402}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 767px) calc(100vw - 32px), 560px"
+                    quality={82}
+                    className="h-full w-full rounded-none object-cover object-bottom shadow-none"
+                  />
                 </div>
+                <div className="ns-pan__floor" />
               </div>
-              <div className="px-5 pb-6 pt-5 sm:px-6">
-                <p className="flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink">
-                  <span className="flex items-center" aria-hidden="true">
-                    <span className="h-0.5 w-4 bg-brand" />
-                    <span className="h-0.5 w-4 bg-gold" />
-                  </span>
-                  {t.homeExtra.selectionKicker}
-                </p>
-                <h3 className="mt-3 font-heading text-[30px] font-bold uppercase leading-none tracking-heading text-ink sm:text-[36px]">
-                  PEUGEOT 208 2026.
-                </h3>
-                <p className="mt-2 text-[15px] font-medium text-foreground-soft sm:text-base">
-                  {fill(t.homeExtra.fromPricePerDay, { price: FLEET_FROM_PRICE })}
-                </p>
-                {/* Action SECONDAIRE : contour. Le bloc a été refait en photo
-                    studio sur carte BLANCHE (PR #296) — le bouton n'est donc
-                    plus posé sur une photo sombre : contour NOIR et texte
-                    encre, jamais le contour blanc (réservé aux photos
-                    sombres), et jamais l'aplat noir d'une action principale. */}
+              {/* Pastille « Notre sélection » — décorative (l'info est dans
+                  la capsule), d'où aria-hidden. */}
+              <span className="ns-badge" aria-hidden="true">
+                <span className="ns-badge__stroke" />
+                {t.homeExtra.selectionKicker}
+              </span>
+              {/* Capsule d'infos — langage navbar (zellige + liseré
+                  dégradé) ; titre/prix/liens issus des traductions et de
+                  FLEET_FROM_PRICE (rien de codé en dur). */}
+              <div className="ns-capsule">
+                <span className="arc-nav__zellige" aria-hidden="true" />
+                <div className="ns-capsule__text">
+                  <h2 className="ns-capsule__title">{t.homeExtra.selectionTitle}</h2>
+                  <p className="ns-capsule__price">
+                    {t.common.from} <strong>{formatMAD(FLEET_FROM_PRICE, locale)}</strong>{" "}
+                    {t.home.fleetCardPerDay}
+                  </p>
+                </div>
                 <Link
                   href="/vehicules/peugeot-208"
-                  className="btn-secondary mt-5 whitespace-nowrap"
+                  className="ns-capsule__cta"
+                  aria-label={t.homeExtra.selectionMoreAria}
                 >
-                  {t.common.readMore}
+                  <ArrowUpRight strokeWidth={2.3} aria-hidden="true" className="rtl-flip" />
                 </Link>
               </div>
             </div>
