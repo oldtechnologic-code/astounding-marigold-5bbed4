@@ -1,0 +1,2009 @@
+{
+  "results": [
+    {
+      "lang": "fr",
+      "width": 375,
+      "height": 844,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "section": {
+        "x": 0,
+        "y": 92.484375,
+        "width": 375,
+        "height": 936.5
+      },
+      "card": {
+        "x": 0,
+        "y": 92.484375,
+        "width": 375,
+        "height": 936.5
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.484375,
+        "width": 375,
+        "height": 468.75
+      },
+      "copy": {
+        "x": 0,
+        "y": 561.234375,
+        "width": 375,
+        "height": 467.75
+      },
+      "price": {
+        "x": 20,
+        "y": 795.984375,
+        "width": 335,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 840.984375,
+        "width": 335,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "Une famille avec deux enfants en voiture sur une route de montagne",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Nos véhiculesLa route est plus belle en famille.La route est plus belle en famille.Des véhicules modernes pour tous vos déplacements.À partir de 300 MAD / jourVoir toute la flotte-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "section": {
+        "x": 0,
+        "y": 92.390625,
+        "width": 390,
+        "height": 955.25
+      },
+      "card": {
+        "x": 0,
+        "y": 92.390625,
+        "width": 390,
+        "height": 955.25
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.390625,
+        "width": 390,
+        "height": 487.5
+      },
+      "copy": {
+        "x": 0,
+        "y": 579.890625,
+        "width": 390,
+        "height": 467.75
+      },
+      "price": {
+        "x": 20,
+        "y": 802.640625,
+        "width": 350,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 847.640625,
+        "width": 350,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "Une famille avec deux enfants en voiture sur une route de montagne",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Nos véhiculesLa route est plus belle en famille.La route est plus belle en famille.Des véhicules modernes pour tous vos déplacements.À partir de 300 MAD / jourVoir toute la flotte-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 430,
+      "height": 844,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "section": {
+        "x": 0,
+        "y": 91.546875,
+        "width": 430,
+        "height": 1005.25
+      },
+      "card": {
+        "x": 0,
+        "y": 91.546875,
+        "width": 430,
+        "height": 1005.25
+      },
+      "photo": {
+        "x": 0,
+        "y": 91.546875,
+        "width": 430,
+        "height": 537.5
+      },
+      "copy": {
+        "x": 0,
+        "y": 629.046875,
+        "width": 430,
+        "height": 467.75
+      },
+      "price": {
+        "x": 20,
+        "y": 851.796875,
+        "width": 390,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 896.796875,
+        "width": 390,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "Une famille avec deux enfants en voiture sur une route de montagne",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Nos véhiculesLa route est plus belle en famille.La route est plus belle en famille.Des véhicules modernes pour tous vos déplacements.À partir de 300 MAD / jourVoir toute la flotte-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1000,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "section": {
+        "x": 0,
+        "y": 92.140625,
+        "width": 768,
+        "height": 966.375
+      },
+      "card": {
+        "x": 0,
+        "y": 92.140625,
+        "width": 768,
+        "height": 966.375
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.140625,
+        "width": 768,
+        "height": 512
+      },
+      "copy": {
+        "x": 48,
+        "y": 604.140625,
+        "width": 672,
+        "height": 454.375
+      },
+      "price": {
+        "x": 72,
+        "y": 818.515625,
+        "width": 576,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 72,
+        "y": 863.515625,
+        "width": 200.015625,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "Une famille avec deux enfants en voiture sur une route de montagne",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Nos véhiculesLa route est plus belle en famille.La route est plus belle en famille.Des véhicules modernes pour tous vos déplacements.À partir de 300 MAD / jourVoir toute la flotte-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 1024,
+      "height": 1000,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "section": {
+        "x": 0,
+        "y": 0.15625,
+        "width": 1024,
+        "height": 500.765625
+      },
+      "card": {
+        "x": 0,
+        "y": 0.15625,
+        "width": 1024,
+        "height": 500.765625
+      },
+      "photo": {
+        "x": 0,
+        "y": 0.15625,
+        "width": 524.484375,
+        "height": 500.765625
+      },
+      "copy": {
+        "x": 524.484375,
+        "y": 0.15625,
+        "width": 499.515625,
+        "height": 500.765625
+      },
+      "price": {
+        "x": 558.671875,
+        "y": 231.921875,
+        "width": 431.140625,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 558.671875,
+        "y": 276.921875,
+        "width": 200.015625,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "Une famille avec deux enfants en voiture sur une route de montagne",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Nos véhiculesLa route est plus belle en famille.La route est plus belle en famille.Des véhicules modernes pour tous vos déplacements.À partir de 300 MAD / jourVoir toute la flotte-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "section": {
+        "x": 0,
+        "y": 0.46875,
+        "width": 1440,
+        "height": 633.59375
+      },
+      "card": {
+        "x": 0,
+        "y": 0.46875,
+        "width": 1440,
+        "height": 633.59375
+      },
+      "photo": {
+        "x": 0,
+        "y": 0.46875,
+        "width": 737.546875,
+        "height": 633.59375
+      },
+      "copy": {
+        "x": 752.765625,
+        "y": 66.875,
+        "width": 672,
+        "height": 500.765625
+      },
+      "price": {
+        "x": 800.765625,
+        "y": 298.640625,
+        "width": 576,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 800.765625,
+        "y": 343.640625,
+        "width": 200.015625,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "Une famille avec deux enfants en voiture sur une route de montagne",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Nos véhiculesLa route est plus belle en famille.La route est plus belle en famille.Des véhicules modernes pour tous vos déplacements.À partir de 300 MAD / jourVoir toute la flotte-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 375,
+      "height": 844,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "section": {
+        "x": 0,
+        "y": 91.625,
+        "width": 375,
+        "height": 914.3125
+      },
+      "card": {
+        "x": 0,
+        "y": 91.625,
+        "width": 375,
+        "height": 914.3125
+      },
+      "photo": {
+        "x": 0,
+        "y": 91.625,
+        "width": 375,
+        "height": 468.75
+      },
+      "copy": {
+        "x": 0,
+        "y": 560.375,
+        "width": 375,
+        "height": 445.5625
+      },
+      "price": {
+        "x": 20,
+        "y": 760.9375,
+        "width": 335,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 805.9375,
+        "width": 335,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "عائلة مع طفلين داخل سيارة على طريق جبلي",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "سياراتناالطريق أجمل مع العائلةالطريق أجمل مع العائلةسيارات حديثة لجميع تنقلاتك.ابتداءً من 300 MAD / يومعرض كل الأسطولخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "section": {
+        "x": 0,
+        "y": 91.65625,
+        "width": 390,
+        "height": 933.0625
+      },
+      "card": {
+        "x": 0,
+        "y": 91.65625,
+        "width": 390,
+        "height": 933.0625
+      },
+      "photo": {
+        "x": 0,
+        "y": 91.65625,
+        "width": 390,
+        "height": 487.5
+      },
+      "copy": {
+        "x": 0,
+        "y": 579.15625,
+        "width": 390,
+        "height": 445.5625
+      },
+      "price": {
+        "x": 20,
+        "y": 779.71875,
+        "width": 350,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 824.71875,
+        "width": 350,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "عائلة مع طفلين داخل سيارة على طريق جبلي",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "سياراتناالطريق أجمل مع العائلةالطريق أجمل مع العائلةسيارات حديثة لجميع تنقلاتك.ابتداءً من 300 MAD / يومعرض كل الأسطولخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 430,
+      "height": 844,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "section": {
+        "x": 0,
+        "y": 92.046875,
+        "width": 430,
+        "height": 983.0625
+      },
+      "card": {
+        "x": 0,
+        "y": 92.046875,
+        "width": 430,
+        "height": 983.0625
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.046875,
+        "width": 430,
+        "height": 537.5
+      },
+      "copy": {
+        "x": 0,
+        "y": 629.546875,
+        "width": 430,
+        "height": 445.5625
+      },
+      "price": {
+        "x": 20,
+        "y": 830.109375,
+        "width": 390,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 875.109375,
+        "width": 390,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "عائلة مع طفلين داخل سيارة على طريق جبلي",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "سياراتناالطريق أجمل مع العائلةالطريق أجمل مع العائلةسيارات حديثة لجميع تنقلاتك.ابتداءً من 300 MAD / يومعرض كل الأسطولخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 768,
+      "height": 1000,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "section": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 768,
+        "height": 926.5625
+      },
+      "card": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 768,
+        "height": 926.5625
+      },
+      "photo": {
+        "x": 0,
+        "y": 91.5625,
+        "width": 768,
+        "height": 512
+      },
+      "copy": {
+        "x": 48,
+        "y": 603.5625,
+        "width": 672,
+        "height": 414.5625
+      },
+      "price": {
+        "x": 120,
+        "y": 778.125,
+        "width": 576,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 497,
+        "y": 823.125,
+        "width": 199,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "عائلة مع طفلين داخل سيارة على طريق جبلي",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "سياراتناالطريق أجمل مع العائلةالطريق أجمل مع العائلةسيارات حديثة لجميع تنقلاتك.ابتداءً من 300 MAD / يومعرض كل الأسطولخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 1024,
+      "height": 1000,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "section": {
+        "x": 0,
+        "y": 0.390625,
+        "width": 1024,
+        "height": 480
+      },
+      "card": {
+        "x": 0,
+        "y": 0.390625,
+        "width": 1024,
+        "height": 480
+      },
+      "photo": {
+        "x": 499.515625,
+        "y": 0.390625,
+        "width": 524.484375,
+        "height": 480
+      },
+      "copy": {
+        "x": 0,
+        "y": 21.5,
+        "width": 499.515625,
+        "height": 437.765625
+      },
+      "price": {
+        "x": 34.1875,
+        "y": 211.265625,
+        "width": 431.140625,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 266.328125,
+        "y": 256.265625,
+        "width": 199,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "عائلة مع طفلين داخل سيارة على طريق جبلي",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "سياراتناالطريق أجمل مع العائلةالطريق أجمل مع العائلةسيارات حديثة لجميع تنقلاتك.ابتداءً من 300 MAD / يومعرض كل الأسطولخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "section": {
+        "x": 0,
+        "y": 0.390625,
+        "width": 1440,
+        "height": 633.59375
+      },
+      "card": {
+        "x": 0,
+        "y": 0.390625,
+        "width": 1440,
+        "height": 633.59375
+      },
+      "photo": {
+        "x": 702.453125,
+        "y": 0.390625,
+        "width": 737.546875,
+        "height": 633.59375
+      },
+      "copy": {
+        "x": 15.234375,
+        "y": 98.296875,
+        "width": 672,
+        "height": 437.765625
+      },
+      "price": {
+        "x": 63.234375,
+        "y": 288.0625,
+        "width": 576,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 440.234375,
+        "y": 333.0625,
+        "width": 199,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "عائلة مع طفلين داخل سيارة على طريق جبلي",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "سياراتناالطريق أجمل مع العائلةالطريق أجمل مع العائلةسيارات حديثة لجميع تنقلاتك.ابتداءً من 300 MAD / يومعرض كل الأسطولخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 375,
+      "height": 844,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "section": {
+        "x": 0,
+        "y": 91.5,
+        "width": 375,
+        "height": 954.125
+      },
+      "card": {
+        "x": 0,
+        "y": 91.5,
+        "width": 375,
+        "height": 954.125
+      },
+      "photo": {
+        "x": 0,
+        "y": 91.5,
+        "width": 375,
+        "height": 468.75
+      },
+      "copy": {
+        "x": 0,
+        "y": 560.25,
+        "width": 375,
+        "height": 485.375
+      },
+      "price": {
+        "x": 20,
+        "y": 800.625,
+        "width": 335,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 845.625,
+        "width": 335,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "A family with two children in a car on a mountain road",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Our vehiclesThe road is better with family.The road is better with family.Modern vehicles for every journey.From 300 MAD / dayView the whole fleet10% off your first booking. For rentals of 7 days or more · Offer valid on our website.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "section": {
+        "x": 0,
+        "y": 92.40625,
+        "width": 390,
+        "height": 930.875
+      },
+      "card": {
+        "x": 0,
+        "y": 92.40625,
+        "width": 390,
+        "height": 930.875
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.40625,
+        "width": 390,
+        "height": 487.5
+      },
+      "copy": {
+        "x": 0,
+        "y": 579.90625,
+        "width": 390,
+        "height": 443.375
+      },
+      "price": {
+        "x": 20,
+        "y": 778.28125,
+        "width": 350,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 823.28125,
+        "width": 350,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "A family with two children in a car on a mountain road",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Our vehiclesThe road is better with family.The road is better with family.Modern vehicles for every journey.From 300 MAD / dayView the whole fleet10% off your first booking. For rentals of 7 days or more · Offer valid on our website.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 430,
+      "height": 844,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "section": {
+        "x": 0,
+        "y": 92.171875,
+        "width": 430,
+        "height": 980.875
+      },
+      "card": {
+        "x": 0,
+        "y": 92.171875,
+        "width": 430,
+        "height": 980.875
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.171875,
+        "width": 430,
+        "height": 537.5
+      },
+      "copy": {
+        "x": 0,
+        "y": 629.671875,
+        "width": 430,
+        "height": 443.375
+      },
+      "price": {
+        "x": 20,
+        "y": 828.046875,
+        "width": 390,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 20,
+        "y": 873.046875,
+        "width": 390,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "A family with two children in a car on a mountain road",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Our vehiclesThe road is better with family.The road is better with family.Modern vehicles for every journey.From 300 MAD / dayView the whole fleet10% off your first booking. For rentals of 7 days or more · Offer valid on our website.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 768,
+      "height": 1000,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "section": {
+        "x": 0,
+        "y": 92.140625,
+        "width": 768,
+        "height": 966.375
+      },
+      "card": {
+        "x": 0,
+        "y": 92.140625,
+        "width": 768,
+        "height": 966.375
+      },
+      "photo": {
+        "x": 0,
+        "y": 92.140625,
+        "width": 768,
+        "height": 512
+      },
+      "copy": {
+        "x": 48,
+        "y": 604.140625,
+        "width": 672,
+        "height": 454.375
+      },
+      "price": {
+        "x": 72,
+        "y": 818.515625,
+        "width": 576,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 72,
+        "y": 863.515625,
+        "width": 220.015625,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "A family with two children in a car on a mountain road",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Our vehiclesThe road is better with family.The road is better with family.Modern vehicles for every journey.From 300 MAD / dayView the whole fleet10% off your first booking. For rentals of 7 days or more · Offer valid on our website.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 1024,
+      "height": 1000,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "section": {
+        "x": 0,
+        "y": 0.15625,
+        "width": 1024,
+        "height": 500.765625
+      },
+      "card": {
+        "x": 0,
+        "y": 0.15625,
+        "width": 1024,
+        "height": 500.765625
+      },
+      "photo": {
+        "x": 0,
+        "y": 0.15625,
+        "width": 524.484375,
+        "height": 500.765625
+      },
+      "copy": {
+        "x": 524.484375,
+        "y": 0.15625,
+        "width": 499.515625,
+        "height": 500.765625
+      },
+      "price": {
+        "x": 558.671875,
+        "y": 231.921875,
+        "width": 431.140625,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 558.671875,
+        "y": 276.921875,
+        "width": 220.015625,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "A family with two children in a car on a mountain road",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Our vehiclesThe road is better with family.The road is better with family.Modern vehicles for every journey.From 300 MAD / dayView the whole fleet10% off your first booking. For rentals of 7 days or more · Offer valid on our website.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    },
+    {
+      "lang": "en",
+      "width": 1440,
+      "height": 1000,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "section": {
+        "x": 0,
+        "y": 0.46875,
+        "width": 1440,
+        "height": 633.59375
+      },
+      "card": {
+        "x": 0,
+        "y": 0.46875,
+        "width": 1440,
+        "height": 633.59375
+      },
+      "photo": {
+        "x": 0,
+        "y": 0.46875,
+        "width": 737.546875,
+        "height": 633.59375
+      },
+      "copy": {
+        "x": 752.765625,
+        "y": 77.375,
+        "width": 672,
+        "height": 479.765625
+      },
+      "price": {
+        "x": 800.765625,
+        "y": 309.140625,
+        "width": 576,
+        "height": 21
+      },
+      "priceLineHeight": 21,
+      "button": {
+        "x": 800.765625,
+        "y": 354.140625,
+        "width": 220.015625,
+        "height": 52
+      },
+      "radius": "0px",
+      "border": "0px",
+      "shadow": "none",
+      "cardBg": "rgba(0, 0, 0, 0)",
+      "background": "rgb(239, 239, 239)",
+      "showroomBg": "rgb(239, 239, 239)",
+      "photoRadius": "0px",
+      "photoFilter": "none",
+      "scrims": 0,
+      "imgAlt": "A family with two children in a car on a mountain road",
+      "imgObjectFit": "cover",
+      "sizes": "(min-width: 1024px) 52vw, 100vw",
+      "headingFont": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "buttonRadius": "12px",
+      "buttonComponent": "button",
+      "buttonHref": "/vehicules",
+      "offerBorders": {
+        "start": "0px",
+        "end": "0px",
+        "top": "1px",
+        "bottom": "1px"
+      },
+      "text": "Our vehiclesThe road is better with family.The road is better with family.Modern vehicles for every journey.From 300 MAD / dayView the whole fleet10% off your first booking. For rentals of 7 days or more · Offer valid on our website.",
+      "samples": [
+        {
+          "class": "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em] text-ink",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "nos-vehicules__title mt-2.5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed",
+          "color": "rgb(98, 94, 104)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 5.5
+        },
+        {
+          "class": "family-price mt-5",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "nos-vehicules__offer mt-6 sm:mt-8",
+          "color": "rgb(23, 23, 23)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 15.59
+        },
+        {
+          "class": "family-offer-percent",
+          "color": "rgb(139, 18, 36)",
+          "bg": "rgb(239, 239, 239)",
+          "contrast": 8.26
+        },
+        {
+          "class": "button",
+          "color": "rgb(255, 255, 255)",
+          "bg": "rgb(139, 18, 36)",
+          "contrast": 9.5
+        }
+      ]
+    }
+  ],
+  "noJS": true,
+  "reducedMotion": true,
+  "enterNavigation": [
+    "fr",
+    "ar",
+    "en"
+  ]
+}

@@ -122,6 +122,7 @@ export interface Dictionary {
     vehiclesSubtitle: string;
     familyJourneyTitle: string;
     familyFleetTitle: string;
+    familyPhotoAlt: string;
     familyJourneySubtitle: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
@@ -1000,6 +1001,7 @@ export const fr: Dictionary = {
     stickyPrice: "À partir de 300 MAD / jour",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
+    familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
     familyFleetTitle: "La route est plus belle en famille.",
     familyJourneyTitle: "La route est plus belle en famille.",
     familyJourneySubtitle: "Votre voiture est prête. Il ne manque que vous.",
@@ -2035,6 +2037,7 @@ export const ar: Dictionary = {
     stickyPrice: "ابتداءً من 300 درهم / يوم",
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",
+    familyPhotoAlt: "عائلة مع طفلين داخل سيارة على طريق جبلي",
     familyFleetTitle: "الطريق أجمل مع العائلة",
     familyJourneyTitle: "الطريق أجمل مع العائلة",
     familyJourneySubtitle: "سيارتكم جاهزة، ولا ينقصها سواكم.",
