@@ -1,0 +1,2641 @@
+{
+  "results": [
+    {
+      "lang": "fr",
+      "width": 360,
+      "scrollWidth": 360,
+      "height": 744.546875,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 126,
+      "lineHeight": 42,
+      "text": "NOS VÉHICULES\n\nLa route est plus belle en famille.\nLa route est plus belle en famille.\n\nDes véhicules modernes pour tous vos déplacements.\n\nÀ partir de\n300 MAD\n/ jour\n\nVoir toute la flotte\n\n-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "cta": "/vehicules",
+      "mediaHeight": 306,
+      "padding": 238.68,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.28s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.35s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.42s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.12s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.2s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.28s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.36s"
+        }
+      ],
+      "minContrast": 8,
+      "lines": [
+        {
+          "text": "Nos véhicules",
+          "color": "rgb(201, 164, 76)",
+          "x": 55,
+          "y": 240.671875,
+          "w": 113.3125,
+          "h": 13,
+          "contrast": 8
+        },
+        {
+          "text": "La",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 263.671875,
+          "w": 46,
+          "h": 46,
+          "contrast": 19.25
+        },
+        {
+          "text": "route",
+          "color": "rgb(255, 255, 255)",
+          "x": 79.328125,
+          "y": 263.671875,
+          "w": 103.6875,
+          "h": 46,
+          "contrast": 19.25
+        },
+        {
+          "text": "est",
+          "color": "rgb(255, 255, 255)",
+          "x": 195.34375,
+          "y": 263.671875,
+          "w": 59.9375,
+          "h": 46,
+          "contrast": 19.64
+        },
+        {
+          "text": "plus",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 305.671875,
+          "w": 81.109375,
+          "h": 46,
+          "contrast": 19.87
+        },
+        {
+          "text": "belle",
+          "color": "rgb(255, 255, 255)",
+          "x": 114.4375,
+          "y": 305.671875,
+          "w": 94.84375,
+          "h": 46,
+          "contrast": 19.87
+        },
+        {
+          "text": "en",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 347.671875,
+          "w": 49.171875,
+          "h": 46,
+          "contrast": 19.87
+        },
+        {
+          "text": "famille.",
+          "color": "rgb(255, 255, 255)",
+          "x": 82.5,
+          "y": 347.671875,
+          "w": 145.03125,
+          "h": 46,
+          "contrast": 19.87
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 405.671875,
+          "w": 250,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 430.046875,
+          "w": 137,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "À partir de",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 496.421875,
+          "w": 64,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 93,
+          "y": 468.421875,
+          "w": 199.921875,
+          "h": 51,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ jour",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 521.421875,
+          "w": 32,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "Voir toute la flotte",
+          "color": "rgb(10, 10, 10)",
+          "x": 84.984375,
+          "y": 580.421875,
+          "w": 126.015625,
+          "h": 19,
+          "contrast": 19.8
+        },
+        {
+          "text": "-10 %",
+          "color": "rgb(201, 164, 76)",
+          "x": 42,
+          "y": 652.921875,
+          "w": 37,
+          "h": 16,
+          "contrast": 8.42
+        },
+        {
+          "text": "sur votre première réservation.",
+          "color": "rgb(255, 255, 255)",
+          "x": 79,
+          "y": 652.921875,
+          "w": 199,
+          "h": 16,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 46.5,
+          "y": 670.796875,
+          "w": 227,
+          "h": 16,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 117.5,
+          "y": 688.671875,
+          "w": 85,
+          "h": 16,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 764.4375,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 126,
+      "lineHeight": 42,
+      "text": "NOS VÉHICULES\n\nLa route est plus belle en famille.\nLa route est plus belle en famille.\n\nDes véhicules modernes pour tous vos déplacements.\n\nÀ partir de\n300 MAD\n/ jour\n\nVoir toute la flotte\n\n-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "cta": "/vehicules",
+      "mediaHeight": 331.5,
+      "padding": 258.57,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.28s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.35s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.42s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.12s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.2s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.28s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.36s"
+        }
+      ],
+      "minContrast": 8,
+      "lines": [
+        {
+          "text": "Nos véhicules",
+          "color": "rgb(201, 164, 76)",
+          "x": 55,
+          "y": 260.5625,
+          "w": 113.3125,
+          "h": 13,
+          "contrast": 8
+        },
+        {
+          "text": "La",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 283.5625,
+          "w": 46,
+          "h": 46,
+          "contrast": 19.25
+        },
+        {
+          "text": "route",
+          "color": "rgb(255, 255, 255)",
+          "x": 79.328125,
+          "y": 283.5625,
+          "w": 103.6875,
+          "h": 46,
+          "contrast": 19.25
+        },
+        {
+          "text": "est",
+          "color": "rgb(255, 255, 255)",
+          "x": 195.34375,
+          "y": 283.5625,
+          "w": 59.9375,
+          "h": 46,
+          "contrast": 19.52
+        },
+        {
+          "text": "plus",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 325.5625,
+          "w": 81.109375,
+          "h": 46,
+          "contrast": 19.76
+        },
+        {
+          "text": "belle",
+          "color": "rgb(255, 255, 255)",
+          "x": 114.4375,
+          "y": 325.5625,
+          "w": 94.84375,
+          "h": 46,
+          "contrast": 19.76
+        },
+        {
+          "text": "en",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 367.5625,
+          "w": 49.171875,
+          "h": 46,
+          "contrast": 19.87
+        },
+        {
+          "text": "famille.",
+          "color": "rgb(255, 255, 255)",
+          "x": 82.5,
+          "y": 367.5625,
+          "w": 145.03125,
+          "h": 46,
+          "contrast": 19.87
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 425.5625,
+          "w": 280,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 449.9375,
+          "w": 107,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "À partir de",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 516.3125,
+          "w": 64,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 93,
+          "y": 488.3125,
+          "w": 199.921875,
+          "h": 51,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ jour",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 541.3125,
+          "w": 32,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "Voir toute la flotte",
+          "color": "rgb(10, 10, 10)",
+          "x": 99.984375,
+          "y": 600.3125,
+          "w": 126.015625,
+          "h": 19,
+          "contrast": 19.8
+        },
+        {
+          "text": "-10 %",
+          "color": "rgb(201, 164, 76)",
+          "x": 57,
+          "y": 672.8125,
+          "w": 37,
+          "h": 16,
+          "contrast": 8.42
+        },
+        {
+          "text": "sur votre première réservation.",
+          "color": "rgb(255, 255, 255)",
+          "x": 94,
+          "y": 672.8125,
+          "w": 199,
+          "h": 16,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 50,
+          "y": 690.6875,
+          "w": 250,
+          "h": 16,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 144,
+          "y": 708.5625,
+          "w": 62,
+          "h": 16,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 707.578125,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 84,
+      "lineHeight": 42,
+      "text": "NOS VÉHICULES\n\nLa route est plus belle en famille.\nLa route est plus belle en famille.\n\nDes véhicules modernes pour tous vos déplacements.\n\nÀ partir de\n300 MAD\n/ jour\n\nVoir toute la flotte\n\n-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "cta": "/vehicules",
+      "mediaHeight": 365.5,
+      "padding": 285.09,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.28s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.35s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.42s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.12s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.2s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.28s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.36s"
+        }
+      ],
+      "minContrast": 7.96,
+      "lines": [
+        {
+          "text": "Nos véhicules",
+          "color": "rgb(201, 164, 76)",
+          "x": 55,
+          "y": 287.078125,
+          "w": 113.3125,
+          "h": 13,
+          "contrast": 7.96
+        },
+        {
+          "text": "La",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 310.078125,
+          "w": 46,
+          "h": 46,
+          "contrast": 19.22
+        },
+        {
+          "text": "route",
+          "color": "rgb(255, 255, 255)",
+          "x": 79.328125,
+          "y": 310.078125,
+          "w": 103.6875,
+          "h": 46,
+          "contrast": 19.25
+        },
+        {
+          "text": "est",
+          "color": "rgb(255, 255, 255)",
+          "x": 195.34375,
+          "y": 310.078125,
+          "w": 59.9375,
+          "h": 46,
+          "contrast": 19.52
+        },
+        {
+          "text": "plus",
+          "color": "rgb(255, 255, 255)",
+          "x": 267.609375,
+          "y": 310.078125,
+          "w": 81.109375,
+          "h": 46,
+          "contrast": 19.58
+        },
+        {
+          "text": "belle",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 352.078125,
+          "w": 94.84375,
+          "h": 46,
+          "contrast": 19.76
+        },
+        {
+          "text": "en",
+          "color": "rgb(255, 255, 255)",
+          "x": 128.171875,
+          "y": 352.078125,
+          "w": 49.171875,
+          "h": 46,
+          "contrast": 19.76
+        },
+        {
+          "text": "famille.",
+          "color": "rgb(255, 255, 255)",
+          "x": 189.671875,
+          "y": 352.078125,
+          "w": 145.03125,
+          "h": 46,
+          "contrast": 19.76
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 410.078125,
+          "w": 250,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 434.453125,
+          "w": 137,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "À partir de",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 500.828125,
+          "w": 64,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 93,
+          "y": 472.828125,
+          "w": 199.921875,
+          "h": 51,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ jour",
+          "color": "rgb(209, 209, 209)",
+          "x": 300.921875,
+          "y": 500.828125,
+          "w": 32,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "Voir toute la flotte",
+          "color": "rgb(10, 10, 10)",
+          "x": 119.984375,
+          "y": 561.328125,
+          "w": 126.015625,
+          "h": 19,
+          "contrast": 19.8
+        },
+        {
+          "text": "-10 %",
+          "color": "rgb(201, 164, 76)",
+          "x": 41.5,
+          "y": 633.828125,
+          "w": 37,
+          "h": 16,
+          "contrast": 8.42
+        },
+        {
+          "text": "sur votre première réservation.",
+          "color": "rgb(255, 255, 255)",
+          "x": 78.5,
+          "y": 633.828125,
+          "w": 199,
+          "h": 16,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 280.5,
+          "y": 633.828125,
+          "w": 68,
+          "h": 16,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 73,
+          "y": 651.703125,
+          "w": 244,
+          "h": 16,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 748.421875,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 84,
+      "lineHeight": 42,
+      "text": "NOS VÉHICULES\n\nLa route est plus belle en famille.\nLa route est plus belle en famille.\n\nDes véhicules modernes pour tous vos déplacements.\n\nÀ partir de\n300 MAD\n/ jour\n\nVoir toute la flotte\n\n-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "cta": "/vehicules",
+      "mediaHeight": 460,
+      "padding": 358.8,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.28s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.35s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.42s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.12s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.2s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.28s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.36s"
+        }
+      ],
+      "minContrast": 7.83,
+      "lines": [
+        {
+          "text": "Nos véhicules",
+          "color": "rgb(201, 164, 76)",
+          "x": 55,
+          "y": 360.796875,
+          "w": 113.3125,
+          "h": 13,
+          "contrast": 7.83
+        },
+        {
+          "text": "La",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 383.796875,
+          "w": 46,
+          "h": 46,
+          "contrast": 18.97
+        },
+        {
+          "text": "route",
+          "color": "rgb(255, 255, 255)",
+          "x": 79.328125,
+          "y": 383.796875,
+          "w": 103.6875,
+          "h": 46,
+          "contrast": 19.12
+        },
+        {
+          "text": "est",
+          "color": "rgb(255, 255, 255)",
+          "x": 195.34375,
+          "y": 383.796875,
+          "w": 59.9375,
+          "h": 46,
+          "contrast": 19.12
+        },
+        {
+          "text": "plus",
+          "color": "rgb(255, 255, 255)",
+          "x": 267.609375,
+          "y": 383.796875,
+          "w": 81.109375,
+          "h": 46,
+          "contrast": 19.12
+        },
+        {
+          "text": "belle",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 425.796875,
+          "w": 94.84375,
+          "h": 46,
+          "contrast": 19.61
+        },
+        {
+          "text": "en",
+          "color": "rgb(255, 255, 255)",
+          "x": 128.171875,
+          "y": 425.796875,
+          "w": 49.171875,
+          "h": 46,
+          "contrast": 19.52
+        },
+        {
+          "text": "famille.",
+          "color": "rgb(255, 255, 255)",
+          "x": 189.671875,
+          "y": 425.796875,
+          "w": 145.03125,
+          "h": 46,
+          "contrast": 19.64
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 483.796875,
+          "w": 391,
+          "h": 19,
+          "contrast": 13.01
+        },
+        {
+          "text": "À partir de",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 550.171875,
+          "w": 64,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 93,
+          "y": 522.171875,
+          "w": 199.921875,
+          "h": 51,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ jour",
+          "color": "rgb(209, 209, 209)",
+          "x": 300.921875,
+          "y": 550.171875,
+          "w": 32,
+          "h": 16,
+          "contrast": 13.01
+        },
+        {
+          "text": "Voir toute la flotte",
+          "color": "rgb(10, 10, 10)",
+          "x": 46,
+          "y": 610.671875,
+          "w": 126.015625,
+          "h": 19,
+          "contrast": 19.8
+        },
+        {
+          "text": "-10 %",
+          "color": "rgb(201, 164, 76)",
+          "x": 54.5,
+          "y": 692.171875,
+          "w": 40,
+          "h": 17,
+          "contrast": 8.42
+        },
+        {
+          "text": "sur votre première réservation.",
+          "color": "rgb(255, 255, 255)",
+          "x": 94.5,
+          "y": 692.171875,
+          "w": 220,
+          "h": 17,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 318.5,
+          "y": 692.171875,
+          "w": 347,
+          "h": 17,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 640,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 84,
+      "lineHeight": 42,
+      "text": "NOS VÉHICULES\n\nLa route est plus belle en famille.\nLa route est plus belle en famille.\n\nDes véhicules modernes pour tous vos déplacements.\n\nÀ partir de\n300 MAD\n/ jour\n\nVoir toute la flotte\n\n-10 % sur votre première réservation. Dès 7 jours de location · Offre valable sur notre site.",
+      "cta": "/vehicules",
+      "mediaHeight": 638,
+      "padding": 80,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.28s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.35s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.42s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.12s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.2s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.28s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.36s"
+        }
+      ],
+      "minContrast": 8.16,
+      "lines": [
+        {
+          "text": "Nos véhicules",
+          "color": "rgb(201, 164, 76)",
+          "x": 55,
+          "y": 231.734375,
+          "w": 128.203125,
+          "h": 15,
+          "contrast": 8.16
+        },
+        {
+          "text": "La",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 256.125,
+          "w": 46,
+          "h": 46,
+          "contrast": 19.39
+        },
+        {
+          "text": "route",
+          "color": "rgb(255, 255, 255)",
+          "x": 79.328125,
+          "y": 256.125,
+          "w": 103.6875,
+          "h": 46,
+          "contrast": 19.25
+        },
+        {
+          "text": "est",
+          "color": "rgb(255, 255, 255)",
+          "x": 195.34375,
+          "y": 256.125,
+          "w": 59.9375,
+          "h": 46,
+          "contrast": 19.13
+        },
+        {
+          "text": "plus",
+          "color": "rgb(255, 255, 255)",
+          "x": 267.609375,
+          "y": 256.125,
+          "w": 81.109375,
+          "h": 46,
+          "contrast": 19.36
+        },
+        {
+          "text": "belle",
+          "color": "rgb(255, 255, 255)",
+          "x": 21,
+          "y": 298.125,
+          "w": 94.84375,
+          "h": 46,
+          "contrast": 19.39
+        },
+        {
+          "text": "en",
+          "color": "rgb(255, 255, 255)",
+          "x": 128.171875,
+          "y": 298.125,
+          "w": 49.171875,
+          "h": 46,
+          "contrast": 19.26
+        },
+        {
+          "text": "famille.",
+          "color": "rgb(255, 255, 255)",
+          "x": 189.671875,
+          "y": 298.125,
+          "w": 145.03125,
+          "h": 46,
+          "contrast": 19.13
+        },
+        {
+          "text": "Des véhicules modernes pour tous vos déplacements.",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 356.125,
+          "w": 391,
+          "h": 19,
+          "contrast": 12.43
+        },
+        {
+          "text": "À partir de",
+          "color": "rgb(209, 209, 209)",
+          "x": 21,
+          "y": 422.5,
+          "w": 64,
+          "h": 16,
+          "contrast": 12.78
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 93,
+          "y": 394.5,
+          "w": 199.921875,
+          "h": 51,
+          "contrast": 8.27
+        },
+        {
+          "text": "/ jour",
+          "color": "rgb(209, 209, 209)",
+          "x": 300.921875,
+          "y": 422.5,
+          "w": 32,
+          "h": 16,
+          "contrast": 12.76
+        },
+        {
+          "text": "Voir toute la flotte",
+          "color": "rgb(10, 10, 10)",
+          "x": 46,
+          "y": 483,
+          "w": 126.015625,
+          "h": 19,
+          "contrast": 19.8
+        },
+        {
+          "text": "-10 %",
+          "color": "rgb(201, 164, 76)",
+          "x": 48.5,
+          "y": 564.5,
+          "w": 40,
+          "h": 17,
+          "contrast": 8.42
+        },
+        {
+          "text": "sur votre première réservation.",
+          "color": "rgb(255, 255, 255)",
+          "x": 88.5,
+          "y": 564.5,
+          "w": 220,
+          "h": 17,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 312.5,
+          "y": 564.5,
+          "w": 161,
+          "h": 17,
+          "contrast": 19.87
+        },
+        {
+          "text": "Dès 7 jours de location · Offre valable sur notre site.",
+          "color": "rgb(255, 255, 255)",
+          "x": 170,
+          "y": 583.75,
+          "w": 182,
+          "h": 17,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 360,
+      "scrollWidth": 360,
+      "height": 638.984375,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 84,
+      "lineHeight": 42,
+      "text": "سياراتنا\n\nالطريق أجمل مع العائلة\nالطريق أجمل مع العائلة\n\nسيارات حديثة لجميع تنقلاتك.\n\nابتداءً من\n300 MAD\n/ يوم\n\nعرض كل الأسطول\n\nخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "cta": "/vehicules",
+      "mediaHeight": 306,
+      "padding": 238.68,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.91s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.99s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.07s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.15s"
+        }
+      ],
+      "minContrast": 8.12,
+      "lines": [
+        {
+          "text": "سياراتنا",
+          "color": "rgb(201, 164, 76)",
+          "x": 217,
+          "y": 241.671875,
+          "w": 48,
+          "h": 13,
+          "contrast": 8.12
+        },
+        {
+          "text": "الطريق",
+          "color": "rgb(255, 255, 255)",
+          "x": 182,
+          "y": 268.859375,
+          "w": 117,
+          "h": 40,
+          "contrast": 19.52
+        },
+        {
+          "text": "أجمل",
+          "color": "rgb(255, 255, 255)",
+          "x": 85,
+          "y": 268.859375,
+          "w": 87,
+          "h": 40,
+          "contrast": 19.39
+        },
+        {
+          "text": "مع",
+          "color": "rgb(255, 255, 255)",
+          "x": 249,
+          "y": 310.859375,
+          "w": 50,
+          "h": 40,
+          "contrast": 19.87
+        },
+        {
+          "text": "العائلة",
+          "color": "rgb(255, 255, 255)",
+          "x": 132,
+          "y": 310.859375,
+          "w": 107,
+          "h": 40,
+          "contrast": 19.87
+        },
+        {
+          "text": "سيارات حديثة لجميع تنقلاتك.",
+          "color": "rgb(209, 209, 209)",
+          "x": 114,
+          "y": 367.859375,
+          "w": 185,
+          "h": 15,
+          "contrast": 13.01
+        },
+        {
+          "text": "ابتداءً من",
+          "color": "rgb(209, 209, 209)",
+          "x": 246,
+          "y": 428.234375,
+          "w": 53,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 71,
+          "y": 408.234375,
+          "w": 86,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 157,
+          "y": 408.234375,
+          "w": 11,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 168,
+          "y": 408.234375,
+          "w": 70,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ يوم",
+          "color": "rgb(209, 209, 209)",
+          "x": 37,
+          "y": 428.234375,
+          "w": 26,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "عرض كل الأسطول",
+          "color": "rgb(10, 10, 10)",
+          "x": 109.5,
+          "y": 494.734375,
+          "w": 125,
+          "h": 15,
+          "contrast": 19.8
+        },
+        {
+          "text": "خصم",
+          "color": "rgb(255, 255, 255)",
+          "x": 243.5,
+          "y": 567.234375,
+          "w": 34,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 221.5,
+          "y": 567.234375,
+          "w": 10,
+          "h": 13,
+          "contrast": 8.42
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 231.5,
+          "y": 567.234375,
+          "w": 12,
+          "h": 13,
+          "contrast": 8.42
+        },
+        {
+          "text": "على حجزك الأول.",
+          "color": "rgb(255, 255, 255)",
+          "x": 124.5,
+          "y": 567.234375,
+          "w": 97,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 42.5,
+          "y": 567.234375,
+          "w": 22,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 64.5,
+          "y": 567.234375,
+          "w": 6,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 70.5,
+          "y": 567.234375,
+          "w": 51,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 78,
+          "y": 585.109375,
+          "w": 164,
+          "h": 13,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 658.875,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 84,
+      "lineHeight": 42,
+      "text": "سياراتنا\n\nالطريق أجمل مع العائلة\nالطريق أجمل مع العائلة\n\nسيارات حديثة لجميع تنقلاتك.\n\nابتداءً من\n300 MAD\n/ يوم\n\nعرض كل الأسطول\n\nخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "cta": "/vehicules",
+      "mediaHeight": 331.5,
+      "padding": 258.57,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.91s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.99s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.07s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.15s"
+        }
+      ],
+      "minContrast": 8.18,
+      "lines": [
+        {
+          "text": "سياراتنا",
+          "color": "rgb(201, 164, 76)",
+          "x": 247,
+          "y": 261.5625,
+          "w": 48,
+          "h": 13,
+          "contrast": 8.18
+        },
+        {
+          "text": "الطريق",
+          "color": "rgb(255, 255, 255)",
+          "x": 212,
+          "y": 288.75,
+          "w": 117,
+          "h": 40,
+          "contrast": 19.64
+        },
+        {
+          "text": "أجمل",
+          "color": "rgb(255, 255, 255)",
+          "x": 115,
+          "y": 288.75,
+          "w": 87,
+          "h": 40,
+          "contrast": 19.39
+        },
+        {
+          "text": "مع",
+          "color": "rgb(255, 255, 255)",
+          "x": 279,
+          "y": 330.75,
+          "w": 50,
+          "h": 40,
+          "contrast": 19.87
+        },
+        {
+          "text": "العائلة",
+          "color": "rgb(255, 255, 255)",
+          "x": 162,
+          "y": 330.75,
+          "w": 107,
+          "h": 40,
+          "contrast": 19.87
+        },
+        {
+          "text": "سيارات حديثة لجميع تنقلاتك.",
+          "color": "rgb(209, 209, 209)",
+          "x": 144,
+          "y": 387.75,
+          "w": 185,
+          "h": 15,
+          "contrast": 13.01
+        },
+        {
+          "text": "ابتداءً من",
+          "color": "rgb(209, 209, 209)",
+          "x": 276,
+          "y": 448.125,
+          "w": 53,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 101,
+          "y": 428.125,
+          "w": 86,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 187,
+          "y": 428.125,
+          "w": 11,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 198,
+          "y": 428.125,
+          "w": 70,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ يوم",
+          "color": "rgb(209, 209, 209)",
+          "x": 67,
+          "y": 448.125,
+          "w": 26,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "عرض كل الأسطول",
+          "color": "rgb(10, 10, 10)",
+          "x": 124.5,
+          "y": 514.625,
+          "w": 125,
+          "h": 15,
+          "contrast": 19.8
+        },
+        {
+          "text": "خصم",
+          "color": "rgb(255, 255, 255)",
+          "x": 275,
+          "y": 587.125,
+          "w": 34,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 253,
+          "y": 587.125,
+          "w": 10,
+          "h": 13,
+          "contrast": 8.42
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 263,
+          "y": 587.125,
+          "w": 12,
+          "h": 13,
+          "contrast": 8.42
+        },
+        {
+          "text": "على حجزك الأول.",
+          "color": "rgb(255, 255, 255)",
+          "x": 156,
+          "y": 587.125,
+          "w": 97,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 41,
+          "y": 587.125,
+          "w": 55,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 96,
+          "y": 587.125,
+          "w": 6,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 102,
+          "y": 587.125,
+          "w": 51,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 109.5,
+          "y": 605,
+          "w": 131,
+          "h": 13,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 430,
+      "scrollWidth": 430,
+      "height": 685.390625,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 84,
+      "lineHeight": 42,
+      "text": "سياراتنا\n\nالطريق أجمل مع العائلة\nالطريق أجمل مع العائلة\n\nسيارات حديثة لجميع تنقلاتك.\n\nابتداءً من\n300 MAD\n/ يوم\n\nعرض كل الأسطول\n\nخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "cta": "/vehicules",
+      "mediaHeight": 365.5,
+      "padding": 285.09,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.91s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.99s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.07s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.15s"
+        }
+      ],
+      "minContrast": 8.23,
+      "lines": [
+        {
+          "text": "سياراتنا",
+          "color": "rgb(201, 164, 76)",
+          "x": 287,
+          "y": 288.078125,
+          "w": 48,
+          "h": 13,
+          "contrast": 8.23
+        },
+        {
+          "text": "الطريق",
+          "color": "rgb(255, 255, 255)",
+          "x": 252,
+          "y": 315.265625,
+          "w": 117,
+          "h": 40,
+          "contrast": 19.64
+        },
+        {
+          "text": "أجمل",
+          "color": "rgb(255, 255, 255)",
+          "x": 155,
+          "y": 315.265625,
+          "w": 87,
+          "h": 40,
+          "contrast": 19.36
+        },
+        {
+          "text": "مع",
+          "color": "rgb(255, 255, 255)",
+          "x": 319,
+          "y": 357.265625,
+          "w": 50,
+          "h": 40,
+          "contrast": 19.76
+        },
+        {
+          "text": "العائلة",
+          "color": "rgb(255, 255, 255)",
+          "x": 202,
+          "y": 357.265625,
+          "w": 107,
+          "h": 40,
+          "contrast": 19.76
+        },
+        {
+          "text": "سيارات حديثة لجميع تنقلاتك.",
+          "color": "rgb(209, 209, 209)",
+          "x": 184,
+          "y": 414.265625,
+          "w": 185,
+          "h": 15,
+          "contrast": 13.01
+        },
+        {
+          "text": "ابتداءً من",
+          "color": "rgb(209, 209, 209)",
+          "x": 316,
+          "y": 474.640625,
+          "w": 53,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 141,
+          "y": 454.640625,
+          "w": 86,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 227,
+          "y": 454.640625,
+          "w": 11,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 238,
+          "y": 454.640625,
+          "w": 70,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ يوم",
+          "color": "rgb(209, 209, 209)",
+          "x": 107,
+          "y": 474.640625,
+          "w": 26,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "عرض كل الأسطول",
+          "color": "rgb(10, 10, 10)",
+          "x": 144.5,
+          "y": 541.140625,
+          "w": 125,
+          "h": 15,
+          "contrast": 19.8
+        },
+        {
+          "text": "خصم",
+          "color": "rgb(255, 255, 255)",
+          "x": 315.5,
+          "y": 613.640625,
+          "w": 34,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 293.5,
+          "y": 613.640625,
+          "w": 10,
+          "h": 13,
+          "contrast": 8.42
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 303.5,
+          "y": 613.640625,
+          "w": 12,
+          "h": 13,
+          "contrast": 8.42
+        },
+        {
+          "text": "على حجزك الأول.",
+          "color": "rgb(255, 255, 255)",
+          "x": 196.5,
+          "y": 613.640625,
+          "w": 97,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 40.5,
+          "y": 613.640625,
+          "w": 96,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 136.5,
+          "y": 613.640625,
+          "w": 6,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 142.5,
+          "y": 613.640625,
+          "w": 51,
+          "h": 13,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 150,
+          "y": 631.515625,
+          "w": 90,
+          "h": 13,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 708.609375,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 42,
+      "lineHeight": 42,
+      "text": "سياراتنا\n\nالطريق أجمل مع العائلة\nالطريق أجمل مع العائلة\n\nسيارات حديثة لجميع تنقلاتك.\n\nابتداءً من\n300 MAD\n/ يوم\n\nعرض كل الأسطول\n\nخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "cta": "/vehicules",
+      "mediaHeight": 460,
+      "padding": 358.8,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.91s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.99s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.07s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.15s"
+        }
+      ],
+      "minContrast": 8.22,
+      "lines": [
+        {
+          "text": "سياراتنا",
+          "color": "rgb(201, 164, 76)",
+          "x": 617,
+          "y": 361.796875,
+          "w": 48,
+          "h": 13,
+          "contrast": 8.22
+        },
+        {
+          "text": "الطريق",
+          "color": "rgb(255, 255, 255)",
+          "x": 582,
+          "y": 388.984375,
+          "w": 117,
+          "h": 40,
+          "contrast": 19.61
+        },
+        {
+          "text": "أجمل",
+          "color": "rgb(255, 255, 255)",
+          "x": 485,
+          "y": 388.984375,
+          "w": 87,
+          "h": 40,
+          "contrast": 19.62
+        },
+        {
+          "text": "مع",
+          "color": "rgb(255, 255, 255)",
+          "x": 425,
+          "y": 388.984375,
+          "w": 50,
+          "h": 40,
+          "contrast": 19.49
+        },
+        {
+          "text": "العائلة",
+          "color": "rgb(255, 255, 255)",
+          "x": 308,
+          "y": 388.984375,
+          "w": 107,
+          "h": 40,
+          "contrast": 19.25
+        },
+        {
+          "text": "سيارات حديثة لجميع تنقلاتك.",
+          "color": "rgb(209, 209, 209)",
+          "x": 514,
+          "y": 445.984375,
+          "w": 185,
+          "h": 15,
+          "contrast": 12.94
+        },
+        {
+          "text": "ابتداءً من",
+          "color": "rgb(209, 209, 209)",
+          "x": 646,
+          "y": 506.359375,
+          "w": 53,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 471,
+          "y": 486.359375,
+          "w": 86,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 557,
+          "y": 486.359375,
+          "w": 11,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 568,
+          "y": 486.359375,
+          "w": 70,
+          "h": 44,
+          "contrast": 8.42
+        },
+        {
+          "text": "/ يوم",
+          "color": "rgb(209, 209, 209)",
+          "x": 437,
+          "y": 506.359375,
+          "w": 26,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "عرض كل الأسطول",
+          "color": "rgb(10, 10, 10)",
+          "x": 549,
+          "y": 572.859375,
+          "w": 125,
+          "h": 15,
+          "contrast": 19.8
+        },
+        {
+          "text": "خصم",
+          "color": "rgb(255, 255, 255)",
+          "x": 539.5,
+          "y": 653.359375,
+          "w": 35,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 515.5,
+          "y": 653.359375,
+          "w": 11,
+          "h": 14,
+          "contrast": 8.42
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 526.5,
+          "y": 653.359375,
+          "w": 13,
+          "h": 14,
+          "contrast": 8.42
+        },
+        {
+          "text": "على حجزك الأول.",
+          "color": "rgb(255, 255, 255)",
+          "x": 412.5,
+          "y": 653.359375,
+          "w": 103,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 145.5,
+          "y": 653.359375,
+          "w": 203,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 348.5,
+          "y": 653.359375,
+          "w": 6,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 354.5,
+          "y": 653.359375,
+          "w": 55,
+          "h": 14,
+          "contrast": 19.87
+        }
+      ]
+    },
+    {
+      "lang": "ar",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 640,
+      "background": "rgb(239, 239, 239)",
+      "showroom": "rgb(239, 239, 239)",
+      "title": 42,
+      "lineHeight": 42,
+      "text": "سياراتنا\n\nالطريق أجمل مع العائلة\nالطريق أجمل مع العائلة\n\nسيارات حديثة لجميع تنقلاتك.\n\nابتداءً من\n300 MAD\n/ يوم\n\nعرض كل الأسطول\n\nخصم 10% على حجزك الأول. ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+      "cta": "/vehicules",
+      "mediaHeight": 638,
+      "padding": 80,
+      "animations": [
+        {
+          "name": "family-show",
+          "duration": "0.5s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-parallax",
+          "duration": "auto",
+          "delay": "0s"
+        },
+        {
+          "name": "family-settle",
+          "duration": "1.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-show",
+          "duration": "0.3s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-rule",
+          "duration": "0.4s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.07s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.14s"
+        },
+        {
+          "name": "family-word",
+          "duration": "0.7s",
+          "delay": "0.21s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.91s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "0.99s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.07s"
+        },
+        {
+          "name": "family-rise",
+          "duration": "0.32s",
+          "delay": "1.15s"
+        }
+      ],
+      "minContrast": 8.22,
+      "lines": [
+        {
+          "text": "سياراتنا",
+          "color": "rgb(201, 164, 76)",
+          "x": 1246,
+          "y": 293.984375,
+          "w": 43,
+          "h": 12,
+          "contrast": 8.22
+        },
+        {
+          "text": "الطريق",
+          "color": "rgb(255, 255, 255)",
+          "x": 1206,
+          "y": 320.375,
+          "w": 117,
+          "h": 40,
+          "contrast": 19.36
+        },
+        {
+          "text": "أجمل",
+          "color": "rgb(255, 255, 255)",
+          "x": 1109,
+          "y": 320.375,
+          "w": 87,
+          "h": 40,
+          "contrast": 19.13
+        },
+        {
+          "text": "مع",
+          "color": "rgb(255, 255, 255)",
+          "x": 1049,
+          "y": 320.375,
+          "w": 50,
+          "h": 40,
+          "contrast": 19.23
+        },
+        {
+          "text": "العائلة",
+          "color": "rgb(255, 255, 255)",
+          "x": 932,
+          "y": 320.375,
+          "w": 107,
+          "h": 40,
+          "contrast": 19.46
+        },
+        {
+          "text": "سيارات حديثة لجميع تنقلاتك.",
+          "color": "rgb(209, 209, 209)",
+          "x": 1138,
+          "y": 377.375,
+          "w": 185,
+          "h": 15,
+          "contrast": 12.87
+        },
+        {
+          "text": "ابتداءً من",
+          "color": "rgb(209, 209, 209)",
+          "x": 1270,
+          "y": 437.75,
+          "w": 53,
+          "h": 13,
+          "contrast": 13.01
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 1095,
+          "y": 417.75,
+          "w": 86,
+          "h": 44,
+          "contrast": 8.36
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 1181,
+          "y": 417.75,
+          "w": 11,
+          "h": 44,
+          "contrast": 8.36
+        },
+        {
+          "text": "300 MAD",
+          "color": "rgb(201, 164, 76)",
+          "x": 1192,
+          "y": 417.75,
+          "w": 70,
+          "h": 44,
+          "contrast": 8.36
+        },
+        {
+          "text": "/ يوم",
+          "color": "rgb(209, 209, 209)",
+          "x": 1061,
+          "y": 437.75,
+          "w": 26,
+          "h": 13,
+          "contrast": 12.94
+        },
+        {
+          "text": "عرض كل الأسطول",
+          "color": "rgb(10, 10, 10)",
+          "x": 1173,
+          "y": 504.25,
+          "w": 125,
+          "h": 15,
+          "contrast": 19.8
+        },
+        {
+          "text": "خصم",
+          "color": "rgb(255, 255, 255)",
+          "x": 1262.5,
+          "y": 584.75,
+          "w": 35,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 1238.5,
+          "y": 584.75,
+          "w": 11,
+          "h": 14,
+          "contrast": 8.42
+        },
+        {
+          "text": "10%",
+          "color": "rgb(201, 164, 76)",
+          "x": 1249.5,
+          "y": 584.75,
+          "w": 13,
+          "h": 14,
+          "contrast": 8.42
+        },
+        {
+          "text": "على حجزك الأول.",
+          "color": "rgb(255, 255, 255)",
+          "x": 1135.5,
+          "y": 584.75,
+          "w": 103,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 868.5,
+          "y": 584.75,
+          "w": 203,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 1071.5,
+          "y": 584.75,
+          "w": 6,
+          "h": 14,
+          "contrast": 19.87
+        },
+        {
+          "text": "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+          "color": "rgb(255, 255, 255)",
+          "x": 1077.5,
+          "y": 584.75,
+          "w": 55,
+          "h": 14,
+          "contrast": 19.87
+        }
+      ]
+    }
+  ],
+  "reducedMotion": {
+    "duration": "0.4s",
+    "transforms": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  },
+  "frameDiffs": [
+    {
+      "lang": "fr",
+      "pixels": 306867,
+      "maxRGBDelta": 241,
+      "total": 329160
+    },
+    {
+      "lang": "ar",
+      "pixels": 306452,
+      "maxRGBDelta": 245,
+      "total": 329160
+    }
+  ],
+  "noJS": true,
+  "observerFallback": true
+}

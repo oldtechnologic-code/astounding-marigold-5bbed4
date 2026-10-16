@@ -121,6 +121,7 @@ export interface Dictionary {
     vehiclesTitle: string;
     vehiclesSubtitle: string;
     familyJourneyTitle: string;
+    familyFleetTitle: string;
     familyJourneySubtitle: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
@@ -999,10 +1000,11 @@ export const fr: Dictionary = {
     stickyPrice: "À partir de 300 MAD / jour",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
+    familyFleetTitle: "La route est plus belle en famille.",
     familyJourneyTitle: "La route est plus belle en famille.",
     familyJourneySubtitle: "Votre voiture est prête. Il ne manque que vous.",
     vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
-    vehiclesSubtitle: "Véhicules récents, préparés et contrôlés avant chaque départ\u202F. Assistance 7j/7\u202F.",
+    vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoTitle: "Notre flotte",
     offerTitle: "-10 % sur votre première réservation.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
@@ -2033,10 +2035,11 @@ export const ar: Dictionary = {
     stickyPrice: "ابتداءً من 300 درهم / يوم",
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",
+    familyFleetTitle: "الطريق أجمل مع العائلة",
     familyJourneyTitle: "الطريق أجمل مع العائلة",
     familyJourneySubtitle: "سيارتكم جاهزة، ولا ينقصها سواكم.",
     vehiclesTitle: "كل رحلة تستحق ابتسامة.",
-    vehiclesSubtitle: "سيارات حديثة مفحوصة قبل كل تأجير. مساعدة عبر واتساب 7/7.",
+    vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoTitle: "أسطولنا",
     offerTitle: "خصم 10% على حجزك الأول.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",

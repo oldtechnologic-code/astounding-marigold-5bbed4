@@ -981,7 +981,7 @@ export function SignatureSection() {
         </div>
       </section>
 
-      <FamilyJourneys />
+      <FamilyJourneys price={FLEET_FROM_PRICE} />
     </>
   );
 }
