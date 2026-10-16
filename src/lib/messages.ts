@@ -120,14 +120,6 @@ export interface Dictionary {
     /** Texte alternatif de la photo de fond (famille en voiture). */
     vehiclesPhotoAlt: string;
     vehiclesPhotoTitle: string;
-    /** Textes superposés sur la photo de la Peugeot 208 2026. */
-    selectionPhotoOverlay: {
-      brandPrefix: string;
-      brandAccent: string;
-      brandSuffix: string;
-      slogan: string;
-      proofs: string[];
-    };
     offerTitle: string;
     offerTerms: string;
     /** Cadre de présentation de la flotte (photo des véhicules 2026). */
@@ -795,7 +787,12 @@ export interface Dictionary {
     ratingAria: string;
     ratingCount: string;
     selectionKicker: string;
+    /** Titre de la capsule (fenêtre parallaxe) — majuscules LTR, pas de
+        point final en arabe. */
+    selectionTitle: string;
     selectionAlt: string;
+    /** aria-label du bouton rond de la capsule. */
+    selectionMoreAria: string;
     fromPricePerDay: string;
     hoursValue: string;
   };
@@ -1002,17 +999,6 @@ export const fr: Dictionary = {
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoAlt: "Famille souriante en voiture sur une route de montagne",
     vehiclesPhotoTitle: "Notre flotte",
-    selectionPhotoOverlay: {
-      brandPrefix: "AHMED",
-      brandAccent: "RED",
-      brandSuffix: "CARS",
-      slogan: "Des voitures soignées. Un service irréprochable.",
-      proofs: [
-        "Prix TTC affichés d'avance",
-        "Annulation gratuite 24 h",
-        "Assistance WhatsApp 7j/7",
-      ],
-    },
     offerTitle: "-10 % sur votre première réservation.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
     fleetCardPerDay: "/ jour",
@@ -1795,7 +1781,9 @@ export const fr: Dictionary = {
     ratingAria: "Note de 4,8 sur 5, plus de 250 avis",
     ratingCount: "250+ avis",
     selectionKicker: "NOTRE SÉLECTION",
+    selectionTitle: "Peugeot 208 2026.",
     selectionAlt: "Peugeot 208 2026 noire, vue de profil",
+    selectionMoreAria: "En savoir plus sur la Peugeot 208 2026",
     fromPricePerDay: "À partir de {price} MAD / jour",
     hoursValue: "8h – 20h",
   },
@@ -2043,17 +2031,6 @@ export const ar: Dictionary = {
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoAlt: "عائلة مبتسمة في سيارة على طريق جبلي",
     vehiclesPhotoTitle: "أسطولنا",
-    selectionPhotoOverlay: {
-      brandPrefix: "أحمد",
-      brandAccent: "RED",
-      brandSuffix: "كارز",
-      slogan: "سيارات مُعتنى بها. خدمة لا تشوبها شائبة.",
-      proofs: [
-        "الأسعار شاملة الضريبة ومعلنة مسبقًا",
-        "إلغاء مجاني خلال 24 ساعة",
-        "مساعدة عبر واتساب 7 أيام في الأسبوع",
-      ],
-    },
     offerTitle: "خصم 10% على حجزك الأول.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
     fleetCardPerDay: "/ يوم",
@@ -2822,7 +2799,9 @@ export const ar: Dictionary = {
     ratingAria: "تقييم 4.8 من 5، أكثر من 250 تقييماً",
     ratingCount: "250+ تقييم",
     selectionKicker: "اختيارنا",
+    selectionTitle: "بيجو 208 موديل 2026",
     selectionAlt: "بيجو 208 موديل 2026 سوداء، منظر جانبي",
+    selectionMoreAria: "اكتشف المزيد عن بيجو 208 موديل 2026",
     fromPricePerDay: "ابتداءً من {price} درهم / يوم",
     hoursValue: "8:00 – 20:00",
   },

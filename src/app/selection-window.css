@@ -1,0 +1,226 @@
+/* ============================================================
+   Section « Notre sélection » — FENÊTRE PARALLAXE (Peugeot 208)
+   ------------------------------------------------------------
+   La carte EST la fenêtre : ratio 358/300, rayon 28 px, fond
+   #c6c5c0, largeur 100 % du conteneur (marges des sections
+   voisines), centrée et bornée à 560 px sur ≥768 px.
+   Le wrapper « pan » (ratio 358/482 = affiche 402 + sol 80)
+   glisse verticalement de 0 à -37.76 % de SA HAUTEUR au scroll
+   (vue triptyque → vue de profil, le sol prolongé passe
+   derrière la capsule) — le pourcentage est relatif au pan,
+   donc identique à toutes les largeurs.
+   Animation : @keyframes + animation-timeline: view() (démarre
+   quand la carte entre par le bas de l'écran, finit quand elle
+   approche du centre) ; sinon fallback IntersectionObserver +
+   rAF dans le composant (pose --ns-p). prefers-reduced-motion :
+   pas d'animation, position fixe à mi-parcours (-18.88 %).
+   will-change: transform UNIQUEMENT sur le pan.
+   RTL : propriétés logiques (pastille à droite, bouton à
+   gauche, texte aligné), flèche miroitée par `.rtl-flip`,
+   police arabe via `--font-heading` (redirigée par les
+   globales), interlettre neutralisé par les globales.
+   ============================================================ */
+
+/* --- Fenêtre (la carte) --- */
+.ns-window {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 358 / 300;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: #c6c5c0;
+}
+
+/* --- Pan : l'unique élément animé (affiche + sol) --- */
+.ns-pan {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  width: 100%;
+  aspect-ratio: 358 / 482;
+  /* Fallback JS : --ns-p (0→1) posé par le composant. */
+  transform: translateY(calc(var(--ns-p, 0) * -37.76%));
+  will-change: transform;
+}
+.ns-pan__poster {
+  height: 83.4025%; /* 402 / 482 — l'image y est en object-cover
+                       (ratio d'origine conservé, jamais étirée) */
+}
+.ns-pan__floor {
+  height: 16.5975%; /* 80 / 482 */
+  /* Départ = couleur échantillonnée du bas de l'affiche (#e6e3db)
+     pour une jonction invisible ; arrivée = #e6e5e0 du design. */
+  background: linear-gradient(to bottom, #e6e3db, #e6e5e0);
+}
+
+/* --- Pastille « Notre sélection » (haut de la fenêtre) --- */
+.ns-badge {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-block: 7px;
+  padding-inline-start: 11px;
+  padding-inline-end: 13px;
+  border-radius: 999px;
+  background-color: rgba(10, 10, 12, 0.62);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.ns-badge__stroke {
+  flex: none;
+  width: 16px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c1202f, #c8a45a);
+}
+
+/* --- Capsule d'infos (bas de la fenêtre, langage navbar) --- */
+.ns-capsule {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 12px;
+  inset-block-end: 12px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  isolation: isolate;
+  border-radius: 999px;
+  overflow: hidden;
+  /* Bordure 1.5 px en dégradé : technique padding-box / border-box. */
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--mnav-bg, rgba(10, 10, 12, 1)), var(--mnav-bg, rgba(10, 10, 12, 1)))
+      padding-box,
+    linear-gradient(100deg, #c1202f 0%, #7a2a32 38%, #505156 100%) border-box;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  padding-block: 0;
+  padding-inline-start: 20px;
+  padding-inline-end: 8px;
+}
+/* Réseau zellige : la classe de la NAVBAR (même tuile `--mnav-zellige`,
+   même masquage) — seule l'opacité est posée ici. */
+.ns-capsule .arc-nav__zellige {
+  opacity: 0.05;
+}
+.ns-capsule__text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-inline-size: 0;
+}
+.ns-capsule__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  /* Mesuré (Barlow Condensed 700, interlettre -0.01 em) : 190 px à
+     28 px — jamais 2 lignes, jamais de débordement de la capsule. */
+  font-size: clamp(24px, 7.8vw, 28px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+  color: #fff;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ns-capsule__price {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #c9cbd0;
+  white-space: nowrap;
+}
+.ns-capsule__price strong {
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.ns-capsule__cta {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #dc1a31, #a30f22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+.ns-capsule__cta:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+.ns-capsule__cta:active {
+  opacity: 0.85;
+}
+
+/* --- RTL ---
+   L'interlettre (pastille, titre) est déjà neutralisé par les
+   globales ; on retire l'uppercase (sans effet sur l'arabe, mais
+   explicite) et on met en miroir le trait et le liseré. Le titre
+   arabe est plus large à taille égale (mesuré) : équilibre optique
+   avec la version latine — la pratique du site. */
+[dir="rtl"] .ns-badge {
+  text-transform: none;
+}
+[dir="rtl"] .ns-badge__stroke {
+  background: linear-gradient(270deg, #c1202f, #c8a45a);
+}
+[dir="rtl"] .ns-capsule {
+  background:
+    linear-gradient(var(--mnav-bg, rgba(10, 10, 12, 1)), var(--mnav-bg, rgba(10, 10, 12, 1)))
+      padding-box,
+    linear-gradient(80deg, #c1202f 0%, #7a2a32 38%, #505156 100%) border-box;
+}
+[dir="rtl"] .ns-capsule__title {
+  font-size: clamp(22px, 7vw, 25px);
+  text-transform: none;
+}
+
+/* --- Parallaxe : CSS moderne (débute à l'entrée par le bas de
+     l'écran, finit quand la carte approche du centre ; linéaire,
+     fill both). En son absence, le composant pose --ns-p (cf.
+     .ns-pan ci-dessus). --- */
+@keyframes ns-pan-move {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-37.76%);
+  }
+}
+@supports (animation-timeline: view()) {
+  .ns-pan {
+    animation: ns-pan-move linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 50%;
+  }
+}
+
+/* --- Mouvement réduit : aucune animation, mi-parcours fixe --- */
+@media (prefers-reduced-motion: reduce) {
+  .ns-pan {
+    animation: none !important;
+    transform: translateY(-18.88%);
+  }
+}
