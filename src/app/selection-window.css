@@ -1,231 +1,138 @@
-/* ============================================================
-   Section « Notre sélection » — FENÊTRE PARALLAXE (Peugeot 208)
-   ------------------------------------------------------------
-   La carte EST la fenêtre : ratio 358/300, rayon 28 px, fond
-   #c6c5c0, largeur 100 % du conteneur (marges des sections
-   voisines), centrée et bornée à 560 px sur ≥768 px.
-   Le wrapper « pan » (ratio 358/482 = affiche 402 + sol 80)
-   glisse VERTICALEMENT EN AUTONOMIE (mouvement de maquette,
-   indépendant du scroll) : boucle 9 s ease-in-out alternate de
-   translateY(0) (vue triptyque des 3 angles) à translateY(-37.76 %)
-   (vue de profil, le sol prolongé passe derrière la capsule), avec
-   ~14 % d'arrêt à chaque extrémité. Le pourcentage est relatif à
-   la hauteur du pan, donc identique à toutes les largeurs.
-   L'animation est en PAUSE hors écran : un petit script pose la
-   classe `.is-visible` sur la section (IntersectionObserver,
-   seuil 25 %) ; elle ne tourne que quand la carte est visible
-   (batterie). Sans IntersectionObserver, la classe est posée
-   directement.
-   prefers-reduced-motion : aucune animation, position fixe à
-   mi-parcours (-18.88 %). will-change: transform UNIQUEMENT sur
-   le pan.
-   RTL : propriétés logiques (pastille à droite, bouton à gauche,
-   texte aligné), flèche miroitée par `.rtl-flip`, police arabe
-   via `--font-heading` (redirigée par les globales), interlettre
-   neutralisé par les globales.
-   ============================================================ */
-
-/* --- Fenêtre (la carte) --- */
-.ns-window {
-  position: relative;
-  isolation: isolate;
-  width: 100%;
-  aspect-ratio: 358 / 300;
-  border-radius: 28px;
-  overflow: hidden;
-  background-color: #c6c5c0;
+/* Atlantic Noir — scoped to the fleet teaser; no section or header changes. */
+:root {
+  --ink: #0b0908;
+  --ivory: #f7f2ea;
+  --red: #d91f2a;
+  --red-deep: #7e1220;
 }
 
-/* --- Pan : l'unique élément animé (affiche + sol) ---
-    Animation TEMPORELLE en boucle (mouvement de maquette) : en
-    pause au repos, lancée par `.is-visible` sur la section
-    (posée par IntersectionObserver dans le composant). */
-.ns-pan {
+.ns-window {
+  --focal-x: 50%;
+  --focal-y: 100%;
+  --arrow-step: 4px;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  inline-size: calc(100% - 8px);
+  max-inline-size: 560px;
+  margin-inline: auto;
+  aspect-ratio: 5 / 4;
+  border-radius: 28px;
+  overflow: hidden;
+  border: 1px solid rgba(247, 242, 234, .08);
+  background: var(--ink);
+  box-shadow: 0 12px 32px rgba(11, 9, 8, .18);
+  color: var(--ivory);
+  text-decoration: none;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 160ms ease;
+}
+
+/* The source is a baked 4-view poster. Bottom crop isolates its complete
+   side view in the top 62% of the card, leaving ink for the interface.
+   Its pixels are never mirrored, filtered, stretched or rewritten. */
+.ns-window__image {
   position: absolute;
   inset-block-start: 0;
   inset-inline: 0;
-  width: 100%;
-  aspect-ratio: 358 / 482;
-  animation: ns-pan-move 9s ease-in-out infinite alternate;
-  animation-play-state: paused;
-  will-change: transform;
-}
-/* La carte est à l'écran (≥ 25 % visible) : le mouvement tourne. */
-.notre-selection.is-visible .ns-pan {
-  animation-play-state: running;
-}
-.ns-pan__poster {
-  height: 83.4025%; /* 402 / 482 — l'image y est en object-cover
-                       (ratio d'origine conservé, jamais étirée) */
-}
-.ns-pan__floor {
-  height: 16.5975%; /* 80 / 482 */
-  /* Départ = couleur échantillonnée du bas de l'affiche (#e6e3db)
-     pour une jonction invisible ; arrivée = #e6e5e0 du design. */
-  background: linear-gradient(to bottom, #e6e3db, #e6e5e0);
+  inline-size: 100%;
+  block-size: 72%;
+  object-fit: cover;
+  object-position: var(--focal-x) var(--focal-y);
+  transition: transform 400ms ease;
 }
 
-/* --- Pastille « Notre sélection » (haut de la fenêtre) --- */
-.ns-badge {
+.ns-window::after {
+  content: "";
   position: absolute;
-  z-index: 2;
-  inset-block-start: 14px;
-  inset-inline-start: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding-block: 7px;
-  padding-inline-start: 11px;
-  padding-inline-end: 13px;
-  border-radius: 999px;
-  background-color: rgba(10, 10, 12, 0.62);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 9.5px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  white-space: nowrap;
+  z-index: 1;
+  inset: 0;
   pointer-events: none;
-}
-.ns-badge__stroke {
-  flex: none;
-  width: 16px;
-  height: 2px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #c1202f, #c8a45a);
+  /* Vertical scrim: identical in LTR/RTL, 94% behind all copy, no seam. */
+  background: linear-gradient(to top, rgba(11, 9, 8, .94) 0%,
+    rgba(11, 9, 8, .94) 33%, rgba(11, 9, 8, 0) 55%);
 }
 
-/* --- Capsule d'infos (bas de la fenêtre, langage navbar) --- */
-.ns-capsule {
+.ns-info {
   position: absolute;
   z-index: 2;
-  inset-inline: 12px;
-  inset-block-end: 12px;
-  height: 62px;
+  inset-inline: 0;
+  inset-block-end: 0;
   display: flex;
-  align-items: center;
+  align-items: end;
   justify-content: space-between;
-  gap: 8px;
-  isolation: isolate;
-  border-radius: 999px;
-  overflow: hidden;
-  /* Bordure 1.5 px en dégradé : technique padding-box / border-box. */
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(var(--mnav-bg, rgba(10, 10, 12, 1)), var(--mnav-bg, rgba(10, 10, 12, 1)))
-      padding-box,
-    linear-gradient(100deg, #c1202f 0%, #7a2a32 38%, #505156 100%) border-box;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-  padding-block: 0;
-  padding-inline-start: 20px;
-  padding-inline-end: 8px;
+  gap: 16px;
+  padding: 20px;
 }
-/* Réseau zellige : la classe de la NAVBAR (même tuile `--mnav-zellige`,
-   même masquage) — seule l'opacité est posée ici. */
-.ns-capsule .arc-nav__zellige {
-  opacity: 0.05;
-}
-.ns-capsule__text {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  min-inline-size: 0;
-}
-.ns-capsule__title {
+.ns-info__text { min-inline-size: 0; }
+.ns-info__title {
   margin: 0;
-  font-family: var(--font-heading);
-  /* Mesuré (Barlow Condensed 700, interlettre -0.01 em) : 190 px à
-     28 px — jamais 2 lignes, jamais de débordement de la capsule. */
-  font-size: clamp(24px, 7.8vw, 28px);
+  font-family: var(--font-sans);
+  font-size: 20px;
   font-weight: 700;
-  line-height: 1;
-  letter-spacing: var(--tracking-heading);
-  color: #fff;
-  text-transform: uppercase;
-  white-space: nowrap;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  text-transform: none;
+  text-wrap: balance;
+  color: var(--ivory);
 }
-.ns-capsule__price {
-  margin: 0;
-  font-size: 11px;
+.ns-info__price {
+  margin-block: 8px 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
   font-weight: 500;
-  line-height: 1.25;
-  color: #c9cbd0;
+  line-height: 1.4;
+  color: rgba(247, 242, 234, .82);
+}
+.ns-info__price strong {
+  color: var(--ivory);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.ns-capsule__price strong {
-  font-weight: 700;
-  color: #fff;
-  font-variant-numeric: tabular-nums;
-}
-.ns-capsule__cta {
-  position: relative;
-  z-index: 1;
+.ns-info__arrow {
   flex: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 999px;
-  background: linear-gradient(135deg, #dc1a31, #a30f22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  color: #fff;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  background: var(--red);
+  color: var(--ivory);
 }
-.ns-capsule__cta:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 2px;
+.ns-info__arrow svg { transition: transform 400ms ease; }
+.ns-window:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px rgba(217, 31, 42, .35), 0 12px 32px rgba(11, 9, 8, .18);
 }
-.ns-capsule__cta:active {
-  opacity: 0.85;
-}
+.ns-window:active { transform: scale(.98); }
+.ns-window:lang(ar) { --arrow-step: -4px; }
+.ns-window:lang(ar) .ns-info__title,
+.ns-window:lang(ar) .ns-info__price { letter-spacing: 0; line-height: 1.6; }
+.ns-window:lang(ar) .ns-info__arrow svg { rotate: 180deg; }
+/* Centered subject needs the same physical focal coordinates in either direction. */
+.ns-window:dir(rtl) { --focal-x: 50%; }
 
-/* --- RTL ---
-   L'interlettre (pastille, titre) est déjà neutralisé par les
-   globales ; on retire l'uppercase (sans effet sur l'arabe, mais
-   explicite) et on met en miroir le trait et le liseré. Le titre
-   arabe est plus large à taille égale (mesuré) : équilibre optique
-   avec la version latine — la pratique du site. */
-[dir="rtl"] .ns-badge {
-  text-transform: none;
+@media (min-width: 768px) { .ns-window { inline-size: 100%; } }
+@media (hover: hover) and (pointer: fine) {
+  .ns-window:is(:hover, :focus-visible) .ns-window__image { transform: scale(1.03); }
+  .ns-window:is(:hover, :focus-visible) .ns-info__arrow svg { translate: var(--arrow-step) 0; }
 }
-[dir="rtl"] .ns-badge__stroke {
-  background: linear-gradient(270deg, #c1202f, #c8a45a);
+@keyframes ns-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-[dir="rtl"] .ns-capsule {
-  background:
-    linear-gradient(var(--mnav-bg, rgba(10, 10, 12, 1)), var(--mnav-bg, rgba(10, 10, 12, 1)))
-      padding-box,
-    linear-gradient(80deg, #c1202f 0%, #7a2a32 38%, #505156 100%) border-box;
+@media (prefers-reduced-motion: no-preference) {
+  .ns-window[data-entered="true"] { animation: ns-enter 500ms ease both; }
+  .ns-window[data-entered="true"] .ns-info { animation: ns-enter 500ms ease 60ms both; }
 }
-[dir="rtl"] .ns-capsule__title {
-  font-size: clamp(22px, 7vw, 25px);
-  text-transform: none;
-}
-
-/* --- Mouvement du pan : boucle 9 s, ease-in-out, aller-retour
-     (alternate) ; ~14 % d'arrêt à chaque extrémité pour que le
-     regard pose sur la vue avant de repartir. --- */
-@keyframes ns-pan-move {
-  0%,
-  14% {
-    transform: translateY(0);
-  }
-  86%,
-  100% {
-    transform: translateY(-37.76%);
-  }
-}
-
-/* --- Mouvement réduit : aucune animation, mi-parcours fixe --- */
 @media (prefers-reduced-motion: reduce) {
-  .ns-pan {
-    animation: none;
-    transform: translateY(-18.88%);
+  .ns-window, .ns-window__image, .ns-info, .ns-info__arrow svg {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    translate: none !important;
   }
 }

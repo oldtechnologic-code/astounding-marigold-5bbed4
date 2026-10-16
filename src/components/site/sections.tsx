@@ -20,12 +20,7 @@ import promoBannerBgEn from "@public/banners/reservations-bg-en.jpg";
 // Logo de l'agence, posé en HTML sur la carte (jamais cuit dans la photo) :
 // net à toute résolution, et repositionnable sans régénérer l'image.
 import brandLogo from "@public/logo-ahmed-red-cars.png";
-// Photo officielle de la flotte 2026 (section « Nos véhicules ») : les cinq
-// véhicules de l'agence — Opel Corsa grise, Peugeot noire, Peugeot grise,
-// Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
-// texte ni logo incrusté (les textes de la photo sont posés en HTML).
-// Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
-import peugeot208Studio from "@public/images/peugeot-208-studio.webp";
+import { FleetTeaserCard } from "@/components/site/fleet-teaser-card";
 import {
   Armchair,
   ArrowRight,
@@ -859,67 +854,9 @@ export function PromoBanner() {
 // commercial, pas le tarif d'une catégorie.
 const FLEET_FROM_PRICE = 300;
 
-/**
- * « NOTRE SÉLECTION » + « NOS VÉHICULES » — deux sections SŒURS, jamais
- * imbriquées.
- *
- *   1. `.notre-selection` : FENÊTRE PARALLAXE (ratio 358/300, rayon 28 px,
- *      fond #c6c5c0) — le wrapper « pan » (affiche 402/482 + prolongement
- *      de sol 80/482) glisse verticalement EN AUTONOMIE (mouvement de
- *      maquette, indépendant du scroll) : boucle 9 s ease-in-out
- *      alternate de translateY(0) (triptyque) à translateY(-37.76 %)
- *      (profil, le sol passe derrière la capsule), ~14 % d'arrêt à
- *      chaque extrémité. L'animation est en PAUSE hors écran : un petit
- *      script (IntersectionObserver, seuil 25 %) pose/retire
- *      `.is-visible` sur la section ; sans IntersectionObserver, la
- *      classe est posée directement. Sous prefers-reduced-motion,
- *      position fixe à mi-parcours (-18.88 %). Pastille « Notre
- *      sélection » en haut ; capsule d'infos (titre, prix, lien) en
- *      bas, au langage de la navbar (zellige, liseré dégradé). Fond
- *      ivoire chaud (`--nv-ivory`) : c'est lui qui forme le raccord
- *      avec la section photo.
- *   2. `.nos-vehicules` (voir premium-v2.css) : photo de famille en
- *      voiture PLEINE LARGEUR (/images/famille-route*.webp, <img srcset>
- *      lazy, aucun voile global, aucun filtre). La photo remonte de
- *      28 px sur l'ivoire (rayons 28 px, `--nv-ink` derrière l'image)
- *      et recadre les 50 px haut de ciel vide (object-position y = 100 %)
- *      : les visages restent au-dessus du texte (32 px en bas, aligné au
- *      début de ligne, gutter du site). Dégradés CSS (bas + haut 120 px)
- *      pour le contraste du texte, mesurés (voir CSS). Le SEUL rouge de
- *      la section : le point final du titre (`--nv-red`). Textes TOUJORS
- *      visibles : aucune dépendance JS/CSS à leur affichage (aucune
- *      animation d'apparition sur ce bloc).
- *
- * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
- * RTL : propriétés logiques + utilitaires globaux (`.rtl-flip` pour la
- * flèche, neutralisation de l'interlettre, `--font-heading` → arabe) ;
- * la photo n'est JAMAIS miroirée — object-position posé par breakpoint.
- */
+/** Two sibling sections: the fleet teaser and the unchanged family photo. */
 export function SignatureSection() {
-  const { t, locale } = useI18n();
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  // Boucle « maquette » du pan (9 s, pure CSS : clé `ns-pan-move`) :
-  // elle ne TOURNE que quand la section est visible à l'écran
-  // (≥ 25 % — `.is-visible` posé/retiré ici) ; sinon l'animation reste
-  // en pause (batterie). Sans IntersectionObserver, la classe est posée
-  // directement (mouvement toujours actif).
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (typeof IntersectionObserver === "undefined") {
-      section.classList.add("is-visible");
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        section.classList.toggle("is-visible", entry.isIntersecting);
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
+  const { t } = useI18n();
 
   // Le point final du titre vit dans un span dédié : c'est le SEUL rouge
   // de la section (`--nv-red`). En FR, un espace insécable étroit (U+202F)
@@ -930,60 +867,9 @@ export function SignatureSection() {
 
   return (
     <>
-      {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300) ;
-          `.is-visible` (IntersectionObserver ci-dessus) lance la boucle
-          du pan tant que la section est à l'écran. */}
-      <section ref={sectionRef} className="notre-selection bg-[var(--nv-ivory)]">
+      <section className="notre-selection bg-[var(--nv-ivory)]">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-14 md:pt-20">
-          <Reveal variant="card">
-            <div className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]">
-              {/* Pan : affiche (402/482, ratio d'origine conservé, pas de
-                  déformation — object-cover) + prolongement de sol (80/482).
-                  Seul élément animé (will-change: transform, boucle 9 s). */}
-              <div className="ns-pan">
-                <div className="ns-pan__poster">
-                  <Image
-                    src={peugeot208Studio}
-                    alt={t.homeExtra.selectionAlt}
-                    width={1122}
-                    height={1402}
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 767px) calc(100vw - 32px), 560px"
-                    quality={82}
-                    className="h-full w-full rounded-none object-cover object-bottom shadow-none"
-                  />
-                </div>
-                <div className="ns-pan__floor" />
-              </div>
-              {/* Pastille « Notre sélection » — décorative (l'info est dans
-                  la capsule), d'où aria-hidden. */}
-              <span className="ns-badge" aria-hidden="true">
-                <span className="ns-badge__stroke" />
-                {t.homeExtra.selectionKicker}
-              </span>
-              {/* Capsule d'infos — langage navbar (zellige + liseré
-                  dégradé) ; titre/prix/liens issus des traductions et de
-                  FLEET_FROM_PRICE (rien de codé en dur). */}
-              <div className="ns-capsule">
-                <span className="arc-nav__zellige" aria-hidden="true" />
-                <div className="ns-capsule__text">
-                  <h2 className="ns-capsule__title">{t.homeExtra.selectionTitle}</h2>
-                  <p className="ns-capsule__price">
-                    {t.common.from} <strong>{formatMAD(FLEET_FROM_PRICE, locale)}</strong>{" "}
-                    {t.home.fleetCardPerDay}
-                  </p>
-                </div>
-                <Link
-                  href="/vehicules/peugeot-208"
-                  className="ns-capsule__cta"
-                  aria-label={t.homeExtra.selectionMoreAria}
-                >
-                  <ArrowUpRight strokeWidth={2.3} aria-hidden="true" className="rtl-flip" />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
+          <FleetTeaserCard price={FLEET_FROM_PRICE} />
         </div>
       </section>
 

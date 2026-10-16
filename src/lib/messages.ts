@@ -1782,7 +1782,7 @@ export const fr: Dictionary = {
     ratingAria: "Note de 4,8 sur 5, plus de 250 avis",
     ratingCount: "250+ avis",
     selectionKicker: "NOTRE SÉLECTION",
-    selectionTitle: "Peugeot 208 2026.",
+    selectionTitle: "Peugeot 208 2026",
     selectionAlt: "Peugeot 208 2026 noire, vue de profil",
     selectionMoreAria: "En savoir plus sur la Peugeot 208 2026",
     fromPricePerDay: "À partir de {price} MAD / jour",
