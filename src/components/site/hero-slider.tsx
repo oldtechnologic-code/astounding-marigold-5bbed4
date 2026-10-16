@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getImageProps } from "next/image";
+import { preload } from "react-dom";
 import {
   useCallback,
   useEffect,
@@ -15,7 +16,8 @@ import { fill } from "@/lib/messages";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 // Visuels du diaporama :
-//   01 — Rabat, calandre d'une berline grise (Unsplash, HamZa NOUASRIA) ;
+//   01 — voiture rouge en studio sombre : SUV (≥ 640 px) / coupé vu de face
+//        en portrait (< 640 px), voir HERO1_SRCSET / HERO1_MOBILE_SRCSET ;
 //   02 — famille sur la plage (photo fournie par le client) ;
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
@@ -25,9 +27,22 @@ import bg02Desktop from "@public/hero-famille-wide.webp";
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
 
-/** Visuel 01 : SUV rouge en studio — photo paysage 16:9, même fichier
- *  desktop ET mobile (cadrage en CSS, voir `.hero-s1__img`). Alt via i18n. */
+/** Visuel 01 — art direction (alt via i18n, `t.hero.slide1Alt`) :
+ *  - < 640 px (téléphone, héros portrait ≈ 0,66) : coupé rouge vu de face,
+ *    recadrage portrait 2:3 dédié (`hero-1-mobile-*.webp`, voir
+ *    scripts/build-hero-1-mobile.sh) ;
+ *  - ≥ 640 px : photo paysage 16:9 historique (`hero-1-*.webp`), inchangée.
+ *    Dès 640 px le héros devient paysage (min-block-size 580 px, ex. 767×580) :
+ *    un portrait y serait zoomé et couperait phares + bouclier sous le texte.
+ *  Un seul fichier est téléchargé par écran (<picture> + preloads à media exclusifs). */
 const HERO1_KEY = "suv-rouge";
+const HERO1_DESKTOP_MEDIA = "(min-width: 640px)";
+const HERO1_MOBILE_MEDIA = "not all and (min-width: 640px)";
+const HERO1_MOBILE_SRC = "/images/hero-1-mobile-750.webp";
+const HERO1_MOBILE_SRCSET = [
+  "/images/hero-1-mobile-750.webp 750w",
+  "/images/hero-1-mobile-1080.webp 1080w",
+].join(", ");
 const HERO1_SRCSET = [
   "/images/hero-1-640.webp 640w",
   "/images/hero-1-828.webp 828w",
@@ -152,7 +167,28 @@ function useHeroSlideshow(count: number) {
   return { index, mounted, select, setPaused, reduced };
 }
 
+/** LCP : React ne précharge pas une <img> placée dans un <picture> ; on émet
+ *  donc deux preloads aux media mutuellement exclusifs → un seul fichier
+ *  téléchargé (le même que celui choisi par le <picture>), en priorité haute. */
+function useHero1Preload() {
+  preload(HERO1_MOBILE_SRC, {
+    as: "image",
+    imageSrcSet: HERO1_MOBILE_SRCSET,
+    imageSizes: "100vw",
+    media: HERO1_MOBILE_MEDIA,
+    fetchPriority: "high",
+  });
+  preload("/images/hero-1-1080.webp", {
+    as: "image",
+    imageSrcSet: HERO1_SRCSET,
+    imageSizes: "100vw",
+    media: HERO1_DESKTOP_MEDIA,
+    fetchPriority: "high",
+  });
+}
+
 export function HeroSlider() {
+  useHero1Preload();
   const { t, locale } = useI18n();
   const { index, mounted, select, setPaused } = useHeroSlideshow(SLIDE_COUNT);
   const comingSoon = index === COMING_SOON_INDEX;
@@ -191,19 +227,22 @@ export function HeroSlider() {
           data-active={firstSlide ? "true" : "false"}
           aria-hidden={firstSlide ? undefined : "true"}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 640→2560 déjà optimisés */}
-          <img
-            src="/images/hero-1-1080.webp"
-            srcSet={HERO1_SRCSET}
-            sizes="100vw"
-            alt={t.hero.slide1Alt}
-            width={1360}
-            height={768}
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-            className="hero-s1__img absolute inset-0 h-full w-full object-cover"
-          />
+          <picture>
+            <source media={HERO1_DESKTOP_MEDIA} srcSet={HERO1_SRCSET} sizes="100vw" width={1360} height={768} />
+            {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisés (mobile 750/1080, desktop 640→2560) */}
+            <img
+              src={HERO1_MOBILE_SRC}
+              srcSet={HERO1_MOBILE_SRCSET}
+              sizes="100vw"
+              alt={t.hero.slide1Alt}
+              width={750}
+              height={1125}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              className="hero-s1__img absolute inset-0 h-full w-full object-cover"
+            />
+          </picture>
         </div>
         {SLIDES.map((slide, si) => {
           const i = si + 1;
