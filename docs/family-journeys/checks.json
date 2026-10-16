@@ -1,0 +1,1554 @@
+{
+  "results": [
+    {
+      "js": true,
+      "lang": "fr",
+      "width": 360,
+      "height": 800,
+      "card": {
+        "x": 20,
+        "y": 201.359375,
+        "width": 320,
+        "height": 400
+      },
+      "title": {
+        "x": 41,
+        "y": 461.765625,
+        "width": 278,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 41,
+        "y": 535.3955078125,
+        "width": 278,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 41,
+        "y": 435.375,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 21,
+        "y": 415.375,
+        "width": 318,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 21,
+        "y": 202.359375,
+        "width": 318,
+        "height": 175.828125
+      },
+      "img": {
+        "x": 5.0999908447265625,
+        "y": 193.5673828125,
+        "width": 349.800048828125,
+        "height": 193.4111328125
+      },
+      "road": {
+        "x": 176,
+        "y": 129.359375,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 360,
+      "bodyWidth": 360,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route-640.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": true,
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "card": {
+        "x": 20,
+        "y": 156.390625,
+        "width": 350,
+        "height": 437.5
+      },
+      "title": {
+        "x": 41,
+        "y": 454.296875,
+        "width": 304,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 41,
+        "y": 527.890625,
+        "width": 288,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 41,
+        "y": 427.90625,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 21,
+        "y": 407.90625,
+        "width": 348,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 21,
+        "y": 157.390625,
+        "width": 348,
+        "height": 192.421875
+      },
+      "img": {
+        "x": 3.5999908447265625,
+        "y": 147.76806640625,
+        "width": 382.800048828125,
+        "height": 211.6640625
+      },
+      "road": {
+        "x": 191,
+        "y": 84.390625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route-640.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": true,
+      "lang": "fr",
+      "width": 430,
+      "height": 932,
+      "card": {
+        "x": 20,
+        "y": 222.140625,
+        "width": 390,
+        "height": 487.5
+      },
+      "title": {
+        "x": 41,
+        "y": 570.046875,
+        "width": 304,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 41,
+        "y": 643.640625,
+        "width": 288,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 41,
+        "y": 543.65625,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 21,
+        "y": 523.65625,
+        "width": 388,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 21,
+        "y": 223.140625,
+        "width": 388,
+        "height": 214.53125
+      },
+      "img": {
+        "x": 1.5999908447265625,
+        "y": 212.4130859375,
+        "width": 426.800048828125,
+        "height": 235.984375
+      },
+      "road": {
+        "x": 211,
+        "y": 150.140625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 430,
+      "bodyWidth": 430,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route-640.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": true,
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "card": {
+        "x": 24,
+        "y": 272.140625,
+        "width": 720,
+        "height": 480
+      },
+      "title": {
+        "x": 45,
+        "y": 612.546875,
+        "width": 304,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 45,
+        "y": 686.140625,
+        "width": 288,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 45,
+        "y": 586.15625,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 25,
+        "y": 566.15625,
+        "width": 718,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 25,
+        "y": 273.140625,
+        "width": 718,
+        "height": 325.03125
+      },
+      "img": {
+        "x": -10.899993896484375,
+        "y": 256.88818359375,
+        "width": 789.800048828125,
+        "height": 357.534423828125
+      },
+      "road": {
+        "x": 380,
+        "y": 188.140625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route-1080.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": true,
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "card": {
+        "x": 48,
+        "y": 72.46875,
+        "width": 1344,
+        "height": 756
+      },
+      "title": {
+        "x": 69,
+        "y": 638.875,
+        "width": 512,
+        "height": 105.59375
+      },
+      "sub": {
+        "x": 69,
+        "y": 756.46875,
+        "width": 352,
+        "height": 51
+      },
+      "eyebrow": {
+        "x": 69,
+        "y": 612.484375,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 49,
+        "y": 592.484375,
+        "width": 1342,
+        "height": 234.984375
+      },
+      "photo": {
+        "x": 49,
+        "y": 73.46875,
+        "width": 1342,
+        "height": 512.71875
+      },
+      "img": {
+        "x": -18.10003662109375,
+        "y": 47.831787109375,
+        "width": 1476.2001953125,
+        "height": 563.990966796875
+      },
+      "road": {
+        "x": 716,
+        "y": -11.53125,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 52.8,
+      "subLineHeight": 25.5,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": true,
+      "lang": "ar",
+      "width": 360,
+      "height": 800,
+      "card": {
+        "x": 20,
+        "y": 195.875,
+        "width": 320,
+        "height": 400
+      },
+      "title": {
+        "x": 63,
+        "y": 449.28125,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 107,
+        "y": 550.875,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 244,
+        "y": 418.09375,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 21,
+        "y": 398.09375,
+        "width": 318,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 21,
+        "y": 196.875,
+        "width": 318,
+        "height": 175.828125
+      },
+      "img": {
+        "x": 5.0999908447265625,
+        "y": 188.0830078125,
+        "width": 349.800048828125,
+        "height": 193.4111328125
+      },
+      "road": {
+        "x": 176,
+        "y": 123.875,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 360,
+      "bodyWidth": 360,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": true,
+      "lang": "ar",
+      "width": 390,
+      "height": 844,
+      "card": {
+        "x": 20,
+        "y": 203.65625,
+        "width": 350,
+        "height": 437.5
+      },
+      "title": {
+        "x": 93,
+        "y": 494.5625,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 137,
+        "y": 596.15625,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 274,
+        "y": 463.375,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 21,
+        "y": 443.375,
+        "width": 348,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 21,
+        "y": 204.65625,
+        "width": 348,
+        "height": 192.421875
+      },
+      "img": {
+        "x": 3.5999908447265625,
+        "y": 195.03369140625,
+        "width": 382.800048828125,
+        "height": 211.6640625
+      },
+      "road": {
+        "x": 191,
+        "y": 131.65625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": true,
+      "lang": "ar",
+      "width": 430,
+      "height": 932,
+      "card": {
+        "x": 20,
+        "y": 222.640625,
+        "width": 390,
+        "height": 487.5
+      },
+      "title": {
+        "x": 133,
+        "y": 563.546875,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 177,
+        "y": 665.140625,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 314,
+        "y": 532.359375,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 21,
+        "y": 512.359375,
+        "width": 388,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 21,
+        "y": 223.640625,
+        "width": 388,
+        "height": 214.53125
+      },
+      "img": {
+        "x": 1.5999908447265625,
+        "y": 212.9130859375,
+        "width": 426.800048828125,
+        "height": 235.984375
+      },
+      "road": {
+        "x": 211,
+        "y": 150.640625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 430,
+      "bodyWidth": 430,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": true,
+      "lang": "ar",
+      "width": 768,
+      "height": 1024,
+      "card": {
+        "x": 24,
+        "y": 271.5625,
+        "width": 720,
+        "height": 480
+      },
+      "title": {
+        "x": 467,
+        "y": 604.96875,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 511,
+        "y": 706.5625,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 648,
+        "y": 573.78125,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 25,
+        "y": 553.78125,
+        "width": 718,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 25,
+        "y": 272.5625,
+        "width": 718,
+        "height": 325.03125
+      },
+      "img": {
+        "x": -10.899993896484375,
+        "y": 256.31005859375,
+        "width": 789.800048828125,
+        "height": 357.534423828125
+      },
+      "road": {
+        "x": 380,
+        "y": 187.5625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": true,
+      "lang": "ar",
+      "width": 1440,
+      "height": 900,
+      "card": {
+        "x": 48,
+        "y": 72.390625,
+        "width": 1344,
+        "height": 756
+      },
+      "title": {
+        "x": 939,
+        "y": 614.609375,
+        "width": 432,
+        "height": 153.59375
+      },
+      "sub": {
+        "x": 1132,
+        "y": 780.203125,
+        "width": 239,
+        "height": 27.1875
+      },
+      "eyebrow": {
+        "x": 1296,
+        "y": 583.421875,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 49,
+        "y": 563.421875,
+        "width": 1342,
+        "height": 263.96875
+      },
+      "photo": {
+        "x": 49,
+        "y": 73.390625,
+        "width": 1342,
+        "height": 512.71875
+      },
+      "img": {
+        "x": -18.10003662109375,
+        "y": 47.753662109375,
+        "width": 1476.2001953125,
+        "height": 563.990966796875
+      },
+      "road": {
+        "x": 716,
+        "y": -11.609375,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 76.8,
+      "subLineHeight": 27.2,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "wordTransforms": [
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)",
+        "matrix(1, 0, 0, 1, 0, 0)"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": false,
+      "lang": "fr",
+      "width": 360,
+      "height": 800,
+      "card": {
+        "x": 20,
+        "y": 200.359375,
+        "width": 320,
+        "height": 400
+      },
+      "title": {
+        "x": 41,
+        "y": 460.765625,
+        "width": 278,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 41,
+        "y": 534.359375,
+        "width": 278,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 41,
+        "y": 434.375,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 21,
+        "y": 414.375,
+        "width": 318,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 21,
+        "y": 201.359375,
+        "width": 318,
+        "height": 175.828125
+      },
+      "img": {
+        "x": 5.0999908447265625,
+        "y": 192.5675048828125,
+        "width": 349.800048828125,
+        "height": 193.41094970703125
+      },
+      "road": {
+        "x": 176,
+        "y": 128.359375,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 360,
+      "bodyWidth": 360,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": false,
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "card": {
+        "x": 20,
+        "y": 203.390625,
+        "width": 350,
+        "height": 437.5
+      },
+      "title": {
+        "x": 41,
+        "y": 501.296875,
+        "width": 304,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 41,
+        "y": 574.890625,
+        "width": 288,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 41,
+        "y": 474.90625,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 21,
+        "y": 454.90625,
+        "width": 348,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 21,
+        "y": 204.390625,
+        "width": 348,
+        "height": 192.421875
+      },
+      "img": {
+        "x": 3.5999908447265625,
+        "y": 194.76812744140625,
+        "width": 382.800048828125,
+        "height": 211.6640625
+      },
+      "road": {
+        "x": 191,
+        "y": 131.390625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": false,
+      "lang": "fr",
+      "width": 430,
+      "height": 932,
+      "card": {
+        "x": 20,
+        "y": 222.140625,
+        "width": 390,
+        "height": 487.5
+      },
+      "title": {
+        "x": 41,
+        "y": 570.046875,
+        "width": 304,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 41,
+        "y": 643.640625,
+        "width": 288,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 41,
+        "y": 543.65625,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 21,
+        "y": 523.65625,
+        "width": 388,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 21,
+        "y": 223.140625,
+        "width": 388,
+        "height": 214.53125
+      },
+      "img": {
+        "x": 1.5999908447265625,
+        "y": 212.4131317138672,
+        "width": 426.800048828125,
+        "height": 235.98439025878906
+      },
+      "road": {
+        "x": 211,
+        "y": 150.140625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 430,
+      "bodyWidth": 430,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": false,
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "card": {
+        "x": 24,
+        "y": 272.140625,
+        "width": 720,
+        "height": 480
+      },
+      "title": {
+        "x": 45,
+        "y": 612.546875,
+        "width": 304,
+        "height": 61.59375
+      },
+      "sub": {
+        "x": 45,
+        "y": 686.140625,
+        "width": 288,
+        "height": 45
+      },
+      "eyebrow": {
+        "x": 45,
+        "y": 586.15625,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 25,
+        "y": 566.15625,
+        "width": 718,
+        "height": 184.984375
+      },
+      "photo": {
+        "x": 25,
+        "y": 273.140625,
+        "width": 718,
+        "height": 325.03125
+      },
+      "img": {
+        "x": -10.899993896484375,
+        "y": 256.88812255859375,
+        "width": 789.800048828125,
+        "height": 357.53436279296875
+      },
+      "road": {
+        "x": 380,
+        "y": 188.140625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 30.8,
+      "subLineHeight": 22.5,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": false,
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "card": {
+        "x": 48,
+        "y": 72.15625,
+        "width": 1344,
+        "height": 756
+      },
+      "title": {
+        "x": 69,
+        "y": 638.5625,
+        "width": 512,
+        "height": 105.59375
+      },
+      "sub": {
+        "x": 69,
+        "y": 756.15625,
+        "width": 352,
+        "height": 51
+      },
+      "eyebrow": {
+        "x": 69,
+        "y": 612.171875,
+        "width": 147.734375,
+        "height": 14.390625
+      },
+      "copy": {
+        "x": 49,
+        "y": 592.171875,
+        "width": 1342,
+        "height": 234.984375
+      },
+      "photo": {
+        "x": 49,
+        "y": 73.15625,
+        "width": 1342,
+        "height": 512.71875
+      },
+      "img": {
+        "x": -18.10003662109375,
+        "y": 47.51935577392578,
+        "width": 1476.2001953125,
+        "height": 563.99072265625
+      },
+      "road": {
+        "x": 716,
+        "y": -11.84375,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 52.8,
+      "subLineHeight": 25.5,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "La route est plus belle en famille.",
+      "subText": "Votre voiture est prête. Il ne manque que vous.",
+      "titleLines": 2,
+      "subtitleLines": 2
+    },
+    {
+      "js": false,
+      "lang": "ar",
+      "width": 360,
+      "height": 800,
+      "card": {
+        "x": 20,
+        "y": 199.875,
+        "width": 320,
+        "height": 400
+      },
+      "title": {
+        "x": 63,
+        "y": 453.28125,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 107,
+        "y": 554.875,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 244,
+        "y": 422.09375,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 21,
+        "y": 402.09375,
+        "width": 318,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 21,
+        "y": 200.875,
+        "width": 318,
+        "height": 175.828125
+      },
+      "img": {
+        "x": 5.0999908447265625,
+        "y": 192.0831298828125,
+        "width": 349.800048828125,
+        "height": 193.41094970703125
+      },
+      "road": {
+        "x": 176,
+        "y": 127.875,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 360,
+      "bodyWidth": 360,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": false,
+      "lang": "ar",
+      "width": 390,
+      "height": 844,
+      "card": {
+        "x": 20,
+        "y": 203.65625,
+        "width": 350,
+        "height": 437.5
+      },
+      "title": {
+        "x": 93,
+        "y": 494.5625,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 137,
+        "y": 596.15625,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 274,
+        "y": 463.375,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 21,
+        "y": 443.375,
+        "width": 348,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 21,
+        "y": 204.65625,
+        "width": 348,
+        "height": 192.421875
+      },
+      "img": {
+        "x": 3.5999908447265625,
+        "y": 195.03375244140625,
+        "width": 382.800048828125,
+        "height": 211.6640625
+      },
+      "road": {
+        "x": 191,
+        "y": 131.65625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 390,
+      "bodyWidth": 390,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": false,
+      "lang": "ar",
+      "width": 430,
+      "height": 932,
+      "card": {
+        "x": 20,
+        "y": 222.640625,
+        "width": 390,
+        "height": 487.5
+      },
+      "title": {
+        "x": 133,
+        "y": 563.546875,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 177,
+        "y": 665.140625,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 314,
+        "y": 532.359375,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 21,
+        "y": 512.359375,
+        "width": 388,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 21,
+        "y": 223.640625,
+        "width": 388,
+        "height": 214.53125
+      },
+      "img": {
+        "x": 1.5999908447265625,
+        "y": 212.9131317138672,
+        "width": 426.800048828125,
+        "height": 235.98439025878906
+      },
+      "road": {
+        "x": 211,
+        "y": 150.640625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 96,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 430,
+      "bodyWidth": 430,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": false,
+      "lang": "ar",
+      "width": 768,
+      "height": 1024,
+      "card": {
+        "x": 24,
+        "y": 271.5625,
+        "width": 720,
+        "height": 480
+      },
+      "title": {
+        "x": 467,
+        "y": 604.96875,
+        "width": 256,
+        "height": 89.59375
+      },
+      "sub": {
+        "x": 511,
+        "y": 706.5625,
+        "width": 212,
+        "height": 24
+      },
+      "eyebrow": {
+        "x": 648,
+        "y": 573.78125,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 25,
+        "y": 553.78125,
+        "width": 718,
+        "height": 196.78125
+      },
+      "photo": {
+        "x": 25,
+        "y": 272.5625,
+        "width": 718,
+        "height": 325.03125
+      },
+      "img": {
+        "x": -10.899993896484375,
+        "y": 256.30999755859375,
+        "width": 789.800048828125,
+        "height": 357.53436279296875
+      },
+      "road": {
+        "x": 380,
+        "y": 187.5625,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 44.8,
+      "subLineHeight": 24,
+      "scrollWidth": 768,
+      "bodyWidth": 768,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    },
+    {
+      "js": false,
+      "lang": "ar",
+      "width": 1440,
+      "height": 900,
+      "card": {
+        "x": 48,
+        "y": 72.390625,
+        "width": 1344,
+        "height": 756
+      },
+      "title": {
+        "x": 939,
+        "y": 614.609375,
+        "width": 432,
+        "height": 153.59375
+      },
+      "sub": {
+        "x": 1132,
+        "y": 780.203125,
+        "width": 239,
+        "height": 27.1875
+      },
+      "eyebrow": {
+        "x": 1296,
+        "y": 583.421875,
+        "width": 75,
+        "height": 19.1875
+      },
+      "copy": {
+        "x": 49,
+        "y": 563.421875,
+        "width": 1342,
+        "height": 263.96875
+      },
+      "photo": {
+        "x": 49,
+        "y": 73.390625,
+        "width": 1342,
+        "height": 512.71875
+      },
+      "img": {
+        "x": -18.10003662109375,
+        "y": 47.75373077392578,
+        "width": 1476.2001953125,
+        "height": 563.99072265625
+      },
+      "road": {
+        "x": 716,
+        "y": -11.609375,
+        "width": 8,
+        "height": 48
+      },
+      "gap": 120,
+      "opacity": "1",
+      "titleVisibility": "visible",
+      "titleLineHeight": 76.8,
+      "subLineHeight": 27.2,
+      "scrollWidth": 1440,
+      "bodyWidth": 1440,
+      "wordTransforms": [
+        "none",
+        "none",
+        "none",
+        "none"
+      ],
+      "image": "http://localhost:3000/images/famille-route.webp",
+      "imageLoaded": true,
+      "titleText": "الطريق أجمل مع العائلة",
+      "subText": "سيارتكم جاهزة، ولا ينقصها سواكم.",
+      "titleLines": 2,
+      "subtitleLines": 1
+    }
+  ],
+  "reduced": {
+    "opacity": "1",
+    "animations": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none"
+    ],
+    "transforms": [
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none",
+      "none"
+    ]
+  },
+  "rescue": {
+    "opacity": "1",
+    "subtitle": "1",
+    "word": "matrix(1, 0, 0, 1, 0, 0)"
+  }
+}

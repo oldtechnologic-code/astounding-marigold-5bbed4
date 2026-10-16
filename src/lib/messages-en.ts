@@ -107,6 +107,8 @@ export const en: Dictionary = {
     stickyPrice: "From 300 MAD / day",
     vehiclesEyebrow: "Our vehicles",
     vehiclesSectionEyebrow: "Your peace of mind",
+    familyJourneyTitle: "The road is better with family.",
+    familyJourneySubtitle: "Your car is ready. All that's missing is you.",
     vehiclesTitle: "Every trip deserves a smile.",
     vehiclesSubtitle: "Recent vehicles, prepared and inspected before every departure. Support 7 days a week.",
     vehiclesPhotoTitle: "Our fleet",

@@ -1,0 +1,217 @@
+/* Scope every rule to the new chapter. Existing palette and families reused. */
+.family-journeys {
+  --ink: var(--nv-ink);
+  --ivory: var(--nv-ivory);
+  --red: var(--nv-red);
+  /* The preceding section already owns 48px bottom padding (56px at md).
+     Only OUR margin supplies the remainder: total card-to-card gap 96/120. */
+  position: relative;
+  isolation: isolate;
+  margin-block-start: 48px;
+  padding-inline: 20px;
+  background: var(--ivory);
+}
+.family-journeys::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 100%;
+  block-size: 96px;
+  background: var(--ivory);
+  pointer-events: none;
+}
+.family-road {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: -72px;
+  inset-inline-start: calc(50% - 4px);
+  inline-size: 8px;
+  block-size: 48px;
+}
+.family-road span {
+  position: relative;
+  display: block;
+  inline-size: 2px;
+  block-size: 48px;
+  margin-inline: auto;
+  transform-origin: top;
+  background: repeating-linear-gradient(to bottom, rgba(11,9,8,.3) 0 5px, transparent 5px 10px);
+}
+.family-road span::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: calc(50% - 4px);
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--red);
+}
+.family-card {
+  --focal-x: 50%;
+  --focal-y: 50%;
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  aspect-ratio: 4 / 5;
+  max-block-size: calc(100svh - 200px);
+  overflow: hidden;
+  border-radius: 28px;
+  border: 1px solid rgba(247,242,234,.08);
+  box-shadow: 0 12px 32px rgba(11,9,8,.18);
+  background: var(--ink);
+  color: var(--ivory);
+}
+/* The 1360x752 landscape cannot become a portrait crop without losing dad.
+   On phones show its complete width in a landscape box pinned to the top. */
+.family-photo {
+  position: absolute;
+  z-index: 0;
+  inset-block-start: 0;
+  inset-inline: 0;
+  aspect-ratio: 1360 / 752;
+  overflow: hidden;
+}
+.family-photo__parallax, .family-photo__overscan { position: absolute; inset: 0; }
+.family-photo img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--focal-x) var(--focal-y);
+}
+.family-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(11,9,8,.94) 0%, rgba(11,9,8,.94) 40%, rgba(11,9,8,0) 55%);
+}
+.family-copy {
+  position: absolute;
+  z-index: 2; /* Root-cause fix: copy explicitly above photo and scrim. */
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 12px;
+  padding: 20px;
+  text-align: start;
+  font-family: var(--font-sans);
+}
+.family-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 12px/1.2 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: rgba(247,242,234,.82);
+}
+.family-eyebrow::before {
+  content: "";
+  flex: none;
+  inline-size: 24px;
+  block-size: 2px;
+  transform-origin: left;
+  background: var(--red);
+}
+.family-title {
+  margin: 0;
+  max-inline-size: 16ch;
+  font: 700 28px/1.1 var(--font-sans);
+  letter-spacing: -.02em;
+  text-transform: none;
+  text-wrap: balance;
+  color: var(--ivory);
+}
+.family-title__accessible {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.family-word { display: inline-block; overflow: hidden; vertical-align: top; }
+.family-word__inner { display: inline-block; }
+.family-sub {
+  margin: 0;
+  max-inline-size: 32ch;
+  font: 400 15px/1.5 var(--font-sans);
+  color: rgba(247,242,234,.82);
+  text-wrap: pretty;
+}
+.family-journeys:lang(ar) :is(.family-eyebrow, .family-title, .family-sub) {
+  letter-spacing: 0;
+  line-height: 1.6;
+  text-transform: none;
+}
+.family-journeys:dir(rtl) .family-eyebrow::before { transform-origin: right; }
+/* Same physical coordinates in either direction: the photo never mirrors. */
+.family-journeys:dir(rtl) .family-card { --focal-x: 50%; }
+@media (min-width: 768px) {
+  .family-journeys { padding-inline: 24px; margin-block-start: 64px; }
+  .family-journeys::before { block-size: 120px; }
+  .family-road { inset-block-start: -84px; }
+  .family-card { aspect-ratio: 3 / 2; max-block-size: none; }
+  .family-photo { aspect-ratio: auto; block-size: 68%; }
+  .family-card { --focal-y: 62%; }
+  .family-title { font-size: clamp(28px, 3.34vw, 48px); }
+}
+@media (min-width: 1024px) {
+  .family-journeys { padding-inline: max(48px, calc((100vw - 1440px) / 2)); }
+  .family-card { aspect-ratio: 16 / 9; }
+  .family-sub { font-size: 17px; }
+}
+
+@keyframes family-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes family-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes family-word { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes family-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes family-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes family-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+@keyframes family-rescue { to { opacity: 1; transform: none; } }
+
+/* No-JS/older browsers: visible by default. The safety runs independently of IO. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .family-card, .family-eyebrow, .family-sub {
+    opacity: 0;
+    animation: family-rescue 1ms 2.2s forwards;
+  }
+  .family-word__inner { transform: translateY(105%); animation: family-rescue 1ms 2.2s forwards; }
+  .family-road span { transform: scaleY(0); animation: family-rescue 1ms 2.2s forwards; }
+  .family-eyebrow::before { transform: scaleX(0); animation: family-rescue 1ms 2.2s forwards; }
+  .family-photo img { transform: scale(1.08); animation: family-rescue 1ms 2.2s forwards; }
+  .is-revealed .family-road span { animation: family-draw 600ms ease both; }
+  .is-revealed .family-card { animation: family-show 500ms 200ms both; }
+  .is-revealed .family-photo img { animation: family-settle 1400ms 300ms ease-out both; }
+  .is-revealed .family-eyebrow { animation: family-show 400ms 500ms both; }
+  .is-revealed .family-eyebrow::before { animation: family-rule 400ms 500ms both; }
+  .is-revealed .family-word__inner { animation: family-word 700ms var(--word-delay) cubic-bezier(.2,.8,.2,1) both; }
+  .is-revealed .family-sub { animation: family-rise 500ms var(--subtitle-delay) both; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes family-parallax { from { transform: translateY(-3%); } to { transform: translateY(3%); } }
+    .family-photo__overscan { transform: scale(1.1); }
+    .family-photo__parallax {
+      animation: family-parallax linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-card, .family-road span, .family-photo img, .family-photo__parallax,
+  .family-photo__overscan, .family-eyebrow, .family-eyebrow::before,
+  .family-word__inner, .family-sub {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+}

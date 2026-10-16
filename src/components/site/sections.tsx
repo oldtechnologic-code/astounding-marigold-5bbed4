@@ -3,6 +3,7 @@
 import type { ComponentType, CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { FamilyJourneys } from "@/components/site/family-journeys";
 import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
@@ -921,13 +922,6 @@ export function SignatureSection() {
     return () => io.disconnect();
   }, []);
 
-  // Le point final du titre vit dans un span dédié : c'est le SEUL rouge
-  // de la section (`--nv-red`). En FR, un espace insécable étroit (U+202F)
-  // le précède ; le point lui-même reste dans le span.
-  const vehiclesTitle = t.home.vehiclesTitle;
-  const titleBody = vehiclesTitle.endsWith(".") ? vehiclesTitle.slice(0, -1) : vehiclesTitle;
-  const titleDot = vehiclesTitle.endsWith(".") ? "." : "";
-
   return (
     <>
       {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300) ;
@@ -987,41 +981,7 @@ export function SignatureSection() {
         </div>
       </section>
 
-      {/* 2. NOS VÉHICULES — photo de famille pleine largeur (voir
-          premium-v2.css) : la photo remonte de 28 px sur l'ivoire de la
-          section flotte (rayons 28 px, encre derrière l'image) ; le texte
-          (eyebrow, titre, sous-titre) est aligné au début de ligne, ancré
-          au bas de la photo sur le dégradé bas. Le SEUL rouge de la
-          section = le point final du titre (`--nv-red`). Textes TOUJORS
-          visibles : aucune dépendance JS/CSS à leur affichage (aucune
-          animation d'apparition sur ce bloc). */}
-      <section className="nos-vehicules relative">
-        <div className="nos-vehicules__media">
-          {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 640/1080/1360/1600 déjà optimisés */}
-          <img
-            src="/images/famille-route-1080.webp"
-            srcSet="/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w"
-            sizes="100vw"
-            alt=""
-            width={1360}
-            height={752}
-            loading="lazy"
-            decoding="async"
-            className="nos-vehicules__img"
-          />
-          <span className="nos-vehicules__fade" aria-hidden="true" />
-        </div>
-        <div className="nos-vehicules__inner mx-auto w-full max-w-6xl px-4 md:px-6">
-          <div className="nos-vehicules__copy">
-            <p className="nos-vehicules__eyebrow">{t.home.vehiclesSectionEyebrow}</p>
-            <h2 className="nos-vehicules__title">
-              {titleBody}
-              <span className="nos-vehicules__dot">{titleDot}</span>
-            </h2>
-            <p className="nos-vehicules__sub">{t.home.vehiclesSubtitle}</p>
-          </div>
-        </div>
-      </section>
+      <FamilyJourneys />
     </>
   );
 }
