@@ -943,7 +943,7 @@ export const fr: Dictionary = {
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
     sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
-    slide1Alt: "SUV sportif rouge dans un studio sombre",
+    slide1Alt: "Coupé sportif rouge vu de face dans un studio sombre",
     comingSoon: {
       kicker: "Nouvel arrivage cet hiver",
       title: "Coming soon",
@@ -1992,7 +1992,7 @@ export const ar: Dictionary = {
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
     sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
-    slide1Alt: "سيارة دفع رباعي رياضية حمراء في استوديو مظلم",
+    slide1Alt: "سيارة كوبيه رياضية حمراء من الأمام في استوديو مظلم",
     comingSoon: {
       kicker: "وصول جديد هذا الشتاء",
       title: "قريباً",
