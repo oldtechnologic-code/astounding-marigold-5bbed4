@@ -631,13 +631,10 @@ footer a:hover { color: var(--color-ink); }
      sous-titre ≥ 4,5:1.
    · TEXTE : aligné au début de ligne (gutter du site : max-w-6xl +
      px-4/6), ancré à 32 px du bas de la photo ; colonne max 560 px.
-   · APPARITION (une fois) : TEXTES TOUJORS VISIBLES PAR DÉFAUT —
-     l'état caché (fondu/translateY 12 px de eyebrow/H2/sub, 500 ms,
-     stagger 60 ms) et le scale 1,05→1 de la photo (1,2 s) ne s'appliquent
-     que si le JS est actif (classe `.is-anim` posée dans
-     SignatureSection, jamais sous prefers-reduced-motion) ; l'IO à 25 %
-     pose `.is-in` qui déclenche le fondu. Sans JS : tout est statique et
-     visible. Opacité et transform uniquement → CLS nul.
+   · AUCUNE ANIMATION sur ce bloc : textes TOUJORS visibles, photo sans
+     transform — l'affichage ne dépend d'aucune classe JS (`.is-anim` /
+     `.is-in` supprimées : le texte doit rester visible dans toutes les
+     conditions, y compris les aperçus statiques).
    ================================================================== */
 .nos-vehicules {
   margin-block-start: -28px; /* chevauchement sur l'ivoire de la section flotte */
@@ -754,55 +751,7 @@ html[lang="ar"] .nos-vehicules__sub {
      (garçon avant) passe sous la colonne de texte 560 px. */
   .nos-vehicules__media { block-size: 800px; }
 }
-/* APPARITION — une fois. TEXTES TOUJORS VISIBLES PAR DÉFAUT (jamais de
-   contenu masqué si le JS est absent) : l'état initial caché n'est posé
-   que si le JS est actif (classe `.is-anim`, ajoutée dans
-   SignatureSection) et disparaît à l'intersection (`.is-in`, IO 25 %).
-   Opacité + transform seulement. */
-.nos-vehicules.is-anim .nos-vehicules__img {
-  transform: scale(1.05);
-}
-.nos-vehicules.is-anim:not(.is-in) .nos-vehicules__eyebrow,
-.nos-vehicules.is-anim:not(.is-in) .nos-vehicules__title,
-.nos-vehicules.is-anim:not(.is-in) .nos-vehicules__sub {
-  opacity: 0;
-  transform: translateY(12px);
-}
-.nos-vehicules.is-in .nos-vehicules__img {
-  transform: scale(1);
-  transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-.nos-vehicules.is-in .nos-vehicules__eyebrow {
-  opacity: 1;
-  transform: none;
-  transition: opacity 500ms ease-out, transform 500ms ease-out;
-}
-.nos-vehicules.is-in .nos-vehicules__title {
-  opacity: 1;
-  transform: none;
-  transition: opacity 500ms ease-out, transform 500ms ease-out;
-  transition-delay: 60ms;
-}
-.nos-vehicules.is-in .nos-vehicules__sub {
-  opacity: 1;
-  transform: none;
-  transition: opacity 500ms ease-out, transform 500ms ease-out;
-  transition-delay: 120ms;
-}
-@media (prefers-reduced-motion: reduce) {
-  .nos-vehicules.is-anim .nos-vehicules__img,
-  .nos-vehicules.is-in .nos-vehicules__img {
-    transform: none;
-    transition: none;
-  }
-  .nos-vehicules.is-anim:not(.is-in) .nos-vehicules__eyebrow,
-  .nos-vehicules.is-anim:not(.is-in) .nos-vehicules__title,
-  .nos-vehicules.is-anim:not(.is-in) .nos-vehicules__sub,
-  .nos-vehicules.is-in .nos-vehicules__eyebrow,
-  .nos-vehicules.is-in .nos-vehicules__title,
-  .nos-vehicules.is-in .nos-vehicules__sub {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
+/* AUCUNE animation d'apparition sur ce bloc : textes et photo sont
+   affichés en permanence, sans aucune dépendance à une classe posée par
+   le JS — l'affichage doit rester correct dans toutes les conditions
+   (aperçus statiques, JS bloqué, reduced-motion). */
