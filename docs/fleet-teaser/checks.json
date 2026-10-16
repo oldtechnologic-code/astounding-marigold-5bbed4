@@ -1,0 +1,437 @@
+{
+  "results": [
+    {
+      "lang": "fr",
+      "width": 360,
+      "height": 800,
+      "viewport": 360,
+      "scrollWidth": 360,
+      "card": {
+        "x": 20,
+        "y": 318.5,
+        "width": 320,
+        "height": 256
+      },
+      "title": {
+        "x": 41,
+        "y": 502.90625,
+        "width": 177,
+        "height": 23
+      },
+      "price": {
+        "x": 41,
+        "y": 533.90625,
+        "width": 177,
+        "height": 19.59375
+      },
+      "arrow": {
+        "x": 271,
+        "y": 505.5,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 23,
+      "radius": "28px",
+      "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "titleText": "Peugeot 208 2026",
+      "text": "Peugeot 208 2026À partir de 300 MAD / jour",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 320,
+      "imageTransform": "none",
+      "arrowRotate": "none"
+    },
+    {
+      "lang": "fr",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "card": {
+        "x": 20,
+        "y": 328.390625,
+        "width": 350,
+        "height": 280
+      },
+      "title": {
+        "x": 41,
+        "y": 536.796875,
+        "width": 177,
+        "height": 23
+      },
+      "price": {
+        "x": 41,
+        "y": 567.796875,
+        "width": 177,
+        "height": 19.59375
+      },
+      "arrow": {
+        "x": 301,
+        "y": 539.390625,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 23,
+      "radius": "28px",
+      "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "titleText": "Peugeot 208 2026",
+      "text": "Peugeot 208 2026À partir de 300 MAD / jour",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 350,
+      "imageTransform": "none",
+      "arrowRotate": "none"
+    },
+    {
+      "lang": "fr",
+      "width": 430,
+      "height": 932,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "card": {
+        "x": 20,
+        "y": 355.625,
+        "width": 390,
+        "height": 312
+      },
+      "title": {
+        "x": 41,
+        "y": 596.03125,
+        "width": 177,
+        "height": 23
+      },
+      "price": {
+        "x": 41,
+        "y": 627.03125,
+        "width": 177,
+        "height": 19.59375
+      },
+      "arrow": {
+        "x": 341,
+        "y": 598.625,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 23,
+      "radius": "28px",
+      "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "titleText": "Peugeot 208 2026",
+      "text": "Peugeot 208 2026À partir de 300 MAD / jour",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 390,
+      "imageTransform": "none",
+      "arrowRotate": "none"
+    },
+    {
+      "lang": "fr",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "card": {
+        "x": 104,
+        "y": 333.875,
+        "width": 560,
+        "height": 448
+      },
+      "title": {
+        "x": 125,
+        "y": 710.28125,
+        "width": 177,
+        "height": 23
+      },
+      "price": {
+        "x": 125,
+        "y": 741.28125,
+        "width": 177,
+        "height": 19.59375
+      },
+      "arrow": {
+        "x": 595,
+        "y": 712.875,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 23,
+      "radius": "28px",
+      "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "titleText": "Peugeot 208 2026",
+      "text": "Peugeot 208 2026À partir de 300 MAD / jour",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 559,
+      "imageTransform": "none",
+      "arrowRotate": "none"
+    },
+    {
+      "lang": "fr",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "card": {
+        "x": 440,
+        "y": 226.203125,
+        "width": 560,
+        "height": 448
+      },
+      "title": {
+        "x": 461,
+        "y": 602.609375,
+        "width": 177,
+        "height": 23
+      },
+      "price": {
+        "x": 461,
+        "y": 633.609375,
+        "width": 177,
+        "height": 19.59375
+      },
+      "arrow": {
+        "x": 931,
+        "y": 605.203125,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 23,
+      "radius": "28px",
+      "font": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+      "titleText": "Peugeot 208 2026",
+      "text": "Peugeot 208 2026À partir de 300 MAD / jour",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 559,
+      "imageTransform": "none",
+      "arrowRotate": "none"
+    },
+    {
+      "lang": "ar",
+      "width": 360,
+      "height": 800,
+      "viewport": 360,
+      "scrollWidth": 360,
+      "card": {
+        "x": 20,
+        "y": 318.015625,
+        "width": 320,
+        "height": 256
+      },
+      "title": {
+        "x": 138,
+        "y": 490.625,
+        "width": 181,
+        "height": 32
+      },
+      "price": {
+        "x": 138,
+        "y": 530.625,
+        "width": 181,
+        "height": 22.390625
+      },
+      "arrow": {
+        "x": 41,
+        "y": 505.015625,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 32,
+      "radius": "28px",
+      "font": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "titleText": "بيجو 208 موديل 2026",
+      "text": "بيجو 208 موديل 2026ابتداءً من 300 MAD / يوم",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 320,
+      "imageTransform": "none",
+      "arrowRotate": "180deg"
+    },
+    {
+      "lang": "ar",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "card": {
+        "x": 20,
+        "y": 327.65625,
+        "width": 350,
+        "height": 280
+      },
+      "title": {
+        "x": 168,
+        "y": 524.265625,
+        "width": 181,
+        "height": 32
+      },
+      "price": {
+        "x": 168,
+        "y": 564.265625,
+        "width": 181,
+        "height": 22.390625
+      },
+      "arrow": {
+        "x": 41,
+        "y": 538.65625,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 32,
+      "radius": "28px",
+      "font": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "titleText": "بيجو 208 موديل 2026",
+      "text": "بيجو 208 موديل 2026ابتداءً من 300 MAD / يوم",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 350,
+      "imageTransform": "none",
+      "arrowRotate": "180deg"
+    },
+    {
+      "lang": "ar",
+      "width": 430,
+      "height": 932,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "card": {
+        "x": 20,
+        "y": 356.125,
+        "width": 390,
+        "height": 312
+      },
+      "title": {
+        "x": 208,
+        "y": 584.734375,
+        "width": 181,
+        "height": 32
+      },
+      "price": {
+        "x": 208,
+        "y": 624.734375,
+        "width": 181,
+        "height": 22.390625
+      },
+      "arrow": {
+        "x": 41,
+        "y": 599.125,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 32,
+      "radius": "28px",
+      "font": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "titleText": "بيجو 208 موديل 2026",
+      "text": "بيجو 208 موديل 2026ابتداءً من 300 MAD / يوم",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 390,
+      "imageTransform": "none",
+      "arrowRotate": "180deg"
+    },
+    {
+      "lang": "ar",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "card": {
+        "x": 104,
+        "y": 334.296875,
+        "width": 560,
+        "height": 448
+      },
+      "title": {
+        "x": 462,
+        "y": 698.90625,
+        "width": 181,
+        "height": 32
+      },
+      "price": {
+        "x": 462,
+        "y": 738.90625,
+        "width": 181,
+        "height": 22.390625
+      },
+      "arrow": {
+        "x": 125,
+        "y": 713.296875,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 32,
+      "radius": "28px",
+      "font": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "titleText": "بيجو 208 موديل 2026",
+      "text": "بيجو 208 موديل 2026ابتداءً من 300 MAD / يوم",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 559,
+      "imageTransform": "none",
+      "arrowRotate": "180deg"
+    },
+    {
+      "lang": "ar",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "card": {
+        "x": 440,
+        "y": 226.125,
+        "width": 560,
+        "height": 448
+      },
+      "title": {
+        "x": 798,
+        "y": 590.734375,
+        "width": 181,
+        "height": 32
+      },
+      "price": {
+        "x": 798,
+        "y": 630.734375,
+        "width": 181,
+        "height": 22.390625
+      },
+      "arrow": {
+        "x": 461,
+        "y": 605.125,
+        "width": 48,
+        "height": 48
+      },
+      "titleLineHeight": 32,
+      "radius": "28px",
+      "font": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "titleText": "بيجو 208 موديل 2026",
+      "text": "بيجو 208 موديل 2026ابتداءً من 300 MAD / يوم",
+      "href": "/vehicules/peugeot-208",
+      "interactive": 0,
+      "alt": "",
+      "src": "http://localhost:3000/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&w=640&q=82",
+      "naturalWidth": 559,
+      "imageTransform": "none",
+      "arrowRotate": "180deg"
+    }
+  ],
+  "reducedMotion": true,
+  "focusRing": true,
+  "navigations": 3
+}
