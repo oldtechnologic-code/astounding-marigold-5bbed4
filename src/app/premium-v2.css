@@ -631,11 +631,13 @@ footer a:hover { color: var(--color-ink); }
      sous-titre ≥ 4,5:1.
    · TEXTE : aligné au début de ligne (gutter du site : max-w-6xl +
      px-4/6), ancré à 32 px du bas de la photo ; colonne max 560 px.
-   · APPARITION (une fois, `.is-in` posé par IntersectionObserver à
-     25 % dans SignatureSection) : scale 1,05→1 de la photo (1,2 s) +
-     fondu/translateY(12 px) de eyebrow/H2/sub (500 ms, stagger 60 ms).
-     Opacité et transform uniquement → CLS nul. Sous
-     prefers-reduced-motion, tout est neutralisé.
+   · APPARITION (une fois) : TEXTES TOUJORS VISIBLES PAR DÉFAUT —
+     l'état caché (fondu/translateY 12 px de eyebrow/H2/sub, 500 ms,
+     stagger 60 ms) et le scale 1,05→1 de la photo (1,2 s) ne s'appliquent
+     que si le JS est actif (classe `.is-anim` posée dans
+     SignatureSection, jamais sous prefers-reduced-motion) ; l'IO à 25 %
+     pose `.is-in` qui déclenche le fondu. Sans JS : tout est statique et
+     visible. Opacité et transform uniquement → CLS nul.
    ================================================================== */
 .nos-vehicules {
   margin-block-start: -28px; /* chevauchement sur l'ivoire de la section flotte */
@@ -656,7 +658,6 @@ footer a:hover { color: var(--color-ink); }
   block-size: 100%;
   object-fit: cover;
   object-position: 45% 100%;
-  transform: scale(1.05); /* état initial de l'apparition (transform : CLS nul) */
 }
 .nos-vehicules__fade {
   position: absolute;
@@ -753,11 +754,17 @@ html[lang="ar"] .nos-vehicules__sub {
      (garçon avant) passe sous la colonne de texte 560 px. */
   .nos-vehicules__media { block-size: 800px; }
 }
-/* APPARITION — une fois (classe `.is-in` posée par IntersectionObserver,
-   seuil 25 %, dans SignatureSection). Opacité + transform seulement. */
-.nos-vehicules__eyebrow,
-.nos-vehicules__title,
-.nos-vehicules__sub {
+/* APPARITION — une fois. TEXTES TOUJORS VISIBLES PAR DÉFAUT (jamais de
+   contenu masqué si le JS est absent) : l'état initial caché n'est posé
+   que si le JS est actif (classe `.is-anim`, ajoutée dans
+   SignatureSection) et disparaît à l'intersection (`.is-in`, IO 25 %).
+   Opacité + transform seulement. */
+.nos-vehicules.is-anim .nos-vehicules__img {
+  transform: scale(1.05);
+}
+.nos-vehicules.is-anim:not(.is-in) .nos-vehicules__eyebrow,
+.nos-vehicules.is-anim:not(.is-in) .nos-vehicules__title,
+.nos-vehicules.is-anim:not(.is-in) .nos-vehicules__sub {
   opacity: 0;
   transform: translateY(12px);
 }
@@ -783,14 +790,14 @@ html[lang="ar"] .nos-vehicules__sub {
   transition-delay: 120ms;
 }
 @media (prefers-reduced-motion: reduce) {
-  .nos-vehicules__img,
+  .nos-vehicules.is-anim .nos-vehicules__img,
   .nos-vehicules.is-in .nos-vehicules__img {
     transform: none;
     transition: none;
   }
-  .nos-vehicules__eyebrow,
-  .nos-vehicules__title,
-  .nos-vehicules__sub,
+  .nos-vehicules.is-anim:not(.is-in) .nos-vehicules__eyebrow,
+  .nos-vehicules.is-anim:not(.is-in) .nos-vehicules__title,
+  .nos-vehicules.is-anim:not(.is-in) .nos-vehicules__sub,
   .nos-vehicules.is-in .nos-vehicules__eyebrow,
   .nos-vehicules.is-in .nos-vehicules__title,
   .nos-vehicules.is-in .nos-vehicules__sub {
