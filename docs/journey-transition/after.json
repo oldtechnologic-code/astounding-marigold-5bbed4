@@ -1,0 +1,3530 @@
+[
+  {
+    "lang": "fr",
+    "width": 375,
+    "scrollWidth": 375,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3194.6875,
+      "width": 375,
+      "height": 1012.34375,
+      "bottom": 4207.03125
+    },
+    "photo": {
+      "x": 0,
+      "y": 3286.53125,
+      "width": 375,
+      "height": 468.75,
+      "bottom": 3755.28125
+    },
+    "card": {
+      "x": 16,
+      "y": 2859.265625,
+      "width": 343,
+      "height": 287.421875,
+      "bottom": 3146.6875
+    },
+    "header": {
+      "x": 16,
+      "y": 3202.6875,
+      "width": 343,
+      "height": 59.84375,
+      "bottom": 3262.53125
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2246.890625,
+      "width": 343,
+      "height": 29.921875,
+      "bottom": 2276.8125
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "La route est plus belle en famille.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Votre voyage, notre passion."
+      },
+      {
+        "level": "H3",
+        "label": "La route est plus belle en famille."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "Voir toute la flotte",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Peugeot 208 2026 noire, vue de profil\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>NOTRE SÉLECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">À partir de<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ jour</p></div><a class=\"ns-capsule__cta\" aria-label=\"En savoir plus sur la Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "Des véhicules modernes pour tous vos déplacements.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 390,
+    "scrollWidth": 390,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3181.59375,
+      "width": 390,
+      "height": 1031.09375,
+      "bottom": 4212.6875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3273.4375,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 3760.9375
+    },
+    "card": {
+      "x": 16,
+      "y": 2833.59375,
+      "width": 358,
+      "height": 300,
+      "bottom": 3133.59375
+    },
+    "header": {
+      "x": 16,
+      "y": 3189.59375,
+      "width": 358,
+      "height": 59.84375,
+      "bottom": 3249.4375
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2206.8125,
+      "width": 358,
+      "height": 29.921875,
+      "bottom": 2236.734375
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "La route est plus belle en famille.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Votre voyage, notre passion."
+      },
+      {
+        "level": "H3",
+        "label": "La route est plus belle en famille."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "Voir toute la flotte",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Peugeot 208 2026 noire, vue de profil\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>NOTRE SÉLECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">À partir de<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ jour</p></div><a class=\"ns-capsule__cta\" aria-label=\"En savoir plus sur la Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "Des véhicules modernes pour tous vos déplacements.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 430,
+    "scrollWidth": 430,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3268.75,
+      "width": 430,
+      "height": 1026.796875,
+      "bottom": 4295.546875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3330.671875,
+      "width": 430,
+      "height": 537.5,
+      "bottom": 3868.171875
+    },
+    "card": {
+      "x": 16,
+      "y": 2887.234375,
+      "width": 398,
+      "height": 333.515625,
+      "bottom": 3220.75
+    },
+    "header": {
+      "x": 16,
+      "y": 3276.75,
+      "width": 398,
+      "height": 29.921875,
+      "bottom": 3306.671875
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2224.125,
+      "width": 398,
+      "height": 29.921875,
+      "bottom": 2254.046875
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "La route est plus belle en famille.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Votre voyage, notre passion."
+      },
+      {
+        "level": "H3",
+        "label": "La route est plus belle en famille."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "Voir toute la flotte",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Peugeot 208 2026 noire, vue de profil\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>NOTRE SÉLECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">À partir de<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ jour</p></div><a class=\"ns-capsule__cta\" aria-label=\"En savoir plus sur la Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "Des véhicules modernes pour tous vos déplacements.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 768,
+    "scrollWidth": 768,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3404.140625,
+      "width": 768,
+      "height": 1029.234375,
+      "bottom": 4433.375
+    },
+    "photo": {
+      "x": 0,
+      "y": 3483,
+      "width": 768,
+      "height": 512,
+      "bottom": 3995
+    },
+    "card": {
+      "x": 104,
+      "y": 2878.875,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3348.140625
+    },
+    "header": {
+      "x": 24,
+      "y": 3412.140625,
+      "width": 720,
+      "height": 38.859375,
+      "bottom": 3451
+    },
+    "vdmTitle": {
+      "x": 24,
+      "y": 2232.078125,
+      "width": 274.5,
+      "height": 38.859375,
+      "bottom": 2270.9375
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "35.328px",
+      "fontWeight": "800",
+      "lineHeight": "38.8608px",
+      "letterSpacing": "-0.35328px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "35.328px",
+      "fontWeight": "800",
+      "lineHeight": "38.8608px",
+      "letterSpacing": "-0.35328px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "La route est plus belle en famille.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Votre voyage, notre passion."
+      },
+      {
+        "level": "H3",
+        "label": "La route est plus belle en famille."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "Voir toute la flotte",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Peugeot 208 2026 noire, vue de profil\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>NOTRE SÉLECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">À partir de<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ jour</p></div><a class=\"ns-capsule__cta\" aria-label=\"En savoir plus sur la Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "3 / 2",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "24px",
+        "paddingInlineEnd": "24px",
+        "paddingTop": "48px",
+        "paddingBottom": "56px"
+      },
+      "content": [
+        {
+          "html": "Des véhicules modernes pour tous vos déplacements.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3694.15625,
+      "width": 1024,
+      "height": 582.09375,
+      "bottom": 4276.25
+    },
+    "photo": {
+      "x": 0,
+      "y": 3775.5,
+      "width": 524.484375,
+      "height": 500.75,
+      "bottom": 4276.25
+    },
+    "card": {
+      "x": 232,
+      "y": 3168.890625,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3638.15625
+    },
+    "header": {
+      "x": 32,
+      "y": 3702.15625,
+      "width": 960,
+      "height": 41.34375,
+      "bottom": 3743.5
+    },
+    "vdmTitle": {
+      "x": 32,
+      "y": 2407.9375,
+      "width": 292.109375,
+      "height": 41.34375,
+      "bottom": 2449.28125
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "La route est plus belle en famille.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Votre voyage, notre passion."
+      },
+      {
+        "level": "H3",
+        "label": "La route est plus belle en famille."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "Voir toute la flotte",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Peugeot 208 2026 noire, vue de profil\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>NOTRE SÉLECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">À partir de<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ jour</p></div><a class=\"ns-capsule__cta\" aria-label=\"En savoir plus sur la Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "auto",
+        "overflow": "hidden",
+        "minHeight": "480px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "34.2016px",
+        "paddingInlineEnd": "34.2016px",
+        "paddingTop": "72.7px",
+        "paddingBottom": "72.7px"
+      },
+      "content": [
+        {
+          "html": "Des véhicules modernes pour tous vos déplacements.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "fr",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3766.46875,
+      "width": 1440,
+      "height": 714.9375,
+      "bottom": 4481.40625
+    },
+    "photo": {
+      "x": 0,
+      "y": 3847.8125,
+      "width": 737.546875,
+      "height": 633.59375,
+      "bottom": 4481.40625
+    },
+    "card": {
+      "x": 440,
+      "y": 3241.203125,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3710.46875
+    },
+    "header": {
+      "x": 112,
+      "y": 3774.46875,
+      "width": 1216,
+      "height": 41.34375,
+      "bottom": 3815.8125
+    },
+    "vdmTitle": {
+      "x": 112,
+      "y": 2440.25,
+      "width": 292.109375,
+      "height": 41.34375,
+      "bottom": 2481.59375
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "La route est plus belle en famille.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Votre voyage, notre passion."
+      },
+      {
+        "level": "H3",
+        "label": "La route est plus belle en famille."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "Voir toute la flotte",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Peugeot 208 2026 noire, vue de profil\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>NOTRE SÉLECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">À partir de<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ jour</p></div><a class=\"ns-capsule__cta\" aria-label=\"En savoir plus sur la Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"Une famille avec deux enfants en voiture sur une route de montagne\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "auto",
+        "overflow": "hidden",
+        "minHeight": "633.6px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "48px",
+        "paddingInlineEnd": "48px",
+        "paddingTop": "72.7px",
+        "paddingBottom": "72.7px"
+      },
+      "content": [
+        {
+          "html": "Des véhicules modernes pour tous vos déplacements.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>À partir de</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ jour</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">-10 %</span> sur votre première réservation.<!-- --> <span class=\"family-offer-terms\">Dès 7 jours de location · Offre valable sur notre site.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "en",
+    "width": 375,
+    "scrollWidth": 375,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3197.703125,
+      "width": 375,
+      "height": 987.96875,
+      "bottom": 4185.671875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3289.546875,
+      "width": 375,
+      "height": 468.75,
+      "bottom": 3758.296875
+    },
+    "card": {
+      "x": 16,
+      "y": 2862.28125,
+      "width": 343,
+      "height": 287.421875,
+      "bottom": 3149.703125
+    },
+    "header": {
+      "x": 16,
+      "y": 3205.703125,
+      "width": 343,
+      "height": 59.84375,
+      "bottom": 3265.546875
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2249.90625,
+      "width": 343,
+      "height": 29.921875,
+      "bottom": 2279.828125
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "The road is better with family.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Your journey, our passion."
+      },
+      {
+        "level": "H3",
+        "label": "The road is better with family."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "View the whole fleet",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Black 2026 Peugeot 208, side view\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>OUR SELECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">From<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ day</p></div><a class=\"ns-capsule__cta\" aria-label=\"Learn more about the Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "Modern vehicles for every journey.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "en",
+    "width": 390,
+    "scrollWidth": 390,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3227.609375,
+      "width": 390,
+      "height": 976.796875,
+      "bottom": 4204.40625
+    },
+    "photo": {
+      "x": 0,
+      "y": 3289.53125,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 3777.03125
+    },
+    "card": {
+      "x": 16,
+      "y": 2879.609375,
+      "width": 358,
+      "height": 300,
+      "bottom": 3179.609375
+    },
+    "header": {
+      "x": 16,
+      "y": 3235.609375,
+      "width": 358,
+      "height": 29.921875,
+      "bottom": 3265.53125
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2252.828125,
+      "width": 358,
+      "height": 29.921875,
+      "bottom": 2282.75
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "The road is better with family.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Your journey, our passion."
+      },
+      {
+        "level": "H3",
+        "label": "The road is better with family."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "View the whole fleet",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Black 2026 Peugeot 208, side view\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>OUR SELECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">From<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ day</p></div><a class=\"ns-capsule__cta\" aria-label=\"Learn more about the Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "Modern vehicles for every journey.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "en",
+    "width": 430,
+    "scrollWidth": 430,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3282.375,
+      "width": 430,
+      "height": 1026.796875,
+      "bottom": 4309.171875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3344.296875,
+      "width": 430,
+      "height": 537.5,
+      "bottom": 3881.796875
+    },
+    "card": {
+      "x": 16,
+      "y": 2900.859375,
+      "width": 398,
+      "height": 333.515625,
+      "bottom": 3234.375
+    },
+    "header": {
+      "x": 16,
+      "y": 3290.375,
+      "width": 398,
+      "height": 29.921875,
+      "bottom": 3320.296875
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2237.75,
+      "width": 398,
+      "height": 29.921875,
+      "bottom": 2267.671875
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "-0.272px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "The road is better with family.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Your journey, our passion."
+      },
+      {
+        "level": "H3",
+        "label": "The road is better with family."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "View the whole fleet",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Black 2026 Peugeot 208, side view\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>OUR SELECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">From<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ day</p></div><a class=\"ns-capsule__cta\" aria-label=\"Learn more about the Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "Modern vehicles for every journey.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "en",
+    "width": 768,
+    "scrollWidth": 768,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3404.140625,
+      "width": 768,
+      "height": 987.234375,
+      "bottom": 4391.375
+    },
+    "photo": {
+      "x": 0,
+      "y": 3483,
+      "width": 768,
+      "height": 512,
+      "bottom": 3995
+    },
+    "card": {
+      "x": 104,
+      "y": 2878.875,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3348.140625
+    },
+    "header": {
+      "x": 24,
+      "y": 3412.140625,
+      "width": 720,
+      "height": 38.859375,
+      "bottom": 3451
+    },
+    "vdmTitle": {
+      "x": 24,
+      "y": 2232.078125,
+      "width": 294.953125,
+      "height": 38.859375,
+      "bottom": 2270.9375
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "35.328px",
+      "fontWeight": "800",
+      "lineHeight": "38.8608px",
+      "letterSpacing": "-0.35328px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "35.328px",
+      "fontWeight": "800",
+      "lineHeight": "38.8608px",
+      "letterSpacing": "-0.35328px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "The road is better with family.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Your journey, our passion."
+      },
+      {
+        "level": "H3",
+        "label": "The road is better with family."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "View the whole fleet",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Black 2026 Peugeot 208, side view\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>OUR SELECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">From<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ day</p></div><a class=\"ns-capsule__cta\" aria-label=\"Learn more about the Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "3 / 2",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "24px",
+        "paddingInlineEnd": "24px",
+        "paddingTop": "48px",
+        "paddingBottom": "56px"
+      },
+      "content": [
+        {
+          "html": "Modern vehicles for every journey.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "en",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3694.15625,
+      "width": 1024,
+      "height": 582.09375,
+      "bottom": 4276.25
+    },
+    "photo": {
+      "x": 0,
+      "y": 3775.5,
+      "width": 524.484375,
+      "height": 500.75,
+      "bottom": 4276.25
+    },
+    "card": {
+      "x": 232,
+      "y": 3168.890625,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3638.15625
+    },
+    "header": {
+      "x": 32,
+      "y": 3702.15625,
+      "width": 960,
+      "height": 41.34375,
+      "bottom": 3743.5
+    },
+    "vdmTitle": {
+      "x": 32,
+      "y": 2407.9375,
+      "width": 313.890625,
+      "height": 41.34375,
+      "bottom": 2449.28125
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "The road is better with family.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Your journey, our passion."
+      },
+      {
+        "level": "H3",
+        "label": "The road is better with family."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "View the whole fleet",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Black 2026 Peugeot 208, side view\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>OUR SELECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">From<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ day</p></div><a class=\"ns-capsule__cta\" aria-label=\"Learn more about the Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "auto",
+        "overflow": "hidden",
+        "minHeight": "480px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "34.2016px",
+        "paddingInlineEnd": "34.2016px",
+        "paddingTop": "72.7px",
+        "paddingBottom": "72.7px"
+      },
+      "content": [
+        {
+          "html": "Modern vehicles for every journey.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "en",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "dir": "ltr",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3727.40625,
+      "width": 1440,
+      "height": 714.9375,
+      "bottom": 4442.34375
+    },
+    "photo": {
+      "x": 0,
+      "y": 3808.75,
+      "width": 737.546875,
+      "height": 633.59375,
+      "bottom": 4442.34375
+    },
+    "card": {
+      "x": 440,
+      "y": 3202.140625,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3671.40625
+    },
+    "header": {
+      "x": 112,
+      "y": 3735.40625,
+      "width": 1216,
+      "height": 41.34375,
+      "bottom": 3776.75
+    },
+    "vdmTitle": {
+      "x": 112,
+      "y": 2401.1875,
+      "width": 313.890625,
+      "height": 41.34375,
+      "bottom": 2442.53125
+    },
+    "headerStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "\"Barlow Condensed Fallback\", \"Barlow Condensed Fallback Fallback\", \"Barlow Condensed\", \"Arial Narrow\", ui-sans-serif, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "-0.376px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "The road is better with family.",
+    "titleStyle": {
+      "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "-0.4px",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "Your journey, our passion."
+      },
+      {
+        "level": "H3",
+        "label": "The road is better with family."
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "View the whole fleet",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"Black 2026 Peugeot 208, side view\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>OUR SELECTION</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">Peugeot 208 2026.</h2><p class=\"ns-capsule__price\">From<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ day</p></div><a class=\"ns-capsule__cta\" aria-label=\"Learn more about the Peugeot 208 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "-0.4px",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"A family with two children in a car on a mountain road\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "auto",
+        "overflow": "hidden",
+        "minHeight": "633.6px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "48px",
+        "paddingInlineEnd": "48px",
+        "paddingTop": "72.7px",
+        "paddingBottom": "72.7px"
+      },
+      "content": [
+        {
+          "html": "Modern vehicles for every journey.",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>From</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ day</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span class=\"family-offer-percent\">10%</span> off your first booking.<!-- --> <span class=\"family-offer-terms\">For rentals of 7 days or more · Offer valid on our website.</span>",
+          "style": {
+            "fontFamily": "Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 375,
+    "scrollWidth": 375,
+    "dir": "rtl",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3182.828125,
+      "width": 375,
+      "height": 958.046875,
+      "bottom": 4140.875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3244.75,
+      "width": 375,
+      "height": 468.75,
+      "bottom": 3713.5
+    },
+    "card": {
+      "x": 16,
+      "y": 2847.40625,
+      "width": 343,
+      "height": 287.421875,
+      "bottom": 3134.828125
+    },
+    "header": {
+      "x": 16,
+      "y": 3190.828125,
+      "width": 343,
+      "height": 29.921875,
+      "bottom": 3220.75
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2231.4375,
+      "width": 343,
+      "height": 29.921875,
+      "bottom": 2261.359375
+    },
+    "headerStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "الطريق أجمل مع العائلة",
+    "titleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "رحلتكم، شغفنا."
+      },
+      {
+        "level": "H3",
+        "label": "الطريق أجمل مع العائلة"
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "عرض كل الأسطول",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"بيجو 208 موديل 2026 سوداء، منظر جانبي\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>اختيارنا</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">بيجو 208 موديل 2026</h2><p class=\"ns-capsule__price\">ابتداءً من<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ يوم</p></div><a class=\"ns-capsule__cta\" aria-label=\"اكتشف المزيد عن بيجو 208 موديل 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "normal",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "سيارات حديثة لجميع تنقلاتك.",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 390,
+    "scrollWidth": 390,
+    "dir": "rtl",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3194.859375,
+      "width": 390,
+      "height": 976.796875,
+      "bottom": 4171.65625
+    },
+    "photo": {
+      "x": 0,
+      "y": 3256.78125,
+      "width": 390,
+      "height": 487.5,
+      "bottom": 3744.28125
+    },
+    "card": {
+      "x": 16,
+      "y": 2846.859375,
+      "width": 358,
+      "height": 300,
+      "bottom": 3146.859375
+    },
+    "header": {
+      "x": 16,
+      "y": 3202.859375,
+      "width": 358,
+      "height": 29.921875,
+      "bottom": 3232.78125
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2216.484375,
+      "width": 358,
+      "height": 29.921875,
+      "bottom": 2246.40625
+    },
+    "headerStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "الطريق أجمل مع العائلة",
+    "titleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "رحلتكم، شغفنا."
+      },
+      {
+        "level": "H3",
+        "label": "الطريق أجمل مع العائلة"
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "عرض كل الأسطول",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"بيجو 208 موديل 2026 سوداء، منظر جانبي\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>اختيارنا</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">بيجو 208 موديل 2026</h2><p class=\"ns-capsule__price\">ابتداءً من<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ يوم</p></div><a class=\"ns-capsule__cta\" aria-label=\"اكتشف المزيد عن بيجو 208 موديل 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "normal",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "سيارات حديثة لجميع تنقلاتك.",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 430,
+    "scrollWidth": 430,
+    "dir": "rtl",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3275.25,
+      "width": 430,
+      "height": 984.796875,
+      "bottom": 4260.046875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3337.171875,
+      "width": 430,
+      "height": 537.5,
+      "bottom": 3874.671875
+    },
+    "card": {
+      "x": 16,
+      "y": 2893.734375,
+      "width": 398,
+      "height": 333.515625,
+      "bottom": 3227.25
+    },
+    "header": {
+      "x": 16,
+      "y": 3283.25,
+      "width": 398,
+      "height": 29.921875,
+      "bottom": 3313.171875
+    },
+    "vdmTitle": {
+      "x": 16,
+      "y": 2227.03125,
+      "width": 398,
+      "height": 29.921875,
+      "bottom": 2256.953125
+    },
+    "headerStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "27.2px",
+      "fontWeight": "800",
+      "lineHeight": "29.92px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "الطريق أجمل مع العائلة",
+    "titleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "رحلتكم، شغفنا."
+      },
+      {
+        "level": "H3",
+        "label": "الطريق أجمل مع العائلة"
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "عرض كل الأسطول",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"بيجو 208 موديل 2026 سوداء، منظر جانبي\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>اختيارنا</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">بيجو 208 موديل 2026</h2><p class=\"ns-capsule__price\">ابتداءً من<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ يوم</p></div><a class=\"ns-capsule__cta\" aria-label=\"اكتشف المزيد عن بيجو 208 موديل 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "normal",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "4 / 5",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "20px",
+        "paddingInlineEnd": "20px",
+        "paddingTop": "32px",
+        "paddingBottom": "48px"
+      },
+      "content": [
+        {
+          "html": "سيارات حديثة لجميع تنقلاتك.",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 56,
+      "headingToPhoto": 24
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 768,
+    "scrollWidth": 768,
+    "dir": "rtl",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3436.8125,
+      "width": 768,
+      "height": 987.234375,
+      "bottom": 4424.046875
+    },
+    "photo": {
+      "x": 0,
+      "y": 3515.671875,
+      "width": 768,
+      "height": 512,
+      "bottom": 4027.671875
+    },
+    "card": {
+      "x": 104,
+      "y": 2911.546875,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3380.8125
+    },
+    "header": {
+      "x": 24,
+      "y": 3444.8125,
+      "width": 720,
+      "height": 38.859375,
+      "bottom": 3483.671875
+    },
+    "vdmTitle": {
+      "x": 535.15625,
+      "y": 2261.078125,
+      "width": 208.84375,
+      "height": 38.859375,
+      "bottom": 2299.9375
+    },
+    "headerStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "35.328px",
+      "fontWeight": "800",
+      "lineHeight": "38.8608px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "35.328px",
+      "fontWeight": "800",
+      "lineHeight": "38.8608px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "الطريق أجمل مع العائلة",
+    "titleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "رحلتكم، شغفنا."
+      },
+      {
+        "level": "H3",
+        "label": "الطريق أجمل مع العائلة"
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "عرض كل الأسطول",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"بيجو 208 موديل 2026 سوداء، منظر جانبي\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>اختيارنا</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">بيجو 208 موديل 2026</h2><p class=\"ns-capsule__price\">ابتداءً من<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ يوم</p></div><a class=\"ns-capsule__cta\" aria-label=\"اكتشف المزيد عن بيجو 208 موديل 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "normal",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "3 / 2",
+        "overflow": "hidden",
+        "minHeight": "0px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "24px",
+        "paddingInlineEnd": "24px",
+        "paddingTop": "48px",
+        "paddingBottom": "56px"
+      },
+      "content": [
+        {
+          "html": "سيارات حديثة لجميع تنقلاتك.",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "dir": "rtl",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3666.390625,
+      "width": 1024,
+      "height": 561.34375,
+      "bottom": 4227.734375
+    },
+    "photo": {
+      "x": 499.515625,
+      "y": 3747.734375,
+      "width": 524.484375,
+      "height": 480,
+      "bottom": 4227.734375
+    },
+    "card": {
+      "x": 232,
+      "y": 3141.125,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3610.390625
+    },
+    "header": {
+      "x": 32,
+      "y": 3674.390625,
+      "width": 960,
+      "height": 41.34375,
+      "bottom": 3715.734375
+    },
+    "vdmTitle": {
+      "x": 769.75,
+      "y": 2380.171875,
+      "width": 222.25,
+      "height": 41.34375,
+      "bottom": 2421.515625
+    },
+    "headerStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "الطريق أجمل مع العائلة",
+    "titleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "رحلتكم، شغفنا."
+      },
+      {
+        "level": "H3",
+        "label": "الطريق أجمل مع العائلة"
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "عرض كل الأسطول",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"بيجو 208 موديل 2026 سوداء، منظر جانبي\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>اختيارنا</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">بيجو 208 موديل 2026</h2><p class=\"ns-capsule__price\">ابتداءً من<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ يوم</p></div><a class=\"ns-capsule__cta\" aria-label=\"اكتشف المزيد عن بيجو 208 موديل 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "normal",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "auto",
+        "overflow": "hidden",
+        "minHeight": "480px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "34.2016px",
+        "paddingInlineEnd": "34.2016px",
+        "paddingTop": "72.7px",
+        "paddingBottom": "72.7px"
+      },
+      "content": [
+        {
+          "html": "سيارات حديثة لجميع تنقلاتك.",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  },
+  {
+    "lang": "ar",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "dir": "rtl",
+    "selectionBg": "rgb(255, 255, 255)",
+    "vdmBg": "rgb(255, 255, 255)",
+    "headerBg": "rgb(255, 255, 255)",
+    "family": {
+      "x": 0,
+      "y": 3706.390625,
+      "width": 1440,
+      "height": 714.9375,
+      "bottom": 4421.328125
+    },
+    "photo": {
+      "x": 702.453125,
+      "y": 3787.734375,
+      "width": 737.546875,
+      "height": 633.59375,
+      "bottom": 4421.328125
+    },
+    "card": {
+      "x": 440,
+      "y": 3181.125,
+      "width": 560,
+      "height": 469.265625,
+      "bottom": 3650.390625
+    },
+    "header": {
+      "x": 112,
+      "y": 3714.390625,
+      "width": 1216,
+      "height": 41.34375,
+      "bottom": 3755.734375
+    },
+    "vdmTitle": {
+      "x": 1105.75,
+      "y": 2380.171875,
+      "width": 222.25,
+      "height": 41.34375,
+      "bottom": 2421.515625
+    },
+    "headerStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "vdmTitleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "37.6px",
+      "fontWeight": "800",
+      "lineHeight": "41.36px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "titleTag": "H3",
+    "titleText": "الطريق أجمل مع العائلة",
+    "titleStyle": {
+      "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+      "fontSize": "40px",
+      "fontWeight": "400",
+      "lineHeight": "42px",
+      "letterSpacing": "normal",
+      "color": "rgb(23, 23, 23)",
+      "textAlign": "start"
+    },
+    "headings": [
+      {
+        "level": "H2",
+        "label": "رحلتكم، شغفنا."
+      },
+      {
+        "level": "H3",
+        "label": "الطريق أجمل مع العائلة"
+      }
+    ],
+    "road": 0,
+    "eyebrow": 0,
+    "pseudo": "none",
+    "button": {
+      "backgroundColor": "rgb(255, 255, 255)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "referenceButton": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderWidth": "1px",
+      "borderRadius": "12px",
+      "fontSize": "15px",
+      "fontWeight": "600",
+      "minHeight": "44px",
+      "outlineStyle": "none",
+      "outlineWidth": "3px"
+    },
+    "href": "/vehicules",
+    "buttonText": "عرض كل الأسطول",
+    "protected": {
+      "peugeot": "<div class=\"ns-pan\"><div class=\"ns-pan__poster\"><img alt=\"بيجو 208 موديل 2026 سوداء، منظر جانبي\" loading=\"lazy\" width=\"1122\" height=\"1402\" decoding=\"async\" data-nimg=\"1\" class=\"h-full w-full rounded-none object-cover object-bottom shadow-none\" style=\"color:transparent\" sizes=\"(max-width: 767px) calc(100vw - 32px), 560px\" srcset=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=16&amp;q=82 16w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=32&amp;q=82 32w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=48&amp;q=82 48w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=64&amp;q=82 64w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=96&amp;q=82 96w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=128&amp;q=82 128w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=208&amp;q=82 208w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=256&amp;q=82 256w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=360&amp;q=82 360w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=384&amp;q=82 384w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=414&amp;q=82 414w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=480&amp;q=82 480w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=640&amp;q=82 640w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=750&amp;q=82 750w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=800&amp;q=82 800w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=828&amp;q=82 828w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1080&amp;q=82 1080w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1200&amp;q=82 1200w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=1920&amp;q=82 1920w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=2048&amp;q=82 2048w, /_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82 3840w\" src=\"/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fpeugeot-208-studio.a6766d0f.webp&amp;w=3840&amp;q=82\"></div><div class=\"ns-pan__floor\"></div></div><span class=\"ns-badge\" aria-hidden=\"true\"><span class=\"ns-badge__stroke\"></span>اختيارنا</span><div class=\"ns-capsule\"><span class=\"arc-nav__zellige\" aria-hidden=\"true\"></span><div class=\"ns-capsule__text\"><h2 class=\"ns-capsule__title\">بيجو 208 موديل 2026</h2><p class=\"ns-capsule__price\">ابتداءً من<!-- --> <strong>300&nbsp;MAD</strong> <!-- -->/ يوم</p></div><a class=\"ns-capsule__cta\" aria-label=\"اكتشف المزيد عن بيجو 208 موديل 2026\" href=\"/vehicules/peugeot-208\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-up-right rtl-flip\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a></div>",
+      "titleStyle": {
+        "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+        "fontSize": "40px",
+        "fontWeight": "400",
+        "lineHeight": "42px",
+        "letterSpacing": "normal",
+        "color": "rgb(23, 23, 23)",
+        "textAlign": "start"
+      },
+      "photoMarkup": "<div class=\"family-photo__parallax\"><div class=\"family-photo__overscan\"><img src=\"/images/famille-route-1080.webp\" srcset=\"/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w\" sizes=\"(min-width: 1024px) 52vw, 100vw\" alt=\"عائلة مع طفلين داخل سيارة على طريق جبلي\" width=\"1360\" height=\"752\" loading=\"lazy\" decoding=\"async\"></div></div>",
+      "photoStyle": {
+        "aspectRatio": "auto",
+        "overflow": "hidden",
+        "minHeight": "633.6px"
+      },
+      "imageStyle": {
+        "objectFit": "cover",
+        "objectPosition": "54% 50%",
+        "filter": "none"
+      },
+      "copyStyle": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "paddingInlineStart": "48px",
+        "paddingInlineEnd": "48px",
+        "paddingTop": "72.7px",
+        "paddingBottom": "72.7px"
+      },
+      "content": [
+        {
+          "html": "سيارات حديثة لجميع تنقلاتك.",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "15px",
+            "fontWeight": "500",
+            "lineHeight": "24.375px",
+            "letterSpacing": "normal",
+            "color": "rgb(98, 94, 104)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "<span>ابتداءً من</span> <strong class=\"nos-vehicules__price tnum\"><bdi dir=\"ltr\">300&nbsp;MAD</bdi></strong> <span>/ يوم</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "0px",
+            "borderBlockEndWidth": "0px",
+            "paddingTop": "0px",
+            "paddingBottom": "0px"
+          }
+        },
+        {
+          "html": "خصم <span class=\"family-offer-percent\">10%</span> على حجزك الأول.<!-- --> <span class=\"family-offer-terms\">ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.</span>",
+          "style": {
+            "fontFamily": "Tajawal, \"Segoe UI\", Tahoma, \"Noto Kufi Arabic\", \"Noto Naskh Arabic\", ui-sans-serif, system-ui, sans-serif",
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "lineHeight": "21px",
+            "letterSpacing": "normal",
+            "color": "rgb(23, 23, 23)",
+            "textAlign": "start",
+            "borderBlockStartWidth": "1px",
+            "borderBlockEndWidth": "1px",
+            "paddingTop": "16px",
+            "paddingBottom": "16px"
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "cardToHeading": 64,
+      "headingToPhoto": 32
+    }
+  }
+]

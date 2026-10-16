@@ -3,8 +3,6 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Eyebrow } from "@/components/site/eyebrow";
 import { useI18n } from "@/components/site/i18n-provider";
 import { formatMAD } from "@/lib/format";
 import "./family-journeys.css";
@@ -22,7 +20,7 @@ function OfferPercent({ text }: { text: string }) {
   );
 }
 
-/** Flat page chapter; the full accessible title and aria-hidden word reveal are intentional. */
+/** Flat chapter; the h3 accessible label names its aria-hidden animated words once. */
 export function FamilyJourneys({ price: FLEET_FROM_PRICE }: { price: number }) {
   const { t, locale } = useI18n();
   const ref = useRef<HTMLElement>(null);
@@ -45,7 +43,13 @@ export function FamilyJourneys({ price: FLEET_FROM_PRICE }: { price: number }) {
   return (
     <section ref={ref} className="nos-vehicules family-journeys"
       style={{ "--detail-delay": `${detailDelay}ms` } as CSSProperties}>
-      <div className="family-road" aria-hidden="true"><span /></div>
+      <div className="family-heading bg-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <h2 className="family-heading__title arc-section-title fleet-head__title text-foreground">
+            {t.home.familyJourneyHeading}
+          </h2>
+        </div>
+      </div>
       <div className="family-card">
         <div className="family-photo">
           <div className="family-photo__parallax"><div className="family-photo__overscan">
@@ -58,13 +62,11 @@ export function FamilyJourneys({ price: FLEET_FROM_PRICE }: { price: number }) {
         </div>
         <div className="family-copy">
             <div className="nos-vehicules__content min-w-0 max-w-xl">
-              <Eyebrow tone="light">{t.home.vehiclesEyebrow}</Eyebrow>
-              <h2 className="nos-vehicules__title mt-2.5">
-                <span className="family-title__accessible">{t.home.familyFleetTitle}</span>
+              <h3 className="nos-vehicules__title mt-2.5" aria-label={t.home.familyFleetTitle}>
                 <span aria-hidden="true">{words.map((word, index) => (
                   <span key={`${index}-${word}`}><span className="family-word"><span className="family-word__inner" style={{ "--word-delay": `${index * 70}ms` } as CSSProperties}>{word}</span></span>{index < words.length - 1 ? " " : null}</span>
                 ))}</span>
-              </h2>
+              </h3>
               <p className="family-subtitle mt-3 max-w-md text-[15px] font-medium leading-relaxed">
                 {t.home.vehiclesSubtitle}
               </p>
@@ -73,16 +75,14 @@ export function FamilyJourneys({ price: FLEET_FROM_PRICE }: { price: number }) {
                 <strong className="nos-vehicules__price tnum"><bdi dir="ltr">{formatMAD(FLEET_FROM_PRICE, locale)}</bdi></strong>{" "}
                 <span>{t.home.fleetCardPerDay}</span>
               </p>
-              <Button asChild variant="primary" className="nos-vehicules__cta group mt-6 w-full sm:w-auto">
-                <Link href="/vehicules">
+              <Link href="/vehicules" className="fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta">
                   {t.home.allFleet}
                   <ArrowRight
-                    className="rtl-flip h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
+                    className="rtl-flip h-4 w-4 shrink-0"
                     strokeWidth={2.2}
                     aria-hidden="true"
                   />
-                </Link>
-              </Button>
+              </Link>
             </div>
           <div className="family-offer-motion">
             <p className="nos-vehicules__offer mt-6 sm:mt-8">

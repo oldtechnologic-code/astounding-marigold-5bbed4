@@ -1,51 +1,21 @@
-/* Scope every rule to the new chapter. Existing palette and families reused. */
+/* Local chapter only: white introduction, existing flat family layout unchanged. */
 .family-journeys {
-  --ink: var(--nv-ink);
-  --ivory: var(--nv-ivory);
-  --red: var(--nv-red);
-  /* The preceding section already owns 48px bottom padding (56px at md).
-     Only OUR margin supplies the remainder: total card-to-card gap 96/120. */
   position: relative;
   isolation: isolate;
-  margin-block-start: 48px;
   padding-inline: 0;
   background: #efefef;
 }
-.family-journeys::before {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 100%;
-  block-size: 96px;
-  background: linear-gradient(to bottom, var(--ivory), #efefef 64px);
-  pointer-events: none;
-}
-.family-road {
-  position: absolute;
-  z-index: 1;
-  inset-block-start: -72px;
-  inset-inline-start: calc(50% - 4px);
-  inline-size: 8px;
-  block-size: 48px;
-}
-.family-road span {
-  position: relative;
-  display: block;
-  inline-size: 2px;
-  block-size: 48px;
-  margin-inline: auto;
-  transform-origin: top;
-  background: repeating-linear-gradient(to bottom, rgba(11,9,8,.3) 0 5px, transparent 5px 10px);
-}
-.family-road span::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: calc(50% - 4px);
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background: var(--red);
+/* Selection already supplies 48/56px below its card: +8px here exceeds
+   the 24/32px heading-to-photo gap, with no connector spacer. */
+.family-heading { padding-block: 8px 24px; }
+/* Same typography and container as Voiture du mois; no eyebrow margin. */
+.family-heading .family-heading__title {
+  margin: 0 !important;
+  text-align: start;
+  font-size: clamp(1.7rem, 4.6vw, 2.35rem) !important;
+  line-height: 1.1 !important;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
 }
 /* Historic class name retained for the observer; this is no longer a card. */
 .family-card {
@@ -83,20 +53,6 @@
   padding-inline: 20px;
   text-align: start;
 }
-.family-copy .arc-eyebrow { color: var(--color-brand); }
-.family-copy .arc-eyebrow > span > span { background: var(--color-brand); }
-.family-copy .arc-eyebrow > span { transform-origin: left; }
-.family-journeys:dir(rtl) .arc-eyebrow > span { transform-origin: right; }
-.family-title__accessible {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .family-word {
   display: inline-block;
   overflow: hidden;
@@ -127,23 +83,17 @@
   color: var(--color-foreground);
 }
 .family-journeys .nos-vehicules__price { font: inherit; font-weight: 700; color: inherit; }
-/* Shared Button geometry/focus, with a LOCAL existing-brand red surface.
-   Shared primary is currently ink, so do not recolor it site-wide. */
+/* Exact fleet Link + btn-secondary variant. Only contextual spacing and
+   the white surface are local: secondary is transparent over fleet's white,
+   whereas this unchanged family copy sits on gray. Shared ink states remain. */
 .family-journeys .nos-vehicules__cta {
-  background-color: var(--color-brand);
-  border-color: var(--color-brand);
-  color: var(--color-primary-foreground);
+  margin-block: 24px 0;
+  background-color: var(--color-background);
 }
 @media (hover: hover) and (pointer: fine) {
-  .family-journeys .nos-vehicules__cta:hover {
-    background-color: var(--color-red-deep);
-    border-color: var(--color-red-deep);
-  }
+  .family-journeys .nos-vehicules__cta:hover { background-color: var(--color-ink); }
 }
-.family-journeys .nos-vehicules__cta:active {
-  background-color: var(--color-red-deep);
-  border-color: var(--color-red-deep);
-}
+.family-journeys .nos-vehicules__cta:active { background-color: var(--color-ink); }
 .family-journeys .nos-vehicules__offer {
   padding-block: 16px;
   border-block: 1px solid var(--color-border-strong);
@@ -157,9 +107,7 @@
 }
 .family-offer-percent { color: var(--color-brand); font-weight: 600; }
 @media (min-width: 768px) {
-  .family-journeys { margin-block-start: 64px; }
-  .family-journeys::before { block-size: 120px; }
-  .family-road { inset-block-start: -84px; }
+  .family-heading { padding-block-end: 32px; }
   .family-card { --family-photo-ratio: 3 / 2; }
   .family-copy { padding-block: 48px 56px; padding-inline: 24px; }
 }
@@ -169,20 +117,21 @@
   .family-copy {
     align-self: center;
     inline-size: 100%;
-    padding-block: 64px;
+    /* Redistribute the removed desktop eyebrow's 12px × 1.45 line box.
+       This keeps content-driven photo height/crop unchanged near 1024px,
+       without retaining an empty label or spacer in the DOM. */
+    padding-block: calc(64px + 12px * 1.45 / 2);
     padding-inline: clamp(24px, 3.34vw, 48px);
   }
 }
 @keyframes family-show { from { opacity: 0; } to { opacity: 1; } }
 @keyframes family-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes family-word { from { transform: translateY(105%); } to { transform: none; } }
-@keyframes family-draw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
-@keyframes family-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes family-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes family-rescue { to { opacity: 1; transform: none; } }
 
 @media (scripting: enabled) {
-  .family-card, .family-copy .arc-eyebrow,
+  .family-card,
   .nos-vehicules__content > p, .nos-vehicules__content > a, .family-offer-motion {
     opacity: 0;
     animation: family-rescue 1ms 2.2s forwards;
@@ -191,25 +140,19 @@
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .family-word__inner { transform: translateY(105%); animation: family-rescue 1ms 2.2s forwards; }
-  .family-road span { transform: scaleY(0); animation: family-rescue 1ms 2.2s forwards; }
-  .family-copy .arc-eyebrow > span { transform: scaleX(0); animation: family-rescue 1ms 2.2s forwards; }
   .family-photo img { transform: scale(1.08); animation: family-rescue 1ms 2.2s forwards; }
-  .is-revealed .family-road span { animation: family-draw 600ms ease both; }
   .is-revealed .family-photo img { animation: family-settle 1400ms ease-out both; }
-  .is-revealed .family-copy .arc-eyebrow { animation: family-show 300ms both; }
-  .is-revealed .family-copy .arc-eyebrow > span { animation: family-rule 400ms both; }
   .is-revealed .family-word__inner { animation: family-word 700ms var(--word-delay) cubic-bezier(.2,.8,.2,1) both; }
   .is-revealed .nos-vehicules__content > p { animation: family-rise 320ms var(--detail-delay) both; }
-  .is-revealed .nos-vehicules__content > p:nth-of-type(3) { animation-delay: calc(var(--detail-delay) + 80ms); }
+  .is-revealed .nos-vehicules__content > p:nth-of-type(2) { animation-delay: calc(var(--detail-delay) + 80ms); }
   .is-revealed .nos-vehicules__content > a { animation: family-rise 320ms calc(var(--detail-delay) + 160ms) both; }
   .is-revealed .family-offer-motion { animation: family-rise 320ms calc(var(--detail-delay) + 240ms) both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-card,
-  .family-journeys .family-road span, .family-journeys .family-photo img,
+  .family-journeys .family-photo img,
   .family-journeys .family-photo__parallax, .family-journeys .family-photo__overscan,
-  .family-journeys .family-word__inner, .family-journeys .family-copy .arc-eyebrow,
-  .family-journeys .family-copy .arc-eyebrow > span,
+  .family-journeys .family-word__inner,
   .family-journeys .nos-vehicules__content > p,
   .family-journeys .nos-vehicules__content > a, .family-journeys .family-offer-motion {
     opacity: 1;

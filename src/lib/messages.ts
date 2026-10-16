@@ -121,6 +121,7 @@ export interface Dictionary {
     vehiclesTitle: string;
     vehiclesSubtitle: string;
     familyJourneyTitle: string;
+    familyJourneyHeading: string;
     familyFleetTitle: string;
     familyPhotoAlt: string;
     familyJourneySubtitle: string;
@@ -1002,6 +1003,7 @@ export const fr: Dictionary = {
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
     familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
+    familyJourneyHeading: "Votre voyage, notre passion.",
     familyFleetTitle: "La route est plus belle en famille.",
     familyJourneyTitle: "La route est plus belle en famille.",
     familyJourneySubtitle: "Votre voiture est prête. Il ne manque que vous.",
@@ -2038,6 +2040,7 @@ export const ar: Dictionary = {
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",
     familyPhotoAlt: "عائلة مع طفلين داخل سيارة على طريق جبلي",
+    familyJourneyHeading: "رحلتكم، شغفنا.",
     familyFleetTitle: "الطريق أجمل مع العائلة",
     familyJourneyTitle: "الطريق أجمل مع العائلة",
     familyJourneySubtitle: "سيارتكم جاهزة، ولا ينقصها سواكم.",
