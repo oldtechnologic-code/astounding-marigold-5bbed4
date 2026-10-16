@@ -16,6 +16,7 @@ import {
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
 import { ShowroomWheel } from "@/components/site/showroom-wheel";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
+import { CarOfMonthSection } from "@/components/site/car-of-month";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
 // véhicules / prix apparaissent sans redéploiement). En production le site
@@ -41,6 +42,8 @@ export default async function HomePage() {
       <ReassuranceStrip />
       {/* 3. Flotte (carrousel) */}
       <FleetShowroom vehicles={vehicles} />
+      {/* 3b. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
+      <CarOfMonthSection vehicles={vehicles} phone={agency.phone} />
       {/* 4. « La route, c'est nous. » */}
       <SignatureSection />
       {/* 4b. Showroom — roue 3D des véhicules disponibles */}
