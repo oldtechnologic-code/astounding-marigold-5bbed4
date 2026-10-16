@@ -887,7 +887,7 @@ export const en: Dictionary = {
     ratingAria: "Rated 4.8 out of 5, more than 250 reviews",
     ratingCount: "250+ reviews",
     selectionKicker: "OUR SELECTION",
-    selectionTitle: "Peugeot 208 2026",
+    selectionTitle: "Peugeot 208 2026.",
     selectionAlt: "Black 2026 Peugeot 208, side view",
     selectionMoreAria: "Learn more about the Peugeot 208 2026",
     fromPricePerDay: "From {price} MAD / day",
