@@ -16,11 +16,12 @@
 
 .fleet-focus {
   /* Téléphone : slide 224 → 290 px (58vw à 375 px = 217,5 px), gouttière
-     12 px. La slide laisse ainsi ~21 % du cadre à chaque voisine : environ
-     18 % de la photo voisine, une fois la gouttière de 12 px déduite. */
+     0 px : l'écart visible carte centrale ↔ voisines vient alors de la
+     mise à l'échelle des voisines (0.82) seule, ≈ 20 px — les voisines
+     se rapprochent au maximum sans changer ni la taille des cartes,
+     ni leur échelle. */
   --fleet-slide-w: clamp(224px, 58vw, 290px);
-  --fleet-gap: 12px;
-  --fleet-media-h: calc(var(--fleet-slide-w) * 4 / 3);
+  --fleet-gap: 0px;
   /* Teintes du brief : bordeaux du prix et de la pastille active,
      or du contour de focus clavier (proches des jetons de la charte,
      --color-red #8B1224 et --color-gold #C9A44C). */
@@ -70,7 +71,7 @@
 @media (min-width: 900px) {
   .fleet-focus {
     --fleet-slide-w: 380px;
-    --fleet-gap: 24px;
+    --fleet-gap: 0px;
   }
   .fleet-rail-wrap {
     margin-inline: auto;
@@ -204,36 +205,58 @@
   overflow-wrap: anywhere;
 }
 
-/* ---------- Bloc de détails (sous la photo) ---------- */
-.fleet-slide__details {
+/* ---------- Bloc d'infos : le véhicule actif, pleine largeur de la
+   section ----------
+   Hors de la slide (qui le limitait à la largeur de la carte), c'est
+   UN SEUL bloc sous la piste, sur toute la largeur du conteneur de la
+   section, centré : 3 pastilles de caractéristiques sur une seule
+   ligne, prix à gauche + bouton « Réserver » à droite (≈ 45 % de la
+   largeur) sur la même ligne, puis la réassurance discrète. */
+.fleet-slide__info {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-block-start: 14px;
-  transition: opacity 260ms ease, visibility 0s linear 0s;
-}
-/* Invisible hors slide active — mais l'espace est CONSERVÉ : aucune
-   hauteur ne change quand une slide prend le centre. */
-.fleet-slide:not([data-state="active"]) .fleet-slide__details {
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 260ms ease, visibility 0s linear 260ms;
+  align-items: center;
+  gap: 12px;
+  margin-block-start: 2px;
 }
 .fleet-slide__specs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  column-gap: 6px;
-  row-gap: 2px;
-  font-size: 14px;
-  color: #6b6b6b;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
 }
-.fleet-slide__spec-sep { color: #bdbdbd; margin-inline-end: 6px; }
+/* Pastille : petite icône + libellé, sur une seule ligne. */
+.fleet-slide__spec-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border: 1px solid #e3e3e3;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #4b4b53;
+  white-space: nowrap;
+}
+.fleet-slide__spec-icon { flex: none; color: var(--fleet-red); }
+.fleet-slide__buy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
 .fleet-slide__price {
   display: flex;
   align-items: baseline;
-  flex-wrap: wrap;
   gap: 6px;
+  flex: 1;
+  margin: 0;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #6b6b6b;
 }
 .fleet-slide__price-value {
   font-size: 24px;
@@ -242,12 +265,13 @@
   color: var(--fleet-red);
 }
 .fleet-slide__price-unit { font-size: 14px; color: #6b6b6b; }
-/* « Réserver » : pleine largeur de la slide, encre, rayon 14 px. */
+/* « Réserver » : même style noir arrondi, ≈ 45 % de la largeur du bloc,
+   sur la même ligne que le prix (prix à gauche, bouton à droite). */
 .fleet-slide__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  inline-size: 100%;
+  inline-size: 45%;
   min-block-size: 52px;
   padding: 13px 18px;
   border-radius: 14px;
@@ -256,18 +280,26 @@
   font-size: 15px;
   font-weight: 600;
   letter-spacing: 0.01em;
+  text-align: center;
   transition: background-color 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .fleet-slide__cta:hover { background: #262626; }
 }
+/* Réassurance discrète sous la ligne prix + « Réserver ». */
+.fleet-slide__reassure {
+  margin: 0;
+  font-size: 12px;
+  color: #8a8a92;
+  text-align: center;
+}
 
-/* ---------- Flèches : 40 px, centrées sur la PHOTO ---------- */
+/* ---------- Flèches : 40 px, de part et d'autre des pastilles ----------
+   Elles ne chevauchent plus les cartes voisines : elles font partie de
+   la rangée « ‹ ●●●●●●● › » (.fleet-rail-nav), sur la même ligne que
+   les indicateurs. */
 .fleet-rail-arrow {
-  position: absolute;
-  z-index: 4;
-  inset-block-start: calc(var(--fleet-media-h) / 2);
-  transform: translateY(-50%);
+  flex: none;
   display: grid;
   place-items: center;
   inline-size: 40px;
@@ -282,36 +314,26 @@
 }
 .fleet-rail-arrow svg { inline-size: 20px; block-size: 20px; }
 .fleet-rail-arrow:disabled { opacity: 0.35; }
-/* 8 px du bord : la flèche ne recouvre la photo voisine que de 40 px. */
-.fleet-rail-arrow--prev { inset-inline-start: 8px; }
-.fleet-rail-arrow--next { inset-inline-end: 8px; }
-@media (min-width: 900px) {
-  .fleet-rail-arrow--prev { inset-inline-start: 14px; }
-  .fleet-rail-arrow--next { inset-inline-end: 14px; }
-}
-/* Grand écran : 22 px À L'EXTÉRIEUR du conteneur de 1100 px
-   (44 px de bouton + 22 px de retrait). */
-@media (min-width: 1240px) {
-  .fleet-rail-arrow--prev { inset-inline-start: -66px; }
-  .fleet-rail-arrow--next { inset-inline-end: -66px; }
-}
 
-/* ---------- Indicateurs ---------- */
-/* Écart avec la section suivante : la marge s'ajoute au padding bas de la
-   section (28 / 32 / 40 px) → 48 px au mobile, 64 px à partir de 900 px.
-   Le padding bas de la section est neutralisé à partir de 640 px pour que
-   la cible reste exacte : 48 px (téléphone) puis 64 px (bureau). */
+/* ---------- Indicateurs : flèches + pastilles sur une seule rangée ----------
+   L'écart avec la section suivante est porté par le bouton « Voir toute
+   la flotte » (sous la pagination) : marge basse 64 px à partir de
+   640 px, le padding bas de la section étant alors neutralisé. */
+.fleet-rail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-block: 4px 0;
+}
 .fleet-rail-dots {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-block-start: 6px;
-  margin-block-end: 20px;
 }
 @media (min-width: 640px) {
   .fleet-section { padding-block-end: 0; }
-  .fleet-rail-dots { margin-block-end: 64px; }
 }
 /* Pastille 14×4 (active : 30×4, bordeaux) — le bouton, lui, garde une
    cible tactile de 44 px sans épaissir la rangée (marges négatives). */
@@ -334,17 +356,15 @@
   inline-size: 30px;
   background: var(--fleet-red);
 }
-/* Plus de 8 véhicules : une ligne de progression de 120 px. */
+/* Plus de 8 véhicules : une ligne de progression de 120 px
+   (centrée dans la rangée, entre les flèches). */
 .fleet-rail-progress {
   inline-size: 120px;
   block-size: 4px;
-  margin: 10px auto 20px;
+  margin: 0 auto;
   border-radius: 2px;
   background: #cfcfcf;
   overflow: hidden;
-}
-@media (min-width: 640px) {
-  .fleet-rail-progress { margin-block-end: 64px; }
 }
 .fleet-rail-progress__fill {
   display: block;
@@ -379,7 +399,6 @@
 @media (prefers-reduced-motion: reduce) {
   .fleet-rail { scroll-behavior: auto; }
   .fleet-slide,
-  .fleet-slide__details,
   .fleet-slide__cta,
   .fleet-rail-arrow,
   .fleet-rail-dot__pill,
@@ -391,8 +410,8 @@
 }
 
 /* Mobile uniquement : resserrer les espaces cumulés, sans modifier les
-   photos, les textes ou les cibles tactiles. Pas de hauteur imposée : la
-   carte garde toute sa place, même si ses détails passent sur deux lignes. */
+   photos, les textes ou les cibles tactiles. Le bloc d'infos tient sur
+   sa ligne : 3 pastilles, puis prix + bouton, puis la réassurance. */
 @media (width < 768px) {
   .fleet-section {
     min-block-size: 0;
@@ -413,15 +432,11 @@
     margin-block-end: 10px;
   }
   .fleet-rail { padding-block-end: 10px; }
-  .fleet-slide__details {
-    padding-block-start: 10px;
-    gap: 6px;
-  }
-  .fleet-rail-dots,
-  .fleet-rail-progress {
-    margin-block-start: 6px;
-    margin-block-end: 8px;
-  }
+  .fleet-slide__info { gap: 10px; margin-block-start: 0; }
+  .fleet-slide__spec-pill { padding: 6px 10px; font-size: 12px; }
+  .fleet-slide__buy { gap: 12px; }
+  .fleet-slide__price-value { font-size: 22px; }
+  .fleet-rail-nav { gap: 10px; }
   /* Le défilement vers une carte ou son CTA tient compte de la barre
      fixe (76 px), de la zone sûre iOS et de 8 px de dégagement. Cela
      n'ajoute aucun espace vide au flux de la section. */

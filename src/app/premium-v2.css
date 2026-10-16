@@ -196,7 +196,9 @@ footer a:hover { color: var(--color-ink); }
    compteur + filet 1 px, fleet-focus.css). */
 .fleet-head {
   display: flex; flex-direction: column; gap: 14px;
-  padding-block-end: 20px;
+  /* Espace resserré sous le titre : le bouton « Voir toute la flotte »
+     a quitté l'en-tête (il passe sous la pagination). */
+  padding-block-end: 12px;
 }
 .fleet-head__text { max-inline-size: 40rem; text-align: start; }
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
@@ -208,18 +210,19 @@ footer a:hover { color: var(--color-ink); }
 .fleet-section .fleet-head__desc {
   margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: #4b4b53;
 }
-/* « Voir toute la flotte » : la mise en page seulement — la matière et
-   la variante (contour) viennent de `.btn-secondary` (buttons.css). */
-.fleet-head__link {
-  display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+/* « Voir toute la flotte » : sous la pagination, pleine largeur du
+   conteneur de la section — la mise en page seulement ; la matière et
+   la variante (contour) viennent de `.btn-secondary` (buttons.css).
+   C'est lui qui porte l'écart avec la section suivante (64 px à partir
+   de 640 px, le padding bas de la section étant neutralisé). */
+.fleet-section__all-cta {
+  width: 100%;
+  margin-block: 14px 0;
   white-space: nowrap;
 }
 @media (min-width: 640px) {
-  .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 24px; }
-  .fleet-head__link { align-self: flex-end; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fleet-head__link { transition: none !important; }
+  .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 16px; }
+  .fleet-section__all-cta { margin-block: 18px 64px; }
 }
 
 /* ============================================================

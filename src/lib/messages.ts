@@ -138,6 +138,8 @@ export interface Dictionary {
     /** Carrousel « Notre flotte à la une » — flèches grand écran. */
     fleetPrev: string;
     fleetNext: string;
+    /** Réassurance sous la ligne prix + « Réserver » du carrousel « Notre flotte ». */
+    fleetReassurance: string;
   };
   stats: {
     vehicles: string;
@@ -1004,6 +1006,7 @@ export const fr: Dictionary = {
     allFleet: "Voir toute la flotte",
     fleetPrev: "Véhicule précédent",
     fleetNext: "Véhicule suivant",
+    fleetReassurance: "Annulation gratuite jusqu'à 24 h · Sans carte de crédit",
   },
   stats: {
     vehicles: "Véhicules récents",
@@ -2026,6 +2029,7 @@ export const ar: Dictionary = {
     allFleet: "عرض كل الأسطول",
     fleetPrev: "المركبة السابقة",
     fleetNext: "المركبة التالية",
+    fleetReassurance: "إلغاء مجاني حتى 24 ساعة · بدون بطاقة ائتمان",
   },
   stats: { vehicles: "سيارات حديثة", categories: "فئات السيارات", tva: "الضريبة مشمولة", support: "دعم العملاء" },
   advantages: {
