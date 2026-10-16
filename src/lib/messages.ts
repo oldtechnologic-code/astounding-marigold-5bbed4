@@ -112,13 +112,14 @@ export interface Dictionary {
     available: string;
     /** Barre fixe mobile (accueil) : prix d'appel affiché à côté du bouton. */
     stickyPrice: string;
-    /** Section « NOS VÉHICULES » (ex-« Signature ») : en-tête, photo de la
-     *  flotte, prix d'appel et offre de bienvenue (bande séparée). */
+    /** Rail du carrousel « Notre sélection » (clé partagée, hors section photo). */
     vehiclesEyebrow: string;
+    /** Section photo famille en route : eyebrow (au-dessus du titre). */
+    vehiclesSectionEyebrow: string;
+    /** Titre de la section photo : se termine par un point, rendu en rouge
+     *  (`--nv-red`) — le seul rouge de la section. */
     vehiclesTitle: string;
     vehiclesSubtitle: string;
-    /** Texte alternatif de la photo de fond (famille en voiture). */
-    vehiclesPhotoAlt: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
     offerTerms: string;
@@ -995,9 +996,9 @@ export const fr: Dictionary = {
     available: "Disponibles",
     stickyPrice: "À partir de 300 MAD / jour",
     vehiclesEyebrow: "Nos véhicules",
-    vehiclesTitle: "La route, c'est nous.",
-    vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
-    vehiclesPhotoAlt: "Famille souriante en voiture sur une route de montagne",
+    vehiclesSectionEyebrow: "Votre tranquillité",
+    vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
+    vehiclesSubtitle: "Véhicules récents, préparés et contrôlés avant chaque départ\u202F. Assistance 7j/7\u202F.",
     vehiclesPhotoTitle: "Notre flotte",
     offerTitle: "-10 % sur votre première réservation.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
@@ -2027,9 +2028,9 @@ export const ar: Dictionary = {
     available: "متوفرة الآن",
     stickyPrice: "ابتداءً من 300 درهم / يوم",
     vehiclesEyebrow: "سياراتنا",
-    vehiclesTitle: "الطريق هو نحن.",
-    vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
-    vehiclesPhotoAlt: "عائلة مبتسمة في سيارة على طريق جبلي",
+    vehiclesSectionEyebrow: "راحة بالك",
+    vehiclesTitle: "كل رحلة تستحق ابتسامة.",
+    vehiclesSubtitle: "سيارات حديثة مفحوصة قبل كل تأجير. مساعدة عبر واتساب 7/7.",
     vehiclesPhotoTitle: "أسطولنا",
     offerTitle: "خصم 10% على حجزك الأول.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",

@@ -859,31 +859,10 @@ export function PromoBanner() {
 // commercial, pas le tarif d'une catégorie.
 const FLEET_FROM_PRICE = 300;
 
-
-/** Met en or le seul pourcentage (« -10 % », « 10% ») d'un texte, sans le modifier. */
-function GoldPercent({ text }: { text: string }) {
-  const m = text.match(/-?\d+\s?%/);
-  if (!m || m.index === undefined) return <>{text}</>;
-  return (
-    <>
-      {text.slice(0, m.index)}
-      <span className="text-gold">{m[0]}</span>
-      {text.slice(m.index + m[0].length)}
-    </>
-  );
-}
-
 /**
- * « LA ROUTE, C'EST NOUS. » — section sombre avec la photo de famille en
- * voiture (/images/famille-route*.webp), 100 % opaque, sans voile global.
+ * « NOTRE SÉLECTION » + « NOS VÉHICULES » — deux sections SŒURS, jamais
+ * imbriquées.
  *
- * FOND : <img srcset> lazy en position absolue (object-fit: cover) : elle
- * ne réserve aucune place (CLS nul). Mobile : photo en haut (440 px) puis
- * aplat #0B0B0C ; desktop : photo côté fin de ligne, texte côté début.
- * Dégradé sur le bas de la photo uniquement : voir `.nos-vehicules`
- * (premium-v2.css).
- *
- * STRUCTURE (correctif) : deux sections SŒURS, jamais imbriquées —
  *   1. `.notre-selection` : FENÊTRE PARALLAXE (ratio 358/300, rayon 28 px,
  *      fond #c6c5c0) — le wrapper « pan » (affiche 402/482 + prolongement
  *      de sol 80/482) glisse verticalement EN AUTONOMIE (mouvement de
@@ -896,16 +875,31 @@ function GoldPercent({ text }: { text: string }) {
  *      classe est posée directement. Sous prefers-reduced-motion,
  *      position fixe à mi-parcours (-18.88 %). Pastille « Notre
  *      sélection » en haut ; capsule d'infos (titre, prix, lien) en
- *      bas, au langage de la navbar (zellige, liseré dégradé) ;
- *   2. `.nos-vehicules` : photo de famille, titre, prix, bouton, -10 %.
- * Transition : fine ligne or de 1 px en haut de la section sombre.
+ *      bas, au langage de la navbar (zellige, liseré dégradé). Fond
+ *      ivoire chaud (`--nv-ivory`) : c'est lui qui forme le raccord
+ *      avec la section photo.
+ *   2. `.nos-vehicules` (voir premium-v2.css) : photo de famille en
+ *      voiture PLEINE LARGEUR (/images/famille-route*.webp, <img srcset>
+ *      lazy, aucun voile global, aucun filtre). La photo remonte de
+ *      28 px sur l'ivoire (rayons 28 px, `--nv-ink` derrière l'image)
+ *      et recadre les 50 px haut de ciel vide (object-position y = 100 %)
+ *      : les visages restent au-dessus du texte (32 px en bas, aligné au
+ *      début de ligne, gutter du site). Dégradés CSS (bas + haut 120 px)
+ *      pour le contraste du texte, mesurés (voir CSS). Le SEUL rouge de
+ *      la section : le point final du titre (`--nv-red`). Apparition en
+ *      UNE FOIS (`.is-in`, IntersectionObserver 25 %) : scale 1.05→1 de
+ *      la photo + fondu des 3 textes (stagger 60 ms), opacité/transform
+ *      uniquement, CLS nul.
+ *
  * Aucun id/ancre sur ce bloc (rien ne le cible dans la navigation).
  * RTL : propriétés logiques + utilitaires globaux (`.rtl-flip` pour la
- * flèche, neutralisation de l'interlettre, `--font-heading` → arabe).
+ * flèche, neutralisation de l'interlettre, `--font-heading` → arabe) ;
+ * la photo n'est JAMAIS miroirée — object-position posé par breakpoint.
  */
 export function SignatureSection() {
   const { t, locale } = useI18n();
   const sectionRef = useRef<HTMLElement | null>(null);
+  const vehiculesRef = useRef<HTMLElement | null>(null);
 
   // Boucle « maquette » du pan (9 s, pure CSS : clé `ns-pan-move`) :
   // elle ne TOURNE que quand la section est visible à l'écran
@@ -929,13 +923,46 @@ export function SignatureSection() {
     return () => io.disconnect();
   }, []);
 
+  // Apparition en UNE FOIS de la section « Nos véhicules » : scale 1.05→1
+  // de la photo + fondu/translation des 3 textes (stagger 60 ms, CSS
+  // premium-v2.css). L'observateur se déconnecte à la première
+  // intersection (≥ 25 %) ; sans IntersectionObserver, la classe est posée
+  // directement. Sous prefers-reduced-motion, la CSS neutralise les
+  // transitions : le contenu est simplement présent.
+  useEffect(() => {
+    const section = vehiculesRef.current;
+    if (!section) return;
+    if (typeof IntersectionObserver === "undefined") {
+      section.classList.add("is-in");
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          section.classList.add("is-in");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
+
+  // Le point final du titre vit dans un span dédié : c'est le SEUL rouge
+  // de la section (`--nv-red`). En FR, un espace insécable étroit (U+202F)
+  // le précède ; le point lui-même reste dans le span.
+  const vehiclesTitle = t.home.vehiclesTitle;
+  const titleBody = vehiclesTitle.endsWith(".") ? vehiclesTitle.slice(0, -1) : vehiclesTitle;
+  const titleDot = vehiclesTitle.endsWith(".") ? "." : "";
+
   return (
     <>
       {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300) ;
           `.is-visible` (IntersectionObserver ci-dessus) lance la boucle
           du pan tant que la section est à l'écran. */}
-      <section ref={sectionRef} className="notre-selection bg-background">
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-20 md:pt-20">
+      <section ref={sectionRef} className="notre-selection bg-[var(--nv-ivory)]">
+        <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-14 md:pt-20">
           <Reveal variant="card">
             <div className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]">
               {/* Pan : affiche (402/482, ratio d'origine conservé, pas de
@@ -988,16 +1015,22 @@ export function SignatureSection() {
         </div>
       </section>
 
-      {/* 2. NOS VÉHICULES — photo de famille opaque (aucun voile global),
-          dégradé sur le BAS de la photo seulement (voir premium-v2.css). */}
-      <section className="nos-vehicules relative isolate overflow-hidden">
+      {/* 2. NOS VÉHICULES — photo de famille pleine largeur (voir
+          premium-v2.css) : la photo remonte de 28 px sur l'ivoire de la
+          section flotte (rayons 28 px, encre derrière l'image) ; le texte
+          (eyebrow, titre, sous-titre) est aligné au début de ligne, ancré
+          au bas de la photo sur le dégradé bas. Le SEUL rouge de la
+          section = le point final du titre (`--nv-red`). Apparition en
+          UNE FOIS (`.is-in`, IntersectionObserver 25 %) : scale 1.05→1 de
+          la photo + fondu des 3 textes (stagger 60 ms). */}
+      <section ref={vehiculesRef} className="nos-vehicules relative">
         <div className="nos-vehicules__media">
           {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP 640/1080/1360/1600 déjà optimisés */}
           <img
             src="/images/famille-route-1080.webp"
             srcSet="/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w"
-            sizes="(min-width: 1024px) 58vw, 100vw"
-            alt={t.home.vehiclesPhotoAlt}
+            sizes="100vw"
+            alt=""
             width={1360}
             height={752}
             loading="lazy"
@@ -1006,49 +1039,15 @@ export function SignatureSection() {
           />
           <span className="nos-vehicules__fade" aria-hidden="true" />
         </div>
-        <div className="nos-vehicules__inner relative mx-auto w-full max-w-6xl px-4 md:px-6">
-          <Reveal variant="card">
-            <div className="nos-vehicules__content min-w-0 max-w-xl">
-              <Eyebrow tone="dark">{t.home.vehiclesEyebrow}</Eyebrow>
-              <h2 className="nos-vehicules__title mt-2.5 text-white">
-                {t.home.vehiclesTitle}
-              </h2>
-              <p className="mt-3 max-w-md text-[15px] font-medium leading-relaxed text-[#d1d1d1]">
-                {t.home.vehiclesSubtitle}
-              </p>
-              {/* Prix d'appel : « 300 MAD » en Anton 44 px, or #C9A44C
-                  (`--color-gold`) sur fond sombre.
-                  « À partir de » et « / jour » en gris clair #d1d1d1. */}
-              <p className="mt-5 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                <span className="text-[13px] font-semibold text-[#d1d1d1]">{t.common.from}</span>
-                <span className="nos-vehicules__price tnum text-gold">
-                  {formatMAD(FLEET_FROM_PRICE, locale)}
-                </span>
-                <span className="text-[13px] font-medium text-[#d1d1d1]">{t.home.fleetCardPerDay}</span>
-              </p>
-              {/* Bouton plein BLANC, texte encre (≥ 48 px) : plus aucun bouton
-                  transparent posé sur la photo. */}
-              <Link
-                href="/vehicules"
-                className="btn-primary nos-vehicules__cta group mt-6 w-full whitespace-nowrap sm:w-auto"
-              >
-                {t.home.allFleet}
-                <ArrowRight
-                  className="rtl-flip h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* BANDE D'OFFRE — séparée, sous la section */}
-          <Reveal variant="card">
-            <p className="nos-vehicules__offer mt-6 rounded-2xl border px-4 py-3 text-center text-[13px] font-semibold leading-snug text-white sm:mt-8 sm:text-[14px]">
-              <GoldPercent text={t.home.offerTitle} />{" "}
-              <span className="font-medium text-white">{t.home.offerTerms}</span>
-            </p>
-          </Reveal>
+        <div className="nos-vehicules__inner mx-auto w-full max-w-6xl px-4 md:px-6">
+          <div className="nos-vehicules__copy">
+            <p className="nos-vehicules__eyebrow">{t.home.vehiclesSectionEyebrow}</p>
+            <h2 className="nos-vehicules__title">
+              {titleBody}
+              <span className="nos-vehicules__dot">{titleDot}</span>
+            </h2>
+            <p className="nos-vehicules__sub">{t.home.vehiclesSubtitle}</p>
+          </div>
         </div>
       </section>
     </>

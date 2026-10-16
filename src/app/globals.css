@@ -118,6 +118,17 @@
      posée en rgba() au plus près de son usage, jamais comme un jeton
      de couleur supplémentaire. */
 
+  /* --- Section « Nos véhicules » (photo pleine largeur, famille en route) ---
+     Jetons propres à cette section : encre des voiles, fond ivoire chaud
+     (raccord avec la section flotte), sable des annotations, rouge du logo
+     (réservé au point final du titre) et son repli profond sur dégradés.
+     Elles complètent — sans remplacer — les tokens de marque ci-dessus. */
+  --nv-ink: #0b0908;
+  --nv-ivory: #f7f2ea;
+  --nv-sand: #c9a66b;
+  --nv-red: #d91f2a;
+  --nv-red-deep: #7e1220;
+
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
   --color-ink: #0A0A0A;          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
   --color-ink-hover: #262626;    /* Survol des boutons d'encre — blanc dessus : 15,13:1 */
