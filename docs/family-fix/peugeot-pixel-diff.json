@@ -1,0 +1,82 @@
+[
+  {
+    "lang": "fr",
+    "width": 360,
+    "height": 800,
+    "differingPixels": 123,
+    "maxRGBDelta": 1,
+    "totalPixels": 90528
+  },
+  {
+    "lang": "fr",
+    "width": 390,
+    "height": 844,
+    "differingPixels": 134,
+    "maxRGBDelta": 1,
+    "totalPixels": 107758
+  },
+  {
+    "lang": "fr",
+    "width": 430,
+    "height": 932,
+    "differingPixels": 149,
+    "maxRGBDelta": 1,
+    "totalPixels": 133330
+  },
+  {
+    "lang": "fr",
+    "width": 768,
+    "height": 1024,
+    "differingPixels": 209,
+    "maxRGBDelta": 1,
+    "totalPixels": 263760
+  },
+  {
+    "lang": "fr",
+    "width": 1440,
+    "height": 900,
+    "differingPixels": 209,
+    "maxRGBDelta": 1,
+    "totalPixels": 263200
+  },
+  {
+    "lang": "ar",
+    "width": 360,
+    "height": 800,
+    "differingPixels": 0,
+    "maxRGBDelta": 0,
+    "totalPixels": 90200
+  },
+  {
+    "lang": "ar",
+    "width": 390,
+    "height": 844,
+    "differingPixels": 0,
+    "maxRGBDelta": 0,
+    "totalPixels": 107758
+  },
+  {
+    "lang": "ar",
+    "width": 430,
+    "height": 932,
+    "differingPixels": 0,
+    "maxRGBDelta": 0,
+    "totalPixels": 132932
+  },
+  {
+    "lang": "ar",
+    "width": 768,
+    "height": 1024,
+    "differingPixels": 0,
+    "maxRGBDelta": 0,
+    "totalPixels": 263200
+  },
+  {
+    "lang": "ar",
+    "width": 1440,
+    "height": 900,
+    "differingPixels": 209,
+    "maxRGBDelta": 1,
+    "totalPixels": 263200
+  }
+]
