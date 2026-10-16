@@ -57,7 +57,7 @@ export const en: Dictionary = {
     geo: "Rabat-Salé · Morocco",
     live: "Live availability",
     sliderSub: "Car rental in Rabat-Salé. From 300 MAD / day, no credit card required.",
-    slide1Alt: "Red sports SUV in a dark studio",
+    slide1Alt: "Red sports coupé seen from the front in a dark studio",
     comingSoon: {
       kicker: "New arrivals this winter",
       title: "Coming soon",
