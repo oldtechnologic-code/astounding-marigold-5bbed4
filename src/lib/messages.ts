@@ -353,6 +353,21 @@ export interface Dictionary {
     pause: string;
     play: string;
   };
+  /** Section « Voiture du mois » (accueil, juste sous « Notre flotte »).
+   *  La voiture elle-même (nom, prix, photos) vit dans lib/car-of-month.ts. */
+  carOfMonth: {
+    eyebrow: string;
+    hint: string;
+    exterior: string;
+    interior: string;
+    mostRequested: string;
+    /** Libellé accessible du curseur extérieur / intérieur (role="slider"). */
+    sliderLabel: string;
+    exteriorAlt: string;
+    interiorAlt: string;
+    /** Message WhatsApp pré-rempli ; {car} = nom de la voiture du mois. */
+    whatsappMsg: string;
+  };
   process: {
     eyebrow: string;
     title: string;
@@ -1261,6 +1276,17 @@ export const fr: Dictionary = {
     pause: "Mettre le défilement automatique en pause",
     play: "Reprendre le défilement automatique",
     wheelLabel: "Showroom : roue des véhicules disponibles. Flèches haut et bas pour changer de véhicule.",
+  },
+  carOfMonth: {
+    eyebrow: "Voiture du mois",
+    hint: "Glissez pour voir l'intérieur",
+    exterior: "Extérieur",
+    interior: "Intérieur",
+    mostRequested: "La plus demandée",
+    sliderLabel: "Comparer l'extérieur et l'intérieur",
+    exteriorAlt: "Peugeot 208 grise, vue de face",
+    interiorAlt: "Intérieur de la Peugeot 208 : volant GT et écran tactile",
+    whatsappMsg: "Bonjour Ahmed Red Cars, je souhaite réserver la {car}, voiture du mois.",
   },
   process: {
     eyebrow: "Comment ça marche",
@@ -2276,6 +2302,17 @@ export const ar: Dictionary = {
     pause: "إيقاف التمرير التلقائي مؤقتًا",
     play: "استئناف التمرير التلقائي",
     wheelLabel: "المعرض: عجلة السيارات المتاحة. استعمل السهمين للأعلى وللأسفل لتغيير السيارة.",
+  },
+  carOfMonth: {
+    eyebrow: "سيارة الشهر",
+    hint: "اسحب لرؤية المقصورة",
+    exterior: "الخارج",
+    interior: "الداخل",
+    mostRequested: "الأكثر طلبًا",
+    sliderLabel: "قارن بين الخارج والداخل",
+    exteriorAlt: "بيجو 208 رمادية، منظر أمامي",
+    interiorAlt: "مقصورة بيجو 208: مقود GT وشاشة لمس",
+    whatsappMsg: "مرحبًا Ahmed Red Cars، أرغب في حجز {car}، سيارة الشهر.",
   },
   process: {
     eyebrow: "كيف تعمل الخدمة",

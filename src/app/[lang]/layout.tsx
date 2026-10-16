@@ -15,6 +15,8 @@ import "../buttons.css";
 import "../fleet-focus.css";
 // Section « Showroom » (roue de panneaux 3D) — styles propres, préfixés `showroom`.
 import "../showroom.css";
+// Section « Voiture du mois » — styles propres, préfixés `vdm`.
+import "../car-of-month.css";
 import "../booking-onboarding.css";
 // En-tête mobile (≤ 1023 px) et menu burger — chargé EN DERNIER : c'est la
 // source de vérité de la pilule mobile et du panneau plein écran. Le

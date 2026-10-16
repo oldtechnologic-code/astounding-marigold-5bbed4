@@ -385,6 +385,17 @@ export const en: Dictionary = {
     play: "Resume automatic scrolling",
     wheelLabel: "Showroom: wheel of available vehicles. Use the up and down arrows to change vehicle.",
   },
+  carOfMonth: {
+    eyebrow: "Car of the month",
+    hint: "Drag to see the interior",
+    exterior: "Exterior",
+    interior: "Interior",
+    mostRequested: "Most requested",
+    sliderLabel: "Compare exterior and interior",
+    exteriorAlt: "Grey Peugeot 208, front view",
+    interiorAlt: "Peugeot 208 interior: GT steering wheel and touchscreen",
+    whatsappMsg: "Hello Ahmed Red Cars, I would like to book the {car}, car of the month.",
+  },
   process: {
     eyebrow: "How it works",
     title: "Book in 3 steps",
