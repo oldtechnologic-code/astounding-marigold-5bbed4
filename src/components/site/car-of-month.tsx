@@ -37,7 +37,9 @@ import type { PublicVehicle } from "@/lib/types";
 
 const P_MIN = 8;
 const P_MAX = 92;
-const P_START = 72;
+/** Position initiale : AU CENTRE (50 %) — moitié extérieur à gauche,
+ *  moitié intérieur à droite, trait et poignée centrés. */
+const P_START = 50;
 const KEY_STEP = 6;
 const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
@@ -111,8 +113,10 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
         if (reduced) return;
         timer = window.setTimeout(() => {
           if (touchedRef.current) return;
-          animateTo(26, 1100, () => {
-            if (!touchedRef.current) animateTo(P_START, 1000);
+          /* Petit mouvement unique 50 → 58 → 50 : la poignée montre qu'elle
+             est glissable, sans jamais partir de 0 % ou de 100 %. */
+          animateTo(58, 650, () => {
+            if (!touchedRef.current) animateTo(P_START, 650);
           });
         }, 700);
       },
@@ -318,11 +322,11 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
               </span>
             </p>
             <div className="fleet-slide__buy">
-              <p className="fleet-slide__price">
-                <span className="fleet-slide__price-value tnum">
-                  {formatNumber(price, locale)}
-                </span>
-                <span className="fleet-slide__price-unit">
+              {/* Prix : MÊMES classes que la section Showroom
+                  (showroom.css) — aucun style dupliqué. */}
+              <p className="showroom__price">
+                <span className="tnum">{formatNumber(price, locale)}</span>{" "}
+                <span className="showroom__unit">
                   {t.common.mad} {t.home.fleetCardPerDay}
                 </span>
               </p>
