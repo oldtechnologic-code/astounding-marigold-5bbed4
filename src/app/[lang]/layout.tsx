@@ -94,6 +94,13 @@ export async function generateMetadata({ params }: { params: LayoutParams }): Pr
   const alternates = languageAlternates("/", locale);
   return {
     metadataBase: new URL(siteUrl),
+    icons: {
+      icon: [
+        { url: "/brand/favicon-CA0215.ico", sizes: "48x48", type: "image/x-icon" },
+        { url: "/brand/icon-CA0215.png", sizes: "192x192", type: "image/png" },
+      ],
+      apple: [{ url: "/brand/apple-icon-CA0215.png", sizes: "180x180", type: "image/png" }],
+    },
     title: {
       default: title,
       template: `%s | ${siteName}`,

@@ -176,6 +176,14 @@
       transparent 60%
     );
   }
+  /* Keep the one-shot white sheen off the compact logo only. Its old
+     12% overlay shifted CA0215 to a pinker red during the sweep. */
+  .arc-header[data-compact="true"] .arc-nav__shine {
+    clip-path: inset(0 0 0 calc(var(--mnav-gutter) + 28px * 1157 / 286));
+  }
+  [dir="rtl"] .arc-header[data-compact="true"] .arc-nav__shine {
+    clip-path: inset(0 calc(var(--mnav-gutter) + 28px * 1157 / 286) 0 0);
+  }
   .arc-header[data-shine="true"][data-bar="dark"] .arc-nav__shine {
     animation: arc-nav-sheen 1.4s ease-out 0.6s 1 both;
   }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useI18n } from "@/components/site/i18n-provider";
-import brandLogo from "@public/logo-ahmed-red-cars.png";
+import brandLogo from "@public/brand/logo-ahmed-red-cars-CA0215-framed.png";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * Le site n'expose qu'un seul lockup : le logo officiel COMPLET
  * (coupé rouge + mot-symbole « AHMED RED CARS »).
  *
- * Le fichier PNG 32 bits transparent (1157 × 286, « logo-ahmed-red-cars.png »)
+ * La copie PNG transparente CA0215, recadrée sans rééchantillonnage,
  * porte la silhouette rouge de la voiture et le mot-symbole posé dessous :
  * « Ahmed » et « Cars » en lettres blanches détourées, « Red » en rouge de
  * marque. La
@@ -66,6 +66,9 @@ export function BrandLockup({
       >
         <Image
           src={brandLogo}
+          width={1157}
+          height={286}
+          style={{ aspectRatio: "1157 / 286", objectFit: "contain" }}
           alt={t.a11y.logoAlt}
           priority={priority}
           loading={priority ? "eager" : "lazy"}
