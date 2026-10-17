@@ -1,7 +1,16 @@
 "use client";
 
 import { BookingCustomerFields, RedAsterisks } from "./booking-customer-fields";
-import { reservationCustomerSchema, CUSTOMER_FIELDS, type CustomerField, type CustomerValues } from "@/lib/reservation-customer";
+import {
+  reservationCustomerSchema,
+  secondDriverSchema,
+  CUSTOMER_FIELDS,
+  SECOND_DRIVER_FIELDS,
+  type CustomerField,
+  type CustomerValues,
+  type SecondDriverField,
+  type SecondDriverValues,
+} from "@/lib/reservation-customer";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -109,6 +118,14 @@ export function BookingForm({
   const [city, setCity] = useState("");
   const [options, setOptions] = useState<string[]>([]);
   const [message, setMessage] = useState("");
+  const [secondDriverEnabled, setSecondDriverEnabled] = useState(false);
+  const [secondDriverValues, setSecondDriverValues] = useState<SecondDriverValues>({
+    firstName: "",
+    lastName: "",
+    idNumber: "",
+    licenseNumber: "",
+    phone: "",
+  });
 
   const [checking, setChecking] = useState(false);
   const [price, setPrice] = useState<PricingResult | null>(null);
@@ -117,7 +134,10 @@ export function BookingForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>(() =>
-    Object.fromEntries(CUSTOMER_FIELDS.map(field => [field, false])),
+    Object.fromEntries([
+      ...CUSTOMER_FIELDS.map(field => [field, false] as const),
+      ...SECOND_DRIVER_FIELDS.map(field => [`secondDriver.${field}`, false] as const),
+    ]),
   );
 
   const [apiFieldErrors, setApiFieldErrors] = useState<Record<string, string>>({});
@@ -125,6 +145,19 @@ export function BookingForm({
   const customerErrorMessage = useCallback((field: string, code: string) => {
     const customerLabels: Record<string, string> = { firstName: t.booking.firstName, lastName: t.booking.lastName, nationality: t.booking.nationality, city: t.booking.city, phone: t.booking.phone, email: t.bookingForm.email, address: t.booking.address, cin: t.booking.cin, passportNumber: t.booking.passport, licenseNumber: t.booking.license, licenseCountry: t.booking.licenseCountry, message: t.bookingForm.message };
     return (t.bookingForm.customerErrors[code] || t.bookingForm.customerErrors.invalid).replace("{field}", (customerLabels[field] || field).replace(/\s*\*/g, ""));
+  }, [t]);
+  const secondDriverErrorMessage = useCallback((field: SecondDriverField, code: string) => {
+    const fieldLabels: Record<SecondDriverField, string> = {
+      firstName: t.booking.firstName,
+      lastName: t.booking.lastName,
+      idNumber: t.bookingForm.secondDriverIdNumber,
+      licenseNumber: t.booking.license,
+      phone: t.booking.phone,
+    };
+    const translation = t.bookingForm.secondDriverErrors[code] || t.bookingForm.customerErrors[code];
+    return translation
+      ? translation.replace("{field}", fieldLabels[field].replace(/\s*\*/g, ""))
+      : code || t.bookingForm.customerErrors.invalid.replace("{field}", fieldLabels[field].replace(/\s*\*/g, ""));
   }, [t]);
   const changeCustomer = (field: CustomerField, value: string) => {
     const setters = { firstName: setFirstName, lastName: setLastName, nationality: setNationality, city: setCity, phone: setPhone, email: setEmail, address: setAddress, cin: setCin, passportNumber: setPassport, licenseNumber: setLicense, licenseCountry: setLicenseCountry, message: setMessage };
@@ -136,6 +169,30 @@ export function BookingForm({
       if (field === "nationality") { delete next.cin; delete next.passportNumber; }
       return next;
     });
+  };
+
+  const changeSecondDriver = (field: SecondDriverField, value: string) => {
+    setSecondDriverValues(previous => ({ ...previous, [field]: value }));
+    const key = `secondDriver.${field}`;
+    setApiFieldErrors(previous => {
+      const next = { ...previous };
+      delete next[key];
+      return next;
+    });
+  };
+  const toggleSecondDriver = (enabled: boolean) => {
+    setSecondDriverEnabled(enabled);
+    if (!enabled) {
+      setTouched(previous => ({
+        ...previous,
+        ...Object.fromEntries(SECOND_DRIVER_FIELDS.map(field => [`secondDriver.${field}`, false])),
+      }));
+      setApiFieldErrors(previous => {
+        const next = { ...previous };
+        for (const field of SECOND_DRIVER_FIELDS) delete next[`secondDriver.${field}`];
+        return next;
+      });
+    }
   };
 
   const WIZARD_STEPS = useMemo(
@@ -216,9 +273,27 @@ export function BookingForm({
       const field = String(issue.path[0]);
       if (!e[field]) e[field] = customerErrorMessage(field, issue.message);
     }
-    for (const [field, code] of Object.entries(apiFieldErrors)) e[field] = customerErrorMessage(field, code);
+    if (secondDriverEnabled) {
+      const parsedSecondDriver = secondDriverSchema.safeParse(secondDriverValues);
+      if (!parsedSecondDriver.success) for (const issue of parsedSecondDriver.error.issues) {
+        const field = String(issue.path[0]) as SecondDriverField;
+        if (SECOND_DRIVER_FIELDS.includes(field)) {
+          const key = `secondDriver.${field}`;
+          if (!e[key]) e[key] = secondDriverErrorMessage(field, issue.message);
+        }
+      }
+    }
+    for (const [field, code] of Object.entries(apiFieldErrors)) {
+      if (field.startsWith("secondDriver.")) {
+        if (!secondDriverEnabled) continue;
+        const secondField = field.slice("secondDriver.".length) as SecondDriverField;
+        if (SECOND_DRIVER_FIELDS.includes(secondField)) e[field] = secondDriverErrorMessage(secondField, code);
+      } else {
+        e[field] = customerErrorMessage(field, code);
+      }
+    }
     return e;
-  }, [pickup, dropoff, startDate, endDate, startTime, endTime, customerValues, customerErrorMessage, apiFieldErrors, t]);
+  }, [pickup, dropoff, startDate, endDate, startTime, endTime, customerValues, customerErrorMessage, secondDriverEnabled, secondDriverValues, secondDriverErrorMessage, apiFieldErrors, t]);
 
   useEffect(() => {
     if (!vehicle) return;
@@ -264,11 +339,16 @@ export function BookingForm({
   };
 
   /* Champs vérifiés à chaque étape : on n'avance pas sur une erreur. */
+  const infoFields = [
+    ...CUSTOMER_FIELDS.filter(field => field !== "message"),
+    ...(secondDriverEnabled ? SECOND_DRIVER_FIELDS.map(field => `secondDriver.${field}`) : []),
+    "message",
+  ];
   const STEP_FIELDS: string[][] = [
     ["pickup", "dropoff"],
     ["startDate", "startTime", "endDate", "endTime"],
     [],
-    [...CUSTOMER_FIELDS],
+    infoFields,
   ];
 
   const goTo = useCallback(
@@ -287,6 +367,11 @@ export function BookingForm({
      étapes — donc un seul endroit à faire évoluer. */
   const stepClass = (extra: string) =>
     cn("arc-step-enter", stepDir === "back" && "arc-step-enter--back", extra);
+  const focusAndScrollField = (field: string) => {
+    const wrapper = document.getElementById(`field-${field}`);
+    wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
+    wrapper?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+  };
 
   const goNext = () => {
     const fields = STEP_FIELDS[step] ?? [];
@@ -295,10 +380,17 @@ export function BookingForm({
       for (const f of fields) next[f] = true;
       return next;
     });
-    const firstError = fields.map((f) => fieldErrors[f]).find(Boolean);
-    if (firstError) {
-      setError(firstError);
-      document.getElementById(`field-${fields.find((f) => fieldErrors[f])}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const firstInvalid = fields.find(field => fieldErrors[field]);
+    if (firstInvalid) {
+      if (step === 3) {
+        // Step 4 uses the precise field messages (including any second-driver
+        // errors) without adding a duplicate generic alert.
+        setError(null);
+        setTimeout(() => focusAndScrollField(firstInvalid), 0);
+      } else {
+        setError(fieldErrors[firstInvalid]);
+        document.getElementById(`field-${firstInvalid}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
       return;
     }
     if (step === 1 && !datesValid) {
@@ -326,11 +418,7 @@ export function BookingForm({
       // sur l'étape qui le contient avant de défiler jusqu'à lui.
       const owner = STEP_FIELDS.findIndex((fields) => fields.includes(firstKey));
       if (owner >= 0 && owner !== step) setStep(owner);
-      setTimeout(() => {
-        const wrapper = document.getElementById(`field-${firstKey}`);
-        wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
-        wrapper?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-      }, 0);
+      setTimeout(() => focusAndScrollField(firstKey), 0);
       return;
     }
     if (!datesValid) {
@@ -361,6 +449,13 @@ export function BookingForm({
           city,
           options,
           message,
+          secondDriver: secondDriverEnabled ? {
+            firstName: secondDriverValues.firstName.trim(),
+            lastName: secondDriverValues.lastName.trim(),
+            idNumber: secondDriverValues.idNumber.trim(),
+            licenseNumber: secondDriverValues.licenseNumber.trim(),
+            phone: secondDriverValues.phone.trim(),
+          } : null,
         }),
       });
       const data = await res.json();
@@ -368,18 +463,35 @@ export function BookingForm({
         router.push(`/reservation/confirme/${data.reservation.reference}`);
       } else if ((res.status === 400 || res.status === 422) && (data.fieldErrors || data.details)) {
         const mapped: Record<string, string> = {};
-        for (const [field, issues] of Object.entries(data.fieldErrors || data.details)) {
-          if (CUSTOMER_FIELDS.includes(field as CustomerField) && Array.isArray(issues) && typeof issues[0] === "string") mapped[field] = issues[0];
+        const addMappedError = (field: string, issues: unknown) => {
+          const validCustomerField = CUSTOMER_FIELDS.includes(field as CustomerField);
+          const secondDriverField = field.startsWith("secondDriver.")
+            ? field.slice("secondDriver.".length)
+            : "";
+          const validSecondDriverField = SECOND_DRIVER_FIELDS.includes(secondDriverField as SecondDriverField);
+          if (!validCustomerField && !validSecondDriverField) return;
+          const issue = Array.isArray(issues)
+            ? issues.find(value => typeof value === "string")
+            : typeof issues === "string" ? issues : undefined;
+          if (typeof issue === "string") mapped[field] = issue;
+        };
+        const hasFieldErrors = data.fieldErrors && typeof data.fieldErrors === "object" && Object.keys(data.fieldErrors).length > 0;
+        const returnedErrors = hasFieldErrors ? data.fieldErrors : data.details ?? data.fieldErrors;
+        if (returnedErrors && typeof returnedErrors === "object") {
+          for (const [field, issues] of Object.entries(returnedErrors)) {
+            if (field === "secondDriver" && issues && typeof issues === "object" && !Array.isArray(issues)) {
+              for (const [name, nestedIssues] of Object.entries(issues)) addMappedError(`secondDriver.${name}`, nestedIssues);
+            } else {
+              addMappedError(field, issues);
+            }
+          }
         }
         if (Object.keys(mapped).length) {
           setApiFieldErrors(mapped);
+          setTouched(previous => ({ ...previous, ...Object.fromEntries(Object.keys(mapped).map(field => [field, true])) }));
           setStep(3);
-          const first = CUSTOMER_FIELDS.find(field => mapped[field]);
-          setTimeout(() => {
-            const wrapper = document.getElementById(`field-${first}`);
-            wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
-            wrapper?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-          }, 0);
+          const first = STEP_FIELDS[3].find(field => mapped[field]);
+          if (first) setTimeout(() => focusAndScrollField(first), 0);
         } else setError(apiErrorMessage(t, locale, res.status, data, t.errors.generic));
       } else if (res.status === 409) {
         setError(apiErrorMessage(t, locale, res.status, data, t.booking.unavailableMsg));
@@ -394,6 +506,7 @@ export function BookingForm({
   };
 
   const selectedOptionDetails = useMemo(() => options.map((o) => vehicleOptions.find((x) => x.id === o)).filter(Boolean) as { id: string; label: string; pricePerDayHT: number }[], [options]);
+  const secondDriverSummaryName = [secondDriverValues.firstName.trim(), secondDriverValues.lastName.trim()].filter(Boolean).join(" ") || "—";
 
   /* RÉDUCTION « PREMIÈRE RÉSERVATION » — affichage. Le serveur renvoie
      `firstBookingDiscount` dès que la durée de la période ouvre l'offre
@@ -717,7 +830,18 @@ export function BookingForm({
                 <span className="text-[11px] font-medium text-foreground-faint"><RedAsterisks text={t.bookingForm.requiredFields} /></span>
               </div>
 
-              <BookingCustomerFields values={customerValues} errors={fieldErrors} touched={touched} onChange={changeCustomer} onBlur={field => setTouched(previous => ({ ...previous, [field]: true }))} />
+              <BookingCustomerFields
+                values={customerValues}
+                errors={fieldErrors}
+                touched={touched}
+                onChange={changeCustomer}
+                onBlur={field => setTouched(previous => ({ ...previous, [field]: true }))}
+                secondDriverValues={secondDriverValues}
+                secondDriverEnabled={secondDriverEnabled}
+                onSecondDriverToggle={toggleSecondDriver}
+                onSecondDriverChange={changeSecondDriver}
+                onSecondDriverBlur={field => setTouched(previous => ({ ...previous, [`secondDriver.${field}`]: true }))}
+              />
             </section>
 
             <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>
@@ -739,6 +863,12 @@ export function BookingForm({
                   <span className="flex items-center gap-1.5 text-foreground-faint"><Car className="h-3.5 w-3.5" />{t.booking.vehicle}</span>
                   <span className="text-end font-medium text-foreground">{vehicle.brand} {vehicle.model} · {labels.category(vehicle.category.name)}</span>
                 </div>
+                {secondDriverEnabled && (
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
+                    <span className="flex items-center gap-1.5 text-foreground-faint"><Users className="h-3.5 w-3.5" />{t.bookingForm.secondDriverSummaryLabel}</span>
+                    <span className="text-end font-medium text-foreground">{secondDriverSummaryName}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
                   <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />{t.booking.duration}</span>
                   <span className="font-bold text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
@@ -902,6 +1032,7 @@ export function BookingForm({
                     <p><span className="font-semibold text-foreground">{t.bookingForm.pickupLabel}</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
                     <p><span className="font-semibold text-foreground">{t.bookingForm.returnLabel}</span> <span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span> — {dropoff}</p>
                     <p><span className="font-semibold text-foreground">{t.bookingForm.vehicleLabel}</span> {vehicle.brand} {vehicle.model} · {price.days} {t.booking.days}</p>
+                    {secondDriverEnabled && <p><span className="font-semibold text-foreground">{t.bookingForm.secondDriverSummaryLabel}</span> {secondDriverSummaryName}</p>}
                   </div>
                 </div>
               </div>
