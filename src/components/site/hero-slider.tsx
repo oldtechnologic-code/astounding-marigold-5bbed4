@@ -8,10 +8,11 @@ import {
   useEffect,
   useMemo,
   useRef,
+  type CSSProperties,
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin, Check } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { fill } from "@/lib/messages";
 import { Eyebrow } from "@/components/site/eyebrow";
@@ -23,7 +24,6 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import "./hero-mobile-first.css";
-import { HeroMobileCarousel } from "./hero-mobile-carousel";
 import bg02Mobile from "@public/hero-famille-mobile.webp";
 import bg02Desktop from "@public/hero-famille-wide.webp";
 
@@ -113,6 +113,7 @@ function sources(index: number) {
 function useHeroSlideshow(count: number) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [touching, setTouching] = useState(false);
   const remaining = useRef(HERO_INTERVAL_MS);
   const [reduced, setReduced] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
@@ -156,14 +157,7 @@ function useHeroSlideshow(count: number) {
     setMounted((cur) => Array.from(new Set([...cur, index, next])));
   }, [idle, index, count]);
 
-  const [phone, setPhone] = useState(true);
-  useEffect(() => {
-    const mq = matchMedia("(max-width: 639px)");
-    const sync = () => setPhone(mq.matches);
-    sync(); mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
-  const running = !phone && idle && !reduced && !paused && !tabHidden && count > 1;
+  const running = idle && !reduced && !paused && !touching && !tabHidden && count > 1;
   useEffect(() => { remaining.current = HERO_INTERVAL_MS; }, [index]);
   useEffect(() => {
     if (!running) return;
@@ -182,7 +176,7 @@ function useHeroSlideshow(count: number) {
     setIndex(next);
   }, []);
 
-  return { index, mounted, select, setPaused, reduced, running };
+  return { index, mounted, select, setPaused, setTouching, reduced, running };
 }
 
 /** LCP : React ne précharge pas une <img> placée dans un <picture> ; on émet
@@ -205,18 +199,22 @@ function useHero1Preload() {
   });
 }
 
-function DesktopHeroSlider() {
+export function HeroSlider() {
   useHero1Preload();
   const { t, locale } = useI18n();
-  const { index, mounted, select, setPaused } = useHeroSlideshow(SLIDE_COUNT);
+  const { index, mounted, select, setPaused, setTouching, running } = useHeroSlideshow(SLIDE_COUNT);
+  const pointerStart = useRef<number | null>(null);
   const comingSoon = index === COMING_SOON_INDEX;
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const plates = useMemo(() => SLIDES.map((_, i) => sources(i)), []);
   const firstSlide = index === 0;
+  const mobile = t.hero.mobileFirst;
   const splitAt = locale === "ar" ? t.hero.subtitle.indexOf("،") + 1 : t.hero.subtitle.indexOf(".") + 1;
   const titleLead = t.hero.subtitle.slice(0, splitAt);
   const titleEnd = t.hero.subtitle.slice(splitAt).trimStart();
+  // Same rental enquiry URL/message as the existing mobile booking bar.
+  const mobileWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
 
   /* Même défilement fluide que l'ancien héros : l'ancre reste un vrai lien. */
   const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -241,6 +239,20 @@ function DesktopHeroSlider() {
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
       }}
+      onPointerDown={(event) => {
+        if (event.pointerType === "mouse" || !window.matchMedia("(max-width: 639px)").matches) return;
+        setTouching(true);
+        pointerStart.current = (event.target as HTMLElement).closest("a,button") ? null : event.clientX;
+      }}
+      onPointerUp={(event) => {
+        setTouching(false);
+        if (pointerStart.current !== null && Math.abs(event.clientX - pointerStart.current) > 45) {
+          const forward = (event.clientX < pointerStart.current) !== (locale === "ar");
+          select((index + (forward ? 1 : -1) + SLIDE_COUNT) % SLIDE_COUNT);
+        }
+        pointerStart.current = null;
+      }}
+      onPointerCancel={() => { setTouching(false); pointerStart.current = null; }}
     >
       <div className="hero-slider__media" aria-hidden={undefined}>
         {/* Visuel 01 : image visible au chargement → eager + fetchpriority high. */}
@@ -340,6 +352,19 @@ function DesktopHeroSlider() {
         <h1 className="hero-slider__title font-display tracking-display"><span className="hero-m1__lead">{titleLead}</span>{" "}<span className="hero-m1__accent">{titleEnd}</span></h1>
 
         <div className="hero-slider__lower">
+          <div className="hero-m1__details">
+            <div className="hero-m1__price-line">
+              <p className="hero-m1__price">{mobile.from} <strong><bdi dir="ltr">300 {t.common.mad}</bdi></strong> <span>{mobile.perDay}</span></p>
+              <span className="hero-m1__price-divider" aria-hidden="true" />
+              <p className="hero-m1__no-card"><Check size={14} aria-hidden="true" />{mobile.noCard}</p>
+            </div>
+            <div className="hero-m1__actions">
+              <a href="#reservation" onClick={scrollToBooking} className="hero-m1__reserve">{t.hero.ctaPrimary}<ArrowRight className="rtl-flip" size={20} aria-hidden="true" /></a>
+              <a href={mobileWaHref} target="_blank" rel="noopener noreferrer" className="hero-m1__wa" aria-label={mobile.whatsappLabel}><WhatsAppGlyph className="h-6 w-6" /></a>
+            </div>
+            <Link href="/vehicules" className="hero-m1__fleet">{t.hero.ctaSecondary}</Link>
+            <p className="hero-m1__trust">{mobile.trust.map((item, i) => <span key={item}>{i > 0 && <span aria-hidden="true"> · </span>}{item}</span>)}</p>
+          </div>
           <p className="hero-slider__sub">{t.hero.sliderSub}</p>
           <div className="hero-slider__actions">
             <a href="#reservation" onClick={scrollToBooking} className="btn-primary btn-primary--on-dark hero-slider__cta">
@@ -380,6 +405,18 @@ function DesktopHeroSlider() {
         </div>
       </div>
 
+      <div className="hero-m1__top">
+        <div className="hero-m1__story-row">
+          <div className="hero-m1__stories" role="group" aria-label={t.a11y.heroImages}>
+            {SLIDE_KEYS.map((key, i) => <button key={key} type="button" className="hero-m1__story" aria-label={fill(t.a11y.heroImageN, { n: i + 1, total: SLIDE_COUNT })} aria-pressed={i === index} onClick={() => select(i)}>
+              <span className="hero-m1__track"><span key={`${key}-${index}`} className="hero-m1__fill" data-current={i === index} data-complete={i < index} style={{ "--story-duration": `${HERO_INTERVAL_MS}ms`, animationPlayState: running ? "running" : "paused" } as CSSProperties} /></span>
+            </button>)}
+          </div>
+          <span className="hero-m1__counter" aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(SLIDE_COUNT).padStart(2, "0")}</span>
+        </div>
+        <p className="hero-m1__chip"><MapPin size={13} aria-hidden="true" />{mobile.location}</p>
+      </div>
+
       <div
         className="hero-slider__dots"
         role="group"
@@ -401,19 +438,4 @@ function DesktopHeroSlider() {
       </div>
     </section>
   );
-}
-
-/** Responsive presentations share the original image sources and links. */
-export function HeroSlider() {
-  const { t, locale } = useI18n();
-  const family = useMemo(() => sources(0), []);
-  const image = SLIDES[0];
-  return <>
-    <DesktopHeroSlider />
-    <HeroMobileCarousel images={[
-      { src: HERO1_MOBILE_SRC, srcSet: HERO1_MOBILE_SRCSET, desktopSrcSet: HERO1_SRCSET, alt: t.hero.slide1Alt, width: 750, height: 1125 },
-      { src: family.fallback, srcSet: family.mobile, alt: locale === "ar" ? image.altAr : locale === "en" ? image.altEn : image.alt, width: 896, height: 1200 },
-      { src: "/images/hero-coming-soon-bmw-portrait-828.webp", srcSet: COMING_SOON_SRCSET_MOBILE, alt: t.hero.comingSoon.alt, width: 1440, height: 2560 },
-    ]} notificationHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.hero.comingSoon.whatsappMsg)}`} />
-  </>;
 }
