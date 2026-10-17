@@ -22,7 +22,17 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   const { t } = useI18n();
   const callLabel = t.a11y.callAgency;
   const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const [heroVisible, setHeroVisible] = useState(true);
+  useEffect(() => {
+    setMounted(true);
+    const hero = document.getElementById("mobile-home-hero");
+    if (!hero) { setHeroVisible(false); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      setHeroVisible(entry.intersectionRatio > 0.5);
+    }, { threshold: [0, 0.5, 0.5001, 1] });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, []);
 
   const raw = phone || FALLBACK_PHONE;
   const digits = raw.replace(/[^0-9]/g, "");
@@ -40,7 +50,7 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted || heroVisible) return null;
 
   return createPortal(
     <div className="mbp fixed z-40 sm:hidden">
