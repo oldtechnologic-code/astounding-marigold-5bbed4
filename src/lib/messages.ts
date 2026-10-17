@@ -66,7 +66,6 @@ export interface Dictionary {
     live: string;
     /** Sous-titre court du diaporama du héros. */
     sliderSub: string;
-    mobileCarousel: { familyAccent: string; arrivalLead: string; arrivalAccent: string; of: string };
     mobileFirst: {
       location: string;
       from: string;
@@ -952,7 +951,6 @@ export const fr: Dictionary = {
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
     sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
-    mobileCarousel: { familyAccent: "en famille.", arrivalLead: "Du nouveau dans la flotte.", arrivalAccent: "Bientôt disponible.", of: "sur" },
     mobileFirst: {
       location: "Rabat-Salé · Livraison aéroport", from: "Dès", perDay: "/ jour",
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
@@ -2007,7 +2005,6 @@ export const ar: Dictionary = {
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
     sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
-    mobileCarousel: { familyAccent: "مع العائلة", arrivalLead: "جديد في أسطولنا.", arrivalAccent: "متوفر قريباً.", of: "من" },
     mobileFirst: {
       location: "الرباط-سلا · توصيل إلى المطار", from: "ابتداءً من", perDay: "/ يوم",
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
