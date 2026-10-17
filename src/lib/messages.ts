@@ -68,6 +68,14 @@ export interface Dictionary {
     sliderSub: string;
     /** Visuel 03 du diaporama : « Coming soon » (nouvel arrivage). */
     /** Texte alternatif de la photo du visuel 01 du héros (SUV rouge). */
+    mobileFirst: {
+      location: string;
+      from: string;
+      perDay: string;
+      noCard: string;
+      whatsappLabel: string;
+      trust: string[];
+    };
     slide1Alt: string;
     comingSoon: {
       kicker: string;
@@ -943,6 +951,11 @@ export const fr: Dictionary = {
     geo: "Rabat-Salé · Maroc",
     live: "Disponibilité en temps réel",
     sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+    mobileFirst: {
+      location: "Rabat-Salé · Livraison aéroport", from: "Dès", perDay: "/ jour",
+      noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
+      trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
+    },
     slide1Alt: "Coupé sportif rouge vu de face dans un studio sombre",
     comingSoon: {
       kicker: "Nouvel arrivage cet hiver",
@@ -1992,6 +2005,11 @@ export const ar: Dictionary = {
     geo: "الرباط سلا · المغرب",
     live: "التوفّر في الوقت الحقيقي",
     sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
+    mobileFirst: {
+      location: "الرباط-سلا · توصيل إلى المطار", from: "ابتداءً من", perDay: "/ يوم",
+      noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
+      trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
+    },
     slide1Alt: "سيارة كوبيه رياضية حمراء من الأمام في استوديو مظلم",
     comingSoon: {
       kicker: "وصول جديد هذا الشتاء",

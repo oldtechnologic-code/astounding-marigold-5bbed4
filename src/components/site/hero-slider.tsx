@@ -21,6 +21,9 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //   02 — famille sur la plage (photo fournie par le client) ;
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
+import { RentalHeroContent } from "./rental-hero-content";
+import { HeroProgress } from "./hero-progress";
+import "./hero-mobile-refinement.css";
 import bg02Mobile from "@public/hero-famille-mobile.webp";
 import bg02Desktop from "@public/hero-famille-wide.webp";
 
@@ -164,7 +167,7 @@ function useHeroSlideshow(count: number) {
     setIndex(next);
   }, []);
 
-  return { index, mounted, select, setPaused, reduced };
+  return { index, mounted, select, setPaused, reduced, running };
 }
 
 /** LCP : React ne précharge pas une <img> placée dans un <picture> ; on émet
@@ -190,7 +193,7 @@ function useHero1Preload() {
 export function HeroSlider() {
   useHero1Preload();
   const { t, locale } = useI18n();
-  const { index, mounted, select, setPaused } = useHeroSlideshow(SLIDE_COUNT);
+  const { index, mounted, select, setPaused, reduced, running } = useHeroSlideshow(SLIDE_COUNT);
   const comingSoon = index === COMING_SOON_INDEX;
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
@@ -308,28 +311,7 @@ export function HeroSlider() {
       {/* Visuel 01 : pas de voile global, seulement un dégradé léger hors voiture. */}
       <div className="hero-s1__shade" aria-hidden="true" />
 
-      <div
-        className="hero-slider__content hero-slider__layer relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12"
-        data-active={comingSoon ? "false" : "true"}
-        inert={comingSoon}
-      >
-        {/* Titre FIXE sur les visuels 01 et 02. */}
-        <h1 className="hero-slider__title font-display tracking-display">{t.hero.subtitle}</h1>
-
-        <div className="hero-slider__lower">
-          <p className="hero-slider__sub">{t.hero.sliderSub}</p>
-          <div className="hero-slider__actions">
-            <a href="#reservation" onClick={scrollToBooking} className="btn-primary btn-primary--on-dark hero-slider__cta">
-              {t.hero.ctaPrimary}
-              <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
-            </a>
-            <Link href="/vehicules" className="hero-slider__link">
-              {t.hero.ctaSecondary}
-              <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </div>
+      <RentalHeroContent inactive={comingSoon} onReserve={scrollToBooking} whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`} />
 
       {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
           texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
@@ -356,6 +338,8 @@ export function HeroSlider() {
           </div>
         </div>
       </div>
+
+      <HeroProgress index={index} count={SLIDE_COUNT} duration={HERO_INTERVAL_MS} running={running} reduced={reduced} select={select} />
 
       <div
         className="hero-slider__dots"

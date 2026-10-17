@@ -1,0 +1,54 @@
+
+> ahmed-red-cars-website@1.0.0 build
+> next build
+
+[config] ALLOW_BUILD_WITHOUT_DB=true — build lancé SANS base de données joignable. Aucune fiche véhicule (seed ou autre) ne sera pré-rendue : generateStaticParams renverra [] et chaque fiche sera générée à la demande (ISR) une fois la base disponible, ou restera en 404/503 tant qu'elle ne l'est pas. Ne jamais utiliser cette option pour une mise en production définitive sans vérifier ensuite que la base répond réellement.
+   ▲ Next.js 15.5.25
+   - Experiments (use with caution):
+     · serverActions
+
+   Creating an optimized production build ...
+Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+Client network socket disconnected before secure TLS connection was established
+
+Retrying 1/3...
+Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+Client network socket disconnected before secure TLS connection was established
+
+Retrying 2/3...
+Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+Client network socket disconnected before secure TLS connection was established
+
+Retrying 3/3...
+[Error: Client network socket disconnected before secure TLS connection was established] {
+  code: 'ECONNRESET',
+  path: null,
+  host: 'fonts.googleapis.com',
+  port: 443,
+  localAddress: undefined
+}
+[Error: Client network socket disconnected before secure TLS connection was established] {
+  code: 'ECONNRESET',
+  path: null,
+  host: 'fonts.googleapis.com',
+  port: 443,
+  localAddress: undefined
+}
+Failed to compile.
+
+src/app/[lang]/layout.tsx
+`next/font` error:
+Failed to fetch `Anton` from Google Fonts.
+
+src/app/[lang]/layout.tsx
+`next/font` error:
+Failed to fetch `Barlow Condensed` from Google Fonts.
+
+
+> Build failed because of webpack errors

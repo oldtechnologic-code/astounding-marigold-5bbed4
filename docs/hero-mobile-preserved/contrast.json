@@ -1,0 +1,338 @@
+[
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".rental-hero h1 > span:first-child",
+    "minContrast": 4.46,
+    "required": 3
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".rental-hero__accent",
+    "minContrast": 1,
+    "required": 3
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".rental-hero__location",
+    "minContrast": 1.3,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".rental-hero__price-row",
+    "minContrast": 3.61,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".rental-hero__whatsapp",
+    "minContrast": 13.23,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".rental-hero .hero-slider__link",
+    "minContrast": 18.39,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "selector": ".hero-progress__counter",
+    "minContrast": 15.02,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".rental-hero h1 > span:first-child",
+    "minContrast": 14.3,
+    "required": 3
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".rental-hero__accent",
+    "minContrast": 3.42,
+    "required": 3
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".rental-hero__location",
+    "minContrast": 11.08,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".rental-hero__price-row",
+    "minContrast": 11.34,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".rental-hero__whatsapp",
+    "minContrast": 8.74,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".rental-hero .hero-slider__link",
+    "minContrast": 12.4,
+    "required": 4.5
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "selector": ".hero-progress__counter",
+    "minContrast": 5.98,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".rental-hero h1 > span:first-child",
+    "minContrast": 11.36,
+    "required": 3
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".rental-hero__accent",
+    "minContrast": 1.23,
+    "required": 3
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".rental-hero__location",
+    "minContrast": 18,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".rental-hero__price-row",
+    "minContrast": 18.63,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".rental-hero__whatsapp",
+    "minContrast": 14.05,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".rental-hero .hero-slider__link",
+    "minContrast": 19.42,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "selector": ".hero-progress__counter",
+    "minContrast": 18.53,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".rental-hero h1 > span:first-child",
+    "minContrast": 16.65,
+    "required": 3
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".rental-hero__accent",
+    "minContrast": 3.76,
+    "required": 3
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".rental-hero__location",
+    "minContrast": 11.18,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".rental-hero__price-row",
+    "minContrast": 11.52,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".rental-hero__whatsapp",
+    "minContrast": 8.61,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".rental-hero .hero-slider__link",
+    "minContrast": 12.49,
+    "required": 4.5
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "selector": ".hero-progress__counter",
+    "minContrast": 7.1,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".rental-hero h1 > span:first-child",
+    "minContrast": 12.55,
+    "required": 3
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".rental-hero__accent",
+    "minContrast": 1.16,
+    "required": 3
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".rental-hero__location",
+    "minContrast": 18.67,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".rental-hero__price-row",
+    "minContrast": 18.89,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".rental-hero__whatsapp",
+    "minContrast": 14.2,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".rental-hero .hero-slider__link",
+    "minContrast": 19.22,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "selector": ".hero-progress__counter",
+    "minContrast": 18.91,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".rental-hero h1 > span:first-child",
+    "minContrast": 16.65,
+    "required": 3
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".rental-hero__accent",
+    "minContrast": 3.68,
+    "required": 3
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".rental-hero__location",
+    "minContrast": 11.02,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".rental-hero__price-row",
+    "minContrast": 11.65,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".rental-hero__whatsapp",
+    "minContrast": 9.19,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".rental-hero .hero-slider__link",
+    "minContrast": 13.99,
+    "required": 4.5
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "selector": ".hero-progress__counter",
+    "minContrast": 7.11,
+    "required": 4.5
+  }
+]
