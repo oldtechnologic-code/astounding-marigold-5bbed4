@@ -1,0 +1,15 @@
+{
+  "duration": "existing 5000ms unchanged",
+  "activeFill": {
+    "width": 17.34375,
+    "track": 94.640625,
+    "duration": "5s"
+  },
+  "focusPause": "PASS",
+  "reducedMotionFull": {
+    "width": 94.640625,
+    "track": 94.640625,
+    "animation": "none"
+  },
+  "comingSoonText": "unchanged"
+}

@@ -1,0 +1,46 @@
+/* Dedicated slide-1/2 variant. No shared hero geometry or Coming soon rules. */
+.hero-progress, .rental-hero__details, .rental-hero__whatsapp { display: none; }
+@media (max-width: 639px) {
+  .hero-slider__dots { display: none; }
+  .hero-progress {
+    position: absolute; z-index: 21; inset-inline: 20px;
+    inset-block-start: calc(env(safe-area-inset-top, 0px) + var(--header-h) - 18px);
+    display: flex; gap: 12px; align-items: center;
+  }
+  .hero-progress__bars { display: flex; flex: 1; min-inline-size: 0; gap: 6px; }
+  .hero-progress__button { display: flex; align-items: center; flex: 1; min-inline-size: 44px; block-size: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .hero-progress__track { display: block; inline-size: 100%; block-size: 3px; border-radius: 2px; overflow: hidden; background: rgb(255 255 255 / .35); }
+  .hero-progress__fill { display: block; inline-size: 0; block-size: 100%; background: #fff; }
+  .hero-progress__fill[data-complete="true"] { inline-size: 100%; }
+  .hero-progress__fill[data-current="true"] { animation: hero-progress-fill var(--hero-duration) linear both; }
+  .hero-progress__fill[data-current="true"][data-static="true"] { animation: none; inline-size: 100%; }
+  .hero-progress__counter { font-size: 12px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; direction: ltr; text-shadow: 0 1px 3px rgb(0 0 0 / .7); }
+  .hero-progress__button:focus-visible, .rental-hero__whatsapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .rental-hero .hero-slider__title { letter-spacing: 0; }
+  .rental-hero__accent { color: var(--color-brand-night); }
+  .rental-hero__legacy-sub { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .rental-hero__details { display: flex; flex-direction: column; justify-content: space-between; block-size: 43.5px; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+  .rental-hero__details p { margin: 0; }
+  .rental-hero__location { display: flex; align-items: center; gap: 5px; font-size: 11px; line-height: 18px; white-space: nowrap; }
+  .rental-hero__price-row { display: flex; align-items: center; gap: 8px; block-size: 25.5px; flex: none; font-size: 10px; line-height: 1; white-space: nowrap; }
+  .rental-hero__price-row > p { display: flex; align-items: center; gap: 3px; }
+  .rental-hero__price-row strong { font-family: var(--font-display); font-size: 22px; font-weight: 700; line-height: 1; }
+  .rental-hero__divider { inline-size: 1px; block-size: 18px; background: rgb(255 255 255 / .4); flex: none; }
+  .rental-hero__no-card { display: flex; align-items: center; gap: 4px; }
+  .rental-hero .hero-slider__actions { flex-wrap: nowrap; gap: 18px; }
+  .rental-hero .hero-slider__actions > a { flex: none; }
+  .rental-hero__whatsapp { display: inline-flex; align-items: center; justify-content: center; inline-size: 52px; block-size: 52px; color: #fff; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .4); border-radius: var(--btn-radius, 12px); }
+  /* Only the clear family slide: localized contrast, no image/filter changes. */
+  .hero-slider:not([data-first-slide="true"]):not([data-coming-soon="true"]) .hero-slider__overlay {
+    background: linear-gradient(to bottom, rgb(10 10 10 / .55) 0px, rgb(10 10 10 / .55) 110px, transparent 220px),
+      linear-gradient(to top, rgb(10 10 10 / .88), rgb(10 10 10 / .78) 180px, transparent 240px);
+  }
+  /* The title can occupy 3–4 fallback-font lines. A feathered local scrim
+     follows that text only, instead of darkening the entire family image. */
+  .hero-slider:not([data-first-slide="true"]):not([data-coming-soon="true"]) .rental-hero .hero-slider__title { position: relative; isolation: isolate; }
+  .hero-slider:not([data-first-slide="true"]):not([data-coming-soon="true"]) .rental-hero .hero-slider__title::before {
+    content: ""; position: absolute; z-index: -1; inset: -12px -16px; pointer-events: none;
+    background: linear-gradient(to bottom, transparent, rgb(10 10 10 / .82) 12px, rgb(10 10 10 / .82) calc(100% - 12px), transparent);
+  }
+}
+@keyframes hero-progress-fill { from { inline-size: 0; } to { inline-size: 100%; } }

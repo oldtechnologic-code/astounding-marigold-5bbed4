@@ -1,0 +1,2162 @@
+[
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 1,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 576.671875,
+      "width": 362,
+      "height": 562.25,
+      "top": 576.671875,
+      "right": 376,
+      "bottom": 1138.921875,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 358,
+      "height": 106.5,
+      "top": 141.875,
+      "right": 374,
+      "bottom": 248.375,
+      "left": 16
+    },
+    "fontSize": "36.24px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "35.5152px",
+    "letterSpacing": "normal",
+    "subtitle": {
+      "x": 16,
+      "y": 447.171875,
+      "width": 273.765625,
+      "height": 43.5,
+      "top": 447.171875,
+      "right": 289.765625,
+      "bottom": 490.671875,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 504.671875,
+      "width": 327.375,
+      "height": 52,
+      "top": 504.671875,
+      "right": 343.375,
+      "bottom": 556.671875,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 504.671875,
+      "width": 137.921875,
+      "height": 52,
+      "top": 504.671875,
+      "right": 153.921875,
+      "bottom": 556.671875,
+      "left": 16
+    },
+    "scrollWidth": 390,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 15,
+          "y": 446.171875,
+          "width": 1,
+          "height": 1,
+          "top": 446.171875,
+          "right": 16,
+          "bottom": 447.171875,
+          "left": 15
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 16,
+          "y": 447.171875,
+          "width": 273.765625,
+          "height": 18,
+          "top": 447.171875,
+          "right": 289.765625,
+          "bottom": 465.171875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 16,
+          "y": 466.921875,
+          "width": 145.84375,
+          "height": 22,
+          "top": 466.921875,
+          "right": 161.84375,
+          "bottom": 488.921875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 178.84375,
+          "y": 471.421875,
+          "width": 110.921875,
+          "height": 13,
+          "top": 471.421875,
+          "right": 289.765625,
+          "bottom": 484.421875,
+          "left": 178.84375
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 16,
+          "y": 504.671875,
+          "width": 137.921875,
+          "height": 52,
+          "top": 504.671875,
+          "right": 153.921875,
+          "bottom": 556.671875,
+          "left": 16
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 171.921875,
+          "y": 504.671875,
+          "width": 52,
+          "height": 52,
+          "top": 504.671875,
+          "right": 223.921875,
+          "bottom": 556.671875,
+          "left": 171.921875
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 241.921875,
+          "y": 508.671875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 508.671875,
+          "right": 343.375,
+          "bottom": 552.671875,
+          "left": 241.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 2,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 576.671875,
+      "width": 362,
+      "height": 562.25,
+      "top": 576.671875,
+      "right": 376,
+      "bottom": 1138.921875,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 358,
+      "height": 106.5,
+      "top": 141.875,
+      "right": 374,
+      "bottom": 248.375,
+      "left": 16
+    },
+    "fontSize": "36.24px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "35.5152px",
+    "letterSpacing": "normal",
+    "subtitle": {
+      "x": 16,
+      "y": 447.171875,
+      "width": 273.765625,
+      "height": 43.5,
+      "top": 447.171875,
+      "right": 289.765625,
+      "bottom": 490.671875,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 504.671875,
+      "width": 327.375,
+      "height": 52,
+      "top": 504.671875,
+      "right": 343.375,
+      "bottom": 556.671875,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 504.671875,
+      "width": 137.921875,
+      "height": 52,
+      "top": 504.671875,
+      "right": 153.921875,
+      "bottom": 556.671875,
+      "left": 16
+    },
+    "scrollWidth": 390,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 15,
+          "y": 446.171875,
+          "width": 1,
+          "height": 1,
+          "top": 446.171875,
+          "right": 16,
+          "bottom": 447.171875,
+          "left": 15
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 16,
+          "y": 447.171875,
+          "width": 273.765625,
+          "height": 18,
+          "top": 447.171875,
+          "right": 289.765625,
+          "bottom": 465.171875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 16,
+          "y": 466.921875,
+          "width": 145.84375,
+          "height": 22,
+          "top": 466.921875,
+          "right": 161.84375,
+          "bottom": 488.921875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 178.84375,
+          "y": 471.421875,
+          "width": 110.921875,
+          "height": 13,
+          "top": 471.421875,
+          "right": 289.765625,
+          "bottom": 484.421875,
+          "left": 178.84375
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 16,
+          "y": 504.671875,
+          "width": 137.921875,
+          "height": 52,
+          "top": 504.671875,
+          "right": 153.921875,
+          "bottom": 556.671875,
+          "left": 16
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 171.921875,
+          "y": 504.671875,
+          "width": 52,
+          "height": 52,
+          "top": 504.671875,
+          "right": 223.921875,
+          "bottom": 556.671875,
+          "left": 171.921875
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 241.921875,
+          "y": 508.671875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 508.671875,
+          "right": 343.375,
+          "bottom": 552.671875,
+          "left": 241.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "slide": 3,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 576.671875,
+      "width": 362,
+      "height": 562.25,
+      "top": 576.671875,
+      "right": 376,
+      "bottom": 1138.921875,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 169.875,
+      "width": 358,
+      "height": 35.5,
+      "top": 169.875,
+      "right": 374,
+      "bottom": 205.375,
+      "left": 16
+    },
+    "fontSize": "36.24px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "35.5152px",
+    "letterSpacing": "-0.3624px",
+    "subtitle": {
+      "x": 16,
+      "y": 451.171875,
+      "width": 329.203125,
+      "height": 43.5,
+      "top": 451.171875,
+      "right": 345.203125,
+      "bottom": 494.671875,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 508.671875,
+      "width": 292.375,
+      "height": 48,
+      "top": 508.671875,
+      "right": 308.375,
+      "bottom": 556.671875,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 508.671875,
+      "width": 168.921875,
+      "height": 48,
+      "top": 508.671875,
+      "right": 184.921875,
+      "bottom": 556.671875,
+      "left": 16
+    },
+    "scrollWidth": 390,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Nouvel arrivage cet hiver",
+        "rect": {
+          "x": 16,
+          "y": 141.875,
+          "width": 358,
+          "height": 16,
+          "top": 141.875,
+          "right": 374,
+          "bottom": 157.875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Coming soon",
+        "rect": {
+          "x": 16,
+          "y": 169.875,
+          "width": 358,
+          "height": 35.5,
+          "top": 169.875,
+          "right": 374,
+          "bottom": 205.375,
+          "left": 16
+        }
+      },
+      {
+        "text": "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
+        "rect": {
+          "x": 16,
+          "y": 451.171875,
+          "width": 329.203125,
+          "height": 43.5,
+          "top": 451.171875,
+          "right": 345.203125,
+          "bottom": 494.671875,
+          "left": 16
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "text": "Être prévenu",
+        "rect": {
+          "x": 16,
+          "y": 508.671875,
+          "width": 168.921875,
+          "height": 48,
+          "top": 508.671875,
+          "right": 184.921875,
+          "bottom": 556.671875,
+          "left": 16
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 206.921875,
+          "y": 510.671875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 510.671875,
+          "right": 308.375,
+          "bottom": 554.671875,
+          "left": 206.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 1,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 433.875,
+      "width": 332,
+      "height": 637.640625,
+      "top": 433.875,
+      "right": 346,
+      "bottom": 1071.515625,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 328,
+      "height": 141.0625,
+      "top": 141.875,
+      "right": 344,
+      "bottom": 282.9375,
+      "left": 16
+    },
+    "fontSize": "36px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "35.28px",
+    "letterSpacing": "normal",
+    "subtitle": {
+      "x": 16,
+      "y": 304.375,
+      "width": 273.765625,
+      "height": 43.5,
+      "top": 304.375,
+      "right": 289.765625,
+      "bottom": 347.875,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 361.875,
+      "width": 327.375,
+      "height": 52,
+      "top": 361.875,
+      "right": 343.375,
+      "bottom": 413.875,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 361.875,
+      "width": 137.921875,
+      "height": 52,
+      "top": 361.875,
+      "right": 153.921875,
+      "bottom": 413.875,
+      "left": 16
+    },
+    "scrollWidth": 360,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 15,
+          "y": 303.375,
+          "width": 1,
+          "height": 1,
+          "top": 303.375,
+          "right": 16,
+          "bottom": 304.375,
+          "left": 15
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 16,
+          "y": 304.375,
+          "width": 273.765625,
+          "height": 18,
+          "top": 304.375,
+          "right": 289.765625,
+          "bottom": 322.375,
+          "left": 16
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 16,
+          "y": 324.125,
+          "width": 145.84375,
+          "height": 22,
+          "top": 324.125,
+          "right": 161.84375,
+          "bottom": 346.125,
+          "left": 16
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 178.84375,
+          "y": 328.625,
+          "width": 110.921875,
+          "height": 13,
+          "top": 328.625,
+          "right": 289.765625,
+          "bottom": 341.625,
+          "left": 178.84375
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 16,
+          "y": 361.875,
+          "width": 137.921875,
+          "height": 52,
+          "top": 361.875,
+          "right": 153.921875,
+          "bottom": 413.875,
+          "left": 16
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 171.921875,
+          "y": 361.875,
+          "width": 52,
+          "height": 52,
+          "top": 361.875,
+          "right": 223.921875,
+          "bottom": 413.875,
+          "left": 171.921875
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 241.921875,
+          "y": 365.875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 365.875,
+          "right": 343.375,
+          "bottom": 409.875,
+          "left": 241.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 2,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 433.875,
+      "width": 332,
+      "height": 605.25,
+      "top": 433.875,
+      "right": 346,
+      "bottom": 1039.125,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 328,
+      "height": 141.0625,
+      "top": 141.875,
+      "right": 344,
+      "bottom": 282.9375,
+      "left": 16
+    },
+    "fontSize": "36px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "35.28px",
+    "letterSpacing": "normal",
+    "subtitle": {
+      "x": 16,
+      "y": 304.375,
+      "width": 273.765625,
+      "height": 43.5,
+      "top": 304.375,
+      "right": 289.765625,
+      "bottom": 347.875,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 361.875,
+      "width": 327.375,
+      "height": 52,
+      "top": 361.875,
+      "right": 343.375,
+      "bottom": 413.875,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 361.875,
+      "width": 137.921875,
+      "height": 52,
+      "top": 361.875,
+      "right": 153.921875,
+      "bottom": 413.875,
+      "left": 16
+    },
+    "scrollWidth": 360,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 15,
+          "y": 303.375,
+          "width": 1,
+          "height": 1,
+          "top": 303.375,
+          "right": 16,
+          "bottom": 304.375,
+          "left": 15
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 16,
+          "y": 304.375,
+          "width": 273.765625,
+          "height": 18,
+          "top": 304.375,
+          "right": 289.765625,
+          "bottom": 322.375,
+          "left": 16
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 16,
+          "y": 324.125,
+          "width": 145.84375,
+          "height": 22,
+          "top": 324.125,
+          "right": 161.84375,
+          "bottom": 346.125,
+          "left": 16
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 178.84375,
+          "y": 328.625,
+          "width": 110.921875,
+          "height": 13,
+          "top": 328.625,
+          "right": 289.765625,
+          "bottom": 341.625,
+          "left": 178.84375
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 16,
+          "y": 361.875,
+          "width": 137.921875,
+          "height": 52,
+          "top": 361.875,
+          "right": 153.921875,
+          "bottom": 413.875,
+          "left": 16
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 171.921875,
+          "y": 361.875,
+          "width": 52,
+          "height": 52,
+          "top": 361.875,
+          "right": 223.921875,
+          "bottom": 413.875,
+          "left": 171.921875
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 241.921875,
+          "y": 365.875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 365.875,
+          "right": 343.375,
+          "bottom": 409.875,
+          "left": 241.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 360,
+    "height": 640,
+    "slide": 3,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 433.875,
+      "width": 332,
+      "height": 605.25,
+      "top": 433.875,
+      "right": 346,
+      "bottom": 1039.125,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 169.875,
+      "width": 328,
+      "height": 35.265625,
+      "top": 169.875,
+      "right": 344,
+      "bottom": 205.140625,
+      "left": 16
+    },
+    "fontSize": "36px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "35.28px",
+    "letterSpacing": "-0.36px",
+    "subtitle": {
+      "x": 16,
+      "y": 308.375,
+      "width": 328,
+      "height": 43.5,
+      "top": 308.375,
+      "right": 344,
+      "bottom": 351.875,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 365.875,
+      "width": 292.375,
+      "height": 48,
+      "top": 365.875,
+      "right": 308.375,
+      "bottom": 413.875,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 365.875,
+      "width": 168.921875,
+      "height": 48,
+      "top": 365.875,
+      "right": 184.921875,
+      "bottom": 413.875,
+      "left": 16
+    },
+    "scrollWidth": 360,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Nouvel arrivage cet hiver",
+        "rect": {
+          "x": 16,
+          "y": 141.875,
+          "width": 328,
+          "height": 16,
+          "top": 141.875,
+          "right": 344,
+          "bottom": 157.875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Coming soon",
+        "rect": {
+          "x": 16,
+          "y": 169.875,
+          "width": 328,
+          "height": 35.265625,
+          "top": 169.875,
+          "right": 344,
+          "bottom": 205.140625,
+          "left": 16
+        }
+      },
+      {
+        "text": "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
+        "rect": {
+          "x": 16,
+          "y": 308.375,
+          "width": 328,
+          "height": 43.5,
+          "top": 308.375,
+          "right": 344,
+          "bottom": 351.875,
+          "left": 16
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "text": "Être prévenu",
+        "rect": {
+          "x": 16,
+          "y": 365.875,
+          "width": 168.921875,
+          "height": 48,
+          "top": 365.875,
+          "right": 184.921875,
+          "bottom": 413.875,
+          "left": 16
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 206.921875,
+          "y": 367.875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 367.875,
+          "right": 308.375,
+          "bottom": 411.875,
+          "left": 206.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 1,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 638.265625,
+      "width": 402,
+      "height": 562.25,
+      "top": 638.265625,
+      "right": 416,
+      "bottom": 1200.515625,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 398,
+      "height": 113.109375,
+      "top": 141.875,
+      "right": 414,
+      "bottom": 254.984375,
+      "left": 16
+    },
+    "fontSize": "38.48px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "37.7104px",
+    "letterSpacing": "normal",
+    "subtitle": {
+      "x": 16,
+      "y": 508.765625,
+      "width": 273.765625,
+      "height": 43.5,
+      "top": 508.765625,
+      "right": 289.765625,
+      "bottom": 552.265625,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 566.265625,
+      "width": 327.375,
+      "height": 52,
+      "top": 566.265625,
+      "right": 343.375,
+      "bottom": 618.265625,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 566.265625,
+      "width": 137.921875,
+      "height": 52,
+      "top": 566.265625,
+      "right": 153.921875,
+      "bottom": 618.265625,
+      "left": 16
+    },
+    "scrollWidth": 430,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 15,
+          "y": 507.765625,
+          "width": 1,
+          "height": 1,
+          "top": 507.765625,
+          "right": 16,
+          "bottom": 508.765625,
+          "left": 15
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 16,
+          "y": 508.765625,
+          "width": 273.765625,
+          "height": 18,
+          "top": 508.765625,
+          "right": 289.765625,
+          "bottom": 526.765625,
+          "left": 16
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 16,
+          "y": 528.515625,
+          "width": 145.84375,
+          "height": 22,
+          "top": 528.515625,
+          "right": 161.84375,
+          "bottom": 550.515625,
+          "left": 16
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 178.84375,
+          "y": 533.015625,
+          "width": 110.921875,
+          "height": 13,
+          "top": 533.015625,
+          "right": 289.765625,
+          "bottom": 546.015625,
+          "left": 178.84375
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 16,
+          "y": 566.265625,
+          "width": 137.921875,
+          "height": 52,
+          "top": 566.265625,
+          "right": 153.921875,
+          "bottom": 618.265625,
+          "left": 16
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 171.921875,
+          "y": 566.265625,
+          "width": 52,
+          "height": 52,
+          "top": 566.265625,
+          "right": 223.921875,
+          "bottom": 618.265625,
+          "left": 171.921875
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 241.921875,
+          "y": 570.265625,
+          "width": 101.453125,
+          "height": 44,
+          "top": 570.265625,
+          "right": 343.375,
+          "bottom": 614.265625,
+          "left": 241.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 2,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 638.265625,
+      "width": 402,
+      "height": 562.25,
+      "top": 638.265625,
+      "right": 416,
+      "bottom": 1200.515625,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 398,
+      "height": 113.109375,
+      "top": 141.875,
+      "right": 414,
+      "bottom": 254.984375,
+      "left": 16
+    },
+    "fontSize": "38.48px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "37.7104px",
+    "letterSpacing": "normal",
+    "subtitle": {
+      "x": 16,
+      "y": 508.765625,
+      "width": 273.765625,
+      "height": 43.5,
+      "top": 508.765625,
+      "right": 289.765625,
+      "bottom": 552.265625,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 566.265625,
+      "width": 327.375,
+      "height": 52,
+      "top": 566.265625,
+      "right": 343.375,
+      "bottom": 618.265625,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 566.265625,
+      "width": 137.921875,
+      "height": 52,
+      "top": 566.265625,
+      "right": 153.921875,
+      "bottom": 618.265625,
+      "left": 16
+    },
+    "scrollWidth": 430,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 15,
+          "y": 507.765625,
+          "width": 1,
+          "height": 1,
+          "top": 507.765625,
+          "right": 16,
+          "bottom": 508.765625,
+          "left": 15
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 16,
+          "y": 508.765625,
+          "width": 273.765625,
+          "height": 18,
+          "top": 508.765625,
+          "right": 289.765625,
+          "bottom": 526.765625,
+          "left": 16
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 16,
+          "y": 528.515625,
+          "width": 145.84375,
+          "height": 22,
+          "top": 528.515625,
+          "right": 161.84375,
+          "bottom": 550.515625,
+          "left": 16
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 178.84375,
+          "y": 533.015625,
+          "width": 110.921875,
+          "height": 13,
+          "top": 533.015625,
+          "right": 289.765625,
+          "bottom": 546.015625,
+          "left": 178.84375
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 16,
+          "y": 566.265625,
+          "width": 137.921875,
+          "height": 52,
+          "top": 566.265625,
+          "right": 153.921875,
+          "bottom": 618.265625,
+          "left": 16
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 171.921875,
+          "y": 566.265625,
+          "width": 52,
+          "height": 52,
+          "top": 566.265625,
+          "right": 223.921875,
+          "bottom": 618.265625,
+          "left": 171.921875
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 241.921875,
+          "y": 570.265625,
+          "width": 101.453125,
+          "height": 44,
+          "top": 570.265625,
+          "right": 343.375,
+          "bottom": 614.265625,
+          "left": 241.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "slide": 3,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "widget": {
+      "x": 14,
+      "y": 638.265625,
+      "width": 402,
+      "height": 562.25,
+      "top": 638.265625,
+      "right": 416,
+      "bottom": 1200.515625,
+      "left": 14
+    },
+    "title": {
+      "x": 16,
+      "y": 169.875,
+      "width": 398,
+      "height": 37.703125,
+      "top": 169.875,
+      "right": 414,
+      "bottom": 207.578125,
+      "left": 16
+    },
+    "fontSize": "38.48px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "37.7104px",
+    "letterSpacing": "-0.3848px",
+    "subtitle": {
+      "x": 16,
+      "y": 512.765625,
+      "width": 329.203125,
+      "height": 43.5,
+      "top": 512.765625,
+      "right": 345.203125,
+      "bottom": 556.265625,
+      "left": 16
+    },
+    "actions": {
+      "x": 16,
+      "y": 570.265625,
+      "width": 292.375,
+      "height": 48,
+      "top": 570.265625,
+      "right": 308.375,
+      "bottom": 618.265625,
+      "left": 16
+    },
+    "cta": {
+      "x": 16,
+      "y": 570.265625,
+      "width": 168.921875,
+      "height": 48,
+      "top": 570.265625,
+      "right": 184.921875,
+      "bottom": 618.265625,
+      "left": 16
+    },
+    "scrollWidth": 430,
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "dots": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "top": 0,
+      "right": 0,
+      "bottom": 0,
+      "left": 0
+    },
+    "paragraphs": [
+      {
+        "text": "Nouvel arrivage cet hiver",
+        "rect": {
+          "x": 16,
+          "y": 141.875,
+          "width": 398,
+          "height": 16,
+          "top": 141.875,
+          "right": 414,
+          "bottom": 157.875,
+          "left": 16
+        }
+      },
+      {
+        "text": "Coming soon",
+        "rect": {
+          "x": 16,
+          "y": 169.875,
+          "width": 398,
+          "height": 37.703125,
+          "top": 169.875,
+          "right": 414,
+          "bottom": 207.578125,
+          "left": 16
+        }
+      },
+      {
+        "text": "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
+        "rect": {
+          "x": 16,
+          "y": 512.765625,
+          "width": 329.203125,
+          "height": 43.5,
+          "top": 512.765625,
+          "right": 345.203125,
+          "bottom": 556.265625,
+          "left": 16
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "text": "Être prévenu",
+        "rect": {
+          "x": 16,
+          "y": 570.265625,
+          "width": 168.921875,
+          "height": 48,
+          "top": 570.265625,
+          "right": 184.921875,
+          "bottom": 618.265625,
+          "left": 16
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 206.921875,
+          "y": 572.265625,
+          "width": 101.453125,
+          "height": 44,
+          "top": 572.265625,
+          "right": 308.375,
+          "bottom": 616.265625,
+          "left": 206.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "slide": 1,
+    "hero": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "widget": {
+      "x": 310,
+      "y": 646.3125,
+      "width": 820,
+      "height": 463.25,
+      "top": 646.3125,
+      "right": 1130,
+      "bottom": 1109.5625,
+      "left": 310
+    },
+    "title": {
+      "x": 120,
+      "y": 147.25,
+      "width": 662.390625,
+      "height": 313.5625,
+      "top": 147.25,
+      "right": 782.390625,
+      "bottom": 460.8125,
+      "left": 120
+    },
+    "fontSize": "80px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "78.4px",
+    "letterSpacing": "-0.8px",
+    "subtitle": {
+      "x": 120,
+      "y": 480.8125,
+      "width": 329.203125,
+      "height": 43.5,
+      "top": 480.8125,
+      "right": 449.203125,
+      "bottom": 524.3125,
+      "left": 120
+    },
+    "actions": {
+      "x": 120,
+      "y": 538.3125,
+      "width": 261.375,
+      "height": 52,
+      "top": 538.3125,
+      "right": 381.375,
+      "bottom": 590.3125,
+      "left": 120
+    },
+    "cta": {
+      "x": 120,
+      "y": 538.3125,
+      "width": 137.921875,
+      "height": 52,
+      "top": 538.3125,
+      "right": 257.921875,
+      "bottom": 590.3125,
+      "left": 120
+    },
+    "scrollWidth": 1440,
+    "content": {
+      "x": 80,
+      "y": 35.25,
+      "width": 1280,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1360,
+      "bottom": 714.3125,
+      "left": 80
+    },
+    "dots": {
+      "x": 1324,
+      "y": 570.3125,
+      "width": 84,
+      "height": 28,
+      "top": 570.3125,
+      "right": 1408,
+      "bottom": 598.3125,
+      "left": 1324
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 120,
+          "y": 480.8125,
+          "width": 329.203125,
+          "height": 43.5,
+          "top": 480.8125,
+          "right": 449.203125,
+          "bottom": 524.3125,
+          "left": 120
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 120,
+          "y": 538.3125,
+          "width": 137.921875,
+          "height": 52,
+          "top": 538.3125,
+          "right": 257.921875,
+          "bottom": 590.3125,
+          "left": 120
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 279.921875,
+          "y": 542.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 542.3125,
+          "right": 381.375,
+          "bottom": 586.3125,
+          "left": 279.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "slide": 2,
+    "hero": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "widget": {
+      "x": 310,
+      "y": 646.3125,
+      "width": 820,
+      "height": 463.25,
+      "top": 646.3125,
+      "right": 1130,
+      "bottom": 1109.5625,
+      "left": 310
+    },
+    "title": {
+      "x": 120,
+      "y": 147.25,
+      "width": 662.390625,
+      "height": 313.5625,
+      "top": 147.25,
+      "right": 782.390625,
+      "bottom": 460.8125,
+      "left": 120
+    },
+    "fontSize": "80px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "78.4px",
+    "letterSpacing": "-0.8px",
+    "subtitle": {
+      "x": 120,
+      "y": 480.8125,
+      "width": 329.203125,
+      "height": 43.5,
+      "top": 480.8125,
+      "right": 449.203125,
+      "bottom": 524.3125,
+      "left": 120
+    },
+    "actions": {
+      "x": 120,
+      "y": 538.3125,
+      "width": 261.375,
+      "height": 52,
+      "top": 538.3125,
+      "right": 381.375,
+      "bottom": 590.3125,
+      "left": 120
+    },
+    "cta": {
+      "x": 120,
+      "y": 538.3125,
+      "width": 137.921875,
+      "height": 52,
+      "top": 538.3125,
+      "right": 257.921875,
+      "bottom": 590.3125,
+      "left": 120
+    },
+    "scrollWidth": 1440,
+    "content": {
+      "x": 80,
+      "y": 35.25,
+      "width": 1280,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1360,
+      "bottom": 714.3125,
+      "left": 80
+    },
+    "dots": {
+      "x": 1324,
+      "y": 570.3125,
+      "width": 84,
+      "height": 28,
+      "top": 570.3125,
+      "right": 1408,
+      "bottom": 598.3125,
+      "left": 1324
+    },
+    "paragraphs": [
+      {
+        "text": "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+        "rect": {
+          "x": 120,
+          "y": 480.8125,
+          "width": 329.203125,
+          "height": 43.5,
+          "top": 480.8125,
+          "right": 449.203125,
+          "bottom": 524.3125,
+          "left": 120
+        }
+      },
+      {
+        "text": "Rabat-Salé · Livraison aéroport",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      {
+        "text": "Dès 300 MAD / jour",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      {
+        "text": "Sans carte de crédit",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "#reservation",
+        "text": "Réserver",
+        "rect": {
+          "x": 120,
+          "y": 538.3125,
+          "width": 137.921875,
+          "height": 52,
+          "top": 538.3125,
+          "right": 257.921875,
+          "bottom": 590.3125,
+          "left": 120
+        }
+      },
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "text": "",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 279.921875,
+          "y": 542.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 542.3125,
+          "right": 381.375,
+          "bottom": 586.3125,
+          "left": 279.921875
+        }
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "slide": 3,
+    "hero": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "widget": {
+      "x": 310,
+      "y": 646.3125,
+      "width": 820,
+      "height": 463.25,
+      "top": 646.3125,
+      "right": 1130,
+      "bottom": 1109.5625,
+      "left": 310
+    },
+    "title": {
+      "x": 120,
+      "y": 140.640625,
+      "width": 1200,
+      "height": 78.390625,
+      "top": 140.640625,
+      "right": 1320,
+      "bottom": 219.03125,
+      "left": 120
+    },
+    "fontSize": "80px",
+    "fontFamily": "\"Anton Fallback\", \"Anton Fallback Fallback\", Anton, Impact, \"Arial Narrow\", sans-serif",
+    "textTransform": "uppercase",
+    "lineHeight": "78.4px",
+    "letterSpacing": "-0.8px",
+    "subtitle": {
+      "x": 120,
+      "y": 524.8125,
+      "width": 329.203125,
+      "height": 43.5,
+      "top": 524.8125,
+      "right": 449.203125,
+      "bottom": 568.3125,
+      "left": 120
+    },
+    "actions": {
+      "x": 120,
+      "y": 582.3125,
+      "width": 292.375,
+      "height": 48,
+      "top": 582.3125,
+      "right": 412.375,
+      "bottom": 630.3125,
+      "left": 120
+    },
+    "cta": {
+      "x": 120,
+      "y": 582.3125,
+      "width": 168.921875,
+      "height": 48,
+      "top": 582.3125,
+      "right": 288.921875,
+      "bottom": 630.3125,
+      "left": 120
+    },
+    "scrollWidth": 1440,
+    "content": {
+      "x": 80,
+      "y": 35.25,
+      "width": 1280,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1360,
+      "bottom": 714.3125,
+      "left": 80
+    },
+    "dots": {
+      "x": 1324,
+      "y": 570.3125,
+      "width": 84,
+      "height": 28,
+      "top": 570.3125,
+      "right": 1408,
+      "bottom": 598.3125,
+      "left": 1324
+    },
+    "paragraphs": [
+      {
+        "text": "Nouvel arrivage cet hiver",
+        "rect": {
+          "x": 120,
+          "y": 111.25,
+          "width": 1200,
+          "height": 17.390625,
+          "top": 111.25,
+          "right": 1320,
+          "bottom": 128.640625,
+          "left": 120
+        }
+      },
+      {
+        "text": "Coming soon",
+        "rect": {
+          "x": 120,
+          "y": 140.640625,
+          "width": 1200,
+          "height": 78.390625,
+          "top": 140.640625,
+          "right": 1320,
+          "bottom": 219.03125,
+          "left": 120
+        }
+      },
+      {
+        "text": "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
+        "rect": {
+          "x": 120,
+          "y": 524.8125,
+          "width": 329.203125,
+          "height": 43.5,
+          "top": 524.8125,
+          "right": 449.203125,
+          "bottom": 568.3125,
+          "left": 120
+        }
+      }
+    ],
+    "links": [
+      {
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "text": "Être prévenu",
+        "rect": {
+          "x": 120,
+          "y": 582.3125,
+          "width": 168.921875,
+          "height": 48,
+          "top": 582.3125,
+          "right": 288.921875,
+          "bottom": 630.3125,
+          "left": 120
+        }
+      },
+      {
+        "href": "/vehicules",
+        "text": "Voir la flotte",
+        "rect": {
+          "x": 310.921875,
+          "y": 584.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 584.3125,
+          "right": 412.375,
+          "bottom": 628.3125,
+          "left": 310.921875
+        }
+      }
+    ]
+  }
+]
