@@ -57,11 +57,6 @@ export const en: Dictionary = {
     geo: "Rabat-Salé · Morocco",
     live: "Live availability",
     sliderSub: "Car rental in Rabat-Salé. From 300 MAD / day, no credit card required.",
-    mobileFirst: {
-      location: "Rabat-Salé · Airport delivery", from: "From", perDay: "/ day",
-      noCard: "No credit card", whatsappLabel: "Write on WhatsApp",
-      trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
-    },
     slide1Alt: "Red sports coupé seen from the front in a dark studio",
     comingSoon: {
       kicker: "New arrivals this winter",
