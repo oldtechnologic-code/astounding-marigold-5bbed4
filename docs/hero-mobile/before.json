@@ -1,0 +1,698 @@
+[
+  {
+    "width": 360,
+    "height": 640,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 328,
+      "height": 141.0625,
+      "top": 141.875,
+      "right": 344,
+      "bottom": 282.9375,
+      "left": 16
+    },
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 448,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 481.875,
+      "left": 0
+    },
+    "reservation": {
+      "x": 14,
+      "y": 433.875,
+      "width": 332,
+      "height": 605.25,
+      "top": 433.875,
+      "right": 346,
+      "bottom": 1039.125,
+      "left": 14
+    },
+    "scrollWidth": 360,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-mobile-750.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 361.875,
+          "width": 137.921875,
+          "height": 52,
+          "top": 361.875,
+          "right": 153.921875,
+          "bottom": 413.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 175.921875,
+          "y": 365.875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 365.875,
+          "right": 277.375,
+          "bottom": 409.875,
+          "left": 175.921875
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Être prévenu",
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 365.875,
+          "width": 168.921875,
+          "height": 48,
+          "top": 365.875,
+          "right": 184.921875,
+          "bottom": 413.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 206.921875,
+          "y": 367.875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 367.875,
+          "right": 308.375,
+          "bottom": 411.875,
+          "left": 206.921875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 320,
+          "y": 327.875,
+          "width": 28,
+          "height": 28,
+          "top": 327.875,
+          "right": 348,
+          "bottom": 355.875,
+          "left": 320
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 320,
+          "y": 355.875,
+          "width": 28,
+          "height": 28,
+          "top": 355.875,
+          "right": 348,
+          "bottom": 383.875,
+          "left": 320
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 320,
+          "y": 383.875,
+          "width": 28,
+          "height": 28,
+          "top": 383.875,
+          "right": 348,
+          "bottom": 411.875,
+          "left": 320
+        }
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 358,
+      "height": 106.5,
+      "top": 141.875,
+      "right": 374,
+      "bottom": 248.375,
+      "left": 16
+    },
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 590.796875,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 624.671875,
+      "left": 0
+    },
+    "reservation": {
+      "x": 14,
+      "y": 576.671875,
+      "width": 362,
+      "height": 562.25,
+      "top": 576.671875,
+      "right": 376,
+      "bottom": 1138.921875,
+      "left": 14
+    },
+    "scrollWidth": 390,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-mobile-750.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 504.671875,
+          "width": 137.921875,
+          "height": 52,
+          "top": 504.671875,
+          "right": 153.921875,
+          "bottom": 556.671875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 175.921875,
+          "y": 508.671875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 508.671875,
+          "right": 277.375,
+          "bottom": 552.671875,
+          "left": 175.921875
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Être prévenu",
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 508.671875,
+          "width": 168.921875,
+          "height": 48,
+          "top": 508.671875,
+          "right": 184.921875,
+          "bottom": 556.671875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 206.921875,
+          "y": 510.671875,
+          "width": 101.453125,
+          "height": 44,
+          "top": 510.671875,
+          "right": 308.375,
+          "bottom": 554.671875,
+          "left": 206.921875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 350,
+          "y": 470.671875,
+          "width": 28,
+          "height": 28,
+          "top": 470.671875,
+          "right": 378,
+          "bottom": 498.671875,
+          "left": 350
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 350,
+          "y": 498.671875,
+          "width": 28,
+          "height": 28,
+          "top": 498.671875,
+          "right": 378,
+          "bottom": 526.671875,
+          "left": 350
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 350,
+          "y": 526.671875,
+          "width": 28,
+          "height": 28,
+          "top": 526.671875,
+          "right": 378,
+          "bottom": 554.671875,
+          "left": 350
+        }
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "title": {
+      "x": 16,
+      "y": 141.875,
+      "width": 398,
+      "height": 113.109375,
+      "top": 141.875,
+      "right": 414,
+      "bottom": 254.984375,
+      "left": 16
+    },
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 652.390625,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 686.265625,
+      "left": 0
+    },
+    "reservation": {
+      "x": 14,
+      "y": 638.265625,
+      "width": 402,
+      "height": 562.25,
+      "top": 638.265625,
+      "right": 416,
+      "bottom": 1200.515625,
+      "left": 14
+    },
+    "scrollWidth": 430,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-mobile-750.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 566.265625,
+          "width": 137.921875,
+          "height": 52,
+          "top": 566.265625,
+          "right": 153.921875,
+          "bottom": 618.265625,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 175.921875,
+          "y": 570.265625,
+          "width": 101.453125,
+          "height": 44,
+          "top": 570.265625,
+          "right": 277.375,
+          "bottom": 614.265625,
+          "left": 175.921875
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Être prévenu",
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 570.265625,
+          "width": 168.921875,
+          "height": 48,
+          "top": 570.265625,
+          "right": 184.921875,
+          "bottom": 618.265625,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 206.921875,
+          "y": 572.265625,
+          "width": 101.453125,
+          "height": 44,
+          "top": 572.265625,
+          "right": 308.375,
+          "bottom": 616.265625,
+          "left": 206.921875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 390,
+          "y": 532.265625,
+          "width": 28,
+          "height": 28,
+          "top": 532.265625,
+          "right": 418,
+          "bottom": 560.265625,
+          "left": 390
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 390,
+          "y": 560.265625,
+          "width": 28,
+          "height": 28,
+          "top": 560.265625,
+          "right": 418,
+          "bottom": 588.265625,
+          "left": 390
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 390,
+          "y": 588.265625,
+          "width": 28,
+          "height": 28,
+          "top": 588.265625,
+          "right": 418,
+          "bottom": 616.265625,
+          "left": 390
+        }
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "hero": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "title": {
+      "x": 120,
+      "y": 147.25,
+      "width": 662.390625,
+      "height": 313.5625,
+      "top": 147.25,
+      "right": 782.390625,
+      "bottom": 460.8125,
+      "left": 120
+    },
+    "content": {
+      "x": 80,
+      "y": 35.25,
+      "width": 1280,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1360,
+      "bottom": 714.3125,
+      "left": 80
+    },
+    "reservation": {
+      "x": 310,
+      "y": 646.3125,
+      "width": 820,
+      "height": 463.25,
+      "top": 646.3125,
+      "right": 1130,
+      "bottom": 1109.5625,
+      "left": 310
+    },
+    "scrollWidth": 1440,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-1440.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 120,
+          "y": 538.3125,
+          "width": 137.921875,
+          "height": 52,
+          "top": 538.3125,
+          "right": 257.921875,
+          "bottom": 590.3125,
+          "left": 120
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 279.921875,
+          "y": 542.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 542.3125,
+          "right": 381.375,
+          "bottom": 586.3125,
+          "left": 279.921875
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Être prévenu",
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "label": null,
+        "rect": {
+          "x": 120,
+          "y": 582.3125,
+          "width": 168.921875,
+          "height": 48,
+          "top": 582.3125,
+          "right": 288.921875,
+          "bottom": 630.3125,
+          "left": 120
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 310.921875,
+          "y": 584.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 584.3125,
+          "right": 412.375,
+          "bottom": 628.3125,
+          "left": 310.921875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 1324,
+          "y": 570.3125,
+          "width": 28,
+          "height": 28,
+          "top": 570.3125,
+          "right": 1352,
+          "bottom": 598.3125,
+          "left": 1324
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 1352,
+          "y": 570.3125,
+          "width": 28,
+          "height": 28,
+          "top": 570.3125,
+          "right": 1380,
+          "bottom": 598.3125,
+          "left": 1352
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 1380,
+          "y": 570.3125,
+          "width": 28,
+          "height": 28,
+          "top": 570.3125,
+          "right": 1408,
+          "bottom": 598.3125,
+          "left": 1380
+        }
+      }
+    ]
+  }
+]
