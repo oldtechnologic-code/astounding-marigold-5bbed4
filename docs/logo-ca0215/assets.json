@@ -1,0 +1,109 @@
+{
+  "sourceSHA256": "a41bdf90ecd4a21104edee999d01270218c21e72f816d3db46520bbdb6c6d204",
+  "crop": [
+    32,
+    27,
+    1923,
+    499
+  ],
+  "canvas": [
+    1910,
+    472
+  ],
+  "offset": [
+    9,
+    0
+  ],
+  "assets": [
+    {
+      "source": "src/app/icon.png",
+      "output": "public/brand/icon-CA0215.png",
+      "size": [
+        192,
+        192
+      ],
+      "dominantBefore": [
+        255,
+        1,
+        6
+      ],
+      "quantizedAnchor": [
+        240,
+        0,
+        8
+      ],
+      "dominantAfter": [
+        [
+          [
+            218,
+            2,
+            20
+          ],
+          7
+        ]
+      ],
+      "changedPixels": 1205,
+      "alphaAndGraysUnchanged": true
+    },
+    {
+      "source": "src/app/apple-icon.png",
+      "output": "public/brand/apple-icon-CA0215.png",
+      "size": [
+        180,
+        180
+      ],
+      "dominantBefore": [
+        255,
+        2,
+        7
+      ],
+      "quantizedAnchor": [
+        240,
+        0,
+        8
+      ],
+      "dominantAfter": [
+        [
+          [
+            219,
+            2,
+            20
+          ],
+          6
+        ]
+      ],
+      "changedPixels": 1071,
+      "alphaAndGraysUnchanged": true
+    },
+    {
+      "source": "public/favicon.ico",
+      "output": "public/brand/favicon-CA0215.ico",
+      "size": [
+        48,
+        48
+      ],
+      "dominantBefore": [
+        121,
+        6,
+        8
+      ],
+      "quantizedAnchor": [
+        128,
+        8,
+        8
+      ],
+      "dominantAfter": [
+        [
+          [
+            156,
+            6,
+            22
+          ],
+          3
+        ]
+      ],
+      "changedPixels": 162,
+      "alphaAndGraysUnchanged": true
+    }
+  ]
+}
