@@ -1,0 +1,650 @@
+[
+  {
+    "width": 360,
+    "height": 640,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 780,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 813.875,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 53.875,
+      "width": 360,
+      "height": 522,
+      "top": 53.875,
+      "right": 360,
+      "bottom": 575.875,
+      "left": 0
+    },
+    "title": {
+      "x": 16,
+      "y": 429.75,
+      "width": 328,
+      "height": 104.625,
+      "top": 429.75,
+      "right": 344,
+      "bottom": 534.375,
+      "left": 16
+    },
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 360,
+      "height": 780,
+      "top": 33.875,
+      "right": 360,
+      "bottom": 813.875,
+      "left": 0
+    },
+    "reservation": {
+      "x": 14,
+      "y": 765.875,
+      "width": 332,
+      "height": 605.25,
+      "top": 765.875,
+      "right": 346,
+      "bottom": 1371.125,
+      "left": 14
+    },
+    "scrollWidth": 360,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-mobile-750.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 589.875,
+          "width": 262,
+          "height": 56,
+          "top": 589.875,
+          "right": 278,
+          "bottom": 645.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "label": "Écrire sur WhatsApp",
+        "rect": {
+          "x": 288,
+          "y": 589.875,
+          "width": 56,
+          "height": 56,
+          "top": 589.875,
+          "right": 344,
+          "bottom": 645.875,
+          "left": 288
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 645.875,
+          "width": 328,
+          "height": 44,
+          "top": 645.875,
+          "right": 344,
+          "bottom": 689.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 16,
+          "y": 127.875,
+          "width": 88.53125,
+          "height": 44,
+          "top": 127.875,
+          "right": 104.53125,
+          "bottom": 171.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 110.53125,
+          "y": 127.875,
+          "width": 88.53125,
+          "height": 44,
+          "top": 127.875,
+          "right": 199.0625,
+          "bottom": 171.875,
+          "left": 110.53125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 205.0625,
+          "y": 127.875,
+          "width": 88.53125,
+          "height": 44,
+          "top": 127.875,
+          "right": 293.59375,
+          "bottom": 171.875,
+          "left": 205.0625
+        }
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 844,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 877.875,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 565.5,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 599.375,
+      "left": 0
+    },
+    "title": {
+      "x": 16,
+      "y": 461.03125,
+      "width": 358,
+      "height": 113.34375,
+      "top": 461.03125,
+      "right": 374,
+      "bottom": 574.375,
+      "left": 16
+    },
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 390,
+      "height": 844,
+      "top": 33.875,
+      "right": 390,
+      "bottom": 877.875,
+      "left": 0
+    },
+    "reservation": {
+      "x": 14,
+      "y": 829.875,
+      "width": 362,
+      "height": 562.25,
+      "top": 829.875,
+      "right": 376,
+      "bottom": 1392.125,
+      "left": 14
+    },
+    "scrollWidth": 390,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-mobile-750.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 629.875,
+          "width": 292,
+          "height": 56,
+          "top": 629.875,
+          "right": 308,
+          "bottom": 685.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "label": "Écrire sur WhatsApp",
+        "rect": {
+          "x": 318,
+          "y": 629.875,
+          "width": 56,
+          "height": 56,
+          "top": 629.875,
+          "right": 374,
+          "bottom": 685.875,
+          "left": 318
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 685.875,
+          "width": 358,
+          "height": 44,
+          "top": 685.875,
+          "right": 374,
+          "bottom": 729.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 16,
+          "y": 127.875,
+          "width": 98.53125,
+          "height": 44,
+          "top": 127.875,
+          "right": 114.53125,
+          "bottom": 171.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 120.53125,
+          "y": 127.875,
+          "width": 98.53125,
+          "height": 44,
+          "top": 127.875,
+          "right": 219.0625,
+          "bottom": 171.875,
+          "left": 120.53125
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 225.0625,
+          "y": 127.875,
+          "width": 98.53125,
+          "height": 44,
+          "top": 127.875,
+          "right": 323.59375,
+          "bottom": 171.875,
+          "left": 225.0625
+        }
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "hero": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 932,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 965.875,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 623.5,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 657.375,
+      "left": 0
+    },
+    "title": {
+      "x": 16,
+      "y": 539.984375,
+      "width": 398,
+      "height": 122.390625,
+      "top": 539.984375,
+      "right": 414,
+      "bottom": 662.375,
+      "left": 16
+    },
+    "content": {
+      "x": 0,
+      "y": 33.875,
+      "width": 430,
+      "height": 932,
+      "top": 33.875,
+      "right": 430,
+      "bottom": 965.875,
+      "left": 0
+    },
+    "reservation": {
+      "x": 14,
+      "y": 917.875,
+      "width": 402,
+      "height": 562.25,
+      "top": 917.875,
+      "right": 416,
+      "bottom": 1480.125,
+      "left": 14
+    },
+    "scrollWidth": 430,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-mobile-750.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 717.875,
+          "width": 332,
+          "height": 56,
+          "top": 717.875,
+          "right": 348,
+          "bottom": 773.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "A",
+        "text": "",
+        "href": "https://wa.me/212661412759?text=Bonjour%20Ahmed%20Red%20Cars%2C%20je%20souhaite%20des%20informations%20sur%20une%20location%20de%20voiture.",
+        "label": "Écrire sur WhatsApp",
+        "rect": {
+          "x": 358,
+          "y": 717.875,
+          "width": 56,
+          "height": 56,
+          "top": 717.875,
+          "right": 414,
+          "bottom": 773.875,
+          "left": 358
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 16,
+          "y": 773.875,
+          "width": 398,
+          "height": 44,
+          "top": 773.875,
+          "right": 414,
+          "bottom": 817.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 16,
+          "y": 127.875,
+          "width": 111.859375,
+          "height": 44,
+          "top": 127.875,
+          "right": 127.859375,
+          "bottom": 171.875,
+          "left": 16
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 133.859375,
+          "y": 127.875,
+          "width": 111.875,
+          "height": 44,
+          "top": 127.875,
+          "right": 245.734375,
+          "bottom": 171.875,
+          "left": 133.859375
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 251.734375,
+          "y": 127.875,
+          "width": 111.859375,
+          "height": 44,
+          "top": 127.875,
+          "right": 363.59375,
+          "bottom": 171.875,
+          "left": 251.734375
+        }
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 1000,
+    "hero": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "image": {
+      "x": 0,
+      "y": 35.25,
+      "width": 1440,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1440,
+      "bottom": 714.3125,
+      "left": 0
+    },
+    "title": {
+      "x": 120,
+      "y": 147.25,
+      "width": 662.390625,
+      "height": 313.5625,
+      "top": 147.25,
+      "right": 782.390625,
+      "bottom": 460.8125,
+      "left": 120
+    },
+    "content": {
+      "x": 80,
+      "y": 35.25,
+      "width": 1280,
+      "height": 679.0625,
+      "top": 35.25,
+      "right": 1360,
+      "bottom": 714.3125,
+      "left": 80
+    },
+    "reservation": {
+      "x": 310,
+      "y": 646.3125,
+      "width": 820,
+      "height": 463.25,
+      "top": 646.3125,
+      "right": 1130,
+      "bottom": 1109.5625,
+      "left": 310
+    },
+    "scrollWidth": 1440,
+    "alt": "Coupé sportif rouge vu de face dans un studio sombre",
+    "src": "/images/hero-1-mobile-750.webp",
+    "currentSrc": "http://localhost:3000/images/hero-1-1440.webp",
+    "loading": "eager",
+    "priority": "high",
+    "controls": [
+      {
+        "tag": "A",
+        "text": "Réserver",
+        "href": "#reservation",
+        "label": null,
+        "rect": {
+          "x": 120,
+          "y": 538.3125,
+          "width": 137.921875,
+          "height": 52,
+          "top": 538.3125,
+          "right": 257.921875,
+          "bottom": 590.3125,
+          "left": 120
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 279.921875,
+          "y": 542.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 542.3125,
+          "right": 381.375,
+          "bottom": 586.3125,
+          "left": 279.921875
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Être prévenu",
+        "href": "https://wa.me/212661412759?text=Bonjour%2C%20je%20souhaite%20%C3%AAtre%20inform%C3%A9%20des%20prochains%20arrivages%20de%20v%C3%A9hicules.",
+        "label": null,
+        "rect": {
+          "x": 120,
+          "y": 582.3125,
+          "width": 168.921875,
+          "height": 48,
+          "top": 582.3125,
+          "right": 288.921875,
+          "bottom": 630.3125,
+          "left": 120
+        }
+      },
+      {
+        "tag": "A",
+        "text": "Voir la flotte",
+        "href": "/vehicules",
+        "label": null,
+        "rect": {
+          "x": 310.921875,
+          "y": 584.3125,
+          "width": 101.453125,
+          "height": 44,
+          "top": 584.3125,
+          "right": 412.375,
+          "bottom": 628.3125,
+          "left": 310.921875
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 1 sur 3",
+        "rect": {
+          "x": 1324,
+          "y": 570.3125,
+          "width": 28,
+          "height": 28,
+          "top": 570.3125,
+          "right": 1352,
+          "bottom": 598.3125,
+          "left": 1324
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 2 sur 3",
+        "rect": {
+          "x": 1352,
+          "y": 570.3125,
+          "width": 28,
+          "height": 28,
+          "top": 570.3125,
+          "right": 1380,
+          "bottom": 598.3125,
+          "left": 1352
+        }
+      },
+      {
+        "tag": "BUTTON",
+        "text": "",
+        "href": null,
+        "label": "Visuel 3 sur 3",
+        "rect": {
+          "x": 1380,
+          "y": 570.3125,
+          "width": 28,
+          "height": 28,
+          "top": 570.3125,
+          "right": 1408,
+          "bottom": 598.3125,
+          "left": 1380
+        }
+      }
+    ]
+  }
+]
