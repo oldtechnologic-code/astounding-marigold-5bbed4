@@ -1,16 +1,14 @@
+import { reservationCustomerSchema } from "@/lib/reservation-customer";
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { createReservation, isRepositoryUnavailableError } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { sendReservationConfirmation } from "@/lib/email";
 import { MAX_OPTION_SELECTIONS, isKnownOptionId, uniqueOptionIds } from "@/lib/options";
-import { parseIsoDateTime, validateRentalPeriod, PHONE_REGEX } from "@/lib/validation";
+import { parseIsoDateTime, validateRentalPeriod } from "@/lib/validation";
 import { toReservationApiDto } from "@/lib/public-reservation";
 import { sendAlert } from "@/lib/notify";
 import { errorMessage, logEvent } from "@/lib/log";
-
-const emptyToUndefined = (v: unknown) => (typeof v === "string" && v.trim() === "" ? undefined : v);
-const optString = (max: number) => z.preprocess(emptyToUndefined, z.string().trim().max(max).optional());
 
 const optionIdSchema = z
   .string()
@@ -25,20 +23,8 @@ const schema = z.object({
   endDate: z.string().trim().min(1).max(64),
   pickupLocation: z.string().trim().min(1).max(200),
   dropoffLocation: z.string().trim().min(1).max(200),
-  firstName: z.string().trim().min(1).max(80),
-  lastName: z.string().trim().min(1).max(80),
-  phone: z.string().trim().min(6).max(20).regex(PHONE_REGEX, "Téléphone invalide"),
-  email: z.preprocess(emptyToUndefined, z.string().trim().email().max(254).optional()),
-  cin: optString(40),
-  passportNumber: optString(40),
-  licenseNumber: optString(40),
-  licenseCountry: optString(80),
-  nationality: optString(80),
-  address: optString(200),
-  city: optString(80),
   options: z.array(optionIdSchema).max(MAX_OPTION_SELECTIONS).optional().default([]).transform(uniqueOptionIds),
-  message: optString(2000),
-});
+}).and(reservationCustomerSchema);
 
 export async function POST(req: Request) {
   // Rate limit avant lecture/traitement lourd : 10 requêtes / minute / IP
@@ -59,8 +45,9 @@ export async function POST(req: Request) {
 
   const parsed = schema.safeParse(body);
   if (!parsed.success) {
+    const fieldErrors = parsed.error.flatten().fieldErrors;
     return NextResponse.json(
-      { error: "Champs manquants ou invalides", details: parsed.error.flatten().fieldErrors },
+      { error: "Champs manquants ou invalides", details: fieldErrors, fieldErrors },
       { status: 400 }
     );
   }

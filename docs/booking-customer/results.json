@@ -1,0 +1,38 @@
+[
+  {
+    "lang": "fr",
+    "emptyErrors": 6,
+    "firstInvalidFocus": true,
+    "liveCorrection": true,
+    "phoneAndEmailInvalid": true,
+    "nationalitySwitchBothWays": true,
+    "apiMapping": true,
+    "redMarkers": true,
+    "RTL": false,
+    "horizontalOverflow": false
+  },
+  {
+    "lang": "en",
+    "emptyErrors": 6,
+    "firstInvalidFocus": true,
+    "liveCorrection": true,
+    "phoneAndEmailInvalid": true,
+    "nationalitySwitchBothWays": true,
+    "apiMapping": true,
+    "redMarkers": true,
+    "RTL": false,
+    "horizontalOverflow": false
+  },
+  {
+    "lang": "ar",
+    "emptyErrors": 6,
+    "firstInvalidFocus": true,
+    "liveCorrection": true,
+    "phoneAndEmailInvalid": true,
+    "nationalitySwitchBothWays": true,
+    "apiMapping": true,
+    "redMarkers": true,
+    "RTL": true,
+    "horizontalOverflow": false
+  }
+]
