@@ -1,0 +1,12 @@
+{
+  "autoplay": "6s PASS",
+  "touchPause": "PASS",
+  "reducedMotion": "PASS",
+  "nativeTouchSwipe": "PASS",
+  "localized": [
+    "fr",
+    "en",
+    "ar"
+  ],
+  "reservation": "PASS"
+}
