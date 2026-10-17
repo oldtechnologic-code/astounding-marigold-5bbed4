@@ -1,5 +1,7 @@
 "use client";
 
+import { BookingCustomerFields, RedAsterisks } from "./booking-customer-fields";
+import { reservationCustomerSchema, CUSTOMER_FIELDS, type CustomerField, type CustomerValues } from "@/lib/reservation-customer";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import {
@@ -13,13 +15,6 @@ import {
   Gauge,
   ReceiptText,
   Clock,
-  User,
-  Phone,
-  Mail,
-  IdCard,
-  FileText,
-  Home,
-  Building2,
   ShieldCheck,
   CheckCircle2,
   AlertCircle,
@@ -45,7 +40,7 @@ import { vehicleOptions, locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
 import { Button } from "@/components/ui/button";
-import { Input, Select, FieldLabel } from "@/components/ui/input";
+import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { Stepper } from "@/components/ui/stepper";
 import { Badge } from "@/components/ui/badge";
@@ -107,9 +102,9 @@ export function BookingForm({
   const [cin, setCin] = useState("");
   const [passport, setPassport] = useState("");
   const [license, setLicense] = useState("");
-  // Valeurs pré-remplies dans la langue de la page (FR : « Maroc », « Marocaine », inchangées).
+  // Country labels are localized; nationality is always an internal ISO code.
   const [licenseCountry, setLicenseCountry] = useState(t.bookingForm.defaultLicenseCountry);
-  const [nationality, setNationality] = useState(t.bookingForm.defaultNationality);
+  const [nationality, setNationality] = useState("MA");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
   const [options, setOptions] = useState<string[]>([]);
@@ -122,6 +117,23 @@ export function BookingForm({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  const [apiFieldErrors, setApiFieldErrors] = useState<Record<string, string>>({});
+  const customerValues = useMemo<CustomerValues>(() => ({ firstName, lastName, nationality, city, phone, email, address, cin, passportNumber: passport, licenseNumber: license, licenseCountry, message }), [firstName, lastName, nationality, city, phone, email, address, cin, passport, license, licenseCountry, message]);
+  const customerErrorMessage = useCallback((field: string, code: string) => {
+    const customerLabels: Record<string, string> = { firstName: t.booking.firstName, lastName: t.booking.lastName, nationality: t.booking.nationality, city: t.booking.city, phone: t.booking.phone, email: t.bookingForm.email, address: t.booking.address, cin: t.booking.cin, passportNumber: t.booking.passport, licenseNumber: t.booking.license, licenseCountry: t.booking.licenseCountry, message: t.bookingForm.message };
+    return (t.bookingForm.customerErrors[code] || t.bookingForm.customerErrors.invalid).replace("{field}", (customerLabels[field] || field).replace(/\s*\*/g, ""));
+  }, [t]);
+  const changeCustomer = (field: CustomerField, value: string) => {
+    const setters = { firstName: setFirstName, lastName: setLastName, nationality: setNationality, city: setCity, phone: setPhone, email: setEmail, address: setAddress, cin: setCin, passportNumber: setPassport, licenseNumber: setLicense, licenseCountry: setLicenseCountry, message: setMessage };
+    setters[field](value);
+    setTouched(previous => ({ ...previous, [field]: true }));
+    setApiFieldErrors(previous => {
+      const next = { ...previous }; delete next[field];
+      if (field === "nationality") { delete next.cin; delete next.passportNumber; }
+      return next;
+    });
+  };
 
   const WIZARD_STEPS = useMemo(
     () => [
@@ -196,11 +208,14 @@ export function BookingForm({
       if (endDate < startDate) e.endDate = msg.dateOrder;
       else if (endDate === startDate && startTime && endTime && endTime <= startTime) e.endTime = own.timeOrder;
     }
-    if (!firstName.trim()) e.firstName = own.firstName;
-    if (!lastName.trim()) e.lastName = own.lastName;
-    if (!phone.trim()) e.phone = own.phone;
+    const parsed = reservationCustomerSchema.safeParse(customerValues);
+    if (!parsed.success) for (const issue of parsed.error.issues) {
+      const field = String(issue.path[0]);
+      if (!e[field]) e[field] = customerErrorMessage(field, issue.message);
+    }
+    for (const [field, code] of Object.entries(apiFieldErrors)) e[field] = customerErrorMessage(field, code);
     return e;
-  }, [pickup, dropoff, startDate, endDate, startTime, endTime, firstName, lastName, phone, t]);
+  }, [pickup, dropoff, startDate, endDate, startTime, endTime, customerValues, customerErrorMessage, apiFieldErrors, t]);
 
   useEffect(() => {
     if (!vehicle) return;
@@ -250,7 +265,7 @@ export function BookingForm({
     ["pickup", "dropoff"],
     ["startDate", "startTime", "endDate", "endTime"],
     [],
-    ["firstName", "lastName", "phone"],
+    [...CUSTOMER_FIELDS],
   ];
 
   const goTo = useCallback(
@@ -293,17 +308,19 @@ export function BookingForm({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setTouched({ pickup: true, dropoff: true, startDate: true, endDate: true, startTime: true, endTime: true, firstName: true, lastName: true, phone: true });
+    setTouched(Object.fromEntries(STEP_FIELDS.flat().map(field => [field, true])));
 
     if (Object.keys(fieldErrors).length > 0) {
-      const firstKey = Object.keys(fieldErrors)[0];
-      setError(fieldErrors[firstKey]);
+      const firstKey = STEP_FIELDS.flat().find(field => fieldErrors[field]) || Object.keys(fieldErrors)[0];
+      // All field messages render together; no generic validation banner.
       // Le champ fautif n'est peut-être pas à l'écran : on ramène l'utilisateur
       // sur l'étape qui le contient avant de défiler jusqu'à lui.
       const owner = STEP_FIELDS.findIndex((fields) => fields.includes(firstKey));
       if (owner >= 0 && owner !== step) setStep(owner);
       setTimeout(() => {
-        document.getElementById(`field-${firstKey}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+        const wrapper = document.getElementById(`field-${firstKey}`);
+        wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
+        wrapper?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
       }, 0);
       return;
     }
@@ -340,6 +357,21 @@ export function BookingForm({
       const data = await res.json();
       if (res.ok && data.reservation) {
         router.push(`/reservation/confirme/${data.reservation.reference}`);
+      } else if ((res.status === 400 || res.status === 422) && (data.fieldErrors || data.details)) {
+        const mapped: Record<string, string> = {};
+        for (const [field, issues] of Object.entries(data.fieldErrors || data.details)) {
+          if (CUSTOMER_FIELDS.includes(field as CustomerField) && Array.isArray(issues) && typeof issues[0] === "string") mapped[field] = issues[0];
+        }
+        if (Object.keys(mapped).length) {
+          setApiFieldErrors(mapped);
+          setStep(3);
+          const first = CUSTOMER_FIELDS.find(field => mapped[field]);
+          setTimeout(() => {
+            const wrapper = document.getElementById(`field-${first}`);
+            wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
+            wrapper?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+          }, 0);
+        } else setError(apiErrorMessage(t, locale, res.status, data, t.errors.generic));
       } else if (res.status === 409) {
         setError(apiErrorMessage(t, locale, res.status, data, t.booking.unavailableMsg));
       } else {
@@ -374,7 +406,7 @@ export function BookingForm({
   const lastStep = WIZARD_STEPS.length - 1;
 
   return (
-    <form onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
+    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
       <div className="min-w-0 space-y-6">
         {/* Indicateur d'étapes — le seul numéroteur du formulaire. */}
         <Stepper
@@ -398,7 +430,7 @@ export function BookingForm({
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               <div id="field-pickup" className="space-y-1.5">
                 <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-                  {t.bookingForm.pickupRequired}
+                  <RedAsterisks text={t.bookingForm.pickupRequired} />
                 </FieldLabel>
                 <div className="relative group">
                   <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
@@ -418,7 +450,7 @@ export function BookingForm({
 
               <div id="field-dropoff" className="space-y-1.5">
                 <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
-                  {t.bookingForm.dropoffRequired}
+                  <RedAsterisks text={t.bookingForm.dropoffRequired} />
                 </FieldLabel>
                 <div className="relative group">
                   <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
@@ -673,95 +705,10 @@ export function BookingForm({
                 <h3 id="step-infos" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
                   {t.booking.yourInfo}
                 </h3>
-                <span className="text-[11px] font-medium text-foreground-faint">{t.bookingForm.requiredFields}</span>
+                <span className="text-[11px] font-medium text-foreground-faint"><RedAsterisks text={t.bookingForm.requiredFields} /></span>
               </div>
 
-              {/* Identité */}
-              <div className="mb-5">
-                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><User className="h-3.5 w-3.5" />{t.bookingForm.identity}</p>
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  <div id="field-firstName" className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-first-name" className="text-[13px] font-medium">{t.booking.firstName}</FieldLabel>
-                    <Input id="bk-first-name" value={firstName} onChange={(e) => { setFirstName(e.target.value); setTouched((p) => ({ ...p, firstName: true })); }} onBlur={() => setTouched((p) => ({ ...p, firstName: true }))} required placeholder="Youssef" autoComplete="given-name" aria-invalid={!!fieldErrors.firstName && touched.firstName} className={cn("h-11 rounded-xl py-2 text-[14px]", fieldErrors.firstName && touched.firstName ? "border-danger" : "border-border")} />
-                    {fieldErrors.firstName && touched.firstName && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.firstName}</p>}
-                  </div>
-                  <div id="field-lastName" className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-last-name" className="text-[13px] font-medium">{t.booking.lastName}</FieldLabel>
-                    <Input id="bk-last-name" value={lastName} onChange={(e) => { setLastName(e.target.value); setTouched((p) => ({ ...p, lastName: true })); }} onBlur={() => setTouched((p) => ({ ...p, lastName: true }))} required placeholder="El Amrani" autoComplete="family-name" aria-invalid={!!fieldErrors.lastName && touched.lastName} className={cn("h-11 rounded-xl py-2 text-[14px]", fieldErrors.lastName && touched.lastName ? "border-danger" : "border-border")} />
-                    {fieldErrors.lastName && touched.lastName && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.lastName}</p>}
-                  </div>
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-nationality" className="text-[13px] font-medium">{t.booking.nationality}</FieldLabel>
-                    <Input id="bk-nationality" value={nationality} onChange={(e) => setNationality(e.target.value)} className="h-11 rounded-xl py-2 text-[14px]" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-city" className="text-[13px] font-medium">{t.booking.city}</FieldLabel>
-                    <div className="relative">
-                      <Building2 className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-city" value={city} onChange={(e) => setCity(e.target.value)} placeholder={t.booking.cityPh} autoComplete="address-level2" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 " />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Contact */}
-              <div className="mb-5">
-                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><Phone className="h-3.5 w-3.5" />{t.bookingForm.contactGroup}</p>
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  <div id="field-phone" className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-phone" className="text-[13px] font-medium">{t.booking.phone}</FieldLabel>
-                    <div className="relative">
-                      <Phone className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-phone" type="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setTouched((p) => ({ ...p, phone: true })); }} onBlur={() => setTouched((p) => ({ ...p, phone: true }))} required placeholder="+212 6 61 23 45 67" autoComplete="tel" dir="ltr" aria-invalid={!!fieldErrors.phone && touched.phone} className={cn("h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11 tabular-nums", fieldErrors.phone && touched.phone ? "border-danger" : "border-border")} />
-                    </div>
-                    {fieldErrors.phone && touched.phone && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.phone}</p>}
-                  </div>
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-email" className="text-[13px] font-medium">{t.bookingForm.email}</FieldLabel>
-                    <div className="relative">
-                      <Mail className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.bookingForm.emailPh} autoComplete="email" dir="ltr" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 rtl:lg:pe-11" />
-                    </div>
-                  </div>
-                  <div className="sm:col-span-2 space-y-1.5">
-                    <FieldLabel htmlFor="bk-address" className="text-[13px] font-medium">{t.booking.address}</FieldLabel>
-                    <div className="relative">
-                      <Home className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground-faint" />
-                      <Input id="bk-address" value={address} onChange={(e) => setAddress(e.target.value)} placeholder={t.booking.addressPh} autoComplete="street-address" className="h-11 rounded-xl py-2 ps-10 text-[14px] lg:ps-11 " />
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Documents */}
-              <div>
-                <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><IdCard className="h-3.5 w-3.5" />{t.bookingForm.documents}</p>
-                <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-cin" className="text-[13px] font-medium">{t.booking.cin}</FieldLabel>
-                    <Input id="bk-cin" value={cin} onChange={(e) => setCin(e.target.value)} placeholder={t.booking.cinPh} className="h-11 rounded-xl py-2 text-[14px]" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-passport" className="text-[13px] font-medium">{t.booking.passport}</FieldLabel>
-                    <Input id="bk-passport" value={passport} onChange={(e) => setPassport(e.target.value)} placeholder={t.booking.passportPh} className="h-11 rounded-xl py-2 text-[14px]" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-license" className="text-[13px] font-medium">{t.booking.license}</FieldLabel>
-                    <Input id="bk-license" value={license} onChange={(e) => setLicense(e.target.value)} placeholder={t.booking.licensePh} className="h-11 rounded-xl py-2 text-[14px]" />
-                  </div>
-                  <div className="space-y-1.5">
-                    <FieldLabel htmlFor="bk-license-country" className="text-[13px] font-medium">{t.booking.licenseCountry}</FieldLabel>
-                    <Input id="bk-license-country" value={licenseCountry} onChange={(e) => setLicenseCountry(e.target.value)} className="h-11 rounded-xl py-2 text-[14px]" />
-                  </div>
-                  <div className="sm:col-span-2 space-y-1.5">
-                    <FieldLabel htmlFor="bk-message" className="text-[13px] font-medium">{t.bookingForm.message} <span className="font-normal text-foreground-faint">— {t.booking.optional}</span></FieldLabel>
-                    <div className="relative">
-                      <FileText className="pointer-events-none absolute start-3.5 top-3 h-4 w-4 text-foreground-faint" />
-                      <textarea id="bk-message" value={message} onChange={(e) => setMessage(e.target.value)} placeholder={t.booking.messagePh} rows={3} className="w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none" />
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <BookingCustomerFields values={customerValues} errors={fieldErrors} touched={touched} onChange={changeCustomer} onBlur={field => setTouched(previous => ({ ...previous, [field]: true }))} />
             </section>
 
             <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>

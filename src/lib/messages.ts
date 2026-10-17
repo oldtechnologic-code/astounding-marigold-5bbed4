@@ -853,6 +853,7 @@ export interface Dictionary {
     returnLabel: string;
     vehicleLabel: string;
     guarantees: string[];
+    customerErrors: Record<string, string>;
     errors: { firstName: string; lastName: string; phone: string; timeOrder: string };
     optionDescriptions: Record<string, string>;
   };
@@ -1856,6 +1857,20 @@ export const fr: Dictionary = {
       "Annulation libre 24h",
       "Assistance routière 7j/7",
     ],
+    customerErrors: {
+      firstNameRequired: "Le prénom est obligatoire.",
+      lastNameRequired: "Le nom est obligatoire.",
+      phoneRequired: "Le numéro de téléphone est obligatoire.",
+      phoneInvalid: "Le numéro de téléphone est invalide.",
+      emailRequired: "L’email est obligatoire.",
+      emailInvalid: "L’email est invalide.",
+      cinRequired: "Le numéro de CIN est obligatoire.",
+      passportRequired: "Le numéro de passeport est obligatoire pour les étrangers.",
+      licenseRequired: "Le numéro de permis est obligatoire.",
+      nationalityInvalid: "Sélectionnez une nationalité valide.",
+      tooLong: "{field} : la valeur est trop longue.",
+      invalid: "{field} : la valeur est invalide.",
+    },
     errors: {
       firstName: "Veuillez renseigner votre prénom.",
       lastName: "Veuillez renseigner votre nom.",
@@ -2884,6 +2899,20 @@ export const ar: Dictionary = {
       "إلغاء مجاني حتى 24 ساعة قبل الموعد",
       "مساعدة على الطريق طوال أيام الأسبوع",
     ],
+    customerErrors: {
+      firstNameRequired: "الاسم الشخصي مطلوب.",
+      lastNameRequired: "الاسم العائلي مطلوب.",
+      phoneRequired: "رقم الهاتف مطلوب.",
+      phoneInvalid: "رقم الهاتف غير صالح.",
+      emailRequired: "البريد الإلكتروني مطلوب.",
+      emailInvalid: "البريد الإلكتروني غير صالح.",
+      cinRequired: "رقم البطاقة الوطنية مطلوب.",
+      passportRequired: "رقم جواز السفر مطلوب لغير المغاربة.",
+      licenseRequired: "رقم رخصة القيادة مطلوب.",
+      nationalityInvalid: "يرجى اختيار جنسية صالحة.",
+      tooLong: "{field}: القيمة طويلة جداً.",
+      invalid: "{field}: القيمة غير صالحة.",
+    },
     errors: {
       firstName: "يرجى إدخال الاسم الشخصي.",
       lastName: "يرجى إدخال الاسم العائلي.",
