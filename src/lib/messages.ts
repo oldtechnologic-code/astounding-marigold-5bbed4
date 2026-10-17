@@ -835,6 +835,13 @@ export interface Dictionary {
     defaultLicenseCountry: string;
     defaultNationality: string;
     documents: string;
+    secondDriverTitle: string;
+    secondDriverToggle: string;
+    secondDriverFree: string;
+    secondDriverIdNumber: string;
+    secondDriverIdNumberPh: string;
+    secondDriverSummaryLabel: string;
+    secondDriverErrors: Record<string, string>;
     message: string;
     finalConfirmation: string;
     finalCheck: string;
@@ -1835,6 +1842,19 @@ export const fr: Dictionary = {
     defaultLicenseCountry: "Maroc",
     defaultNationality: "Marocaine",
     documents: "Documents",
+    secondDriverTitle: "Deuxième conducteur",
+    secondDriverToggle: "Ajouter un deuxième conducteur",
+    secondDriverFree: "Gratuit · sans changement de prix.",
+    secondDriverIdNumber: "CIN / Passeport",
+    secondDriverIdNumberPh: "N° CIN ou passeport",
+    secondDriverSummaryLabel: "Deuxième conducteur :",
+    secondDriverErrors: {
+      secondDriverFirstNameRequired: "Le prénom du deuxième conducteur est obligatoire.",
+      secondDriverLastNameRequired: "Le nom du deuxième conducteur est obligatoire.",
+      secondDriverIdNumberRequired: "Le CIN ou passeport du deuxième conducteur est obligatoire.",
+      secondDriverLicenseNumberRequired: "Le numéro de permis du deuxième conducteur est obligatoire.",
+      secondDriverPhoneInvalid: "Le numéro de téléphone du deuxième conducteur est invalide.",
+    },
     message: "Message",
     finalConfirmation: "Confirmation finale",
     finalCheck: "Vérifiez votre récapitulatif avant de confirmer. Aucun frais caché.",
@@ -2877,6 +2897,19 @@ export const ar: Dictionary = {
     defaultLicenseCountry: "المغرب",
     defaultNationality: "مغربية",
     documents: "الوثائق",
+    secondDriverTitle: "السائق الثاني",
+    secondDriverToggle: "إضافة سائق ثانٍ",
+    secondDriverFree: "مجاني · دون أي تغيير في السعر.",
+    secondDriverIdNumber: "البطاقة الوطنية / جواز السفر",
+    secondDriverIdNumberPh: "رقم البطاقة الوطنية أو جواز السفر",
+    secondDriverSummaryLabel: "السائق الثاني:",
+    secondDriverErrors: {
+      secondDriverFirstNameRequired: "الاسم الشخصي للسائق الثاني مطلوب.",
+      secondDriverLastNameRequired: "الاسم العائلي للسائق الثاني مطلوب.",
+      secondDriverIdNumberRequired: "رقم البطاقة الوطنية أو جواز السفر للسائق الثاني مطلوب.",
+      secondDriverLicenseNumberRequired: "رقم رخصة القيادة للسائق الثاني مطلوب.",
+      secondDriverPhoneInvalid: "رقم هاتف السائق الثاني غير صالح.",
+    },
     message: "رسالة",
     finalConfirmation: "التأكيد النهائي",
     finalCheck: "راجعوا ملخص الحجز قبل التأكيد. بدون أي رسوم خفية.",

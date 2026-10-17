@@ -32,6 +32,26 @@ export const reservationCustomerSchema = z.object({
   if (!isMoroccanNationality(data.nationality) && !data.passportNumber) ctx.addIssue({ code: "custom", path: ["passportNumber"], message: "passportRequired" });
 });
 
+/** One optional additional driver; its fields are validated only when enabled. */
+export const secondDriverSchema = z.object({
+  firstName: required("secondDriverFirstNameRequired", 80),
+  lastName: required("secondDriverLastNameRequired", 80),
+  idNumber: required("secondDriverIdNumberRequired", 40),
+  licenseNumber: required("secondDriverLicenseNumberRequired", 40),
+  phone: z.preprocess(
+    emptyToUndefined,
+    z.string({ invalid_type_error: "invalid" }).trim()
+      .min(6, "secondDriverPhoneInvalid")
+      .max(20, "secondDriverPhoneInvalid")
+      .regex(PHONE_REGEX, "secondDriverPhoneInvalid")
+      .optional(),
+  ),
+});
+
+export const SECOND_DRIVER_FIELDS = ["firstName", "lastName", "idNumber", "licenseNumber", "phone"] as const;
+export type SecondDriverField = typeof SECOND_DRIVER_FIELDS[number];
+export type SecondDriverValues = Record<SecondDriverField, string>;
+
 export const CUSTOMER_FIELDS = ["firstName", "lastName", "nationality", "city", "phone", "email", "address", "cin", "passportNumber", "licenseNumber", "licenseCountry", "message"] as const;
 export type CustomerField = typeof CUSTOMER_FIELDS[number];
 export type CustomerValues = Record<CustomerField, string>;
