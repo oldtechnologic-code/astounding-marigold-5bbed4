@@ -1,0 +1,44 @@
+[
+  {
+    "lang": "fr",
+    "pristineEntry": true,
+    "typingBeforeBlurSilent": true,
+    "blurShowsError": true,
+    "liveCorrection": true,
+    "untouchedFieldsSilent": true,
+    "earlyEnterSafe": true,
+    "submitAllTouched": true,
+    "focusInVisualOrder": true,
+    "conditionalDocuments": true,
+    "apiPosts": 0,
+    "mobileOverflow": false
+  },
+  {
+    "lang": "en",
+    "pristineEntry": true,
+    "typingBeforeBlurSilent": true,
+    "blurShowsError": true,
+    "liveCorrection": true,
+    "untouchedFieldsSilent": true,
+    "earlyEnterSafe": true,
+    "submitAllTouched": true,
+    "focusInVisualOrder": true,
+    "conditionalDocuments": true,
+    "apiPosts": 0,
+    "mobileOverflow": false
+  },
+  {
+    "lang": "ar",
+    "pristineEntry": true,
+    "typingBeforeBlurSilent": true,
+    "blurShowsError": true,
+    "liveCorrection": true,
+    "untouchedFieldsSilent": true,
+    "earlyEnterSafe": true,
+    "submitAllTouched": true,
+    "focusInVisualOrder": true,
+    "conditionalDocuments": true,
+    "apiPosts": 0,
+    "mobileOverflow": false
+  }
+]
