@@ -116,7 +116,9 @@ export function BookingForm({
   const [available, setAvailable] = useState<boolean | null>(statusBookable ? null : false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const [touched, setTouched] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(CUSTOMER_FIELDS.map(field => [field, false])),
+  );
 
   const [apiFieldErrors, setApiFieldErrors] = useState<Record<string, string>>({});
   const customerValues = useMemo<CustomerValues>(() => ({ firstName, lastName, nationality, city, phone, email, address, cin, passportNumber: passport, licenseNumber: license, licenseCountry, message }), [firstName, lastName, nationality, city, phone, email, address, cin, passport, license, licenseCountry, message]);
@@ -127,7 +129,8 @@ export function BookingForm({
   const changeCustomer = (field: CustomerField, value: string) => {
     const setters = { firstName: setFirstName, lastName: setLastName, nationality: setNationality, city: setCity, phone: setPhone, email: setEmail, address: setAddress, cin: setCin, passportNumber: setPassport, licenseNumber: setLicense, licenseCountry: setLicenseCountry, message: setMessage };
     setters[field](value);
-    setTouched(previous => ({ ...previous, [field]: true }));
+    // A first keystroke is not a validation trigger. Blur or submission marks
+    // the field touched; subsequent edits then update its visible error live.
     setApiFieldErrors(previous => {
       const next = { ...previous }; delete next[field];
       if (field === "nationality") { delete next.cin; delete next.passportNumber; }
@@ -307,6 +310,12 @@ export function BookingForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Enter in an earlier step must not pre-touch the customer fields before
+    // the user reaches them. Validate only that step, like its Continue button.
+    if (step < WIZARD_STEPS.length - 1) {
+      goNext();
+      return;
+    }
     setError(null);
     setTouched(Object.fromEntries(STEP_FIELDS.flat().map(field => [field, true])));
 
