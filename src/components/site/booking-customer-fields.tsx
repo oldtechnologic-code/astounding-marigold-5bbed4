@@ -74,7 +74,7 @@ export function BookingCustomerFields({
       <div className="relative">
         {Icon && <Icon aria-hidden="true" className={cn("pointer-events-none absolute start-3.5 h-4 w-4 text-foreground-faint", name === "message" ? "top-3" : "top-1/2 -translate-y-1/2")} />}
         {name === "nationality" ? <Select {...props} selectClassName={inputClass}>{countries.map(country => <option key={country.code} value={country.code}>{country.label}</option>)}</Select>
-          : name === "message" ? <textarea {...props} rows={3} placeholder={placeholders[name]} className={cn("w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none", invalid && "border-danger focus:border-danger")} />
+          : name === "message" ? <textarea {...props} rows={3} placeholder={placeholders[name]} className={cn("w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[14px] lg:ps-11 lg:min-h-[160px] placeholder:text-placeholder/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none", invalid && "border-danger focus:border-danger")} />
           : <Input {...props} type={name === "phone" ? "tel" : name === "email" ? "email" : "text"} placeholder={placeholders[name]} autoComplete={autocomplete[name]} dir={name === "phone" || name === "email" ? "ltr" : undefined} className={inputClass} />}
       </div>
       {invalid && <p id={`${id}-error`} className="flex items-start gap-1.5 text-[12px] font-medium text-danger"><AlertCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />{errors[name]}</p>}

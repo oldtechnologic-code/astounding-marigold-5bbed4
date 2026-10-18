@@ -58,7 +58,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mt-3.5 text-[14.5px] leading-7",
-            tone === "dark" ? "text-ivory/60" : "text-foreground-soft"
+            tone === "dark" ? "text-muted-on-dark" : "text-foreground-soft"
           )}
         >
           {description}

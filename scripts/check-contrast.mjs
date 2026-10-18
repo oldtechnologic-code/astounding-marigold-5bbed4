@@ -41,6 +41,7 @@ const TOKENS = {
   surface: "#ffffff",
   "surface-muted": "#f4f4f5",
   "warm-white": "#fafafa",
+  stage: "#efefef", // fond showroom + widget de réservation (booking-onboarding.css)
 
   // Fonds d'encre — en-tête et bannière uniquement
   ink: "#08080a",
@@ -49,11 +50,11 @@ const TOKENS = {
 
   // Texte
   foreground: "#16151a",
-  "foreground-soft": "#4e4b53",
-  "foreground-faint": "#625e68",
+  "foreground-soft": "#646462", // = --text-muted-on-light (globals.css)
+  "foreground-faint": "#646462", // = --text-muted-on-light
   ivory: "#fafafa",
-  "on-night-soft": "#bfbdb9",
-  "on-night-faint": "#a5a29e",
+  "on-night-soft": "#969696", // = --text-muted-on-dark
+  "on-night-faint": "#969696", // = --text-muted-on-dark
   border: "#e4e4e7",
   "border-strong": "#d4d4d8",
 
@@ -102,6 +103,7 @@ const PAIRS = [
   ["foreground-soft", "surface-muted", 4.5, "texte secondaire sur pastille"],
   ["foreground-faint", "surface-muted", 4.5, "mention sur pastille"],
   ["foreground", "warm-white", 4.5, "texte sur encart gris"],
+  ["foreground-soft", "stage", 4.5, "texte secondaire sur fond showroom / widget (#efefef)"],
 
   // Ivoire sur encre
   ["ivory", "ink", 4.5, "texte sur en-tête / bannière"],
@@ -110,6 +112,7 @@ const PAIRS = [
   ["ivory", "charcoal", 4.5, "texte sur carte sombre"],
   ["on-night-soft", "charcoal", 4.5, "texte secondaire sur carte sombre"],
   ["on-night-faint", "charcoal", 4.5, "mention sur carte sombre"],
+  ["on-night-soft", "graphite", 4.5, "texte secondaire sur graphite (cartes Process, monogramme)"],
   ["white", "ink", 4.5, "blanc sur encre"],
 
   // États

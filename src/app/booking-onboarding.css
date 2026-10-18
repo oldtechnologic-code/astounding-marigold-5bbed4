@@ -22,10 +22,10 @@
   --booking-ink: #0b0b0c;
   --booking-accent: #e11d2e;
   --booking-border: #d5d7db;
-  --booking-muted: #7a7e85;
-  /* The requested muted token is 4.07:1 on white. This text variant is
-     >= 4.5:1 on white and on the fields. */
-  --booking-secondary: #585d65;
+  --booking-muted: var(--text-muted-on-light);
+  /* Gris secondaire de référence du site (globals.css) : 5,16:1 sur le
+     fond #efefef du widget, 5,93:1 sur blanc — AA sur les deux. */
+  --booking-secondary: var(--text-muted-on-light);
   max-inline-size: 820px;
   margin-inline: auto;
   /* Match the existing Showroom surface without changing that section. */
@@ -44,7 +44,7 @@
   max-inline-size: 820px;
   text-align: center;
   font: 400 12px/1.85 "Booking DM Sans", "Tajawal", sans-serif;
-  color: #585d65;
+  color: var(--text-muted-on-light);
   text-wrap: balance;
 }
 .reservation-widget__header {
@@ -288,7 +288,7 @@
 .booking-onboarding__stop dt { flex-shrink: 0; }
 .booking-onboarding__stop dd { margin: 0; min-width: 0; }
 .booking-onboarding__stop strong { display: block; font-size: 14px; line-height: 1.5; font-weight: 700; }
-.booking-onboarding__stop dd > span { display: block; margin-block-start: 4px; font-size: 13px; color: #b9bdc4; }
+.booking-onboarding__stop dd > span { display: block; margin-block-start: 4px; font-size: 13px; color: var(--text-muted-on-dark); }
 .booking-onboarding__vehicle > .booking-onboarding__note { margin: -10px 0 0; }
 .booking-onboarding__actions { display: flex; justify-content: flex-end; align-items: stretch; gap: 10px; margin-block-start: 24px; }
 .booking-onboarding__actions button {

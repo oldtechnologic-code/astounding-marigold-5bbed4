@@ -84,7 +84,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
 
             {/* Détail tarifaire */}
             <div className="panel mt-6 p-6">
-              <p className="font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-foreground/70">
+              <p className="font-sans text-[13px] font-bold uppercase tracking-[0.12em] text-muted-on-light">
                 {t.booking.vehicleHT}
               </p>
               <PricingDetail reservation={reservation} selected={selected} t={t} locale={locale} />

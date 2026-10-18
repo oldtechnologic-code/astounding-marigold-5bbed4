@@ -19,7 +19,7 @@
   letter-spacing: var(--tracking-heading); text-wrap: balance;
 }
 .vdm-section .fleet-head__desc {
-  margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: #4b4b53;
+  margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: var(--text-muted-on-light);
 }
 
 /* ---------- Conteneur : fond blanc, la photo porte le rayon ---------- */
