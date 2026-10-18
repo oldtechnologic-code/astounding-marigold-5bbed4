@@ -92,7 +92,7 @@ export function ProQuoteForm() {
         <h3 className="mt-4 font-heading text-lg font-bold tracking-heading text-white">
           {f.sent}
         </h3>
-        <p className="mt-2 max-w-sm text-[13px] leading-6 text-[#A3A3A3]">
+        <p className="mt-2 max-w-sm text-[13px] leading-6 text-muted-on-dark">
           {f.sentDesc.replace("{company}", company)}
         </p>
       </div>

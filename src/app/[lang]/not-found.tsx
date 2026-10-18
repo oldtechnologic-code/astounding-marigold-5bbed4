@@ -28,7 +28,7 @@ export default function NotFound() {
         <h1 className="mt-4 font-heading text-page-title font-bold tracking-heading text-white">
           {t.notFound.title}
         </h1>
-        <p className="mt-3 text-[14.5px] leading-7 text-ivory/60">
+        <p className="mt-3 text-[14.5px] leading-7 text-muted-on-dark">
           {t.notFound.text}
         </p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 min-[420px]:flex-row">

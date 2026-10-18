@@ -341,7 +341,7 @@ footer h3 {
 
   .fleet-section .fleet-section__description {
     margin-top: 6px;
-    color: #4b4b53;
+    color: var(--text-muted-on-light);
     font-size: 13px;
     font-weight: 500;
     line-height: 1.45;
@@ -420,7 +420,7 @@ footer h3 {
   }
 
   .fleet-section .fleet-showroom-card .vcard__mobile-showroom-per {
-    color: #4b4b53;
+    color: var(--text-muted-on-light);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 500;
@@ -432,7 +432,7 @@ footer h3 {
     flex-wrap: nowrap;
     align-items: center;
     gap: 6px;
-    color: #48484f;
+    color: var(--text-muted-on-light);
     font-family: var(--font-sans);
     font-size: 12.5px;
     font-weight: 500;

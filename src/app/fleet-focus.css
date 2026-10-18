@@ -55,8 +55,8 @@
   white-space: nowrap;
 }
 .fleet-rail-head__now { color: #0a0a0a; font-weight: 500; }
-.fleet-rail-head__sep { color: #a3a3a3; margin-inline: 2px; }
-.fleet-rail-head__total { color: #a3a3a3; }
+.fleet-rail-head__sep { color: var(--text-muted-on-light); margin-inline: 2px; }
+.fleet-rail-head__total { color: var(--text-muted-on-light); }
 
 /* ---------- Piste ---------- */
 .fleet-rail-wrap {
@@ -243,7 +243,7 @@
   background: #ffffff;
   font-size: 12.5px;
   font-weight: 500;
-  color: #4b4b53;
+  color: var(--text-muted-on-light);
   white-space: nowrap;
 }
 .fleet-slide__spec-icon { flex: none; color: var(--fleet-red); }
@@ -261,7 +261,7 @@
   margin: 0;
   white-space: nowrap;
   font-size: 14px;
-  color: #6b6b6b;
+  color: var(--text-muted-on-light);
 }
 .fleet-slide__price-value {
   font-size: 24px;
@@ -269,7 +269,7 @@
   letter-spacing: -0.02em;
   color: var(--fleet-red);
 }
-.fleet-slide__price-unit { font-size: 14px; color: #6b6b6b; }
+.fleet-slide__price-unit { font-size: 14px; color: var(--text-muted-on-light); }
 /* « Réserver » : même style noir arrondi, ≈ 45 % de la largeur du bloc,
    sur la même ligne que le prix (prix à gauche, bouton à droite). */
 .fleet-slide__cta {
@@ -295,7 +295,7 @@
 .fleet-slide__reassure {
   margin: 0;
   font-size: 12px;
-  color: #8a8a92;
+  color: var(--text-muted-on-light);
   text-align: center;
 }
 

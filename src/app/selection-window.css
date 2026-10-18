@@ -155,7 +155,7 @@
   font-size: 11px;
   font-weight: 500;
   line-height: 1.25;
-  color: #c9cbd0;
+  color: var(--text-muted-on-dark);
   white-space: nowrap;
 }
 .ns-capsule__price strong {

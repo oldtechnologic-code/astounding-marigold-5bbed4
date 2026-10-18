@@ -101,10 +101,10 @@ p {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.68rem;
-  color: #6b6b73;
+  color: var(--vcard-muted, var(--text-muted-on-light));
 }
 .vcard__per {
-  color: #6b6b73;
+  color: var(--vcard-muted, var(--text-muted-on-light));
 }
 /* Filet champagne discret sous la zone prix. */
 .vcard__row {

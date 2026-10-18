@@ -154,7 +154,7 @@ export function VehicleImage({
               {vehicle.model.charAt(0)}
             </span>
             <span className="h-px w-6 bg-ink/70" aria-hidden="true" />
-            <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-ivory/35">
+            <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-muted-on-dark">
               {labels.color(vehicle.color) || labels.category(vehicle.category.name)}
             </span>
           </div>

@@ -1717,7 +1717,7 @@ export function ProSection({
               className="pro-form-container scroll-mt-[calc(var(--header-h)+1rem)]"
             >
               <h3 className="arc-block-title text-[18px] text-white">{t.pro.formTitle}</h3>
-              <p className="mt-1.5 text-[13px] leading-6 text-[#A3A3A3]">{t.pro.formDesc}</p>
+              <p className="mt-1.5 text-[13px] leading-6 text-muted-on-dark">{t.pro.formDesc}</p>
               <div className="mt-5">
                 <ProQuoteForm />
               </div>
@@ -2089,7 +2089,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   {t.contact.title}
                 </h2>
               </div>
-              <p className="mt-2 max-w-md text-start text-[13.5px] leading-6 text-white/70 md:mt-0 md:mb-1 md:text-end md:text-on-night-soft">
+              <p className="mt-2 max-w-md text-start text-[13.5px] leading-6 text-muted-on-dark md:mt-0 md:mb-1 md:text-end md:text-on-night-soft">
                 {t.contact.desc}
               </p>
             </div>
