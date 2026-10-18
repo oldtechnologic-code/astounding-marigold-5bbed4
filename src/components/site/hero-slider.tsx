@@ -306,7 +306,7 @@ export function HeroSlider() {
       {/* Visuel 01 : pas de voile global, seulement un dégradé léger hors voiture. */}
       <div className="hero-s1__shade" aria-hidden="true" />
 
-      <RentalHeroContent inactive={comingSoon} onReserve={scrollToBooking} whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`} />
+      <RentalHeroContent firstSlide={firstSlide} inactive={comingSoon} onReserve={scrollToBooking} whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`} />
 
       {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
           texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
