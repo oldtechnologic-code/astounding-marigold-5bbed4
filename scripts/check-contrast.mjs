@@ -16,11 +16,11 @@
 
 const TOKENS = {
   // Marque — rouge bordeaux satiné (rôles)
-  red: "#801222",
+  red: "#8B1224",
   "red-deep": "#5e0c18",
   "red-lift": "#f0a3ad",
   "red-photo": "#ef4555",
-  "red-true": "#801222",
+  "red-true": "#8B1224",
   "red-soft": "#f6eaec",
 
   // Signature fine (touches ponctuelles) — alias de `red` / `red-photo`,
@@ -30,8 +30,13 @@ const TOKENS = {
   brand: "#8B1224",
   "brand-night": "#ef4555",
 
+  // Jetons de marque de l'audit de cohérence (globals.css `:root`) :
+  // --brand-red (le bordeaux de la charte, valeur de référence) et
+  // --gold (l'or champagne, décor — jamais du texte sur blanc).
+  "brand-red": "#8B1224",
+  gold: "#C9A44C",
+
   // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
-  gold: "#c9a44c",
   "gold-deep": "#7a5e1e",
   "gold-lift": "#e7cf9e",
   "gold-soft": "#f7f1e0",
@@ -39,24 +44,30 @@ const TOKENS = {
   // Fonds clairs — un seul registre
   background: "#ffffff",
   surface: "#ffffff",
-  "surface-muted": "#f4f4f5",
+  "surface-muted": "#f5f5f5",
   "warm-white": "#fafafa",
   stage: "#efefef", // fond showroom + widget de réservation (booking-onboarding.css)
 
   // Fonds d'encre — en-tête et bannière uniquement
-  ink: "#08080a",
+  ink: "#0A0A0A",
   graphite: "#101014",
   charcoal: "#1a1a1f",
 
-  // Texte
-  foreground: "#16151a",
+  // Texte — registres de l'audit de cohérence (globals.css `:root`) :
+  // clair → strong #0A0A0A / body #404040 / muted #646462 ;
+  // sombre → #ffffff / #e5e5e5 / #969696.
+  "text-strong": "#0A0A0A",
+  "text-body": "#404040",
+  "text-strong-on-dark": "#ffffff",
+  "text-body-on-dark": "#e5e5e5",
+  foreground: "#171717",
   "foreground-soft": "#646462", // = --text-muted-on-light (globals.css)
   "foreground-faint": "#646462", // = --text-muted-on-light
   ivory: "#fafafa",
   "on-night-soft": "#969696", // = --text-muted-on-dark
   "on-night-faint": "#969696", // = --text-muted-on-dark
-  border: "#e4e4e7",
-  "border-strong": "#d4d4d8",
+  border: "#e5e5e5",
+  "border-strong": "#cbd5e1",
 
   // États
   ok: "#1f7449",
@@ -95,6 +106,17 @@ const PAIRS = [
   ["brand-night", "charcoal", 3, "eyebrow nuit (bannière « La flotte ») sur carte d'encre"],
   // L'anneau de focus des boutons noirs (`--color-brand`) se lit sur la
   // page claire qui les entoure : même paire que le prix d'appel ci-dessus.
+
+  // Jetons de cohérence — texte fort / courant (clair et sombre)
+  ["text-strong", "background", 4.5, "titres de section (--text-strong) sur blanc"],
+  ["text-strong", "surface-muted", 4.5, "titres sur pastille grise"],
+  ["text-body", "background", 4.5, "texte courant (--text-body) sur blanc"],
+  ["text-body", "surface-muted", 4.5, "texte courant sur pastille grise"],
+  ["text-strong-on-dark", "ink", 4.5, "titres blancs sur encre"],
+  ["text-body-on-dark", "ink", 4.5, "courant #e5e5e5 sur encre"],
+  ["text-body-on-dark", "charcoal", 4.5, "courant #e5e5e5 sur carte d'encre"],
+  ["brand-red", "background", 4.5, "rouge de marque (--brand-red) sur blanc"],
+  ["gold", "ink", 3, "or champagne (--gold) sur encre — élément d'interface"],
 
   // Encre sur clair
   ["foreground", "background", 4.5, "texte principal sur fond de page"],

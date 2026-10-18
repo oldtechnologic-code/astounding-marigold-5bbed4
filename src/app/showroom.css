@@ -265,7 +265,7 @@
   font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
-  color: #8b1021;
+  color: var(--brand-red);
 }
 .showroom__unit {
   font-size: 14px;

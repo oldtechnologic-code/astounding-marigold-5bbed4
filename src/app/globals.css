@@ -234,8 +234,8 @@
      leur propre rythme.
      `--section-y-tight` est la version « registre serré » (Services) :
      une seule valeur de base suffit à rééquilibrer tout le site. */
-  --section-y: 2rem;       /* 32px — mobile */
-  --section-y-tight: calc(var(--section-y) * 0.5); /* 16px — Services */
+  --section-y: 4rem;       /* 64px — mobile */
+  --section-y-tight: calc(var(--section-y) * 0.5); /* 32px — Services */
   --block-gap: 1rem;   /* écart titre ↔ contenu d'une section */
   --block-gap-lg: 1.25rem;
 
@@ -321,6 +321,33 @@
   --surface-navy: #0f1b2d;
   --surface-navy-hover: #1a2c44; /* survol : blanc dessus 14,12:1 */
   --accent-amber: #f59e0b;
+  /* --- Jetons de cohérence (audit de hiérarchie) — source unique ---
+     Tailles : aucun texte sous 12 px hors hero ; le courant, les
+     boutons et les champs partagent --fs-16 ; les titres de cartes
+     et H3 --fs-24 ; les H2 de section --fs-h2 (fluide).
+     Couleurs de texte : trois registres clairs (--text-strong pour
+     les titres, --text-body pour le courant, --text-muted-on-light
+     pour le secondaire) et leurs homologues sombres (#fff,
+     #e5e5e5, #969696). Rayons : quatre valeurs seulement — champ /
+     option carrée (14), carte / photo (24), pilule bouton / chip
+     (999), rond (50 %). Marque : le bordeaux et l'or de la charte,
+     valeurs de référence pour tout le site. */
+  --fs-12: 12px;   /* labels, mentions */
+  --fs-14: 14px;   /* texte secondaire */
+  --fs-16: 16px;   /* texte courant, boutons, champs */
+  --fs-24: 24px;   /* titres de cartes, H3, prix de carte */
+  --fs-h2: clamp(28px, 6vw, 40px); /* titres de section (H2) */
+  --text-strong: #0A0A0A;        /* titres sur fond clair */
+  --text-body: #404040;          /* texte courant sur fond clair */
+  --text-strong-on-dark: #ffffff;   /* titres sur fond sombre */
+  --text-body-on-dark: #e5e5e5;     /* courant sur fond sombre */
+  /* (--text-muted-on-dark #969696 : déjà défini plus haut,
+     secondaire sur fond sombre — pas de doublon.) */
+  --radius-field: 14px;  /* champs, options carrées */
+  --radius-card: 24px;   /* cartes, photos */
+  --radius-pill: 999px;  /* boutons, chips */
+  --brand-red: #8B1224;  /* rouge de marque (valeur de référence) */
+  --gold: #C9A44C;       /* or champagne (valeur de référence) */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
@@ -339,14 +366,14 @@
        du logo est une optimisation TÉLÉPHONE — au-delà de 640 px, la
        barre et le lockup restent tels qu'ils étaient. */
     --header-h: 3.75rem; /* 60px */
-    --section-y: 2.5rem; /* 40px — tablette */
+    --section-y: 5rem; /* 80px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
-    --section-y: 3.5rem; /* 56px — desktop : respiration premium */
+    --section-y: 6rem; /* 96px — desktop : respiration premium */
   }
 }
 
@@ -5478,7 +5505,7 @@ textarea.pro-field {
   transform: translateY(-3px);
 }
 .atouts-card:focus-visible {
-  outline: 2px solid #c9a24b; /* or */
+  outline: 2px solid var(--gold); /* or champagne */
   outline-offset: 3px;
 }
 
@@ -5674,7 +5701,7 @@ textarea.pro-field {
   color: #d0152f;
 }
 .atouts-card--whatsapp .atouts-card__text {
-  color: #8b1021;
+  color: var(--brand-red);
 }
 .atouts-card__square {
   display: inline-flex;
