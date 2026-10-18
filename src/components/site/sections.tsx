@@ -1360,7 +1360,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                         >
                           <ChoiceIcon className="arc-option__icon" size={15} strokeWidth={1.7} aria-hidden="true" />
                           <span className="arc-option__label">{choiceLabel}</span>
-                          <Check className="arc-option__check" size={13} strokeWidth={2.8} aria-hidden="true" />
+                          <Check className="arc-option__check" size={17} strokeWidth={1.8} aria-hidden="true" />
                         </button>
                       );
                     })}
@@ -1380,7 +1380,6 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                 const displayVal = groupData.options[val] ?? val;
                 return (
                   <li className="arc-criteria__item" key={group.id}>
-                    <span className="arc-criteria__key">{groupData.short}</span>
                     <span className="arc-criteria__value">{displayVal}</span>
                   </li>
                 );

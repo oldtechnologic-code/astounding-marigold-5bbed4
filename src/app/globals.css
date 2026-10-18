@@ -2950,8 +2950,7 @@
       font-size: 14.5px;
     }
   }
-  [dir="rtl"] .arc-config__kicker,
-  [dir="rtl"] .arc-criteria__key {
+  [dir="rtl"] .arc-config__kicker {
     font-size: 11.5px;
     line-height: 1.3;
     font-weight: 700;
@@ -2961,7 +2960,7 @@
   [dir="rtl"] .arc-criteria__value {
     font-size: 13.5px;
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: var(--arc-config-control-font-weight);
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-config__cta {
@@ -3867,15 +3866,15 @@
 /* --- Le groupe de choix : une carte, un intitulé, des pastilles. --- */
 .arc-config__groups {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 .arc-group {
   min-width: 0;
   padding: 0.8rem 0.85rem 0.9rem;
   border-radius: 22px;
-  border: 1px solid rgba(11, 11, 15, 0.08);
+  border: 1px solid var(--color-border);
   background: #ffffff;
-  box-shadow: 0 2px 10px rgba(11, 11, 15, 0.04);
+  box-shadow: none;
 }
 .arc-group__head {
   display: flex;
@@ -3883,14 +3882,9 @@
   gap: 0.5rem;
 }
 .arc-group__icon {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
+  display: inline-flex;
   flex: none;
-  border-radius: 0.4rem;
-  background: #f1f1f3;
-  color: #0b0b0f;
+  color: var(--color-foreground-soft);
 }
 .arc-group__label {
   min-width: 0;
@@ -3901,9 +3895,10 @@
 }
 .arc-group__step {
   margin-inline-start: auto;
-  font: 700 10px/1 var(--font-sans, inherit);
+  font: 400 10px/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
-  color: #8a6a28;
+  color: var(--color-foreground-soft);
+  opacity: 0.7;
 }
 
 /* --- PRIMITIVE PARTAGÉE — la pastille de choix. ---
@@ -4010,55 +4005,71 @@
   outline-offset: 2px;
 }
 
-/* --- ACCENTUATION NOIR / AMBRÉ — configurateur UNIQUEMENT. ---
+/* --- ACCENTUATION BLEU NUIT / AMBRÉ — configurateur UNIQUEMENT. ---
    La pastille `.arc-option` est une primitive PARTAGÉE avec les facettes
    de la page « Nos véhicules » : chaque règle ci-dessous est scopingée à
    `.arc-config__groups` (le configurateur) pour laisser les facettes en
-   l'état. Seule la coche change de couleur : fond `--accent-amber`,
-   coche `--surface-navy` dessus (8,05:1). Contrastes vérifiés
-   ≥ 4,5:1 sur leurs fonds. --- */
+   l'état. L'état retenu reprend exactement la surface du CTA, et sa coche
+   SVG utilise le même accent ambré que la flèche du CTA. --- */
 .arc-config__groups .arc-option {
   font-family: var(--arc-config-control-font-family);
   font-weight: var(--arc-config-control-font-weight);
   letter-spacing: 0;
   min-height: 48px;
   border-radius: 16px;
-  border-color: rgba(11, 11, 15, 0.12);
+  border-color: var(--color-border);
   background-color: #ffffff;
   color: #0b0b0f;
+  box-shadow: none;
   transition:
     border-color 0.18s ease,
     background-color 0.18s ease,
     color 0.18s ease,
-    box-shadow 0.2s ease,
     transform 150ms var(--ease-soft);
 }
 .arc-config__groups .arc-option__icon {
   color: #6b6b73;
 }
 .arc-config__groups .arc-option.is-selected {
-  border-color: #0b0b0f;
-  background-color: #0b0b0f;
+  border-color: var(--surface-navy);
+  background-color: var(--surface-navy);
   color: #ffffff;
-  box-shadow: 0 6px 14px rgba(11, 11, 15, 0.28);
+  font-weight: var(--arc-config-control-font-weight);
+  box-shadow: none;
 }
 .arc-config__groups .arc-option.is-selected .arc-option__icon {
   color: #ffffff;
 }
-/* La coche : un rond ambré de 20 px (rayon 10) portant une coche bleu
-   nuit de 3 px (8,05:1 sur l'ambré), à l'extrémité en ligne — droite en
-   LTR, gauche en RTL (margin-inline-start:auto héritée de la base).
-   Forme et taille inchangées. L'ancienne coupure de visibilité à 400 px
-   est levée ici : la coche est l'état, elle reste lisible à toute
-   largeur du configurateur. */
+/* Coche SVG de 17 px, trait fin de 1,8 px et extrémités arrondies. Elle
+   réserve sa place à chaque option pour qu'un changement de sélection ne
+   déplace rien ; seule l'option retenue révèle le trait ambré. */
 .arc-config__groups .arc-option__check {
   display: block;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--accent-amber);
-  color: var(--surface-navy);
-  stroke-width: 3.6; /* → 3 px rendus : viewBox 24 dans un rond de 20 px */
+  width: 17px;
+  height: 17px;
+  margin-inline-start: auto;
+  flex: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-amber);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  opacity: 0;
+  transform: none;
+  transition: opacity 180ms ease, stroke-dashoffset 180ms var(--ease-soft);
+}
+.arc-config__groups .arc-option.is-selected .arc-option__check {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+[dir="rtl"] .arc-config__groups .arc-option__check {
+  transform: scaleX(-1);
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-config__groups .arc-option:hover {
@@ -4070,8 +4081,8 @@
     color: #0b0b0f;
   }
   .arc-config__groups .arc-option.is-selected:hover {
-    border-color: #0b0b0f;
-    background-color: #0b0b0f;
+    border-color: var(--surface-navy);
+    background-color: var(--surface-navy-hover);
     color: #ffffff;
   }
 }
@@ -4087,7 +4098,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .arc-config__groups .arc-option {
-    transition-property: border-color, background-color, color, box-shadow;
+    transition-property: border-color, background-color, color;
+  }
+  .arc-config__groups .arc-option__check {
+    transition: none;
   }
   .arc-config__groups .arc-option:active {
     transform: none;
@@ -4113,6 +4127,16 @@
     font-size: 12.5px;
   }
 }
+/* Les cinq intentions de voyage se mesurent à leur contenu : elles passent
+   naturellement à la ligne, sans laisser une sixième case vide. */
+.arc-config__groups .arc-options--voyage {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.arc-config__groups .arc-options--voyage .arc-option {
+  flex: 0 0 auto;
+}
 
 /* --- « VOS CRITÈRES » : le rappel vivant des choix, puis l'action. --- */
 .arc-config__kicker {
@@ -4124,45 +4148,33 @@
 .arc-criteria {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0;
   margin-top: 0.5rem;
   padding: 0;
   list-style: none;
 }
 .arc-criteria__item {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.35rem;
+  align-items: center;
   min-width: 0;
-  padding: 0.32rem 0.55rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(11, 11, 15, 0.12);
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(26, 20, 22, 0.04);
+  padding: 0;
 }
-.arc-criteria__key {
-  font: 700 9.5px/1 var(--font-sans, inherit);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-muted-on-light);
-}
-/* Petit point ambré de 6 px entre le libellé gris et la valeur :
-   pseudo-élément (aucun changement de DOM), centré verticalement sur le
-   texte, hors flux de la largeur du libellé. Forme et taille inchangées. */
-.arc-criteria__key::after {
+/* Un seul rappel discret : les valeurs restent traduites à la source et
+   chaque séparateur ambré garde la ligne lisible sans former de pastille. */
+.arc-criteria__item + .arc-criteria__item::before {
   content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-inline-start: 0.2rem;
+  width: 3px;
+  height: 3px;
+  flex: none;
+  margin-inline: 0.55rem;
   border-radius: 50%;
   background: var(--accent-amber);
-  vertical-align: middle;
 }
 .arc-criteria__value {
-  font: 700 12px/1 var(--font-sans, inherit);
+  font: 500 12px/1.35 var(--font-sans, inherit);
   letter-spacing: -0.01em;
-  color: #0b0b0f;
+  color: var(--color-foreground-soft);
 }
 /* LE CTA « Voir ma recommandation » — style « premium sobre », propre à
    CE bouton (il ne porte plus `.btn-primary` : aucun autre bouton du site
