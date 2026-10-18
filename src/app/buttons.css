@@ -172,6 +172,24 @@
 }
 
 /* ------------------------------------------------------------------
+   EXCEPTION SCOPÉE — le CTA « Voir ma recommandation » du conseiller
+   voyage (`.arc-config__cta`, sections.tsx) : style « premium sobre »
+   défini dans globals.css (pilule `--surface-navy`, flèche
+   `--accent-amber`), volontairement HORS des deux variantes ci-dessus.
+   Seul son anneau de focus est (re)posé ici : `premium.css` impose à
+   tout bouton focalisé un `border-radius: 8px` et un contour encre via
+   un sélecteur `:where(...)` HORS COUCHE, qui écrase les couches de
+   globals.css — ce fichier-ci, chargé après et plus spécifique,
+   rétablit la pilule et le contour bleu nuit de CE bouton seul.
+   Aucun autre bouton n'est concerné.
+   ------------------------------------------------------------------ */
+.arc-config__cta:focus-visible {
+  border-radius: 9999px;
+  outline: 2px solid var(--surface-navy);
+  outline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------
    SUR FOND SOMBRE / PHOTOGRAPHIE.
    · primaire : plein encre + liseré blanc de 1 px (en `box-shadow` :
      la boîte ne change pas, le liseré ne pousse rien) ;
