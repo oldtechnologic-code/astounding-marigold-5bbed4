@@ -42,5 +42,25 @@
     content: ""; position: absolute; z-index: -1; inset: -12px -16px; pointer-events: none;
     background: linear-gradient(to bottom, transparent, rgb(10 10 10 / .82) 12px, rgb(10 10 10 / .82) calc(100% - 12px), transparent);
   }
+  /* Visuel 01 (Genesis, portrait 9:16) : ciel bleu saturé en haut,
+     route sombre en bas. Voile haut — 55 % de noir derrière le
+     logo, les drapeaux et le compteur, 45 % derrière le titre,
+     fondu vers transparent à 40 % de la hauteur du héros (la
+     lueur chaude de l'horizon reste visible) — et voile bas
+     progressif dès 68 % jusqu'à 80 % de noir, très légèrement
+     teinté de rouge foncé, pour le prix et les boutons. La bande
+     centrale (la voiture, ≈ 40–68 %) n'est jamais assombrie. */
+  .hero-slider[data-first-slide="true"] .hero-s1__shade {
+    background:
+      linear-gradient(to bottom, rgb(11 11 12 / .55) 0%, rgb(11 11 12 / .55) 14%, rgb(11 11 12 / .45) 26%, rgb(11 11 12 / 0) 40%),
+      linear-gradient(to top, rgb(26 11 13 / .8) 0%, rgb(20 10 12 / .55) 10%, rgb(20 10 12 / 0) 32%);
+  }
+  /* Titre blanc + ligne rouge sur le bleu saturé : l'ombre sombre
+     fine (sans changer la couleur ni le design) sécurise les 3:1
+     WCAG AA du grand texte pour la ligne rouge, qui vibre sur le
+     bleu. */
+  .hero-slider[data-first-slide="true"] .rental-hero .hero-slider__title {
+    text-shadow: 0 2px 14px rgb(0 0 0 / .45), 0 1px 4px rgb(0 0 0 / .65);
+  }
 }
 @keyframes hero-progress-fill { from { inline-size: 0; } to { inline-size: 100%; } }

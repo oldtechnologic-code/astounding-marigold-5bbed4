@@ -62,7 +62,7 @@ export const en: Dictionary = {
       noCard: "No credit card", whatsappLabel: "Write on WhatsApp",
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
-    slide1Alt: "Red sports coupé seen from the front in a dark studio",
+    slide1Alt: "Red Genesis SUV on a desert mountain road",
     comingSoon: {
       kicker: "New arrivals this winter",
       title: "Coming soon",
