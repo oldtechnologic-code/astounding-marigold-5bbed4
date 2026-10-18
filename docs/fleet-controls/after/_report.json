@@ -1,0 +1,1681 @@
+{
+  "passed": 85,
+  "failed": 0,
+  "results": [
+    {
+      "scope": "bureau-fr",
+      "name": "compteur « 02 / 07 » retiré de l'en-tête",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "tirets (rouge + gris) et ancienne rangée retirés",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "deux flèches rondes, dans l'en-tête",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : boîte 40 × 40 px",
+      "ok": true,
+      "details": "40×40 / 40×40"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : écart de 10 px",
+      "ok": true,
+      "details": "10.0 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : à droite du libellé « Nos véhicules »",
+      "ok": true,
+      "details": "libellé jusqu'à 255 px, flèches 1238…1328 px (en-tête → 1328)"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : fond transparent, filet 1 px navy 14 %, aucune ombre, rondes",
+      "ok": true,
+      "details": "rgba(0, 0, 0, 0) · 1px solid rgba(15, 27, 45, 0.14) · ombre none · rayon 999px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : icône 18 px, trait 1,5 px, bouts arrondis, navy",
+      "ok": true,
+      "details": "18px, trait 1.5, round, rgb(15, 27, 45)"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : transitions de 150 ms",
+      "ok": true,
+      "details": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : zone tactile de 44 px (pseudo-élément 44 × 44)",
+      "ok": true,
+      "details": "44 × 44 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : le doigt touche encore à 21 px du centre, plus à 23 px",
+      "ok": true,
+      "details": "{\"dedans21\":true,\"dedans21v\":true,\"dehors23\":false}"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : les deux cibles 44 px ne se chevauchent pas (6 px de vide)",
+      "ok": true,
+      "details": "10.0 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : appui → fond bleu nuit, flèche blanche ; relâchement → transparent",
+      "ok": true,
+      "details": "appui rgb(15, 27, 45) / rgb(255, 255, 255) / bord rgb(15, 27, 45), relâché rgba(0, 0, 0, 0)"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : mesurer l'appui ne fait pas avancer le carrousel",
+      "ok": true,
+      "details": "numéro 02"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : règle de SURVOL posée pour un pointeur fin (hover:hover + pointer:fine)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "flèches : focus-visible (TAB) → anneau 2 px bleu nuit, décalage 2 px",
+      "ok": true,
+      "details": "fleet-rail-arrow fleet-rail-arrow--prev · 2px solid rgb(15, 27, 45) · offset 2px · focus-visible true"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : rangée sous la ligne prix + « Réserver »",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : 26 px sous la rangée prix + Réserver",
+      "ok": true,
+      "details": "26.0 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : écart de 14 px entre numéro · ligne · total",
+      "ok": true,
+      "details": "14px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : numéros 13 px, chiffres tabulaires",
+      "ok": true,
+      "details": "13px/13px, tabular-nums"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : courant navy 500, total gris #646462",
+      "ok": true,
+      "details": "rgb(15, 27, 45)/500 · rgb(100, 100, 98)/400"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : ligne 2 px, fond navy 10 %, arrondie, longueur flexible",
+      "ok": true,
+      "details": "2px, rgba(15, 27, 45, 0.1), rayon 999px, 1154 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : segment = 100 / n de la ligne, n lu dans les données",
+      "ok": true,
+      "details": "192.4 px pour 1154.3 px / 6 véhicules (style 16.6667%)"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : segment bleu nuit",
+      "ok": true,
+      "details": "rgb(15, 27, 45)"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : total affiché = nombre de véhicules de la flotte",
+      "ok": true,
+      "details": "02 / 06 pour 6 slides"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : ligne + total décoratifs, numéro courant en aria-live",
+      "ok": true,
+      "details": "aria-live=polite, numéro visible aria-hidden=true"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : annonce « Véhicule 2 sur 6 » (traduite)",
+      "ok": true,
+      "details": "Véhicule 2 sur 6"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : segment à la position de la voiture affichée (index 1)",
+      "ok": true,
+      "details": "192.4 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : suivi en temps réel du défilement (pas de transition)",
+      "ok": true,
+      "details": "all"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : le segment suit le doigt (positions intermédiaires)",
+      "ok": true,
+      "details": "20 positions distinctes sur 43 frames"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : numéro et annonce mis à jour (« 03 »)",
+      "ok": true,
+      "details": "03 · Véhicule 3 sur 6"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "progression : segment à 2 × (100 / n) après un pas",
+      "ok": true,
+      "details": "384.8 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "stabilité : aucune ligne ne bouge quand on change de voiture",
+      "ok": true,
+      "details": "section 1012.5→1012.5 px, prix+CTA à 819.5→819.5 px du haut de section, progression 893.5→893.5"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "extrémités : précédent désactivé à 35 % d'opacité au début",
+      "ok": true,
+      "details": "{\"prevDisabled\":true,\"prevOpacity\":\"0.35\",\"nextDisabled\":false,\"numero\":\"01\"}"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "extrémités : suivant désactivé à 35 % d'opacité à la fin",
+      "ok": true,
+      "details": "{\"nextDisabled\":true,\"nextOpacity\":\"0.35\",\"prevDisabled\":false}"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "extrémités : segment calé sur le bord final, numéro = total",
+      "ok": true,
+      "details": "bord final à 0.5 px, numéro 06"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "« Réserver » : pilule 999 px, 48 px, fond #0a0a0a, texte blanc 16 px / 500",
+      "ok": true,
+      "details": "rayon 999px, 48.0 px, rgb(10, 10, 10), rgb(255, 255, 255), 16px/500"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "« Réserver » : même lien vers la fiche du véhicule",
+      "ok": true,
+      "details": "/vehicules/peugeot-208-yhttto"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "réassurance « Annulation gratuite… » retirée de CE carrousel",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : pilule 48 px, pleine largeur du conteneur, fond blanc",
+      "ok": true,
+      "details": "48.0 px, rayon 999px, rgb(255, 255, 255), 1216 px pour 1216 px de largeur utile"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : filet 1 px navy 14 % + ombre 0 1px 2px navy 5 %",
+      "ok": true,
+      "details": "1px solid rgba(15, 27, 45, 0.14) · rgba(15, 27, 45, 0.05) 0px 1px 2px 0px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : texte #0a0a0a, 16 px / 500, sans majuscules, letter-spacing 0",
+      "ok": true,
+      "details": "rgb(10, 10, 10), 16px/500, none, ls normal"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : flèche fine 18 px / trait 1,5 px, 10 px après le texte",
+      "ok": true,
+      "details": "18px, trait 1.5, round, gap 10px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : texte + flèche centrés comme un groupe",
+      "ok": true,
+      "details": "gauche 526.3 px / droite 526.3 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : appui → fond #F4F4F2 (150 ms), flèche décalée de 3 px vers la droite",
+      "ok": true,
+      "details": "rgb(244, 244, 242) · 0.15s · flèche +3.0 px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : mesurer l'appui ne navigue pas, le fond redevient blanc",
+      "ok": true,
+      "details": "/fleet-test, rgb(255, 255, 255)"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : règle de SURVOL posée pour un pointeur fin",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : focus-visible (TAB) → anneau 2 px bleu nuit, pilule conservée",
+      "ok": true,
+      "details": "2px solid rgb(15, 27, 45) · offset 2px · rayon 999px"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "CTA flotte : href inchangé (/vehicules)",
+      "ok": true,
+      "details": "/vehicules"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "contrastes : icônes ≥ 3:1, textes ≥ 4,5:1 (AA)",
+      "ok": true,
+      "details": "fleche 17.28:1, numeroCourant 17.28:1, total 5.93:1, cta 19.80:1, reserver 19.80:1"
+    },
+    {
+      "scope": "bureau-fr",
+      "name": "console : aucune erreur",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "7 véhicules → total « 07 » lu dans les données",
+      "ok": true,
+      "details": "7 slides, total 07"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "mêmes composants qu'au bureau : flèches 40 × 40, écart 10 px",
+      "ok": true,
+      "details": "40×40, écart 10.0 px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "flèches dans l'en-tête, à droite du libellé",
+      "ok": true,
+      "details": "libellé → 159 px, flèches 269…359 px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "zone tactile 44 px conservée au mobile",
+      "ok": true,
+      "details": "44 × 44"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "progression : 26 px sous prix + « Réserver » (mobile aussi)",
+      "ok": true,
+      "details": "26.0 px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "progression : ligne flexible (longueur adaptée au mobile)",
+      "ok": true,
+      "details": "281 px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "progression : segment = 100/7 de la ligne",
+      "ok": true,
+      "details": "40.2 px sur 281.3 px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "progression : annonce « Véhicule 2 sur 7 »",
+      "ok": true,
+      "details": "Véhicule 2 sur 7"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "CTA flotte : pilule 48 px pleine largeur, filet + ombre",
+      "ok": true,
+      "details": "48.0 px, 343/343 px, 1px solid rgba(15, 27, 45, 0.14)"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "« Réserver » : pilule 48 px, 16 px / 500",
+      "ok": true,
+      "details": "48.0 px, rayon 999px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "réassurance absente du carrousel (mobile)",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "pas de débordement horizontal",
+      "ok": true,
+      "details": "scrollWidth 375 pour 375 px"
+    },
+    {
+      "scope": "mobile-fr",
+      "name": "console : aucune erreur",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "document en arabe, RTL",
+      "ok": true,
+      "details": "ar/rtl"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "flèches À GAUCHE du titre",
+      "ok": true,
+      "details": "flèches 112…202 px, titre à partir de 1259 px"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "flèches inversées : précédent → à droite, suivant ← à gauche",
+      "ok": true,
+      "details": "prev x=162 (matrix(-1, 0, 0, 1, 0, 0)), next x=112"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "flèches : écart de 10 px et boîte 40 px conservés en RTL",
+      "ok": true,
+      "details": "écart 10.0 px"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "aria-label traduits : المركبة السابقة / المركبة التالية",
+      "ok": true,
+      "details": "المركبة السابقة / المركبة التالية"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "progression : annonce traduite « السيارة 2 من N »",
+      "ok": true,
+      "details": "السيارة 2 من 6"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "progression : la ligne se remplit de droite à gauche",
+      "ok": true,
+      "details": "segment à 193.4 px du bord droit (index 1, attendu 193.4 px)"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "CTA flotte : flèche À GAUCHE du texte, pointant à gauche",
+      "ok": true,
+      "details": "flèche 642…660, bouton 112…1328, matrix(-1, 0, 0, 1, 0, 0)"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "RTL : « suivant » déplace le segment vers la gauche et le numéro avance",
+      "ok": true,
+      "details": "193.4 → 386.7 px du bord droit, numéro 03"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "RTL : stabilité de la mise en page au changement de voiture",
+      "ok": true,
+      "details": "section 1012.2→1012.2 px, progression à 893.2→893.2 px du haut de section"
+    },
+    {
+      "scope": "rtl-ar",
+      "name": "console : aucune erreur",
+      "ok": true,
+      "details": ""
+    },
+    {
+      "scope": "mouvement-reduit",
+      "name": "prefers-reduced-motion : transitions supprimées (flèches, CTA, flèche du CTA, Réserver, segment)",
+      "ok": true,
+      "details": "{\"fleche\":\"0s\",\"cta\":\"0s\",\"ctaFleche\":\"0s\",\"reserver\":\"0s\",\"segment\":\"0s\",\"piste\":\"auto\"}"
+    },
+    {
+      "scope": "mouvement-reduit",
+      "name": "prefers-reduced-motion : défilement de piste instantané",
+      "ok": true,
+      "details": "auto"
+    },
+    {
+      "scope": "perimetre",
+      "name": "accueil rendu en français (pas de fuite de langue)",
+      "ok": true,
+      "details": "fr/ltr"
+    },
+    {
+      "scope": "perimetre",
+      "name": "« Voiture du mois » : son « Réserver » garde son style d'origine (14 px, 52 px, 15 px / 600)",
+      "ok": true,
+      "details": "{\"borderTopLeftRadius\":\"14px\",\"fontSize\":\"15px\",\"fontWeight\":\"600\",\"backgroundColor\":\"rgb(10, 10, 10)\",\"minHeight\":\"52px\",\"h\":52}"
+    },
+    {
+      "scope": "perimetre",
+      "name": "« Voiture du mois » : SA réassurance est toujours rendue",
+      "ok": true,
+      "details": "Annulation gratuite jusqu'à 24 h · Sans carte de crédit"
+    },
+    {
+      "scope": "perimetre",
+      "name": "carrousel « Nos véhicules » : réassurance retirée",
+      "ok": true,
+      "details": "absente"
+    },
+    {
+      "scope": "perimetre",
+      "name": "« Vos trajets en famille » : son CTA reste .btn-secondary (52 px, rayon 12 px, encre)",
+      "ok": true,
+      "details": "{\"classes\":\"fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta\",\"h\":52,\"borderTopLeftRadius\":\"12px\",\"fontSize\":\"15px\",\"fontWeight\":\"600\",\"borderTopWidth\":\"1px\",\"backgroundColor\":\"rgb(255, 255, 255)\"}"
+    },
+    {
+      "scope": "perimetre",
+      "name": "pastilles dans les photos et cartes photo inchangées (photo rayon 22 px)",
+      "ok": true,
+      "details": "photo 22px, pastille {\"borderTopLeftRadius\":\"0px\",\"fontSize\":\"16px\"}"
+    },
+    {
+      "scope": "perimetre",
+      "name": "carrousel de l'accueil : flèches dans l'en-tête, progression, plus de tirets",
+      "ok": true,
+      "details": "10 véhicules"
+    },
+    {
+      "scope": "perimetre",
+      "name": "console : aucune erreur",
+      "ok": true,
+      "details": ""
+    }
+  ],
+  "measures": {
+    "bureau-fr": {
+      "dir": "ltr",
+      "lang": "fr",
+      "slideCount": 6,
+      "scrollLeft": 380,
+      "counters": 0,
+      "oldNav": 0,
+      "reassureInCarousel": 0,
+      "head": {
+        "x": 112,
+        "y": 280.6449279785156,
+        "w": 1216,
+        "h": 53,
+        "top": 280.6449279785156,
+        "bottom": 333.6449279785156,
+        "left": 112,
+        "right": 1328
+      },
+      "label": {
+        "x": 112,
+        "y": 282.4886779785156,
+        "w": 143.15625,
+        "h": 36.296875,
+        "top": 282.4886779785156,
+        "bottom": 318.7855529785156,
+        "left": 112,
+        "right": 255.15625
+      },
+      "nav": {
+        "box": {
+          "x": 1238,
+          "y": 280.6449279785156,
+          "w": 90,
+          "h": 40,
+          "top": 280.6449279785156,
+          "bottom": 320.6449279785156,
+          "left": 1238,
+          "right": 1328
+        },
+        "gap": "10px"
+      },
+      "arrows": [
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--prev",
+          "ariaLabel": "Véhicule précédent",
+          "disabled": false,
+          "box": {
+            "x": 1238,
+            "y": 280.6449279785156,
+            "w": 40,
+            "h": 40,
+            "top": 280.6449279785156,
+            "bottom": 320.6449279785156,
+            "left": 1238,
+            "right": 1278
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 1249,
+              "y": 291.6449279785156,
+              "w": 18,
+              "h": 18,
+              "top": 291.6449279785156,
+              "bottom": 309.6449279785156,
+              "left": 1249,
+              "right": 1267
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "none"
+          }
+        },
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--next",
+          "ariaLabel": "Véhicule suivant",
+          "disabled": false,
+          "box": {
+            "x": 1288,
+            "y": 280.6449279785156,
+            "w": 40,
+            "h": 40,
+            "top": 280.6449279785156,
+            "bottom": 320.6449279785156,
+            "left": 1288,
+            "right": 1328
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 1299,
+              "y": 291.6449279785156,
+              "w": 18,
+              "h": 18,
+              "top": 291.6449279785156,
+              "bottom": 309.6449279785156,
+              "left": 1299,
+              "right": 1317
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "none"
+          }
+        }
+      ],
+      "buy": {
+        "x": 112,
+        "y": 926.9261474609375,
+        "w": 1216,
+        "h": 48,
+        "top": 926.9261474609375,
+        "bottom": 974.9261474609375,
+        "left": 112,
+        "right": 1328
+      },
+      "info": {
+        "x": 112,
+        "y": 878.3011474609375,
+        "w": 1216,
+        "h": 135.625,
+        "top": 878.3011474609375,
+        "bottom": 1013.9261474609375,
+        "left": 112,
+        "right": 1328
+      },
+      "progress": {
+        "box": {
+          "x": 112,
+          "y": 1000.9261474609375,
+          "w": 1216,
+          "h": 13,
+          "top": 1000.9261474609375,
+          "bottom": 1013.9261474609375,
+          "left": 112,
+          "right": 1328
+        },
+        "gap": "14px",
+        "trackBox": {
+          "x": 142.859375,
+          "y": 1006.4261474609375,
+          "w": 1154.28125,
+          "h": 2,
+          "top": 1006.4261474609375,
+          "bottom": 1008.4261474609375,
+          "left": 142.859375,
+          "right": 1297.140625
+        },
+        "trackBg": "rgba(15, 27, 45, 0.1)",
+        "trackHeight": "2px",
+        "trackRadius": "999px",
+        "trackAriaHidden": "true",
+        "segBox": {
+          "x": 335.234375,
+          "y": 1006.4261474609375,
+          "w": 192.375,
+          "h": 2,
+          "top": 1006.4261474609375,
+          "bottom": 1008.4261474609375,
+          "left": 335.234375,
+          "right": 527.609375
+        },
+        "segBg": "rgb(15, 27, 45)",
+        "segWidthStyle": "16.6667%",
+        "segTransform": "matrix(1, 0, 0, 1, 192.375, 0)",
+        "segTransition": "all",
+        "nowColor": "rgb(15, 27, 45)",
+        "nowWeight": "500",
+        "nowFontSize": "13px",
+        "nowNumeric": "tabular-nums",
+        "nowText": "02",
+        "nowAriaHidden": "true",
+        "nowLive": "polite",
+        "liveText": "Véhicule 2 sur 6",
+        "totalText": "06",
+        "totalColor": "rgb(100, 100, 98)",
+        "totalWeight": "400",
+        "totalFontSize": "13px",
+        "totalNumeric": "tabular-nums",
+        "totalAriaHidden": "true"
+      },
+      "cta": {
+        "href": "/vehicules/peugeot-308-jdvejk",
+        "box": {
+          "x": 780.8125,
+          "y": 926.9261474609375,
+          "w": 547.1875,
+          "h": 48,
+          "top": 926.9261474609375,
+          "bottom": 974.9261474609375,
+          "left": 780.8125,
+          "right": 1328
+        },
+        "radius": "999px",
+        "bg": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "16px",
+        "weight": "500",
+        "text": "Réserver"
+      },
+      "pill": {
+        "href": "/vehicules",
+        "box": {
+          "x": 112,
+          "y": 1031.9261474609375,
+          "w": 1216,
+          "h": 48,
+          "top": 1031.9261474609375,
+          "bottom": 1079.9261474609375,
+          "left": 112,
+          "right": 1328
+        },
+        "radius": "999px",
+        "bg": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(15, 27, 45, 0.14)",
+        "boxShadow": "rgba(15, 27, 45, 0.05) 0px 1px 2px 0px",
+        "color": "rgb(10, 10, 10)",
+        "fontSize": "16px",
+        "weight": "500",
+        "letterSpacing": "normal",
+        "textTransform": "none",
+        "gap": "10px",
+        "transition": "0.15s",
+        "text": "Voir toute la flotte",
+        "icon": {
+          "box": {
+            "x": 783.6875,
+            "y": 1046.9261474609375,
+            "w": 18,
+            "h": 18,
+            "top": 1046.9261474609375,
+            "bottom": 1064.9261474609375,
+            "left": 783.6875,
+            "right": 801.6875
+          },
+          "strokeWidth": "1.5",
+          "linecap": "round",
+          "linejoin": "round",
+          "fill": "none",
+          "color": "rgb(10, 10, 10)",
+          "transform": "none"
+        },
+        "containerContentWidth": 1216
+      },
+      "layoutMarks": {
+        "sectionHeight": 1012.515625,
+        "buyTop": 819.52,
+        "progressTop": 893.52,
+        "ctaTop": 819.52,
+        "infoHeight": 135.625
+      }
+    },
+    "bureau-fr-apres-un-pas": {
+      "dir": "ltr",
+      "lang": "fr",
+      "slideCount": 6,
+      "scrollLeft": 760,
+      "counters": 0,
+      "oldNav": 0,
+      "reassureInCarousel": 0,
+      "head": {
+        "x": 112,
+        "y": 243.484375,
+        "w": 1216,
+        "h": 53,
+        "top": 243.484375,
+        "bottom": 296.484375,
+        "left": 112,
+        "right": 1328
+      },
+      "label": {
+        "x": 112,
+        "y": 245.328125,
+        "w": 143.15625,
+        "h": 36.296875,
+        "top": 245.328125,
+        "bottom": 281.625,
+        "left": 112,
+        "right": 255.15625
+      },
+      "nav": {
+        "box": {
+          "x": 1238,
+          "y": 243.484375,
+          "w": 90,
+          "h": 40,
+          "top": 243.484375,
+          "bottom": 283.484375,
+          "left": 1238,
+          "right": 1328
+        },
+        "gap": "10px"
+      },
+      "arrows": [
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--prev",
+          "ariaLabel": "Véhicule précédent",
+          "disabled": false,
+          "box": {
+            "x": 1238,
+            "y": 243.484375,
+            "w": 40,
+            "h": 40,
+            "top": 243.484375,
+            "bottom": 283.484375,
+            "left": 1238,
+            "right": 1278
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 1249,
+              "y": 254.484375,
+              "w": 18,
+              "h": 18,
+              "top": 254.484375,
+              "bottom": 272.484375,
+              "left": 1249,
+              "right": 1267
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "none"
+          }
+        },
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--next",
+          "ariaLabel": "Véhicule suivant",
+          "disabled": false,
+          "box": {
+            "x": 1288,
+            "y": 243.484375,
+            "w": 40,
+            "h": 40,
+            "top": 243.484375,
+            "bottom": 283.484375,
+            "left": 1288,
+            "right": 1328
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 1299,
+              "y": 254.484375,
+              "w": 18,
+              "h": 18,
+              "top": 254.484375,
+              "bottom": 272.484375,
+              "left": 1299,
+              "right": 1317
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "none"
+          }
+        }
+      ],
+      "buy": {
+        "x": 112,
+        "y": 889.765625,
+        "w": 1216,
+        "h": 48,
+        "top": 889.765625,
+        "bottom": 937.765625,
+        "left": 112,
+        "right": 1328
+      },
+      "info": {
+        "x": 112,
+        "y": 841.140625,
+        "w": 1216,
+        "h": 135.625,
+        "top": 841.140625,
+        "bottom": 976.765625,
+        "left": 112,
+        "right": 1328
+      },
+      "progress": {
+        "box": {
+          "x": 112,
+          "y": 963.765625,
+          "w": 1216,
+          "h": 13,
+          "top": 963.765625,
+          "bottom": 976.765625,
+          "left": 112,
+          "right": 1328
+        },
+        "gap": "14px",
+        "trackBox": {
+          "x": 142.859375,
+          "y": 969.265625,
+          "w": 1154.28125,
+          "h": 2,
+          "top": 969.265625,
+          "bottom": 971.265625,
+          "left": 142.859375,
+          "right": 1297.140625
+        },
+        "trackBg": "rgba(15, 27, 45, 0.1)",
+        "trackHeight": "2px",
+        "trackRadius": "999px",
+        "trackAriaHidden": "true",
+        "segBox": {
+          "x": 527.609375,
+          "y": 969.265625,
+          "w": 192.375,
+          "h": 2,
+          "top": 969.265625,
+          "bottom": 971.265625,
+          "left": 527.609375,
+          "right": 719.984375
+        },
+        "segBg": "rgb(15, 27, 45)",
+        "segWidthStyle": "16.6667%",
+        "segTransform": "matrix(1, 0, 0, 1, 384.75, 0)",
+        "segTransition": "all",
+        "nowColor": "rgb(15, 27, 45)",
+        "nowWeight": "500",
+        "nowFontSize": "13px",
+        "nowNumeric": "tabular-nums",
+        "nowText": "03",
+        "nowAriaHidden": "true",
+        "nowLive": "polite",
+        "liveText": "Véhicule 3 sur 6",
+        "totalText": "06",
+        "totalColor": "rgb(100, 100, 98)",
+        "totalWeight": "400",
+        "totalFontSize": "13px",
+        "totalNumeric": "tabular-nums",
+        "totalAriaHidden": "true"
+      },
+      "cta": {
+        "href": "/vehicules/peugeot-208-yhttto",
+        "box": {
+          "x": 780.8125,
+          "y": 889.765625,
+          "w": 547.1875,
+          "h": 48,
+          "top": 889.765625,
+          "bottom": 937.765625,
+          "left": 780.8125,
+          "right": 1328
+        },
+        "radius": "999px",
+        "bg": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "16px",
+        "weight": "500",
+        "text": "Réserver"
+      },
+      "pill": {
+        "href": "/vehicules",
+        "box": {
+          "x": 112,
+          "y": 994.765625,
+          "w": 1216,
+          "h": 48,
+          "top": 994.765625,
+          "bottom": 1042.765625,
+          "left": 112,
+          "right": 1328
+        },
+        "radius": "999px",
+        "bg": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(15, 27, 45, 0.14)",
+        "boxShadow": "rgba(15, 27, 45, 0.05) 0px 1px 2px 0px",
+        "color": "rgb(10, 10, 10)",
+        "fontSize": "16px",
+        "weight": "500",
+        "letterSpacing": "normal",
+        "textTransform": "none",
+        "gap": "10px",
+        "transition": "0.15s",
+        "text": "Voir toute la flotte",
+        "icon": {
+          "box": {
+            "x": 783.6875,
+            "y": 1009.765625,
+            "w": 18,
+            "h": 18,
+            "top": 1009.765625,
+            "bottom": 1027.765625,
+            "left": 783.6875,
+            "right": 801.6875
+          },
+          "strokeWidth": "1.5",
+          "linecap": "round",
+          "linejoin": "round",
+          "fill": "none",
+          "color": "rgb(10, 10, 10)",
+          "transform": "none"
+        },
+        "containerContentWidth": 1216
+      },
+      "layoutMarks": {
+        "sectionHeight": 1012.515625,
+        "buyTop": 819.52,
+        "progressTop": 893.52,
+        "ctaTop": 819.52,
+        "infoHeight": 135.625
+      }
+    },
+    "bureau-fr-contrastes": {
+      "fleche": 17.284276169330184,
+      "numeroCourant": 17.284276169330184,
+      "total": 5.930357297641581,
+      "cta": 19.79814571052481,
+      "reserver": 19.79814571052481
+    },
+    "mobile-fr": {
+      "dir": "ltr",
+      "lang": "fr",
+      "slideCount": 7,
+      "scrollLeft": 224,
+      "counters": 0,
+      "oldNav": 0,
+      "reassureInCarousel": 0,
+      "head": {
+        "x": 16,
+        "y": 231.984375,
+        "w": 343,
+        "h": 47,
+        "top": 231.984375,
+        "bottom": 278.984375,
+        "left": 16,
+        "right": 359
+      },
+      "label": {
+        "x": 16,
+        "y": 235.484375,
+        "w": 143.15625,
+        "h": 33,
+        "top": 235.484375,
+        "bottom": 268.484375,
+        "left": 16,
+        "right": 159.15625
+      },
+      "nav": {
+        "box": {
+          "x": 269,
+          "y": 231.984375,
+          "w": 90,
+          "h": 40,
+          "top": 231.984375,
+          "bottom": 271.984375,
+          "left": 269,
+          "right": 359
+        },
+        "gap": "10px"
+      },
+      "arrows": [
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--prev",
+          "ariaLabel": "Véhicule précédent",
+          "disabled": false,
+          "box": {
+            "x": 269,
+            "y": 231.984375,
+            "w": 40,
+            "h": 40,
+            "top": 231.984375,
+            "bottom": 271.984375,
+            "left": 269,
+            "right": 309
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 280,
+              "y": 242.984375,
+              "w": 18,
+              "h": 18,
+              "top": 242.984375,
+              "bottom": 260.984375,
+              "left": 280,
+              "right": 298
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "none"
+          }
+        },
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--next",
+          "ariaLabel": "Véhicule suivant",
+          "disabled": false,
+          "box": {
+            "x": 319,
+            "y": 231.984375,
+            "w": 40,
+            "h": 40,
+            "top": 231.984375,
+            "bottom": 271.984375,
+            "left": 319,
+            "right": 359
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 330,
+              "y": 242.984375,
+              "w": 18,
+              "h": 18,
+              "top": 242.984375,
+              "bottom": 260.984375,
+              "left": 330,
+              "right": 348
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "none"
+          }
+        }
+      ],
+      "buy": {
+        "x": 16,
+        "y": 597.640625,
+        "w": 343,
+        "h": 48,
+        "top": 597.640625,
+        "bottom": 645.640625,
+        "left": 16,
+        "right": 359
+      },
+      "info": {
+        "x": 16,
+        "y": 597.640625,
+        "w": 343,
+        "h": 87,
+        "top": 597.640625,
+        "bottom": 684.640625,
+        "left": 16,
+        "right": 359
+      },
+      "progress": {
+        "box": {
+          "x": 16,
+          "y": 671.640625,
+          "w": 343,
+          "h": 13,
+          "top": 671.640625,
+          "bottom": 684.640625,
+          "left": 16,
+          "right": 359
+        },
+        "gap": "14px",
+        "trackBox": {
+          "x": 46.859375,
+          "y": 677.140625,
+          "w": 281.28125,
+          "h": 2,
+          "top": 677.140625,
+          "bottom": 679.140625,
+          "left": 46.859375,
+          "right": 328.140625
+        },
+        "trackBg": "rgba(15, 27, 45, 0.1)",
+        "trackHeight": "2px",
+        "trackRadius": "999px",
+        "trackAriaHidden": "true",
+        "segBox": {
+          "x": 87.03125,
+          "y": 677.140625,
+          "w": 40.171875,
+          "h": 2,
+          "top": 677.140625,
+          "bottom": 679.140625,
+          "left": 87.03125,
+          "right": 127.203125
+        },
+        "segBg": "rgb(15, 27, 45)",
+        "segWidthStyle": "14.2857%",
+        "segTransform": "matrix(1, 0, 0, 1, 40.1719, 0)",
+        "segTransition": "all",
+        "nowColor": "rgb(15, 27, 45)",
+        "nowWeight": "500",
+        "nowFontSize": "13px",
+        "nowNumeric": "tabular-nums",
+        "nowText": "02",
+        "nowAriaHidden": "true",
+        "nowLive": "polite",
+        "liveText": "Véhicule 2 sur 7",
+        "totalText": "07",
+        "totalColor": "rgb(100, 100, 98)",
+        "totalWeight": "400",
+        "totalFontSize": "13px",
+        "totalNumeric": "tabular-nums",
+        "totalAriaHidden": "true"
+      },
+      "cta": {
+        "href": "/vehicules/bravo-02-ttest1",
+        "box": {
+          "x": 204.65625,
+          "y": 597.640625,
+          "w": 154.34375,
+          "h": 48,
+          "top": 597.640625,
+          "bottom": 645.640625,
+          "left": 204.65625,
+          "right": 359
+        },
+        "radius": "999px",
+        "bg": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "16px",
+        "weight": "500",
+        "text": "Réserver"
+      },
+      "pill": {
+        "href": "/vehicules",
+        "box": {
+          "x": 16,
+          "y": 698.640625,
+          "w": 343,
+          "h": 48,
+          "top": 698.640625,
+          "bottom": 746.640625,
+          "left": 16,
+          "right": 359
+        },
+        "radius": "999px",
+        "bg": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(15, 27, 45, 0.14)",
+        "boxShadow": "rgba(15, 27, 45, 0.05) 0px 1px 2px 0px",
+        "color": "rgb(10, 10, 10)",
+        "fontSize": "16px",
+        "weight": "500",
+        "letterSpacing": "normal",
+        "textTransform": "none",
+        "gap": "10px",
+        "transition": "0.15s",
+        "text": "Voir toute la flotte",
+        "icon": {
+          "box": {
+            "x": 251.1875,
+            "y": 713.640625,
+            "w": 18,
+            "h": 18,
+            "top": 713.640625,
+            "bottom": 731.640625,
+            "left": 251.1875,
+            "right": 269.1875
+          },
+          "strokeWidth": "1.5",
+          "linecap": "round",
+          "linejoin": "round",
+          "fill": "none",
+          "color": "rgb(10, 10, 10)",
+          "transform": "none"
+        },
+        "containerContentWidth": 343
+      },
+      "layoutMarks": {
+        "sectionHeight": 638.765625,
+        "buyTop": 473.77,
+        "progressTop": 547.77,
+        "ctaTop": 473.77,
+        "infoHeight": 87
+      }
+    },
+    "rtl-ar": {
+      "dir": "rtl",
+      "lang": "ar",
+      "slideCount": 6,
+      "scrollLeft": -380,
+      "counters": 0,
+      "oldNav": 0,
+      "reassureInCarousel": 0,
+      "head": {
+        "x": 112,
+        "y": 280.171875,
+        "w": 1216,
+        "h": 53,
+        "top": 280.171875,
+        "bottom": 333.171875,
+        "left": 112,
+        "right": 1328
+      },
+      "label": {
+        "x": 1258.890625,
+        "y": 282.015625,
+        "w": 69.109375,
+        "h": 36.296875,
+        "top": 282.015625,
+        "bottom": 318.3125,
+        "left": 1258.890625,
+        "right": 1328
+      },
+      "nav": {
+        "box": {
+          "x": 112,
+          "y": 280.171875,
+          "w": 90,
+          "h": 40,
+          "top": 280.171875,
+          "bottom": 320.171875,
+          "left": 112,
+          "right": 202
+        },
+        "gap": "10px"
+      },
+      "arrows": [
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--prev",
+          "ariaLabel": "المركبة السابقة",
+          "disabled": false,
+          "box": {
+            "x": 162,
+            "y": 280.171875,
+            "w": 40,
+            "h": 40,
+            "top": 280.171875,
+            "bottom": 320.171875,
+            "left": 162,
+            "right": 202
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 173,
+              "y": 291.171875,
+              "w": 18,
+              "h": 18,
+              "top": 291.171875,
+              "bottom": 309.171875,
+              "left": 173,
+              "right": 191
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+          }
+        },
+        {
+          "cls": "fleet-rail-arrow fleet-rail-arrow--next",
+          "ariaLabel": "المركبة التالية",
+          "disabled": false,
+          "box": {
+            "x": 112,
+            "y": 280.171875,
+            "w": 40,
+            "h": 40,
+            "top": 280.171875,
+            "bottom": 320.171875,
+            "left": 112,
+            "right": 152
+          },
+          "hitBox": {
+            "w": 44,
+            "h": 44
+          },
+          "background": "rgba(0, 0, 0, 0)",
+          "border": "1px solid rgba(15, 27, 45, 0.14)",
+          "boxShadow": "none",
+          "borderRadius": "999px",
+          "color": "rgb(15, 27, 45)",
+          "opacity": "1",
+          "transition": "background-color 0.15s, border-color 0.15s, color 0.15s, opacity 0.15s",
+          "inHead": true,
+          "icon": {
+            "box": {
+              "x": 123,
+              "y": 291.171875,
+              "w": 18,
+              "h": 18,
+              "top": 291.171875,
+              "bottom": 309.171875,
+              "left": 123,
+              "right": 141
+            },
+            "strokeWidth": "1.5",
+            "linecap": "round",
+            "linejoin": "round",
+            "fill": "none",
+            "color": "rgb(15, 27, 45)",
+            "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+          }
+        }
+      ],
+      "buy": {
+        "x": 112,
+        "y": 926.453125,
+        "w": 1216,
+        "h": 48,
+        "top": 926.453125,
+        "bottom": 974.453125,
+        "left": 112,
+        "right": 1328
+      },
+      "info": {
+        "x": 112,
+        "y": 877.828125,
+        "w": 1216,
+        "h": 135.625,
+        "top": 877.828125,
+        "bottom": 1013.453125,
+        "left": 112,
+        "right": 1328
+      },
+      "progress": {
+        "box": {
+          "x": 112,
+          "y": 1000.453125,
+          "w": 1216,
+          "h": 13,
+          "top": 1000.453125,
+          "bottom": 1013.453125,
+          "left": 112,
+          "right": 1328
+        },
+        "gap": "14px",
+        "trackBox": {
+          "x": 139.984375,
+          "y": 1005.953125,
+          "w": 1160.421875,
+          "h": 2,
+          "top": 1005.953125,
+          "bottom": 1007.953125,
+          "left": 139.984375,
+          "right": 1300.40625
+        },
+        "trackBg": "rgba(15, 27, 45, 0.1)",
+        "trackHeight": "2px",
+        "trackRadius": "999px",
+        "trackAriaHidden": "true",
+        "segBox": {
+          "x": 913.625,
+          "y": 1005.953125,
+          "w": 193.390625,
+          "h": 2,
+          "top": 1005.953125,
+          "bottom": 1007.953125,
+          "left": 913.625,
+          "right": 1107.015625
+        },
+        "segBg": "rgb(15, 27, 45)",
+        "segWidthStyle": "16.6667%",
+        "segTransform": "matrix(1, 0, 0, 1, -193.391, 0)",
+        "segTransition": "all",
+        "nowColor": "rgb(15, 27, 45)",
+        "nowWeight": "500",
+        "nowFontSize": "13px",
+        "nowNumeric": "tabular-nums",
+        "nowText": "02",
+        "nowAriaHidden": "true",
+        "nowLive": "polite",
+        "liveText": "السيارة 2 من 6",
+        "totalText": "06",
+        "totalColor": "rgb(100, 100, 98)",
+        "totalWeight": "400",
+        "totalFontSize": "13px",
+        "totalNumeric": "tabular-nums",
+        "totalAriaHidden": "true"
+      },
+      "cta": {
+        "href": "/vehicules/peugeot-308-jdvejk",
+        "box": {
+          "x": 112,
+          "y": 926.453125,
+          "w": 547.1875,
+          "h": 48,
+          "top": 926.453125,
+          "bottom": 974.453125,
+          "left": 112,
+          "right": 659.1875
+        },
+        "radius": "999px",
+        "bg": "rgb(10, 10, 10)",
+        "color": "rgb(255, 255, 255)",
+        "fontSize": "16px",
+        "weight": "500",
+        "text": "احجز"
+      },
+      "pill": {
+        "href": "/vehicules",
+        "box": {
+          "x": 112,
+          "y": 1031.453125,
+          "w": 1216,
+          "h": 48,
+          "top": 1031.453125,
+          "bottom": 1079.453125,
+          "left": 112,
+          "right": 1328
+        },
+        "radius": "999px",
+        "bg": "rgb(255, 255, 255)",
+        "border": "1px solid rgba(15, 27, 45, 0.14)",
+        "boxShadow": "rgba(15, 27, 45, 0.05) 0px 1px 2px 0px",
+        "color": "rgb(10, 10, 10)",
+        "fontSize": "16px",
+        "weight": "500",
+        "letterSpacing": "normal",
+        "textTransform": "none",
+        "gap": "10px",
+        "transition": "0.15s",
+        "text": "عرض كل الأسطول",
+        "icon": {
+          "box": {
+            "x": 642.28125,
+            "y": 1046.453125,
+            "w": 18,
+            "h": 18,
+            "top": 1046.453125,
+            "bottom": 1064.453125,
+            "left": 642.28125,
+            "right": 660.28125
+          },
+          "strokeWidth": "1.5",
+          "linecap": "round",
+          "linejoin": "round",
+          "fill": "none",
+          "color": "rgb(10, 10, 10)",
+          "transform": "matrix(-1, 0, 0, 1, 0, 0)"
+        },
+        "containerContentWidth": 1216
+      },
+      "layoutMarks": {
+        "sectionHeight": 1012.203125,
+        "buyTop": 819.2,
+        "progressTop": 893.2,
+        "ctaTop": 819.2,
+        "infoHeight": 135.625
+      }
+    },
+    "mouvement-reduit": {
+      "fleche": "0s",
+      "cta": "0s",
+      "ctaFleche": "0s",
+      "reserver": "0s",
+      "segment": "0s",
+      "piste": "auto"
+    },
+    "perimetre": {
+      "lang": "fr",
+      "dir": "ltr",
+      "vdmCta": {
+        "borderTopLeftRadius": "14px",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "backgroundColor": "rgb(10, 10, 10)",
+        "minHeight": "52px",
+        "h": 52
+      },
+      "vdmReassure": "Annulation gratuite jusqu'à 24 h · Sans carte de crédit",
+      "carouselReassure": null,
+      "familyCta": {
+        "classes": "fleet-section__all fleet-section__all-cta btn-secondary nos-vehicules__cta",
+        "h": 52,
+        "borderTopLeftRadius": "12px",
+        "fontSize": "15px",
+        "fontWeight": "600",
+        "borderTopWidth": "1px",
+        "backgroundColor": "rgb(255, 255, 255)"
+      },
+      "chip": {
+        "borderTopLeftRadius": "0px",
+        "fontSize": "16px"
+      },
+      "mediaRadius": "22px",
+      "slideCount": 10,
+      "progress": true,
+      "arrowsInHead": 2,
+      "oldDots": 0
+    }
+  }
+}

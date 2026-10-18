@@ -22,17 +22,21 @@
      ni leur échelle. */
   --fleet-slide-w: clamp(224px, 58vw, 290px);
   --fleet-gap: 0px;
-  /* Teintes du brief : bordeaux du prix et de la pastille active,
-     or du contour de focus clavier (proches des jetons de la charte,
-     --color-red #8B1224 et --color-gold #C9A44C). */
+  /* Teintes du brief : bordeaux du prix et des icônes de
+     caractéristiques, or du contour de focus clavier générique du bloc
+     (proches des jetons de la charte, --color-red #8B1224 et
+     --color-gold #C9A44C). Les commandes retouchées — flèches de
+     l'en-tête et ligne de progression — sont, elles, en `--surface-navy`. */
   --fleet-red: #8b1021;
   --fleet-gold: #c9a24b;
 }
 
-/* ---------- En-tête de piste : libellé · compteur · filet ---------- */
+/* ---------- En-tête de piste : libellé · flèches · filet ----------
+   Le compteur « 02 / 07 » a quitté l'en-tête : la progression
+   (« 02 —— 07 ») vit désormais sous la ligne prix + « Réserver ». */
 .fleet-rail-head {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding-block-end: 12px;
@@ -46,17 +50,91 @@
   letter-spacing: -0.01em;
   color: #3a3a3a;
 }
-/* Compteur « 02/07 » : toujours lu de gauche à droite (dir="ltr"),
-   même en arabe — le courant en encre, le total en gris. */
-.fleet-rail-head__count {
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+/* Les DEUX flèches au bout de la rangée du libellé : à droite en LTR,
+   à gauche en RTL (le `dir="rtl"` de la page inverse l'axe de la flexion
+   et `margin-inline-start: auto` les pousse au bout logique). */
+.fleet-rail-head__nav {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  margin-inline-start: auto;
 }
-.fleet-rail-head__now { color: #0a0a0a; font-weight: 500; }
-.fleet-rail-head__sep { color: var(--text-muted-on-light); margin-inline: 2px; }
-.fleet-rail-head__total { color: var(--text-muted-on-light); }
+
+/* ---------- Flèches précédent / suivant : 40 px, dans l'en-tête ----------
+   Les cercles blancs à ombre ont disparu : fond TRANSPARENT, filet de
+   1 px navy 14 %, aucune ombre, flèche très fine (SVG 18 px, trait
+   1,5 px, extrémités arrondies) en `--surface-navy`. La cible tactile
+   est portée à 44 px par un pseudo-élément — la boîte visible reste de
+   40 px et l'écart de 10 px entre les deux boutons n'est pas entamé.
+   Le carrousel n'est PAS infini : aux extrémités, le bouton est
+   désactivé et tombe à 35 % d'opacité. */
+.fleet-rail-arrow {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 40px;
+  block-size: 40px;
+  padding: 0;
+  border: 1px solid rgba(15, 27, 45, 0.14);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--surface-navy);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    opacity 150ms ease;
+}
+/* 44 px de cible tactile pour 40 px de boîte visible : le pseudo-élément
+   est centré sur le bouton (propriétés physiques — `inset` se calerait
+   sur la boîte de contenu, réduite par la bordure de 1 px, et donnerait
+   42 px). La rangée ne s'épaissit pas et l'écart de 10 px entre les deux
+   boutons garde 6 px de vide : aucune cible n'en chevauche une autre. */
+.fleet-rail-arrow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  inline-size: 44px;
+  block-size: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+}
+.fleet-rail-arrow svg { inline-size: 18px; block-size: 18px; }
+/* Appui : bleu nuit plein, flèche blanche (150 ms). */
+.fleet-rail-arrow:not(:disabled):active {
+  background-color: var(--surface-navy);
+  border-color: var(--surface-navy);
+  color: #ffffff;
+}
+/* Même retour au survol, uniquement au pointeur fin (le tactile n'a pas
+   de survol : il garde le seul `:active`). */
+@media (hover: hover) and (pointer: fine) {
+  .fleet-rail-arrow:not(:disabled):hover {
+    background-color: var(--surface-navy);
+    border-color: var(--surface-navy);
+    color: #ffffff;
+  }
+}
+.fleet-rail-arrow:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+/* Anneau de focus : bleu nuit, 2 px, décalé de 2 px. Il prime le contour
+   or posé plus bas sur `.fleet-focus :where(a, button):focus-visible`
+   (spécificité supérieure) et le `border-radius: 8px` du focus global
+   de premium.css. */
+.fleet-focus .fleet-rail-arrow:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid var(--surface-navy);
+  outline-offset: 2px;
+}
 
 /* ---------- Piste ---------- */
 .fleet-rail-wrap {
@@ -224,6 +302,15 @@
   gap: 12px;
   margin-block-start: 2px;
 }
+/* Portée CARROUSEL : l'écart interne du bloc est exposé en variable pour
+   que la progression puisse se tenir à 26 px EXACTS de la rangée
+   prix + « Réserver » (26 px = écart interne + marge de la progression).
+   La « Voiture du mois » (car-of-month.tsx) réutilise `.fleet-slide__info`
+   et garde ses valeurs d'origine. */
+.fleet-focus .fleet-slide__info {
+  --fleet-info-gap: 12px;
+  gap: var(--fleet-info-gap);
+}
 .fleet-slide__specs {
   display: flex;
   flex-wrap: nowrap;
@@ -291,7 +378,24 @@
 @media (hover: hover) and (pointer: fine) {
   .fleet-slide__cta:hover { background: #262626; }
 }
-/* Réassurance discrète sous la ligne prix + « Réserver ». */
+/* Le « Réserver » du CARROUSEL passe en PILULE : la matière (fond
+   #0a0a0a, texte blanc, survol #262626) et le lien vers la fiche du
+   véhicule sont inchangés — seuls le rayon, la hauteur et la typographie
+   bougent. Portée limitée à `.fleet-focus` : la « Voiture du mois »
+   (car-of-month.tsx) garde son bouton d'origine. */
+.fleet-focus .fleet-slide__cta {
+  box-sizing: border-box;
+  block-size: 48px;
+  min-block-size: 48px;
+  padding-block: 0;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+/* Réassurance discrète sous la ligne prix + « Réserver ». Retirée du
+   carrousel (fleet-focus-carousel.tsx) : la règle reste pour la
+   « Voiture du mois » (car-of-month.tsx), seule autre utilisatrice. */
 .fleet-slide__reassure {
   margin: 0;
   font-size: 12px;
@@ -299,84 +403,70 @@
   text-align: center;
 }
 
-/* ---------- Flèches : 40 px, de part et d'autre des pastilles ----------
-   Elles ne chevauchent plus les cartes voisines : elles font partie de
-   la rangée « ‹ ●●●●●●● › » (.fleet-rail-nav), sur la même ligne que
-   les indicateurs. */
-.fleet-rail-arrow {
-  flex: none;
-  display: grid;
-  place-items: center;
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.88);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-  color: #0a0a0a;
-  transition: opacity 200ms ease, background-color 200ms ease;
-}
-.fleet-rail-arrow svg { inline-size: 20px; block-size: 20px; }
-.fleet-rail-arrow:disabled { opacity: 0.35; }
-
-/* ---------- Indicateurs : flèches + pastilles sur une seule rangée ----------
-   L'écart avec la section suivante est porté par le bouton « Voir toute
-   la flotte » (sous la pagination) : marge basse 64 px à partir de
-   640 px, le padding bas de la section étant alors neutralisé. */
-.fleet-rail-nav {
+/* ---------- Progression : « 02 —— 07 », 26 px sous prix + Réserver ----------
+   Elle remplace la rangée de tirets (et le compteur de l'en-tête) :
+   numéro courant · ligne · total. La ligne et le total sont décoratifs
+   (`aria-hidden`) ; le numéro courant, lui, est annoncé dans une région
+   `aria-live="polite"` par son libellé traduit (« Véhicule 2 sur 7 »).
+   Le segment vaut `100 / n` % de la ligne — n lu dans les DONNÉES, jamais
+   en dur — et sa position est peinte en JS sur `scrollLeft`, frame par
+   frame : suivi du doigt en temps réel, aucune transition à rattraper,
+   aucun ressaut. En RTL il est ancré à droite et translate vers la
+   gauche (la ligne se remplit de droite à gauche). */
+.fleet-progress {
   display: flex;
   align-items: center;
-  justify-content: center;
   gap: 14px;
-  margin-block: 4px 0;
+  inline-size: 100%;
+  /* 26 px de la rangée prix + « Réserver » : l'écart interne du bloc
+     d'infos (12 px, 10 px sous 768 px) est déduit pour que la distance
+     TOTALE reste de 26 px sur tous les écrans. */
+  margin-block-start: calc(26px - var(--fleet-info-gap, 0px));
 }
-.fleet-rail-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+/* Chiffres : 13 px, tabulaires — aucune largeur ne change d'une voiture
+   à l'autre, donc aucun décalage de mise en page. */
+.fleet-progress__num { font-variant-numeric: tabular-nums; }
+.fleet-progress__now {
+  flex: none;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--surface-navy);
 }
-@media (min-width: 640px) {
-  .fleet-section { padding-block-end: 0; }
+.fleet-progress__total {
+  flex: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--text-muted-on-light);
 }
-/* Pastille 14×4 (active : 30×4, bordeaux) — le bouton, lui, garde une
-   cible tactile de 44 px sans épaissir la rangée (marges négatives). */
-.fleet-rail-dot {
-  display: grid;
-  place-items: center;
-  block-size: 44px;
-  padding-inline: 4px;
-  margin-block: -12px;
-  background: transparent;
-}
-.fleet-rail-dot__pill {
-  inline-size: 14px;
-  block-size: 4px;
-  border-radius: 2px;
-  background: #cfcfcf;
-  transition: inline-size 300ms ease, background-color 300ms ease;
-}
-.fleet-rail-dot[data-active="true"] .fleet-rail-dot__pill {
-  inline-size: 30px;
-  background: var(--fleet-red);
-}
-/* Plus de 8 véhicules : une ligne de progression de 120 px
-   (centrée dans la rangée, entre les flèches). */
-.fleet-rail-progress {
-  inline-size: 120px;
-  block-size: 4px;
-  margin: 0 auto;
-  border-radius: 2px;
-  background: #cfcfcf;
+/* Ligne : 2 px, longueur flexible, coins arrondis. */
+.fleet-progress__track {
+  position: relative;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  block-size: 2px;
+  border-radius: 999px;
+  background: rgba(15, 27, 45, 0.1);
   overflow: hidden;
 }
-.fleet-rail-progress__fill {
-  display: block;
-  block-size: 100%;
-  border-radius: 2px;
-  background: var(--fleet-red);
-  transition: width 300ms ease;
+.fleet-progress__segment {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  border-radius: inherit;
+  background: var(--surface-navy);
+  will-change: transform;
+}
+
+/* ---------- Fin de rangée : écart avec la section suivante ----------
+   Les flèches ont rejoint l'en-tête et les tirets ont cédé la place à la
+   progression (bloc ci-dessus) : plus rien entre le bloc d'infos et le
+   bouton « Voir toute la flotte ». C'est lui qui porte l'écart avec la
+   section suivante (marge basse 40 px à partir de 640 px, le padding bas
+   de la section étant alors neutralisé). */
+@media (min-width: 640px) {
+  .fleet-section { padding-block-end: 0; }
 }
 
 /* ---------- Annonce du véhicule actif (lecteurs d'écran) ---------- */
@@ -406,12 +496,14 @@
   .fleet-slide,
   .fleet-slide__cta,
   .fleet-rail-arrow,
-  .fleet-rail-dot__pill,
-  .fleet-rail-progress__fill {
+  .fleet-progress__segment {
     transition: none !important;
   }
   /* `fleet-rail-reveal` reste actif : c'est un filet de sécurité, pas
-     une décoration. */
+     une décoration. La progression n'a, elle, JAMAIS de transition :
+     elle suit `scrollLeft` frame par frame, et sous mouvement réduit le
+     défilement est instantané (`behavior: "auto"` côté JS) — le segment
+     l'est donc aussi, sans animation ajoutée. */
 }
 
 /* Mobile uniquement : resserrer les espaces cumulés, sans modifier les
@@ -438,10 +530,13 @@
   }
   .fleet-rail { padding-block-end: 10px; }
   .fleet-slide__info { gap: 10px; margin-block-start: 0; }
+  /* Le carrousel suit le même resserrement : l'écart interne du bloc
+     d'infos passe à 10 px, et la progression reste à 26 px de la rangée
+     prix + « Réserver » (la marge est calculée depuis cette variable). */
+  .fleet-focus .fleet-slide__info { --fleet-info-gap: 10px; }
   .fleet-slide__spec-pill { padding: 6px 10px; font-size: 12px; }
   .fleet-slide__buy { gap: 12px; }
   .fleet-slide__price-value { font-size: 22px; }
-  .fleet-rail-nav { gap: 10px; }
   /* Le défilement vers une carte ou son CTA tient compte de la barre
      fixe (76 px), de la zone sûre iOS et de 8 px de dégagement. Cela
      n'ajoute aucun espace vide au flux de la section. */

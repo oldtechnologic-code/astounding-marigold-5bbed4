@@ -11,7 +11,7 @@ import {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Fuel, Gauge, Users } from "lucide-react";
+import { ArrowLeft, ArrowRight, Fuel, Gauge, Users } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
 import { fill, type Dictionary } from "@/lib/messages";
@@ -36,7 +36,12 @@ import type { PublicVehicle } from "@/lib/types";
      jamais un compteur parallèle ;
    · position de départ : INITIAL_INDEX (2e véhicule), posée AVANT
      le premier rendu visible (useLayoutEffect) ;
-   · RTL : sens de défilement, flèches et chevrons inversés.
+   · commandes : DEUX flèches rondes dans l'en-tête de piste (au bout
+     de la rangée du libellé, à droite en LTR / à gauche en RTL) et,
+     sous la ligne prix + « Réserver », une PROGRESSION « 02 —— 07 »
+     dont le segment suit le défilement en temps réel. Le carrousel
+     n'est pas infini : les flèches sont désactivées aux extrémités ;
+   · RTL : sens de défilement, flèches et progression inversés.
 
    Aucun `scrollIntoView` ici : il ferait défiler la page
    verticalement et déplacerait le focus. Tout se joue en
@@ -45,8 +50,6 @@ import type { PublicVehicle } from "@/lib/types";
 
 /** Slide centrée au chargement (index base 0). Bornée à la dernière. */
 export const INITIAL_INDEX = 1;
-/** Au-delà de ce nombre de véhicules, les pastilles cèdent la place à une ligne de progression. */
-export const MAX_DOTS = 8;
 
 /**
  * `useLayoutEffect` côté client : le positionnement initial se fait AVANT
@@ -124,15 +127,16 @@ function stateOf(index: number, active: number): SlideState {
   return Math.abs(index - active) === 1 ? "near" : "far";
 }
 
-/* Libellés ARIA programmatiques (« 2 sur 7 », « Véhicule 3 ») : comme le
-   carrousel de témoignages (testimonials-carousel.tsx), ce sont des
-   nombres et des rôles, pas du contenu éditorial — aucune clé du
-   dictionnaire de traduction n'est créée ni modifiée. */
+/* Libellés ARIA programmatiques (« 2 sur 7 », « Véhicule 2 sur 7 ») :
+   comme le carrousel de témoignages (testimonials-carousel.tsx), ce sont
+   des nombres et des rôles, pas du contenu éditorial. `vehicleNOf`
+   (a11y) est la seule clé ajoutée pour la progression : elle porte
+   l'annonce traduite du numéro courant, FR / AR / EN. */
 function slideLabel(t: Dictionary, index: number, total: number): string {
   return fill(t.a11y.slideN, { n: index + 1, total });
 }
-function dotLabel(t: Dictionary, index: number): string {
-  return fill(t.a11y.vehicleN, { n: index + 1 });
+function progressLabel(t: Dictionary, index: number, total: number): string {
+  return fill(t.a11y.vehicleNOf, { n: index + 1, total });
 }
 
 type VehicleSpecItem = {
@@ -270,6 +274,9 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
   const { t, dir, locale } = useI18n();
   const labels = specLabels(locale);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  /** Segment de la ligne de progression : peint DIRECTEMENT (style), hors
+   *  rendu React, pour suivre le défilement frame par frame. */
+  const progressRef = useRef<HTMLSpanElement | null>(null);
   const [active, setActive] = useState(0);
   /** Positionnement initial fait (avant : piste masquée, aucun saut visible). */
   const [ready, setReady] = useState(false);
@@ -331,6 +338,34 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
     [],
   );
 
+  /**
+   * Ligne de progression — TEMPS RÉEL : la position du segment est lue sur
+   * `scrollLeft` (jamais sur un compteur parallèle) et posée directement
+   * dans le style, sans rendu React ni transition à rattraper. Le segment
+   * vaut `100 / n` % de la piste (largeur posée en JSX depuis les DONNÉES)
+   * et se translate de `(n - 1) × 100 %` de SA propre largeur au maximum :
+   * il part du bord d'amorce et s'arrête exactement au bord final.
+   *
+   * LTR : `scrollLeft` va de 0 à `scrollWidth - clientWidth`. RTL : il est
+   * négatif (0 à droite) — la valeur absolue donne la même distance depuis
+   * l'amorce, et le segment, ancré en `inset-inline-start`, se remplit de
+   * droite à gauche. Le carrousel ne boucle pas : aucun ressaut possible.
+   */
+  const paintProgress = useCallback(() => {
+    const track = trackRef.current;
+    const segment = progressRef.current;
+    if (!track || !segment) return;
+    const total = track.children.length;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    if (total < 2 || maxScroll <= 0) {
+      segment.style.transform = "translateX(0%)";
+      return;
+    }
+    const ratio = Math.min(1, Math.max(0, Math.abs(track.scrollLeft) / maxScroll));
+    const sign = getComputedStyle(track).direction === "rtl" ? -1 : 1;
+    segment.style.transform = `translateX(${sign * ratio * (total - 1) * 100}%)`;
+  }, []);
+
   /** Position initiale : INITIAL_INDEX (borné), posé AVANT le premier
    *  rendu visible ; ensuite (changement de langue, de flotte) on garde
    *  la slide active centrée, sans jamais revenir au départ. */
@@ -342,11 +377,12 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
       : Math.min(INITIAL_INDEX, Math.max(count - 1, 0));
     const target = Math.min(Math.max(wanted, 0), count - 1);
     centerOn(target, "instant");
+    paintProgress();
     activeRef.current = target;
     setActive(target);
     bootstrapped.current = true;
     setReady(true);
-  }, [count, dir, centerOn]);
+  }, [count, dir, centerOn, paintProgress]);
 
   /** La piste fait foi : suivi passif du défilement, un calcul par frame. */
   useEffect(() => {
@@ -357,6 +393,9 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
+        /* La progression suit le doigt : elle est repeinte à CHAQUE frame
+           de défilement, y compris quand l'index actif ne change pas. */
+        paintProgress();
         const index = nearestIndex();
         if (index !== activeRef.current) {
           activeRef.current = index;
@@ -369,7 +408,7 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
       track.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [nearestIndex, count]);
+  }, [nearestIndex, count, paintProgress]);
 
   /** Redimensionnement, rotation : la slide active reste centrée.
    *  (Événements de FENÊTRE, délibérément : un ResizeObserver se
@@ -391,6 +430,9 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
         activeRef.current = target;
         setActive(target);
         centerOn(target, "instant");
+        /* Nouvelle géométrie : la piste et son `scrollLeft` viennent de
+           changer — le segment est repeint sur-le-champ. */
+        paintProgress();
       });
     };
     window.addEventListener("resize", recenter);
@@ -400,7 +442,7 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
       window.removeEventListener("resize", recenter);
       window.removeEventListener("orientationchange", recenter);
     };
-  }, [centerOn]);
+  }, [centerOn, paintProgress]);
 
   const step = useCallback(
     (delta: number) => {
@@ -427,17 +469,32 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
 
   return (
     <div className="fleet-focus">
-      {/* En-tête de piste : libellé à l'amorce, compteur au bout, filet
-          d'1 px — il remplace la fine barre de progression d'origine. */}
+      {/* En-tête de piste : libellé à l'amorce, DEUX flèches rondes au bout
+          de la rangée (à droite du libellé en LTR, à gauche en RTL), filet
+          d'1 px. Le compteur « 02 / 07 » a quitté l'en-tête : la
+          progression vit sous la ligne prix + « Réserver ». */}
       <div className="fleet-rail-head">
         <p className="fleet-rail-head__label">{t.home.vehiclesEyebrow}</p>
-        <p className="fleet-rail-head__count tnum" dir="ltr">
-          <span className="fleet-rail-head__now">{pad(Math.min(active + 1, count))}</span>
-          <span className="fleet-rail-head__sep" aria-hidden="true">
-            /
-          </span>
-          <span className="fleet-rail-head__total">{pad(count)}</span>
-        </p>
+        <div className="fleet-rail-head__nav">
+          <button
+            type="button"
+            className="fleet-rail-arrow fleet-rail-arrow--prev"
+            aria-label={t.home.fleetPrev}
+            disabled={atStart}
+            onClick={() => step(-1)}
+          >
+            <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            className="fleet-rail-arrow fleet-rail-arrow--next"
+            aria-label={t.home.fleetNext}
+            disabled={atEnd}
+            onClick={() => step(1)}
+          >
+            <ArrowRight className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
+          </button>
+        </div>
       </div>
 
       <div className="fleet-rail-wrap">
@@ -468,8 +525,8 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
       {/* Bloc d'infos du véhicule actif — pleine largeur du conteneur de
           la section (plus limitée à la carte), centré : 3 pastilles de
           caractéristiques sur une seule ligne, prix à gauche + bouton
-          « Réserver » à droite sur la même ligne, puis la réassurance
-          discrète. */}
+          « Réserver » à droite sur la même ligne, puis la PROGRESSION
+          « 02 —— 07 », 26 px sous cette rangée. */}
       {activeVehicle ? (
         <div className="fleet-slide__info">
           {(() => {
@@ -498,56 +555,36 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
               {isVehicleBookable(activeVehicle.status) ? t.common.reserve : t.common.seeDetails}
             </Link>
           </div>
-          <p className="fleet-slide__reassure">{t.home.fleetReassurance}</p>
+          {/* Progression « 02 —— 07 » : la rangée est décorative
+              (aria-hidden sur la ligne et le total) ; seul le numéro
+              courant parle, dans une région aria-live="polite" qui annonce
+              le libellé traduit (« Véhicule 2 sur 7 »). Les deux nombres
+              viennent des DONNÉES (`count` = nombre de véhicules de la
+              flotte reçue), jamais écrits en dur. */}
+          <div className="fleet-progress">
+            <span className="fleet-progress__now" aria-live="polite">
+              <span className="fleet-progress__num tnum" aria-hidden="true" dir="ltr">
+                {pad(Math.min(active + 1, count))}
+              </span>
+              <span className="sr-only">{progressLabel(t, active, count)}</span>
+            </span>
+            <span className="fleet-progress__track" aria-hidden="true">
+              <span
+                className="fleet-progress__segment"
+                ref={progressRef}
+                style={{ width: `${count > 0 ? 100 / count : 100}%` }}
+              />
+            </span>
+            <span
+              className="fleet-progress__num fleet-progress__total tnum"
+              aria-hidden="true"
+              dir="ltr"
+            >
+              {pad(count)}
+            </span>
+          </div>
         </div>
       ) : null}
-
-      {/* Flèches + pastilles, sur la même ligne (« ‹ ●●●●●●● › ») :
-          les flèches ne chevauchent plus les cartes voisines. */}
-      <div className="fleet-rail-nav">
-        <button
-          type="button"
-          className="fleet-rail-arrow fleet-rail-arrow--prev"
-          aria-label={t.home.fleetPrev}
-          disabled={atStart}
-          onClick={() => step(-1)}
-        >
-          <ChevronLeft className="rtl-flip" strokeWidth={2.4} aria-hidden="true" />
-        </button>
-        {count <= MAX_DOTS ? (
-          <div className="fleet-rail-dots">
-            {vehicles.map((vehicle, index) => (
-              <button
-                key={vehicle.id}
-                type="button"
-                className="fleet-rail-dot"
-                data-active={index === active}
-                aria-current={index === active ? "true" : undefined}
-                aria-label={dotLabel(t, index)}
-                onClick={() => centerOn(index)}
-              >
-                <span className="fleet-rail-dot__pill" aria-hidden="true" />
-              </button>
-            ))}
-          </div>
-        ) : (
-          <div className="fleet-rail-progress" aria-hidden="true">
-            <span
-              className="fleet-rail-progress__fill"
-              style={{ width: `${count > 1 ? (active / (count - 1)) * 100 : 100}%` }}
-            />
-          </div>
-        )}
-        <button
-          type="button"
-          className="fleet-rail-arrow fleet-rail-arrow--next"
-          aria-label={t.home.fleetNext}
-          disabled={atEnd}
-          onClick={() => step(1)}
-        >
-          <ChevronRight className="rtl-flip" strokeWidth={2.4} aria-hidden="true" />
-        </button>
-      </div>
 
       {/* Annonce discrète du véhicule actif. */}
       <p className="fleet-rail-live" aria-live="polite">

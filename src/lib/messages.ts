@@ -777,6 +777,8 @@ export interface Dictionary {
     callNumber: string;
     removeFilter: string;
     vehicleN: string;
+    /** « Véhicule {n} sur {total} » — annonce de la progression du carrousel. */
+    vehicleNOf: string;
     specs: string;
     vehicleAlt: string;
     logoAlt: string;
@@ -1791,6 +1793,7 @@ export const fr: Dictionary = {
     callNumber: "Appeler {phone}",
     removeFilter: "{label} — retirer",
     vehicleN: "Véhicule {n}",
+    vehicleNOf: "Véhicule {n} sur {total}",
     specs: "Caractéristiques",
     vehicleAlt: "{name} — location {category} Ahmed Red Cars",
     logoAlt: "Ahmed Red Cars — logo voiture rouge",
@@ -2846,6 +2849,7 @@ export const ar: Dictionary = {
     callNumber: "اتصل بالرقم {phone}",
     removeFilter: "إزالة الفلتر: {label}",
     vehicleN: "السيارة {n}",
+    vehicleNOf: "السيارة {n} من {total}",
     specs: "المواصفات",
     vehicleAlt: "{name} — كراء سيارة {category} لدى Ahmed Red Cars",
     logoAlt: "Ahmed Red Cars — شعار سيارة حمراء",
