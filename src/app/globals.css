@@ -5384,7 +5384,7 @@ textarea.pro-field {
 .atouts-card--photo {
   background-color: var(--color-ink);
 }
-/* Zone média (photo de base + vidéo par-dessus sur mobile) : le ratio
+/* Zone média : la photo est identique sur mobile et desktop. Le ratio
    vertical vit ici — la bande du titre est un bloc distinct, EN DESSOUS. */
 .atouts-card__media {
   position: relative;
@@ -5401,13 +5401,9 @@ textarea.pro-field {
   object-position: center;
 }
 /* Mobile (< 768 px) : zone média 1/1 (ratio --atouts-photo-ratio,
-   réservé dès le rendu serveur → aucun CLS). La photo reste la couche
-   de base ; la vidéo (atouts-fleet-video.tsx) la recouvre quand elle
-   joue. Desktop inchangé. */
+   réservé dès le rendu serveur → aucun CLS). Le cadrage centré conserve
+   les voitures au centre du cadre carré. Desktop inchangé. */
 .atouts-card--photo {
-  /* Cadrage carré : avec object-position: center 70 % sur la vidéo,
-     la voiture, le logo et la phrase incrustés restent visibles — et le
-     bas du plan n'est plus coupé droit à l'arête de la zone titre. */
   --atouts-photo-ratio: 1 / 1;
 }
 @media (max-width: 767px) {
@@ -5419,35 +5415,10 @@ textarea.pro-field {
     object-position: 50% 50%;
   }
 }
-.atouts-card__video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Cadrage 1/1 : ancre à 70 % de la hauteur du plan — voiture, logo et
-     phrase incrustés visibles ; le bas de la vidéo n'est plus coupé
-     droit à l'arête de la zone titre. */
-  object-position: center 70%;
-  /* Aucune opacity/filter/blend sur la balise : la vidéo, une fois affichée,
-     est pleine densité — le logo incrusté garde son blanc net. C'est la
-     `visibility` (pas l'opacité) qui la fait apparaître à `playing` : avant,
-     la photo de base reste visible ; aucune image noire ni fondu. */
-  visibility: hidden;
-  pointer-events: none;
-}
-.atouts-card__video[data-visible="true"] {
-  visibility: visible;
-}
-@media (min-width: 768px) {
-  .atouts-card__video {
-    display: none;
-  }
-}
 /* UN SEUL CONTENEUR (la carte, arrondie aux 4 coins + overflow:hidden) :
-   la vidéo en 1/1, puis la zone titre en dessous. Fond de la zone titre :
+   la photo en 1/1, puis la zone titre en dessous. Fond de la zone titre :
    #141414 — légèrement plus clair que l'encre, plus sombre que la page.
-   Le titre ne recouvre pas la vidéo : pleine luminosité, aucun dégradé. */
+   Le titre ne recouvre pas la photo : pleine luminosité, aucun dégradé. */
 .atouts-card__band {
   flex: none;
   background-color: #141414;
