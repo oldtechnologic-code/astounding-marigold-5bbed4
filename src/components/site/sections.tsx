@@ -89,7 +89,6 @@ import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FleetFocusCarousel } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
-import { AtoutsFleetVideo } from "@/components/site/atouts-fleet-video";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
@@ -1863,26 +1862,24 @@ export function AtoutsSection({
               aria-label={t.atouts.cardFleet.aria}
               className="atouts-card atouts-card--photo"
             >
-              {/* Zone média : photo de base, vidéo par-dessus (mobile,
-                  montée après hydratation). PLEINE LUMINOSITÉ — aucun
-                  overlay, aucun dégradé : le logo incrusté reste net. */}
+              {/* Zone média : la même photo de flotte sur mobile et desktop,
+                  en pleine luminosité, sans overlay ni dégradé. */}
               <div className="atouts-card__media">
                 {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
                 <img
                   src="/images/atouts-flotte-4-voitures-1200.webp"
                   srcSet="/images/atouts-flotte-4-voitures-640.webp 640w, /images/atouts-flotte-4-voitures-1200.webp 1200w"
                   sizes="(min-width: 900px) 480px, calc(100vw - 32px)"
-                  alt=""
+                  alt={t.atouts.cardFleet.imgAlt}
                   width={1200}
                   height={900}
                   loading="lazy"
                   decoding="async"
                   className="atouts-card__img"
                 />
-                <AtoutsFleetVideo />
               </div>
-              {/* Bande quasi noire collée SOUS la vidéo, dans la même
-                  carte aux coins arrondis : le titre ne recouvre plus
+              {/* Bande quasi noire collée SOUS la photo, dans la même
+                  carte aux coins arrondis : le titre ne recouvre pas
                   l'image. */}
               <div className="atouts-card__band">
                 <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
