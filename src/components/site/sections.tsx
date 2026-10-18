@@ -316,8 +316,9 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 // Carrousel à FOCUS CENTRAL (fleet-focus-carousel.tsx) : le véhicule actif
 // est au centre, en grand ; ses voisins, réduits et estompés, débordent de
 // part et d'autre et invitent au geste. Piste à défilement NATIF +
-// scroll-snap : le glissement au doigt reste la commande première, flèches
-// et pastilles l'assistent. Aucune avance automatique.
+// scroll-snap : le glissement au doigt reste la commande première, les
+// flèches de l'en-tête et la ligne de progression l'assistent. Aucune
+// avance automatique.
 // Les données des véhicules, les prix, les traductions et les destinations
 // de réservation sont inchangés : seule la mise en scène change.
 // ============================================================
@@ -366,11 +367,21 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
           </div>
         )}
 
-        {/* « Voir toute la flotte » : retiré du haut de la section, il
-            passe sous la pagination — pleine largeur, même style outline. */}
-        <Link href="/vehicules" className="fleet-section__all fleet-section__all-cta btn-secondary">
+        {/* « Voir toute la flotte » : retiré du haut de la section, il passe
+            sous la progression du carrousel — pleine largeur du conteneur,
+            en PILULE blanche cerclée d'un filet, texte encre + flèche fine
+            (`.fleet-all-pill`, premium-v2.css). Ce style ne vaut QUE pour
+            ce bouton : `.btn-secondary` (buttons.css) reste la variante
+            partagée du site, et le CTA homonyme de la section « Vos trajets
+            en famille » (family-journeys.tsx) n'est pas touché. */}
+        <Link href="/vehicules" className="fleet-section__all fleet-section__all-cta fleet-all-pill">
           {t.home.allFleet}
-          <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} />
+          <ArrowRight
+            className="fleet-all-pill__arrow"
+            size={18}
+            strokeWidth={1.5}
+            aria-hidden="true"
+          />
         </Link>
       </div>
     </section>

@@ -193,7 +193,7 @@ footer a:hover { color: var(--color-ink); }
 .fleet-section { background: #fff; }
 /* Le filet d'encre de 56 px et la bordure basse ont cédé la place à
    l'en-tête de piste du carrousel à focus central (« Nos véhicules » +
-   compteur + filet 1 px, fleet-focus.css). */
+   les deux flèches rondes + filet 1 px, fleet-focus.css). */
 .fleet-head {
   display: flex; flex-direction: column; gap: 14px;
   /* Espace resserré sous le titre : le bouton « Voir toute la flotte »
@@ -210,10 +210,13 @@ footer a:hover { color: var(--color-ink); }
 .fleet-section .fleet-head__desc {
   margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: var(--text-muted-on-light);
 }
-/* « Voir toute la flotte » : sous la pagination, pleine largeur du
-   conteneur de la section — la mise en page seulement ; la matière et
-   la variante (contour) viennent de `.btn-secondary` (buttons.css).
-   C'est lui qui porte l'écart avec la section suivante (64 px à partir
+/* « Voir toute la flotte » : sous la progression du carrousel, pleine
+   largeur du conteneur de la section. Cette classe ne pose QUE la mise en
+   page — elle est partagée avec le CTA homonyme de la section « Vos
+   trajets en famille » (family-journeys.tsx), qui reste en
+   `.btn-secondary` (buttons.css). La matière de la pilule vient de
+   `.fleet-all-pill` ci-dessous, posée sur le bouton du carrousel SEUL.
+   C'est elle qui porte l'écart avec la section suivante (40 px à partir
    de 640 px, le padding bas de la section étant neutralisé). */
 .fleet-section__all-cta {
   width: 100%;
@@ -225,6 +228,85 @@ footer a:hover { color: var(--color-ink); }
   /* 40 px (et non 64) : la section « Voiture du mois » suit directement,
      le flux doit rester continu (sa marge haute est nulle). */
   .fleet-section__all-cta { margin-block: 18px 40px; }
+}
+
+/* ---------- « Voir toute la flotte » : pilule blanche, flèche fine ----------
+   Même registre que le bouton « Get Starter → » de la référence : pilule
+   (rayon 999 px) de 48 px, pleine largeur du conteneur, fond blanc, texte
+   encre 16 px / 500 sans majuscules ni crénage, flèche très fine (SVG
+   18 px, trait 1,5 px, extrémités arrondies) à 10 px du texte — le groupe
+   texte + flèche centré d'un bloc.
+   Le fond de la section étant blanc, le bouton n'existe que par son
+   filet (1 px, navy 14 %) et son ombre très légère : sans eux il
+   disparaîtrait dans la page.
+   Portée : CETTE classe uniquement. `.btn-secondary` reste la variante
+   partagée du site, inchangée. */
+.fleet-all-pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  inline-size: 100%;
+  block-size: 48px;
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: 20px;
+  border: 1px solid rgba(15, 27, 45, 0.14);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.05);
+  color: #0a0a0a;
+  font-family: var(--font-sans, inherit);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease;
+}
+.fleet-all-pill__arrow {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+  transition: transform 150ms ease;
+}
+/* RTL : la flexion place déjà la flèche À GAUCHE du texte ; le miroir la
+   fait pointer vers la gauche. Pas de `.rtl-flip` ici — la règle
+   `transform` de l'appui prendrait le pas sur le miroir : le décalage de
+   3 px est composé DANS `scaleX(-1)`, il part donc vers la gauche (sens
+   de la progression en arabe). */
+[dir="rtl"] .fleet-all-pill__arrow { transform: scaleX(-1); }
+/* Appui : fond #F4F4F2 (150 ms) et la flèche avance de 3 px. */
+.fleet-all-pill:active { background: #f4f4f2; }
+.fleet-all-pill:active .fleet-all-pill__arrow { transform: translateX(3px); }
+[dir="rtl"] .fleet-all-pill:active .fleet-all-pill__arrow {
+  transform: scaleX(-1) translateX(3px);
+}
+/* Même retour au survol, uniquement au pointeur fin : sans lui le bouton
+   resterait muet au curseur sur ordinateur. */
+@media (hover: hover) and (pointer: fine) {
+  .fleet-all-pill:hover { background: #f4f4f2; }
+  .fleet-all-pill:hover .fleet-all-pill__arrow { transform: translateX(3px); }
+  [dir="rtl"] .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: scaleX(-1) translateX(3px);
+  }
+}
+/* Focus clavier : anneau bleu nuit de 2 px, décalé de 2 px. Le rayon est
+   réaffirmé — le focus global de premium.css pose `border-radius: 8px`. */
+.fleet-all-pill:focus-visible {
+  border-radius: 999px;
+  outline: 2px solid var(--surface-navy);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fleet-all-pill,
+  .fleet-all-pill__arrow { transition: none !important; }
 }
 
 /* ============================================================

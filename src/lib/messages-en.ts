@@ -875,6 +875,7 @@ export const en: Dictionary = {
     callNumber: "Call {phone}",
     removeFilter: "{label} — remove",
     vehicleN: "Vehicle {n}",
+    vehicleNOf: "Vehicle {n} of {total}",
     specs: "Specifications",
     vehicleAlt: "{name} — {category} rental, Ahmed Red Cars",
     logoAlt: "Ahmed Red Cars — red car logo",
