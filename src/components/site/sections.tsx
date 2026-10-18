@@ -1862,8 +1862,13 @@ export function AtoutsSection({
               aria-label={t.atouts.cardFleet.aria}
               className="atouts-card atouts-card--photo"
             >
-              {/* Zone média : la même photo de flotte sur mobile et desktop,
-                  en pleine luminosité, sans overlay ni dégradé. */}
+              {/* L'icône est affichée sur mobile comme sur les cartes voisines.
+                  Le lien reste celui de la carte entière vers la flotte. */}
+              <span className="atouts-card__pill atouts-card__photo-pill" aria-hidden="true">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
+              </span>
+              {/* Photo avec cadrage plein cadre ; en mobile, la zone média
+                  occupe toute la carte, sous l'icône et le titre. */}
               <div className="atouts-card__media">
                 {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
                 <img

@@ -5438,6 +5438,62 @@ textarea.pro-field {
     padding: 20px;
   }
 }
+.atouts-card__photo-pill {
+  display: none;
+}
+@media (max-width: 767px) {
+  /* La photo devient le fond de la même carte de 240 px que la rouge.
+     Titre et pastille reprennent exactement son padding de 16 px. */
+  .atouts-card--photo {
+    min-height: 240px;
+    padding: 16px;
+    background-color: var(--color-ink);
+  }
+  .atouts-card--photo .atouts-card__media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    min-height: 0;
+  }
+  .atouts-card--photo .atouts-card__img {
+    object-position: 50% 60%;
+  }
+  .atouts-card--photo .atouts-card__media::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.75) 0%,
+      rgba(0, 0, 0, 0.22) 30%,
+      transparent 52%
+    );
+    pointer-events: none;
+  }
+  .atouts-card--photo .atouts-card__band {
+    display: none;
+  }
+  .atouts-card__photo-pill {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 16px;
+    inset-inline-start: 16px;
+    display: inline-flex;
+  }
+  .atouts-card--photo .atouts-card__caption {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: 16px;
+    inset-inline-start: 16px;
+    max-width: calc(100% - 32px);
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: start;
+  }
+}
 
 /* Carte 2 — rouge : pastille blanche fléchée en haut (côté
    logique « start » : gauche en FR, droite en AR), texte en bas. */
