@@ -2851,10 +2851,14 @@
   /* 8. Boutons & Actions interactives */
   [dir="rtl"] .btn-satin,
   [dir="rtl"] .btn-luxe,
-  [dir="rtl"] button,
-  [dir="rtl"] .arc-config__cta {
+  [dir="rtl"] button {
     font-family: var(--font-arabic);
     letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .arc-config__cta {
+    font-family: var(--arc-config-control-font-family);
+    letter-spacing: 0 !important;
+    text-transform: none;
   }
 
   /* 9. Navigation */
@@ -2930,14 +2934,15 @@
   [dir="rtl"] .arc-group__label {
     font-size: 12px;
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: var(--arc-config-control-font-weight);
     letter-spacing: 0 !important;
     text-transform: none;
   }
   [dir="rtl"] .arc-option {
+    font-family: var(--arc-config-control-font-family, var(--font-arabic));
     font-size: 13.5px;
     line-height: 1.35;
-    font-weight: 600;
+    font-weight: var(--arc-config-control-font-weight, 600);
     letter-spacing: 0 !important;
   }
   @media (min-width: 560px) {
@@ -2962,7 +2967,7 @@
   [dir="rtl"] .arc-config__cta {
     font-size: 15.5px;
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: var(--arc-config-control-font-weight);
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-results__label {
@@ -3777,6 +3782,11 @@
    choix est une pastille qui ne s'éclaire au bordeaux QUE lorsqu'elle
    est retenue. */
 .arc-config {
+  /* Une seule famille et une seule graisse pour les libellés des cartes
+     et le CTA. 500 garde un trait lisible sur blanc comme sur l'encre ;
+     --font-sans résout Inter en FR/EN et Tajawal en arabe. */
+  --arc-config-control-font-family: var(--font-sans, inherit);
+  --arc-config-control-font-weight: 500;
   position: relative;
   display: grid;
   gap: 1.1rem;
@@ -3884,7 +3894,7 @@
 }
 .arc-group__label {
   min-width: 0;
-  font: 700 10px/1.2 var(--font-sans, inherit);
+  font: var(--arc-config-control-font-weight) 10px/1.2 var(--arc-config-control-font-family);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-foreground);
@@ -4008,6 +4018,9 @@
    coche `--surface-navy` dessus (8,05:1). Contrastes vérifiés
    ≥ 4,5:1 sur leurs fonds. --- */
 .arc-config__groups .arc-option {
+  font-family: var(--arc-config-control-font-family);
+  font-weight: var(--arc-config-control-font-weight);
+  letter-spacing: 0;
   min-height: 48px;
   border-radius: 16px;
   border-color: rgba(11, 11, 15, 0.12);
@@ -4153,15 +4166,14 @@
 }
 /* LE CTA « Voir ma recommandation » — style « premium sobre », propre à
    CE bouton (il ne porte plus `.btn-primary` : aucun autre bouton du site
-   n'est touché). Pilule bleu nuit, texte blanc en majuscules (CSS seul —
-   les traductions sont inchangées), flèche ambré fine SANS rond ni fond.
-   Mêmes règles à tout écran : seule la largeur reprend le régime actuel
-   (pleine largeur sous 480 px, `min-width: 16rem` au-delà).
-   En RTL, `.rtl-flip` (utilities) miroite déjà la flèche ; le glissement
-   passe par la propriété `translate`, qui se compose avec ce miroir sans
-   l'écraser — il suffit d'en inverser le signe. L'arabe garde ses règles
-   typographiques propres (couche utilities : ni letter-spacing ni graisse
-   légère), l'uppercase y est sans effet sur le script. */
+   n'est touché). Pilule bleu nuit, texte blanc en majuscules en FR/EN (CSS
+   seul — les traductions sont inchangées), flèche ambrée fine SANS rond ni
+   fond. Mêmes règles à tout écran : seule la largeur reprend le régime
+   actuel (pleine largeur sous 480 px, `min-width: 16rem` au-delà).
+   Le bouton, les titres des groupes et leurs options partagent la famille
+   et la graisse définies sur `.arc-config`. En RTL, `.rtl-flip` miroite déjà
+   la flèche ; le glissement utilise `translate` sans écraser ce miroir,
+   tandis que le tracking et la transformation du CTA sont neutralisés. */
 .arc-config__cta {
   display: inline-flex;
   align-items: center;
@@ -4175,7 +4187,7 @@
   border-radius: 9999px;
   background: var(--surface-navy);
   color: #ffffff;
-  font: 400 14px/1.2 var(--font-sans, inherit);
+  font: var(--arc-config-control-font-weight) 14px/1.2 var(--arc-config-control-font-family);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: center;
