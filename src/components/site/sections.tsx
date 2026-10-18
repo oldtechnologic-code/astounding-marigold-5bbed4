@@ -1386,14 +1386,18 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                 );
               })}
             </ul>
+            {/* Style « premium sobre » porté par `.arc-config__cta` seul
+                (globals.css) : ce CTA ne passe volontairement PAS par
+                `.btn-primary`, dont la géométrie est celle des autres
+                boutons du site — ceux-ci restent inchangés. */}
             <button
               type="button"
-              className="arc-config__cta btn-primary"
+              className="arc-config__cta"
               onClick={choose}
               aria-controls="arc-advisor-results"
             >
               {t.travelAdvisor.cta}
-              <ArrowRight className="rtl-flip" size={16} strokeWidth={2.2} aria-hidden="true" />
+              <ArrowRight className="rtl-flip" size={16} strokeWidth={1.5} aria-hidden="true" />
             </button>
           </div>
 

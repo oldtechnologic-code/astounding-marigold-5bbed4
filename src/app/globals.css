@@ -276,6 +276,14 @@
      tous les gestes fins (cartes, liserés, médailles). Sortie douce,
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
      démarre nettement puis se pose longuement. */
+  /* CTA « Voir ma recommandation » (conseiller voyage, sections.tsx) —
+     les deux seules couleurs de son style « premium sobre », définies une
+     fois pour être réutilisables : bleu nuit de surface et accent ambré.
+     Contrastes calculés : blanc sur bleu nuit 17,28:1 (AAA), ambré sur
+     bleu nuit 8,05:1, bleu nuit sur ambré 8,05:1 (coche des choix). */
+  --surface-navy: #0f1b2d;
+  --surface-navy-hover: #1a2c44; /* survol : blanc dessus 14,12:1 */
+  --accent-amber: #f59e0b;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
@@ -3955,12 +3963,12 @@
   outline-offset: 2px;
 }
 
-/* --- ACCENTUATION NOIR / ROUGE / OR — configurateur UNIQUEMENT. ---
+/* --- ACCENTUATION NOIR / AMBRÉ — configurateur UNIQUEMENT. ---
    La pastille `.arc-option` est une primitive PARTAGÉE avec les facettes
    de la page « Nos véhicules » : chaque règle ci-dessous est scopingée à
    `.arc-config__groups` (le configurateur) pour laisser les facettes en
-   l'état. Rouge #e11d2e : non défini comme token du site (la charte porte
-   le bordeaux #8B1224), valeur littérale de la spec. Contrastes vérifiés
+   l'état. Seule la coche change de couleur : fond `--accent-amber`,
+   coche `--surface-navy` dessus (8,05:1). Contrastes vérifiés
    ≥ 4,5:1 sur leurs fonds. --- */
 .arc-config__groups .arc-option {
   min-height: 48px;
@@ -3987,18 +3995,19 @@
 .arc-config__groups .arc-option.is-selected .arc-option__icon {
   color: #ffffff;
 }
-/* La coche : un rond rouge de 20 px (rayon 10) portant une coche blanche
-   de 3 px, à l'extrémité en ligne — droite en LTR, gauche en RTL
-   (margin-inline-start:auto héritée de la base). L'ancienne coupure de
-   visibilité à 400 px est levée ici : la coche est l'état, elle reste
-   lisible à toute largeur du configurateur. */
+/* La coche : un rond ambré de 20 px (rayon 10) portant une coche bleu
+   nuit de 3 px (8,05:1 sur l'ambré), à l'extrémité en ligne — droite en
+   LTR, gauche en RTL (margin-inline-start:auto héritée de la base).
+   Forme et taille inchangées. L'ancienne coupure de visibilité à 400 px
+   est levée ici : la coche est l'état, elle reste lisible à toute
+   largeur du configurateur. */
 .arc-config__groups .arc-option__check {
   display: block;
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #e11d2e;
-  color: #ffffff;
+  background: var(--accent-amber);
+  color: var(--surface-navy);
   stroke-width: 3.6; /* → 3 px rendus : viewBox 24 dans un rond de 20 px */
 }
 @media (hover: hover) and (pointer: fine) {
@@ -4023,7 +4032,7 @@
   transition: transform 0s;
 }
 .arc-config__groups .arc-option:focus-visible {
-  outline: 2px solid #e11d2e;
+  outline: 2px solid var(--surface-navy);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4087,9 +4096,9 @@
   text-transform: uppercase;
   color: #6b6b73;
 }
-/* Petit point rouge de 6 px entre le libellé gris et la valeur :
+/* Petit point ambré de 6 px entre le libellé gris et la valeur :
    pseudo-élément (aucun changement de DOM), centré verticalement sur le
-   texte, hors flux de la largeur du libellé. */
+   texte, hors flux de la largeur du libellé. Forme et taille inchangées. */
 .arc-criteria__key::after {
   content: "";
   display: inline-block;
@@ -4097,7 +4106,7 @@
   height: 6px;
   margin-inline-start: 0.2rem;
   border-radius: 50%;
-  background: #e11d2e;
+  background: var(--accent-amber);
   vertical-align: middle;
 }
 .arc-criteria__value {
@@ -4105,23 +4114,41 @@
   letter-spacing: -0.01em;
   color: #0b0b0f;
 }
+/* LE CTA « Voir ma recommandation » — style « premium sobre », propre à
+   CE bouton (il ne porte plus `.btn-primary` : aucun autre bouton du site
+   n'est touché). Pilule bleu nuit, texte blanc en majuscules (CSS seul —
+   les traductions sont inchangées), flèche ambré fine SANS rond ni fond.
+   Mêmes règles à tout écran : seule la largeur reprend le régime actuel
+   (pleine largeur sous 480 px, `min-width: 16rem` au-delà).
+   En RTL, `.rtl-flip` (utilities) miroite déjà la flèche ; le glissement
+   passe par la propriété `translate`, qui se compose avec ce miroir sans
+   l'écraser — il suffit d'en inverser le signe. L'arabe garde ses règles
+   typographiques propres (couche utilities : ni letter-spacing ni graisse
+   légère), l'uppercase y est sans effet sur le script. */
 .arc-config__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: 12px;
   width: 100%;
-  min-height: 50px;
+  min-height: 52px;
   margin-top: 0.85rem;
   padding-inline: 1.4rem;
   border: 0;
-  border-radius: 999px;
-  color: #fff;
-  font: 700 14.5px/1 var(--font-sans, inherit);
-  letter-spacing: -0.01em;
+  border-radius: 9999px;
+  background: var(--surface-navy);
+  color: #ffffff;
+  font: 400 14px/1.2 var(--font-sans, inherit);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: 0 12px 32px rgba(15, 27, 45, 0.25);
   cursor: pointer;
-  /* Le satin bordeaux vient de `.btn-satin` (globals.css) : ici, seuls
-     la largeur et le rythme sont décidés — jamais la couleur. */
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.12s ease;
 }
 @media (min-width: 480px) {
   .arc-config__cta {
@@ -4129,29 +4156,77 @@
     min-width: 16rem;
   }
 }
-/* La flèche dans son rond rouge de 32 px (flèche blanche) — le reste du
-   bouton (noir, forme, largeur) reste piloté par `.btn-primary`. */
+/* Petit écran : 13 px (dans la fourchette 13–15 px du style) pour que le
+   libellé le plus long (« VOIR MA RECOMMANDATION », 230 px à 14 px)
+   tienne sur UNE ligne avec sa flèche dès 360 px — même pilule, mêmes
+   couleurs, seul le corps descend d'un cran. En dessous (~320 px), le
+   libellé peut passer à la ligne, toujours centré, sans débordement. */
+@media (max-width: 479px) {
+  .arc-config__cta {
+    font-size: 13px;
+  }
+}
+/* La flèche : trait fin (1,5 px, posé aussi côté composant), ambré sur
+   bleu nuit (8,05:1) — aucun badge, aucun fond derrière elle. */
 .arc-config__cta svg {
   flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: #e11d2e;
-  color: #ffffff;
-  transition: transform 0.22s var(--ease-soft);
+  width: 16px;
+  height: 16px;
+  border-radius: 0;
+  background: transparent;
+  color: var(--accent-amber);
+  stroke-width: 1.5;
+  transition: translate 0.2s ease;
 }
 @media (hover: hover) and (pointer: fine) {
+  .arc-config__cta:hover {
+    background: var(--surface-navy-hover);
+  }
   .arc-config__cta:hover svg {
-    transform: translateX(3px);
+    translate: 4px 0;
   }
   [dir="rtl"] .arc-config__cta:hover svg {
-    transform: translateX(-3px);
+    translate: -4px 0;
   }
 }
-.arc-config__decision .arc-config__cta:focus-visible {
-  outline: 2px solid #e11d2e;
-  outline-offset: 2px;
+/* Focus clavier : même glissement que le survol, fond éclairci, et un
+   anneau franc — contour bleu nuit (17,28:1 sur le fond clair de la
+   section ; l'ambré seul n'y ferait que 2,15:1) doublé d'un halo ambré
+   diffus. */
+.arc-config__cta:focus-visible {
+  background: var(--surface-navy-hover);
+  outline: 2px solid var(--surface-navy);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent-amber) 35%, transparent),
+    0 12px 32px rgba(15, 27, 45, 0.25);
+}
+.arc-config__cta:focus-visible svg {
+  translate: 4px 0;
+}
+[dir="rtl"] .arc-config__cta:focus-visible svg {
+  translate: -4px 0;
+}
+/* Appui : léger enfoncement, ombre resserrée. */
+.arc-config__cta:active {
+  background: var(--surface-navy-hover);
+  transform: translateY(1px);
+  box-shadow: 0 6px 16px rgba(15, 27, 45, 0.22);
+}
+/* État désactivé (aucun usage actuel) : même pilule, simplement éteinte. */
+.arc-config__cta:disabled {
+  opacity: 0.5;
   box-shadow: none;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: reduce) {
+  .arc-config__cta,
+  .arc-config__cta svg {
+    transition: none;
+  }
+  .arc-config__cta:active {
+    transform: none;
+  }
 }
 
 /* --- 4 · CHOISIR -------------------------------------------
