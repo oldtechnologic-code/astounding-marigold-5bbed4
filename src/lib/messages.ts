@@ -964,7 +964,7 @@ export const fr: Dictionary = {
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
-    slide1Alt: "Coupé sportif rouge vu de face dans un studio sombre",
+    slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
     comingSoon: {
       kicker: "Nouvel arrivage cet hiver",
       title: "Coming soon",
@@ -2045,7 +2045,7 @@ export const ar: Dictionary = {
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
-    slide1Alt: "سيارة كوبيه رياضية حمراء من الأمام في استوديو مظلم",
+    slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",
     comingSoon: {
       kicker: "وصول جديد هذا الشتاء",
       title: "قريباً",

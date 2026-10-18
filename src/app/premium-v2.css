@@ -373,9 +373,11 @@ footer a:hover { color: var(--color-ink); }
 /* Mobile : à 56 % 50 % la calandre et le phare droit sortent du cadre
    (photo paysage dans un héros portrait) ; 70 % 50 % les garde entiers. */
 .hero-s1__img { object-position: 70% 50%; opacity: 1; }
-/* < 640 px : variante portrait dédiée (coupé vu de face, déjà centré). */
+/* < 640 px : variante portrait dédiée (Genesis 9:16 : la voiture occupe
+   la bande 43–66 % de la photo ; 55 % la garde hors du titre et du
+   bloc prix + boutons, sur petit comme grand téléphone). */
 @media not all and (min-width: 640px) {
-  .hero-s1__img { object-position: 50% 50%; }
+  .hero-s1__img { object-position: 50% 55%; }
 }
 .hero-slider[data-first-slide="true"] .hero-slider__overlay { opacity: 0; }
 .hero-s1__shade {
