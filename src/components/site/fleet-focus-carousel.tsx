@@ -135,6 +135,43 @@ function dotLabel(t: Dictionary, index: number): string {
   return fill(t.a11y.vehicleN, { n: index + 1 });
 }
 
+type VehicleSpecItem = {
+  key: "trans" | "seats" | "fuel";
+  Icon: typeof Gauge;
+  label: string;
+};
+
+/**
+ * Caractéristiques d'un véhicule dans l'ordre transmission · places · carburant,
+ * traduites via `specLabels(locale)`. Si une donnée est absente ou vide, elle est
+ * omise afin de ne jamais afficher de pastille vide.
+ */
+function buildVehicleSpecs(
+  vehicle: Pick<PublicVehicle, "transmission" | "seats" | "fuelType">,
+  labels: ReturnType<typeof specLabels>,
+): VehicleSpecItem[] {
+  const items: VehicleSpecItem[] = [];
+  const transRaw = typeof vehicle.transmission === "string" ? vehicle.transmission.trim() : "";
+  if (transRaw) {
+    const transLabel = labels.trans(transRaw).trim();
+    if (transLabel) items.push({ key: "trans", Icon: Gauge, label: transLabel });
+  }
+  const seatsCount =
+    typeof vehicle.seats === "number" && Number.isFinite(vehicle.seats) && vehicle.seats > 0
+      ? vehicle.seats
+      : 0;
+  if (seatsCount > 0) {
+    const seatsLabel = labels.seats(seatsCount).trim();
+    if (seatsLabel) items.push({ key: "seats", Icon: Users, label: seatsLabel });
+  }
+  const fuelRaw = typeof vehicle.fuelType === "string" ? vehicle.fuelType.trim() : "";
+  if (fuelRaw) {
+    const fuelLabel = labels.fuel(fuelRaw).trim();
+    if (fuelLabel) items.push({ key: "fuel", Icon: Fuel, label: fuelLabel });
+  }
+  return items;
+}
+
 const FleetSlide = memo(function FleetSlide({
   vehicle,
   index,
@@ -152,10 +189,12 @@ const FleetSlide = memo(function FleetSlide({
   onCenter: (index: number) => void;
 }) {
   const { t, locale } = useI18n();
+  const labels = specLabels(locale);
   const [failed, setFailed] = useState(false);
   const isActive = state === "active";
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
   const hasPhoto = !!vehicle.imageUrl && !failed;
+  const specs = buildVehicleSpecs(vehicle, labels);
 
   return (
     <article
@@ -207,6 +246,21 @@ const FleetSlide = memo(function FleetSlide({
           <span className="fleet-slide__brand">{vehicle.brand}</span>
           <span className="fleet-slide__model">{vehicle.model}</span>
         </div>
+        {specs.length > 0 ? (
+          <ul className="fleet-slide__card-specs" lang={labels.lang} aria-label={t.a11y.specs}>
+            {specs.map(({ key, Icon, label }) => (
+              <li key={key} className="fleet-slide__card-spec-pill">
+                <Icon
+                  className="fleet-slide__card-spec-icon"
+                  size={13}
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+                <span className="fleet-slide__card-spec-label">{label}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
       </div>
     </article>
   );
@@ -418,20 +472,19 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
           discrète. */}
       {activeVehicle ? (
         <div className="fleet-slide__info">
-          <p className="fleet-slide__specs" lang={labels.lang}>
-            <span className="fleet-slide__spec-pill">
-              <Gauge className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-              {labels.trans(activeVehicle.transmission)}
-            </span>
-            <span className="fleet-slide__spec-pill">
-              <Users className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-              {labels.seats(activeVehicle.seats)}
-            </span>
-            <span className="fleet-slide__spec-pill">
-              <Fuel className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-              {labels.fuel(activeVehicle.fuelType)}
-            </span>
-          </p>
+          {(() => {
+            const activeSpecs = buildVehicleSpecs(activeVehicle, labels);
+            return activeSpecs.length > 0 ? (
+              <p className="fleet-slide__specs" lang={labels.lang}>
+                {activeSpecs.map(({ key, Icon, label }) => (
+                  <span key={key} className="fleet-slide__spec-pill">
+                    <Icon className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
+                    {label}
+                  </span>
+                ))}
+              </p>
+            ) : null;
+          })()}
           <div className="fleet-slide__buy">
             <p className="fleet-slide__price">
               <span className="fleet-slide__price-value tnum">
