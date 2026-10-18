@@ -204,6 +204,11 @@
   color: #ffffff;
   overflow-wrap: anywhere;
 }
+/* Pastilles de caractéristiques embarquées dans la photo :
+   affichées uniquement sur mobile (< 768 px). */
+.fleet-slide__card-specs {
+  display: none;
+}
 
 /* ---------- Bloc d'infos : le véhicule actif, pleine largeur de la
    section ----------
@@ -443,5 +448,116 @@
   .fleet-slide,
   .fleet-slide__cta {
     scroll-margin-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Pastilles (transmission, places, carburant) empilées verticalement
+     à l'intérieur de chaque carte en bas à l'opposé du titre (propriétés
+     logiques : bas-droite en LTR, bas-gauche en RTL). L'ancienne rangée
+     sous la carte est masquée sans doublon. */
+  .fleet-slide__scrim {
+    block-size: 58%;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.72) 0%,
+      rgba(0, 0, 0, 0.42) 48%,
+      rgba(0, 0, 0, 0) 100%
+    );
+  }
+  .fleet-slide__caption {
+    inset-inline-start: 12px;
+    inset-inline-end: auto;
+    inset-block-end: 12px;
+    max-inline-size: calc(100% - 134px);
+  }
+  .fleet-slide__brand {
+    font-size: 10.5px;
+    letter-spacing: 0.11em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fleet-slide__model {
+    font-size: clamp(21px, 5.8vw, 28px);
+    line-height: 1.05;
+    overflow-wrap: normal;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .fleet-slide__card-specs {
+    position: absolute;
+    inset-block-end: 12px;
+    inset-inline-end: 10px;
+    inset-inline-start: auto;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    pointer-events: none;
+  }
+  .fleet-slide__card-spec-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    block-size: 28px;
+    padding-inline: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.45);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: #ffffff;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0;
+    white-space: nowrap;
+    box-sizing: border-box;
+  }
+  .fleet-slide__card-spec-icon {
+    flex: none;
+    inline-size: 13px;
+    block-size: 13px;
+    color: #ffffff;
+  }
+  .fleet-slide__card-spec-label {
+    display: inline-block;
+    line-height: 1;
+  }
+  .fleet-focus .fleet-slide__specs {
+    display: none;
+  }
+}
+
+/* Petit écran mobile (320 à 360 px) : compacité renforcée pour éviter
+   tout chevauchement avec le titre ou la plaque d'immatriculation. */
+@media (width <= 360px) {
+  .fleet-slide__caption {
+    inset-inline-start: 10px;
+    inset-block-end: 10px;
+    max-inline-size: calc(100% - 130px);
+  }
+  .fleet-slide__model {
+    font-size: 21px;
+  }
+  .fleet-slide__card-specs {
+    inset-block-end: 10px;
+    inset-inline-end: 9px;
+    gap: 6px;
+  }
+  .fleet-slide__card-spec-pill {
+    block-size: 26px;
+    padding-inline: 8px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .fleet-slide__card-spec-icon {
+    inline-size: 12px;
+    block-size: 12px;
   }
 }
