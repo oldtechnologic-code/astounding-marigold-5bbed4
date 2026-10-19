@@ -1,0 +1,506 @@
+/* ============================================================
+   STEPPER « RÉSERVEZ EN 3 ÉTAPES » — styles propres, préfixés
+   `stepflow` (même convention que `showroom-`, `vdm-`, `atouts-`).
+   Chargé par le composant `process-stepper.tsx`.
+   ------------------------------------------------------------
+   RÉFÉRENCE : le composant « Stepper » de HorizonX, reproduit sur le
+   BLANC de la page au lieu de sa carte noire — les rôles sont donc
+   inversés, la géométrie et le geste sont conservés :
+     · un rail horizontal : trois cercles de 32 px, deux filets fins
+       (`flex: 1`) qui prennent toute la largeur du conteneur ;
+     · sous le rail, le titre et la courte description de l'étape
+       courante, alignés sur le début de la ligne (sous le 1er cercle) ;
+     · en bas, « Précédent » (texte seul, sans fond) au début et
+       « Continuer » (pilule d'encre = `.btn-primary` du site) à la fin.
+
+   COULEURS — les jetons du site priment dès qu'ils correspondent :
+     · l'encre `--color-ink` (#0A0A0A) tient le #0B0B0B de la référence
+       (écart d'un cran sur 255, invisible) : cercle en cours, filet
+       parcouru, pilule « Continuer » ;
+     · `--text-strong` (#0A0A0A) pour le titre, `--color-foreground-soft`
+       (#646462, gris de référence AA du site) pour la description — la
+       référence demandait #0B0B0B / #6B6B6B, mêmes rôles, mêmes tons ;
+     · les quatre neutres propres au stepper (à venir, numéro à venir,
+       terminé, filet à venir) n'ont pas d'équivalent dans la charte :
+       ils sont déclarés UNE fois ici, en variables locales.
+       Le numéro #8A8A8A sur #ECECEC (2,9:1) est décoratif : il vit
+       dans un cercle `aria-hidden`, et le même numéro est porté par le
+       nom accessible de l'étape (« Étape n : titre »).
+
+   MOUVEMENT — un seul geste, 450 ms, courbe `--ease-soft` du site
+   (cubic-bezier(0.22, 1, 0.36, 1), celle de la référence) : le filet se
+   remplit (scaleX 0→1, origine au début de la ligne), la puce sortante
+   coche avec un léger pop, la suivante s'allume (couleur + échelle,
+   300 ms), l'ancien texte sort pendant que le nouveau entre en fondu
+   croisé (24 px + flou 4 px). « Précédent » rejoue le même geste à
+   l'envers ; « Terminer » vide les filets et réinitialise les cercles.
+   Sous `prefers-reduced-motion` : il ne reste qu'un fondu.
+
+   RTL — propriétés logiques partout (`inline-size`, `margin-inline`,
+   `inset-inline`) ; seuls les sens de transformation (origine du filet,
+   course du texte) sont retournés par `[dir="rtl"]`. Les boutons
+   s'inversent tout seuls (flex + `margin-inline-start: auto`).
+   ============================================================ */
+
+.stepflow {
+  /* --- Mesures du composant : une seule valeur par rôle --- */
+  --step-dot: 32px;           /* cercle */
+  --step-pip: 8px;            /* point blanc de l'étape en cours */
+  --step-check: 15px;         /* coche de l'étape terminée */
+  --step-line: 2px;           /* filet */
+  --step-gap: 12px;           /* cercle ↔ filet */
+  --step-motion: 450ms;       /* le geste complet (rail + texte) */
+  --step-motion-dot: 300ms;   /* couleur + échelle des cercles */
+  --step-ease: var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
+  --step-slide: 24px;         /* course du texte, entrée comme sortie */
+
+  /* --- Neutres propres au stepper (aucun équivalent dans la charte) --- */
+  --step-todo-bg: #ececec;    /* cercle à venir */
+  --step-todo-ink: #8a8a8a;   /* numéro à venir (décoratif, voir en-tête) */
+  --step-done-bg: #2b2b2b;    /* cercle terminé */
+  --step-line-idle: #d9d9d9;  /* filet à venir */
+}
+
+/* ------------------------------------------------------------------
+   1 · LE RAIL — trois cercles, deux filets, toute la largeur.
+   Chaque `<li>` porte son cercle PUIS son filet (sauf le dernier) :
+   les deux premiers nœuds prennent la place restante à parts égales
+   (`flex: 1 1 0`), le dernier se contente de son cercle — les filets
+   ont donc exactement la même longueur, du premier au dernier cercle.
+   ------------------------------------------------------------------ */
+.stepflow__rail {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepflow__node {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-inline-size: 0;
+}
+
+.stepflow__node[data-last="true"] {
+  flex: 0 0 auto;
+}
+
+/* --- Le cercle --- */
+.stepflow__dot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  inline-size: var(--step-dot);
+  block-size: var(--step-dot);
+  border-radius: 50%;
+  background-color: var(--step-todo-bg);
+  transition:
+    background-color var(--step-motion-dot) var(--step-ease),
+    transform var(--step-motion-dot) var(--step-ease);
+}
+
+/* Numéro, point blanc et coche occupent la MÊME case : ils se
+   remplacent sur place, sans jamais déplacer le cercle. */
+.stepflow__num,
+.stepflow__pip,
+.stepflow__check {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--step-motion-dot) var(--step-ease),
+    transform var(--step-motion-dot) var(--step-ease);
+}
+
+.stepflow__num {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--step-todo-ink);
+}
+
+.stepflow__pip {
+  inline-size: var(--step-pip);
+  block-size: var(--step-pip);
+  border-radius: 50%;
+  background-color: #ffffff;
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.stepflow__check {
+  inline-size: var(--step-check);
+  block-size: var(--step-check);
+  color: #ffffff;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+/* À VENIR — gris clair, numéro gris. */
+.stepflow__node[data-status="todo"] .stepflow__num {
+  opacity: 1;
+  transform: none;
+}
+
+/* EN COURS — encre pleine, point blanc, cercle légèrement plus grand. */
+.stepflow__node[data-status="current"] .stepflow__dot {
+  background-color: var(--color-ink);
+  transform: scale(1.1);
+}
+
+.stepflow__node[data-status="current"] .stepflow__num {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.stepflow__node[data-status="current"] .stepflow__pip {
+  opacity: 1;
+  transform: none;
+}
+
+/* TERMINÉ — graphite, coche blanche avec un léger pop à l'apparition. */
+.stepflow__node[data-status="done"] .stepflow__dot {
+  background-color: var(--step-done-bg);
+}
+
+.stepflow__node[data-status="done"] .stepflow__num {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.stepflow__node[data-status="done"] .stepflow__check {
+  opacity: 1;
+  transform: none;
+}
+
+/* Le pop de la coche : joué une seule fois, au moment où le cercle
+   devient « terminé » (l'animation n'existe que tant que l'état dure). */
+@keyframes stepflow-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stepflow__node[data-status="done"] .stepflow__check {
+    animation: stepflow-pop var(--step-motion-dot) var(--step-ease) both;
+  }
+}
+
+/* --- Le filet --- */
+.stepflow__line {
+  position: relative;
+  flex: 1 1 auto;
+  block-size: var(--step-line);
+  margin-inline-start: var(--step-gap);
+  border-radius: var(--radius-pill);
+  background-color: var(--step-line-idle);
+}
+
+/* Le parcours : une encre qui se déroule du début vers la fin de la
+   ligne. Même transition dans les deux sens — scaleX 1→0 avec la même
+   origine vide le filet « de droite à gauche », exactement l'inverse du
+   remplissage (retour arrière, et « Terminer » qui réinitialise). */
+.stepflow__fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0;
+  border-radius: inherit;
+  background-color: var(--color-ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--step-motion) var(--step-ease);
+}
+
+.stepflow__fill[data-filled="true"] {
+  transform: scaleX(1);
+}
+
+[dir="rtl"] .stepflow__fill {
+  transform-origin: right center;
+}
+
+/* ------------------------------------------------------------------
+   2 · LA COPIE — titre + description de l'étape courante.
+   Grille à UNE seule case : le gabarit invisible (les trois panneaux
+   empilés) donne à la zone la hauteur du texte le plus long, dans
+   toutes les langues ; le panneau courant et le panneau sortant
+   viennent se poser dessus. La hauteur ne dépend donc jamais de
+   l'étape affichée : aucun saut de mise en page, aucun nombre magique.
+   ------------------------------------------------------------------ */
+.stepflow__copy {
+  display: grid;
+  margin-block-start: 22px;
+  /* La course de 24 px ne doit jamais créer de scroll horizontal. */
+  overflow: hidden;
+}
+
+@supports (overflow: clip) {
+  .stepflow__copy {
+    overflow: clip;
+  }
+}
+
+.stepflow__sizer,
+.stepflow__panel {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+
+.stepflow__sizer {
+  display: grid;
+  visibility: hidden;
+}
+
+.stepflow__sizer .stepflow__panel {
+  grid-area: 1 / 1;
+}
+
+.stepflow__panel--out {
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.stepflow__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem); /* 20 → 24 px */
+  line-height: 1.25;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+  color: var(--text-strong);
+}
+
+.stepflow__desc {
+  margin: 8px 0 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--color-foreground-soft);
+  /* Deux à trois lignes maximum, quelle que soit la largeur. */
+  max-inline-size: 52ch;
+}
+
+/* Arabe : Tajawal (bascule globale `--font-heading` / `--font-sans`),
+   interligne plus généreux pour les diacritiques, mesure raccourcie. */
+[dir="rtl"] .stepflow__title {
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+[dir="rtl"] .stepflow__desc {
+  line-height: 1.8;
+  max-inline-size: 46ch;
+}
+
+/* --- Le geste du texte : fondu croisé, entrée et sortie simultanées ---
+   `--dx` porte le sens de la course ; il est retourné en RTL, où
+   l'étape suivante arrive du côté gauche. */
+@keyframes stepflow-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--dx, 24px));
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes stepflow-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(var(--dx, -24px));
+    filter: blur(4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stepflow__panel.is-in-fwd,
+  .stepflow__panel.is-in-back {
+    animation: stepflow-in var(--step-motion) var(--step-ease) both;
+  }
+
+  .stepflow__panel.is-out-fwd,
+  .stepflow__panel.is-out-back {
+    animation: stepflow-out var(--step-motion) var(--step-ease) both;
+  }
+
+  /* Vers l'avant : le nouveau vient de la fin de la ligne, l'ancien
+     sort du côté du début. Vers l'arrière : exactement l'inverse. */
+  .stepflow__panel.is-in-fwd,
+  .stepflow__panel.is-out-back {
+    --dx: var(--step-slide);
+  }
+
+  .stepflow__panel.is-in-back,
+  .stepflow__panel.is-out-fwd {
+    --dx: calc(-1 * var(--step-slide));
+  }
+
+  [dir="rtl"] .stepflow__panel.is-in-fwd,
+  [dir="rtl"] .stepflow__panel.is-out-back {
+    --dx: calc(-1 * var(--step-slide));
+  }
+
+  [dir="rtl"] .stepflow__panel.is-in-back,
+  [dir="rtl"] .stepflow__panel.is-out-fwd {
+    --dx: var(--step-slide);
+  }
+}
+
+/* ------------------------------------------------------------------
+   3 · LA NAVIGATION — « Précédent » sans fond, « Continuer » en pilule
+   d'encre (`.btn-primary`, le bouton « Réserver » du site : même
+   hauteur, même rayon, même graisse, même anneau de focus).
+   ------------------------------------------------------------------ */
+.stepflow__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 26px;
+}
+
+/* À l'étape 1, « Précédent » n'est pas rendu : le bouton principal
+   reste calé à la fin de la ligne (à droite en LTR, à gauche en RTL). */
+.stepflow__cta {
+  margin-inline-start: auto;
+}
+
+/* Bouton discret : la MÊME boîte que `.btn-primary` (hauteur, rayon,
+   graisse, corps de texte) — moins le fond et le filet. Changer
+   d'étape ne déplace donc rien dans la rangée. */
+.stepflow__ghost {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  block-size: var(--btn-h, 48px);
+  min-block-size: 44px;
+  padding-block: 0;
+  padding-inline: 18px;
+  border: var(--btn-border, 1px) solid transparent;
+  border-radius: var(--btn-radius, var(--radius-pill));
+  background: none;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--btn-font-size, var(--fs-16));
+  font-weight: var(--btn-weight, 500);
+  line-height: 1;
+  color: var(--text-strong);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stepflow__ghost:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.stepflow__ghost:active {
+  background-color: var(--color-surface-muted);
+}
+
+/* Même anneau de focus que partout ailleurs sur le site. */
+.stepflow__ghost:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------
+   TABLETTE & BUREAU — le rail garde toute la largeur du conteneur ;
+   seule la lecture s'aère (description au corps de texte du site,
+   écarts verticaux un peu plus larges).
+   ------------------------------------------------------------------ */
+@media (min-width: 640px) {
+  .stepflow__copy {
+    margin-block-start: 28px;
+  }
+
+  .stepflow__desc {
+    margin-block-start: 10px;
+    font-size: var(--fs-16);
+    line-height: 1.55;
+  }
+
+  .stepflow__nav {
+    margin-block-start: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .stepflow__copy {
+    margin-block-start: 32px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   MOUVEMENT RÉDUIT — l'information ne dépend jamais de l'animation :
+   le texte se contente d'un fondu, le rail et les cercles changent
+   d'état sans transition perceptible, la coche n'a plus de pop.
+   ------------------------------------------------------------------ */
+@keyframes stepflow-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stepflow-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepflow__panel.is-in-fwd,
+  .stepflow__panel.is-in-back {
+    animation: stepflow-fade-in 200ms ease both;
+  }
+
+  .stepflow__panel.is-out-fwd,
+  .stepflow__panel.is-out-back {
+    animation: stepflow-fade-out 200ms ease both;
+  }
+
+  .stepflow__fill,
+  .stepflow__dot,
+  .stepflow__num,
+  .stepflow__pip,
+  .stepflow__check {
+    transition-duration: 1ms;
+  }
+
+  .stepflow__node[data-status="done"] .stepflow__check {
+    animation: none;
+  }
+}

@@ -379,11 +379,38 @@ export interface Dictionary {
     /** Message WhatsApp pré-rempli ; {car} = nom de la voiture du mois. */
     whatsappMsg: string;
   };
+  /**
+   * Section « Réservez en 3 étapes » (accueil) — STEPPER HORIZONTAL
+   * INTERACTIF (référence HorizonX, inversée sur fond blanc).
+   *
+   * `steps` reste la source unique du contenu : TROIS étapes, un titre
+   * et une courte description chacune (le titre et la description de la
+   * section, `title` / `desc`, ne bougent pas). `stepper` porte tout ce
+   * que l'interaction ajoute : les deux boutons de navigation
+   * (« Précédent » discret / « Continuer » en pilule d'encre, qui
+   * devient « Terminer » sur la dernière étape et ramène à l'étape 1)
+   * et les textes accessibles (nom de la liste, nom d'une étape,
+   * annonce `aria-live` de la zone de texte).
+   */
   process: {
     eyebrow: string;
     title: string;
     desc: string;
     steps: { title: string; desc: string }[];
+    stepper: {
+      /** Bouton de gauche — masqué à l'étape 1. */
+      previous: string;
+      /** Bouton de droite — pilule pleine, étapes 1 et 2. */
+      next: string;
+      /** Même bouton, dernière étape : revient à l'étape 1. */
+      finish: string;
+      /** Nom accessible du `<ol>` du rail. */
+      listLabel: string;
+      /** Nom accessible d'une puce : {n} = numéro, {title} = titre de l'étape. */
+      stepLabel: string;
+      /** Annonce `aria-live` : {n} = étape, {total} = nombre d'étapes. */
+      live: string;
+    };
   };
   /**
    * Section « Atouts » (accueil, juste après « Réservez en 3 étapes ») :
@@ -1327,6 +1354,14 @@ export const fr: Dictionary = {
       { title: "Choisissez votre voiture", desc: "Le prix total TTC s'affiche immédiatement." },
       { title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
     ],
+    stepper: {
+      previous: "Précédent",
+      next: "Continuer",
+      finish: "Terminer",
+      listLabel: "Les étapes de la réservation",
+      stepLabel: "Étape {n} : {title}",
+      live: "Étape {n} sur {total}",
+    },
   },
   atouts: {
     title: "Des atouts qui font la différence",
@@ -2386,6 +2421,14 @@ export const ar: Dictionary = {
       { title: "اختر سيارتك", desc: "يظهر السعر الإجمالي شامل الضريبة فوراً." },
       { title: "أكّد وانطلق", desc: "أرسل بطاقة التعريف الوطنية أو جواز السفر ورخصة السياقة. نؤكد الحجز عبر واتساب." },
     ],
+    stepper: {
+      previous: "السابق",
+      next: "متابعة",
+      finish: "إنهاء",
+      listLabel: "خطوات الحجز",
+      stepLabel: "الخطوة {n}: {title}",
+      live: "الخطوة {n} من {total}",
+    },
   },
   atouts: {
     title: "مزايا تصنع الفرق",

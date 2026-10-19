@@ -68,7 +68,7 @@ import {
   Wallet,
   Zap,
 } from "lucide-react";
-import { advantages, bookingProcess } from "@/lib/content";
+import { advantages } from "@/lib/content";
 import { FleetSearchForm } from "@/components/site/fleet-search";
 import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
@@ -83,6 +83,8 @@ import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { HeroSlider } from "@/components/site/hero-slider";
 import { BookingCard } from "@/components/site/booking-card";
 import { Reveal, stagger } from "@/components/site/reveal";
+// Stepper horizontal interactif de la section « Réservez en 3 étapes ».
+import { ProcessStepper } from "@/components/site/process-stepper";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
@@ -1764,8 +1766,23 @@ export function ProSection({
 }
 
 // ============================================================
-// PROCESS — trois temps. Mobile : une ligne de fuite verticale
-// avec filet et marqueurs. Desktop : trois colonnes.
+// PROCESS — « Réservez en 3 étapes » : STEPPER HORIZONTAL
+// INTERACTIF (composant « Stepper » de HorizonX, inversé sur le blanc
+// de la page : éléments d'encre au lieu d'éléments blancs sur carte
+// noire). Le fond de la section reste `bg-background` — aucune carte,
+// aucun changement de fond — et le titre comme le sous-titre sont
+// inchangés.
+//
+// La timeline verticale (filet de fuite, points dorés, libellés
+// « 01 / 02 / 03 ») disparaît : le parcours se lit désormais sur un
+// rail de trois cercles reliés par deux filets, sous lequel glissent
+// le titre et la description de l'étape courante, puis les boutons
+// « Précédent » / « Continuer » (« Terminer » sur la dernière étape).
+// Le numéro d'étape vit DANS le cercle.
+//
+// Comportement, animations, RTL et accessibilité : tout est porté par
+// `process-stepper.tsx` + `process-stepper.css`. Cette fonction ne fait
+// que poser la section (chapeau + stepper), comme avant.
 // ============================================================
 export function ProcessSection() {
   const { t } = useI18n();
@@ -1779,32 +1796,9 @@ export function ProcessSection() {
           </div>
         </Reveal>
 
-        <ol className="process-steps section-gap sm:grid sm:grid-cols-3 sm:gap-x-8 lg:gap-8">
-          {t.process.steps.map((p, i) => (
-            <li
-              key={i}
-              className="process-step group relative border-s border-border pb-5 ps-6 last:pb-0 sm:border-s-0 sm:pb-0 sm:ps-0"
-            >
-              {/* Marqueur : sur la ligne de fuite verticale (mobile),
-                  à cheval sur le filet supérieur (desktop). */}
-              <span
-                className="absolute start-[-5px] top-[8px] h-2.5 w-2.5 rounded-full bg-gold ring-4 ring-background transition-transform duration-500 ease-out group-hover:scale-125 sm:start-0 sm:top-[-5px]"
-                aria-hidden="true"
-              />
-              <Reveal variant="line" delay={stagger(i)}>
-                <div className="sm:border-t sm:border-border sm:pt-4">
-                  <p className="tnum text-xs font-medium uppercase tracking-[0.2em] text-ink">
-                    {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
-                  </p>
-                  <h3 className="arc-block-title mt-1.5 text-foreground lg:mt-2">{p.title}</h3>
-                  <p className="mt-1.5 text-[12.5px] leading-[1.6] text-foreground-soft lg:pe-4">
-                    {p.desc}
-                  </p>
-                </div>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
+        <Reveal variant="line" className="section-gap">
+          <ProcessStepper />
+        </Reveal>
       </div>
     </section>
   );
