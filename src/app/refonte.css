@@ -19,7 +19,10 @@
 
 :root {
   --refonte-radius-control: 12px;
-  --refonte-radius-card: 20px;
+  /* Rayon des cartes : la famille du site, une seule valeur (24 px).
+     `--refonte-radius-control` reste propre à cette couche (carrés
+     arrondis des flèches du carrousel — hors famille, volontairement). */
+  --refonte-radius-card: var(--radius-card);
   --refonte-shadow-soft: 0 1px 2px rgba(8, 8, 10, 0.04), 0 8px 24px -12px rgba(8, 8, 10, 0.14);
   --refonte-shadow-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 24px 48px -20px rgba(8, 8, 10, 0.28);
 }
@@ -38,12 +41,21 @@ h1 {
   font-weight: 800;
 }
 
-/* ---------- Boutons : rayon « contrôle » (ni pilule, ni carré) ---------- */
+/* ---------- Boutons ----------
+   Le RAYON DES BOUTONS DU SYSTÈME vient de buttons.css (`--btn-radius`,
+   pilule) : la règle `border-radius: var(--refonte-radius-control)
+   !important` qui écrasait la pilule est retirée pour `.btn-pro`.
+   Les ALIAS HISTORIQUES (`.btn-satin`, `.btn-luxe` — en-tête flottant,
+   menu mobile, barre d'actions) gardent leur rendu d'origine, volontai-
+   rement hors famille : leur rayon reste local à cette couche. */
 .btn-satin,
 .btn-luxe,
 .btn-pro {
-  border-radius: var(--refonte-radius-control) !important;
   letter-spacing: -0.005em;
+}
+.btn-satin,
+.btn-luxe {
+  border-radius: var(--refonte-radius-control) !important;
 }
 button:focus-visible,
 a:focus-visible {
@@ -52,7 +64,7 @@ a:focus-visible {
 
 /* ---------- Cartes véhicule : surface nette, élévation au survol ---------- */
 .card-vehicle {
-  border-radius: var(--refonte-radius-card) !important;
+  border-radius: var(--radius-card);
   border: 1px solid rgba(8, 8, 10, 0.06) !important;
   box-shadow: var(--refonte-shadow-soft) !important;
   overflow: hidden;
@@ -280,10 +292,11 @@ details.group > div {
 
 /* Bloc contact (fond encre) : cartes et boutons alignés sur le système. */
 .band-dark [class*="rounded-xl"][class*="border-hairline"] {
-  border-radius: 18px !important;
+  border-radius: var(--radius-card) !important;
 }
 .band-dark [class*="bg-[#1FA855]"] {
-  border-radius: var(--refonte-radius-control) !important;
+  /* bouton WhatsApp = bouton -> pilule (famille des CTA) */
+  border-radius: var(--radius-pill) !important;
 }
 .band-dark [class*="rounded-xl"][class*="border-hairline-gold"] {
   box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
@@ -323,8 +336,9 @@ footer h3 {
 @media (max-width: 639px) {
   .fleet-section {
     background-color: #ffffff;
-    padding-top: 28px !important;
-    padding-bottom: 28px !important;
+    /* Les 28px !important mobiles sont retirés : le rythme de la flotte
+       passe par `.section-y` (globals.css), resserré localement par
+       fleet-focus.css sous 768px. */
   }
 
   .fleet-section .fleet-section__eyebrow {
@@ -338,7 +352,7 @@ footer h3 {
   }
 
   .fleet-section .fleet-section__description {
-    margin-top: 6px;
+    margin-top: 8px;
     color: var(--text-muted-on-light);
     font-size: var(--fs-16);
     font-weight: 400;

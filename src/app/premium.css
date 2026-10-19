@@ -135,12 +135,12 @@ p {
 
 /* ---------- Console de réservation : surface premium ---------- */
 .booking-card {
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   box-shadow: var(--premium-shadow-2);
   border: 1px solid rgba(8, 8, 10, 0.06);
 }
 .booking-card :where(input, select) {
-  border-radius: 12px;
+  border-radius: var(--radius-field);
   transition:
     border-color 0.2s var(--premium-ease),
     box-shadow 0.2s var(--premium-ease);
@@ -150,10 +150,9 @@ p {
   box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
 }
 
-/* ---------- Rythme vertical des sections ---------- */
-.section-y {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
-}
+/* Rythme vertical des sections : UNE SEULE définition, `.section-y`
+   dans globals.css, assise sur `--section-y` (64 / 80 / 96 px).
+   La règle redondante de cette couche (clamp 56-104 px) est retirée. */
 
 /* ---------- Mobile : lisibilité et confort tactile ---------- */
 @media (max-width: 639px) {
@@ -163,9 +162,8 @@ p {
   :where(input, select, textarea) {
     font-size: 16px;
   }
-  .card-vehicle {
-    border-radius: 18px !important;
-  }
+  /* Le rayon des cartes véhicule n'est plus surchargé ici : la famille
+     du site (--radius-card) vaut à tous les paliers. */
   /* Dégagement pour que la pilule flottante (62 px + 14 px de bas +
      marge) ne masque jamais le pied de page. */
   footer {

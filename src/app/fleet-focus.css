@@ -39,9 +39,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block-end: 12px;
+  padding-block-end: 8px;
   border-block-end: 1px solid #d4d4d4;
-  margin-block-end: 18px;
+  margin-block-end: 16px;
 }
 .fleet-rail-head__label {
   font-family: var(--font-sans);
@@ -164,7 +164,7 @@
   inline-size: 100%;
   padding-inline: calc(50% - var(--fleet-slide-w) / 2);
   /* Dégagement sous le bouton : l'anneau de focus n'est jamais rogné. */
-  padding-block-end: 18px;
+  padding-block-end: 16px;
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
@@ -225,7 +225,7 @@
   position: relative;
   inline-size: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #101014;
 }
@@ -251,7 +251,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
 }
 .fleet-slide:not([data-state="active"]) .fleet-slide__hit {
   pointer-events: none;

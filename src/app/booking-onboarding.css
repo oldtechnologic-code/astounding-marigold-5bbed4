@@ -24,7 +24,7 @@
   color: var(--booking-ink);
   /* Carte claire sur page blanche : l'ombre ET un filet de 1 px la détachent. */
   border: 1px solid #ecedef;
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
   font-family: var(--font-sans);
   overflow: hidden;
@@ -216,7 +216,7 @@
   margin: 6px 0 0;
   padding: 0;
   border: 1px solid #d5d7db;
-  border-radius: 14px;
+  border-radius: var(--radius-field);
   background: #fff;
   box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
   list-style: none;
@@ -272,7 +272,7 @@
 .booking-onboarding__error { margin-block-start: 8px; font-size: var(--fs-14); line-height: 1.6; color: #bb1524; }
 .booking-onboarding__notice { display: flex; align-items: start; gap: 8px; margin-block-start: 16px; }
 .booking-onboarding__notice svg { flex-shrink: 0; margin-block-start: 1px; }
-.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: 18px; background: var(--booking-ink); color: #fff; }
+.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: var(--radius-card); background: var(--booking-ink); color: #fff; }
 .booking-onboarding__stop { display: flex; gap: 12px; align-items: baseline; }
 .booking-onboarding__dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 .booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--booking-accent); }

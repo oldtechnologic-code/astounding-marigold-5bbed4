@@ -228,16 +228,18 @@
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
      Trois paliers respirants pour retrouver une lecture premium :
-     32px mobile, 40px tablette, 56px desktop. Les sections voisines
-     additionnent leur padding, donc les registres serrés gardent une
-     valeur dérivée à -50 % pour les outils et listes qui portent déjà
-     leur propre rythme.
+     64px mobile, 80px tablette, 96px desktop (voir les media queries
+     plus bas). Les sections voisines additionnent leur padding, donc les
+     registres serrés gardent une valeur dérivée à -50 % pour les outils
+     et listes qui portent déjà leur propre rythme.
      `--section-y-tight` est la version « registre serré » (Services) :
      une seule valeur de base suffit à rééquilibrer tout le site. */
   --section-y: 4rem;       /* 64px — mobile */
   --section-y-tight: calc(var(--section-y) * 0.5); /* 32px — Services */
-  --block-gap: 1rem;   /* écart titre ↔ contenu d'une section */
-  --block-gap-lg: 1.25rem;
+  /* Écart titre (+ sous-titre) ↔ contenu d'une section : 24px, à tous
+     les paliers — une seule valeur, jamais un cumul de `mt-*` locaux. */
+  --block-gap: 1.5rem;   /* 24px */
+  --block-gap-lg: 1.5rem;
 
   /* --- Rayons : échelle courte et cohérente --- */
   --radius: 1rem;
@@ -735,7 +737,7 @@
   .panel {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
   }
 
@@ -743,7 +745,7 @@
   .panel-night {
     background-color: var(--color-charcoal);
     border: 1px solid var(--color-hairline);
-    border-radius: var(--radius-2xl);
+    border-radius: var(--radius-card);
   }
 
   /* Micro-interaction cartes — élévation réservée aux périphériques
@@ -1038,7 +1040,7 @@
     background-color: var(--vcard-bg);
     background-image: none;
     border: 1px solid var(--vcard-border);
-    border-radius: 22px;
+    border-radius: var(--radius-card);
     /* Ombre neutre, sans teinte brune ni rouge. Elle bat `--shadow-card`
        (encre chaude) et le halo champagne du survol générique. */
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
@@ -1071,10 +1073,10 @@
         0 22px 44px -24px rgba(0, 0, 0, 0.22);
     }
   }
-  /* Photo : coins hauts suivant le rayon de la carte (22 px − 1 px de
-     bordure), pour qu'aucun pixel de photo ne déborde de l'arrondi. */
+  /* Photo : coins hauts suivant le rayon de la carte (--radius-card, 24 px
+     − 1 px de bordure), pour qu'aucun pixel de photo ne déborde de l'arrondi. */
   .vcard .card-vehicle__media {
-    border-radius: 21px 21px 0 0;
+    border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
   }
   .vcard__frame {
     border-radius: inherit;
@@ -3489,7 +3491,7 @@
    ============================================================ */
 .arc-advisor {
   position: relative;
-  padding-block: clamp(1.4rem, 4.4vw, 2.75rem);
+  padding-block: var(--section-y);
   background: var(--color-background);
 }
 
@@ -3508,7 +3510,7 @@
    (style unique des H2 de section) — cette règle ne garde
    que sa marge. */
 .arc-advisor__title {
-  margin-top: 0.55rem;
+  margin-top: 8px;
 }
 .arc-advisor__title-accent {
   color: var(--color-ink);
@@ -3528,7 +3530,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem 0.45rem;
-  margin-top: 0.85rem;
+  margin-top: 16px;
   padding: 0;
   list-style: none;
 }
@@ -3598,7 +3600,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
-  margin-top: 1.15rem;
+  margin-top: 16px;
 }
 .arc-intents__cell {
   display: flex;
@@ -3607,7 +3609,7 @@
 @media (min-width: 640px) {
   .arc-intents {
     gap: 0.7rem;
-    margin-top: 1.35rem;
+    margin-top: 24px;
   }
 }
 @media (min-width: 1024px) {
@@ -3629,7 +3631,7 @@
   justify-content: space-between;
   min-height: 152px;
   padding: 0.7rem;
-  border-radius: 0.95rem;
+  border-radius: var(--radius-card);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
   box-shadow:
@@ -3776,9 +3778,9 @@
   position: relative;
   display: grid;
   gap: 1.1rem;
-  margin-top: 1.25rem;
+  margin-top: 16px;
   padding: clamp(1rem, 3.4vw, 1.9rem);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-card);
   border: 1px solid var(--color-border);
   background: var(--color-background);
   box-shadow:
@@ -3857,7 +3859,7 @@
 .arc-group {
   min-width: 0;
   padding: 0.8rem 0.85rem 0.9rem;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--color-border);
   background: #ffffff;
   box-shadow: none;
@@ -3911,7 +3913,7 @@
   min-width: 0;
   min-height: 44px;
   padding: 0.45rem 0.55rem;
-  border-radius: 0.6rem;
+  border-radius: var(--radius-field);
   border: 1px solid rgba(43, 37, 39, 0.14);
   background-color: #ffffff;
   color: #3c3538;
@@ -4002,7 +4004,7 @@
   font-weight: var(--arc-config-control-font-weight);
   letter-spacing: 0;
   min-height: 48px;
-  border-radius: 16px;
+  border-radius: var(--radius-field);
   border-color: var(--color-border);
   background-color: #ffffff;
   color: #0b0b0f;
@@ -4179,7 +4181,7 @@
   gap: 12px;
   width: 100%;
   min-height: 52px;
-  margin-top: 0.85rem;
+  margin-top: 16px;
   padding-inline: 1.4rem;
   border: 0;
   border-radius: 9999px;
@@ -4319,7 +4321,7 @@
 .arc-results__grid {
   display: grid;
   gap: 0.85rem;
-  margin-top: 0.8rem;
+  margin-top: 16px;
   min-width: 0;
 }
 @media (min-width: 900px) {
@@ -4378,7 +4380,7 @@
 }
 .arc-alts__more {
   margin-top: auto;
-  padding-top: 0.85rem;
+  padding-top: 16px;
   border-top: 1px solid rgba(43, 37, 39, 0.08);
   font-size: 13px;
 }
@@ -4391,7 +4393,7 @@
 .arc-alts__list {
   display: grid;
   gap: 0.45rem;
-  margin-top: 0.55rem;
+  margin-top: 8px;
   padding: 0;
   list-style: none;
 }
@@ -4400,7 +4402,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-field);
   border: 1px solid rgba(43, 37, 39, 0.1);
   background: #fff;
   color: inherit;
@@ -4517,7 +4519,7 @@
   position: relative;
   margin-top: 0.75rem;
   padding: 0.85rem 0.9rem 0.95rem;
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   border: 1px solid var(--color-border);
   background: var(--color-background);
   box-shadow:
@@ -4610,7 +4612,7 @@
   gap: 0.4rem;
   min-height: 34px;
   padding: 0.3rem 0.45rem 0.3rem 0.7rem;
-  border-radius: 0.55rem;
+  border-radius: var(--radius-pill);
   border: 1px solid rgba(10, 10, 10, 0.22);
   background: #fdf1f3;
   color: var(--color-ink);
@@ -4761,7 +4763,7 @@
     margin-top: 1rem;
     padding-block: 1.2rem 1.35rem;
     padding-inline: 1.4rem;
-    border-radius: 1.25rem;
+    border-radius: var(--radius-card);
   }
 
   .arc-fleet__facets {
@@ -5202,7 +5204,7 @@
   background-color: #FFFFFF !important;
   color: var(--color-ink) !important;
   border: 1px solid #FFFFFF !important;
-  border-radius: 10px !important;
+  border-radius: var(--radius-pill) !important;
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 500;
@@ -5237,7 +5239,7 @@
   background-color: transparent !important;
   color: #FFFFFF !important;
   border: 1px solid #FFFFFF !important;
-  border-radius: 10px !important;
+  border-radius: var(--radius-pill) !important;
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 500;
@@ -5271,7 +5273,7 @@
   min-height: 52px;
   background-color: #1A1A1A !important;
   border: 1px solid #3A3A3A !important;
-  border-radius: 10px !important;
+  border-radius: var(--radius-field) !important;
   color: #FFFFFF !important;
   box-shadow: none !important;
   outline: none !important;
@@ -5327,7 +5329,7 @@ textarea.pro-field {
 .atouts-section {
   position: relative;
   background-color: #0a0a0a;
-  padding-block: clamp(48px, 8vw, 80px);
+  padding-block: var(--section-y);
 }
 /* Raccord avec la section blanche du dessus : filet doré 1 px, pleine
    largeur, en haut de la lame. Pas de dégradé. En bas, la section suivante
@@ -5438,7 +5440,7 @@ textarea.pro-field {
   flex-direction: column;
   min-height: 240px;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   text-decoration: none;
   transition: transform 200ms ease-out;
   -webkit-tap-highlight-color: transparent;
@@ -5629,7 +5631,7 @@ textarea.pro-field {
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-pill);
   background-color: #ffffff;
   color: #d0152f;
 }
@@ -5665,7 +5667,7 @@ textarea.pro-field {
   align-self: flex-end;
   width: 44px;
   height: 44px;
-  border-radius: 10px;
+  border-radius: var(--radius-field);
   background-color: #d0152f;
   color: #ffffff;
 }
