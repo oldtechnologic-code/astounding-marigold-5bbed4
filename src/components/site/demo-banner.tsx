@@ -11,7 +11,7 @@
 export function DemoBanner() {
   return (
     <div role="alert" aria-label="Mode démonstration" className="bg-amber-400 text-black">
-      <p className="mx-auto flex w-full max-w-7xl items-center justify-center gap-2 px-4 py-2 text-center text-[13px] font-semibold leading-snug text-black sm:text-sm">
+      <p className="mx-auto flex w-full max-w-7xl items-center justify-center gap-2 px-4 py-2 text-center text-[13px] font-medium leading-snug text-black sm:text-sm">
         <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-black opacity-60" />
           <span className="relative inline-flex h-2 w-2 rounded-full bg-black" />

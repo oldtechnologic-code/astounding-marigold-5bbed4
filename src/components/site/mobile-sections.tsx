@@ -44,7 +44,7 @@ export function MoreThanARentalSection() {
               <Reveal variant="line" delay={stagger(idx)} className={idx > 0 ? "border-t border-border" : ""}>
                 <div className="flex items-start gap-4 py-5">
                   <span
-                    className="tnum w-[2.6rem] shrink-0 pt-[3px] text-[1.85rem] font-extrabold leading-none tracking-[-0.03em] text-ink"
+                    className="tnum w-[2.6rem] shrink-0 pt-[3px] text-[1.85rem] font-medium leading-none tracking-[-0.03em] text-ink"
                     aria-hidden="true"
                   >
                     {String(idx + 1).padStart(2, "0")}

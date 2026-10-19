@@ -234,8 +234,8 @@
      leur propre rythme.
      `--section-y-tight` est la version « registre serré » (Services) :
      une seule valeur de base suffit à rééquilibrer tout le site. */
-  --section-y: 2rem;       /* 32px — mobile */
-  --section-y-tight: calc(var(--section-y) * 0.5); /* 16px — Services */
+  --section-y: 4rem;       /* 64px — mobile */
+  --section-y-tight: calc(var(--section-y) * 0.5); /* 32px — Services */
   --block-gap: 1rem;   /* écart titre ↔ contenu d'une section */
   --block-gap-lg: 1.25rem;
 
@@ -321,6 +321,33 @@
   --surface-navy: #0f1b2d;
   --surface-navy-hover: #1a2c44; /* survol : blanc dessus 14,12:1 */
   --accent-amber: #f59e0b;
+  /* --- Jetons de cohérence (audit de hiérarchie) — source unique ---
+     Tailles : aucun texte sous 12 px hors hero ; le courant, les
+     boutons et les champs partagent --fs-16 ; les titres de cartes
+     et H3 --fs-24 ; les H2 de section --fs-h2 (fluide).
+     Couleurs de texte : trois registres clairs (--text-strong pour
+     les titres, --text-body pour le courant, --text-muted-on-light
+     pour le secondaire) et leurs homologues sombres (#fff,
+     #e5e5e5, #969696). Rayons : quatre valeurs seulement — champ /
+     option carrée (14), carte / photo (24), pilule bouton / chip
+     (999), rond (50 %). Marque : le bordeaux et l'or de la charte,
+     valeurs de référence pour tout le site. */
+  --fs-12: 12px;   /* labels, mentions */
+  --fs-14: 14px;   /* texte secondaire */
+  --fs-16: 16px;   /* texte courant, boutons, champs */
+  --fs-24: 24px;   /* titres de cartes, H3, prix de carte */
+  --fs-h2: clamp(28px, 6vw, 40px); /* titres de section (H2) */
+  --text-strong: #0A0A0A;        /* titres sur fond clair */
+  --text-body: #404040;          /* texte courant sur fond clair */
+  --text-strong-on-dark: #ffffff;   /* titres sur fond sombre */
+  --text-body-on-dark: #e5e5e5;     /* courant sur fond sombre */
+  /* (--text-muted-on-dark #969696 : déjà défini plus haut,
+     secondaire sur fond sombre — pas de doublon.) */
+  --radius-field: 14px;  /* champs, options carrées */
+  --radius-card: 24px;   /* cartes, photos */
+  --radius-pill: 999px;  /* boutons, chips */
+  --brand-red: #8B1224;  /* rouge de marque (valeur de référence) */
+  --gold: #C9A44C;       /* or champagne (valeur de référence) */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
@@ -339,14 +366,14 @@
        du logo est une optimisation TÉLÉPHONE — au-delà de 640 px, la
        barre et le lockup restent tels qu'ils étaient. */
     --header-h: 3.75rem; /* 60px */
-    --section-y: 2.5rem; /* 40px — tablette */
+    --section-y: 5rem; /* 80px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
-    --section-y: 3.5rem; /* 56px — desktop : respiration premium */
+    --section-y: 6rem; /* 96px — desktop : respiration premium */
   }
 }
 
@@ -448,7 +475,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
@@ -1062,7 +1089,7 @@
   .vcard__name {
     font-family: var(--font-heading);
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: var(--tracking-heading);
     color: #ffffff;
@@ -1101,8 +1128,8 @@
   }
   /* Bloc prix. */
   .vcard__from {
-    font-size: 10.5px;
-    font-weight: 600;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -1111,7 +1138,7 @@
   .vcard__price {
     font-family: var(--font-heading);
     font-size: 26px;
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: var(--tracking-heading);
     color: var(--color-ink);
@@ -1122,7 +1149,7 @@
     color: var(--vcard-muted);
   }
   .vcard__total {
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     font-weight: 500;
     color: var(--vcard-muted);
   }
@@ -1340,7 +1367,7 @@
      ------------------------------------------------------------ */
   .sig-stamp {
     font-family: var(--font-sans);
-    font-weight: 600; /* semi-gras — un timbre, pas un titre */
+    font-weight: 500; /* timbre — graisse moyenne, pas plus */
     letter-spacing: 0.04em;
     /* Couleur héritée du texte qui l'accueille : seul le mot « Red »
        (voir `BrandNameText`) porte `--color-brand` — une touche fine,
@@ -1392,7 +1419,7 @@
     --sig-track: -0.026em;
     max-width: 40ch;
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 1.4rem;
     line-height: 1.12;
     letter-spacing: var(--sig-track);
@@ -1845,24 +1872,22 @@
      plus bas que le hero (qui culmine à 4,9 rem) afin que la hiérarchie
      se lise d'un coup d'œil. Aucun titre de section ne dépasse 2,2 rem.
      ------------------------------------------------------------ */
+  /* Titre de section — UN SEUL style (référence :
+     « Nos véhicules »). Inter (Tajawal en arabe via
+     --font-sans), graisse 400, taille fluide --fs-h2,
+     interlignage 1.1, crénage -0.02 em (neutralisé en
+     arabe par la règle RTL globale), casse normale,
+     encre forte. Sur fond sombre, la classe utilitaire
+     text-white du composant reprend la main (couche
+     utilitaires > composants). */
   .arc-section-title {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.6rem; /* 25,6 px — mobile */
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--fs-h2);
     line-height: 1.1;
-    letter-spacing: var(--tracking-heading);
+    letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-  @media (min-width: 640px) {
-    .arc-section-title {
-      font-size: 1.9rem;
-      letter-spacing: var(--tracking-heading);
-    }
-  }
-  @media (min-width: 1024px) {
-    .arc-section-title {
-      font-size: 2.2rem;
-    }
+    color: var(--text-strong);
   }
   /* Titre XXL des deux sections mobiles (« Plus qu'une location »,
      « Roulez en 3 étapes ») : volontairement AU-DESSUS de l'échelle
@@ -1872,7 +1897,7 @@
      blanc, encre franche : le titre EST la décoration. */
   .arc-title-jumbo {
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 2.45rem; /* 39,2 px — mobile */
     line-height: 1.02;
     letter-spacing: var(--tracking-heading);
@@ -1889,7 +1914,7 @@
      négative supplémentaire suffit à faire « tenir » le mot. */
   .arc-block-title {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1rem;
     line-height: 1.35;
     letter-spacing: var(--tracking-heading);
@@ -1940,7 +1965,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-foreground);
     transition: color 0.25s ease;
   }
@@ -1974,7 +1999,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-on-night);
     transition: color 0.25s ease;
   }
@@ -2623,7 +2648,7 @@
   .trust-row__value {
     font-family: var(--font-heading);
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: var(--tracking-heading);
     color: var(--color-foreground);
@@ -2633,8 +2658,8 @@
   }
   .trust-row__rating-count,
   .trust-row__label {
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.2;
     color: var(--color-foreground-soft);
   }
@@ -2727,7 +2752,7 @@
   /* 2. Titres H2 de section */
   [dir="rtl"] .arc-title-jumbo {
     font-family: var(--font-arabic);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 2.35rem;
     line-height: 1.28;
     letter-spacing: 0 !important;
@@ -2738,31 +2763,15 @@
       font-size: 2.7rem;
     }
   }
-  [dir="rtl"] .arc-section-title {
-    font-family: var(--font-arabic);
-    font-weight: 800;
-    font-size: 1.75rem; /* ~28px */
-    line-height: 1.35;
-    letter-spacing: 0 !important;
-    text-wrap: balance;
-  }
-  @media (min-width: 640px) {
-    [dir="rtl"] .arc-section-title {
-      font-size: 2.1rem; /* ~33.6px */
-      line-height: 1.32;
-    }
-  }
-  @media (min-width: 1024px) {
-    [dir="rtl"] .arc-section-title {
-      font-size: 2.45rem; /* ~39.2px */
-      line-height: 1.28;
-    }
-  }
+  /* 2 bis. Titres H2 de section — plus de surdefinition
+     RTL : --font-sans devient Tajawal en arabe (règle
+     globale [dir="rtl"]) et le crénage est neutralisé
+     par la règle universelle des titres RTL. */
 
   /* 3. Titres H3 de bloc / cartes / services */
   [dir="rtl"] .arc-block-title {
     font-family: var(--font-arabic);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.1rem; /* ~17.6px */
     line-height: 1.45;
     letter-spacing: 0 !important;
@@ -2788,7 +2797,7 @@
   [dir="rtl"] .arc-hero-tracked {
     font-family: var(--font-arabic);
     font-size: 0.8125rem; /* 13px */
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0 !important;
     text-transform: none;
@@ -2798,7 +2807,7 @@
   [dir="rtl"] .sig-title {
     --sig-track: 0em;
     font-family: var(--font-arabic);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 1.55rem;
     line-height: 1.35;
     letter-spacing: 0 !important;
@@ -2820,25 +2829,25 @@
   [dir="rtl"] .vcard__name {
     font-family: var(--font-arabic);
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .vcard__spec-label {
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .vcard__from {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: var(--fs-12);
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
   [dir="rtl"] .vcard__per {
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
   }
   [dir="rtl"] .vcard__total {
     font-size: 12.5px;
@@ -2865,7 +2874,7 @@
   [dir="rtl"] nav a {
     font-family: var(--font-arabic);
     font-size: 14.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0 !important;
   }
@@ -2875,7 +2884,7 @@
   [dir="rtl"] .field-label {
     font-family: var(--font-arabic);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0 !important;
   }
@@ -2897,35 +2906,26 @@
     letter-spacing: 0 !important;
   }
 
-  /* 11. Section Conseiller de Voyage (arc-advisor) */
-  [dir="rtl"] .arc-advisor__title {
-    font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.1rem);
-    line-height: 1.35;
-    letter-spacing: 0 !important;
-  }
+  /* 11. Section Conseiller de Voyage (arc-advisor) —
+     le titre suit désormais .arc-section-title (taille
+     fluide --fs-h2) : plus de surdefinition RTL. */
   [dir="rtl"] .arc-journey__step {
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
   [dir="rtl"] .arc-intent__copy h3 {
     font-size: 15.5px;
     line-height: 1.4;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-intent__copy p {
     font-size: 12.5px;
     line-height: 1.55;
     font-weight: 500;
-  }
-  [dir="rtl"] .arc-config__title {
-    font-size: clamp(1.6rem, 1.15rem + 2.6vw, 2.45rem);
-    line-height: 1.3;
-    letter-spacing: 0 !important;
-    font-weight: 800;
   }
   [dir="rtl"] .arc-config__lede {
     font-size: 14px;
@@ -2942,7 +2942,7 @@
     font-family: var(--arc-config-control-font-family, var(--font-arabic));
     font-size: 13.5px;
     line-height: 1.35;
-    font-weight: var(--arc-config-control-font-weight, 600);
+    font-weight: var(--arc-config-control-font-weight, 500);
     letter-spacing: 0 !important;
   }
   @media (min-width: 560px) {
@@ -2951,9 +2951,9 @@
     }
   }
   [dir="rtl"] .arc-config__kicker {
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -2970,9 +2970,9 @@
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-results__label {
-    font-size: 12.5px;
+    font-size: var(--fs-12);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -2982,8 +2982,8 @@
     font-weight: 500;
   }
   [dir="rtl"] .arc-featured__flag {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.3;
   }
   [dir="rtl"] .arc-featured__why {
@@ -2992,16 +2992,16 @@
     font-weight: 500;
   }
   [dir="rtl"] .arc-alts__label {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.3;
   }
 
   /* 12. Badges, Pastilles, Accordéons, Steppers, Footer */
   [dir="rtl"] .arc-badge-status {
-    font-size: 12px;
+    font-size: var(--fs-12);
     line-height: 1.35;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -3513,15 +3513,11 @@
 .arc-advisor__aside {
   min-width: 0;
 }
+/* Le titre du conseiller porte la classe arc-section-title
+   (style unique des H2 de section) — cette règle ne garde
+   que sa marge. */
 .arc-advisor__title {
   margin-top: 0.55rem;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(1.45rem, 1.05rem + 2.2vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-foreground);
-  text-wrap: balance;
 }
 .arc-advisor__title-accent {
   color: var(--color-ink);
@@ -3549,7 +3545,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -3563,7 +3559,7 @@
   border-radius: 999px;
   border: 1px solid rgba(43, 37, 39, 0.16);
   color: var(--color-foreground-faint);
-  font: 700 9px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0;
   transition:
     background-color 0.25s var(--ease-soft),
@@ -3705,13 +3701,13 @@
   padding-inline-end: 1.95rem;
 }
 .arc-intent__copy h3 {
-  font: 700 14px/1.22 var(--font-heading, inherit);
+  font: 500 14px/1.22 var(--font-heading, inherit);
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
 }
 .arc-intent__copy p {
   margin-top: 0.25rem;
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -3818,12 +3814,14 @@
 .arc-config__decision {
   min-width: 0;
 }
+/* H3 du configurateur : ne dépasse JAMAIS le H2 de sa
+   section — plafond --fs-24, graisse 500. */
 .arc-config__title {
   margin-top: 0.5rem;
   font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(1.45rem, 1rem + 2.6vw, 2.25rem);
-  line-height: 1.06;
+  font-weight: 500;
+  font-size: var(--fs-24);
+  line-height: 1.1;
   letter-spacing: var(--tracking-heading);
   color: var(--color-foreground);
   text-wrap: balance;
@@ -3888,14 +3886,14 @@
 }
 .arc-group__label {
   min-width: 0;
-  font: var(--arc-config-control-font-weight) 10px/1.2 var(--arc-config-control-font-family);
+  font: var(--arc-config-control-font-weight) var(--fs-12)/1.2 var(--arc-config-control-font-family);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-foreground);
 }
 .arc-group__step {
   margin-inline-start: auto;
-  font: 400 10px/1 var(--font-sans, inherit);
+  font: 400 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
   color: var(--color-foreground-soft);
   opacity: 0.7;
@@ -3929,7 +3927,7 @@
   border: 1px solid rgba(43, 37, 39, 0.14);
   background-color: #ffffff;
   color: #3c3538;
-  font: 600 12px/1.2 var(--font-sans, inherit);
+  font: 500 12px/1.2 var(--font-sans, inherit);
   letter-spacing: -0.005em;
   text-align: start;
   cursor: pointer;
@@ -3972,7 +3970,7 @@
   border-color: rgba(10, 10, 10, 0.55);
   background-color: #fdf1f3;
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 500;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     0 4px 12px -8px rgba(10, 10, 10, 0.45);
@@ -4140,7 +4138,7 @@
 
 /* --- « VOS CRITÈRES » : le rappel vivant des choix, puis l'action. --- */
 .arc-config__kicker {
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -4312,7 +4310,7 @@
   background: var(--color-border);
 }
 .arc-results__label {
-  font: 700 11px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-foreground);
@@ -4326,7 +4324,7 @@
 }
 .arc-results__count b {
   font-family: var(--font-heading, inherit);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 14px;
   color: var(--color-foreground);
 }
@@ -4358,7 +4356,7 @@
   border: 1px solid rgba(201, 164, 76, 0.42);
   background: var(--color-gold-soft, #f7f1e0);
   color: var(--color-gold-deep, #7a5e1e);
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -4370,7 +4368,7 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-top: 0.55rem;
-  font-size: 11.5px;
+  font-size: var(--fs-12);
   color: var(--color-foreground-faint);
 }
 .arc-featured__why svg {
@@ -4378,7 +4376,7 @@
   color: var(--color-ink);
 }
 .arc-featured__why b {
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-foreground);
 }
 
@@ -4397,7 +4395,7 @@
   font-size: 13px;
 }
 .arc-alts__label {
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -4445,7 +4443,7 @@
   align-items: center;
   gap: 0.32rem;
   min-width: 0;
-  font: 700 13px/1.25 var(--font-sans, inherit);
+  font: 500 13px/1.25 var(--font-sans, inherit);
   letter-spacing: -0.018em;
   color: var(--color-foreground);
 }
@@ -4456,7 +4454,7 @@
   white-space: nowrap;
 }
 .arc-alt__meta {
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 1.35;
   color: var(--color-foreground-faint);
 }
@@ -4464,11 +4462,11 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.25rem;
-  font-size: 11px;
+  font-size: var(--fs-12);
   color: var(--color-foreground-soft);
 }
 .arc-alt__price b {
-  font: 800 13.5px/1 var(--font-sans, inherit);
+  font: 500 13.5px/1 var(--font-sans, inherit);
   letter-spacing: -0.02em;
   color: var(--color-foreground);
 }
@@ -4580,7 +4578,7 @@
   gap: 0.4rem;
   /* Même corps que l'intitulé d'un groupe du configurateur d'accueil :
      un seul registre d'annotation dans tout le site. */
-  font: 700 10px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -4628,7 +4626,7 @@
   border: 1px solid rgba(10, 10, 10, 0.22);
   background: #fdf1f3;
   color: var(--color-ink);
-  font: 700 12px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: -0.005em;
   cursor: pointer;
   transition: border-color 0.18s ease, background-color 0.18s ease;
@@ -4722,16 +4720,6 @@
     line-height: 1.22;
   }
 
-  .arc-section-title {
-    font-size: clamp(32px, 2.75vw, 44px);
-    line-height: 1.14;
-  }
-
-  [dir="rtl"] .arc-section-title {
-    font-size: clamp(32px, 2.75vw, 44px);
-    line-height: 1.34;
-  }
-
   .arc-block-title {
     font-size: clamp(20px, 1.55vw, 24px);
     line-height: 1.3;
@@ -4762,7 +4750,7 @@
 
   [data-arc-console] label {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   [data-arc-console] input:not([type="date"]):not([type="time"]),
@@ -4793,11 +4781,11 @@
     gap: 1.1rem 1.75rem;
   }
 
-  .arc-facet__label {
-    font-size: 11px;
-    line-height: 1.25;
-    letter-spacing: 0.14em;
-  }
+.arc-facet__label {
+  font-size: var(--fs-12);
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+}
 
   .arc-facet__chips {
     gap: 0.5rem;
@@ -5080,8 +5068,8 @@
   gap: 10px;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--fs-12);
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -5149,7 +5137,7 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: var(--tracking-heading);
   color: #FFFFFF;
@@ -5194,7 +5182,7 @@
 .pro-section__benefit-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   color: #FFFFFF;
 }
 
@@ -5228,7 +5216,7 @@
   border-radius: 10px !important;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -5263,7 +5251,7 @@
   border-radius: 10px !important;
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -5377,8 +5365,8 @@ textarea.pro-field {
   }
 }
 .atouts-brands__label {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--fs-12);
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -5398,7 +5386,7 @@ textarea.pro-field {
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   color: #ffffff;
 }
@@ -5478,7 +5466,7 @@ textarea.pro-field {
   transform: translateY(-3px);
 }
 .atouts-card:focus-visible {
-  outline: 2px solid #c9a24b; /* or */
+  outline: 2px solid var(--gold); /* or champagne */
   outline-offset: 3px;
 }
 
@@ -5493,6 +5481,11 @@ textarea.pro-field {
   font-size: 22px;
   font-weight: 500;
   line-height: 1.2;
+  /* Passage du <span> au <h3> : neutralise les règles
+     globales h3 (crénage, balance) pour garder le rendu
+     inchangé — apparence préservée au pixel. */
+  letter-spacing: 0;
+  text-wrap: normal;
 }
 .atouts-card__text {
   font-size: 14px;
@@ -5674,7 +5667,7 @@ textarea.pro-field {
   color: #d0152f;
 }
 .atouts-card--whatsapp .atouts-card__text {
-  color: #8b1021;
+  color: var(--brand-red);
 }
 .atouts-card__square {
   display: inline-flex;

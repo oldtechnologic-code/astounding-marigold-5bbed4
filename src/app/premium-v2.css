@@ -55,13 +55,10 @@
    boutons de l'en-tête flottant, du menu mobile et de la barre d'actions
    gardent donc exactement leur matière, sans seconde source de vérité. */
 
-/* ---------- Titres de section : hiérarchie nette + filet signature ---------- */
-.arc-section-title {
-  font-weight: 800;
-  letter-spacing: var(--tracking-heading);
-  text-wrap: balance;
-  line-height: 1.08;
-}
+/* ---------- Titres de section : UN SEUL style ----------
+   `.arc-section-title` (globals.css) porte désormais
+   l'entière typographie des H2 de section (Inter /
+   Tajawal, 400, --fs-h2) : aucune surdefinition ici. */
 .eyebrow, [class*="eyebrow"] { letter-spacing: 0.2em; }
 
 /* ---------- Bande de confiance : cartes-stats plus lisibles ---------- */
@@ -70,7 +67,7 @@
   transition: background-color 0.25s var(--v2-ease);
 }
 .trust-row__value {
-  font-weight: 800;
+  font-weight: 500;
   letter-spacing: var(--tracking-heading);
   color: var(--color-ink);
 }
@@ -118,7 +115,7 @@
 .booking-card__header * { color: #fff !important; }
 .booking-card__header [class*="bg-"][class*="rounded-full"] { background: #7fe0a8 !important; }
 .booking-card label {
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.1em;
   color: var(--color-ink);
 }
@@ -202,10 +199,10 @@ footer a:hover { color: var(--color-ink); }
 }
 .fleet-head__text { max-inline-size: 40rem; text-align: start; }
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
+/* Le titre de piste porte le style H2 unique
+   (`.arc-section-title`) : plus de taille forcée. */
 .fleet-section .fleet-head__title {
   margin: 8px 0 0 !important; text-align: start;
-  font-size: clamp(1.7rem, 4.6vw, 2.35rem) !important; line-height: 1.1 !important;
-  letter-spacing: var(--tracking-heading); text-wrap: balance;
 }
 .fleet-section .fleet-head__desc {
   margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: var(--text-muted-on-light);
@@ -512,10 +509,10 @@ footer a:hover { color: var(--color-ink); }
   padding: 14px 18px;
   background: var(--color-ink) !important;
 }
-.booking-card__title { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; }
+.booking-card__title { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 .booking-card__live {
   display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 5px 11px;
-  border-radius: 999px; font-size: 11.5px; font-weight: 600; line-height: 1;
+  border-radius: 999px; font-size: var(--fs-12); font-weight: 500; line-height: 1;
   background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(134, 239, 172, 0.55);
 }
 .booking-card__live-dot { inline-size: 7px; block-size: 7px; border-radius: 999px; background: #4ade80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
@@ -536,7 +533,7 @@ footer a:hover { color: var(--color-ink); }
    · Bande : simple double filet — 6 px d'encre, aucun motif à l'intérieur.
    · Cadre : filet extérieur 1 px #b3182d + filet intérieur à 6 px discret.
    · Formulaire : blanc uni, aucun motif ; libellés et icônes de lieu
-     en bordeaux #8b1021. Erreurs et boutons inchangés.
+     en bordeaux de charte (variable). Erreurs et boutons inchangés.
    Trois réglages, une ligne chacun :
      —zl-line        : couleur du trait de l'étoile (#d0152f)
      —zl-opacity     : opacité du trait (.45) — .3 plus discret, .55 plus net
@@ -550,7 +547,7 @@ footer a:hover { color: var(--color-ink); }
   --zl-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' stroke-width='.8' d='M46 28L40.73 22.73L40.73 15.27L33.27 15.27L28 10L22.73 15.27L15.27 15.27L15.27 22.73L10 28L15.27 33.27L15.27 40.73L22.73 40.73L28 46L33.27 40.73L40.73 40.73L40.73 33.27Z'/%3E%3C/svg%3E");
   --bk-frame-red: #b3182d;
   --bk-frame-inner: rgba(179, 24, 45, 0.2);
-  --bk-label: #8b1021;
+  --bk-label: var(--brand-red);
   position: relative;
   isolation: isolate;
   border: 1px solid var(--bk-frame-red);

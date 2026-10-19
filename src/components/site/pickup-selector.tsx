@@ -100,13 +100,13 @@ export function PickupSelector() {
       {/* 1 — BADGE « ÉTAPE 1 SUR 3 » : la même information, écrite,
           dans le plus petit registre de la charte (bordeaux profond
           sur la teinte `red-soft`, liseré bordeaux). */}
-      <p className="mt-2.5 inline-flex items-center rounded-full border border-ink/25 bg-surface-muted px-2.5 py-1 text-[10px] font-bold uppercase leading-none tracking-[0.16em] text-ink">
+      <p className="mt-2.5 inline-flex items-center rounded-full border border-ink/25 bg-surface-muted px-2.5 py-1 text-xs font-medium uppercase leading-none tracking-[0.16em] text-ink">
         {t.pickupZone.stepBadge}
       </p>
 
       {/* 2 — Chapeau : sourcil, titre, une phrase. Rien de plus. */}
       <Eyebrow className="mt-3">{t.pickupZone.eyebrow}</Eyebrow>
-      <h2 className="mt-1.5 font-heading text-section font-extrabold tracking-heading text-foreground text-balance">
+      <h2 className="mt-1.5 font-heading text-section font-medium tracking-heading text-foreground text-balance">
         {t.pickupZone.title}
       </h2>
       <p className="mt-1 text-[12.5px] leading-[1.4] text-foreground-soft sm:text-[13px]">
@@ -166,14 +166,14 @@ export function PickupSelector() {
                     aria-hidden="true"
                   />
                 )}
-                <span className="truncate text-[12.5px] font-semibold leading-none">
+                <span className="truncate text-[12.5px] font-medium leading-none">
                   {s.short}
                 </span>
               </span>
               {/* Ligne secondaire — petit gris ; absente pour les deux
                   centres-ville, dont le nom se suffit. */}
               {s.sub ? (
-                <span className="w-full truncate text-[10.5px] leading-none text-foreground-faint">
+                <span className="w-full truncate text-xs leading-none text-foreground-faint">
                   {s.sub}
                 </span>
               ) : null}
@@ -203,12 +203,12 @@ export function PickupSelector() {
               poussé en bas par `mt-auto` : le reste se répartit en air,
               jamais en décalage. */}
           <div key={spot?.id} className="pickup-swap flex min-h-[252px] flex-col sm:min-h-[224px]">
-            <p className="flex items-center gap-1.5 text-[10.5px] font-semibold uppercase leading-none tracking-[0.18em] text-ink">
+            <p className="flex items-center gap-1.5 text-xs font-medium uppercase leading-none tracking-[0.18em] text-ink">
               {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
               {spot?.name}
             </p>
 
-            <h3 className="mt-1.5 font-heading text-[18px] font-bold leading-[1.25] tracking-heading text-foreground text-balance sm:text-[19px]">
+            <h3 className="mt-1.5 font-heading text-[18px] font-medium leading-[1.25] tracking-heading text-foreground text-balance sm:text-[19px]">
               {spot?.title}
             </h3>
             <p className="mt-1 text-[12.5px] leading-[1.5] text-foreground-soft">
@@ -246,7 +246,7 @@ export function PickupSelector() {
               {/* Ce qui vient ensuite, en petit gris centré — la phrase
                   « Indiquez simplement votre heure d'arrivée » a disparu :
                   l'heure se règle à l'étape 2, pas ici. */}
-              <p className="text-center text-[11px] leading-[1.3] text-foreground-faint">
+              <p className="text-center text-xs leading-[1.3] text-foreground-faint">
                 {t.pickupZone.nextStep}
               </p>
             </div>

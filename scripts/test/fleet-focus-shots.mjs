@@ -563,8 +563,8 @@ if (PHASE === "before") {
             chrome.dots.every((dot, i) => dot.label === `Véhicule ${i + 1}`) &&
             chrome.dots.filter((d) => !d.active).every((dot) => Math.round(dot.pill.w) === 14 && Math.round(dot.pill.h) === 4 && dot.pill.bg === "rgb(207, 207, 207)"),
           `${chrome.dots.length} pastilles, inactive ${JSON.stringify(chrome.dots.find((d) => !d.active)?.pill)}`);
-        check("Pastilles (≤ 8) — active 30×4 bordeaux #8b1021",
-          Math.round(chrome.dots[expected].pill.w) === 30 && Math.round(chrome.dots[expected].pill.h) === 4 && chrome.dots[expected].pill.bg === "rgb(139, 16, 33)",
+        check("Pastilles (≤ 8) — active 30×4 bordeaux #8B1224",
+          Math.round(chrome.dots[expected].pill.w) === 30 && Math.round(chrome.dots[expected].pill.h) === 4 && chrome.dots[expected].pill.bg === "rgb(139, 18, 36)",
           JSON.stringify(chrome.dots[expected]?.pill));
         const pills = await page.$$(".fleet-rail-dot");
         await pills[5].click();

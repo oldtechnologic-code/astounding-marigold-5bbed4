@@ -27,8 +27,8 @@
      (proches des jetons de la charte, --color-red #8B1224 et
      --color-gold #C9A44C). Les commandes retouchées — flèches de
      l'en-tête et ligne de progression — sont, elles, en `--surface-navy`. */
-  --fleet-red: #8b1021;
-  --fleet-gold: #c9a24b;
+  --fleet-red: var(--brand-red);
+  --fleet-gold: var(--gold);
 }
 
 /* ---------- En-tête de piste : libellé · flèches · filet ----------
@@ -269,7 +269,7 @@
 }
 .fleet-slide__brand {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);
@@ -370,7 +370,7 @@
   background: #0a0a0a;
   color: #ffffff;
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.01em;
   text-align: center;
   transition: background-color 200ms ease;
@@ -565,7 +565,7 @@
     max-inline-size: calc(100% - 134px);
   }
   .fleet-slide__brand {
-    font-size: 10.5px;
+    font-size: var(--fs-12);
     letter-spacing: 0.11em;
     white-space: nowrap;
     overflow: hidden;

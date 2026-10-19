@@ -20,7 +20,7 @@ const tones: Record<Tone, string> = {
 };
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.01em]",
+  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium tracking-[0.01em]",
   { variants: { tone: tones }, defaultVariants: { tone: "neutral" } }
 );
 
@@ -72,7 +72,7 @@ export function BadgeOnDark({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-semibold text-white/90 backdrop-blur-md",
+        "inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-xs font-medium text-white/90 backdrop-blur-md",
         className
       )}
     >

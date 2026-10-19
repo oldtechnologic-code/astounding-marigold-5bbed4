@@ -613,9 +613,9 @@ function ResultsList({
   return (
     <div>
       <div className="mb-5 flex items-center gap-2">
-        <h3 className="font-heading text-[18px] font-extrabold tracking-heading text-foreground sm:text-[20px]">{t.booking.resultsTitle}</h3>
+        <h3 className="font-heading text-[18px] font-medium tracking-heading text-foreground sm:text-[20px]">{t.booking.resultsTitle}</h3>
         <span className="ms-2 inline-flex items-baseline gap-1 text-[12.5px] font-medium text-foreground-soft tnum">
-          <strong className="font-sans text-[16px] font-extrabold text-foreground">{shown.length}</strong> {t.fleet.results}
+          <strong className="font-sans text-[16px] font-medium text-foreground">{shown.length}</strong> {t.fleet.results}
         </span>
       </div>
 
@@ -628,17 +628,17 @@ function ResultsList({
 
       <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3 rounded-xl bg-white px-4 py-3 ring-1 ring-black/[0.06]">
         <div className="min-w-0">
-          <p className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+          <p className="flex items-center gap-2 text-[12px] font-medium text-foreground">
             <CheckCircle2 className="h-4 w-4 text-ok" /> {t.booking.onboarding.confirmed}
           </p>
           <p className="mt-1 text-[12px] font-medium text-foreground-soft">
-            <span className="tnum font-semibold text-foreground">{formatDay(data.period.startDate)}</span>
+            <span className="tnum font-medium text-foreground">{formatDay(data.period.startDate)}</span>
             <span className="mx-1" aria-hidden="true">→</span>
-            <span className="tnum font-semibold text-foreground">{formatDay(data.period.endDate)}</span>
+            <span className="tnum font-medium text-foreground">{formatDay(data.period.endDate)}</span>
             <span className="mx-1.5 text-border-strong" aria-hidden="true">·</span>
-            <span className="tnum rounded-full bg-ink px-2 py-0.5 text-[11px] font-bold text-ivory">{daysLabel}</span>
+            <span className="tnum rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-ivory">{daysLabel}</span>
           </p>
-          <p className="mt-1 text-[11px] text-foreground-faint truncate">{data.pickupLocation}{oneWay && ` → ${data.dropoffLocation}`}</p>
+          <p className="mt-1 text-xs text-foreground-faint truncate">{data.pickupLocation}{oneWay && ` → ${data.dropoffLocation}`}</p>
         </div>
         {/* Action secondaire : contour, jamais de second aplat noir. */}
         <button type="button" onClick={onEdit} className="btn-secondary shrink-0">
@@ -649,7 +649,7 @@ function ResultsList({
 
       {data.results.length > 1 && (
         <div className="mt-4 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
             <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
             {t.fleet.filters}
           </span>
@@ -671,11 +671,11 @@ function ResultsList({
         </ul>
       ) : (
         <div className="mt-4 rounded-2xl border border-dashed border-black/10 bg-white px-6 py-10 text-center">
-          <p className="font-heading text-[17px] font-bold text-foreground">{t.booking.resultsEmptyTitle}</p>
+          <p className="font-heading text-[17px] font-medium text-foreground">{t.booking.resultsEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-foreground-soft">{t.booking.resultsEmptyDesc}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/vehicules" className="inline-flex text-[13.5px] font-semibold text-ink hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
-            <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
+            <Link href="/vehicules" className="inline-flex text-[13.5px] font-medium text-ink hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
+            <Link href="/contact" className="inline-flex text-[13.5px] font-medium text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
           </div>
         </div>
       )}
@@ -704,7 +704,7 @@ function ResultsSkeleton() {
   const { t } = useI18n();
   return (
     <div role="status" className="text-center sm:text-start">
-      <p className="inline-flex items-center gap-2 text-[12.5px] font-semibold text-foreground-soft">
+      <p className="inline-flex items-center gap-2 text-[12.5px] font-medium text-foreground-soft">
         <span className="h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-ink/60 border-t-transparent" aria-hidden="true" />
         {t.booking.searching}
       </p>
@@ -730,10 +730,10 @@ function ResultsError({ message }: { message: string }) {
   const { t } = useI18n();
   return (
     <div role="alert" className="rounded-2xl border border-danger-border bg-danger-bg px-5 py-6 text-center">
-      <p className="flex items-center justify-center gap-2 text-[13.5px] font-semibold text-danger"><AlertCircle className="h-4 w-4" />{message}</p>
+      <p className="flex items-center justify-center gap-2 text-[13.5px] font-medium text-danger"><AlertCircle className="h-4 w-4" />{message}</p>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
-        <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip h-4 w-4" /></Link>
-        <Link href="/contact" className="inline-flex text-[13.5px] font-semibold text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
+        <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-foreground hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip h-4 w-4" /></Link>
+        <Link href="/contact" className="inline-flex text-[13.5px] font-medium text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
       </div>
     </div>
   );

@@ -35,7 +35,7 @@ interface LegalField {
  *  clairement identifiable, jamais confondue avec une valeur publiée. */
 function ToComplete({ label }: { label: string }) {
   return (
-    <span className="inline-flex max-w-full items-center rounded-md border border-dashed border-ink/40 bg-surface-muted/70 px-2 py-[3px] text-[12px] font-semibold leading-5 text-ink">
+    <span className="inline-flex max-w-full items-center rounded-md border border-dashed border-ink/40 bg-surface-muted/70 px-2 py-[3px] text-[12px] font-medium leading-5 text-ink">
       {label}
     </span>
   );
@@ -51,7 +51,7 @@ function FieldList({ rows, placeholder }: { rows: LegalField[]; placeholder: str
           key={row.label}
           className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-baseline sm:gap-6 sm:px-5 sm:py-3.5"
         >
-          <dt className="shrink-0 pt-0.5 text-[10.5px] font-bold uppercase tracking-[0.13em] text-foreground-faint sm:w-56 sm:pt-1">
+          <dt className="shrink-0 pt-0.5 text-xs font-medium uppercase tracking-[0.13em] text-foreground-faint sm:w-56 sm:pt-1">
             {row.label}
           </dt>
           <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-foreground">
@@ -100,7 +100,7 @@ function LegalSection({
         className="arc-block-title flex items-baseline gap-3 text-[17px] text-foreground sm:text-[18px]"
       >
         <span
-          className="font-sans text-[12.5px] font-extrabold tabular-nums text-ink"
+          className="font-sans text-[12.5px] font-medium tabular-nums text-ink"
           aria-hidden="true"
         >
           {number}
@@ -189,7 +189,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
               strokeWidth={2}
               aria-hidden="true"
             />
-            <span className="font-semibold text-foreground" aria-current="page">
+            <span className="font-medium text-foreground" aria-current="page">
               {t.legal.title}
             </span>
           </nav>
@@ -209,7 +209,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
             {/* ——— 03 · DIRECTEUR DE PUBLICATION ——— */}
             <LegalSection id="directeur" number="03" title={t.legal.directorTitle}>
               <p className={proseCls}>
-                <strong className="font-semibold text-foreground">{t.legal.directorNameLabel}</strong>{" "}
+                <strong className="font-medium text-foreground">{t.legal.directorNameLabel}</strong>{" "}
                 <ToComplete label={t.legal.placeholder} />
               </p>
             </LegalSection>
@@ -248,7 +248,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                   jamais un lien mort, jamais une politique inventée. */}
               <p className={proseCls}>
                 {t.legal.dataOutro}{" "}
-                <span className="font-semibold text-foreground-faint underline decoration-border-strong decoration-dashed underline-offset-4">
+                <span className="font-medium text-foreground-faint underline decoration-border-strong decoration-dashed underline-offset-4">
                   {t.legal.privacyLabel}
                 </span>{" "}
                 <span className="text-foreground-faint">({t.legal.privacySoon})</span>.
@@ -284,7 +284,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                       href={c.href}
                       dir={c.ltr ? "ltr" : undefined}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border/80 bg-surface-muted/40 px-4 py-2.5 text-[13px] font-semibold text-foreground transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
+                      className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border/80 bg-surface-muted/40 px-4 py-2.5 text-[13px] font-medium text-foreground transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
                     >
                       <c.icon
                         className="h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-200 group-hover:text-ink"

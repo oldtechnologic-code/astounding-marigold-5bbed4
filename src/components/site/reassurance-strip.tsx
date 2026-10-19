@@ -26,7 +26,7 @@ export function ReassuranceStrip() {
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink/10 text-ink">
                     <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
                   </span>
-                  <span className="text-[13px] font-semibold leading-snug text-foreground md:text-[14px]">{label}</span>
+                  <span className="text-[13px] font-medium leading-snug text-foreground md:text-[14px]">{label}</span>
                 </li>
               );
             })}

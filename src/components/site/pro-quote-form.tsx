@@ -89,7 +89,7 @@ export function ProQuoteForm() {
         className="flex flex-col items-center border border-[#2A2A2A] bg-[#1A1A1A] px-6 py-12 text-center"
       >
         <CircleCheck className="h-10 w-10 text-gold" strokeWidth={1.8} />
-        <h3 className="mt-4 font-heading text-lg font-bold tracking-heading text-white">
+        <h3 className="mt-4 font-heading text-lg font-medium tracking-heading text-white">
           {f.sent}
         </h3>
         <p className="mt-2 max-w-sm text-[13px] leading-6 text-muted-on-dark">

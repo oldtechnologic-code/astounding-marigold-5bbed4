@@ -48,7 +48,7 @@ export function ContactForm() {
     return (
       <div className="flex flex-col items-center rounded-xl border border-ok-border bg-ok-bg px-6 py-12 text-center" role="status">
         <CircleCheck className="h-10 w-10 text-ok" strokeWidth={1.8} />
-        <h3 className="mt-4 font-heading text-lg font-bold tracking-heading text-foreground">{t.contact.form.sent}</h3>
+        <h3 className="mt-4 font-heading text-lg font-medium tracking-heading text-foreground">{t.contact.form.sent}</h3>
         <p className="mt-2 max-w-sm text-[13px] leading-6 text-foreground-soft">
           {t.contact.form.sentDesc.replace("{name}", name)}
         </p>

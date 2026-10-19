@@ -28,7 +28,7 @@ export function PageBand({
           rencontre en ouvrant une page intérieure. */}
       <div className="mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.25rem)] pb-6 sm:px-6 sm:pt-[calc(var(--header-h)+1.5rem)] sm:pb-7 lg:px-8 lg:pt-[calc(var(--header-h)+1.75rem)] lg:pb-8 xl:px-10 xl:pb-10 2xl:max-w-[90rem] 2xl:px-12 2xl:pb-12">
         {eyebrow && (
-          <p className="arc-eyebrow mb-3 flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+          <p className="arc-eyebrow mb-3 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-gold">
             {/* Même trait que `Eyebrow` (tone sombre) : segment gauche au
                 rouge de signature (variante nuit, lisible sur l'encre),
                 segment droit en or champagne. */}

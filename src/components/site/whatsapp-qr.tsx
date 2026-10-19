@@ -36,7 +36,7 @@ export function WhatsAppQr({
         <QRCodeSVG value={href} size={size} bgColor="#ffffff" fgColor="#171717" level="M" />
       </a>
       {showHint && (
-        <p className="mt-2.5 max-w-[180px] text-[11px] leading-5 opacity-60">{t.contact.whatsappScan}</p>
+        <p className="mt-2.5 max-w-[180px] text-xs leading-5 opacity-60">{t.contact.whatsappScan}</p>
       )}
     </div>
   );

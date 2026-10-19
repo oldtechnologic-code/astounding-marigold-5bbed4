@@ -140,13 +140,13 @@ export function BookingCustomerFields({
   };
 
   return <>
-    <div className="mb-5"><p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><User aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.identity}</p><div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">{["firstName", "lastName", "nationality", "city"].map(name => field(name as CustomerField))}</div></div>
-    <div className="mb-5"><p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><Phone aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.contactGroup}</p><div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">{["phone", "email", "address"].map(name => field(name as CustomerField))}</div></div>
-    <div className="mb-5"><p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint"><IdCard aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.documents}</p><div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">{["cin", "passportNumber", "licenseNumber", "licenseCountry"].map(name => field(name as CustomerField))}</div></div>
+    <div className="mb-5"><p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint"><User aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.identity}</p><div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">{["firstName", "lastName", "nationality", "city"].map(name => field(name as CustomerField))}</div></div>
+    <div className="mb-5"><p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint"><Phone aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.contactGroup}</p><div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">{["phone", "email", "address"].map(name => field(name as CustomerField))}</div></div>
+    <div className="mb-5"><p className="mb-3 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint"><IdCard aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.documents}</p><div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">{["cin", "passportNumber", "licenseNumber", "licenseCountry"].map(name => field(name as CustomerField))}</div></div>
 
     <section aria-labelledby="second-driver-heading" className="mb-5" data-testid="second-driver-section">
       <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <h4 id="second-driver-heading" className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground-faint">
+        <h4 id="second-driver-heading" className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint">
           <Users aria-hidden="true" className="h-3.5 w-3.5" />{t.bookingForm.secondDriverTitle}
         </h4>
         <label htmlFor="bk-second-driver-toggle" className="inline-flex min-w-0 cursor-pointer items-center gap-2.5 text-[13px] font-medium text-foreground">

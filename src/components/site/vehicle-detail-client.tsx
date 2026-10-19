@@ -52,8 +52,8 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
               <div key={sp.label} className="flex items-center gap-3 border-b border-border py-4">
                 <sp.icon className="h-[18px] w-[18px] shrink-0 text-foreground-faint" strokeWidth={1.9} />
                 <div className="min-w-0">
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.1em] text-foreground-faint">{sp.label}</dt>
-                  <dd className="mt-0.5 truncate text-[14px] font-semibold text-foreground">{sp.value}</dd>
+                  <dt className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{sp.label}</dt>
+                  <dd className="mt-0.5 truncate text-[14px] font-medium text-foreground">{sp.value}</dd>
                 </div>
               </div>
             ))}
@@ -62,7 +62,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
           {/* Description — bloc éditorial ouvert */}
           {description && (
             <section className="mt-6">
-              <h2 className="font-heading text-[22px] font-bold tracking-heading text-foreground">{t.vehicleDetail.about}</h2>
+              <h2 className="font-heading text-[22px] font-medium tracking-heading text-foreground">{t.vehicleDetail.about}</h2>
               <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
               <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{description}</p>
             </section>
@@ -70,7 +70,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
           {/* Équipements */}
           <section className="mt-6">
-            <h2 className="font-heading text-[22px] font-bold tracking-heading text-foreground">{t.vehicleDetail.equip}</h2>
+            <h2 className="font-heading text-[22px] font-medium tracking-heading text-foreground">{t.vehicleDetail.equip}</h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
             <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">
               {t.vehicleDetail.equipList.map((f) => (
@@ -88,7 +88,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
             <div className="panel overflow-hidden">
               <div className="flex items-start justify-between gap-3 px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
                 <div className="min-w-0">
-                  <h2 className="font-heading text-vehicle font-extrabold leading-tight tracking-heading text-foreground">
+                  <h2 className="font-heading text-vehicle font-medium leading-tight tracking-heading text-foreground">
                     {liveVehicle.brand} {liveVehicle.model}
                   </h2>
                   <p className="mt-1 text-xs tabular-nums text-foreground-faint">
@@ -102,25 +102,25 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
               <div className="border-t border-border bg-surface-muted/60 px-5 py-5 sm:px-6">
                 <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-4">
                   <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-foreground-faint">
+                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint">
                       {t.vehicleDetail.tarif}
                     </p>
-                    <p className="mt-1 font-sans text-[30px] font-extrabold leading-none tracking-[-0.03em] text-foreground tnum">
+                    <p className="mt-1 font-sans text-[30px] font-medium leading-none tracking-[-0.03em] text-foreground tnum">
                       {formatMAD(liveVehicle.category.basePriceDay, locale)}
                     </p>
-                    <p className="mt-1.5 text-[11.5px] text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
+                    <p className="mt-1.5 text-xs text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
                   </div>
                   <dl className="text-start min-[400px]:text-end">
-                    <dt className="flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
+                    <dt className="flex items-center gap-1 text-xs text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
                     </dt>
-                    <dd className="text-[13px] font-semibold tabular-nums text-foreground">
+                    <dd className="text-[13px] font-medium tabular-nums text-foreground">
                       {liveVehicle.category.price3to6Days ? `${formatMAD(liveVehicle.category.price3to6Days, locale)} ${t.common.jul}` : "—"}
                     </dd>
-                    <dt className="mt-2 flex items-center gap-1 text-[11px] text-foreground-faint min-[400px]:justify-end">
+                    <dt className="mt-2 flex items-center gap-1 text-xs text-foreground-faint min-[400px]:justify-end">
                       <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days7}
                     </dt>
-                    <dd className="text-[13px] font-semibold tabular-nums text-foreground">
+                    <dd className="text-[13px] font-medium tabular-nums text-foreground">
                       {liveVehicle.category.price7plusDays ? `${formatMAD(liveVehicle.category.price7plusDays, locale)} ${t.common.jul}` : "—"}
                     </dd>
                   </dl>
@@ -137,7 +137,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                     {t.booking.unavailable}
                   </Button>
                 )}
-                <p aria-live="polite" className="mt-3 text-center text-[11px] text-foreground-faint">
+                <p aria-live="polite" className="mt-3 text-center text-xs text-foreground-faint">
                   {bookable ? `${t.common.from} · ${t.stats.tva}` : t.booking.unavailableMsg}
                 </p>
               </div>
@@ -145,7 +145,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
             {/* Conditions */}
             <div className="panel mt-5 p-5 sm:p-6">
-              <h3 className="flex items-center gap-2.5 font-heading text-[17px] font-bold tracking-heading text-foreground">
+              <h3 className="flex items-center gap-2.5 font-heading text-[17px] font-medium tracking-heading text-foreground">
                 <ShieldCheck className="h-[18px] w-[18px] text-ok" strokeWidth={2} /> {t.vehicleDetail.terms}
               </h3>
               <ul className="mt-4 space-y-2.5 text-[13px] text-foreground-soft">

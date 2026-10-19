@@ -27,7 +27,7 @@ export function SectionHeading({
       {eyebrow && (
         <p
           className={cn(
-            "mb-3 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em]",
+            "mb-3 inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em]",
             // Sur l'encre, le rouge de travail manque de contraste :
             // on utilise le rouge levé (5,7:1 sur #08080A).
             tone === "dark" ? "text-gold" : "text-ink"
