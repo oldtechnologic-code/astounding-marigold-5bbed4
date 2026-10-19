@@ -407,6 +407,14 @@ export const en: Dictionary = {
       { title: "Choose your car", desc: "The total price incl. VAT is shown instantly." },
       { title: "Confirm and drive off", desc: "Send your ID card or passport and your driving licence. We confirm via WhatsApp." },
     ],
+    stepper: {
+      previous: "Previous",
+      next: "Continue",
+      finish: "Finish",
+      listLabel: "Booking steps",
+      stepLabel: "Step {n}: {title}",
+      live: "Step {n} of {total}",
+    },
   },
   atouts: {
     title: "Strengths that make the difference",
