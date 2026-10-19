@@ -86,13 +86,14 @@ import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
-import { FleetFocusCarousel } from "@/components/site/fleet-focus-carousel";
+import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import { formatMAD } from "@/lib/format";
+import { formatMAD, formatNumber } from "@/lib/format";
+import { fill } from "@/lib/messages";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 
@@ -322,8 +323,18 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 // Les données des véhicules, les prix, les traductions et les destinations
 // de réservation sont inchangés : seule la mise en scène change.
 // ============================================================
+/** Prix journalier minimum de la flotte affichée (`category.basePriceDay`).
+ *  null si aucun prix n'est lisible (absent, nul ou non fini) : l'étiquette
+ *  d'origine reste alors affichée. */
+function fleetFromPrice(vehicles: PublicVehicle[]): number | null {
+  const prices = vehicles
+    .map((v) => v.category?.basePriceDay)
+    .filter((p): p is number => typeof p === "number" && Number.isFinite(p) && p > 0);
+  return prices.length > 0 ? Math.min(...prices) : null;
+}
+
 export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
 
   // Sélection : les véhicules réellement disponibles, dans l'ordre de la
@@ -334,28 +345,40 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   );
   const shown = available;
 
+  /* En-tête de section : eyebrow, H2 + flèches sur une même ligne, sous-titre.
+     Rendu par FleetHead (fleet-focus-carousel.tsx) — dans le carrousel quand
+     il y a des véhicules (les flèches vivent dans son état), seul sinon. */
+  /* Étiquette : « 7 VÉHICULES · DÈS 300 MAD / JOUR », nombre et prix lus dans
+     les données (jamais écrits en dur). Sans prix lisible : « LA FLOTTE ». */
+  const fromPrice = fleetFromPrice(shown);
+  const eyebrowLabel =
+    fromPrice !== null
+      ? fill(t.fleet.summary, { n: shown.length, prix: formatNumber(fromPrice, locale) })
+      : t.fleet.eyebrow;
+  const head: FleetHeadProps = {
+    eyebrow: (
+      <Eyebrow
+        className={cn("fleet-section__eyebrow", locale === "ar" && "fleet-section__eyebrow--ar")}
+      >
+        {eyebrowLabel}
+      </Eyebrow>
+    ),
+    title: t.home.vehiclesPhotoTitle,
+    description: t.common.fleetPreviewDesc,
+  };
+
   return (
     <section className="fleet-section section-y bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="lead">
-          <div className="fleet-head">
-            <div className="fleet-head__text">
-              <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>
-              <h2 className="arc-section-title fleet-head__title">
-                {t.home.vehiclesPhotoTitle}
-              </h2>
-              <p className="fleet-section__description fleet-head__desc">
-                {t.common.fleetPreviewDesc}
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
         {shown.length > 0 ? (
-          <div className="fleet-section__carousel section-gap">
-            <FleetFocusCarousel vehicles={shown} />
+          <div className="fleet-section__carousel">
+            <FleetFocusCarousel vehicles={shown} head={head} />
           </div>
         ) : (
+          <>
+            <Reveal variant="lead">
+              <FleetHead {...head} />
+            </Reveal>
           <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-12 text-center">
             <p className="text-sm font-medium text-foreground-soft">{t.common.noVehicle}</p>
             <Link
@@ -365,6 +388,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
               {t.contact.send} <ArrowRight className="rtl-flip h-4 w-4" />
             </Link>
           </div>
+          </>
         )}
 
         {/* « Voir toute la flotte » : retiré du haut de la section, il passe

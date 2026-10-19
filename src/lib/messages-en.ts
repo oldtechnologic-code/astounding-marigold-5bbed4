@@ -551,6 +551,7 @@ export const en: Dictionary = {
   },
   fleet: {
     eyebrow: "The fleet",
+    summary: "{n} VEHICLES · FROM {prix} MAD / DAY",
     title: "Our vehicles",
     desc: "Choose the vehicle that suits your needs.",
     filters: "Filters",

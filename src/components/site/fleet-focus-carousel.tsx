@@ -8,11 +8,13 @@ import {
   useRef,
   useState,
   type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Fuel, Gauge, Users } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
+import { Reveal } from "@/components/site/reveal";
 import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
@@ -270,7 +272,39 @@ const FleetSlide = memo(function FleetSlide({
   );
 });
 
-export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) {
+export interface FleetHeadProps {
+  /** Étiquette au-dessus du titre (ex. « 7 VÉHICULES · DÈS 300 MAD / JOUR »). */
+  eyebrow: ReactNode;
+  title: string;
+  description: string;
+}
+
+/**
+ * En-tête de la section « Notre flotte » : étiquette, puis une rangée
+ * « H2 · commandes » (les flèches, s'il y en a, sont à droite — à gauche en
+ * RTL — centrées sur le titre), puis le sous-titre. Les marges sont posées
+ * dans fleet-focus.css (`.fleet-head`).
+ */
+export function FleetHead({ eyebrow, title, description, nav }: FleetHeadProps & { nav?: ReactNode }) {
+  return (
+    <div className="fleet-head">
+      {eyebrow}
+      <div className="fleet-head__row">
+        <h2 className="arc-section-title fleet-head__title">{title}</h2>
+        {nav}
+      </div>
+      <p className="fleet-section__description fleet-head__desc">{description}</p>
+    </div>
+  );
+}
+
+export function FleetFocusCarousel({
+  vehicles,
+  head,
+}: {
+  vehicles: PublicVehicle[];
+  head: FleetHeadProps;
+}) {
   const { t, dir, locale } = useI18n();
   const labels = specLabels(locale);
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -469,33 +503,38 @@ export function FleetFocusCarousel({ vehicles }: { vehicles: PublicVehicle[] }) 
 
   return (
     <div className="fleet-focus">
-      {/* En-tête de piste : libellé à l'amorce, DEUX flèches rondes au bout
-          de la rangée (à droite du libellé en LTR, à gauche en RTL), filet
-          d'1 px. Le compteur « 02 / 07 » a quitté l'en-tête : la
-          progression vit sous la ligne prix + « Réserver ». */}
-      <div className="fleet-rail-head">
-        <p className="fleet-rail-head__label">{t.home.vehiclesEyebrow}</p>
-        <div className="fleet-rail-head__nav">
-          <button
-            type="button"
-            className="fleet-rail-arrow fleet-rail-arrow--prev"
-            aria-label={t.home.fleetPrev}
-            disabled={atStart}
-            onClick={() => step(-1)}
-          >
-            <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="fleet-rail-arrow fleet-rail-arrow--next"
-            aria-label={t.home.fleetNext}
-            disabled={atEnd}
-            onClick={() => step(1)}
-          >
-            <ArrowRight className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
-          </button>
-        </div>
-      </div>
+      {/* En-tête : titre et DEUX flèches rondes sur la même ligne (flèches à
+          droite en LTR, à gauche en RTL), sous-titre dessous. Le libellé de
+          piste « Nos véhicules » et son filet ne sont plus affichés. Le
+          compteur « 02 / 07 » a quitté l'en-tête : la progression vit sous la
+          ligne prix + « Réserver ». */}
+      <Reveal variant="lead">
+        <FleetHead
+          {...head}
+          nav={
+            <div className="fleet-rail-head__nav">
+              <button
+                type="button"
+                className="fleet-rail-arrow fleet-rail-arrow--prev"
+                aria-label={t.home.fleetPrev}
+                disabled={atStart}
+                onClick={() => step(-1)}
+              >
+                <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                className="fleet-rail-arrow fleet-rail-arrow--next"
+                aria-label={t.home.fleetNext}
+                disabled={atEnd}
+                onClick={() => step(1)}
+              >
+                <ArrowRight className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
+              </button>
+            </div>
+          }
+        />
+      </Reveal>
 
       <div className="fleet-rail-wrap">
         <div

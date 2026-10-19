@@ -8,7 +8,9 @@ import { Reveal } from "@/components/site/reveal";
  * BANDE DE RÉASSURANCE UNIQUE — quatre engagements, une seule ligne sur
  * desktop (4 colonnes), grille 2×2 sur mobile. Remplace « Plus qu'une
  * location », « Pourquoi nous choisir » et la rangée de chiffres.
- * Fond clair, filets fins, icônes bordeaux ; marges logiques (RTL natif).
+ * Fond clair, filets fins ; icônes dans un cercle de 48 px à contour fin
+ * (1 px, navy 14 %), fond transparent, trait fin 1,5 px en #0A0A0A.
+ * Marges logiques (RTL natif).
  */
 const ICONS = [Receipt, CalendarCheck, MessageCircle, CreditCard];
 
@@ -23,8 +25,8 @@ export function ReassuranceStrip() {
               const Icon = ICONS[i] ?? Receipt;
               return (
                 <li key={label} className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink/10 text-ink">
-                    <Icon className="h-5 w-5" strokeWidth={2} aria-hidden="true" />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[rgba(15,27,45,0.14)] bg-transparent text-[#0A0A0A]">
+                    <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
                   </span>
                   <span className="text-[13px] font-medium leading-snug text-foreground md:text-[14px]">{label}</span>
                 </li>
