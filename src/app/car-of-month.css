@@ -19,7 +19,7 @@
   margin: 8px 0 0 !important; text-align: start;
 }
 .vdm-section .fleet-head__desc {
-  margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: var(--text-muted-on-light);
+  margin: 10px 0 0; max-inline-size: 34rem; font-size: var(--fs-16); line-height: 1.5; color: var(--text-muted-on-light);
 }
 
 /* ---------- Conteneur : fond blanc, la photo porte le rayon ---------- */

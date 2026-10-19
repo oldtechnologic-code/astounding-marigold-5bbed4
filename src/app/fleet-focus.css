@@ -398,7 +398,7 @@
    « Voiture du mois » (car-of-month.tsx), seule autre utilisatrice. */
 .fleet-slide__reassure {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-14);
   color: var(--text-muted-on-light);
   text-align: center;
 }

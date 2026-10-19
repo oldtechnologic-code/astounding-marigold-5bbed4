@@ -534,7 +534,7 @@
     input[type="date"],
     input[type="time"] {
       padding-inline: 0.5rem;
-      font-size: 13px;
+      font-size: var(--fs-16);
     }
   }
   input[type="date"]::-webkit-calendar-picker-indicator,
@@ -1115,7 +1115,7 @@
   }
   .vcard__spec-label {
     max-width: 100%;
-    font-size: 12.5px;
+    font-size: var(--fs-14);
     font-weight: 500;
     line-height: 1.3;
     color: var(--vcard-muted);
@@ -1144,7 +1144,7 @@
     color: var(--color-ink);
   }
   .vcard__per {
-    font-size: 13px;
+    font-size: var(--fs-14);
     font-weight: 500;
     color: var(--vcard-muted);
   }
@@ -1923,16 +1923,12 @@
      de paraître vide. Interlettre neutre, mesure bornée (jamais plus de
      65 caractères par ligne). */
   .arc-lede {
-    font-size: 0.875rem;
-    line-height: 1.6;
+    /* Texte de lecture : --fs-16 et interlignage 1,5 sur mobile. */
+    font-size: var(--fs-16);
+    line-height: 1.5;
     letter-spacing: -0.005em;
     color: var(--color-foreground-soft);
     max-width: 60ch;
-  }
-  @media (min-width: 640px) {
-    .arc-lede {
-      font-size: 0.9375rem;
-    }
   }
 
   /* ------------------------------------------------------------
@@ -2779,16 +2775,11 @@
 
   /* 4. Chapeaux et textes d'introduction de section */
   [dir="rtl"] .arc-lede {
-    font-size: 0.98rem; /* ~15.7px */
-    line-height: 1.75;
+    font-size: var(--fs-16);
+    line-height: 1.5;
     font-weight: 400;
     letter-spacing: 0 !important;
     max-width: 58ch;
-  }
-  @media (min-width: 640px) {
-    [dir="rtl"] .arc-lede {
-      font-size: 1.05rem; /* ~16.8px */
-    }
   }
 
   /* 5. Eyebrows, kickers et petits repères */
@@ -2834,7 +2825,7 @@
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .vcard__spec-label {
-    font-size: 13.5px;
+    font-size: var(--fs-14);
     font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0 !important;
@@ -2846,7 +2837,7 @@
     text-transform: none;
   }
   [dir="rtl"] .vcard__per {
-    font-size: 13.5px;
+    font-size: var(--fs-14);
     font-weight: 500;
   }
   [dir="rtl"] .vcard__total {
@@ -2893,7 +2884,7 @@
   [dir="rtl"] select,
   [dir="rtl"] textarea {
     font-family: var(--font-arabic);
-    font-size: 14.5px;
+    font-size: var(--fs-16);
     line-height: 1.5;
     letter-spacing: 0 !important;
   }
@@ -3829,8 +3820,8 @@
 .arc-config__lede {
   margin-top: 0.5rem;
   max-width: 34ch;
-  font-size: 12.5px;
-  line-height: 1.55;
+  font-size: var(--fs-16);
+  line-height: 1.5;
   color: var(--color-foreground-soft);
 }
 @media (min-width: 900px) {
@@ -3851,9 +3842,6 @@
     grid-column: 1;
     grid-row: 2;
     align-self: end;
-  }
-  .arc-config__lede {
-    font-size: 13px;
   }
   .arc-results {
     grid-column: 1 / -1;
@@ -4757,7 +4745,7 @@
   [data-arc-console] select,
   [data-arc-console] textarea {
     min-height: 48px;
-    font-size: 15px;
+    font-size: var(--fs-16);
   }
 
   [data-arc-console] textarea {
@@ -5105,8 +5093,9 @@
 
 .pro-section__lede {
   margin: 8px 0 0;
-  font-size: 14px;
-  line-height: 1.55;
+  /* Sous-titre de section : texte de lecture, --fs-16 / 1,5. */
+  font-size: var(--fs-16);
+  line-height: 1.5;
   color: var(--text-muted-on-dark);
 }
 
@@ -5145,7 +5134,7 @@
 
 .pro-section__stat-label {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--fs-14);
   font-weight: 500;
   line-height: 1.4;
   color: var(--text-muted-on-dark);
@@ -5188,7 +5177,7 @@
 
 .pro-section__benefit-desc {
   margin: 4px 0 0;
-  font-size: 13.5px;
+  font-size: var(--fs-14);
   line-height: 1.55;
   color: var(--text-muted-on-dark);
 }
@@ -5399,7 +5388,7 @@ textarea.pro-field {
 .atouts-brands__note {
   margin: 18px auto 0;
   max-width: 520px;
-  font-size: 12px;
+  font-size: var(--fs-14);
   line-height: 1.5;
   color: var(--text-muted-on-dark);
 }
@@ -5407,8 +5396,8 @@ textarea.pro-field {
 .atouts-subtitle {
   margin: 10px auto 0;
   max-width: 520px;
-  font-size: 15px; /* dans la fourchette 14–16 px demandée */
-  line-height: 1.6;
+  font-size: var(--fs-16); /* texte de lecture : --fs-16, interlignage 1,5 */
+  line-height: 1.5;
   color: var(--text-muted-on-dark);
   text-align: center;
 }
@@ -5488,7 +5477,7 @@ textarea.pro-field {
   text-wrap: normal;
 }
 .atouts-card__text {
-  font-size: 14px;
+  font-size: var(--fs-16);
   line-height: 1.5;
 }
 
