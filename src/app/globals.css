@@ -1872,24 +1872,22 @@
      plus bas que le hero (qui culmine à 4,9 rem) afin que la hiérarchie
      se lise d'un coup d'œil. Aucun titre de section ne dépasse 2,2 rem.
      ------------------------------------------------------------ */
+  /* Titre de section — UN SEUL style (référence :
+     « Nos véhicules »). Inter (Tajawal en arabe via
+     --font-sans), graisse 400, taille fluide --fs-h2,
+     interlignage 1.1, crénage -0.02 em (neutralisé en
+     arabe par la règle RTL globale), casse normale,
+     encre forte. Sur fond sombre, la classe utilitaire
+     text-white du composant reprend la main (couche
+     utilitaires > composants). */
   .arc-section-title {
-    font-family: var(--font-heading);
-    font-weight: 800;
-    font-size: 1.6rem; /* 25,6 px — mobile */
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: var(--fs-h2);
     line-height: 1.1;
-    letter-spacing: var(--tracking-heading);
+    letter-spacing: -0.02em;
     text-wrap: balance;
-  }
-  @media (min-width: 640px) {
-    .arc-section-title {
-      font-size: 1.9rem;
-      letter-spacing: var(--tracking-heading);
-    }
-  }
-  @media (min-width: 1024px) {
-    .arc-section-title {
-      font-size: 2.2rem;
-    }
+    color: var(--text-strong);
   }
   /* Titre XXL des deux sections mobiles (« Plus qu'une location »,
      « Roulez en 3 étapes ») : volontairement AU-DESSUS de l'échelle
@@ -2765,26 +2763,10 @@
       font-size: 2.7rem;
     }
   }
-  [dir="rtl"] .arc-section-title {
-    font-family: var(--font-arabic);
-    font-weight: 800;
-    font-size: 1.75rem; /* ~28px */
-    line-height: 1.35;
-    letter-spacing: 0 !important;
-    text-wrap: balance;
-  }
-  @media (min-width: 640px) {
-    [dir="rtl"] .arc-section-title {
-      font-size: 2.1rem; /* ~33.6px */
-      line-height: 1.32;
-    }
-  }
-  @media (min-width: 1024px) {
-    [dir="rtl"] .arc-section-title {
-      font-size: 2.45rem; /* ~39.2px */
-      line-height: 1.28;
-    }
-  }
+  /* 2 bis. Titres H2 de section — plus de surdefinition
+     RTL : --font-sans devient Tajawal en arabe (règle
+     globale [dir="rtl"]) et le crénage est neutralisé
+     par la règle universelle des titres RTL. */
 
   /* 3. Titres H3 de bloc / cartes / services */
   [dir="rtl"] .arc-block-title {
@@ -2924,12 +2906,9 @@
     letter-spacing: 0 !important;
   }
 
-  /* 11. Section Conseiller de Voyage (arc-advisor) */
-  [dir="rtl"] .arc-advisor__title {
-    font-size: clamp(1.6rem, 1.15rem + 2.2vw, 2.1rem);
-    line-height: 1.35;
-    letter-spacing: 0 !important;
-  }
+  /* 11. Section Conseiller de Voyage (arc-advisor) —
+     le titre suit désormais .arc-section-title (taille
+     fluide --fs-h2) : plus de surdefinition RTL. */
   [dir="rtl"] .arc-journey__step {
     font-size: var(--fs-12);
     line-height: 1.3;
@@ -2940,19 +2919,13 @@
   [dir="rtl"] .arc-intent__copy h3 {
     font-size: 15.5px;
     line-height: 1.4;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-intent__copy p {
     font-size: 12.5px;
     line-height: 1.55;
     font-weight: 500;
-  }
-  [dir="rtl"] .arc-config__title {
-    font-size: clamp(1.6rem, 1.15rem + 2.6vw, 2.45rem);
-    line-height: 1.3;
-    letter-spacing: 0 !important;
-    font-weight: 800;
   }
   [dir="rtl"] .arc-config__lede {
     font-size: 14px;
@@ -3540,15 +3513,11 @@
 .arc-advisor__aside {
   min-width: 0;
 }
+/* Le titre du conseiller porte la classe arc-section-title
+   (style unique des H2 de section) — cette règle ne garde
+   que sa marge. */
 .arc-advisor__title {
   margin-top: 0.55rem;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(1.45rem, 1.05rem + 2.2vw, 1.9rem);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-foreground);
-  text-wrap: balance;
 }
 .arc-advisor__title-accent {
   color: var(--color-ink);
@@ -3732,7 +3701,7 @@
   padding-inline-end: 1.95rem;
 }
 .arc-intent__copy h3 {
-  font: 700 14px/1.22 var(--font-heading, inherit);
+  font: 500 14px/1.22 var(--font-heading, inherit);
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
 }
@@ -3845,12 +3814,14 @@
 .arc-config__decision {
   min-width: 0;
 }
+/* H3 du configurateur : ne dépasse JAMAIS le H2 de sa
+   section — plafond --fs-24, graisse 500. */
 .arc-config__title {
   margin-top: 0.5rem;
   font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(1.45rem, 1rem + 2.6vw, 2.25rem);
-  line-height: 1.06;
+  font-weight: 500;
+  font-size: var(--fs-24);
+  line-height: 1.1;
   letter-spacing: var(--tracking-heading);
   color: var(--color-foreground);
   text-wrap: balance;
@@ -4749,16 +4720,6 @@
     line-height: 1.22;
   }
 
-  .arc-section-title {
-    font-size: clamp(32px, 2.75vw, 44px);
-    line-height: 1.14;
-  }
-
-  [dir="rtl"] .arc-section-title {
-    font-size: clamp(32px, 2.75vw, 44px);
-    line-height: 1.34;
-  }
-
   .arc-block-title {
     font-size: clamp(20px, 1.55vw, 24px);
     line-height: 1.3;
@@ -5520,6 +5481,11 @@ textarea.pro-field {
   font-size: 22px;
   font-weight: 500;
   line-height: 1.2;
+  /* Passage du <span> au <h3> : neutralise les règles
+     globales h3 (crénage, balance) pour garder le rendu
+     inchangé — apparence préservée au pixel. */
+  letter-spacing: 0;
+  text-wrap: normal;
 }
 .atouts-card__text {
   font-size: 14px;

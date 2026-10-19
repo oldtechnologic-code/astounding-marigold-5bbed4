@@ -24,16 +24,18 @@
   --refonte-shadow-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 24px 48px -20px rgba(8, 8, 10, 0.28);
 }
 
-/* ---------- Titres : plus denses, plus d'autorité ---------- */
-h1, h2, h3 {
+/* ---------- Titres ----------
+   La graisse 800 ne reste que sur le H1 (le hero
+   est Anton, qui ne rend que du 400 — synthèse
+   désactivée — donc aucun rendu ne change). Les H2
+   de section portent le style unique
+   `.arc-section-title` (globals.css) ; les H3 de
+   section sont plafonnés par leurs règles propres.
+   Les forcages de crénage / interlignage sont
+   retirés : les règles globales et de section
+   suffisent. */
+h1 {
   font-weight: 800;
-}
-h2 {
-  letter-spacing: -0.028em;
-  line-height: 1.08;
-}
-h3 {
-  letter-spacing: -0.015em;
 }
 
 /* ---------- Boutons : rayon « contrôle » (ni pilule, ni carré) ---------- */
@@ -330,13 +332,9 @@ footer h3 {
   }
 
   .fleet-section h2.arc-section-title {
+    /* Typographie : style H2 unique (.arc-section-title
+       dans globals.css) — plus de forçage local. */
     margin-top: 0 !important;
-    color: #08080a;
-    font-family: var(--font-heading);
-    font-weight: 800;
-    line-height: 1.02;
-    letter-spacing: var(--tracking-heading);
-    text-wrap: balance;
   }
 
   .fleet-section .fleet-section__description {

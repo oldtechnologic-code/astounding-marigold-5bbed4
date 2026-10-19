@@ -210,7 +210,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
         <div className="fleet-head">
           <div className="fleet-head__text">
             <Eyebrow className="fleet-section__eyebrow">{month}</Eyebrow>
-            <h2 id="vdm-title" className="arc-section-title fleet-head__title text-foreground">
+            <h2 id="vdm-title" className="arc-section-title fleet-head__title">
               {c.eyebrow}
             </h2>
             <p className="fleet-section__description fleet-head__desc">{c.subtitle}</p>

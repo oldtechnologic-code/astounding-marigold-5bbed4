@@ -55,13 +55,10 @@
    boutons de l'en-tête flottant, du menu mobile et de la barre d'actions
    gardent donc exactement leur matière, sans seconde source de vérité. */
 
-/* ---------- Titres de section : hiérarchie nette + filet signature ---------- */
-.arc-section-title {
-  font-weight: 800;
-  letter-spacing: var(--tracking-heading);
-  text-wrap: balance;
-  line-height: 1.08;
-}
+/* ---------- Titres de section : UN SEUL style ----------
+   `.arc-section-title` (globals.css) porte désormais
+   l'entière typographie des H2 de section (Inter /
+   Tajawal, 400, --fs-h2) : aucune surdefinition ici. */
 .eyebrow, [class*="eyebrow"] { letter-spacing: 0.2em; }
 
 /* ---------- Bande de confiance : cartes-stats plus lisibles ---------- */
@@ -202,10 +199,10 @@ footer a:hover { color: var(--color-ink); }
 }
 .fleet-head__text { max-inline-size: 40rem; text-align: start; }
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
+/* Le titre de piste porte le style H2 unique
+   (`.arc-section-title`) : plus de taille forcée. */
 .fleet-section .fleet-head__title {
   margin: 8px 0 0 !important; text-align: start;
-  font-size: clamp(1.7rem, 4.6vw, 2.35rem) !important; line-height: 1.1 !important;
-  letter-spacing: var(--tracking-heading); text-wrap: balance;
 }
 .fleet-section .fleet-head__desc {
   margin: 10px 0 0; max-inline-size: 34rem; font-size: 14.5px; line-height: 1.6; color: var(--text-muted-on-light);

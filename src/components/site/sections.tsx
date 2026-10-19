@@ -341,7 +341,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
           <div className="fleet-head">
             <div className="fleet-head__text">
               <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>
-              <h2 className="arc-section-title fleet-head__title text-foreground">
+              <h2 className="arc-section-title fleet-head__title">
                 {t.home.vehiclesPhotoTitle}
               </h2>
               <p className="fleet-section__description fleet-head__desc">
@@ -1003,7 +1003,7 @@ export function AdvantagesSection() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <Eyebrow>{t.advantages.eyebrow}</Eyebrow>
-          <h2 className="arc-section-title mt-2.5 max-w-2xl text-foreground">
+          <h2 className="arc-section-title mt-2.5 max-w-2xl">
             {t.advantages.title}
           </h2>
           {t.advantages.desc ? <p className="arc-lede mt-2">{t.advantages.desc}</p> : null}
@@ -1256,7 +1256,7 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
           <div className="arc-advisor__head">
             <div className="arc-advisor__intro-block">
               <Eyebrow>{t.travelAdvisor.eyebrow}</Eyebrow>
-              <h2 className="arc-advisor__title">
+              <h2 className="arc-advisor__title arc-section-title">
                 {t.travelAdvisor.titleMain}
                 <span className="arc-advisor__title-accent"> {t.travelAdvisor.titleAccent}</span>
               </h2>
@@ -1750,7 +1750,7 @@ export function ProcessSection() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <h2 className="arc-section-title max-w-2xl text-foreground">{t.process.title}</h2>
+            <h2 className="arc-section-title max-w-2xl">{t.process.title}</h2>
             <p className="arc-lede sm:max-w-sm sm:text-end">{t.process.desc}</p>
           </div>
         </Reveal>
@@ -1917,7 +1917,7 @@ export function AtoutsSection({
                 <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
               </span>
               <span className="atouts-card__body">
-                <span className="atouts-card__title">{t.atouts.cardBooking.title}</span>
+                <h3 className="atouts-card__title">{t.atouts.cardBooking.title}</h3>
                 <span className="atouts-card__text">{t.atouts.cardBooking.text}</span>
               </span>
             </a>
@@ -1933,7 +1933,7 @@ export function AtoutsSection({
               className="atouts-card atouts-card--whatsapp"
             >
               <span className="atouts-card__body">
-                <span className="atouts-card__title">{t.atouts.cardWhatsapp.title}</span>
+                <h3 className="atouts-card__title">{t.atouts.cardWhatsapp.title}</h3>
                 <span className="atouts-card__text">{t.atouts.cardWhatsapp.text}</span>
               </span>
               <span className="atouts-card__square">
@@ -1978,7 +1978,7 @@ export function TestimonialsSection() {
           <Eyebrow>{t.testimonials.eyebrow}</Eyebrow>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
             <div className="max-w-2xl">
-              <h2 className="arc-section-title text-foreground">{t.testimonials.title}</h2>
+              <h2 className="arc-section-title">{t.testimonials.title}</h2>
               <p className="arc-lede mt-2">{t.testimonials.desc}</p>
             </div>
           </div>
@@ -2005,7 +2005,7 @@ export function FaqSection() {
               solitaire : chapeau, mesure, et une porte de sortie
               (contacter l'agence) pour ceux dont la question n'y est pas. */}
           <Reveal variant="lead" className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <h2 className="arc-section-title mt-2.5 text-foreground">{t.faq.title}</h2>
+            <h2 className="arc-section-title mt-2.5">{t.faq.title}</h2>
             <p className="arc-lede mt-2.5">{t.faq.desc}</p>
             <Link
               href="/contact"
@@ -2095,7 +2095,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   className="mb-3 block h-[2px] w-8 rounded-full bg-[linear-gradient(90deg,var(--color-brand),var(--color-gold))] rtl:bg-[linear-gradient(270deg,var(--color-brand),var(--color-gold))]"
                   aria-hidden="true"
                 />
-                <h2 className="arc-section-title max-w-2xl text-ivory">
+                <h2 className="arc-section-title max-w-2xl text-white">
                   {t.contact.title}
                 </h2>
               </div>
