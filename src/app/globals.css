@@ -737,7 +737,7 @@
   .panel {
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-  border-radius: var(--radius-card);
+    border-radius: var(--radius-card);
     box-shadow: var(--shadow-soft);
   }
 
@@ -745,7 +745,7 @@
   .panel-night {
     background-color: var(--color-charcoal);
     border: 1px solid var(--color-hairline);
-  border-radius: var(--radius-card);
+    border-radius: var(--radius-card);
   }
 
   /* Micro-interaction cartes — élévation réservée aux périphériques
@@ -1040,7 +1040,7 @@
     background-color: var(--vcard-bg);
     background-image: none;
     border: 1px solid var(--vcard-border);
-  border-radius: var(--radius-card);
+    border-radius: var(--radius-card);
     /* Ombre neutre, sans teinte brune ni rouge. Elle bat `--shadow-card`
        (encre chaude) et le halo champagne du survol générique. */
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
@@ -3510,7 +3510,7 @@
    (style unique des H2 de section) — cette règle ne garde
    que sa marge. */
 .arc-advisor__title {
-  margin-top: 8px;   /* échelle */
+  margin-top: 8px;
 }
 .arc-advisor__title-accent {
   color: var(--color-ink);

@@ -224,7 +224,7 @@ footer a:hover { color: var(--color-ink); }
   .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 16px; }
   /* 40 px (et non 64) : la section « Voiture du mois » suit directement,
      le flux doit rester continu (sa marge haute est nulle). */
-  margin-block: 16px 40px;
+  .fleet-section__all-cta { margin-block: 16px 40px; }
 }
 
 /* ---------- « Voir toute la flotte » : pilule blanche, flèche fine ----------
