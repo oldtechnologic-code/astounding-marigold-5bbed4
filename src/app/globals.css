@@ -1298,8 +1298,8 @@
   }
   .sig-lockup__brand {
     font-family: var(--font-sans);
-    font-weight: 600; /* semi-gras */
-    font-size: 12.5px;
+    font-weight: 500;
+    font-size: var(--fs-12);
     letter-spacing: 1.7px;
     /* Couleur normale du bloc : seul le mot « Red » (`BrandNameText`)
        porte `--color-brand` / `--color-brand-night`. */
@@ -1308,7 +1308,7 @@
   .sig-lockup__tagline {
     font-family: var(--font-sans);
     font-weight: 400;
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     letter-spacing: 1.5px;
     color: var(--color-foreground-soft);
   }

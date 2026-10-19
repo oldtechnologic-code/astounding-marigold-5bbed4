@@ -128,10 +128,9 @@
 }
 /* Anneau de focus : bleu nuit, 2 px, décalé de 2 px. Il prime le contour
    or posé plus bas sur `.fleet-focus :where(a, button):focus-visible`
-   (spécificité supérieure) et le `border-radius: 8px` du focus global
-   de premium.css. */
+   (spécificité supérieure). Aucun rayon n'est imposé : la flèche garde
+   sa forme. */
 .fleet-focus .fleet-rail-arrow:focus-visible {
-  border-radius: 999px;
   outline: 2px solid var(--surface-navy);
   outline-offset: 2px;
 }
@@ -364,14 +363,15 @@
   align-items: center;
   justify-content: center;
   inline-size: 45%;
-  min-block-size: 52px;
-  padding: 13px 18px;
-  border-radius: 14px;
+  min-block-size: 48px;
+  padding-block: 0;
+  padding-inline: 28px;
+  border-radius: var(--radius-pill);
   background: #0a0a0a;
   color: #ffffff;
-  font-size: 15px;
+  font-size: var(--fs-16);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: center;
   transition: background-color 200ms ease;
 }

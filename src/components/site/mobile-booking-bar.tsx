@@ -72,7 +72,7 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
             </span>
             <span className="mbp__cta-label">{t.common.reserve}</span>
           </span>
-          <ArrowRight size={22} strokeWidth={2.3} className="mbp__cta-arrow rtl-flip" aria-hidden="true" />
+          <ArrowRight size={18} strokeWidth={1.5} className="mbp__cta-arrow rtl-flip" aria-hidden="true" />
         </a>
       </div>
     </div>,

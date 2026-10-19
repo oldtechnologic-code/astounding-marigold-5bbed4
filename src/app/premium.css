@@ -50,8 +50,8 @@ p {
 /* ---------- Focus clavier : visible et homogène ---------- */
 :where(a, button, input, select, textarea, summary):focus-visible {
   outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-  border-radius: 8px;
+  outline-offset: 2px;
+  /* Aucun rayon imposé : le focus suit la forme du composant. */
 }
 
 /* ---------- Boutons : un principal (bordeaux), un secondaire (contour) ---------- */

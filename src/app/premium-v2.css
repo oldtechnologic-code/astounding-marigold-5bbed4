@@ -337,8 +337,12 @@ footer a:hover { color: var(--color-ink); }
 }
 .hero-slider__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .hero-slider__cta {
+  /* Variante PRINCIPALE : 48 px, pilule, 16 px / 500, tracking 0,
+     28 px de padding horizontal. */
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-block-size: 48px; padding-inline: 26px; font-size: 14.5px;
+  min-block-size: 48px; padding-block: 0; padding-inline: 28px;
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-16); font-weight: 500; letter-spacing: 0;
 }
 /* « Réserver » du hero : le liseré clair du système « on dark »
    (`box-shadow: inset 0 0 0 1px rgba(255,255,255,.35)`) se lisait comme un
