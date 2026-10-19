@@ -562,7 +562,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, pickup: true }))}
                     aria-label={t.booking.pickup}
                     aria-invalid={!!fieldErrors.pickup && touched.pickup}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[16px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>
@@ -582,7 +582,7 @@ export function BookingForm({
                     onBlur={() => setTouched((p) => ({ ...p, dropoff: true }))}
                     aria-label={t.booking.dropoff}
                     aria-invalid={!!fieldErrors.dropoff && touched.dropoff}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[14px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
+                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[16px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
                   >
                     {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
                   </Select>

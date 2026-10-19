@@ -68,7 +68,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             </div>
 
             {/* Texte professionnel avec hiérarchie en gras et nuances travaillées */}
-            <p className="mt-4 max-w-lg text-[13.5px] font-normal leading-relaxed text-foreground-soft sm:text-[14px]">
+            <p className="mt-4 max-w-lg text-[14px] font-normal leading-relaxed text-foreground-soft">
               {t.footer.lead.map((seg, i) =>
                 seg.tone === "brand" ? (
                   <strong key={i} className="font-medium text-foreground"><BrandNameText name={seg.text} /></strong>
@@ -118,17 +118,17 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 <WhatsAppQr size={64} phone={phone} showHint={false} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] font-medium text-foreground">
+                <p className="text-[14px] font-medium text-foreground">
                   {t.footer.conciergeTitle}
                 </p>
-                <p className="mt-0.5 text-xs font-medium text-foreground-faint">
+                <p className="mt-0.5 text-[14px] font-medium text-foreground-faint">
                   {t.footer.conciergeText}
                 </p>
                 <a
                   href={`https://wa.me/${waClean}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-medium text-ok transition-all duration-200 hover:translate-x-0.5 hover:text-ok/80"
+                  className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-medium text-ok transition-all duration-200 hover:translate-x-0.5 hover:text-ok/80"
                 >
                   <WhatsAppGlyph className="h-3.5 w-3.5" />
                   {t.footer.conciergeCta}
@@ -146,7 +146,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               {t.contact.coordinates}
             </h3>
 
-            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-[13px] md:grid-cols-2 lg:grid-cols-1">
+            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-[14px] md:grid-cols-2 lg:grid-cols-1">
               {/* Adresse */}
               <li>
                 <a
@@ -248,17 +248,17 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             contractuels. */}
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
           <div className="min-w-0">
-            <p className="text-[12px] font-medium text-foreground-faint">
+            <p className="text-[14px] font-medium text-foreground-faint">
               © {new Date().getFullYear()} <strong className="font-medium text-foreground"><BrandNameText name={name} /></strong>. {t.common.allRights}
             </p>
             <Link
               href="/mentions-legales"
-              className="mt-1.5 inline-flex items-center text-xs font-medium text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
+              className="mt-1.5 inline-flex items-center text-[14px] font-medium text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
             >
               {t.footer.legal}
             </Link>
           </div>
-          <p className="text-[12.5px] font-medium tracking-[0.005em] text-foreground-soft">
+          <p className="text-[14px] font-medium tracking-[0.005em] text-foreground-soft">
             <BrandSignatureLine />
           </p>
         </div>

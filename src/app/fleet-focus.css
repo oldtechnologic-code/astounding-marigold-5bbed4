@@ -128,10 +128,10 @@
 }
 /* Anneau de focus : bleu nuit, 2 px, décalé de 2 px. Il prime le contour
    or posé plus bas sur `.fleet-focus :where(a, button):focus-visible`
-   (spécificité supérieure) et le `border-radius: 8px` du focus global
-   de premium.css. */
+   (spécificité supérieure). Aucun rayon n'est imposé : la flèche garde
+   sa forme. */
 .fleet-focus .fleet-rail-arrow:focus-visible {
-  border-radius: 999px;
+  /* Plus de rayon imposé au focus (l'anneau suit la forme du bouton). */
   outline: 2px solid var(--surface-navy);
   outline-offset: 2px;
 }
@@ -364,14 +364,15 @@
   align-items: center;
   justify-content: center;
   inline-size: 45%;
-  min-block-size: 52px;
-  padding: 13px 18px;
-  border-radius: 14px;
+  min-block-size: 48px;
+  padding-block: 0;
+  padding-inline: 28px;
+  border-radius: var(--radius-pill);
   background: #0a0a0a;
   color: #ffffff;
-  font-size: 15px;
+  font-size: var(--fs-16);
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-align: center;
   transition: background-color 200ms ease;
 }
@@ -398,7 +399,7 @@
    « Voiture du mois » (car-of-month.tsx), seule autre utilisatrice. */
 .fleet-slide__reassure {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--fs-14);
   color: var(--text-muted-on-light);
   text-align: center;
 }
@@ -536,7 +537,8 @@
   .fleet-focus .fleet-slide__info { --fleet-info-gap: 10px; }
   .fleet-slide__spec-pill { padding: 6px 10px; font-size: 12px; }
   .fleet-slide__buy { gap: 12px; }
-  .fleet-slide__price-value { font-size: 22px; }
+  /* Le prix de carte garde --fs-24 : c'est lui qui porte la hiérarchie
+     face à l'unité (14 px) et au bouton. */
   /* Le défilement vers une carte ou son CTA tient compte de la barre
      fixe (76 px), de la zone sûre iOS et de 8 px de dégagement. Cela
      n'ajoute aucun espace vide au flux de la section. */

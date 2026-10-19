@@ -41,7 +41,7 @@ type SharedProps = {
 };
 
 const fieldBase =
-  "h-11 w-full min-w-0 rounded-xl border border-border bg-surface pe-3 ps-10 text-[14px] font-medium tabular-nums text-foreground outline-none transition-all duration-150 ease-out placeholder:font-normal placeholder:text-placeholder/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 lg:h-12 lg:pe-4 lg:ps-12 rtl:lg:pe-12 lg:text-[15px]";
+  "h-11 w-full min-w-0 rounded-xl border border-border bg-surface pe-3 ps-10 text-[16px] font-medium tabular-nums text-foreground outline-none transition-all duration-150 ease-out placeholder:font-normal placeholder:text-placeholder/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 lg:h-12 lg:pe-4 lg:ps-12 rtl:lg:pe-12 lg:text-[16px]";
 
 const iconBtn =
   "absolute inset-y-0 start-0 z-10 flex w-10 items-center justify-center rounded-s-xl text-ink lg:w-11";

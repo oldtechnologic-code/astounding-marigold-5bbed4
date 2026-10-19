@@ -57,15 +57,15 @@
 
 :root {
   /* Mesures partagées — une seule valeur par rôle. */
-  --btn-h: 52px;          /* hauteur de référence (hors carte) */
+  --btn-h: 48px;          /* hauteur de référence (hors carte) */
   --btn-h-card: 48px;     /* hauteur DANS une carte */
-  --btn-px: 24px;         /* padding horizontal de référence */
-  --btn-px-card: 20px;    /* padding horizontal dans une carte */
-  --btn-radius: 12px;     /* rayon des contrôles (refonte.css) */
-  --btn-border: 1.5px;    /* contour : épaisseur commune aux deux variantes */
-  --btn-font-size: 15px;
-  --btn-font-size-card: 14px;
-  --btn-weight: 600;      /* graisse 600 — les deux variantes */
+  --btn-px: 28px;         /* padding horizontal de référence */
+  --btn-px-card: 20px;    /* padding horizontal dans une carte (cartes étroites) */
+  --btn-radius: var(--radius-pill);  /* pilule : les deux variantes */
+  --btn-border: 1px;      /* contour : épaisseur commune aux deux variantes */
+  --btn-font-size: var(--fs-16);
+  --btn-font-size-card: var(--fs-16);
+  --btn-weight: 500;      /* graisse 500 — les deux variantes */
   --btn-gap: 8px;         /* icône ↔ libellé */
 }
 
@@ -94,7 +94,7 @@
   font-size: var(--btn-font-size);
   font-weight: var(--btn-weight);
   line-height: 1;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
@@ -116,12 +116,15 @@
 }
 
 /* ------------------------------------------------------------------
-   2 · SECONDAIRE — contour, texte encre.
+   2 · SECONDAIRE — pilule blanche, filet de 1 px, ombre très légère,
+   texte encre. Le fond de page étant blanc, c'est le filet (navy 14 %)
+   et l'ombre qui détachent le bouton — sans eux il disparaîtrait.
    ------------------------------------------------------------------ */
 .btn-secondary {
-  background-color: transparent;
-  border-color: var(--color-ink);
-  color: var(--color-ink);
+  background-color: #ffffff;
+  border-color: rgba(15, 27, 45, 0.14);
+  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.05);
+  color: var(--text-strong);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -131,9 +134,9 @@
     color: #ffffff;
   }
   .btn-secondary:hover {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #ffffff;
+    background-color: #f5f5f5;
+    border-color: rgba(15, 27, 45, 0.24);
+    color: var(--text-strong);
   }
 }
 
@@ -144,9 +147,9 @@
   border-color: var(--color-ink-hover);
 }
 .btn-secondary:active {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: #ffffff;
+  background-color: #ededed;
+  border-color: rgba(15, 27, 45, 0.24);
+  color: var(--text-strong);
 }
 .btn-primary:disabled,
 .btn-secondary:disabled,
@@ -154,8 +157,17 @@
 .btn-primary[aria-disabled="true"],
 .btn-secondary[aria-disabled="true"],
 .btn-pro[aria-disabled="true"] {
-  opacity: 0.45;
+  opacity: 0.5;
   cursor: not-allowed;
+  pointer-events: none;
+}
+/* État de chargement : même voile que l'état désactivé, même curseur. */
+.btn-primary[data-loading="true"],
+.btn-secondary[data-loading="true"],
+.btn-primary[aria-busy="true"],
+.btn-secondary[aria-busy="true"] {
+  opacity: 0.5;
+  cursor: progress;
   pointer-events: none;
 }
 
@@ -171,23 +183,10 @@
   box-shadow: none;
 }
 
-/* ------------------------------------------------------------------
-   EXCEPTION SCOPÉE — le CTA « Voir ma recommandation » du conseiller
-   voyage (`.arc-config__cta`, sections.tsx) : style « premium sobre »
-   défini dans globals.css (pilule `--surface-navy`, flèche
-   `--accent-amber`), volontairement HORS des deux variantes ci-dessus.
-   Seul son anneau de focus est (re)posé ici : `premium.css` impose à
-   tout bouton focalisé un `border-radius: 8px` et un contour encre via
-   un sélecteur `:where(...)` HORS COUCHE, qui écrase les couches de
-   globals.css — ce fichier-ci, chargé après et plus spécifique,
-   rétablit la pilule et le contour bleu nuit de CE bouton seul.
-   Aucun autre bouton n'est concerné.
-   ------------------------------------------------------------------ */
-.arc-config__cta:focus-visible {
-  border-radius: 9999px;
-  outline: 2px solid var(--surface-navy);
-  outline-offset: 3px;
-}
+/* Le CTA du quiz (`.arc-config__cta`) n'a plus d'exception de focus :
+   `premium.css` n'impose plus de rayon au focus (voir ci-dessus), la
+   pilule bleu nuit du bouton n'est donc plus écrasée. Son style propre
+   vit dans globals.css et ne passe volontairement pas par `.btn-*`.
 
 /* ------------------------------------------------------------------
    SUR FOND SOMBRE / PHOTOGRAPHIE.
@@ -224,6 +223,49 @@
 .btn-secondary--on-dark:focus-visible {
   outline-color: #ffffff;
   box-shadow: 0 0 0 2px var(--color-ink);
+}
+
+/* ------------------------------------------------------------------
+   3 · LIEN — sans fond, sans cadre. Texte 16 px / 500, souligné au
+   survol seulement ; la zone tactile reste à 44 px de haut (padding
+   vertical logique, donc identique en LTR et en RTL).
+   ------------------------------------------------------------------ */
+.btn-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding-block: 10px;
+  padding-inline: 0;
+  border: 0;
+  background: none;
+  color: var(--text-strong);
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-16);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.btn-link:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+.btn-link:disabled,
+.btn-link[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.btn-link--on-dark {
+  color: #ffffff;
 }
 
 /* ------------------------------------------------------------------
@@ -271,9 +313,11 @@
    « Nos véhicules » — la variante contour y serait invisible. */
 .vcard__cta.btn-secondary,
 .vcard__mobile-showroom-cta.btn-secondary {
-  background-color: transparent !important;
-  border-color: var(--color-ink) !important;
-  color: var(--color-ink) !important;
+  /* Même matière que la variante secondaire (pilule blanche, filet 1 px) :
+     sur une carte claire comme sur une carte d'encre, elle reste lisible. */
+  background-color: #ffffff !important;
+  border-color: rgba(15, 27, 45, 0.14) !important;
+  color: var(--text-strong) !important;
 }
 .vcard__cta.btn-primary,
 .vcard__mobile-showroom-cta.btn-primary {
@@ -284,9 +328,9 @@
 @media (hover: hover) and (pointer: fine) {
   .vcard__cta.btn-secondary:hover,
   .vcard__mobile-showroom-cta.btn-secondary:hover {
-    background-color: var(--color-ink) !important;
-    border-color: var(--color-ink) !important;
-    color: #ffffff !important;
+    background-color: #f5f5f5 !important;
+    border-color: rgba(15, 27, 45, 0.24) !important;
+    color: var(--text-strong) !important;
   }
   .vcard__cta.btn-primary:hover,
   .vcard__mobile-showroom-cta.btn-primary:hover {
