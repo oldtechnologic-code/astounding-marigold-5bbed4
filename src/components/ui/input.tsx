@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * Surfaces blanches, filet chaud, focus rouge fin (3px de halo).
  */
 const base = cn(
-  "w-full min-w-0 max-w-full rounded-xl border-[1.5px] border-input bg-surface px-3.5 py-2.5 text-sm text-foreground lg:min-h-12 lg:px-4 lg:text-[15px]",
+  "w-full min-w-0 max-w-full rounded-xl border-[1.5px] border-input bg-surface px-3.5 py-2.5 text-[16px] text-foreground lg:min-h-12 lg:px-4 lg:text-[16px]",
   "placeholder:text-placeholder/80 shadow-[inset_0_1px_0_rgba(28,26,22,0.02)]",
   "transition-all duration-150 ease-out outline-none",
   "focus:border-ink focus:ring-[3px] focus:ring-ink/10",
