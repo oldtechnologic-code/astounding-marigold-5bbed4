@@ -2,7 +2,7 @@
    VOITURE DU MOIS (accueil, sous « Notre flotte ») — préfixe `vdm`.
    Même langage visuel que la section « Notre flotte » : en-tête
    `.fleet-head` (trait + eyebrow, titre, sous-titre), photo à coins
-   arrondis 22 px avec le nom en superposition, et bloc d'infos
+   arrondis --radius-card (24 px) avec le nom en superposition, et bloc d'infos
    `.fleet-slide__info` (défini dans fleet-focus.css) sur fond blanc.
    Composant : components/site/car-of-month.tsx.
    ============================================================ */
@@ -42,7 +42,7 @@
   max-block-size: 380px;
   inline-size: 100%;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   touch-action: pan-y;
   cursor: ew-resize;
   user-select: none;

@@ -225,7 +225,7 @@
   position: relative;
   inline-size: 100%;
   aspect-ratio: 3 / 4;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #101014;
 }
@@ -251,7 +251,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  border-radius: 22px;
+  border-radius: var(--radius-card);
 }
 .fleet-slide:not([data-state="active"]) .fleet-slide__hit {
   pointer-events: none;

@@ -31,7 +31,7 @@
   isolation: isolate;
   width: 100%;
   aspect-ratio: 358 / 300;
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background-color: #c6c5c0;
 }
