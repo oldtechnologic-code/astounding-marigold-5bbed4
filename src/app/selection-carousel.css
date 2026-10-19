@@ -1,0 +1,247 @@
+/* ============================================================
+   NOTRE SÉLECTION — carte-carrousel Peugeot 208 (remplace la
+   fenêtre parallaxe / capsule). Une colonne centrée (max 420 px),
+   identique du mobile au desktop ; le fond de section reste le
+   blanc existant. --lime est LOCAL à ce bloc (pas un jeton
+   global). Propriétés logiques uniquement (RTL miroité par le
+   sens d'écriture + `.rtl-flip` sur les flèches).
+   ============================================================ */
+
+.sel-carousel {
+  --lime: #d4ff00;
+  --sel-ink: #0a0a0a;
+  max-inline-size: 420px;
+  margin-inline: auto;
+}
+
+/* --- 1. Amorce : point 8 px (lime + anneau d'encre, sinon il
+       disparaît sur le blanc) + chaîne existante. --- */
+.sel-carousel__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: var(--sel-ink);
+}
+.sel-carousel__dot {
+  inline-size: 8px;
+  block-size: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 1px var(--sel-ink);
+}
+
+/* --- 2. Titre (niveau h2 conservé). --- */
+.sel-carousel__heading {
+  margin-block-start: 10px;
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  color: var(--sel-ink);
+}
+.sel-carousel__heading:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+/* --- 3. Filet. --- */
+.sel-carousel__rule {
+  margin-block-start: 20px;
+  block-size: 1px;
+  background: rgba(10, 10, 10, 0.12);
+}
+
+/* --- 4. Carte sombre. --- */
+.sel-carousel__card {
+  inline-size: min(306px, 100%);
+  margin-inline: auto;
+  margin-block-start: 28px;
+  background: #181818;
+  border-radius: 6px;
+  padding: 14px 14px 28px;
+}
+
+/* Média : carré 1:1, fond d'encre plein derrière l'image. */
+.sel-carousel__media {
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0a0a0a;
+}
+.sel-carousel__frame {
+  inline-size: 100%;
+  block-size: 100%;
+  transition: transform 900ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sel-carousel__frame img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 58%; /* cadre la face avant dans le carré */
+}
+/* Cadrages par volet — l'image source (1092 px) fait > 2× la
+   largeur du slot (~278 px), l'échelle est donc permise. Les
+   origines sont PHYSIQUES à dessein : elles désignent des zones
+   de la photo, pas des côtés de lecture. */
+.sel-carousel__frame[data-slide="2"] { transform: scale(1.2); transform-origin: 50% 62%; }
+.sel-carousel__frame[data-slide="3"] { transform: scale(1.22); transform-origin: 18% 58%; }
+.sel-carousel__frame[data-slide="4"] { transform: scale(1.14); transform-origin: 82% 60%; }
+
+/* Pile de textes : les 4 volets dans UNE cellule (grid-area 1/1),
+   hauteur minimale fixe — la carte ne change JAMAIS de hauteur. */
+.sel-carousel__stack {
+  display: grid;
+  margin-block-start: 20px;
+  min-block-size: 146px;
+}
+.sel-carousel__slide {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 450ms ease, transform 450ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  pointer-events: none;
+}
+.sel-carousel__slide.is-active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+.sel-carousel__label {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+  color: #ffffff;
+}
+.sel-carousel__sep {
+  margin-block: 14px;
+  block-size: 1px;
+  background: #2a2a2a;
+}
+.sel-carousel__title {
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.sel-carousel__title:lang(ar) {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+.sel-carousel__desc {
+  margin-block-start: 8px;
+  font-size: 15px;
+  line-height: 1.35;
+  font-weight: 300;
+  color: #9a9a9a; /* 6,3:1 sur #181818 */
+}
+.sel-carousel__desc:lang(ar) {
+  line-height: 1.6;
+}
+/* Arabe : interlettre neutre et interligne 1.6 sur tout le bloc. */
+.sel-carousel:lang(ar) .sel-carousel__eyebrow,
+.sel-carousel:lang(ar) .sel-carousel__label,
+.sel-carousel:lang(ar) .sel-carousel__wide {
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+/* --- 5. Rang de boutons. --- */
+.sel-carousel__nav {
+  display: flex;
+  gap: 8px;
+  inline-size: min(306px, 100%);
+  margin-inline: auto;
+  margin-block-start: 16px;
+}
+.sel-carousel__back {
+  flex: none;
+  inline-size: 48px;
+  block-size: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: #f3f3f3;
+  border: 1px solid rgba(10, 10, 10, 0.14); /* posé sur blanc */
+  color: var(--sel-ink);
+  cursor: pointer;
+  transition: opacity 200ms ease;
+}
+.sel-carousel__back:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.sel-carousel__wide {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 6px;
+  border: 0;
+  background: var(--lime);
+  color: var(--sel-ink);
+  font-size: 16px;
+  font-weight: 400;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sel-carousel__wide--cta {
+  font-weight: 500;
+}
+.sel-carousel__back:focus-visible,
+.sel-carousel__wide:focus-visible {
+  outline: 2px solid #0a0a0a;
+  outline-offset: 2px;
+}
+
+/* --- Entrée (une fois, IntersectionObserver seuil .25). Visible
+       PAR DÉFAUT : l'état pré-révélation n'existe que si le script
+       tourne, avec un garde-fou CSS (2,2 s) si l'observer ne se
+       déclenche jamais. --- */
+@media (scripting: enabled) {
+  .sel-carousel__reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms ease, transform 500ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    animation: sel-carousel-failsafe 1ms linear 2.2s forwards;
+  }
+  .sel-carousel.is-in .sel-carousel__reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes sel-carousel-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- Mouvement réduit : fondu pur, aucun transform, aucun zoom
+       de cadrage. --- */
+@media (prefers-reduced-motion: reduce) {
+  .sel-carousel__frame,
+  .sel-carousel__frame[data-slide="2"],
+  .sel-carousel__frame[data-slide="3"],
+  .sel-carousel__frame[data-slide="4"] {
+    transform: none;
+    transition: none;
+  }
+  .sel-carousel__slide {
+    transform: none;
+    transition: opacity 450ms ease;
+  }
+  .sel-carousel__reveal,
+  .sel-carousel.is-in .sel-carousel__reveal {
+    transform: none;
+    transition: opacity 500ms ease;
+  }
+}

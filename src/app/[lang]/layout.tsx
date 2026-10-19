@@ -25,6 +25,7 @@ import "../mobile-nav.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).
+import "@fontsource/inter/300.css"; // graisse 300 : titres légers du carrousel « Notre sélection »
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
