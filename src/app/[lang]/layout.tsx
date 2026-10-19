@@ -22,6 +22,10 @@ import "../booking-onboarding.css";
 // source de vérité de la pilule mobile et du panneau plein écran. Le
 // desktop (≥ 1024 px) n'y est pas touché.
 import "../mobile-nav.css";
+// Pied de page (fond #141414, colonnes, nom géant) — chargé EN DERNIER :
+// ses règles priment sur les habillages historiques de `footer` encore
+// présents dans refonte.css / premium.css / premium-v2.css.
+import "../footer.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).
@@ -37,7 +41,7 @@ import "@fontsource/tajawal/500.css";
 import "@fontsource/tajawal/700.css";
 import "@fontsource/tajawal/800.css";
 import "@fontsource/tajawal/900.css";
-import { Anton, Barlow_Condensed } from "next/font/google";
+import { Anton, Barlow_Condensed, Instrument_Serif } from "next/font/google";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
@@ -63,6 +67,16 @@ const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
   display: "swap",
   variable: "--font-barlow-condensed",
+});
+// Signature du pied de page : Instrument Serif (Google Fonts, gratuite),
+// normale ET italique, en 400. Auto-hébergée par next/font comme Anton et
+// Barlow Condensed — aucune requête vers Google au runtime.
+const instrumentSerif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-instrument-serif",
 });
 
 const siteName = OFFICIAL_BRAND_NAME;
@@ -150,7 +164,7 @@ export default async function RootLayout({ children, params }: { children: React
   const locale = layoutLocale(lang);
   const agency = await getAgencyForLayout();
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${anton.variable} ${barlowCondensed.variable}`} suppressHydrationWarning>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${anton.variable} ${barlowCondensed.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
         <I18nProvider initialLocale={locale}>
           <div className="flex min-h-screen flex-col">

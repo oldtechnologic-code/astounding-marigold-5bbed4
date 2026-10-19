@@ -22,7 +22,35 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   const { t } = useI18n();
   const callLabel = t.a11y.callAgency;
   const [mounted, setMounted] = useState(false);
+  /** Vrai dès que le pied de page entre à l'écran : la pilule s'efface. */
+  const [footerVisible, setFooterVisible] = useState(false);
   useEffect(() => setMounted(true), []);
+
+  // Le pied de page réserve la hauteur de la pilule : la classe est posée
+  // sur <body> tant que la barre existe (accueil, téléphone uniquement).
+  useEffect(() => {
+    if (!mounted) return;
+    document.body.classList.add("arc-has-mobile-bar");
+    return () => document.body.classList.remove("arc-has-mobile-bar");
+  }, [mounted]);
+
+  // Masquage doux quand le pied de page est visible, réaffichage dès
+  // qu'il sort de l'écran — un seul observateur, aucun écouteur de
+  // défilement.
+  useEffect(() => {
+    if (!mounted || typeof IntersectionObserver === "undefined") return;
+    const footer = document.querySelector<HTMLElement>("[data-site-footer]");
+    if (!footer) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setFooterVisible(entry.isIntersecting);
+      },
+      { threshold: 0.08 },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [mounted]);
 
   const raw = phone || FALLBACK_PHONE;
   const digits = raw.replace(/[^0-9]/g, "");
@@ -43,7 +71,11 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   if (!mounted) return null;
 
   return createPortal(
-    <div className="mbp fixed z-40 sm:hidden">
+    <div
+      className={`mbp fixed z-40 sm:hidden${footerVisible ? " mbp--is-hidden" : ""}`}
+      aria-hidden={footerVisible ? true : undefined}
+      inert={footerVisible || undefined}
+    >
       <div className="mbp__pill">
         {/* Motif zellige : MÊME classe (et même tuile) que la pilule de la navbar. */}
         <i className="arc-nav__zellige" aria-hidden="true" />

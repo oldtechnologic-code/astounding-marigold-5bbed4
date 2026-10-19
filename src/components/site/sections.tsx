@@ -1787,7 +1787,10 @@ export function ProSection({
 export function ProcessSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-background">
+    <section
+      id="comment-ca-marche"
+      className="section-y scroll-mt-[calc(var(--header-h)+1rem)] bg-background"
+    >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">

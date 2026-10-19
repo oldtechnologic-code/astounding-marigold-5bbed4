@@ -1,266 +1,183 @@
 "use client";
 
-import {
-  MapPin,
-  Phone,
-  Mail,
-  Clock,
-  ShieldCheck,
-  Sparkles,
-  CheckCircle2,
-} from "lucide-react";
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { WhatsAppQr } from "@/components/site/whatsapp-qr";
-import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
-import { BrandLockup } from "@/components/ui/brand-lockup";
-import { BrandSignatureLine } from "@/components/ui/brand-signature";
-import { BrandNameText } from "@/components/ui/brand-name";
+import { FooterBrand } from "@/components/site/footer-brand";
 import { OFFICIAL_BRAND_NAME, normalizeBrandName } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
 
 const SITE_NAME = OFFICIAL_BRAND_NAME;
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ahmed-red-cars.ma";
-const ADDRESS = "12 Bd Mohammed V, Casablanca";
 
 /**
- * FOOTER — conclusion de l'expérience de marque.
+ * PIED DE PAGE — quatre colonnes de liens, deux pilules, une signature.
  *
- * Espace équilibré, typographie professionnelle, accents or champagne
- * et micro-animations fluides.
+ * Le pied de page ne répète plus les coordonnées (adresse, téléphone,
+ * e-mail, horaires) : elles vivent dans la section « Coordonnées » qui
+ * le précède. Il ne reste que ce qui sert à circuler : la navigation,
+ * les services, les villes et le légal — puis les deux seules actions
+ * utiles (« Réserver », « WhatsApp ») et le nom de marque, en très
+ * grand, qui ferme la page.
  *
- * DEUX COLONNES SEULEMENT : la marque et les coordonnées. La colonne
- * « Entreprise » (six liens de navigation) a été retirée — elle
- * doublonnait l'en-tête et alourdissait le pied de page sans rien
- * apprendre au visiteur. Les pages qu'elle desservait restent
- * publiées et référencées dans `sitemap.ts`.
+ * Tons : fond quasi noir (#141414), texte crème (#EEEEE4), titres de
+ * colonnes gris (#8A8A85). Aucun ornement, aucune ombre.
+ *
+ * Le nom géant (voir `footer-brand.tsx`) apparaît une seule fois, quand
+ * le pied de page entre à l'écran : chaque ligne monte de 24 px avec un
+ * fondu (700 ms, décalage de 120 ms), désactivé si l'utilisateur demande
+ * moins de mouvement.
  */
 export function Footer({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
-  const phone = agency?.phone?.trim() || PHONE;
-  const email = agency?.email?.trim() || EMAIL;
-  const address = agency?.address?.trim()
-    ? `${agency.address}${agency.city ? `, ${agency.city}` : ""}`
-    : ADDRESS;
-  const name = normalizeBrandName(agency?.name || SITE_NAME);
-  const waClean = phone.replace(/[^0-9]/g, "");
+  const footerRef = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
 
+  const phone = agency?.phone?.trim() || PHONE;
+  const digits = phone.replace(/[^0-9]/g, "");
+  const name = normalizeBrandName(agency?.name || SITE_NAME);
+  const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+  const year = new Date().getFullYear();
+
+  // Une seule apparition : l'observateur se débranche dès que le pied de
+  // page a été vu. `prefers-reduced-motion` court-circuite l'attente — le
+  // nom est affiché d'emblée (la CSS coupe aussi toute transition).
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const groups = [
+    {
+      key: "navigation",
+      title: t.footer.navTitle,
+      legal: false,
+      links: [
+        { label: t.nav.home, href: "/" },
+        { label: t.nav.fleet, href: "/vehicules" },
+        { label: t.process.eyebrow, href: "/#comment-ca-marche" },
+        { label: t.nav.contact, href: "/contact" },
+      ],
+    },
+    {
+      key: "services",
+      title: t.footer.servicesTitle,
+      legal: false,
+      links: [
+        { label: t.footer.serviceAirport, href: "/services" },
+        { label: t.footer.serviceAssistance, href: "/services" },
+        { label: t.footer.serviceConcierge, href: waHref, external: true },
+      ],
+    },
+    {
+      key: "cities",
+      title: t.footer.citiesTitle,
+      legal: false,
+      links: [
+        { label: "Casablanca", href: "/#reservation" },
+        { label: "Rabat", href: "/#reservation" },
+        { label: t.footer.cityAirports, href: "/#reservation" },
+      ],
+    },
+    {
+      key: "legal",
+      title: t.footer.legalTitle,
+      legal: true,
+      links: [
+        { label: t.footer.legalNotice, href: "/mentions-legales" },
+        // Les deux ancres existent dans la page Mentions légales
+        // (`LegalSection id="donnees"` / `id="cookies"`).
+        { label: t.footer.legalPrivacy, href: "/mentions-legales#donnees" },
+        { label: t.footer.legalCookies, href: "/mentions-legales#cookies" },
+      ],
+    },
+  ];
 
   return (
-    <footer className="relative bg-background text-foreground overflow-hidden">
-      {/* Filet de sortie : un trait d'or rompu reprend la transition entre les sections */}
-      <div className="rule-gold h-px w-full" aria-hidden="true" />
+    <footer
+      ref={footerRef}
+      data-site-footer=""
+      className={`arcf${inView ? " arcf--inview" : ""}`}
+    >
+      <div className="arcf__inner">
+        <div className="arcf__layout">
+          <nav className="arcf__links" aria-label={t.footer.navAria}>
+            {groups.map((group) => (
+              <section
+                key={group.key}
+                className={`arcf__group${group.legal ? " arcf__group--legal" : ""}`}
+                aria-labelledby={`arcf-title-${group.key}`}
+              >
+                <h2 id={`arcf-title-${group.key}`} className="arcf__title">
+                  {group.title}
+                </h2>
+                <ul className="arcf__list">
+                  {group.links.map((link) =>
+                    link.external ? (
+                      <li key={link.label}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="arcf__link"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ) : (
+                      <li key={link.label}>
+                        <Link href={link.href} className="arcf__link">
+                          {link.label}
+                        </Link>
+                      </li>
+                    ),
+                  )}
+                </ul>
+              </section>
+            ))}
+          </nav>
 
-      <div className="mx-auto max-w-7xl px-4 pt-10 pb-28 sm:px-6 sm:pt-12 sm:pb-16 lg:px-8 lg:pt-13 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          {/* ——— COLONNE 1 : MARQUE & PRÉSENTATION LUXE (7 colonnes) ——— */}
-          <div className="min-w-0 md:col-span-2 lg:col-span-7">
-            <BrandLockup name={name} variant="plaque" priority={false} />
-
-            {/* Badge de titre sobre : un filet et un point fixes, sans
-                effet décoratif concurrent avec la signature de marque. */}
-            <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-background px-3.5 py-1.5 transition-colors duration-300 hover:border-gold/70">
-              <span className="h-2 w-2 shrink-0 rounded-full bg-gold-deep" />
-              <span className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink">
-                {t.footer.badge}
-              </span>
+          <div className="arcf__aside">
+            <div className="arcf__actions">
+              <Link href="/#reservation" className="arcf__pill arcf__pill--solid">
+                {t.footer.bookCta}
+              </Link>
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="arcf__pill arcf__pill--outline"
+              >
+                {t.footer.whatsappCta}
+              </a>
             </div>
 
-            {/* Texte professionnel avec hiérarchie en gras et nuances travaillées */}
-            <p className="mt-4 max-w-lg text-[14px] font-normal leading-relaxed text-foreground-soft">
-              {t.footer.lead.map((seg, i) =>
-                seg.tone === "brand" ? (
-                  <strong key={i} className="font-medium text-foreground"><BrandNameText name={seg.text} /></strong>
-                ) : seg.tone === "strong" ? (
-                  <strong key={i} className="font-medium text-foreground">{seg.text}</strong>
-                ) : seg.tone === "strongSemi" ? (
-                  <strong key={i} className="font-medium text-foreground">{seg.text}</strong>
-                ) : seg.tone === "ink" ? (
-                  <span key={i} className="font-medium text-ink">{seg.text}</span>
-                ) : (
-                  seg.text
-                ),
-              )}
+            <p className="arcf__copy">
+              © {year} {name}
             </p>
-
-            {/* Points d'engagement avec touches or champagne */}
-            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
-                  <ShieldCheck className="h-3 w-3" strokeWidth={2.2} />
-                </span>
-                {t.footer.commitments[0]}
-              </div>
-              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
-                  <Sparkles className="h-3 w-3" strokeWidth={2.2} />
-                </span>
-                {t.footer.commitments[1]}
-              </div>
-              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
-                  <CheckCircle2 className="h-3 w-3" strokeWidth={2.2} />
-                </span>
-                {t.footer.commitments[2]}
-              </div>
-              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
-                  <Clock className="h-3 w-3" strokeWidth={2.2} />
-                </span>
-                {t.footer.commitments[3]}
-              </div>
-            </div>
-
-            {/* Carte interactive Conciergerie WhatsApp */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 rounded-2xl border border-border/80 bg-surface-muted/30 p-3.5 transition-all duration-300 hover:border-gold/50 hover:bg-white hover:shadow-[0_10px_28px_-12px_rgba(201,164,76,0.3)]">
-              <div className="shrink-0 rounded-xl bg-white p-1.5 shadow-xs ring-1 ring-border">
-                <WhatsAppQr size={64} phone={phone} showHint={false} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-medium text-foreground">
-                  {t.footer.conciergeTitle}
-                </p>
-                <p className="mt-0.5 text-[14px] font-medium text-foreground-faint">
-                  {t.footer.conciergeText}
-                </p>
-                <a
-                  href={`https://wa.me/${waClean}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-[14px] font-medium text-ok transition-all duration-200 hover:translate-x-0.5 hover:text-ok/80"
-                >
-                  <WhatsAppGlyph className="h-3.5 w-3.5" />
-                  {t.footer.conciergeCta}
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* ——— COLONNE 2 : COORDONNÉES & HORAIRES (5 colonnes) ———
-              Deux rangs de deux cartes sur tablette, une seule file sur
-              grand écran : la colonne reste courte, jamais un vide. */}
-          <div className="min-w-0 md:col-span-2 lg:col-span-5">
-            <h3 className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
-              {t.contact.coordinates}
-            </h3>
-
-            <ul className="mt-4 grid grid-cols-1 gap-2.5 text-[14px] md:grid-cols-2 lg:grid-cols-1">
-              {/* Adresse */}
-              <li>
-                <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink transition-transform duration-200 group-hover:scale-105">
-                    <MapPin className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
-                      {t.footer.mainAgency}
-                    </p>
-                    <p className="font-medium leading-snug text-foreground transition-colors duration-200 group-hover:text-ink">
-                      {address}
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              {/* Téléphone */}
-              <li>
-                <a
-                  href={`tel:${phone}`}
-                  className="group flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink transition-transform duration-200 group-hover:scale-105">
-                    <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
-                      {t.footer.directBookings}
-                    </p>
-                    <p dir="ltr" className="font-medium tabular-nums text-foreground transition-colors duration-200 group-hover:text-ink">
-                      {phone}
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              {/* E-mail */}
-              <li>
-                <a
-                  href={`mailto:${email}`}
-                  className="group flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5 transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink transition-transform duration-200 group-hover:scale-105">
-                    <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
-                      {t.footer.email}
-                    </p>
-                    <p className="break-all font-medium text-foreground transition-colors duration-200 group-hover:text-ink">
-                      {email}
-                    </p>
-                  </div>
-                </a>
-              </li>
-
-              {/* Horaires avec statut live */}
-              <li>
-                <div className="flex items-start gap-3 rounded-xl border border-border/70 bg-surface-muted/20 p-2.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-gold-soft/70 text-ink">
-                    <Clock className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="h-1.5 w-1.5 rounded-full bg-ok animate-pulse" aria-hidden="true" />
-                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-ok">
-                        {t.footer.serviceActive}
-                      </p>
-                    </div>
-                    <p className="font-medium tabular-nums text-foreground">
-                      {t.footer.hours}
-                    </p>
-                  </div>
-                </div>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* ——— BAS DE PAGE ———
-            Deux mentions, une seule ligne sur grand écran : la mention de
-            droits à gauche, la SIGNATURE DE MARQUE à droite — exactement la
-            ligne qui signe le titre de la section « Signature » sur la page
-            d'accueil : le nom au rouge de la charte (`--color-red`), la
-            devise, dans l'encre de la ligne. C'est elle qui ferme la page,
-            comme une signature ferme un document.
-
-            Sous la mention de droits : le lien discret « Mentions légales »
-            (page /mentions-legales), accessible sur mobile, tablette et
-            desktop — visible mais jamais dominant. Les identifiants légaux
-            (ICE, IF, RC, patente) ne sont pas imprimés ici ; ils restent
-            disponibles dans les paramètres de l'agence et sur les documents
-            contractuels. */}
-        <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
-          <div className="min-w-0">
-            <p className="text-[14px] font-medium text-foreground-faint">
-              © {new Date().getFullYear()} <strong className="font-medium text-foreground"><BrandNameText name={name} /></strong>. {t.common.allRights}
-            </p>
-            <Link
-              href="/mentions-legales"
-              className="mt-1.5 inline-flex items-center text-[14px] font-medium text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
-            >
-              {t.footer.legal}
-            </Link>
-          </div>
-          <p className="text-[14px] font-medium tracking-[0.005em] text-foreground-soft">
-            <BrandSignatureLine />
-          </p>
+        <div className="arcf__brand-wrap">
+          <FooterBrand />
         </div>
       </div>
     </footer>

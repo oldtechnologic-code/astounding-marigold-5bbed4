@@ -778,20 +778,25 @@ export interface Dictionary {
   // Variables entre accolades : {n}, {total}, {phone}, {label}, {name},
   // {category}, {price}.
   // ------------------------------------------------------------
-  /** Pied de page. `lead` : paragraphe découpé en segments (mise en forme conservée). */
+  /** Pied de page — quatre colonnes de liens, deux boutons, une signature. */
   footer: {
-    badge: string;
-    lead: { text: string; tone?: "brand" | "strong" | "strongSemi" | "ink" }[];
-    commitments: string[];
-    conciergeTitle: string;
-    conciergeText: string;
-    conciergeCta: string;
-    mainAgency: string;
-    directBookings: string;
-    email: string;
-    serviceActive: string;
-    hours: string;
-    legal: string;
+    /** aria-label du bloc de navigation du pied de page. */
+    navAria: string;
+    navTitle: string;
+    servicesTitle: string;
+    citiesTitle: string;
+    legalTitle: string;
+    serviceAirport: string;
+    serviceAssistance: string;
+    serviceConcierge: string;
+    /** Seule ville traduite : Casablanca / Rabat sont des noms propres. */
+    cityAirports: string;
+    legalNotice: string;
+    legalPrivacy: string;
+    legalCookies: string;
+    /** Bouton plein (vers la réservation) et bouton contour (WhatsApp). */
+    bookCta: string;
+    whatsappCta: string;
   };
   /** Accessibilité (aria-label, alt, placeholder) et petits libellés. */
   a11y: {
@@ -1792,32 +1797,20 @@ export const fr: Dictionary = {
   // Textes auparavant écrits en dur dans les composants.
   // ------------------------------------------------------------
   footer: {
-    badge: "Location de voitures premium au Maroc",
-    lead: [
-      { text: "Ahmed Red Cars", tone: "brand" },
-      { text: " vous garantit l'excellence de la location automobile au " },
-      { text: "Maroc", tone: "strong" },
-      { text: ". Profitez d'une " },
-      { text: "flotte récente et soignée", tone: "ink" },
-      { text: ", d'une réservation instantanée sans intermédiaire, d'une " },
-      { text: "transparence tarifaire absolue", tone: "strongSemi" },
-      { text: " et d'un accueil personnalisé à Casablanca, Rabat et dans les principaux aéroports du Royaume." },
-    ],
-    commitments: [
-      "Contrat clair, caution indiquée à l'avance",
-      "Livraison VIP aéroport & hôtel",
-      "Prix TTC (TVA 20 % incluse)",
-      "Assistance & conciergerie 7j/7",
-    ],
-    conciergeTitle: "Conciergerie WhatsApp",
-    conciergeText: "Scannez le QR code ou écrivez-nous directement",
-    conciergeCta: "Discuter sur WhatsApp →",
-    mainAgency: "Agence principale",
-    directBookings: "Réservations directes",
-    email: "Courriel",
-    serviceActive: "Service actif 7j/7",
-    hours: "8h00 – 20h00",
-    legal: "Mentions légales",
+    navAria: "Liens de pied de page",
+    navTitle: "Navigation",
+    servicesTitle: "Services",
+    citiesTitle: "Villes",
+    legalTitle: "Légal",
+    serviceAirport: "Livraison aéroport & hôtel",
+    serviceAssistance: "Assistance 7j/7",
+    serviceConcierge: "Conciergerie WhatsApp",
+    cityAirports: "Aéroports",
+    legalNotice: "Mentions légales",
+    legalPrivacy: "Données personnelles",
+    legalCookies: "Cookies",
+    bookCta: "Réserver",
+    whatsappCta: "WhatsApp",
   },
   a11y: {
     carousel: "carrousel",
@@ -2859,30 +2852,20 @@ export const ar: Dictionary = {
   // Textes auparavant écrits en dur dans les composants.
   // ------------------------------------------------------------
   footer: {
-    badge: "تأجير سيارات فاخرة بالمغرب",
-    lead: [
-      { text: "Ahmed Red Cars", tone: "brand" },
-      { text: " خياركم الأول للتميز في تأجير السيارات الفاخرة في " },
-      { text: "المغرب", tone: "strong" },
-      { text: ". تجربة حصرية تجمع بين " },
-      { text: "الأسطول الحديث", tone: "ink" },
-      { text: " والخدمة الراقية، مع تسليم فوري في الدار البيضاء والرباط ومطارات المملكة." },
-    ],
-    commitments: [
-      "عقود واضحة وضمان محدد مسبقًا",
-      "تسليم VIP للمطار والفنادق",
-      "الأسعار شاملة الضريبة (TVA 20%)",
-      "خدمة ومساعدة 7/7 أيام",
-    ],
-    conciergeTitle: "خدمة العملاء والكونسيرج",
-    conciergeText: "مسح الرمز أو محادثة مباشرة عبر واتساب",
-    conciergeCta: "بدء المحادثة على واتساب ←",
-    mainAgency: "المقر الرئيسي",
-    directBookings: "الهاتف والحجوزات",
-    email: "البريد الإلكتروني",
-    serviceActive: "خدمة نشطة 7/7",
-    hours: "8:00 – 20:00",
-    legal: "الإشعارات القانونية",
+    navAria: "روابط أسفل الصفحة",
+    navTitle: "التنقل",
+    servicesTitle: "الخدمات",
+    citiesTitle: "المدن",
+    legalTitle: "قانوني",
+    serviceAirport: "التوصيل إلى المطار والفندق",
+    serviceAssistance: "مساعدة 7/7",
+    serviceConcierge: "كونسيرج واتساب",
+    cityAirports: "المطارات",
+    legalNotice: "الإشعارات القانونية",
+    legalPrivacy: "المعطيات الشخصية",
+    legalCookies: "ملفات تعريف الارتباط",
+    bookCta: "احجز الآن",
+    whatsappCta: "واتساب",
   },
   a11y: {
     carousel: "عرض دوّار",
