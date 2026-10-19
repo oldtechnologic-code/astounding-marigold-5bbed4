@@ -545,13 +545,13 @@ export function BookingForm({
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
           <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-            <h3 id="step-lieux" className="mb-4 font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
+            <h3 id="step-lieux" className="mb-4 font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
               {t.bookingForm.stepLocations}
             </h3>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               <div id="field-pickup" className="space-y-1.5">
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                <FieldLabel className="mb-0 text-xs font-medium uppercase tracking-[0.14em] text-foreground">
                   <RedAsterisks text={t.bookingForm.pickupRequired} />
                 </FieldLabel>
                 <div className="relative group">
@@ -571,7 +571,7 @@ export function BookingForm({
               </div>
 
               <div id="field-dropoff" className="space-y-1.5">
-                <FieldLabel className="mb-0 text-[11px] font-bold uppercase tracking-[0.14em] text-foreground">
+                <FieldLabel className="mb-0 text-xs font-medium uppercase tracking-[0.14em] text-foreground">
                   <RedAsterisks text={t.bookingForm.dropoffRequired} />
                 </FieldLabel>
                 <div className="relative group">
@@ -598,10 +598,10 @@ export function BookingForm({
         {step === 1 && (
           <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 id="step-dates" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
+              <h3 id="step-dates" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
                 {t.bookingForm.stepDates}
               </h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-[11px] font-semibold text-ink">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-xs font-medium text-ink">
                 <span className="h-1.5 w-1.5 rounded-full bg-gold" />
                 {t.bookingForm.liveAvailability}
               </span>
@@ -613,7 +613,7 @@ export function BookingForm({
                 3 jours n'est écrite que sur la carte « Nos véhicules » de
                 l'accueil ; ici, seul l'état de l'offre s'affiche. */}
             {price && discountApplied && (
-              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ok-border bg-ok-bg px-3.5 py-2.5 text-[12.5px] font-semibold text-ok">
+              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ok-border bg-ok-bg px-3.5 py-2.5 text-[12.5px] font-medium text-ok">
                 <span className="inline-flex items-center gap-1.5">
                   <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                   {t.booking.discountBadge}
@@ -628,7 +628,7 @@ export function BookingForm({
               </div>
             )}
             {discountMissingLabel && (
-              <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-semibold text-ink">
+              <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-medium text-ink">
                 <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
                 {discountMissingLabel}
               </p>
@@ -638,16 +638,16 @@ export function BookingForm({
               {/* Prise en charge — carte alignée date + heure */}
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-ink/40 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-[11px] font-bold text-ink ring-1 ring-ink/20">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-xs font-medium text-ink ring-1 ring-ink/20">
                     1
                   </span>
-                  <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">
                     {t.booking.depart}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-startDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
                       {t.bookingForm.startDateShort}
                     </FieldLabel>
                     <DateField
@@ -668,7 +668,7 @@ export function BookingForm({
                   </div>
 
                   <div id="field-startTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
                       {t.bookingForm.startTimeShort}
                     </FieldLabel>
                     <TimeField
@@ -693,16 +693,16 @@ export function BookingForm({
               {/* Restitution — carte alignée date + heure */}
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-[11px] font-bold text-ink ring-1 ring-gold/30">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-xs font-medium text-ink ring-1 ring-gold/30">
                     2
                   </span>
-                  <p className="text-[11.5px] font-bold uppercase tracking-[0.12em] text-foreground">
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">
                     {t.booking.retour}
                   </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-endDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
                       {t.bookingForm.endDateShort}
                     </FieldLabel>
                     <DateField
@@ -723,7 +723,7 @@ export function BookingForm({
                   </div>
 
                   <div id="field-endTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-[11px] font-semibold text-foreground-soft">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
                       {t.bookingForm.endTimeShort}
                     </FieldLabel>
                     <TimeField
@@ -753,7 +753,7 @@ export function BookingForm({
           <div key="step-vehicule" className={stepClass("space-y-6")}>
             <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-3.5 flex items-center justify-between gap-3">
-                <h3 id="step-vehicle" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
+                <h3 id="step-vehicle" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
                   {t.bookingForm.chosenVehicle}
                 </h3>
                 <Badge tone="accent" dot>{t.bookingForm.yourChoice}</Badge>
@@ -764,38 +764,38 @@ export function BookingForm({
                   <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="112px" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{labels.category(vehicle.category.name)} · {vehicle.year}</p>
-                  <h4 className="mt-1 font-heading text-[20px] font-bold leading-tight tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h4>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">{labels.category(vehicle.category.name)} · {vehicle.year}</p>
+                  <h4 className="mt-1 font-heading text-[20px] font-medium leading-tight tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h4>
                   <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
                   </div>
                 </div>
               </div>
 
               <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-surface-muted/60 p-3 ring-1 ring-border">
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.dailyRate}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? formatMAD(price.dailyPriceHT, locale) : formatMAD(vehicle.category.basePriceDay, locale)}<span className="text-[10px] font-medium text-foreground-faint"> {t.bookingForm.ht}</span></p>
+                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.dailyRate}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-medium tnum text-foreground">{price ? formatMAD(price.dailyPriceHT, locale) : formatMAD(vehicle.category.basePriceDay, locale)}<span className="text-xs font-medium text-foreground-faint"> {t.bookingForm.ht}</span></p>
                 </div>
                 <div className="border-x border-border text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.duration}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-foreground">{price ? `${price.days} ${t.bookingForm.dayShort}` : "—"}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.booking.duration}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-medium tnum text-foreground">{price ? `${price.days} ${t.bookingForm.dayShort}` : "—"}</p>
                 </div>
                 <div className="text-center">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.1em] text-foreground-faint">{t.booking.totalTTC}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-bold tnum text-ink">{price ? formatMAD(price.totalTTC, locale) : "—"}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.booking.totalTTC}</p>
+                  <p className="mt-0.5 font-sans text-[14px] font-medium tnum text-ink">{price ? formatMAD(price.totalTTC, locale) : "—"}</p>
                 </div>
               </div>
             </section>
 
             <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
               <div className="mb-4 flex items-center justify-between">
-                <h3 id="step-options" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
+                <h3 id="step-options" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
                   {t.booking.options}
                 </h3>
-                <span className="rounded-full bg-surface-muted px-2.5 py-1 text-[11px] font-medium text-foreground-faint">{t.booking.optional}</span>
+                <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground-faint">{t.booking.optional}</span>
               </div>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -806,11 +806,11 @@ export function BookingForm({
                       <span className="flex min-w-0 items-center gap-3">
                         <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors", active ? "border-ink bg-ink text-white" : "border-border-strong bg-surface")} aria-hidden="true">{active && <Check className="h-3 w-3" strokeWidth={3} />}</span>
                         <span className="min-w-0">
-                          <span className={cn("block text-[13.5px] font-semibold leading-snug", active ? "text-foreground" : "text-foreground/85")}>{optionLabel(o.id, t)}</span>
-                          {o.description && <span className="mt-0.5 block text-[11px] leading-snug text-foreground-faint">{t.bookingForm.optionDescriptions[o.id] ?? o.description}</span>}
+                          <span className={cn("block text-[13.5px] font-medium leading-snug", active ? "text-foreground" : "text-foreground/85")}>{optionLabel(o.id, t)}</span>
+                          {o.description && <span className="mt-0.5 block text-xs leading-snug text-foreground-faint">{t.bookingForm.optionDescriptions[o.id] ?? o.description}</span>}
                         </span>
                       </span>
-                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-[11px] font-bold tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT, locale)}{t.common.jul}</span>
+                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-xs font-medium tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT, locale)}{t.common.jul}</span>
                     </button>
                   );
                 })}
@@ -824,10 +824,10 @@ export function BookingForm({
           <div className="space-y-6">
             <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <div className="mb-5 flex items-center justify-between">
-                <h3 id="step-infos" className="font-heading text-[17px] font-bold tracking-heading text-foreground lg:text-[18px]">
+                <h3 id="step-infos" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
                   {t.booking.yourInfo}
                 </h3>
-                <span className="text-[11px] font-medium text-foreground-faint"><RedAsterisks text={t.bookingForm.requiredFields} /></span>
+                <span className="text-xs font-medium text-foreground-faint"><RedAsterisks text={t.bookingForm.requiredFields} /></span>
               </div>
 
               <BookingCustomerFields
@@ -845,7 +845,7 @@ export function BookingForm({
             </section>
 
             <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-              <h3 id="step-confirm" className="font-heading text-[18px] font-bold tracking-heading text-foreground">
+              <h3 id="step-confirm" className="font-heading text-[18px] font-medium tracking-heading text-foreground">
                 {t.bookingForm.finalConfirmation}
               </h3>
               <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">{t.bookingForm.finalCheck}</p>
@@ -871,27 +871,27 @@ export function BookingForm({
                 )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
                   <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />{t.booking.duration}</span>
-                  <span className="font-bold text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
+                  <span className="font-medium text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
                 </div>
                 {/* Réduction première réservation — la ligne demandée dans le
                     récapitulatif de l'étape « Confirmation ». Elle ne peut
                     apparaître que si le calcul porte réellement la remise. */}
                 {price?.firstBookingDiscount && (
                   <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                    <span className="flex items-center gap-1.5 font-semibold text-ok">
+                    <span className="flex items-center gap-1.5 font-medium text-ok">
                       <BadgePercent className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
                       {t.booking.discountLine}
                     </span>
-                    <span className="font-bold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</span>
+                    <span className="font-medium text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                  <span className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</span>
+                  <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</span>
                   <span className="flex items-baseline gap-2">
                     {price?.totalTTCBeforeDiscount != null && (
                       <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
                     )}
-                    <span className="font-sans text-[20px] font-extrabold tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC, locale) : "—"}</span>
+                    <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC, locale) : "—"}</span>
                   </span>
                 </div>
               </div>
@@ -901,7 +901,7 @@ export function BookingForm({
               </Button>
 
               {available === false && <p className="mt-3 text-center text-[13px] text-foreground-soft">{t.booking.unavailableMsg}</p>}
-              <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-[11px] leading-4 text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5" />{t.bookingForm.securePayment}</p>
+              <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-xs leading-4 text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5" />{t.bookingForm.securePayment}</p>
             </section>
           </div>
         )}
@@ -947,22 +947,22 @@ export function BookingForm({
             <div className="relative">
               <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 380px" />
               <div className="absolute left-3 top-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-[11px] font-bold text-white shadow-[0_4px_12px_rgba(10,10,10,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />{t.bookingForm.selected}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-medium text-white shadow-[0_4px_12px_rgba(10,10,10,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />{t.bookingForm.selected}</span>
               </div>
               <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                <span className="rounded-full border border-gold/40 bg-black/75 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-gold-lift backdrop-blur-md">
+                <span className="rounded-full border border-gold/40 bg-black/75 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-gold-lift backdrop-blur-md">
                   {labels.category(vehicle.category.name)}
                 </span>
-                <span className="rounded-full bg-black/60 px-2.5 py-1 text-[10.5px] font-semibold text-white backdrop-blur-md">{vehicle.year}</span>
+                <span className="rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{vehicle.year}</span>
               </div>
             </div>
             <div className="p-4">
-              <h2 className="font-heading text-vehicle font-bold tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h2>
+              <h2 className="font-heading text-vehicle font-medium tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h2>
               <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
-                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-foreground-soft"><Car className="h-3 w-3" />{labels.color(vehicle.color) || "Premium"}</span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
+                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Car className="h-3 w-3" />{labels.color(vehicle.color) || "Premium"}</span>
               </div>
             </div>
           </div>
@@ -970,8 +970,8 @@ export function BookingForm({
           {/* Prix transparent — logique exacte existante */}
           <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
             <div className="flex items-center justify-between border-b border-border bg-surface-muted px-5 py-3">
-              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-bold uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />{t.bookingForm.priceSummary}</p>
-              {checking ? (<span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
+              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />{t.bookingForm.priceSummary}</p>
+              {checking ? (<span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
             </div>
 
             {available === false ? (
@@ -982,7 +982,7 @@ export function BookingForm({
                 <dl className="space-y-2.5 text-[13px]">
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-foreground-soft">{t.booking.vehicle} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day}</dt>
-                    <dd className="font-semibold text-foreground tnum">{formatMAD(price.subtotalHT, locale)}</dd>
+                    <dd className="font-medium text-foreground tnum">{formatMAD(price.subtotalHT, locale)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-[12px] text-foreground-faint">{t.bookingForm.dailyRateHT}</dt>
@@ -998,12 +998,12 @@ export function BookingForm({
                   {price.firstBookingDiscount && (
                     <div className="flex items-baseline justify-between gap-3">
                       <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
-                      <dd className="font-semibold text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</dd>
+                      <dd className="font-medium text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</dd>
                     </div>
                   )}
                   {selectedOptionDetails.length > 0 && (
                     <dd className="flex flex-wrap gap-1.5">
-                      {selectedOptionDetails.map((o) => (<span key={o.id} className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-[11px] font-medium text-foreground-soft">{optionLabel(o.id, t)} · +{formatMAD(o.pricePerDayHT, locale)}/j</span>))}
+                      {selectedOptionDetails.map((o) => (<span key={o.id} className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-xs font-medium text-foreground-soft">{optionLabel(o.id, t)} · +{formatMAD(o.pricePerDayHT, locale)}/j</span>))}
                     </dd>
                   )}
                   <div className="flex items-baseline justify-between gap-3">
@@ -1011,28 +1011,28 @@ export function BookingForm({
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount, locale)}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-surface-muted">
-                    <dt className="text-[13px] font-bold uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</dt>
+                    <dt className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</dt>
                     <dd className="flex items-baseline gap-2">
                       {price.totalTTCBeforeDiscount != null && (
                         <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
                       )}
-                      <span className="font-sans text-[22px] font-extrabold tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC, locale)}</span>
+                      <span className="font-sans text-[22px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC, locale)}</span>
                     </dd>
                   </div>
                 </dl>
 
                 <div className="mt-3.5 rounded-xl border border-border bg-surface-muted px-3.5 py-3">
-                  <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />{t.bookingForm.deposit}</p>
-                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-bold tabular-nums text-foreground">{formatMAD(price.depositAmount, locale)}</strong> — {t.booking.returned} · {t.bookingForm.noHiddenFees}</p>
+                  <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />{t.bookingForm.deposit}</p>
+                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-medium tabular-nums text-foreground">{formatMAD(price.depositAmount, locale)}</strong> — {t.booking.returned} · {t.bookingForm.noHiddenFees}</p>
                 </div>
 
                 <div className="mt-4 rounded-xl bg-surface-muted p-3.5">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.finalSummary}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.finalSummary}</p>
                   <div className="mt-2 space-y-1.5 text-[12px] leading-5 text-foreground-soft">
-                    <p><span className="font-semibold text-foreground">{t.bookingForm.pickupLabel}</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
-                    <p><span className="font-semibold text-foreground">{t.bookingForm.returnLabel}</span> <span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span> — {dropoff}</p>
-                    <p><span className="font-semibold text-foreground">{t.bookingForm.vehicleLabel}</span> {vehicle.brand} {vehicle.model} · {price.days} {t.booking.days}</p>
-                    {secondDriverEnabled && <p><span className="font-semibold text-foreground">{t.bookingForm.secondDriverSummaryLabel}</span> {secondDriverSummaryName}</p>}
+                    <p><span className="font-medium text-foreground">{t.bookingForm.pickupLabel}</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
+                    <p><span className="font-medium text-foreground">{t.bookingForm.returnLabel}</span> <span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span> — {dropoff}</p>
+                    <p><span className="font-medium text-foreground">{t.bookingForm.vehicleLabel}</span> {vehicle.brand} {vehicle.model} · {price.days} {t.booking.days}</p>
+                    {secondDriverEnabled && <p><span className="font-medium text-foreground">{t.bookingForm.secondDriverSummaryLabel}</span> {secondDriverSummaryName}</p>}
                   </div>
                 </div>
               </div>
@@ -1046,7 +1046,7 @@ export function BookingForm({
 
           {/* Trust */}
           <div className="hidden rounded-2xl border border-border bg-surface-muted/50 p-4 lg:block">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.12em] text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5 text-ok" />{t.home.guarantees}</p>
+            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5 text-ok" />{t.home.guarantees}</p>
             <ul className="mt-3 space-y-2 text-[12px] leading-5 text-foreground-soft">
               <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[0]}</li>
               <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[1]}</li>

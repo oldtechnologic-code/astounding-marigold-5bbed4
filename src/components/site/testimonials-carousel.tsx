@@ -32,7 +32,7 @@ function initials(name: string): string {
 function TestimonialAvatar({ name, avatarUrl }: Pick<Testimonial, "name" | "avatarUrl">) {
   const [failedUrl, setFailedUrl] = useState<string>();
   return (
-    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold bg-ink font-sans text-sm font-semibold text-ivory" aria-hidden="true">
+    <span className="relative flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-gold bg-ink font-sans text-sm font-medium text-ivory" aria-hidden="true">
       {initials(name)}
       {avatarUrl && failedUrl !== avatarUrl && (
         <img
@@ -213,7 +213,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
             <figcaption className="relative flex items-start gap-3 pe-10">
               <TestimonialAvatar name={tm.name} avatarUrl={tm.avatarUrl} />
               <div className="min-w-0">
-                <p className="break-words text-sm font-semibold leading-5 text-foreground">{tm.name}</p>
+                <p className="break-words text-sm font-medium leading-5 text-foreground">{tm.name}</p>
                 <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={ui.stars}>
                   {Array.from({ length: 5 }).map((_, s) => (
                     <Star key={s} className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
@@ -236,7 +236,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
                 <GoogleIcon />
                 {ui.source}
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-gold-soft px-2 py-1 text-[11px] font-medium text-gold-deep">
+              <span className="inline-flex items-center gap-1 rounded-full border border-gold/25 bg-gold-soft px-2 py-1 text-xs font-medium text-gold-deep">
                 <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                 {ui.verified}
               </span>

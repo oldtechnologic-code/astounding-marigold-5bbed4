@@ -149,12 +149,12 @@ export function VehicleImage({
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-graphite">
           <span className="absolute inset-x-8 top-0 h-px bg-white/10" aria-hidden="true" />
           <div className="relative flex flex-col items-center gap-2">
-            <span className="font-heading text-[1.5rem] font-extrabold uppercase leading-none tracking-[0.06em] text-ivory/90">
+            <span className="font-heading text-[1.5rem] font-medium uppercase leading-none tracking-[0.06em] text-ivory/90">
               {vehicle.brand.charAt(0)}
               {vehicle.model.charAt(0)}
             </span>
             <span className="h-px w-6 bg-ink/70" aria-hidden="true" />
-            <span className="text-[8.5px] font-semibold uppercase tracking-[0.24em] text-muted-on-dark">
+            <span className="text-xs font-medium uppercase tracking-[0.24em] text-muted-on-dark">
               {labels.color(vehicle.color) || labels.category(vehicle.category.name)}
             </span>
           </div>

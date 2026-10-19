@@ -66,18 +66,18 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ok-border bg-ok-bg">
             <CircleCheck className="h-8 w-8 text-ok" strokeWidth={2} />
           </div>
-          <h1 className="mt-6 font-heading text-[1.75rem] font-extrabold tracking-heading text-foreground">
+          <h1 className="mt-6 font-heading text-[1.75rem] font-medium tracking-heading text-foreground">
             {t.signature.signed}
           </h1>
           <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-foreground-soft">{t.signature.signedDesc}</p>
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-semibold text-foreground shadow-soft">
-            <span className="text-[10.5px] font-semibold uppercase tracking-[0.16em] text-foreground-faint">
+          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-sm font-medium text-foreground shadow-soft">
+            <span className="text-xs font-medium uppercase tracking-[0.16em] text-foreground-faint">
               {t.signature.reference}
             </span>
             <span className="font-mono tracking-tight" dir="ltr">{data.reference}</span>
           </p>
           {data.signedAt && (
-            <p className="mt-3 text-[11.5px] tabular-nums text-foreground-faint">
+            <p className="mt-3 text-xs tabular-nums text-foreground-faint">
               {formatDate(data.signedAt, locale)}
             </p>
           )}
@@ -108,7 +108,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 <FileText className="h-5 w-5" strokeWidth={1.9} />
               </span>
               <div className="min-w-0">
-                <h1 className="font-heading text-[22px] font-extrabold leading-tight tracking-heading text-foreground">
+                <h1 className="font-heading text-[22px] font-medium leading-tight tracking-heading text-foreground">
                   {t.signature.title}
                 </h1>
                 <p className="mt-1.5 text-[13px] leading-6 text-foreground-soft">{t.signature.lead}</p>
@@ -118,17 +118,17 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
             {/* Récapitulatif contractuel */}
             <div className="mt-8 rounded-xl border border-border">
               <div className="flex items-center justify-between gap-3 border-b border-border bg-surface-muted/60 px-5 py-3">
-                <h2 className="font-sans text-[12px] font-bold uppercase tracking-[0.14em] text-foreground/70">
+                <h2 className="font-sans text-[12px] font-medium uppercase tracking-[0.14em] text-foreground/70">
                   {t.signature.contractTitle}
                 </h2>
-                <p className="font-mono text-[12px] font-bold text-foreground" dir="ltr">{data.reference}</p>
+                <p className="font-mono text-[12px] font-medium text-foreground" dir="ltr">{data.reference}</p>
               </div>
               <dl className="divide-y divide-border text-[13.5px]">
                 <div className="flex items-center justify-between gap-4 px-5 py-3.5">
                   <dt className="flex items-center gap-2.5 font-medium text-foreground-faint">
                     <Car className="h-4 w-4" strokeWidth={1.9} /> {t.signature.vehicle}
                   </dt>
-                  <dd className="text-end font-semibold text-foreground">
+                  <dd className="text-end font-medium text-foreground">
                     {vehicleLabel}
                     {data.vehicle?.plate && <span className="ms-1.5 font-normal text-foreground-faint" dir="ltr">({data.vehicle.plate})</span>}
                   </dd>
@@ -137,7 +137,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                   <dt className="flex items-center gap-2.5 font-medium text-foreground-faint">
                     <Calendar className="h-4 w-4" strokeWidth={1.9} /> {t.signature.period}
                   </dt>
-                  <dd className="text-end font-semibold tabular-nums text-foreground">
+                  <dd className="text-end font-medium tabular-nums text-foreground">
                     {formatDate(data.startDate, locale)} <span className="text-foreground-faint">→</span> {formatDate(data.endDate, locale)}
                   </dd>
                 </div>
@@ -160,8 +160,8 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 <Money label={t.signaturePage.vat} value={formatMAD(data.tvaAmount, locale)} />
                 <Money label={t.signature.deposit} value={formatMAD(data.depositAmount, locale)} />
                 <div>
-                  <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{t.signature.total}</p>
-                  <p className="mt-1 font-sans text-[15px] font-extrabold text-ink tnum">{formatMAD(data.totalTTC, locale)}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">{t.signature.total}</p>
+                  <p className="mt-1 font-sans text-[15px] font-medium text-ink tnum">{formatMAD(data.totalTTC, locale)}</p>
                 </div>
               </div>
             </div>
@@ -170,14 +170,14 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
             <div className="mt-5 flex items-start gap-3 rounded-xl border border-border bg-warm-white px-5 py-4">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-ok" strokeWidth={2} />
               <div className="min-w-0">
-                <h3 className="text-[12px] font-bold uppercase tracking-[0.1em] text-foreground/75">{t.signature.termsTitle}</h3>
+                <h3 className="text-[12px] font-medium uppercase tracking-[0.1em] text-foreground/75">{t.signature.termsTitle}</h3>
                 <p className="mt-1.5 text-xs leading-6 text-foreground-soft">{t.signature.termsText}</p>
               </div>
             </div>
 
             {/* Signature */}
             <div className="mt-8 border-t border-border pt-7">
-              <h3 className="font-heading text-[17px] font-bold tracking-heading text-foreground">{t.signature.padTitle}</h3>
+              <h3 className="font-heading text-[17px] font-medium tracking-heading text-foreground">{t.signature.padTitle}</h3>
               <div className="mt-4">
                 <SignaturePad onChange={setSignature} placeholder={t.signature.signHere} />
               </div>
@@ -203,7 +203,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                   t.signature.signBtn
                 )}
               </Button>
-              <p className="mt-3 text-center text-[11px] leading-5 text-foreground-faint">
+              <p className="mt-3 text-center text-xs leading-5 text-foreground-faint">
                 {data.days} {t.booking.days} · {formatMAD(data.totalTTC, locale)}
               </p>
             </div>
@@ -217,8 +217,8 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
 function Money({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-foreground-faint">{label}</p>
-      <p className="mt-1 text-[14px] font-semibold tabular-nums text-foreground">{value}</p>
+      <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">{label}</p>
+      <p className="mt-1 text-[14px] font-medium tabular-nums text-foreground">{value}</p>
     </div>
   );
 }

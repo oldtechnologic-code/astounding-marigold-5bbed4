@@ -129,7 +129,7 @@
   color: #fff;
   font-family: var(--font-sans);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   pointer-events: none;
 }
@@ -170,7 +170,7 @@
 }
 .vdm-caption__brand {
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.85);

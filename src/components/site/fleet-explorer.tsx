@@ -245,7 +245,7 @@ export function FleetExplorer({
       {/* Barre d'outils : compteur + filtres + tri */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
         <p className="text-sm text-foreground-soft">
-          <span className="font-sans text-[17px] font-extrabold text-foreground tnum">{filtered.length}</span>{" "}
+          <span className="font-sans text-[17px] font-medium text-foreground tnum">{filtered.length}</span>{" "}
           {t.fleet.results}
         </p>
         <div className="flex items-center gap-2.5">
@@ -259,7 +259,7 @@ export function FleetExplorer({
             <SlidersHorizontal className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
             {t.fleet.filters}
             {hasFilters && (
-              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ink px-1 text-[10px] font-bold text-white tnum">
+              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ink px-1 text-xs font-medium text-white tnum">
                 {activeChips.length}
               </span>
             )}
@@ -386,7 +386,7 @@ export function FleetExplorer({
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-border bg-warm-white">
             <SearchX className="h-5 w-5 text-foreground-faint" aria-hidden="true" />
           </div>
-          <p className="mt-5 font-heading text-lg font-bold text-foreground">{t.fleet.noResult}</p>
+          <p className="mt-5 font-heading text-lg font-medium text-foreground">{t.fleet.noResult}</p>
           <p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-foreground-soft">{t.fleet.noResultDesc}</p>
           <button
             type="button"

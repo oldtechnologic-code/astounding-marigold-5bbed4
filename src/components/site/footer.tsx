@@ -62,7 +62,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 effet décoratif concurrent avec la signature de marque. */}
             <div className="mt-4.5 inline-flex items-center gap-2 rounded-full border border-gold/45 bg-background px-3.5 py-1.5 transition-colors duration-300 hover:border-gold/70">
               <span className="h-2 w-2 shrink-0 rounded-full bg-gold-deep" />
-              <span className="font-sans text-[11.5px] font-bold uppercase tracking-[0.16em] text-ink">
+              <span className="font-sans text-xs font-medium uppercase tracking-[0.16em] text-ink">
                 {t.footer.badge}
               </span>
             </div>
@@ -71,13 +71,13 @@ export function Footer({ agency }: { agency?: Agency | null }) {
             <p className="mt-4 max-w-lg text-[13.5px] font-normal leading-relaxed text-foreground-soft sm:text-[14px]">
               {t.footer.lead.map((seg, i) =>
                 seg.tone === "brand" ? (
-                  <strong key={i} className="font-bold text-foreground"><BrandNameText name={seg.text} /></strong>
+                  <strong key={i} className="font-medium text-foreground"><BrandNameText name={seg.text} /></strong>
                 ) : seg.tone === "strong" ? (
-                  <strong key={i} className="font-bold text-foreground">{seg.text}</strong>
+                  <strong key={i} className="font-medium text-foreground">{seg.text}</strong>
                 ) : seg.tone === "strongSemi" ? (
-                  <strong key={i} className="font-semibold text-foreground">{seg.text}</strong>
+                  <strong key={i} className="font-medium text-foreground">{seg.text}</strong>
                 ) : seg.tone === "ink" ? (
-                  <span key={i} className="font-semibold text-ink">{seg.text}</span>
+                  <span key={i} className="font-medium text-ink">{seg.text}</span>
                 ) : (
                   seg.text
                 ),
@@ -86,25 +86,25 @@ export function Footer({ agency }: { agency?: Agency | null }) {
 
             {/* Points d'engagement avec touches or champagne */}
             <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-              <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <ShieldCheck className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {t.footer.commitments[0]}
               </div>
-              <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <Sparkles className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {t.footer.commitments[1]}
               </div>
-              <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <CheckCircle2 className="h-3 w-3" strokeWidth={2.2} />
                 </span>
                 {t.footer.commitments[2]}
               </div>
-              <div className="flex items-center gap-2 text-[12px] font-semibold text-foreground">
+              <div className="flex items-center gap-2 text-[12px] font-medium text-foreground">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gold-soft text-ink ring-1 ring-gold/30">
                   <Clock className="h-3 w-3" strokeWidth={2.2} />
                 </span>
@@ -118,17 +118,17 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                 <WhatsAppQr size={64} phone={phone} showHint={false} />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="text-[12.5px] font-bold text-foreground">
+                <p className="text-[12.5px] font-medium text-foreground">
                   {t.footer.conciergeTitle}
                 </p>
-                <p className="mt-0.5 text-[11px] font-medium text-foreground-faint">
+                <p className="mt-0.5 text-xs font-medium text-foreground-faint">
                   {t.footer.conciergeText}
                 </p>
                 <a
                   href={`https://wa.me/${waClean}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-bold text-ok transition-all duration-200 hover:translate-x-0.5 hover:text-ok/80"
+                  className="mt-2 inline-flex items-center gap-1.5 text-[12px] font-medium text-ok transition-all duration-200 hover:translate-x-0.5 hover:text-ok/80"
                 >
                   <WhatsAppGlyph className="h-3.5 w-3.5" />
                   {t.footer.conciergeCta}
@@ -141,7 +141,7 @@ export function Footer({ agency }: { agency?: Agency | null }) {
               Deux rangs de deux cartes sur tablette, une seule file sur
               grand écran : la colonne reste courte, jamais un vide. */}
           <div className="min-w-0 md:col-span-2 lg:col-span-5">
-            <h3 className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-foreground">
+            <h3 className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-foreground">
               <span className="h-1.5 w-1.5 rounded-full bg-ink" aria-hidden="true" />
               {t.contact.coordinates}
             </h3>
@@ -159,10 +159,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                     <MapPin className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
                       {t.footer.mainAgency}
                     </p>
-                    <p className="font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-ink">
+                    <p className="font-medium leading-snug text-foreground transition-colors duration-200 group-hover:text-ink">
                       {address}
                     </p>
                   </div>
@@ -179,10 +179,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                     <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
                       {t.footer.directBookings}
                     </p>
-                    <p dir="ltr" className="font-bold tabular-nums text-foreground transition-colors duration-200 group-hover:text-ink">
+                    <p dir="ltr" className="font-medium tabular-nums text-foreground transition-colors duration-200 group-hover:text-ink">
                       {phone}
                     </p>
                   </div>
@@ -199,10 +199,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                     <Mail className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-foreground-faint">
+                    <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
                       {t.footer.email}
                     </p>
-                    <p className="break-all font-semibold text-foreground transition-colors duration-200 group-hover:text-ink">
+                    <p className="break-all font-medium text-foreground transition-colors duration-200 group-hover:text-ink">
                       {email}
                     </p>
                   </div>
@@ -218,11 +218,11 @@ export function Footer({ agency }: { agency?: Agency | null }) {
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <span className="h-1.5 w-1.5 rounded-full bg-ok animate-pulse" aria-hidden="true" />
-                      <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-ok">
+                      <p className="text-xs font-medium uppercase tracking-[0.12em] text-ok">
                         {t.footer.serviceActive}
                       </p>
                     </div>
-                    <p className="font-semibold tabular-nums text-foreground">
+                    <p className="font-medium tabular-nums text-foreground">
                       {t.footer.hours}
                     </p>
                   </div>
@@ -249,11 +249,11 @@ export function Footer({ agency }: { agency?: Agency | null }) {
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
           <div className="min-w-0">
             <p className="text-[12px] font-medium text-foreground-faint">
-              © {new Date().getFullYear()} <strong className="font-semibold text-foreground"><BrandNameText name={name} /></strong>. {t.common.allRights}
+              © {new Date().getFullYear()} <strong className="font-medium text-foreground"><BrandNameText name={name} /></strong>. {t.common.allRights}
             </p>
             <Link
               href="/mentions-legales"
-              className="mt-1.5 inline-flex items-center text-[11.5px] font-semibold text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
+              className="mt-1.5 inline-flex items-center text-xs font-medium text-foreground-faint underline decoration-border-strong underline-offset-4 transition-colors duration-200 hover:text-ink hover:decoration-ink/45"
             >
               {t.footer.legal}
             </Link>

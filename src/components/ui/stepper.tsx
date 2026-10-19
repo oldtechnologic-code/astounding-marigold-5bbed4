@@ -63,8 +63,8 @@ export function Stepper({
         const dot = (
           <span
             className={cn(
-              "flex shrink-0 items-center justify-center rounded-full font-bold transition-colors duration-300",
-              compact ? "h-5 w-5 text-[10px] sm:h-7 sm:w-7 sm:text-[11px] lg:h-9 lg:w-9 lg:text-[13px]" : "h-6 w-6 text-[11px] sm:h-7 sm:w-7 lg:h-9 lg:w-9 lg:text-[13px]",
+              "flex shrink-0 items-center justify-center rounded-full font-medium transition-colors duration-300",
+              compact ? "h-5 w-5 text-xs sm:h-7 sm:w-7 sm:text-xs lg:h-9 lg:w-9 lg:text-[13px]" : "h-6 w-6 text-xs sm:h-7 sm:w-7 lg:h-9 lg:w-9 lg:text-[13px]",
               active
                 ? "arc-step-dot--active bg-ink text-white shadow-[0_1px_3px_rgba(10,10,10,0.35)]"
                 : done
@@ -109,7 +109,7 @@ export function Stepper({
             </div>
             <span
               className={cn(
-                "w-full text-center text-[9px] font-semibold uppercase leading-[1.15] tracking-[0.04em] break-words hyphens-auto sm:text-[11px] sm:tracking-[0.08em] lg:text-[13px] lg:leading-[1.3]",
+                "w-full text-center text-xs font-medium uppercase leading-[1.15] tracking-[0.04em] break-words hyphens-auto sm:text-xs sm:tracking-[0.08em] lg:text-[13px] lg:leading-[1.3]",
                 active ? "text-foreground" : done ? "text-foreground-soft" : "text-foreground-faint",
               )}
               aria-current={active ? "step" : undefined}

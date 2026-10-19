@@ -44,7 +44,7 @@ export function Select({
 export function FieldLabel({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("mb-1.5 block text-[13px] font-medium text-foreground-soft lg:text-[13px] lg:font-semibold", className)}
+      className={cn("mb-1.5 block text-[13px] font-medium text-foreground-soft lg:text-[13px] lg:font-medium", className)}
       {...props}
     />
   );

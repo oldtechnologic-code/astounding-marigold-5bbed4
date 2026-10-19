@@ -399,7 +399,7 @@ footer h3 {
     color: #111114;
     font-family: var(--font-heading);
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: var(--tracking-heading);
     overflow-wrap: anywhere;
@@ -413,7 +413,7 @@ footer h3 {
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 18px;
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: -0.035em;
     white-space: nowrap;
@@ -422,7 +422,7 @@ footer h3 {
   .fleet-section .fleet-showroom-card .vcard__mobile-showroom-per {
     color: var(--text-muted-on-light);
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: var(--fs-12);
     font-weight: 500;
     letter-spacing: 0;
   }

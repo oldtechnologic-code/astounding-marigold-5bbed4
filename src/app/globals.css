@@ -475,7 +475,7 @@
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: var(--tracking-heading);
     text-wrap: balance;
   }
@@ -1089,7 +1089,7 @@
   .vcard__name {
     font-family: var(--font-heading);
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: var(--tracking-heading);
     color: #ffffff;
@@ -1128,8 +1128,8 @@
   }
   /* Bloc prix. */
   .vcard__from {
-    font-size: 10.5px;
-    font-weight: 600;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.2;
     letter-spacing: 2px;
     text-transform: uppercase;
@@ -1138,7 +1138,7 @@
   .vcard__price {
     font-family: var(--font-heading);
     font-size: 26px;
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: var(--tracking-heading);
     color: var(--color-ink);
@@ -1149,7 +1149,7 @@
     color: var(--vcard-muted);
   }
   .vcard__total {
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     font-weight: 500;
     color: var(--vcard-muted);
   }
@@ -1367,7 +1367,7 @@
      ------------------------------------------------------------ */
   .sig-stamp {
     font-family: var(--font-sans);
-    font-weight: 600; /* semi-gras — un timbre, pas un titre */
+    font-weight: 500; /* timbre — graisse moyenne, pas plus */
     letter-spacing: 0.04em;
     /* Couleur héritée du texte qui l'accueille : seul le mot « Red »
        (voir `BrandNameText`) porte `--color-brand` — une touche fine,
@@ -1419,7 +1419,7 @@
     --sig-track: -0.026em;
     max-width: 40ch;
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 1.4rem;
     line-height: 1.12;
     letter-spacing: var(--sig-track);
@@ -1899,7 +1899,7 @@
      blanc, encre franche : le titre EST la décoration. */
   .arc-title-jumbo {
     font-family: var(--font-heading);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 2.45rem; /* 39,2 px — mobile */
     line-height: 1.02;
     letter-spacing: var(--tracking-heading);
@@ -1916,7 +1916,7 @@
      négative supplémentaire suffit à faire « tenir » le mot. */
   .arc-block-title {
     font-family: var(--font-heading);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1rem;
     line-height: 1.35;
     letter-spacing: var(--tracking-heading);
@@ -1967,7 +1967,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-foreground);
     transition: color 0.25s ease;
   }
@@ -2001,7 +2001,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-on-night);
     transition: color 0.25s ease;
   }
@@ -2650,7 +2650,7 @@
   .trust-row__value {
     font-family: var(--font-heading);
     font-size: 1.15rem;
-    font-weight: 800;
+    font-weight: 500;
     line-height: 1;
     letter-spacing: var(--tracking-heading);
     color: var(--color-foreground);
@@ -2660,8 +2660,8 @@
   }
   .trust-row__rating-count,
   .trust-row__label {
-    font-size: 0.6875rem;
-    font-weight: 600;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.2;
     color: var(--color-foreground-soft);
   }
@@ -2754,7 +2754,7 @@
   /* 2. Titres H2 de section */
   [dir="rtl"] .arc-title-jumbo {
     font-family: var(--font-arabic);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 2.35rem;
     line-height: 1.28;
     letter-spacing: 0 !important;
@@ -2789,7 +2789,7 @@
   /* 3. Titres H3 de bloc / cartes / services */
   [dir="rtl"] .arc-block-title {
     font-family: var(--font-arabic);
-    font-weight: 700;
+    font-weight: 500;
     font-size: 1.1rem; /* ~17.6px */
     line-height: 1.45;
     letter-spacing: 0 !important;
@@ -2815,7 +2815,7 @@
   [dir="rtl"] .arc-hero-tracked {
     font-family: var(--font-arabic);
     font-size: 0.8125rem; /* 13px */
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0 !important;
     text-transform: none;
@@ -2825,7 +2825,7 @@
   [dir="rtl"] .sig-title {
     --sig-track: 0em;
     font-family: var(--font-arabic);
-    font-weight: 800;
+    font-weight: 500;
     font-size: 1.55rem;
     line-height: 1.35;
     letter-spacing: 0 !important;
@@ -2853,19 +2853,19 @@
   }
   [dir="rtl"] .vcard__spec-label {
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .vcard__from {
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: var(--fs-12);
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
   [dir="rtl"] .vcard__per {
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
   }
   [dir="rtl"] .vcard__total {
     font-size: 12.5px;
@@ -2892,7 +2892,7 @@
   [dir="rtl"] nav a {
     font-family: var(--font-arabic);
     font-size: 14.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0 !important;
   }
@@ -2902,7 +2902,7 @@
   [dir="rtl"] .field-label {
     font-family: var(--font-arabic);
     font-size: 13.5px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.4;
     letter-spacing: 0 !important;
   }
@@ -2931,9 +2931,9 @@
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-journey__step {
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -2969,7 +2969,7 @@
     font-family: var(--arc-config-control-font-family, var(--font-arabic));
     font-size: 13.5px;
     line-height: 1.35;
-    font-weight: var(--arc-config-control-font-weight, 600);
+    font-weight: var(--arc-config-control-font-weight, 500);
     letter-spacing: 0 !important;
   }
   @media (min-width: 560px) {
@@ -2978,9 +2978,9 @@
     }
   }
   [dir="rtl"] .arc-config__kicker {
-    font-size: 11.5px;
+    font-size: var(--fs-12);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -2997,9 +2997,9 @@
     letter-spacing: 0 !important;
   }
   [dir="rtl"] .arc-results__label {
-    font-size: 12.5px;
+    font-size: var(--fs-12);
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -3009,8 +3009,8 @@
     font-weight: 500;
   }
   [dir="rtl"] .arc-featured__flag {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.3;
   }
   [dir="rtl"] .arc-featured__why {
@@ -3019,16 +3019,16 @@
     font-weight: 500;
   }
   [dir="rtl"] .arc-alts__label {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: var(--fs-12);
+    font-weight: 500;
     line-height: 1.3;
   }
 
   /* 12. Badges, Pastilles, Accordéons, Steppers, Footer */
   [dir="rtl"] .arc-badge-status {
-    font-size: 12px;
+    font-size: var(--fs-12);
     line-height: 1.35;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: 0 !important;
     text-transform: none;
   }
@@ -3576,7 +3576,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -3590,7 +3590,7 @@
   border-radius: 999px;
   border: 1px solid rgba(43, 37, 39, 0.16);
   color: var(--color-foreground-faint);
-  font: 700 9px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0;
   transition:
     background-color 0.25s var(--ease-soft),
@@ -3738,7 +3738,7 @@
 }
 .arc-intent__copy p {
   margin-top: 0.25rem;
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 1.4;
   color: rgba(255, 255, 255, 0.82);
 }
@@ -3915,14 +3915,14 @@
 }
 .arc-group__label {
   min-width: 0;
-  font: var(--arc-config-control-font-weight) 10px/1.2 var(--arc-config-control-font-family);
+  font: var(--arc-config-control-font-weight) var(--fs-12)/1.2 var(--arc-config-control-font-family);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-foreground);
 }
 .arc-group__step {
   margin-inline-start: auto;
-  font: 400 10px/1 var(--font-sans, inherit);
+  font: 400 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
   color: var(--color-foreground-soft);
   opacity: 0.7;
@@ -3956,7 +3956,7 @@
   border: 1px solid rgba(43, 37, 39, 0.14);
   background-color: #ffffff;
   color: #3c3538;
-  font: 600 12px/1.2 var(--font-sans, inherit);
+  font: 500 12px/1.2 var(--font-sans, inherit);
   letter-spacing: -0.005em;
   text-align: start;
   cursor: pointer;
@@ -3999,7 +3999,7 @@
   border-color: rgba(10, 10, 10, 0.55);
   background-color: #fdf1f3;
   color: var(--color-ink);
-  font-weight: 700;
+  font-weight: 500;
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.7),
     0 4px 12px -8px rgba(10, 10, 10, 0.45);
@@ -4167,7 +4167,7 @@
 
 /* --- « VOS CRITÈRES » : le rappel vivant des choix, puis l'action. --- */
 .arc-config__kicker {
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -4339,7 +4339,7 @@
   background: var(--color-border);
 }
 .arc-results__label {
-  font: 700 11px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-foreground);
@@ -4353,7 +4353,7 @@
 }
 .arc-results__count b {
   font-family: var(--font-heading, inherit);
-  font-weight: 800;
+  font-weight: 500;
   font-size: 14px;
   color: var(--color-foreground);
 }
@@ -4385,7 +4385,7 @@
   border: 1px solid rgba(201, 164, 76, 0.42);
   background: var(--color-gold-soft, #f7f1e0);
   color: var(--color-gold-deep, #7a5e1e);
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -4397,7 +4397,7 @@
   flex-wrap: wrap;
   gap: 0.35rem;
   margin-top: 0.55rem;
-  font-size: 11.5px;
+  font-size: var(--fs-12);
   color: var(--color-foreground-faint);
 }
 .arc-featured__why svg {
@@ -4405,7 +4405,7 @@
   color: var(--color-ink);
 }
 .arc-featured__why b {
-  font-weight: 700;
+  font-weight: 500;
   color: var(--color-foreground);
 }
 
@@ -4424,7 +4424,7 @@
   font-size: 13px;
 }
 .arc-alts__label {
-  font: 700 9.5px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -4472,7 +4472,7 @@
   align-items: center;
   gap: 0.32rem;
   min-width: 0;
-  font: 700 13px/1.25 var(--font-sans, inherit);
+  font: 500 13px/1.25 var(--font-sans, inherit);
   letter-spacing: -0.018em;
   color: var(--color-foreground);
 }
@@ -4483,7 +4483,7 @@
   white-space: nowrap;
 }
 .arc-alt__meta {
-  font-size: 11px;
+  font-size: var(--fs-12);
   line-height: 1.35;
   color: var(--color-foreground-faint);
 }
@@ -4491,11 +4491,11 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.25rem;
-  font-size: 11px;
+  font-size: var(--fs-12);
   color: var(--color-foreground-soft);
 }
 .arc-alt__price b {
-  font: 800 13.5px/1 var(--font-sans, inherit);
+  font: 500 13.5px/1 var(--font-sans, inherit);
   letter-spacing: -0.02em;
   color: var(--color-foreground);
 }
@@ -4607,7 +4607,7 @@
   gap: 0.4rem;
   /* Même corps que l'intitulé d'un groupe du configurateur d'accueil :
      un seul registre d'annotation dans tout le site. */
-  font: 700 10px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--color-foreground-faint);
@@ -4655,7 +4655,7 @@
   border: 1px solid rgba(10, 10, 10, 0.22);
   background: #fdf1f3;
   color: var(--color-ink);
-  font: 700 12px/1 var(--font-sans, inherit);
+  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: -0.005em;
   cursor: pointer;
   transition: border-color 0.18s ease, background-color 0.18s ease;
@@ -4789,7 +4789,7 @@
 
   [data-arc-console] label {
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
   }
 
   [data-arc-console] input:not([type="date"]):not([type="time"]),
@@ -4820,11 +4820,11 @@
     gap: 1.1rem 1.75rem;
   }
 
-  .arc-facet__label {
-    font-size: 11px;
-    line-height: 1.25;
-    letter-spacing: 0.14em;
-  }
+.arc-facet__label {
+  font-size: var(--fs-12);
+  line-height: 1.25;
+  letter-spacing: 0.14em;
+}
 
   .arc-facet__chips {
     gap: 0.5rem;
@@ -5107,8 +5107,8 @@
   gap: 10px;
   margin: 0;
   font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: var(--fs-12);
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -5176,7 +5176,7 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
   letter-spacing: var(--tracking-heading);
   color: #FFFFFF;
@@ -5221,7 +5221,7 @@
 .pro-section__benefit-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-weight: 700;
+  font-weight: 500;
   color: #FFFFFF;
 }
 
@@ -5255,7 +5255,7 @@
   border-radius: 10px !important;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -5290,7 +5290,7 @@
   border-radius: 10px !important;
   font-family: var(--font-sans);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -5404,8 +5404,8 @@ textarea.pro-field {
   }
 }
 .atouts-brands__label {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: var(--fs-12);
+  font-weight: 500;
   line-height: 1.4;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -5425,7 +5425,7 @@ textarea.pro-field {
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1;
   color: #ffffff;
 }

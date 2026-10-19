@@ -37,7 +37,7 @@ export function ServicesPageClient() {
                         <h3 className="arc-block-title text-[15.5px] text-foreground transition-colors duration-300 group-hover:text-ink sm:text-[16px]">{s.title}</h3>
                         <p className="mt-1 max-w-xl text-[13px] leading-[1.55] text-foreground-soft">{s.desc}</p>
                       </div>
-                      <span className="tnum hidden pt-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink/70 transition-colors duration-300 group-hover:text-ink sm:block">
+                      <span className="tnum hidden pt-1 text-xs font-medium uppercase tracking-[0.16em] text-ink/70 transition-colors duration-300 group-hover:text-ink sm:block">
                         {String(idx + 1).padStart(2, "0")} / 06
                       </span>
                     </div>
@@ -60,7 +60,7 @@ export function ServicesPageClient() {
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
                 <div className="group relative h-full bg-graphite/95 p-4 transition-colors duration-300 hover:bg-charcoal sm:p-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-[13px] font-extrabold tracking-[0.08em] text-gold tnum">
+                    <span className="font-sans text-[13px] font-medium tracking-[0.08em] text-gold tnum">
                       {bookingProcess[idx]?.step ?? String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="h-1.5 w-1.5 rounded-full bg-gold/60 transition-transform duration-500 ease-out group-hover:scale-150" aria-hidden="true" />

@@ -114,7 +114,7 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
         )}
       </div>
       <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-[11.5px] text-foreground-faint">
+        <p className="text-xs text-foreground-faint">
           {hasSigned ? (
             <span className="font-medium text-ok">{t.signature.padSigned}</span>
           ) : (

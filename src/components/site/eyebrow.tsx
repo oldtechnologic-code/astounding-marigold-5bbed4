@@ -23,7 +23,7 @@ export function Eyebrow({
   return (
     <p
       className={cn(
-        "arc-eyebrow flex items-center gap-2.5 text-[10.5px] font-semibold uppercase leading-4 tracking-[0.22em]",
+        "arc-eyebrow flex items-center gap-2.5 text-xs font-medium uppercase leading-4 tracking-[0.22em]",
         tone === "dark" ? "text-gold" : "text-ink",
         className,
       )}

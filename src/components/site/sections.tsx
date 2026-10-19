@@ -360,7 +360,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
             <p className="text-sm font-medium text-foreground-soft">{t.common.noVehicle}</p>
             <Link
               href="/contact"
-              className="mt-4 inline-flex text-sm font-semibold text-ink hover:text-ink"
+              className="mt-4 inline-flex text-sm font-medium text-ink hover:text-ink"
             >
               {t.contact.send} <ArrowRight className="rtl-flip h-4 w-4" />
             </Link>
@@ -554,7 +554,7 @@ function PromoStepper({
               />
               <span
                 className={cn(
-                  "mx-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold tabular-nums sm:h-8 sm:w-8 sm:text-[13px]",
+                  "mx-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-medium tabular-nums sm:h-8 sm:w-8 sm:text-[13px]",
                   active
                     ? "bg-ink text-white shadow-[0_0_0_3px_rgba(10,10,10,0.22),0_8px_18px_-10px_rgba(10,10,10,0.85)]"
                     : "border border-white/25 bg-white/[0.05] text-on-night-soft",
@@ -572,8 +572,8 @@ function PromoStepper({
                 deux suivantes. Il peut passer sur deux lignes à 360 px. */}
             <span
               className={cn(
-                "w-full text-center text-[10.5px] leading-[1.25] break-words hyphens-auto sm:text-[12px]",
-                active ? "font-bold text-white" : "font-medium text-on-night-soft",
+                "w-full text-center text-xs leading-[1.25] break-words hyphens-auto sm:text-[12px]",
+                active ? "font-medium text-white" : "font-medium text-on-night-soft",
               )}
             >
               {step}
@@ -627,7 +627,7 @@ function PromoBadges({ labels, mobile = false }: { labels: string[]; mobile?: bo
             <span
               className={cn(
                 "font-medium leading-[1.3] text-on-night-soft",
-                mobile ? "text-[9.5px]" : "max-w-[9.5rem] text-[11.5px]",
+                mobile ? "text-xs" : "max-w-[9.5rem] text-xs",
               )}
             >
               {label}
@@ -712,7 +712,7 @@ export function PromoBanner() {
             {/* Même grammaire typographique que « Où souhaitez-vous
                 récupérer votre voiture ? » (font-display extrabold). */}
             <p
-              className="promo-el mt-2 font-heading text-page-title font-extrabold tracking-heading text-on-night"
+              className="promo-el mt-2 font-heading text-page-title font-medium tracking-heading text-on-night"
               style={promoDelay(300)}
             >
               <span className="block">{t.promo.titleA}</span>
@@ -800,7 +800,7 @@ export function PromoBanner() {
                 <Eyebrow tone="dark">{t.promo.kicker}</Eyebrow>
               </div>
               <p
-                className="promo-el mt-3 font-heading text-page-title font-extrabold tracking-heading text-on-night"
+                className="promo-el mt-3 font-heading text-page-title font-medium tracking-heading text-on-night"
                 style={promoDelay(300)}
               >
                 <span className="block">{t.promo.titleA}</span>
@@ -1769,7 +1769,7 @@ export function ProcessSection() {
               />
               <Reveal variant="line" delay={stagger(i)}>
                 <div className="sm:border-t sm:border-border sm:pt-4">
-                  <p className="tnum text-[11px] font-bold uppercase tracking-[0.2em] text-ink">
+                  <p className="tnum text-xs font-medium uppercase tracking-[0.2em] text-ink">
                     {bookingProcess[i]?.step ?? String(i + 1).padStart(2, "0")}
                   </p>
                   <h3 className="arc-block-title mt-1.5 text-foreground lg:mt-2">{p.title}</h3>
@@ -2009,7 +2009,7 @@ export function FaqSection() {
             <p className="arc-lede mt-2.5">{t.faq.desc}</p>
             <Link
               href="/contact"
-              className="group/faq mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-ink transition-colors duration-200 hover:text-ink"
+              className="group/faq mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-ink transition-colors duration-200 hover:text-ink"
             >
               {t.contact.send}
               <ArrowUpRight
@@ -2119,7 +2119,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                       strokeWidth={1.8}
                       aria-hidden="true"
                     />
-                    <dt className="w-[5.5rem] shrink-0 text-[10.5px] font-semibold uppercase tracking-[0.11em] text-on-night-faint">
+                    <dt className="w-[5.5rem] shrink-0 text-xs font-medium uppercase tracking-[0.11em] text-on-night-faint">
                       {r.label}
                     </dt>
                     <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-on-night">
@@ -2155,7 +2155,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-white transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-medium text-white transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                 >
                   <WhatsAppGlyph className="h-4 w-4" />
                   WhatsApp
@@ -2186,7 +2186,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                     {t.contact.zones.map((zone) => (
                       <li
                         key={zone}
-                        className="inline-flex items-center rounded-full border border-hairline-strong bg-white/[0.05] px-2.5 py-1 text-[11px] font-medium text-on-night-soft transition-all duration-300 hover:-translate-y-px hover:border-hairline-gold hover:text-ivory"
+                        className="inline-flex items-center rounded-full border border-hairline-strong bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-on-night-soft transition-all duration-300 hover:-translate-y-px hover:border-hairline-gold hover:text-ivory"
                       >
                         {zone}
                       </li>

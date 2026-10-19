@@ -48,7 +48,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
     { key: "hours", icon: Clock, label: t.contact.hours, value: t.homeExtra.hoursValue, ltr: true },
   ] as const;
 
-  const labelCls = "text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint";
+  const labelCls = "text-xs font-medium uppercase tracking-[0.11em] text-foreground-faint";
 
   return (
     <div className="bg-background">
@@ -92,7 +92,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           <div className="mt-4 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
             <a
               href={`tel:${phone}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-semibold text-foreground transition-all duration-300 ease-out hover:-translate-y-px hover:border-gold/55 hover:bg-surface-muted hover:shadow-[0_10px_22px_-14px_rgba(22,21,26,0.35)] active:translate-y-0"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-medium text-foreground transition-all duration-300 ease-out hover:-translate-y-px hover:border-gold/55 hover:bg-surface-muted hover:shadow-[0_10px_22px_-14px_rgba(22,21,26,0.35)] active:translate-y-0"
             >
               <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span dir="ltr" className="tabular-nums">{phone}</span>
@@ -101,7 +101,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-semibold text-white shadow-soft transition-[filter,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:brightness-105 hover:shadow-[0_12px_24px_-12px_rgba(31,168,85,0.45)] active:translate-y-0 active:scale-[0.98]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-medium text-white shadow-soft transition-[filter,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:brightness-105 hover:shadow-[0_12px_24px_-12px_rgba(31,168,85,0.45)] active:translate-y-0 active:scale-[0.98]"
             >
               <WhatsAppGlyph className="h-4 w-4" />
               WhatsApp
@@ -136,7 +136,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground-soft transition-colors duration-200 hover:text-ink"
+                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-foreground-soft transition-colors duration-200 hover:text-ink"
               >
                 {t.contact.openInMaps}
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -149,7 +149,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
 
           {/* QR — utile au comptoir et sur documents ; discret ici. */}
           <div className="mt-6 border-t border-border pt-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.11em] text-foreground-faint">
+            <p className="text-xs font-medium uppercase tracking-[0.11em] text-foreground-faint">
               {t.contact.whatsappQr}
             </p>
             <WhatsAppQr size={92} phone={phone} className="mt-3" />
