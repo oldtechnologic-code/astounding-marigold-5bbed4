@@ -31,28 +31,35 @@
   --fleet-gold: var(--gold);
 }
 
-/* ---------- En-tête de piste : libellé · flèches · filet ----------
-   Le compteur « 02 / 07 » a quitté l'en-tête : la progression
-   (« 02 —— 07 ») vit désormais sous la ligne prix + « Réserver ». */
-.fleet-rail-head {
+/* ---------- En-tête « Notre flotte » : titre · flèches, puis sous-titre ----------
+   Le libellé « Nos véhicules » et son filet ont quitté l'en-tête de piste.
+   Les DEUX flèches rondes sont sur la MÊME ligne que le H2 (FleetHead,
+   fleet-focus-carousel.tsx) : flex, centrées verticalement sur le titre,
+   bout de la rangée à droite (à gauche en RTL — `justify-content` et
+   `margin-inline-start: auto` suivent la direction).
+   Espacements : H2 → sous-titre 8 px ; sous-titre → carrousel 24 px. */
+.fleet-section .fleet-head {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 14px;
+  padding-block-end: 0;
+}
+.fleet-section .fleet-head__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-block-end: 8px;
-  border-block-end: 1px solid #d4d4d4;
-  margin-block-end: 16px;
 }
-.fleet-rail-head__label {
-  font-family: var(--font-sans);
-  font-size: 22px;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  color: #3a3a3a;
+.fleet-section .fleet-head__row > .fleet-head__title {
+  margin: 0 !important;
+  min-inline-size: 0;
 }
-/* Les DEUX flèches au bout de la rangée du libellé : à droite en LTR,
-   à gauche en RTL (le `dir="rtl"` de la page inverse l'axe de la flexion
-   et `margin-inline-start: auto` les pousse au bout logique). */
+.fleet-section .fleet-head .fleet-head__desc {
+  margin: 8px 0 24px;
+  max-inline-size: 34rem;
+}
 .fleet-rail-head__nav {
   display: flex;
   flex: none;
@@ -516,19 +523,14 @@
     /* Surcharge les padding !important historiques de refonte.css. */
     padding-block: 16px !important;
   }
-  .fleet-section .fleet-head {
-    gap: 8px;
-    padding-block-end: 0;
-  }
-  .fleet-section .fleet-head__desc { margin-block-start: 6px; }
-  .fleet-section__carousel { margin-block-start: 8px; }
+  .fleet-section .fleet-head { gap: 8px; }
+  /* 320 px : le H2 et les deux flèches (2 × 40 px) tiennent sur une ligne
+     en resserrant l'écart, pas le titre. Les cibles restent à 44 px et
+     se touchent à 48 px d'axe en axe : aucune ne chevauche l'autre. */
+  .fleet-rail-head__nav { gap: 8px; }
   .fleet-focus,
   .fleet-region,
   .fleet-rail { min-block-size: 0; }
-  .fleet-rail-head {
-    padding-block-end: 6px;
-    margin-block-end: 10px;
-  }
   .fleet-rail { padding-block-end: 10px; }
   .fleet-slide__info { gap: 10px; margin-block-start: 0; }
   /* Le carrousel suit le même resserrement : l'écart interne du bloc

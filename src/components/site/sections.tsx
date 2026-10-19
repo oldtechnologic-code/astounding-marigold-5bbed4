@@ -86,7 +86,7 @@ import { Reveal, stagger } from "@/components/site/reveal";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
-import { FleetFocusCarousel } from "@/components/site/fleet-focus-carousel";
+import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
@@ -334,28 +334,27 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   );
   const shown = available;
 
+  /* En-tête de section : eyebrow, H2 + flèches sur une même ligne, sous-titre.
+     Rendu par FleetHead (fleet-focus-carousel.tsx) — dans le carrousel quand
+     il y a des véhicules (les flèches vivent dans son état), seul sinon. */
+  const head: FleetHeadProps = {
+    eyebrow: <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>,
+    title: t.home.vehiclesPhotoTitle,
+    description: t.common.fleetPreviewDesc,
+  };
+
   return (
     <section className="fleet-section section-y bg-background">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal variant="lead">
-          <div className="fleet-head">
-            <div className="fleet-head__text">
-              <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>
-              <h2 className="arc-section-title fleet-head__title">
-                {t.home.vehiclesPhotoTitle}
-              </h2>
-              <p className="fleet-section__description fleet-head__desc">
-                {t.common.fleetPreviewDesc}
-              </p>
-            </div>
-          </div>
-        </Reveal>
-
         {shown.length > 0 ? (
-          <div className="fleet-section__carousel section-gap">
-            <FleetFocusCarousel vehicles={shown} />
+          <div className="fleet-section__carousel">
+            <FleetFocusCarousel vehicles={shown} head={head} />
           </div>
         ) : (
+          <>
+            <Reveal variant="lead">
+              <FleetHead {...head} />
+            </Reveal>
           <div className="mt-8 rounded-2xl border border-dashed border-border-strong bg-surface px-6 py-12 text-center">
             <p className="text-sm font-medium text-foreground-soft">{t.common.noVehicle}</p>
             <Link
@@ -365,6 +364,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
               {t.contact.send} <ArrowRight className="rtl-flip h-4 w-4" />
             </Link>
           </div>
+          </>
         )}
 
         {/* « Voir toute la flotte » : retiré du haut de la section, il passe
