@@ -352,7 +352,7 @@ footer h3 {
   }
 
   .fleet-section .fleet-section__description {
-    margin-top: 6px;
+    margin-top: 8px;
     color: var(--text-muted-on-light);
     font-size: var(--fs-16);
     font-weight: 400;

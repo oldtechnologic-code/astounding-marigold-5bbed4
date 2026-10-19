@@ -1003,7 +1003,7 @@ export function AdvantagesSection() {
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <Eyebrow>{t.advantages.eyebrow}</Eyebrow>
-          <h2 className="arc-section-title mt-2.5 max-w-2xl">
+          <h2 className="arc-section-title mt-2 max-w-2xl">
             {t.advantages.title}
           </h2>
           {t.advantages.desc ? <p className="arc-lede mt-2">{t.advantages.desc}</p> : null}
@@ -2005,8 +2005,8 @@ export function FaqSection() {
               solitaire : chapeau, mesure, et une porte de sortie
               (contacter l'agence) pour ceux dont la question n'y est pas. */}
           <Reveal variant="lead" className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <h2 className="arc-section-title mt-2.5">{t.faq.title}</h2>
-            <p className="arc-lede mt-2.5">{t.faq.desc}</p>
+            <h2 className="arc-section-title mt-2">{t.faq.title}</h2>
+            <p className="arc-lede mt-2">{t.faq.desc}</p>
             <Link
               href="/contact"
               className="group/faq mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-ink transition-colors duration-200 hover:text-ink"

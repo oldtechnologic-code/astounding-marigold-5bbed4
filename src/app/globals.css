@@ -3511,7 +3511,7 @@
    (style unique des H2 de section) — cette règle ne garde
    que sa marge. */
 .arc-advisor__title {
-  margin-top: 0.55rem;
+  margin-top: 8px;   /* échelle */
 }
 .arc-advisor__title-accent {
   color: var(--color-ink);
@@ -3531,7 +3531,7 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 0.4rem 0.45rem;
-  margin-top: 0.85rem;
+  margin-top: 16px;
   padding: 0;
   list-style: none;
 }
@@ -3601,7 +3601,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
-  margin-top: 1.15rem;
+  margin-top: 16px;
 }
 .arc-intents__cell {
   display: flex;
@@ -3610,7 +3610,7 @@
 @media (min-width: 640px) {
   .arc-intents {
     gap: 0.7rem;
-    margin-top: 1.35rem;
+    margin-top: 24px;
   }
 }
 @media (min-width: 1024px) {
@@ -3779,7 +3779,7 @@
   position: relative;
   display: grid;
   gap: 1.1rem;
-  margin-top: 1.25rem;
+  margin-top: 16px;
   padding: clamp(1rem, 3.4vw, 1.9rem);
   border-radius: var(--radius-card);
   border: 1px solid var(--color-border);
@@ -4182,7 +4182,7 @@
   gap: 12px;
   width: 100%;
   min-height: 52px;
-  margin-top: 0.85rem;
+  margin-top: 16px;
   padding-inline: 1.4rem;
   border: 0;
   border-radius: 9999px;
@@ -4322,7 +4322,7 @@
 .arc-results__grid {
   display: grid;
   gap: 0.85rem;
-  margin-top: 0.8rem;
+  margin-top: 16px;
   min-width: 0;
 }
 @media (min-width: 900px) {
@@ -4381,7 +4381,7 @@
 }
 .arc-alts__more {
   margin-top: auto;
-  padding-top: 0.85rem;
+  padding-top: 16px;
   border-top: 1px solid rgba(43, 37, 39, 0.08);
   font-size: 13px;
 }
@@ -4394,7 +4394,7 @@
 .arc-alts__list {
   display: grid;
   gap: 0.45rem;
-  margin-top: 0.55rem;
+  margin-top: 8px;
   padding: 0;
   list-style: none;
 }

@@ -195,7 +195,7 @@ footer a:hover { color: var(--color-ink); }
   display: flex; flex-direction: column; gap: 14px;
   /* Espace resserré sous le titre : le bouton « Voir toute la flotte »
      a quitté l'en-tête (il passe sous la pagination). */
-  padding-block-end: 12px;
+  padding-block-end: 8px;
 }
 .fleet-head__text { max-inline-size: 40rem; text-align: start; }
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
@@ -217,14 +217,14 @@ footer a:hover { color: var(--color-ink); }
    de 640 px, le padding bas de la section étant neutralisé). */
 .fleet-section__all-cta {
   width: 100%;
-  margin-block: 14px 0;
+  margin-block: 16px 0;
   white-space: nowrap;
 }
 @media (min-width: 640px) {
   .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 16px; }
   /* 40 px (et non 64) : la section « Voiture du mois » suit directement,
      le flux doit rester continu (sa marge haute est nulle). */
-  .fleet-section__all-cta { margin-block: 18px 40px; }
+  margin-block: 16px 40px;
 }
 
 /* ---------- « Voir toute la flotte » : pilule blanche, flèche fine ----------

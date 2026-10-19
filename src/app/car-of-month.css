@@ -19,13 +19,13 @@
   margin: 8px 0 0 !important; text-align: start;
 }
 .vdm-section .fleet-head__desc {
-  margin: 10px 0 0; max-inline-size: 34rem; font-size: var(--fs-16); line-height: 1.5; color: var(--text-muted-on-light);
+  margin: 8px 0 0; max-inline-size: 34rem; font-size: var(--fs-16); line-height: 1.5; color: var(--text-muted-on-light);
 }
 
 /* ---------- Conteneur : fond blanc, la photo porte le rayon ---------- */
 .vdm-card {
   display: block;
-  margin-block-start: 14px;
+  margin-block-start: 16px;   /* + 8px de padding-bas .fleet-head = 24px mobile */
 }
 /* Le prix Showroom (`.showroom__price`, showroom.css) est pensé en pile
    verticale (marge haute 8 px) : ici il est dans la ligne prix + bouton,
