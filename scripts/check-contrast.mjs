@@ -50,6 +50,8 @@ const TOKENS = {
 
   // Fonds d'encre — en-tête et bannière uniquement
   ink: "#0A0A0A",
+  "ink-hover": "#262626", // survol des boutons d'encre (globals.css)
+  "white-hover": "#ececec", // survol de la variante blanche (hero, barre du bas)
   graphite: "#101014",
   charcoal: "#1a1a1f",
 
@@ -62,6 +64,7 @@ const TOKENS = {
   "text-body-on-dark": "#e5e5e5",
   foreground: "#171717",
   "foreground-soft": "#646462", // = --text-muted-on-light (globals.css)
+  "text-muted-on-light": "#646462", // nom du jeton : gris secondaire sur fond clair
   "foreground-faint": "#646462", // = --text-muted-on-light
   ivory: "#fafafa",
   "on-night-soft": "#969696", // = --text-muted-on-dark
@@ -156,6 +159,30 @@ const PAIRS = [
   ["gold-deep", "gold-soft", 4.5, "texte or sur encart champagne"],
   ["gold-lift", "ink", 4.5, "accent or sur encre"],
   ["gold-lift", "charcoal", 4.5, "accent or sur carte d'encre"],
+
+  // ------------------------------------------------------------------
+  // Boutons (lot B) — variante PRINCIPALE : encre pleine + texte blanc,
+  // et son inverse sur fond sombre (barre du bas, hero) : fond blanc,
+  // texte encre. Les deux états de survol sont vérifiés aussi.
+  ["white", "ink", 4.5, "bouton principal — texte blanc sur #0A0A0A"],
+  ["white", "ink-hover", 4.5, "bouton principal au survol — blanc sur #262626"],
+  ["ink", "white", 4.5, "bouton principal sur fond sombre — encre sur blanc"],
+  ["ink", "white-hover", 4.5, "bouton principal sur fond sombre au survol — encre sur #ececec"],
+
+  // Variante SECONDAIRE : pilule blanche, texte encre, filet navy 14 %
+  // (décoratif, non testé au seuil 3:1 : c'est l'ombre + le texte qui
+  // portent le bouton). Le survol reste sur un gris très clair.
+  ["text-strong", "background", 4.5, "bouton secondaire — texte encre sur pilule blanche"],
+  ["text-strong", "surface-muted", 4.5, "bouton secondaire au survol — encre sur #f5f5f5"],
+
+  // Variante LIEN (sans fond) : encre sur blanc.
+  ["text-strong", "background", 4.5, "bouton lien — texte encre sur page blanche"],
+
+  // BARRE FIXE DU BAS (mobile-booking-bar) : pilule sombre + CTA blanc.
+  ["white", "ink", 4.5, "barre du bas — « Appeler » / « WhatsApp » (blanc sur encre)"],
+  ["ink", "white", 4.5, "barre du bas — « Réserver » (encre sur pilule blanche)"],
+  ["text-muted-on-light", "white", 4.5, "barre du bas — prix d'appel 12 px sur pilule blanche"],
+  ["on-night-soft", "ink", 4.5, "barre du bas — prix / libellés secondaires sur encre"],
 
   // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
   // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en
