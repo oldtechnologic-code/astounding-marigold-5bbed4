@@ -164,11 +164,9 @@ p {
   }
   /* Le rayon des cartes véhicule n'est plus surchargé ici : la famille
      du site (--radius-card) vaut à tous les paliers. */
-  /* Dégagement pour que la pilule flottante (62 px + 14 px de bas +
-     marge) ne masque jamais le pied de page. */
-  footer {
-    padding-block-end: calc(100px + env(safe-area-inset-bottom, 0px));
-  }
+  /* Dégagement de la pilule flottante : il est désormais porté par
+     footer.css (`body.arc-has-mobile-bar .arcf`), uniquement sur les
+     pages qui affichent la barre. */
 }
 
 /* ---------- Desktop : respiration et hiérarchie ---------- */
@@ -197,6 +195,14 @@ p {
 .mbp {
   inset-inline: var(--mnav-inset, 16px);
   inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
+  /* Le pied de page visible chasse la barre : fondu + glissement de
+     250 ms, puis retour symétrique quand il sort de l'écran. */
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.mbp.mbp--is-hidden {
+  opacity: 0;
+  transform: translateY(calc(100% + 20px));
+  pointer-events: none;
 }
 .mbp__pill {
   position: relative;
@@ -336,6 +342,7 @@ p {
   outline-offset: -2px;
 }
 @media (prefers-reduced-motion: reduce) {
+  .mbp { transition: none; }
   .mbp__dot { animation: none; }
 }
 
