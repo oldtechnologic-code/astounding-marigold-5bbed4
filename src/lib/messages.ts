@@ -500,6 +500,8 @@ export interface Dictionary {
   };
   fleet: {
     eyebrow: string;
+    /** Étiquette de section calculée : « {n} véhicules · dès {prix} MAD / jour ». */
+    summary: string;
     title: string;
     desc: string;
     filters: string;
@@ -1469,6 +1471,7 @@ export const fr: Dictionary = {
   },
   fleet: {
     eyebrow: "La flotte",
+    summary: "{n} VÉHICULES · DÈS {prix} MAD / JOUR",
     title: "Nos véhicules",
     desc: "Choisissez le véhicule adapté à votre besoin.",
     filters: "Filtres",
@@ -2527,6 +2530,7 @@ export const ar: Dictionary = {
   },
   fleet: {
     eyebrow: "الأسطول",
+    summary: "{n} سيارات · ابتداءً من {prix} درهم في اليوم",
     title: "سياراتنا",
     desc: "اختر السيارة المناسبة لاحتياجك.",
     filters: "التصفية",

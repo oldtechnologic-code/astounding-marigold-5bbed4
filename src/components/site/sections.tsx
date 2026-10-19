@@ -92,7 +92,8 @@ import { ProQuoteForm } from "@/components/site/pro-quote-form";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import { formatMAD } from "@/lib/format";
+import { formatMAD, formatNumber } from "@/lib/format";
+import { fill } from "@/lib/messages";
 import { cn } from "@/lib/utils";
 import type { LucideIcon } from "lucide-react";
 
@@ -322,8 +323,18 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
 // Les données des véhicules, les prix, les traductions et les destinations
 // de réservation sont inchangés : seule la mise en scène change.
 // ============================================================
+/** Prix journalier minimum de la flotte affichée (`category.basePriceDay`).
+ *  null si aucun prix n'est lisible (absent, nul ou non fini) : l'étiquette
+ *  d'origine reste alors affichée. */
+function fleetFromPrice(vehicles: PublicVehicle[]): number | null {
+  const prices = vehicles
+    .map((v) => v.category?.basePriceDay)
+    .filter((p): p is number => typeof p === "number" && Number.isFinite(p) && p > 0);
+  return prices.length > 0 ? Math.min(...prices) : null;
+}
+
 export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const liveVehicles = useLiveVehicles(vehicles);
 
   // Sélection : les véhicules réellement disponibles, dans l'ordre de la
@@ -337,8 +348,21 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   /* En-tête de section : eyebrow, H2 + flèches sur une même ligne, sous-titre.
      Rendu par FleetHead (fleet-focus-carousel.tsx) — dans le carrousel quand
      il y a des véhicules (les flèches vivent dans son état), seul sinon. */
+  /* Étiquette : « 7 VÉHICULES · DÈS 300 MAD / JOUR », nombre et prix lus dans
+     les données (jamais écrits en dur). Sans prix lisible : « LA FLOTTE ». */
+  const fromPrice = fleetFromPrice(shown);
+  const eyebrowLabel =
+    fromPrice !== null
+      ? fill(t.fleet.summary, { n: shown.length, prix: formatNumber(fromPrice, locale) })
+      : t.fleet.eyebrow;
   const head: FleetHeadProps = {
-    eyebrow: <Eyebrow className="fleet-section__eyebrow">{t.fleet.eyebrow}</Eyebrow>,
+    eyebrow: (
+      <Eyebrow
+        className={cn("fleet-section__eyebrow", locale === "ar" && "fleet-section__eyebrow--ar")}
+      >
+        {eyebrowLabel}
+      </Eyebrow>
+    ),
     title: t.home.vehiclesPhotoTitle,
     description: t.common.fleetPreviewDesc,
   };

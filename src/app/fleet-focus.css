@@ -38,6 +38,13 @@
    bout de la rangée à droite (à gauche en RTL — `justify-content` et
    `margin-inline-start: auto` suivent la direction).
    Espacements : H2 → sous-titre 8 px ; sous-titre → carrousel 24 px. */
+/* Étiquette en arabe : ni majuscules ni crénage (la casse n'existe pas
+   en arabe et l'espacement se dessine mal). Le reste de l'étiquette
+   (trait rouge et or, 12 px) est inchangé. */
+.fleet-section .fleet-section__eyebrow.fleet-section__eyebrow--ar {
+  text-transform: none;
+  letter-spacing: 0;
+}
 .fleet-section .fleet-head {
   display: flex;
   flex-direction: column;
