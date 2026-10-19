@@ -215,27 +215,8 @@ p {
    même masquage) — seule l'opacité est posée ici (la navbar impose la
    sienne, dans son propre contexte). */
 .mbp__pill .arc-nav__zellige { opacity: 0.05; }
-/* Liseré dégradé : la technique même de la navbar (anneau intérieur de
-   1 px par mask-composite, même dégradé, mirroir en RTL). */
-@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
-  .mbp__pill::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    padding: 1px;
-    border-radius: inherit;
-    background: linear-gradient(120deg, #e11d2e, transparent 42%, rgba(255, 255, 255, 0.28));
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-  [dir="rtl"] .mbp__pill::before {
-    background: linear-gradient(240deg, #e11d2e, transparent 42%, rgba(255, 255, 255, 0.28));
-  }
-}
+/* Plus de liseré dégradé rouge ni de halo : la pilule est un aplat
+   sombre franc, détaché par son ombre seule. */
 /* --- Segments Appeler / WhatsApp : icône + libellé, colonne centrée --- */
 .mbp__seg {
   position: relative;
@@ -247,12 +228,15 @@ p {
   justify-content: center;
   gap: 3px;
   inline-size: 68px;
+  /* Cible tactile : toute la hauteur de la pilule (62 px ≥ 44 px). */
+  min-block-size: 44px;
   text-decoration: none;
 }
 .mbp__seg--wa { inline-size: 80px; }
 .mbp__seg:active { opacity: 0.75; }
 .mbp__seg-icon { flex: none; color: #fff; }
 .mbp__seg-label {
+  /* 12 px minimum, jamais en dessous. */
   font-size: var(--fs-12);
   font-weight: 500;
   line-height: 1.1;
@@ -286,31 +270,36 @@ p {
   from { box-shadow: 0 0 0 0 rgba(93, 255, 157, 0.6); }
   to { box-shadow: 0 0 0 6px rgba(93, 255, 157, 0); }
 }
-/* --- Réserver : tout l'espace restant, bord en diagonale côté segments --- */
+/* --- Réserver : tout l'espace restant, en PILULE BLANCHE --------------
+   Plus de découpe diagonale, plus de dégradé : une pilule blanche pleine
+   (texte encre 16 px / 500) posée dans la pilule sombre, avec 6 px de
+   retrait vertical pour que les deux formes se lisent séparément.
+   Hauteur du bouton ≈ 50 px, donc au-dessus du plancher tactile 44 px. */
 .mbp__cta {
   position: relative;
   z-index: 1;
   flex: 1 1 auto;
   min-inline-size: 0;
+  min-block-size: 44px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-inline-start: -2px;
+  margin-block: 6px;
+  margin-inline-start: 2px;
+  margin-inline-end: 6px;
   padding-block: 0;
-  /* 30 px côté diagonale (dégagement), 16 px côté arrondi de la pilule. */
-  padding-inline: 30px 16px;
-  /* Rouge existant du site (liseré de la navbar) → teinte plus sombre. */
-  background: linear-gradient(135deg, #e11d2e, #a30f22);
-  clip-path: polygon(16px 0, 100% 0, 100% 100%, 0 100%);
-  color: #fff;
+  padding-inline: 18px 14px;
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--text-strong, #0A0A0A);
   text-decoration: none;
+  transition: background-color 150ms ease;
 }
-[dir="rtl"] .mbp__cta {
-  /* Diagonale inversée (la flèche, elle, est tournée par `.rtl-flip`). */
-  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 100%, 0 100%);
+.mbp__cta:active { background: #ededed; }
+@media (hover: hover) and (pointer: fine) {
+  .mbp__cta:hover { background: #f2f2f2; }
 }
-.mbp__cta:active { filter: brightness(0.94); }
 .mbp__cta-text {
   display: flex;
   flex-direction: column;
@@ -320,27 +309,33 @@ p {
   max-inline-size: 100%;
 }
 .mbp__cta-price {
+  /* 12 px minimum : c'est le prix d'appel, pas un texte de lecture. */
   font-size: var(--fs-12);
   font-weight: 500;
   line-height: 1.2;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--text-muted-on-light, #646462);
   max-inline-size: 100%;
   /* Sur écran étroit (360 px) le prix passe sur deux lignes plutôt que
      d'être tronqué — toutes les valeurs typographiques restent intactes. */
 }
 .mbp__cta-label {
-  font-size: 17px;
+  font-size: var(--fs-16);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
   line-height: 1.15;
-  color: #fff;
+  color: var(--text-strong, #0A0A0A);
 }
-.mbp__cta-arrow { flex: none; color: #fff; }
-/* Focus visible : anneau or DANS la pilule (overflow hidden : un offset
-   positif serait rogné). */
+.mbp__cta-arrow { flex: none; color: var(--text-strong, #0A0A0A); }
+/* Focus visible : 2 px, décalé de 2 px. L'offset est négatif ici (la
+   pilule est en `overflow: hidden`) mais la couleur suit le fond : encre
+   sur la pilule blanche, blanc sur les segments sombres. */
 .mbp a:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: -3px;
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+.mbp__cta:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .mbp__dot { animation: none; }

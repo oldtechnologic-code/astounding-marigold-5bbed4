@@ -131,6 +131,7 @@
    (spécificité supérieure). Aucun rayon n'est imposé : la flèche garde
    sa forme. */
 .fleet-focus .fleet-rail-arrow:focus-visible {
+  /* Plus de rayon imposé au focus (l'anneau suit la forme du bouton). */
   outline: 2px solid var(--surface-navy);
   outline-offset: 2px;
 }
@@ -536,7 +537,8 @@
   .fleet-focus .fleet-slide__info { --fleet-info-gap: 10px; }
   .fleet-slide__spec-pill { padding: 6px 10px; font-size: 12px; }
   .fleet-slide__buy { gap: 12px; }
-  .fleet-slide__price-value { font-size: 22px; }
+  /* Le prix de carte garde --fs-24 : c'est lui qui porte la hiérarchie
+     face à l'unité (14 px) et au bouton. */
   /* Le défilement vers une carte ou son CTA tient compte de la barre
      fixe (76 px), de la zone sûre iOS et de 8 px de dégagement. Cela
      n'ajoute aucun espace vide au flux de la section. */

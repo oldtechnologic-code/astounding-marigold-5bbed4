@@ -1137,7 +1137,7 @@
   }
   .vcard__price {
     font-family: var(--font-heading);
-    font-size: 26px;
+    font-size: var(--fs-24);
     font-weight: 500;
     line-height: 1;
     letter-spacing: var(--tracking-heading);

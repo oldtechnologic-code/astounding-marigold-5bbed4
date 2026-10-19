@@ -268,8 +268,11 @@
   color: var(--brand-red);
 }
 .showroom__unit {
-  font-size: 14px;
+  /* L'unité reste plus petite que le prix et passe en gris atténué :
+     la hiérarchie prix > unité est portée par la taille ET la couleur. */
+  font-size: var(--fs-14);
   font-weight: 500;
+  color: var(--text-muted-on-light);
 }
 .showroom__cta {
   display: inline-flex;
