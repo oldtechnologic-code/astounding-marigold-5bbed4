@@ -13,6 +13,8 @@ export type TestimonialSlide = {
   avatarColor?: string;
 };
 
+const AVATAR_COLORS = ["#9FB754", "#C19456", "#B69556"] as const;
+
 export const DEFAULT_TESTIMONIALS: TestimonialSlide[] = [
   {
     quote: "They shipped in a week what our last vendor quoted for a quarter. I keep re-reading the invoice.",
@@ -36,13 +38,23 @@ export const DEFAULT_TESTIMONIALS: TestimonialSlide[] = [
 
 type TestimonialSwitcherProps = {
   items?: TestimonialSlide[];
+  lang?: string;
+  dir?: "ltr" | "rtl";
+  ariaLabel?: string;
+  controlsLabel?: string;
 };
 
 /**
- * Switches one testimonial at a time. Intentionally not mounted into a page:
- * import it where the testimonial panel belongs and pass `items` if needed.
+ * Switches one testimonial at a time. Pass localized items, language and
+ * direction to reuse the same accessible UI in each site locale.
  */
-export function TestimonialSwitcher({ items = DEFAULT_TESTIMONIALS }: TestimonialSwitcherProps) {
+export function TestimonialSwitcher({
+  items = DEFAULT_TESTIMONIALS,
+  lang = "en",
+  dir = "ltr",
+  ariaLabel = "Customer testimonials",
+  controlsLabel = "Choose a testimonial",
+}: TestimonialSwitcherProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [timerReset, setTimerReset] = useState(0);
   const [motionAllowed, setMotionAllowed] = useState(true);
@@ -99,7 +111,7 @@ export function TestimonialSwitcher({ items = DEFAULT_TESTIMONIALS }: Testimonia
   };
 
   return (
-    <section className="testimonial-switcher" lang="en" dir="ltr" aria-label="Customer testimonials">
+    <section className="testimonial-switcher" lang={lang} dir={dir} aria-label={ariaLabel}>
       <div className="testimonial-switcher__card">
         <div className="testimonial-switcher__stack" ref={stageRef}>
           <div
@@ -146,26 +158,40 @@ export function TestimonialSwitcher({ items = DEFAULT_TESTIMONIALS }: Testimonia
           </div>
 
           <div className="testimonial-switcher__rail-wrap">
-            <div className="testimonial-switcher__rail" role="group" aria-label="Choose a testimonial">
+            <div className="testimonial-switcher__rail" role="group" aria-label={controlsLabel}>
               {items.map((item, index) => (
-              <button
-                className={`testimonial-switcher__avatar${index === currentIndex ? " is-active" : ""}`}
-                type="button"
-                aria-label={`Show ${item.name}’s testimonial`}
-                aria-pressed={index === currentIndex}
-                key={`avatar-${item.name}-${index}`}
-                onClick={() => choose(index)}
-              >
-                <span className="testimonial-switcher__avatar-face" style={{ backgroundColor: item.avatarColor || "#9FB754" }} aria-hidden="true">
-                  <svg viewBox="0 0 24 24" className="testimonial-switcher__person" focusable="false">
-                    <circle cx="12" cy="8" r="4" fill="currentColor" />
-                    <path d="M4.5 20a7.5 7.5 0 0 1 15 0v1h-15z" fill="currentColor" />
-                  </svg>
-                </span>
-                <span className="testimonial-switcher__name" aria-hidden={index !== currentIndex}>
-                  {item.name}
-                </span>
-              </button>
+                <button
+                  className={`testimonial-switcher__avatar${index === currentIndex ? " is-active" : ""}`}
+                  type="button"
+                  aria-label={`${item.name} — ${item.role}`}
+                  aria-pressed={index === currentIndex}
+                  key={`avatar-${item.name}-${index}`}
+                  onClick={() => choose(index)}
+                >
+                  <span
+                    className="testimonial-switcher__avatar-face"
+                    style={{
+                      backgroundColor:
+                        item.avatarColor || AVATAR_COLORS[index % AVATAR_COLORS.length],
+                    }}
+                    aria-hidden="true"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="testimonial-switcher__person"
+                      focusable="false"
+                    >
+                      <circle cx="12" cy="8" r="4" fill="currentColor" />
+                      <path d="M4.5 20a7.5 7.5 0 0 1 15 0v1h-15z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span
+                    className="testimonial-switcher__name"
+                    aria-hidden={index !== currentIndex}
+                  >
+                    {item.name}
+                  </span>
+                </button>
               ))}
             </div>
           </div>

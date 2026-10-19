@@ -87,7 +87,7 @@ import { Reveal, stagger } from "@/components/site/reveal";
 import { ProcessStepper } from "@/components/site/process-stepper";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
-import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
+import { TestimonialSwitcher } from "@/components/site/testimonial-switcher";
 import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuoteForm } from "@/components/site/pro-quote-form";
@@ -2006,7 +2006,13 @@ export function TestimonialsSection() {
         </Reveal>
 
         <Reveal variant="card" delay={60}>
-          <TestimonialsCarousel items={t.testimonials.items} />
+          <TestimonialSwitcher
+            items={t.testimonials.items}
+            lang={locale}
+            dir={isAr ? "rtl" : "ltr"}
+            ariaLabel={t.testimonials.eyebrow}
+            controlsLabel={t.testimonials.eyebrow}
+          />
         </Reveal>
       </div>
     </section>
