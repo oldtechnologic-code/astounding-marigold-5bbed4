@@ -1075,9 +1075,8 @@
   }
   /* Photo : coins hauts suivant le rayon de la carte (--radius-card, 24 px
      − 1 px de bordure), pour qu'aucun pixel de photo ne déborde de l'arrondi. */
-     bordure), pour qu'aucun pixel de photo ne déborde de l'arrondi. */
   .vcard .card-vehicle__media {
-  border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
+    border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
   }
   .vcard__frame {
     border-radius: inherit;
