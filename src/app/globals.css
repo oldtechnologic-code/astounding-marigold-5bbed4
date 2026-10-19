@@ -2829,7 +2829,7 @@
   [dir="rtl"] .vcard__name {
     font-family: var(--font-arabic);
     font-size: 21px;
-    font-weight: 700;
+    font-weight: 500;
     line-height: 1.35;
     letter-spacing: 0 !important;
   }
