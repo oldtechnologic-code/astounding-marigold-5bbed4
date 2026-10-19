@@ -813,18 +813,6 @@ export interface Dictionary {
     selectionMoreAria: string;
     fromPricePerDay: string;
     hoursValue: string;
-    /** Carrousel « Notre sélection » (carte sombre à 4 volets) — titre en
-        casse de phrase, SANS point final (≠ selectionTitle, conservée). */
-    selectionHeading: string;
-    selectionSlideCapacity: string;
-    selectionSlideCapacityDesc: string;
-    selectionSlideTransmission: string;
-    selectionSlideTransmissionDesc: string;
-    selectionSlideEngine: string;
-    selectionSlideEngineDesc: string;
-    selectionSlideRate: string;
-    selectionPrev: string;
-    selectionNext: string;
   };
   /** Formulaire de réservation détaillé (/reservation/[slug]). */
   bookingForm: {
@@ -1836,16 +1824,6 @@ export const fr: Dictionary = {
     selectionMoreAria: "En savoir plus sur la Peugeot 208 2026",
     fromPricePerDay: "À partir de {price} MAD / jour",
     hoursValue: "8h – 20h",
-    selectionHeading: "Peugeot 208 2026",
-    selectionSlideCapacity: "Capacité",
-    selectionSlideCapacityDesc: "Assez de place pour toute la famille.",
-    selectionSlideTransmission: "Transmission",
-    selectionSlideTransmissionDesc: "Une conduite directe et précise.",
-    selectionSlideEngine: "Motorisation",
-    selectionSlideEngineDesc: "Un moteur diesel pour les longs trajets.",
-    selectionSlideRate: "Tarif",
-    selectionPrev: "Précédent",
-    selectionNext: "Suivant",
   },
   bookingForm: {
     stepLocations: "Lieux de prise et restitution",
@@ -2903,16 +2881,6 @@ export const ar: Dictionary = {
     selectionMoreAria: "اكتشف المزيد عن بيجو 208 موديل 2026",
     fromPricePerDay: "ابتداءً من {price} درهم / يوم",
     hoursValue: "8:00 – 20:00",
-    selectionHeading: "بيجو 208 موديل 2026",
-    selectionSlideCapacity: "السعة",
-    selectionSlideCapacityDesc: "مساحة تكفي العائلة كلها.",
-    selectionSlideTransmission: "ناقل الحركة",
-    selectionSlideTransmissionDesc: "قيادة مباشرة ودقيقة.",
-    selectionSlideEngine: "المحرّك",
-    selectionSlideEngineDesc: "محرّك ديزل للرحلات الطويلة.",
-    selectionSlideRate: "السعر",
-    selectionPrev: "السابق",
-    selectionNext: "التالي",
   },
   bookingForm: {
     stepLocations: "أماكن الاستلام والإرجاع",
