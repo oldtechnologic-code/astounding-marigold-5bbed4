@@ -203,7 +203,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     <section
       id="voiture-du-mois"
       aria-labelledby="vdm-title"
-      className="vdm-section bg-background pt-0 pb-6 sm:pb-8 lg:pb-10"
+      className="vdm-section section-y--bottom bg-background pt-0"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* En-tête de section, même langage que « Notre flotte ». */}

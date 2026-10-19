@@ -150,10 +150,9 @@ p {
   box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
 }
 
-/* ---------- Rythme vertical des sections ---------- */
-.section-y {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
-}
+/* Rythme vertical des sections : UNE SEULE définition, `.section-y`
+   dans globals.css, assise sur `--section-y` (64 / 80 / 96 px).
+   La règle redondante de cette couche (clamp 56-104 px) est retirée. */
 
 /* ---------- Mobile : lisibilité et confort tactile ---------- */
 @media (max-width: 639px) {

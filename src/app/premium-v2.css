@@ -14,9 +14,10 @@
   --v2-glow: 0 10px 30px -10px rgba(10, 10, 10, 0.45);
 }
 
-/* ---------- Rythme vertical : sections plus aérées ---------- */
-.section-y { padding-block: clamp(4rem, 8vw, 7.5rem); }
-.section-y--tight { padding-block: clamp(3rem, 6vw, 5rem); }
+/* ---------- Rythme vertical : voir `.section-y` dans globals.css ----------
+   Une seule définition, assise sur `--section-y` (64 / 80 / 96 px) et
+   `--section-y-tight` (sa moitié). Les doublons de cette couche
+   (clamp 64-120 px, puis 52 px en mobile) sont retirés. */
 
 /* ---------- En-tête : liens (le voile d'origine est conservé, sans flou) ---------- */
 .arc-header__bar nav a,
@@ -152,9 +153,8 @@ footer a:hover { color: var(--color-ink); }
   outline-color: var(--color-gold);
 }
 
-/* ---------- Mobile : cibles ≥ 44 px, sections compactes ---------- */
+/* ---------- Mobile : cibles ≥ 44 px, rayons des cartes ---------- */
 @media (max-width: 639px) {
-  .section-y { padding-block: 3.25rem; }
   .card-vehicle { border-radius: 18px; }
   .booking-card { border-radius: 22px; }
   a, button { -webkit-tap-highlight-color: rgba(10, 10, 10, 0.12); }

@@ -323,8 +323,9 @@ footer h3 {
 @media (max-width: 639px) {
   .fleet-section {
     background-color: #ffffff;
-    padding-top: 28px !important;
-    padding-bottom: 28px !important;
+    /* Les 28px !important mobiles sont retirés : le rythme de la flotte
+       passe par `.section-y` (globals.css), resserré localement par
+       fleet-focus.css sous 768px. */
   }
 
   .fleet-section .fleet-section__eyebrow {
