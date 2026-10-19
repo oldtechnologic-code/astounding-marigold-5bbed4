@@ -1,9 +1,9 @@
 /* ============================================================
    Ahmed Red Cars — EN-TÊTE MOBILE (≤ 1023 px) & MENU BURGER
    ------------------------------------------------------------
-   Refonte COMPLÈTE de la présentation mobile : pilule de verre
-   dépoli, liseré dégradé, motif zellige, reflet de carrosserie,
-   panneau plein écran à déploiement circulaire.
+   Restylage ciblé : pilule de verre fumé, drapeaux circulaires,
+   séparateur discret et menu burger existant. Les liens, le balisage
+   et les comportements sont conservés.
 
    Ce fichier est chargé EN DERNIER (layout.tsx) et n'écrit que
    dans `@media (max-width: 1023px)` : c'est la largeur à laquelle
@@ -11,249 +11,154 @@
    le relais à 1024 px). Le desktop est donc strictement intact.
 
    Hors couche (`@layer`) : ces règles priment sur les utilitaires
-   Tailwind et sur les couches de globals.css, ce qui évite tout
-   `!important` — sauf là où l'ancien système en posait un
-   (`.lang-flag`), voir le commentaire du contrôle segmenté.
-
-   Aucune image raster, aucune police supplémentaire, aucun filtre
-   SVG : le motif est une tuile SVG en ligne de ~330 octets.
+   Tailwind et sur les couches de globals.css. Aucun changement desktop,
+   aucune police ni ressource graphique ajoutée.
    ============================================================ */
 
 @media (max-width: 1023px) {
   :root {
-    /* Réserve sous l'en-tête : 16 px de marge + 64 px de pilule
-       + 10 px d'air. Pilote tous les paddings de page et les ancres. */
-    --header-h: 90px;
+    /* Réserve : zone de sécurité + retrait de 16 px + pilule de 56 px + 12 px. */
+    --header-h: calc(env(safe-area-inset-top, 0px) + 84px);
 
-    /* --- Tokens de la pilule (une seule source de vérité) --- */
-    --mnav-inset: 16px;
-    --mnav-top: calc(env(safe-area-inset-top, 0px) + 16px);
-    --mnav-h: 64px;
-    --mnav-h-compact: 56px;
-    --mnav-radius: 32px;
-    --mnav-gutter: 22px; /* retrait du contenu dans la pilule */
-    /* Fond PLEIN (opacité 1) : le texte de la section qui passe sous la
-       pilule ne doit plus apparaître « coupé » derrière elle. La pilule
-       elle-même (forme, liseré, motif, reflet, ombre) est inchangée —
-       seul son fond devient opaque. */
+    /* Géométrie mobile, sans modifier les tokens partagés avec la barre d'actions. */
     --mnav-bg: rgba(10, 10, 12, 1);
     --mnav-bg-compact: rgba(10, 10, 12, 1);
     --mnav-bg-fallback: rgba(10, 10, 12, 1);
-    --mnav-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     --mnav-gold: #c9a96e;
     --mnav-wa: #1a9a4f;
-    /* Motif zellige — tuile 32 × 32 : carré 16 × 16 centré, le même
-       tourné de 45° (étoile à 8 branches), plus le losange qui relie
-       les milieux des côtés. Traits blancs, aucun remplissage. */
     --mnav-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='8' y='8' width='16' height='16' transform='rotate(45 16 16)'/%3E%3Cpath d='M16 0L32 16L16 32L0 16Z'/%3E%3C/g%3E%3C/svg%3E");
+    --mnav-inset: 16px;
+    --mnav-top: calc(env(safe-area-inset-top, 0px) + 16px);
+    --mnav-h: 56px;
+    --mnav-h-compact: 56px;
+    --mnav-radius: var(--radius-pill, 999px);
+    --mnav-gutter: 20px;
+    --mnav-ease: var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
-  /* Ancres sous la barre : marge haute + hauteur de pilule + 12 px. */
   html {
-    scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 16px + 64px + 12px);
+    scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 16px + 56px + 12px);
   }
 
-  /* ============================================================
-     1. LA PILULE
-     ============================================================ */
+  /* Pilule flottante : verre fumé constant, sans motif, reflet ni filet rouge. */
   .arc-header {
     top: var(--mnav-top);
-    left: var(--mnav-inset);
-    right: var(--mnav-inset);
+    inset-inline: var(--mnav-inset);
     z-index: 50;
     padding-top: 0;
-    /* La pilule reste TOUJOURS visible : aucun masquage au défilement,
-       aucun seuil d'apparition, aucune translation permanente. Aucune
-       transformation non plus (un ancêtre transformé devient un
-       « backdrop root » et le verre dépoli ne flouterait plus la page). */
   }
-  /* Le voile et le filet rouges du desktop n'existent pas sur mobile :
-     la pilule porte seule le contraste (le logo reçoit une ombre
-     portée tant que la barre est transparente). */
-  .arc-header__rule,
+  .arc-header__rule {
+    display: none;
+  }
   .arc-header__veil {
     display: none;
   }
+  .arc-header[data-bar="clear"] .arc-header__veil {
+    /* Le token --color-ink est la référence la plus proche du voile demandé. */
+    position: fixed;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: -1;
+    display: block;
+    inline-size: 100%;
+    block-size: 150px;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.38) 0%,
+      rgba(10, 10, 10, 0.2) 42%,
+      rgba(10, 10, 10, 0) 100%
+    );
+    opacity: 1;
+  }
 
-  /* --- Surface : verre dépoli sombre --- */
+  /* No site token exists for glass opacity/blur; use the closest --color-ink
+     and --text-strong-on-dark values without introducing a new theme color. */
   .arc-header__shell {
     position: relative;
     isolation: isolate;
+    box-sizing: border-box;
     block-size: var(--mnav-h);
-    overflow: hidden; /* le reflet et le motif restent dans la pilule */
-    border: 0;
+    overflow: visible; /* ne rogne pas les anneaux de focus */
+    /* The closest existing contrast token is --text-strong-on-dark; the 10% alpha is a new surface value. */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid color-mix(in srgb, var(--text-strong-on-dark, #fff) 10%, transparent);
     border-radius: var(--mnav-radius);
-    background-color: transparent;
-    background-image: none;
-    box-shadow: none;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    transition: block-size 250ms var(--mnav-ease), background-color 250ms var(--mnav-ease),
-      box-shadow 250ms var(--mnav-ease);
+    /* Fallback before color-mix; glass remains translucent without blur support. */
+    background-color: rgba(10, 10, 10, 0.76);
+    background-color: color-mix(in srgb, var(--color-ink, #0a0a0a) 76%, transparent);
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.055), transparent 52%);
+    box-shadow: var(--shadow-deep, 0 24px 64px -28px rgba(0, 0, 0, 0.55));
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    backdrop-filter: blur(16px) saturate(145%);
+    transition:
+      background-color 220ms var(--mnav-ease),
+      border-color 220ms var(--mnav-ease),
+      box-shadow 220ms var(--mnav-ease);
   }
-  .arc-header[data-bar="dark"] .arc-header__shell {
-    background-color: var(--mnav-bg);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-    -webkit-backdrop-filter: blur(14px) saturate(140%);
-    backdrop-filter: blur(14px) saturate(140%);
+  .arc-header__shell::before {
+    content: none;
   }
-  /* Repli : sans `backdrop-filter`, l'encre est plus dense pour que le
-     contenu reste lisible sur n'importe quelle photographie. */
-  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
-    .arc-header[data-bar="dark"] .arc-header__shell {
-      background-color: var(--mnav-bg-fallback);
-    }
-  }
-  /* Après 50 px de défilement : pilule compacte, encre plus dense. */
-  .arc-header[data-compact="true"] .arc-header__shell {
-    block-size: var(--mnav-h-compact);
-  }
-  .arc-header[data-compact="true"][data-bar="dark"] .arc-header__shell {
-    background-color: var(--mnav-bg-compact);
-  }
-
-  /* --- Liseré dégradé de 1 px (anneau intérieur, jamais un cadre) --- */
-  @supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
-    .arc-header__shell::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      padding: 1px;
-      border-radius: inherit;
-      background: linear-gradient(120deg, #e11d2e, transparent 42%, rgba(255, 255, 255, 0.28));
-      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      -webkit-mask-composite: xor;
-      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-      mask-composite: exclude;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 250ms var(--mnav-ease);
-    }
-    /* Le liseré appartient à la pilule : il naît avec elle. */
-    .arc-header[data-bar="dark"] .arc-header__shell::before {
-      opacity: 1;
-    }
-    /* RTL : le dégradé est mirroité (le rouge reste côté marque). */
-    [dir="rtl"] .arc-header__shell::before {
-      background: linear-gradient(240deg, #e11d2e, transparent 42%, rgba(255, 255, 255, 0.28));
-    }
-  }
-
-  /* --- Motif zellige de la pilule : dense à droite, estompé à gauche --- */
-  .arc-nav__zellige {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-    background-image: var(--mnav-zellige);
-    background-size: 32px 32px;
-    opacity: 0;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
-    mask-image: linear-gradient(90deg, transparent 0%, #000 60%);
-    transition: opacity 250ms var(--mnav-ease);
-  }
-  .arc-header[data-bar="dark"] .arc-nav__zellige {
-    opacity: 0.06;
-  }
-  [dir="rtl"] .arc-nav__zellige {
-    -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 60%);
-    mask-image: linear-gradient(270deg, transparent 0%, #000 60%);
-  }
-
-  /* --- Reflet de carrosserie : UNE traversée, 1,4 s, jamais de boucle --- */
+  .arc-nav__zellige,
   .arc-nav__shine {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateX(-130%);
-    background-image: linear-gradient(
-      105deg,
-      transparent 40%,
-      rgba(255, 255, 255, 0.12) 50%,
-      transparent 60%
-    );
+    display: none;
   }
-  /* Keep the one-shot white sheen off the compact logo only. Its old
-     12% overlay shifted CA0215 to a pinker red during the sweep. */
-  .arc-header[data-compact="true"] .arc-nav__shine {
-    clip-path: inset(0 0 0 calc(var(--mnav-gutter) + 28px * 1157 / 286));
-  }
-  [dir="rtl"] .arc-header[data-compact="true"] .arc-nav__shine {
-    clip-path: inset(0 calc(var(--mnav-gutter) + 28px * 1157 / 286) 0 0);
-  }
-  .arc-header[data-shine="true"][data-bar="dark"] .arc-nav__shine {
-    animation: arc-nav-sheen 1.4s ease-out 0.6s 1 both;
-  }
-  [dir="rtl"] .arc-header[data-shine="true"][data-bar="dark"] .arc-nav__shine {
-    animation-direction: reverse;
-  }
-  @keyframes arc-nav-sheen {
-    from {
-      opacity: 1;
-      transform: translateX(-130%);
-    }
-    99% {
-      opacity: 1;
-    }
-    to {
-      opacity: 0;
-      transform: translateX(130%);
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    .arc-header__shell {
+      background-color: var(--color-ink, #0a0a0a);
     }
   }
 
-  /* --- Contenu de la pilule --- */
   .arc-header__bar {
     position: relative;
     z-index: 1;
+    box-sizing: border-box;
     height: 100%;
-    padding-inline: var(--mnav-gutter);
-    gap: 12px;
+    padding-inline: 20px 6px;
+    gap: 0;
   }
-  /* Logo : hauteur stable d'un état à l'autre (aucun saut), simplement
-     resserré quand la pilule devient compacte. */
+  .arc-header .arc-lockup {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
+  .arc-header .arc-lockup__mark--bare {
+    flex: 0 1 auto;
+    min-inline-size: 0;
+  }
   .arc-header .arc-lockup__mark--bare img {
-    transition: height 250ms var(--mnav-ease);
+    inline-size: auto;
+    block-size: 32px;
+    height: 32px;
+    max-block-size: 32px;
+    max-inline-size: min(60vw, 130px);
+    object-fit: contain;
+    transition: filter 220ms var(--mnav-ease);
   }
   .arc-header[data-compact="true"] .arc-lockup__mark--bare img {
-    height: 28px;
+    block-size: 32px;
+    height: 32px;
   }
-  /* État transparent (premier écran sur le hero) : le logo se détache de
-     la photographie par une ombre portée, jamais par une pastille. */
-  .arc-header[data-bar="clear"] .arc-lockup__mark--bare img {
-    filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
-  }
-  /* Très petit téléphone (≤ 359 px) : le lockup, le contrôle segmenté et
-     le burger doivent garder un écart franc. On plafonne la hauteur du
-     logo (ratio intact) et on resserre la gouttière — aucune compression
-     du sélecteur (44 px) ni du burger (44 × 44). */
   @media (max-width: 359px) {
-    .arc-header__bar {
-      padding-inline: 16px;
-    }
     .arc-header .arc-lockup__mark--bare img {
-      height: 30px;
-      max-width: 31vw;
+      /* Réserve les 38×44, 24 px de séparation, les marges et le padding. */
+      max-inline-size: calc(100vw - 32px - 26px - 170px);
     }
   }
 
   .arc-mnav {
     display: flex;
-    align-items: center;
-    gap: 10px;
     flex: none;
-  }
-
-  /* --- Sélecteur de langue : deux drapeaux côte à côte sur la barre --- */
-  .arc-mnav .lang-flags,
-  .lang-flags--segmented {
-    display: inline-flex;
     align-items: center;
-    gap: 8px;
-    block-size: auto;
-    padding: 0 6px;
+    gap: 0;
+  }
+  .arc-mnav .lang-flags,
+  .arc-header .lang-flags--segmented {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0;
+    block-size: 44px;
+    padding: 0;
     border: 0;
     border-radius: 0;
     background: none !important;
@@ -262,48 +167,60 @@
     backdrop-filter: none !important;
   }
   .arc-mnav .lang-flag,
-  .lang-flags--segmented .lang-flag {
+  .arc-header .lang-flags--segmented .lang-flag {
     box-sizing: border-box;
     display: inline-flex;
+    flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: 44px;
+    inline-size: 38px;
+    min-inline-size: 38px;
     block-size: 44px;
-    min-inline-size: 44px;
     min-block-size: 44px;
-    padding: 11px 6px;
-    margin-inline: -6px;
+    padding: 0;
+    margin: 0;
     border: 0 !important;
-    border-radius: 8px;
-    background: none !important;
+    border-radius: var(--radius-pill, 999px);
+    background: transparent !important;
     box-shadow: none !important;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 160ms var(--mnav-ease), transform 160ms var(--mnav-ease);
   }
   .arc-mnav .lang-flag__img,
-  .lang-flags--segmented .lang-flag__img,
-  .arc-mnav .lang-flag:not([aria-current="true"]):hover .lang-flag__img,
-  .lang-flags--segmented .lang-flag:not([aria-current="true"]):hover .lang-flag__img {
+  .arc-header .lang-flags--segmented .lang-flag__img {
     display: block;
-    inline-size: 32px;
-    block-size: 22px;
-    border-radius: 5px;
+    inline-size: 26px;
+    block-size: 26px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
     object-fit: cover;
-    opacity: 1 !important;
+    opacity: 0.78;
     filter: none;
-    box-shadow: none !important;
+    box-shadow: none;
     outline: none;
+    transition: opacity 160ms var(--mnav-ease), border-color 160ms var(--mnav-ease);
   }
   .arc-mnav .lang-flag[aria-pressed="true"] .lang-flag__img,
   .arc-mnav .lang-flag[aria-current="true"] .lang-flag__img,
-  .lang-flags--segmented .lang-flag[aria-pressed="true"] .lang-flag__img,
-  .lang-flags--segmented .lang-flag[aria-current="true"] .lang-flag__img {
-    opacity: 1 !important;
-    box-shadow: none !important;
-    outline: 2px solid #fff;
-    outline-offset: 2px;
+  .arc-header .lang-flags--segmented .lang-flag[aria-pressed="true"] .lang-flag__img,
+  .arc-header .lang-flags--segmented .lang-flag[aria-current="true"] .lang-flag__img {
+    border-color: var(--text-strong-on-dark, #fff);
+    opacity: 1;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .arc-mnav .lang-flag:hover .lang-flag__img {
+      opacity: 1;
+    }
+  }
+  .arc-mnav .lang-flag:active {
+    transform: scale(0.94);
+    background-color: rgba(255, 255, 255, 0.08) !important;
   }
 
-  /* --- Burger 44 × 44 : deux traits (22 px / 14 px), alignés au bord --- */
+  /* Séparateur discret intégré au contrôle menu (aucun changement de markup). */
   .arc-burger {
+    position: relative;
     box-sizing: border-box;
     display: inline-flex;
     flex: none;
@@ -311,30 +228,38 @@
     justify-content: center;
     inline-size: 44px;
     block-size: 44px;
+    margin-inline-start: 12px;
     padding: 0;
-    /* Bordure transparente au repos : elle n'apparaît (20 % de blanc)
-       qu'à l'ouverture, quand le bouton devient la croix de fermeture. */
     border: 1px solid transparent;
-    border-radius: 999px;
-    background: none;
-    color: #fff;
+    border-radius: var(--radius-pill, 999px);
+    background: transparent;
+    color: var(--text-strong-on-dark, #fff);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: border-color 250ms var(--mnav-ease), background-color 250ms var(--mnav-ease);
+    transition: border-color 160ms var(--mnav-ease), background-color 160ms var(--mnav-ease);
+  }
+  .arc-burger::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -7px;
+    inline-size: 1px;
+    block-size: 24px;
+    background: rgba(255, 255, 255, 0.2);
+    pointer-events: none;
   }
   .arc-burger[aria-expanded="true"] {
     border-color: rgba(255, 255, 255, 0.2);
   }
   @media (hover: hover) {
-    .arc-burger[aria-expanded="true"]:hover {
-      background-color: rgba(255, 255, 255, 0.08);
+    .arc-burger:hover {
+      background-color: rgba(255, 255, 255, 0.06);
     }
   }
   .arc-burger__box {
     position: relative;
     display: block;
     inline-size: 22px;
-    block-size: 10px; /* 2 px + 6 px de gouttière + 2 px */
+    block-size: 10px;
   }
   .arc-burger__bar {
     position: absolute;
@@ -342,7 +267,7 @@
     block-size: 2px;
     border-radius: 2px;
     background: currentColor;
-    transition: width 300ms var(--mnav-ease), transform 300ms var(--mnav-ease);
+    transition: width 220ms var(--mnav-ease), transform 220ms var(--mnav-ease);
   }
   .arc-burger__bar--top {
     inset-block-start: 0;
@@ -352,7 +277,6 @@
     inset-block-end: 0;
     inline-size: 14px;
   }
-  /* Ouvert : les deux traits prennent la même longueur et se croisent. */
   .arc-burger[aria-expanded="true"] .arc-burger__bar--top {
     transform: translateY(4px) rotate(45deg);
   }
@@ -360,8 +284,6 @@
     inline-size: 22px;
     transform: translateY(-4px) rotate(-45deg);
   }
-  /* RTL : `inset-inline-end` suit déjà le sens de lecture (les traits
-     s'alignent donc à gauche) ; seules les rotations sont mirroitées. */
   [dir="rtl"] .arc-burger[aria-expanded="true"] .arc-burger__bar--top {
     transform: translateY(4px) rotate(-45deg);
   }
@@ -369,24 +291,18 @@
     transform: translateY(-4px) rotate(45deg);
   }
 
-  /* --- Anneau de focus : blanc, net, 2 px (jamais d'ombre colorée) --- */
   .arc-header :focus-visible,
   .arc-menu :focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--color-gold-lift, #e7cf9e);
     outline-offset: 2px;
   }
-  /* refonte.css pose un anneau or sur les liens et boutons de l'en-tête
-     (`.arc-header a:focus-visible`) : dans la pilule, l'anneau est blanc
-     comme le reste du menu — même spécificité, cascade postérieure. */
   .arc-header a:focus-visible,
   .arc-header button:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--color-gold-lift, #e7cf9e);
     outline-offset: 2px;
   }
-  /* Le sélecteur de langue du desktop garde son anneau or : ici, dans la
-     pilule, l'anneau est blanc comme celui du burger et des liens. */
   .arc-header .lang-flags--segmented .lang-flag:focus-visible {
-    outline: 2px solid #fff !important;
+    outline: 2px solid var(--color-gold-lift, #e7cf9e) !important;
   }
   .arc-burger:focus-visible {
     border-radius: 12px;
@@ -636,7 +552,8 @@
   @media (prefers-reduced-motion: reduce) {
     .arc-header,
     .arc-header__shell,
-    .arc-nav__zellige,
+    .arc-mnav .lang-flag,
+    .arc-mnav .lang-flag__img,
     .arc-burger,
     .arc-burger__bar {
       transition: none;
@@ -662,6 +579,47 @@
       transform: none;
     }
   }
+
+  @media (prefers-reduced-transparency: reduce) {
+    .arc-header__shell {
+      background-color: var(--color-ink, #0a0a0a);
+      background-image: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+    .arc-header[data-bar="clear"] .arc-header__veil {
+      background: linear-gradient(180deg, rgba(10, 10, 10, 0.72), transparent);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .arc-header__shell {
+      background: Canvas;
+      border-color: CanvasText;
+      box-shadow: none;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      forced-color-adjust: auto;
+    }
+    .arc-header__veil {
+      display: none !important;
+    }
+    .arc-burger {
+      color: ButtonText;
+      border-color: ButtonBorder;
+    }
+    .arc-burger::before {
+      background: CanvasText;
+    }
+    .arc-header :focus-visible,
+    .arc-menu :focus-visible {
+      outline-color: Highlight;
+    }
+    .arc-mnav .lang-flag:focus-visible {
+      outline-color: Highlight !important;
+    }
+  }
 }
 
 /* Le panneau n'existe pas au-delà de 1023 px (filet de sécurité si la
@@ -673,12 +631,9 @@
   }
 }
 
-/* ------------------------------------------------------------
-   SÉLECTEUR DE LANGUE — 3 drapeaux (FR · AR · EN) sur la barre mobile.
-   ≥ 390 px : 32 × 22, 8 px d'écart (règles ci-dessus).
-   370–389 px : 28 × 20, 6 px d'écart pour garder logo + drapeaux + burger
-   sur une ligne. < 370 px : un seul bouton « FR ▾ » ouvrant la liste.
-   ------------------------------------------------------------ */
+/* Sélecteur compact conservé dans le DOM pour préserver sa logique et
+   ses libellés ; sa variante reste masquée sur cette barre, qui présente
+   les trois contrôles circulaires côte à côte à toutes les largeurs. */
 .lang-compact {
   display: none;
   position: relative;
@@ -765,30 +720,5 @@
 @media (prefers-reduced-motion: reduce) {
   .lang-compact__chevron {
     transition: none;
-  }
-}
-@media (min-width: 370px) and (max-width: 389px) {
-  .arc-mnav .lang-flags,
-  .lang-flags--segmented {
-    gap: 6px;
-  }
-  .arc-mnav .lang-flag,
-  .lang-flags--segmented .lang-flag {
-    margin-inline: -8px;
-  }
-  .arc-mnav .lang-flag__img,
-  .lang-flags--segmented .lang-flag__img,
-  .arc-mnav .lang-flag:not([aria-current="true"]):hover .lang-flag__img,
-  .lang-flags--segmented .lang-flag:not([aria-current="true"]):hover .lang-flag__img {
-    inline-size: 28px;
-    block-size: 20px;
-  }
-}
-@media (max-width: 369px) {
-  .arc-header .lang-flags--segmented {
-    display: none !important;
-  }
-  .arc-header .lang-compact {
-    display: inline-flex;
   }
 }
