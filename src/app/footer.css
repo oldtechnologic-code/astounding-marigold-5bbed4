@@ -1,76 +1,31 @@
-/* ============================================================
-   PIED DE PAGE — « Ahmed Red Cars »
-   ------------------------------------------------------------
-   Reprise d'un pied de page SaaS sombre et épuré : fond quasi noir,
-   texte crème, quatre colonnes de liens, deux pilules, le légal, puis
-   le nom de marque en très grand sur toute la largeur.
-
-   MOBILE D'ABORD (≤ 767 px)
-     · 56 px en haut, 24 px sur les côtés, 24 px en bas ;
-     · grille 2 × 2 (Navigation | Services, Villes | Légal) ;
-     · boutons empilés pleine largeur (48 px), puis le ©, puis le nom ;
-     · cible tactile de 44 px minimum sur chaque lien.
-
-   À partir de 768 px : les quatre colonnes de liens passent sur une
-   seule rangée ; à partir de 1024 px, les boutons, le légal et le ©
-   remontent dans une colonne à droite (5 colonnes au total).
-
-   Aucun ornement : pas d'ombre, pas de filet décoratif, seulement la
-   fine ligne verticale à gauche de chaque liste (côté début en RTL).
-   ============================================================ */
-
+/* Footer compact, sans décor : fond encre, texte crème, listes à filet logique. */
 .arcf {
   --arcf-bg: #141414;
   --arcf-cream: #EEEEE4;
-  --arcf-cream-20: rgba(238, 238, 228, 0.2);
-  --arcf-grey: #8a8a85;
-  --arcf-grey-soft: #a5a5a0;
+  --arcf-cream-20: rgb(238 238 228 / 20%);
+  --arcf-grey: #8A8A85;
+  --arcf-grey-soft: #A5A5A0;
   --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
-  background-color: var(--arcf-bg);
+  border: 0;
+  box-shadow: none;
+  padding: 56px 24px 24px;
+  background: var(--arcf-bg);
   color: var(--arcf-cream);
-  padding-block: 56px 24px;
-  padding-inline: 24px;
 }
 
-/* Le pied de page ne masque jamais le nom : le débord de l'italique
-   reste visible, il ne touche jamais un bord de la fenêtre. */
-.arcf__inner {
-  width: 100%;
-}
-
-.arcf__layout {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-/* ---------- Les quatre groupes de liens ---------- */
-.arcf__links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 24px;
-  row-gap: 36px;
-}
-
-.arcf__group {
-  min-width: 0;
-}
-
+.arcf__inner { width: 100%; }
+.arcf__layout { display: flex; flex-direction: column; gap: 36px; }
+.arcf__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
+.arcf__group { min-width: 0; }
 .arcf__title {
-  margin: 0 0 14px;
+  margin: 0 0 12px;
   color: var(--arcf-grey);
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
+  font: 500 var(--fs-12, 12px)/1.2 var(--font-sans, inherit);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-
-/* La fine ligne verticale de 1 px, crème à 20 % : côté début, donc à
-   gauche en LTR et à droite en RTL (propriétés logiques). */
 .arcf__list {
   margin: 0;
   padding: 0;
@@ -78,53 +33,29 @@
   border-inline-start: 1px solid var(--arcf-cream-20);
   list-style: none;
 }
-
 .arcf__link {
   display: flex;
   align-items: center;
   min-height: 44px;
   padding-block: 10px;
   color: var(--arcf-cream);
-  font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
+  font: 400 var(--fs-16, 16px)/1.4 var(--font-sans, inherit);
   text-decoration: none;
   transition: color 200ms var(--arcf-ease), opacity 200ms var(--arcf-ease);
   -webkit-tap-highlight-color: transparent;
 }
+.arcf__link:hover { color: #fff; }
+.arcf__link:active { opacity: 0.6; }
 
-.arcf__link:hover {
-  color: #ffffff;
-}
-
-.arcf__link:active {
-  opacity: 0.6;
-}
-
-/* Légal : gris, 14 px — présent, jamais dominant. */
+/* Droit : le même filet et le même retrait que les autres groupes. */
 .arcf__group--legal .arcf__link {
   color: var(--arcf-grey-soft);
-  font-size: 14px;
+  font-size: var(--fs-14, 14px);
 }
+.arcf__group--legal .arcf__link:hover { color: var(--arcf-cream); }
 
-.arcf__group--legal .arcf__link:hover {
-  color: var(--arcf-cream);
-}
-
-/* ---------- Boutons + © ---------- */
-.arcf__aside {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-.arcf__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
+.arcf__aside { display: flex; flex-direction: column; gap: 24px; }
+.arcf__actions { display: flex; flex-direction: column; gap: 12px; }
 .arcf__pill {
   display: inline-flex;
   align-items: center;
@@ -132,272 +63,103 @@
   width: 100%;
   min-height: 48px;
   padding-inline: 24px;
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill, 999px);
+  font: var(--btn-weight, 500) var(--btn-font-size, var(--fs-16, 16px))/1 var(--font-sans, inherit);
   text-decoration: none;
-  transition: background-color 200ms var(--arcf-ease), color 200ms var(--arcf-ease),
-    opacity 200ms var(--arcf-ease);
+  transition: background-color 200ms var(--arcf-ease), color 200ms var(--arcf-ease), opacity 200ms var(--arcf-ease);
   -webkit-tap-highlight-color: transparent;
 }
-
-.arcf__pill--solid {
-  background-color: var(--arcf-cream);
-  color: #141414;
-}
-
-.arcf__pill--solid:hover {
-  background-color: #ffffff;
-}
-
-.arcf__pill--outline {
-  border: 1px solid var(--arcf-cream);
-  background-color: transparent;
-  color: var(--arcf-cream);
-}
-
-.arcf__pill--outline:hover {
-  background-color: rgba(238, 238, 228, 0.08);
-}
-
-.arcf__pill:active {
-  opacity: 0.6;
-}
-
+.arcf__pill--solid { background: var(--arcf-cream); color: #141414; }
+.arcf__pill--solid:hover { background: #fff; }
+.arcf__pill--outline { border-color: var(--arcf-cream); background: transparent; color: var(--arcf-cream); }
+.arcf__pill--outline:hover { background: rgb(238 238 228 / 8%); }
+.arcf__pill:active { opacity: 0.6; }
 .arcf__copy {
   margin: 0;
   color: var(--arcf-grey-soft);
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.6;
+  font: 400 var(--fs-12, 12px)/1.6 var(--font-sans, inherit);
 }
+.arcf a:focus-visible { outline: 2px solid var(--arcf-cream); outline-offset: 3px; }
+.arcf__pill:focus-visible { outline-offset: 2px; }
 
-/* Focus visible : le crème sur le fond encre, jamais un halo. */
-.arcf a:focus-visible {
-  outline: 2px solid var(--arcf-cream);
-  outline-offset: 3px;
-}
-
-.arcf__pill:focus-visible {
-  outline-offset: 2px;
-}
-
-/* ============================================================
-   NOM DE MARQUE GÉANT
-   ============================================================ */
-.arcf__brand-wrap {
-  margin-block-start: 40px;
-}
-
-.arcf-brand {
-  direction: ltr;
-  color: var(--arcf-cream);
-}
-
-.arcf-brand__stack {
-  display: flex;
-  flex-direction: column;
-}
-
-.arcf-brand__inline {
-  display: none;
-}
-
-/* Les deux lignes montent de 24 px avec un fondu, une seule fois,
-   quand le pied de page entre à l'écran. */
+/* Marque géante : responsive SVG, une seule opacité uniforme par SVG. */
+.arcf__brand-wrap { margin-block-start: 40px; }
+.arcf-brand { display: block; direction: ltr; color: var(--arcf-cream); }
+.arcf-brand__stack { display: flex; flex-direction: column; }
+.arcf-brand__inline { display: none; }
 .arcf-brand__line {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 700ms var(--arcf-ease), transform 700ms var(--arcf-ease);
   will-change: opacity, transform;
 }
-
-.arcf--inview .arcf-brand__line {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.arcf-brand__stack .arcf-brand__line--2 {
-  transition-delay: 120ms;
-}
-
-.arcf-brand__svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
+.arcf--inview .arcf-brand__line { opacity: 1; transform: translateY(0); }
+.arcf-brand__stack .arcf-brand__line--2 { transition-delay: 120ms; }
+.arcf-brand__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .arcf-brand__text {
-  font-family: var(--font-instrument-serif), "Instrument Serif", Georgia, serif;
+  fill: #EEEEE4;
+  font-family: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
   font-size: 250px;
   font-weight: 400;
-  fill: var(--arcf-cream);
   letter-spacing: 0;
 }
-
-.arcf-brand__inline .arcf-brand__text {
-  font-size: 136px;
-}
-
-.arcf-brand__italic {
-  font-style: italic;
-}
-
-/* « Ahmed » : remplissage quasi transparent, trait de 1,25 px qui suit
-   le dégradé crème. Le trait se dessine (stroke-dashoffset) en même
-   temps que la ligne apparaît. */
+.arcf-brand__inline .arcf-brand__text { font-size: 136px; }
+.arcf-brand__italic { font-style: italic; }
 .arcf-brand__outline {
-  fill: var(--arcf-cream);
+  fill: #EEEEE4;
   fill-opacity: 0.05;
-  stroke-width: 1.25;
+  stroke: #EEEEE4;
+  stroke-width: 1.5px;
   stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
-  stroke-dasharray: 2600;
-  stroke-dashoffset: 2600;
-  transition: stroke-dashoffset 900ms var(--arcf-ease) 120ms;
 }
 
-.arcf--inview .arcf-brand__outline {
-  stroke-dashoffset: 0;
+@media (max-width: 767px) {
+  /* Les 4 groupes suivent une seule grille 2 × 2 ; légal reste le 4e. */
+  .arcf__layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
+  .arcf__links, .arcf__aside { display: contents; }
+  .arcf__group--legal { grid-column: 2; grid-row: 2; }
+  .arcf__actions, .arcf__copy { grid-column: 1 / -1; }
+  .arcf__actions { display: flex; flex-direction: column; gap: 12px; }
+  .arcf__pill { width: 100%; min-height: 48px; }
+  .arcf__copy { margin-block-start: -12px; }
+  .arcf__brand-wrap { margin-block-start: 40px; }
 }
 
-/* « Red » prend le rouge de la marque — sa variante lisible sur encre
-   (`--color-brand-night`), jamais le bordeaux 100 % opaque. */
-.arcf-brand__stop--red {
-  stop-color: var(--color-brand-night, #ef4555);
+@media (min-width: 641px) and (max-width: 767px) {
+  .arcf { padding-inline: 32px; }
 }
 
-/* ============================================================
-   TABLETTE — ≥ 768 px : quatre colonnes de liens, boutons en ligne
-   ============================================================ */
+/* ≥ 768 px : groupes de navigation en colonnes, légal/actions à droite. */
 @media (min-width: 768px) {
-  .arcf {
-    padding-block: 64px 32px;
-    padding-inline: 32px;
-  }
-
-  .arcf__layout {
-    gap: 48px;
-  }
-
-  .arcf__links {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    column-gap: 32px;
-    row-gap: 0;
-  }
-
-  .arcf__link {
-    min-height: 0;
-    padding-block: 7px;
-  }
-
-  .arcf__aside {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-  }
-
-  .arcf__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .arcf__pill {
-    width: auto;
-    min-width: 168px;
-  }
-
-  .arcf-brand__stack {
-    display: none;
-  }
-
-  .arcf-brand__inline {
-    display: block;
-  }
-
-  .arcf__brand-wrap {
-    margin-block-start: 56px;
-  }
+  .arcf { padding: 64px 32px 32px; }
+  .arcf__layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, 0.9fr); align-items: start; column-gap: 28px; row-gap: 0; }
+  .arcf__links { display: contents; }
+  .arcf__aside { display: flex; flex-direction: column; gap: 24px; }
+  .arcf__link { padding-block: 7px; }
+  .arcf__actions { display: flex; flex-direction: column; gap: 12px; }
+  .arcf-brand__stack { display: none; }
+  .arcf-brand__inline { display: block; }
+  .arcf__brand-wrap { margin-block-start: 56px; }
 }
 
-/* ============================================================
-   DESKTOP — ≥ 1024 px : les boutons et le © dans une colonne à droite
-   ============================================================ */
 @media (min-width: 1024px) {
-  .arcf {
-    padding-block: 80px 40px;
-    padding-inline: 48px;
-  }
-
-  .arcf__layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(208px, 264px);
-    align-items: start;
-    gap: 64px;
-  }
-
-  .arcf__aside {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 24px;
-  }
-
-  .arcf__actions {
-    flex-direction: column;
-    flex-wrap: nowrap;
-  }
-
-  .arcf__pill {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .arcf__brand-wrap {
-    margin-block-start: 72px;
-  }
+  .arcf { padding: 80px 48px 40px; }
+  .arcf__layout { column-gap: 48px; }
+  .arcf__brand-wrap { margin-block-start: 72px; }
 }
 
-/* ============================================================
-   RTL — la grille, les boutons et la ligne verticale suivent le sens
-   de lecture ; le nom de marque reste latin, inchangé.
-   ============================================================ */
-[dir="rtl"] .arcf__title,
-[dir="rtl"] .arcf__pill {
-  letter-spacing: 0.02em;
-}
+[dir="rtl"] .arcf__title { letter-spacing: 0; }
 
-/* ============================================================
-   BARRE FIXE MOBILE — le pied de page lui réserve sa hauteur
-   ============================================================ */
+/* Le footer s'ajoute à l'espace de la barre fixe uniquement sur mobile. */
 @media (max-width: 639px) {
   body.arc-has-mobile-bar .arcf {
-    /* Pilule (62 px) + son retrait bas (14 px) + zone sûre + 16 px. */
-    padding-block-end: calc(76px + env(safe-area-inset-bottom, 0px) + 16px);
+    padding-block-end: calc(24px + env(safe-area-inset-bottom, 0px) + 62px + 16px);
   }
 }
 
-/* ============================================================
-   MOUVEMENT RÉDUIT — tout est affiché d'emblée, sans transition
-   ============================================================ */
 @media (prefers-reduced-motion: reduce) {
-  .arcf-brand__line,
-  .arcf-brand__outline {
-    opacity: 1;
-    transform: none;
-    transition: none;
-    stroke-dashoffset: 0;
-  }
-
-  .arcf a {
-    transition: none;
-  }
+  .arcf-brand__line { opacity: 1; transform: none; transition: none; }
+  .arcf a { transition: none; }
 }

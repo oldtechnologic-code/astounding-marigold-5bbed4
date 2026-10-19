@@ -2049,12 +2049,8 @@ export function FaqSection() {
 }
 
 // ============================================================
-// CONTACT + DERNIÈRE ACTION — une seule lame d'encre qui conclut
-// la page : les coordonnées réelles, deux actions directes, puis
-// l'appel final. Sur mobile, les coordonnées passent avant tout.
-// Fond : photographie de remise de clés (main qui tend les clés, voiture
-// blanche) — thème « location de voitures » assumé, voilée d'encre pour
-// que TOUS les textes restent clairs et lisibles.
+// CONTACT + DERNIÈRE ACTION — surface blanche et coordonnées accessibles.
+// Le formulaire « Demander un devis Pro » au-dessus reste indépendant.
 // ============================================================
 export function ContactSection({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
@@ -2079,177 +2075,126 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
   ];
 
   return (
-    /* Lame d'encre : tout le texte appartient au REGISTRE SOMBRE
-       (on-night / red-lift / filets blancs). Les jetons clairs
-       (foreground, border, red-deep) sont réservés aux fonds blancs :
-       les employer ici rendait les libellés invisibles.
-       La lame est COMPACTE : la dissolution blanc → encre est courte,
-       les paddings serrés — la conclusion de page est dense, pas un
-       réservoir de vide noir. */
-    <section className="band-dark relative isolate overflow-hidden border-t border-white/10 text-on-night">
-      {/* Fond photographique — la remise de clés (photo retenue : main qui
-          tend les clés, voiture blanche en arrière-plan). La photo dit
-          « location de voitures » ; le voile d'encre garantit que chaque
-          texte reste clair et lisible — même sur les zones claires
-          (carrosserie blanche, phares). */}
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <Image
-          src="/contact-remise-cles.jpg"
-          alt=""
-          fill
-          sizes="100vw"
-          quality={82}
-          className="object-cover object-[40%_50%]"
-        />
-        {/* Voile de lisibilité — dense partout : la scène reste lisible
-            (main, clés, voiture) sans jamais concurrencer le texte. */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(8,8,10,0.92)_0%,rgba(8,8,10,0.82)_38%,rgba(8,8,10,0.86)_72%,rgba(8,8,10,0.95)_100%)]" />
-        {/* Dégradé supérieur — fondu progressif de l'image sans coupure franche */}
-        <div className="absolute inset-x-0 top-0 h-[120px] bg-[linear-gradient(180deg,#0b0b0f_0%,transparent_100%)]" />
-      </div>
-      <div className="relative">
-        <div className="section-y mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-          <Reveal variant="lead">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between md:gap-8">
-              <div className="min-w-0">
-                <span
-                  className="mb-3 block h-[2px] w-8 rounded-full bg-[linear-gradient(90deg,var(--color-brand),var(--color-gold))] rtl:bg-[linear-gradient(270deg,var(--color-brand),var(--color-gold))]"
-                  aria-hidden="true"
-                />
-                <h2 className="arc-section-title max-w-2xl text-white">
-                  {t.contact.title}
-                </h2>
-              </div>
-              <p className="mt-2 max-w-md text-start text-[13.5px] leading-6 text-muted-on-dark md:mt-0 md:mb-1 md:text-end md:text-on-night-soft">
-                {t.contact.desc}
-              </p>
+    <section className="section-y bg-background text-foreground">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+        <Reveal variant="lead">
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between md:gap-8">
+            <div className="min-w-0">
+              <span
+                className="mb-3 block h-[2px] w-8 rounded-full bg-[linear-gradient(90deg,var(--color-brand),var(--color-gold))] rtl:bg-[linear-gradient(270deg,var(--color-brand),var(--color-gold))]"
+                aria-hidden="true"
+              />
+              <h2 className="arc-section-title max-w-2xl">{t.contact.title}</h2>
             </div>
-          </Reveal>
+            <p className="arc-lede mt-2 max-w-md text-end md:mt-0 md:mb-1">
+              {t.contact.desc}
+            </p>
+          </div>
+        </Reveal>
 
-          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
-            {/* Coordonnées — registre à filets, une seule hiérarchie. */}
-            <Reveal variant="line" delay={60}>
-              <dl className="border-t border-hairline-strong">
-                {rows.map((r) => (
-                  <div
-                    key={r.label}
-                    className="group relative flex items-start gap-3.5 border-b border-hairline py-2.5 transition-colors duration-300 hover:border-hairline-gold"
-                  >
-                    <r.icon
-                      className="mt-0.5 h-4 w-4 shrink-0 text-on-night-faint transition-colors duration-300 group-hover:text-gold-lift"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                    <dt className="w-[5.5rem] shrink-0 text-xs font-medium uppercase tracking-[0.11em] text-on-night-faint">
-                      {r.label}
-                    </dt>
-                    <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-on-night">
-                      {r.href ? (
-                        <a
-                          href={r.href}
-                          dir={r.ltr ? "ltr" : undefined}
-                          {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                          className="transition-colors hover:text-gold"
-                        >
-                          {r.value}
-                        </a>
-                      ) : (
-                        <span dir={r.ltr ? "ltr" : undefined} className="tabular-nums">
-                          {r.value}
-                        </span>
-                      )}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
+          <Reveal variant="line" delay={60}>
+            <dl className="border-t border-[#E7E5E0]">
+              {rows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-start gap-3.5 border-b border-[#E7E5E0] py-3"
+                >
+                  <row.icon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-foreground"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  <dt className="w-[5.5rem] shrink-0 text-xs font-medium uppercase tracking-[0.11em] text-foreground-soft">
+                    {row.label}
+                  </dt>
+                  <dd className="min-w-0 flex-1 break-words text-sm font-medium leading-6 text-foreground">
+                    {row.href ? (
+                      <a
+                        href={row.href}
+                        dir={row.ltr ? "ltr" : undefined}
+                        {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                        className="rounded-sm underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                      >
+                        {row.value}
+                      </a>
+                    ) : (
+                      <span dir={row.ltr ? "ltr" : undefined} className="tabular-nums">
+                        {row.value}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <a href={`tel:${phone}`} className="inline-flex focus-visible:outline-none">
-                  <Button variant="outline-light" size="md" className="focus-visible:ring-offset-ink">
-                    <PhoneCall className="h-4 w-4" strokeWidth={2} />
-                    <span dir="ltr" className="tabular-nums">
-                      {phone}
-                    </span>
-                  </Button>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button asChild variant="outline" size="md" className="!border-ink">
+                <a href={`tel:${phone}`}>
+                  <PhoneCall className="h-4 w-4" strokeWidth={2} />
+                  <span dir="ltr" className="tabular-nums">{phone}</span>
                 </a>
+              </Button>
+              <Button
+                asChild
+                variant="primary"
+                size="md"
+                className="!border-[#126F39] !bg-[#126F39] text-white hover:!bg-[#105B30] active:!bg-[#105B30]"
+              >
                 <a
                   href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-medium text-white transition-[filter,transform] duration-200 hover:brightness-110 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-white/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
                 >
                   <WhatsAppGlyph className="h-4 w-4" />
                   WhatsApp
                 </a>
+              </Button>
+            </div>
+          </Reveal>
+
+          <Reveal variant="line" delay={120} className="min-w-0">
+            <div className="flex h-full flex-col gap-4">
+              <div className="rounded-2xl border border-border bg-surface-muted p-4 sm:p-5">
+                <h3 className="arc-block-title text-foreground">{t.contact.deliveryTitle}</h3>
+                <p className="mt-1.5 text-sm leading-6 text-foreground-soft">
+                  {t.contact.deliveryDesc}
+                </p>
+                <ul className="mt-3 flex flex-wrap gap-1.5">
+                  {t.contact.zones.map((zone) => (
+                    <li
+                      key={zone}
+                      className="inline-flex min-h-8 items-center rounded-full border border-border bg-[#F5F5F5] px-3 text-xs font-medium text-foreground"
+                    >
+                      {zone}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/contact"
+                  className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                >
+                  {t.contact.send}
+                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+                </Link>
               </div>
-            </Reveal>
 
-            {/* Livraison — les zones réelles du projet. Deux registres
-                empilés dans la même colonne : la carte de livraison, puis
-                la DERNIÈRE ACTION. Les deux se répondent au lieu d'être
-                séparés par un grand vide noir. */}
-            <Reveal variant="line" delay={120} className="min-w-0">
-              <div className="flex h-full flex-col gap-6 lg:gap-4">
-                <div className="group relative overflow-hidden rounded-xl border border-hairline-strong bg-charcoal p-4 transition-colors duration-500 hover:border-hairline-gold sm:p-5">
-                  <span className="flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
-                    <span className="h-full flex-1 bg-gold" />
-                    <span className="h-full w-1/3 bg-gold-lift/80" />
-                  </span>
-                  <h3 className="arc-block-title mt-3 text-[16.5px] text-ivory">
-                    {t.contact.deliveryTitle}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">
-                    {t.contact.deliveryDesc}
-                  </p>
-
-                  {/* Zones de livraison : les lieux réels du projet. */}
-                  <ul className="mt-3 flex flex-wrap gap-1.5">
-                    {t.contact.zones.map((zone) => (
-                      <li
-                        key={zone}
-                        className="inline-flex items-center rounded-full border border-hairline-strong bg-white/[0.05] px-2.5 py-1 text-xs font-medium text-on-night-soft transition-all duration-300 hover:-translate-y-px hover:border-hairline-gold hover:text-ivory"
-                      >
-                        {zone}
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href="/contact"
-                    className="link-night mt-3.5 inline-flex text-[13px]"
-                  >
-                    {t.contact.send}
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-                  </Link>
-                </div>
-
-                {/* ————— DERNIÈRE ACTION —————
-                    Un seul battement pour finir : un filet, un énoncé, une
-                    action. Aucun décor, aucun halo. */}
-                <div className="relative mt-0 md:mt-auto rounded-xl border border-hairline-gold bg-white/[0.03] p-4 sm:p-5">
-                  <h3 className="arc-block-title mt-2.5 text-[17px] text-ivory sm:text-[18px]">
-                    {t.finalCta.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-6 text-on-night-soft">
-                    {t.finalCta.desc}
-                  </p>
-                  <Link
-                    href="/vehicules"
-                    className="btn-primary btn-primary--on-dark mt-3.5 w-full sm:w-auto"
-                  >
+              <div className="flex flex-1 flex-col items-start rounded-2xl border border-border bg-surface-muted p-4 sm:p-5">
+                <h3 className="arc-block-title text-foreground">{t.finalCta.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-foreground-soft">
+                  {t.finalCta.desc}
+                </p>
+                <Button asChild variant="primary" size="md" className="mt-4 w-full sm:w-auto">
+                  <Link href="/vehicules">
                     <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
                     {t.finalCta.cta}
                   </Link>
-                </div>
+                </Button>
               </div>
-            </Reveal>
-          </div>
+            </div>
+          </Reveal>
         </div>
       </div>
-      {/* Sortie de lame : un filet champagne d'un pixel sépare l'encre du
-          pied de page blanc. C'est cette ligne — et non une coupe nette —
-          qui referme la page. */}
-      <div className="rule-gold rule-gold--night relative h-px w-full" aria-hidden="true" />
     </section>
   );
 }
