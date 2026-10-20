@@ -1,0 +1,489 @@
+/* ============================================================
+   PAGE « LA FLOTTE » — barre d'outils collante + cartes compactes
+   ------------------------------------------------------------
+   Chargé uniquement par `FleetExplorer`. Tous les sélecteurs sont
+   préfixés `fleet-` : aucune incidence sur les autres pages, sur le
+   header, la barre fixe du bas ou le footer.
+
+   Palette inchangée : encre #0a0a0a, blanc, gris, un vert de statut
+   et un ambre d'indisponibilité. Aucun nouveau style de bouton : la
+   pilule « Réserver » est `.btn-primary`, seulement plus basse.
+   ============================================================ */
+
+/* ---------- 1. Hero resserré (fleet uniquement) ----------
+   Le bandeau garde sa typographie ; seuls ses paddings verticaux sont
+   divisés par deux pour laisser la première carte apparaître plus tôt. */
+.page-band--compact > div {
+  padding-block-start: calc(var(--header-h) + 0.5rem);
+  padding-block-end: 16px;
+}
+@media (min-width: 640px) {
+  .page-band--compact > div {
+    padding-block-start: calc(var(--header-h) + 0.75rem);
+    padding-block-end: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  .page-band--compact > div {
+    padding-block-start: calc(var(--header-h) + 1rem);
+    padding-block-end: 24px;
+  }
+}
+
+/* ---------- 2. Barre d'outils unique, collante ----------
+   Pleine largeur du conteneur (marges négatives qui épousent le
+   `px-4 / sm:px-6 / lg:px-8…` de la page), fond blanc translucide,
+   flou léger, filet fin en bas. `top` suit la hauteur réelle du header
+   flottant : la barre ne passe jamais dessous. */
+.fleet-tools {
+  position: sticky;
+  top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-inline: -16px;
+  padding: 8px 16px;
+  border-block-end: 1px solid rgba(10, 10, 10, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+@media (min-width: 640px) {
+  .fleet-tools { margin-inline: -24px; padding-inline: 24px; }
+}
+@media (min-width: 1024px) {
+  .fleet-tools { margin-inline: -32px; padding-inline: 32px; }
+}
+@media (min-width: 1280px) {
+  .fleet-tools { margin-inline: -40px; padding-inline: 40px; }
+}
+@media (min-width: 1536px) {
+  .fleet-tools { margin-inline: -48px; padding-inline: 48px; }
+}
+
+.fleet-tools__count {
+  min-inline-size: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #646462;
+  font-size: 0.8125rem; /* 13 px */
+  line-height: 1.2;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fleet-tools__count strong {
+  color: var(--color-ink);
+  font-size: 0.9375rem; /* 15 px */
+  font-weight: 600;
+}
+
+.fleet-tools__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Contrôles : même géométrie (44 px de haut), pilule discrète. */
+.fleet-tools__control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 44px;
+  padding-inline: 10px;
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2c2c2a;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.75rem; /* 12 px */
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+.fleet-tools__control:hover {
+  background: #f6f6f4;
+  border-color: rgba(10, 10, 10, 0.18);
+}
+.fleet-tools__control:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+.fleet-tools__icon { flex: none; color: #6b6b68; }
+.fleet-tools__chevron { flex: none; color: #8a8a86; }
+
+/* Sous 480 px, les libellés « Trier » / « Filtres » s'effacent : les
+   icônes, la pastille de filtres actifs et les noms accessibles suffisent
+   — c'est ce qui permet de tenir sur une seule ligne à 390 px. */
+.fleet-tools__label { display: none; }
+@media (min-width: 480px) {
+  .fleet-tools__label { display: inline; }
+}
+
+/* Valeur du tri : visible sur desktop seulement (place limitée en mobile). */
+.fleet-tools__value {
+  display: none;
+  max-inline-size: 9.5rem;
+  overflow: hidden;
+  color: var(--color-ink);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (min-width: 1024px) {
+  .fleet-tools__value { display: inline; }
+}
+
+/* Le <select> natif recouvre le contrôle : un seul geste ouvre le menu
+   système, tout en gardant l'accessibilité native (libellé + options). */
+.fleet-tools__select {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fleet-tools__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 18px;
+  block-size: 18px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #ffffff;
+  font-size: 0.625rem; /* 10 px */
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Interrupteur Liste / Grille : deux cibles de 44 px, état en blanc. */
+.fleet-view {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid rgba(10, 10, 10, 0.1);
+  border-radius: 999px;
+  background: #f4f4f1;
+}
+.fleet-view__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #6b6b68;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+}
+.fleet-view__btn:hover { color: var(--color-ink); }
+.fleet-view__btn[aria-pressed="true"] {
+  background: #ffffff;
+  color: var(--color-ink);
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.14);
+}
+.fleet-view__btn:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. Grille de cartes ----------
+   Liste (défaut) : 1 colonne en téléphone, 2 en tablette, 3 en desktop.
+   Grille 2 colonnes : 2 colonnes dès le téléphone, 3 en desktop. */
+.fleet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .fleet-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .fleet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+}
+.fleet-grid[data-view="grid"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (min-width: 1024px) {
+  .fleet-grid[data-view="grid"] { gap: 16px; }
+}
+
+/* ---------- 4. Carte véhicule compacte ---------- */
+.fleet-card {
+  position: relative;
+  display: flex;
+  block-size: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgba(10, 10, 10, 0.04), 0 6px 18px rgba(10, 10, 10, 0.04);
+  transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 4px rgba(10, 10, 10, 0.05), 0 14px 30px rgba(10, 10, 10, 0.08);
+  }
+  .fleet-card:hover .fleet-card__img { transform: scale(1.03); }
+}
+.fleet-card:active { transform: scale(0.997); }
+
+/* Lien étiré : couvre la carte, sous la pilule « Réserver ». */
+.fleet-card__link {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: inherit;
+  outline: none;
+}
+.fleet-card__link:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.fleet-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  inline-size: 100%;
+  overflow: hidden;
+  background: var(--color-surface-muted);
+}
+.fleet-card__photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.fleet-card__img {
+  transition: transform 250ms ease;
+  object-fit: cover;
+}
+
+/* Statut : point + texte, pastille translucide (blanc 85 % + flou). */
+.fleet-card__status {
+  position: absolute;
+  inset-block-start: 10px;
+  inset-inline-start: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #1c1c1a;
+  font-size: 0.6875rem; /* 11 px */
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.fleet-card__dot {
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  background: #b45309; /* indisponible : ambre */
+}
+.fleet-card__status[data-bookable="true"] .fleet-card__dot {
+  background: #17803d; /* disponible : vert */
+}
+
+.fleet-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+.fleet-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fleet-card__name {
+  display: flex;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.25rem; /* 20 px */
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-ink);
+}
+.fleet-card__emblem {
+  display: inline-flex;
+  flex: none;
+  color: var(--color-ink);
+}
+.fleet-card__emblem svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.fleet-card__name-text {
+  min-inline-size: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.fleet-card__cat {
+  flex: none;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.05);
+  color: #55554f;
+  font-size: 0.6875rem; /* 11 px */
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+[dir="rtl"] .fleet-card__cat {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Caractéristiques : UNE seule ligne, séparateurs médians. */
+.fleet-card__specs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+  color: #646462;
+  font-size: 0.8125rem; /* 13 px */
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.fleet-card__spec {
+  display: inline-flex;
+  min-inline-size: 0;
+  align-items: center;
+  gap: 5px;
+}
+.fleet-card__spec + .fleet-card__spec::before {
+  content: "·";
+  margin-inline: 7px;
+  color: #b4b4ae;
+}
+.fleet-card__spec-icon {
+  flex: none;
+  color: #8a8a86;
+}
+
+.fleet-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: auto;
+  padding-block-start: 2px;
+}
+.fleet-card__price {
+  display: flex;
+  min-inline-size: 0;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  white-space: nowrap;
+}
+.fleet-card__from,
+.fleet-card__per {
+  color: #646462;
+  font-size: 0.75rem; /* 12 px */
+  font-weight: 400;
+}
+.fleet-card__amount {
+  color: var(--color-ink);
+  font-size: 1.0625rem; /* 17 px */
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+/* « Réserver » : la pilule encre du site, en gabarit de carte. */
+.fleet-card__cta.btn-primary {
+  position: relative;
+  z-index: 30;
+  flex: none;
+  block-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  font-size: 0.8125rem; /* 13 px */
+}
+.fleet-card__cta--off.btn-primary {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- 5. Grille 2 colonnes : photo + nom + prix seuls ---------- */
+.fleet-card--grid .fleet-card__media { aspect-ratio: 4 / 3; }
+.fleet-card--grid .fleet-card__body {
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+.fleet-card--grid .fleet-card__cat,
+.fleet-card--grid .fleet-card__specs,
+.fleet-card--grid .fleet-card__cta {
+  display: none;
+}
+.fleet-card--grid .fleet-card__name {
+  font-size: 0.9375rem; /* 15 px */
+}
+.fleet-card--grid .fleet-card__emblem svg {
+  inline-size: 15px;
+  block-size: 15px;
+}
+.fleet-card--grid .fleet-card__amount {
+  font-size: 0.8125rem; /* 13 px */
+}
+.fleet-card--grid .fleet-card__from,
+.fleet-card--grid .fleet-card__per {
+  font-size: 0.6875rem; /* 11 px */
+}
+.fleet-card--grid .fleet-card__status {
+  inset-block-start: 8px;
+  inset-inline-start: 8px;
+  padding: 3px 7px;
+  font-size: 0.625rem; /* 10 px */
+}
+
+/* ---------- 6. Mouvements réduits ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fleet-card,
+  .fleet-card__img,
+  .fleet-tools__control,
+  .fleet-view__btn {
+    transition: none;
+  }
+  .fleet-card:hover,
+  .fleet-card:active {
+    transform: none;
+  }
+  .fleet-card:hover .fleet-card__img {
+    transform: none;
+  }
+}
