@@ -930,7 +930,8 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
                   />
                 ) : null}
               </div>
-              {/* Dégradé sombre : lisibilité du badge et de la capsule. */}
+              {/* Dégradé sombre léger : lisibilité du badge et de la
+                  capsule, sans masquer le bas de la voiture. */}
               <div className="ns-scrim" aria-hidden="true" />
               {/* Pastille « Notre sélection » — décorative (l'info est dans
                   la capsule), d'où aria-hidden. */}
@@ -938,9 +939,9 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
                 <span className="ns-badge__stroke" />
                 {t.homeExtra.selectionKicker}
               </span>
-              {/* Capsule d'infos — langage navbar (zellige + liseré
-                  dégradé) ; titre, prix et lien tirés de la fiche de la
-                  flotte (rien de codé en dur). */}
+              {/* Capsule d'infos — verre dépoli flottant (filet blanc
+                  12 %, ombre diffuse, plus de contour rouge) ; titre,
+                  prix et lien tirés de la fiche de la flotte. */}
               <div className="ns-capsule">
                 <span className="arc-nav__zellige" aria-hidden="true" />
                 <div className="ns-capsule__text">
@@ -956,7 +957,7 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
                   className="ns-capsule__cta"
                   aria-label={`${t.common.seeDetails} — ${featuredName}`}
                 >
-                  <ArrowUpRight strokeWidth={2.3} aria-hidden="true" className="rtl-flip" />
+                  <ArrowUpRight strokeWidth={1.6} aria-hidden="true" className="rtl-flip" />
                 </Link>
               </div>
             </div>
