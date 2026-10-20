@@ -59,10 +59,10 @@ export function BookingLocationSelect({ id, label, value, options, onChange, inv
         }
       }}
     >
-      {/* Le bloc gris « champ » (libellé au-dessus de la valeur) : seul le
-          VISUEL change, la liste et les rôles ARIA restent intacts. */}
+      {/* Le bloc gris « champ » (libellé + valeur alignés sur une colonne,
+          à droite de l'icône centrée verticalement) : seul le VISUEL
+          change, la liste et les rôles ARIA restent intacts. */}
       <div className="booking-location__field">
-        <p id={`${id}-label`} className="booking-onboarding__label">{label}</p>
         <button
           ref={triggerRef}
           id={id}
@@ -87,8 +87,11 @@ export function BookingLocationSelect({ id, label, value, options, onChange, inv
           }}
         >
           <MapPin className="booking-location__pin" size={18} aria-hidden="true" />
-          <span id={`${id}-value`}>{options[selected]?.label}</span>
-          <ChevronDown className="booking-location__chevron" size={16} aria-hidden="true" />
+          <span className="booking-location__texts">
+            <span id={`${id}-label`} className="booking-onboarding__label">{label}</span>
+            <span id={`${id}-value`} className="booking-location__value">{options[selected]?.label}</span>
+          </span>
+          <ChevronDown className="booking-location__chevron" size={16} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
       {open && (

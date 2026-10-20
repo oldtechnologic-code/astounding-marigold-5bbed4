@@ -53,9 +53,85 @@ try {
       assert.equal(ticket.notchColor, 'rgb(10, 10, 10)', 'notches in the black block colour');
       assert.equal(ticket.reassuranceUnderCard, true, 'reassurance lines sit under the card');
     };
+    // Compactage « ticket » (cadrage) : objectif 520–560 px de haut à 390 px
+    // hors réassurance, commutateur sur une ligne, filet rouge, séparateur
+    // 2 px, champs 64–68 px, inversion 44 px cerclée de blanc.
+    const checkCompact = async () => {
+      const c = await page.evaluate(() => {
+        const cs = el => getComputedStyle(el);
+        const chips = [...document.querySelectorAll('.booking-onboarding__chips--segments .booking-onboarding__chip')];
+        const fields = [...document.querySelectorAll('.booking-location__field')];
+        const swap = document.querySelector('.booking-onboarding__swap-btn');
+        const note = document.querySelector('.booking-onboarding__note');
+        const header = document.querySelector('.reservation-widget__header');
+        const perf = document.querySelector('.booking-onboarding__perf');
+        const sub = document.querySelector('.booking-onboarding__heading p');
+        const labels = [...document.querySelectorAll('.booking-onboarding__step-label')];
+        const widget = document.querySelector('#reservation').getBoundingClientRect();
+        const swapBox = swap.getBoundingClientRect();
+        const [f0, f1] = fields.map(el => el.getBoundingClientRect());
+        return {
+          chipHeights: chips.map(el => Math.round(el.getBoundingClientRect().height)),
+          chipTops: chips.map(el => Math.round(el.getBoundingClientRect().top)),
+          chipGap: (() => {
+            const [a, b] = chips.map(el => el.getBoundingClientRect()).sort((x, y) => x.left - y.left);
+            return Math.round(b.left - a.right);
+          })(),
+          chipFs: cs(chips[0]).fontSize,
+          chipNoWrap: chips.every(el => el.scrollHeight <= el.clientHeight && el.getBoundingClientRect().height <= 48),
+          chipWidths: chips.map(el => Math.round(el.getBoundingClientRect().width)),
+          fieldHeights: fields.map(el => Math.round(el.getBoundingClientRect().height)),
+          swapSize: Math.round(swapBox.width),
+          swapRing: `${cs(swap).borderTopWidth} ${cs(swap).borderTopStyle} ${cs(swap).borderTopColor}`,
+          swapCenter: Math.abs((swapBox.top + swapBox.bottom) / 2 - (f0.bottom + f1.top) / 2),
+          swapOnInlineEnd: (document.documentElement.dir === 'rtl')
+            ? (swapBox.left + swapBox.right) / 2 < widget.left + widget.width / 2
+            : (swapBox.left + swapBox.right) / 2 > widget.left + widget.width / 2,
+          redRule: `${cs(header).borderBottomWidth} ${cs(header).borderBottomColor}`,
+          perfLine: `${cs(perf).borderTopWidth} ${cs(perf).borderTopStyle} ${cs(perf).borderTopColor}`,
+          perfMargins: `${cs(perf).marginTop} ${cs(perf).marginBottom}`,
+          reassItems: [...document.querySelectorAll('.reservation-reassurance__item')].map(el => el.textContent.trim()),
+          reassColor: cs(document.querySelector('.reservation-reassurance')).color,
+          reassAlign: cs(document.querySelector('.reservation-reassurance')).textAlign,
+          reassGapAbove: Math.round(document.querySelector('.reservation-reassurance').getBoundingClientRect().top - document.querySelector('.booking-onboarding__ticket').getBoundingClientRect().bottom),
+          subOneLine: sub.getBoundingClientRect().height <= 24,
+          visibleLabels: labels.filter(el => el.getBoundingClientRect().width > 2).map(el => el.textContent.trim()),
+          noteGap: Math.round(note.getBoundingClientRect().top - f1.bottom),
+          switchGap: Math.round(fields[0].parentElement.getBoundingClientRect().top - document.querySelector('.booking-onboarding__chips--segments').getBoundingClientRect().bottom),
+          titleMargin: cs(document.querySelector('.booking-onboarding__heading h1')).marginBottom,
+          nextBottomFromTop: Math.round(document.querySelector('.booking-onboarding__next').getBoundingClientRect().bottom - widget.top),
+        };
+      });
+      assert.deepEqual(c.chipHeights, [46, 46], 'switch pills are 46px high');
+      assert.equal(c.chipTops[0], c.chipTops[1], 'switch pills sit side by side on one line');
+      assert.equal(c.chipGap, 8, 'switch grid gap 8px');
+      assert.equal(c.chipFs, '12px', 'switch text uses the existing --fs-12 register');
+      assert.equal(c.chipNoWrap, true, 'switch labels never wrap');
+      assert.equal(c.chipWidths[0], c.chipWidths[1], 'switch pills have equal widths');
+      assert.ok(c.fieldHeights.every(h => h >= 64 && h <= 68), `fields 64–68px: ${c.fieldHeights}`);
+      assert.equal(c.swapSize, 44, 'swap button 44px');
+      assert.equal(c.swapRing, '3px solid rgb(255, 255, 255)', 'swap button carries the 3px white ring');
+      assert.ok(c.swapCenter <= 1, 'swap centred on the field junction');
+      assert.equal(c.swapOnInlineEnd, true, 'swap sits at the inline-end edge (left in RTL)');
+      assert.equal(c.redRule, '2px rgb(139, 18, 36)', '2px charter-red rule under the header');
+      assert.equal(c.perfLine, '2px dashed rgb(212, 212, 216)', '2px light-grey dashed separator');
+      assert.equal(c.perfMargins, '18px 18px', '18px space above and below the separator');
+      assert.equal(c.reassItems.length, 4, 'four reassurance items, one per phrase');
+      assert.equal(c.reassColor, 'rgba(255, 255, 255, 0.78)', 'reassurance text white ~78%');
+      assert.equal(c.reassAlign, 'center', 'reassurance centred');
+      assert.ok(c.reassGapAbove >= 16 && c.reassGapAbove <= 18, `16–18px above the reassurance: ${c.reassGapAbove}`);
+      assert.equal(c.subOneLine, true, 'step subtitle on one line');
+      assert.equal(c.visibleLabels.length, 1, 'only the active step label shows');
+      assert.equal(c.visibleLabels[0], await page.$eval('.booking-onboarding__stepper [aria-current="step"] .booking-onboarding__step-label', el => el.textContent.trim()), 'the visible label is the active step');
+      assert.equal(c.noteGap, 12, '12px between fields and the one-way note');
+      assert.equal(c.switchGap, 14, '14px between the switch and the fields');
+      assert.equal(c.titleMargin, '12px', '12px under the step title');
+      assert.ok(c.nextBottomFromTop <= 560 && c.nextBottomFromTop >= 520, `« Suivant » within 520–560px at 390px: ${c.nextBottomFromTop}px`);
+    };
     const screenshot = async step => {
       await checkLayout();
       await checkTicket();
+      if (width === 390 && step === 1) await checkCompact();
       await (await page.$(root)).screenshot({ path: `design-proofs/booking/${width}-${rtl ? 'ar' : 'fr'}-${step}.png` });
     };
     assert.equal(await page.$(back), null, 'no back button on first step');

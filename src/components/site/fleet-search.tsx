@@ -92,7 +92,7 @@ function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, 
             onClick={() => onChange(option.value)}
             className="booking-onboarding__chip"
           >
-            {option.label}
+            <span className="booking-onboarding__chip-label">{option.label}</span>
           </button>
         ))}
       </div>

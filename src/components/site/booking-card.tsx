@@ -31,13 +31,18 @@ export function BookingCard() {
       </header>
       <FleetSearchForm />
       <Reveal delay={120} variant="line">
+        {/* 4 éléments de réassurance : les deux clés i18n portent deux
+            phrases chacune, séparées par « · » — le découpage est PUREMENT
+            visuel (une coche dorée par phrase), les textes sont intacts. */}
         <ul className="reservation-reassurance" data-booking-cta>
-          {t.booking.onboarding.reassurance.map((line) => (
-            <li key={line} className="reservation-reassurance__item">
-              <Check className="reservation-reassurance__check" size={14} strokeWidth={3} aria-hidden="true" />
-              {line}
-            </li>
-          ))}
+          {t.booking.onboarding.reassurance
+            .flatMap((line) => line.split(" · "))
+            .map((item) => (
+              <li key={item} className="reservation-reassurance__item">
+                <Check className="reservation-reassurance__check" size={14} strokeWidth={3} aria-hidden="true" />
+                {item}
+              </li>
+            ))}
         </ul>
       </Reveal>
     </div>

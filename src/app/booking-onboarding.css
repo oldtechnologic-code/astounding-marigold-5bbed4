@@ -55,18 +55,21 @@
 }
 
 /* ------------------------------------------------------------
-   EN-TÊTE — sur le noir du bloc, sans bordure : le titre et le
-   badge « Disponibilité en temps réel » (seul le point est vert).
+   EN-TÊTE — sur le noir du bloc : titre et badge « Disponibilité
+   en temps réel » sur une SEULE ligne (padding vertical compact),
+   soulignés d'un filet rouge 2 px pleine largeur du bloc noir
+   (séparation avec l'indicateur d'étapes). Seul le point est vert.
    ------------------------------------------------------------ */
 .reservation-widget__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 16px 16px 6px;
+  flex-wrap: nowrap;
+  gap: 6px;
+  padding: 9px 16px;
   background: transparent;
   border: 0;
+  border-block-end: 2px solid var(--color-red);
   color: #fff;
 }
 .reservation-widget__title {
@@ -75,6 +78,7 @@
   font-size: 15px;
   font-weight: 400;
   line-height: 1.4;
+  white-space: nowrap;
 }
 [dir="rtl"] .reservation-widget__title { font-family: "Tajawal", sans-serif; }
 /* « Disponibilité en temps réel » : seul le POINT est vert — ni bordure,
@@ -83,7 +87,7 @@
 .reservation-widget__live {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   flex-shrink: 0;
   padding: 5px 0;
   border: 0;
@@ -92,6 +96,17 @@
   font-size: var(--fs-12);
   line-height: 1.4;
   white-space: nowrap;
+}
+/* Sous 380 px : gouttières de l'en-tête resserrées pour garder la
+   ligne unique (titre + badge) — aucun texte n'est coupé. Sous 340 px
+   (hors plage prioritaire 360–430) : retour à l'empilement, la ligne
+   unique ne peut plus tenir sans tronquer. */
+@media (max-width: 379px) {
+  .reservation-widget__header { gap: 4px; padding-inline: 8px; }
+}
+@media (max-width: 339px) {
+  .reservation-widget__header { flex-wrap: wrap; }
+  .reservation-widget__title { white-space: normal; }
 }
 .reservation-widget__live > span {
   width: 7px;
@@ -119,7 +134,7 @@
 .booking-onboarding__stepper {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 10px 16px 18px;
+  padding: 8px 16px 0;
   margin: 0;
   list-style: none;
 }
@@ -128,7 +143,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   min-width: 0;
   color: rgba(255, 255, 255, .72);
 }
@@ -173,6 +188,20 @@
   line-height: 1.4;
   text-transform: uppercase;
   letter-spacing: .08em;
+  /* « DATES & HORAIRES » tient sur une ligne : le libellé actif déborde
+     symétriquement de sa colonne (les voisins n'affichent rien). */
+  white-space: nowrap;
+}
+/* Seul le libellé de l'étape active est visible ; les deux autres restent
+   dans le DOM, masqués visuellement mais lus par les lecteurs d'écran
+   (aria-current="step" porte l'étape courante, inchangé). */
+.booking-onboarding__stepper > li:not([data-status="current"]) .booking-onboarding__step-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------
@@ -183,33 +212,32 @@
   background: #fff;
   border-radius: 28px;
   box-shadow: var(--shadow-soft);
-  margin: 10px;
+  margin: 14px 14px 0;
   /* Les encoches du séparateur sont des demi-cercles : leurs moitiés
      extérieures sont rognées par le coin de la carte (aucun bord blanc).
      La zone résultats (bas de carte) épouse aussi les coins arrondis. */
   overflow: hidden;
 }
-@media (min-width: 700px) {
-  .booking-onboarding__ticket {
-    border-radius: 32px;
-    margin: 14px;
-  }
-}
 
 .booking-onboarding__form {
   --booking-form-px: 18px;
-  padding: 18px var(--booking-form-px) 20px;
+  padding: 18px var(--booking-form-px);
 }
 @media (min-width: 700px) {
   .booking-onboarding__form {
-    --booking-form-px: 22px;
-    padding: 22px var(--booking-form-px) 24px;
+    --booking-form-px: 20px;
+    padding: 20px var(--booking-form-px);
   }
 }
 
-.booking-onboarding__heading { margin-block: 2px 18px; }
+.booking-onboarding__heading { margin-block: 0 8px; }
 .booking-onboarding__heading h1 {
-  margin: 0;
+  /* Débord optique en FIN de ligne (margin-inline-end) : la boîte gagne
+     la place dans le padding pour « Où voulez-vous rouler ? » qui reste
+     sur une ligne à 390 px (mesuré ~296 px dans 294 px). Les titres plus
+     longs (EN, ~354 px) reviennent naturellement sur deux lignes. */
+  margin: 0 0 12px;
+  margin-inline-end: -16px;
   color: var(--booking-ink);
   font-family: var(--font-sans);
   font-size: 27px;
@@ -219,7 +247,17 @@
   line-height: 1.2;
   text-wrap: balance;
 }
-.booking-onboarding__heading > p { margin-block-start: 10px; color: var(--booking-secondary); font-size: var(--fs-16); line-height: 1.5; }
+/* Sous-texte d'étape : registre secondaire minimal (--fs-12), une seule
+   ligne ; tronqué (jamais renvoyé) si une locale déborde à l'extrême. */
+.booking-onboarding__heading > p {
+  margin-block-start: 0;
+  color: var(--booking-secondary);
+  font-size: var(--fs-12);
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 .booking-onboarding__step { animation: booking-step-enter 200ms ease-out both; }
 @keyframes booking-step-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -227,22 +265,33 @@
 /* ÉTAPE 1 — commutateur + deux blocs de lieu empilés (petit écart).
    La jonction des deux blocs accueille le bouton d'inversion. */
 .booking-onboarding__locations {
+  --booking-loc-gap: 10px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--booking-loc-gap);
 }
-.booking-onboarding__step > .booking-onboarding__chip-field { margin-block-end: 16px; }
+.booking-onboarding__step > .booking-onboarding__chip-field { margin-block-end: 14px; }
 .booking-onboarding__field-slot {
   position: relative;
   min-width: 0;
 }
 
 /* ------------------------------------------------------------
-   BLOCS DE CHAMPS — gris très clair, arrondis 20 px. Un petit
-   libellé gris (registre --fs-12 « labels, mentions » du site)
-   au-dessus de la valeur, plus grande (--fs-16) et plus foncée.
+   BLOCS DE CHAMPS — gris très clair, arrondis 20 px, 64–68 px de
+   haut. Icône de localisation à gauche (centrée verticalement sur
+   l'ensemble libellé + valeur), puis une colonne : petit libellé
+   gris (registre --fs-12 « labels, mentions » du site) au-dessus
+   de la valeur, plus grande (--fs-16) et plus foncée. Chevron en
+   trait de 2 px, couleur du texte principal, à l'extrémité.
    ------------------------------------------------------------ */
-.booking-location__field,
+.booking-location__field {
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  padding: 10px 16px;
+  background: var(--booking-field);
+  border-radius: 20px;
+}
 .booking-onboarding__date-box {
   background: var(--booking-field);
   border-radius: 20px;
@@ -269,22 +318,20 @@
 }
 
 /* Contrôle de lieu : liste personnalisée conservée, seul l'habillage
-   du déclencheur change (il devient la ligne de valeur du bloc). */
+   du déclencheur change (il remplit le bloc gris : icône | colonne
+   libellé/valeur | chevron). */
 .booking-location { min-width: 0; }
 .booking-location__trigger {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 12px;
   width: 100%;
-  height: 44px;
+  min-height: 46px;
   padding: 0;
   border: 0;
   border-radius: 12px;
   background: transparent;
   color: var(--booking-ink);
-  font-size: var(--fs-16);
-  font-weight: 500;
-  line-height: 1.4;
   text-align: start;
   cursor: pointer;
 }
@@ -298,9 +345,26 @@
   background: #fff;
   box-shadow: inset 0 0 0 1.5px var(--color-danger);
 }
-.booking-location__trigger > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Libellé et valeur alignés sur la même colonne, à droite de l'icône. */
+.booking-location__texts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.booking-location__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-16);
+  font-weight: 500;
+  line-height: 1.4;
+}
 .booking-location__pin { flex-shrink: 0; color: var(--booking-accent); }
-.booking-location__chevron { flex-shrink: 0; color: var(--booking-secondary); }
+/* Chevron : trait de 2 px, couleur du texte principal (trop pâle avant). */
+.booking-location__chevron { flex-shrink: 0; color: var(--booking-ink); }
 .booking-location__trigger[aria-expanded="true"] .booking-location__chevron { transform: rotate(180deg); }
 /* La liste reste en flux sous le bloc ; au-dessus du bouton d'inversion
    quand elle est ouverte (le contrôle ouvert a la priorité visuelle). */
@@ -343,15 +407,16 @@
 .booking-location__option[aria-selected="true"] .booking-location__mark { background: #e11d2e; color: #fff; }
 
 /* ------------------------------------------------------------
-   BOUTON D'INVERSION — rond noir 48 px, flèches haut-bas blanches,
-   posé sur la jonction des deux blocs de lieu (à gauche en RTL via
+   BOUTON D'INVERSION — rond noir 44 px cerné d'un anneau blanc
+   de 3 px (border-box), centré sur la jonction des deux blocs de
+   lieu, sans recouvrir valeur ni chevron (à gauche en RTL via
    inset-inline-end). L'icône pivote de 180° en 200 ms au toucher ;
    le bouton n'est rendu qu'en « Aller simple ».
    ------------------------------------------------------------ */
 .booking-onboarding__swap {
   position: absolute;
   inset-inline-end: 8px;
-  top: 0;
+  top: calc(-1 * (var(--booking-loc-gap, 10px) / 2));
   transform: translateY(-50%);
   z-index: 2;
 }
@@ -359,10 +424,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
   padding: 0;
-  border: 0;
+  border: 3px solid #fff;
   border-radius: 50%;
   background: var(--booking-ink);
   color: #fff;
@@ -378,18 +444,40 @@
 /* ------------------------------------------------------------
    COMMUTATEUR SEGMENTÉ — mêmes pastilles que les filtres existants
    (la sélectionnée en noir, texte blanc ; l'autre en contour fin),
-   empilées pleine largeur. Radiogroup (aria-checked + flèches) via
-   le ChipGroup existant.
+   sur une seule ligne : deux colonnes égales (grid, gap 8 px),
+   hauteur 46 px, texte jamais renvoyé à la ligne (taille réduite
+   dans l'échelle existante, --fs-12 ; ellipse de sécurité si une
+   locale déborde malgré tout). Radiogroup (aria-checked + flèches)
+   via le ChipGroup existant.
    ------------------------------------------------------------ */
 .booking-onboarding__chip-field { margin: 0; }
 .booking-onboarding__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* Le commutateur occupe toute la largeur de la carte (fond perdu jusqu'au
+   padding du formulaire) : chaque pastille gagne la marge pour garder ses
+   deux libellés sur une ligne dès 390 px en FR, AR et EN. Le reste du
+   contenu garde le padding interne de 18–20 px. */
+.booking-onboarding__step > .booking-onboarding__chip-field { margin-inline: calc(-1 * var(--booking-form-px, 18px)); }
 .booking-onboarding__chips--segments {
-  flex-direction: column;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
 }
 .booking-onboarding__chips--segments .booking-onboarding__chip {
   width: 100%;
-  min-height: 48px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  font-size: var(--fs-12);
+  white-space: nowrap;
+  overflow: hidden;
+}
+/* Le libellé dans un span : l'ellipse fonctionne (impossible sur le
+   conteneur flex du chip). Une ligne garantie, jamais de renvoi. */
+.booking-onboarding__chip-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .booking-onboarding__chip {
   display: inline-flex;
@@ -488,9 +576,9 @@
    ------------------------------------------------------------ */
 .booking-onboarding__perf {
   position: relative;
-  margin-block: 24px 20px;
+  margin-block: 18px;
   margin-inline: calc(-1 * var(--booking-form-px, 18px));
-  border-top: 1px dashed rgba(10, 10, 10, .22);
+  border-top: 2px dashed #d4d4d8;
 }
 .booking-onboarding__perf::before,
 .booking-onboarding__perf::after {
@@ -541,23 +629,27 @@
 
 /* ------------------------------------------------------------
    RÉASSURANCE — SOUS la carte blanche, sur le noir du bloc :
-   petit registre (réglage historique des lignes conservé),
-   coches dorées, texte blanc estompé (75 %).
+   quatre éléments (une coche dorée chacun), texte blanc estompé
+   (78 %), centrés, 16 px d'air au-dessus. Registre historique
+   14 px / 400 conservé.
    ------------------------------------------------------------ */
 .reservation-reassurance {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 6px;
-  margin: 14px 0 18px;
-  padding-inline: 28px;
-  text-align: start;
+  margin: 16px 0 18px;
+  padding-inline: 16px;
+  text-align: center;
   font: 400 var(--fs-14)/1.7 var(--font-sans);
-  color: rgba(255, 255, 255, .75);
+  color: rgba(255, 255, 255, .78);
   text-wrap: balance;
   list-style: none;
 }
 .reservation-reassurance__item {
   display: flex;
   align-items: flex-start;
+  justify-content: center;
   gap: 8px;
 }
 .reservation-reassurance__check {
