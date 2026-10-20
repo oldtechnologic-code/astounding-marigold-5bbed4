@@ -77,6 +77,8 @@ export interface Dictionary {
       trust: string[];
     };
     slide1Alt: string;
+    /** Texte alternatif du visuel 02 : départ en famille en voiture rouge. */
+    slide2Alt: string;
     comingSoon: {
       kicker: string;
       title: string;
@@ -99,6 +101,7 @@ export interface Dictionary {
     slides: {
       eyebrow: string;
       title: string;
+      titleAccent?: string;
       subtitle: string;
       trust: string[];
     }[];
@@ -1001,6 +1004,7 @@ export const fr: Dictionary = {
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
     slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
+    slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     comingSoon: {
       kicker: "Nouvel arrivage cet hiver",
       title: "Coming soon",
@@ -1012,11 +1016,8 @@ export const fr: Dictionary = {
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
     // SCÈNE 02 — « famille » : LES VOYAGES EN FAMILLE (photo client).
-    // Même longueur de bloc à peu de chose près : les deux scènes se
-    // croisent sans que le bouton de réservation ne bouge d'un pixel.
-    // Aucune promesse nouvelle : chaque garantie annoncée ici existe
-    // déjà ailleurs sur le site (annulation 24 h, livraison aéroport /
-    // hôtel / adresse, véhicules contrôlés et nettoyés, assistance).
+    // Le visuel 02 reprend les informations tarifaires et les actions
+    // existantes de `mobileFirst` ; aucune promesse additionnelle n'est faite.
     // ------------------------------------------------------------
     slides: [
       {
@@ -1029,9 +1030,9 @@ export const fr: Dictionary = {
       {
         eyebrow: "Voyages en famille · Rabat-Salé",
         title: "Voyagez en famille.",
-        subtitle:
-          "Partez l'esprit léger : SUV et berlines confortables pour toute la famille, siège bébé en option, livraison à l'aéroport, à l'hôtel ou à votre adresse. Dès 300 MAD / jour.",
-        trust: ["Sans carte de crédit", "Annulation gratuite jusqu'à 24 h", "Siège bébé en option", "Livraison à votre adresse"],
+        titleAccent: "Sans souci.",
+        subtitle: "Dès 300 MAD / jour · Sans carte de crédit.",
+        trust: ["Sans carte de crédit", "Livraison aéroport"],
       },
     ],
     immersive: {
@@ -2080,6 +2081,7 @@ export const ar: Dictionary = {
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
     slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",
+    slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     comingSoon: {
       kicker: "وصول جديد هذا الشتاء",
       title: "قريباً",
@@ -2089,7 +2091,7 @@ export const ar: Dictionary = {
       alt: "سيارة BMW X5 سوداء على طريق مكسو بالثلج، مصابيحها مضاءة",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
-    // المشهد 02 — السيارة الحمراء في الاستوديو: فخامة السيارات.
+    // المشهد 02 — رحلة عائلية على الساحل بسيارة حمراء.
     slides: [
       {
         eyebrow: "تأجير السيارات · الرباط سلا",
@@ -2100,10 +2102,10 @@ export const ar: Dictionary = {
       },
       {
         eyebrow: "رحلات عائلية · الرباط سلا",
-        title: "سافروا مع عائلتكم، بكل راحة بال.",
-        subtitle:
-          "سيارات دفع رباعي وسيدان مريحة لكل أفراد العائلة، مع مقعد أطفال اختياري، وتوصيل إلى المطار أو الفندق أو عنوانك. ابتداءً من 300 درهم / يوم.",
-        trust: ["بدون بطاقة ائتمان", "إلغاء مجاني حتى 24 ساعة", "مقعد أطفال اختياري", "توصيل إلى عنوانك"],
+        title: "سافروا مع عائلتكم.",
+        titleAccent: "بلا قلق.",
+        subtitle: "ابتداءً من 300 درهم / يوم · بدون بطاقة ائتمان.",
+        trust: ["بدون بطاقة ائتمان", "توصيل إلى المطار"],
       },
     ],
     immersive: {

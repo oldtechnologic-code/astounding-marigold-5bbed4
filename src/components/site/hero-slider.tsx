@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { getImageProps } from "next/image";
 import { preload } from "react-dom";
 import {
   useCallback,
   useEffect,
-  useMemo,
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
@@ -19,14 +17,12 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //   01 — voiture rouge : SUV Mercedes-AMG GTS en studio (≥ 640 px) /
 //        SUV Genesis rouge, route de montagne au coucher du soleil,
 //        en portrait (< 640 px), voir HERO1_SRCSET / HERO1_MOBILE_SRC ;
-//   02 — famille sur la plage (photo fournie par le client) ;
+//   02 — voyage en famille, voiture rouge au bord de la mer (hero-slide-2.webp) ;
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
 import { HeroProgress } from "./hero-progress";
 import "./hero-mobile-refinement.css";
-import bg02Mobile from "@public/hero-famille-mobile.webp";
-import bg02Desktop from "@public/hero-famille-wide.webp";
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
@@ -55,13 +51,9 @@ const HERO1_SRCSET = [
 const SLIDES = [
   {
     key: "famille",
-    mobile: bg02Mobile,
-    desktop: bg02Desktop,
-    // Mobile : le titre occupe le haut (ciel), la famille reste libre.
-    position: "object-[50%_100%] lg:object-[42%_50%]",
-    alt: "Une famille joue sur une plage : le père soulève sa fille, la mère ouvre les bras, à côté d'un SUV blanc",
-    altAr: "عائلة تلهو على الشاطئ: الأب يرفع ابنته والأم تفتح ذراعيها بجانب سيارة دفع رباعي بيضاء",
-    altEn: "A family playing on a beach: the father lifts his daughter, the mother opens her arms, next to a white SUV",
+    src: "/hero-slide-2.webp",
+    width: 864,
+    height: 1536,
   },
 ] as const;
 
@@ -86,19 +78,6 @@ const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").re
 
 const SLIDE_KEYS = [HERO1_KEY, ...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
 const SLIDE_COUNT = SLIDE_KEYS.length;
-
-/** Art direction : un seul fichier téléchargé selon le format (portrait / paysage). */
-function sources(index: number) {
-  const slide = SLIDES[index];
-  const common = { alt: slide.alt, sizes: "100vw", quality: 74 };
-  const desktop = getImageProps({ ...common, src: slide.desktop });
-  const mobile = getImageProps({ ...common, src: slide.mobile });
-  return {
-    desktop: desktop.props.srcSet,
-    mobile: mobile.props.srcSet,
-    fallback: mobile.props.src,
-  };
-}
 
 /**
  * Diaporama du héros : un hook, un intervalle, aucune librairie.
@@ -187,12 +166,12 @@ function useHero1Preload() {
 
 export function HeroSlider() {
   useHero1Preload();
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   const { index, mounted, select, setPaused, reduced, running } = useHeroSlideshow(SLIDE_COUNT);
   const comingSoon = index === COMING_SOON_INDEX;
+  const familySlide = index === 1;
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
-  const plates = useMemo(() => SLIDES.map((_, i) => sources(i)), []);
   const firstSlide = index === 0;
 
   /* Même défilement fluide que l'ancien héros : l'ancre reste un vrai lien. */
@@ -212,6 +191,7 @@ export function HeroSlider() {
       className="hero-slider relative isolate overflow-hidden bg-[#1a1416] text-white"
       data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
+      data-family-slide={familySlide ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -249,26 +229,21 @@ export function HeroSlider() {
           return (
             <div
               key={slide.key}
-              className="hero-slider__slide"
+              className="hero-slider__slide hero-slide--2"
               data-active={active ? "true" : "false"}
               aria-hidden={active ? undefined : "true"}
             >
-              <picture>
-                <source media="(min-width: 1024px)" srcSet={plates[si].desktop} sizes="100vw" />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={plates[si].fallback}
-                  srcSet={plates[si].mobile}
-                  sizes="100vw"
-                  alt={locale === "ar" ? slide.altAr : locale === "en" ? slide.altEn : slide.alt}
-                  width={896}
-                  height={1200}
-                  decoding="async"
-                  loading="lazy"
-                  fetchPriority="low"
-                  className={`absolute inset-0 h-full w-full object-cover ${slide.position}`}
-                />
-              </picture>
+              {/* eslint-disable-next-line @next/next/no-img-element -- fichier hero WebP fourni, déjà optimisé */}
+              <img
+                src={slide.src}
+                alt={t.hero.slide2Alt}
+                width={slide.width}
+                height={slide.height}
+                decoding="async"
+                loading="lazy"
+                fetchPriority="low"
+                className="absolute inset-0 h-full w-full object-cover"
+              />
             </div>
           );
         })}
@@ -306,7 +281,7 @@ export function HeroSlider() {
       {/* Visuel 01 : pas de voile global, seulement un dégradé léger hors voiture. */}
       <div className="hero-s1__shade" aria-hidden="true" />
 
-      <RentalHeroContent firstSlide={firstSlide} inactive={comingSoon} onReserve={scrollToBooking} whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`} />
+      <RentalHeroContent firstSlide={firstSlide} familySlide={familySlide} inactive={comingSoon} onReserve={scrollToBooking} whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`} />
 
       {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
           texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
