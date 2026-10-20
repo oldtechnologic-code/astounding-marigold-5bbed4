@@ -71,7 +71,6 @@ import {
   Zap,
 } from "lucide-react";
 import { advantages } from "@/lib/content";
-import { FleetSearchForm } from "@/components/site/fleet-search";
 import { PickupSelector } from "@/components/site/pickup-selector";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -235,7 +234,6 @@ export function Hero() {
 // la carte s'en détache par son ombre et son filet de 1 px.
 // ============================================================
 export function QuickBooking() {
-  const { t } = useI18n();
   return (
     <section className="reservation-section relative [--overlap:3rem] lg:[--overlap:4.25rem]">
       {/* Fond de page (var(--color-background)) à partir du pied du héros —
@@ -246,17 +244,12 @@ export function QuickBooking() {
         aria-hidden="true"
       />
 
-      {/* Ancre et chevauchement du héros inchangés. */}
-      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-[14px] pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      {/* Ancre et chevauchement du héros inchangés. Marges latérales de
+          16 px sur téléphone : la carte « ticket » est portée par BookingCard
+          (en-tête, étapes, carte blanche, réassurance sous la carte). */}
+      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-4 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <BookingCard />
-        </Reveal>
-
-        <Reveal delay={120} variant="line">
-          <p className="reservation-reassurance">
-            {t.booking.onboarding.reassurance[0]}<br />
-            {t.booking.onboarding.reassurance[1]}
-          </p>
         </Reveal>
       </div>
     </section>

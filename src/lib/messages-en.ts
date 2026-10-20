@@ -699,6 +699,10 @@ export const en: Dictionary = {
         dateOrder: "The return date must be after the pick-up date.",
         timeOrder: "The return time must be after the pick-up time.",
       },
+      tripSwitchLabel: "Trip type",
+      tripSwitchSame: "Return to the same location",
+      tripSwitchOneWay: "One-way",
+      swapLocations: "Swap pick-up and return locations",
     },
     wizard: {
       locations: "Locations",

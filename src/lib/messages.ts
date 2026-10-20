@@ -650,6 +650,12 @@ export interface Dictionary {
       reassurance: [string, string];
       confirmed: string;
       errors: Record<string, string>;
+      /** Commutateur « type de trajet » — UI dérivée de pickup/dropoff, aucun champ envoyé. */
+      tripSwitchLabel: string;
+      tripSwitchSame: string;
+      tripSwitchOneWay: string;
+      /** aria-label du bouton d'inversion prise en charge ↔ restitution. */
+      swapLocations: string;
     };
     wizard: {
       locations: string;
@@ -1646,6 +1652,10 @@ export const fr: Dictionary = {
         dateOrder: "La date de restitution doit être après la date de prise en charge.",
         timeOrder: "L’heure de restitution doit être après l’heure de prise en charge.",
       },
+      tripSwitchLabel: "Type de trajet",
+      tripSwitchSame: "Retour au même lieu",
+      tripSwitchOneWay: "Aller simple",
+      swapLocations: "Inverser les lieux de prise en charge et de restitution",
     },
     wizard: {
       locations: "Lieux",
@@ -2700,6 +2710,10 @@ export const ar: Dictionary = {
         dateOrder: "يجب أن يكون تاريخ الإرجاع بعد تاريخ الاستلام.",
         timeOrder: "يجب أن يكون وقت الإرجاع بعد وقت الاستلام.",
       },
+      tripSwitchLabel: "نوع الرحلة",
+      tripSwitchSame: "العودة إلى نفس المكان",
+      tripSwitchOneWay: "اتجاه واحد",
+      swapLocations: "تبديل مكان الاستلام والإعادة",
     },
     wizard: {
       locations: "الأماكن",

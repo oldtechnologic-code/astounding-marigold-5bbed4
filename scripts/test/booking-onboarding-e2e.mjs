@@ -33,8 +33,29 @@ try {
       const targets = await page.$$eval(`${root} form button`, elements => elements.map(el => ({ h: el.getBoundingClientRect().height, w: el.getBoundingClientRect().width })));
       assert.ok(targets.every(({ h, w }) => h >= 44 && w >= 44), '44px minimum touch targets');
     };
+    // Carte « ticket » : séparateur à encoches (demi-cercles CSS) et
+    // réassurance sous la carte blanche, sur le bloc noir.
+    const checkTicket = async () => {
+      const ticket = await page.evaluate(() => {
+        const card = document.querySelector('.booking-onboarding__ticket');
+        const perf = document.querySelector('.booking-onboarding__perf');
+        const reassurance = document.querySelector('.reservation-reassurance');
+        const notch = getComputedStyle(perf, '::before');
+        return {
+          card: card ? getComputedStyle(card).backgroundColor : null,
+          notches: notch.borderRadius === '50%' && parseFloat(notch.width) > 10,
+          notchColor: notch.backgroundColor,
+          reassuranceUnderCard: !!reassurance && reassurance.getBoundingClientRect().top >= card.getBoundingClientRect().bottom - 1,
+        };
+      });
+      assert.equal(ticket.card, 'rgb(255, 255, 255)', 'white inner ticket card');
+      assert.equal(ticket.notches, true, 'CSS semicircular notches on the separator');
+      assert.equal(ticket.notchColor, 'rgb(10, 10, 10)', 'notches in the black block colour');
+      assert.equal(ticket.reassuranceUnderCard, true, 'reassurance lines sit under the card');
+    };
     const screenshot = async step => {
       await checkLayout();
+      await checkTicket();
       await (await page.$(root)).screenshot({ path: `design-proofs/booking/${width}-${rtl ? 'ar' : 'fr'}-${step}.png` });
     };
     assert.equal(await page.$(back), null, 'no back button on first step');
@@ -43,24 +64,22 @@ try {
     await screenshot(1);
     const surfaces = await page.evaluate(() => ({
       card: getComputedStyle(document.querySelector('#reservation')).backgroundColor,
-      cardBorder: getComputedStyle(document.querySelector('#reservation')).border,
+      cardBorder: getComputedStyle(document.querySelector('#reservation')).borderWidth,
       cardShadow: getComputedStyle(document.querySelector('#reservation')).boxShadow,
       underCard: (({ backgroundImage, backgroundColor }) => ({ backgroundImage, backgroundColor }))(getComputedStyle(document.querySelector('.reservation-section__background'))),
       page: getComputedStyle(document.querySelector('.fleet-section')).backgroundColor,
       live: (({ borderStyle, backgroundColor, color }) => ({ borderStyle, backgroundColor, color }))(getComputedStyle(document.querySelector('.reservation-widget__live'))),
       dot: (({ width, backgroundColor, boxShadow, animationName }) => ({ width, backgroundColor, boxShadow, animationName }))(getComputedStyle(document.querySelector('.reservation-widget__live > span'))),
-      showroom: getComputedStyle(document.querySelector('.showroom')).backgroundColor,
       width: document.querySelector('#reservation').getBoundingClientRect().width,
       height: document.querySelector('#reservation').getBoundingClientRect().height,
       headerHeight: document.querySelector('.reservation-widget__header').getBoundingClientRect().height,
       dots: [...document.querySelectorAll('.booking-onboarding__step-dot')].map(el => el.getBoundingClientRect().width),
     }));
-    assert.equal(surfaces.card, 'rgb(239, 239, 239)');
-    assert.equal(surfaces.card, surfaces.showroom, 'card uses unchanged Showroom background');
+    assert.equal(surfaces.card, 'rgb(10, 10, 10)', 'charter black ticket block');
     // Under the card: the site's single white (same token as the next sections), no gradient.
     assert.equal(surfaces.underCard.backgroundImage, 'none');
     assert.equal(surfaces.underCard.backgroundColor, surfaces.page, 'background under the card = « Notre flotte » background');
-    assert.equal(surfaces.cardBorder, '1px solid rgb(236, 237, 239)');
+    assert.equal(surfaces.cardBorder, '0px');
     assert.equal(surfaces.cardShadow, 'rgba(0, 0, 0, 0.12) 0px 20px 50px 0px');
     // « Disponibilité en temps réel » : only the dot is green (reduced motion → halo at rest).
     assert.equal(surfaces.live.borderStyle, 'none');
@@ -72,8 +91,8 @@ try {
     assert.equal(surfaces.dot.animationName, 'none', 'reduced motion disables the halo pulse');
     assert.deepEqual(surfaces.dots, [30, 30, 30]);
     if (width === 390) {
-      assert.equal(surfaces.width, 362, '14px mobile gutters');
-      assert.ok(surfaces.height <= 570, `compact mobile card: ${surfaces.height}px`);
+      assert.equal(surfaces.width, 358, '16px mobile gutters');
+      assert.ok(surfaces.height <= 900, `ticket block + card + reassurance: ${surfaces.height}px`);
       assert.ok(surfaces.headerHeight < 65, 'header fits on one line');
     }
     const initial = await page.$eval('#hero-pickup-value', el => el.textContent);
@@ -103,11 +122,23 @@ try {
     await page.click('#hero-dropoff');
     await page.click('#hero-dropoff-option-0');
     assert.equal(await page.$('.booking-onboarding__note'), null, 'same place hides one-way notice');
+    assert.equal(await page.$('#hero-dropoff'), null, 'same place hides the return field');
+    assert.equal(await page.$('.booking-onboarding__swap-btn'), null, 'no swap while the return is hidden');
     // Same-location coupling must still follow a pickup change.
     await page.click('#hero-pickup');
     await page.keyboard.press('Home');
     await page.keyboard.press('Enter');
     assert.equal(await page.$('.booking-onboarding__note'), null);
+    // Trip switch derives from pickup/dropoff: « Aller simple » shows the
+    // return field and the agency notice again.
+    await page.click('#hero-trip-type button:nth-child(2)');
+    await page.waitForSelector('#hero-dropoff');
+    assert.equal(await page.$eval('#hero-trip-type button:nth-child(2)', el => el.getAttribute('aria-checked')), 'true', 'switch follows the derived state');
+    assert.ok(await page.$('.booking-onboarding__note'), 'one-way restores the agency notice');
+    // Swap button exchanges the two locations through the existing setters.
+    const beforeSwap = await page.evaluate(() => [document.querySelector('#hero-pickup-value').textContent, document.querySelector('#hero-dropoff-value').textContent]);
+    await page.click('.booking-onboarding__swap-btn');
+    assert.deepEqual(await page.evaluate(() => [document.querySelector('#hero-pickup-value').textContent, document.querySelector('#hero-dropoff-value').textContent]), [beforeSwap[1], beforeSwap[0]], 'swap exchanges pick-up and return');
     await page.click('#hero-dropoff');
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');

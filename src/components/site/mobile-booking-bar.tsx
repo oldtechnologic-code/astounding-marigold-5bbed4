@@ -17,8 +17,9 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * voir premium.css (préfixe `mbp`). « Réserver » conduit au formulaire
  * existant (carte `#reservation`) par le même défilement que le héros.
  * Cachée à partir de 640 px (`sm:hidden`) : le bureau est inchangé.
- * Elle s'efface aussi quand le pied de page OU le bloc prix +
- * « Réserver » de « Notre flotte » est à l'écran : un seul
+ * Elle s'efface aussi quand le pied de page, le bloc prix + « Réserver »
+ * de « Notre flotte », la carte recommandée OU le bouton / la
+ * réassurance du bloc de réservation est à l'écran : un seul
  * « Réserver » visible à la fois. Un IntersectionObserver par bloc,
  * aucun écouteur de défilement.
  */
@@ -36,6 +37,10 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
    *  pilule s'efface donc aussi. La carte n'existe qu'après le clic sur
    *  « Voir ma recommandation » : un MutationObserver la rattache. */
   const [advisorCtaVisible, setAdvisorCtaVisible] = useState(false);
+  /** Vrai quand le bouton principal ou les lignes de réassurance du bloc
+   *  de réservation sont à l'écran : la pilule les recouvrirait (elle est
+   *  fixée en bas), elle s'efface selon la règle déjà en place. */
+  const [bookingCtaVisible, setBookingCtaVisible] = useState(false);
   useEffect(() => setMounted(true), []);
 
   // Le pied de page réserve la hauteur de la pilule : la classe est posée
@@ -114,6 +119,29 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
     };
   }, [mounted]);
 
+  // Même règle pour le bouton principal et les lignes de réassurance du
+  // bloc de réservation (marqués `data-booking-cta`) : dès qu'ils entrent
+  // dans l'écran, la pilule s'efface — un seul geste de réservation à la
+  // fois, et jamais recouvert par la barre.
+  useEffect(() => {
+    if (!mounted || typeof IntersectionObserver === "undefined") return;
+    const zones = Array.from(document.querySelectorAll<HTMLElement>("[data-booking-cta]"));
+    if (zones.length === 0) return;
+    const visible = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        }
+        setBookingCtaVisible(visible.size > 0);
+      },
+      { threshold: 0.25 },
+    );
+    zones.forEach((zone) => observer.observe(zone));
+    return () => observer.disconnect();
+  }, [mounted]);
+
   const raw = phone || FALLBACK_PHONE;
   const digits = raw.replace(/[^0-9]/g, "");
   const telHref = `tel:+${digits.replace(/^\+/, "")}`;
@@ -135,7 +163,7 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   /* Un seul « Réserver » à l'écran : la pilule s'efface devant le bloc du
      carrousel comme devant le pied de page. `inert` retire ses liens de
      l'ordre de tabulation pendant qu'elle est invisible. */
-  const hidden = footerVisible || fleetCtaVisible || advisorCtaVisible;
+  const hidden = footerVisible || fleetCtaVisible || advisorCtaVisible || bookingCtaVisible;
 
   return createPortal(
     <div
