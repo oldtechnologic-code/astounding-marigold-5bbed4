@@ -84,6 +84,18 @@ const TOKENS = {
   violet: "#54508a",
   "violet-bg": "#efeff6",
   white: "#ffffff",
+
+  // Lime de l'indicateur d'étapes (globals.css `:root`) — réservé aux
+  // pastilles « Lieux / Dates / Vos infos » de la page de réservation.
+  // `accent-lime-edge` est le contour rgba(0,0,0,0.85) POSÉ sur le blanc
+  // du bandeau sticky (38/255 = #262626) : c'est cette valeur réelle qui
+  // dessine le cercle. `accent-lime-line` est le filet des pas parcourus,
+  // color-mix(lime 52 %, encre 48 %) = #738905.
+  "accent-lime": "#D4FF00",
+  "accent-lime-ink": "#0a0a0a",
+  "accent-lime-edge": "#262626",
+  "accent-lime-line": "#738905",
+  "step-idle-edge": "#cccccc", // rgba(0,0,0,0.2) posé sur blanc — décoratif, non testé
 };
 
 /** paires [texte, fond, seuil, usage] */
@@ -159,6 +171,23 @@ const PAIRS = [
   ["gold-deep", "gold-soft", 4.5, "texte or sur encart champagne"],
   ["gold-lift", "ink", 4.5, "accent or sur encre"],
   ["gold-lift", "charcoal", 4.5, "accent or sur carte d'encre"],
+
+  // ------------------------------------------------------------------
+  // Indicateur d'étapes de la page de réservation — pastilles lime
+  // (`--accent-lime` et dérivés, globals.css). Le lime PUR (#D4FF00) sur
+  // le blanc du bandeau sticky ne fait que 1,16:1 : il n'est donc jamais
+  // testé comme couleur autonome et ne porte aucun texte. Ce qui identifie
+  // la pastille au sens de WCAG 1.4.11, c'est son contour d'encre de 1 px
+  // (`--accent-lime-edge`), et le filet des pas parcourus passe par la
+  // nuance assombrie `--accent-lime-line` (le lime pur à 1 px serait
+  // invisible). Le gris de la bordure des pas à venir
+  // (`--step-idle-edge`, rgba(0,0,0,0.2)) est décoratif : la pastille est
+  // déjà identifiée par son numéro et son libellé gris, testés ci-dessous.
+  ["accent-lime-ink", "accent-lime", 4.5, "stepper : numéro / coche noire sur pastille lime"],
+  ["accent-lime-edge", "background", 3, "stepper : contour 1 px de la pastille lime sur bandeau blanc"],
+  ["accent-lime-line", "background", 3, "stepper : filet des étapes parcourues sur bandeau blanc"],
+  ["ink", "background", 4.5, "stepper : libellé de l'étape active (encre, gras) sur blanc"],
+  ["text-muted-on-light", "background", 4.5, "stepper : numéro / libellé des étapes à venir sur blanc"],
 
   // ------------------------------------------------------------------
   // Boutons (lot B) — variante PRINCIPALE : encre pleine + texte blanc,

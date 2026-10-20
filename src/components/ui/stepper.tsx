@@ -6,13 +6,20 @@ import { cn } from "@/lib/utils";
 /**
  * INDICATEUR D'ÉTAPES — le seul numéroteur du formulaire.
  *
- * Deux règles non négociables :
+ * Trois règles non négociables :
  *  1. Aucune pastille numérotée ne double cet indicateur à côté d'un
  *     libellé de champ (elles entraient en contradiction avec lui).
  *  2. Jamais de débordement horizontal : la grille partage la largeur
  *     disponible en colonnes égales (`minmax(0, 1fr)`), les libellés
  *     sont centrés et passent sur deux lignes dès 320 px. Le dernier
  *     libellé ne peut plus être rogné.
+ *  3. AUCUNE couleur n'est écrite ici. Ce composant pose la structure,
+ *     les tailles, les cibles tactiles (≥ 44 px) et des noms d'états
+ *     (`arc-step-dot--active/--done/--todo`, `arc-step-track--*`,
+ *     `arc-step-label--active`) ; la palette lime de l'indicateur vit
+ *     dans `globals.css` avec ses jetons (`--accent-lime` et dérivés).
+ *     Ni la navigation, ni `aria-current="step"`, ni l'ordre des pas ne
+ *     dépendent de ces couleurs.
  */
 export type WizardStep = {
   /** Libellé court — il peut passer sur deux lignes en mobile. */
@@ -63,13 +70,11 @@ export function Stepper({
         const dot = (
           <span
             className={cn(
-              "flex shrink-0 items-center justify-center rounded-full font-medium transition-colors duration-300",
+              /* Couleurs et transitions : `.arc-step-dot*` (globals.css) —
+                 aucune valeur de couleur n'est posée ici. */
+              "arc-step-dot flex shrink-0 items-center justify-center rounded-full",
               compact ? "h-5 w-5 text-xs sm:h-7 sm:w-7 sm:text-xs lg:h-9 lg:w-9 lg:text-[13px]" : "h-7 w-7 text-xs sm:h-7 sm:w-7 lg:h-9 lg:w-9 lg:text-[13px]",
-              active
-                ? "arc-step-dot--active bg-ink text-white shadow-[0_1px_3px_rgba(10,10,10,0.35)]"
-                : done
-                  ? "border border-ink/40 bg-surface-muted text-ink"
-                  : "border border-border-strong bg-surface text-foreground-faint",
+              active ? "arc-step-dot--active" : done ? "arc-step-dot--done" : "arc-step-dot--todo",
             )}
             aria-hidden="true"
           >
@@ -82,8 +87,8 @@ export function Stepper({
             <div className="flex w-full items-center">
               <span
                 className={cn(
-                  "h-px flex-1 transition-colors duration-500",
-                  i === 0 ? "opacity-0" : done || active ? "bg-ink/35" : "bg-border-strong",
+                  "arc-step-track h-px flex-1",
+                  i === 0 ? "arc-step-track--hidden" : done || active ? "arc-step-track--done" : "arc-step-track--todo",
                 )}
                 aria-hidden="true"
               />
@@ -103,16 +108,16 @@ export function Stepper({
               )}
               <span
                 className={cn(
-                  "h-px flex-1 transition-colors duration-500",
-                  i === last ? "opacity-0" : done ? "bg-ink/35" : "bg-border-strong",
+                  "arc-step-track h-px flex-1",
+                  i === last ? "arc-step-track--hidden" : done ? "arc-step-track--done" : "arc-step-track--todo",
                 )}
                 aria-hidden="true"
               />
             </div>
             <span
               className={cn(
-                "w-full text-center text-xs font-medium uppercase leading-[1.15] tracking-[0.04em] whitespace-nowrap sm:text-xs sm:tracking-[0.08em] lg:text-[13px] lg:leading-[1.3]",
-                active ? "text-foreground" : done ? "text-foreground-soft" : "text-foreground-faint",
+                "arc-step-label w-full text-center text-xs uppercase leading-[1.15] tracking-[0.04em] whitespace-nowrap sm:text-xs sm:tracking-[0.08em] lg:text-[13px] lg:leading-[1.3]",
+                active && "arc-step-label--active",
               )}
             >
               {step.label}
