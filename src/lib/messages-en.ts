@@ -63,6 +63,7 @@ export const en: Dictionary = {
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
     slide1Alt: "Red Genesis SUV on a desert mountain road",
+    slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
     comingSoon: {
       kicker: "New arrivals this winter",
       title: "Coming soon",
@@ -82,9 +83,9 @@ export const en: Dictionary = {
       {
         eyebrow: "Family trips · Rabat-Salé",
         title: "Travel as a family.",
-        subtitle:
-          "Set off with peace of mind: comfortable SUVs and saloons for the whole family, baby seat on request, delivery to the airport, your hotel or your address. From 300 MAD / day.",
-        trust: ["No credit card required", "Free cancellation up to 24 h", "Baby seat on request", "Delivery to your address"],
+        titleAccent: "Worry-free.",
+        subtitle: "From 300 MAD / day · No credit card required.",
+        trust: ["No credit card required", "Airport delivery"],
       },
     ],
     immersive: {

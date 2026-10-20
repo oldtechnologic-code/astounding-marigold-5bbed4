@@ -477,6 +477,63 @@ footer a:hover { color: var(--color-ink); }
   /* Colonne de texte ≈ 46 % de la largeur (titre, sous-titre, boutons). */
   .hero-slider__content:not(.hero-cs) > * { max-inline-size: min(100%, 46vw); }
 }
+/* Visuel 02 — nouvelle photo famille, cadrée pour garder les visages dans le cadre. */
+.hero-slider[data-family-slide="true"] .hero-slider__overlay { opacity: 0; }
+.hero-slide--2::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(8, 8, 10, 0.75) 0%, rgba(8, 8, 10, 0.4) 25%, transparent 46%),
+    linear-gradient(0deg, rgba(8, 8, 10, 0.92) 0%, rgba(8, 8, 10, 0.6) 24%, transparent 46%);
+}
+.hero-slide--2 img {
+  object-fit: cover;
+  object-position: 50% 100%;
+  /* Shift only 2°: the sunset already warms the red versus slide 1. */
+  filter: saturate(1.05) contrast(1.05) hue-rotate(-2deg);
+}
+.hero-slider__content.rental-hero--slide2 .hero-slider__title {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+.rental-hero--slide2 .hero-slider__title > span { display: block; }
+/* The photo's pale sunset still sits behind the headline after the requested scrim;
+   keep both lines white here rather than relying on an under-contrast red. */
+.rental-hero--slide2 .rental-hero__accent { color: var(--text-strong-on-dark, #fff); }
+.rental-hero--slide2 .rental-hero__details {
+  display: flex; flex-direction: column; gap: 8px;
+  color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+.rental-hero--slide2 .rental-hero__details p { margin: 0; }
+.rental-hero--slide2 .rental-hero__location {
+  display: flex; align-items: center; gap: 6px;
+  font-size: var(--fs-14); line-height: 1.35;
+}
+.rental-hero--slide2 .rental-hero__price-row {
+  display: flex; align-items: center; gap: 10px;
+  font-size: var(--fs-14); line-height: 1.2;
+}
+.rental-hero--slide2 .rental-hero__price-row > p {
+  display: flex; align-items: center; gap: 4px; white-space: nowrap;
+}
+.rental-hero--slide2 .rental-hero__price-row strong {
+  font-family: var(--font-display); font-size: var(--fs-24); font-weight: 400; line-height: 1;
+}
+.rental-hero--slide2 .rental-hero__divider {
+  inline-size: 1px; block-size: 20px; flex: none; background: rgb(255 255 255 / 0.4);
+}
+.rental-hero--slide2 .rental-hero__no-card { display: flex; align-items: center; gap: 5px; }
+.rental-hero--slide2 .rental-hero__whatsapp {
+  display: inline-flex; flex: none; align-items: center; justify-content: center;
+  inline-size: 52px; block-size: 52px; border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: var(--radius-pill, 999px); background: rgb(255 255 255 / 0.12); color: #fff;
+}
+.rental-hero--slide2 .rental-hero__whatsapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .hero-slide--2 img { object-position: 50% 58%; }
+  .hero-slider__content.rental-hero--slide2 > .hero-slider__title {
+    max-inline-size: min(100%, 70vw);
+  }
+}
+
 /* « Réserver » : blanc plein, texte noir, flèche conservée — sur tous les visuels. */
 .hero-slider__cta.btn-primary,
 .hero-slider__cta.btn-primary--on-dark {
