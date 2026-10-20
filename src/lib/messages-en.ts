@@ -688,7 +688,7 @@ export const en: Dictionary = {
     discountMissingDays: "Just {n} more day(s) to get 10% off",
     discountLine: "First booking discount: -10%",
     onboarding: {
-      titles: ["Where do you want to drive?", "When are you leaving?", "Your trip is ready"],
+      titles: ["Plan your rental", "When are you leaving?", "Your trip is ready"],
       subtitles: ["Choose your pick-up and return locations.", "A weekend or longer? It's up to you.", "All that's left is to find your vehicle."],
       sameLocation: "Same location",
       duration: "Rental duration",

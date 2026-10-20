@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
+  ArrowLeft,
   ArrowRight,
   ArrowUpDown,
   CalendarCheck,
@@ -421,22 +422,25 @@ export function FleetSearchForm() {
 
   return (
     <div className="booking-onboarding" dir={locale === "ar" ? "rtl" : "ltr"}>
-      {/* Indicateur d'étapes — directement sur le fond clair de la section,
-          au-dessus de la carte blanche (rond actif noir / numéro blanc,
-          ronds inactifs à contour gris / numéro gris). L'état d'avancement
-          reste porté par data-status et aria-current (inchangés). */}
-      <ol className="booking-onboarding__stepper" aria-label={t.booking.wizard.step}>
-        {WIZARD_STEPS.map((item, index) => (
-          <li key={item.label} data-status={index < step ? "done" : index === step ? "current" : "upcoming"} aria-current={index === step ? "step" : undefined}>
-            <span className="booking-onboarding__step-dot" aria-hidden="true">
-              {index + 1}
-            </span>
-            <span className="booking-onboarding__step-label">{item.label}</span>
-          </li>
-        ))}
-      </ol>
+      {/* Progression — « Étape X sur 3 » + barre de 3 px (fond #ECECEC,
+          remplissage accent). Remplace les ronds numérotés. */}
+      <div className="booking-onboarding__progress">
+        <p className="booking-onboarding__progress-label">
+          {t.booking.wizard.step} {step + 1} {t.booking.wizard.of} {WIZARD_STEPS.length}
+        </p>
+        <div
+          className="booking-onboarding__progress-bar"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={WIZARD_STEPS.length}
+          aria-valuenow={step + 1}
+          aria-valuetext={`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length}`}
+        >
+          <span style={{ inlineSize: `${((step + 1) / WIZARD_STEPS.length) * 100}%` }} />
+        </div>
+      </div>
 
-      {/* LA CARTE « TICKET » — blanche, très arrondie, ombre légère. */}
+      {/* Carte interne du formulaire (la surface est portée par le widget). */}
       <div className="booking-onboarding__ticket">
       <form
         onSubmit={handleSubmit}
@@ -445,6 +449,14 @@ export function FleetSearchForm() {
         aria-label={t.booking.title}
       >
         <div key={step} className="booking-onboarding__step">
+          {/* Étapes 2 et 3 : « Retour » en lien discret en haut de la
+              carte (aucun second bouton plein). */}
+          {step > 0 && (
+            <button type="button" className="booking-onboarding__backlink" onClick={() => goTo(step - 1)}>
+              <ArrowLeft className="rtl-flip" size={16} strokeWidth={2} aria-hidden="true" />
+              {t.booking.wizard.back}
+            </button>
+          )}
           <header className="booking-onboarding__heading">
             <h1 ref={headingRef} tabIndex={-1}>{copy.titles[step]}</h1>
             <p>{copy.subtitles[step]}</p>
@@ -618,16 +630,7 @@ export function FleetSearchForm() {
           )}
         </div>
 
-        {/* Séparateur « ticket » : ligne pointillée + deux encoches
-            semi-circulaires aux bords de la carte (pur CSS, sans image). */}
-        <div className="booking-onboarding__perf" aria-hidden="true" />
-
         <div className="booking-onboarding__actions" data-booking-cta>
-          {step > 0 && (
-            <button type="button" className="btn-secondary booking-onboarding__back" onClick={() => goTo(step - 1)}>
-              {t.booking.wizard.back}
-            </button>
-          )}
           <button
             type="submit"
             disabled={state.kind === "loading" || missingRequired}
