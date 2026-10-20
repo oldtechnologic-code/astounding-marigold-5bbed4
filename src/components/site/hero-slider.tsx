@@ -250,7 +250,7 @@ export function HeroSlider() {
         {mounted.includes(COMING_SOON_INDEX) && (
           <div
             key={COMING_SOON_KEY}
-            className="hero-slider__slide"
+            className="hero-slider__slide hero-slide--3"
             data-active={comingSoon ? "true" : "false"}
             aria-hidden={comingSoon ? undefined : "true"}
           >
@@ -269,8 +269,6 @@ export function HeroSlider() {
                 className="hero-cs__img absolute inset-0 h-full w-full object-cover"
               />
             </picture>
-            {/* Neige claire sous le texte : dégradé local, jamais sur la voiture. */}
-            <div className="hero-cs__shade" aria-hidden="true" />
           </div>
         )}
       </div>
@@ -292,7 +290,10 @@ export function HeroSlider() {
       >
         <div className="hero-cs__upper">
           <Eyebrow tone="dark" className="hero-cs__kicker">{cs.kicker}</Eyebrow>
-          <p className="hero-slider__title hero-cs__title font-display tracking-display">{cs.title}</p>
+          <p className="hero-slider__title hero-cs__title font-display tracking-display">
+            <span>{cs.title}</span>
+            <span className="hero-cs__accent">{cs.titleAccent}</span>
+          </p>
         </div>
         <div className="hero-slider__lower">
           <p className="hero-slider__sub">{cs.text}</p>

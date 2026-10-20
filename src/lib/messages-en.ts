@@ -65,12 +65,13 @@ export const en: Dictionary = {
     slide1Alt: "Red Genesis SUV on a desert mountain road",
     slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
     comingSoon: {
-      kicker: "New arrivals this winter",
+      kicker: "New · Winter 2026",
       title: "Coming soon",
-      text: "New vehicles are joining our fleet soon. Be the first to know.",
+      titleAccent: "To our fleet.",
+      text: "New vehicles on the way. Be the first to know.",
       cta: "Get notified",
       whatsappMsg: "Hello, I would like to be informed about your upcoming vehicle arrivals.",
-      alt: "Black BMW X5 on a snowy road, headlights on",
+      alt: "New SUV coming soon to the Ahmed Red Cars fleet",
     },
     slides: [
       {

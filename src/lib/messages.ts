@@ -82,6 +82,7 @@ export interface Dictionary {
     comingSoon: {
       kicker: string;
       title: string;
+      titleAccent: string;
       text: string;
       cta: string;
       /** Message prérempli du bouton WhatsApp « Être prévenu ». */
@@ -1006,12 +1007,13 @@ export const fr: Dictionary = {
     slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     comingSoon: {
-      kicker: "Nouvel arrivage cet hiver",
-      title: "Coming soon",
-      text: "De nouveaux véhicules rejoignent bientôt notre flotte. Soyez les premiers informés.",
+      kicker: "Nouveauté · Hiver 2026",
+      title: "Bientôt",
+      titleAccent: "Dans notre flotte.",
+      text: "Nouveaux véhicules en approche. Soyez les premiers informés.",
       cta: "Être prévenu",
       whatsappMsg: "Bonjour, je souhaite être informé des prochains arrivages de véhicules.",
-      alt: "BMW X5 noir sur une route enneigée, phares allumés",
+      alt: "Nouveau SUV bientôt disponible dans la flotte Ahmed Red Cars",
     },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
@@ -2083,12 +2085,13 @@ export const ar: Dictionary = {
     slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     comingSoon: {
-      kicker: "وصول جديد هذا الشتاء",
+      kicker: "جديد · شتاء 2026",
       title: "قريباً",
-      text: "سيارات جديدة تنضم قريباً إلى أسطولنا. كونوا أول من يعلم.",
+      titleAccent: "في أسطولنا.",
+      text: "مركبات جديدة في الطريق. كونوا أول من يعلم.",
       cta: "أعلموني عبر واتساب",
       whatsappMsg: "مرحباً، أرغب في أن أكون على علم بوصول السيارات الجديدة القادمة.",
-      alt: "سيارة BMW X5 سوداء على طريق مكسو بالثلج، مصابيحها مضاءة",
+      alt: "سيارة دفع رباعي جديدة ستتوفر قريباً ضمن أسطول Ahmed Red Cars",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — رحلة عائلية على الساحل بسيارة حمراء.
