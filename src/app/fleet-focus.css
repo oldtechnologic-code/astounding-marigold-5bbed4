@@ -599,18 +599,21 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 6px;
+    gap: 5px;
     margin: 0;
     padding: 0;
     list-style: none;
     pointer-events: none;
   }
+  /* Pastilles compactes (-15 à -17 %) : même position, même matière
+     (fond translucide, filet clair, icônes), seules les mesures
+     baissent pour dégager la photo du véhicule. */
   .fleet-slide__card-spec-pill {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    block-size: 28px;
-    padding-inline: 9px;
+    gap: 4px;
+    block-size: 24px;
+    padding-inline: 8px;
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 999px;
     background: rgba(0, 0, 0, 0.45);
@@ -618,7 +621,7 @@
     backdrop-filter: blur(6px);
     color: #ffffff;
     font-family: var(--font-sans);
-    font-size: 12px;
+    font-size: 10.5px;
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0;
@@ -627,8 +630,8 @@
   }
   .fleet-slide__card-spec-icon {
     flex: none;
-    inline-size: 13px;
-    block-size: 13px;
+    inline-size: 11px;
+    block-size: 11px;
     color: #ffffff;
   }
   .fleet-slide__card-spec-label {
@@ -654,16 +657,16 @@
   .fleet-slide__card-specs {
     inset-block-end: 10px;
     inset-inline-end: 9px;
-    gap: 6px;
+    gap: 4px;
   }
   .fleet-slide__card-spec-pill {
-    block-size: 26px;
-    padding-inline: 8px;
-    gap: 4px;
-    font-size: 12px;
+    block-size: 22px;
+    padding-inline: 7px;
+    gap: 3px;
+    font-size: 10px;
   }
   .fleet-slide__card-spec-icon {
-    inline-size: 12px;
-    block-size: 12px;
+    inline-size: 10px;
+    block-size: 10px;
   }
 }

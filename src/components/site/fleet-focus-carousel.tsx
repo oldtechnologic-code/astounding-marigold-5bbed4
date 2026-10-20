@@ -258,7 +258,7 @@ const FleetSlide = memo(function FleetSlide({
               <li key={key} className="fleet-slide__card-spec-pill">
                 <Icon
                   className="fleet-slide__card-spec-icon"
-                  size={13}
+                  size={11}
                   strokeWidth={2.2}
                   aria-hidden="true"
                 />
