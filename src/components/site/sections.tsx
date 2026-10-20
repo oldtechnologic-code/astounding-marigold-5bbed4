@@ -42,6 +42,7 @@ import {
   Mountain,
   CalendarCheck,
   Car,
+  ChevronDown,
   CarFront,
   Check,
   Clock,
@@ -92,6 +93,8 @@ import { TestimonialSwitcher } from "@/components/site/testimonial-switcher";
 import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuotePanel } from "@/components/site/pro-quote-panel";
+// Carte repliable partagée : carte de devis (Espace Pro) et configurateur.
+import { CollapsibleCard } from "@/components/site/collapsible-card";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
@@ -1146,6 +1149,12 @@ export function TravelAdvisorSection({
   /* La sélection n'est PROPOSÉE qu'à la demande : tant que le visiteur n'a
      pas cliqué, la section reste un configurateur, pas un catalogue. */
   const [revealed, setRevealed] = useState(false);
+  /* « Pristine » = le visiteur n'a encore rien touché : la carte repliée
+     montre alors une seule pilule « Trouver ma voiture ». Dès qu'il ouvre
+     la carte ou change un choix, le résumé + « Modifier » prennent le
+     relais — les valeurs de départ (Ville, 1–2, Économique) étant déjà des
+     choix, le résumé est de toute façon affiché dès le premier écran. */
+  const [pristine, setPristine] = useState(true);
 
   /* LES QUATRE FLÈCHES — chaque carte ouvre un outil EXISTANT de cette
      même page, sans rechargement ni nouvelle route :
@@ -1225,6 +1234,7 @@ export function TravelAdvisorSection({
 
   const choose = () => {
     setRevealed(true);
+    setPristine(false);
     /* Le résultat peut naître sous la ligne de flottaison : on l'amène
        en vue (doucement, ou instantanément si l'utilisateur préfère
        réduire les animations), puis le focus va au titre du résultat. */
@@ -1247,9 +1257,18 @@ export function TravelAdvisorSection({
     priorite: priority,
   };
   const setSelection: Record<AdvisorGroup["id"], (value: string) => void> = {
-    voyage: setTrip,
-    personnes: setPeople,
-    priorite: setPriority,
+    voyage: (value) => {
+      setTrip(value);
+      setPristine(false);
+    },
+    personnes: (value) => {
+      setPeople(value);
+      setPristine(false);
+    },
+    priorite: (value) => {
+      setPriority(value);
+      setPristine(false);
+    },
   };
 
   /* Clavier des radiogroups : une seule pastille tabulable par question
@@ -1425,96 +1444,196 @@ export function TravelAdvisorSection({
             pastille qui ne s'éclaire au rouge de la marque QUE lorsqu'elle
             est retenue. */}
         <div id="voiture-ideale" className="arc-config scroll-mt-[calc(var(--header-h)+1rem)]">
-          <div className="arc-config__intro">
-            {/* Même en-tête que « Notre flotte » et « Voiture du mois » :
-                surtitre à filet rouge et or, puis H2 de section. */}
-            <Eyebrow>{t.travelAdvisor.configEyebrow}</Eyebrow>
-            <h2 className="arc-config__title arc-section-title">{t.travelAdvisor.configTitle}</h2>
-            <p className="arc-config__lede">
-              {t.travelAdvisor.configDesc}
-            </p>
-          </div>
-
-          <div className="arc-config__groups">
-            {ADVISOR_GROUPS.map((group) => {
-              const GroupIcon = group.icon;
-              const groupData = t.travelAdvisor.groups[group.id];
-              const value = selections[group.id];
-              return (
-                <div className="arc-group" key={group.id} id={`arc-group-${group.id}`}>
-                  <div className="arc-group__head">
-                    <span className="arc-group__icon" aria-hidden="true">
-                      <GroupIcon size={14} strokeWidth={1.8} />
-                    </span>
-                    <span className="arc-group__label" id={`arc-group-${group.id}-label`}>{groupData.label}</span>
-                  </div>
-                  <div
-                    className={cn("arc-options", `arc-options--${group.id}`)}
-                    role="radiogroup"
-                    aria-labelledby={`arc-group-${group.id}-label`}
-                  >
-                    {group.choices.map((choice, index) => {
-                      const ChoiceIcon = choice.icon;
-                      const selected = choice.value === value;
-                      const choiceLabel = groupData.options[choice.value] ?? choice.value;
-                      return (
-                        <button
-                          key={choice.value}
-                          type="button"
-                          role="radio"
-                          aria-checked={selected}
-                          tabIndex={selected ? 0 : -1}
-                          className={cn("arc-option", selected && "is-selected")}
-                          onClick={() => setSelection[group.id](choice.value)}
-                          onKeyDown={(event) => moveOption(group, index, event)}
-                        >
-                          <ChoiceIcon className="arc-option__icon" size={15} strokeWidth={1.7} aria-hidden="true" />
-                          <span className="arc-option__label">{choiceLabel}</span>
-                          <Check className="arc-option__check" size={17} strokeWidth={1.8} aria-hidden="true" />
-                        </button>
-                      );
-                    })}
-                  </div>
+          {/* CARTE REPLIABLE — même composant partagé que la carte de devis
+              de l'Espace Pro (`CollapsibleCard`). Repliée : surtitre, titre,
+              sous-titre, puis le résumé « VOS CRITÈRES » et l'action. Les
+              trois groupes de choix vivent dans le panneau animé. La
+              recommandation, elle, reste HORS du panneau : elle ne doit
+              jamais disparaître quand la carte se replie. */}
+          <CollapsibleCard
+            className="arc-advisor-card"
+            openOnDesktop
+            focusOnAutoOpen={false}
+            autoOpenAnchors={["voiture-ideale", "configurateur"]}
+            autoOpenParams={["assistant", "config"]}
+            onOpenChange={(next) => {
+              if (next) setPristine(false);
+            }}
+          >
+            {({ open: configOpen, triggerProps, renderPanel }) => (
+              <>
+                <div className="arc-config__intro">
+                  {/* Même en-tête que « Notre flotte » et « Voiture du mois » :
+                      surtitre à filet rouge et or, puis H2 de section. */}
+                  <Eyebrow>{t.travelAdvisor.configEyebrow}</Eyebrow>
+                  <h2 className="arc-config__title arc-section-title">{t.travelAdvisor.configTitle}</h2>
+                  <p className="arc-config__lede">
+                    {t.travelAdvisor.configDesc}
+                  </p>
                 </div>
-              );
-            })}
-          </div>
 
-          {/* « VOS CRITÈRES » — le rappel vivant des choix, puis l'action. */}
-          <div className="arc-config__decision">
-            <p className="arc-config__kicker">{t.travelAdvisor.criteriaKicker}</p>
-            <ul className="arc-criteria">
-              {ADVISOR_GROUPS.map((group) => {
-                const groupData = t.travelAdvisor.groups[group.id];
-                const val = selections[group.id];
-                const displayVal = groupData.options[val] ?? val;
-                return (
-                  <li key={group.id}>
-                    <button
-                      type="button"
-                      className="arc-criteria__item"
-                      onClick={() => goToQuestion(group.id)}
-                    >
-                      <span className="arc-criteria__value">{displayVal}</span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-            {/* Style « premium sobre » porté par `.arc-config__cta` seul
-                (globals.css) : ce CTA ne passe volontairement PAS par
-                `.btn-primary`, dont la géométrie est celle des autres
-                boutons du site — ceux-ci restent inchangés. */}
-            <button
-              type="button"
-              className="btn-primary arc-config__cta"
-              onClick={choose}
-              aria-controls="arc-advisor-results"
-            >
-              {t.travelAdvisor.cta}
-              <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-            </button>
-          </div>
+                {/* ÉTAT REPLIÉ — résumé des critères (les valeurs de départ
+                    en font déjà partie) puis l'action. Une fois la carte
+                    ouverte, ce bloc disparaît : « VOS CRITÈRES » revit en
+                    bas du panneau, avec les pastilles modifiables. */}
+                {!configOpen && (
+                  <div className={cn("arc-collapse", pristine && "is-pristine")}>
+                    <div className="arc-collapse__summary">
+                      <p className="arc-config__kicker">{t.travelAdvisor.criteriaKicker}</p>
+                      <ul className="arc-criteria">
+                        {ADVISOR_GROUPS.map((group) => {
+                          const groupData = t.travelAdvisor.groups[group.id];
+                          const val = selections[group.id];
+                          const displayVal = groupData.options[val] ?? val;
+                          return (
+                            <li key={group.id}>
+                              <span className="arc-criteria__item arc-criteria__item--static">
+                                <span className="arc-criteria__value">{displayVal}</span>
+                              </span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </div>
+
+                    <div className="arc-collapse__actions">
+                      {pristine ? (
+                        /* Aucun choix touché : une seule pilule noire. */
+                        <button {...triggerProps} className="btn-primary arc-collapse__cta">
+                          {t.travelAdvisor.findCar}
+                          <ChevronDown
+                            className="arc-collapse__chevron"
+                            size={18}
+                            strokeWidth={2}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ) : (
+                        <>
+                          <button {...triggerProps} className="arc-collapse__modify">
+                            {t.travelAdvisor.modify}
+                            <ChevronDown
+                              className="arc-collapse__chevron"
+                              size={16}
+                              strokeWidth={2}
+                              aria-hidden="true"
+                            />
+                          </button>
+                          <button type="button" className="btn-primary arc-collapse__cta" onClick={choose}>
+                            {t.travelAdvisor.cta}
+                            <ArrowRight
+                              className="rtl-flip h-4 w-4 shrink-0"
+                              strokeWidth={2.2}
+                              aria-hidden="true"
+                            />
+                          </button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                )}
+
+                {renderPanel(
+                  <div className="arc-config__panel-body">
+                    <div className="arc-config__groups">
+                      {ADVISOR_GROUPS.map((group) => {
+                        const GroupIcon = group.icon;
+                        const groupData = t.travelAdvisor.groups[group.id];
+                        const value = selections[group.id];
+                        return (
+                          <div className="arc-group" key={group.id} id={`arc-group-${group.id}`}>
+                            <div className="arc-group__head">
+                              <span className="arc-group__icon" aria-hidden="true">
+                                <GroupIcon size={14} strokeWidth={1.8} />
+                              </span>
+                              <span className="arc-group__label" id={`arc-group-${group.id}-label`}>{groupData.label}</span>
+                            </div>
+                            <div
+                              className={cn("arc-options", `arc-options--${group.id}`)}
+                              role="radiogroup"
+                              aria-labelledby={`arc-group-${group.id}-label`}
+                            >
+                              {group.choices.map((choice, index) => {
+                                const ChoiceIcon = choice.icon;
+                                const selected = choice.value === value;
+                                const choiceLabel = groupData.options[choice.value] ?? choice.value;
+                                return (
+                                  <button
+                                    key={choice.value}
+                                    type="button"
+                                    role="radio"
+                                    aria-checked={selected}
+                                    tabIndex={selected ? 0 : -1}
+                                    className={cn("arc-option", selected && "is-selected")}
+                                    onClick={() => setSelection[group.id](choice.value)}
+                                    onKeyDown={(event) => moveOption(group, index, event)}
+                                  >
+                                    <ChoiceIcon className="arc-option__icon" size={15} strokeWidth={1.7} aria-hidden="true" />
+                                    <span className="arc-option__label">{choiceLabel}</span>
+                                    <Check className="arc-option__check" size={17} strokeWidth={1.8} aria-hidden="true" />
+                                  </button>
+                                );
+                              })}
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* « VOS CRITÈRES » — le rappel vivant des choix, puis l'action. */}
+                    <div className="arc-config__decision">
+                      <p className="arc-config__kicker">{t.travelAdvisor.criteriaKicker}</p>
+                      <ul className="arc-criteria">
+                        {ADVISOR_GROUPS.map((group) => {
+                          const groupData = t.travelAdvisor.groups[group.id];
+                          const val = selections[group.id];
+                          const displayVal = groupData.options[val] ?? val;
+                          return (
+                            <li key={group.id}>
+                              <button
+                                type="button"
+                                className="arc-criteria__item"
+                                onClick={() => goToQuestion(group.id)}
+                              >
+                                <span className="arc-criteria__value">{displayVal}</span>
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      {/* Style « premium sobre » porté par `.arc-config__cta` seul
+                          (globals.css) : ce CTA ne passe volontairement PAS par
+                          `.btn-primary`, dont la géométrie est celle des autres
+                          boutons du site — ceux-ci restent inchangés. */}
+                      <button
+                        type="button"
+                        className="btn-primary arc-config__cta"
+                        onClick={choose}
+                        aria-controls="arc-advisor-results"
+                      >
+                        {t.travelAdvisor.cta}
+                        <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    {/* Replier sans quitter la carte : le même bouton que
+                        l'ouverture, en lien discret, sous l'action. */}
+                    <div className="arc-collapse__foot">
+                      <button {...triggerProps} className="arc-collapse__close">
+                        {t.common.close}
+                        <ChevronDown
+                          className="arc-collapse__chevron is-open"
+                          size={16}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
+                      </button>
+                    </div>
+                  </div>,
+                )}
+              </>
+            )}
+          </CollapsibleCard>
 
           {/* ── CHOISIR ──────────────────────────────────────────────────
               La séparation entre « VOS CRITÈRES » (au-dessus) et

@@ -360,6 +360,10 @@ export interface Dictionary {
       };
     };
     criteriaKicker: string;
+    /** Pilule noire de la carte repliable, avant tout choix touché. */
+    findCar: string;
+    /** Action secondaire de la carte repliable (ouvre les trois questions). */
+    modify: string;
     cta: string;
     resultsLabel: string;
     fuelLabels: Record<string, string>;
@@ -1357,6 +1361,8 @@ export const fr: Dictionary = {
       },
     },
     criteriaKicker: "VOS CRITÈRES",
+    findCar: "Trouver ma voiture",
+    modify: "Modifier",
     cta: "Voir ma recommandation",
     resultsLabel: "VÉHICULES DISPONIBLES",
     fuelLabels: {
@@ -2435,6 +2441,8 @@ export const ar: Dictionary = {
       },
     },
     criteriaKicker: "معاييرك",
+    findCar: "اعثر على سيارتي",
+    modify: "تعديل",
     cta: "عرض توصيتنا",
     resultsLabel: "السيارات المتاحة",
     fuelLabels: {

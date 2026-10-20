@@ -516,25 +516,10 @@
   align-self: flex-start;
 }
 
-/* Panneau animé : la hauteur passe par grid-template-rows 0fr → 1fr
-   (aucune hauteur calculée en JS), l'opacité accompagne le mouvement. */
-.pro-quote__panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
-}
-
-.pro-quote.is-open .pro-quote__panel {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-
-.pro-quote__panel-inner {
-  min-block-size: 0;
-  overflow: hidden;
-}
-
+/* Panneau : l'animation (0fr → 1fr + opacité) est désormais portée par le
+   composant PARTAGÉ `collapsible-card.css` — le même que le configurateur
+   « Trouvez votre voiture idéale ». Le rendu est identique (mêmes 280 ms
+   et 200 ms). Ici, seule la respiration du contenu reste propre au devis. */
 .pro-quote__body {
   padding-block-start: 20px;
 }
