@@ -1,25 +1,35 @@
 "use client";
 
-import { useState } from "react";
-import { Send, CircleCheck, Loader2, TriangleAlert, Building2 } from "lucide-react";
-import { Input, Textarea, Select, FieldLabel } from "@/components/ui/input";
+import { useId, useRef, useState } from "react";
+import { CircleCheck, Loader2, TriangleAlert, ChevronDown } from "lucide-react";
+import { Input, Textarea, FieldLabel } from "@/components/ui/input";
 import { useI18n } from "@/components/site/i18n-provider";
 import { cn } from "@/lib/utils";
 
 /**
- * FORMULAIRE DE DEVIS PRO — le vrai remplacement du lien WhatsApp.
+ * FORMULAIRE DE DEVIS PRO — version « express » (puces + bloc repliable).
  *
- * Mini-formulaire INLINE de la section « Solutions Mobilité Pro » :
- * entreprise, contact, rappel, taille de flotte, durée, message.
- * L'envoi passe par /api/public/quote-pro qui transmet les informations
- * par EMAIL à l'adresse de contact de l'agence — sans stockage en base
- * (le stockage Supabase pourra être ajouté plus tard si besoin).
+ * CONTRAT SERVEUR INCHANGÉ : même endpoint (/api/public/quote-pro), mêmes
+ * noms de champs (company, contactName, phone, email, fleetSize, duration,
+ * message) et mêmes états (chargement / succès / erreur). Aucun tracking
+ * n'existait ici : rien n'a été ajouté ni retiré.
  *
- * REGISTRE : la section est une lame d'encre anthracite — les champs du
- * design system (surfaces blanches) y sont inversés via `nightField`,
- * même rayon, même focus (halo 3 px), même grammage : seule la matière
- * change, exactement comme `.icon-medal--night`.
+ * CORRESPONDANCE DES PUCES (explicite, commentée) :
+ *  · « Véhicules souhaités » → `fleetSize` attend un ENTIER (1–500) :
+ *    on envoie la BORNE BASSE de la puce choisie (1 / 2 / 4 / 10).
+ *  · « Durée estimée » → `duration` attend l'enum `short` | `1-3` | `3-12`
+ *    (contrat serveur inchangé) : les trois puces portent directement ces
+ *    valeurs, aucune traduction côté code.
  */
+
+/** Puces véhicules → entier attendu par l'API (borne basse, voir ci-dessus). */
+const FLEET_SIZE_BY_CHIP: Record<string, number> = {
+  "1": 1,
+  "2-3": 2,
+  "4-10": 4,
+  "10+": 10,
+};
+
 function renderProLabel(label: string) {
   const starIdx = label.lastIndexOf("*");
   if (starIdx === -1) return label;
@@ -32,6 +42,8 @@ function renderProLabel(label: string) {
   );
 }
 
+type Field = "company" | "contactName" | "phone" | "duration";
+
 export function ProQuoteForm() {
   const { t } = useI18n();
   const f = t.pro.form;
@@ -40,21 +52,40 @@ export function ProQuoteForm() {
   const [contactName, setContactName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
-  const [fleetSize, setFleetSize] = useState("");
+  const [fleetChip, setFleetChip] = useState("");
   const [duration, setDuration] = useState("");
   const [message, setMessage] = useState("");
+  const [optionalOpen, setOptionalOpen] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Partial<Record<Field, string>>>({});
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
 
-  // Champs exclusifs de la section Pro : fond #1A1A1A, bordure 1px #3A3A3A,
-  // rayon 10px, hauteur 52px, texte blanc, placeholder #8A8A8A, focus or.
-  const nightField = "pro-field";
-  const nightLabel = "pro-field-label";
+  const optionalId = useId();
+  const formRef = useRef<HTMLFormElement>(null);
+
+  const validate = (): Partial<Record<Field, string>> => {
+    const next: Partial<Record<Field, string>> = {};
+    if (company.trim().length < 2) next.company = f.errorRequired;
+    if (contactName.trim().length < 2) next.contactName = f.errorRequired;
+    if (phone.replace(/[^0-9]/g, "").length < 6) next.phone = f.errorPhone;
+    if (!duration) next.duration = f.errorRequired;
+    return next;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
+    const invalid = validate();
+    setFieldErrors(invalid);
+    const firstInvalid = (["company", "contactName", "phone", "duration"] as Field[]).find((k) => invalid[k]);
+    if (firstInvalid) {
+      // Focus (et défilement) sur le premier champ invalide, sous les barres fixes.
+      const el = formRef.current?.querySelector<HTMLElement>(`[data-field="${firstInvalid}"]`);
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return;
+    }
     setLoading(true);
     try {
       const res = await fetch("/api/public/quote-pro", {
@@ -65,7 +96,7 @@ export function ProQuoteForm() {
           contactName,
           phone,
           email,
-          fleetSize,
+          fleetSize: fleetChip ? String(FLEET_SIZE_BY_CHIP[fleetChip] ?? "") : "",
           duration,
           message,
         }),
@@ -86,7 +117,7 @@ export function ProQuoteForm() {
     return (
       <div
         role="status"
-        className="flex flex-col items-center border border-[#2A2A2A] bg-[#1A1A1A] px-6 py-12 text-center"
+        className="flex flex-col items-center border border-[#2A2A2D] bg-[#161617] px-6 py-12 text-center"
       >
         <CircleCheck className="h-10 w-10 text-gold" strokeWidth={1.8} />
         <h3 className="mt-4 font-heading text-lg font-medium tracking-heading text-white">
@@ -99,72 +130,145 @@ export function ProQuoteForm() {
     );
   }
 
+  const errorFor = (field: Field) => fieldErrors[field];
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4 lg:space-y-5">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-x-5 lg:gap-y-4">
-        <div className="sm:col-span-2">
-          <FieldLabel htmlFor="pro-company" className={nightLabel}>
-            {renderProLabel(f.company)}
-          </FieldLabel>
-          <div className="relative">
-            <Building2
-              className="pointer-events-none absolute start-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8A8A8A]"
-              strokeWidth={1.8}
-              aria-hidden="true"
-            />
-            <Input
-              id="pro-company"
-              value={company}
-              onChange={(e) => setCompany(e.target.value)}
-              required
-              minLength={2}
-              maxLength={160}
-              placeholder={f.companyPh}
-              autoComplete="organization"
-              className={cn(nightField, "ps-10 lg:ps-11")}
-            />
-          </div>
-        </div>
+    <form ref={formRef} onSubmit={handleSubmit} noValidate className="pro-form">
+      <div className="pro-form__field">
+        <FieldLabel htmlFor="pro-company" className="pro-field-label">
+          {renderProLabel(f.company)}
+        </FieldLabel>
+        <Input
+          id="pro-company"
+          data-field="company"
+          value={company}
+          onChange={(e) => setCompany(e.target.value)}
+          maxLength={160}
+          placeholder={f.companyPh}
+          autoComplete="organization"
+          aria-required="true"
+          aria-invalid={Boolean(errorFor("company"))}
+          aria-describedby={errorFor("company") ? "pro-company-error" : undefined}
+          className="pro-field"
+        />
+        {errorFor("company") && (
+          <p id="pro-company-error" className="pro-form__error">{errorFor("company")}</p>
+        )}
+      </div>
 
-        <div className="sm:col-span-2">
-          <FieldLabel htmlFor="pro-contact" className={nightLabel}>
-            {renderProLabel(f.contactName)}
-          </FieldLabel>
-          <Input
-            id="pro-contact"
-            value={contactName}
-            onChange={(e) => setContactName(e.target.value)}
-            required
-            minLength={2}
-            maxLength={160}
-            placeholder={f.contactNamePh}
-            autoComplete="name"
-            className={nightField}
-          />
-        </div>
+      <div className="pro-form__field">
+        <FieldLabel htmlFor="pro-contact" className="pro-field-label">
+          {renderProLabel(f.contactName)}
+        </FieldLabel>
+        <Input
+          id="pro-contact"
+          data-field="contactName"
+          value={contactName}
+          onChange={(e) => setContactName(e.target.value)}
+          maxLength={160}
+          placeholder={f.contactNamePh}
+          autoComplete="name"
+          aria-required="true"
+          aria-invalid={Boolean(errorFor("contactName"))}
+          aria-describedby={errorFor("contactName") ? "pro-contact-error" : undefined}
+          className="pro-field"
+        />
+        {errorFor("contactName") && (
+          <p id="pro-contact-error" className="pro-form__error">{errorFor("contactName")}</p>
+        )}
+      </div>
 
-        <div>
-          <FieldLabel htmlFor="pro-phone" className={nightLabel}>
-            {renderProLabel(f.phone)}
-          </FieldLabel>
-          <Input
-            id="pro-phone"
-            type="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            required
-            minLength={6}
-            maxLength={40}
-            placeholder={f.phonePh}
-            autoComplete="tel"
-            dir="ltr"
-            className={nightField}
-          />
-        </div>
+      <div className="pro-form__field">
+        <FieldLabel htmlFor="pro-phone" className="pro-field-label">
+          {renderProLabel(f.phone)}
+        </FieldLabel>
+        <Input
+          id="pro-phone"
+          data-field="phone"
+          type="tel"
+          inputMode="tel"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          maxLength={40}
+          placeholder={f.phonePh}
+          autoComplete="tel"
+          dir="ltr"
+          aria-required="true"
+          aria-invalid={Boolean(errorFor("phone"))}
+          aria-describedby={errorFor("phone") ? "pro-phone-error" : undefined}
+          className={cn("pro-field", "tnum")}
+        />
+        {errorFor("phone") && (
+          <p id="pro-phone-error" className="pro-form__error">{errorFor("phone")}</p>
+        )}
+      </div>
 
-        <div>
-          <FieldLabel htmlFor="pro-email" className={nightLabel}>
-            {renderProLabel(f.email)}
+      {/* PUCES — vrais radios dans un fieldset/legend, aucune présélection. */}
+      <fieldset className="pro-form__group">
+        <legend className="pro-field-label">{f.fleetSize}</legend>
+        <div className="pro-chips">
+          {f.fleetSizes.map((option) => (
+            <label key={option.value} className="pro-chip">
+              <input
+                type="radio"
+                name="pro-fleet"
+                value={option.value}
+                checked={fleetChip === option.value}
+                onChange={() => setFleetChip(option.value)}
+                className="pro-chip__input"
+              />
+              <span className="pro-chip__text">{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
+      <fieldset className="pro-form__group">
+        <legend className="pro-field-label">{renderProLabel(f.duration)}</legend>
+        <div className="pro-chips">
+          {f.durations.map((option) => (
+            <label key={option.value} className="pro-chip">
+              <input
+                type="radio"
+                name="pro-duration"
+                data-field={option.value === f.durations[0]?.value ? "duration" : undefined}
+                value={option.value}
+                checked={duration === option.value}
+                onChange={() => setDuration(option.value)}
+                aria-invalid={Boolean(errorFor("duration"))}
+                aria-describedby={errorFor("duration") ? "pro-duration-error" : undefined}
+                className="pro-chip__input"
+              />
+              <span className="pro-chip__text">{option.label}</span>
+            </label>
+          ))}
+        </div>
+        {errorFor("duration") && (
+          <p id="pro-duration-error" className="pro-form__error">{errorFor("duration")}</p>
+        )}
+      </fieldset>
+
+      {/* Bloc repliable : e-mail + message facultatifs, TOUJOURS dans le DOM. */}
+      <button
+        type="button"
+        className="pro-form__toggle"
+        aria-expanded={optionalOpen}
+        aria-controls={optionalId}
+        onClick={() => setOptionalOpen((open) => !open)}
+      >
+        <ChevronDown
+          className={cn("pro-form__toggle-icon", optionalOpen && "is-open")}
+          size={16}
+          strokeWidth={1.8}
+          aria-hidden="true"
+        />
+        {f.optionalToggle}
+      </button>
+
+      <div id={optionalId} className="pro-form__optional" hidden={!optionalOpen}>
+        <div className="pro-form__field">
+          <FieldLabel htmlFor="pro-email" className="pro-field-label">
+            {f.email}
           </FieldLabel>
           <Input
             id="pro-email"
@@ -175,90 +279,38 @@ export function ProQuoteForm() {
             placeholder={f.emailPh}
             autoComplete="email"
             dir="ltr"
-            className={nightField}
+            className="pro-field"
           />
         </div>
-
-        <div>
-          <FieldLabel htmlFor="pro-fleet" className={nightLabel}>
-            {renderProLabel(f.fleetSize)}
+        <div className="pro-form__field">
+          <FieldLabel htmlFor="pro-message" className="pro-field-label">
+            {f.message}
           </FieldLabel>
-          <Input
-            id="pro-fleet"
-            type="number"
-            min={1}
-            max={500}
-            value={fleetSize}
-            onChange={(e) => setFleetSize(e.target.value)}
-            placeholder={f.fleetSizePh}
-            inputMode="numeric"
-            dir="ltr"
-            className={cn(nightField, "tnum")}
+          <Textarea
+            id="pro-message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            maxLength={2000}
+            placeholder={f.messagePh}
+            rows={3}
+            className="pro-field"
           />
         </div>
-
-        <div>
-          <FieldLabel htmlFor="pro-duration" className={nightLabel}>
-            {renderProLabel(f.duration)}
-          </FieldLabel>
-          <Select
-            id="pro-duration"
-            className="min-w-0"
-            selectClassName={cn(nightField, "truncate lg:pe-11")}
-            value={duration}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => setDuration(e.target.value)}
-            required
-            aria-label={f.duration}
-          >
-            <option value="" disabled className="bg-[#1A1A1A] text-[#8A8A8A]">
-              {f.durationPh}
-            </option>
-            {f.durations.map((d) => (
-              <option key={d.value} value={d.value} className="bg-[#1A1A1A] text-white">
-                {d.label}
-              </option>
-            ))}
-          </Select>
-        </div>
-      </div>
-
-      <div>
-        <FieldLabel htmlFor="pro-message" className={nightLabel}>
-          {renderProLabel(f.message)}
-        </FieldLabel>
-        <Textarea
-          id="pro-message"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          maxLength={2000}
-          placeholder={f.messagePh}
-          rows={3}
-          className={cn(nightField, "min-h-[96px]")}
-        />
       </div>
 
       {error && (
-        <p
-          role="alert"
-          className="flex items-center gap-2 rounded-[10px] border border-[var(--color-gold)] bg-[#1A1A1A] px-4 py-3 text-[13px] font-medium text-white"
-        >
-          <TriangleAlert className="h-4 w-4 shrink-0 text-[var(--color-gold)]" strokeWidth={2} /> {error}
+        <p role="alert" className="pro-form__error pro-form__error--global">
+          <TriangleAlert className="h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" /> {error}
         </p>
       )}
 
-      {/* Bouton d'envoi : fond blanc, texte --color-ink, même style que le bouton principal. */}
-      <button
-        type="submit"
-        disabled={loading}
-        className="pro-btn-primary"
-      >
+      <button type="submit" disabled={loading} className="pro-btn-primary pro-btn-primary--submit">
         {loading ? (
           <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--color-ink)]" strokeWidth={2.2} />
-        ) : (
-          <Send className="h-4 w-4 shrink-0 text-[var(--color-ink)]" strokeWidth={2.2} aria-hidden="true" />
-        )}
+        ) : null}
         {loading ? f.sending : f.submit}
       </button>
+      <p className="pro-form__note">{f.requiredNote}</p>
     </form>
   );
 }

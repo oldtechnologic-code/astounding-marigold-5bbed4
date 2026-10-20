@@ -1710,6 +1710,7 @@ export function ProSection({
   const stats = [
     { value: fleetCount > 0 ? String(fleetCount) : "11", label: t.pro.stats.fleetLabel },
     { value: t.pro.stats.responseValue, label: t.pro.stats.responseLabel },
+    { value: t.pro.stats.deductibleValue, label: t.pro.stats.deductibleLabel },
   ];
 
   const handleScrollToForm = (e: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -1764,8 +1765,9 @@ export function ProSection({
             </p>
           </div>
 
-          {/* 2. Chiffres clés : deux colonnes sur une seule ligne, filet vertical 1px #2A2A2A */}
-          <div className="px-6">
+          {/* 2. Chiffres clés : trois colonnes sur une ligne (mobile),
+              filets verticaux 1 px et filets haut / bas. */}
+          <div className="pro-section__stats-wrap px-6">
             <dl className="pro-section__stats">
               {stats.map((stat, i) => (
                 <div
@@ -1788,8 +1790,8 @@ export function ProSection({
         </Reveal>
 
         {/* 3. Trois avantages + 4. Boutons + 5. Formulaire de devis */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:px-6 lg:pb-12">
-          <div className="flex min-w-0 flex-col px-6 pb-6 lg:px-0 lg:pb-0">
+        <div className="pro-section__body grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-10 lg:px-6 lg:pb-12">
+          <div className="pro-section__col flex min-w-0 flex-col px-6 pb-6 lg:px-0 lg:pb-0">
             <div className="pro-section__benefits">
               {t.pro.benefits.map((benefit, i) => {
                 const Icon = PRO_BENEFIT_ICONS[i] ?? FileText;
@@ -1798,7 +1800,7 @@ export function ProSection({
                     <div className="pro-section__benefit">
                       <Icon
                         className="pro-section__benefit-icon"
-                        strokeWidth={1.8}
+                        strokeWidth={1.6}
                         aria-hidden="true"
                       />
                       <div className="min-w-0 flex-1">
@@ -1815,7 +1817,10 @@ export function ProSection({
               })}
             </div>
 
-            <Reveal variant="line" delay={stagger(3)} className="pro-section__actions">
+            {/* CTA + WhatsApp : conservés sur desktop ; sur mobile le
+                formulaire est juste en dessous et WhatsApp reste dans la
+                barre fixe du bas (voir pro-mobile.css). */}
+            <Reveal variant="line" delay={stagger(3)} className="pro-section__actions max-md:hidden">
               <a
                 href="#pro-quote-form"
                 onClick={handleScrollToForm}
@@ -1836,13 +1841,13 @@ export function ProSection({
           </div>
 
           {/* 5. Formulaire de devis — conteneur #121212, padding 24px, coins à 0 */}
-          <Reveal variant="card" delay={stagger(4)} className="min-w-0">
+          <Reveal variant="card" delay={stagger(4)} className="pro-section__formwrap min-w-0">
             <div
               id="pro-quote-form"
               className="pro-form-container scroll-mt-[calc(var(--header-h)+1rem)]"
             >
-              <h3 className="arc-block-title text-[18px] text-white">{t.pro.formTitle}</h3>
-              <p className="mt-1.5 text-[13px] leading-6 text-muted-on-dark">{t.pro.formDesc}</p>
+              <h2 className="pro-form-title arc-block-title text-white">{t.pro.formTitle}</h2>
+              <p className="pro-form-desc">{t.pro.formDesc}</p>
               <div className="mt-5">
                 <ProQuoteForm />
               </div>

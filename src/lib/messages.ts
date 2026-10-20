@@ -206,6 +206,9 @@ export interface Dictionary {
       fleetLabel: string;
       responseValue: string;
       responseLabel: string;
+      /** 3e chiffre clé (barème fiscal B2B) — valeur et légende. */
+      deductibleValue: string;
+      deductibleLabel: string;
     };
     benefits: { title: string; desc: string }[];
     /** Bloc de réassurance à gauche du formulaire. */
@@ -222,14 +225,22 @@ export interface Dictionary {
       email: string;
       emailPh: string;
       fleetSize: string;
-      fleetSizePh: string;
+      /** Puces « véhicules souhaités » — `value` est traduit en NOMBRE
+       *  (borne basse) avant l'envoi à l'API, qui n'accepte qu'un entier. */
+      fleetSizes: { value: string; label: string }[];
       duration: string;
-      /** Option vide du sélecteur (aucune durée choisie). */
-      durationPh: string;
-      /** Options du sélecteur — `value` est la clé envoyée à l'API. */
+      /** Puces « durée estimée » — `value` est la clé ENVOYÉE à l'API
+       *  (enum `short` | `1-3` | `3-12`, contrat serveur inchangé). */
       durations: { value: string; label: string }[];
       message: string;
       messagePh: string;
+      /** Bouton du bloc repliable e-mail + message. */
+      optionalToggle: string;
+      /** Mention sous le bouton d'envoi. */
+      requiredNote: string;
+      /** Erreurs en ligne (validation côté client). */
+      errorRequired: string;
+      errorPhone: string;
       submit: string;
       sending: string;
       sent: string;
@@ -1134,6 +1145,8 @@ export const fr: Dictionary = {
       fleetLabel: "véhicules pour vos flottes professionnelles",
       responseValue: "2 h",
       responseLabel: "de délai de réponse maximum",
+      deductibleValue: "100 %",
+      deductibleLabel: "loyers déductibles, TVA détaillée",
     },
     // Ordre par force d'argument : la facturation centralisée d'abord
     // (décideurs / comptables), puis la flexibilité, puis le service.
@@ -1143,7 +1156,7 @@ export const fr: Dictionary = {
       { title: "Service VIP & Livraison", desc: "Livraison sur site / aéroport & assistance 7j/7." },
     ],
     reassurance: ["Réponse sous 2 h ouvrées", "Devis gratuit & sans engagement", "Facture avec TVA détaillée"],
-    formTitle: "Demandez votre devis Pro",
+    formTitle: "Votre devis en 1 minute",
     formDesc: "Un conseiller dédié vous répond sous 2 h ouvrées.",
     form: {
       company: "Nom de l'entreprise *",
@@ -1154,17 +1167,25 @@ export const fr: Dictionary = {
       phonePh: "+212 6…",
       email: "E-mail",
       emailPh: "vous@entreprise.ma",
-      fleetSize: "Nb de véhicules souhaités",
-      fleetSizePh: "ex. 3",
+      fleetSize: "Véhicules souhaités",
+      fleetSizes: [
+        { value: "1", label: "1" },
+        { value: "2-3", label: "2–3" },
+        { value: "4-10", label: "4–10" },
+        { value: "10+", label: "10+" },
+      ],
       duration: "Durée estimée *",
-      durationPh: "Sélectionnez…",
       durations: [
-        { value: "short", label: "Court terme (jours / semaines)" },
-        { value: "1-3", label: "1 à 3 mois" },
-        { value: "3-12", label: "3 à 12 mois" },
+        { value: "short", label: "1 sem." },
+        { value: "1-3", label: "1 mois" },
+        { value: "3-12", label: "3 mois+" },
       ],
       message: "Message (optionnel)",
       messagePh: "Catégories de véhicules, lieux de livraison, contraintes…",
+      optionalToggle: "+ Ajouter un e-mail ou un message",
+      requiredNote: "* Champs obligatoires",
+      errorRequired: "Ce champ est obligatoire.",
+      errorPhone: "Numéro de téléphone invalide.",
       submit: "Demander un devis Pro",
       sending: "Envoi en cours…",
       sent: "Demande envoyée",
@@ -2194,6 +2215,8 @@ export const ar: Dictionary = {
       fleetLabel: "مركبة لأساطيل شركتكم",
       responseValue: "ساعتان",
       responseLabel: "الحد الأقصى للرد",
+      deductibleValue: "100 %",
+      deductibleLabel: "من الإيجارات قابلة للخصم، مع تفصيل الضريبة",
     },
     benefits: [
       { title: "فاتورة موحّدة", desc: "وجبات الكراء قابلة للخصم بنسبة 100% مع تفصيل الضريبة." },
@@ -2201,7 +2224,7 @@ export const ar: Dictionary = {
       { title: "خدمة VIP والتوصيل", desc: "توصيل إلى مقر الشركة أو المطار ودعم 7 أيام/7." },
     ],
     reassurance: ["رد خلال ساعتين في أوقات العمل", "تسعيرة مجانية ودون التزام", "فاتورة مع تفصيل الضريبة"],
-    formTitle: "اطلبوا تسعيرة للمهنيين",
+    formTitle: "تسعيرتكم في دقيقة",
     formDesc: "مستشار مخصص يجيبكم خلال ساعتين في أوقات العمل.",
     form: {
       company: "اسم الشركة *",
@@ -2212,17 +2235,25 @@ export const ar: Dictionary = {
       phonePh: "+212 6…",
       email: "البريد الإلكتروني",
       emailPh: "vous@entreprise.ma",
-      fleetSize: "عدد المركبات المطلوبة",
-      fleetSizePh: "مثال: 3",
+      fleetSize: "المركبات المطلوبة",
+      fleetSizes: [
+        { value: "1", label: "1" },
+        { value: "2-3", label: "2–3" },
+        { value: "4-10", label: "4–10" },
+        { value: "10+", label: "10+" },
+      ],
       duration: "المدة التقديرية *",
-      durationPh: "اختر…",
       durations: [
-        { value: "short", label: "قصير المدى (أيام / أسابيع)" },
-        { value: "1-3", label: "من شهر إلى 3 أشهر" },
-        { value: "3-12", label: "من 3 إلى 12 شهرًا" },
+        { value: "short", label: "أسبوع" },
+        { value: "1-3", label: "شهر" },
+        { value: "3-12", label: "3 أشهر+" },
       ],
       message: "رسالة (اختياري)",
       messagePh: "فئات المركبات، أماكن التوصيل، القيود…",
+      optionalToggle: "+ أضف بريدًا إلكترونيًا أو رسالة",
+      requiredNote: "* حقول إلزامية",
+      errorRequired: "هذا الحقل إلزامي.",
+      errorPhone: "رقم الهاتف غير صحيح.",
       submit: "اطلبوا تسعيرة للمهنيين",
       sending: "جارٍ الإرسال…",
       sent: "تم إرسال الطلب",
