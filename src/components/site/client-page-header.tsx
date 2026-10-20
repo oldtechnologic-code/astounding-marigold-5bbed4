@@ -43,7 +43,7 @@ export function ClientPageHeader({
     ti = title ?? "";
     if (vehicle) {
       const labels = specLabels(locale);
-      de = `${labels.category(vehicle.categoryName)} · ${vehicle.year} · ${labels.trans(vehicle.transmission)}`;
+      de = `${labels.category(vehicle.categoryName)} · ${vehicle.year}`;
     } else {
       de = description ?? "";
     }

@@ -6,24 +6,16 @@ import {
   FIRST_BOOKING_MIN_DAYS,
   applyFirstBookingDiscount,
 } from "@/lib/first-reservation";
-import { MAX_OPTION_SELECTIONS, isKnownOptionId, uniqueOptionIds } from "@/lib/options";
 import { parseIsoDateTime, validateRentalPeriod } from "@/lib/validation";
 
 const schema = z.object({
   vehicleId: z.string().trim().min(1).max(100),
   startDate: z.string().trim().min(1).max(64),
   endDate: z.string().trim().min(1).max(64),
+  // Extras supprimés — le champ reste accepté (vide par défaut) pour rétrocompatibilité
   options: z.string().trim().max(800).optional().default(""),
   firstReservation: z.enum(["0", "1"]).optional(),
 });
-
-function parseOptionsParam(raw: string): string[] | null {
-  if (!raw) return [];
-  const ids = raw.split(",").map((s) => s.trim()).filter(Boolean);
-  if (ids.length > MAX_OPTION_SELECTIONS) return null;
-  if (!ids.every(isKnownOptionId)) return null;
-  return uniqueOptionIds(ids);
-}
 
 export async function GET(req: Request) {
   const { searchParams } = new URL(req.url);
@@ -38,7 +30,6 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: "Paramètres invalides" }, { status: 400 });
   }
 
-  // Rate limit : 60 requêtes / minute / IP, avant accès DB.
   const rl = await rateLimit("availability", getClientIp(req), 60);
   if (!rl.ok) {
     return NextResponse.json({ error: "Trop de requêtes" }, { status: 429 });
@@ -52,10 +43,9 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: period.error }, { status: 400 });
   }
 
-  const options = parseOptionsParam(parsed.data.options);
-  if (!options) {
-    return NextResponse.json({ error: "Options invalides" }, { status: 400 });
-  }
+  // Extras totalement retirés : pricing sans options (optionsHT = 0)
+  // On ignore silencieusement tout ancien param "options" pour ne pas casser les liens existants
+  const options: string[] = [];
 
   try {
     const vehicle = await getVehicleById(vehicleId);
@@ -63,8 +53,6 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Véhicule introuvable" }, { status: 404 });
     }
 
-    // RÉDUCTION « PREMIÈRE RÉSERVATION » — affichage uniquement ;
-    // l'éligibilité réelle est vérifiée à l'enregistrement.
     let pricing = computePricing(vehicle.category, period.start, period.end, options);
     const firstBookingDiscount =
       parsed.data.firstReservation === "1" &&

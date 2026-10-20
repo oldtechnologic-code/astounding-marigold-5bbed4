@@ -4,30 +4,24 @@ import { z } from "zod";
 import { createReservation, isRepositoryUnavailableError } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { sendReservationConfirmation } from "@/lib/email";
-import { MAX_OPTION_SELECTIONS, isKnownOptionId, uniqueOptionIds } from "@/lib/options";
 import { parseIsoDateTime, validateRentalPeriod } from "@/lib/validation";
 import { toReservationApiDto } from "@/lib/public-reservation";
 import { sendAlert } from "@/lib/notify";
 import { errorMessage, logEvent } from "@/lib/log";
 
-const optionIdSchema = z
-  .string()
-  .trim()
-  .min(1)
-  .max(50)
-  .refine(isKnownOptionId, "Option inconnue");
-
+// Extras supprimés — on accepte un tableau vide pour rétrocompatibilité mais on l'ignore
 const schema = z.object({
   vehicleId: z.string().trim().min(1).max(100),
   startDate: z.string().trim().min(1).max(64),
   endDate: z.string().trim().min(1).max(64),
   pickupLocation: z.string().trim().min(1).max(200),
   dropoffLocation: z.string().trim().min(1).max(200),
-  options: z.array(optionIdSchema).max(MAX_OPTION_SELECTIONS).optional().default([]).transform(uniqueOptionIds),
+  // Champ historique "options" (extras) : toujours accepté (vide) pour ne pas casser les anciens appels,
+  // mais valeur ignorée — backend force 0, voir createReservation.
+  options: z.array(z.string()).optional().default([]),
 }).and(reservationCustomerSchema);
 
 export async function POST(req: Request) {
-  // Rate limit avant lecture/traitement lourd : 10 requêtes / minute / IP
   const rl = await rateLimit("reservations", getClientIp(req), 10);
   if (!rl.ok) {
     return NextResponse.json(
@@ -78,12 +72,10 @@ export async function POST(req: Request) {
       nationality: d.nationality,
       address: d.address,
       city: d.city,
-      options: d.options.length ? JSON.stringify(d.options) : null,
+      options: null, // extras retirés — toujours null, rétrocompat 0
       message: d.message,
     });
 
-    // Alerte agence best-effort : aucune donnée personnelle n'est transmise.
-    // Le timeout de sendAlert garantit que Green API ne bloque pas la requête.
     try {
       const adminAppUrl = process.env.ADMIN_APP_URL;
       if (adminAppUrl) {
@@ -92,9 +84,6 @@ export async function POST(req: Request) {
         );
       }
     } catch (e) {
-      // Une alerte ne doit jamais faire échouer une réservation — mais
-      // l'échec reste observable (défense en profondeur : sendAlert n'échappe
-      // normalement jamais, il logge lui-même NOTIFY_WHATSAPP_FAILED).
       logEvent("NOTIFY_WHATSAPP_FAILED", "warn", {
         reference: reservation.reference,
         context: "green-api",
@@ -102,15 +91,9 @@ export async function POST(req: Request) {
       });
     }
 
-    // Emails transactionnels au client (best-effort) :
-    // confirmation de réservation uniquement — le lien de signature est
-    // désormais envoyé par l'application de gestion (pas d'auto-envoi).
-    // Un échec d'envoi ne doit jamais invalider la réservation.
     try {
       await sendReservationConfirmation(reservation);
     } catch (e) {
-      // Best-effort : log structuré (le client voit déjà la page de
-      // confirmation) — la réservation reste valide.
       logEvent("NOTIFY_EMAIL_FAILED", "error", {
         reference: reservation.reference,
         context: "reservation-confirmation",

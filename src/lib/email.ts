@@ -111,11 +111,11 @@ function reservationText(res: PublicReservation): string {
     res.pickupLocation ? `Prise en charge : ${res.pickupLocation}` : "",
     res.dropoffLocation ? `Restitution : ${res.dropoffLocation}` : "",
     "",
-    `Sous-total HT : ${formatMAD(res.subtotalHT)}`,
-    `Options HT : ${formatMAD(res.subtotalHT ? res.subtotalHT - (res.dailyPriceHT * res.days) : 0)}`,
-    `TVA : ${formatMAD(res.tvaAmount)}`,
-    `Total TTC : ${formatMAD(res.totalTTC)}`,
-    `Caution : ${formatMAD(res.depositAmount)}`,
+    `Tarif journalier HT : ${formatMAD(res.dailyPriceHT)}`,
+    `Durée : ${res.days} ${res.days > 1 ? "jours" : "jour"}`,
+    `TVA 20% : ${formatMAD(res.tvaAmount)}`,
+    `Total TTC à régler à la prise en charge : ${formatMAD(res.totalTTC)}`,
+    `Caution ${formatMAD(res.depositAmount)}, à régler à la prise en charge et remboursée au retour du véhicule`,
     "",
     name ? `Client : ${name}` : "",
     `Téléphone : ${client?.phone ?? "—"}`,
@@ -207,11 +207,12 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
     </table>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
-      ${row("Sous-total HT", formatMAD(res.subtotalHT))}
-      ${row("TVA", formatMAD(res.tvaAmount))}
+      ${row("Tarif journalier HT", formatMAD(res.dailyPriceHT))}
+      ${row("Durée", `${res.days} ${res.days > 1 ? "jours" : "jour"}`)}
+      ${row("TVA 20%", formatMAD(res.tvaAmount))}
       ${stripe()}
-      ${row("Total TTC", `<strong style="color:#ff4d57;font-size:16px;">${escapeHtml(formatMAD(res.totalTTC))}</strong>`, true)}
-      ${row("Caution", formatMAD(res.depositAmount))}
+      ${row("Total TTC à régler à la prise en charge", `<strong style="color:#ff4d57;font-size:16px;">${escapeHtml(formatMAD(res.totalTTC))}</strong>`, true)}
+      ${row("Caution à régler sur place", formatMAD(res.depositAmount))}
     </table>
 
     <p style="margin:28px 0 0;color:#c8c8cf;line-height:1.6;">

@@ -56,8 +56,31 @@ export function BookingCustomerFields({
   };
   const ids: Partial<Record<CustomerField, string>> = { firstName: "bk-first-name", lastName: "bk-last-name", passportNumber: "bk-passport", licenseNumber: "bk-license", licenseCountry: "bk-license-country" };
   const required = new Set<CustomerField>(["firstName", "lastName", "phone", "email", "licenseNumber", moroccan ? "cin" : "passportNumber"]);
-  const placeholders: Partial<Record<CustomerField, string>> = { firstName: "Youssef", lastName: "El Amrani", city: t.booking.cityPh, phone: "+212 6 61 23 45 67", email: t.bookingForm.emailPh, address: t.booking.addressPh, cin: t.booking.cinPh, passportNumber: t.booking.passportPh, licenseNumber: t.booking.licensePh, message: t.booking.messagePh };
-  const autocomplete: Partial<Record<CustomerField, string>> = { firstName: "given-name", lastName: "family-name", city: "address-level2", phone: "tel", email: "email", address: "street-address" };
+  // Placeholders neutres en gris clair — ne ressemblent plus à des valeurs remplies
+  const placeholders: Partial<Record<CustomerField, string>> = {
+    firstName: locale === "ar" ? "الاسم" : locale === "en" ? "First name" : "Prénom",
+    lastName: locale === "ar" ? "النسب" : locale === "en" ? "Last name" : "Nom",
+    city: locale === "ar" ? "المدينة" : locale === "en" ? "City" : "Ville",
+    phone: "06 12 34 56 78",
+    email: "vous@email.com",
+    address: locale === "ar" ? "العنوان" : locale === "en" ? "Street address" : "Adresse",
+    cin: locale === "ar" ? "رقم البطاقة" : locale === "en" ? "ID number" : "N° CIN",
+    passportNumber: locale === "ar" ? "رقم الجواز" : locale === "en" ? "Passport no." : "N° passeport",
+    licenseNumber: locale === "ar" ? "رقم الرخصة" : locale === "en" ? "Licence no." : "N° permis",
+    message: t.booking.messagePh,
+  };
+  const autocomplete: Partial<Record<CustomerField, string>> = {
+    firstName: "given-name",
+    lastName: "family-name",
+    city: "address-level2",
+    phone: "tel",
+    email: "email",
+    address: "street-address",
+    licenseNumber: "off",
+  };
+  const inputModeMap: Partial<Record<CustomerField, string>> = {
+    phone: "tel",
+  };
   const icons: Partial<Record<CustomerField, typeof Phone>> = { city: Building2, phone: Phone, email: Mail, address: Home, message: FileText };
   const field = (name: CustomerField) => {
     const id = ids[name] || `bk-${name}`;
@@ -68,14 +91,16 @@ export function BookingCustomerFields({
       onBlur: () => onBlur(name), required: required.has(name), "aria-required": required.has(name),
       "aria-invalid": invalid, "aria-describedby": invalid ? `${id}-error` : undefined,
     };
-    const inputClass = cn("h-11 rounded-xl py-2 text-[16px]", Icon && "ps-10 lg:ps-11", invalid && "border-danger focus:border-danger focus:ring-danger/10");
+    const typeMap: Partial<Record<CustomerField, string>> = { phone: "tel", email: "email" };
+    const inputType = typeMap[name] || "text";
+    const inputClass = cn("h-11 rounded-xl py-2 text-[16px] placeholder:text-foreground-faint/50", Icon && "ps-10 lg:ps-11", invalid && "border-danger focus:border-danger focus:ring-danger/10");
     return <div key={name} id={`field-${name}`} className={cn("space-y-1.5", (name === "address" || name === "message") && "sm:col-span-2")}>
       <FieldLabel htmlFor={id} className="text-[13px] font-medium">{labels[name].replace(/\s*\*/g, "")}{required.has(name) && <> <span className="text-danger" aria-hidden="true">*</span></>}{name === "message" && <span className="font-normal text-foreground-faint"> — {t.booking.optional}</span>}</FieldLabel>
       <div className="relative">
         {Icon && <Icon aria-hidden="true" className={cn("pointer-events-none absolute start-3.5 h-4 w-4 text-foreground-faint", name === "message" ? "top-3" : "top-1/2 -translate-y-1/2")} />}
         {name === "nationality" ? <Select {...props} selectClassName={inputClass}>{countries.map(country => <option key={country.code} value={country.code}>{country.label}</option>)}</Select>
-          : name === "message" ? <textarea {...props} rows={3} placeholder={placeholders[name]} className={cn("w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[16px] lg:ps-11 lg:min-h-[160px] placeholder:text-placeholder/80 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none", invalid && "border-danger focus:border-danger")} />
-          : <Input {...props} type={name === "phone" ? "tel" : name === "email" ? "email" : "text"} placeholder={placeholders[name]} autoComplete={autocomplete[name]} dir={name === "phone" || name === "email" ? "ltr" : undefined} className={inputClass} />}
+          : name === "message" ? <textarea {...props} rows={3} placeholder={placeholders[name]} className={cn("w-full min-h-[80px] rounded-xl border border-border bg-surface px-3.5 py-2.5 ps-10 text-[16px] lg:ps-11 lg:min-h-[160px] placeholder:text-foreground-faint/50 focus:border-ink/60 focus:ring-[3px] focus:ring-ink/12 outline-none", invalid && "border-danger focus:border-danger")} style={{ resize: "none" }} />
+          : <Input {...props} type={inputType} inputMode={inputModeMap[name] as any} placeholder={placeholders[name]} autoComplete={autocomplete[name]} dir={name === "phone" || name === "email" ? "ltr" : undefined} className={inputClass} />}
       </div>
       {invalid && <p id={`${id}-error`} className="flex items-start gap-1.5 text-[12px] font-medium text-danger"><AlertCircle aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />{errors[name]}</p>}
     </div>;
@@ -96,11 +121,11 @@ export function BookingCustomerFields({
     phone: "bk-second-driver-phone",
   };
   const secondDriverPlaceholders: Record<SecondDriverField, string> = {
-    firstName: "Youssef",
-    lastName: "El Amrani",
-    idNumber: t.bookingForm.secondDriverIdNumberPh,
-    licenseNumber: t.booking.licensePh,
-    phone: "+212 6 61 23 45 67",
+    firstName: locale === "ar" ? "الاسم" : locale === "en" ? "First name" : "Prénom",
+    lastName: locale === "ar" ? "النسب" : locale === "en" ? "Last name" : "Nom",
+    idNumber: locale === "ar" ? "رقم الوثيقة" : locale === "en" ? "ID number" : "N° CIN / passeport",
+    licenseNumber: locale === "ar" ? "رقم الرخصة" : locale === "en" ? "Licence no." : "N° permis",
+    phone: "06 12 34 56 78",
   };
   const secondDriverField = (name: SecondDriverField) => {
     const key = `secondDriver.${name}`;
@@ -108,7 +133,7 @@ export function BookingCustomerFields({
     const requiredField = name !== "phone";
     const invalid = !!errors[key] && !!touched[key];
     const Icon = name === "phone" ? Phone : undefined;
-    const inputClass = cn("h-11 rounded-xl py-2 text-[16px]", Icon && "ps-10 lg:ps-11", invalid && "border-danger focus:border-danger focus:ring-danger/10");
+    const inputClass = cn("h-11 rounded-xl py-2 text-[16px] placeholder:text-foreground-faint/50", Icon && "ps-10 lg:ps-11", invalid && "border-danger focus:border-danger focus:ring-danger/10");
     return <div key={name} id={`field-${key}`} className="space-y-1.5">
       <FieldLabel htmlFor={id} className="text-[13px] font-medium">
         {secondDriverLabels[name].replace(/\s*\*/g, "")}
@@ -121,6 +146,7 @@ export function BookingCustomerFields({
           id={id}
           name={key}
           type={name === "phone" ? "tel" : "text"}
+          inputMode={name === "phone" ? "tel" : undefined}
           value={secondDriverValues[name]}
           placeholder={secondDriverPlaceholders[name]}
           autoComplete={name === "firstName" ? "given-name" : name === "lastName" ? "family-name" : name === "phone" ? "tel" : undefined}
