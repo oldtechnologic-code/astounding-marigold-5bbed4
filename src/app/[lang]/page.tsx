@@ -53,7 +53,7 @@ export default async function HomePage() {
       {/* 5b. « Des atouts qui font la différence » (3 cartes-liens) */}
       <AtoutsSection agency={agency} vehicles={vehicles} />
       {/* 5c. « Votre voyage commence ici » (4 intentions + configurateur) */}
-      <TravelAdvisorSection vehicles={vehicles} />
+      <TravelAdvisorSection vehicles={vehicles} phone={agency.phone} />
       {/* 6. Avis clients */}
       <TestimonialsSection />
       {/* 7. FAQ */}

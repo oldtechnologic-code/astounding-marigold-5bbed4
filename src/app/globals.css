@@ -2857,11 +2857,6 @@
     font-family: var(--font-arabic);
     letter-spacing: 0 !important;
   }
-  [dir="rtl"] .arc-config__cta {
-    font-family: var(--arc-config-control-font-family);
-    letter-spacing: 0 !important;
-    text-transform: none;
-  }
 
   /* 9. Navigation */
   [dir="rtl"] nav a {
@@ -2956,12 +2951,6 @@
     font-weight: var(--arc-config-control-font-weight);
     letter-spacing: 0 !important;
   }
-  [dir="rtl"] .arc-config__cta {
-    font-size: 15.5px;
-    line-height: 1.3;
-    font-weight: var(--arc-config-control-font-weight);
-    letter-spacing: 0 !important;
-  }
   [dir="rtl"] .arc-results__label {
     font-size: var(--fs-12);
     line-height: 1.3;
@@ -2969,18 +2958,13 @@
     letter-spacing: 0 !important;
     text-transform: none;
   }
-  [dir="rtl"] .arc-results__count {
-    font-size: 13.5px;
-    line-height: 1.65;
-    font-weight: 500;
-  }
   [dir="rtl"] .arc-featured__flag {
     font-size: var(--fs-12);
     font-weight: 500;
     line-height: 1.3;
   }
   [dir="rtl"] .arc-featured__why {
-    font-size: 13.5px;
+    font-size: var(--fs-12);
     line-height: 1.5;
     font-weight: 500;
   }
@@ -3809,15 +3793,11 @@
 }
 /* H3 du configurateur : ne dépasse JAMAIS le H2 de sa
    section — plafond --fs-24, graisse 500. */
+/* Le titre du configurateur porte `.arc-section-title` (style unique des
+   H2 de section, comme « Notre flotte » et « Voiture du mois ») : cette
+   règle ne garde que sa marge. */
 .arc-config__title {
-  margin-top: 0.5rem;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  font-size: var(--fs-24);
-  line-height: 1.1;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-foreground);
-  text-wrap: balance;
+  margin-top: 8px;
 }
 .arc-config__lede {
   margin-top: 0.5rem;
@@ -3854,15 +3834,19 @@
 /* --- Le groupe de choix : une carte, un intitulé, des pastilles. --- */
 .arc-config__groups {
   display: grid;
-  gap: 0.5rem;
+  gap: 32px;
 }
+/* Plus de cadre intérieur : la seule carte est `.arc-config`. L'intitulé
+   du groupe garde le style des surtitres du site (12 px, 500, capitales
+   espacées) et les pastilles suivent juste en dessous. */
 .arc-group {
   min-width: 0;
-  padding: 0.8rem 0.85rem 0.9rem;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
-  background: #ffffff;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   box-shadow: none;
+  scroll-margin-top: calc(var(--header-h) + 1rem);
 }
 .arc-group__head {
   display: flex;
@@ -3881,13 +3865,6 @@
   text-transform: uppercase;
   color: var(--color-foreground);
 }
-.arc-group__step {
-  margin-inline-start: auto;
-  font: 400 var(--fs-12)/1 var(--font-sans, inherit);
-  letter-spacing: 0.14em;
-  color: var(--color-foreground-soft);
-  opacity: 0.7;
-}
 
 /* --- PRIMITIVE PARTAGÉE — la pastille de choix. ---
    Écrite ici pour le configurateur de la page d'accueil, elle sert aussi
@@ -3904,6 +3881,9 @@
 }
 .arc-options--personnes {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.arc-options--priorite {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .arc-option {
   position: relative;
@@ -4019,8 +3999,8 @@
   color: #6b6b73;
 }
 .arc-config__groups .arc-option.is-selected {
-  border-color: var(--surface-navy);
-  background-color: var(--surface-navy);
+  border-color: var(--color-ink);
+  background-color: var(--color-ink);
   color: #ffffff;
   font-weight: var(--arc-config-control-font-weight);
   box-shadow: none;
@@ -4040,7 +4020,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--accent-amber);
+  color: var(--color-gold);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -4069,8 +4049,8 @@
     color: #0b0b0f;
   }
   .arc-config__groups .arc-option.is-selected:hover {
-    border-color: var(--surface-navy);
-    background-color: var(--surface-navy-hover);
+    border-color: var(--color-ink-hover);
+    background-color: var(--color-ink-hover);
     color: #ffffff;
   }
 }
@@ -4081,7 +4061,7 @@
   transition: transform 0s;
 }
 .arc-config__groups .arc-option:focus-visible {
-  outline: 2px solid var(--surface-navy);
+  outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -4109,21 +4089,76 @@
   .arc-options--personnes {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+  .arc-options--priorite {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .arc-option {
     gap: 0.4rem;
     padding: 0.5rem 0.7rem;
     font-size: 12.5px;
   }
 }
-/* Les cinq intentions de voyage se mesurent à leur contenu : elles passent
-   naturellement à la ligne, sans laisser une sixième case vide. */
+/* Fondu de bord : posé sur CHAQUE pastille de la ligne défilante, jamais
+   sur le conteneur — sinon le fondu noircirait le fond blanc et la
+   première pastille (retenue, donc noire) paraîtrait coupée. */
+.arc-config__groups .arc-options--voyage .arc-option {
+  position: relative;
+}
+.arc-config__groups .arc-options--voyage .arc-option::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 22px;
+  border-start-start-radius: var(--radius-field);
+  border-end-start-radius: var(--radius-field);
+  background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+[dir="rtl"] .arc-config__groups .arc-options--voyage .arc-option::after {
+  background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+}
+.arc-config__groups .arc-options--voyage .arc-option:first-child::after {
+  opacity: 1;
+}
+.arc-config__groups .arc-options--voyage .arc-option.is-selected::after {
+  opacity: 0;
+}
+@media (min-width: 768px) {
+  .arc-config__groups .arc-options--voyage .arc-option::after { display: none; }
+}
+/* Les cinq intentions de voyage : UNE ligne qui défile sur téléphone
+   (scroll-snap, barre masquée, fondu sur le bord), toutes visibles dès
+   768 px. */
 .arc-config__groups .arc-options--voyage {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  /* Aucune marge négative : elle décalait le défilement initial de 4 px
+     et laissait apparaître le blanc du panneau sous l'arrondi de la
+     première pastille. */
+  padding-inline: 0;
+}
+.arc-config__groups .arc-options--voyage::-webkit-scrollbar {
+  display: none;
 }
 .arc-config__groups .arc-options--voyage .arc-option {
   flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .arc-config__groups .arc-options--voyage {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    padding-inline: 0;
+  }
 }
 
 /* --- « VOS CRITÈRES » : le rappel vivant des choix, puis l'action. --- */
@@ -4137,7 +4172,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0;
+  gap: 6px;
   margin-top: 0.5rem;
   padding: 0;
   list-style: none;
@@ -4146,135 +4181,54 @@
   display: inline-flex;
   align-items: center;
   min-width: 0;
-  padding: 0;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 120ms var(--ease-soft);
+}
+.arc-criteria__item:hover {
+  border-color: rgba(10, 10, 10, 0.3);
+  background-color: #f5f5f5;
+}
+.arc-criteria__item:active {
+  transform: scale(0.97);
+}
+.arc-criteria__item:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
 }
 /* Un seul rappel discret : les valeurs restent traduites à la source et
    chaque séparateur ambré garde la ligne lisible sans former de pastille. */
-.arc-criteria__item + .arc-criteria__item::before {
-  content: "";
-  width: 3px;
-  height: 3px;
-  flex: none;
-  margin-inline: 0.55rem;
-  border-radius: 50%;
-  background: var(--accent-amber);
+.arc-criteria__item::after {
+  content: "↗";
+  margin-inline-start: 6px;
+  font-size: 11px;
+  color: var(--color-foreground-faint);
 }
 .arc-criteria__value {
   font: 500 12px/1.35 var(--font-sans, inherit);
   letter-spacing: -0.01em;
   color: var(--color-foreground-soft);
 }
-/* LE CTA « Voir ma recommandation » — style « premium sobre », propre à
-   CE bouton (il ne porte plus `.btn-primary` : aucun autre bouton du site
-   n'est touché). Pilule bleu nuit, texte blanc en majuscules en FR/EN (CSS
-   seul — les traductions sont inchangées), flèche ambrée fine SANS rond ni
-   fond. Mêmes règles à tout écran : seule la largeur reprend le régime
-   actuel (pleine largeur sous 480 px, `min-width: 16rem` au-delà).
-   Le bouton, les titres des groupes et leurs options partagent la famille
-   et la graisse définies sur `.arc-config`. En RTL, `.rtl-flip` miroite déjà
-   la flèche ; le glissement utilise `translate` sans écraser ce miroir,
-   tandis que le tracking et la transformation du CTA sont neutralisés. */
+/* « Voir ma recommandation » : le bouton EST un `.btn-primary` du site
+   (même hauteur, même rayon, même texte). Seule la largeur suit le
+   panneau : pleine largeur sous 480 px, largeur au contenu au-delà. */
 .arc-config__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
   width: 100%;
-  min-height: 52px;
   margin-top: 16px;
-  padding-inline: 1.4rem;
-  border: 0;
-  border-radius: 9999px;
-  background: var(--surface-navy);
-  color: #ffffff;
-  font: var(--arc-config-control-font-weight) 14px/1.2 var(--arc-config-control-font-family);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: center;
-  box-shadow: 0 12px 32px rgba(15, 27, 45, 0.25);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.12s ease;
 }
 @media (min-width: 480px) {
   .arc-config__cta {
     width: auto;
     min-width: 16rem;
-  }
-}
-/* Petit écran : 13 px (dans la fourchette 13–15 px du style) pour que le
-   libellé le plus long (« VOIR MA RECOMMANDATION », 230 px à 14 px)
-   tienne sur UNE ligne avec sa flèche dès 360 px — même pilule, mêmes
-   couleurs, seul le corps descend d'un cran. En dessous (~320 px), le
-   libellé peut passer à la ligne, toujours centré, sans débordement. */
-@media (max-width: 479px) {
-  .arc-config__cta {
-    font-size: 13px;
-  }
-}
-/* La flèche : trait fin (1,5 px, posé aussi côté composant), ambré sur
-   bleu nuit (8,05:1) — aucun badge, aucun fond derrière elle. */
-.arc-config__cta svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  border-radius: 0;
-  background: transparent;
-  color: var(--accent-amber);
-  stroke-width: 1.5;
-  transition: translate 0.2s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .arc-config__cta:hover {
-    background: var(--surface-navy-hover);
-  }
-  .arc-config__cta:hover svg {
-    translate: 4px 0;
-  }
-  [dir="rtl"] .arc-config__cta:hover svg {
-    translate: -4px 0;
-  }
-}
-/* Focus clavier : même glissement que le survol, fond éclairci, et un
-   anneau franc — contour bleu nuit (17,28:1 sur le fond clair de la
-   section ; l'ambré seul n'y ferait que 2,15:1) doublé d'un halo ambré
-   diffus. */
-.arc-config__cta:focus-visible {
-  background: var(--surface-navy-hover);
-  outline: 2px solid var(--surface-navy);
-  outline-offset: 3px;
-  box-shadow:
-    0 0 0 6px color-mix(in srgb, var(--accent-amber) 35%, transparent),
-    0 12px 32px rgba(15, 27, 45, 0.25);
-}
-.arc-config__cta:focus-visible svg {
-  translate: 4px 0;
-}
-[dir="rtl"] .arc-config__cta:focus-visible svg {
-  translate: -4px 0;
-}
-/* Appui : léger enfoncement, ombre resserrée. */
-.arc-config__cta:active {
-  background: var(--surface-navy-hover);
-  transform: translateY(1px);
-  box-shadow: 0 6px 16px rgba(15, 27, 45, 0.22);
-}
-/* État désactivé (aucun usage actuel) : même pilule, simplement éteinte. */
-.arc-config__cta:disabled {
-  opacity: 0.5;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-@media (prefers-reduced-motion: reduce) {
-  .arc-config__cta,
-  .arc-config__cta svg {
-    transition: none;
-  }
-  .arc-config__cta:active {
-    transform: none;
   }
 }
 
@@ -4286,6 +4240,19 @@
 .arc-results {
   min-width: 0;
 }
+
+/* Actions sous la carte recommandée : WhatsApp en contour, à côté du
+   « Réserver » de la carte sur grand écran, en dessous sur téléphone. */
+.arc-featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.arc-featured__actions .btn-secondary {
+  flex: 1 1 12rem;
+}
+.arc-featured__actions .btn-secondary svg { flex: none; }
 .arc-results:empty {
   display: none;
 }
@@ -4306,18 +4273,15 @@
   color: var(--color-foreground);
   white-space: nowrap;
 }
-.arc-results__count {
-  margin-top: 0.7rem;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--color-foreground-soft);
-}
-.arc-results__count b {
-  font-family: var(--font-heading, inherit);
-  font-weight: 500;
-  font-size: 14px;
-  color: var(--color-foreground);
-}
+/* Le titre reçoit le focus après le clic : aucun anneau parasite autour
+   d'un titre, mais le focus reste visible au clavier. */
+/* Le titre reçoit le focus par programme (tabindex -1) après le clic :
+   aucun anneau ne doit clignoter autour d'un titre. Il n'est pas
+   atteignable au Tab, le focus clavier des commandes reste, lui, visible.
+   `!important` : l'anneau générique `:focus-visible` est déclaré dans une
+   couche de base qui l'emporte sur celle des composants. */
+.arc-results__label:focus,
+.arc-results__label:focus-visible { outline: none !important; }
 .arc-results__grid {
   display: grid;
   gap: 0.85rem;
@@ -4335,39 +4299,68 @@
   flex-direction: column;
   min-width: 0;
 }
+/* Photo de la recommandation : 1:1 (ratio fixe, aucun saut de mise en
+   page), cadrée vers le haut. Ne touche QUE cette carte : la grille de la
+   flotte garde son 4:3. */
+.arc-featured .card-vehicle__media {
+  /* `!important` : l'utilitaire Tailwind `aspect-[4/3]` de la carte
+     partagée vit dans une couche supérieure à ce fichier. */
+  aspect-ratio: 1 / 1 !important;
+}
+.arc-featured .card-vehicle__media img {
+  object-position: 50% 35% !important;
+}
+/* Badge « Notre recommandation » : MÊME matière et MÊME typographie que
+   le badge « La plus demandée » de la Voiture du mois — verre sombre
+   translucide, fine bordure dorée, icône et texte dorés. */
 .arc-featured__flag {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
-  gap: 0.4rem;
-  margin-bottom: 0.5rem;
-  padding: 0.34rem 0.6rem;
-  border-radius: 0.5rem;
-  border: 1px solid rgba(201, 164, 76, 0.42);
-  background: var(--color-gold-soft, #f7f1e0);
-  color: var(--color-gold-deep, #7a5e1e);
-  font: 500 var(--fs-12)/1 var(--font-sans, inherit);
-  letter-spacing: 0.14em;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 164, 76, 0.55);
+  background: rgba(10, 10, 12, 0.84);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.24);
+  color: var(--color-gold-lift);
+  font: 600 11px/1.2 var(--font-sans, inherit);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
-/* Le lien avec les choix : ce qui a mené à cette voiture, écrit noir
-   sur ivoire — une phrase, pas un argumentaire. */
+.arc-featured__flag svg { flex: none; color: var(--color-gold-lift); }
+/* En arabe : ni capitales ni crénage (comme le badge de la Voiture du mois). */
+[dir="rtl"] .arc-featured__flag {
+  text-transform: none;
+  letter-spacing: 0 !important;
+  font-size: 12px;
+}
+/* Les raisons du choix : deux ou trois faits vérifiés, chacun précédé
+   d'une petite coche dorée (texte secondaire du site). */
 .arc-featured__why {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.55rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: 10px;
+  padding: 0;
+  list-style: none;
   font-size: var(--fs-12);
-  color: var(--color-foreground-faint);
+  line-height: 1.5;
+  color: var(--color-foreground-soft);
+}
+.arc-featured__why li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .arc-featured__why svg {
   flex: none;
-  color: var(--color-ink);
-}
-.arc-featured__why b {
-  font-weight: 500;
-  color: var(--color-foreground);
+  color: var(--color-gold);
 }
 
 /* La colonne des autres véhicules occupe TOUTE la hauteur de la rangée :

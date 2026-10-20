@@ -31,6 +31,11 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   /** Vrai quand le bloc prix + « Réserver » du carrousel est à l'écran :
    *  la pilule s'efface pour ne pas doubler l'action. */
   const [fleetCtaVisible, setFleetCtaVisible] = useState(false);
+  /** Vrai quand la carte du véhicule recommandé (« Trouvez votre voiture
+   *  idéale ») est à l'écran : elle porte son propre « Réserver », la
+   *  pilule s'efface donc aussi. La carte n'existe qu'après le clic sur
+   *  « Voir ma recommandation » : un MutationObserver la rattache. */
+  const [advisorCtaVisible, setAdvisorCtaVisible] = useState(false);
   useEffect(() => setMounted(true), []);
 
   // Le pied de page réserve la hauteur de la pilule : la classe est posée
@@ -79,6 +84,36 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
     return () => observer.disconnect();
   }, [mounted]);
 
+  // Le même principe pour la carte recommandée : elle apparaît APRÈS un
+  // clic, donc on (re)branche l'observateur dès que l'ancre entre dans le
+  // DOM — aucun écouteur de défilement.
+  useEffect(() => {
+    if (!mounted || typeof IntersectionObserver === "undefined") return;
+    let observer: IntersectionObserver | null = null;
+    let target: HTMLElement | null = null;
+    const attach = () => {
+      const el = document.querySelector<HTMLElement>("[data-advisor-reserve-anchor]");
+      if (!el || el === target) return;
+      target = el;
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) setAdvisorCtaVisible(entry.isIntersecting);
+        },
+        { threshold: 0.25 },
+      );
+      observer.observe(el);
+    };
+    attach();
+    const mutations = new MutationObserver(attach);
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      mutations.disconnect();
+      observer?.disconnect();
+    };
+  }, [mounted]);
+
   const raw = phone || FALLBACK_PHONE;
   const digits = raw.replace(/[^0-9]/g, "");
   const telHref = `tel:+${digits.replace(/^\+/, "")}`;
@@ -100,7 +135,7 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   /* Un seul « Réserver » à l'écran : la pilule s'efface devant le bloc du
      carrousel comme devant le pied de page. `inert` retire ses liens de
      l'ordre de tabulation pendant qu'elle est invisible. */
-  const hidden = footerVisible || fleetCtaVisible;
+  const hidden = footerVisible || fleetCtaVisible || advisorCtaVisible;
 
   return createPortal(
     <div
