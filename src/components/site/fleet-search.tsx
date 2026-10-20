@@ -132,6 +132,15 @@ export function FleetSearchForm() {
   const { t, locale } = useI18n();
   const copy = t.booking.onboarding;
   const locations = t.booking.pickupLocations;
+  /* Sélecteur de lieu : nom court + ville pour l'AFFICHAGE seulement ;
+     la valeur échangée reste l'index, et l'API reçoit toujours le libellé
+     complet (`locations[index]`), comme avant. */
+  const locationOptions = locations.map((label, index) => ({
+    value: String(index),
+    label,
+    short: t.booking.locationPicker.short[index],
+    city: t.booking.locationPicker.cities[index],
+  }));
 
   /* Graines NEUTRES et déterministes (date du jour, « 09:00 ») : identiques
      au rendu serveur, elles n'ont qu'un rôle de placeholder — la prise en
@@ -485,7 +494,8 @@ export function FleetSearchForm() {
                     id="hero-pickup"
                     label={t.booking.pickup}
                     value={String(pickupIdx)}
-                    options={locations.map((label, index) => ({ value: String(index), label }))}
+                    options={locationOptions}
+                    takenValue={sameLocation ? undefined : String(dropoffIdx)}
                     onChange={(value) => {
                       // “Même lieu” continues to refer to the current pickup location.
                       if (pickupIdx === dropoffIdx) setDropoffIdx(Number(value));
@@ -507,8 +517,9 @@ export function FleetSearchForm() {
                       value={pickupIdx === dropoffIdx ? "same" : String(dropoffIdx)}
                       options={[
                         { value: "same", label: copy.sameLocation },
-                        ...locations.map((label, index) => ({ value: String(index), label })).filter((option) => option.value !== String(pickupIdx)),
+                        ...locationOptions.filter((option) => option.value !== String(pickupIdx)),
                       ]}
+                      takenValue={String(pickupIdx)}
                       onChange={(value) => {
                         setDropoffIdx(value === "same" ? pickupIdx : Number(value));
                         setTouched((prev) => ({ ...prev, dropoff: true }));

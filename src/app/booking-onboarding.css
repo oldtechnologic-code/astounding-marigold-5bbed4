@@ -298,45 +298,8 @@
 /* Chevron : trait de 2 px, couleur du texte principal (trop pâle avant). */
 .booking-location__chevron { flex-shrink: 0; color: var(--booking-ink); }
 .booking-location__trigger[aria-expanded="true"] .booking-location__chevron { transform: rotate(180deg); }
-/* La liste reste en flux sous le bloc ; au-dessus du bouton d'inversion
-   quand elle est ouverte (le contrôle ouvert a la priorité visuelle). */
-.booking-location__list {
-  position: relative;
-  z-index: 3;
-  max-height: 204px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  margin: 6px 0 0;
-  padding: 0;
-  border: 1px solid #d5d7db;
-  border-radius: var(--radius-field);
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .1);
-  list-style: none;
-}
-.booking-location__list:focus-visible { outline: 2px solid var(--booking-ink); outline-offset: 2px; }
-.booking-location__option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 4px 12px;
-  color: var(--booking-ink);
-  font-size: var(--fs-16);
-  line-height: 1.35;
-  cursor: pointer;
-}
-.booking-location__option[data-active="true"] { background: #f6f7f8; box-shadow: inset 0 0 0 1px #7a7e85; }
-.booking-location__option[aria-selected="true"] { background: #0b0b0c; color: #fff; }
-.booking-location__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 16px;
-  height: 16px;
-  border-radius: 50%;
-}
-.booking-location__option[aria-selected="true"] .booking-location__mark { background: #e11d2e; color: #fff; }
+/* La liste (menu desktop / feuille mobile) est stylée en fin de fichier
+   (section « SÉLECTEUR DE LIEU ») : plus de fond noir, plus de coche rouge. */
 
 /* ------------------------------------------------------------
    BOUTON D'INVERSION — rond noir 44 px cerné d'un anneau blanc
@@ -611,22 +574,26 @@
    Tous les réglages passent par les jetons ci-dessous : changer
    --bk-accent suffit à changer la couleur d'accent du widget.
    ============================================================ */
-.reservation-widget {
-  /* Accent — SEUL endroit à modifier pour changer la couleur. */
+/* Jetons — SEUL endroit à modifier pour changer l'accent. Le sélecteur de
+   lieu liste aussi le menu et la feuille : celle-ci est portée dans <body>
+   (portail), donc hors du widget et de ses variables. */
+.reservation-widget,
+.booking-location__menu,
+.booking-location-sheet {
   --bk-accent: #FF5B14;
   --bk-on-accent: #0A0A0A;
-  /* Surfaces et traits */
   --bk-card: #FFFFFF;
   --bk-line: #E2E2E2;
   --bk-track: #ECECEC;
   --bk-label: #8A8A8A;
   --bk-ink: #0A0A0A;
-  /* Rayons et espacements */
   --bk-radius-card: 20px;
   --bk-radius-field: 12px;
   --bk-pad: 20px;
   --bk-gap: 16px;
+}
 
+.reservation-widget {
   /* UNE SEULE SURFACE BLANCHE. */
   background: var(--bk-card);
   color: var(--bk-ink);
@@ -771,6 +738,7 @@
 .booking-location__label,
 .booking-onboarding__label { font-size: 12px; font-weight: 400; color: var(--bk-label); }
 .booking-location__value { font-size: 16px; font-weight: 400; color: var(--bk-ink); }
+.booking-location__trigger:focus-visible { outline: none; }
 .booking-location__pin { color: var(--bk-ink); }
 .booking-location__chevron { color: var(--bk-label); }
 
@@ -874,4 +842,228 @@
 
 @media (min-width: 700px) {
   .booking-onboarding__form { padding: 0; }
+}
+
+/* ============================================================
+   SÉLECTEUR DE LIEU — feuille (mobile) / menu (desktop)
+   ------------------------------------------------------------
+   Plus aucun contour noir autour du champ ouvert, plus de fond noir
+   ni de coche rouge sur la ligne choisie. Anneau de focus fin
+   (accent 40 %) au clavier uniquement.
+   ============================================================ */
+.booking-location { position: relative; }
+
+/* Champ ouvert : neutre (l'ancien anneau intérieur noir est retiré). */
+.booking-location:has(.booking-location__trigger[aria-expanded="true"]) {
+  background: transparent;
+  box-shadow: none;
+}
+/* Clavier uniquement : anneau fin, accent à 40 %. */
+.booking-location:has(.booking-location__trigger:focus-visible) .booking-location__field {
+  border-color: var(--bk-accent);
+  box-shadow: 0 0 0 2px rgba(255, 91, 20, 0.4);
+}
+/* Icône : plus de rouge dans le widget. */
+.booking-location__trigger:focus-visible { outline: none; }
+.booking-location__pin { color: var(--bk-ink); }
+.booking-location__chevron { color: var(--bk-label); }
+.booking-location__trigger[aria-expanded="true"] .booking-location__chevron { transform: rotate(180deg); }
+
+/* Fondu de la valeur quand le lieu change (150 ms, sans glissement). */
+.booking-location__value { animation: booking-location-value 150ms ease both; }
+@keyframes booking-location-value {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* MENU DESKTOP — sous le champ, largeur du champ, mêmes lignes. */
+.booking-location__menu {
+  position: absolute;
+  z-index: 60;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 6px);
+  max-block-size: min(60vh, 420px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--bk-card);
+  border: 1px solid var(--bk-line);
+  border-radius: 14px;
+  outline: none;
+  animation: booking-location-menu 120ms ease both;
+}
+@keyframes booking-location-menu {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.booking-location__menu:focus-visible { outline: none; }
+
+/* Titre de ville : 12 px gris, discret. */
+.booking-location__group {
+  padding: 8px 12px 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--bk-label);
+}
+
+/* Ligne de lieu : 56 px, 16 px / 400, une seule ligne. */
+.booking-location__option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 56px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--bk-ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  cursor: pointer;
+}
+.booking-location__option-text {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.booking-location__option[data-active="true"] { background: #F6F6F6; }
+/* Ligne choisie : fond champagne, texte encre 500, coche accent à droite. */
+.booking-location__option[aria-selected="true"] {
+  background: #FFF1EA;
+  color: var(--bk-ink);
+  font-weight: 500;
+}
+.booking-location__option[aria-selected="true"][data-active="true"] { background: #FFF1EA; }
+/* Lieu déjà pris dans l'autre champ : visible, grisé, toujours cliquable. */
+.booking-location__option[data-taken="true"] { color: var(--bk-label); }
+.booking-location__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 16px;
+  block-size: 16px;
+  flex: 0 0 16px;
+  margin-inline-start: auto;
+  color: var(--bk-accent);
+  background: transparent;
+}
+
+/* FEUILLE MOBILE — portée dans <body> (portail). */
+.booking-location-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.booking-location-layer__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 200ms ease;
+  touch-action: none;
+}
+.booking-location-layer.is-open .booking-location-layer__backdrop { opacity: 1; }
+
+.booking-location-sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-block-size: 80vh;
+  max-block-size: 80svh;
+  padding-block-end: calc(8px + env(safe-area-inset-bottom, 0px));
+  background: var(--bk-card);
+  border-start-start-radius: 20px;
+  border-start-end-radius: 20px;
+  color: var(--bk-ink);
+  font-family: var(--font-sans);
+  transform: translateY(100%);
+  transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+  overscroll-behavior: contain;
+}
+.booking-location-layer.is-open .booking-location-sheet { transform: translateY(0); }
+
+.booking-location-sheet__handle {
+  inline-size: 36px;
+  block-size: 4px;
+  margin: 8px auto 4px;
+  border-radius: 999px;
+  background: #D4D4D8;
+  flex: 0 0 auto;
+}
+.booking-location-sheet__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 12px 6px 20px;
+  flex: 0 0 auto;
+}
+.booking-location-sheet__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--bk-ink);
+}
+.booking-location-sheet__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 44px;
+  margin-inline-end: -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bk-ink);
+  cursor: pointer;
+}
+.booking-location-sheet__close:hover { background: #F4F4F4; }
+.booking-location-sheet__close:focus-visible {
+  outline: 2px solid var(--bk-accent);
+  outline-offset: 2px;
+}
+/* La liste défile seulement si nécessaire (hauteur auto dans 80 %). */
+.booking-location-sheet .booking-location__menu {
+  position: static;
+  inset: auto;
+  min-block-size: 0;
+  max-block-size: none;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 0 8px 4px;
+  border: 0;
+  border-radius: 0;
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .booking-location-layer__backdrop { transition: opacity 150ms ease; }
+  /* Simple fondu, aucun mouvement. */
+  .booking-location-sheet {
+    transform: none;
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+  .booking-location-layer.is-open .booking-location-sheet { transform: none; opacity: 1; }
+  .booking-location__value { animation: none; }
+  .booking-location__menu { animation: none; }
+}
+
+/* Le bouton d'échange tourne en 250 ms (rotation demandée). */
+.booking-onboarding__swap-icon { transition: transform 250ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .booking-onboarding__swap-icon { transition: none; }
 }

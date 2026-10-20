@@ -156,6 +156,23 @@ export const pickupLocations = [
 ];
 
 /**
+ * REGROUPEMENT DU SÉLECTEUR DE LIEU PAR VILLE — PRÉSENTATION UNIQUEMENT.
+ *
+ * Chaque entrée est la liste des INDEX de `booking.pickupLocations`
+ * (même ordre dans les trois langues) qui appartiennent à la même ville.
+ * L'ordre des groupes est l'ordre d'affichage : Rabat d'abord (bassin de
+ * l'agence), puis Casablanca.
+ *
+ * Aucune valeur n'est modifiée : le sélecteur affiche un nom court
+ * (`booking.locationPicker.short`, même index) mais continue d'envoyer
+ * `pickupLocations[index]`, comme avant.
+ */
+export const bookingLocationGroups: number[][] = [
+  [1, 3, 5], // Rabat — aéroport, centre-ville, gare
+  [0, 2, 4], // Casablanca — aéroport, centre-ville, gare
+];
+
+/**
  * LIEUX PROPOSÉS PAR DÉFAUT — Rabat-Salé.
  *
  * L'aéroport Mohammed V (Casablanca) n'est plus le choix d'office : le site
