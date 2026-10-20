@@ -142,6 +142,9 @@ export interface Dictionary {
     vehiclesPhotoTitle: string;
     offerTitle: string;
     offerTerms: string;
+    /** Pastille promo compacte « −10 % dès la 1ʳᵉ réservation · 7 jours min. »
+     *  (remplace l'encadré doré de la section « Votre voyage »). */
+    offerPill: string;
     /** Cadre de présentation de la flotte (photo des véhicules 2026). */
     fleetCardPerDay: string;
     fleetPhotoAlt: string;
@@ -1094,6 +1097,7 @@ export const fr: Dictionary = {
     vehiclesPhotoTitle: "Notre flotte",
     offerTitle: "-10 % sur votre première réservation.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
+    offerPill: "−10 % dès la 1ʳᵉ réservation · 7 jours min.",
     fleetCardPerDay: "/ jour",
     fleetPhotoAlt: "La flotte Ahmed Red Cars — Opel Corsa, Peugeot, Seat et Volkswagen T-Roc 2026",
     locations: "Lieux de prise en charge",
@@ -2179,6 +2183,7 @@ export const ar: Dictionary = {
     vehiclesPhotoTitle: "أسطولنا",
     offerTitle: "خصم 10% على حجزك الأول.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
+    offerPill: "−10 % على أول حجز · 7 أيام كحد أدنى",
     fleetCardPerDay: "/ يوم",
     fleetPhotoAlt: "أسطول Ahmed Red Cars — أوبل كورسا وبيجو و_seat وفولكس فاجن تي-روك 2026",
     locations: "نقاط الاستلام",

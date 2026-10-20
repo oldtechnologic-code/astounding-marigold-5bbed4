@@ -125,6 +125,7 @@ export const en: Dictionary = {
     vehiclesPhotoTitle: "Our fleet",
     offerTitle: "10% off your first booking.",
     offerTerms: "For rentals of 7 days or more · Offer valid on our website.",
+    offerPill: "−10 % on your first booking · 7 days min.",
     fleetCardPerDay: "/ day",
     fleetPhotoAlt: "The Ahmed Red Cars fleet — Opel Corsa, Peugeot, Seat and Volkswagen T-Roc 2026",
     locations: "Pick-up locations",
