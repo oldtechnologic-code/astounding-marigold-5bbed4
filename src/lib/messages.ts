@@ -841,12 +841,6 @@ export interface Dictionary {
     ratingAria: string;
     ratingCount: string;
     selectionKicker: string;
-    /** Titre de la capsule (fenêtre parallaxe) — majuscules LTR, pas de
-        point final en arabe. */
-    selectionTitle: string;
-    selectionAlt: string;
-    /** aria-label du bouton rond de la capsule. */
-    selectionMoreAria: string;
     fromPricePerDay: string;
     hoursValue: string;
   };
@@ -1850,9 +1844,6 @@ export const fr: Dictionary = {
     ratingAria: "Note de 4,8 sur 5, plus de 250 avis",
     ratingCount: "250+ avis",
     selectionKicker: "NOTRE SÉLECTION",
-    selectionTitle: "Peugeot 208 2026.",
-    selectionAlt: "Peugeot 208 2026 noire, vue de profil",
-    selectionMoreAria: "En savoir plus sur la Peugeot 208 2026",
     fromPricePerDay: "À partir de {price} MAD / jour",
     hoursValue: "8h – 20h",
   },
@@ -2907,9 +2898,6 @@ export const ar: Dictionary = {
     ratingAria: "تقييم 4.8 من 5، أكثر من 250 تقييماً",
     ratingCount: "250+ تقييم",
     selectionKicker: "اختيارنا",
-    selectionTitle: "بيجو 208 موديل 2026",
-    selectionAlt: "بيجو 208 موديل 2026 سوداء، منظر جانبي",
-    selectionMoreAria: "اكتشف المزيد عن بيجو 208 موديل 2026",
     fromPricePerDay: "ابتداءً من {price} درهم / يوم",
     hoursValue: "8:00 – 20:00",
   },

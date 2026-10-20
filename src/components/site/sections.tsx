@@ -26,7 +26,10 @@ import brandLogo from "@public/brand/logo-ahmed-red-cars-CA0215-framed.png";
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
 // texte ni logo incrusté (les textes de la photo sont posés en HTML).
 // Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
-import peugeot208Studio from "@public/images/peugeot-208-studio.webp";
+// Photo de « Notre sélection » : servie par la flotte (voir
+// lib/featured-vehicle.ts). L'ancienne photo de studio de la Peugeot 208
+// a été retirée — le véhicule mis en avant vient désormais des données.
+import { FEATURED_VEHICLE, selectFeaturedVehicle } from "@/lib/featured-vehicle";
 import {
   Armchair,
   ArrowRight,
@@ -884,65 +887,58 @@ export function PromoBanner() {
 const FLEET_FROM_PRICE = 300;
 
 /**
- * Deux sections sœurs : vitrine Peugeot existante sur le blanc de Voiture
+ * Deux sections sœurs : carte « Notre sélection » sur le blanc de Voiture
  * du mois, puis FamilyJourneys (introduction h2 blanche et chapitre plat).
- * Le visuel, son pan autonome, badge, légende et lien restent inchangés.
+ * Le véhicule de la carte — nom, prix, photo, lien — vient de la FLOTTE
+ * (`lib/featured-vehicle.ts`), jamais d'un texte en dur.
  * FamilyJourneys possède ses styles, son h3 animé et son CTA btn-secondary.
  */
-export function SignatureSection() {
+export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t, locale } = useI18n();
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  // Boucle « maquette » du pan (9 s, pure CSS : clé `ns-pan-move`) :
-  // elle ne TOURNE que quand la section est visible à l'écran
-  // (≥ 25 % — `.is-visible` posé/retiré ici) ; sinon l'animation reste
-  // en pause (batterie). Sans IntersectionObserver, la classe est posée
-  // directement (mouvement toujours actif).
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-    if (typeof IntersectionObserver === "undefined") {
-      section.classList.add("is-visible");
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        section.classList.toggle("is-visible", entry.isIntersecting);
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
+  /* Véhicule de « Notre sélection », lu dans la flotte : tout (titre,
+     prix, lien, texte alternatif) se déduit de la fiche choisie. Aucun
+     véhicule disponible (base momentanément injoignable) : la carte est
+     simplement omise, jamais remplie d'un texte en dur. */
+  const featured = selectFeaturedVehicle(vehicles);
+  const featuredName = featured ? `${featured.brand} ${featured.model}` : "";
+  const featuredPrice = featured?.category?.basePriceDay ?? null;
+  const featuredPhoto = featured?.imageUrl ?? FEATURED_VEHICLE.photo;
+  const featuredAlt = featured
+    ? fill(t.a11y.vehicleAlt, {
+        name: `${featured.brand} ${featured.model}`,
+        category: specLabels(locale).category(featured.category?.name ?? ""),
+      })
+    : "";
 
   return (
     <>
-      {/* 1. NOTRE SÉLECTION — fenêtre parallaxe (ratio 358/300) ;
-          `.is-visible` (IntersectionObserver ci-dessus) lance la boucle
-          du pan tant que la section est à l'écran. */}
-      <section ref={sectionRef} className="notre-selection bg-background">
+      {/* 1. NOTRE SÉLECTION — carte (ratio 358/300) illustrée par la
+          photo de la flotte du véhicule choisi (lib/featured-vehicle.ts). */}
+      {featured ? (
+      <section className="notre-selection bg-background">
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-14 md:pt-20">
           <Reveal variant="card">
             <div className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]">
-              {/* Pan : affiche (402/482, ratio d'origine conservé, pas de
-                  déformation — object-cover) + prolongement de sol (80/482).
-                  Seul élément animé (will-change: transform, boucle 9 s). */}
-              <div className="ns-pan">
-                <div className="ns-pan__poster">
+              {/* Photo de la flotte : `fill` dans la fenêtre (ratio fixe
+                  358/300, aucun saut de mise en page) ; le cadrage
+                  (object-position) garde la voiture entière — logo,
+                  calandre, phares et bas du pare-chocs. */}
+              <div className="ns-photo">
+                {featured ? (
                   <Image
-                    src={peugeot208Studio}
-                    alt={t.homeExtra.selectionAlt}
-                    width={1122}
-                    height={1402}
+                    src={featuredPhoto}
+                    alt={featuredAlt}
+                    fill
                     loading="lazy"
                     decoding="async"
                     sizes="(max-width: 767px) calc(100vw - 32px), 560px"
                     quality={82}
-                    className="h-full w-full rounded-none object-cover object-bottom shadow-none"
+                    className="ns-photo__img"
                   />
-                </div>
-                <div className="ns-pan__floor" />
+                ) : null}
               </div>
+              {/* Dégradé sombre : lisibilité du badge et de la capsule. */}
+              <div className="ns-scrim" aria-hidden="true" />
               {/* Pastille « Notre sélection » — décorative (l'info est dans
                   la capsule), d'où aria-hidden. */}
               <span className="ns-badge" aria-hidden="true">
@@ -955,16 +951,17 @@ export function SignatureSection() {
               <div className="ns-capsule">
                 <span className="arc-nav__zellige" aria-hidden="true" />
                 <div className="ns-capsule__text">
-                  <h2 className="ns-capsule__title">{t.homeExtra.selectionTitle}</h2>
+                  {/* Nom, prix et lien : tirés des données de la flotte. */}
+                  <h2 className="ns-capsule__title">{featuredName}</h2>
                   <p className="ns-capsule__price">
-                    {t.common.from} <strong>{formatMAD(FLEET_FROM_PRICE, locale)}</strong>{" "}
+                    {t.common.from} <strong>{formatMAD(featuredPrice, locale)}</strong>{" "}
                     {t.home.fleetCardPerDay}
                   </p>
                 </div>
                 <Link
-                  href="/vehicules/peugeot-208"
+                  href={featured ? `/vehicules/${vehicleSlug(featured)}` : "/vehicules"}
                   className="ns-capsule__cta"
-                  aria-label={t.homeExtra.selectionMoreAria}
+                  aria-label={`${t.common.seeDetails} — ${featuredName}`}
                 >
                   <ArrowUpRight strokeWidth={2.3} aria-hidden="true" className="rtl-flip" />
                 </Link>
@@ -973,6 +970,7 @@ export function SignatureSection() {
           </Reveal>
         </div>
       </section>
+      ) : null}
 
       <FamilyJourneys price={FLEET_FROM_PRICE} />
     </>

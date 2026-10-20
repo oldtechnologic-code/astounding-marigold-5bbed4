@@ -1,5 +1,5 @@
 /* ============================================================
-   Section « Notre sélection » — FENÊTRE PARALLAXE (Peugeot 208)
+   Section « Notre sélection » — CARTE PHOTO (véhicule de la flotte)
    ------------------------------------------------------------
    La carte EST la fenêtre : ratio 358/300, rayon 28 px, fond
    #c6c5c0, largeur 100 % du conteneur (marges des sections
@@ -36,33 +36,39 @@
   background-color: #c6c5c0;
 }
 
-/* --- Pan : l'unique élément animé (affiche + sol) ---
-    Animation TEMPORELLE en boucle (mouvement de maquette) : en
-    pause au repos, lancée par `.is-visible` sur la section
-    (posée par IntersectionObserver dans le composant). */
-.ns-pan {
+/* --- Photo : la fenêtre entière, ratio FIXE 358/300 (aucun saut de
+   mise en page). `object-fit: cover` + `object-position: 50% 62%` :
+   les photos de la flotte sont en paysage (3:2) et cadrées de face —
+   la voiture (logo, calandre, phares, bas du pare-chocs) reste
+   entière. `fill` de next/image : le conteneur porte le ratio. --- */
+.ns-photo {
   position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  width: 100%;
-  aspect-ratio: 358 / 482;
-  animation: ns-pan-move 9s ease-in-out infinite alternate;
-  animation-play-state: paused;
-  will-change: transform;
+  inset: 0;
 }
-/* La carte est à l'écran (≥ 25 % visible) : le mouvement tourne. */
-.notre-selection.is-visible .ns-pan {
-  animation-play-state: running;
+.ns-photo__img {
+  object-fit: cover;
+  object-position: 50% 62%;
 }
-.ns-pan__poster {
-  height: 83.4025%; /* 402 / 482 — l'image y est en object-cover
-                       (ratio d'origine conservé, jamais étirée) */
-}
-.ns-pan__floor {
-  height: 16.5975%; /* 80 / 482 */
-  /* Départ = couleur échantillonnée du bas de l'affiche (#e6e3db)
-     pour une jonction invisible ; arrivée = #e6e5e0 du design. */
-  background: linear-gradient(to bottom, #e6e3db, #e6e5e0);
+
+/* --- Dégradé sombre : le badge (« NOTRE SÉLECTION ») en haut et la
+   capsule noire en bas restent lisibles sur toutes les photos de la
+   flotte, claires comme sombres. Purement décoratif. --- */
+.ns-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(6, 6, 9, 0.72) 0%,
+      rgba(6, 6, 9, 0.42) 26%,
+      rgba(6, 6, 9, 0) 52%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(6, 6, 9, 0.34) 0%,
+      rgba(6, 6, 9, 0) 26%
+    );
 }
 
 /* --- Pastille « Notre sélection » (haut de la fenêtre) --- */
@@ -149,6 +155,11 @@
   color: #fff;
   text-transform: uppercase;
   white-space: nowrap;
+  /* Garde-fou : un nom de véhicule plus long que la capsule se termine
+     par une ellipse, jamais par un débordement sur le bouton. */
+  max-inline-size: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .ns-capsule__price {
   margin: 0;
@@ -206,26 +217,7 @@
 [dir="rtl"] .ns-capsule__title {
   font-size: clamp(22px, 7vw, 25px);
   text-transform: none;
-}
-
-/* --- Mouvement du pan : boucle 9 s, ease-in-out, aller-retour
-     (alternate) ; ~14 % d'arrêt à chaque extrémité pour que le
-     regard pose sur la vue avant de repartir. --- */
-@keyframes ns-pan-move {
-  0%,
-  14% {
-    transform: translateY(0);
-  }
-  86%,
-  100% {
-    transform: translateY(-37.76%);
-  }
-}
-
-/* --- Mouvement réduit : aucune animation, mi-parcours fixe --- */
-@media (prefers-reduced-motion: reduce) {
-  .ns-pan {
-    animation: none;
-    transform: translateY(-18.88%);
-  }
+  /* Le nom du véhicule est en caractères latins : aligné côté texte
+     (à droite en arabe), il reste collé au levier du bouton. */
+  text-align: start;
 }

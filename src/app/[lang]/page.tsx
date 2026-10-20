@@ -45,7 +45,7 @@ export default async function HomePage() {
       {/* 3b. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
       <CarOfMonthSection vehicles={vehicles} phone={agency.phone} />
       {/* 4. « La route, c'est nous. » */}
-      <SignatureSection />
+      <SignatureSection vehicles={vehicles} />
       {/* 4b. Showroom — roue 3D des véhicules disponibles */}
       <ShowroomWheel vehicles={vehicles} />
       {/* 5. Comment ça marche (une seule version) */}
