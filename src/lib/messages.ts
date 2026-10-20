@@ -344,13 +344,13 @@ export interface Dictionary {
     criteriaKicker: string;
     cta: string;
     resultsLabel: string;
-    resultsSummaryOne: string;
-    resultsSummaryMany: string;
     fuelLabels: Record<string, string>;
     seatsLabel: string;
     recommendationFlag: string;
-    selectedFor: string;
-    peopleUnit: string;
+    /** Message WhatsApp prérempli (marque/modèle + critères choisis). */
+    advisorWhatsapp: string;
+    advisorWhatsappLabel: string;
+    advisorWhatsappAria: string;
     alsoAvailable: string;
     perDay: string;
     viewAllFleet: string;
@@ -1310,8 +1310,6 @@ export const fr: Dictionary = {
     criteriaKicker: "VOS CRITÈRES",
     cta: "Voir ma recommandation",
     resultsLabel: "VÉHICULES DISPONIBLES",
-    resultsSummaryOne: "{shown} véhicule sur {available} disponibles, classé selon vos critères.",
-    resultsSummaryMany: "{shown} véhicules sur {available} disponibles, classés selon vos critères.",
     fuelLabels: {
       essence: "Essence",
       diesel: "Diesel",
@@ -1321,8 +1319,10 @@ export const fr: Dictionary = {
     },
     seatsLabel: "places",
     recommendationFlag: "Notre recommandation",
-    selectedFor: "Sélectionné pour",
-    peopleUnit: "personnes",
+    advisorWhatsapp:
+      "Bonjour, je souhaite réserver {car} pour {trip}, {people} personnes, priorité {priority}.",
+    advisorWhatsappLabel: "WhatsApp",
+    advisorWhatsappAria: "Réserver sur WhatsApp avec mes critères",
     alsoAvailable: "Également disponibles",
     perDay: "/ jour",
     viewAllFleet: "Voir toute la flotte",
@@ -2364,8 +2364,6 @@ export const ar: Dictionary = {
     criteriaKicker: "معاييرك",
     cta: "عرض توصيتنا",
     resultsLabel: "السيارات المتاحة",
-    resultsSummaryOne: "تم ترتيب {shown} سيارة من أصل {available} سيارات متاحة وفقاً لمعاييركم.",
-    resultsSummaryMany: "تم ترتيب {shown} سيارات من أصل {available} سيارات متاحة وفقاً لمعاييركم.",
     fuelLabels: {
       essence: "بنزين",
       diesel: "ديزل",
@@ -2375,8 +2373,10 @@ export const ar: Dictionary = {
     },
     seatsLabel: "مقاعد",
     recommendationFlag: "توصيتنا",
-    selectedFor: "تم الاختيار لـ",
-    peopleUnit: "أشخاص",
+    advisorWhatsapp:
+      "مرحباً، أرغب في حجز {car} من أجل {trip}، {people} أشخاص، الأولوية {priority}.",
+    advisorWhatsappLabel: "واتساب",
+    advisorWhatsappAria: "الحجز عبر واتساب وفق معاييري",
     alsoAvailable: "خيارات أخرى متاحة",
     perDay: "/ يوم",
     viewAllFleet: "عرض كل الأسطول",

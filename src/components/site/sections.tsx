@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, CSSProperties, MouseEvent as ReactMouseEvent, ReactNode } from "react";
+import type { ComponentType, CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { FamilyJourneys } from "@/components/site/family-journeys";
@@ -44,7 +44,6 @@ import {
   Car,
   CarFront,
   Check,
-  CheckCircle2,
   Clock,
   Crown,
   Fuel,
@@ -1097,8 +1096,6 @@ interface AdvisorChoice {
 interface AdvisorGroup {
   /** Clé du réglage — la même que celle portée par l'état du composant. */
   id: "voyage" | "personnes" | "priorite";
-  /** Numéro d'étape, en travers de la carte de groupe. */
-  step: string;
   icon: LucideIcon;
   choices: AdvisorChoice[];
 }
@@ -1109,7 +1106,6 @@ interface AdvisorGroup {
 const ADVISOR_GROUPS: AdvisorGroup[] = [
   {
     id: "voyage",
-    step: "01",
     icon: Route,
     choices: [
       { value: "Ville", icon: Building2 },
@@ -1121,7 +1117,6 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
   },
   {
     id: "personnes",
-    step: "02",
     icon: Users,
     choices: [
       { value: "1–2", icon: User },
@@ -1131,7 +1126,6 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
   },
   {
     id: "priorite",
-    step: "03",
     icon: Gem,
     choices: [
       { value: "Économique", icon: Wallet },
@@ -1142,8 +1136,14 @@ const ADVISOR_GROUPS: AdvisorGroup[] = [
   },
 ];
 
-export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t, locale } = useI18n();
+export function TravelAdvisorSection({
+  vehicles,
+  phone,
+}: {
+  vehicles: PublicVehicle[];
+  phone?: string;
+}) {
+  const { t, locale, dir } = useI18n();
   const [trip, setTrip] = useState<string>(ADVISOR_DEFAULTS.trip);
   const [people, setPeople] = useState<string>(ADVISOR_DEFAULTS.people);
   const [priority, setPriority] = useState<string>(ADVISOR_DEFAULTS.priority);
@@ -1230,14 +1230,16 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
   const choose = () => {
     setRevealed(true);
     /* Le résultat peut naître sous la ligne de flottaison : on l'amène
-       alors doucement en vue — une fois, et seulement s'il est vraiment
-       hors de l'écran. Le clic garde donc toujours un effet visible. */
+       en vue (doucement, ou instantanément si l'utilisateur préfère
+       réduire les animations), puis le focus va au titre du résultat. */
     window.requestAnimationFrame(() => {
-      const el = document.getElementById("arc-advisor-results");
-      if (!el) return;
-      if (el.getBoundingClientRect().top > window.innerHeight * 0.72) {
-        scrollToId("arc-advisor-results");
-      }
+      window.setTimeout(() => {
+        const title = document.getElementById("arc-results-title");
+        if (!title) return;
+        const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        title.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+        title.focus({ preventScroll: true });
+      }, 0);
     });
   };
 
@@ -1254,11 +1256,86 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
     priorite: setPriority,
   };
 
+  /* Clavier des radiogroups : une seule pastille tabulable par question
+     (tabindex dynamique), les flèches déplacent la sélection — inversées
+     en RTL, où « droite » veut dire « précédent ». */
+  const moveOption = (
+    group: AdvisorGroup,
+    index: number,
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+  ) => {
+    const step = dir === "rtl" ? -1 : 1;
+    let next = index;
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") next = index + step;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = index - step;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = group.choices.length - 1;
+    else return;
+    event.preventDefault();
+    const count = group.choices.length;
+    const target = ((next % count) + count) % count;
+    const value = group.choices[target].value;
+    setSelection[group.id](value);
+    const node = event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]');
+    node?.[target]?.focus();
+  };
+
+  /* Une puce de « Vos critères » ramène à sa question : défilement doux
+     puis focus sur la pastille retenue. */
+  const goToQuestion = (id: AdvisorGroup["id"]) => {
+    const group = ADVISOR_GROUPS.find((g) => g.id === id);
+    if (!group) return;
+    const container = document.getElementById(`arc-group-${id}`);
+    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    container?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
+    window.setTimeout(() => {
+      container?.querySelector<HTMLButtonElement>('[role="radio"][aria-checked="true"]')?.focus({
+        preventScroll: true,
+      });
+    }, smooth ? 300 : 0);
+  };
+
   const featured = ranked?.[0] ?? null;
   /* Les suivants du MÊME classement (tous disponibles également) :
      trois au plus — au-delà, la sélection n’est plus une sélection. */
   const alternatives = ranked?.slice(1, 4) ?? [];
-  const availableCount = vehicles.filter((v) => v.status === "available").length;
+
+  /* RAISONS DU CHOIX — calculées en lecture seule à partir des critères
+     choisis et des attributs EXISTANTS du véhicule. Rien n'est inventé :
+     chaque ligne est vraie pour cette voiture, sinon elle n'est pas
+     affichée. Trois au maximum, aucune donnée écrite. */
+  const reasons = (() => {
+    if (!featured) return [] as string[];
+    const cat = featured.category.name;
+    const seatsNeed = people === "5+" ? 5 : people === "3–4" ? 4 : 0;
+    const voyageLabel = t.travelAdvisor.groups.voyage.options[trip] ?? trip;
+    const priorityLabel = t.travelAdvisor.groups.priorite.options[priority] ?? priority;
+    const cheapest =
+      ranked !== null &&
+      featured.category.basePriceDay <= Math.min(...ranked.map((v) => v.category.basePriceDay));
+    const list: string[] = [];
+    if (featured.seats > 0 && featured.seats >= seatsNeed) {
+      list.push(`${featured.seats} ${t.travelAdvisor.seatsLabel}`);
+    }
+    if (trip === "Road-trip" && /suv|util/i.test(cat)) list.push(voyageLabel);
+    if (trip === "Business" && /berline|premium/i.test(cat)) list.push(voyageLabel);
+    if (trip === "Famille" && featured.seats >= 5) list.push(voyageLabel);
+    if (priority === "Premium" && /premium|suv|berline/i.test(cat)) list.push(priorityLabel);
+    if (priority === "Espace" && featured.seats >= 5) list.push(priorityLabel);
+    if (priority === "Économique" && cheapest) list.push(priorityLabel);
+    return [...new Set(list)].slice(0, 3);
+  })();
+
+  /* WhatsApp : MÊME numéro que le reste du site (agence, sinon la variable
+     publique existante), message prérempli dans la langue active. */
+  const waDigits = (phone || process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
+  const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    t.travelAdvisor.advisorWhatsapp
+      .replace("{car}", `${featured?.brand ?? ""} ${featured?.model ?? ""}`.trim())
+      .replace("{trip}", t.travelAdvisor.groups.voyage.options[trip] ?? trip)
+      .replace("{people}", people)
+      .replace("{priority}", t.travelAdvisor.groups.priorite.options[priority] ?? priority),
+  )}`;
 
   /* Où en est le visiteur dans le parcours : la découverte (1), l’affinage
      dès qu’un choix s’écarte des valeurs de départ (2), le choix (3). */
@@ -1353,8 +1430,10 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
             est retenue. */}
         <div id="voiture-ideale" className="arc-config scroll-mt-[calc(var(--header-h)+1rem)]">
           <div className="arc-config__intro">
+            {/* Même en-tête que « Notre flotte » et « Voiture du mois » :
+                surtitre à filet rouge et or, puis H2 de section. */}
             <Eyebrow>{t.travelAdvisor.configEyebrow}</Eyebrow>
-            <h3 className="arc-config__title">{t.travelAdvisor.configTitle}</h3>
+            <h2 className="arc-config__title arc-section-title">{t.travelAdvisor.configTitle}</h2>
             <p className="arc-config__lede">
               {t.travelAdvisor.configDesc}
             </p>
@@ -1366,21 +1445,19 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
               const groupData = t.travelAdvisor.groups[group.id];
               const value = selections[group.id];
               return (
-                <div
-                  className="arc-group"
-                  key={group.id}
-                  role="group"
-                  aria-labelledby={`arc-group-${group.id}`}
-                >
+                <div className="arc-group" key={group.id} id={`arc-group-${group.id}`}>
                   <div className="arc-group__head">
                     <span className="arc-group__icon" aria-hidden="true">
                       <GroupIcon size={14} strokeWidth={1.8} />
                     </span>
-                    <span className="arc-group__label" id={`arc-group-${group.id}`}>{groupData.label}</span>
-                    <span className="arc-group__step tnum" aria-hidden="true">{group.step}</span>
+                    <span className="arc-group__label" id={`arc-group-${group.id}-label`}>{groupData.label}</span>
                   </div>
-                  <div className={cn("arc-options", `arc-options--${group.id}`)}>
-                    {group.choices.map((choice) => {
+                  <div
+                    className={cn("arc-options", `arc-options--${group.id}`)}
+                    role="radiogroup"
+                    aria-labelledby={`arc-group-${group.id}-label`}
+                  >
+                    {group.choices.map((choice, index) => {
                       const ChoiceIcon = choice.icon;
                       const selected = choice.value === value;
                       const choiceLabel = groupData.options[choice.value] ?? choice.value;
@@ -1388,9 +1465,12 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                         <button
                           key={choice.value}
                           type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          tabIndex={selected ? 0 : -1}
                           className={cn("arc-option", selected && "is-selected")}
-                          aria-pressed={selected}
                           onClick={() => setSelection[group.id](choice.value)}
+                          onKeyDown={(event) => moveOption(group, index, event)}
                         >
                           <ChoiceIcon className="arc-option__icon" size={15} strokeWidth={1.7} aria-hidden="true" />
                           <span className="arc-option__label">{choiceLabel}</span>
@@ -1413,8 +1493,14 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                 const val = selections[group.id];
                 const displayVal = groupData.options[val] ?? val;
                 return (
-                  <li className="arc-criteria__item" key={group.id}>
-                    <span className="arc-criteria__value">{displayVal}</span>
+                  <li key={group.id}>
+                    <button
+                      type="button"
+                      className="arc-criteria__item"
+                      onClick={() => goToQuestion(group.id)}
+                    >
+                      <span className="arc-criteria__value">{displayVal}</span>
+                    </button>
                   </li>
                 );
               })}
@@ -1425,12 +1511,12 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                 boutons du site — ceux-ci restent inchangés. */}
             <button
               type="button"
-              className="arc-config__cta"
+              className="btn-primary arc-config__cta"
               onClick={choose}
               aria-controls="arc-advisor-results"
             >
               {t.travelAdvisor.cta}
-              <ArrowRight className="rtl-flip" size={16} strokeWidth={1.5} aria-hidden="true" />
+              <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
             </button>
           </div>
 
@@ -1441,28 +1527,24 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
               dans le DOM (région annoncée) et reste vide avant le clic. */}
           <div
             id="arc-advisor-results"
-            className="arc-results scroll-mt-[calc(var(--header-h)+1rem)]"
+            className="arc-results scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)]"
             aria-live="polite"
+            aria-atomic="false"
           >
             {featured && (
               <Reveal variant="card" className="min-w-0">
                 <div className="arc-results__bar">
                   <span className="arc-results__rule" aria-hidden="true" />
-                  <span className="arc-results__label">{t.travelAdvisor.resultsLabel}</span>
+                  {/* Le titre reçoit le focus après le clic (tabindex -1) et
+                      annonce le résultat aux lecteurs d'écran. */}
+                  <h3 id="arc-results-title" className="arc-results__label" tabIndex={-1}>
+                    {t.travelAdvisor.resultsLabel}
+                  </h3>
                   <span className="arc-results__rule" aria-hidden="true" />
                 </div>
 
-                <p className="arc-results__count">
-                  {(1 + alternatives.length > 1
-                    ? t.travelAdvisor.resultsSummaryMany
-                    : t.travelAdvisor.resultsSummaryOne
-                  )
-                    .replace("{shown}", String(1 + alternatives.length))
-                    .replace("{available}", String(availableCount))}
-                </p>
-
                 <div className="arc-results__grid">
-                  <div className="arc-featured">
+                  <div className="arc-featured" data-advisor-reserve-anchor>
                     <p className="arc-featured__flag">
                       <Sparkles size={13} strokeWidth={1.8} aria-hidden="true" />
                       {t.travelAdvisor.recommendationFlag}
@@ -1471,15 +1553,30 @@ export function TravelAdvisorSection({ vehicles }: { vehicles: PublicVehicle[] }
                         marque piloté par `vehicle.brand`, caractéristiques,
                         tarif, statut de disponibilité et action. */}
                     <VehicleCard vehicle={featured} priority className="h-full" />
-                    <p className="arc-featured__why">
-                      <CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" />
-                      <span>{t.travelAdvisor.selectedFor}</span>
-                      <b>
-                        {t.travelAdvisor.groups.voyage.options[trip] ?? trip} · {people}{" "}
-                        {t.travelAdvisor.peopleUnit} ·{" "}
-                        {t.travelAdvisor.groups.priorite.options[priority] ?? priority}
-                      </b>
-                    </p>
+                    {/* Pourquoi cette voiture : deux ou trois faits vérifiés,
+                        jamais un atout que le véhicule n'a pas. */}
+                    {reasons.length > 0 && (
+                      <ul className="arc-featured__why">
+                        {reasons.map((reason) => (
+                          <li key={reason}>
+                            <Check size={14} strokeWidth={2.2} aria-hidden="true" />
+                            <span>{reason}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <div className="arc-featured__actions">
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        aria-label={t.travelAdvisor.advisorWhatsappAria}
+                      >
+                        <WhatsAppGlyph className="h-4 w-4" />
+                        {t.travelAdvisor.advisorWhatsappLabel}
+                      </a>
+                    </div>
                   </div>
 
                   {alternatives.length > 0 && (

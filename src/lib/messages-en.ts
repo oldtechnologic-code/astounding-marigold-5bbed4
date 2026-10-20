@@ -363,8 +363,6 @@ export const en: Dictionary = {
     criteriaKicker: "YOUR CRITERIA",
     cta: "See my recommendation",
     resultsLabel: "AVAILABLE VEHICLES",
-    resultsSummaryOne: "{shown} vehicle out of {available} available, ranked by your criteria.",
-    resultsSummaryMany: "{shown} vehicles out of {available} available, ranked by your criteria.",
     fuelLabels: {
       essence: "Petrol",
       diesel: "Diesel",
@@ -374,8 +372,10 @@ export const en: Dictionary = {
     },
     seatsLabel: "seats",
     recommendationFlag: "Our recommendation",
-    selectedFor: "Selected for",
-    peopleUnit: "people",
+    advisorWhatsapp:
+      "Hello, I would like to book {car} for {trip}, {people} people, priority {priority}.",
+    advisorWhatsappLabel: "WhatsApp",
+    advisorWhatsappAria: "Book on WhatsApp with my criteria",
     alsoAvailable: "Also available",
     perDay: "/ day",
     viewAllFleet: "View the whole fleet",
