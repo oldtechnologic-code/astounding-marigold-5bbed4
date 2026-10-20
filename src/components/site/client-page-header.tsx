@@ -15,11 +15,14 @@ export function ClientPageHeader({
   description,
   eyebrow,
   vehicle,
+  compact = false,
 }: {
   page: Page;
   title?: string;
   description?: string;
   eyebrow?: string;
+  /** Bandeau resserré (paddings verticaux réduits) — page « La flotte ». */
+  compact?: boolean;
   /** Fiche véhicule : « catégorie · année · boîte », traduit dans la langue active. */
   vehicle?: { categoryName: string; year: number; transmission: string };
 }) {
@@ -54,5 +57,12 @@ export function ClientPageHeader({
     de = t.faq.desc;
   }
 
-  return <PageBand eyebrow={e} title={ti} description={de} />;
+  return (
+    <PageBand
+      eyebrow={e}
+      title={ti}
+      description={de}
+      className={compact ? "page-band--compact" : undefined}
+    />
+  );
 }

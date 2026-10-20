@@ -4,6 +4,8 @@ import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { FleetExplorer } from "@/components/site/fleet-explorer";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { buildMetadata } from "@/lib/seo";
+// Styles propres à la flotte : barre d'outils collante + cartes compactes.
+import "@/app/fleet.css";
 import { dictionaries } from "@/lib/messages";
 import { toRouteLocale } from "@/lib/i18n-routing";
 
@@ -26,7 +28,7 @@ export default async function FleetPage() {
 
   return (
     <>
-      <ClientPageHeader page="fleet" />
+      <ClientPageHeader page="fleet" compact />
       <div className="bg-background">
         <div className="section-y mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <FleetExplorer vehicles={vehicles} categories={categories} />

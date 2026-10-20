@@ -2,9 +2,13 @@
 
 import { useState, useMemo, useEffect } from "react";
 import {
+  ArrowUpDown,
   Car,
   Check,
+  ChevronDown,
   Fuel,
+  LayoutGrid,
+  List,
   SearchX,
   Settings2,
   SlidersHorizontal,
@@ -15,10 +19,11 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, VehicleCategory } from "@/lib/types";
-import { VehicleCard, specLabels } from "@/components/site/vehicle-card";
+import { specLabels } from "@/components/site/vehicle-card";
+import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
 import { fill } from "@/lib/messages";
 import { Reveal, stagger } from "@/components/site/reveal";
-import { Select, Input } from "@/components/ui/input";
+import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 
@@ -137,6 +142,34 @@ export function FleetExplorer({
   const [sort, setSort] = useState("default");
   const [showFilters, setShowFilters] = useState(false);
 
+  /* Présentation des cartes — « list » par défaut. Le choix est mémorisé
+     dans le localStorage, lu APRÈS le montage pour ne pas casser le rendu
+     statique (aucune différence serveur / client). */
+  const [view, setView] = useState<"list" | "grid">("list");
+  const [viewReady, setViewReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const stored = window.localStorage.getItem("arc-fleet-view");
+      if (stored === "grid" || stored === "list") setView(stored);
+    } catch {
+      /* stockage indisponible (navigation privée) : on garde la liste */
+    }
+    setViewReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!viewReady) return;
+    try {
+      window.localStorage.setItem("arc-fleet-view", view);
+    } catch {
+      /* stockage indisponible : le choix reste valable pour la session */
+    }
+  }, [view, viewReady]);
+
+  /** Libellé du tri courant (affiché dans la barre d'outils sur desktop). */
+  const currentSortLabel = t.fleet[SORTS.find((s) => s.value === sort)?.labelKey ?? "defaultSort"];
+
   // Filtre initial depuis l'URL — lecture au montage uniquement, afin de
   // préserver le rendu statique de la page (aucun paramètre de recherche global).
   // La comparaison tolère accents, casse et pluriel (« Citadines » → « Citadine »).
@@ -242,45 +275,70 @@ export function FleetExplorer({
 
   return (
     <div>
-      {/* Barre d'outils : compteur + filtres + tri */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
-        <p className="text-sm text-foreground-soft">
-          <span className="font-sans text-[17px] font-medium text-foreground tnum">{filtered.length}</span>{" "}
-          {t.fleet.results}
+      {/* Barre d'outils UNIQUE, collante sous le header : compteur, tri,
+          filtres (avec pastille du nombre actif) et interrupteur
+          liste / grille. Un seul niveau de contrôles avant la flotte. */}
+      <div className="fleet-tools">
+        <p className="fleet-tools__count" aria-live="polite">
+          <strong className="tnum">{filtered.length}</strong> {t.fleet.results}
         </p>
-        <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setShowFilters((v) => !v)}
-            className="btn-secondary lg:hidden"
-            aria-expanded={showFilters}
-            aria-controls="arc-fleet-filters"
-          >
-            <SlidersHorizontal className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-            {t.fleet.filters}
-            {hasFilters && (
-              <span className="inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-ink px-1 text-xs font-medium text-white tnum">
-                {activeChips.length}
-              </span>
-            )}
-          </button>
-          <div className="hidden items-center gap-2 sm:flex">
-            <label htmlFor="arc-sort" className="text-[13px] text-foreground-faint">
-              {t.fleet.sort}
-            </label>
-            <Select
-              id="arc-sort"
+
+        <div className="fleet-tools__actions">
+          {/* Tri : le <select> natif recouvre le contrôle — un seul geste
+              ouvre le menu système, au clavier comme au doigt. */}
+          <label className="fleet-tools__control">
+            <ArrowUpDown className="fleet-tools__icon" size={15} strokeWidth={2} aria-hidden="true" />
+            <span className="fleet-tools__label">{t.fleet.sort}</span>
+            <span className="fleet-tools__value">{currentSortLabel}</span>
+            <ChevronDown className="fleet-tools__chevron" size={14} strokeWidth={2} aria-hidden="true" />
+            <select
+              className="fleet-tools__select"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
-              className="w-auto"
-              selectClassName="!h-10 !py-1 !pe-9 !ps-3.5 !text-[13px] !rounded-full lg:!h-12 lg:!py-2 lg:!pe-10 lg:!ps-4 lg:!text-[14px]"
+              aria-label={t.fleet.sort}
             >
               {SORTS.map((s) => (
                 <option key={s.value} value={s.value}>
                   {t.fleet[s.labelKey]}
                 </option>
               ))}
-            </Select>
+            </select>
+          </label>
+
+          {/* Filtres : sur mobile seulement (le panneau est toujours visible
+              en desktop), avec la pastille des filtres actifs. */}
+          <button
+            type="button"
+            onClick={() => setShowFilters((v) => !v)}
+            className="fleet-tools__control lg:hidden"
+            aria-expanded={showFilters}
+            aria-controls="arc-fleet-filters"
+            aria-label={t.fleet.filters}
+          >
+            <SlidersHorizontal className="fleet-tools__icon" size={15} strokeWidth={2} aria-hidden="true" />
+            <span className="fleet-tools__label">{t.fleet.filters}</span>
+            {hasFilters && <span className="fleet-tools__badge tnum">{activeChips.length}</span>}
+          </button>
+
+          <div className="fleet-view" role="group" aria-label={t.fleet.viewMode}>
+            <button
+              type="button"
+              onClick={() => setView("list")}
+              className="fleet-view__btn"
+              aria-pressed={view === "list"}
+              aria-label={t.fleet.viewList}
+            >
+              <List size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setView("grid")}
+              className="fleet-view__btn"
+              aria-pressed={view === "grid"}
+              aria-label={t.fleet.viewGrid}
+            >
+              <LayoutGrid size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
           </div>
         </div>
       </div>
@@ -347,36 +405,19 @@ export function FleetExplorer({
         </div>
       )}
 
-      {/* Tri mobile */}
-      <div className="mt-4 flex items-center gap-2 sm:hidden">
-        <label htmlFor="arc-sort-mobile" className="whitespace-nowrap text-[13px] text-foreground-faint">
-          {t.fleet.sort}
-        </label>
-        <Select
-          id="arc-sort-mobile"
-          value={sort}
-          onChange={(e) => setSort(e.target.value)}
-          selectClassName="!py-2 !text-[13px]"
-        >
-          {SORTS.map((s) => (
-            <option key={s.value} value={s.value}>
-              {t.fleet[s.labelKey]}
-            </option>
-          ))}
-        </Select>
-      </div>
-
       {/* Résultats — le filet champagne sépare les critères de la flotte. */}
       {filtered.length > 0 ? (
         <>
           <div className="arc-fleet__sep" aria-hidden="true" />
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          {/* Liste compacte (défaut) ou grille 2 colonnes : `data-view`
+              pilote les colonnes et la variante des cartes. */}
+          <div className="fleet-grid" data-view={view}>
             {/* Apparition en cascade : chaque carte se pose 55 ms après
                 la précédente (plafonné à 6 crans, pour ne jamais faire
                 attendre la fin de la grille). */}
             {filtered.map((v, i) => (
               <Reveal key={v.id} variant="card" delay={stagger(i)} className="h-full">
-                <VehicleCard vehicle={v} className="h-full" />
+                <FleetVehicleCard vehicle={v} view={view} priority={i === 0} />
               </Reveal>
             ))}
           </div>

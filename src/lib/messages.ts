@@ -36,6 +36,8 @@ export interface Dictionary {
     locationPremium: string;
     perDay: string;
     from: string;
+    /** Variante courte pour les cartes compactes : « dès » / « from ». */
+    fromShort: string;
     jul: string;
     mad: string;
     readMore: string;
@@ -571,6 +573,10 @@ export interface Dictionary {
     newest: string;
     oldest: string;
     results: string;
+    /** Interrupteur d'affichage : liste compacte ou grille 2 colonnes. */
+    viewMode: string;
+    viewList: string;
+    viewGrid: string;
     noResult: string;
     noResultDesc: string;
   };
@@ -995,6 +1001,7 @@ export const fr: Dictionary = {
     locationPremium: "Location de voiture premium · Maroc",
     perDay: "/ jour HT",
     from: "À partir de",
+    fromShort: "dès",
     jul: "/j",
     mad: "MAD",
     readMore: "En savoir plus",
@@ -1573,6 +1580,9 @@ export const fr: Dictionary = {
     newest: "Plus récents",
     oldest: "Plus anciens",
     results: "véhicule(s)",
+    viewMode: "Affichage",
+    viewList: "Liste",
+    viewGrid: "Grille",
     noResult: "Aucun véhicule ne correspond à vos critères",
     noResultDesc: "Essayez d'ajuster vos filtres.",
   },
@@ -2090,6 +2100,7 @@ export const ar: Dictionary = {
     locationPremium: "تأجير فاخر · المغرب",
     perDay: "/ يوم (بدون ضريبة)",
     from: "ابتداءً من",
+    fromShort: "ابتداءً من",
     jul: "/ي",
     mad: "درهم",
     readMore: "اقرأ المزيد",
@@ -2647,6 +2658,9 @@ export const ar: Dictionary = {
     newest: "الأحدث",
     oldest: "الأقدم",
     results: "سيارة",
+    viewMode: "طريقة العرض",
+    viewList: "قائمة",
+    viewGrid: "شبكة",
     noResult: "لا توجد سيارة تطابق معاييرك",
     noResultDesc: "حاول تعديل التصفية.",
   },
