@@ -17,6 +17,10 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * voir premium.css (préfixe `mbp`). « Réserver » conduit au formulaire
  * existant (carte `#reservation`) par le même défilement que le héros.
  * Cachée à partir de 640 px (`sm:hidden`) : le bureau est inchangé.
+ * Elle s'efface aussi quand le pied de page OU le bloc prix +
+ * « Réserver » de « Notre flotte » est à l'écran : un seul
+ * « Réserver » visible à la fois. Un IntersectionObserver par bloc,
+ * aucun écouteur de défilement.
  */
 export function MobileBookingBar({ phone }: { phone?: string }) {
   const { t } = useI18n();
@@ -24,6 +28,9 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
   const [mounted, setMounted] = useState(false);
   /** Vrai dès que le pied de page entre à l'écran : la pilule s'efface. */
   const [footerVisible, setFooterVisible] = useState(false);
+  /** Vrai quand le bloc prix + « Réserver » du carrousel est à l'écran :
+   *  la pilule s'efface pour ne pas doubler l'action. */
+  const [fleetCtaVisible, setFleetCtaVisible] = useState(false);
   useEffect(() => setMounted(true), []);
 
   // Le pied de page réserve la hauteur de la pilule : la classe est posée
@@ -52,6 +59,26 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
     return () => observer.disconnect();
   }, [mounted]);
 
+  // Même principe pour le bloc prix + « Réserver » de « Notre flotte » :
+  // c'est LUI qu'on observe (et non la section entière) — il est stable,
+  // sous la piste du carrousel, donc jamais déplacé par le défilement
+  // horizontal des cartes. Seuil bas : la pilule s'efface dès que la
+  // rangée entre dans l'écran, et revient dès qu'elle en sort.
+  useEffect(() => {
+    if (!mounted || typeof IntersectionObserver === "undefined") return;
+    const block = document.querySelector<HTMLElement>(".fleet-focus .fleet-slide__info");
+    if (!block) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (entry) setFleetCtaVisible(entry.isIntersecting);
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(block);
+    return () => observer.disconnect();
+  }, [mounted]);
+
   const raw = phone || FALLBACK_PHONE;
   const digits = raw.replace(/[^0-9]/g, "");
   const telHref = `tel:+${digits.replace(/^\+/, "")}`;
@@ -70,11 +97,16 @@ export function MobileBookingBar({ phone }: { phone?: string }) {
 
   if (!mounted) return null;
 
+  /* Un seul « Réserver » à l'écran : la pilule s'efface devant le bloc du
+     carrousel comme devant le pied de page. `inert` retire ses liens de
+     l'ordre de tabulation pendant qu'elle est invisible. */
+  const hidden = footerVisible || fleetCtaVisible;
+
   return createPortal(
     <div
-      className={`mbp fixed z-40 sm:hidden${footerVisible ? " mbp--is-hidden" : ""}`}
-      aria-hidden={footerVisible ? true : undefined}
-      inert={footerVisible || undefined}
+      className={`mbp fixed z-40 sm:hidden${hidden ? " mbp--is-hidden" : ""}`}
+      aria-hidden={hidden ? true : undefined}
+      inert={hidden || undefined}
     >
       <div className="mbp__pill">
         {/* Motif zellige : MÊME classe (et même tuile) que la pilule de la navbar. */}
