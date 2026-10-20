@@ -36,6 +36,7 @@ export const en: Dictionary = {
     company: "Company",
     categories: ["CITY CAR", "SALOON", "SUV", "PREMIUM", "VAN"],
     a11yMenu: "Menu",
+    close: "Close",
     a11yWhatsapp: "Contact us on WhatsApp",
     callLabel: "Call",
     whatsappLabel: "WhatsApp",
@@ -671,6 +672,10 @@ export const en: Dictionary = {
       "Casa-Voyageurs train station",
       "Rabat train station",
     ],
+    locationPicker: {
+      cities: ["Casablanca", "Rabat", "Casablanca", "Rabat", "Casablanca", "Rabat"],
+      short: ["Mohammed V Airport", "Rabat-Salé Airport", "City centre", "City centre", "Casa-Voyageurs station", "Rabat station"],
+    },
     optionLabels: {
       gps: "GPS",
       baby_seat: "Baby seat",

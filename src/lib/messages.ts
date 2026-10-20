@@ -43,6 +43,8 @@ export interface Dictionary {
     company: string;
     categories: string[];
     a11yMenu: string;
+    /** Nom accessible de la croix de fermeture (feuille du sélecteur de lieu). */
+    close: string;
     a11yWhatsapp: string;
     /** Libellé court visible (pilule d'actions mobile) : Appeler / WhatsApp. */
     callLabel: string;
@@ -636,6 +638,14 @@ export interface Dictionary {
     endHour: string;
     returnDate: string;
     pickupLocations: string[];
+    /** SÉLECTEUR DE LIEU — présentation seule (la valeur envoyée reste
+     *  `pickupLocations[index]`). Les deux tableaux sont alignés sur
+     *  `pickupLocations` : `cities[i]` = ville du lieu i, `short[i]` = nom
+     *  court affiché dans la feuille / le menu. */
+    locationPicker: {
+      cities: string[];
+      short: string[];
+    };
     optionLabels: Record<string, string>;
     day: string;
     days: string;
@@ -989,6 +999,7 @@ export const fr: Dictionary = {
     company: "Entreprise",
     categories: ["CITADINE", "BERLINE", "SUV", "PREMIUM", "UTILITAIRE"],
     a11yMenu: "Menu",
+    close: "Fermer",
     a11yWhatsapp: "Contacter sur WhatsApp",
     callLabel: "Appeler",
     whatsappLabel: "WhatsApp",
@@ -1635,6 +1646,10 @@ export const fr: Dictionary = {
       "Gare Casa-Voyageurs",
       "Gare de Rabat",
     ],
+    locationPicker: {
+      cities: ["Casablanca", "Rabat", "Casablanca", "Rabat", "Casablanca", "Rabat"],
+      short: ["Aéroport Mohammed V", "Aéroport de Rabat-Salé", "Centre-ville", "Centre-ville", "Gare Casa-Voyageurs", "Gare de Rabat"],
+    },
     optionLabels: {
       gps: "GPS",
       baby_seat: "Siège bébé",
@@ -2078,6 +2093,7 @@ export const ar: Dictionary = {
     company: "الشركة",
     categories: ["سيارات المدينة", "سيدان", "SUV", "فاخرة", "نفعية"],
     a11yMenu: "القائمة",
+    close: "إغلاق",
     a11yWhatsapp: "تواصل معنا عبر واتساب",
     callLabel: "اتصال",
     whatsappLabel: "واتساب",
@@ -2703,6 +2719,10 @@ export const ar: Dictionary = {
       "محطة القطار كازا-فواياجور",
       "محطة القطار الرباط",
     ],
+    locationPicker: {
+      cities: ["الدار البيضاء", "الرباط", "الدار البيضاء", "الرباط", "الدار البيضاء", "الرباط"],
+      short: ["مطار محمد الخامس", "مطار الرباط-سلا", "وسط المدينة", "وسط المدينة", "محطة كازا-فواياجور", "محطة الرباط"],
+    },
     optionLabels: {
       gps: "GPS / ملاحة",
       baby_seat: "مقعد أطفال",
