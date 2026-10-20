@@ -1,0 +1,414 @@
+/* ============================================================
+   ESPACE PRO — REFONTE MOBILE (maquettes A + B)
+   ------------------------------------------------------------
+   Mobile (< 768 px) : héros compact photo + dégradé, chiffres clés
+   sur 3 colonnes, 3 tuiles d'avantages, formulaire express juste
+   dessous. Desktop inchangé, SAUF le formulaire (composant
+   partagé) qui gagne les puces radio et le bloc repliable.
+
+   POLICES : uniquement celles du site (Inter via --font-sans,
+   Barlow Condensed via --font-heading, Tajawal en arabe). Aucune
+   graisse nouvelle : 500 / 600 existent déjà. Tailles en rem.
+   Aucune majuscule ni interlettrage sur l'arabe.
+   ============================================================ */
+
+.pro-section {
+  /* Jetons de la maquette (aucune valeur en dur ailleurs). */
+  --pro-bg: #0b0b0c;
+  --pro-surface: #161617;
+  --pro-surface-2: #1f1f21;
+  --pro-border: #2a2a2d;
+  --pro-field-border: #2f2f33;
+  --pro-text: #ffffff;
+  --pro-muted: #a8a8ae;
+  --pro-placeholder: #8a8a90;
+  --pro-gold: #d4af5a;
+  --pro-red: #c0202c;
+  --pro-error: #ff6b78;
+  --pro-radius-card: 16px;
+  --pro-radius-field: 14px;
+  --pro-radius-chip: 12px;
+}
+
+/* ------------------------------------------------------------
+   FORMULAIRE EXPRESS (partagé mobile / desktop)
+   ------------------------------------------------------------ */
+.pro-form-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2.125rem; /* 34 px */
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.pro-form-desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem; /* 15 px */
+  line-height: 1.45;
+  color: var(--pro-muted);
+  text-wrap: pretty;
+}
+
+.pro-form {
+  display: grid;
+  gap: 14px;
+}
+
+.pro-form__field,
+.pro-form__optional {
+  min-inline-size: 0;
+}
+
+.pro-form__optional {
+  display: grid;
+  gap: 14px;
+  margin-block-start: 4px;
+}
+
+.pro-form__optional[hidden] {
+  display: none;
+}
+
+.pro-form__field {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Champs : 16 px minimum (pas de zoom iOS), libellés toujours visibles. */
+.pro-field.pro-field {
+  font-size: 1rem;
+  line-height: 1.3;
+  border-radius: var(--pro-radius-field) !important;
+  border-color: var(--pro-field-border) !important;
+  background-color: var(--pro-surface-2) !important;
+  /* Sous la barre du haut et au-dessus de la barre fixe du bas. */
+  scroll-margin-block: 96px;
+}
+
+.pro-field.pro-field::placeholder {
+  color: var(--pro-placeholder) !important;
+}
+
+.pro-field-label.pro-field-label {
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 500;
+  line-height: 1.4;
+  color: #e5e5e5 !important;
+  margin-block-end: 0.375rem;
+}
+
+.pro-form__error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-block-start: 0.375rem;
+  font-size: 0.8125rem; /* 13 px */
+  line-height: 1.35;
+  font-weight: 500;
+  color: var(--pro-error);
+}
+
+.pro-form__error--global {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--pro-error);
+  border-radius: var(--pro-radius-chip);
+}
+
+.pro-form__field input[aria-invalid="true"],
+.pro-form__group input[aria-invalid="true"] + .pro-chip__text {
+  /* Filet d'erreur posé sur le chrome du contrôle, jamais sur le texte. */
+}
+
+.pro-form__field input[aria-invalid="true"] {
+  border-color: var(--pro-error) !important;
+}
+
+/* Puces — vrais <input type="radio"> masqués visuellement, la pastille
+   est le <label>. Hauteur ≥ 44 px, une seule ligne. */
+.pro-form__group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pro-form__group > legend {
+  padding: 0;
+}
+
+.pro-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pro-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border: 1px solid var(--pro-field-border);
+  border-radius: var(--pro-radius-chip);
+  background: var(--pro-surface-2);
+  color: var(--pro-text);
+  font-size: 0.9375rem; /* 15 px */
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.pro-chip__input {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pro-chip__text {
+  white-space: nowrap;
+}
+
+.pro-chip:has(.pro-chip__input:checked) {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #0b0b0c;
+  font-weight: 600;
+}
+
+.pro-chip:has(.pro-chip__input:focus-visible) {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Bloc repliable e-mail + message. */
+.pro-form__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--pro-muted);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: start;
+  cursor: pointer;
+}
+
+.pro-form__toggle:hover {
+  color: var(--pro-text);
+}
+
+.pro-form__toggle:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.pro-form__toggle-icon {
+  flex-shrink: 0;
+  transition: transform 200ms ease;
+}
+
+.pro-form__toggle-icon.is-open {
+  transform: rotate(180deg);
+}
+
+.pro-btn-primary--submit.pro-btn-primary--submit {
+  block-size: 54px;
+  min-block-size: 54px;
+  font-size: 1rem;
+  font-weight: 600;
+  scroll-margin-block: 96px;
+}
+
+.pro-form__note {
+  margin: 0;
+  font-size: 0.75rem; /* 12 px */
+  line-height: 1.35;
+  color: var(--pro-muted);
+}
+
+/* Focus net sur tous les contrôles du formulaire. */
+.pro-form :is(input, textarea, button, label):focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   MOBILE (< 768 px)
+   ============================================================ */
+@media (max-width: 767px) {
+  .pro-section.band-pro {
+    background-color: var(--pro-bg);
+    /* Jamais de champ ni de bouton sous la barre fixe du bas. */
+    padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* 1 · HÉROS COMPACT — photo en fond, contenu aligné en bas. */
+  .pro-section__photo-wrap {
+    block-size: clamp(260px, 68vw, 290px);
+    height: auto;
+  }
+
+  .pro-section__photo {
+    object-position: 45% 42%;
+  }
+
+  .pro-section__photo-wrap::after {
+    background: linear-gradient(
+      180deg,
+      rgba(11, 11, 12, 0.1) 0%,
+      rgba(11, 11, 12, 0.45) 45%,
+      var(--pro-bg) 100%
+    );
+  }
+
+  .pro-section__header {
+    min-height: clamp(260px, 68vw, 290px);
+    margin-top: calc(-1 * clamp(260px, 68vw, 290px));
+    padding: 20px;
+    justify-content: flex-end;
+  }
+
+  .pro-section__eyebrow {
+    font-size: 0.75rem; /* 12 px */
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .pro-section__title {
+    margin-block-start: 0.5rem;
+    font-size: 2.5rem; /* 40 px */
+    line-height: 1;
+    text-wrap: balance;
+    hyphens: manual;
+  }
+
+  /* Sous-titre : une seule ligne (le texte complet reste dans le DOM). */
+  .pro-section__lede {
+    margin-block-start: 0.5rem;
+    font-size: 0.8125rem; /* 13 px */
+    line-height: 1.45;
+    color: rgba(255, 255, 255, 0.82);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 2 · CHIFFRES CLÉS — 3 colonnes égales, filets verticaux 1 px. */
+  .pro-section__stats-wrap {
+    padding-inline: 20px;
+  }
+
+  .pro-section__stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--pro-border);
+    border-bottom: 1px solid var(--pro-border);
+  }
+
+  .pro-section__stat {
+    align-items: center;
+    text-align: center;
+    gap: 4px;
+    padding-block: 16px;
+    padding-inline: 6px;
+  }
+
+  .pro-section__stat--divider {
+    border-inline-start: 1px solid var(--pro-border);
+    padding-inline-start: 6px;
+    padding-inline-end: 6px;
+  }
+
+  .pro-section__stat-value {
+    font-size: 2.125rem; /* 34 px */
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .pro-section__stat-label {
+    font-size: 0.75rem; /* 12 px */
+    font-weight: 400;
+    line-height: 1.35;
+    text-wrap: pretty;
+    hyphens: manual;
+  }
+
+  /* 3 · AVANTAGES — 3 tuiles côte à côte, titre seul. */
+  .pro-section__body {
+    margin-block-start: 20px;
+  }
+
+  .pro-section__col {
+    padding-inline: 20px;
+    padding-block-end: 0;
+  }
+
+  .pro-section__benefits {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pro-section__benefit {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    block-size: 100%;
+    padding: 12px;
+    border: 1px solid var(--pro-border);
+    border-radius: var(--pro-radius-card);
+    background: var(--pro-surface) !important;
+  }
+
+  .pro-section__benefit-icon {
+    inline-size: 22px;
+    block-size: 22px;
+    color: var(--pro-gold);
+  }
+
+  .pro-section__benefit-title {
+    font-size: 0.8125rem; /* 13 px */
+    font-weight: 500;
+    line-height: 1.35;
+    text-wrap: pretty;
+    hyphens: manual;
+  }
+
+  /* Descriptions conservées sur desktop uniquement. */
+  .pro-section__benefit-desc {
+    display: none;
+  }
+
+  /* 4 · FORMULAIRE juste dessous. */
+  .pro-section__formwrap {
+    margin-block-start: 20px;
+  }
+
+  .pro-form-container {
+    padding: 20px !important;
+    border: 1px solid var(--pro-border) !important;
+    border-radius: var(--pro-radius-card) !important;
+    background-color: var(--pro-surface) !important;
+    scroll-margin-block: 96px;
+  }
+
+  .pro-form-container h2 + p {
+    margin-block-start: 0.375rem;
+  }
+}
+
+/* Arabe : ni capitales, ni interlettrage, ni police latine condensée. */
+[dir="rtl"] .pro-section__eyebrow {
+  letter-spacing: normal;
+  text-transform: none;
+}
