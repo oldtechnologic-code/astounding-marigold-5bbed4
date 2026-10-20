@@ -1,30 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { CircleCheck, Calendar, MapPin, Car, Clock, Phone, FileCheck2 } from "lucide-react";
+import { CircleCheck, Calendar, MapPin, Car, Clock, Phone, FileCheck2, MessageCircle } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { specLabels } from "@/components/site/vehicle-card";
 import type { Locale } from "@/lib/messages";
 import { formatMAD, formatDateShort, formatDateTime } from "@/lib/format";
-import { vehicleOptions } from "@/lib/content";
 import { readFirstBookingDiscount } from "@/lib/first-reservation";
 import { Button } from "@/components/ui/button";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 import type { ConfirmationReservationDto } from "@/lib/public-reservation";
 
-/**
- * Confirmation — page « dossier de réservation » : statut posé, référence
- * en monospace, récapitulatif en tableau à filets, détail tarifaire en reçu.
- */
 export function ConfirmationClient({ reservation, reference }: { reservation: ConfirmationReservationDto | null; reference: string }) {
   const { t, locale } = useI18n();
-  const selected = parseSelectedOptions(reservation?.options ?? null, t);
+
+  const whatsappHref = `https://wa.me/${PHONE.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+    `Bonjour Ahmed Red Cars, je vous contacte au sujet de ma réservation ${reference}.`
+  )}`;
 
   return (
     <section className="bg-background pt-[calc(var(--header-h)+2rem)] pb-16 sm:pt-[calc(var(--header-h)+2.5rem)] lg:pb-20">
       <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-        {/* Statut */}
         <div className="text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ok-border bg-ok-bg">
             <CircleCheck className="h-8 w-8 text-ok" strokeWidth={2} />
@@ -46,14 +43,12 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
 
         {reservation ? (
           <div className="mt-12">
-            {/* Récapitulatif */}
             <h2 className="font-heading text-[17px] font-medium uppercase tracking-[0.06em] text-foreground/80">
               {t.confirmation.summary}
             </h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
 
             <div className="panel mt-5 overflow-hidden">
-              {/* Véhicule */}
               <div className="flex items-center gap-4 border-b border-border bg-surface-muted/60 px-6 py-5">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-surface">
                   <Car className="h-5 w-5 text-foreground" strokeWidth={1.9} />
@@ -78,20 +73,37 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
                   label={t.confirmation.duration}
                   value={`${reservation.days} ${reservation.days > 1 ? t.booking.days : t.booking.day}`}
                 />
-                <FactLine icon={FileCheck2} label={t.confirmation.totalTTC} value={formatMAD(reservation.totalTTC, locale)} strong />
+                <FactLine icon={FileCheck2} label={t.confirmation.totalTTC} value={`${formatMAD(reservation.totalTTC, locale)} à régler sur place`} strong />
               </dl>
             </div>
 
-            {/* Détail tarifaire */}
             <div className="panel mt-6 p-6">
               <p className="font-sans text-[13px] font-medium uppercase tracking-[0.12em] text-muted-on-light">
                 {t.booking.vehicleHT}
               </p>
-              <PricingDetail reservation={reservation} selected={selected} t={t} locale={locale} />
+              <PricingDetail reservation={reservation} t={t} locale={locale} />
+              <p className="mt-4 rounded-lg bg-surface-muted px-3 py-2 text-xs leading-5 text-foreground-soft">
+                Caution {formatMAD(reservation.depositAmount, locale)}, à régler à la prise en charge et remboursée au retour du véhicule
+              </p>
             </div>
 
-            {/* Support */}
-            <div className="mt-6 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-center sm:flex-row sm:text-left">
+            {/* WhatsApp + accueil — spec G */}
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+              >
+                <MessageCircle className="h-4 w-4" />
+                {t.confirmation.whatsappContact || "Contacter sur WhatsApp"}
+              </a>
+              <Link href="/" className="btn-secondary inline-flex w-full items-center justify-center gap-2 sm:w-auto">
+                {t.confirmation.backHome}
+              </Link>
+            </div>
+
+            <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-center sm:flex-row sm:text-left">
               <p className="flex items-center gap-2.5 text-[13.5px] text-foreground-soft">
                 <Phone className="h-4 w-4 shrink-0 text-foreground-faint" />
                 {t.confirmation.question}
@@ -101,14 +113,19 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
               </a>
             </div>
 
-            <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              <Link href="/vehicules" className="btn-secondary w-full sm:w-auto">{t.confirmation.viewFleet}</Link>
-              <Link href="/" className="btn-primary w-full sm:w-auto">{t.confirmation.backHome}</Link>
-            </div>
+            <p className="mt-6 text-center text-xs leading-5 text-foreground-faint">
+              Aucun paiement en ligne · Total TTC à régler à la prise en charge · TVA 20% détaillée
+            </p>
           </div>
         ) : (
           <div className="panel mt-10 border-dashed px-6 py-14 text-center">
             <p className="text-sm leading-6 text-foreground-soft">{t.confirmation.detailsUnavailable}</p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary w-full sm:w-auto">
+                {t.confirmation.whatsappContact || "Contacter sur WhatsApp"}
+              </a>
+              <Link href="/" className="btn-secondary w-full sm:w-auto">{t.confirmation.backHome}</Link>
+            </div>
           </div>
         )}
       </div>
@@ -140,69 +157,18 @@ function FactLine({
   );
 }
 
-function parseSelectedOptions(optionsRaw: string | null, t: any): { id: string; label: string; totalHT: number }[] {
-  if (!optionsRaw) return [];
-  try {
-    const parsed = JSON.parse(optionsRaw);
-    if (parsed?.options && Array.isArray(parsed.options)) {
-      return parsed.options.map((o: any) => ({
-        id: o.id,
-        label: o.label,
-        totalHT: o.totalHT ?? 0,
-      }));
-    }
-    if (Array.isArray(parsed.ids)) {
-      return parsed.ids
-        .map((id: string) => {
-          const opt = vehicleOptions.find((o) => o.id === id);
-          const label = t?.booking?.optionLabels?.[id] ?? opt?.label ?? id;
-          return opt ? { id, label, totalHT: 0 } : null;
-        })
-        .filter(Boolean) as { id: string; label: string; totalHT: number }[];
-    }
-  } catch {
-    /* ignore */
-  }
-  return [];
-}
-
-function PricingDetail({ reservation, selected, t, locale }: { reservation: any; selected: { id: string; label: string; totalHT: number }[]; t: any; locale: Locale }) {
-  const optionsHT = (() => {
-    try {
-      const parsed = JSON.parse(reservation.options || "{}");
-      return typeof parsed.optionsHT === "number" ? parsed.optionsHT : 0;
-    } catch {
-      return 0;
-    }
-  })();
-  // Réduction « première réservation » (-10 % automatiques, aucun code
-  // promo) : le marqueur posé à l'enregistrement dit si la remise porte
-  // sur CE dossier — et fournit son montant et le prix d'origine barré.
+function PricingDetail({ reservation, t, locale }: { reservation: any; t: any; locale: Locale }) {
   const discount = readFirstBookingDiscount(reservation.options);
-  const vehicleHT = reservation.subtotalHT - optionsHT;
+  const vehicleHT = reservation.subtotalHT;
 
   return (
     <dl className="mt-4 space-y-2.5 text-[13.5px]">
       <div className="flex items-baseline justify-between gap-3">
         <dt className="text-foreground-soft">
-          {t.confirmation.vehicle} · {formatDateShort(reservation.startDate, locale)} → {formatDateShort(reservation.endDate, locale)}
+          {t.confirmation.vehicle} · {formatDateShort(reservation.startDate, locale)} → {formatDateShort(reservation.endDate, locale)} · {reservation.days} {reservation.days > 1 ? t.booking.days : t.booking.day}
         </dt>
         <dd className="font-medium tabular-nums text-foreground">{formatMAD(vehicleHT, locale)}</dd>
       </div>
-      {selected.length > 0 && (
-        <>
-          {selected.map((o) => (
-            <div key={o.id} className="flex items-baseline justify-between gap-3">
-              <dt className="text-foreground-faint">{o.label}</dt>
-              <dd className="tabular-nums text-foreground-soft">{formatMAD(o.totalHT, locale)}</dd>
-            </div>
-          ))}
-          <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-foreground-faint">{t.confirmation.optionsHT}</dt>
-            <dd className="tabular-nums text-foreground-soft">{formatMAD(optionsHT, locale)}</dd>
-          </div>
-        </>
-      )}
       {discount && (
         <div className="flex items-baseline justify-between gap-3">
           <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
@@ -214,7 +180,7 @@ function PricingDetail({ reservation, selected, t, locale }: { reservation: any;
         <dd className="tabular-nums text-foreground-soft">{formatMAD(reservation.tvaAmount, locale)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
-        <dt className="font-sans text-[13px] font-medium uppercase tracking-[0.08em] text-foreground">{t.confirmation.totalTTC}</dt>
+        <dt className="font-sans text-[13px] font-medium uppercase tracking-[0.08em] text-foreground">Total TTC à régler à la prise en charge</dt>
         <dd className="flex items-baseline gap-2">
           {discount?.totalTTCBeforeDiscount != null && (
             <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount, locale)}</s>

@@ -11,33 +11,22 @@ import {
   type SecondDriverField,
   type SecondDriverValues,
 } from "@/lib/reservation-customer";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  BadgePercent,
-  Check,
   MapPin,
   Loader2,
   TriangleAlert,
-  Gauge,
-  ReceiptText,
   Clock,
-  ShieldCheck,
   CheckCircle2,
   AlertCircle,
   Car,
-  Fuel,
-  Settings2,
-  Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
-import {
-  FIRST_BOOKING_MIN_DAYS,
-  meetsFirstBookingDuration,
-} from "@/lib/first-reservation";
 import {
   addCalendarDays,
   defaultPickupSlot,
@@ -45,7 +34,7 @@ import {
   moroccoDate,
   moroccoDateTimeToISO,
 } from "@/lib/morocco-time";
-import { vehicleOptions, locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX } from "@/lib/content";
+import { locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX } from "@/lib/content";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -56,33 +45,73 @@ import { Badge } from "@/components/ui/badge";
 import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
 import { apiErrorMessage } from "@/lib/api-error";
 import { isVehicleBookable } from "@/lib/vehicle-status";
+import { vehicleSlug } from "@/lib/utils";
+import { fill } from "@/lib/messages";
 
-function optionLabel(id: string, t: any): string {
-  const opt = vehicleOptions.find((o) => o.id === id);
-  return t?.booking?.optionLabels?.[id] ?? (opt ? opt.label : id);
-}
-
-/* TOUTES les dates du formulaire sont en HEURE DU MAROC (= UTC, voir
-   lib/morocco-time.ts) : l'instant envoyé à l'API vient de Date.UTC, jamais
-   du fuseau de l'appareil — un touriste dont le téléphone est resté à
-   l'heure française réserve bien à l'heure qu'il a saisie. */
 const buildISO = moroccoDateTimeToISO;
 const addDays = addCalendarDays;
 
-/** Récapitulatifs : jj/mm/aaaa, comme le reste de l'interface. */
 function formatDateDisplay(dateStr: string): string {
   if (!dateStr) return "—";
   const [y, m, d] = dateStr.split("-");
   return `${d}/${m}/${y}`;
 }
 
-// ============================================================
-// FORMULAIRE DE RÉSERVATION — assistant en quatre temps
-//   1 Lieux  →  2 Dates & horaires  →  3 Véhicule & options
-//   →  4 Vos informations & confirmation
-// Un seul écran de champs à la fois : la page n'est plus un long
-// empilement, et le numéroteur en haut est le seul numéroteur.
-// ============================================================
+// Compact vehicle card — 96×64 thumb, category·year, price, Changer link
+function CompactVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
+  const { t, locale } = useI18n();
+  const labels = specLabels(locale);
+  return (
+    <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-soft sm:p-3.5">
+      <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-surface-muted">
+        <VehicleImage vehicle={vehicle} className="absolute inset-0 h-full w-full" sizes="96px" imgClassName="object-cover" />
+      </div>
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-heading text-[16px] font-medium leading-tight tracking-heading text-foreground">
+          {vehicle.brand} {vehicle.model}
+        </p>
+        <p className="mt-0.5 truncate text-xs text-foreground-faint">
+          {labels.category(vehicle.category.name)} · {vehicle.year}
+        </p>
+        <p className="mt-1 text-[13px] font-medium tabular-nums text-foreground">
+          {formatMAD(vehicle.category.basePriceDay, locale)} <span className="font-normal text-foreground-faint">/ jour HT</span>
+        </p>
+      </div>
+      <Link
+        href="/vehicules"
+        className="shrink-0 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
+      >
+        {t.bookingForm.changeVehicle || "Changer de véhicule"}
+      </Link>
+    </div>
+  );
+}
+
+function getTierMessage(price: PricingResult | null, vehicle: PublicVehicle, locale: string, t: any): string | null {
+  if (!price) return null;
+  const cat = vehicle.category;
+  const days = price.days;
+  let need: number | null = null;
+  let target: number | null = null;
+  if (days < 3 && cat.price3to6Days) {
+    need = 3 - days;
+    target = cat.price3to6Days;
+  } else if (days >= 3 && days < 7 && cat.price7plusDays) {
+    need = 7 - days;
+    target = cat.price7plusDays;
+  }
+  if (need == null || target == null) return null;
+  const priceStr = formatMAD(target, locale as any);
+  // Handle plural via translation keys
+  if (t.bookingForm?.tierUpgrade && t.bookingForm?.tierUpgradePlural) {
+    const template = need === 1 ? t.bookingForm.tierUpgrade : t.bookingForm.tierUpgradePlural;
+    return fill(template, { n: need, price: priceStr });
+  }
+  // Fallback FR
+  const unit = need === 1 ? "jour" : "jours";
+  return `Plus que ${need} ${unit} pour passer à ${priceStr} / jour`;
+}
+
 export function BookingForm({
   vehicle,
   preset,
@@ -95,8 +124,6 @@ export function BookingForm({
   const router = useRouter();
   const locations = t.booking.pickupLocations;
 
-  /* Graines neutres (date du jour, « 09:00 »), identiques au rendu serveur :
-     la prise en charge réelle est posée côté client, au montage (plus bas). */
   const [startDate, setStartDate] = useState(() => moroccoDate());
   const [endDate, setEndDate] = useState(() => addDays(moroccoDate(), 2));
   const [startTime, setStartTime] = useState("09:00");
@@ -111,12 +138,10 @@ export function BookingForm({
   const [cin, setCin] = useState("");
   const [passport, setPassport] = useState("");
   const [license, setLicense] = useState("");
-  // Country labels are localized; nationality is always an internal ISO code.
   const [licenseCountry, setLicenseCountry] = useState(t.bookingForm.defaultLicenseCountry);
   const [nationality, setNationality] = useState("MA");
   const [address, setAddress] = useState("");
   const [city, setCity] = useState("");
-  const [options, setOptions] = useState<string[]>([]);
   const [message, setMessage] = useState("");
   const [secondDriverEnabled, setSecondDriverEnabled] = useState(false);
   const [secondDriverValues, setSecondDriverValues] = useState<SecondDriverValues>({
@@ -162,8 +187,6 @@ export function BookingForm({
   const changeCustomer = (field: CustomerField, value: string) => {
     const setters = { firstName: setFirstName, lastName: setLastName, nationality: setNationality, city: setCity, phone: setPhone, email: setEmail, address: setAddress, cin: setCin, passportNumber: setPassport, licenseNumber: setLicense, licenseCountry: setLicenseCountry, message: setMessage };
     setters[field](value);
-    // A first keystroke is not a validation trigger. Blur or submission marks
-    // the field touched; subsequent edits then update its visible error live.
     setApiFieldErrors(previous => {
       const next = { ...previous }; delete next[field];
       if (field === "nationality") { delete next.cin; delete next.passportNumber; }
@@ -199,21 +222,16 @@ export function BookingForm({
     () => [
       { label: t.booking.wizard.locations, fullLabel: `${t.booking.pickup} · ${t.booking.dropoff}` },
       { label: t.booking.wizard.schedule, fullLabel: `${t.booking.startDate} · ${t.booking.startTime}` },
-      { label: t.booking.wizard.vehicle, fullLabel: `${vehicle.brand} ${vehicle.model} · ${t.booking.options}` },
       { label: t.booking.wizard.yourInfo, fullLabel: t.booking.confirm },
     ],
-    [t, vehicle.brand, vehicle.model],
+    [t],
   );
   const [step, setStep] = useState(0);
-  /* Sens de navigation — il ne change RIEN d'autre que la classe
-     d'animation des panneaux : avancer et revenir en arrière ne
-     doivent pas se ressentir de la même façon. */
   const [stepDir, setStepDir] = useState<"forward" | "back">("forward");
   const [maxVisited, setMaxVisited] = useState(0);
+  const stepTitleRef = useRef<HTMLHeadingElement>(null);
+  const stepSectionRef = useRef<HTMLElement>(null);
 
-  /* Preset transmis par la recherche d'accueil (?start=…&end=…, instants
-     ISO) : relu en heure du Maroc — la même heure que celle affichée dans
-     le widget du héros, quel que soit le fuseau du téléphone. */
   useEffect(() => {
     const start = preset?.start ? isoToMoroccoDateTime(preset.start) : null;
     if (start) {
@@ -227,15 +245,6 @@ export function BookingForm({
     }
   }, [preset?.start, preset?.end]);
 
-  /* PRISE EN CHARGE PAR DÉFAUT — `defaultPickupSlot()` (lib/morocco-time.ts) :
-     maintenant + 60 min, secondes à zéro, arrondie aux 5 minutes
-     supérieures, en heure du Maroc (= UTC), date et heure du même instant.
-     Semée une seule fois, au montage (donc côté navigateur seulement) :
-     les initialiseurs de useState restent neutres et identiques au rendu
-     serveur (pas d'écart d'hydratation, pas de valeur figée par le cache).
-     Le retour garde 48 h : même heure, date à J+2. Un preset
-     (?start=…&end=…) garde la priorité et n'est jamais écrasé ; une
-     valeur déjà modifiée par le visiteur (touched) non plus. */
   useEffect(() => {
     if (preset?.start || preset?.end) return;
     const slot = defaultPickupSlot();
@@ -243,8 +252,6 @@ export function BookingForm({
     setStartTime((v) => (touched.startTime ? v : slot.time));
     setEndDate((v) => (touched.endDate ? v : addDays(slot.date, 2)));
     setEndTime((v) => (touched.endTime ? v : slot.time));
-    // Dépendances vides volontaires : graine posée UNE fois au montage,
-    // « touched » étant lu tel qu'à l'ouverture (il est alors vide).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -253,7 +260,6 @@ export function BookingForm({
 
   const datesValid = useMemo(() => endDate > startDate || (endDate === startDate && endTime > startTime), [startDate, endDate, startTime, endTime]);
 
-  // Validation précise par champ
   const fieldErrors = useMemo(() => {
     const e: Record<string, string> = {};
     const msg = t.booking.onboarding.errors;
@@ -305,16 +311,9 @@ export function BookingForm({
     }
     let cancelled = false;
     setChecking(true);
-    const opts = options.join(",");
     const timer = setTimeout(async () => {
       try {
-        // `firstReservation=1` : le serveur calcule le prix AVEC la réduction
-        // « première réservation » dès que la durée l'ouvre (3 jours et
-        // plus, -10 % automatiques, aucun code promo). L'éligibilité réelle
-        // du contact (téléphone / e-mail déjà connu ?) est tranchée côté
-        // serveur à l'enregistrement : un client déjà connu part au tarif
-        // normal et aucun -10 % n'apparaît alors dans son dossier.
-        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}&options=${encodeURIComponent(opts)}&firstReservation=1`);
+        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}`);
         if (res.ok) {
           const data = await res.json();
           if (!cancelled) {
@@ -332,13 +331,8 @@ export function BookingForm({
       }
     }, 300);
     return () => { cancelled = true; clearTimeout(timer); }
-  }, [vehicle, startISO, endISO, options]);
+  }, [vehicle, startISO, endISO]);
 
-  const toggleOption = (o: string) => {
-    setOptions((prev) => (prev.includes(o) ? prev.filter((x) => x !== o) : [...prev, o]));
-  };
-
-  /* Champs vérifiés à chaque étape : on n'avance pas sur une erreur. */
   const infoFields = [
     ...CUSTOMER_FIELDS.filter(field => field !== "message"),
     ...(secondDriverEnabled ? SECOND_DRIVER_FIELDS.map(field => `secondDriver.${field}`) : []),
@@ -347,7 +341,6 @@ export function BookingForm({
   const STEP_FIELDS: string[][] = [
     ["pickup", "dropoff"],
     ["startDate", "startTime", "endDate", "endTime"],
-    [],
     infoFields,
   ];
 
@@ -357,16 +350,22 @@ export function BookingForm({
       setStep(index);
       setMaxVisited((m) => Math.max(m, index));
       setError(null);
+      // Scroll to step start with offset for sticky header + stepper
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`step-${index}`);
+        if (el) {
+          el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+          // Focus title for accessibility
+          const title = el.querySelector("h3");
+          if (title) (title as HTMLElement).focus({ preventScroll: true });
+        }
+      });
     },
     [step],
   );
 
-  /* Classe d'un panneau d'étape : fondu + glissement dans le sens de la
-     navigation, puis un liseré champagne qui se pose une seule fois à
-     l'arrivée (`.arc-step-panel`). Une seule fonction pour les cinq
-     étapes — donc un seul endroit à faire évoluer. */
   const stepClass = (extra: string) =>
-    cn("arc-step-enter", stepDir === "back" && "arc-step-enter--back", extra);
+    cn("arc-step-enter scroll-mt-[calc(var(--header-h)+5.5rem)]", stepDir === "back" && "arc-step-enter--back", extra);
   const focusAndScrollField = (field: string) => {
     const wrapper = document.getElementById(`field-${field}`);
     wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
@@ -382,9 +381,7 @@ export function BookingForm({
     });
     const firstInvalid = fields.find(field => fieldErrors[field]);
     if (firstInvalid) {
-      if (step === 3) {
-        // Step 4 uses the precise field messages (including any second-driver
-        // errors) without adding a duplicate generic alert.
+      if (step === 2) {
         setError(null);
         setTimeout(() => focusAndScrollField(firstInvalid), 0);
       } else {
@@ -402,8 +399,6 @@ export function BookingForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Enter in an earlier step must not pre-touch the customer fields before
-    // the user reaches them. Validate only that step, like its Continue button.
     if (step < WIZARD_STEPS.length - 1) {
       goNext();
       return;
@@ -413,9 +408,6 @@ export function BookingForm({
 
     if (Object.keys(fieldErrors).length > 0) {
       const firstKey = STEP_FIELDS.flat().find(field => fieldErrors[field]) || Object.keys(fieldErrors)[0];
-      // All field messages render together; no generic validation banner.
-      // Le champ fautif n'est peut-être pas à l'écran : on ramène l'utilisateur
-      // sur l'étape qui le contient avant de défiler jusqu'à lui.
       const owner = STEP_FIELDS.findIndex((fields) => fields.includes(firstKey));
       if (owner >= 0 && owner !== step) setStep(owner);
       setTimeout(() => focusAndScrollField(firstKey), 0);
@@ -447,7 +439,7 @@ export function BookingForm({
           nationality,
           address,
           city,
-          options,
+          options: [], // extras supprimés — toujours vide, rétrocompatibilité
           message,
           secondDriver: secondDriverEnabled ? {
             firstName: secondDriverValues.firstName.trim(),
@@ -489,8 +481,8 @@ export function BookingForm({
         if (Object.keys(mapped).length) {
           setApiFieldErrors(mapped);
           setTouched(previous => ({ ...previous, ...Object.fromEntries(Object.keys(mapped).map(field => [field, true])) }));
-          setStep(3);
-          const first = STEP_FIELDS[3].find(field => mapped[field]);
+          setStep(2);
+          const first = STEP_FIELDS[2].find(field => mapped[field]);
           if (first) setTimeout(() => focusAndScrollField(first), 0);
         } else setError(apiErrorMessage(t, locale, res.status, data, t.errors.generic));
       } else if (res.status === 409) {
@@ -505,47 +497,48 @@ export function BookingForm({
     }
   };
 
-  const selectedOptionDetails = useMemo(() => options.map((o) => vehicleOptions.find((x) => x.id === o)).filter(Boolean) as { id: string; label: string; pricePerDayHT: number }[], [options]);
   const secondDriverSummaryName = [secondDriverValues.firstName.trim(), secondDriverValues.lastName.trim()].filter(Boolean).join(" ") || "—";
-
-  /* RÉDUCTION « PREMIÈRE RÉSERVATION » — affichage. Le serveur renvoie
-     `firstBookingDiscount` dès que la durée de la période ouvre l'offre
-     (3 jours et plus, -10 % automatiques, aucun code promo) : le badge,
-     les prix barrés et les lignes de récapitulatif suivent ce calcul.
-     L'éligibilité réelle du contact est vérifiée par le serveur au moment
-     de l'enregistrement. */
-  const discountApplied = price?.firstBookingDiscount === true;
-  const discountMissingLabel =
-    price && !meetsFirstBookingDuration(price.days)
-      ? t.booking.discountMissingDays.replace(
-          "{n}",
-          String(FIRST_BOOKING_MIN_DAYS - price.days),
-        )
-      : null;
-
-  /* `min` du champ date : la date du jour au Maroc (= date UTC). */
   const today = moroccoDate();
   const lastStep = WIZARD_STEPS.length - 1;
+  const tierMessage = getTierMessage(price, vehicle, locale, t);
+  const savings = price && vehicle.category.basePriceDay > price.dailyPriceHT ? (vehicle.category.basePriceDay - price.dailyPriceHT) * price.days : 0;
 
   return (
-    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
-      <div className="min-w-0 space-y-6">
-        {/* Indicateur d'étapes — le seul numéroteur du formulaire. */}
-        <Stepper
-          steps={WIZARD_STEPS}
-          current={step}
-          maxVisited={maxVisited}
-          onSelect={goTo}
-          word={t.booking.wizard.step}
-        />
-        <p className="sr-only" aria-live="polite">
-          {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}
-        </p>
+    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
+      <div className="min-w-0 space-y-4">
+        {/* Carte véhicule compacte — remplace la grande carte du haut */}
+        <CompactVehicleCard vehicle={vehicle} />
+
+        {/* Indicateur d'étapes sticky sous header flottant */}
+        <div className="sticky top-[calc(var(--header-h)+0.5rem)] z-20 -mx-4 border-y border-border/60 bg-white/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border sm:px-4">
+          <Stepper
+            steps={WIZARD_STEPS}
+            current={step}
+            maxVisited={maxVisited}
+            onSelect={goTo}
+            word={t.booking.wizard.step}
+            className="gap-x-1"
+          />
+          <p className="sr-only" aria-live="polite">
+            {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}
+          </p>
+        </div>
+
+        {/* Mini-résumé sticky discret — barre fine */}
+        {price && (
+          <div className="sticky top-[calc(var(--header-h)+4.75rem)] z-10 flex items-center justify-between rounded-xl border border-border bg-surface-muted/60 px-4 py-2.5 text-[13px] font-medium sm:px-4 lg:hidden">
+            <span className="inline-flex items-center gap-2">
+              <Clock className="h-4 w-4 text-foreground-faint" />
+              {price.days} {price.days > 1 ? t.booking.days : t.booking.day} · {formatMAD(price.totalTTC, locale)} TTC
+            </span>
+            {checking ? <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" /> : null}
+          </div>
+        )}
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <section key="step-lieux" aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-            <h3 id="step-lieux" className="mb-4 font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
+          <section id="step-0" ref={step === 0 ? stepSectionRef as any : undefined} aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+            <h3 id="step-lieux" tabIndex={-1} className="mb-4 font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]">
               {t.bookingForm.stepLocations}
             </h3>
 
@@ -593,12 +586,11 @@ export function BookingForm({
           </section>
         )}
 
-        {/* ——— ÉTAPE 2 : Dates & horaires ———
-            Alignement net date & heure sur 2 colonnes sans textes "Lieu de..." ni "24h". */}
+        {/* ——— ÉTAPE 2 : Dates & horaires ——— */}
         {step === 1 && (
-          <section key="step-dates" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+          <section id="step-1" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
             <div className="mb-4 flex items-center justify-between">
-              <h3 id="step-dates" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
+              <h3 id="step-dates" tabIndex={-1} className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]">
                 {t.bookingForm.stepDates}
               </h3>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-xs font-medium text-ink">
@@ -607,140 +599,59 @@ export function BookingForm({
               </span>
             </div>
 
-            {/* RÉDUCTION « PREMIÈRE RÉSERVATION » — l'état de l'offre pour
-                la durée choisie : appliquée (-10 %, prix d'origine barré à
-                côté du nouveau prix) ou jours manquants. La CONDITION des
-                3 jours n'est écrite que sur la carte « Nos véhicules » de
-                l'accueil ; ici, seul l'état de l'offre s'affiche. */}
-            {price && discountApplied && (
-              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl border border-ok-border bg-ok-bg px-3.5 py-2.5 text-[12.5px] font-medium text-ok">
-                <span className="inline-flex items-center gap-1.5">
-                  <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                  {t.booking.discountBadge}
-                </span>
-                {price.totalTTCBeforeDiscount != null && (
-                  <span className="tnum inline-flex items-center gap-1.5">
-                    <s className="font-medium opacity-75">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
-                    <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-                    <span>{formatMAD(price.totalTTC, locale)}</span>
-                  </span>
-                )}
-              </div>
-            )}
-            {discountMissingLabel && (
+            {/* Nouveau bandeau basé sur VRAIS paliers fiche (remplace 10% off) */}
+            {tierMessage && (
               <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-medium text-ink">
-                <BadgePercent className="h-4 w-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                {discountMissingLabel}
+                {tierMessage}
+              </p>
+            )}
+            {price && savings > 0 && (
+              <p className="mb-3 rounded-xl border border-ok-border bg-ok-bg px-3.5 py-2 text-[12.5px] font-medium text-ok">
+                {fill(t.bookingForm.tierSavings || "Économie de {price} par rapport au tarif de base", { price: formatMAD(savings, locale) })} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day} · {formatMAD(price.totalTTC, locale)} TTC
+              </p>
+            )}
+            {price && !tierMessage && savings === 0 && (
+              <p className="mb-3 text-[12.5px] font-medium text-foreground-soft">
+                {price.days} {price.days > 1 ? t.booking.days : t.booking.day} · {formatMAD(price.totalTTC, locale)} TTC
+                <span className="text-foreground-faint"> · {formatMAD(price.dailyPriceHT, locale)}/j HT</span>
               </p>
             )}
 
             <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-5 xl:space-y-0">
-              {/* Prise en charge — carte alignée date + heure */}
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-ink/40 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-xs font-medium text-ink ring-1 ring-ink/20">
-                    1
-                  </span>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">
-                    {t.booking.depart}
-                  </p>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-xs font-medium text-ink ring-1 ring-ink/20">1</span>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">{t.booking.depart}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-startDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
-                      {t.bookingForm.startDateShort}
-                    </FieldLabel>
-                    <DateField
-                      value={startDate}
-                      min={today}
-                      onChange={(v) => { setStartDate(v); setTouched((p) => ({ ...p, startDate: true })); }}
-                      onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
-                      aria-label={t.booking.startDate}
-                      aria-invalid={!!fieldErrors.startDate && touched.startDate}
-                      className={fieldErrors.startDate && touched.startDate ? "border-danger" : undefined}
-                    />
-                    {fieldErrors.startDate && touched.startDate && (
-                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                        {fieldErrors.startDate}
-                      </p>
-                    )}
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.startDateShort}</FieldLabel>
+                    <DateField value={startDate} min={today} onChange={(v) => { setStartDate(v); setTouched((p) => ({ ...p, startDate: true })); }} onBlur={() => setTouched((p) => ({ ...p, startDate: true }))} aria-label={t.booking.startDate} aria-invalid={!!fieldErrors.startDate && touched.startDate} className={fieldErrors.startDate && touched.startDate ? "border-danger" : undefined} />
+                    {fieldErrors.startDate && touched.startDate && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.startDate}</p>}
                   </div>
-
                   <div id="field-startTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
-                      {t.bookingForm.startTimeShort}
-                    </FieldLabel>
-                    <TimeField
-                      value={startTime}
-                      step={900}
-                      onChange={(v) => { setStartTime(v); setTouched((p) => ({ ...p, startTime: true })); }}
-                      onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
-                      aria-label={t.booking.startTime}
-                      aria-invalid={!!fieldErrors.startTime && touched.startTime}
-                      className={fieldErrors.startTime && touched.startTime ? "border-danger" : undefined}
-                    />
-                    {fieldErrors.startTime && touched.startTime && (
-                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                        {fieldErrors.startTime}
-                      </p>
-                    )}
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.startTimeShort}</FieldLabel>
+                    <TimeField value={startTime} step={900} onChange={(v) => { setStartTime(v); setTouched((p) => ({ ...p, startTime: true })); }} onBlur={() => setTouched((p) => ({ ...p, startTime: true }))} aria-label={t.booking.startTime} aria-invalid={!!fieldErrors.startTime && touched.startTime} className={fieldErrors.startTime && touched.startTime ? "border-danger" : undefined} />
+                    {fieldErrors.startTime && touched.startTime && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.startTime}</p>}
                   </div>
                 </div>
               </div>
 
-              {/* Restitution — carte alignée date + heure */}
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-xs font-medium text-ink ring-1 ring-gold/30">
-                    2
-                  </span>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">
-                    {t.booking.retour}
-                  </p>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-xs font-medium text-ink ring-1 ring-gold/30">2</span>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">{t.booking.retour}</p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
                   <div id="field-endDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
-                      {t.bookingForm.endDateShort}
-                    </FieldLabel>
-                    <DateField
-                      value={endDate}
-                      min={startDate}
-                      onChange={(v) => { setEndDate(v); setTouched((p) => ({ ...p, endDate: true })); }}
-                      onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
-                      aria-label={t.booking.endDate}
-                      aria-invalid={!!fieldErrors.endDate && touched.endDate}
-                      className={fieldErrors.endDate && touched.endDate ? "border-danger" : undefined}
-                    />
-                    {fieldErrors.endDate && touched.endDate && (
-                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                        {fieldErrors.endDate}
-                      </p>
-                    )}
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.endDateShort}</FieldLabel>
+                    <DateField value={endDate} min={startDate} onChange={(v) => { setEndDate(v); setTouched((p) => ({ ...p, endDate: true })); }} onBlur={() => setTouched((p) => ({ ...p, endDate: true }))} aria-label={t.booking.endDate} aria-invalid={!!fieldErrors.endDate && touched.endDate} className={fieldErrors.endDate && touched.endDate ? "border-danger" : undefined} />
+                    {fieldErrors.endDate && touched.endDate && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.endDate}</p>}
                   </div>
-
                   <div id="field-endTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
-                      {t.bookingForm.endTimeShort}
-                    </FieldLabel>
-                    <TimeField
-                      value={endTime}
-                      step={900}
-                      onChange={(v) => { setEndTime(v); setTouched((p) => ({ ...p, endTime: true })); }}
-                      onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
-                      aria-label={t.booking.endTime}
-                      aria-invalid={!!fieldErrors.endTime && touched.endTime}
-                      className={fieldErrors.endTime && touched.endTime ? "border-danger" : undefined}
-                    />
-                    {fieldErrors.endTime && touched.endTime && (
-                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
-                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
-                        {fieldErrors.endTime}
-                      </p>
-                    )}
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.endTimeShort}</FieldLabel>
+                    <TimeField value={endTime} step={900} onChange={(v) => { setEndTime(v); setTouched((p) => ({ ...p, endTime: true })); }} onBlur={() => setTouched((p) => ({ ...p, endTime: true }))} aria-label={t.booking.endTime} aria-invalid={!!fieldErrors.endTime && touched.endTime} className={fieldErrors.endTime && touched.endTime ? "border-danger" : undefined} />
+                    {fieldErrors.endTime && touched.endTime && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.endTime}</p>}
                   </div>
                 </div>
               </div>
@@ -748,83 +659,12 @@ export function BookingForm({
           </section>
         )}
 
-        {/* ——— ÉTAPE 3 : Véhicule choisi + options ——— */}
+        {/* ——— ÉTAPE 3 : Vos informations + confirmation ——— */}
         {step === 2 && (
-          <div key="step-vehicule" className={stepClass("space-y-6")}>
-            <section aria-labelledby="step-vehicle" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
-              <div className="mb-3.5 flex items-center justify-between gap-3">
-                <h3 id="step-vehicle" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
-                  {t.bookingForm.chosenVehicle}
-                </h3>
-                <Badge tone="accent" dot>{t.bookingForm.yourChoice}</Badge>
-              </div>
-
-              <div className="flex gap-3.5 rounded-xl border border-border bg-surface-muted/40 p-3">
-                <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-surface-muted">
-                  <VehicleImage vehicle={vehicle} className="h-full w-full" sizes="112px" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">{labels.category(vehicle.category.name)} · {vehicle.year}</p>
-                  <h4 className="mt-1 font-heading text-[20px] font-medium leading-tight tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h4>
-                  <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-3 grid grid-cols-3 gap-2 rounded-xl bg-surface-muted/60 p-3 ring-1 ring-border">
-                <div className="text-center">
-                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.dailyRate}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-medium tnum text-foreground">{price ? formatMAD(price.dailyPriceHT, locale) : formatMAD(vehicle.category.basePriceDay, locale)}<span className="text-xs font-medium text-foreground-faint"> {t.bookingForm.ht}</span></p>
-                </div>
-                <div className="border-x border-border text-center">
-                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.booking.duration}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-medium tnum text-foreground">{price ? `${price.days} ${t.bookingForm.dayShort}` : "—"}</p>
-                </div>
-                <div className="text-center">
-                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.booking.totalTTC}</p>
-                  <p className="mt-0.5 font-sans text-[14px] font-medium tnum text-ink">{price ? formatMAD(price.totalTTC, locale) : "—"}</p>
-                </div>
-              </div>
-            </section>
-
-            <section aria-labelledby="step-options" className="rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6">
-              <div className="mb-4 flex items-center justify-between">
-                <h3 id="step-options" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
-                  {t.booking.options}
-                </h3>
-                <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-medium text-foreground-faint">{t.booking.optional}</span>
-              </div>
-
-              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {vehicleOptions.map((o) => {
-                  const active = options.includes(o.id);
-                  return (
-                    <button type="button" key={o.id} onClick={() => toggleOption(o.id)} aria-pressed={active} className={cn("flex min-h-[52px] items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-all duration-200 sm:px-4 lg:min-h-14 lg:px-5 lg:py-3", active ? "border-ink/45 bg-surface-muted shadow-[inset_0_0_0_1px_rgba(10,10,10,0.15)]" : "border-border bg-surface hover:border-border-strong")}>
-                      <span className="flex min-w-0 items-center gap-3">
-                        <span className={cn("flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors", active ? "border-ink bg-ink text-white" : "border-border-strong bg-surface")} aria-hidden="true">{active && <Check className="h-3 w-3" strokeWidth={3} />}</span>
-                        <span className="min-w-0">
-                          <span className={cn("block text-[13.5px] font-medium leading-snug", active ? "text-foreground" : "text-foreground/85")}>{optionLabel(o.id, t)}</span>
-                          {o.description && <span className="mt-0.5 block text-xs leading-snug text-foreground-faint">{t.bookingForm.optionDescriptions[o.id] ?? o.description}</span>}
-                        </span>
-                      </span>
-                      <span className={cn("shrink-0 rounded-full px-2 py-1 text-xs font-medium tabular-nums", active ? "bg-ink text-white" : "bg-surface-muted text-foreground-faint")}>+{formatMAD(o.pricePerDayHT, locale)}{t.common.jul}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </section>
-          </div>
-        )}
-
-        {/* ——— ÉTAPE 4 : Vos informations + confirmation ——— */}
-        {step === 3 && (
           <div className="space-y-6">
-            <section key="step-infos" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
+            <section id="step-2" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
               <div className="mb-5 flex items-center justify-between">
-                <h3 id="step-infos" className="font-heading text-[17px] font-medium tracking-heading text-foreground lg:text-[18px]">
+                <h3 id="step-infos" tabIndex={-1} className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]">
                   {t.booking.yourInfo}
                 </h3>
                 <span className="text-xs font-medium text-foreground-faint"><RedAsterisks text={t.bookingForm.requiredFields} /></span>
@@ -844,8 +684,8 @@ export function BookingForm({
               />
             </section>
 
-            <section key="step-confirm" aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-              <h3 id="step-confirm" className="font-heading text-[18px] font-medium tracking-heading text-foreground">
+            <section aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6 scroll-mt-[calc(var(--header-h)+5.5rem)]")}>
+              <h3 id="step-confirm" tabIndex={-1} className="font-heading text-[18px] font-medium tracking-heading text-foreground outline-none">
                 {t.bookingForm.finalConfirmation}
               </h3>
               <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">{t.bookingForm.finalCheck}</p>
@@ -865,7 +705,7 @@ export function BookingForm({
                 </div>
                 {secondDriverEnabled && (
                   <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                    <span className="flex items-center gap-1.5 text-foreground-faint"><Users className="h-3.5 w-3.5" />{t.bookingForm.secondDriverSummaryLabel}</span>
+                    <span className="flex items-center gap-1.5 text-foreground-faint"><Car className="h-3.5 w-3.5" />{t.bookingForm.secondDriverSummaryLabel}</span>
                     <span className="text-end font-medium text-foreground">{secondDriverSummaryName}</span>
                   </div>
                 )}
@@ -873,35 +713,37 @@ export function BookingForm({
                   <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />{t.booking.duration}</span>
                   <span className="font-medium text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
                 </div>
-                {/* Réduction première réservation — la ligne demandée dans le
-                    récapitulatif de l'étape « Confirmation ». Elle ne peut
-                    apparaître que si le calcul porte réellement la remise. */}
-                {price?.firstBookingDiscount && (
-                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                    <span className="flex items-center gap-1.5 font-medium text-ok">
-                      <BadgePercent className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-                      {t.booking.discountLine}
-                    </span>
-                    <span className="font-medium text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</span>
-                  </div>
-                )}
+                <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
+                  <span className="text-foreground-faint">{t.bookingForm.dailyRateHT}</span>
+                  <span className="font-medium text-foreground tnum">{price ? formatMAD(price.dailyPriceHT, locale) : "—"}</span>
+                </div>
+                <div className="flex items-center justify-between gap-3 text-[13px]">
+                  <span className="text-foreground-faint">{t.booking.tva} 20%</span>
+                  <span className="font-medium text-foreground-soft tnum">{price ? formatMAD(price.tvaAmount, locale) : "—"}</span>
+                </div>
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                  <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</span>
-                  <span className="flex items-baseline gap-2">
-                    {price?.totalTTCBeforeDiscount != null && (
-                      <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
-                    )}
-                    <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC, locale) : "—"}</span>
-                  </span>
+                  <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.bookingForm.totalPayOnPickup || t.booking.totalTTC}</span>
+                  <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC, locale) : "—"}</span>
+                </div>
+                <div className="rounded-lg bg-white px-3 py-2">
+                  <p className="text-xs leading-5 text-foreground-soft">
+                    {fill(t.bookingForm.depositDetailed || "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule", { price: price ? formatMAD(price.depositAmount, locale) : "600 MAD" })}
+                  </p>
                 </div>
               </div>
 
-              <Button type="submit" variant="primary" disabled={submitting || available === false} aria-busy={submitting || checking} className="mt-5 w-full">
-                {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (<><ShieldCheck className="h-5 w-5" strokeWidth={2.2} />{t.booking.confirm} · {price ? formatMAD(price.totalTTC, locale) : ""}</>)}
-              </Button>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-stretch">
+                <Button type="button" variant="secondary" onClick={() => goTo(1)} className="min-h-[44px] flex-1 sm:flex-none">
+                  <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                  {t.booking.wizard.back}
+                </Button>
+                <Button type="submit" variant="primary" disabled={submitting || available === false} aria-busy={submitting || checking} className="min-h-[44px] flex-1">
+                  {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (t.booking.confirm)}
+                </Button>
+              </div>
 
               {available === false && <p className="mt-3 text-center text-[13px] text-foreground-soft">{t.booking.unavailableMsg}</p>}
-              <p className="mt-3.5 flex items-center justify-center gap-1.5 text-center text-xs leading-4 text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5" />{t.bookingForm.securePayment}</p>
+              <p className="mt-3.5 text-center text-xs leading-4 text-foreground-faint">{t.bookingForm.noOnlinePayment || t.bookingForm.securePayment}</p>
             </section>
           </div>
         )}
@@ -912,73 +754,40 @@ export function BookingForm({
           </div>
         )}
 
-        {/* ——— Navigation de l'assistant ——— */}
-        <nav aria-label={t.bookingForm.formNav} className="flex items-stretch gap-2.5">
-          {step > 0 && (
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => goTo(step - 1)}
-              className="shrink-0"
-            >
-              <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              {t.booking.wizard.back}
-            </Button>
-          )}
-          {step < lastStep && (
-            <Button
-              type="button"
-              variant="primary"
-              onClick={goNext}
-              className="flex-1"
-            >
+        {/* Navigation assistant — sauf dernière étape où les boutons sont dans la carte */}
+        {step < lastStep && (
+          <nav aria-label={t.bookingForm.formNav} className="flex items-stretch gap-2.5">
+            {step > 0 && (
+              <Button type="button" variant="secondary" onClick={() => goTo(step - 1)} className="min-h-[44px] shrink-0">
+                <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+                {t.booking.wizard.back}
+              </Button>
+            )}
+            <Button type="button" variant="primary" onClick={goNext} className="min-h-[44px] flex-1">
               {t.booking.wizard.next}
               <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
             </Button>
-          )}
-        </nav>
+          </nav>
+        )}
+        {step === lastStep && step !== 2 && (
+          <nav aria-label={t.bookingForm.formNav} className="flex items-stretch gap-2.5">
+            <Button type="button" variant="secondary" onClick={() => goTo(step - 1)} className="min-h-[44px] shrink-0">
+              <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              {t.booking.wizard.back}
+            </Button>
+          </nav>
+        )}
       </div>
 
-      {/* ——— Rail latéral: véhicule + prix transparent ——— */}
-      <aside className="order-first space-y-5 lg:order-none">
-        <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)] lg:space-y-5">
-          {/* Véhicule — état sélectionné clair */}
+      {/* Rail latéral desktop — mini-résumé sticky */}
+      <aside className="hidden lg:block">
+        <div className="sticky top-[calc(var(--header-h)+1.5rem)] space-y-4">
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
-            <div className="relative">
-              <VehicleImage vehicle={vehicle} className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 380px" />
-              <div className="absolute left-3 top-3 flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-medium text-white shadow-[0_4px_12px_rgba(10,10,10,0.35)]"><CheckCircle2 className="h-3.5 w-3.5" />{t.bookingForm.selected}</span>
-              </div>
-              <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                <span className="rounded-full border border-gold/40 bg-black/75 px-3 py-1 text-xs font-medium uppercase tracking-[0.12em] text-gold-lift backdrop-blur-md">
-                  {labels.category(vehicle.category.name)}
-                </span>
-                <span className="rounded-full bg-black/60 px-2.5 py-1 text-xs font-medium text-white backdrop-blur-md">{vehicle.year}</span>
-              </div>
+            <div className="border-b border-border bg-surface-muted px-5 py-3">
+              <p className="font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-foreground">Résumé</p>
             </div>
-            <div className="p-4">
-              <h2 className="font-heading text-vehicle font-medium tracking-heading text-foreground">{vehicle.brand} {vehicle.model}</h2>
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Settings2 className="h-3 w-3" />{labels.trans(vehicle.transmission)}</span>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Fuel className="h-3 w-3" />{locale === "fr" ? vehicle.fuelType : labels.fuel(vehicle.fuelType)}</span>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Users className="h-3 w-3" />{labels.seats(vehicle.seats)}</span>
-                <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground-soft"><Car className="h-3 w-3" />{labels.color(vehicle.color) || "Premium"}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Prix transparent — logique exacte existante */}
-          <div className="overflow-hidden rounded-2xl border border-gold/30 bg-surface shadow-soft">
-            <div className="flex items-center justify-between border-b border-border bg-surface-muted px-5 py-3">
-              <p className="inline-flex items-center gap-2 font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-foreground"><ReceiptText className="h-4 w-4 text-ink" />{t.bookingForm.priceSummary}</p>
-              {checking ? (<span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : price ? (<Badge tone="gold" dot>{price.days} {price.days > 1 ? t.booking.days : t.booking.day}</Badge>) : null}
-            </div>
-
-            {available === false ? (
-              <p className="px-5 py-6 text-[13px] leading-6 text-foreground-soft">{t.booking.unavailableMsg}</p>
-            ) : price ? (
+            {price ? (
               <div className="px-5 py-4">
-                {/* Détail transparent */}
                 <dl className="space-y-2.5 text-[13px]">
                   <div className="flex items-baseline justify-between gap-3">
                     <dt className="text-foreground-soft">{t.booking.vehicle} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day}</dt>
@@ -989,44 +798,20 @@ export function BookingForm({
                     <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT, locale)} {t.common.jul}</dd>
                   </div>
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-faint">{t.booking.optionsHT}</dt>
-                    <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.optionsHT, locale)}</dd>
-                  </div>
-                  {/* Réduction première réservation : elle n'apparaît que si
-                      le calcul serveur porte la remise (première réservation
-                      + 3 jours et plus). */}
-                  {price.firstBookingDiscount && (
-                    <div className="flex items-baseline justify-between gap-3">
-                      <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
-                      <dd className="font-medium text-ok tnum">-{formatMAD(price.firstBookingDiscountHT ?? 0, locale)}</dd>
-                    </div>
-                  )}
-                  {selectedOptionDetails.length > 0 && (
-                    <dd className="flex flex-wrap gap-1.5">
-                      {selectedOptionDetails.map((o) => (<span key={o.id} className="rounded-full border border-border bg-surface-muted px-2 py-0.5 text-xs font-medium text-foreground-soft">{optionLabel(o.id, t)} · +{formatMAD(o.pricePerDayHT, locale)}/j</span>))}
-                    </dd>
-                  )}
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-faint">{t.bookingForm.vat} {(price.tvaRate * 100).toFixed(0)}%</dt>
+                    <dt className="text-foreground-faint">{t.booking.tva} 20%</dt>
                     <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount, locale)}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3 border-t border-border/80 pt-3 -mx-5 px-5 py-2 bg-surface-muted">
-                    <dt className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.booking.totalTTC}</dt>
-                    <dd className="flex items-baseline gap-2">
-                      {price.totalTTCBeforeDiscount != null && (
-                        <s className="text-[12px] font-medium text-foreground-faint tnum">{formatMAD(price.totalTTCBeforeDiscount, locale)}</s>
-                      )}
-                      <span className="font-sans text-[22px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC, locale)}</span>
-                    </dd>
+                  <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
+                    <dt className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.bookingForm.totalPayOnPickup || t.booking.totalTTC}</dt>
+                    <dd className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC, locale)}</dd>
+                  </div>
+                  <div className="rounded-lg bg-surface-muted px-3 py-2">
+                    <p className="text-xs leading-5 text-foreground-soft">
+                      {fill(t.bookingForm.depositDetailed || "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule", { price: formatMAD(price.depositAmount, locale) })}
+                    </p>
                   </div>
                 </dl>
-
-                <div className="mt-3.5 rounded-xl border border-border bg-surface-muted px-3.5 py-3">
-                  <p className="flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.08em] text-foreground-faint"><Gauge className="h-3.5 w-3.5 text-ink" />{t.bookingForm.deposit}</p>
-                  <p className="mt-1 text-[12px] leading-5 text-foreground-soft"><strong className="font-medium tabular-nums text-foreground">{formatMAD(price.depositAmount, locale)}</strong> — {t.booking.returned} · {t.bookingForm.noHiddenFees}</p>
-                </div>
-
-                <div className="mt-4 rounded-xl bg-surface-muted p-3.5">
+                <div className="mt-3.5 rounded-xl bg-surface-muted p-3.5">
                   <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.finalSummary}</p>
                   <div className="mt-2 space-y-1.5 text-[12px] leading-5 text-foreground-soft">
                     <p><span className="font-medium text-foreground">{t.bookingForm.pickupLabel}</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
@@ -1043,16 +828,7 @@ export function BookingForm({
               </div>
             )}
           </div>
-
-          {/* Trust */}
-          <div className="hidden rounded-2xl border border-border bg-surface-muted/50 p-4 lg:block">
-            <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint"><ShieldCheck className="h-3.5 w-3.5 text-ok" />{t.home.guarantees}</p>
-            <ul className="mt-3 space-y-2 text-[12px] leading-5 text-foreground-soft">
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[0]}</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[1]}</li>
-              <li className="flex gap-2"><CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ok" />{t.bookingForm.guarantees[2]}</li>
-            </ul>
-          </div>
+          {checking ? (<span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : null}
         </div>
       </aside>
     </form>

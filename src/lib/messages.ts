@@ -721,6 +721,8 @@ export interface Dictionary {
     doors: string;
     year: string;
     mileage: string;
+    /** Nouveau libellé TVA pour fiche véhicule (remplace From · VAT) */
+    priceNote?: string;
   };
   confirmation: {
     title: string;
@@ -741,6 +743,11 @@ export interface Dictionary {
     detailsUnavailable: string;
     viewFleet: string;
     backHome: string;
+    /** Nouveau parcours — confirmation après envoi */
+    whatsappContact?: string;
+    totalToPayOnSite?: string;
+    depositInfo?: string;
+    backToFleet?: string;
   };
   signature: {
     title: string;
@@ -937,6 +944,21 @@ export interface Dictionary {
     customerErrors: Record<string, string>;
     errors: { firstName: string; lastName: string; phone: string; timeOrder: string };
     optionDescriptions: Record<string, string>;
+    /** Nouveau parcours 3 étapes (mobile-first) */
+    changeVehicle?: string;
+    miniSummaryDuration?: string;
+    miniSummaryPrice?: string;
+    totalPayOnPickup?: string;
+    depositDetailed?: string;
+    noOnlinePayment?: string;
+    tierUpgrade?: string;
+    tierUpgradePlural?: string;
+    tierSavings?: string;
+    durationLabel?: string;
+    economyLabel?: string;
+    whatsappContact?: string;
+    reservationRecorded?: string;
+    reservationRecordedLead?: string;
   };
   /** Erreurs réseau / serveur affichées dans les formulaires (FR : message du serveur inchangé). */
   errors: {
@@ -1594,7 +1616,7 @@ export const fr: Dictionary = {
   },
   booking: {
     eyebrow: "Réservation en ligne",
-    title: "Réservez votre véhicule",
+    title: "Réserver",
     subt: "Période de location",
     period: "Période de location",
     startDate: "Date de prise en charge",
@@ -1622,7 +1644,7 @@ export const fr: Dictionary = {
     cinPh: "N° CIN (Maroc)",
     passportPh: "N° passeport (étranger)",
     licensePh: "N° de permis",
-    cityPh: "Casablanca",
+    cityPh: "Rabat",
     addressPh: "Rue, n°…",
     confirm: "Confirmer la réservation",
     sending: "Envoi en cours…",
@@ -1715,7 +1737,7 @@ export const fr: Dictionary = {
     },
     wizard: {
       locations: "Lieux",
-      schedule: "Dates & horaires",
+      schedule: "Dates",
       vehicle: "Véhicule",
       options: "Options",
       yourInfo: "Vos infos",
@@ -1749,6 +1771,7 @@ export const fr: Dictionary = {
     doors: "Portes",
     year: "Année",
     mileage: "Kilométrage",
+    priceNote: "TVA 20 % détaillée à la réservation",
   },
   confirmation: {
     title: "Réservation enregistrée",
@@ -1769,6 +1792,10 @@ export const fr: Dictionary = {
     detailsUnavailable: "Détails momentanément indisponibles. Actualisez la page.",
     viewFleet: "Voir la flotte",
     backHome: "Retour à l'accueil",
+    whatsappContact: "Contacter sur WhatsApp",
+    totalToPayOnSite: "Total TTC à régler sur place",
+    depositInfo: "Caution 600 MAD à régler sur place, remboursée au retour",
+    backToFleet: "Retour à la flotte",
   },
   signature: {
     title: "Signature du contrat",
@@ -1954,7 +1981,7 @@ export const fr: Dictionary = {
     finalCheck: "Vérifiez votre récapitulatif avant de confirmer. Aucun frais caché.",
     pickupShort: "Prise",
     returnShort: "Retour",
-    securePayment: "Paiement sécurisé · TVA 20 % détaillée · Aucun frais caché",
+    securePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % détaillée · Aucun frais caché",
     formNav: "Navigation du formulaire",
     selected: "Sélectionné",
     priceSummary: "Récapitulatif prix",
@@ -1971,6 +1998,20 @@ export const fr: Dictionary = {
       "Annulation libre 24h",
       "Assistance routière 7j/7",
     ],
+    changeVehicle: "Changer de véhicule",
+    miniSummaryDuration: "{n} jours",
+    miniSummaryPrice: "{price} TTC",
+    totalPayOnPickup: "Total TTC à régler à la prise en charge",
+    depositDetailed: "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule",
+    noOnlinePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % détaillée · Aucun frais caché",
+    tierUpgrade: "Plus que {n} jour pour passer à {price} / jour",
+    tierUpgradePlural: "Plus que {n} jours pour passer à {price} / jour",
+    tierSavings: "Économie de {price} par rapport au tarif de base",
+    durationLabel: "{n} jours",
+    economyLabel: "Économie {price}",
+    whatsappContact: "Contacter sur WhatsApp",
+    reservationRecorded: "Votre réservation est enregistrée",
+    reservationRecordedLead: "Votre demande a été enregistrée sous la référence {reference}. Notre équipe vous contactera rapidement pour confirmer. Total à régler sur place : {total}.",
     customerErrors: {
       firstNameRequired: "Le prénom est obligatoire.",
       lastNameRequired: "Le nom est obligatoire.",

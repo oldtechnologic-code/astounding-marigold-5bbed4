@@ -40,10 +40,11 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* ————— Colonne principale ————— */}
         <div className="min-w-0">
-          {/* Galerie — ratio 16/9, le même que toutes les cartes du site :
-              un seul cadrage pour toute la flotte. */}
-          <div className="card-vehicle__media overflow-hidden rounded-2xl border border-border shadow-soft">
-            <VehicleImage vehicle={liveVehicle} priority className="aspect-[16/9] w-full" sizes="(max-width: 1024px) 100vw, 900px" />
+          {/* Galerie — ratio 16/10 corrigé : bande grise vide supprimée */}
+          <div className="overflow-hidden rounded-2xl border border-border shadow-soft bg-surface-muted">
+            <div className="relative aspect-[16/10] w-full overflow-hidden">
+              <VehicleImage vehicle={liveVehicle} priority className="absolute inset-0 h-full w-full" sizes="(max-width: 1024px) 100vw, 900px" />
+            </div>
           </div>
 
           {/* Caractéristiques — tableau à filets, pas de carte */}
@@ -138,7 +139,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                   </Button>
                 )}
                 <p aria-live="polite" className="mt-3 text-center text-xs text-foreground-faint">
-                  {bookable ? `${t.common.from} · ${t.stats.tva}` : t.booking.unavailableMsg}
+                  {bookable ? (t.vehicleDetail.priceNote || t.stats.tva) : t.booking.unavailableMsg}
                 </p>
               </div>
             </div>
