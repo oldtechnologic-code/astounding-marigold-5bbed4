@@ -125,6 +125,14 @@
      posée en rgba() au plus près de son usage, jamais comme un jeton
      de couleur supplémentaire. */
 
+  /* --- Lime du stepper — ENTRÉE DE THÈME UNIQUEMENT ---
+     Alias Tailwind (`bg-accent-lime`, `text-accent-lime`,
+     `border-accent-lime`) du jeton `--accent-lime` défini dans `:root`
+     plus bas : la valeur n'existe qu'une fois. Réservé à l'indicateur
+     d'étapes de la page de réservation — jamais sur un bouton, un badge
+     ou un filet de marque. */
+  --color-accent-lime: var(--accent-lime);
+
   /* --- Section « Nos véhicules » (photo pleine largeur, famille en route) ---
      Jetons propres à cette section : encre des voiles, fond ivoire chaud
      (raccord avec la section flotte), sable des annotations, rouge du logo
@@ -323,6 +331,42 @@
   --surface-navy: #0f1b2d;
   --surface-navy-hover: #1a2c44; /* survol : blanc dessus 14,12:1 */
   --accent-amber: #f59e0b;
+
+  /* --- LIME DE L'INDICATEUR D'ÉTAPES (page de réservation) ---
+     `--accent-lime` est le vert fluo jaune des pastilles « Lieux /
+     Dates / Vos infos », et de RIEN d'autre sur le site : les boutons
+     (Réserver, Confirmer, Retour, WhatsApp), le bordeaux `--brand-red`
+     et l'or `--gold` gardent exactement leurs couleurs.
+     Les valeurs dérivées existent pour que le lime ne soit JAMAIS
+     recodé ailleurs (tout est lu par `.arc-step-*`, plus bas) :
+     · `-ink`  : numéro, coche et libellé actif — 17,07:1 sur le lime ;
+     · `-ring` : anneau de l'étape active (halo à 25 %) ;
+     · `-edge` : contour 1 px qui DESSINE le cercle sur le fond clair du
+                bandeau sticky. Le lime pur sur blanc ne fait que
+                1,16:1 — sans ce contour la pastille se dissout. Posé
+                sur blanc il vaut #262626, soit 15,13:1 (WCAG 1.4.11
+                demande 3:1). Sur un fond sombre, passer ce jeton à
+                `transparent` suffit : le reste ne bouge pas ;
+     · `-line` : filet des étapes déjà parcourues. Un trait de 1 px en
+                lime pur serait invisible sur blanc (1,16:1) : il est
+                assombri de 52 % d'encre (#738905), soit 3,96:1.
+     Contrastes vérifiés par `node scripts/check-contrast.mjs`. */
+  --accent-lime: #D4FF00;
+  --accent-lime-ink: #0a0a0a;
+  --accent-lime-ring: rgba(212, 255, 0, 0.25);
+  --accent-lime-edge: rgba(0, 0, 0, 0.85);
+  --accent-lime-line: color-mix(in srgb, var(--accent-lime) 52%, var(--accent-lime-ink));
+  /* Gris d'accompagnement du stepper (étapes à venir) : bordure 1 px à
+     20 % de noir sur le cercle transparent, filet gris clair existant
+     (`--color-border-strong`) entre les pastilles, et le gris de
+     référence des textes secondaires sur fond clair pour les numéros et
+     les libellés. */
+  --step-idle-edge: rgba(0, 0, 0, 0.2);
+  --step-idle-line: var(--color-border-strong);
+  --step-idle-text: var(--text-muted-on-light);
+  /* Légère mise à l'échelle de la pastille active (1,08). */
+  --step-scale-active: 1.08;
+
   /* --- Jetons de cohérence (audit de hiérarchie) — source unique ---
      Tailles : aucun texte sous 12 px hors hero ; le courant, les
      boutons et les champs partagent --fs-16 ; les titres de cartes
@@ -2591,14 +2635,117 @@
   .arc-step-panel {
     animation: arc-step-panel 0.7s ease-out both;
   }
-  /* L'étape active ne clignote pas : elle ARRIVE (échelle 0,86 → 1) et
-     garde un cerne d'or très pâle. Le mouvement rejoue à chaque
+  /* ------------------------------------------------------------
+     INDICATEUR D'ÉTAPES (page de réservation) — PALETTE LIME.
+     Trois pastilles (« Lieux / Dates / Vos infos ») reliées par des
+     filets de 1 px. TOUTES les couleurs sont ici : `stepper.tsx` ne
+     pose que la structure, les tailles et les noms d'états
+     (`--active`, `--done`, `--todo`), jamais une valeur de couleur.
+     Le bordeaux et l'or ne sont plus employés ici ; le lime ne sort
+     pas d'ici (voir `--accent-lime` dans `:root`).
+
+     FOND CLAIR — le bandeau sticky du formulaire est blanc à 90 %
+     (`bg-white/90 backdrop-blur-md`). Le lime pur n'y tient pas
+     (1,16:1) : chaque cercle lime porte donc un contour d'encre de
+     1 px (`--accent-lime-edge`, 15,13:1 sur blanc) qui le dessine
+     nettement, et le filet des étapes parcourues passe par la nuance
+     assombrie `--accent-lime-line` (3,96:1). Sur un fond sombre, il
+     suffirait de passer `--accent-lime-edge` à `transparent` et
+     `--accent-lime-line` à `--accent-lime`.
+
+     Les trois états partagent la même bordure de 1 px : aucune pastille
+     ne change de taille en changeant d'état, la grille et les cibles
+     tactiles (≥ 44 px) ne bougent pas.
+     ------------------------------------------------------------ */
+  .arc-step-dot {
+    /* Échelle au repos — seule l'étape active grandit. */
+    --arc-step-scale: 1;
+    border: 1px solid transparent;
+    background-color: transparent;
+    color: var(--step-idle-text);
+    font-weight: 500;
+    transform: scale(var(--arc-step-scale));
+    transition:
+      background-color 250ms var(--ease-soft),
+      border-color 250ms var(--ease-soft),
+      color 250ms var(--ease-soft),
+      box-shadow 250ms var(--ease-soft),
+      transform 250ms var(--ease-soft);
+  }
+  /* L'étape active ne clignote pas : elle ARRIVE (échelle 0,93 → 1,08)
+     et garde un anneau lime à 25 %. Le mouvement rejoue à chaque
      changement d'étape, et jamais autrement. */
   .arc-step-dot--active {
+    --arc-step-scale: var(--step-scale-active);
+    background-color: var(--accent-lime);
+    border-color: var(--accent-lime-edge);
+    /* Numéro noir en gras (17,07:1 sur le lime). */
+    color: var(--accent-lime-ink);
+    font-weight: 700;
+    box-shadow: 0 0 0 4px var(--accent-lime-ring);
     animation: arc-dot-in 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
-    box-shadow:
-      0 1px 3px rgba(140, 21, 36, 0.35),
-      0 0 0 4px rgba(201, 164, 76, 0.14);
+  }
+  /* Étape terminée : lime plein, coche noire (l'icône hérite de
+     `color`), même contour d'encre que l'active. */
+  .arc-step-dot--done {
+    background-color: var(--accent-lime);
+    border-color: var(--accent-lime-edge);
+    color: var(--accent-lime-ink);
+  }
+  /* Étape à venir : cercle transparent, bordure grise 1 px, numéro gris. */
+  .arc-step-dot--todo {
+    background-color: transparent;
+    border-color: var(--step-idle-edge);
+    color: var(--step-idle-text);
+  }
+
+  /* Traits entre les pastilles — 1 px, comme avant : lime (assombri
+     pour rester lisible sur blanc) une fois le pas franchi, gris clair
+     tant qu'il ne l'est pas. En RTL la grille et le flex suivent `dir`,
+     donc l'ordre des pas et le sens des filets restent cohérents. */
+  .arc-step-track {
+    transition: background-color 250ms var(--ease-soft);
+  }
+  .arc-step-track--done {
+    background-color: var(--accent-lime-line);
+  }
+  .arc-step-track--todo {
+    background-color: var(--step-idle-line);
+  }
+  /* Segments extérieurs du premier et du dernier pas : ils ne portent
+     aucune information, ils restent invisibles. */
+  .arc-step-track--hidden {
+    background-color: transparent;
+    opacity: 0;
+  }
+
+  /* Libellés : gris de référence du site, sauf l'étape active — noire
+     et grasse, pour que le pas courant se lise sans la pastille. */
+  .arc-step-label {
+    color: var(--step-idle-text);
+    font-weight: 500;
+    transition: color 250ms var(--ease-soft);
+  }
+  .arc-step-label--active {
+    /* L'encre du site (#0A0A0A), en gras : 19,80:1 sur le blanc du
+       bandeau. Le libellé actif se lit donc même sans regarder la
+       pastille — la couleur n'est jamais le seul indice. */
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+
+  /* Mouvement réduit : ni transition de couleur ni arrivée animée.
+     L'étape active reste identifiable par sa couleur, son contour, son
+     libellé gras et son échelle au repos (1,08), qui ne bouge pas. */
+  @media (prefers-reduced-motion: reduce) {
+    .arc-step-dot,
+    .arc-step-track,
+    .arc-step-label {
+      transition: none;
+    }
+    .arc-step-dot--active {
+      animation: none;
+    }
   }
 
   /* ------------------------------------------------------------
@@ -3223,13 +3370,17 @@
   }
 }
 
-/* Pastille d'étape active : elle se pose en s'ouvrant. */
+/* Pastille d'étape active : elle se pose en s'ouvrant. Les deux bornes
+   sont lues sur l'élément (`--arc-step-scale`, posé par `.arc-step-dot`
+   et monté à 1,08 par `.arc-step-dot--active`) : la fin du geste est
+   EXACTEMENT l'échelle de repos, il n'y a donc jamais de saut ni de
+   valeur dupliquée entre l'animation et l'état posé. */
 @keyframes arc-dot-in {
   from {
-    transform: scale(0.86);
+    transform: scale(calc(var(--arc-step-scale, 1) * 0.86));
   }
   to {
-    transform: scale(1);
+    transform: scale(var(--arc-step-scale, 1));
   }
 }
 
