@@ -60,9 +60,9 @@
   background:
     linear-gradient(
       to top,
-      rgba(6, 6, 9, 0.72) 0%,
-      rgba(6, 6, 9, 0.42) 26%,
-      rgba(6, 6, 9, 0) 52%
+      rgba(6, 6, 9, 0.5) 0%,
+      rgba(6, 6, 9, 0.22) 22%,
+      rgba(6, 6, 9, 0) 42%
     ),
     linear-gradient(
       to bottom,
@@ -104,35 +104,41 @@
   background: linear-gradient(90deg, #c1202f, #c8a45a);
 }
 
-/* --- Capsule d'infos (bas de la fenêtre, langage navbar) --- */
+/* --- Capsule d'infos (bas de la fenêtre) ---
+   Bloc « flottant » en VERRE DÉPOLI : plus de fond noir opaque, plus de
+   contour rouge. Filet blanc à 12 % (opacité 10-15 % demandée), ombre
+   diffuse, coins très arrondis, marge de 14 px autour. Le dégradé de la
+   photo reste léger : la voiture n'est plus masquée en bas. */
 .ns-capsule {
   position: absolute;
   z-index: 2;
-  inset-inline: 12px;
-  inset-block-end: 12px;
-  height: 62px;
+  inset-inline: 14px;
+  inset-block-end: 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
   isolation: isolate;
-  border-radius: 999px;
+  border-radius: 20px;
   overflow: hidden;
-  /* Bordure 1.5 px en dégradé : technique padding-box / border-box. */
-  border: 1.5px solid transparent;
-  background:
-    linear-gradient(var(--mnav-bg, rgba(10, 10, 12, 1)), var(--mnav-bg, rgba(10, 10, 12, 1)))
-      padding-box,
-    linear-gradient(100deg, #c1202f 0%, #7a2a32 38%, #505156 100%) border-box;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-  padding-block: 0;
-  padding-inline-start: 20px;
-  padding-inline-end: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(12, 12, 14, 0.38);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  padding-block: 12px;
+  padding-inline-start: 16px;
+  padding-inline-end: 10px;
+  transition: background-color 240ms ease, border-color 240ms ease;
 }
-/* Réseau zellige : la classe de la NAVBAR (même tuile `--mnav-zellige`,
-   même masquage) — seule l'opacité est posée ici. */
+/* Repli sans backdrop-filter (navigateurs anciens) : voile un peu plus
+   dense pour garder le texte lisible — jamais du noir opaque. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ns-capsule { background: rgba(12, 12, 14, 0.66); }
+}
+/* Réseau zellige de la navbar : conservé, plus discret. */
 .ns-capsule .arc-nav__zellige {
-  opacity: 0.05;
+  opacity: 0.03;
 }
 .ns-capsule__text {
   position: relative;
@@ -140,33 +146,31 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
   min-inline-size: 0;
 }
+/* Nom du modèle : plus petit, plus raffiné (même famille et graisse). */
 .ns-capsule__title {
   margin: 0;
   font-family: var(--font-heading);
-  /* Mesuré (Barlow Condensed, interlettre -0.01 em) : 190 px à
-     28 px — jamais 2 lignes, jamais de débordement de la capsule. */
-  font-size: clamp(24px, 7.8vw, 28px);
+  font-size: 0.96875rem; /* 15,5 px — dans l'échelle existante */
   font-weight: 500;
-  line-height: 1;
-  letter-spacing: var(--tracking-heading);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
   color: #fff;
   text-transform: uppercase;
   white-space: nowrap;
-  /* Garde-fou : un nom de véhicule plus long que la capsule se termine
-     par une ellipse, jamais par un débordement sur le bouton. */
   max-inline-size: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Prix : gris clair, sous le nom. */
 .ns-capsule__price {
   margin: 0;
   font-size: var(--fs-12);
-  font-weight: 500;
-  line-height: 1.25;
-  color: var(--text-muted-on-dark);
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
 }
 .ns-capsule__price strong {
@@ -174,6 +178,8 @@
   color: #fff;
   font-variant-numeric: tabular-nums;
 }
+/* Bouton flèche : 44 px de zone tactile (cercle visible 40 px),
+   translucide ; le rouge n'apparaît qu'au survol et à l'appui. */
 .ns-capsule__cta {
   position: relative;
   z-index: 1;
@@ -181,19 +187,40 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  inline-size: 44px;
+  block-size: 44px;
   border-radius: 999px;
-  background: linear-gradient(135deg, #dc1a31, #a30f22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   color: #fff;
+  transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+.ns-capsule__cta svg {
+  inline-size: 15px;
+  block-size: 15px;
+  stroke-width: 1.6;
 }
 .ns-capsule__cta:focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
+@media (hover: hover) {
+  .ns-capsule__cta:hover {
+    background: #c8102e;
+    border-color: #c8102e;
+    color: #fff;
+  }
+}
 .ns-capsule__cta:active {
-  opacity: 0.85;
+  background: #c8102e;
+  border-color: #c8102e;
+  color: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ns-capsule,
+  .ns-capsule__cta { transition: none; }
 }
 
 /* --- RTL ---
@@ -208,14 +235,7 @@
 [dir="rtl"] .ns-badge__stroke {
   background: linear-gradient(270deg, #c1202f, #c8a45a);
 }
-[dir="rtl"] .ns-capsule {
-  background:
-    linear-gradient(var(--mnav-bg, rgba(10, 10, 12, 1)), var(--mnav-bg, rgba(10, 10, 12, 1)))
-      padding-box,
-    linear-gradient(80deg, #c1202f 0%, #7a2a32 38%, #505156 100%) border-box;
-}
 [dir="rtl"] .ns-capsule__title {
-  font-size: clamp(22px, 7vw, 25px);
   text-transform: none;
   /* Le nom du véhicule est en caractères latins : aligné côté texte
      (à droite en arabe), il reste collé au levier du bouton. */
