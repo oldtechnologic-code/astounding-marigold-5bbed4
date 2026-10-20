@@ -235,7 +235,7 @@ export function Hero() {
 // ============================================================
 export function QuickBooking() {
   return (
-    <section className="reservation-section relative [--overlap:3rem] lg:[--overlap:4.25rem]">
+    <section className="reservation-section relative [--overlap:1.5rem]">
       {/* Fond de page (var(--color-background)) à partir du pied du héros —
           la bande au-dessus reste transparente pour laisser voir la photo. */}
       <div
@@ -244,9 +244,11 @@ export function QuickBooking() {
         aria-hidden="true"
       />
 
-      {/* Ancre et chevauchement du héros inchangés. Marges latérales de
-          16 px sur téléphone : la carte « ticket » est portée par BookingCard
-          (en-tête, étapes, carte blanche, réassurance sous la carte). */}
+      {/* La feuille claire de la section (coins arrondis, gris de la charte)
+          chevauche le bas du héros d'environ 24 px (--overlap). Marges
+          latérales de 16 px sur téléphone (gouttières partagées avec les
+          autres sections) : le contenu — en-tête, étapes, carte blanche,
+          réassurance — est porté par BookingCard. */}
       <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-4 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <BookingCard />

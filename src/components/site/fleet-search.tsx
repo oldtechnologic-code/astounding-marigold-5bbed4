@@ -6,7 +6,6 @@ import {
   ArrowRight,
   ArrowUpDown,
   CalendarCheck,
-  Check,
   Search,
   SlidersHorizontal,
   ShieldCheck,
@@ -422,13 +421,15 @@ export function FleetSearchForm() {
 
   return (
     <div className="booking-onboarding" dir={locale === "ar" ? "rtl" : "ltr"}>
-      {/* Indicateur d'étapes — SUR LE FOND NOIR, au-dessus de la carte
-          blanche (ronds noir/blanc, coche dorée aux étapes franchies). */}
+      {/* Indicateur d'étapes — directement sur le fond clair de la section,
+          au-dessus de la carte blanche (rond actif noir / numéro blanc,
+          ronds inactifs à contour gris / numéro gris). L'état d'avancement
+          reste porté par data-status et aria-current (inchangés). */}
       <ol className="booking-onboarding__stepper" aria-label={t.booking.wizard.step}>
         {WIZARD_STEPS.map((item, index) => (
           <li key={item.label} data-status={index < step ? "done" : index === step ? "current" : "upcoming"} aria-current={index === step ? "step" : undefined}>
             <span className="booking-onboarding__step-dot" aria-hidden="true">
-              {index < step ? <Check size={15} strokeWidth={3} /> : index + 1}
+              {index + 1}
             </span>
             <span className="booking-onboarding__step-label">{item.label}</span>
           </li>

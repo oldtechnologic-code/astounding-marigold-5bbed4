@@ -8,17 +8,20 @@
    chips). */
 
 /* ============================================================
-   CARTE DE RÉSERVATION « TICKET »
+   CARTE DE RÉSERVATION « TICKET » — VERSION CLAIRE
    ------------------------------------------------------------
-   Un grand bloc NOIR de la charte (coins très arrondis) posé sur
-   le pied sombre du héros : en-tête + badge « Disponibilité en
-   temps réel », indicateur d'étapes sur le noir (ronds noir/blanc,
-   coche dorée aux étapes franchies), puis une CARTE BLANCHE très
-   arrondie (28–32 px, ombre légère) qui porte le formulaire, et
-   SOUS la carte les lignes de réassurance (coches dorées, texte
-   blanc estompé). À l'intérieur de la carte : la question
-   d'étape, le commutateur de trajet, les champs en blocs gris
-   (20 px), un séparateur « ticket » à encoches, puis les boutons.
+   La coque est une FEUILLE CLAIRE posée sur le pied sombre du
+   héros (gris clair du site via --color-surface-muted, coins
+   arrondis, chevauchement du héros) : en-tête + badge
+   « Disponibilité en temps réel », indicateur d'étapes directement
+   sur ce fond clair (rond actif noir / numéro blanc, ronds
+   inactifs à contour gris / numéro gris), puis une CARTE BLANCHE
+   très arrondie (28 px, ombre douce) qui porte le formulaire, et
+   SOUS la carte la réassurance compacte (grille 2×2, coches
+   bordeaux, texte gris foncé). À l'intérieur de la carte : la
+   question d'étape, le commutateur de trajet, les champs en blocs
+   gris (20 px), un séparateur « ticket » à VRAIES encoches
+   transparentes (mask-image), puis les boutons.
    Couleurs de la charte uniquement : --color-ink, --color-red,
    --color-gold (et leurs variantes claires/sombres documentées).
    ============================================================ */
@@ -33,32 +36,41 @@
   --booking-border: #d5d7db;
   --booking-muted: var(--text-muted-on-light);
   /* Gris secondaire de référence du site (globals.css) : 5,16:1 sur le
-     fond #efefef du widget, 5,93:1 sur blanc — AA sur les deux. */
+     gris clair du widget (#efefef, et ~5,0:1 sur --color-surface-muted
+     #f5f5f5), 5,93:1 sur blanc — AA sur les deux. */
   --booking-secondary: var(--text-muted-on-light);
   --booking-field: var(--color-surface-muted); /* gris très clair des blocs */
+  /* « Gris clair » de la charte pour les filets : c'est le gris du
+     séparateur pointillé (#d4d4d8), réutilisé pour le trait de
+     l'en-tête et les traits de liaison de l'indicateur d'étapes. */
+  --booking-rule: #d4d4d8;
   max-inline-size: 820px;
   margin-inline: auto;
-  /* Grand bloc noir de la charte, coins très arrondis. */
-  background: var(--booking-ink);
-  color: #fff;
+  /* Feuille claire de la section (le gris clair déjà utilisé sur le
+     site, via sa variable) : coins arrondis, chevauchant le bas du
+     héros. Aucun bord, aucune ombre portée : rien qui fasse bande
+     parasite sur les côtés à la jonction héros / page. */
+  background: var(--color-surface-muted);
+  color: var(--booking-ink);
   border: 0;
   border-radius: 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
   font-family: var(--font-sans);
   overflow: hidden;
 }
 .reservation-widget.is-flash {
-  /* Le flash d'arrivée (travel-advisor, sélecteur de lieu) reste « or » —
-     l'encre serait invisible sur le bloc noir. */
-  outline: 2px solid var(--color-gold);
+  /* Le flash d'arrivée (travel-advisor, sélecteur de lieu) passe au
+     bordeaux de la charte : visible sur le fond clair (l'or de la
+     charte n'écrit que sur encre). */
+  outline: 2px solid var(--color-red);
   outline-offset: 5px;
 }
 
 /* ------------------------------------------------------------
-   EN-TÊTE — sur le noir du bloc : titre et badge « Disponibilité
-   en temps réel » sur une SEULE ligne (padding vertical compact),
-   soulignés d'un filet rouge 2 px pleine largeur du bloc noir
-   (séparation avec l'indicateur d'étapes). Seul le point est vert.
+   EN-TÊTE — directement sur le fond clair de la section : titre
+   en noir de la charte et badge « Disponibilité en temps réel »
+   (point vert, texte gris foncé AA) sur une SEULE ligne (padding
+   vertical compact), soulignés d'un simple trait de 1 px gris
+   clair (fin du filet rouge pleine largeur).
    ------------------------------------------------------------ */
 .reservation-widget__header {
   display: flex;
@@ -69,8 +81,8 @@
   padding: 9px 16px;
   background: transparent;
   border: 0;
-  border-block-end: 2px solid var(--color-red);
-  color: #fff;
+  border-block-end: 1px solid var(--booking-rule);
+  color: var(--booking-ink);
 }
 .reservation-widget__title {
   margin: 0;
@@ -79,11 +91,13 @@
   font-weight: 400;
   line-height: 1.4;
   white-space: nowrap;
+  color: var(--booking-ink);
 }
 [dir="rtl"] .reservation-widget__title { font-family: "Tajawal", sans-serif; }
 /* « Disponibilité en temps réel » : seul le POINT est vert — ni bordure,
-   ni fond teinté, texte blanc. Le halo pulse lentement (le point, lui, ne
-   bouge pas) ; aucune animation sous prefers-reduced-motion. */
+   ni fond teinté, texte gris foncé de la charte (AA sur le gris clair).
+   Le halo pulse lentement (le point, lui, ne bouge pas) ; aucune
+   animation sous prefers-reduced-motion. */
 .reservation-widget__live {
   display: inline-flex;
   align-items: center;
@@ -92,7 +106,7 @@
   padding: 5px 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: var(--booking-secondary);
   font-size: var(--fs-12);
   line-height: 1.4;
   white-space: nowrap;
@@ -126,10 +140,11 @@
 }
 
 /* ------------------------------------------------------------
-   INDICATEUR D'ÉTAPES — sur le noir. Rond blanc (étape courante),
-   rond noir cerclé d'or avec coche dorée (étapes franchies), rond
-   en simple contour (à venir). aria-current="step" est porté par
-   le <li> courant (attribut HTML, inchangé).
+   INDICATEUR D'ÉTAPES — directement sur le fond clair. Rond
+   ACTIF noir (numéro blanc) ; ronds INACTIFS (franchis ou à
+   venir) en contour gris avec numéro gris ; traits de liaison
+   gris clair. aria-current="step" est porté par le <li> courant
+   (attribut HTML, inchangé).
    ------------------------------------------------------------ */
 .booking-onboarding__stepper {
   display: grid;
@@ -145,7 +160,7 @@
   align-items: center;
   gap: 4px;
   min-width: 0;
-  color: rgba(255, 255, 255, .72);
+  color: var(--booking-secondary);
 }
 .booking-onboarding__stepper > li:not(:first-child)::before {
   content: "";
@@ -154,32 +169,27 @@
   inset-inline-end: calc(50% + 15px);
   width: calc(100% - 30px);
   height: 2px;
-  background: rgba(255, 255, 255, .16);
+  background: var(--booking-rule);
 }
-.booking-onboarding__stepper > li:is([data-status="done"], [data-status="current"]) { color: #fff; }
-.booking-onboarding__stepper > li:is([data-status="done"], [data-status="current"])::before { background: rgba(255, 255, 255, .45); }
+/* Le libellé de l'étape courante (seul visible) est en noir de la
+   charte ; les ronds inactifs gardent leur numéro gris. */
+.booking-onboarding__stepper > li[data-status="current"] { color: var(--booking-ink); }
 .booking-onboarding__step-dot {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 30px;
   height: 30px;
-  border: 1px solid rgba(255, 255, 255, .32);
+  border: 1px solid var(--booking-border);
   border-radius: 50%;
   font-size: 12px;
   font-weight: 500;
 }
-/* Étape franchie : rond noir, filet doré, coche dorée. */
-[data-status="done"] > .booking-onboarding__step-dot {
-  border-color: var(--color-gold);
-  background: var(--booking-ink);
-  color: var(--color-gold);
-}
-/* Étape courante : rond blanc, numéro noir. */
+/* Étape courante : rond noir, numéro blanc. */
 [data-status="current"] > .booking-onboarding__step-dot {
-  border-color: #fff;
-  background: #fff;
-  color: var(--booking-ink);
+  border-color: var(--booking-ink);
+  background: var(--booking-ink);
+  color: #fff;
 }
 .booking-onboarding__step-label {
   text-align: center;
@@ -205,23 +215,42 @@
 }
 
 /* ------------------------------------------------------------
-   CARTE « TICKET » BLANCHE — très arrondie (28 à 32 px), ombre
-   légère, encoches du séparateur dans la couleur du noir.
+   CARTE « TICKET » BLANCHE — très arrondie (28 px), ombre douce.
+   Le conteneur parent (`.booking-onboarding__ticket`) porte
+   l'ombre en `filter: drop-shadow` : elle suit ainsi la silhouette
+   DÉCOUPÉE de la carte (les encoches ci-dessous), jamais un disque
+   teinté, quel que soit le fond.
    ------------------------------------------------------------ */
 .booking-onboarding__ticket {
-  background: #fff;
-  border-radius: 28px;
-  box-shadow: var(--shadow-soft);
   margin: 14px 14px 0;
-  /* Les encoches du séparateur sont des demi-cercles : leurs moitiés
-     extérieures sont rognées par le coin de la carte (aucun bord blanc).
-     La zone résultats (bas de carte) épouse aussi les coins arrondis. */
-  overflow: hidden;
+  background: transparent;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .08));
 }
 
 .booking-onboarding__form {
   --booking-form-px: 18px;
+  /* Rayon des encoches du séparateur (découpes transparentes). */
+  --booking-notch-r: 11px;
   padding: 18px var(--booking-form-px);
+  background: #fff;
+  border-radius: 28px;
+  /* La zone résultats (bas de carte) épouse les coins arrondis. */
+  overflow: hidden;
+  /* ENCOCHES DU SÉPARATEUR — deux radial-gradients en mask-image
+     (composite « intersect ») : de VRAIES découpes transparentes
+     à hauteur du pointillé (--notch-y, calée par présentation sur
+     `.booking-onboarding__perf`), pas des cercles de couleur.
+     Symétrique en RTL (bords physiques gauche et droit). */
+  -webkit-mask-image:
+    radial-gradient(circle at left var(--notch-y, -100px), transparent var(--booking-notch-r), #000 calc(var(--booking-notch-r) + .5px)),
+    radial-gradient(circle at right var(--notch-y, -100px), transparent var(--booking-notch-r), #000 calc(var(--booking-notch-r) + .5px));
+  mask-image:
+    radial-gradient(circle at left var(--notch-y, -100px), transparent var(--booking-notch-r), #000 calc(var(--booking-notch-r) + .5px)),
+    radial-gradient(circle at right var(--notch-y, -100px), transparent var(--booking-notch-r), #000 calc(var(--booking-notch-r) + .5px));
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
 }
 @media (min-width: 700px) {
   .booking-onboarding__form {
@@ -452,11 +481,11 @@
    ------------------------------------------------------------ */
 .booking-onboarding__chip-field { margin: 0; }
 .booking-onboarding__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-/* Le commutateur occupe toute la largeur de la carte (fond perdu jusqu'au
-   padding du formulaire) : chaque pastille gagne la marge pour garder ses
-   deux libellés sur une ligne dès 390 px en FR, AR et EN. Le reste du
-   contenu garde le padding interne de 18–20 px. */
-.booking-onboarding__step > .booking-onboarding__chip-field { margin-inline: calc(-1 * var(--booking-form-px, 18px)); }
+/* Le commutateur est aligné sur les CHAMPS : mêmes marges gauche et
+   droite que les blocs de lieu (le padding interne du formulaire,
+   18–20 px) — les pastilles ne touchent plus les bords de la carte.
+   Deux colonnes égales, une ligne de texte garantie (ellipse de
+   sécurité), hauteur 46 px. */
 .booking-onboarding__chips--segments {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -569,30 +598,18 @@
 .booking-onboarding__stop dd > span { display: block; margin-block-start: 4px; font-size: var(--fs-14); color: var(--text-muted-on-dark); }
 
 /* ------------------------------------------------------------
-   SÉPARATEUR « TICKET » — ligne pointillée fine pleine largeur de
-   la carte et deux encoches semi-circulaires aux bords gauche et
-   droit, dans la couleur du fond noir. CSS pur (pseudo-éléments,
-   aucun fond blanc parasite : la carte n'a pas de bordure).
+   SÉPARATEUR « TICKET » — ligne pointillée de 2 px, gris clair,
+   pleine largeur de la carte, 18 px d'air au-dessus et au-dessous
+   (symétrique en RTL). Les ENCOCHES ne sont plus peintes ici :
+   ce sont de vraies découpes transparentes de la carte (mask-image
+   sur `.booking-onboarding__form`), calées sur ce filet.
    ------------------------------------------------------------ */
 .booking-onboarding__perf {
   position: relative;
   margin-block: 18px;
   margin-inline: calc(-1 * var(--booking-form-px, 18px));
-  border-top: 2px dashed #d4d4d8;
+  border-top: 2px dashed var(--booking-rule);
 }
-.booking-onboarding__perf::before,
-.booking-onboarding__perf::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--booking-ink);
-  transform: translateY(-50%);
-}
-.booking-onboarding__perf::before { inset-inline-start: -11px; }
-.booking-onboarding__perf::after { inset-inline-end: -11px; }
 
 /* ------------------------------------------------------------
    ACTIONS — le bouton principal (classes btn-primary existantes)
@@ -628,34 +645,37 @@
 .booking-onboarding button:disabled { background: #ecedef; border-color: #ecedef; color: #7a7e85; cursor: not-allowed; }
 
 /* ------------------------------------------------------------
-   RÉASSURANCE — SOUS la carte blanche, sur le noir du bloc :
-   quatre éléments (une coche dorée chacun), texte blanc estompé
-   (78 %), centrés, 16 px d'air au-dessus. Registre historique
-   14 px / 400 conservé.
+   RÉASSURANCE COMPACTE — SOUS la carte blanche, sur le fond
+   clair : les 4 éléments en grille 2×2 CENTRÉE (colonnes au plus
+   contenu, ordre actuel conservé ; la grille et les coches
+   s'inversent naturellement en RTL). Registre secondaire minimal
+   (--fs-12, le plus petit de l'échelle), gris foncé de la charte
+   (AA sur le gris clair), une petite coche bordeaux devant chaque
+   élément. 16 px d'air au-dessus, 24 px en dessous.
    ------------------------------------------------------------ */
 .reservation-reassurance {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, max-content);
+  justify-content: center;
   align-items: center;
-  gap: 6px;
-  margin: 16px 0 18px;
-  padding-inline: 16px;
-  text-align: center;
-  font: 400 var(--fs-14)/1.7 var(--font-sans);
-  color: rgba(255, 255, 255, .78);
-  text-wrap: balance;
+  column-gap: 8px;
+  row-gap: 2px;
+  margin: 16px 0 24px;
+  padding-inline: 4px;
+  text-align: start;
+  font: 400 var(--fs-12)/1.4 var(--font-sans);
+  color: var(--booking-secondary);
   list-style: none;
 }
 .reservation-reassurance__item {
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
 }
 .reservation-reassurance__check {
   flex-shrink: 0;
-  margin-block-start: 4px;
-  color: var(--color-gold);
+  color: var(--color-red);
 }
 
 /* ------------------------------------------------------------
@@ -679,7 +699,6 @@
 }
 @media (min-width: 700px) {
   .booking-onboarding__date-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
-  .reservation-reassurance { padding-inline: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .booking-onboarding *, .booking-onboarding *::before, .booking-onboarding *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
