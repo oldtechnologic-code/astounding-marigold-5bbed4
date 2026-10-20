@@ -5691,3 +5691,147 @@ textarea.pro-field {
     transform: scaleX(-1);
   }
 }
+
+/* ============================================================
+   CONFIGURATEUR « TROUVEZ VOTRE VOITURE IDÉALE » — carte repliable
+   ------------------------------------------------------------
+   La carte `.arc-config` (ivoire, filet signature, ombre) ne change pas :
+   seuls s'ajoutent la mise en page de la carte repliable et l'état replié
+   (résumé « VOS CRITÈRES » + actions). L'animation du panneau est portée
+   par `collapsible-card.css` (même composant que la carte de devis).
+   ============================================================ */
+.arc-config > .arc-advisor-card {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+}
+
+/* Le panneau (groupes + décision) reprend l'écart de la carte. */
+.arc-config__panel-body {
+  display: grid;
+  gap: 1.1rem;
+  min-width: 0;
+  padding-block-start: 0.2rem;
+}
+
+/* --- État replié : le résumé et les actions --- */
+.arc-collapse {
+  position: relative;
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.arc-collapse__summary {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/* Le rappel statique garde l'apparence d'une puce mais n'est pas un
+   bouton : repliée, la carte n'a qu'une seule action principale. */
+.arc-criteria__item--static {
+  cursor: default;
+}
+.arc-criteria__item--static:hover {
+  border-color: var(--color-border);
+  background-color: #ffffff;
+}
+/* Pas de flèche « ↗ » sur un rappel non cliquable. */
+.arc-criteria__item--static::after {
+  content: none;
+}
+
+.arc-collapse__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Pilule noire = l'action principale de la carte. */
+.arc-collapse__cta.btn-primary {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+
+/* « Modifier » : action secondaire, discrète. */
+.arc-collapse__modify {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 48px;
+  padding-inline: 0.9rem;
+  border: 1px solid rgba(43, 37, 39, 0.14);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--color-ink);
+  font: 500 var(--fs-14)/1 var(--font-sans, inherit);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.arc-collapse__modify:hover {
+  background: #f6f4f2;
+  border-color: rgba(43, 37, 39, 0.28);
+}
+.arc-collapse__modify:focus-visible,
+.arc-collapse__close:focus-visible,
+.arc-collapse__cta:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.arc-collapse__chevron {
+  flex: none;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.arc-collapse__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* Replié « pristine » : taper le résumé ouvre la carte (le pseudo-élément
+   du bouton couvre la zone — un seul contrôle, pas de clic sur un <div>). */
+.arc-collapse.is-pristine {
+  cursor: pointer;
+}
+.arc-collapse.is-pristine .arc-collapse__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* « Fermer » : lien discret sous l'action principale. */
+.arc-collapse__foot {
+  display: flex;
+  justify-content: flex-end;
+}
+[dir="rtl"] .arc-collapse__foot {
+  justify-content: flex-start;
+}
+.arc-collapse__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  padding-inline: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--color-foreground-soft);
+  font: 500 var(--fs-14)/1 var(--font-sans, inherit);
+  cursor: pointer;
+}
+.arc-collapse__close:hover {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-collapse__chevron,
+  .arc-collapse__modify {
+    transition: none;
+  }
+}

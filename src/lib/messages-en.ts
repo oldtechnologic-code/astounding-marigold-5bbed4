@@ -374,6 +374,8 @@ export const en: Dictionary = {
       },
     },
     criteriaKicker: "YOUR CRITERIA",
+    findCar: "Find my car",
+    modify: "Edit",
     cta: "See my recommendation",
     resultsLabel: "AVAILABLE VEHICLES",
     fuelLabels: {

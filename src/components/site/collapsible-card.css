@@ -1,0 +1,36 @@
+/* ============================================================
+   CARTE REPLIABLE — animation partagée
+   ------------------------------------------------------------
+   Le panneau passe de `grid-template-rows: 0fr` à `1fr` : la hauteur
+   s'anime sans être calculée en JS, et le contenu n'est jamais
+   `display:none` (le repli se fait donc sans saut de mise en page).
+   L'opacité accompagne le mouvement. 280 ms / 200 ms, jamais plus.
+
+   `.collapse-card` ne porte AUCUN habillage : chaque consommateur
+   garde ses classes (`.pro-quote`, `.arc-config`…) et ses couleurs.
+   ============================================================ */
+
+.collapse-card__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.collapse-card.is-open .collapse-card__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.collapse-card__inner {
+  min-block-size: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse-card__panel {
+    transition: none;
+  }
+}
