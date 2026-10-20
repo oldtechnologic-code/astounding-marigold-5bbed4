@@ -59,34 +59,38 @@ export function BookingLocationSelect({ id, label, value, options, onChange, inv
         }
       }}
     >
-      <p id={`${id}-label`} className="booking-onboarding__label">{label}</p>
-      <button
-        ref={triggerRef}
-        id={id}
-        type="button"
-        className="booking-location__trigger"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={open ? `${id}-listbox` : undefined}
-        aria-labelledby={`${id}-label ${id}-value`}
-        aria-invalid={invalid}
-        aria-describedby={describedBy}
-        onClick={() => {
-          setActive(Math.max(0, selected));
-          setOpen(!open);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-            event.preventDefault();
-            setActive(selected >= 0 ? selected : event.key === "ArrowUp" ? options.length - 1 : 0);
-            setOpen(true);
-          }
-        }}
-      >
-        <MapPin className="booking-location__pin" size={18} aria-hidden="true" />
-        <span id={`${id}-value`}>{options[selected]?.label}</span>
-        <ChevronDown className="booking-location__chevron" size={16} aria-hidden="true" />
-      </button>
+      {/* Le bloc gris « champ » (libellé au-dessus de la valeur) : seul le
+          VISUEL change, la liste et les rôles ARIA restent intacts. */}
+      <div className="booking-location__field">
+        <p id={`${id}-label`} className="booking-onboarding__label">{label}</p>
+        <button
+          ref={triggerRef}
+          id={id}
+          type="button"
+          className="booking-location__trigger"
+          aria-haspopup="listbox"
+          aria-expanded={open}
+          aria-controls={open ? `${id}-listbox` : undefined}
+          aria-labelledby={`${id}-label ${id}-value`}
+          aria-invalid={invalid}
+          aria-describedby={describedBy}
+          onClick={() => {
+            setActive(Math.max(0, selected));
+            setOpen(!open);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+              event.preventDefault();
+              setActive(selected >= 0 ? selected : event.key === "ArrowUp" ? options.length - 1 : 0);
+              setOpen(true);
+            }
+          }}
+        >
+          <MapPin className="booking-location__pin" size={18} aria-hidden="true" />
+          <span id={`${id}-value`}>{options[selected]?.label}</span>
+          <ChevronDown className="booking-location__chevron" size={16} aria-hidden="true" />
+        </button>
+      </div>
       {open && (
         <ul
           ref={listRef}

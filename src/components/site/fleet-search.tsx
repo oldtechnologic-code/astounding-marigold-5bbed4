@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpDown,
   CalendarCheck,
   Check,
   Search,
@@ -38,7 +39,7 @@ import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort }
 const VEHICLE_FILTERS = ["all", "economy", "suv", "automatic"] as const;
 type VehicleFilter = (typeof VEHICLE_FILTERS)[number];
 
-function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, disabled = false }: {
+function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, disabled = false, variant = "chips", hideLabel = false }: {
   id: string;
   label: string;
   value: string;
@@ -47,15 +48,19 @@ function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, 
   invalid?: boolean;
   describedBy?: string;
   disabled?: boolean;
+  /** `segments` : pastilles pleine largeur empilées (commutateur de trajet). */
+  variant?: "chips" | "segments";
+  /** Libellé conservé comme nom accessible du radiogroup, sans être affiché. */
+  hideLabel?: boolean;
 }) {
   const { dir } = useI18n();
   const selected = options.findIndex((option) => option.value === value);
   return (
     <div className="booking-onboarding__chip-field">
-      <p id={`${id}-label`} className="booking-onboarding__label">{label}</p>
+      <p id={`${id}-label`} className={cn("booking-onboarding__label", hideLabel && "sr-only")}>{label}</p>
       <div
         id={id}
-        className="booking-onboarding__chips"
+        className={cn("booking-onboarding__chips", variant === "segments" && "booking-onboarding__chips--segments")}
         role="radiogroup"
         aria-labelledby={`${id}-label`}
         aria-invalid={invalid}
@@ -175,6 +180,47 @@ export function FleetSearchForm() {
 
   const pickup = locationAt(locations, pickupIdx);
   const dropoff = locationAt(locations, dropoffIdx);
+
+  /* COMMUTATEUR « TYPE DE TRAJET » — pure dérivation de l'état existant :
+     « Retour au même lieu » ⇔ pickupIdx === dropoffIdx (l'ancienne option
+     « Même lieu » de la liste de restitution). Aucun champ nouveau n'est
+     envoyé ni enregistré : le commutateur pilote les setters existants,
+     exactement comme la liste le faisait. */
+  const sameLocation = pickupIdx === dropoffIdx;
+  /* Mémoire purement UI du dernier lieu de restitution DIFFÉRENT : le
+     commutateur « Aller simple » le restitue tel quel après un aller-retour
+     par « Retour au même lieu ». Rien n'est transmis à l'API. */
+  const lastDistinctDropoff = useRef(dropoffIdx);
+  useEffect(() => {
+    if (dropoffIdx !== pickupIdx) lastDistinctDropoff.current = dropoffIdx;
+  }, [dropoffIdx, pickupIdx]);
+  const setTripType = (value: string) => {
+    if (value === "same") {
+      setDropoffIdx(pickupIdx);
+    } else if (dropoffIdx === pickupIdx) {
+      // « Aller simple » exige une restitution différente : le dernier lieu
+      // distinct choisi, sinon la valeur par défaut connue, sinon le premier
+      // autre lieu de la liste existante (jamais modifiée).
+      const remembered = lastDistinctDropoff.current;
+      if (remembered !== pickupIdx && remembered >= 0 && remembered < locations.length) {
+        setDropoffIdx(remembered);
+      } else {
+        const candidates = [DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX];
+        setDropoffIdx(candidates.find((index) => index !== pickupIdx) ?? locations.findIndex((_, index) => index !== pickupIdx));
+      }
+    }
+    setTouched((prev) => ({ ...prev, dropoff: true }));
+  };
+  /* INVERSION prise en charge ↔ restitution : les setters existants, dans
+     l'ordre inverse. Visé uniquement en « Aller simple » (les deux valeurs
+     sont alors distinctes). La rotation de l'icône est purement visuelle. */
+  const [swapFlip, setSwapFlip] = useState(false);
+  const swapLocations = () => {
+    setPickupIdx(dropoffIdx);
+    setDropoffIdx(pickupIdx);
+    setTouched((prev) => ({ ...prev, pickup: true, dropoff: true }));
+    setSwapFlip((flip) => !flip);
+  };
 
   const resultsRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
@@ -376,23 +422,27 @@ export function FleetSearchForm() {
 
   return (
     <div className="booking-onboarding" dir={locale === "ar" ? "rtl" : "ltr"}>
+      {/* Indicateur d'étapes — SUR LE FOND NOIR, au-dessus de la carte
+          blanche (ronds noir/blanc, coche dorée aux étapes franchies). */}
+      <ol className="booking-onboarding__stepper" aria-label={t.booking.wizard.step}>
+        {WIZARD_STEPS.map((item, index) => (
+          <li key={item.label} data-status={index < step ? "done" : index === step ? "current" : "upcoming"} aria-current={index === step ? "step" : undefined}>
+            <span className="booking-onboarding__step-dot" aria-hidden="true">
+              {index < step ? <Check size={15} strokeWidth={3} /> : index + 1}
+            </span>
+            <span className="booking-onboarding__step-label">{item.label}</span>
+          </li>
+        ))}
+      </ol>
+
+      {/* LA CARTE « TICKET » — blanche, très arrondie, ombre légère. */}
+      <div className="booking-onboarding__ticket">
       <form
         onSubmit={handleSubmit}
         data-arc-console=""
         className="booking-onboarding__form"
         aria-label={t.booking.title}
       >
-        <ol className="booking-onboarding__stepper" aria-label={t.booking.wizard.step}>
-          {WIZARD_STEPS.map((item, index) => (
-            <li key={item.label} data-status={index < step ? "done" : index === step ? "current" : "upcoming"} aria-current={index === step ? "step" : undefined}>
-              <span className="booking-onboarding__step-dot" aria-hidden="true">
-                {index < step ? <Check size={15} strokeWidth={3} /> : index + 1}
-              </span>
-              <span className="booking-onboarding__step-label">{item.label}</span>
-            </li>
-          ))}
-        </ol>
-
         <div key={step} className="booking-onboarding__step">
           <header className="booking-onboarding__heading">
             <h1 ref={headingRef} tabIndex={-1}>{copy.titles[step]}</h1>
@@ -400,44 +450,83 @@ export function FleetSearchForm() {
           </header>
 
           {step === 0 && (
-            <div className="booking-onboarding__locations">
-              <div>
-                <BookingLocationSelect
-                  id="hero-pickup"
-                  label={t.booking.pickup}
-                  value={String(pickupIdx)}
-                  options={locations.map((label, index) => ({ value: String(index), label }))}
-                  onChange={(value) => {
-                    // “Même lieu” continues to refer to the current pickup location.
-                    if (pickupIdx === dropoffIdx) setDropoffIdx(Number(value));
-                    setPickupIdx(Number(value));
-                    setTouched((prev) => ({ ...prev, pickup: true }));
-                  }}
-                  invalid={!!errors.pickup && touched.pickup}
-                  describedBy={errors.pickup && touched.pickup ? "hero-pickup-error" : undefined}
-                />
-                {fieldError("pickup")}
+            <>
+              {/* Commutateur segmenté : deux pastilles pleine largeur, la
+                  sélectionnée en noir (style chip existant). État dérivé de
+                  pickupIdx/dropoffIdx — aucun champ transmis en plus. */}
+              <ChipGroup
+                id="hero-trip-type"
+                variant="segments"
+                hideLabel
+                label={copy.tripSwitchLabel}
+                value={sameLocation ? "same" : "oneway"}
+                options={[
+                  { value: "same", label: copy.tripSwitchSame },
+                  { value: "oneway", label: copy.tripSwitchOneWay },
+                ]}
+                onChange={setTripType}
+              />
+              <div className="booking-onboarding__locations">
+                <div className="booking-onboarding__field-slot">
+                  <BookingLocationSelect
+                    id="hero-pickup"
+                    label={t.booking.pickup}
+                    value={String(pickupIdx)}
+                    options={locations.map((label, index) => ({ value: String(index), label }))}
+                    onChange={(value) => {
+                      // “Même lieu” continues to refer to the current pickup location.
+                      if (pickupIdx === dropoffIdx) setDropoffIdx(Number(value));
+                      setPickupIdx(Number(value));
+                      setTouched((prev) => ({ ...prev, pickup: true }));
+                    }}
+                    invalid={!!errors.pickup && touched.pickup}
+                    describedBy={errors.pickup && touched.pickup ? "hero-pickup-error" : undefined}
+                  />
+                  {fieldError("pickup")}
+                </div>
+                {/* « Retour au même lieu » masque ce bloc : sa valeur est
+                    alors celle de la prise en charge (setters existants). */}
+                {!sameLocation && (
+                  <div className="booking-onboarding__field-slot">
+                    <BookingLocationSelect
+                      id="hero-dropoff"
+                      label={t.booking.dropoff}
+                      value={pickupIdx === dropoffIdx ? "same" : String(dropoffIdx)}
+                      options={[
+                        { value: "same", label: copy.sameLocation },
+                        ...locations.map((label, index) => ({ value: String(index), label })).filter((option) => option.value !== String(pickupIdx)),
+                      ]}
+                      onChange={(value) => {
+                        setDropoffIdx(value === "same" ? pickupIdx : Number(value));
+                        setTouched((prev) => ({ ...prev, dropoff: true }));
+                      }}
+                      invalid={!!errors.dropoff && touched.dropoff}
+                      describedBy={errors.dropoff && touched.dropoff ? "hero-dropoff-error" : undefined}
+                    />
+                    {/* Inversion : rond noir 48 px sur la jonction des deux
+                        blocs (à gauche en RTL via inset-inline-end). */}
+                    <div className="booking-onboarding__swap">
+                      <button
+                        type="button"
+                        className="booking-onboarding__swap-btn"
+                        aria-label={copy.swapLocations}
+                        onClick={swapLocations}
+                      >
+                        <ArrowUpDown
+                          className="booking-onboarding__swap-icon"
+                          size={20}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                          style={{ "--swap-rot": swapFlip ? "180deg" : "0deg" } as React.CSSProperties}
+                        />
+                      </button>
+                    </div>
+                    {fieldError("dropoff")}
+                    {oneWayNote}
+                  </div>
+                )}
               </div>
-              <div>
-                <BookingLocationSelect
-                  id="hero-dropoff"
-                  label={t.booking.dropoff}
-                  value={pickupIdx === dropoffIdx ? "same" : String(dropoffIdx)}
-                  options={[
-                    { value: "same", label: copy.sameLocation },
-                    ...locations.map((label, index) => ({ value: String(index), label })).filter((option) => option.value !== String(pickupIdx)),
-                  ]}
-                  onChange={(value) => {
-                    setDropoffIdx(value === "same" ? pickupIdx : Number(value));
-                    setTouched((prev) => ({ ...prev, dropoff: true }));
-                  }}
-                  invalid={!!errors.dropoff && touched.dropoff}
-                  describedBy={errors.dropoff && touched.dropoff ? "hero-dropoff-error" : undefined}
-                />
-                {fieldError("dropoff")}
-                {oneWayNote}
-              </div>
-            </div>
+            </>
           )}
 
           {step === 1 && (
@@ -463,33 +552,37 @@ export function FleetSearchForm() {
                     <legend>{group.label}</legend>
                     <div className="booking-onboarding__date-row">
                       <div>
-                        <FieldLabel htmlFor={`hero-${group.key}-date`}>{copy.date}</FieldLabel>
-                        <DateField
-                          id={`hero-${group.key}-date`}
-                          value={group.date}
-                          onDraftEmptyChange={(empty) => setEmptyDrafts((prev) => ({ ...prev, [`${group.key}Date`]: empty }))}
-                          min={group.min}
-                          onChange={(v) => { edited.current[`${group.key}Date`] = true; group.setDate(v); setTouched((p) => ({ ...p, [`${group.key}Date`]: true })); }}
-                          onBlur={() => setTouched((p) => ({ ...p, [`${group.key}Date`]: true }))}
-                          aria-label={group.dateLabel}
-                          aria-invalid={!!errors[`${group.key}Date`] && touched[`${group.key}Date`]}
-                          aria-describedby={errors[`${group.key}Date`] && touched[`${group.key}Date`] ? `hero-${group.key}Date-error` : undefined}
-                        />
+                        <div className="booking-onboarding__date-box">
+                          <FieldLabel htmlFor={`hero-${group.key}-date`}>{copy.date}</FieldLabel>
+                          <DateField
+                            id={`hero-${group.key}-date`}
+                            value={group.date}
+                            onDraftEmptyChange={(empty) => setEmptyDrafts((prev) => ({ ...prev, [`${group.key}Date`]: empty }))}
+                            min={group.min}
+                            onChange={(v) => { edited.current[`${group.key}Date`] = true; group.setDate(v); setTouched((p) => ({ ...p, [`${group.key}Date`]: true })); }}
+                            onBlur={() => setTouched((p) => ({ ...p, [`${group.key}Date`]: true }))}
+                            aria-label={group.dateLabel}
+                            aria-invalid={!!errors[`${group.key}Date`] && touched[`${group.key}Date`]}
+                            aria-describedby={errors[`${group.key}Date`] && touched[`${group.key}Date`] ? `hero-${group.key}Date-error` : undefined}
+                          />
+                        </div>
                         {fieldError(`${group.key}Date`)}
                       </div>
                       <div>
-                        <FieldLabel htmlFor={`hero-${group.key}-time`}>{copy.time}</FieldLabel>
-                        <TimeField
-                          id={`hero-${group.key}-time`}
-                          value={group.time}
-                          onDraftEmptyChange={(empty) => setEmptyDrafts((prev) => ({ ...prev, [`${group.key}Time`]: empty }))}
-                          step={900}
-                          onChange={(v) => { edited.current[`${group.key}Time`] = true; group.setTime(v); setTouched((p) => ({ ...p, [`${group.key}Time`]: true })); }}
-                          onBlur={() => setTouched((p) => ({ ...p, [`${group.key}Time`]: true }))}
-                          aria-label={group.timeLabel}
-                          aria-invalid={!!errors[`${group.key}Time`] && touched[`${group.key}Time`]}
-                          aria-describedby={errors[`${group.key}Time`] && touched[`${group.key}Time`] ? `hero-${group.key}Time-error` : undefined}
-                        />
+                        <div className="booking-onboarding__date-box">
+                          <FieldLabel htmlFor={`hero-${group.key}-time`}>{copy.time}</FieldLabel>
+                          <TimeField
+                            id={`hero-${group.key}-time`}
+                            value={group.time}
+                            onDraftEmptyChange={(empty) => setEmptyDrafts((prev) => ({ ...prev, [`${group.key}Time`]: empty }))}
+                            step={900}
+                            onChange={(v) => { edited.current[`${group.key}Time`] = true; group.setTime(v); setTouched((p) => ({ ...p, [`${group.key}Time`]: true })); }}
+                            onBlur={() => setTouched((p) => ({ ...p, [`${group.key}Time`]: true }))}
+                            aria-label={group.timeLabel}
+                            aria-invalid={!!errors[`${group.key}Time`] && touched[`${group.key}Time`]}
+                            aria-describedby={errors[`${group.key}Time`] && touched[`${group.key}Time`] ? `hero-${group.key}Time-error` : undefined}
+                          />
+                        </div>
                         {fieldError(`${group.key}Time`)}
                       </div>
                     </div>
@@ -524,9 +617,13 @@ export function FleetSearchForm() {
           )}
         </div>
 
-        <div className="booking-onboarding__actions">
+        {/* Séparateur « ticket » : ligne pointillée + deux encoches
+            semi-circulaires aux bords de la carte (pur CSS, sans image). */}
+        <div className="booking-onboarding__perf" aria-hidden="true" />
+
+        <div className="booking-onboarding__actions" data-booking-cta>
           {step > 0 && (
-            <button type="button" className="booking-onboarding__back" onClick={() => goTo(step - 1)}>
+            <button type="button" className="btn-secondary booking-onboarding__back" onClick={() => goTo(step - 1)}>
               {t.booking.wizard.back}
             </button>
           )}
@@ -534,7 +631,7 @@ export function FleetSearchForm() {
             type="submit"
             disabled={state.kind === "loading" || missingRequired}
             aria-busy={state.kind === "loading"}
-            className={cn("booking-onboarding__next", isLast && "booking-onboarding__search")}
+            className={cn("btn-primary booking-onboarding__next", isLast && "booking-onboarding__search")}
           >
             {state.kind === "loading" ? (
               <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-white/70 border-t-transparent" aria-hidden="true" />
@@ -562,6 +659,7 @@ export function FleetSearchForm() {
           )}
         </div>
       )}
+      </div>
     </div>
   );
 }

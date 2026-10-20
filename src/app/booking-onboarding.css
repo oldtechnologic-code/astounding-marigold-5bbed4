@@ -1,52 +1,72 @@
 /* Polices du widget : le système du site — Inter (Tajawal en
    arabe) via `--font-sans`, qui suit la locale. Les fichiers
    Booking Bricolage / Booking DM Sans restent dans /public/fonts
-   mais ne sont plus demandés nulle part. */
+   mais ne sont plus demandés nulle part. AUCUNE police, taille,
+   graisse ni interlettrage n'est créée ici : typographie strictement
+   empruntée à l'échelle du site (--fs-12/14/16, 27px historique du
+   titre d'étape) et aux composants existants (btn-primary/secondary,
+   chips). */
 
-/* Sous le héros, le fond de la carte est le BLANC UNIQUE du site — le même
-   jeton que les sections qui suivent (« Prix TTC affichés », « Notre
-   flotte » : `bg-background`). Plus de dégradé gris. */
+/* ============================================================
+   CARTE DE RÉSERVATION « TICKET »
+   ------------------------------------------------------------
+   Un grand bloc NOIR de la charte (coins très arrondis) posé sur
+   le pied sombre du héros : en-tête + badge « Disponibilité en
+   temps réel », indicateur d'étapes sur le noir (ronds noir/blanc,
+   coche dorée aux étapes franchies), puis une CARTE BLANCHE très
+   arrondie (28–32 px, ombre légère) qui porte le formulaire, et
+   SOUS la carte les lignes de réassurance (coches dorées, texte
+   blanc estompé). À l'intérieur de la carte : la question
+   d'étape, le commutateur de trajet, les champs en blocs gris
+   (20 px), un séparateur « ticket » à encoches, puis les boutons.
+   Couleurs de la charte uniquement : --color-ink, --color-red,
+   --color-gold (et leurs variantes claires/sombres documentées).
+   ============================================================ */
+
 .reservation-section__background {
   background: var(--color-background);
 }
+
 .reservation-widget {
-  --booking-ink: #0b0b0c;
-  --booking-accent: #e11d2e;
+  --booking-ink: var(--color-ink);        /* #0A0A0A — le noir de la charte */
+  --booking-accent: var(--color-red);     /* #8B1224 — le bordeaux de la charte */
   --booking-border: #d5d7db;
   --booking-muted: var(--text-muted-on-light);
   /* Gris secondaire de référence du site (globals.css) : 5,16:1 sur le
      fond #efefef du widget, 5,93:1 sur blanc — AA sur les deux. */
   --booking-secondary: var(--text-muted-on-light);
+  --booking-field: var(--color-surface-muted); /* gris très clair des blocs */
   max-inline-size: 820px;
   margin-inline: auto;
-  /* Match the existing Showroom surface without changing that section. */
-  background: #efefef;
-  color: var(--booking-ink);
-  /* Carte claire sur page blanche : l'ombre ET un filet de 1 px la détachent. */
-  border: 1px solid #ecedef;
-  border-radius: var(--radius-card);
+  /* Grand bloc noir de la charte, coins très arrondis. */
+  background: var(--booking-ink);
+  color: #fff;
+  border: 0;
+  border-radius: 32px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, .12);
   font-family: var(--font-sans);
   overflow: hidden;
 }
-.reservation-widget.is-flash { outline: 2px solid var(--booking-ink); outline-offset: 5px; }
-.reservation-reassurance {
-  margin: 20px auto 16px;
-  max-inline-size: 820px;
-  text-align: center;
-  font: 400 var(--fs-14)/1.7 var(--font-sans);
-  color: var(--text-muted-on-light);
-  text-wrap: balance;
+.reservation-widget.is-flash {
+  /* Le flash d'arrivée (travel-advisor, sélecteur de lieu) reste « or » —
+     l'encre serait invisible sur le bloc noir. */
+  outline: 2px solid var(--color-gold);
+  outline-offset: 5px;
 }
+
+/* ------------------------------------------------------------
+   EN-TÊTE — sur le noir du bloc, sans bordure : le titre et le
+   badge « Disponibilité en temps réel » (seul le point est vert).
+   ------------------------------------------------------------ */
 .reservation-widget__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 14px;
-  background: #0b0b0c;
-  border-bottom: 2px solid #e11d2e;
+  padding: 16px 16px 6px;
+  background: transparent;
+  border: 0;
   color: #fff;
 }
 .reservation-widget__title {
@@ -89,11 +109,17 @@
 @media (prefers-reduced-motion: reduce) {
   .reservation-widget__live > span { animation: none; }
 }
-.booking-onboarding__form { padding: 20px 18px 22px; }
+
+/* ------------------------------------------------------------
+   INDICATEUR D'ÉTAPES — sur le noir. Rond blanc (étape courante),
+   rond noir cerclé d'or avec coche dorée (étapes franchies), rond
+   en simple contour (à venir). aria-current="step" est porté par
+   le <li> courant (attribut HTML, inchangé).
+   ------------------------------------------------------------ */
 .booking-onboarding__stepper {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0;
+  padding: 10px 16px 18px;
   margin: 0;
   list-style: none;
 }
@@ -104,7 +130,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  color: var(--booking-muted);
+  color: rgba(255, 255, 255, .72);
 }
 .booking-onboarding__stepper > li:not(:first-child)::before {
   content: "";
@@ -113,23 +139,33 @@
   inset-inline-end: calc(50% + 15px);
   width: calc(100% - 30px);
   height: 2px;
-  background: #e3e5e8;
+  background: rgba(255, 255, 255, .16);
 }
-.booking-onboarding__stepper > li:is([data-status="done"], [data-status="current"]) { color: var(--booking-ink); }
-.booking-onboarding__stepper > li:is([data-status="done"], [data-status="current"])::before { background: var(--booking-ink); }
+.booking-onboarding__stepper > li:is([data-status="done"], [data-status="current"]) { color: #fff; }
+.booking-onboarding__stepper > li:is([data-status="done"], [data-status="current"])::before { background: rgba(255, 255, 255, .45); }
 .booking-onboarding__step-dot {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 30px;
   height: 30px;
-  border: 1px solid #d5d7db;
+  border: 1px solid rgba(255, 255, 255, .32);
   border-radius: 50%;
   font-size: 12px;
   font-weight: 500;
 }
-[data-status="done"] > .booking-onboarding__step-dot { border-color: var(--booking-ink); }
-[data-status="current"] > .booking-onboarding__step-dot { border-color: var(--booking-ink); background: var(--booking-ink); color: #fff; }
+/* Étape franchie : rond noir, filet doré, coche dorée. */
+[data-status="done"] > .booking-onboarding__step-dot {
+  border-color: var(--color-gold);
+  background: var(--booking-ink);
+  color: var(--color-gold);
+}
+/* Étape courante : rond blanc, numéro noir. */
+[data-status="current"] > .booking-onboarding__step-dot {
+  border-color: #fff;
+  background: #fff;
+  color: var(--booking-ink);
+}
 .booking-onboarding__step-label {
   text-align: center;
   font-size: var(--fs-12);
@@ -138,7 +174,40 @@
   text-transform: uppercase;
   letter-spacing: .08em;
 }
-.booking-onboarding__heading { margin-block: 20px; }
+
+/* ------------------------------------------------------------
+   CARTE « TICKET » BLANCHE — très arrondie (28 à 32 px), ombre
+   légère, encoches du séparateur dans la couleur du noir.
+   ------------------------------------------------------------ */
+.booking-onboarding__ticket {
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-soft);
+  margin: 10px;
+  /* Les encoches du séparateur sont des demi-cercles : leurs moitiés
+     extérieures sont rognées par le coin de la carte (aucun bord blanc).
+     La zone résultats (bas de carte) épouse aussi les coins arrondis. */
+  overflow: hidden;
+}
+@media (min-width: 700px) {
+  .booking-onboarding__ticket {
+    border-radius: 32px;
+    margin: 14px;
+  }
+}
+
+.booking-onboarding__form {
+  --booking-form-px: 18px;
+  padding: 18px var(--booking-form-px) 20px;
+}
+@media (min-width: 700px) {
+  .booking-onboarding__form {
+    --booking-form-px: 22px;
+    padding: 22px var(--booking-form-px) 24px;
+  }
+}
+
+.booking-onboarding__heading { margin-block: 2px 18px; }
 .booking-onboarding__heading h1 {
   margin: 0;
   color: var(--booking-ink);
@@ -151,12 +220,46 @@
   text-wrap: balance;
 }
 .booking-onboarding__heading > p { margin-block-start: 10px; color: var(--booking-secondary); font-size: var(--fs-16); line-height: 1.5; }
+
 .booking-onboarding__step { animation: booking-step-enter 200ms ease-out both; }
 @keyframes booking-step-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.booking-onboarding__locations, .booking-onboarding__schedule, .booking-onboarding__date-groups, .booking-onboarding__vehicle { display: grid; gap: 26px; }
-.booking-onboarding__locations { gap: 18px; }
-.booking-location .booking-onboarding__label { margin-bottom: 8px; }
-.booking-onboarding__label, .booking-onboarding__date-group legend {
+
+/* ÉTAPE 1 — commutateur + deux blocs de lieu empilés (petit écart).
+   La jonction des deux blocs accueille le bouton d'inversion. */
+.booking-onboarding__locations {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.booking-onboarding__step > .booking-onboarding__chip-field { margin-block-end: 16px; }
+.booking-onboarding__field-slot {
+  position: relative;
+  min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   BLOCS DE CHAMPS — gris très clair, arrondis 20 px. Un petit
+   libellé gris (registre --fs-12 « labels, mentions » du site)
+   au-dessus de la valeur, plus grande (--fs-16) et plus foncée.
+   ------------------------------------------------------------ */
+.booking-location__field,
+.booking-onboarding__date-box {
+  background: var(--booking-field);
+  border-radius: 20px;
+  padding: 10px 16px 8px;
+}
+.booking-onboarding__label,
+.booking-onboarding__form label {
+  margin: 0 0 2px;
+  padding: 0;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--booking-secondary);
+}
+/* Légendes de rangée (« Prise en charge » / « Restitution ») : titres
+   de rangée, registre historique 14px / encre conservé. */
+.booking-onboarding__date-group legend {
   margin: 0 0 12px;
   padding: 0;
   font-size: 14px;
@@ -164,52 +267,46 @@
   line-height: 1.5;
   color: var(--booking-ink);
 }
-.booking-onboarding__chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.booking-onboarding__chip {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  min-height: 44px;
-  max-inline-size: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--booking-border);
-  border-radius: var(--radius-pill);
-  background: #fff;
-  color: var(--booking-ink);
-  font-size: var(--fs-14);
-  font-weight: 500;
-  line-height: 1.5;
-  text-align: start;
-  cursor: pointer;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-.booking-onboarding__chip[aria-checked="true"] { background: var(--booking-ink); border-color: var(--booking-ink); color: #fff; }
-/* In-flow lists stay below their bar and are never clipped by the card. */
+
+/* Contrôle de lieu : liste personnalisée conservée, seul l'habillage
+   du déclencheur change (il devient la ligne de valeur du bloc). */
 .booking-location { min-width: 0; }
 .booking-location__trigger {
   display: flex;
   align-items: center;
   gap: 9px;
   width: 100%;
-  height: 52px;
-  padding: 0 12px;
-  border: 1px solid #d5d7db;
-  border-radius: var(--radius-field);
-  background: #f6f7f8;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   color: var(--booking-ink);
   font-size: var(--fs-16);
+  font-weight: 500;
   line-height: 1.4;
   text-align: start;
   cursor: pointer;
 }
-.booking-location__trigger[aria-expanded="true"] { border-color: #0b0b0c; background: #fff; }
-.booking-location__trigger[aria-invalid="true"] { border-color: var(--booking-accent); }
-.booking-location__trigger > span { flex: 1; min-width: 0; }
-.booking-location__pin { flex-shrink: 0; color: #e11d2e; }
-.booking-location__chevron { flex-shrink: 0; }
+/* Ouvert / invalide : le filet se pose sur le bloc gris (pas de bord
+   blanc parasite — les encoches du ticket n'ont pas de bordure non plus). */
+.booking-location:has(.booking-location__trigger[aria-expanded="true"]) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--booking-ink);
+}
+.booking-location:has(.booking-location__trigger[aria-invalid="true"]) {
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px var(--color-danger);
+}
+.booking-location__trigger > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.booking-location__pin { flex-shrink: 0; color: var(--booking-accent); }
+.booking-location__chevron { flex-shrink: 0; color: var(--booking-secondary); }
 .booking-location__trigger[aria-expanded="true"] .booking-location__chevron { transform: rotate(180deg); }
+/* La liste reste en flux sous le bloc ; au-dessus du bouton d'inversion
+   quand elle est ouverte (le contrôle ouvert a la priorité visuelle). */
 .booking-location__list {
+  position: relative;
+  z-index: 3;
   max-height: 204px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -244,70 +341,234 @@
   border-radius: 50%;
 }
 .booking-location__option[aria-selected="true"] .booking-location__mark { background: #e11d2e; color: #fff; }
-.booking-onboarding__note { display: flex; align-items: start; gap: 8px; margin-block-start: 12px; color: var(--booking-secondary); font-size: var(--fs-14); line-height: 1.5; }
-.booking-onboarding__note svg { flex-shrink: 0; margin-block-start: 1px; color: var(--booking-ink); }
+
+/* ------------------------------------------------------------
+   BOUTON D'INVERSION — rond noir 48 px, flèches haut-bas blanches,
+   posé sur la jonction des deux blocs de lieu (à gauche en RTL via
+   inset-inline-end). L'icône pivote de 180° en 200 ms au toucher ;
+   le bouton n'est rendu qu'en « Aller simple ».
+   ------------------------------------------------------------ */
+.booking-onboarding__swap {
+  position: absolute;
+  inset-inline-end: 8px;
+  top: 0;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+.booking-onboarding__swap-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--booking-ink);
+  color: #fff;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 150ms ease;
+}
+.booking-onboarding__swap-btn:active { transform: scale(.97); }
+.booking-onboarding__swap-icon {
+  transform: rotate(var(--swap-rot, 0deg));
+  transition: transform 200ms ease;
+}
+
+/* ------------------------------------------------------------
+   COMMUTATEUR SEGMENTÉ — mêmes pastilles que les filtres existants
+   (la sélectionnée en noir, texte blanc ; l'autre en contour fin),
+   empilées pleine largeur. Radiogroup (aria-checked + flèches) via
+   le ChipGroup existant.
+   ------------------------------------------------------------ */
+.booking-onboarding__chip-field { margin: 0; }
+.booking-onboarding__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.booking-onboarding__chips--segments {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+.booking-onboarding__chips--segments .booking-onboarding__chip {
+  width: 100%;
+  min-height: 48px;
+}
+.booking-onboarding__chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  max-inline-size: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--booking-border);
+  border-radius: var(--radius-pill);
+  background: #fff;
+  color: var(--booking-ink);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: start;
+  cursor: pointer;
+}
+.booking-onboarding__chip[aria-checked="true"] { background: var(--booking-ink); border-color: var(--booking-ink); color: #fff; }
+
+/* ------------------------------------------------------------
+   ÉTAPE 2 — dates et horaires en blocs gris à deux colonnes
+   (libellé + valeur), groupes côte à côte au-delà de 700 px.
+   ------------------------------------------------------------ */
+.booking-onboarding__schedule, .booking-onboarding__date-groups, .booking-onboarding__vehicle { display: grid; gap: 22px; }
 .booking-onboarding__date-group { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .booking-onboarding__date-row { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 10px; }
 .booking-onboarding__date-row > div { min-inline-size: 0; }
-.booking-onboarding__form label { margin-bottom: 7px; color: var(--booking-secondary); font-size: var(--fs-14); font-weight: 500; }
+/* Icône du champ date/heure (calendrier / horloge) : elle rejoint le rang
+   du libellé, à son extrémité — la valeur garde toute la largeur du bloc
+   et les dates complètes tiennent dès 360 px. Même contrôle (l'icône
+   ouvre le sélecteur natif), seule sa place change ; cible tactile
+   44 × 44 px conservée. */
+.booking-onboarding__date-row button {
+  inset-block: auto;
+  inset-block-start: -20px;
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
 .booking-onboarding__form input[type="text"] {
-  height: 48px;
-  min-height: 48px;
-  border: 1px solid var(--booking-border);
-  border-radius: var(--radius-field);
-  background: #f6f7f8;
+  height: 44px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   color: var(--booking-ink);
   font-family: inherit;
   font-size: var(--fs-16);
   font-weight: 500;
   box-shadow: none;
-  padding-inline: 44px 8px;
+  padding-inline: 8px;
 }
-/* Numeric fields remain LTR in both locales. Mirror the icon physically,
-   rather than inheriting the input's explicit LTR padding direction. */
-[dir="rtl"] .booking-onboarding__form input[type="text"] { padding-inline: 8px 44px; text-align: right; }
-.booking-onboarding__date-row button { width: 44px; min-height: 44px; color: var(--booking-ink); }
+/* Numeric fields remain LTR in both locales ; en RTL le texte numérique
+   reste en chiffres latins, simplement aligné à droite (l'icône, elle,
+   suit inset-inline-end et se retourne physiquement). */
+[dir="rtl"] .booking-onboarding__form input[type="text"] { text-align: right; }
+/* État invalide : filet bordeaux sur le bloc (le message reste sous lui). */
+.booking-onboarding__date-box:has(input[aria-invalid="true"]) {
+  box-shadow: inset 0 0 0 1.5px var(--color-danger);
+}
 .booking-onboarding__form input[aria-invalid="true"],
-.booking-onboarding__chips[aria-invalid="true"] { border: 1px solid var(--booking-accent); }
-.booking-onboarding__error { margin-block-start: 8px; font-size: var(--fs-14); line-height: 1.6; color: #bb1524; }
+.booking-onboarding__chips[aria-invalid="true"] { border: 1px solid var(--color-danger); }
+.booking-onboarding__error { margin-block-start: 8px; font-size: var(--fs-14); line-height: 1.6; color: var(--color-danger); }
 .booking-onboarding__notice { display: flex; align-items: start; gap: 8px; margin-block-start: 16px; }
 .booking-onboarding__notice svg { flex-shrink: 0; margin-block-start: 1px; }
-.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: var(--radius-card); background: var(--booking-ink); color: #fff; }
+
+/* ------------------------------------------------------------
+   NOTE « ALLER SIMPLE » — bouclier + texte, conservée telle quelle.
+   ------------------------------------------------------------ */
+.booking-onboarding__note { display: flex; align-items: start; gap: 8px; margin-block-start: 12px; color: var(--booking-secondary); font-size: var(--fs-14); line-height: 1.5; }
+.booking-onboarding__note svg { flex-shrink: 0; margin-block-start: 1px; color: var(--booking-ink); }
+.booking-onboarding__vehicle > .booking-onboarding__note { margin: -10px 0 0; }
+
+/* ------------------------------------------------------------
+   ÉTAPE 3 — récapitulatif : bloc noir (mêmes couleurs de la
+   charte), rayon 20 px comme les blocs de champs.
+   ------------------------------------------------------------ */
+.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: 20px; background: var(--booking-ink); color: #fff; }
 .booking-onboarding__stop { display: flex; gap: 12px; align-items: baseline; }
 .booking-onboarding__dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-.booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--booking-accent); }
+.booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--color-red-lift); }
 .booking-onboarding__stop dt { flex-shrink: 0; }
 .booking-onboarding__stop dd { margin: 0; min-width: 0; }
 .booking-onboarding__stop strong { display: block; font-size: 14px; line-height: 1.5; font-weight: 500; }
 .booking-onboarding__stop dd > span { display: block; margin-block-start: 4px; font-size: var(--fs-14); color: var(--text-muted-on-dark); }
-.booking-onboarding__vehicle > .booking-onboarding__note { margin: -10px 0 0; }
-.booking-onboarding__actions { display: flex; justify-content: flex-end; align-items: stretch; gap: 10px; margin-block-start: 24px; }
-.booking-onboarding__actions button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+
+/* ------------------------------------------------------------
+   SÉPARATEUR « TICKET » — ligne pointillée fine pleine largeur de
+   la carte et deux encoches semi-circulaires aux bords gauche et
+   droit, dans la couleur du fond noir. CSS pur (pseudo-éléments,
+   aucun fond blanc parasite : la carte n'a pas de bordure).
+   ------------------------------------------------------------ */
+.booking-onboarding__perf {
+  position: relative;
+  margin-block: 24px 20px;
+  margin-inline: calc(-1 * var(--booking-form-px, 18px));
+  border-top: 1px dashed rgba(10, 10, 10, .22);
+}
+.booking-onboarding__perf::before,
+.booking-onboarding__perf::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--booking-ink);
+  transform: translateY(-50%);
+}
+.booking-onboarding__perf::before { inset-inline-start: -11px; }
+.booking-onboarding__perf::after { inset-inline-end: -11px; }
+
+/* ------------------------------------------------------------
+   ACTIONS — le bouton principal (classes btn-primary existantes)
+   en pleine largeur de la carte, 56–60 px, pilule. « Retour » est
+   secondaire (btn-secondary, contour fin), au-dessus. Effet
+   d'appui 0.97 / 120 ms.
+   ------------------------------------------------------------ */
+.booking-onboarding__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   gap: 10px;
-  min-height: 48px;
-  padding-block: 0;
-  padding-inline: 28px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-pill);
-  font-size: var(--fs-16);
-  font-weight: 500;
-  line-height: 1.4;
-  cursor: pointer;
-  transition: background-color 150ms ease;
+  margin-block-start: 0;
 }
-.booking-onboarding__next {
-  background: #0A0A0A;
-  color: #fff;
-  font-weight: 500;
-  transition: background-color 150ms ease;
+.booking-onboarding__actions .btn-primary,
+.booking-onboarding__actions .btn-secondary {
+  inline-size: 100%;
 }
-.booking-onboarding__back { background: #f0f1f3; color: var(--booking-ink); flex-shrink: 0; }
-.booking-onboarding__search { flex: 1; }
-.booking-onboarding__actions svg { flex-shrink: 0; }
+.booking-onboarding__actions .btn-primary { block-size: 56px; }
+@media (min-width: 700px) {
+  .booking-onboarding__actions .btn-primary { block-size: 60px; }
+}
+.booking-onboarding :is(.btn-primary, .btn-secondary, .booking-onboarding__chip, .booking-onboarding__swap-btn) {
+  transition:
+    transform 120ms ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.booking-onboarding :is(.btn-primary, .btn-secondary, .booking-onboarding__chip):active:not(:disabled) {
+  transform: scale(.97);
+}
 .booking-onboarding button:disabled { background: #ecedef; border-color: #ecedef; color: #7a7e85; cursor: not-allowed; }
+
+/* ------------------------------------------------------------
+   RÉASSURANCE — SOUS la carte blanche, sur le noir du bloc :
+   petit registre (réglage historique des lignes conservé),
+   coches dorées, texte blanc estompé (75 %).
+   ------------------------------------------------------------ */
+.reservation-reassurance {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 18px;
+  padding-inline: 28px;
+  text-align: start;
+  font: 400 var(--fs-14)/1.7 var(--font-sans);
+  color: rgba(255, 255, 255, .75);
+  text-wrap: balance;
+  list-style: none;
+}
+.reservation-reassurance__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.reservation-reassurance__check {
+  flex-shrink: 0;
+  margin-block-start: 4px;
+  color: var(--color-gold);
+}
+
+/* ------------------------------------------------------------
+   FOCUS & MOUVEMENT
+   ------------------------------------------------------------ */
 .booking-onboarding :is(button, input, select, a):focus-visible,
 .booking-onboarding__heading h1:focus-visible {
   outline: 2px solid var(--booking-ink);
@@ -317,14 +578,21 @@
 @media (hover: hover) {
   .booking-onboarding__chip:not(:disabled):hover { background: #f0f1f3; border-color: #0b0b0c; }
   .booking-onboarding__chip[aria-checked="true"]:hover,
-  .booking-onboarding__next:not(:disabled):hover { background: #262626; color: #fff; }
-  .booking-onboarding__back:not(:disabled):hover { background: #e2e4e8; }
+  .booking-onboarding .btn-primary:not(:disabled):hover { background: var(--color-ink-hover); color: #fff; }
+  .booking-onboarding .btn-secondary:not(:disabled):hover {
+    background: var(--color-ink);
+    border-color: var(--color-ink);
+    color: #fff;
+  }
 }
 @media (min-width: 700px) {
-  .booking-onboarding__locations, .booking-onboarding__date-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .booking-onboarding__date-groups { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; }
+  .reservation-reassurance { padding-inline: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .booking-onboarding *, .booking-onboarding *::before, .booking-onboarding *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  /* L'effet d'appui (scale) est désactivé ; l'inversion reste fonctionnelle. */
+  .booking-onboarding :is(.btn-primary, .btn-secondary, .booking-onboarding__chip, .booking-onboarding__swap-btn):active { transform: none; }
 }
 
 /* The existing mobile shortcut must not cover fields while editing the widget. */
