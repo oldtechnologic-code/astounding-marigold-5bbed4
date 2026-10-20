@@ -2,9 +2,14 @@
    VOITURE DU MOIS (accueil, sous « Notre flotte ») — préfixe `vdm`.
    Même langage visuel que la section « Notre flotte » : en-tête
    `.fleet-head` (trait + eyebrow, titre, sous-titre), photo à coins
-   arrondis --radius-card (24 px) avec le nom en superposition, et bloc d'infos
-   `.fleet-slide__info` (défini dans fleet-focus.css) sur fond blanc.
+   arrondis --radius-card (24 px), titre en superposition et bloc
+   d'infos sur fond blanc.
    Composant : components/site/car-of-month.tsx.
+
+   Rendu « premium » : dégradé sombre en bas de la photo (titre et
+   libellés lisibles quel que soit l'endroit du curseur), badge verre
+   dépoli liseré d'or, poignée discrète, prix à gauche et « Réserver »
+   sur toute la largeur restante, réassurance centrée.
    ============================================================ */
 
 .vdm-section *,
@@ -27,12 +32,10 @@
   display: block;
   margin-block-start: 16px;   /* + 8px de padding-bas .fleet-head = 24px mobile */
 }
-/* Le prix Showroom (`.showroom__price`, showroom.css) est pensé en pile
-   verticale (marge haute 8 px) : ici il est dans la ligne prix + bouton,
-   on le remet à zéro — le style du prix lui-même n'est pas dupliqué. */
-.vdm-section .showroom__price { margin-top: 0; }
 
-/* ---------- Zone image : toujours LTR (même en arabe) ----------
+/* ---------- Zone image : ratio FIXE (aucun saut de mise en page) ----------
+   Toujours LTR (même en arabe) : le comparateur est une image, pas du
+   texte — « Extérieur » reste à gauche, du côté de la photo extérieure.
    --vdm-p posé à 50 dans le CSS (ET en JS, même valeur) : pas de saut
    ni de flash au chargement, et le comparateur reste lisible sans JS. */
 .vdm-stage {
@@ -43,7 +46,7 @@
   inline-size: 100%;
   overflow: hidden;
   border-radius: var(--radius-card);
-  touch-action: pan-y;
+  touch-action: pan-y;          /* le glissement vertical de la page reste libre */
   cursor: ew-resize;
   user-select: none;
   -webkit-user-select: none;
@@ -68,16 +71,51 @@
   );
 }
 
+/* ---------- Dégradé de lisibilité : bas de photo ----------------
+   Assez dense sous le titre pour garantir son contraste, transparent
+   au-dessus pour ne pas ternir la carrosserie. */
+.vdm-scrim {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 56%;
+  /* Deux couches : un dégradé vertical (lisibilité générale) et une
+     vignette au coin bas-gauche, juste sous le titre — le texte garde
+     ainsi 5:1 même au-dessus d'une photo très claire. */
+  background:
+    radial-gradient(
+      130% 115% at 0% 100%,
+      rgba(6, 6, 9, 0.66) 0%,
+      rgba(6, 6, 9, 0.44) 38%,
+      rgba(6, 6, 9, 0.16) 66%,
+      rgba(6, 6, 9, 0) 86%
+    ),
+    linear-gradient(
+      to top,
+      rgba(6, 6, 9, 0.9) 0%,
+      rgba(6, 6, 9, 0.74) 22%,
+      rgba(6, 6, 9, 0.42) 48%,
+      rgba(6, 6, 9, 0.14) 74%,
+      rgba(6, 6, 9, 0) 100%
+    );
+  pointer-events: none;
+}
+
 /* Trait de séparation : FIN ET NEUTRE (blanc), plus de rouge épais. */
 .vdm-line {
   position: absolute;
   inset: 0;
   pointer-events: none;
 }
+/* Le trait s'estompe en bas (et très légèrement en haut) : il ne traverse
+   jamais le titre ni les libellés, même curseur poussé à gauche. Il garde
+   toute sa présence au centre, autour de la poignée. */
 .vdm-line i {
   position: absolute;
   inset: 0;
   background: #ffffff;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 58%, transparent 70%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 5%, #000 58%, transparent 70%);
   clip-path: polygon(
     calc(var(--vdm-p) * 1% + 7%) 0,
     calc(var(--vdm-p) * 1% + 7% + 2px) 0,
@@ -86,102 +124,227 @@
   );
 }
 
-/* Poignée : focusable (clavier) mais transparente au pointeur — la
-   zone entière capte le glisser. */
+/* ---------- Poignée : discrète, focusable (clavier) mais transparente
+   au pointeur — la zone entière capte le glisser. ---------- */
 .vdm-handle {
   position: absolute;
   top: 50%;
   left: calc(var(--vdm-p) * 1%);
   display: grid;
   place-items: center;
-  inline-size: 46px;
-  block-size: 46px;
-  margin: -23px 0 0 -23px;
-  border: 1.5px solid #fff;
+  inline-size: 40px;
+  block-size: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
   border-radius: 50%;
-  background: rgba(10, 10, 10, 0.6);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: #fff;
+  background: rgba(10, 10, 12, 0.42);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.95);
   pointer-events: none;
-  animation: vdm-pulse 1.8s infinite;
 }
 .vdm-handle:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
-.vdm-handle svg { inline-size: 22px; block-size: 22px; }
-.vdm-stage.is-touched .vdm-handle { animation: none; }
-@keyframes vdm-pulse {
-  from { box-shadow: 0 0 0 0 rgba(239, 69, 85, 0.7); }
-  to { box-shadow: 0 0 0 18px rgba(239, 69, 85, 0); }
+.vdm-handle svg { inline-size: 17px; block-size: 17px; }
+/* Indice UNIQUE à l'entrée dans l'écran : un anneau doré qui s'ouvre,
+   puis plus rien. La démo de glissement (JS) accompagne ce passage. */
+.vdm-stage.is-hinting .vdm-handle { animation: vdm-hint 1.5s ease-out 1; }
+@keyframes vdm-hint {
+  0% { box-shadow: 0 0 0 0 rgba(201, 164, 76, 0.55), 0 2px 10px rgba(0, 0, 0, 0.3); }
+  70% { box-shadow: 0 0 0 16px rgba(201, 164, 76, 0), 0 2px 10px rgba(0, 0, 0, 0.3); }
+  100% { box-shadow: 0 0 0 0 rgba(201, 164, 76, 0), 0 2px 10px rgba(0, 0, 0, 0.3); }
 }
 
-/* ---------- Pastilles sur la photo (même style) ----------
-   « ★ La plus demandée » (haut à gauche), l'invite (haut à droite),
-   et le petit sélecteur Extérieur / Intérieur (en bas, aux deux coins). */
-.vdm-badge,
-.vdm-hint,
-.vdm-pill {
+/* ---------- Badge « La plus demandée » : verre dépoli, liseré doré,
+   étoile dorée, petites capitales espacées. ---------- */
+.vdm-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin: 0;
-  padding: 7px 12px;
+  padding: 6px 11px 6px 9px;
+  border: 1px solid rgba(201, 164, 76, 0.55);
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.55);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  color: #fff;
+  background: rgba(10, 10, 12, 0.84);
+  -webkit-backdrop-filter: blur(10px) saturate(1.15);
+  backdrop-filter: blur(10px) saturate(1.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.24);
+  color: #ffffff;
   font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.vdm-badge__star {
+  flex: none;
   font-size: 12px;
+  line-height: 1;
+  color: var(--color-gold-lift);
+}
+
+/* ---------- Invite de découverte : sous le badge, même matière. ---------- */
+.vdm-hint {
+  position: absolute;
+  top: 55px;
+  left: 14px;
+  max-inline-size: calc(100% - 28px);
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 12, 0.8);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
   font-weight: 500;
   line-height: 1.2;
   pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s ease;
 }
-.vdm-badge { position: absolute; top: 14px; left: 14px; }
-/* L'invite passe sous le badge (haut à gauche) : à 360 px les deux ne
-   doivent pas se toucher (badge + invite sur une même ligne y tiennent
-   à peine). */
-.vdm-hint { position: absolute; top: 54px; left: 14px; max-inline-size: calc(100% - 28px); transition: opacity 0.5s; }
-.vdm-stage.is-touched .vdm-hint { opacity: 0; }
+.vdm-stage.is-touched .vdm-hint { opacity: 0; transform: translateY(-4px); }
+
+/* ---------- Sélecteur Extérieur / Intérieur : en bas, aux deux coins
+   (dans la scène LTR : Extérieur à gauche, Intérieur à droite, comme
+   les deux moitiés de la photo). ---------- */
 .vdm-labels {
   position: absolute;
-  inset-block-end: 14px;
-  inset-inline: 14px;
+  inset-block-end: 12px;
+  inset-inline: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   pointer-events: none;
 }
-/* Le sélecteur est discret mais cliquable (et au clavier). */
 .vdm-pill {
-  pointer-events: auto;
-  border: 0;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(8, 8, 10, 0.74);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
+  pointer-events: auto;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .vdm-pill:hover { background: rgba(8, 8, 10, 0.78); border-color: rgba(255, 255, 255, 0.28); }
+}
+.vdm-pill[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(255, 255, 255, 0.92);
+  color: var(--color-ink);
 }
 .vdm-pill:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
 
-/* Nom en superposition en bas de photo, comme sur les cartes du carrousel. */
+/* ---------- Nom en superposition, en bas À GAUCHE — au-dessus de la
+   ligne des libellés, et hors de portée du trait oblique (qui s'estompe
+   avant d'arriver là). Le dégradé garantit le contraste quel que soit
+   l'endroit où le curseur s'arrête. ---------- */
 .vdm-caption {
   position: absolute;
-  inset-block-end: 14px;
-  inset-inline: 0;
+  inset-block-end: 50px;
+  inset-inline: 16px;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 2px;
   pointer-events: none;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 .vdm-caption__brand {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.85);
+  color: #ffffff;
 }
 .vdm-caption__model {
   font-family: var(--font-heading);
-  font-size: clamp(34px, 9vw, 38px);
+  font-size: clamp(32px, 9vw, 38px);
   font-weight: 300;
-  line-height: 1.06;
+  line-height: 1.04;
   color: #ffffff;
 }
+
+/* ---------- Bloc d'infos : respiration nette sous la photo ---------- */
+.vdm-section .fleet-slide__info {
+  gap: 16px;
+  margin-block-start: 20px;   /* 20 px entre la photo et prix / bouton */
+}
+/* Le prix Showroom (`.showroom__price`, showroom.css) est pensé en pile
+   verticale (marge haute 8 px) : ici il est dans une colonne dédiée,
+   on le remet à zéro — le style du prix lui-même n'est pas dupliqué. */
+.vdm-section .showroom__price { margin: 0; }
+.vdm-section .fleet-slide__buy { gap: 16px; }
+
+.vdm-price {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.vdm-price__from {
+  margin: 0;
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted-on-light);
+}
+.vdm-price .showroom__unit { white-space: nowrap; }
+
+/* « Réserver » : prend TOUT l'espace restant de la ligne, à la hauteur
+   (--btn-h, 48 px) et au rayon (pilule) des autres boutons du site. */
+.vdm-section .fleet-slide__cta {
+  flex: 1 1 auto;
+  inline-size: auto;
+  min-inline-size: 0;
+  block-size: var(--btn-h);
+  min-block-size: var(--btn-h);
+  padding-inline: 16px;
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-weight);
+  white-space: nowrap;
+}
+.vdm-section .fleet-slide__cta:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* ---------- Réassurance : centrée, un cran sous le prix, coche verte
+   (--color-ok, 5,7:1 sur blanc) + texte à 5,93:1 — WCAG AA. ---------- */
+.vdm-section .fleet-slide__reassure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  color: var(--text-muted-on-light);
+  text-align: center;
+}
+/* Coche alignée sur la première ligne : centrée quand la phrase tient
+   sur une ligne, en haut quand elle se replie (320 px en français). */
+.vdm-reassure__icon { flex: none; align-self: flex-start; margin-block-start: 2px; color: var(--color-ok); }
 
 /* Arabe : pas d'espacement entre lettres (ligatures), police arabe du site. */
 [dir="rtl"] .vdm-section,
@@ -192,12 +355,25 @@ html[lang="ar"] .vdm-section {
 }
 /* Le nom du véhicule (latin) garde son tracé, comme sur les cartes du carrousel. */
 html[lang="ar"] .vdm-caption { font-family: var(--font-heading); }
-html[lang="ar"] .vdm-caption__brand { letter-spacing: 0.14em; font-family: var(--font-sans); }
+html[lang="ar"] .vdm-caption__brand { letter-spacing: 0.16em; font-family: var(--font-sans); }
 html[lang="ar"] .vdm-caption__model { font-family: var(--font-heading); }
+/* Badge arabe : ni capitales ni interlettrage — le texte garde sa casse. */
+[dir="rtl"] .vdm-badge,
+html[lang="ar"] .vdm-badge {
+  text-transform: none;
+  font-size: 12px;
+}
 
 @media (min-width: 768px) {
   .vdm-stage { aspect-ratio: 2.4 / 1; min-block-size: 0; max-block-size: 440px; }
   .vdm-card { margin-block-start: 16px; }
+  .vdm-badge { top: 18px; left: 18px; }
+  .vdm-hint { top: 61px; left: 18px; }
+  .vdm-labels { inset-block-end: 16px; inset-inline: 18px; }
+  .vdm-caption { inset-block-end: 56px; inset-inline: 24px; }
+  .vdm-caption__model { font-size: 40px; }
+  .vdm-section .fleet-slide__info { gap: 18px; margin-block-start: 24px; }
+  .vdm-section .fleet-slide__buy { gap: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

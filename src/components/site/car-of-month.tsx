@@ -11,12 +11,11 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Fuel, Gauge, Users } from "lucide-react";
+import { Check } from "lucide-react";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { useI18n } from "@/components/site/i18n-provider";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { specLabels } from "@/components/site/vehicle-card";
-import { carOfMonth, carOfMonthPrice, carOfMonthVehicle } from "@/lib/car-of-month";
+import { carOfMonth, carOfMonthPrice } from "@/lib/car-of-month";
 import { fill } from "@/lib/messages";
 import { formatNumber } from "@/lib/format";
 import type { PublicVehicle } from "@/lib/types";
@@ -26,13 +25,18 @@ import type { PublicVehicle } from "@/lib/types";
    ------------------------------------------------------------
    Curseur oblique extérieur / intérieur : la photo extérieure est
    le fond, l'intérieur est révélé par un clip-path oblique piloté
-   par `--vdm-p` (8 → 92 %, départ 72 %). Glisser (doigt, souris),
+   par `--vdm-p` (8 → 92 %, départ 50 %). Glisser (doigt, souris),
    toucher simple = bascule d'un côté à l'autre, flèches du clavier
    sur la poignée (role="slider"). `touch-action: pan-y` : le
    défilement vertical de la page reste libre sur la photo.
-   Démo automatique UNE fois, quand la photo est visible à 50 %.
-   Sous `prefers-reduced-motion` : ni démo, ni pulsation, ni rotation.
+   Indice automatique UNE fois, quand la photo est visible à 50 %.
+   Sous `prefers-reduced-motion` : ni indice, ni animation.
    La voiture (nom, prix, photos, lien) vient de lib/car-of-month.ts.
+
+   RTL : la scène reste LTR (le comparateur est une image, pas du
+   texte) ; les libellés « Extérieur » / « Intérieur » restent donc
+   à gauche / à droite, du même côté que la photo qu'ils nomment.
+   Leurs textes, eux, suivent la direction de la langue.
    ============================================================ */
 
 const P_MIN = 8;
@@ -61,8 +65,10 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const drag = useRef<{ x0: number; p0: number; moved: boolean } | null>(null);
   const [touched, setTouched] = useState(false);
   const touchedRef = useRef(false);
+  /** Indice de découverte : un seul passage à l'entrée dans l'écran. */
+  const [hinting, setHinting] = useState(false);
   const [month, setMonth] = useState("");
-  /** Côté affiché par le comparateur : pilote les pastilles-sélecteurs. */
+  /** Côté affiché par le comparateur : pilote les libellés-sélecteurs. */
   const [side, setSide] = useState<"ext" | "int">(P_START > 50 ? "ext" : "int");
 
   // Mois courant, dans la langue active, chiffres latins (après hydratation :
@@ -95,17 +101,19 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   };
 
   const markUsed = () => {
+    setHinting(false);
     if (touchedRef.current) return;
     touchedRef.current = true;
     setTouched(true);
   };
 
-  // Démo unique à 50 % de visibilité (rien sous mouvement réduit).
+  // Indice unique à 50 % de visibilité (rien sous mouvement réduit).
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || typeof IntersectionObserver === "undefined") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timer = 0;
+    let hintTimer = 0;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting) return;
@@ -115,6 +123,8 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
           if (touchedRef.current) return;
           /* Petit mouvement unique 50 → 58 → 50 : la poignée montre qu'elle
              est glissable, sans jamais partir de 0 % ou de 100 %. */
+          setHinting(true);
+          hintTimer = window.setTimeout(() => setHinting(false), 1500);
           animateTo(58, 650, () => {
             if (!touchedRef.current) animateTo(P_START, 650);
           });
@@ -126,6 +136,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     return () => {
       io.disconnect();
       window.clearTimeout(timer);
+      window.clearTimeout(hintTimer);
       cancelAnimationFrame(raf.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -152,6 +163,9 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const onPointerCancel = () => {
     drag.current = null;
   };
+  /* Flèches : la scène est LTR dans toutes les langues, la carte
+     (gauche) reste donc associée à « Extérieur » et la droite à
+     « Intérieur » — même repère visuel en FR, EN et AR. */
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     let next: number | null = null;
     if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = pos.current - KEY_STEP;
@@ -184,20 +198,17 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const digits = (phone || FALLBACK_PHONE).replace(/[^0-9]/g, "");
   const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(fill(c.whatsappMsg, { car: carOfMonth.name }))}`;
 
-  /* Véhicule correspondant dans la flotte (pastilles specs) — repli
-     neutre si la base est indisponible. */
-  const vdm = useMemo(() => carOfMonthVehicle(liveVehicles), [liveVehicles]);
-  const labels = specLabels(locale);
-  const spec =
-    vdm ?? { transmission: "manuelle", seats: 5, fuelType: "essence" };
-
-  /* Superposition en bas de photo, comme sur les cartes du carrousel. */
+  /* Nom en superposition : marque en petites capitales, modèle en gros. */
   const [brand = "", model = ""] = carOfMonth.name.split(" ");
 
   const switchSide = (p: number) => {
     markUsed();
     animateTo(p, 700);
   };
+
+  const stageClassName = ["vdm-stage", touched && "is-touched", hinting && "is-hinting"]
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <section
@@ -221,7 +232,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
           <div
             ref={stageRef}
             dir="ltr"
-            className={touched ? "vdm-stage is-touched" : "vdm-stage"}
+            className={stageClassName}
             style={{ "--vdm-p": P_START } as CSSProperties}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -236,7 +247,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 alt={c.exteriorAlt}
                 loading="lazy"
                 decoding="async"
-                sizes="100vw"
+                sizes="(min-width: 1280px) 1152px, 100vw"
                 draggable={false}
               />
             </div>
@@ -248,10 +259,13 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 alt={c.interiorAlt}
                 loading="lazy"
                 decoding="async"
-                sizes="100vw"
+                sizes="(min-width: 1280px) 1152px, 100vw"
                 draggable={false}
               />
             </div>
+            {/* Dégradé sombre : assoit le titre, les libellés et la poignée
+                sur la photo, quel que soit l'endroit où le curseur s'arrête. */}
+            <div className="vdm-scrim" aria-hidden="true" />
             <div className="vdm-line" aria-hidden="true">
               <i />
             </div>
@@ -272,7 +286,8 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
               </svg>
             </div>
             <p className="vdm-badge" dir={dir}>
-              <span aria-hidden="true">★</span> {c.mostRequested}
+              <span className="vdm-badge__star" aria-hidden="true">★</span>
+              {c.mostRequested}
             </p>
             <p className="vdm-hint" dir={dir} aria-hidden={touched}>
               {c.hint}
@@ -305,31 +320,21 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
             </div>
           </div>
 
-          {/* Bloc d'infos : MÊMES classes que sous le carrousel « Notre flotte ». */}
+          {/* Bloc d'infos : prix à gauche, « Réserver » sur tout le reste,
+              puis la réassurance — centrée, sous un fin filet de validation. */}
           <div className="fleet-slide__info" dir={dir}>
-            <p className="fleet-slide__specs" lang={labels.lang}>
-              <span className="fleet-slide__spec-pill">
-                <Gauge className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-                {labels.trans(spec.transmission)}
-              </span>
-              <span className="fleet-slide__spec-pill">
-                <Users className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-                {labels.seats(spec.seats)}
-              </span>
-              <span className="fleet-slide__spec-pill">
-                <Fuel className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-                {labels.fuel(spec.fuelType)}
-              </span>
-            </p>
             <div className="fleet-slide__buy">
-              {/* Prix : MÊMES classes que la section Showroom
-                  (showroom.css) — aucun style dupliqué. */}
-              <p className="showroom__price">
-                <span className="tnum">{formatNumber(price, locale)}</span>{" "}
-                <span className="showroom__unit">
-                  {t.common.mad} {t.home.fleetCardPerDay}
-                </span>
-              </p>
+              <div className="vdm-price">
+                <p className="vdm-price__from">{t.common.from}</p>
+                {/* Prix : MÊMES classes que la section Showroom
+                    (showroom.css) — aucun style dupliqué. */}
+                <p className="showroom__price">
+                  <span className="tnum">{formatNumber(price, locale)}</span>{" "}
+                  <span className="showroom__unit">
+                    {t.common.mad} {t.home.fleetCardPerDay}
+                  </span>
+                </p>
+              </div>
               <a
                 href={waHref}
                 onClick={scrollToBooking}
@@ -340,7 +345,10 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 {t.common.reserve}
               </a>
             </div>
-            <p className="fleet-slide__reassure">{t.home.fleetReassurance}</p>
+            <p className="fleet-slide__reassure">
+              <Check className="vdm-reassure__icon" size={14} strokeWidth={2.6} aria-hidden="true" />
+              <span>{t.home.fleetReassurance}</span>
+            </p>
           </div>
         </div>
       </div>
