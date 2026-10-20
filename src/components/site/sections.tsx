@@ -966,7 +966,7 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
       </section>
       ) : null}
 
-      <FamilyJourneys price={familyFromPrice} />
+      <FamilyJourneys price={familyFromPrice} vehicles={vehicles} />
     </>
   );
 }
