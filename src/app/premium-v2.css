@@ -386,43 +386,38 @@ footer a:hover { color: var(--color-ink); }
   .hero-slider__title { max-inline-size: 18ch; }
   .hero-slider__dots { inset-block-end: calc(4.25rem + 48px); }
 }
-/* Visuel 03 « Coming soon » — photo déjà sombre : AUCUN voile global
-   (le voile commun s'efface en même temps que le fondu de la photo).
-   Pas de zoom lent : les visuels 01 et 02 n'en ont pas non plus. */
+/* Slide 3 uses its own layered scrims; keep the shared hero overlay off. */
 .hero-slider__overlay { transition: opacity 1000ms ease; }
 .hero-slider[data-coming-soon="true"] .hero-slider__overlay { opacity: 0; }
 .hero-slider__layer { transition: opacity 600ms ease; }
 .hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
-.hero-cs__img { object-position: 50% 50%; opacity: 1; }
-/* Mobile (affiche portrait 9:16, voir hero-slider.tsx) : la BMW entière est
-   au centre de l'image, le texte reste au-dessus et en dessous. */
-@media (max-width: 1023px) {
-  .hero-cs__img { object-position: 50% 50%; }
+/* Slide 3 only: match the established red-and-ink treatment. */
+.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: var(--color-red-photo); }
+.hero-slider[data-coming-soon="true"] .hero-cs__kicker > span > span {
+  background: var(--color-red-photo);
 }
-/* BMW X5 (paysage ≥ 1024 px / portrait mobile) : couleurs d'origine, aucun filtre. */
-/* La neige est claire : un dégradé local (bas + côté du texte) garde le
-   texte ≥ 4,5:1. Pas de voile global : le haut et la voiture restent intacts. */
-.hero-cs__shade {
-  position: absolute; inset: 0; pointer-events: none;
+.hero-slide--3::before,
+.hero-slide--3::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.hero-slide--3::before {
+  z-index: 1; mix-blend-mode: screen;
+  background: radial-gradient(70% 45% at 10% 80%, rgba(220, 38, 56, 0.28), transparent 70%);
+}
+.hero-slide--3::after {
+  z-index: 2;
   background:
-    linear-gradient(to bottom, rgba(11, 11, 12, 0.8) 0%, rgba(11, 11, 12, 0.62) 26%, rgba(11, 11, 12, 0) 40%),
-    linear-gradient(to top, rgba(11, 11, 12, 0.8) 0%, rgba(11, 11, 12, 0.55) 22%, rgba(11, 11, 12, 0) 48%);
+    linear-gradient(180deg, rgba(8, 8, 10, 0.7) 0%, transparent 35%),
+    linear-gradient(0deg, rgba(8, 8, 10, 0.95) 0%, rgba(8, 8, 10, 0.65) 28%, transparent 52%);
 }
-@media (min-width: 1024px) {
-  .hero-cs__shade {
-    background:
-      linear-gradient(to bottom, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 32%),
-      linear-gradient(to top, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 45%),
-      linear-gradient(to right, rgba(11, 11, 12, 0.78) 0%, rgba(11, 11, 12, 0.5) 24%, rgba(11, 11, 12, 0) 36%);
-  }
-  [dir="rtl"] .hero-cs__shade {
-    background:
-      linear-gradient(to bottom, rgba(11, 11, 12, 0.6) 0%, rgba(11, 11, 12, 0) 32%),
-      linear-gradient(to top, rgba(11, 11, 12, 0.7) 0%, rgba(11, 11, 12, 0) 45%),
-      linear-gradient(to left, rgba(11, 11, 12, 0.78) 0%, rgba(11, 11, 12, 0.5) 24%, rgba(11, 11, 12, 0) 36%);
-  }
+.hero-slide--3 img {
+  object-position: 50% 70%;
+  filter: saturate(0.85) contrast(1.08);
+  opacity: 1;
 }
-.hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: nowrap; }
+.hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: normal; }
+.hero-cs__title > span { display: block; }
+.hero-cs__accent { color: var(--color-red-photo); }
 /* Desktop : la bande des voitures (37–57 % de la photo) occupe le centre
    du héros → kicker + titre remontés sous l'en-tête, texte + boutons
    descendus juste au-dessus de la carte de réservation (--overlap 68 px). */
@@ -431,11 +426,6 @@ footer a:hover { color: var(--color-ink); }
     padding-block-start: calc(var(--header-h) + 4px);
     padding-block-end: calc(4.25rem + 16px);
   }
-}
-/* Très grands écrans (≥ 1600 px) : à 50 % 50 % la bande des voitures
-   remonterait sous le titre ; un cadrage 50 % 45 % la garde libre. */
-@media (min-width: 1600px) {
-  .hero-cs__img { object-position: 50% 45%; }
 }
 .hero-cs__cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
