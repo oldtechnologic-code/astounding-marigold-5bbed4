@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { FooterBrand } from "@/components/site/footer-brand";
+import { BrandLockup } from "@/components/ui/brand-lockup";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
 
@@ -11,37 +10,11 @@ const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 export function Footer({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
-  const footerRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
 
   const phone = agency?.phone?.trim() || PHONE;
   const digits = phone.replace(/[^0-9]/g, "");
   const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
   const year = new Date().getFullYear();
-
-  // La signature apparaît une seule fois à l'entrée du footer.
-  useEffect(() => {
-    const el = footerRef.current;
-    if (!el) return;
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setInView(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setInView(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.12 },
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
 
   const groups = [
     {
@@ -110,35 +83,36 @@ export function Footer({ agency }: { agency?: Agency | null }) {
   );
 
   return (
-    <footer ref={footerRef} data-site-footer="" className={`arcf${inView ? " arcf--inview" : ""}`}>
+    <footer data-site-footer="" className="arcf">
       <div className="arcf__inner">
+        {/* Marque : LE logo de l'en-tête, à taille mesurée (≈ 190 px de
+            large). Plus de signature géante en lettres creuses. */}
         <div className="arcf__layout">
-          <div className="arcf__links">{groups.slice(0, 3).map(renderGroup)}</div>
-
-          <div className="arcf__aside">
-            {renderGroup(groups[3])}
-            <div className="arcf__actions">
-              <Link href="/#reservation" className="arcf__pill arcf__pill--solid">
-                {t.footer.bookCta}
-              </Link>
-              <a
-                href={waHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="arcf__pill arcf__pill--outline"
-              >
-                {t.footer.whatsappCta}
-              </a>
-            </div>
-            <p className="arcf__copy">
-              © {year} {OFFICIAL_BRAND_NAME}
-            </p>
+          <div className="arcf__brand-col">
+            <BrandLockup variant="bare" priority={false} className="arcf__brand" />
           </div>
+          <div className="arcf__links">{groups.map(renderGroup)}</div>
         </div>
 
-        <div className="arcf__brand-wrap">
-          <FooterBrand />
+        {/* Une seule zone d'action : pilule blanche (action principale) +
+            pilule à filet blanc (WhatsApp). Filet de séparation au-dessus. */}
+        <div className="arcf__actions">
+          <Link href="/#reservation" className="arcf__pill arcf__pill--solid">
+            {t.footer.bookCta}
+          </Link>
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="arcf__pill arcf__pill--outline"
+          >
+            {t.footer.whatsappCta}
+          </a>
         </div>
+
+        <p className="arcf__copy">
+          © {year} {OFFICIAL_BRAND_NAME}
+        </p>
       </div>
     </footer>
   );

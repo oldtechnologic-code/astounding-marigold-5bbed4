@@ -1,61 +1,118 @@
-/* Footer compact, sans décor : fond encre, texte crème, listes à filet logique. */
+/* ============================================================
+   PIED DE PAGE — refonte premium (mobile-first).
+   ------------------------------------------------------------
+   Fond noir profond uniforme, logo de l'en-tête à taille mesurée,
+   liens gris clair, pilule blanche pour « Réserver », pilule à
+   filet blanc pour WhatsApp, filets horizontaux de séparation.
+   Plus de beige, plus de #141414, plus de nom géant en lettres
+   creuses. L'or ne sert qu'à un filet de 20 px (accent, jamais
+   en grande surface).
+   ============================================================ */
+
 .arcf {
-  --arcf-bg: #141414;
-  --arcf-cream: #EEEEE4;
-  --arcf-cream-20: rgb(238 238 228 / 20%);
-  --arcf-grey: #8A8A85;
-  --arcf-grey-soft: #A5A5A0;
+  --arcf-bg: #0a0a0a;
+  --arcf-line: rgba(255, 255, 255, 0.08);
+  --arcf-title: rgba(255, 255, 255, 0.5);
+  --arcf-link: rgba(255, 255, 255, 0.7);
+  --arcf-link-strong: #ffffff;
+  --arcf-muted: rgba(255, 255, 255, 0.55);
+  --arcf-gold: #c9a25e;
   --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
   border: 0;
   box-shadow: none;
-  padding: 56px 24px 24px;
+  padding: 40px 20px 28px;
   background: var(--arcf-bg);
-  color: var(--arcf-cream);
+  color: #ffffff;
 }
 
-.arcf__inner { width: 100%; }
-.arcf__layout { display: flex; flex-direction: column; gap: 36px; }
-.arcf__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
-.arcf__group { min-width: 0; }
+.arcf__inner {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+}
+
+/* ---------- 1. Marque + colonnes ---------- */
+.arcf__layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+
+.arcf__brand-col {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Le logo EST celui de l'en-tête (BrandLockup, `next/image`). On ne
+   change que sa HAUTEUR : la largeur suit le ratio du fichier
+   (≈ 202 px à 50 px de haut), plafonnée à 220 px. */
+.arcf__brand .arc-lockup__mark--bare img {
+  height: 50px;
+  max-height: none;
+  max-width: 220px;
+}
+
+/* Les groupes passent en grille 2 × 2 sur téléphone. */
+.arcf__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 20px;
+  row-gap: 24px;
+}
+
+.arcf__group {
+  min-width: 0;
+}
+
 .arcf__title {
-  margin: 0 0 12px;
-  color: var(--arcf-grey);
-  font: 500 var(--fs-12, 12px)/1.2 var(--font-sans, inherit);
-  letter-spacing: 0.14em;
+  margin: 0 0 6px;
+  color: var(--arcf-title);
+  font: 500 0.6875rem/1.2 var(--font-sans, inherit); /* 11 px */
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+
 .arcf__list {
   margin: 0;
   padding: 0;
-  padding-inline-start: 16px;
-  border-inline-start: 1px solid var(--arcf-cream-20);
   list-style: none;
 }
+
+/* Lien de pied de page : 15 px, gris clair, 44 px de cible. */
 .arcf__link {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding-block: 10px;
-  color: var(--arcf-cream);
-  font: 400 var(--fs-16, 16px)/1.4 var(--font-sans, inherit);
+  padding-block: 8px;
+  color: var(--arcf-link);
+  font: 400 0.9375rem/1.4 var(--font-sans, inherit); /* 15 px */
   text-decoration: none;
   transition: color 200ms var(--arcf-ease), opacity 200ms var(--arcf-ease);
   -webkit-tap-highlight-color: transparent;
 }
-.arcf__link:hover { color: #fff; }
+.arcf__link:hover { color: var(--arcf-link-strong); }
 .arcf__link:active { opacity: 0.6; }
 
-/* Droit : le même filet et le même retrait que les autres groupes. */
+/* Légal : encore plus discret, sans devenir illisible. */
 .arcf__group--legal .arcf__link {
-  color: var(--arcf-grey-soft);
-  font-size: var(--fs-14, 14px);
+  color: var(--arcf-muted);
+  font-size: 0.875rem; /* 14 px */
 }
-.arcf__group--legal .arcf__link:hover { color: var(--arcf-cream); }
+.arcf__group--legal .arcf__link:hover { color: var(--arcf-link-strong); }
 
-.arcf__aside { display: flex; flex-direction: column; gap: 24px; }
-.arcf__actions { display: flex; flex-direction: column; gap: 12px; }
+/* ---------- 2. Zone d'action (filet de séparation au-dessus) ---------- */
+.arcf__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block-start: 24px;
+  padding-block-start: 20px;
+  border-block-start: 1px solid var(--arcf-line);
+}
+
 .arcf__pill {
   display: inline-flex;
   align-items: center;
@@ -65,94 +122,95 @@
   padding-inline: 24px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill, 999px);
-  font: var(--btn-weight, 500) var(--btn-font-size, var(--fs-16, 16px))/1 var(--font-sans, inherit);
+  font: 500 0.9375rem/1 var(--font-sans, inherit);
   text-decoration: none;
-  transition: background-color 200ms var(--arcf-ease), color 200ms var(--arcf-ease), opacity 200ms var(--arcf-ease);
+  transition: background-color 200ms var(--arcf-ease), color 200ms var(--arcf-ease),
+    border-color 200ms var(--arcf-ease), transform 200ms var(--arcf-ease),
+    opacity 200ms var(--arcf-ease);
   -webkit-tap-highlight-color: transparent;
 }
-.arcf__pill--solid { background: var(--arcf-cream); color: #141414; }
-.arcf__pill--solid:hover { background: #fff; }
-.arcf__pill--outline { border-color: var(--arcf-cream); background: transparent; color: var(--arcf-cream); }
-.arcf__pill--outline:hover { background: rgb(238 238 228 / 8%); }
-.arcf__pill:active { opacity: 0.6; }
+
+/* Action principale : la même pilule blanche que le reste du site. */
+.arcf__pill--solid {
+  background: #ffffff;
+  color: #0a0a0a;
+}
+.arcf__pill--solid:hover { background: #f1f1f1; }
+
+/* Action secondaire : filet blanc à 28 %, aucun aplat. */
+.arcf__pill--outline {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: #ffffff;
+}
+.arcf__pill--outline:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.arcf__pill:active {
+  transform: scale(0.99);
+  opacity: 0.9;
+}
+
+/* ---------- 3. Copyright (filet de séparation au-dessus) ---------- */
 .arcf__copy {
-  margin: 0;
-  color: var(--arcf-grey-soft);
-  font: 400 var(--fs-12, 12px)/1.6 var(--font-sans, inherit);
-}
-.arcf a:focus-visible { outline: 2px solid var(--arcf-cream); outline-offset: 3px; }
-.arcf__pill:focus-visible { outline-offset: 2px; }
-
-/* Marque géante : responsive SVG, une seule opacité uniforme par SVG. */
-.arcf__brand-wrap { margin-block-start: 40px; }
-.arcf-brand { display: block; direction: ltr; color: var(--arcf-cream); }
-.arcf-brand__stack { display: flex; flex-direction: column; }
-.arcf-brand__inline { display: none; }
-.arcf-brand__line {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 700ms var(--arcf-ease), transform 700ms var(--arcf-ease);
-  will-change: opacity, transform;
-}
-.arcf--inview .arcf-brand__line { opacity: 1; transform: translateY(0); }
-.arcf-brand__stack .arcf-brand__line--2 { transition-delay: 120ms; }
-.arcf-brand__svg { display: block; width: 100%; height: auto; overflow: visible; }
-.arcf-brand__text {
-  fill: #EEEEE4;
-  font-family: var(--font-instrument-serif), 'Instrument Serif', Georgia, serif;
-  font-size: 250px;
-  font-weight: 400;
-  letter-spacing: 0;
-}
-.arcf-brand__inline .arcf-brand__text { font-size: 136px; }
-.arcf-brand__italic { font-style: italic; }
-.arcf-brand__outline {
-  fill: #EEEEE4;
-  fill-opacity: 0.05;
-  stroke: #EEEEE4;
-  stroke-width: 1.5px;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 20px 0 0;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--arcf-line);
+  color: var(--arcf-muted);
+  font: 400 0.75rem/1.6 var(--font-sans, inherit); /* 12 px */
 }
 
-@media (max-width: 767px) {
-  /* Les 4 groupes suivent une seule grille 2 × 2 ; légal reste le 4e. */
-  .arcf__layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; row-gap: 36px; }
-  .arcf__links, .arcf__aside { display: contents; }
-  .arcf__group--legal { grid-column: 2; grid-row: 2; }
-  .arcf__actions, .arcf__copy { grid-column: 1 / -1; }
-  .arcf__actions { display: flex; flex-direction: column; gap: 12px; }
-  .arcf__pill { width: 100%; min-height: 48px; }
-  .arcf__copy { margin-block-start: -12px; }
-  .arcf__brand-wrap { margin-block-start: 40px; }
+/* Unique accent doré du pied de page : un filet de 20 px. */
+.arcf__copy::before {
+  content: "";
+  flex: none;
+  inline-size: 20px;
+  block-size: 2px;
+  border-radius: 999px;
+  background: var(--arcf-gold);
+  opacity: 0.85;
 }
 
-@media (min-width: 641px) and (max-width: 767px) {
-  .arcf { padding-inline: 32px; }
+.arcf a:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
+.arcf__pill:focus-visible { outline-offset: 2px; border-radius: var(--radius-pill, 999px); }
 
-/* ≥ 768 px : groupes de navigation en colonnes, légal/actions à droite. */
+/* ---------- 4. Tablette : logo en tête, 4 colonnes de liens ---------- */
 @media (min-width: 768px) {
-  .arcf { padding: 64px 32px 32px; }
-  .arcf__layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(200px, 0.9fr); align-items: start; column-gap: 28px; row-gap: 0; }
-  .arcf__links { display: contents; }
-  .arcf__aside { display: flex; flex-direction: column; gap: 24px; }
-  .arcf__link { padding-block: 7px; }
-  .arcf__actions { display: flex; flex-direction: column; gap: 12px; }
-  .arcf-brand__stack { display: none; }
-  .arcf-brand__inline { display: block; }
-  .arcf__brand-wrap { margin-block-start: 56px; }
+  .arcf { padding: 48px 28px 24px; }
+  .arcf__layout { gap: 32px; }
+  .arcf__brand .arc-lockup__mark--bare img { height: 54px; }
+  .arcf__links { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; row-gap: 0; }
+  .arcf__actions { flex-direction: row; flex-wrap: wrap; gap: 12px; }
+  .arcf__pill { width: auto; min-width: 172px; }
 }
 
+/* ---------- 5. Desktop : logo à gauche + 4 colonnes alignées ---------- */
 @media (min-width: 1024px) {
-  .arcf { padding: 80px 48px 40px; }
-  .arcf__layout { column-gap: 48px; }
-  .arcf__brand-wrap { margin-block-start: 72px; }
+  .arcf { padding: 56px 32px 28px; }
+  .arcf__layout {
+    grid-template-columns: minmax(200px, 220px) repeat(4, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: start;
+  }
+  .arcf__brand-col { align-items: flex-start; }
+  .arcf__links { display: contents; }
+  .arcf__brand .arc-lockup__mark--bare img { height: 52px; max-width: 220px; }
+  .arcf__link { padding-block: 6px; }
 }
 
+/* Arabe : pas d'interlettrage sur les titres. */
 [dir="rtl"] .arcf__title { letter-spacing: 0; }
 
-/* Le footer s'ajoute à l'espace de la barre fixe uniquement sur mobile. */
+/* Le pied de page s'ajoute à l'espace de la barre fixe sur mobile. */
 @media (max-width: 639px) {
   body.arc-has-mobile-bar .arcf {
     padding-block-end: calc(24px + env(safe-area-inset-bottom, 0px) + 62px + 16px);
@@ -160,6 +218,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .arcf-brand__line { opacity: 1; transform: none; transition: none; }
   .arcf a { transition: none; }
+  .arcf__pill:active { transform: none; }
 }
