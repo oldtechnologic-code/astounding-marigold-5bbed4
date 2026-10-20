@@ -1,6 +1,6 @@
 "use client";
 
-import type { ComponentType, CSSProperties, KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, ReactNode } from "react";
+import type { ComponentType, CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { FamilyJourneys } from "@/components/site/family-journeys";
@@ -91,7 +91,7 @@ import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialSwitcher } from "@/components/site/testimonial-switcher";
 import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
-import { ProQuoteForm } from "@/components/site/pro-quote-form";
+import { ProQuotePanel } from "@/components/site/pro-quote-panel";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
 import { BrandNameText } from "@/components/ui/brand-name";
 import { isVehicleBookable } from "@/lib/vehicle-status";
@@ -1714,19 +1714,6 @@ export function ProSection({
     { value: t.pro.stats.deductibleValue, label: t.pro.stats.deductibleLabel },
   ];
 
-  const handleScrollToForm = (e: ReactMouseEvent<HTMLAnchorElement>) => {
-    const formEl = document.getElementById("pro-quote-form");
-    if (!formEl) return;
-    e.preventDefault();
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    formEl.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    if (window.location.hash !== "#pro-quote-form") {
-      window.history.replaceState(null, "", "#pro-quote-form");
-    }
-    const firstInput = formEl.querySelector<HTMLElement>("input, select, textarea");
-    firstInput?.focus({ preventScroll: true });
-  };
-
   return (
     <section
       id="pro"
@@ -1818,22 +1805,16 @@ export function ProSection({
               })}
             </div>
 
-            {/* CTA + WhatsApp : conservés sur desktop ; sur mobile le
-                formulaire est juste en dessous et WhatsApp reste dans la
-                barre fixe du bas (voir pro-mobile.css). */}
-            <Reveal variant="line" delay={stagger(3)} className="pro-section__actions max-md:hidden">
-              <a
-                href="#pro-quote-form"
-                onClick={handleScrollToForm}
-                className="pro-btn-primary"
-              >
-                {t.pro.cta}
-              </a>
+            {/* CTA unique du bloc : WhatsApp, en pilule PLEINE BLANCHE
+                (texte noir, icône WhatsApp). Plus de bouton « Demander un
+                devis Pro » ici : c'est la carte repliable ci-dessous qui
+                porte l'action, une seule fois par écran. */}
+            <Reveal variant="line" delay={stagger(3)} className="pro-section__actions">
               <a
                 href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noreferrer"
-                className="pro-btn-whatsapp"
+                className="pro-btn-primary"
               >
                 <WhatsAppGlyph className="h-4 w-4 shrink-0" />
                 {t.pro.form.orWhatsapp}
@@ -1841,18 +1822,11 @@ export function ProSection({
             </Reveal>
           </div>
 
-          {/* 5. Formulaire de devis — conteneur #121212, padding 24px, coins à 0 */}
+          {/* 5. Carte « Votre devis en 1 minute » — repliée par défaut :
+              titre, sous-titre, une pilule « Demander un devis Pro ».
+              Le formulaire (et sa logique) est dans le panneau. */}
           <Reveal variant="card" delay={stagger(4)} className="pro-section__formwrap min-w-0">
-            <div
-              id="pro-quote-form"
-              className="pro-form-container scroll-mt-[calc(var(--header-h)+1rem)]"
-            >
-              <h2 className="pro-form-title arc-block-title text-white">{t.pro.formTitle}</h2>
-              <p className="pro-form-desc">{t.pro.formDesc}</p>
-              <div className="mt-5">
-                <ProQuoteForm />
-              </div>
-            </div>
+            <ProQuotePanel />
           </Reveal>
         </div>
       </div>

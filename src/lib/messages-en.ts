@@ -224,7 +224,7 @@ export const en: Dictionary = {
       requiredNote: "* Required fields",
       errorRequired: "This field is required.",
       errorPhone: "Invalid phone number.",
-      submit: "Request a business quote",
+      submit: "Send my request",
       sending: "Sending…",
       sent: "Request sent",
       sentDesc: "Thank you, {company}. Our business team will get back to you within 2 business hours.",

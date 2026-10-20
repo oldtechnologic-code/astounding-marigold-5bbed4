@@ -195,7 +195,7 @@ export interface Dictionary {
     eyebrow: string;
     /** Texte alternatif de la photo d'en-tête de la section Pro. */
     photoAlt: string;
-    /** Bouton principal d'ancrage vers le formulaire de devis Pro. */
+    /** Libellé du bouton qui déplie la carte de devis Pro. */
     cta: string;
     /** Titre en trois morceaux : pré + accent + suite. */
     titlePre: string;
@@ -1201,7 +1201,7 @@ export const fr: Dictionary = {
       requiredNote: "* Champs obligatoires",
       errorRequired: "Ce champ est obligatoire.",
       errorPhone: "Numéro de téléphone invalide.",
-      submit: "Demander un devis Pro",
+      submit: "Envoyer ma demande",
       sending: "Envoi en cours…",
       sent: "Demande envoyée",
       sentDesc: "Merci {company}. Notre équipe Pro revient vers vous sous 2 h ouvrées.",
@@ -2275,7 +2275,7 @@ export const ar: Dictionary = {
       requiredNote: "* حقول إلزامية",
       errorRequired: "هذا الحقل إلزامي.",
       errorPhone: "رقم الهاتف غير صحيح.",
-      submit: "اطلبوا تسعيرة للمهنيين",
+      submit: "أرسل طلبي",
       sending: "جارٍ الإرسال…",
       sent: "تم إرسال الطلب",
       sentDesc: "شكرًا {company}. سيتواصل معكم فريق المهنيين خلال ساعتين في أوقات العمل.",

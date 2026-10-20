@@ -44,7 +44,7 @@ function renderProLabel(label: string) {
 
 type Field = "company" | "contactName" | "phone" | "duration";
 
-export function ProQuoteForm() {
+export function ProQuoteForm({ onSent }: { onSent?: (company: string) => void } = {}) {
   const { t } = useI18n();
   const f = t.pro.form;
 
@@ -103,6 +103,8 @@ export function ProQuoteForm() {
       });
       if (res.ok) {
         setSent(true);
+        // Le parent (carte repliable) affiche la confirmation et se replie.
+        onSent?.(company);
       } else {
         setError(f.error);
       }
