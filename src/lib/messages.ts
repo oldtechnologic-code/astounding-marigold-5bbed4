@@ -1652,7 +1652,7 @@ export const fr: Dictionary = {
     discountMissingDays: "Plus que {n} jour(s) pour profiter de -10 %",
     discountLine: "Réduction première réservation : -10 %",
     onboarding: {
-      titles: ["Où voulez-vous rouler ?", "Quand partez-vous ?", "Votre trajet est prêt"],
+      titles: ["Organisez votre location", "Quand partez-vous ?", "Votre trajet est prêt"],
       subtitles: ["Choisissez vos lieux de départ et de retour.", "Un week-end ou plus ? À vous de choisir.", "Il ne reste qu’à trouver votre véhicule."],
       sameLocation: "Même lieu",
       duration: "Durée de location",
@@ -2720,7 +2720,7 @@ export const ar: Dictionary = {
     discountMissingDays: "بقي {n} يوم (أيام) فقط للاستفادة من خصم 10%",
     discountLine: "خصم الحجز الأول: -10%",
     onboarding: {
-      titles: ["إلى أين تريد الانطلاق؟", "متى تنطلق؟", "رحلتك جاهزة"],
+      titles: ["نظّم كراءك", "متى تنطلق؟", "رحلتك جاهزة"],
       subtitles: ["اختر مكان الاستلام والإرجاع.", "عطلة قصيرة أم رحلة أطول؟ الخيار لك.", "بقي فقط اختيار سيارتك."],
       sameLocation: "نفس المكان",
       duration: "مدة الإيجار",
