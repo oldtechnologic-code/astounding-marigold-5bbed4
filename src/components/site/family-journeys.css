@@ -136,7 +136,9 @@
   grid-auto-flow: column;
   grid-auto-columns: 72%;
   gap: 12px;
-  margin: 16px 0 0;
+  /* Espace sous le bandeau photo : UNE seule marge (ici, sur la liste),
+     jamais sur le bandeau en plus. 28 px mobile → 40 px dès 768 px. */
+  margin: 28px 0 0;
   margin-inline: -16px;
   padding: 4px 16px 6px;
   list-style: none;
@@ -153,6 +155,7 @@
     grid-auto-flow: row;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+    margin-block-start: 40px;
     margin-inline: 0;
     padding-inline: 0;
     overflow: visible;
