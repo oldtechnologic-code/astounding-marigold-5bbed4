@@ -1,166 +1,274 @@
-/* Local chapter only: white introduction, existing flat family layout unchanged. */
+/* ============================================================
+   « VOTRE VOYAGE, NOTRE PASSION. » — chapitre famille de l'accueil.
+   ------------------------------------------------------------
+   Une SEULE carte d'encre (--color-ink) : photo 4:3 en haut, fondue
+   vers le noir de la carte, puis l'accroche, le sous-titre, le prix
+   d'appel, le CTA blanc pleine largeur et la pastille d'offre à
+   bordure dorée. Le surtitre et le H2 vivent au-dessus de la carte,
+   sur le blanc de la page, avec le style partagé des en-têtes de
+   section (`.arc-eyebrow` / `.arc-section-title`).
+
+   Aucune donnée, aucun texte : uniquement la présentation. Le prix
+   est le minimum réel de la flotte, calculé dans `sections.tsx`.
+   ============================================================ */
+
 .family-journeys {
   position: relative;
   isolation: isolate;
-  padding-inline: 0;
   background: var(--color-background);
+  /* L'écart avec « Notre sélection » est déjà porté par le padding bas
+     de cette section (48 px / 56 px). Ici : l'écart avec le Showroom
+     (48 → 64 px), avant le fond gris de la section suivante. */
+  padding-block: 0 clamp(48px, 5vw, 64px);
 }
-/* Selection already supplies 48/56px below its card: +8px here exceeds
-   the 24/32px heading-to-photo gap, with no connector spacer. */
-.family-heading { padding-block: 8px 24px; }
-/* Same typography and container as Voiture du mois; no eyebrow margin. */
-.family-heading .family-heading__title {
-  margin: 0 !important;
-  text-align: start;
-  font-size: clamp(1.7rem, 4.6vw, 2.35rem) !important;
-  line-height: 1.1 !important;
-  letter-spacing: var(--tracking-heading);
-  text-wrap: balance;
-}
-/* Historic class name retained for the observer; this is no longer a card. */
-.family-card {
-  --family-photo-ratio: 4 / 5; /* Mobile crop: one configurable constant. */
-  --focal-x: 54%;
-  --focal-y: 50%;
-  position: relative;
+
+/* Colonne de lecture : 16 px de marge en téléphone (comme le reste de
+   la page), 24 px ensuite, plafond à 896 px de carte sur grand écran. */
+.family-shell {
   inline-size: 100%;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  background: transparent;
-  color: var(--color-foreground);
+  max-inline-size: 59rem; /* 944 px, padding compris → 896 px de carte */
+  margin-inline: auto;
+  padding-inline: 16px;
 }
+@media (min-width: 768px) {
+  .family-shell { padding-inline: 24px; }
+}
+
+/* ---------- En-tête : surtitre + titre ----------
+   Même Eyebrow (trait rouge puis or, majuscules espacées) et même H2
+   (`.arc-section-title`, --fs-h2) que « Notre flotte » et « Voiture du
+   mois ». L'écart surtitre → titre est de 8 px, comme « Voiture du
+   mois » ; l'écart titre → carte est de 24 px. */
+.family-heading {
+  margin-block-end: 24px;
+  text-align: start;
+}
+.family-heading__eyebrow {
+  /* `flex` (et non `inline-flex`) : l'étiquette ne crée pas de boîte de
+     ligne, donc aucun décalage de 8-9 px au-dessus d'elle. L'écart avec
+     la section précédente reste celui de la page : 48 px / 56 px. */
+  display: flex;
+  inline-size: fit-content;
+  margin: 0;
+}
+.family-heading__title {
+  margin-block: 8px 0;
+  margin-inline: 0;
+  text-align: start;
+}
+
+/* ---------- La carte ---------- */
+.family-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-card);
+  background: var(--color-ink);
+  box-shadow: 0 20px 48px -34px rgba(10, 10, 10, 0.7);
+  color: #ffffff;
+}
+
+/* ---------- Photo : ratio FIXE 4:3, aucun saut de mise en page ----------
+   Les visages occupent la moitié haute de l'image : le cadrage garde
+   toute la hauteur (recadrage horizontal centré) et le fondu ne
+   commence qu'à 64 % de la photo, sous les épaules. */
 .family-photo {
   position: relative;
-  inline-size: 100%;
-  aspect-ratio: var(--family-photo-ratio);
-  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--color-ink);
 }
-.family-photo__parallax, .family-photo__overscan { position: absolute; inset: 0; }
 .family-photo img {
+  position: absolute;
+  inset: 0;
   display: block;
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
-  object-position: var(--focal-x) var(--focal-y);
+  object-position: 50% 50%;
 }
-/* No image veil, gradient, filter or text overlay. The image reserves its space. */
+/* Fondu photo → encre : la dernière marche EST --color-ink, donc le
+   raccord avec le bloc texte est invisible. */
+.family-photo__fade {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 36%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 10, 10, 0) 0%,
+    rgba(10, 10, 10, 0.28) 42%,
+    rgba(10, 10, 10, 0.72) 70%,
+    var(--color-ink) 100%
+  );
+}
+
+/* ---------- Contenu ---------- */
 .family-copy {
-  min-inline-size: 0;
-  max-inline-size: 42rem;
-  margin-inline: auto;
-  padding-block: 32px 48px;
-  padding-inline: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px;
   text-align: start;
 }
-.family-word {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-block: .12em;
-  margin-block: -.12em;
+@media (min-width: 768px) {
+  .family-copy { padding: 24px; }
 }
-.family-word__inner { display: inline-block; }
-.family-journeys .nos-vehicules__title {
-  margin-block-end: 0;
-  font-family: var(--font-display);
-  font-size: 40px;
+
+/* Accroche : 70 à 80 % du titre de section (22 → 30 px pour un H2 de
+   28 → 40 px), dans la famille de titres de cartes du site. */
+.family-card__headline {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.375rem, 1.05rem + 1.35vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: var(--tracking-heading);
+  color: #ffffff;
+  text-wrap: balance;
+}
+.family-card__subtitle {
+  margin: 8px 0 0;
+  max-inline-size: 34rem;
+  font-size: var(--fs-16);
   font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
-  color: var(--color-foreground);
-  text-shadow: none;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
 }
-.family-subtitle { color: var(--color-foreground-faint); }
+
+/* ---------- Prix d'appel ----------
+   « À partir de » au-dessus, valeur en or (8,39:1 sur l'encre, AA),
+   « / jour » sur la même ligne de base. Le nombre vient de la flotte. */
 .family-price {
   display: flex;
-  align-items: baseline;
-  gap: .35em;
-  white-space: nowrap;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--color-foreground);
+  flex-direction: column;
+  gap: 2px;
+  margin: 20px 0 0;
 }
-.family-journeys .nos-vehicules__price { font: inherit; font-weight: 700; color: inherit; }
-/* Exact fleet Link + btn-secondary variant. Contextual spacing and the
-   existing white surface stay local; shared ink interaction states remain. */
-.family-journeys .nos-vehicules__cta {
-  margin-block: 24px 0;
-  background-color: var(--color-background);
+.family-price__from {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.family-price__line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.35em;
+}
+.family-price__value {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 1.55rem + 1.55vw, 2.25rem); /* 32 → 36 px, jamais plus */
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-gold);
+}
+.family-price__unit {
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ---------- CTA : pilule blanche pleine largeur ----------
+   Même boîte que tous les boutons du site (--btn-h, --btn-radius,
+   .btn-secondary) ; seuls le filet et l'ombre disparaissent sur
+   l'encre, où le blanc suffit à détacher le bouton. */
+.family-journeys .family-card__cta {
+  inline-size: 100%;
+  margin-block-start: 20px;
+  background-color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: none;
+  color: var(--color-ink);
 }
 @media (hover: hover) and (pointer: fine) {
-  .family-journeys .nos-vehicules__cta:hover { background-color: var(--color-ink); }
-}
-.family-journeys .nos-vehicules__cta:active { background-color: var(--color-ink); }
-.family-journeys .nos-vehicules__offer {
-  padding-block: 16px;
-  border-block: 1px solid var(--color-border-strong);
-  border-inline: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-foreground);
-}
-.family-offer-percent { color: var(--color-brand); font-weight: 600; }
-@media (min-width: 768px) {
-  .family-heading { padding-block-end: 32px; }
-  .family-card { --family-photo-ratio: 3 / 2; }
-  .family-copy { padding-block: 48px 56px; padding-inline: 24px; }
-}
-@media (min-width: 1024px) {
-  .family-card { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
-  .family-photo { aspect-ratio: auto; min-block-size: clamp(480px, 44vw, 680px); }
-  .family-copy {
-    align-self: center;
-    inline-size: 100%;
-    /* Redistribute the removed desktop eyebrow's 12px × 1.45 line box.
-       This keeps content-driven photo height/crop unchanged near 1024px,
-       without retaining an empty label or spacer in the DOM. */
-    padding-block: calc(64px + 12px * 1.45 / 2);
-    padding-inline: clamp(24px, 3.34vw, 48px);
+  .family-journeys .family-card__cta:hover {
+    background-color: #f5f5f5;
+    border-color: #f5f5f5;
+    color: var(--color-ink);
   }
 }
-@keyframes family-show { from { opacity: 0; } to { opacity: 1; } }
-@keyframes family-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-@keyframes family-word { from { transform: translateY(105%); } to { transform: none; } }
-@keyframes family-settle { from { transform: scale(1.08); } to { transform: scale(1); } }
+.family-journeys .family-card__cta:active {
+  background-color: #ededed;
+  border-color: #ededed;
+  color: var(--color-ink);
+}
+/* Anneau blanc : le rouge de marque ne fait que 1,5:1 sur l'encre. */
+.family-journeys .family-card__cta:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* ---------- Pastille d'offre ----------
+   Une seule pastille, bordure dorée de 1 px, sans filet autour :
+   l'icône d'étiquette à gauche (à droite en RTL), le pourcentage en
+   or gras, les conditions en plus petit et blanc à 85 %. */
+.family-offer {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  inline-size: 100%;
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--color-gold);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.35;
+  color: #ffffff;
+  text-align: start;
+}
+.family-offer__icon {
+  flex: none;
+  margin-block-start: 2px;
+  color: var(--color-gold);
+}
+.family-offer__text { min-inline-size: 0; }
+.family-offer__percent {
+  color: var(--color-gold);
+  font-weight: 700;
+}
+.family-offer__terms {
+  display: block;
+  margin-block-start: 3px;
+  font-size: var(--fs-12);
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ---------- Apparition à l'entrée dans le viewport ----------
+   Même principe que le reste du site : rien n'est masqué sans JS
+   (`scripting: enabled`), et un secours à 2,2 s rend tout visible si
+   l'observateur ne se déclenche pas. */
+@keyframes family-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes family-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes family-rescue { to { opacity: 1; transform: none; } }
 
 @media (scripting: enabled) {
   .family-card,
-  .nos-vehicules__content > p, .nos-vehicules__content > a, .family-offer-motion {
+  .family-copy > * {
     opacity: 0;
     animation: family-rescue 1ms 2.2s forwards;
   }
-  .family-journeys.is-revealed .family-card { animation: family-show 500ms both; }
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .family-word__inner { transform: translateY(105%); animation: family-rescue 1ms 2.2s forwards; }
-  .family-photo img { transform: scale(1.08); animation: family-rescue 1ms 2.2s forwards; }
-  .is-revealed .family-photo img { animation: family-settle 1400ms ease-out both; }
-  .is-revealed .family-word__inner { animation: family-word 700ms var(--word-delay) cubic-bezier(.2,.8,.2,1) both; }
-  .is-revealed .nos-vehicules__content > p { animation: family-rise 320ms var(--detail-delay) both; }
-  .is-revealed .nos-vehicules__content > p:nth-of-type(2) { animation-delay: calc(var(--detail-delay) + 80ms); }
-  .is-revealed .nos-vehicules__content > a { animation: family-rise 320ms calc(var(--detail-delay) + 160ms) both; }
-  .is-revealed .family-offer-motion { animation: family-rise 320ms calc(var(--detail-delay) + 240ms) both; }
+  .family-journeys.is-revealed .family-card { animation: family-fade 500ms both; }
+  .family-journeys.is-revealed .family-copy > * { animation: family-rise 380ms both; }
+  .family-journeys.is-revealed .family-copy > :nth-child(2) { animation-delay: 40ms; }
+  .family-journeys.is-revealed .family-copy > :nth-child(3) { animation-delay: 80ms; }
+  .family-journeys.is-revealed .family-copy > :nth-child(4) { animation-delay: 120ms; }
+  .family-journeys.is-revealed .family-copy > :nth-child(5) { animation-delay: 160ms; }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-card,
-  .family-journeys .family-photo img,
-  .family-journeys .family-photo__parallax, .family-journeys .family-photo__overscan,
-  .family-journeys .family-word__inner,
-  .family-journeys .nos-vehicules__content > p,
-  .family-journeys .nos-vehicules__content > a, .family-journeys .family-offer-motion {
+  .family-journeys .family-copy > * {
     opacity: 1;
     transform: none !important;
     animation: none;
-  }
-  /* Deliberately scoped override of globals.css's universal .001ms !important. */
-  .family-journeys.is-revealed .family-card {
-    animation: family-show 400ms both;
-    animation-duration: 400ms !important;
   }
 }

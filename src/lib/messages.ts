@@ -124,7 +124,7 @@ export interface Dictionary {
     available: string;
     /** Barre fixe mobile (accueil) : prix d'appel affiché à côté du bouton. */
     stickyPrice: string;
-    /** Rail du carrousel « Notre sélection » (clé partagée, hors section photo). */
+    /** Surtitre du chapitre famille (au-dessus de « Votre voyage, notre passion. »). */
     vehiclesEyebrow: string;
     /** Section photo famille en route : eyebrow (au-dessus du titre). */
     vehiclesSectionEyebrow: string;

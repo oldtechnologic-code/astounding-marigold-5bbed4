@@ -881,17 +881,13 @@ export function PromoBanner() {
   );
 }
 
-// Tarif d'appel affiché sous l'offre (consigne de l'agence : « à partir
-// de 300 MAD / jour »). Volontairement fixe : c'est un prix d'appel
-// commercial, pas le tarif d'une catégorie.
-const FLEET_FROM_PRICE = 300;
-
 /**
  * Deux sections sœurs : carte « Notre sélection » sur le blanc de Voiture
- * du mois, puis FamilyJourneys (introduction h2 blanche et chapitre plat).
+ * du mois, puis FamilyJourneys (en-tête surtitre + H2, puis carte d'encre).
  * Le véhicule de la carte — nom, prix, photo, lien — vient de la FLOTTE
  * (`lib/featured-vehicle.ts`), jamais d'un texte en dur.
- * FamilyJourneys possède ses styles, son h3 animé et son CTA btn-secondary.
+ * Le prix d'appel de la famille est lui aussi lu dans la flotte
+ * (`fleetFromPrice`) : aucun tarif commercial écrit en dur.
  */
 export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t, locale } = useI18n();
@@ -909,6 +905,9 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
         category: specLabels(locale).category(featured.category?.name ?? ""),
       })
     : "";
+  /* Prix d'appel du chapitre famille : minimum réel de la flotte,
+     ou rien si aucun tarif n'est lisible (jamais de valeur inventée). */
+  const familyFromPrice = fleetFromPrice(vehicles);
 
   return (
     <>
@@ -946,8 +945,8 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
                 {t.homeExtra.selectionKicker}
               </span>
               {/* Capsule d'infos — langage navbar (zellige + liseré
-                  dégradé) ; titre/prix/liens issus des traductions et de
-                  FLEET_FROM_PRICE (rien de codé en dur). */}
+                  dégradé) ; titre, prix et lien tirés de la fiche de la
+                  flotte (rien de codé en dur). */}
               <div className="ns-capsule">
                 <span className="arc-nav__zellige" aria-hidden="true" />
                 <div className="ns-capsule__text">
@@ -972,7 +971,7 @@ export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
       </section>
       ) : null}
 
-      <FamilyJourneys price={FLEET_FROM_PRICE} />
+      <FamilyJourneys price={familyFromPrice} />
     </>
   );
 }
