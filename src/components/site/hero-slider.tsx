@@ -22,6 +22,7 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
 import { HeroProgress } from "./hero-progress";
+import { HeroLine } from "./hero-line";
 import "./hero-mobile-refinement.css";
 
 /** Temps d'affichage d'un visuel (ms). */
@@ -143,7 +144,7 @@ function useHeroSlideshow(count: number) {
     setIndex(next);
   }, []);
 
-  return { index, mounted, select, setPaused, reduced, running };
+  return { index, mounted, select, setPaused, paused, tabHidden, reduced, running };
 }
 
 /** LCP : React ne précharge pas une <img> placée dans un <picture> ; on émet
@@ -167,12 +168,16 @@ function useHero1Preload() {
 export function HeroSlider() {
   useHero1Preload();
   const { t } = useI18n();
-  const { index, mounted, select, setPaused, reduced, running } = useHeroSlideshow(SLIDE_COUNT);
+  const { index, mounted, select, setPaused, paused, tabHidden, reduced, running } = useHeroSlideshow(SLIDE_COUNT);
   const comingSoon = index === COMING_SOON_INDEX;
   const familySlide = index === 1;
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const firstSlide = index === 0;
+
+  /* Le trait du héros se met en pause avec le carrousel (survol, appui
+   * clavier, onglet masqué) en plus de l'état d'activité de la slide. */
+  const linePaused = paused || tabHidden;
 
   /* Même défilement fluide que l'ancien héros : l'ancre reste un vrai lien. */
   const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -192,6 +197,7 @@ export function HeroSlider() {
       data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
       data-family-slide={familySlide ? "true" : undefined}
+      data-paused={linePaused ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -288,12 +294,16 @@ export function HeroSlider() {
         data-active={comingSoon ? "true" : "false"}
         inert={!comingSoon}
       >
-        <div className="hero-cs__upper">
+        <div className="hero-cs__upper relative">
           <Eyebrow tone="dark" className="hero-cs__kicker">{cs.kicker}</Eyebrow>
           <p className="hero-slider__title hero-cs__title font-display tracking-display">
             <span>{cs.title}</span>
             <span className="hero-cs__accent">{cs.titleAccent}</span>
           </p>
+          {/* Trait rouge animé : ancré 14 px sous le bloc-titre (label "Nouveauté" inclus), hors flux. */}
+          <HeroLine
+            restartKey={comingSoon ? "hero-line-3-active" : "hero-line-3-inactive"}
+          />
         </div>
         <div className="hero-slider__lower">
           <p className="hero-slider__sub">{cs.text}</p>
