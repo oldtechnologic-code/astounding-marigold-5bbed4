@@ -3870,6 +3870,64 @@
   outline-offset: 2px;
 }
 
+/* --- Variante « véhicule » : la carte entière est un lien étiré ------
+   Une seule surface cliquable, un seul arrêt de tabulation ; le focus
+   clavier dessine un anneau doré tout autour de la carte. */
+.arc-intent__link {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* --- Pastille de statut (cartes véhicule) ------------------------------
+   Même matière que les badges de la page flotte (`.fleet-card__status`) :
+   pilule blanche à 85 % légèrement floutée, point coloré, libellé
+   traduit (« En location » orange, « En maintenance » gris sobre). */
+.arc-intent__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #1c1c1a;
+  font-size: 0.6875rem; /* 11 px — comme les badges de la flotte */
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.arc-intent__status-dot {
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+}
+.arc-intent__status[data-status="rented"] .arc-intent__status-dot {
+  background: #b45309; /* orange — « En location » */
+}
+.arc-intent__status[data-status="maintenance"] .arc-intent__status-dot {
+  background: #6b7280; /* gris sobre — « En maintenance » */
+}
+
+/* Mouvement réduit : ni élévation de carte ni zoom de photo au survol. */
+@media (prefers-reduced-motion: reduce) {
+  .arc-intent,
+  .arc-intent__photo,
+  .arc-intent__go {
+    transition: none;
+  }
+  .arc-intent:hover {
+    transform: none;
+  }
+  .arc-intent:hover .arc-intent__photo {
+    transform: none;
+  }
+}
+
 /* --- 3 · AFFINER -------------------------------------------
    Le configurateur : trois groupes de choix, jamais trois rangées de
    boutons. Chaque groupe est une carte posée sur l'ivoire ; chaque
@@ -4788,6 +4846,19 @@
       0 0 30px 4px rgba(201, 164, 76, 0.22);
   }
 }
+}
+
+/* ============================================================
+   CARTE PHOTO « VÉHICULE » — focus clavier.
+   HORS COUCHE : les anneaux de focus génériques de premium.css et
+   premium-v2.css (`:where(a, button, …):focus-visible`) sont eux aussi
+   hors couche — seule une règle hors couche, plus spécifique, peut
+   dessiner l'anneau doré de la carte (une règle en couche perdrait
+   contre l'encre générique, quelle que soit sa spécificité).
+   ============================================================ */
+.arc-intent__link:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
 }
 
 /* ============================================================

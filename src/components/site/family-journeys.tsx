@@ -5,10 +5,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { useI18n } from "@/components/site/i18n-provider";
-import { VehicleImage } from "@/components/site/vehicle-card";
-import { formatMAD } from "@/lib/format";
-import { specLabels } from "@/lib/vehicle-labels";
+import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
+import { PhotoCard } from "@/components/site/photo-card";
+import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import type { PublicVehicle } from "@/lib/types";
 import "./family-journeys.css";
 
@@ -33,8 +33,11 @@ export function FamilyJourneys({
   price: number | null;
   vehicles?: PublicVehicle[];
 }) {
-  const { t, locale } = useI18n();
-  const labels = specLabels(locale);
+  const { t } = useI18n();
+  /* MÊME source que la page flotte : le hook relit l'API de lecture et
+     remplace les statuts/photos venus du serveur — la grille suit la base
+     sans déploiement. */
+  const liveVehicles = useLiveVehicles(vehicles);
   const ref = useRef<HTMLElement>(null);
 
   /* Apparition à l'entrée dans le viewport (même principe que le reste
@@ -52,15 +55,29 @@ export function FamilyJourneys({
     return () => observer.disconnect();
   }, []);
 
-  /* Trois véhicules : les disponibles d'abord, puis par prix croissant.
-     Un véhicule sans tarif journalier lisible reste affiché (placeholder
-     « — » dans la carte), conformément à la règle « jamais d'invention ». */
+  /* QUATRE cartes photo, JAMAIS les « disponibles » (ils portent déjà
+     toute la page) : seuls les statuts « En location » (rented) et
+     « En maintenance » (maintenance) entrent dans la grille.
+     Mélange équilibré : on alterne les deux listes pour que la grille ne
+     montre pas quatre fois le même état quand les deux existent.
+     Aucune date de retour ni horodatage n'est exposé côté public :
+     l'ordre de la flotte (donc de la base) fait foi.
+     Moins de 4 : on affiche ceux qui existent, la grille s'adapte.
+     Aucun : la section entière est masquée (aucun espace vide). */
   const featured = useMemo(() => {
-    const score = (vehicle: PublicVehicle) => (vehicle.status === "available" ? 0 : 1);
-    return [...vehicles]
-      .sort((a, b) => score(a) - score(b) || (a.category?.basePriceDay ?? 0) - (b.category?.basePriceDay ?? 0))
-      .slice(0, 3);
-  }, [vehicles]);
+    const rented = liveVehicles.filter((v) => v.status === "rented");
+    const maintenance = liveVehicles.filter((v) => v.status === "maintenance");
+    const mixed: PublicVehicle[] = [];
+    for (let i = 0; mixed.length < 4 && (i < rented.length || i < maintenance.length); i += 1) {
+      if (i < rented.length) mixed.push(rented[i]);
+      if (mixed.length < 4 && i < maintenance.length) mixed.push(maintenance[i]);
+    }
+    return mixed;
+  }, [liveVehicles]);
+
+  /* Sans véhicule éligible : toute la section disparaît — aucun espace
+     vide, aucun bandeau orphelin. */
+  if (featured.length === 0) return null;
 
   return (
     <section ref={ref} className="family-journeys" aria-labelledby="family-journey-title">
@@ -100,51 +117,53 @@ export function FamilyJourneys({
           </div>
         </div>
 
-        {/* LISTE DES VÉHICULES — photo, nom, catégorie, « dès X MAD / jour ».
-            Chaque carte mène à la fiche du véhicule (même lien que la flotte). */}
-        {featured.length > 0 ? (
-          <ul className="family-fleet">
-            {featured.map((vehicle) => {
-              const name = `${vehicle.brand} ${vehicle.model}`;
-              const dayPrice = vehicle.category?.basePriceDay ?? null;
-              return (
-                <li key={vehicle.id} className="family-fleet__item">
-                  <Link
-                    href={`/vehicules/${vehicleSlug(vehicle)}`}
-                    className="family-vehicle"
-                    aria-label={`${t.common.seeDetails} — ${name}`}
-                  >
-                    <VehicleImage
-                      vehicle={vehicle}
-                      className="family-vehicle__media"
-                      sizes="(max-width: 767px) 72vw, (max-width: 1024px) 45vw, 288px"
-                      quality={74}
-                    />
-                    <span className="family-vehicle__body">
-                      <span className="family-vehicle__name">{name}</span>
-                      <span className="family-vehicle__category">
-                        {labels.category(vehicle.category?.name ?? "")}
-                      </span>
-                      <span className="family-vehicle__price">
-                        {dayPrice !== null ? (
-                          <>
-                            <span className="family-vehicle__from">{t.common.from}</span>{" "}
-                            <strong className="tnum">{formatMAD(dayPrice, locale)}</strong>{" "}
-                            <span className="family-vehicle__unit">{t.home.fleetCardPerDay}</span>
-                          </>
-                        ) : (
-                          <span className="family-vehicle__from" aria-hidden="true">—</span>
-                        )}
-                      </span>
+        {/* GRILLE 2 × 2 (mobile) / 4 colonnes (desktop) de cartes photo —
+            EXACTEMENT la carte partagée de « Votre voyage commence ici »
+            (mêmes classes `.arc-intent*`, mêmes rayons, ombres, ratio 4/5,
+            mêmes effets de survol). Plus de carrousel, plus de prix :
+            photo plein cadre, pastille de statut en haut à gauche, marque +
+            modèle en bas à gauche, flèche en bas à droite. La carte mène à
+            la fiche du véhicule ; sans fiche, à la flotte filtrée sur sa
+            catégorie. Jamais de bouton de réservation ici. */}
+        <ul className="arc-intents family-photos">
+          {featured.map((vehicle) => {
+            const name = `${vehicle.brand} ${vehicle.model}`;
+            /* La fiche détail est résolue à la demande pour TOUT véhicule
+               de la flotte (même source de données, route ISR) : le lien
+               pointe donc toujours la fiche. Repli défensif — si jamais un
+               slug ne pouvait pas être calculé — vers la flotte filtrée
+               sur la catégorie du véhicule. */
+            const slug = vehicleSlug(vehicle);
+            const detailHref = slug
+              ? `/vehicules/${slug}`
+              : `/vehicules?categorie=${encodeURIComponent(vehicle.category?.name ?? "")}`;
+            return (
+              <li key={vehicle.id} className="arc-intents__cell">
+                <PhotoCard
+                  photo={
+                    <div className="arc-intent__photo">
+                      <VehicleImage
+                        vehicle={vehicle}
+                        className="absolute inset-0"
+                        sizes="(max-width: 767px) 45vw, 22vw"
+                        quality={74}
+                      />
+                    </div>
+                  }
+                  badge={
+                    <span className="arc-intent__status" data-status={vehicle.status}>
+                      <span className="arc-intent__status-dot" aria-hidden="true" />
+                      {statusLabelFrom(vehicle.status, t)}
                     </span>
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="family-fleet__empty">{t.common.noVehicle}</p>
-        )}
+                  }
+                  title={name.toLocaleUpperCase("fr-FR")}
+                  href={detailHref}
+                  ariaLabel={`${t.common.seeDetails} — ${name}`}
+                />
+              </li>
+            );
+          })}
+        </ul>
 
         {/* Pastille promo discrète + UN SEUL lien secondaire. */}
         <div className="family-foot">
