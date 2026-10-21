@@ -265,7 +265,9 @@
   font-size: 24px;
   font-weight: 500;
   line-height: 1.2;
-  color: var(--brand-red);
+  /* Même rendu que le prix de la page « Véhicules disponibles »
+     (`.vcard__price`) : 24 px / 500, encre — plus de rouge sur les prix. */
+  color: var(--color-ink);
 }
 .showroom__unit {
   /* L'unité reste plus petite que le prix et passe en gris atténué :

@@ -368,7 +368,9 @@
   font-size: 24px;
   font-weight: 500;
   letter-spacing: -0.02em;
-  color: var(--fleet-red);
+  /* Même rendu que le prix de la page « Véhicules disponibles »
+     (`.vcard__price`) : 24 px / 500, encre — plus de rouge sur les prix. */
+  color: var(--color-ink);
 }
 .fleet-slide__price-unit { font-size: 14px; color: var(--text-muted-on-light); }
 /* « Réserver » : pilule champagne dorée (même rendu que les actions
