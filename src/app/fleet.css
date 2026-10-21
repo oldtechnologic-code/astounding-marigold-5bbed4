@@ -427,6 +427,35 @@
   line-height: 1.1;
 }
 
+/* ---------- Étiquette prix partagée (PriceTag) ----------
+   Même rendu que les cartes de résultats (`.fleet-card--results` plus
+   bas) : montant display noir gras + « / jour » petit gris. Portée
+   partagée — la section « Notre sélection » de l'accueil et la page
+   résultats utilisent LE MÊME composant (`price-tag.tsx`). Les règles
+   `.fleet-card--results .fleet-card__amount` (spécificité supérieure)
+   gardent la main sur les cartes de résultats : aucun décalage visuel. */
+.fleet-price-tag {
+  display: flex;
+  min-inline-size: 0;
+  align-items: baseline;
+  gap: 5px;
+  margin: 0;
+  white-space: nowrap;
+}
+.fleet-price-tag__amount {
+  font-family: var(--font-heading, inherit);
+  font-size: 1.5rem; /* 24 px */
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-ink);
+}
+.fleet-price-tag__per {
+  color: #646462;
+  font-size: 0.875rem; /* 14 px */
+  font-weight: 400;
+}
+
 /* « Réserver » : la pilule encre du site, en gabarit de carte. */
 .fleet-card__cta.btn-primary {
   position: relative;

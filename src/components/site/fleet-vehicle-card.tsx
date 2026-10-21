@@ -5,6 +5,7 @@ import { ArrowRight, Fuel, Settings2, Users } from "lucide-react";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { useI18n } from "@/components/site/i18n-provider";
+import { PriceTag } from "@/components/site/price-tag";
 import { formatMAD, formatPlural } from "@/lib/format";
 import { fill } from "@/lib/messages";
 import { specLabels } from "@/lib/vehicle-labels";
@@ -154,10 +155,9 @@ export function FleetVehicleCard({
         <div className="fleet-card__foot">
           {isResults ? (
             <div className="fleet-card__pricing">
-              <p className="fleet-card__price">
-                <strong className="fleet-card__amount tnum">{formatMAD(dailyPrice, locale)}</strong>
-                <span className="fleet-card__per">{t.home.fleetCardPerDay}</span>
-              </p>
+              {/* Prix : MÊME composant que la section « Notre sélection »
+                  (`PriceTag`) — montant display noir gras + « / jour ». */}
+              <PriceTag amount={dailyPrice} />
               {pricing?.total != null && pricing.days != null && (
                 <p className="fleet-card__total tnum">
                   <span>{formatPlural(pricing.days, locale, t.booking.durationDays)}</span>
