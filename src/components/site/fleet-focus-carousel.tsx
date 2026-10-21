@@ -54,9 +54,10 @@ import type { PublicVehicle } from "@/lib/types";
      extrémités ;
    · RTL : sens de défilement, flèches et indicateur inversés.
 
-   `scrollIntoView` est volontairement cantonné à
-   `{ inline: "start", block: "nearest" }` : la piste seule défile
-   horizontalement, la page ne bouge pas et le focus ne se
+   AUCUN `scrollIntoView` : positionner une carte passe
+   uniquement par le scroll HORIZONTAL de la piste
+   (`scrollBy` mesuré sur les rectangles) — la page ne défile
+   jamais verticalement au chargement, et le focus ne se
    déplace pas.
    ============================================================ */
 
@@ -95,7 +96,7 @@ export function objectPositionFor(vehicle: PublicVehicle): string {
 }
 
 /** Cadrage des cartes produit : la voiture entièrement visible. */
-const CARD_OBJECT_POSITION = "center 60%";
+const CARD_OBJECT_POSITION = "center 40%";
 
 function pad(value: number): string {
   return String(value).padStart(2, "0");
@@ -192,7 +193,7 @@ const FleetSlide = memo(function FleetSlide({
             alt={vehicleAlt(vehicle, locale)}
             width={480}
             height={360}
-            sizes="(max-width: 767px) 84vw, 360px"
+            sizes="(max-width: 767px) 76vw, 300px"
             quality={74}
             /* Les deux premières cartes sont à l'écran au chargement :
                eager ; la première porte l'affichage principal
@@ -317,6 +318,11 @@ export function FleetFocusCarousel({
    *  React, pour suivre le défilement frame par frame. */
   const progressRef = useRef<HTMLSpanElement | null>(null);
   const [active, setActive] = useState(0);
+  /** Bords du rail, lus sur la POSITION de défilement (jamais sur
+   *  l'index actif : sur grand écran, la dernière carte n'est jamais
+   *  celle de l'amorce). `end` retire aussi le fondu de la carte qui
+   *  dépasse (plus rien ne dépasse). */
+  const [edges, setEdges] = useState({ start: true, end: false });
   /** Positionnement initial fait (avant : piste masquée, aucun saut visible). */
   const [ready, setReady] = useState(false);
   const activeRef = useRef(0);
@@ -348,8 +354,15 @@ export function FleetFocusCarousel({
 
   /**
    * Amène la slide `index` à l'amorce de la piste — défilement STRICTEMENT
-   * horizontal (le navigateur gère lui-même le sens de lecture, LTR comme
-   * RTL : `inline: "start"` suit la direction).
+   * HORIZONTAL, confiné au conteneur : `scrollBy` sur la piste seule, la
+   * page ne bouge JAMAIS (aucun `scrollIntoView`, qui faisait défiler la
+   * page verticalement au montage pour amener la section dans le
+   * viewport).
+   *
+   * Le décalage est mesuré sur les rectangles (pixels écran) entre le bord
+   * d'attaque de la carte et l'amorce de la piste (gouttière déduite) :
+   * `scrollBy` le rejoue tel quel dans les deux sens de lecture (le signe
+   * visuel est le bon en LTR comme en RTL — vérifié au navigateur).
    */
   const bringToEdge = useCallback((index: number, behavior: ScrollBehavior = "smooth") => {
     const track = trackRef.current;
@@ -357,7 +370,16 @@ export function FleetFocusCarousel({
     const slide = track.children[index] as HTMLElement | undefined;
     if (!slide) return;
     const motion: ScrollBehavior = prefersReducedMotion() ? "auto" : behavior;
-    slide.scrollIntoView({ inline: "start", block: "nearest", behavior: motion });
+    const style = getComputedStyle(track);
+    const rtl = style.direction === "rtl";
+    const padStart = parseFloat(style.scrollPaddingInlineStart) || 0;
+    const trackRect = track.getBoundingClientRect();
+    const slideRect = slide.getBoundingClientRect();
+    const delta = rtl
+      ? slideRect.right - (trackRect.right - padStart)
+      : slideRect.left - (trackRect.left + padStart);
+    if (Math.abs(delta) < 0.5) return; /* déjà à l'amorce : rien à faire */
+    track.scrollBy({ left: delta, behavior: motion });
   }, []);
 
   /**
@@ -387,6 +409,17 @@ export function FleetFocusCarousel({
     segment.style.transform = `translateX(${sign * ratio * (total - 1) * 100}%)`;
   }, []);
 
+  /** Bords atteints ? (position de défilement) — piloté hors rendu React
+   *  quand rien ne change, sinon un état (flèches + fondu). */
+  const syncEdges = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const start = Math.abs(track.scrollLeft) <= 1;
+    const end = maxScroll <= 0 || Math.abs(track.scrollLeft) >= maxScroll - 1;
+    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
+  }, []);
+
   /** Position initiale : la PREMIÈRE carte à l'amorce (comportement rail
    *  produit), posée AVANT le premier rendu visible ; ensuite (changement
    *  de langue, de flotte) on garde la carte active à l'amorce, sans
@@ -400,11 +433,12 @@ export function FleetFocusCarousel({
     const target = Math.min(Math.max(wanted, 0), count - 1);
     bringToEdge(target, "instant");
     paintProgress();
+    syncEdges();
     activeRef.current = target;
     setActive(target);
     bootstrapped.current = true;
     setReady(true);
-  }, [count, dir, bringToEdge, paintProgress]);
+  }, [count, dir, bringToEdge, paintProgress, syncEdges]);
 
   /** La piste fait foi : suivi passif du défilement, un calcul par frame. */
   useEffect(() => {
@@ -423,6 +457,7 @@ export function FleetFocusCarousel({
           activeRef.current = index;
           setActive(index);
         }
+        syncEdges();
       });
     };
     track.addEventListener("scroll", onScroll, { passive: true });
@@ -430,7 +465,7 @@ export function FleetFocusCarousel({
       track.removeEventListener("scroll", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [nearestIndex, count, paintProgress]);
+  }, [nearestIndex, count, paintProgress, syncEdges]);
 
   /** Redimensionnement, rotation : la carte active reste à l'amorce.
    *  (Événements de FENÊTRE, délibérément : un ResizeObserver se
@@ -456,6 +491,7 @@ export function FleetFocusCarousel({
         /* Nouvelle géométrie : la piste et son `scrollLeft` viennent de
            changer — le segment est repeint sur-le-champ. */
         paintProgress();
+        syncEdges();
       });
     };
     window.addEventListener("resize", recenter);
@@ -465,7 +501,7 @@ export function FleetFocusCarousel({
       window.removeEventListener("resize", recenter);
       window.removeEventListener("orientationchange", recenter);
     };
-  }, [bringToEdge, paintProgress]);
+  }, [bringToEdge, paintProgress, syncEdges]);
 
   const step = useCallback(
     (delta: number) => {
@@ -486,9 +522,6 @@ export function FleetFocusCarousel({
     event.preventDefault();
   };
 
-  const atStart = active === 0;
-  const atEnd = active === count - 1;
-
   return (
     <div className="fleet-focus">
       {/* En-tête : titre et DEUX flèches rondes sur la même ligne (flèches
@@ -504,7 +537,7 @@ export function FleetFocusCarousel({
                 type="button"
                 className="fleet-rail-arrow fleet-rail-arrow--prev"
                 aria-label={t.home.fleetPrev}
-                disabled={atStart}
+                disabled={edges.start}
                 onClick={() => step(-1)}
               >
                 <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -513,7 +546,7 @@ export function FleetFocusCarousel({
                 type="button"
                 className="fleet-rail-arrow fleet-rail-arrow--next"
                 aria-label={t.home.fleetNext}
-                disabled={atEnd}
+                disabled={edges.end}
                 onClick={() => step(1)}
               >
                 <ArrowRight className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -532,7 +565,12 @@ export function FleetFocusCarousel({
           tabIndex={0}
           onKeyDown={onKeyDown}
         >
-          <div className="fleet-rail" ref={trackRef} data-ready={ready}>
+          <div
+            className="fleet-rail"
+            ref={trackRef}
+            data-ready={ready}
+            data-at-end={edges.end}
+          >
             {vehicles.map((vehicle, index) => (
               <FleetSlide
                 key={vehicle.id}

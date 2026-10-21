@@ -22,9 +22,11 @@
    ============================================================ */
 
 .fleet-focus {
-  /* Mobile : min(84vw, 340px). Desktop (≥ 768 px) : ~360px. */
-  --fleet-slide-w: min(84vw, 340px);
-  --fleet-gap: 14px;
+  /* Mobile : min(76vw, 320px) — l'aperçu de la carte suivante
+     (~50-60 px) en découle. Desktop (≥ 768 px) : ~300px (3 à 4
+     cartes visibles selon la largeur). */
+  --fleet-slide-w: min(76vw, 320px);
+  --fleet-gap: 12px;
   /* Teintes de la charte : bordeaux (libellés), or (anneau de focus
      clavier générique du bloc). La ligne d'indicateur et les flèches
      ont leurs propres valeurs, documentées à leur règle. */
@@ -164,7 +166,7 @@
 }
 @media (min-width: 768px) {
   .fleet-focus {
-    --fleet-slide-w: 360px;
+    --fleet-slide-w: 300px;
   }
 }
 
@@ -197,6 +199,24 @@
   .fleet-rail { padding-inline: 32px; scroll-padding-inline-start: 32px; }
 }
 .fleet-rail::-webkit-scrollbar { display: none; }
+
+/* Effacement en douceur de la carte qui dépasse : la piste se fond dans
+   le fond de page sur ses 15 % de droite (l'aperçu n'est plus coupé
+   net). Retiré sur la DERNIÈRE carte (`data-at-end`) : plus rien ne
+   dépasse, le fondu n'aurait plus de sens. Inversé en RTL (la carte
+   suivante dépasse à GAUCHE). */
+.fleet-rail {
+  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 85%, transparent 100%);
+}
+.fleet-rail[data-at-end="true"] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+[dir="rtl"] .fleet-rail {
+  -webkit-mask-image: linear-gradient(to left, #000 85%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 85%, transparent 100%);
+}
 
 /* Positionnement initial : la piste est masquée jusqu'à ce que la slide
    de départ soit à l'amorce (useLayoutEffect, avant le premier rendu
@@ -266,13 +286,15 @@
   display: flex;
   flex: 1;
   flex-direction: column;
+  /* Rythme : nom → specs 8 px, specs → prix/bouton 16 px (gap 8 + marge
+     8 de la rangée), haut 12 px. */
   gap: 8px;
-  padding: 16px;
+  padding: 12px 14px 14px;
 }
 .fleet-slide__name {
   display: flex;
   align-items: baseline;
-  gap: 6px;
+  gap: 8px;
   min-inline-size: 0;
   margin: 0;
 }
@@ -333,11 +355,12 @@
    identiques d'une carte à l'autre). */
 .fleet-slide__buy {
   display: flex;
-  align-items: center;
+  align-items: center; /* bouton centré face au prix */
   justify-content: space-between;
   gap: 12px;
   inline-size: 100%;
-  margin-block-start: auto;
+  /* 16 px sous les specs : 8 px de gap de colonne + 8 px de marge. */
+  margin-block-start: 8px;
 }
 /* « Réserver » : pilule dorée partagée (`.btn-primary`, buttons.css) en
    gabarit compact — 44 px de haut, 20 px de padding horizontal, 13 px.
