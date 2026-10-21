@@ -565,11 +565,20 @@
    REFONTE LÉGÈRE DU WIDGET (2026-10)
    ------------------------------------------------------------
    Une seule surface blanche : le bloc gris extérieur, la carte
-   intérieure, les ombres, les doubles bordures et la ligne
-   pointillée disparaissent. Séparation par l'espace et des traits
-   fins. Un seul bouton plein par écran, un accent unique.
+   intérieure, les doubles bordures et la ligne pointillée
+   disparaissent. Séparation par l'espace et des traits fins.
+   Un seul bouton plein par écran, un accent unique.
    Tous les réglages passent par les jetons ci-dessous : changer
    --bk-accent suffit à changer la couleur d'accent du widget.
+
+   FINITION (2026-10) : la coque gagne une finition discrète et
+   premium, sans rien changer au contenu ni à la mise en page —
+   un filet doré de 1 px suivant le border-radius (pseudo-élément
+   ::before, masque « exclude », dégradé vertical 50 % → 20 % →
+   transparent, --gold-line), une ombre NEUTRE (aucune teinte
+   dorée) et le remplissage de la barre de progression en doré
+   lumineux, comme le bouton « Suivant ». Rien d'autre ne passe
+   en doré ; les séparateurs internes restent gris très clair.
    ============================================================ */
 /* Jetons — SEUL endroit à modifier pour changer l'accent. Le sélecteur de
    lieu liste aussi le menu et la feuille : celle-ci est portée dans <body>
@@ -592,16 +601,47 @@
 
 .reservation-widget {
   /* UNE SEULE SURFACE BLANCHE. */
+  position: relative; /* port du filet ::before ci-dessous */
   background: var(--bk-card);
   color: var(--bk-ink);
   border: 0;
   border-radius: var(--bk-radius-card);
-  box-shadow: none;
+  /* Ombre NEUTRE : aucune teinte dorée, aucun halo — juste la carte
+     qui se détache du fond (même profondeur sur toutes les étapes). */
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06);
   padding: var(--bk-pad);
   overflow: visible;
   /* Une seule famille, poids 400 / 500. */
   font-family: var(--font-sans);
   font-weight: 400;
+}
+
+/* FILET DE FINITION — 1 px qui suit le border-radius, dégradé vertical
+   (doré 50 % en haut → 20 % au milieu → transparent en bas). Le masque
+   « exclude » ne garde que le contour : la carte garde son fond blanc.
+   FIXE : aucun reflet, aucune animation, aucun survol — c'est une
+   finition, pas un signal. pointer-events: none : rien n'est capté.
+   Même traitement sur les étapes 1, 2, 3 (le filet est sur la coque
+   partagée), desktop comme mobile, LTR comme RTL (le filet est
+   symétrique : rien à retourner). */
+.reservation-widget::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px; /* l'épaisseur du filet */
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--gold-line) 50%, transparent) 0%,
+    color-mix(in srgb, var(--gold-line) 20%, transparent) 50%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
 }
 .reservation-widget.is-flash { outline: 2px solid var(--bk-accent); outline-offset: 4px; }
 
@@ -650,7 +690,9 @@
   display: block;
   block-size: 100%;
   border-radius: inherit;
-  background: var(--bk-accent);
+  /* Doré lumineux, même famille que le bouton « Suivant » : les deux
+     SEULS éléments dorés de la carte. Tout le reste reste neutre. */
+  background: var(--gold);
   transition: inline-size 200ms ease;
 }
 
