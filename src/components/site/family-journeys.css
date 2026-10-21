@@ -126,120 +126,6 @@
   .family-banner__subtitle { font-size: 0.875rem; }
 }
 
-/* ---------- 2. Liste des véhicules ----------
-   Téléphone : rangée à défilement horizontal avec accroche (la carte
-   suivante dépasse, ce qui invite au geste) ; la rangée sort des marges
-   pour que la première carte reste alignée sur l'en-tête.
-   Desktop : trois colonnes, plus de défilement. */
-.family-fleet {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 72%;
-  gap: 12px;
-  /* Espace sous le bandeau photo : UNE seule marge (ici, sur la liste),
-     jamais sur le bandeau en plus. 28 px mobile → 40 px dès 768 px. */
-  margin: 28px 0 0;
-  margin-inline: -16px;
-  padding: 4px 16px 6px;
-  list-style: none;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scroll-snap-type: inline mandatory;
-  scrollbar-width: none;
-}
-.family-fleet::-webkit-scrollbar { display: none; }
-.family-fleet__item { scroll-snap-align: start; min-inline-size: 0; }
-
-@media (min-width: 768px) {
-  .family-fleet {
-    grid-auto-flow: row;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    margin-block-start: 40px;
-    margin-inline: 0;
-    padding-inline: 0;
-    overflow: visible;
-  }
-}
-
-/* Carte véhicule : blanche, filet très fin, rayon 16 px. */
-.family-vehicle {
-  display: flex;
-  block-size: 100%;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(10, 10, 10, 0.08);
-  border-radius: 16px;
-  background: #ffffff;
-  color: var(--color-ink);
-  text-decoration: none;
-  transition: border-color 200ms ease, transform 200ms ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .family-vehicle:hover {
-    border-color: rgba(10, 10, 10, 0.2);
-    transform: translateY(-2px);
-  }
-}
-.family-vehicle:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-.family-vehicle__media {
-  aspect-ratio: 4 / 3;
-  inline-size: 100%;
-  background: var(--color-surface-muted);
-}
-.family-vehicle__body {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 12px 14px 14px;
-}
-.family-vehicle__name {
-  font-family: var(--font-heading);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-ink);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.family-vehicle__category {
-  font-size: var(--fs-12);
-  font-weight: 400;
-  line-height: 1.35;
-  color: var(--text-muted-on-light);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-/* Prix d'appel : discret, dans l'échelle existante (pas de doré). */
-.family-vehicle__price {
-  margin-block-start: 6px;
-  font-size: var(--fs-12);
-  line-height: 1.3;
-  color: var(--text-muted-on-light);
-  white-space: nowrap;
-}
-.family-vehicle__price strong {
-  font-size: var(--fs-14);
-  font-weight: 500;
-  color: var(--color-ink);
-}
-.family-vehicle__unit { color: var(--text-muted-on-light); }
-
-.family-fleet__empty {
-  margin: 16px 0 0;
-  font-size: var(--fs-14);
-  line-height: 1.5;
-  color: var(--text-muted-on-light);
-}
-
 /* ---------- 3. Pastille promo + lien secondaire ----------
    La promo devient une petite pilule teintée (plus d'encadré doré) ;
    un seul CTA secondaire, en lien texte. */
@@ -291,11 +177,6 @@
 }
 
 /* Arabe : ni capitales ni interlettrage sur les libellés latins/arabes. */
-[dir="rtl"] .family-vehicle__category {
-  text-transform: none;
-  letter-spacing: normal;
-}
-
 /* ---------- Apparition à l'entrée dans le viewport ----------
    Même principe que le reste du site : rien n'est masqué sans JS
    (`scripting: enabled`), secours à 2,2 s si l'observateur ne se
@@ -306,7 +187,7 @@
 
 @media (scripting: enabled) {
   .family-banner,
-  .family-fleet,
+  .family-photos,
   .family-foot {
     opacity: 0;
     animation: family-rescue 1ms 2.2s forwards;
@@ -314,17 +195,16 @@
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .family-journeys.is-revealed .family-banner { animation: family-fade 500ms both; }
-  .family-journeys.is-revealed .family-fleet { animation: family-rise 380ms 60ms both; }
+  .family-journeys.is-revealed .family-photos { animation: family-rise 380ms 60ms both; }
   .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-banner,
-  .family-journeys .family-fleet,
+  .family-journeys .family-photos,
   .family-journeys .family-foot {
     opacity: 1;
     transform: none !important;
     animation: none;
   }
-  .family-vehicle,
   .family-link svg { transition: none; }
 }

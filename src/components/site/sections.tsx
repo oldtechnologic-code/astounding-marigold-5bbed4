@@ -84,6 +84,7 @@ import { getBrandEmblem, type ResolvedBrandEmblem } from "@/components/site/bran
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { HeroSlider } from "@/components/site/hero-slider";
 import { BookingCard } from "@/components/site/booking-card";
+import { PhotoCard } from "@/components/site/photo-card";
 import { Reveal, stagger } from "@/components/site/reveal";
 // Stepper horizontal interactif de la section « Réservez en 3 étapes ».
 import { ProcessStepper } from "@/components/site/process-stepper";
@@ -1416,25 +1417,19 @@ export function TravelAdvisorSection({
             const Icon = def.icon;
             return (
               <Reveal key={index} variant="card" delay={stagger(index)} className="arc-intents__cell">
-                <article className="arc-intent">
-                  <span className="arc-intent__photo" style={{ backgroundImage: `url(${def.image})` }} aria-hidden="true" />
-                  <span className="arc-intent__shade" aria-hidden="true" />
-                  <span className="arc-intent__top">
+                <PhotoCard
+                  photo={
+                    <span className="arc-intent__photo" style={{ backgroundImage: `url(${def.image})` }} aria-hidden="true" />
+                  }
+                  badge={
                     <span className="arc-intent__icon">
                       <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
                     </span>
-                  </span>
-                  {/* Pied de carte : le titre et la flèche sur UNE seule
-                      ligne, calés en bas — la photographie reste dégagée. */}
-                  <div className="arc-intent__foot">
-                    <div className="arc-intent__copy">
-                      <h3>{item.title}</h3>
-                    </div>
-                    <button type="button" className="arc-intent__go" aria-label={item.aria} onClick={def.action}>
-                      <ArrowRight className="rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
-                    </button>
-                  </div>
-                </article>
+                  }
+                  title={item.title}
+                  onSelect={def.action}
+                  arrowLabel={item.aria}
+                />
               </Reveal>
             );
           })}
