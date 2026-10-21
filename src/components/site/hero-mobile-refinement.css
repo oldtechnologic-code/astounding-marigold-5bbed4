@@ -141,14 +141,15 @@
 }
 
 /* Conteneur : placé dans le bloc-titre (position: relative de l'ancêtre),
-   14 px sous sa dernière ligne, sur toute la largeur de l'écran. */
+   8 px sous sa dernière ligne, sur toute la largeur de l'écran.
+   left: 0 + width: 100vw font entrer le segment haut par le bord gauche
+   de l'écran et faire sortir le segment bas par le bord droit. */
 .hero-line {
   position: absolute;
-  left: 50%;
+  left: 0;
   width: 100vw;
-  /* height: auto — le ratio du viewBox (360 × 48) détermine la hauteur. */
-  top: calc(100% + 14px);
-  transform: translateX(-50%);
+  /* height: auto — le ratio du viewBox dynamique détermine la hauteur. */
+  top: calc(100% + 8px);
   z-index: -1;            /* sous tout texte/bouton, au-dessus de l'image de fond */
   pointer-events: none;
 }
