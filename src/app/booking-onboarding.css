@@ -31,7 +31,7 @@
 
 .reservation-widget {
   --booking-ink: var(--color-ink);        /* #0A0A0A — le noir de la charte */
-  --booking-accent: var(--color-red);     /* #8B1224 — le bordeaux de la charte */
+  --booking-accent: var(--brand-red);     /* rouge unique de marque */
   --booking-border: #d5d7db;
   --booking-muted: var(--text-muted-on-light);
   /* Gris secondaire de référence du site (globals.css) : 5,16:1 sur le
@@ -57,10 +57,7 @@
   overflow: hidden;
 }
 .reservation-widget.is-flash {
-  /* Le flash d'arrivée (travel-advisor, sélecteur de lieu) passe au
-     bordeaux de la charte : visible sur le fond clair (l'or de la
-     charte n'écrit que sur encre). */
-  outline: 2px solid var(--color-red);
+  outline: 2px solid var(--brand-red);
   outline-offset: 5px;
 }
 
@@ -457,7 +454,7 @@
 .booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: 20px; background: var(--booking-ink); color: #fff; }
 .booking-onboarding__stop { display: flex; gap: 12px; align-items: baseline; }
 .booking-onboarding__dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-.booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--color-red-lift); }
+.booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--brand-red); }
 .booking-onboarding__stop dt { flex-shrink: 0; }
 .booking-onboarding__stop dd { margin: 0; min-width: 0; }
 .booking-onboarding__stop strong { display: block; font-size: 14px; line-height: 1.5; font-weight: 500; }
@@ -528,7 +525,7 @@
 }
 .reservation-reassurance__check {
   flex-shrink: 0;
-  color: var(--color-red);
+  color: var(--brand-red);
 }
 
 /* ------------------------------------------------------------

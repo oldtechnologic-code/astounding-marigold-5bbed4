@@ -20,7 +20,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
  *          L (sx−8.5) (y0+39.5) Q (sx−9) (y0+44.5) (sx−4) (y0+44.5) H (W+2)
  *
  * Épaisseur 2,5 px, stroke-linecap: butt, stroke-linejoin: round,
- * couleur var(--hero-line-color) = #F82223, aucun halo / ombre / dégradé.
+ * couleur var(--hero-line-color) = var(--brand-red), aucun halo / ombre / dégradé.
  *
  * Animation CSS uniquement, cycle 5 s linéaire (inchangée) :
  *   dessin 0 → 1,5 s, pause 1,5 → 1,9 s, effacement 1,9 → 2,35 s,

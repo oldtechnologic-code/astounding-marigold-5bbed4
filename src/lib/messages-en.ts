@@ -138,6 +138,10 @@ export const en: Dictionary = {
     ],
     scrollHint: "Scroll to explore",
     allFleet: "View the whole fleet",
+    fleet: {
+      title: "Our selection",
+      cta: "Discover our vehicles",
+    },
     fleetPrev: "Previous vehicle",
     fleetNext: "Next vehicle",
     fleetReassurance: "Free cancellation up to 24 h · No credit card",

@@ -541,7 +541,7 @@ export function FleetFocusCarousel({
           className="fleet-region"
           role="region"
           aria-roledescription={t.a11y.carousel}
-          aria-label={t.home.vehiclesPhotoTitle}
+          aria-label={head?.title || t.home.fleet.title}
           tabIndex={0}
           onKeyDown={onKeyDown}
         >

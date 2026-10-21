@@ -8,36 +8,13 @@
    Le système est pensé sur le téléphone, puis étendu.
 
    IDENTITÉ
-   Le rouge est la signature. Il est passé du rouge vif du logo à un
-   BORDEAUX profond, cohérent avec le positionnement « Signature » :
-   moins criard, plus riche, et surtout lisible partout. Cinq valeurs
-   de rôle, chacune vérifiée au contraste WCAG AA (4,5:1) par
+   Le rouge est la signature unique de la marque, centralisée dans
+   `:root` via trois jetons vérifiés au contraste WCAG AA par
    `node scripts/check-contrast.mjs` :
-     · red       #8B1224 → 10,36:1 avec le blanc (CTA, liens, états actifs)
-     · red-deep  #5E0C18 → 13,62:1 sur blanc    (survol, eyebrow)
-     · red-lift  #F0A3AD → 10,05:1 sur encre    (accent sur fond sombre)
-     · red-photo #EF4555 →  5,39:1 sur encre    (la signature, SUR PHOTOGRAPHIE)
-     · red-true  #8B1224 → filets et points de signature
-   Le rouge a été descendu d'un cran (plus profond, plus satiné) pour
-   sortir du « rouge corporate » : il se lit désormais comme un cuir
-   bordeaux automobile plutôt que comme un aplat d'interface.
-
-   POURQUOI `red-photo` EXISTE. `red-lift` est un rose pâle : il a été
-   choisi pour son contraste sur l'encre, et il y remplit très bien son
-   rôle d'accent (filets, eyebrows, chiffres). Mais posé sur la
-   PHOTOGRAPHIE du hero, il ne se lit plus comme du rouge — il se lit
-   comme du rose. Or la signature de marque doit porter LE rouge du
-   thème. En teinte OKLCH, l'écart est mesurable :
-     · #8B1224 (thème)   → teinte 20,33°
-     · #F0A3AD (lift)    → teinte 10,84°  — 9,5° de dérive vers le rose
-     · #EF4555 (photo)   → teinte 20,18°  — 0,15° : la MÊME teinte
-   `red-photo` est donc le bordeaux de la charte à sa teinte exacte,
-   simplement monté en clarté (OKLCH L 0,39 → 0,64) jusqu'à ce qu'il
-   passe AA sur l'encre. Ce n'est pas un rouge de plus dans la palette :
-   c'est le rouge du thème, rendu lisible là où le bordeaux profond
-   (1,18:1 sur la photo) disparaîtrait purement et simplement. Il
-   n'écrit QUE la signature sur fond sombre — partout ailleurs, les
-   accents sur encre restent à `red-lift`.
+     · --brand-red        → rouge unique de marque (titres, prix, filets, liens, CTA)
+     · --brand-red-soft   → fond léger des pastilles et badges
+     · --brand-red-strong → petit texte rouge (< 18 px) sur fond clair lorsque
+                            le contraste exige >= 4,5:1
 
    L'OR CHAMPAGNE est l'accent d'exclusivité. Il est STRICTEMENT
    décoratif : filets de séparation, liserés de survol, cerclage des
@@ -91,28 +68,20 @@
   --tracking-heading: -0.01em;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Marque : le bordeaux, par rôle --- */
-  --color-red: #8B1224;          /* Bordeaux satiné — actions, CTA, états actifs, liens */
-  --color-red-deep: #5e0c18;     /* Bordeaux profond — survol, eyebrow sur clair */
-  --color-red-lift: #f0a3ad;     /* Bordeaux levé — accent sur fonds d'encre */
-  --color-red-photo: #ef4555;    /* Le rouge du thème, monté pour écrire SUR PHOTOGRAPHIE */
-  --color-red-true: #8B1224;     /* Filets, points, marques de signature */
-  --color-red-soft: #f6eaec;     /* Teinte de fond bordeaux (pastilles, badges accent) */
+  /* --- Marque : un seul rouge de référence --- */
+  --color-brand-red: var(--brand-red);
+  --color-brand-red-soft: var(--brand-red-soft);
+  --color-brand-red-strong: var(--brand-red-strong);
 
-  /* --- Signature de marque (touches fines, JAMAIS de surface) ---
-     `--color-brand` est le jeton public des touches ponctuelles demandées
-     par la direction artistique (filet d'en-tête, prix d'appel, mot « Red »
-     du nom, pastille active du carrousel) : c'est un alias du bordeaux de
-     la charte (`--color-red`), 10,36:1 sur blanc — largement au-dessus des
-     seuils 4,5:1 (texte) et 3:1 (prix en grand format / filets) sur fond
-     clair. `--color-brand-night` est le même rouge, à sa teinte exacte,
-     simplement monté en clarté (`--color-red-photo`, 5,39:1 sur encre) pour
-     les emplacements où la touche de marque se pose sur un fond sombre ou
-     une photographie (le filet sous l'en-tête, toujours posé sur l'encre
-     ou sur le voile du héros) — jamais un rouge différent, juste assez de
-     clarté pour rester lisible. */
-  --color-brand: var(--color-red);
-  --color-brand-night: var(--color-red-photo);
+  --color-red: var(--brand-red);          /* Rouge unique — actions, CTA, états actifs, liens */
+  --color-red-deep: var(--brand-red-strong); /* Variante contrastée (< 18 px sur fond clair si < 4,5:1) */
+  --color-red-lift: var(--brand-red);     /* Accent rouge unifié sur fonds sombres */
+  --color-red-photo: var(--brand-red);    /* Signature rouge unifiée sur photographie */
+  --color-red-true: var(--brand-red);     /* Filets, points, marques de signature */
+  --color-red-soft: var(--brand-red-soft);/* Fond léger des pastilles et badges */
+
+  --color-brand: var(--brand-red);
+  --color-brand-night: var(--brand-red);
 
   /* --- Or champagne : exclusivité, décor uniquement --- */
   --color-gold: #c9a44c;         /* Accent de détail, SUR ENCRE UNIQUEMENT : 8,39:1 sur #0A0A0A, 2,36:1 sur blanc (échoue 3:1) */
@@ -141,8 +110,8 @@
   --nv-ink: #0b0908;
   --nv-ivory: #f7f2ea;
   --nv-sand: #c9a66b;
-  --nv-red: #d91f2a;
-  --nv-red-deep: #7e1220;
+  --nv-red: var(--brand-red);
+  --nv-red-deep: var(--brand-red-strong);
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
   --color-ink: #0A0A0A;          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
@@ -376,7 +345,9 @@
   --radius-field: 14px;  /* champs, options carrées */
   --radius-card: 24px;   /* cartes, photos */
   --radius-pill: 999px;  /* boutons, chips */
-  --brand-red: #8B1224;  /* rouge de marque (valeur de référence) */
+  --brand-red: #E01E2D;  /* rouge de marque unique */
+  --brand-red-soft: rgba(224, 30, 45, 0.08); /* fond léger pastilles / badges */
+  --brand-red-strong: #B5121F; /* petit texte rouge (< 18 px) sur fond clair si contraste < 4,5:1 */
   --gold: #C9A44C;       /* or champagne (valeur de référence) */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
@@ -523,8 +494,8 @@
   }
 
   ::selection {
-    background: rgba(140, 21, 36, 0.18);
-    color: #fff;
+    background: color-mix(in srgb, var(--brand-red) 18%, transparent);
+    color: var(--color-ink);
   }
 
   ::-webkit-scrollbar {
@@ -1081,7 +1052,7 @@
     --vcard-rule: #2a2c33;
     --vcard-ink: #f4f2ee;
     --vcard-muted: var(--text-muted-on-dark);
-    --vcard-icon: #d9667a;
+    --vcard-icon: var(--brand-red);
     /* Mode sombre inchangé : même ombre qu'avant le passage au blanc. */
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
   }
@@ -4059,7 +4030,7 @@
 }
 .arc-option.is-selected {
   border-color: rgba(10, 10, 10, 0.55);
-  background-color: #fdf1f3;
+  background-color: var(--brand-red-soft);
   color: var(--color-ink);
   font-weight: 500;
   box-shadow:
@@ -4083,7 +4054,7 @@
     color: var(--color-ink);
   }
   .arc-option.is-selected:hover {
-    background-color: #fbeaed;
+    background-color: color-mix(in srgb, var(--brand-red) 12%, #ffffff);
   }
 }
 .arc-option:active {
@@ -4728,7 +4699,7 @@
   padding: 0.3rem 0.45rem 0.3rem 0.7rem;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(10, 10, 10, 0.22);
-  background: #fdf1f3;
+  background: var(--brand-red-soft);
   color: var(--color-ink);
   font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: -0.005em;
@@ -4748,7 +4719,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-chip:hover {
     border-color: rgba(10, 10, 10, 0.45);
-    background: #fbe7ea;
+    background: color-mix(in srgb, var(--brand-red) 12%, #ffffff);
   }
   .arc-chip:hover .arc-chip__x {
     background: rgba(10, 10, 10, 0.18);
@@ -5436,7 +5407,7 @@ textarea.pro-field {
 /* ------------------------------------------------------------
    ATOUTS — section « Des atouts qui font la différence »
    (accueil, juste après « Réservez en 3 étapes »).
-   Lame d'encre + trois cartes-liens (photo / rouge #d0152f /
+   Lame d'encre + trois cartes-liens (photo / rouge var(--brand-red) /
    blanche), esprit « smart features ». Tous les sélecteurs sont
    préfixés `.atouts-` : aucune incidence sur les autres sections.
    ------------------------------------------------------------ */
@@ -5736,7 +5707,7 @@ textarea.pro-field {
   justify-content: space-between;
   gap: 24px;
   padding: 16px;
-  background-color: #d0152f;
+  background-color: var(--brand-red);
   color: #ffffff;
 }
 .atouts-card__pill {
@@ -5747,7 +5718,7 @@ textarea.pro-field {
   height: 44px;
   border-radius: var(--radius-pill);
   background-color: #ffffff;
-  color: #d0152f;
+  color: var(--brand-red);
 }
 .atouts-card--booking .atouts-card__title,
 .atouts-card--booking .atouts-card__text {
@@ -5759,7 +5730,7 @@ textarea.pro-field {
   }
 }
 
-/* Carte 3 — blanche : titre bordeaux vif, texte bordeaux, bouton
+/* Carte 3 — blanche : titre rouge de marque, texte rouge de marque, bouton
    carré rouge en bas côté « end » (droite en FR, gauche en AR). */
 .atouts-card--whatsapp {
   align-items: flex-start;
@@ -5769,7 +5740,7 @@ textarea.pro-field {
   background-color: #ffffff;
 }
 .atouts-card--whatsapp .atouts-card__title {
-  color: #d0152f;
+  color: var(--brand-red);
 }
 .atouts-card--whatsapp .atouts-card__text {
   color: var(--brand-red);
@@ -5782,7 +5753,7 @@ textarea.pro-field {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-field);
-  background-color: #d0152f;
+  background-color: var(--brand-red);
   color: #ffffff;
 }
 @media (min-width: 900px) {

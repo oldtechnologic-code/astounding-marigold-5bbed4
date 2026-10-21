@@ -365,7 +365,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
         {eyebrowLabel}
       </Eyebrow>
     ),
-    title: t.home.vehiclesPhotoTitle,
+    title: t.home.fleet.title,
     description: t.common.fleetPreviewDesc,
   };
 
@@ -401,7 +401,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
             partagée du site, et le CTA homonyme de la section « Vos trajets
             en famille » (family-journeys.tsx) n'est pas touché. */}
         <Link href="/vehicules" className="fleet-section__all fleet-section__all-cta fleet-all-pill">
-          {t.home.allFleet}
+          {t.home.fleet.cta}
           <ArrowRight
             className="fleet-all-pill__arrow"
             size={18}
@@ -2366,7 +2366,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 </ul>
                 <Link
                   href="/contact"
-                  className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand-red-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   {t.contact.send}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />

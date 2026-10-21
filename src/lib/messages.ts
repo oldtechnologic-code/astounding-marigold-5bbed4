@@ -155,6 +155,11 @@ export interface Dictionary {
     guaranteeItems: string[];
     scrollHint: string;
     allFleet: string;
+    /** Clés propres à la section d'accueil « Notre sélection » (ex-« Notre flotte »). */
+    fleet: {
+      title: string;
+      cta: string;
+    };
     /** Carrousel « Notre flotte à la une » — flèches grand écran. */
     fleetPrev: string;
     fleetNext: string;
@@ -1130,6 +1135,10 @@ export const fr: Dictionary = {
     ],
     scrollHint: "Faites défiler pour explorer",
     allFleet: "Voir toute la flotte",
+    fleet: {
+      title: "Notre sélection",
+      cta: "Découvrir nos véhicules",
+    },
     fleetPrev: "Véhicule précédent",
     fleetNext: "Véhicule suivant",
     fleetReassurance: "Annulation gratuite jusqu'à 24 h · Sans carte de crédit",
@@ -2228,6 +2237,10 @@ export const ar: Dictionary = {
     guaranteeItems: ["ضريبة 20% مشمولة", "إلغاء مجاني قبل 24 ساعة", "مساعدة على الطريق"],
     scrollHint: "اسحب للاستكشاف",
     allFleet: "عرض كل الأسطول",
+    fleet: {
+      title: "تشكيلتنا المختارة",
+      cta: "اكتشف سياراتنا",
+    },
     fleetPrev: "المركبة السابقة",
     fleetNext: "المركبة التالية",
     fleetReassurance: "إلغاء مجاني حتى 24 ساعة · بدون بطاقة ائتمان",

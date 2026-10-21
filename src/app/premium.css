@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Chargée APRÈS globals.css et refonte.css. Elle ne contient que des
    règles de style : aucune logique, aucune donnée, aucun parcours.
-   Identité conservée : bordeaux #8B1224 (action), encre (bandeaux),
+   Identité conservée : rouge de marque var(--brand-red) (action), encre (bandeaux),
    or champagne (filets). Compatible FR (LTR) et AR (RTL) : uniquement
    des propriétés logiques (inline / block) pour les espacements.
    ============================================================ */

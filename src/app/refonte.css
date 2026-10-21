@@ -8,7 +8,7 @@
 
    Principes (ui-ux-pro-max : hiérarchie, contraste, mouvement
    réduit, cibles tactiles) :
-     · identité inchangée : bordeaux #8B1224 pour l'action, encre
+     · identité inchangée : rouge de marque var(--brand-red) pour l'action, encre
        pour les bandeaux, or champagne en filet uniquement ;
      · rayons plus doux : 12 px pour les contrôles, 20 px pour les
        cartes (au lieu de pilules partout) ;
