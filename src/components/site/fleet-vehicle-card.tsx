@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { Fuel, Settings2, Users } from "lucide-react";
+import { ArrowRight, Fuel, Settings2, Users } from "lucide-react";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { useI18n } from "@/components/site/i18n-provider";
-import { formatMAD } from "@/lib/format";
+import { formatMAD, formatPlural } from "@/lib/format";
+import { fill } from "@/lib/messages";
 import { specLabels } from "@/lib/vehicle-labels";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { cn, vehicleSlug } from "@/lib/utils";
@@ -36,25 +37,37 @@ import type { PublicVehicle } from "@/lib/types";
  * second lien, distinct, posé au-dessus. Aucun comportement métier ici :
  * statut, tarif et libellés viennent des mêmes données et traductions.
  */
+type FleetCardVehicle = PublicVehicle | Omit<PublicVehicle, "plate">;
+
 export function FleetVehicleCard({
   vehicle,
   view = "list",
+  variant = "fleet",
+  reserveHref: customReserveHref,
+  pricing = null,
   priority = false,
+  className,
 }: {
-  vehicle: PublicVehicle;
+  vehicle: FleetCardVehicle;
   view?: "list" | "grid";
+  variant?: "fleet" | "results";
+  reserveHref?: string;
+  pricing?: { dailyRate: number; total?: number; days?: number } | null;
   priority?: boolean;
+  className?: string;
 }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
 
+  const isResults = variant === "results";
   const bookable = isVehicleBookable(vehicle.status);
   const statusLabel = statusLabelFrom(vehicle.status, t);
   const name = `${vehicle.brand} ${vehicle.model}`;
   const slug = vehicleSlug(vehicle);
-  const href = `/vehicules/${slug}`;
-  const reserveHref = `/reservation/${slug}`;
-  const dailyPrice = vehicle.category.basePriceDay;
+  const detailHref = `/vehicules/${slug}`;
+  const reserveHref = customReserveHref ?? `/reservation/${slug}`;
+  const cardHref = isResults ? (bookable ? reserveHref : detailHref) : detailHref;
+  const dailyPrice = pricing?.dailyRate ?? vehicle.category.basePriceDay;
 
   const specs = [
     { key: "trans", icon: Settings2, label: labels.trans(vehicle.transmission) || vehicle.transmission },
@@ -64,13 +77,19 @@ export function FleetVehicleCard({
 
   return (
     <article
-      className={cn("fleet-card", view === "grid" && "fleet-card--grid", !bookable && "is-unavailable")}
+      className={cn(
+        "fleet-card group",
+        isResults && "fleet-card--results",
+        !isResults && view === "grid" && "fleet-card--grid",
+        !bookable && "is-unavailable",
+        className,
+      )}
     >
-      {/* Lien étiré : toute la carte mène à la fiche, un seul arrêt de tabulation. */}
+      {/* Lien étiré : toute la carte reste cliquable, un seul arrêt de tabulation. */}
       <Link
-        href={href}
+        href={cardHref}
         className="fleet-card__link"
-        aria-label={`${name} — ${statusLabel}`}
+        aria-label={isResults ? `${name} — ${formatMAD(dailyPrice, locale)} ${t.home.fleetCardPerDay}` : `${name} — ${statusLabel}`}
       />
 
       <div className="fleet-card__media">
@@ -79,28 +98,49 @@ export function FleetVehicleCard({
           className="fleet-card__photo"
           imgClassName="fleet-card__img"
           sizes={
-            view === "grid"
-              ? "(max-width: 639px) 46vw, (max-width: 1023px) 46vw, 30vw"
-              : "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"
+            isResults
+              ? "(max-width: 639px) calc(100vw - 28px), (max-width: 1023px) calc(50vw - 32px), 390px"
+              : view === "grid"
+                ? "(max-width: 639px) 46vw, (max-width: 1023px) 46vw, 30vw"
+                : "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"
           }
           priority={priority}
           quality={74}
         />
-        {/* Pastille de statut : point + texte, fond blanc translucide. */}
-        <span className="fleet-card__status" data-bookable={bookable ? "true" : "false"}>
-          <span className="fleet-card__dot" aria-hidden="true" />
-          {statusLabel}
-        </span>
+
+        {isResults ? (
+          <>
+            <span className="vcard__veil pointer-events-none absolute inset-x-0 bottom-0 z-[2]" aria-hidden="true" />
+            <h3 className="vcard__name absolute bottom-[12px] start-[14px] end-[14px] z-[4] m-0 flex items-center gap-2 line-clamp-2">
+              <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem shrink-0" />
+              <span className="min-w-0">{name}</span>
+            </h3>
+            {!bookable && (
+              <span className="fleet-card__status fleet-card__status--unavailable" data-bookable="false">
+                <span className="fleet-card__dot" aria-hidden="true" />
+                {t.booking.unavailable}
+              </span>
+            )}
+            <span className="fleet-card__cat-overlay">{labels.category(vehicle.category.name)}</span>
+          </>
+        ) : (
+          <span className="fleet-card__status" data-bookable={bookable ? "true" : "false"}>
+            <span className="fleet-card__dot" aria-hidden="true" />
+            {statusLabel}
+          </span>
+        )}
       </div>
 
       <div className="fleet-card__body">
-        <div className="fleet-card__top">
-          <h3 className="fleet-card__name">
-            <BrandEmblem brand={vehicle.brand} className="fleet-card__emblem" />
-            <span className="fleet-card__name-text">{name}</span>
-          </h3>
-          <span className="fleet-card__cat">{labels.category(vehicle.category.name)}</span>
-        </div>
+        {!isResults && (
+          <div className="fleet-card__top">
+            <h3 className="fleet-card__name">
+              <BrandEmblem brand={vehicle.brand} className="fleet-card__emblem" />
+              <span className="fleet-card__name-text">{name}</span>
+            </h3>
+            <span className="fleet-card__cat">{labels.category(vehicle.category.name)}</span>
+          </div>
+        )}
 
         <ul className="fleet-card__specs" aria-label={t.a11y.specs} lang={labels.lang}>
           {specs.map(({ key, icon: Icon, label }) => (
@@ -112,11 +152,29 @@ export function FleetVehicleCard({
         </ul>
 
         <div className="fleet-card__foot">
-          <p className="fleet-card__price">
-            <span className="fleet-card__from">{t.common.fromShort}</span>{" "}
-            <strong className="fleet-card__amount tnum">{formatMAD(dailyPrice, locale)}</strong>{" "}
-            <span className="fleet-card__per">{t.home.fleetCardPerDay}</span>
-          </p>
+          {isResults ? (
+            <div className="fleet-card__pricing">
+              <p className="fleet-card__price">
+                <strong className="fleet-card__amount tnum">{formatMAD(dailyPrice, locale)}</strong>
+                <span className="fleet-card__per">{t.home.fleetCardPerDay}</span>
+              </p>
+              {pricing?.total != null && pricing.days != null && (
+                <p className="fleet-card__total tnum">
+                  <span>{formatPlural(pricing.days, locale, t.booking.durationDays)}</span>
+                  <span className="mx-1.5 text-[#a3a39e]" aria-hidden="true">·</span>
+                  <strong className="fleet-card__total-strong">
+                    {fill(t.booking.cardTotalTTC, { amount: formatMAD(pricing.total, locale) })}
+                  </strong>
+                </p>
+              )}
+            </div>
+          ) : (
+            <p className="fleet-card__price">
+              <span className="fleet-card__from">{t.common.fromShort}</span>{" "}
+              <strong className="fleet-card__amount tnum">{formatMAD(dailyPrice, locale)}</strong>{" "}
+              <span className="fleet-card__per">{t.home.fleetCardPerDay}</span>
+            </p>
+          )}
 
           {bookable ? (
             <Link
@@ -125,10 +183,12 @@ export function FleetVehicleCard({
               aria-label={`${t.common.reserve} — ${name}`}
             >
               {t.common.reserve}
+              {isResults && <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />}
             </Link>
           ) : (
             <button type="button" className="fleet-card__cta fleet-card__cta--off btn-primary" disabled>
               {t.common.reserve}
+              {isResults && <ArrowRight className="rtl-flip h-4 w-4 shrink-0" strokeWidth={2} aria-hidden="true" />}
             </button>
           )}
         </div>

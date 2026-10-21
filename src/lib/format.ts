@@ -4,6 +4,34 @@
 export type DateLocale = "fr" | "ar" | "en";
 const DATE_LOCALES: Record<DateLocale, string> = { fr: "fr-FR", ar: "ar-MA", en: "en-GB" };
 
+export interface PluralForms {
+  zero: string;
+  one: string;
+  two: string;
+  few: string;
+  many: string;
+  other: string;
+}
+
+export function formatPlural(count: number, locale: DateLocale, forms: PluralForms): string {
+  const category = new Intl.PluralRules(locale).select(count);
+  const template = forms[category] ?? forms.other;
+  return template.replace("{n}", formatNumber(count, locale));
+}
+
+export function formatDateShortMonth(dateStr: string | null | undefined, locale: DateLocale = "fr"): string {
+  if (!dateStr) return "—";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return dateStr;
+  const utc = new Date(Date.UTC(y, m - 1, d));
+  return new Intl.DateTimeFormat(DATE_LOCALES[locale], {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(utc);
+}
+
 export function formatMAD(amount: number | null | undefined, locale: DateLocale = "fr"): string {
   if (amount === null || amount === undefined) return "—";
   const numberLocale = locale === "en" ? "en-GB" : locale === "ar" ? "ar-MA" : "fr-FR";

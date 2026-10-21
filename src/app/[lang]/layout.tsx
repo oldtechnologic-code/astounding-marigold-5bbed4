@@ -9,6 +9,7 @@ import "../premium-v2.css";
 // Système de boutons (deux variantes, une seule géométrie) — chargé en
 // DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
 import "../buttons.css";
+import "../fleet.css";
 // Carrousel « Notre flotte » à focus central — chargé après tout le reste :
 // ses règles (états de slide, flèches, pastilles) priment sur les habillages
 // historiques de la section (refonte.css, premium-v2.css).

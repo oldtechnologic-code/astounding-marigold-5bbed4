@@ -1,7 +1,7 @@
 /* ============================================================
    Ahmed Red Cars — Couche « Premium v2 » (présentation uniquement)
    Chargée APRÈS premium.css. Aucune logique, aucune donnée, aucun
-   champ modifié. Bordeaux #8B1224 conservé comme couleur principale.
+   champ modifié. Rouge de marque var(--brand-red) comme couleur principale.
    Propriétés logiques (inline/block) : compatible FR (LTR) et AR (RTL).
    Principes retenus : contraste 4.5:1, cibles tactiles ≥ 44 px,
    transform/opacity pour les animations, prefers-reduced-motion respecté.
@@ -123,11 +123,11 @@
 .booking-card :where(input, select, textarea) {
   min-block-size: 52px;
   border-radius: 14px;
-  border: 1.5px solid #ddd3d5;
+  border: 1.5px solid var(--color-border-strong);
   background: #fff;
   transition: border-color 0.2s var(--v2-ease), box-shadow 0.2s var(--v2-ease);
 }
-.booking-card :where(input, select, textarea):hover { border-color: #b9a3a7; }
+.booking-card :where(input, select, textarea):hover { border-color: var(--color-placeholder); }
 .booking-card :where(input, select, textarea):focus,
 .booking-card :where(input, select, textarea):focus-visible {
   border-color: var(--color-ink);
@@ -392,9 +392,9 @@ footer a:hover { color: var(--color-ink); }
 .hero-slider__layer { transition: opacity 600ms ease; }
 .hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
 /* Slide 3 only: match the established red-and-ink treatment. */
-.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: var(--color-red-photo); }
+.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: var(--brand-red); }
 .hero-slider[data-coming-soon="true"] .hero-cs__kicker > span > span {
-  background: var(--color-red-photo);
+  background: var(--brand-red);
 }
 .hero-slide--3::before,
 .hero-slide--3::after {
@@ -402,7 +402,7 @@ footer a:hover { color: var(--color-ink); }
 }
 .hero-slide--3::before {
   z-index: 1; mix-blend-mode: screen;
-  background: radial-gradient(70% 45% at 10% 80%, rgba(220, 38, 56, 0.28), transparent 70%);
+  background: radial-gradient(70% 45% at 10% 80%, color-mix(in srgb, var(--brand-red) 28%, transparent), transparent 70%);
 }
 .hero-slide--3::after {
   z-index: 2;
@@ -417,7 +417,7 @@ footer a:hover { color: var(--color-ink); }
 }
 .hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: normal; }
 .hero-cs__title > span { display: block; }
-.hero-cs__accent { color: var(--color-red-photo); }
+.hero-cs__accent { color: var(--brand-red); }
 /* Desktop : la bande des voitures (37–57 % de la photo) occupe le centre
    du héros → kicker + titre remontés sous l'en-tête, texte + boutons
    descendus juste au-dessus de la carte de réservation (--overlap 68 px). */
@@ -485,9 +485,7 @@ footer a:hover { color: var(--color-ink); }
   text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
 }
 .rental-hero--slide2 .hero-slider__title > span { display: block; }
-/* The photo's pale sunset still sits behind the headline after the requested scrim;
-   keep both lines white here rather than relying on an under-contrast red. */
-.rental-hero--slide2 .rental-hero__accent { color: var(--text-strong-on-dark, #fff); }
+.rental-hero--slide2 .rental-hero__accent { color: var(--brand-red); }
 .rental-hero--slide2 .rental-hero__details {
   display: flex; flex-direction: column; gap: 8px;
   color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
@@ -582,22 +580,22 @@ footer a:hover { color: var(--color-ink); }
      --zl-line. mask-composite superpose le fondu directionnel ; un
      navigateur sans composition ignore le fondu sans rien casser.
    · Bande : simple double filet — 6 px d'encre, aucun motif à l'intérieur.
-   · Cadre : filet extérieur 1 px #b3182d + filet intérieur à 6 px discret.
+   · Cadre : filet extérieur 1 px var(--brand-red) + filet intérieur à 6 px discret.
    · Formulaire : blanc uni, aucun motif ; libellés et icônes de lieu
-     en bordeaux de charte (variable). Erreurs et boutons inchangés.
+     en rouge de marque (variable). Erreurs et boutons inchangés.
    Trois réglages, une ligne chacun :
-     —zl-line        : couleur du trait de l'étoile (#d0152f)
+     —zl-line        : couleur du trait de l'étoile (var(--brand-red))
      —zl-opacity     : opacité du trait (.45) — .3 plus discret, .55 plus net
      —zl-fade-start  : début du fondu, côté titre (35 %)
    ------------------------------------------------------------------ */
 .booking-card {
-  --zl-line: #d0152f;
+  --zl-line: var(--brand-red);
   --zl-opacity: 0.45;
   --zl-fade-start: 35%;
-  /* Tuile 80×80, une étoile à 8 branches par tuile (un seul contour). */
-  --zl-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23d0152f' stroke-opacity='.45' stroke-width='.8' d='M46 28L40.73 22.73L40.73 15.27L33.27 15.27L28 10L22.73 15.27L15.27 15.27L15.27 22.73L10 28L15.27 33.27L15.27 40.73L22.73 40.73L28 46L33.27 40.73L40.73 40.73L40.73 33.27Z'/%3E%3C/svg%3E");
-  --bk-frame-red: #b3182d;
-  --bk-frame-inner: rgba(179, 24, 45, 0.2);
+  /* Tuile 80×80, une étoile à 8 branches par tuile (un seul contour, masque alpha pur). */
+  --zl-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cpath transform='translate(12 12)' fill='none' stroke='%23000' stroke-opacity='.45' stroke-width='.8' d='M46 28L40.73 22.73L40.73 15.27L33.27 15.27L28 10L22.73 15.27L15.27 15.27L15.27 22.73L10 28L15.27 33.27L15.27 40.73L22.73 40.73L28 46L33.27 40.73L40.73 40.73L40.73 33.27Z'/%3E%3C/svg%3E");
+  --bk-frame-red: var(--brand-red);
+  --bk-frame-inner: color-mix(in srgb, var(--brand-red) 20%, transparent);
   --bk-label: var(--brand-red);
   position: relative;
   isolation: isolate;
@@ -667,7 +665,7 @@ footer a:hover { color: var(--color-ink); }
 .booking-card__band {
   box-sizing: border-box;
   block-size: 6px;
-  border-block: 1px solid rgba(179, 24, 45, 0.6);
+  border-block: 1px solid color-mix(in srgb, var(--brand-red) 60%, transparent);
   background: #0a0a0a;
 }
 .booking-card form { background: #fff; }

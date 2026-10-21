@@ -25,12 +25,32 @@ export function Textarea({ className, ...props }: React.TextareaHTMLAttributes<H
 export function Select({
   className,
   selectClassName,
+  leadingIcon,
   children,
   ...props
-}: React.SelectHTMLAttributes<HTMLSelectElement> & { selectClassName?: string }) {
+}: React.SelectHTMLAttributes<HTMLSelectElement> & {
+  selectClassName?: string;
+  leadingIcon?: React.ReactNode;
+}) {
   return (
     <span className={cn("relative block min-w-0", className)}>
-      <select className={cn(base, "cursor-pointer appearance-none truncate pe-10", selectClassName)} {...props}>
+      {leadingIcon && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute start-3 top-1/2 flex -translate-y-1/2 items-center text-foreground-faint"
+        >
+          {leadingIcon}
+        </span>
+      )}
+      <select
+        className={cn(
+          base,
+          "cursor-pointer appearance-none truncate pe-9",
+          leadingIcon && "ps-9 lg:ps-9",
+          selectClassName,
+        )}
+        {...props}
+      >
         {children}
       </select>
       <ChevronDown

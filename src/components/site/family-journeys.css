@@ -258,9 +258,9 @@
   padding: 7px 12px;
   border: 0;
   border-radius: 999px;
-  background: rgba(200, 16, 46, 0.08);
-  color: #c8102e;
-  font-size: 0.8125rem; /* 13 px */
+  background: var(--brand-red-soft);
+  color: var(--brand-red-strong);
+  font-size: 0.8125rem; /* 13 px — contraste 5,98:1 sur --brand-red-soft (>= 4,5:1) */
   font-weight: 500;
   line-height: 1.3;
 }

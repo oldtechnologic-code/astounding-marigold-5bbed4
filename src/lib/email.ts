@@ -4,6 +4,8 @@
 // Best-effort : un échec d'envoi ne bloque jamais la réservation.
 // ============================================================
 
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { isDemoMode } from "@/lib/demo-mode";
 import { formatMAD, formatDate, formatDateShort } from "@/lib/format";
@@ -16,6 +18,27 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma"
 const FROM =
   process.env.RESEND_FROM ||
   `${OFFICIAL_BRAND_NAME} <no-reply@ahmed-red-cars.ma>`;
+
+/** Lit les jetons `--brand-red` / `--brand-red-strong` depuis la source unique `globals.css`. */
+const BRAND_TOKENS = (() => {
+  try {
+    const css = readFileSync(join(process.cwd(), "src/app/globals.css"), "utf8");
+    const red = css.match(/--brand-red:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? "var(--brand-red)";
+    const strong = css.match(/--brand-red-strong:\s*(#[0-9a-fA-F]{6})/)?.[1] ?? red;
+    return { red, strong };
+  } catch {
+    return { red: "var(--brand-red)", strong: "var(--brand-red-strong)" };
+  }
+})();
+
+export const EMAIL_BRAND_RED = BRAND_TOKENS.red;
+export const EMAIL_BRAND_RED_STRONG = BRAND_TOKENS.strong;
+
+export function emailBrandRedAlpha(alpha: number): string {
+  const m = /^#([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})$/.exec(EMAIL_BRAND_RED);
+  if (!m) return "var(--brand-red-soft)";
+  return `rgba(${parseInt(m[1], 16)},${parseInt(m[2], 16)},${parseInt(m[3], 16)},${alpha})`;
+}
 
 interface EmailOptions {
   to: string;
@@ -140,12 +163,12 @@ function layout(title: string, body: string): string {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#060608;">
     <tr>
       <td align="center" style="padding:32px 16px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0d0d11;border:1px solid rgba(255,42,54,0.25);border-radius:20px;overflow:hidden;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0d0d11;border:1px solid ${emailBrandRedAlpha(0.25)};border-radius:20px;overflow:hidden;">
           <!-- Entête -->
           <tr>
-            <td style="padding:28px 32px;background:linear-gradient(135deg,#0a0a0d,#15151b);text-align:center;border-bottom:2px solid #ff2a36;">
+            <td style="padding:28px 32px;background:linear-gradient(135deg,#0a0a0d,#15151b);text-align:center;border-bottom:2px solid ${EMAIL_BRAND_RED};">
               <div style="font-size:22px;font-weight:800;letter-spacing:0.3px;color:#ffffff;">${safeSiteName}</div>
-              <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ff2a36;margin-top:4px;">Location de voitures au Maroc</div>
+              <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${EMAIL_BRAND_RED};margin-top:4px;">Location de voitures au Maroc</div>
             </td>
           </tr>
           <!-- Corps -->
@@ -156,8 +179,8 @@ function layout(title: string, body: string): string {
           </tr>
           <!-- Pied -->
           <tr>
-            <td style="padding:24px 32px;text-align:center;font-size:12px;color:#9a9aa2;border-top:1px solid rgba(255,42,54,0.15);">
-              <a href="${safeSiteUrl}" style="color:#ff4d57;text-decoration:none;">${safeSiteUrl}</a>
+            <td style="padding:24px 32px;text-align:center;font-size:12px;color:#9a9aa2;border-top:1px solid ${emailBrandRedAlpha(0.15)};">
+              <a href="${safeSiteUrl}" style="color:${EMAIL_BRAND_RED};text-decoration:none;">${safeSiteUrl}</a>
               <br /><br />
               ${safeSiteName} · Casablanca, Rabat &amp; Maroc · <span dir="ltr">+212 661 412759</span>
             </td>
@@ -195,30 +218,30 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
   const html = layout(subject, `
     <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)}, 👋</h1>
     <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">
-      Votre demande de réservation <strong style="color:#ff4d57;">${escapeHtml(res.reference)}</strong> a bien été enregistrée.
+      Votre demande de réservation <strong style="color:${EMAIL_BRAND_RED};">${escapeHtml(res.reference)}</strong> a bien été enregistrée.
       Nous vous contactons très vite pour la confirmer.
     </p>
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;padding:0;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;padding:0;">
       ${row("Véhicule", `<strong style="color:#fff;">${escapeHtml(vehicleLabel)}</strong>`, true)}
       ${row("Période", `${formatDate(res.startDate)} → ${formatDate(res.endDate)} (${res.days} j)`)}
       ${res.pickupLocation ? row("Prise en charge", res.pickupLocation) : ""}
       ${res.dropoffLocation ? row("Restitution", res.dropoffLocation) : ""}
     </table>
 
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;background:#0a0a0d;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
       ${row("Tarif journalier TTC", formatMAD(res.dailyRate))}
       ${row("Durée", `${res.days} ${res.days > 1 ? "jours" : "jour"}`)}
       ${res.discountPercent === 10 ? row("Remise 10 % (dès 7 jours)", `-${formatMAD(res.discountAmount)}`) : ""}
       ${stripe()}
-      ${row("Total TTC à régler à la prise en charge", `<strong style="color:#ff4d57;font-size:16px;">${escapeHtml(formatMAD(res.total))}</strong>`, true)}
+      ${row("Total TTC à régler à la prise en charge", `<strong style="color:${EMAIL_BRAND_RED};font-size:16px;">${escapeHtml(formatMAD(res.total))}</strong>`, true)}
       ${row("Caution à régler sur place", formatMAD(res.depositAmount))}
     </table>
     <p style="margin:8px 0 0;color:#9a9aa2;font-size:11px;">TVA 20 % incluse</p>
 
     <p style="margin:28px 0 0;color:#c8c8cf;line-height:1.6;">
       Une question ? Répondez à cet email ou contactez-nous au
-      <span dir="ltr"><strong style="color:#ff4d57;">+212 661 412759</strong></span>.
+      <span dir="ltr"><strong style="color:${EMAIL_BRAND_RED};">+212 661 412759</strong></span>.
     </p>
     <p style="margin:16px 0 0;font-size:13px;color:#9a9aa2;">
       Retrouvez le détail de votre réservation sur ${escapeHtml(SITE_URL)}.
@@ -232,12 +255,12 @@ function row(label: string, value: unknown, rawValue = false): string {
   const safeLabel = escapeHtml(label);
   const safeValue = rawValue ? String(value ?? "") : escapeHtml(value);
   return `<tr>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#9a9aa2;font-size:13px;white-space:nowrap;">${safeLabel}</td>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#e8e8ee;font-size:14px;text-align:right;">${safeValue}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid ${emailBrandRedAlpha(0.08)};color:#9a9aa2;font-size:13px;white-space:nowrap;">${safeLabel}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid ${emailBrandRedAlpha(0.08)};color:#e8e8ee;font-size:14px;text-align:right;">${safeValue}</td>
   </tr>`;
 }
 function stripe(): string {
-  return `<tr><td colspan="2" style="height:10px;padding:0;background:linear-gradient(90deg,transparent,rgba(255,42,54,0.3),transparent);"></td></tr>`;
+  return `<tr><td colspan="2" style="height:10px;padding:0;background:linear-gradient(90deg,transparent,${emailBrandRedAlpha(0.3)},transparent);"></td></tr>`;
 }
 
 /** Email de rappel avant le début de la location, envoyé au CLIENT. */
@@ -261,10 +284,10 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
   const html = layout(subject, `
     <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)},</h1>
     <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">
-      Petite piqûre de rappel : votre location <strong style="color:#ff4d57;">${escapeHtml(vehicleLabel)}</strong>
+      Petite piqûre de rappel : votre location <strong style="color:${EMAIL_BRAND_RED};">${escapeHtml(vehicleLabel)}</strong>
       commence le <strong style="color:#fff;">${escapeHtml(formatDate(res.startDate))}</strong>.
     </p>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
       ${row("Référence", res.reference)}
       ${row("Véhicule", vehicleLabel)}
       ${row("Début", formatDate(res.startDate))}
@@ -273,7 +296,7 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
     </table>
     <p style="margin:28px 0 0;color:#c8c8cf;line-height:1.6;">
       Prenez le temps de vérifier les documents requis (permis, pièce d'identité) avant votre venue.
-      Une question ? <span dir="ltr"><strong style="color:#ff4d57;">+212 661 412759</strong></span>.
+      Une question ? <span dir="ltr"><strong style="color:${EMAIL_BRAND_RED};">+212 661 412759</strong></span>.
     </p>
   `);
 
@@ -316,10 +339,10 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
   const html = layout(subject, `
     <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)},</h1>
     <p style="margin:0 0 20px;color:#c8c8cf;line-height:1.6;">
-      Votre contrat de location <strong style="color:#ff4d57;">${escapeHtml(vehicleLabel)}</strong>
+      Votre contrat de location <strong style="color:${EMAIL_BRAND_RED};">${escapeHtml(vehicleLabel)}</strong>
       (référence <strong>${escapeHtml(res.reference)}</strong>) est prêt à être signé.
     </p>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
       ${row("Véhicule", `<strong style="color:#fff;">${escapeHtml(vehicleLabel)}</strong>`, true)}
       ${row("Période", `${formatDate(res.startDate)} → ${formatDate(res.endDate)} (${res.days} j)`)}
       ${row("Tarif journalier TTC", formatMAD(res.dailyRate))}
@@ -332,7 +355,7 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
       Vous pouvez signer directement depuis votre téléphone, sans compte ni application.
     </p>
     <p style="margin:22px 0 0;">
-      <a href="${safeLink}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,#ff2a36,#c8121e);color:#ffffff;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">
+      <a href="${safeLink}" style="display:inline-block;padding:14px 28px;background:linear-gradient(135deg,${EMAIL_BRAND_RED},${EMAIL_BRAND_RED_STRONG});color:#ffffff;text-decoration:none;border-radius:999px;font-weight:700;font-size:15px;">
         ✍️ Signer le contrat
       </a>
     </p>
@@ -354,13 +377,13 @@ export function contactMessageHtml(input: {
   const title = `Nouveau message de contact — ${SITE_NAME}`;
   return layout(title, `
     <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Nouveau message de contact</h1>
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
       ${row("Nom", input.name)}
       ${row("Email", input.email)}
       ${input.phone ? row("Téléphone", input.phone) : ""}
       ${input.subject ? row("Sujet", input.subject) : ""}
     </table>
-    <div style="margin-top:20px;padding:16px 18px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+    <div style="margin-top:20px;padding:16px 18px;background:#0a0a0d;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
       <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9a9aa2;margin-bottom:8px;">Message</div>
       <div style="color:#e8e8ee;font-size:14px;line-height:1.6;">${nl2brEscaped(input.message)}</div>
     </div>

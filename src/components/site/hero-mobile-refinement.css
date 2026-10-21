@@ -3,6 +3,7 @@
  * Slide 3 keeps its dedicated Coming soon layer.
  */
 .hero-progress { display: none; }
+.rental-hero__accent { color: var(--brand-red); }
 
 /* Keep the already-approved desktop hero unchanged; only mobile shows these. */
 @media (min-width: 640px) {
@@ -29,7 +30,7 @@
 
   /* Compact text, details and button spacing belong to Genesis slide 1. */
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__title { letter-spacing: 0; }
-  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__accent { color: var(--color-brand-night); }
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__accent { color: var(--brand-red); }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__legacy-sub {
     position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -134,10 +135,9 @@
    Mobile d'abord ; identique sur tablette et desktop.
    ============================================================ */
 
-/* Couleur du trait : une seule source de vérité, #F82223 par défaut
-   (identique à la référence). Facile à surcharger depuis n'importe où. */
+/* Couleur du trait : une seule source de vérité, alignée sur --brand-red. */
 :root {
-  --hero-line-color: #F82223;
+  --hero-line-color: var(--brand-red);
 }
 
 /* Conteneur : placé dans le bloc d'ancrage (titre sur slides 1 & 3, rangée de

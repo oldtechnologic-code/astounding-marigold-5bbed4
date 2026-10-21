@@ -155,6 +155,11 @@ export interface Dictionary {
     guaranteeItems: string[];
     scrollHint: string;
     allFleet: string;
+    /** Clés propres à la section d'accueil « Notre sélection » (ex-« Notre flotte »). */
+    fleet: {
+      title: string;
+      cta: string;
+    };
     /** Carrousel « Notre flotte à la une » — flèches grand écran. */
     fleetPrev: string;
     fleetNext: string;
@@ -336,7 +341,6 @@ export interface Dictionary {
     journeySteps: string[];
     intents: {
       title: string;
-      desc: string;
       aria: string;
     }[];
     configEyebrow: string;
@@ -561,6 +565,7 @@ export interface Dictionary {
     reset: string;
     category: string;
     all: string;
+    allCategories: string;
     transmission: string;
     allTrans: string;
     manual: string;
@@ -576,6 +581,9 @@ export interface Dictionary {
     priceDesc: string;
     newest: string;
     oldest: string;
+    sortPriceAsc: string;
+    sortPriceDesc: string;
+    sortNewest: string;
     results: string;
     /** Interrupteur d'affichage : liste compacte ou grille 2 colonnes. */
     viewMode: string;
@@ -637,6 +645,24 @@ export interface Dictionary {
     resultsEmptyDesc: string;
     chooseVehicle: string;
     editSearch: string;
+    editShort: string;
+    cardTotalTTC: string;
+    vehicleCount: {
+      zero: string;
+      one: string;
+      two: string;
+      few: string;
+      many: string;
+      other: string;
+    };
+    durationDays: {
+      zero: string;
+      one: string;
+      two: string;
+      few: string;
+      many: string;
+      other: string;
+    };
     staleNotice: string;
     priceForPeriod: string;
     exclOptions: string;
@@ -1130,6 +1156,10 @@ export const fr: Dictionary = {
     ],
     scrollHint: "Faites défiler pour explorer",
     allFleet: "Voir toute la flotte",
+    fleet: {
+      title: "Notre sélection",
+      cta: "Découvrir nos véhicules",
+    },
     fleetPrev: "Véhicule précédent",
     fleetNext: "Véhicule suivant",
     fleetReassurance: "Annulation gratuite jusqu'à 24 h · Sans carte de crédit",
@@ -1316,22 +1346,18 @@ export const fr: Dictionary = {
     intents: [
       {
         title: "J’arrive à Rabat",
-        desc: "Aéroport Rabat-Salé → voiture prête à votre arrivée",
         aria: "Aller à la réservation avec prise en charge à l’Aéroport Rabat-Salé",
       },
       {
         title: "Je découvre Rabat",
-        desc: "Hassan • Oudayas • Agdal • Centre-ville",
         aria: "Aller à la réservation avec prise en charge au centre-ville de Rabat",
       },
       {
         title: "Je pars en escapade",
-        desc: "Salé • Bouznika • Kénitra • Asilah",
         aria: "Aller à la réservation pour une escapade (Salé, Bouznika, Kénitra, Asilah)",
       },
       {
         title: "Je fais un road-trip",
-        desc: "Choisissez votre voiture selon votre trajet",
         aria: "Ouvrir le configurateur « Trouvez votre voiture idéale » pour un road-trip",
       },
     ],
@@ -1580,6 +1606,7 @@ export const fr: Dictionary = {
     reset: "Réinitialiser",
     category: "Catégorie",
     all: "Toutes",
+    allCategories: "Toutes catégories",
     transmission: "Transmission",
     allTrans: "Toutes",
     manual: "Manuelle",
@@ -1595,6 +1622,9 @@ export const fr: Dictionary = {
     priceDesc: "Tarif décroissant",
     newest: "Plus récents",
     oldest: "Plus anciens",
+    sortPriceAsc: "Trier : tarif croissant",
+    sortPriceDesc: "Trier : tarif décroissant",
+    sortNewest: "Trier : plus récents",
     results: "véhicule(s)",
     viewMode: "Affichage",
     viewList: "Liste",
@@ -1655,6 +1685,24 @@ export const fr: Dictionary = {
       "Modifiez vos dates ou votre lieu de prise en charge. Vous pouvez aussi explorer l'ensemble de la flotte.",
     chooseVehicle: "Choisir ce véhicule",
     editSearch: "Modifier la recherche",
+    editShort: "Modifier",
+    cardTotalTTC: "Total {amount} TTC",
+    vehicleCount: {
+      zero: "{n} véhicule",
+      one: "{n} véhicule",
+      two: "{n} véhicules",
+      few: "{n} véhicules",
+      many: "{n} véhicules",
+      other: "{n} véhicules",
+    },
+    durationDays: {
+      zero: "{n} jour",
+      one: "{n} jour",
+      two: "{n} jours",
+      few: "{n} jours",
+      many: "{n} jours",
+      other: "{n} jours",
+    },
     staleNotice: "Vos critères ont changé — relancez la recherche pour actualiser la disponibilité.",
     priceForPeriod: "Total pour la période",
     exclOptions: "hors options",
@@ -2228,6 +2276,10 @@ export const ar: Dictionary = {
     guaranteeItems: ["ضريبة 20% مشمولة", "إلغاء مجاني قبل 24 ساعة", "مساعدة على الطريق"],
     scrollHint: "اسحب للاستكشاف",
     allFleet: "عرض كل الأسطول",
+    fleet: {
+      title: "تشكيلتنا المختارة",
+      cta: "اكتشف سياراتنا",
+    },
     fleetPrev: "المركبة السابقة",
     fleetNext: "المركبة التالية",
     fleetReassurance: "إلغاء مجاني حتى 24 ساعة · بدون بطاقة ائتمان",
@@ -2406,22 +2458,18 @@ export const ar: Dictionary = {
     intents: [
       {
         title: "سأصل إلى الرباط",
-        desc: "مطار الرباط-سلا ← سيارتكم جاهزة عند وصولكم",
         aria: "الانتقال إلى الحجز مع الاستلام في مطار الرباط-سلا",
       },
       {
         title: "سأستكشف الرباط",
-        desc: "حسان • الأوداية • أكدال • وسط المدينة",
         aria: "الانتقال إلى الحجز مع الاستلام في وسط مدينة الرباط",
       },
       {
         title: "رحلة قصيرة",
-        desc: "سلا • بوزنيقة • القنيطرة • أصيلة",
         aria: "الانتقال إلى الحجز لرحلة قصيرة (سلا، بوزنيقة، القنيطرة، أصيلة)",
       },
       {
         title: "رحلة طويلة عبر الطريق",
-        desc: "اختر سيارتك حسب مسار رحلتك",
         aria: "فتح أداة اختيار السيارة المناسبة لرحلتك",
       },
     ],
@@ -2670,6 +2718,7 @@ export const ar: Dictionary = {
     reset: "إعادة تعيين",
     category: "الفئة",
     all: "الكل",
+    allCategories: "جميع الفئات",
     transmission: "ناقل الحركة",
     allTrans: "الكل",
     manual: "يدوي",
@@ -2685,6 +2734,9 @@ export const ar: Dictionary = {
     priceDesc: "السعر تنازليًا",
     newest: "الأحدث",
     oldest: "الأقدم",
+    sortPriceAsc: "ترتيب: السعر تصاعديًا",
+    sortPriceDesc: "ترتيب: السعر تنازليًا",
+    sortNewest: "ترتيب: الأحدث",
     results: "سيارة",
     viewMode: "طريقة العرض",
     viewList: "قائمة",
@@ -2745,6 +2797,24 @@ export const ar: Dictionary = {
       "وسّع التواريخ أو غيّر مكان الاستلام. يمكنك أيضًا تصفح الأسطول بالكامل.",
     chooseVehicle: "اختر هذه السيارة",
     editSearch: "تعديل البحث",
+    editShort: "تعديل",
+    cardTotalTTC: "المجموع {amount} شامل الضريبة",
+    vehicleCount: {
+      zero: "0 سيارة",
+      one: "سيارة واحدة",
+      two: "سيارتان",
+      few: "{n} سيارات",
+      many: "{n} سيارة",
+      other: "{n} سيارة",
+    },
+    durationDays: {
+      zero: "0 يوم",
+      one: "يوم واحد",
+      two: "يومان",
+      few: "{n} أيام",
+      many: "{n} يوم",
+      other: "{n} يوم",
+    },
     staleNotice: "تغيّرت معاييرك — أعد البحث للحصول على توفر محدّث.",
     priceForPeriod: "إجمالي الفترة",
     exclOptions: "بدون خيارات",
