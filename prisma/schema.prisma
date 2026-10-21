@@ -26,6 +26,7 @@ model AgencySettings {
   patente         String   @default("24578901")
   rc              String   @default("245789")
   logoUrl         String?
+  /// Historical agency setting retained; canonical reservation pricing does not use it.
   tvaRate         Float    @default(0.20)
   updatedAt       DateTime @updatedAt
 }
@@ -50,6 +51,7 @@ model VehicleCategory {
   name          String   @unique
   description   String?
   basePriceDay  Int
+  /// Legacy tier columns retained for compatibility; not read by the public site.
   price3to6Days Int?
   price7plusDays Int?
   icon          String?
@@ -132,9 +134,11 @@ model Reservation {
   endDate         DateTime
   actualStartDate DateTime?
   actualEndDate   DateTime?
+  /// Historical column names retained; the public site writes TTC values for new reservations.
   dailyPriceHT    Int
   days            Int
   subtotalHT      Int
+  /// New site reservations store zero here; legacy records are preserved as-is.
   tvaRate         Float    @default(0.20)
   tvaAmount       Int
   totalTTC        Int

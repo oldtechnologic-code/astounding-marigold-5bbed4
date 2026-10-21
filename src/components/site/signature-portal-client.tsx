@@ -18,9 +18,10 @@ interface ContractData {
   days: number;
   pickupLocation: string | null;
   dropoffLocation: string | null;
-  subtotalHT: number;
-  tvaAmount: number;
-  totalTTC: number;
+  dailyRate: number;
+  discountPercent: 0 | 10;
+  discountAmount: number;
+  total: number;
   depositAmount: number;
   status: string;
   alreadySigned: boolean;
@@ -156,13 +157,14 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 )}
               </dl>
               <div className="grid grid-cols-2 gap-4 border-t border-border bg-surface-muted/40 px-5 py-4 text-[13px] sm:grid-cols-4">
-                <Money label={t.vehicleDetail.tarif} value={formatMAD(data.subtotalHT, locale)} />
-                <Money label={t.signaturePage.vat} value={formatMAD(data.tvaAmount, locale)} />
-                <Money label={t.signature.deposit} value={formatMAD(data.depositAmount, locale)} />
+                <Money label={t.bookingForm.dailyRateTTC || "Tarif journalier TTC"} value={formatMAD(data.dailyRate, locale)} />
+                {data.discountPercent === 10 ? <Money label={t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"} value={`-${formatMAD(data.discountAmount, locale)}`} /> : <Money label={t.signature.deposit} value={formatMAD(data.depositAmount, locale)} />}
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">{t.signature.total}</p>
-                  <p className="mt-1 font-sans text-[15px] font-medium text-ink tnum">{formatMAD(data.totalTTC, locale)}</p>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">{t.bookingForm.totalPayOnPickup || "Total TTC à régler à la prise en charge"}</p>
+                  <p className="mt-1 font-sans text-[15px] font-medium text-ink tnum">{formatMAD(data.total, locale)}</p>
+                  <p className="mt-1 text-[10px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
                 </div>
+                {data.discountPercent === 10 && <Money label={t.signature.deposit} value={formatMAD(data.depositAmount, locale)} />}
               </div>
             </div>
 
@@ -204,7 +206,7 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
                 )}
               </Button>
               <p className="mt-3 text-center text-xs leading-5 text-foreground-faint">
-                {data.days} {t.booking.days} · {formatMAD(data.totalTTC, locale)}
+                {data.days} {t.booking.days} · {formatMAD(data.total, locale)}
               </p>
             </div>
           </div>

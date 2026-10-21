@@ -7,6 +7,7 @@ import type {
   BookingInput,
 } from "./types";
 import { buildVehicleDescription } from "./vehicle-description";
+import { discountedDailyRate } from "./booking-pricing";
 
 /**
  * DONNÉES DE REPLI (seed).
@@ -22,12 +23,12 @@ import { buildVehicleDescription } from "./vehicle-description";
  */
 
 export const categoriesSeed: VehicleCategory[] = [
-  { id: "eco", name: "Économique", basePriceDay: 250, price3to6Days: 230, price7plusDays: 200, icon: "car" },
-  { id: "citadine", name: "Citadine", basePriceDay: 320, price3to6Days: 290, price7plusDays: 260, icon: "car-front" },
-  { id: "berline", name: "Berline", basePriceDay: 450, price3to6Days: 410, price7plusDays: 380, icon: "caravan" },
-  { id: "suv", name: "SUV", basePriceDay: 600, price3to6Days: 560, price7plusDays: 520, icon: "truck" },
-  { id: "premium", name: "Premium", basePriceDay: 900, price3to6Days: 850, price7plusDays: 800, icon: "crown" },
-  { id: "utilitaire", name: "Utilitaire", basePriceDay: 400, price3to6Days: 370, price7plusDays: 340, icon: "package" },
+  { id: "eco", name: "Économique", basePriceDay: 250, discountedDailyRate: discountedDailyRate(250), icon: "car" },
+  { id: "citadine", name: "Citadine", basePriceDay: 320, discountedDailyRate: discountedDailyRate(320), icon: "car-front" },
+  { id: "berline", name: "Berline", basePriceDay: 450, discountedDailyRate: discountedDailyRate(450), icon: "caravan" },
+  { id: "suv", name: "SUV", basePriceDay: 600, discountedDailyRate: discountedDailyRate(600), icon: "truck" },
+  { id: "premium", name: "Premium", basePriceDay: 900, discountedDailyRate: discountedDailyRate(900), icon: "crown" },
+  { id: "utilitaire", name: "Utilitaire", basePriceDay: 400, discountedDailyRate: discountedDailyRate(400), icon: "package" },
 ];
 
 const catByName = (name: string): VehicleCategory =>

@@ -38,6 +38,7 @@ async function main() {
       "logoUrl" text, "tvaRate" double precision DEFAULT 0.20,
       "updatedAt" timestamptz DEFAULT now()
     );
+    -- Mirror the legacy DB schema; the public pricing path intentionally does not read these tier columns.
     CREATE TABLE "VehicleCategory" (
       id text PRIMARY KEY, name text UNIQUE, description text,
       "basePriceDay" int, "price3to6Days" int, "price7plusDays" int, icon text,

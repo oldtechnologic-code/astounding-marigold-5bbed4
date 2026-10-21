@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useMemo } from "react";
-import { Fuel, Settings2, Users, DoorOpen, Calendar, Gauge, ShieldCheck, Check, Route } from "lucide-react";
+import { Fuel, Settings2, Users, DoorOpen, Calendar, Gauge, ShieldCheck, Check } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD, formatNumber } from "@/lib/format";
+import { fill } from "@/lib/messages";
 import { VehicleImage, VehicleStatusBadge, specLabels } from "@/components/site/vehicle-card";
 import { localizedVehicleDescription } from "@/lib/vehicle-description";
 import { Button } from "@/components/ui/button";
@@ -99,32 +100,21 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                 <VehicleStatusBadge status={liveVehicle.status} />
               </div>
 
-              {/* Tarifs par catégorie */}
+              {/* Tarifs TTC fournis par le serveur */}
               <div className="border-t border-border bg-surface-muted/60 px-5 py-5 sm:px-6">
-                <div className="flex flex-col gap-5 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between min-[400px]:gap-4">
+                <div className="flex flex-col gap-4 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint">
-                      {t.vehicleDetail.tarif}
-                    </p>
+                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint">{t.bookingForm.dailyRateTTC}</p>
                     <p className="mt-1 font-sans text-[30px] font-medium leading-none tracking-[-0.03em] text-foreground tnum">
-                      {formatMAD(liveVehicle.category.basePriceDay, locale)}
+                      {formatMAD(liveVehicle.category.basePriceDay, locale)} <span className="text-sm font-normal">{t.common.jul}</span>
                     </p>
-                    <p className="mt-1.5 text-xs text-foreground-faint">{t.vehicleDetail.perDayHT}</p>
+                    <p className="mt-1.5 text-xs text-foreground-faint">{t.vehicleDetail.vatIncluded}</p>
                   </div>
-                  <dl className="text-start min-[400px]:text-end">
-                    <dt className="flex items-center gap-1 text-xs text-foreground-faint min-[400px]:justify-end">
-                      <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days3to6}
-                    </dt>
-                    <dd className="text-[13px] font-medium tabular-nums text-foreground">
-                      {liveVehicle.category.price3to6Days ? `${formatMAD(liveVehicle.category.price3to6Days, locale)} ${t.common.jul}` : "—"}
-                    </dd>
-                    <dt className="mt-2 flex items-center gap-1 text-xs text-foreground-faint min-[400px]:justify-end">
-                      <Route className="h-3 w-3" aria-hidden="true" /> {t.vehicleDetail.days7}
-                    </dt>
-                    <dd className="text-[13px] font-medium tabular-nums text-foreground">
-                      {liveVehicle.category.price7plusDays ? `${formatMAD(liveVehicle.category.price7plusDays, locale)} ${t.common.jul}` : "—"}
-                    </dd>
-                  </dl>
+                  {liveVehicle.category.discountedDailyRate != null && (
+                    <p className="text-start text-[13px] font-medium tabular-nums text-foreground min-[400px]:text-end">
+                      {fill(t.vehicleDetail.discountFrom7, { price: formatMAD(liveVehicle.category.discountedDailyRate, locale) })}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -138,9 +128,16 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
                     {t.booking.unavailable}
                   </Button>
                 )}
-                <p aria-live="polite" className="mt-3 text-center text-xs text-foreground-faint">
-                  {bookable ? (t.vehicleDetail.priceNote || t.stats.tva) : t.booking.unavailableMsg}
-                </p>
+                {bookable ? (
+                  <div aria-live="polite" className="mt-3 space-y-1 text-center text-xs text-foreground-faint">
+                    <p>{t.vehicleDetail.vatIncluded}</p>
+                    {liveVehicle.category.discountedDailyRate != null && (
+                      <p>{fill(t.vehicleDetail.discountFrom7, { price: formatMAD(liveVehicle.category.discountedDailyRate, locale) })}</p>
+                    )}
+                  </div>
+                ) : (
+                  <p aria-live="polite" className="mt-3 text-center text-xs text-foreground-faint">{t.booking.unavailableMsg}</p>
+                )}
               </div>
             </div>
 

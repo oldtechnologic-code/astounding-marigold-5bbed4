@@ -6,11 +6,7 @@ import {
   vehicleImagePath,
   vehicleImageVersion,
 } from "./vehicle-image-url";
-import {
-  FIRST_BOOKING_MIN_DAYS,
-  FIRST_BOOKING_FLAG_KEY,
-  applyFirstBookingDiscount,
-} from "./first-reservation";
+import { computeBookingPrice, discountedDailyRate } from "./booking-pricing";
 import {
   categoriesSeed,
   vehiclesSeed,
@@ -26,7 +22,7 @@ import { normalizeBrandName } from "./brand";
 import { sameNormalizedName } from "./name-normalization";
 import { buildVehicleDescription } from "./vehicle-description";
 import { notifyNewReservation } from "./notifications";
-import { computeOptionsTotal, describeOptions, uniqueOptionIds } from "./options";
+import { uniqueOptionIds } from "./options";
 import { PICKUP_HOUR } from "./types";
 import type {
   Agency,
@@ -111,8 +107,6 @@ interface VehicleRow {
   cat_id: string;
   cat_name: string;
   cat_base: number;
-  cat_36: number | null;
-  cat_7: number | null;
   cat_icon: string | null;
 }
 
@@ -133,9 +127,8 @@ function rowToVehicle(r: VehicleRow): PublicVehicle {
     id: r.categoryId,
     name: r.cat_name || "—",
     basePriceDay: r.cat_base ?? 0,
-    price3to6Days: r.cat_36 ?? null,
-    price7plusDays: r.cat_7 ?? null,
     icon: r.cat_icon ?? null,
+    discountedDailyRate: discountedDailyRate(r.cat_base ?? 0),
   };
   const description =
     r.description ??
@@ -202,8 +195,7 @@ async function vehicleSelect(): Promise<string> {
          v."updatedAt",
          (v."imageUrl" IS NOT NULL) AS "hasImage",
          v."categoryId",
-         c.id AS cat_id, c.name AS cat_name, c."basePriceDay" AS cat_base,
-         c."price3to6Days" AS cat_36, c."price7plusDays" AS cat_7, c.icon AS cat_icon
+         c.id AS cat_id, c.name AS cat_name, c."basePriceDay" AS cat_base, c.icon AS cat_icon
   FROM "Vehicle" v
   LEFT JOIN "VehicleCategory" c ON c.id = v."categoryId"
 `;
@@ -237,8 +229,7 @@ export interface VehicleFilters {
 export async function getCategories(): Promise<VehicleCategory[]> {
   try {
     const rows = await q<any>(`
-      SELECT id, name, "basePriceDay" AS base, "price3to6Days" AS p36,
-             "price7plusDays" AS p7, icon
+      SELECT id, name, "basePriceDay" AS base, icon
       FROM "VehicleCategory" ORDER BY "basePriceDay" ASC
     `);
     if (rows.length === 0) return demoFallbackAllowed() ? categoriesSeed : [];
@@ -246,9 +237,8 @@ export async function getCategories(): Promise<VehicleCategory[]> {
       id: r.id,
       name: r.name,
       basePriceDay: r.base ?? 250,
-      price3to6Days: r.p36 ?? null,
-      price7plusDays: r.p7 ?? null,
       icon: r.icon ?? null,
+      discountedDailyRate: discountedDailyRate(r.base ?? 250),
     }));
   } catch (e) {
     if (shouldUseDemoFallback("getCategories", e)) return categoriesSeed;
@@ -723,28 +713,18 @@ export async function checkAvailability(
 }
 
 // ============================================================
-// PRICING (même logique tarifaire que l'application existante)
+// PRICING — TTC, calcul autoritaire partagé avec l'API
 // ============================================================
 export function computePricing(
   category: VehicleCategory,
   startDate: Date,
   endDate: Date,
-  optionsIds: string[] = []
+  _optionsIds: string[] = []
 ): PricingResult {
-  const days = Math.max(1, Math.ceil((endDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24)));
-  let dailyPriceHT = category.basePriceDay;
-  if (days >= 7 && category.price7plusDays) dailyPriceHT = category.price7plusDays;
-  else if (days >= 3 && category.price3to6Days) dailyPriceHT = category.price3to6Days;
-
-  const subtotalHT = dailyPriceHT * days;
-  const optionsHT = computeOptionsTotal(optionsIds, days);
-  const totalHT = subtotalHT + optionsHT;
-  const tvaRate = 0.2;
-  const tvaAmount = Math.round(totalHT * tvaRate);
-  const totalTTC = totalHT + tvaAmount;
-  const depositAmount = Math.round(dailyPriceHT * 2);
-
-  return { days, dailyPriceHT, subtotalHT, optionsHT, totalHT, tvaRate, tvaAmount, totalTTC, depositAmount };
+  const days = Math.max(1, Math.ceil((endDate.getTime() - startDate.getTime()) / 86_400_000));
+  const price = computeBookingPrice(category.basePriceDay, days);
+  // Preserve the existing caution formula (2 x undiscounted daily rate).
+  return { ...price, depositAmount: Math.round(category.basePriceDay * 2) };
 }
 
 // ============================================================
@@ -806,8 +786,8 @@ async function busyVehicleIds(start: Date, end: Date): Promise<Set<string>> {
  *     résultat proposé ici ne peut donc pas être refusé ensuite ;
  *  2. absence de réservation active sur [start, end[ (une requête groupée,
  *     pas N requêtes de disponibilité) ;
- *  3. tarification de la période par véhicule (computePricing, remises 3-6 j
- *     et 7 j+ incluses) → c'est le prix AFFICHÉ, hors options.
+ *  3. tarification TTC de la période par véhicule via le calcul canonique
+ *     (remise automatique de 10 % dès 7 jours) → prix affiché par l'API.
  *
  * Un véhicule marqué « en location » dans l'application de gestion reste
  * invisible tant que l'agence ne l'a pas remis en « available » : le site
@@ -839,13 +819,13 @@ export async function searchFleetAvailability(
   });
 
   if (sort === "price_desc") {
-    results.sort((a, b) => b.pricing.totalTTC - a.pricing.totalTTC);
+    results.sort((a, b) => b.pricing.total - a.pricing.total);
   } else if (sort === "year_desc") {
-    results.sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.totalTTC - b.pricing.totalTTC);
+    results.sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.total - b.pricing.total);
   } else {
     results.sort(
       (a, b) =>
-        a.pricing.totalTTC - b.pricing.totalTTC ||
+        a.pricing.total - b.pricing.total ||
         b.vehicle.year - a.vehicle.year ||
         `${a.vehicle.brand}${a.vehicle.model}`.localeCompare(`${b.vehicle.brand}${b.vehicle.model}`)
     );
@@ -877,73 +857,6 @@ function parseOptionsIds(options: string | null | undefined): string[] {
   return [];
 }
 
-/**
- * Normalise un numéro de téléphone pour la comparaison : chiffres seuls,
- * préfixe international et 0 initial retirés. « +212 6 61 41 27 59 »,
- * « 00212661412759 » et « 0661412759 » convergent vers la même finale.
- */
-export function normalizePhone(phone: string | null | undefined): string {
-  const digits = (phone ?? "").replace(/\D/g, "");
-  return digits.replace(/^0+/, "").replace(/^212/, "");
-}
-
-/**
- * Le client (identifié par téléphone OU e-mail) a-t-il déjà une réservation ?
- *
- * Détection de la PREMIÈRE réservation — utilisée par la réduction
- * automatique de -10 % (dès 3 jours, aucun code promo). Une réservation
- * « pending », « confirmed » ou « active » compte comme existante ; les
- * annulées et refusées n'empêchent pas l'offre.
- *
- * Le téléphone est comparé par FINALE normalisée (9 derniers chiffres) :
- * les saisies +212… / 00212… / 06… d'un même numéro convergent. L'e-mail
- * est comparé insensible à la casse. Repli démo identique sur le store
- * local quand la base est injoignable.
- */
-export async function clientHasPriorReservation(contact: {
-  phone?: string | null;
-  email?: string | null;
-}): Promise<boolean> {
-  const suffix = normalizePhone(contact.phone).slice(-9);
-  const email = (contact.email ?? "").trim().toLowerCase();
-  if (!suffix && !email) return false;
-
-  try {
-    const rows = await q<{ id: string }>(
-      `SELECT c.id AS id
-       FROM "Client" c
-       JOIN "Reservation" r ON r."clientId" = c.id
-       WHERE r.status IN ('pending','confirmed','active')
-         AND (
-           ($1 <> '' AND right(regexp_replace(c.phone, '[^0-9]', '', 'g'), 9) = $1)
-           OR ($2 <> '' AND lower(c.email) = $2)
-         )
-       LIMIT 1`,
-      [suffix, email]
-    );
-    return rows.length > 0;
-  } catch (e) {
-    if (!shouldUseDemoFallback("clientHasPriorReservation", e)) {
-      throwRepositoryUnavailable("clientHasPriorReservation", e);
-    }
-    // Repli démo (préview hors-ligne) : mêmes règles sur le store local.
-    for (const c of demoStore.clients.values()) {
-      const phoneMatch = !!suffix && normalizePhone(c.phone).endsWith(suffix);
-      const emailMatch = !!email && (c.email ?? "").trim().toLowerCase() === email;
-      if (!(phoneMatch || emailMatch)) continue;
-      for (const r of demoStore.reservations.values()) {
-        if (
-          r.clientId === c.id &&
-          ["pending", "confirmed", "active"].includes(r.status)
-        ) {
-          return true;
-        }
-      }
-    }
-    return false;
-  }
-}
-
 export async function createReservation(input: BookingInput): Promise<PublicReservation> {
   const vehicle = await getVehicleById(input.vehicleId);
   if (!vehicle) {
@@ -963,25 +876,10 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
     throw err;
   }
 
-  // 2) Calcul tarifaire (logique app existante) + options
+  // 2) Recalcul TTC autoritaire; les anciens identifiants d'options restent
+  // acceptés à l'entrée mais n'influent plus sur le prix.
   const optionsIds = parseOptionsIds(input.options);
   const pricing = computePricing(vehicle.category, startDate, endDate, optionsIds);
-
-  // 2bis) RÉDUCTION « PREMIÈRE RÉSERVATION » — -10 % automatiques,
-  // aucun code promo : conditions = première réservation du client
-  // (téléphone ou e-mail déjà connu ?) ET durée d'au moins 3 jours.
-  // La réduction porte sur le total HT, TVA recalculée dessus ; les
-  // colonnes de réservation reçoivent les montants FINAUX et le marqueur
-  // (montants + prix d'origine) vit dans le JSON `options` pour le
-  // récapitulatif de confirmation.
-  const priorReservation = await clientHasPriorReservation({
-    phone: input.phone,
-    email: input.email,
-  });
-  const firstBookingDiscount = !priorReservation && pricing.days >= FIRST_BOOKING_MIN_DAYS;
-  const finalPricing = firstBookingDiscount
-    ? applyFirstBookingDiscount(pricing)
-    : pricing;
 
   // 3) Client (trouver par téléphone/CIN ou créer)
   const client = await findOrCreateClient(input);
@@ -1000,9 +898,8 @@ export async function createReservation(input: BookingInput): Promise<PublicRese
     input,
     vehicle,
     client,
-    finalPricing,
+    pricing,
     optionsIds,
-    firstBookingDiscount,
   );
   return reservation;
 }
@@ -1259,36 +1156,27 @@ async function persistReservation(
   client: PublicClient,
   pricing: PricingResult,
   optionsIds: string[],
-  // Réduction « première réservation » appliquée au calcul ? (-10 % auto,
-  // dès 3 jours, client sans réservation antérieure — aucun code promo.)
-  firstBookingDiscount = false,
 ): Promise<PublicReservation> {
   // MODE DÉMO : jamais d'INSERT SQL — la réservation vit dans le store
   // mémoire, même si la base est joignable (aucune ligne réelle créée).
   if (demoFallbackAllowed()) {
-    return persistDemoReservation(input, vehicle, client, pricing, optionsIds, firstBookingDiscount);
+    return persistDemoReservation(input, vehicle, client, pricing, optionsIds);
   }
   // --- Encodage des métadonnées non-persistées dans `options` (JSON) ---
   // Votre table Reservation n'a pas de colonnes pickupLocation/dropoffLocation.
   // On les encode dans le champ `options` existant (JSON) pour que l'app
   // puisse les lire. Si un jour les colonnes existent, on les écrit directement.
   const rawOptions = safeParseJson(input.options ?? null);
-  const optionDetails = describeOptions(optionsIds, pricing.days);
   const enrichedOptions = {
     ...(rawOptions ?? {}),
     ids: optionsIds,
-    options: optionDetails,
-    optionsHT: pricing.optionsHT,
-    // Marqueur de la réduction « première réservation » : le récapitulatif
-    // de confirmation relit ces champs pour afficher la ligne de remise,
-    // son montant et le prix d'origine barré.
-    ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
-      ? {
-          [FIRST_BOOKING_FLAG_KEY]: true,
-          firstBookingDiscountHT: pricing.firstBookingDiscountHT,
-          totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
-        }
-      : {}),
+    pricing: {
+      dailyRate: pricing.dailyRate,
+      days: pricing.days,
+      discountPercent: pricing.discountPercent,
+      discountAmount: pricing.discountAmount,
+      total: pricing.total,
+    },
     pickupLocation: input.pickupLocation ?? null,
     dropoffLocation: input.dropoffLocation ?? null,
     licenseNumber: input.licenseNumber ?? null,
@@ -1320,12 +1208,12 @@ async function persistReservation(
         client.id,
         new Date(input.startDate),
         new Date(input.endDate),
-        pricing.dailyPriceHT,
+        pricing.dailyRate,
         pricing.days,
-        pricing.totalHT, // subtotalHT en base = total HT (location + options) pour cohérence
-        pricing.tvaRate,
-        pricing.tvaAmount,
-        pricing.totalTTC,
+        pricing.total, // Legacy `subtotalHT`: stores the final TTC total.
+        0, // Legacy `tvaRate`: no VAT is added to TTC rates.
+        0, // Legacy `tvaAmount`: deliberately zero.
+        pricing.total,
         pricing.depositAmount,
         optionsJson,
       ];
@@ -1402,22 +1290,17 @@ async function persistDemoReservation(
   client: PublicClient,
   pricing: PricingResult,
   optionsIds: string[],
-  firstBookingDiscount = false,
 ): Promise<PublicReservation> {
-  const demoOptionDetails = describeOptions(optionsIds, pricing.days);
   const demoOptionsJson = JSON.stringify({
     ...(safeParseJson(input.options ?? null) ?? {}),
     ids: optionsIds,
-    options: demoOptionDetails,
-    optionsHT: pricing.optionsHT,
-    // Même marqueur de réduction que le chemin SQL (mode démo).
-    ...(firstBookingDiscount && pricing.firstBookingDiscountHT != null
-      ? {
-          [FIRST_BOOKING_FLAG_KEY]: true,
-          firstBookingDiscountHT: pricing.firstBookingDiscountHT,
-          totalTTCBeforeDiscount: pricing.totalTTCBeforeDiscount ?? null,
-        }
-      : {}),
+    pricing: {
+      dailyRate: pricing.dailyRate,
+      days: pricing.days,
+      discountPercent: pricing.discountPercent,
+      discountAmount: pricing.discountAmount,
+      total: pricing.total,
+    },
     pickupLocation: input.pickupLocation ?? null,
     dropoffLocation: input.dropoffLocation ?? null,
     licenseNumber: input.licenseNumber ?? null,
@@ -1432,12 +1315,11 @@ async function persistDemoReservation(
     clientId: client.id,
     startDate: new Date(input.startDate),
     endDate: new Date(input.endDate),
-    dailyPriceHT: pricing.dailyPriceHT,
+    dailyRate: pricing.dailyRate,
     days: pricing.days,
-    subtotalHT: pricing.totalHT,
-    tvaRate: pricing.tvaRate,
-    tvaAmount: pricing.tvaAmount,
-    totalTTC: pricing.totalTTC,
+    total: pricing.total,
+    discountPercent: pricing.discountPercent,
+    discountAmount: pricing.discountAmount,
     depositAmount: pricing.depositAmount,
     status: "pending",
     paymentStatus: "unpaid",
@@ -1473,6 +1355,17 @@ function mapReservation(r: any): PublicReservation {
     pickup = pickup ?? parsedOptions.pickupLocation ?? null;
     dropoff = dropoff ?? parsedOptions.dropoffLocation ?? null;
   }
+  const storedPricing = parsedOptions?.pricing && typeof parsedOptions.pricing === "object"
+    ? parsedOptions.pricing as Record<string, unknown>
+    : null;
+  const isNewTtcPricing = Number(r.tvaRate) === 0 && Number(r.tvaAmount) === 0;
+  const storedDiscount = storedPricing?.discountPercent;
+  const discountPercent: 0 | 10 = storedDiscount === 10 || (!storedPricing && isNewTtcPricing && r.days >= 7) ? 10 : 0;
+  // Legacy rows remain unchanged in storage; convert their historical HT daily rate
+  // to a TTC display amount while preserving their recorded totalTTC.
+  const dailyRate = typeof storedPricing?.dailyRate === "number"
+    ? storedPricing.dailyRate
+    : Math.round(Number(r.dailyPriceHT ?? 0) * (1 + Number(r.tvaRate ?? 0)));
   return {
     id: r.id,
     reference: r.reference,
@@ -1480,12 +1373,15 @@ function mapReservation(r: any): PublicReservation {
     clientId: r.clientId,
     startDate: r.startDate,
     endDate: r.endDate,
-    dailyPriceHT: r.dailyPriceHT,
+    dailyRate,
     days: r.days,
-    subtotalHT: r.subtotalHT,
-    tvaRate: r.tvaRate,
-    tvaAmount: r.tvaAmount,
-    totalTTC: r.totalTTC,
+    total: typeof storedPricing?.total === "number" ? storedPricing.total : r.totalTTC,
+    discountPercent,
+    discountAmount: discountPercent
+      ? (typeof storedPricing?.discountAmount === "number"
+          ? storedPricing.discountAmount
+          : Math.max(0, r.dailyPriceHT * r.days - r.totalTTC))
+      : 0,
     depositAmount: r.depositAmount,
     status: r.status,
     paymentStatus: r.paymentStatus,

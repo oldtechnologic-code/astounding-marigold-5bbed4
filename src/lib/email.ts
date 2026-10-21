@@ -111,10 +111,10 @@ function reservationText(res: PublicReservation): string {
     res.pickupLocation ? `Prise en charge : ${res.pickupLocation}` : "",
     res.dropoffLocation ? `Restitution : ${res.dropoffLocation}` : "",
     "",
-    `Tarif journalier HT : ${formatMAD(res.dailyPriceHT)}`,
-    `Durée : ${res.days} ${res.days > 1 ? "jours" : "jour"}`,
-    `TVA 20% : ${formatMAD(res.tvaAmount)}`,
-    `Total TTC à régler à la prise en charge : ${formatMAD(res.totalTTC)}`,
+    `Tarif journalier TTC : ${formatMAD(res.dailyRate)}`,
+    ...(res.discountPercent === 10 ? [`Remise 10 % (dès 7 jours) : -${formatMAD(res.discountAmount)}`] : []),
+    `Total TTC à régler à la prise en charge : ${formatMAD(res.total)}`,
+    `TVA 20 % incluse`,
     `Caution ${formatMAD(res.depositAmount)}, à régler à la prise en charge et remboursée au retour du véhicule`,
     "",
     name ? `Client : ${name}` : "",
@@ -207,13 +207,14 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
     </table>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:20px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
-      ${row("Tarif journalier HT", formatMAD(res.dailyPriceHT))}
+      ${row("Tarif journalier TTC", formatMAD(res.dailyRate))}
       ${row("Durée", `${res.days} ${res.days > 1 ? "jours" : "jour"}`)}
-      ${row("TVA 20%", formatMAD(res.tvaAmount))}
+      ${res.discountPercent === 10 ? row("Remise 10 % (dès 7 jours)", `-${formatMAD(res.discountAmount)}`) : ""}
       ${stripe()}
-      ${row("Total TTC à régler à la prise en charge", `<strong style="color:#ff4d57;font-size:16px;">${escapeHtml(formatMAD(res.totalTTC))}</strong>`, true)}
+      ${row("Total TTC à régler à la prise en charge", `<strong style="color:#ff4d57;font-size:16px;">${escapeHtml(formatMAD(res.total))}</strong>`, true)}
       ${row("Caution à régler sur place", formatMAD(res.depositAmount))}
     </table>
+    <p style="margin:8px 0 0;color:#9a9aa2;font-size:11px;">TVA 20 % incluse</p>
 
     <p style="margin:28px 0 0;color:#c8c8cf;line-height:1.6;">
       Une question ? Répondez à cet email ou contactez-nous au
@@ -305,7 +306,10 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
     link,
     ``,
     `Période : du ${formatDate(res.startDate)} au ${formatDate(res.endDate)} (${res.days} jour${res.days > 1 ? "s" : ""}).`,
-    `Total TTC : ${formatMAD(res.totalTTC)}.`,
+    `Tarif journalier TTC : ${formatMAD(res.dailyRate)}.`,
+    ...(res.discountPercent === 10 ? [`Remise 10 % (dès 7 jours) : -${formatMAD(res.discountAmount)}.`] : []),
+    `Total TTC à régler à la prise en charge : ${formatMAD(res.total)}.`,
+    `TVA 20 % incluse.`,
   ].join("\n");
 
   const safeLink = escapeHtml(link);
@@ -318,9 +322,12 @@ export async function sendContractSigningLink(res: PublicReservation, link: stri
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
       ${row("Véhicule", `<strong style="color:#fff;">${escapeHtml(vehicleLabel)}</strong>`, true)}
       ${row("Période", `${formatDate(res.startDate)} → ${formatDate(res.endDate)} (${res.days} j)`)}
-      ${row("Total TTC", formatMAD(res.totalTTC))}
+      ${row("Tarif journalier TTC", formatMAD(res.dailyRate))}
+      ${res.discountPercent === 10 ? row("Remise 10 % (dès 7 jours)", `-${formatMAD(res.discountAmount)}`) : ""}
+      ${row("Total TTC à régler à la prise en charge", formatMAD(res.total))}
       ${res.pickupLocation ? row("Prise en charge", res.pickupLocation) : ""}
     </table>
+    <p style="margin:8px 0 0;color:#9a9aa2;font-size:11px;">TVA 20 % incluse</p>
     <p style="margin:26px 0 0;color:#c8c8cf;line-height:1.6;">
       Vous pouvez signer directement depuis votre téléphone, sans compte ni application.
     </p>

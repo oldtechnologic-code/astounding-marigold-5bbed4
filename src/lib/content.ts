@@ -61,7 +61,7 @@ export const faqItems: FaqItem[] = [
   },
   {
     q: "Les prix incluent-ils la TVA ?",
-    a: "Oui, les prix affichés sont TTC (TVA 20 % incluse). Le détail HT et TVA apparaît avant la confirmation.",
+    a: "Oui, les prix affichés sont TTC, TVA 20 % incluse dans le prix affiché.",
   },
   {
     q: "Puis-je annuler ?",
@@ -194,21 +194,3 @@ export const DEFAULT_DROPOFF_INDEX = 3;
 export function locationAt(list: string[], index: number): string {
   return list[index] ?? list[0] ?? "";
 }
-
-// =========== Options tarifées (catalogue) ===========
-export interface VehicleOption {
-  id: string;
-  label: string;
-  pricePerDayHT: number; // MAD HT / jour
-  description?: string;
-}
-
-export const vehicleOptions: VehicleOption[] = [
-  { id: "gps", label: "GPS", pricePerDayHT: 40, description: "Système de navigation" },
-  { id: "baby_seat", label: "Siège bébé", pricePerDayHT: 30, description: "Siège bébé sécurisé homologué" },
-  { id: "additional_driver", label: "Conducteur additionnel", pricePerDayHT: 50, description: "Second conducteur autorisé" },
-  { id: "unlimited_km", label: "Kilométrage illimité", pricePerDayHT: 60, description: "Sans limite de kilométrage" },
-  { id: "full_insurance", label: "Assurance tous risques", pricePerDayHT: 120, description: "Franchise réduite, couverture étendue" },
-  { id: "airport_pickup", label: "Prise en charge aéroport", pricePerDayHT: 25, description: "Prise en charge à l'aéroport" },
-  { id: "roof_box", label: "Coffre de toit", pricePerDayHT: 45, description: "Espace de chargement supplémentaire" },
-];

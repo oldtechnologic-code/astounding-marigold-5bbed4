@@ -101,7 +101,10 @@ export async function POST(req: Request) {
       });
     }
 
-    return NextResponse.json({ ok: true, reservation: toReservationApiDto(reservation) }, { status: 201 });
+    return NextResponse.json({ ok: true, reservation: toReservationApiDto(reservation) }, {
+      status: 201,
+      headers: { "Cache-Control": "no-store, max-age=0" },
+    });
   } catch (e: any) {
     if (isRepositoryUnavailableError(e)) {
       return NextResponse.json(

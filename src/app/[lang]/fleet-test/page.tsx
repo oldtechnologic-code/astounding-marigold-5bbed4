@@ -62,8 +62,6 @@ function mockVehicle(name: string, index: number, status = "available"): PublicV
       id: "fleet-test-category",
       name: "Citadine",
       basePriceDay: 250,
-      price3to6Days: null,
-      price7plusDays: null,
       icon: null,
     },
   };

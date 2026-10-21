@@ -28,8 +28,6 @@ const dbCategory = {
   id: "cat-eco",
   name: "Économique",
   basePriceDay: 250,
-  price3to6Days: 230,
-  price7plusDays: 200,
   icon: "car",
 };
 
@@ -82,7 +80,7 @@ const mockPool = {
 
     // SELECT VehicleCategory
     if (cleanSql.includes('FROM "VehicleCategory"')) {
-      return { rows: [{ ...dbCategory, base: dbCategory.basePriceDay, p36: dbCategory.price3to6Days, p7: dbCategory.price7plusDays }] };
+      return { rows: [{ ...dbCategory, base: dbCategory.basePriceDay }] };
     }
 
     // findVehicleIdBySlug query
@@ -118,8 +116,6 @@ const mockPool = {
         cat_id: dbCategory.id,
         cat_name: dbCategory.name,
         cat_base: dbCategory.basePriceDay,
-        cat_36: dbCategory.price3to6Days,
-        cat_7: dbCategory.price7plusDays,
         cat_icon: dbCategory.icon,
       }));
       return { rows };
@@ -397,10 +393,11 @@ async function runTests() {
   const sitemapUrls = sitemapEntries.map((e) => e.url);
   const vehicleUrls = sitemapUrls.filter((u) => u.includes("/vehicules/"));
   console.log("URLs véhicules dans le sitemap :", vehicleUrls);
-  assert.equal(vehicleUrls.length, 6, "Le sitemap doit contenir exactement 6 URLs véhicules");
-  assert.equal(new Set(vehicleUrls).size, 6, "Le sitemap ne doit comporter AUCUN doublon d'URL");
+  const expectedVehicleUrls = dbVehicles.length * 3; // six véhicules dans les trois langues du site
+  assert.equal(vehicleUrls.length, expectedVehicleUrls, `Le sitemap doit contenir exactement ${expectedVehicleUrls} URLs véhicule/localisation`);
+  assert.equal(new Set(vehicleUrls).size, expectedVehicleUrls, "Le sitemap ne doit comporter AUCUN doublon d'URL véhicule");
   assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, "Le sitemap complet ne doit comporter AUCUN doublon");
-  console.log("✓ Test f PASS : Sitemap généré avec 6 URLs véhicules distinctes, 0 doublon.\n");
+  console.log(`✓ Test f PASS : Sitemap généré avec ${expectedVehicleUrls} URLs véhicule/localisation distinctes, 0 doublon.\n`);
 
   console.log("============================================================");
   console.log("TOUS LES TESTS (a à f) ONT RÉUSSI AVEC SUCCÈS !");

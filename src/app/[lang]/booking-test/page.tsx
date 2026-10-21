@@ -34,8 +34,7 @@ const vehicle: PublicVehicle = {
     id: "booking-test-category",
     name: "Citadine",
     basePriceDay: 250,
-    price3to6Days: null,
-    price7plusDays: null,
+    discountedDailyRate: 225,
     icon: null,
   },
 };

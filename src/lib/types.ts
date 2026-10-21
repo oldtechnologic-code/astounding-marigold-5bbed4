@@ -2,9 +2,9 @@ export interface VehicleCategory {
   id: string;
   name: string;
   basePriceDay: number;
-  price3to6Days: number | null;
-  price7plusDays: number | null;
   icon: string | null;
+  /** Rate displayed for the automatic 10% long-rental offer (computed server-side). */
+  discountedDailyRate?: number;
 }
 
 export interface PublicVehicle {
@@ -65,12 +65,13 @@ export interface PublicReservation {
   clientId: string;
   startDate: Date | string;
   endDate: Date | string;
-  dailyPriceHT: number;
+  /** Historical DB column `dailyPriceHT` now stores the TTC daily rate. */
+  dailyRate: number;
   days: number;
-  subtotalHT: number;
-  tvaRate: number;
-  tvaAmount: number;
-  totalTTC: number;
+  /** Historical DB column `subtotalHT` now stores the final TTC rental total. */
+  total: number;
+  discountPercent: 0 | 10;
+  discountAmount: number;
   depositAmount: number;
   status: string;
   paymentStatus: string;
@@ -104,32 +105,15 @@ export interface BookingInput {
 }
 
 export interface PricingResult {
+  dailyRate: number;
   days: number;
-  dailyPriceHT: number;
-  subtotalHT: number;
-  optionsHT: number;
-  totalHT: number;
-  tvaRate: number;
-  tvaAmount: number;
-  totalTTC: number;
+  discountPercent: 0 | 10;
+  discountAmount: number;
+  total: number;
+  /** Caution historique : deux journées au tarif journalier normal. */
   depositAmount: number;
-  /** Réduction « première réservation » — présents UNIQUEMENT lorsque la
-   *  réduction (-10 %, dès 3 jours, aucun code promo) est appliquée au
-   *  calcul. Absents = tarif normal : l'UI n'affiche alors aucun « -10 % ». */
-  firstBookingDiscount?: true;
-  /** Montant HT de la réduction (ligne de remise). */
-  firstBookingDiscountHT?: number;
-  /** Total TTC d'origine, à afficher barré à côté du total réduit. */
-  totalTTCBeforeDiscount?: number;
 }
 
-export interface OptionDetail {
-  id: string;
-  label: string;
-  pricePerDayHT: number;
-  days: number;
-  totalHT: number;
-}
 
 // ============================================================
 // RECHERCHE DE DISPONIBILITÉ — moteur du formulaire d'accueil.

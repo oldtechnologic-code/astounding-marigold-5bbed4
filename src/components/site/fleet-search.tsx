@@ -714,9 +714,9 @@ function ResultsList({
       return true;
     });
     if (category) list = list.filter((r) => r.vehicle.category.name === category);
-    if (sort === "price_desc") list = [...list].sort((a, b) => b.pricing.totalTTC - a.pricing.totalTTC);
-    else if (sort === "year_desc") list = [...list].sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.totalTTC - b.pricing.totalTTC);
-    else list = [...list].sort((a, b) => a.pricing.totalTTC - b.pricing.totalTTC);
+    if (sort === "price_desc") list = [...list].sort((a, b) => b.pricing.total - a.pricing.total);
+    else if (sort === "year_desc") list = [...list].sort((a, b) => b.vehicle.year - a.vehicle.year || a.pricing.total - b.pricing.total);
+    else list = [...list].sort((a, b) => a.pricing.total - b.pricing.total);
     return list;
   }, [data.results, category, sort, vehicleFilter]);
 
@@ -804,8 +804,8 @@ function AvailabilityResultCard({ result, days, href }: { result: AvailabilityRe
         vehicle={vehicle}
         href={href}
         pricing={{
-          dailyPriceHT: pricing.dailyPriceHT,
-          totalTTC: pricing.totalTTC,
+          dailyRate: pricing.dailyRate,
+          total: pricing.total,
           days: days,
         }}
       />

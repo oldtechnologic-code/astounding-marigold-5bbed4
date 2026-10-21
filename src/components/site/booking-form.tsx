@@ -74,7 +74,7 @@ function CompactVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
           {labels.category(vehicle.category.name)} · {vehicle.year}
         </p>
         <p className="mt-1 text-[13px] font-medium tabular-nums text-foreground">
-          {formatMAD(vehicle.category.basePriceDay, locale)} <span className="font-normal text-foreground-faint">/ jour HT</span>
+          <span className="font-normal text-foreground-faint">{t.bookingForm.dailyRateTTC}: </span>{formatMAD(vehicle.category.basePriceDay, locale)}
         </p>
       </div>
       <Link
@@ -87,29 +87,15 @@ function CompactVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
   );
 }
 
-function getTierMessage(price: PricingResult | null, vehicle: PublicVehicle, locale: string, t: any): string | null {
+function getDiscountMessage(price: PricingResult | null, t: any): string | null {
   if (!price) return null;
-  const cat = vehicle.category;
-  const days = price.days;
-  let need: number | null = null;
-  let target: number | null = null;
-  if (days < 3 && cat.price3to6Days) {
-    need = 3 - days;
-    target = cat.price3to6Days;
-  } else if (days >= 3 && days < 7 && cat.price7plusDays) {
-    need = 7 - days;
-    target = cat.price7plusDays;
-  }
-  if (need == null || target == null) return null;
-  const priceStr = formatMAD(target, locale as any);
-  // Handle plural via translation keys
-  if (t.bookingForm?.tierUpgrade && t.bookingForm?.tierUpgradePlural) {
-    const template = need === 1 ? t.bookingForm.tierUpgrade : t.bookingForm.tierUpgradePlural;
-    return fill(template, { n: need, price: priceStr });
-  }
-  // Fallback FR
-  const unit = need === 1 ? "jour" : "jours";
-  return `Plus que ${need} ${unit} pour passer à ${priceStr} / jour`;
+  if (price.discountPercent === 10) return t.bookingForm.discountApplied || "Remise de 10 % appliquée";
+  const daysRemaining = 7 - price.days;
+  if (daysRemaining < 1) return null;
+  const template = daysRemaining === 1
+    ? (t.bookingForm.discountProgressSingular || "Plus que {n} jour pour profiter de -10 %")
+    : (t.bookingForm.discountProgressPlural || "Plus que {n} jours pour profiter de -10 %");
+  return fill(template, { n: daysRemaining });
 }
 
 export function BookingForm({
@@ -313,7 +299,7 @@ export function BookingForm({
     setChecking(true);
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}`);
+        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}`, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           if (!cancelled) {
@@ -500,8 +486,7 @@ export function BookingForm({
   const secondDriverSummaryName = [secondDriverValues.firstName.trim(), secondDriverValues.lastName.trim()].filter(Boolean).join(" ") || "—";
   const today = moroccoDate();
   const lastStep = WIZARD_STEPS.length - 1;
-  const tierMessage = getTierMessage(price, vehicle, locale, t);
-  const savings = price && vehicle.category.basePriceDay > price.dailyPriceHT ? (vehicle.category.basePriceDay - price.dailyPriceHT) * price.days : 0;
+  const discountMessage = getDiscountMessage(price, t);
 
   return (
     <form noValidate onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
@@ -526,12 +511,17 @@ export function BookingForm({
 
         {/* Mini-résumé sticky discret — barre fine */}
         {price && (
-          <div className="sticky top-[calc(var(--header-h)+4.75rem)] z-10 flex items-center justify-between rounded-xl border border-border bg-surface-muted/60 px-4 py-2.5 text-[13px] font-medium sm:px-4 lg:hidden">
-            <span className="inline-flex items-center gap-2">
-              <Clock className="h-4 w-4 text-foreground-faint" />
-              {price.days} {price.days > 1 ? t.booking.days : t.booking.day} · {formatMAD(price.totalTTC, locale)} TTC
-            </span>
-            {checking ? <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" /> : null}
+          <div className="sticky top-[calc(var(--header-h)+4.75rem)] z-10 rounded-xl border border-border bg-surface-muted/60 px-4 py-2.5 text-[12px] font-medium sm:px-4 lg:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <span className="inline-flex items-center gap-2 text-foreground-soft"><Clock className="h-4 w-4 text-foreground-faint" />{t.bookingForm.dailyRateTTC}: {formatMAD(price.dailyRate, locale)}</span>
+              {checking ? <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" /> : null}
+            </div>
+            {price.discountPercent === 10 && <p className="mt-1 text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"} : -{formatMAD(price.discountAmount, locale)}</p>}
+            <div className="mt-1 flex items-center justify-between gap-3">
+              <span className="font-semibold text-foreground">{t.bookingForm.totalPayOnPickup || "Total TTC à régler à la prise en charge"}</span>
+              <span className="font-semibold tabular-nums text-ink">{formatMAD(price.total, locale)}</span>
+            </div>
+            <p className="mt-0.5 text-[10px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
           </div>
         )}
 
@@ -599,21 +589,10 @@ export function BookingForm({
               </span>
             </div>
 
-            {/* Nouveau bandeau basé sur VRAIS paliers fiche (remplace 10% off) */}
-            {tierMessage && (
-              <p className="mb-3 flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold-soft/60 px-3.5 py-2.5 text-[12.5px] font-medium text-ink">
-                {tierMessage}
-              </p>
-            )}
-            {price && savings > 0 && (
-              <p className="mb-3 rounded-xl border border-ok-border bg-ok-bg px-3.5 py-2 text-[12.5px] font-medium text-ok">
-                {fill(t.bookingForm.tierSavings || "Économie de {price} par rapport au tarif de base", { price: formatMAD(savings, locale) })} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day} · {formatMAD(price.totalTTC, locale)} TTC
-              </p>
-            )}
-            {price && !tierMessage && savings === 0 && (
-              <p className="mb-3 text-[12.5px] font-medium text-foreground-soft">
-                {price.days} {price.days > 1 ? t.booking.days : t.booking.day} · {formatMAD(price.totalTTC, locale)} TTC
-                <span className="text-foreground-faint"> · {formatMAD(price.dailyPriceHT, locale)}/j HT</span>
+            {discountMessage && (
+              <p className={cn("mb-3 rounded-xl border px-3.5 py-2.5 text-[12.5px] font-medium", price?.discountPercent === 10 ? "border-ok-border bg-ok-bg text-ok" : "border-border bg-surface-muted text-foreground-soft")}>
+                {discountMessage}
+                {price?.discountPercent === 10 && <span> · {t.bookingForm.savingsLabel || "Économie"} {formatMAD(price.discountAmount, locale)}</span>}
               </p>
             )}
 
@@ -714,17 +693,20 @@ export function BookingForm({
                   <span className="font-medium text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="text-foreground-faint">{t.bookingForm.dailyRateHT}</span>
-                  <span className="font-medium text-foreground tnum">{price ? formatMAD(price.dailyPriceHT, locale) : "—"}</span>
+                  <span className="text-foreground-faint">{t.bookingForm.dailyRateTTC}</span>
+                  <span className="font-medium text-foreground tnum">{price ? formatMAD(price.dailyRate, locale) : "—"}</span>
                 </div>
-                <div className="flex items-center justify-between gap-3 text-[13px]">
-                  <span className="text-foreground-faint">{t.booking.tva} 20%</span>
-                  <span className="font-medium text-foreground-soft tnum">{price ? formatMAD(price.tvaAmount, locale) : "—"}</span>
-                </div>
+                {price?.discountPercent === 10 && (
+                  <div className="flex items-center justify-between gap-3 text-[13px]">
+                    <span className="text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"}</span>
+                    <span className="font-medium text-foreground tnum">-{formatMAD(price.discountAmount, locale)}</span>
+                  </div>
+                )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
                   <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.bookingForm.totalPayOnPickup || t.booking.totalTTC}</span>
-                  <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.totalTTC, locale) : "—"}</span>
+                  <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.total, locale) : "—"}</span>
                 </div>
+                <p className="text-[11px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
                 <div className="rounded-lg bg-white px-3 py-2">
                   <p className="text-xs leading-5 text-foreground-soft">
                     {fill(t.bookingForm.depositDetailed || "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule", { price: price ? formatMAD(price.depositAmount, locale) : "600 MAD" })}
@@ -789,22 +771,18 @@ export function BookingForm({
             {price ? (
               <div className="px-5 py-4">
                 <dl className="space-y-2.5 text-[13px]">
+
                   <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-soft">{t.booking.vehicle} · {price.days} {price.days > 1 ? t.booking.days : t.booking.day}</dt>
-                    <dd className="font-medium text-foreground tnum">{formatMAD(price.subtotalHT, locale)}</dd>
+                    <dt className="text-[12px] text-foreground-faint">{t.bookingForm.dailyRateTTC}</dt>
+                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyRate, locale)} {t.common.jul}</dd>
                   </div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-[12px] text-foreground-faint">{t.bookingForm.dailyRateHT}</dt>
-                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyPriceHT, locale)} {t.common.jul}</dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-foreground-faint">{t.booking.tva} 20%</dt>
-                    <dd className="font-medium text-foreground-soft tnum">{formatMAD(price.tvaAmount, locale)}</dd>
-                  </div>
+
+                  {price.discountPercent === 10 && <div className="flex items-baseline justify-between gap-3"><dt className="text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"}</dt><dd className="font-medium text-foreground tnum">-{formatMAD(price.discountAmount, locale)}</dd></div>}
                   <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
                     <dt className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.bookingForm.totalPayOnPickup || t.booking.totalTTC}</dt>
-                    <dd className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(price.totalTTC, locale)}</dd>
+                    <dd className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(price.total, locale)}</dd>
                   </div>
+                  <p className="text-[11px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
                   <div className="rounded-lg bg-surface-muted px-3 py-2">
                     <p className="text-xs leading-5 text-foreground-soft">
                       {fill(t.bookingForm.depositDetailed || "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule", { price: formatMAD(price.depositAmount, locale) })}
