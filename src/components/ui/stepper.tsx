@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
  *  3. AUCUNE couleur n'est écrite ici. Ce composant pose la structure,
  *     les tailles, les cibles tactiles (≥ 44 px) et des noms d'états
  *     (`arc-step-dot--active/--done/--todo`, `arc-step-track--*`,
- *     `arc-step-label--active`) ; la palette lime de l'indicateur vit
- *     dans `globals.css` avec ses jetons (`--accent-lime` et dérivés).
+ *     `arc-step-label--active`) ; la palette de l'indicateur (cercles
+ *     noirs et coche / numéro en `--accent-lime`) vit dans `globals.css`.
  *     Ni la navigation, ni `aria-current="step"`, ni l'ordre des pas ne
  *     dépendent de ces couleurs.
  */
