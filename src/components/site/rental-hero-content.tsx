@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { ArrowRight, Check, MapPin } from "lucide-react";
+import { useRef } from "react";
 import type { MouseEvent } from "react";
 import { useI18n } from "./i18n-provider";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
@@ -33,16 +34,20 @@ export function RentalHeroContent({ firstSlide, familySlide, inactive, onReserve
    * visuel 03, c'est le bloc hero-cs__upper qui porte le trait. */
   const lineKey = firstSlide ? "hero-line-1" : familySlide ? "hero-line-2" : "hero-line-1-2";
 
+  /* Ref sur le dernier span (dernière ligne) du titre, pour mesurer
+   * sa largeur et placer la marche juste après la fin du texte. */
+  const titleRef = useRef<HTMLSpanElement>(null);
+
   return <div className={`hero-slider__content hero-slider__layer${slideClass} relative z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12`} data-active={inactive ? "false" : "true"} inert={inactive}>
     <h1 className="hero-slider__title font-display tracking-display relative">
       {familySlide ? <>
         <span>{familyCopy.title}</span>
-        <span className="rental-hero__accent">{familyCopy.titleAccent}</span>
+        <span ref={titleRef} className="rental-hero__accent" style={{ display: "inline-block" }}>{familyCopy.titleAccent}</span>
       </> : firstSlide ? <>
-        <span>{t.hero.subtitle.slice(0, splitAt)}</span>{" "}<span className="rental-hero__accent">{t.hero.subtitle.slice(splitAt).trimStart()}</span>
+        <span>{t.hero.subtitle.slice(0, splitAt)}</span>{" "}<span ref={titleRef} className="rental-hero__accent" style={{ display: "inline-block" }}>{t.hero.subtitle.slice(splitAt).trimStart()}</span>
       </> : t.hero.subtitle}
-        {/* Trait rouge animé : ancré 14 px sous le bloc-titre, hors flux. */}
-        <HeroLine restartKey={lineKey} />
+        {/* Trait rouge animé : ancré 8 px sous la dernière ligne du titre, hors flux. */}
+        <HeroLine restartKey={lineKey} titleRef={titleRef} />
       </h1>
     <div className="hero-slider__lower">
       {firstSlide && <p className="hero-slider__sub rental-hero__legacy-sub">{t.hero.sliderSub}</p>}

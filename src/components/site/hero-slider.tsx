@@ -5,6 +5,7 @@ import { preload } from "react-dom";
 import {
   useCallback,
   useEffect,
+  useRef,
   useState,
   type MouseEvent as ReactMouseEvent,
 } from "react";
@@ -175,6 +176,10 @@ export function HeroSlider() {
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const firstSlide = index === 0;
 
+  /* Ref sur le dernier span (dernière ligne) du titre de la slide 3,
+   * pour mesurer sa largeur et placer la marche juste après la fin du texte. */
+  const csTitleRef = useRef<HTMLSpanElement>(null);
+
   /* Le trait du héros se met en pause avec le carrousel (survol, appui
    * clavier, onglet masqué) en plus de l'état d'activité de la slide. */
   const linePaused = paused || tabHidden;
@@ -298,11 +303,12 @@ export function HeroSlider() {
           <Eyebrow tone="dark" className="hero-cs__kicker">{cs.kicker}</Eyebrow>
           <p className="hero-slider__title hero-cs__title font-display tracking-display">
             <span>{cs.title}</span>
-            <span className="hero-cs__accent">{cs.titleAccent}</span>
+            <span ref={csTitleRef} className="hero-cs__accent" style={{ display: "inline-block" }}>{cs.titleAccent}</span>
           </p>
-          {/* Trait rouge animé : ancré 14 px sous le bloc-titre (label "Nouveauté" inclus), hors flux. */}
+          {/* Trait rouge animé : ancré 8 px sous la dernière ligne du titre (label "Nouveauté" inclus), hors flux. */}
           <HeroLine
             restartKey={comingSoon ? "hero-line-3-active" : "hero-line-3-inactive"}
+            titleRef={csTitleRef}
           />
         </div>
         <div className="hero-slider__lower">
