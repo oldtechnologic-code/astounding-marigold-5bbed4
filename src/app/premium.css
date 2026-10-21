@@ -279,6 +279,10 @@ p {
    (texte encre 16 px / 500) posée dans la pilule sombre, avec 6 px de
    retrait vertical pour que les deux formes se lisent séparément.
    Hauteur du bouton ≈ 50 px, donc au-dessus du plancher tactile 44 px. */
+/* --- Réserver : tout l'espace restant, en PILULE DORÉE -------------
+   La pilule d'action du système (dégradé champagne --gold-light →
+   --gold, texte noir, ombre douce dorée) posée dans la pilule sombre :
+   même matière que les autres actions principales du site. */
 .mbp__cta {
   position: relative;
   z-index: 1;
@@ -294,15 +298,34 @@ p {
   margin-inline-end: 6px;
   padding-block: 0;
   padding-inline: 18px 14px;
+  border: 1px solid rgba(169, 136, 70, 0.3);
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: var(--text-strong, #0A0A0A);
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+  color: var(--on-gold);
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition:
+    background-image 0.2s ease,
+    box-shadow 0.2s ease;
 }
-.mbp__cta:active { background: #ededed; }
+.mbp__cta:active {
+  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
+}
 @media (hover: hover) and (pointer: fine) {
-  .mbp__cta:hover { background: #f2f2f2; }
+  .mbp__cta:hover {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+    );
+    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
+  }
+}
+.mbp__cta:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 2px;
 }
 .mbp__cta-text {
   display: flex;
@@ -317,17 +340,17 @@ p {
   font-size: var(--fs-12);
   font-weight: 500;
   line-height: 1.2;
-  color: var(--text-muted-on-light, #646462);
+  color: var(--on-gold);
   max-inline-size: 100%;
   /* Sur écran étroit (360 px) le prix passe sur deux lignes plutôt que
      d'être tronqué — toutes les valeurs typographiques restent intactes. */
 }
 .mbp__cta-label {
   font-size: var(--fs-16);
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.15;
-  color: var(--text-strong, #0A0A0A);
+  color: var(--on-gold);
 }
 .mbp__cta-arrow { flex: none; color: var(--text-strong, #0A0A0A); }
 /* Focus visible : 2 px, décalé de 2 px. L'offset est négatif ici (la
