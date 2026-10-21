@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Fragment,
   memo,
   useCallback,
   useEffect,
@@ -19,39 +20,45 @@ import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import { formatNumber } from "@/lib/format";
+import { formatMAD } from "@/lib/format";
+import { PriceTag } from "@/components/site/price-tag";
 import type { PublicVehicle } from "@/lib/types";
 
 /* ============================================================
-   CARROUSEL « NOTRE FLOTTE » À FOCUS CENTRAL
+   « NOTRE SÉLECTION » — rail de CARTES PRODUIT
    ------------------------------------------------------------
-   Le véhicule actif est au centre, en grand ; ses voisins sont
-   réduits, estompés, à moitié visibles. PRÉSENTATION ET
-   INTERACTIONS SEULEMENT : les données des véhicules, les prix,
-   les traductions et la destination du bouton « Réserver »
-   (`/vehicules/[slug]`, la fiche du véhicule) sont inchangés.
+   Chaque carte est une carte produit complète et de MÊME taille :
+   photo 4/3 en haut (badge de catégorie seul dessus), puis un pied
+   blanc — titre display, caractéristiques sur une ligne, prix
+   (`PriceTag`, même étiquette que la page résultats) à gauche et
+   « Réserver » doré compact à droite. Toute la carte mène à la
+   fiche du véhicule (lien étiré) ; le bouton garde sa propre
+   action. Aucun prix ni bloc d'infos sous la piste.
 
-   · piste : défilement horizontal NATIF + scroll-snap (le geste
-     reste la commande première, aucun carrousel JS) ;
-   · état : la slide la plus proche du centre reçoit
-     `data-state="active|near|far"` — le défilement fait foi,
-     jamais un compteur parallèle ;
-   · position de départ : INITIAL_INDEX (2e véhicule), posée AVANT
-     le premier rendu visible (useLayoutEffect) ;
-   · commandes : DEUX flèches rondes dans l'en-tête de piste (au bout
-     de la rangée du libellé, à droite en LTR / à gauche en RTL) et,
-     sous la ligne prix + « Réserver », une PROGRESSION « 02 —— 07 »
-     dont le segment suit le défilement en temps réel. Le carrousel
-     n'est pas infini : les flèches sont désactivées aux extrémités ;
-   · RTL : sens de défilement, flèches et progression inversés.
+   PRÉSENTATION ET INTERACTIONS SEULEMENT : les données des
+   véhicules, les prix, les traductions et la destination du
+   bouton « Réserver » (`/vehicules/[slug]`, la fiche du véhicule)
+   sont inchangés.
 
-   Aucun `scrollIntoView` ici : il ferait défiler la page
-   verticalement et déplacerait le focus. Tout se joue en
-   `scrollTo` / `scrollBy` sur la piste seule.
+   · piste : défilement horizontal NATIF + scroll-snap
+     (`x mandatory`, `align: start`) — le geste reste la commande
+     première, aucun carrousel JS ;
+   · état : la slide la plus proche de l'amorce de la piste est
+     l'active — le défilement fait foi, jamais un compteur
+     parallèle ;
+   · commandes : DEUX flèches rondes dans l'en-tête (visibles à
+     partir de 768 px, au bout de la rangée du titre, à droite en
+     LTR / à gauche en RTL) ; sur mobile, un indicateur discret
+     sous la piste (trait gris + segment, compteur « 02 / 07 »).
+     Le rail n'est pas infini : les flèches sont désactivées aux
+     extrémités ;
+   · RTL : sens de défilement, flèches et indicateur inversés.
+
+   `scrollIntoView` est volontairement cantonné à
+   `{ inline: "start", block: "nearest" }` : la piste seule défile
+   horizontalement, la page ne bouge pas et le focus ne se
+   déplace pas.
    ============================================================ */
-
-/** Slide centrée au chargement (index base 0). Bornée à la dernière. */
-export const INITIAL_INDEX = 1;
 
 /**
  * `useLayoutEffect` côté client : le positionnement initial se fait AVANT
@@ -61,33 +68,10 @@ export const INITIAL_INDEX = 1;
  */
 const useBeforeFirstPaint = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
-/* Cadrage d'une photo de flotte dans la fenêtre portrait 3:4 de la slide.
- *  Champ « focal » : `'x% y%'`, appliqué tel quel en `object-position` — le
- *  cadrage est recalculé par le navigateur à chaque largeur, aucun calcul ici.
- *
- *  Clé « Marque Modèle » normalisée (minuscules, espaces multiples réduits,
- *  accents retirés) : les libellés de la base portent des espaces parasites
- *  (« PEUGEOT  208 », « Tucson  ») qu'une comparaison stricte manquerait.
- *
- *  Valeurs réglées sur les PHOTOS RÉELLES de la flotte (clichés paysage,
- *  1536×1024 / 1448×1086) : une photo paysage dans une fenêtre 3:4 est
- *  rognée en LARGEUR (~45 % visible au mobile), jamais en hauteur — seul x%
- *  déplace donc réellement le cadrage (y% cale l'horizon). Chaque valeur
- *  garde l'AVANT DU VÉHICULE entier, centré, avec de l'air autour :
- *    · 34-40 % : véhicule en trois-quarts avant ouvert sur la gauche ;
- *    · 62 %     : avant droit (Peugeot 208) ramené au centre de la fenêtre.
- *
- *  Deux cas à connaître (détaillés dans
- *  docs/carrousel-focus-retouches/RAPPORT.md) :
- *    · Peugeot 208 : DEUX clichés cohabitent (une face avant, un trois-quarts
- *      plus serré) — 62 % 55 % garde l'avant ET la plaque entiers sur les deux ;
- *    · Peugeot 308 : le cliché de la flotte est un PROFIL COMPLET, de bout en
- *      bout ; en fenêtre 3:4 aucun cadrage ne peut le montrer entier sans
- *      écraser l'image. 34 % 55 % montre la moitié avant (roue et capot) —
- *      un cliché de trois-quarts serait nécessaire pour un cadrage idéal.
- *
- *  Repli : 50 % 62 % (centre, un peu bas) pour un véhicule absent de la table.
- */
+/* Cadrage d'une photo de flotte — réglages conservés pour les
+   sections voisines (la roue showroom les réutilise). Les cartes
+   de CE rail utilisent, elles, le cadrage fixe « center 60 % »
+   demandé par la refonte produit. */
 const OBJECT_POSITION: Record<string, string> = {
   "hyundai tucson": "38% 58%",
   "peugeot 308": "34% 55%",
@@ -110,6 +94,9 @@ export function objectPositionFor(vehicle: PublicVehicle): string {
   return OBJECT_POSITION[focalKey(vehicle.brand, vehicle.model)] ?? DEFAULT_OBJECT_POSITION;
 }
 
+/** Cadrage des cartes produit : la voiture entièrement visible. */
+const CARD_OBJECT_POSITION = "center 60%";
+
 function pad(value: number): string {
   return String(value).padStart(2, "0");
 }
@@ -122,17 +109,10 @@ function prefersReducedMotion(): boolean {
   );
 }
 
-type SlideState = "active" | "near" | "far";
-
-function stateOf(index: number, active: number): SlideState {
-  if (index === active) return "active";
-  return Math.abs(index - active) === 1 ? "near" : "far";
-}
-
 /* Libellés ARIA programmatiques (« 2 sur 7 », « Véhicule 2 sur 7 ») :
    comme le carrousel de témoignages (testimonials-carousel.tsx), ce sont
    des nombres et des rôles, pas du contenu éditorial. `vehicleNOf`
-   (a11y) est la seule clé ajoutée pour la progression : elle porte
+   (a11y) est la seule clé ajoutée pour l'indicateur : elle porte
    l'annonce traduite du numéro courant, FR / AR / EN. */
 function slideLabel(t: Dictionary, index: number, total: number): string {
   return fill(t.a11y.slideN, { n: index + 1, total });
@@ -182,38 +162,28 @@ const FleetSlide = memo(function FleetSlide({
   vehicle,
   index,
   total,
-  state,
   priority,
-  onCenter,
 }: {
   vehicle: PublicVehicle;
   index: number;
   total: number;
-  state: SlideState;
-  /** `fetchpriority="high"` + préchargement : la slide de l'affichage principal. */
+  /** `fetchpriority="high"` + préchargement : les premières cartes visibles. */
   priority: boolean;
-  onCenter: (index: number) => void;
 }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
   const [failed, setFailed] = useState(false);
-  const isActive = state === "active";
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
+  const name = `${vehicle.brand} ${vehicle.model}`;
   const hasPhoto = !!vehicle.imageUrl && !failed;
   const specs = buildVehicleSpecs(vehicle, labels);
 
   return (
     <article
       className="fleet-slide"
-      data-state={state}
       role="group"
       aria-roledescription={t.a11y.slide}
       aria-label={slideLabel(t, index, total)}
-      onClick={() => {
-        /* Toucher une slide voisine la ramène au centre — sans ouvrir
-           de lien (le seul lien cliquable d'une voisine est masqué). */
-        if (!isActive) onCenter(index);
-      }}
     >
       <div className="fleet-slide__media">
         {hasPhoto ? (
@@ -221,16 +191,18 @@ const FleetSlide = memo(function FleetSlide({
             src={vehicle.imageUrl!}
             alt={vehicleAlt(vehicle, locale)}
             width={480}
-            height={640}
-            sizes="(max-width: 899px) 58vw, 380px"
+            height={360}
+            sizes="(max-width: 767px) 84vw, 360px"
             quality={74}
-            /* Les trois premières slides sont à l'écran au chargement
-               (la 1re en voisine) : eager ; la 2e porte l'affichage
-               principal (fetchpriority high). Le reste en lazy. */
-            loading={index < 3 ? "eager" : "lazy"}
+            /* Les deux premières cartes sont à l'écran au chargement :
+               eager ; la première porte l'affichage principal
+               (fetchpriority high). Le reste en lazy. */
+            loading={index < 2 ? "eager" : "lazy"}
             priority={priority}
             fetchPriority={priority ? "high" : undefined}
-            style={{ objectPosition: objectPositionFor(vehicle) }}
+            /* Cadrage fixe de la refonte produit : la voiture entièrement
+               visible, horizon un peu bas. */
+            style={{ objectPosition: CARD_OBJECT_POSITION }}
             className="fleet-slide__img"
             onError={() => setFailed(true)}
           />
@@ -241,32 +213,65 @@ const FleetSlide = memo(function FleetSlide({
             className="absolute inset-0 h-full w-full"
           />
         )}
-        {/* Dégradé de lisibilité : noir 55 % → transparent, sur 55 % de la hauteur. */}
-        <span className="fleet-slide__scrim" aria-hidden="true" />
-        {/* Toute la photo reste cliquable vers la fiche (comportement des
-            cartes actuel) — mais JAMAIS un arrêt de tabulation de plus :
-            le libellé accessible vit sur le bouton « Réserver ». Hors
-            slide active : inerte (pointer-events: none). */}
-        <Link className="fleet-slide__hit" href={href} tabIndex={-1} aria-hidden="true" />
-        <div className="fleet-slide__caption">
+        {/* Badge de catégorie — SEUL élément sur la photo (haut à
+            gauche), même matière que les badges de la page flotte. */}
+        <span className="fleet-card__status fleet-slide__cat">
+          {labels.category(vehicle.category.name)}
+        </span>
+        {/* Lien étiré : toute la carte mène à la fiche, un seul arrêt de
+            tabulation ; le bouton « Réserver » passe au-dessus (z-index)
+            et garde sa propre action. */}
+        <Link
+          className="fleet-slide__hit"
+          href={href}
+          aria-label={`${name} — ${formatMAD(vehicle.category.basePriceDay, locale)} ${t.home.fleetCardPerDay}`}
+        />
+      </div>
+
+      <div className="fleet-slide__body">
+        {/* Marque en gris, taille réduite, même ligne ; modèle en display. */}
+        <h3 className="fleet-slide__name">
           <span className="fleet-slide__brand">{vehicle.brand}</span>
           <span className="fleet-slide__model">{vehicle.model}</span>
-        </div>
+        </h3>
+
+        {/* Caractéristiques : UNE seule ligne, petites icônes, points de
+            séparation ; tronqué proprement si la ligne déborde. */}
         {specs.length > 0 ? (
-          <ul className="fleet-slide__card-specs" lang={labels.lang} aria-label={t.a11y.specs}>
-            {specs.map(({ key, Icon, label }) => (
-              <li key={key} className="fleet-slide__card-spec-pill">
-                <Icon
-                  className="fleet-slide__card-spec-icon"
-                  size={11}
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-                <span className="fleet-slide__card-spec-label">{label}</span>
-              </li>
+          <p className="fleet-slide__specs" lang={labels.lang} aria-label={t.a11y.specs}>
+            {specs.map(({ key, Icon, label }, i) => (
+              <Fragment key={key}>
+                {i > 0 ? (
+                  <span className="fleet-slide__spec-sep" aria-hidden="true">
+                    ·
+                  </span>
+                ) : null}
+                <span className="fleet-slide__spec">
+                  <Icon
+                    className="fleet-slide__spec-icon"
+                    size={14}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                  />
+                  <span className="fleet-slide__spec-label">{label}</span>
+                </span>
+              </Fragment>
             ))}
-          </ul>
+          </p>
         ) : null}
+
+        {/* Prix (étiquette partagée avec la page résultats) à gauche,
+            « Réserver » doré compact à droite. */}
+        <div className="fleet-slide__buy">
+          <PriceTag amount={vehicle.category.basePriceDay} />
+          <Link
+            className="fleet-slide__cta btn-primary"
+            href={href}
+            aria-label={`${t.common.reserve} — ${name}`}
+          >
+            {isVehicleBookable(vehicle.status) ? t.common.reserve : t.common.seeDetails}
+          </Link>
+        </div>
       </div>
     </article>
   );
@@ -280,10 +285,11 @@ export interface FleetHeadProps {
 }
 
 /**
- * En-tête de la section « Notre flotte » : étiquette, puis une rangée
+ * En-tête de la section « Notre sélection » : étiquette, puis une rangée
  * « H2 · commandes » (les flèches, s'il y en a, sont à droite — à gauche en
- * RTL — centrées sur le titre), puis le sous-titre. Les marges sont posées
- * dans fleet-focus.css (`.fleet-head`).
+ * RTL — centrées sur le titre), puis le sous-titre (masqué sur mobile :
+ * redondant avec les cartes). Les marges sont posées dans fleet-focus.css
+ * (`.fleet-head`).
  */
 export function FleetHead({ eyebrow, title, description, nav }: FleetHeadProps & { nav?: ReactNode }) {
   return (
@@ -305,11 +311,10 @@ export function FleetFocusCarousel({
   vehicles: PublicVehicle[];
   head: FleetHeadProps;
 }) {
-  const { t, dir, locale } = useI18n();
-  const labels = specLabels(locale);
+  const { t, dir } = useI18n();
   const trackRef = useRef<HTMLDivElement | null>(null);
-  /** Segment de la ligne de progression : peint DIRECTEMENT (style), hors
-   *  rendu React, pour suivre le défilement frame par frame. */
+  /** Segment de l'indicateur : peint DIRECTEMENT (style), hors rendu
+   *  React, pour suivre le défilement frame par frame. */
   const progressRef = useRef<HTMLSpanElement | null>(null);
   const [active, setActive] = useState(0);
   /** Positionnement initial fait (avant : piste masquée, aucun saut visible). */
@@ -318,18 +323,21 @@ export function FleetFocusCarousel({
   const bootstrapped = useRef(false);
   const count = vehicles.length;
 
-  /** Index de la slide la plus proche du centre de la piste — mesuré sur
-   *  les rectangles, donc juste en LTR comme en RTL. */
+  /** Index de la slide la plus proche de l'AMORCE de la piste — mesuré
+   *  sur les rectangles, donc juste en LTR comme en RTL (le bord suivi
+   *  s'inverse avec la direction). */
   const nearestIndex = useCallback((): number => {
     const track = trackRef.current;
     if (!track || track.children.length === 0) return 0;
+    const rtl = getComputedStyle(track).direction === "rtl";
     const rect = track.getBoundingClientRect();
-    const center = rect.left + rect.width / 2;
     let best = 0;
     let bestDelta = Number.POSITIVE_INFINITY;
     Array.prototype.forEach.call(track.children, (child: HTMLElement, index: number) => {
       const childRect = child.getBoundingClientRect();
-      const delta = Math.abs(childRect.left + childRect.width / 2 - center);
+      const delta = rtl
+        ? Math.abs(childRect.right - rect.right)
+        : Math.abs(childRect.left - rect.left);
       if (delta < bestDelta) {
         bestDelta = delta;
         best = index;
@@ -339,51 +347,30 @@ export function FleetFocusCarousel({
   }, []);
 
   /**
-   * Amène la slide `index` au centre de la piste — défilement STRICTEMENT
-   * horizontal, confiné à la piste.
-   *
-   * LTR : la formule attendue, `offsetLeft` recentré. RTL : `scrollLeft`
-   * y est orienté à l'inverse (0 à droite, négatif vers la gauche) et
-   * `offsetLeft` seul donnerait le mauvais signe — le décalage est alors
-   * mesuré sur les rectangles et joué en `scrollBy`.
+   * Amène la slide `index` à l'amorce de la piste — défilement STRICTEMENT
+   * horizontal (le navigateur gère lui-même le sens de lecture, LTR comme
+   * RTL : `inline: "start"` suit la direction).
    */
-  const centerOn = useCallback(
-    (index: number, behavior: ScrollBehavior = "smooth") => {
-      const track = trackRef.current;
-      if (!track) return;
-      const slide = track.children[index] as HTMLElement | undefined;
-      if (!slide) return;
-      const motion: ScrollBehavior = prefersReducedMotion() ? "auto" : behavior;
-      const rtl = getComputedStyle(track).direction === "rtl";
-      if (rtl) {
-        const trackRect = track.getBoundingClientRect();
-        const slideRect = slide.getBoundingClientRect();
-        const delta =
-          slideRect.left + slideRect.width / 2 - (trackRect.left + trackRect.width / 2);
-        if (Math.abs(delta) < 0.5) return;
-        track.scrollBy({ left: delta, behavior: motion });
-        return;
-      }
-      track.scrollTo({
-        left: slide.offsetLeft - (track.clientWidth - slide.offsetWidth) / 2,
-        behavior: motion,
-      });
-    },
-    [],
-  );
+  const bringToEdge = useCallback((index: number, behavior: ScrollBehavior = "smooth") => {
+    const track = trackRef.current;
+    if (!track) return;
+    const slide = track.children[index] as HTMLElement | undefined;
+    if (!slide) return;
+    const motion: ScrollBehavior = prefersReducedMotion() ? "auto" : behavior;
+    slide.scrollIntoView({ inline: "start", block: "nearest", behavior: motion });
+  }, []);
 
   /**
-   * Ligne de progression — TEMPS RÉEL : la position du segment est lue sur
+   * Indicateur — TEMPS RÉEL : la position du segment est lue sur
    * `scrollLeft` (jamais sur un compteur parallèle) et posée directement
    * dans le style, sans rendu React ni transition à rattraper. Le segment
    * vaut `100 / n` % de la piste (largeur posée en JSX depuis les DONNÉES)
-   * et se translate de `(n - 1) × 100 %` de SA propre largeur au maximum :
-   * il part du bord d'amorce et s'arrête exactement au bord final.
+   * et se translate de `(n - 1) × 100 %` de SA propre largeur au maximum.
    *
    * LTR : `scrollLeft` va de 0 à `scrollWidth - clientWidth`. RTL : il est
    * négatif (0 à droite) — la valeur absolue donne la même distance depuis
    * l'amorce, et le segment, ancré en `inset-inline-start`, se remplit de
-   * droite à gauche. Le carrousel ne boucle pas : aucun ressaut possible.
+   * droite à gauche. Le rail ne boucle pas : aucun ressaut possible.
    */
   const paintProgress = useCallback(() => {
     const track = trackRef.current;
@@ -400,23 +387,24 @@ export function FleetFocusCarousel({
     segment.style.transform = `translateX(${sign * ratio * (total - 1) * 100}%)`;
   }, []);
 
-  /** Position initiale : INITIAL_INDEX (borné), posé AVANT le premier
-   *  rendu visible ; ensuite (changement de langue, de flotte) on garde
-   *  la slide active centrée, sans jamais revenir au départ. */
+  /** Position initiale : la PREMIÈRE carte à l'amorce (comportement rail
+   *  produit), posée AVANT le premier rendu visible ; ensuite (changement
+   *  de langue, de flotte) on garde la carte active à l'amorce, sans
+   *  jamais revenir au départ. */
   useBeforeFirstPaint(() => {
     const track = trackRef.current;
     if (!track || count === 0) return;
     const wanted = bootstrapped.current
       ? activeRef.current
-      : Math.min(INITIAL_INDEX, Math.max(count - 1, 0));
+      : Math.min(0, Math.max(count - 1, 0));
     const target = Math.min(Math.max(wanted, 0), count - 1);
-    centerOn(target, "instant");
+    bringToEdge(target, "instant");
     paintProgress();
     activeRef.current = target;
     setActive(target);
     bootstrapped.current = true;
     setReady(true);
-  }, [count, dir, centerOn, paintProgress]);
+  }, [count, dir, bringToEdge, paintProgress]);
 
   /** La piste fait foi : suivi passif du défilement, un calcul par frame. */
   useEffect(() => {
@@ -427,8 +415,8 @@ export function FleetFocusCarousel({
       if (frame) return;
       frame = window.requestAnimationFrame(() => {
         frame = 0;
-        /* La progression suit le doigt : elle est repeinte à CHAQUE frame
-           de défilement, y compris quand l'index actif ne change pas. */
+        /* L'indicateur suit le doigt : repeinté à CHAQUE frame de
+           défilement, y compris quand l'index actif ne change pas. */
         paintProgress();
         const index = nearestIndex();
         if (index !== activeRef.current) {
@@ -444,7 +432,7 @@ export function FleetFocusCarousel({
     };
   }, [nearestIndex, count, paintProgress]);
 
-  /** Redimensionnement, rotation : la slide active reste centrée.
+  /** Redimensionnement, rotation : la carte active reste à l'amorce.
    *  (Événements de FENÊTRE, délibérément : un ResizeObserver se
    *  déclencherait aussi sur un simple changement de hauteur — chargement
    *  d'une police, apparition d'un texte — et viendrait tirailler un
@@ -453,17 +441,18 @@ export function FleetFocusCarousel({
     let frame = 0;
     const recenter = () => {
       /* Index d'AVANT le redimensionnement : le navigateur conserve un
-         scrollLeft qui, dans la nouvelle géométrie, ne centre plus la même
-         slide — et il émet un événement de défilement sur cette position
-         héritée. On laisse donc passer la frame (position + événement
-         réglés), puis on réaffirme l'index voulu et on le recentre. */
+         scrollLeft qui, dans la nouvelle géométrie, ne tient plus la même
+         carte à l'amorce — et il émet un événement de défilement sur cette
+         position héritée. On laisse donc passer la frame (position +
+         événement réglés), puis on réaffirme l'index voulu et on le
+         ramène à l'amorce. */
       const target = activeRef.current;
       if (frame) window.cancelAnimationFrame(frame);
       frame = window.requestAnimationFrame(() => {
         frame = 0;
         activeRef.current = target;
         setActive(target);
-        centerOn(target, "instant");
+        bringToEdge(target, "instant");
         /* Nouvelle géométrie : la piste et son `scrollLeft` viennent de
            changer — le segment est repeint sur-le-champ. */
         paintProgress();
@@ -476,14 +465,14 @@ export function FleetFocusCarousel({
       window.removeEventListener("resize", recenter);
       window.removeEventListener("orientationchange", recenter);
     };
-  }, [centerOn, paintProgress]);
+  }, [bringToEdge, paintProgress]);
 
   const step = useCallback(
     (delta: number) => {
       const target = Math.min(Math.max(nearestIndex() + delta, 0), count - 1);
-      centerOn(target);
+      bringToEdge(target);
     },
-    [centerOn, count, nearestIndex],
+    [bringToEdge, count, nearestIndex],
   );
 
   /* Clavier : ← / → suivent le sens de lecture (inversé en RTL),
@@ -491,23 +480,21 @@ export function FleetFocusCarousel({
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") step(dir === "rtl" ? 1 : -1);
     else if (event.key === "ArrowRight") step(dir === "rtl" ? -1 : 1);
-    else if (event.key === "Home") centerOn(0);
-    else if (event.key === "End") centerOn(count - 1);
+    else if (event.key === "Home") bringToEdge(0);
+    else if (event.key === "End") bringToEdge(count - 1);
     else return;
     event.preventDefault();
   };
 
   const atStart = active === 0;
   const atEnd = active === count - 1;
-  const activeVehicle = vehicles[active];
 
   return (
     <div className="fleet-focus">
-      {/* En-tête : titre et DEUX flèches rondes sur la même ligne (flèches à
-          droite en LTR, à gauche en RTL), sous-titre dessous. Le libellé de
-          piste « Nos véhicules » et son filet ne sont plus affichés. Le
-          compteur « 02 / 07 » a quitté l'en-tête : la progression vit sous la
-          ligne prix + « Réserver ». */}
+      {/* En-tête : titre et DEUX flèches rondes sur la même ligne (flèches
+          à droite en LTR, à gauche en RTL), sous-titre dessous. Les
+          flèches sont masquées sur mobile (le swipe suffit) — voir
+          fleet-focus.css. Le compteur « 02 / 07 » vit SOUS la piste. */}
       <Reveal variant="lead">
         <FleetHead
           {...head}
@@ -552,82 +539,45 @@ export function FleetFocusCarousel({
                 vehicle={vehicle}
                 index={index}
                 total={count}
-                state={stateOf(index, active)}
-                priority={index === Math.min(INITIAL_INDEX, Math.max(count - 1, 0))}
-                onCenter={centerOn}
+                priority={index === 0}
               />
             ))}
           </div>
         </div>
       </div>
 
-      {/* Bloc d'infos du véhicule actif — pleine largeur du conteneur de
-          la section (plus limitée à la carte), centré : 3 pastilles de
-          caractéristiques sur une seule ligne, prix à gauche + bouton
-          « Réserver » à droite sur la même ligne, puis la PROGRESSION
-          « 02 —— 07 », 26 px sous cette rangée. */}
-      {activeVehicle ? (
-        <div className="fleet-slide__info">
-          {(() => {
-            const activeSpecs = buildVehicleSpecs(activeVehicle, labels);
-            return activeSpecs.length > 0 ? (
-              <p className="fleet-slide__specs" lang={labels.lang}>
-                {activeSpecs.map(({ key, Icon, label }) => (
-                  <span key={key} className="fleet-slide__spec-pill">
-                    <Icon className="fleet-slide__spec-icon" size={14} strokeWidth={2.2} aria-hidden="true" />
-                    {label}
-                  </span>
-                ))}
-              </p>
-            ) : null;
-          })()}
-          <div className="fleet-slide__buy">
-            <p className="fleet-slide__price">
-              <span className="fleet-slide__price-value tnum">
-                {formatNumber(activeVehicle.category.basePriceDay, locale)}
-              </span>
-              <span className="fleet-slide__price-unit">
-                {t.common.mad} {t.home.fleetCardPerDay}
-              </span>
-            </p>
-            <Link className="fleet-slide__cta" href={`/vehicules/${vehicleSlug(activeVehicle)}`}>
-              {isVehicleBookable(activeVehicle.status) ? t.common.reserve : t.common.seeDetails}
-            </Link>
-          </div>
-          {/* Progression « 02 —— 07 » : la rangée est décorative
-              (aria-hidden sur la ligne et le total) ; seul le numéro
-              courant parle, dans une région aria-live="polite" qui annonce
-              le libellé traduit (« Véhicule 2 sur 7 »). Les deux nombres
-              viennent des DONNÉES (`count` = nombre de véhicules de la
-              flotte reçue), jamais écrits en dur. */}
-          <div className="fleet-progress">
-            <span className="fleet-progress__now" aria-live="polite">
-              <span className="fleet-progress__num tnum" aria-hidden="true" dir="ltr">
-                {pad(Math.min(active + 1, count))}
-              </span>
-              <span className="sr-only">{progressLabel(t, active, count)}</span>
-            </span>
-            <span className="fleet-progress__track" aria-hidden="true">
-              <span
-                className="fleet-progress__segment"
-                ref={progressRef}
-                style={{ width: `${count > 0 ? 100 / count : 100}%` }}
-              />
-            </span>
-            <span
-              className="fleet-progress__num fleet-progress__total tnum"
-              aria-hidden="true"
-              dir="ltr"
-            >
-              {pad(count)}
-            </span>
-          </div>
-        </div>
-      ) : null}
+      {/* Indicateur discret (mobile) : trait fin gris + segment qui suit
+          le défilement, compteur « 02 / 07 » gris 13 px à droite. Le
+          compteur est décoratif (aria-hidden sur les nombres) ; la région
+          `aria-live="polite"` annonce, elle, le libellé traduit
+          (« Véhicule 2 sur 7 »). Les nombres viennent des DONNÉES
+          (`count`), jamais écrits en dur. Masqué dès que les flèches
+          d'en-tête apparaissent (≥ 768 px). */}
+      <div className="fleet-progress">
+        <span className="fleet-progress__track" aria-hidden="true">
+          <span
+            className="fleet-progress__segment"
+            ref={progressRef}
+            style={{ width: `${count > 0 ? 100 / count : 100}%` }}
+          />
+        </span>
+        <span className="fleet-progress__count" aria-live="polite">
+          <span className="fleet-progress__num tnum" dir="ltr" aria-hidden="true">
+            {pad(Math.min(active + 1, count))}
+          </span>
+          <span className="fleet-progress__slash" aria-hidden="true">
+            /
+          </span>
+          <span className="fleet-progress__num fleet-progress__total tnum" dir="ltr" aria-hidden="true">
+            {pad(count)}
+          </span>
+          <span className="sr-only">{progressLabel(t, active, count)}</span>
+        </span>
+      </div>
 
       {/* Annonce discrète du véhicule actif. */}
       <p className="fleet-rail-live" aria-live="polite">
-        {activeVehicle ? `${activeVehicle.brand} ${activeVehicle.model}` : ""}
+        {vehicles[active] ? `${vehicles[active].brand} ${vehicles[active].model}` : ""}
       </p>
     </div>
   );
