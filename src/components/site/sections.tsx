@@ -1411,7 +1411,6 @@ export function TravelAdvisorSection({
           {intentDefs.map((def, index) => {
             const item = t.travelAdvisor.intents[index] ?? {
               title: "",
-              desc: "",
               aria: "",
             };
             const Icon = def.icon;
@@ -1425,13 +1424,16 @@ export function TravelAdvisorSection({
                       <Icon size={15} strokeWidth={1.7} aria-hidden="true" />
                     </span>
                   </span>
-                  <div className="arc-intent__copy">
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
+                  {/* Pied de carte : le titre et la flèche sur UNE seule
+                      ligne, calés en bas — la photographie reste dégagée. */}
+                  <div className="arc-intent__foot">
+                    <div className="arc-intent__copy">
+                      <h3>{item.title}</h3>
+                    </div>
+                    <button type="button" className="arc-intent__go" aria-label={item.aria} onClick={def.action}>
+                      <ArrowRight className="rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
+                    </button>
                   </div>
-                  <button type="button" className="arc-intent__go" aria-label={item.aria} onClick={def.action}>
-                    <ArrowRight className="rtl-flip" size={15} strokeWidth={2} aria-hidden="true" />
-                  </button>
                 </article>
               </Reveal>
             );

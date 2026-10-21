@@ -3007,15 +3007,9 @@
     text-transform: none;
   }
   [dir="rtl"] .arc-intent__copy h3 {
-    font-size: 15.5px;
-    line-height: 1.4;
+    line-height: 1.35;
     font-weight: 500;
     letter-spacing: 0 !important;
-  }
-  [dir="rtl"] .arc-intent__copy p {
-    font-size: 12.5px;
-    line-height: 1.55;
-    font-weight: 500;
   }
   [dir="rtl"] .arc-config__lede {
     font-size: 14px;
@@ -3705,7 +3699,10 @@
   min-width: 0;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 152px;
+  /* Portrait 4/5 : la photographie respire, sur téléphone comme sur
+     grand écran. La hauteur suit la largeur de la colonne — aucune
+     valeur fixe à surcharger par requête média. */
+  aspect-ratio: 4 / 5;
   padding: 0.7rem;
   border-radius: var(--radius-card);
   border: 1px solid rgba(255, 255, 255, 0.18);
@@ -3721,8 +3718,7 @@
    perdante. */
 @media (min-width: 1024px) {
   .arc-intent {
-    min-height: 170px;
-    padding: 0.8rem;
+    padding: 0.9rem;
   }
 }
 /* Photo et voile sont DEUX couches : le zoom du survol ne touche que la
@@ -3735,16 +3731,19 @@
   background-position: center;
   transition: transform 0.65s var(--ease-soft);
 }
+/* Voile réduit au SEUL pied de carte : un dégradé court qui porte le
+   titre blanc. Les deux tiers supérieurs de la photographie restent
+   intacts — aucune retouche de la photo. */
 .arc-intent__shade {
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(16, 12, 13, 0.44) 0%,
-    rgba(16, 12, 13, 0.08) 36%,
-    rgba(16, 12, 13, 0.32) 62%,
-    rgba(16, 12, 13, 0.78) 100%
+    rgba(16, 12, 13, 0) 46%,
+    rgba(16, 12, 13, 0.16) 64%,
+    rgba(16, 12, 13, 0.52) 82%,
+    rgba(16, 12, 13, 0.8) 100%
   );
 }
 .arc-intent__top {
@@ -3763,35 +3762,51 @@
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(6px);
+  box-shadow: 0 1px 8px rgba(16, 12, 13, 0.28);
 }
-/* La colonne de texte laisse la place au bouton-flèche posé au coin. */
+/* Pied de carte : le titre à gauche, la flèche à droite, SUR UNE SEULE
+   ligne. Les deux sont dans le flux — l'alignement vertical est donc
+   exact, quelle que soit la longueur du titre. */
+.arc-intent__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-width: 0;
+}
 .arc-intent__copy {
   display: block;
-  padding-inline-end: 1.95rem;
+  min-width: 0;
 }
 .arc-intent__copy h3 {
-  font: 500 14px/1.22 var(--font-heading, inherit);
+  font: 500 15.5px/1.24 var(--font-heading, inherit);
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
+  text-shadow:
+    0 1px 3px rgba(16, 12, 13, 0.62),
+    0 2px 12px rgba(16, 12, 13, 0.45);
 }
-.arc-intent__copy p {
-  margin-top: 0.25rem;
-  font-size: var(--fs-12);
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.82);
+@media (min-width: 640px) {
+  .arc-intent__copy h3 {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1024px) {
+  .arc-intent__copy h3 {
+    font-size: 17px;
+  }
 }
 .arc-intent__go {
-  position: absolute;
-  inset-inline-end: 0.6rem;
-  inset-block-end: 0.6rem;
   display: grid;
   place-items: center;
+  flex: none;
   width: 27px;
   height: 27px;
   padding: 0;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.42);
   background: rgba(12, 10, 11, 0.18);
+  backdrop-filter: blur(6px);
   color: #fff;
   cursor: pointer;
   transition:

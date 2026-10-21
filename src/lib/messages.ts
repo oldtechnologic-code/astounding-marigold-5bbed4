@@ -341,7 +341,6 @@ export interface Dictionary {
     journeySteps: string[];
     intents: {
       title: string;
-      desc: string;
       aria: string;
     }[];
     configEyebrow: string;
@@ -1347,22 +1346,18 @@ export const fr: Dictionary = {
     intents: [
       {
         title: "J’arrive à Rabat",
-        desc: "Aéroport Rabat-Salé → voiture prête à votre arrivée",
         aria: "Aller à la réservation avec prise en charge à l’Aéroport Rabat-Salé",
       },
       {
         title: "Je découvre Rabat",
-        desc: "Hassan • Oudayas • Agdal • Centre-ville",
         aria: "Aller à la réservation avec prise en charge au centre-ville de Rabat",
       },
       {
         title: "Je pars en escapade",
-        desc: "Salé • Bouznika • Kénitra • Asilah",
         aria: "Aller à la réservation pour une escapade (Salé, Bouznika, Kénitra, Asilah)",
       },
       {
         title: "Je fais un road-trip",
-        desc: "Choisissez votre voiture selon votre trajet",
         aria: "Ouvrir le configurateur « Trouvez votre voiture idéale » pour un road-trip",
       },
     ],
@@ -2463,22 +2458,18 @@ export const ar: Dictionary = {
     intents: [
       {
         title: "سأصل إلى الرباط",
-        desc: "مطار الرباط-سلا ← سيارتكم جاهزة عند وصولكم",
         aria: "الانتقال إلى الحجز مع الاستلام في مطار الرباط-سلا",
       },
       {
         title: "سأستكشف الرباط",
-        desc: "حسان • الأوداية • أكدال • وسط المدينة",
         aria: "الانتقال إلى الحجز مع الاستلام في وسط مدينة الرباط",
       },
       {
         title: "رحلة قصيرة",
-        desc: "سلا • بوزنيقة • القنيطرة • أصيلة",
         aria: "الانتقال إلى الحجز لرحلة قصيرة (سلا، بوزنيقة، القنيطرة، أصيلة)",
       },
       {
         title: "رحلة طويلة عبر الطريق",
-        desc: "اختر سيارتك حسب مسار رحلتك",
         aria: "فتح أداة اختيار السيارة المناسبة لرحلتك",
       },
     ],
