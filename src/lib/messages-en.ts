@@ -323,22 +323,18 @@ export const en: Dictionary = {
     intents: [
       {
         title: "I'm arriving in Rabat",
-        desc: "Rabat-Salé Airport → car ready when you land",
         aria: "Go to booking with pick-up at Rabat-Salé Airport",
       },
       {
         title: "I'm exploring Rabat",
-        desc: "Hassan • Oudayas • Agdal • City centre",
         aria: "Go to booking with pick-up in Rabat city centre",
       },
       {
         title: "I'm going on a getaway",
-        desc: "Salé • Bouznika • Kénitra • Asilah",
         aria: "Go to booking for a getaway (Salé, Bouznika, Kénitra, Asilah)",
       },
       {
         title: "I'm going on a road trip",
-        desc: "Choose your car to suit your route",
         aria: "Open the “Find your ideal car” configurator for a road trip",
       },
     ],
