@@ -100,11 +100,15 @@
        --gold-light  haut du dégradé (extrémité claire) ;
        --gold-dark   contour fin (30 %), anneau de focus, état pressé ;
        --on-gold     texte + flèches SUR doré (noir, 8,5:1 sur --gold,
-                     au-dessus du 7:1 exigé pour le texte). */
+                     au-dessus du 7:1 exigé pour le texte).
+       --gold-line   filet discret (carte de réservation) : même ton
+                     sombre que --gold-dark, sémantique distincte —
+                     un CONTOUR de finition, jamais une action. */
   --gold: #C6A56B;
   --gold-light: #D8BF8A;
   --gold-dark: #A98846;
   --on-gold: #0a0a0a;
+  --gold-line: #A98846;
 
   /* --- Lime du stepper — ENTRÉE DE THÈME UNIQUEMENT ---
      Alias Tailwind (`bg-accent-lime`, `text-accent-lime`,
