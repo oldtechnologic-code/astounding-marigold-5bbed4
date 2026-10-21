@@ -140,14 +140,26 @@
   --hero-line-color: #F82223;
 }
 
-/* Conteneur : placé dans le bloc-titre (position: relative de l'ancêtre),
-   8 px sous sa dernière ligne, sur toute la largeur de l'écran.
-   left: 0 + width: 100vw font entrer le segment haut par le bord gauche
-   de l'écran et faire sortir le segment bas par le bord droit. */
+/* Conteneur : placé dans le bloc d'ancrage (titre sur slides 1 & 3, rangée de
+   boutons sur slide 2), 8 px sous son bas, sur toute la largeur du hero.
+   Le décalage left (-1rem en repli CSS, puis mesuré au pixel près via JS)
+   compense le padding horizontal de .hero-slider__content afin que le trait
+   entre depuis l'extérieur du bord gauche et sorte par le bord droit. */
+.hero-slider__content,
+.hero-slider__title,
+.hero-cs__upper,
+.hero-slider__lower,
+.hero-slider__actions {
+  overflow: visible;
+}
+
 .hero-line {
   position: absolute;
-  left: 0;
+  left: -1rem;
+  right: auto;
   width: 100vw;
+  max-width: none;
+  overflow: visible;
   /* height: auto — le ratio du viewBox dynamique détermine la hauteur. */
   top: calc(100% + 8px);
   z-index: -1;            /* sous tout texte/bouton, au-dessus de l'image de fond */

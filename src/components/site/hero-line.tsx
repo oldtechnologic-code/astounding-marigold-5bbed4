@@ -2,108 +2,182 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 
-/**
- * HeroLine — trait rouge animé du héros (Ahmed Red Cars), sur les 3 slides.
- *
- * Le trait est ancré à la DERNIÈRE ligne du titre de chaque slide (8 px sous
- * son bas) et suit donc le titre, y compris sur la slide 3 où il est plus bas
- * à cause du label « NOUVEAUTÉ · HIVER 2026 ».
- *
- * Géométrie calculée en pixels réels (pas de viewBox fixe 360 × 48) :
- *   W  = largeur de l'écran (le SVG fait 100vw) ;
- *   sx = position de la marche = fin de la dernière ligne du titre + 14 px,
- *        limité à (W − 48) pour qu'il reste toujours un segment bas visible,
- *        fallback 54 px si la mesure est indisponible.
- *   y0 = 2 (segment haut).
- *
- *   Path : M -2 y0 H (sx−4) Q sx y0 (sx−0.5) (y0+4)
- *          L (sx−8.5) (y0+39.5) Q (sx−9) (y0+44.5) (sx−4) (y0+44.5) H (W+2)
- *
- * Épaisseur 2,5 px, stroke-linecap: butt, stroke-linejoin: round,
- * couleur var(--hero-line-color) = #F82223, aucun halo / ombre / dégradé.
- *
- * Animation CSS uniquement, cycle 5 s linéaire (inchangée) :
- *   dessin 0 → 1,5 s, pause 1,5 → 1,9 s, effacement 1,9 → 2,35 s,
- *   invisible 2,35 → 5 s, boucle tant que la slide est active.
- *
- * Redémarrage à chaque changement de slide via `restartKey` (remontage React).
- * Seule la slide active anime ; pause avec le carrousel (survol, focus,
- * onglet masqué) ; figé sous prefers-reduced-motion.
- *
- * Intégration : le SVG se place À L'INTÉRIEUR du conteneur du titre
- * (position: relative), `left: 0`, `width: 100vw`,
- * `top: calc(100% + 8px)`. Il est retiré du flux, ne pousse aucun élément,
- * reste sous le texte (z-index: -1), au-dessus du fond.
- * pointer-events: none, aria-hidden="true".
- */
+export type HeroLineAnchor = "title" | "cta";
 
 interface HeroLineProps {
   /** Clé de redémarrage : change à chaque visuel du carrousel. */
   restartKey: string;
-  /** Ref sur le dernier span (dernière ligne) du titre, pour mesurer sa largeur. */
-  titleRef: React.RefObject<HTMLSpanElement | null>;
+  /** Emplacement du trait : "title" (défaut, slides 1 et 3) ou "cta" (slide 2). */
+  lineAnchor?: HeroLineAnchor;
+  /** Ref sur le dernier span (dernière ligne) du titre, pour mesurer sa fin. */
+  titleRef: React.RefObject<HTMLElement | null>;
+  /** Ref sur le bouton principal ("Réserver"), pour mesurer son bord (mode "cta"). */
+  ctaRef?: React.RefObject<HTMLElement | null>;
+  /** Ref sur le conteneur de la rangée de boutons (mode "cta"). */
+  actionsRef?: React.RefObject<HTMLElement | null>;
+  /** Callback si l'espace sous les boutons est insuffisant (< 22 px) → repli sous le titre. */
+  onFallbackToTitle?: (fallback: boolean) => void;
 }
 
-const Y0 = 2;           // segment haut, à 2 px du haut du viewBox
-const STEP_OFFSET = 14; // marche à 14 px à droite de la fin du texte
-const SEGMENT_GAP = 44; // écart entre les deux segments (y0 → y0 + 44.5 ≈ 46.5)
-const MIN_TAIL = 48;    // le segment bas doit faire au moins 48 px
-const FALLBACK_SX = 54; // position de marche par défaut si mesure indisponible
+const Y0 = 2;                   // segment haut, à 2 px du haut du viewBox
+const TOP_OFFSET = 8;           // 8 px sous le bas de l'ancre (titre ou rangée de boutons)
+const SAFETY_MARGIN = 10;       // 10 px de marge de sécurité au-dessus de la carte de réservation
+const STEP_OFFSET = 14;         // marche à 14 px après le bord du texte / bouton
+const DEFAULT_STEP_HEIGHT = 44; // hauteur normale de la marche
+const MIN_STEP_HEIGHT = 22;     // hauteur minimale de la marche
+const MIN_TAIL = 48;            // segment bas d'au moins 48 px
+const FALLBACK_TITLE_SX = 54;   // marche par défaut sous le titre
+const FALLBACK_CTA_SX = 159;    // marche par défaut après le bouton "Réserver" (sur 360 px)
 
-export function HeroLine({ restartKey, titleRef }: HeroLineProps) {
+export function HeroLine({
+  restartKey,
+  lineAnchor = "title",
+  titleRef,
+  ctaRef,
+  actionsRef,
+  onFallbackToTitle,
+}: HeroLineProps) {
   const svgRef = useRef<SVGSVGElement>(null);
   const [path, setPath] = useState("");
   const [viewBox, setViewBox] = useState("0 0 360 48");
 
   const compute = useCallback(() => {
     const svg = svgRef.current;
-    const span = titleRef.current;
     if (!svg) return;
 
-    // W = largeur de l'écran (le SVG fait 100vw, ancré au bord gauche).
-    const W = window.innerWidth || 360;
+    const hero = svg.closest(".hero-slider") as HTMLElement | null;
+    const parent = svg.parentElement;
+    const heroRect = hero?.getBoundingClientRect();
+    const W = Math.round(heroRect?.width || window.innerWidth || 360);
+    const heroLeft = heroRect?.left ?? 0;
 
-    // sx : position de la marche (fin du dernier ligne du titre + 14 px).
-    let sx = FALLBACK_SX;
-    if (span) {
-      // offsetLeft/offsetWidth sont relatifs au conteneur (h1, position: relative),
-      // donc dans le même repère que le SVG (left: 0).
-      sx = Math.round(span.offsetLeft + span.offsetWidth) + STEP_OFFSET;
+    // Aligne le bord gauche du SVG sur le bord gauche réel du hero (x = 0 de l'écran),
+    // en annulant le padding horizontal (px-4 / sm:px-6 / lg:px-8) du conteneur parent.
+    if (parent) {
+      const parentRect = parent.getBoundingClientRect();
+      svg.style.left = `${Math.round((heroLeft - parentRect.left) * 100) / 100}px`;
+      svg.style.right = "auto";
+      svg.style.width = `${W}px`;
     }
 
-    // Limite : il doit rester un segment bas visible d'au moins MIN_TAIL px.
-    const maxSx = W - MIN_TAIL;
-    if (sx > maxSx) sx = maxSx;
-    if (sx < 0) sx = 0;
+    const isRtl =
+      document.documentElement.dir === "rtl" || Boolean(svg.closest('[dir="rtl"]'));
 
-    const yBottom = Y0 + SEGMENT_GAP; // ≈ 46.5
-    const d = `M -2 ${Y0} H ${sx - 4} Q ${sx} ${Y0} ${sx - 0.5} ${Y0 + 4} L ${sx - 8.5} ${yBottom - 0.5} Q ${sx - 9} ${yBottom} ${sx - 4} ${yBottom} H ${W + 2}`;
+    // Calcul de la hauteur de marche (44 px sous le titre ; adaptative entre 22 et 44 px sous les boutons).
+    let stepHeight = DEFAULT_STEP_HEIGHT;
+    const actionsEl = actionsRef?.current;
+    if (lineAnchor === "cta" && actionsEl) {
+      const bookingEl = document.getElementById("reservation");
+      if (bookingEl) {
+        const actionsRect = actionsEl.getBoundingClientRect();
+        const bookingRect = bookingEl.getBoundingClientRect();
+        // Annule la translation initiale éventuelle de Reveal (translateY) pour mesurer la position finale.
+        let revealOffsetY = 0;
+        const revealEl = bookingEl.closest(".reveal") as HTMLElement | null;
+        if (revealEl) {
+          const tr = getComputedStyle(revealEl).transform;
+          if (tr && tr !== "none") {
+            const match = tr.match(/matrix\([^,]+,[^,]+,[^,]+,[^,]+,[^,]+,\s*([-\d.]+)\)/);
+            if (match) revealOffsetY = parseFloat(match[1]) || 0;
+          }
+        }
+        const bookingTop = bookingRect.top - revealOffsetY;
+        const rawGap = bookingTop - actionsRect.bottom;
+        const availableSpace = rawGap - TOP_OFFSET - SAFETY_MARGIN;
 
+        // Si même à 22 px la ligne ne tient pas sans toucher/passer sous la carte : repli sous le titre.
+        if (rawGap < TOP_OFFSET + MIN_STEP_HEIGHT + 2) {
+          onFallbackToTitle?.(true);
+          return;
+        }
+        onFallbackToTitle?.(false);
+        stepHeight = Math.round(
+          Math.max(MIN_STEP_HEIGHT, Math.min(DEFAULT_STEP_HEIGHT, availableSpace)),
+        );
+      }
+    }
+
+    // Mesure de la position de la marche (sx) en coordonnées réelles du hero.
+    const measureEl = lineAnchor === "cta" ? ctaRef?.current : titleRef.current;
+    const fallbackSx = lineAnchor === "cta" ? FALLBACK_CTA_SX : FALLBACK_TITLE_SX;
+
+    let sx = isRtl ? W - fallbackSx : fallbackSx;
+    if (measureEl) {
+      let rect = measureEl.getBoundingClientRect();
+      // Pour un titre multi-lignes, prend le rect de la dernière ligne de texte si disponible.
+      if (lineAnchor === "title") {
+        const rects = measureEl.getClientRects();
+        if (rects.length > 0) {
+          rect = rects[rects.length - 1];
+        }
+      }
+      if (rect.width > 0) {
+        if (isRtl) {
+          sx = Math.round(rect.left - heroLeft) - STEP_OFFSET;
+        } else {
+          sx = Math.round(rect.right - heroLeft) + STEP_OFFSET;
+        }
+      }
+    }
+
+    // Limite : conserver au moins 48 px de segment bas visible.
+    if (isRtl) {
+      if (sx < MIN_TAIL) sx = MIN_TAIL;
+      if (sx > W) sx = W;
+    } else {
+      const maxSx = W - MIN_TAIL;
+      if (sx > maxSx) sx = maxSx;
+      if (sx < 0) sx = 0;
+    }
+
+    // Même forme : coins arrondis de rayon ≈ 4, diagonale légèrement inclinée proportionnelle à la hauteur.
+    const yBottom = Y0 + stepHeight;
+    const shift = +((9 * stepHeight) / DEFAULT_STEP_HEIGHT).toFixed(2);
+    const diagX = +(shift - 0.5).toFixed(2);
+    const cornerBottomX = +(shift - 5).toFixed(2);
+
+    const d = isRtl
+      ? `M ${W + 2} ${Y0} H ${sx + 4} Q ${sx} ${Y0} ${sx + 0.5} ${Y0 + 4} L ${sx + diagX} ${yBottom - 0.5} Q ${sx + shift} ${yBottom} ${sx + cornerBottomX} ${yBottom} H -2`
+      : `M -2 ${Y0} H ${sx - 4} Q ${sx} ${Y0} ${sx - 0.5} ${Y0 + 4} L ${sx - diagX} ${yBottom - 0.5} Q ${sx - shift} ${yBottom} ${sx - cornerBottomX} ${yBottom} H ${W + 2}`;
+
+    const svgHeight = Math.ceil(yBottom + 4);
     setPath(d);
-    setViewBox(`0 0 ${W} 48`);
-  }, [titleRef]);
+    setViewBox(`0 0 ${W} ${svgHeight}`);
+  }, [lineAnchor, titleRef, ctaRef, actionsRef, onFallbackToTitle]);
 
-  // Première mesure dès le montage (disponibilité du ref + redémarrage à chaque slide).
   useLayoutEffect(() => {
     compute();
   }, [compute, restartKey]);
 
-  // ResizeObserver sur le span mesuré et sur le parent du SVG pour suivre
-  // le redimensionnement et le changement de langue.
   useEffect(() => {
     const ro = new ResizeObserver(compute);
     const span = titleRef.current;
+    const cta = ctaRef?.current;
+    const actions = actionsRef?.current;
     const svg = svgRef.current;
+    const hero = svg?.closest(".hero-slider");
+    const booking = document.getElementById("reservation");
     if (span) ro.observe(span);
+    if (cta) ro.observe(cta);
+    if (actions) ro.observe(actions);
     if (svg?.parentElement) ro.observe(svg.parentElement);
+    if (hero) ro.observe(hero);
+    if (booking) ro.observe(booking);
+
+    const mo = new MutationObserver(compute);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["dir", "lang"],
+    });
+
     window.addEventListener("resize", compute);
     return () => {
       ro.disconnect();
+      mo.disconnect();
       window.removeEventListener("resize", compute);
     };
-  }, [compute, titleRef]);
+  }, [compute, titleRef, ctaRef, actionsRef]);
 
-  // Recalcul à chaque changement de slide.
   useEffect(() => {
     compute();
   }, [compute, restartKey]);
@@ -113,6 +187,7 @@ export function HeroLine({ restartKey, titleRef }: HeroLineProps) {
       key={restartKey}
       ref={svgRef}
       className="hero-line"
+      data-anchor={lineAnchor}
       aria-hidden="true"
       focusable="false"
       viewBox={viewBox}

@@ -23,7 +23,7 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
 import { HeroProgress } from "./hero-progress";
-import { HeroLine } from "./hero-line";
+import { HeroLine, type HeroLineAnchor } from "./hero-line";
 import "./hero-mobile-refinement.css";
 
 /** Temps d'affichage d'un visuel (ms). */
@@ -56,6 +56,7 @@ const SLIDES = [
     src: "/hero-slide-2.webp",
     width: 864,
     height: 1536,
+    lineAnchor: "cta" as HeroLineAnchor,
   },
 ] as const;
 
@@ -79,6 +80,7 @@ const COMING_SOON_SRCSET_MOBILE = [
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
 
 const SLIDE_KEYS = [HERO1_KEY, ...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
+const SLIDE_LINE_ANCHORS: HeroLineAnchor[] = ["title", ...SLIDES.map((slide) => slide.lineAnchor), "title"];
 const SLIDE_COUNT = SLIDE_KEYS.length;
 
 /**
@@ -290,7 +292,14 @@ export function HeroSlider() {
       {/* Visuel 01 : pas de voile global, seulement un dégradé léger hors voiture. */}
       <div className="hero-s1__shade" aria-hidden="true" />
 
-      <RentalHeroContent firstSlide={firstSlide} familySlide={familySlide} inactive={comingSoon} onReserve={scrollToBooking} whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`} />
+      <RentalHeroContent
+        firstSlide={firstSlide}
+        familySlide={familySlide}
+        inactive={comingSoon}
+        lineAnchor={SLIDE_LINE_ANCHORS[index] ?? "title"}
+        onReserve={scrollToBooking}
+        whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
+      />
 
       {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
           texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
@@ -308,6 +317,7 @@ export function HeroSlider() {
           {/* Trait rouge animé : ancré 8 px sous la dernière ligne du titre (label "Nouveauté" inclus), hors flux. */}
           <HeroLine
             restartKey={comingSoon ? "hero-line-3-active" : "hero-line-3-inactive"}
+            lineAnchor={SLIDE_LINE_ANCHORS[COMING_SOON_INDEX] ?? "title"}
             titleRef={csTitleRef}
           />
         </div>
