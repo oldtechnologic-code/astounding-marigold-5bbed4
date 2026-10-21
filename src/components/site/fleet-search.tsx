@@ -33,7 +33,9 @@ import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
 import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
-import { VehicleCardWithPricing } from "@/components/site/vehicle-card";
+import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
+import { formatDateShortMonth, formatPlural } from "@/lib/format";
+import { specLabels } from "@/lib/vehicle-labels";
 import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort } from "@/lib/types";
 
 const VEHICLE_FILTERS = ["all", "economy", "suv", "automatic"] as const;
@@ -659,7 +661,7 @@ export function FleetSearchForm() {
       </form>
 
       {state.kind !== "idle" && (
-        <div ref={resultsRef} className="border-t border-border bg-surface-muted/50 px-4 py-6 sm:px-6" aria-live="polite" aria-busy={state.kind === "loading"}>
+        <div ref={resultsRef} className="booking-results" aria-live="polite" aria-busy={state.kind === "loading"}>
           {state.kind === "loading" && <ResultsSkeleton />}
           {state.kind === "error" && <ResultsError message={state.message} />}
           {state.kind === "done" && (
@@ -694,7 +696,8 @@ function ResultsList({
   onEdit: () => void;
   periodHref: (vehicle: AvailabilityResult["vehicle"]) => string;
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
+  const labels = specLabels(locale);
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<AvailabilitySort>("price_asc");
 
@@ -721,74 +724,94 @@ function ResultsList({
   }, [data.results, category, sort, vehicleFilter]);
 
   const days = data.period.days;
-  const daysLabel = `${days} ${days > 1 ? t.booking.days : t.booking.day}`;
+  const daysLabel = formatPlural(days, locale, t.booking.durationDays);
+  const countLabel = formatPlural(shown.length, locale, t.booking.vehicleCount);
+  const arrow = locale === "ar" ? "←" : "→";
+  const periodLabel = `${formatDateShortMonth(data.period.startDate, locale)} ${arrow} ${formatDateShortMonth(data.period.endDate, locale)}`;
+  const routeLabel = oneWay ? `${data.pickupLocation} ${arrow} ${data.dropoffLocation}` : data.pickupLocation;
 
   return (
     <div>
-      <div className="mb-5 flex items-center gap-2">
-        <h3 className="font-heading text-[18px] font-medium tracking-heading text-foreground sm:text-[20px]">{t.booking.resultsTitle}</h3>
-        <span className="ms-2 inline-flex items-baseline gap-1 text-[12.5px] font-medium text-foreground-soft tnum">
-          <strong className="font-sans text-[16px] font-medium text-foreground">{shown.length}</strong> {t.fleet.results}
-        </span>
+      <div className="booking-results__head">
+        <h3 className="booking-results__title">{t.booking.resultsTitle}</h3>
+        <span className="booking-results__count tnum">{countLabel}</span>
       </div>
 
       {stale && (
-        <p className="mb-4 flex items-start gap-2 rounded-xl border border-amber-border bg-amber-bg px-3.5 py-2.5 text-[12px] font-medium leading-5 text-amber">
+        <p className="mb-3 flex items-start gap-2 rounded-xl border border-amber-border bg-amber-bg px-3.5 py-2.5 text-[12px] font-medium leading-5 text-amber">
           <Search className="mt-px h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />
           {t.booking.staleNotice}
         </p>
       )}
 
-      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-3 rounded-xl bg-white px-4 py-3 ring-1 ring-black/[0.06]">
-        <div className="min-w-0">
-          <p className="flex items-center gap-2 text-[12px] font-medium text-foreground">
-            <CheckCircle2 className="h-4 w-4 text-ok" /> {t.booking.onboarding.confirmed}
-          </p>
-          <p className="mt-1 text-[12px] font-medium text-foreground-soft">
-            <span className="tnum font-medium text-foreground">{formatDay(data.period.startDate)}</span>
-            <span className="mx-1" aria-hidden="true">→</span>
-            <span className="tnum font-medium text-foreground">{formatDay(data.period.endDate)}</span>
-            <span className="mx-1.5 text-border-strong" aria-hidden="true">·</span>
-            <span className="tnum rounded-full bg-ink px-2 py-0.5 text-xs font-medium text-ivory">{daysLabel}</span>
-          </p>
-          <p className="mt-1 text-xs text-foreground-faint truncate">{data.pickupLocation}{oneWay && ` → ${data.dropoffLocation}`}</p>
+      <div className="booking-summary-card">
+        <div className="booking-summary-card__row">
+          <div className="booking-summary-card__meta">
+            <CheckCircle2 size={16} className="shrink-0 text-ok" strokeWidth={2.2} aria-hidden="true" />
+            <span className="booking-summary-card__dates tnum">{periodLabel}</span>
+            <span className="booking-summary-card__days tnum">{daysLabel}</span>
+          </div>
+          <button
+            type="button"
+            onClick={onEdit}
+            title={t.booking.editSearch}
+            className="btn-link booking-summary-card__edit"
+          >
+            <CalendarCheck size={15} strokeWidth={2} aria-hidden="true" />
+            <span>{t.booking.editShort}</span>
+          </button>
         </div>
-        {/* Action secondaire : contour, jamais de second aplat noir. */}
-        <button type="button" onClick={onEdit} className="btn-secondary shrink-0">
-          <CalendarCheck className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-          {t.booking.editSearch}
-        </button>
+        <p className="booking-summary-card__route" aria-label={routeLabel} title={routeLabel}>
+          {routeLabel}
+        </p>
       </div>
 
       {data.results.length > 1 && (
-        <div className="mt-4 flex flex-wrap items-center gap-2.5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.12em] text-foreground-faint">
-            <SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
-            {t.fleet.filters}
-          </span>
-          <Select value={category} onChange={(e) => setCategory(e.target.value)} aria-label={t.fleet.category} className="inline-block min-w-0" selectClassName="h-9 min-w-0 py-0 text-[12.5px] rounded-full">
-            <option value="">{t.fleet.all}</option>
-            {categories.map((c) => (<option key={c} value={c}>{c}</option>))}
+        <div className="booking-filters-row">
+          <Select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            aria-label={t.fleet.category}
+            leadingIcon={<SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} />}
+            selectClassName="booking-filters-row__select"
+          >
+            <option value="">{t.fleet.allCategories}</option>
+            {categories.map((c) => (
+              <option key={c} value={c}>{labels.category(c)}</option>
+            ))}
           </Select>
-          <Select value={sort} onChange={(e) => setSort(e.target.value as AvailabilitySort)} aria-label={t.fleet.sort} className="inline-block min-w-0" selectClassName="h-9 min-w-0 py-0 text-[12.5px] rounded-full">
-            <option value="price_asc">{t.fleet.priceAsc}</option>
-            <option value="price_desc">{t.fleet.priceDesc}</option>
-            <option value="year_desc">{t.fleet.newest}</option>
+          <Select
+            value={sort}
+            onChange={(e) => setSort(e.target.value as AvailabilitySort)}
+            aria-label={t.fleet.sort}
+            selectClassName="booking-filters-row__select"
+          >
+            <option value="price_asc">{t.fleet.sortPriceAsc}</option>
+            <option value="price_desc">{t.fleet.sortPriceDesc}</option>
+            <option value="year_desc">{t.fleet.sortNewest}</option>
           </Select>
         </div>
       )}
 
       {shown.length > 0 ? (
-        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {shown.map((r) => (<AvailabilityResultCard key={r.vehicle.id} result={r} days={days} href={periodHref(r.vehicle)} />))}
+        <ul className="booking-results__grid">
+          {shown.map((r, index) => (
+            <AvailabilityResultCard
+              key={r.vehicle.id}
+              result={r}
+              days={days}
+              href={periodHref(r.vehicle)}
+              priority={index === 0}
+            />
+          ))}
         </ul>
       ) : (
         <div className="mt-4 rounded-2xl border border-dashed border-black/10 bg-white px-6 py-10 text-center">
           <p className="font-heading text-[17px] font-medium text-foreground">{t.booking.resultsEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-foreground-soft">{t.booking.resultsEmptyDesc}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/vehicules" className="inline-flex text-[13.5px] font-medium text-ink hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
-            <Link href="/contact" className="inline-flex text-[13.5px] font-medium text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
+            <Link href="/vehicules" className="inline-flex min-h-11 items-center text-[13.5px] font-medium text-ink hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip ms-1.5 h-4 w-4" /></Link>
+            <Link href="/contact" className="inline-flex min-h-11 items-center text-[13.5px] font-medium text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
           </div>
         </div>
       )}
@@ -796,17 +819,29 @@ function ResultsList({
   );
 }
 
-function AvailabilityResultCard({ result, days, href }: { result: AvailabilityResult; days: number; href: string }) {
+function AvailabilityResultCard({
+  result,
+  days,
+  href,
+  priority = false,
+}: {
+  result: AvailabilityResult;
+  days: number;
+  href: string;
+  priority?: boolean;
+}) {
   const { vehicle, pricing } = result;
   return (
     <li>
-      <VehicleCardWithPricing
+      <FleetVehicleCard
         vehicle={vehicle}
-        href={href}
+        variant="results"
+        reserveHref={href}
+        priority={priority}
         pricing={{
           dailyRate: pricing.dailyRate,
           total: pricing.total,
-          days: days,
+          days,
         }}
       />
     </li>
@@ -821,15 +856,19 @@ function ResultsSkeleton() {
         <span className="h-3.5 w-3.5 animate-spin rounded-full border-[1.5px] border-ink/60 border-t-transparent" aria-hidden="true" />
         {t.booking.searching}
       </p>
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="booking-results__grid">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="overflow-hidden rounded-[22px] border border-[#ececec] bg-[#ffffff]">
-            <div className="skeleton aspect-[7/5] w-full" />
-            <div className="space-y-2.5 p-4">
-              <div className="skeleton h-3 w-1/3 rounded-md" />
-              <div className="skeleton h-4 w-2/3 rounded-md" />
-              <div className="skeleton h-3 w-1/2 rounded-md" />
-              <div className="skeleton mt-4 h-7 w-28 rounded-full" />
+          <div key={i} className="overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#ffffff]">
+            <div className="skeleton aspect-[16/10] w-full" />
+            <div className="space-y-2.5 p-3.5">
+              <div className="skeleton h-3.5 w-3/5 rounded-md" />
+              <div className="flex items-center justify-between pt-2">
+                <div className="space-y-1.5">
+                  <div className="skeleton h-5 w-24 rounded-md" />
+                  <div className="skeleton h-3 w-36 rounded-md" />
+                </div>
+                <div className="skeleton h-11 w-28 rounded-full" />
+              </div>
             </div>
           </div>
         ))}

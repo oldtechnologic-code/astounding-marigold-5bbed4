@@ -566,6 +566,7 @@ export interface Dictionary {
     reset: string;
     category: string;
     all: string;
+    allCategories: string;
     transmission: string;
     allTrans: string;
     manual: string;
@@ -581,6 +582,9 @@ export interface Dictionary {
     priceDesc: string;
     newest: string;
     oldest: string;
+    sortPriceAsc: string;
+    sortPriceDesc: string;
+    sortNewest: string;
     results: string;
     /** Interrupteur d'affichage : liste compacte ou grille 2 colonnes. */
     viewMode: string;
@@ -642,6 +646,24 @@ export interface Dictionary {
     resultsEmptyDesc: string;
     chooseVehicle: string;
     editSearch: string;
+    editShort: string;
+    cardTotalTTC: string;
+    vehicleCount: {
+      zero: string;
+      one: string;
+      two: string;
+      few: string;
+      many: string;
+      other: string;
+    };
+    durationDays: {
+      zero: string;
+      one: string;
+      two: string;
+      few: string;
+      many: string;
+      other: string;
+    };
     staleNotice: string;
     priceForPeriod: string;
     exclOptions: string;
@@ -1589,6 +1611,7 @@ export const fr: Dictionary = {
     reset: "Réinitialiser",
     category: "Catégorie",
     all: "Toutes",
+    allCategories: "Toutes catégories",
     transmission: "Transmission",
     allTrans: "Toutes",
     manual: "Manuelle",
@@ -1604,6 +1627,9 @@ export const fr: Dictionary = {
     priceDesc: "Tarif décroissant",
     newest: "Plus récents",
     oldest: "Plus anciens",
+    sortPriceAsc: "Trier : tarif croissant",
+    sortPriceDesc: "Trier : tarif décroissant",
+    sortNewest: "Trier : plus récents",
     results: "véhicule(s)",
     viewMode: "Affichage",
     viewList: "Liste",
@@ -1664,6 +1690,24 @@ export const fr: Dictionary = {
       "Modifiez vos dates ou votre lieu de prise en charge. Vous pouvez aussi explorer l'ensemble de la flotte.",
     chooseVehicle: "Choisir ce véhicule",
     editSearch: "Modifier la recherche",
+    editShort: "Modifier",
+    cardTotalTTC: "Total {amount} TTC",
+    vehicleCount: {
+      zero: "{n} véhicule",
+      one: "{n} véhicule",
+      two: "{n} véhicules",
+      few: "{n} véhicules",
+      many: "{n} véhicules",
+      other: "{n} véhicules",
+    },
+    durationDays: {
+      zero: "{n} jour",
+      one: "{n} jour",
+      two: "{n} jours",
+      few: "{n} jours",
+      many: "{n} jours",
+      other: "{n} jours",
+    },
     staleNotice: "Vos critères ont changé — relancez la recherche pour actualiser la disponibilité.",
     priceForPeriod: "Total pour la période",
     exclOptions: "hors options",
@@ -2683,6 +2727,7 @@ export const ar: Dictionary = {
     reset: "إعادة تعيين",
     category: "الفئة",
     all: "الكل",
+    allCategories: "جميع الفئات",
     transmission: "ناقل الحركة",
     allTrans: "الكل",
     manual: "يدوي",
@@ -2698,6 +2743,9 @@ export const ar: Dictionary = {
     priceDesc: "السعر تنازليًا",
     newest: "الأحدث",
     oldest: "الأقدم",
+    sortPriceAsc: "ترتيب: السعر تصاعديًا",
+    sortPriceDesc: "ترتيب: السعر تنازليًا",
+    sortNewest: "ترتيب: الأحدث",
     results: "سيارة",
     viewMode: "طريقة العرض",
     viewList: "قائمة",
@@ -2758,6 +2806,24 @@ export const ar: Dictionary = {
       "وسّع التواريخ أو غيّر مكان الاستلام. يمكنك أيضًا تصفح الأسطول بالكامل.",
     chooseVehicle: "اختر هذه السيارة",
     editSearch: "تعديل البحث",
+    editShort: "تعديل",
+    cardTotalTTC: "المجموع {amount} شامل الضريبة",
+    vehicleCount: {
+      zero: "0 سيارة",
+      one: "سيارة واحدة",
+      two: "سيارتان",
+      few: "{n} سيارات",
+      many: "{n} سيارة",
+      other: "{n} سيارة",
+    },
+    durationDays: {
+      zero: "0 يوم",
+      one: "يوم واحد",
+      two: "يومان",
+      few: "{n} أيام",
+      many: "{n} يوم",
+      other: "{n} يوم",
+    },
     staleNotice: "تغيّرت معاييرك — أعد البحث للحصول على توفر محدّث.",
     priceForPeriod: "إجمالي الفترة",
     exclOptions: "بدون خيارات",
