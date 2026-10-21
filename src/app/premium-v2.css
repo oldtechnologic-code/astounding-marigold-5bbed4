@@ -522,16 +522,41 @@ footer a:hover { color: var(--color-ink); }
   }
 }
 
-/* « Réserver » : blanc plein, texte noir, flèche conservée — sur tous les visuels. */
+/* « Réserver » : pilule champagne dorée (dégradé --gold-light →
+   --gold, texte noir) — la même action principale que le reste du
+   site, posée sur tous les visuels du hero. */
 .hero-slider__cta.btn-primary,
 .hero-slider__cta.btn-primary--on-dark {
-  background-color: #fff; color: var(--color-ink); border-color: #fff; box-shadow: none;
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--on-gold);
+  border-color: rgba(169, 136, 70, 0.3);
+  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+  font-weight: 600;
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero-slider__cta.btn-primary:hover { background-color: #ececec; border-color: #ececec; color: var(--color-ink); }
+  .hero-slider__cta.btn-primary:hover {
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+    );
+    border-color: rgba(169, 136, 70, 0.45);
+    color: var(--on-gold);
+    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
+  }
 }
-.hero-slider__cta.btn-primary:active { background-color: #e2e2e2; border-color: #e2e2e2; color: var(--color-ink); }
-.hero-slider__cta.btn-primary:focus-visible { outline: 2px solid #fff; outline-offset: 3px; box-shadow: none; }
+.hero-slider__cta.btn-primary:active {
+  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+  border-color: rgba(169, 136, 70, 0.5);
+  color: var(--on-gold);
+  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
+}
+.hero-slider__cta.btn-primary:focus-visible {
+  outline: 2px solid var(--gold-dark);
+  outline-offset: 3px;
+  box-shadow: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-s1__shade { transition: none !important; }
   .hero-slider__slide, .hero-slider__dot::before, .hero-slider__link { transition: none !important; }

@@ -94,6 +94,18 @@
      posée en rgba() au plus près de son usage, jamais comme un jeton
      de couleur supplémentaire. */
 
+  /* --- Champagne doré : couleur des BOUTONS D'ACTION PRINCIPAUX ---
+     Jetons dédiés (aucune valeur en dur dans les feuilles de boutons) :
+       --gold        fond du dégradé des actions principales ;
+       --gold-light  haut du dégradé (extrémité claire) ;
+       --gold-dark   contour fin (30 %), anneau de focus, état pressé ;
+       --on-gold     texte + flèches SUR doré (noir, 8,5:1 sur --gold,
+                     au-dessus du 7:1 exigé pour le texte). */
+  --gold: #C6A56B;
+  --gold-light: #D8BF8A;
+  --gold-dark: #A98846;
+  --on-gold: #0a0a0a;
+
   /* --- Lime du stepper — ENTRÉE DE THÈME UNIQUEMENT ---
      Alias Tailwind (`bg-accent-lime`, `text-accent-lime`,
      `border-accent-lime`) du jeton `--accent-lime` défini dans `:root`
@@ -312,8 +324,8 @@
      · `--step-active-label`: couleur du libellé de l'étape active.
      Contrastes vérifiés par `node scripts/check-contrast.mjs`. */
   --accent-lime: #D4FF00;
-  --step-fill: var(--color-ink);
-  --step-done-line: var(--color-ink);
+  --step-fill: var(--gold-dark);
+  --step-done-line: var(--gold);
   --step-idle-edge: rgba(0, 0, 0, 0.2);
   --step-idle-line: var(--color-border-strong);
   --step-idle-text: var(--text-muted-on-light);
@@ -2635,21 +2647,24 @@
     transform: none;
     transition:
       background-color 250ms var(--ease-soft),
+      background-image 250ms var(--ease-soft),
       border-color 250ms var(--ease-soft),
       color 250ms var(--ease-soft);
   }
-  /* Active: the highlight stays inside the dot; no halo, outline, or scale. */
+  /* Active: le doré remplit la pastille (dégradé champagne), numéro
+     noir, fin contour --gold-dark. */
   .arc-step-dot--active {
-    background-color: var(--accent-lime);
-    border: 2px solid var(--color-ink);
-    color: var(--color-ink);
+    background-color: var(--gold);
+    background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+    border: 2px solid var(--gold-dark);
+    color: var(--on-gold);
     font-weight: 700;
   }
-  /* Completed: preserve the black dot and lime check. */
+  /* Completed: doré foncé, coche noire. */
   .arc-step-dot--done {
     background-color: var(--step-fill);
     border-color: transparent;
-    color: var(--accent-lime);
+    color: var(--on-gold);
   }
   /* Étape à venir : cercle transparent, bordure grise 1 px, numéro gris. */
   .arc-step-dot--todo {

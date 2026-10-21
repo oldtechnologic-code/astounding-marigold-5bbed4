@@ -2335,7 +2335,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 asChild
                 variant="primary"
                 size="md"
-                className="!border-[#126F39] !bg-[#126F39] text-white hover:!bg-[#105B30] active:!bg-[#105B30]"
+                className="!border-[#126F39] !bg-[#126F39] !bg-none !text-white hover:!bg-[#105B30] active:!bg-[#105B30]"
               >
                 <a
                   href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}

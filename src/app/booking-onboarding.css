@@ -758,34 +758,58 @@
 }
 .booking-onboarding__note svg { inline-size: 14px; block-size: 14px; color: var(--bk-label); }
 
-/* Actions : un seul bouton plein, 52 px, pilule noire (#0a0a0a), texte blanc. */
+/* Actions : un seul bouton plein, 52 px, pilule champagne dorée
+   (dégradé --gold-light → --gold, texte noir) — la même action
+   principale que le reste du site. */
 .booking-onboarding__actions { margin-block-start: 20px; gap: 0; }
 .booking-onboarding__actions .btn-primary,
 .booking-onboarding__actions .btn-primary.booking-onboarding__next {
   block-size: 52px;
   min-block-size: 52px;
   inline-size: 100%;
-  border: 0;
+  border: 1px solid rgba(169, 136, 70, 0.3);
   border-radius: 999px;
-  background: var(--bk-ink);
-  color: #FFFFFF;
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--on-gold);
   font-size: 16px;
-  font-weight: 500;
-  box-shadow: none;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
 }
-.booking-onboarding__actions .btn-primary:not(:disabled):hover { background: var(--color-ink-hover); color: #FFFFFF; }
-.booking-onboarding__actions .btn-primary:not(:disabled):active { background: var(--bk-ink); color: #FFFFFF; }
+.booking-onboarding__actions .btn-primary:not(:disabled):hover {
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
+    color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+  );
+  border-color: rgba(169, 136, 70, 0.45);
+  box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
+  color: var(--on-gold);
+}
+.booking-onboarding__actions .btn-primary:not(:disabled):active {
+  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
+  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
+  color: var(--on-gold);
+}
 .booking-onboarding__actions .btn-primary:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--gold-dark);
   outline-offset: 2px;
 }
-.booking-onboarding__actions .btn-primary svg { color: #FFFFFF; }
-.booking-onboarding__actions .btn-primary:disabled {
-  background: var(--bk-track);
-  color: #6B6B6B;
+/* Désactivé : doré à 40 % d'opacité, sans ombre (même règle que le
+   système de boutons — spécificité alignée sur la règle ci-dessus). */
+.booking-onboarding__actions .btn-primary.booking-onboarding__next:disabled,
+.booking-onboarding__actions .btn-primary.booking-onboarding__next[aria-disabled="true"],
+.booking-onboarding__actions .btn-primary:disabled,
+.booking-onboarding__actions .btn-primary[aria-disabled="true"] {
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--on-gold);
+  opacity: 0.4;
+  box-shadow: none;
 }
+.booking-onboarding__actions .btn-primary svg { color: var(--on-gold); }
 .booking-onboarding__actions .btn-primary:disabled svg {
-  color: #6B6B6B;
+  color: var(--on-gold);
 }
 
 /* « Retour » (étapes 2 et 3) : lien discret en haut de la carte. */
