@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils";
 
 /**
  * PageBand — bandeau d'ouverture des pages intérieures : encre profonde,
- * filet rouge supérieur, typographie éditoriale ivoire. Référence commune
- * de toutes les pages (flotte, contact, à propos, services, FAQ, légal).
+ * typographie éditoriale ivoire. Référence commune de toutes les pages
+ * (flotte, contact, à propos, services, FAQ, légal).
  */
 export function PageBand({
   eyebrow,
@@ -20,13 +20,12 @@ export function PageBand({
 }) {
   return (
     <section className={cn("band-dark relative isolate overflow-hidden text-ivory", className)}>
-      <div className="h-0.5 w-full rule-red opacity-80" aria-hidden="true" />
       {/* Bandeau compact : l'en-tête fixe est compensé au plus juste, la
           lame d'encre introduit puis s'efface — jamais un réservoir de
           vide noir avant le contenu. Le bas du bandeau est lui aussi
           resserré (24 / 28 / 32 px) : c'est le premier vide que l'on
           rencontre en ouvrant une page intérieure. */}
-      <div className="mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.25rem)] pb-6 sm:px-6 sm:pt-[calc(var(--header-h)+1.5rem)] sm:pb-7 lg:px-8 lg:pt-[calc(var(--header-h)+1.75rem)] lg:pb-8 xl:px-10 xl:pb-10 2xl:max-w-[90rem] 2xl:px-12 2xl:pb-12">
+      <div className="page-band__inner mx-auto max-w-7xl px-4 pt-[calc(var(--header-h)+1.25rem)] pb-6 sm:px-6 sm:pt-[calc(var(--header-h)+1.5rem)] sm:pb-7 lg:px-8 lg:pt-[calc(var(--header-h)+1.75rem)] lg:pb-8 xl:px-10 xl:pb-10 2xl:max-w-[90rem] 2xl:px-12 2xl:pb-12">
         {eyebrow && (
           <p className="arc-eyebrow mb-3 flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em] text-gold">
             {/* Même trait que `Eyebrow` (tone sombre) : segment gauche au

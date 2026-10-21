@@ -5,14 +5,13 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 
 /**
- * 404 — même monde que le reste du site : bandeau d'encre, filet rouge,
+ * 404 — même monde que le reste du site : bandeau d'encre,
  * une seule numérotation éditoriale, deux issues (revenir / repartir).
  */
 export default function NotFound() {
   const { t } = useI18n();
   return (
     <section className="band-dark relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-28 text-center text-ivory sm:px-6">
-      <div className="absolute inset-x-0 top-0 h-0.5 rule-red opacity-80" aria-hidden="true" />
       <div className="relative mx-auto max-w-md">
         <p className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.24em] text-gold">
           <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
