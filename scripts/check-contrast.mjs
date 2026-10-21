@@ -15,25 +15,22 @@
  */
 
 const TOKENS = {
-  // Marque — rouge bordeaux satiné (rôles)
-  red: "#8B1224",
-  "red-deep": "#5e0c18",
-  "red-lift": "#f0a3ad",
-  "red-photo": "#ef4555",
-  "red-true": "#8B1224",
-  "red-soft": "#f6eaec",
+  // Marque — rouge unique (#E01E2D) + teinte légère + variante petit texte
+  red: "#E01E2D",
+  "red-deep": "#B5121F",
+  "red-lift": "#E01E2D",
+  "red-photo": "#E01E2D",
+  "red-true": "#E01E2D",
+  "red-soft": "#fcecee", // rgba(224, 30, 45, 0.08) composé sur #ffffff
 
-  // Signature fine (touches ponctuelles) — alias de `red` / `red-photo`,
-  // repris ici à la valeur exacte de `globals.css` (#8B1224) pour vérifier
-  // les usages ajoutés : filet d'en-tête, mot « Red », prix d'appel,
-  // pastille active du carrousel, anneau de focus des boutons noirs.
-  brand: "#8B1224",
-  "brand-night": "#ef4555",
+  // Signature fine — alias de --brand-red
+  brand: "#E01E2D",
+  "brand-night": "#E01E2D",
 
-  // Jetons de marque de l'audit de cohérence (globals.css `:root`) :
-  // --brand-red (le bordeaux de la charte, valeur de référence) et
-  // --gold (l'or champagne, décor — jamais du texte sur blanc).
-  "brand-red": "#8B1224",
+  // Jetons de marque (globals.css `:root`) :
+  "brand-red": "#E01E2D",
+  "brand-red-soft": "#fcecee",
+  "brand-red-strong": "#B5121F",
   gold: "#C9A44C",
 
   // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
@@ -95,19 +92,16 @@ const TOKENS = {
 
 /** paires [texte, fond, seuil, usage] */
 const PAIRS = [
-  // Accent bordeaux
-  ["white", "red", 4.5, "bouton CTA : blanc sur bordeaux"],
-  ["red", "background", 4.5, "lien / total TTC : bordeaux sur blanc"],
-  ["red", "surface-muted", 4.5, "lien : bordeaux sur gris très clair"],
-  ["red", "red-soft", 4.5, "texte accent sur teinte bordeaux"],
-  ["red-deep", "background", 4.5, "survol de lien / eyebrow : bordeaux profond sur blanc"],
-  ["red-lift", "ink", 4.5, "accent levé sur encre (sections sombres)"],
-  ["red-lift", "charcoal", 4.5, "accent levé sur carte d'encre"],
-  // La signature de marque sur photographie / encre : le rouge du thème
-  // monté en clarté. Même teinte que `red` (20,2° contre 20,3° en OKLCH),
-  // ce que `red-lift` ne fait PAS (10,8° — il vire au rose).
-  ["red-photo", "ink", 4.5, "signature Ahmed Red Cars sur photo / encre"],
-  ["red-photo", "charcoal", 4.5, "signature Ahmed Red Cars sur carton d'encre"],
+  // Accent rouge unique (--brand-red / --brand-red-strong / --brand-red-soft)
+  ["white", "red", 4.5, "bouton / carte CTA : blanc sur --brand-red (#E01E2D)"],
+  ["red", "background", 4.5, "lien / titre / prix : --brand-red (#E01E2D) sur blanc (#ffffff)"],
+  ["brand-red-strong", "surface-muted", 4.5, "petit texte / lien (< 18 px) : --brand-red-strong (#B5121F) sur gris clair (#f5f5f5)"],
+  ["brand-red-strong", "red-soft", 4.5, "pastille / badge (< 18 px) : --brand-red-strong (#B5121F) sur --brand-red-soft"],
+  ["red-deep", "background", 4.5, "survol de lien / variante forte : --brand-red-strong sur blanc"],
+  ["red-lift", "ink", 3, "accent rouge (--brand-red) sur encre (sections sombres / grands titres)"],
+  ["red-lift", "charcoal", 3, "accent rouge (--brand-red) sur carte d'encre"],
+  ["red-photo", "ink", 3, "titres du hero / signature sur photo / encre (--brand-red)"],
+  ["red-photo", "charcoal", 3, "signature Ahmed Red Cars sur carton d'encre (--brand-red)"],
 
   // Touches de signature fine (réintroduction du rouge, sans surface)
   ["brand", "background", 4.5, "mot « Red » / prix d'appel « 300 MAD » : texte sur blanc"],

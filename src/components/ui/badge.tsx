@@ -15,7 +15,7 @@ const tones: Record<Tone, string> = {
   violet: "bg-[#efeff6] text-[#54508a] border-[#dddae9]",
   amber: "bg-amber-bg text-amber border-amber-border",
   danger: "bg-danger-bg text-danger border-danger-border",
-  accent: "bg-surface-muted text-ink border-ink/20",
+  accent: "bg-brand-red-soft text-brand-red-strong border-brand-red/20",
   gold: "bg-gold-soft text-gold-deep border-gold/40 shadow-xs",
 };
 
@@ -31,7 +31,7 @@ const dots: Record<Tone, string> = {
   violet: "bg-[#54508a]",
   amber: "bg-amber",
   danger: "bg-danger",
-  accent: "bg-ink",
+  accent: "bg-brand-red",
   gold: "bg-gold",
 };
 

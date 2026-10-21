@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { escapeHtml, sendTransactionalEmail } from "@/lib/email";
+import { EMAIL_BRAND_RED, emailBrandRedAlpha, escapeHtml, sendTransactionalEmail } from "@/lib/email";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { stripHeaderValue } from "@/lib/security";
@@ -54,8 +54,8 @@ const schema = z
 
 function row(label: string, value: string, rawValue = false): string {
   return `<tr>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#9a9aa2;font-size:13px;white-space:nowrap;">${escapeHtml(label)}</td>
-    <td style="padding:12px 18px;border-bottom:1px solid rgba(255,42,54,0.08);color:#e8e8ee;font-size:14px;text-align:right;">${rawValue ? value : escapeHtml(value)}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid ${emailBrandRedAlpha(0.08)};color:#9a9aa2;font-size:13px;white-space:nowrap;">${escapeHtml(label)}</td>
+    <td style="padding:12px 18px;border-bottom:1px solid ${emailBrandRedAlpha(0.08)};color:#e8e8ee;font-size:14px;text-align:right;">${rawValue ? value : escapeHtml(value)}</td>
   </tr>`;
 }
 
@@ -68,18 +68,18 @@ function quoteHtml(d: z.infer<typeof schema>): string {
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#060608;">
     <tr>
       <td align="center" style="padding:32px 16px;">
-        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0d0d11;border:1px solid rgba(255,42,54,0.25);border-radius:20px;overflow:hidden;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="max-width:600px;width:100%;background:#0d0d11;border:1px solid ${emailBrandRedAlpha(0.25)};border-radius:20px;overflow:hidden;">
           <tr>
-            <td style="padding:28px 32px;background:linear-gradient(135deg,#0a0a0d,#15151b);text-align:center;border-bottom:2px solid #ff2a36;">
+            <td style="padding:28px 32px;background:linear-gradient(135deg,#0a0a0d,#15151b);text-align:center;border-bottom:2px solid ${EMAIL_BRAND_RED};">
               <div style="font-size:22px;font-weight:800;letter-spacing:0.3px;color:#ffffff;">${OFFICIAL_BRAND_NAME}</div>
-              <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#ff2a36;margin-top:4px;">Nouvelle demande de devis Pro</div>
+              <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${EMAIL_BRAND_RED};margin-top:4px;">Nouvelle demande de devis Pro</div>
             </td>
           </tr>
           <tr>
             <td style="padding:36px 32px;">
               <h1 style="margin:0 0 6px;font-size:22px;color:#ffffff;">${escapeHtml(d.company)}</h1>
               <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">Demande envoyée depuis le formulaire « Devis Pro » du site.</p>
-              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
                 ${row("Contact", `<strong style="color:#fff;">${escapeHtml(d.contactName)}</strong>`, true)}
                 ${d.phone ? row("Téléphone", `<span dir="ltr">${escapeHtml(d.phone)}</span>`, true) : ""}
                 ${d.email ? row("Email", `<span dir="ltr">${escapeHtml(d.email)}</span>`, true) : ""}
@@ -88,7 +88,7 @@ function quoteHtml(d: z.infer<typeof schema>): string {
               </table>
               ${
                 d.message
-                  ? `<div style="margin-top:20px;padding:16px 18px;background:#0a0a0d;border:1px solid rgba(255,42,54,0.2);border-radius:12px;">
+                  ? `<div style="margin-top:20px;padding:16px 18px;background:#0a0a0d;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;">
                       <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#9a9aa2;margin-bottom:8px;">Message</div>
                       <div style="color:#e8e8ee;font-size:14px;line-height:1.6;">${escapeHtml(d.message).replace(/\r?\n/g, "<br />")}</div>
                     </div>`

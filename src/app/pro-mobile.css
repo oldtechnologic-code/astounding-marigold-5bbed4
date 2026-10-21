@@ -23,7 +23,7 @@
   --pro-muted: #a8a8ae;
   --pro-placeholder: #8a8a90;
   --pro-gold: #d4af5a;
-  --pro-red: #c0202c;
+  --pro-red: var(--brand-red);
   --pro-error: #ff6b78;
   --pro-radius-card: 16px;
   --pro-radius-field: 14px;

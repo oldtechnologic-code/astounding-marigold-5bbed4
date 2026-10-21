@@ -24,7 +24,7 @@
   --fleet-gap: 0px;
   /* Teintes du brief : bordeaux du prix et des icônes de
      caractéristiques, or du contour de focus clavier générique du bloc
-     (proches des jetons de la charte, --color-red #8B1224 et
+     (alignées sur les jetons de la charte, var(--brand-red) et
      --color-gold #C9A44C). Les commandes retouchées — flèches de
      l'en-tête et ligne de progression — sont, elles, en `--surface-navy`. */
   --fleet-red: var(--brand-red);
