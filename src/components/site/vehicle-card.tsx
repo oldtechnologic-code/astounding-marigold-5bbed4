@@ -14,6 +14,7 @@ import { Card } from "@/components/ui/card";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { BrandEmblem } from "@/components/site/brand-emblem";
+import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
 
 /* Libellés EXPORTÉS : ce sont les seuls du site à traduire les valeurs brutes
    de la base (`fuelType`, `transmission`). Toute autre surface qui affiche ces
@@ -394,19 +395,30 @@ export function VehicleCard({
   );
 }
 
-// Light variant with pricing for search results — keeps same hierarchy but shows daily + total
+// Light variant with pricing for search results — reuses the compact fleet card (`results` variant)
 export function VehicleCardWithPricing({
   vehicle,
   href,
   pricing,
+  priority = false,
   className,
 }: {
   vehicle: VehicleForCard;
   href: string;
   pricing: { dailyRate: number; total: number; days: number } | null;
+  priority?: boolean;
   className?: string;
 }) {
-  return <UnifiedVehicleCard vehicle={vehicle} href={href} variant="light" pricing={pricing} className={className} />;
+  return (
+    <FleetVehicleCard
+      vehicle={vehicle}
+      variant="results"
+      reserveHref={href}
+      pricing={pricing}
+      priority={priority}
+      className={className}
+    />
+  );
 }
 
 export function VehicleStatusBadge({ status }: { status: string }) {
