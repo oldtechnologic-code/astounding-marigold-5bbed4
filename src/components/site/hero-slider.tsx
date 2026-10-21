@@ -7,11 +7,11 @@ import {
   useEffect,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { fill } from "@/lib/messages";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 // Visuels du diaporama :
@@ -22,12 +22,15 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
-import { HeroProgress } from "./hero-progress";
-import { HeroLine, type HeroLineAnchor } from "./hero-line";
+import { HeroPills } from "./hero-pills";
+import { HeroLine } from "./hero-line";
 import "./hero-mobile-refinement.css";
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
+
+/** Seuil de swipe : 15 % de la largeur du héros. */
+const SWIPE_THRESHOLD_RATIO = 0.15;
 
 /** Visuel 01 — art direction (alt via i18n, `t.hero.slide1Alt`) :
  *  - < 640 px (téléphone, héros portrait ≈ 0,66) : SUV Genesis rouge sur
@@ -56,7 +59,6 @@ const SLIDES = [
     src: "/hero-slide-2.webp",
     width: 864,
     height: 1536,
-    lineAnchor: "cta" as HeroLineAnchor,
   },
 ] as const;
 
@@ -80,23 +82,28 @@ const COMING_SOON_SRCSET_MOBILE = [
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
 
 const SLIDE_KEYS = [HERO1_KEY, ...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
-const SLIDE_LINE_ANCHORS: HeroLineAnchor[] = ["title", ...SLIDES.map((slide) => slide.lineAnchor), "title"];
 const SLIDE_COUNT = SLIDE_KEYS.length;
 
 /**
- * Diaporama du héros : un hook, un intervalle, aucune librairie.
+ * Diaporama du héros : un hook, une horloge requestAnimationFrame, aucune
+ * librairie, aucun setInterval.
  *  - rotation toutes les 5 s, fondu d'opacité de 1 s (voir `.hero-slider__slide`) ;
  *  - aucune rotation sous `prefers-reduced-motion` ni onglet masqué ;
- *  - pause au survol et au focus clavier ;
+ *  - pause au survol, au focus clavier, au toucher (swipe) et onglet masqué ;
+ *  - la pause GÈLE le temps écoulé : la reprise reprend exactement où le
+ *    carrousel en était, sans décalage (l'ancien intervalle repartait de 0) ;
+ *  - le remplissage doré des pastilles suit la MÊME horloge (variable CSS
+ *    `--hero-pill-progress`, 0 → 1), posée sur la section à chaque image ;
  *  - seule l'image SUIVANTE est montée (donc téléchargée) à l'avance.
  */
-function useHeroSlideshow(count: number) {
+function useHeroSlideshow(count: number, sectionRef: React.RefObject<HTMLElement | null>) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [idle, setIdle] = useState(false);
   const [mounted, setMounted] = useState<number[]>([0]);
+  const elapsedRef = useRef(0);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -135,17 +142,44 @@ function useHeroSlideshow(count: number) {
     setMounted((cur) => Array.from(new Set([...cur, index, next])));
   }, [idle, index, count]);
 
+  const setProgress = useCallback(
+    (value: number) => {
+      sectionRef.current?.style.setProperty("--hero-pill-progress", String(value));
+    },
+    [sectionRef],
+  );
+
   const running = idle && !reduced && !paused && !tabHidden && count > 1;
+
+  // Horloge : requestAnimationFrame, jamais setInterval.
   useEffect(() => {
     if (!running) return;
-    const id = window.setInterval(() => setIndex((i) => (i + 1) % count), HERO_INTERVAL_MS);
-    return () => window.clearInterval(id);
-  }, [running, count, index]);
+    let raf = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      elapsedRef.current += dt;
+      if (elapsedRef.current >= HERO_INTERVAL_MS) {
+        elapsedRef.current = 0;
+        setIndex((i) => (i + 1) % count);
+      }
+      setProgress(Math.min(1, elapsedRef.current / HERO_INTERVAL_MS));
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [running, count, setProgress]);
 
-  const select = useCallback((next: number) => {
-    setMounted((cur) => Array.from(new Set([...cur, next])));
-    setIndex(next);
-  }, []);
+  const select = useCallback(
+    (next: number) => {
+      elapsedRef.current = 0;
+      setProgress(0);
+      setMounted((cur) => Array.from(new Set([...cur, next])));
+      setIndex(next);
+    },
+    [setProgress],
+  );
 
   return { index, mounted, select, setPaused, paused, tabHidden, reduced, running };
 }
@@ -171,7 +205,11 @@ function useHero1Preload() {
 export function HeroSlider() {
   useHero1Preload();
   const { t } = useI18n();
-  const { index, mounted, select, setPaused, paused, tabHidden, reduced, running } = useHeroSlideshow(SLIDE_COUNT);
+  const heroRef = useRef<HTMLElement>(null);
+  const { index, mounted, select, setPaused, paused, tabHidden, reduced } = useHeroSlideshow(
+    SLIDE_COUNT,
+    heroRef,
+  );
   const comingSoon = index === COMING_SOON_INDEX;
   const familySlide = index === 1;
   const cs = t.hero.comingSoon;
@@ -182,9 +220,96 @@ export function HeroSlider() {
    * pour mesurer sa largeur et placer la marche juste après la fin du texte. */
   const csTitleRef = useRef<HTMLSpanElement>(null);
 
-  /* Le trait du héros se met en pause avec le carrousel (survol, appui
-   * clavier, onglet masqué) en plus de l'état d'activité de la slide. */
-  const linePaused = paused || tabHidden;
+  /* Swipe horizontal : le geste suit le doigt (photo + contenu actif
+     translatés via `--hero-drag-x`), seuil de 15 % de la largeur pour
+     enchaîner sur la slide voisine, retour élastique en dessous.
+     Le scroll vertical n'est JAMAIS bloqué : `preventDefault` n'est appelé
+     que lorsque l'intention du geste est horizontale (écouteur non passif).
+     Le toucher met l'autoplay en pause ; au relâchement il reprend sans
+     décalage. Sens inversé en RTL (le carrousel se lit de droite à gauche). */
+  useEffect(() => {
+    const section = heroRef.current;
+    if (!section) return;
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    let horizontal = false;
+    let decided = false;
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+      horizontal = false;
+      decided = false;
+      section.dataset.dragging = "true";
+      setPaused(true);
+    };
+    const onTouchMove = (e: TouchEvent) => {
+      if (!tracking) return;
+      const dx = e.touches[0].clientX - startX;
+      const dy = e.touches[0].clientY - startY;
+      if (!decided && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+        horizontal = Math.abs(dx) > Math.abs(dy);
+        decided = true;
+        if (!horizontal) {
+          // Geste vertical : on rend la main au scroll, plus de suivi.
+          tracking = false;
+          delete section.dataset.dragging;
+          setPaused(false);
+          return;
+        }
+      }
+      if (!horizontal) return;
+      if (e.cancelable) e.preventDefault();
+      const damped = Math.round(dx * 0.85 * 100) / 100;
+      section.style.setProperty("--hero-drag-x", `${damped}px`);
+    };
+    const onTouchEnd = (e: TouchEvent) => {
+      if (!tracking) return;
+      tracking = false;
+      horizontal = false;
+      delete section.dataset.dragging;
+      section.style.removeProperty("--hero-drag-x");
+      setPaused(false);
+      if (!decided) return;
+      const endX = e.changedTouches[0]?.clientX ?? startX;
+      const dx = endX - startX;
+      const rtl = document.documentElement.dir === "rtl";
+      const threshold = section.offsetWidth * SWIPE_THRESHOLD_RATIO;
+      if (rtl ? dx > threshold : dx < -threshold) {
+        select((index + 1) % SLIDE_COUNT);
+      } else if (rtl ? dx < -threshold : dx > threshold) {
+        select((index - 1 + SLIDE_COUNT) % SLIDE_COUNT);
+      }
+    };
+
+    section.addEventListener("touchstart", onTouchStart, { passive: true });
+    section.addEventListener("touchmove", onTouchMove, { passive: false });
+    section.addEventListener("touchend", onTouchEnd, { passive: true });
+    section.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    return () => {
+      section.removeEventListener("touchstart", onTouchStart);
+      section.removeEventListener("touchmove", onTouchMove);
+      section.removeEventListener("touchend", onTouchEnd);
+      section.removeEventListener("touchcancel", onTouchEnd);
+    };
+  }, [select, setPaused, index]);
+
+  /* Flèches du clavier (desktop) : sens inversé en RTL. */
+  const onKeyDown = (e: ReactKeyboardEvent<HTMLElement>) => {
+    const rtl = document.documentElement.dir === "rtl";
+    const nextKey = rtl ? "ArrowLeft" : "ArrowRight";
+    const prevKey = rtl ? "ArrowRight" : "ArrowLeft";
+    if (e.key === nextKey) {
+      e.preventDefault();
+      select((index + 1) % SLIDE_COUNT);
+    } else if (e.key === prevKey) {
+      e.preventDefault();
+      select((index - 1 + SLIDE_COUNT) % SLIDE_COUNT);
+    }
+  };
 
   /* Même défilement fluide que l'ancien héros : l'ancre reste un vrai lien. */
   const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
@@ -200,17 +325,21 @@ export function HeroSlider() {
 
   return (
     <section
+      ref={heroRef}
       className="hero-slider relative isolate overflow-hidden bg-[#1a1416] text-white"
+      role="region"
+      aria-roledescription={t.a11y.carousel}
+      aria-label={t.a11y.heroImages}
       data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
       data-family-slide={familySlide ? "true" : undefined}
-      data-paused={linePaused ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
+      onKeyDown={onKeyDown}
     >
-      <div className="hero-slider__media" aria-hidden={undefined}>
+      <div className="hero-slider__media">
         {/* Visuel 01 : image visible au chargement → eager + fetchpriority high. */}
         <div
           key={HERO1_KEY}
@@ -269,7 +398,7 @@ export function HeroSlider() {
           >
             <picture>
               <source media="(min-width: 1024px), (orientation: landscape)" srcSet={COMING_SOON_SRCSET_WIDE} sizes="100vw" width={2560} height={1440} />
-              {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisés */}
+              {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisé */}
               <img
                 src="/images/hero-coming-soon-bmw-portrait-828.webp"
                 srcSet={COMING_SOON_SRCSET_MOBILE}
@@ -296,7 +425,9 @@ export function HeroSlider() {
         firstSlide={firstSlide}
         familySlide={familySlide}
         inactive={comingSoon}
-        lineAnchor={SLIDE_LINE_ANCHORS[index] ?? "title"}
+        index={index}
+        count={SLIDE_COUNT}
+        select={select}
         onReserve={scrollToBooking}
         whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
       />
@@ -314,14 +445,16 @@ export function HeroSlider() {
             <span>{cs.title}</span>
             <span ref={csTitleRef} className="hero-cs__accent" style={{ display: "inline-block" }}>{cs.titleAccent}</span>
           </p>
-          {/* Trait rouge animé : ancré 8 px sous la dernière ligne du titre (label "Nouveauté" inclus), hors flux. */}
+          {/* Trait rouge animé : ancré sous la dernière ligne du titre. */}
           <HeroLine
             restartKey={comingSoon ? "hero-line-3-active" : "hero-line-3-inactive"}
-            lineAnchor={SLIDE_LINE_ANCHORS[COMING_SOON_INDEX] ?? "title"}
+            lineAnchor="title"
             titleRef={csTitleRef}
           />
         </div>
         <div className="hero-slider__lower">
+          {/* Pastilles du carrousel : en bas à gauche, au-dessus du texte. */}
+          <HeroPills index={index} count={SLIDE_COUNT} select={select} />
           <p className="hero-slider__sub">{cs.text}</p>
           <div className="hero-slider__actions">
             <a href={waHref} target="_blank" rel="noopener noreferrer" className="hero-cs__cta">
@@ -334,28 +467,6 @@ export function HeroSlider() {
             </Link>
           </div>
         </div>
-      </div>
-
-      <HeroProgress index={index} count={SLIDE_COUNT} duration={HERO_INTERVAL_MS} running={running} reduced={reduced} select={select} />
-
-      <div
-        className="hero-slider__dots"
-        role="group"
-        aria-label={t.a11y.heroImages}
-      >
-        {SLIDE_KEYS.map((key, i) => (
-          <button
-            key={key}
-            type="button"
-            className="hero-slider__dot"
-            data-active={i === index ? "true" : "false"}
-            aria-label={
-              fill(t.a11y.heroImageN, { n: i + 1, total: SLIDE_COUNT })
-            }
-            aria-pressed={i === index}
-            onClick={() => select(i)}
-          />
-        ))}
       </div>
     </section>
   );

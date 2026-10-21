@@ -2,7 +2,6 @@
  * Mobile-only refinements for slide 1 and the family content on slide 2.
  * Slide 3 keeps its dedicated Coming soon layer.
  */
-.hero-progress { display: none; }
 .rental-hero__accent { color: var(--brand-red); }
 
 /* Keep the already-approved desktop hero unchanged; only mobile shows these. */
@@ -12,21 +11,7 @@
 }
 
 @media (max-width: 639px) {
-  .hero-slider__dots { display: none; }
-  .hero-progress {
-    position: absolute; z-index: 21; inset-inline: 20px;
-    inset-block-start: calc(env(safe-area-inset-top, 0px) + var(--header-h) - 18px);
-    display: flex; gap: 12px; align-items: center;
-  }
-  .hero-progress__bars { display: flex; flex: 1; min-inline-size: 0; gap: 6px; }
-  .hero-progress__button { display: flex; align-items: center; flex: 1; min-inline-size: 44px; block-size: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
-  .hero-progress__track { display: block; inline-size: 100%; block-size: 3px; border-radius: 2px; overflow: hidden; background: rgb(255 255 255 / .35); }
-  .hero-progress__fill { display: block; inline-size: 0; block-size: 100%; background: #fff; }
-  .hero-progress__fill[data-complete="true"] { inline-size: 100%; }
-  .hero-progress__fill[data-current="true"] { animation: hero-progress-fill var(--hero-duration) linear both; }
-  .hero-progress__fill[data-current="true"][data-static="true"] { animation: none; inline-size: 100%; }
-  .hero-progress__counter { font-size: 12px; font-weight: 600; line-height: 16px; font-variant-numeric: tabular-nums; direction: ltr; text-shadow: 0 1px 3px rgb(0 0 0 / .7); }
-  .hero-progress__button:focus-visible, .rental-hero--slide1 .rental-hero__whatsapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .rental-hero--slide1 .rental-hero__whatsapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 
   /* Compact text, details and button spacing belong to Genesis slide 1. */
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__title { letter-spacing: 0; }
@@ -128,8 +113,6 @@
   }
 }
 
-@keyframes hero-progress-fill { from { inline-size: 0; } to { inline-size: 100%; } }
-
 /* ============================================================
    HERO — trait rouge animé sous le titre de chaque slide (3 visuels).
    Mobile d'abord ; identique sur tablette et desktop.
@@ -174,37 +157,144 @@
   stroke-linecap: butt;
   stroke-linejoin: round;
 
-  /* Cycle 5 s, linéaire, en boucle tant que la slide est active :
-     dessin 0 % → 30 % (0 → 1,5 s),
-     pause 30 % → 38 % (1,5 → 1,9 s),
-     effacement 38 % → 47 % (1,9 → 2,35 s),
-     invisible 47 % → 100 % (2,35 → 5 s). */
-  animation: hero-line 5s linear infinite;
-  animation-play-state: paused;
+  /* Invisible tant que la slide n'est pas active ; à la sortie de la
+     slide, l'animation est retirée et ce fondu de 250 ms efface le
+     trait — aucun flash résiduel, aucune boucle. */
+  opacity: 0;
+  transition: opacity 250ms ease;
 }
 
-/* Seule la slide active anime le trait. */
+/* Seule la slide active dessine le trait, UNE fois : tracé de gauche à
+   droite en 700 ms (courbe de décélération), puis il reste en place. */
 .hero-slider__content[data-active="true"] .hero-line__path {
-  animation-play-state: running;
-}
-/* Carrousel en pause (survol, appui clavier, onglet masqué) : le trait aussi. */
-.hero-slider[data-paused="true"] .hero-line__path {
-  animation-play-state: paused;
+  animation: hero-line-draw 700ms cubic-bezier(.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes hero-line {
-  0%   { stroke-dasharray: 0 100;   stroke-dashoffset: 0; }
-  30%  { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
-  38%  { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
-  47%  { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
-  100% { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
+@keyframes hero-line-draw {
+  from { stroke-dasharray: 0 100; stroke-dashoffset: 0; opacity: 1; }
+  to   { stroke-dasharray: 100 100; stroke-dashoffset: 0; opacity: 1; }
 }
 
-/* Mouvement réduit : trait complètement visible et figé, sans animation. */
+/* Mouvement réduit : trait visible et figé sur la slide active,
+   aucune animation de tracé. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-line__path {
+  .hero-slider__content[data-active="true"] .hero-line__path {
     animation: none;
     stroke-dasharray: 100 100;
     stroke-dashoffset: 0;
+    opacity: 1;
   }
+}
+
+/* ============================================================
+   HERO — pastilles du carrousel (remplacent les barres du haut,
+   le compteur « 0X / 03 » et les points du bas).
+   Trois pastilles en bas à gauche, juste au-dessus de la ligne
+   « Rabat-Salé · Livraison aéroport », alignées avec le titre.
+   ============================================================ */
+
+.hero-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 14px;
+}
+.hero-pill {
+  display: grid;
+  place-items: center;
+  /* Zone tactile 44 × 24 px : seule la pastille de 6 px est visible. */
+  inline-size: 44px;
+  block-size: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.hero-pill__track {
+  position: relative;
+  display: block;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.4);
+  transition:
+    inline-size 300ms cubic-bezier(.22, 1, 0.36, 1),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+.hero-pill[data-active="true"] .hero-pill__track {
+  inline-size: 32px;
+  background: rgb(255 255 255 / 0.25);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+}
+/* Remplissage doré : progresse avec l'autoplay via la variable
+   `--hero-pill-progress` (0 → 1) posée par la boucle requestAnimationFrame
+   du carrousel — jamais de setInterval. */
+.hero-pill__fill {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  border-radius: inherit;
+  background: var(--gold);
+  transform: scaleX(var(--hero-pill-progress, 0));
+  transform-origin: left center;
+  /* Le remplissage doré n'existe que sur la pastille ACTIVE : les points
+     inactifs restent blancs à 40 %, sans trace d'or. */
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.hero-pill[data-active="true"] .hero-pill__fill {
+  opacity: 1;
+}
+[dir="rtl"] .hero-pill__fill {
+  transform-origin: right center;
+}
+/* Mouvement réduit : pas d'animation de remplissage — la pastille active
+   est dorée et pleine, figée. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-pill[data-active="true"] .hero-pill__fill {
+    transform: scaleX(1);
+  }
+}
+.hero-pill:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* ============================================================
+   HERO — zoom lent de la photo active (1 → 1,05) et suivi du
+   doigt (swipe). Le zoom est désactivé en mouvement réduit.
+   ============================================================ */
+
+.hero-slider__slide[data-active="true"] img {
+  animation: hero-ken-burns 5.5s linear forwards;
+}
+@keyframes hero-ken-burns {
+  from { transform: scale(1); }
+  to   { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider__slide[data-active="true"] img {
+    animation: none;
+  }
+}
+
+/* Pendant le geste, la photo ET le contenu de la slide active suivent le
+   doigt (`--hero-drag-x`, posé en JS). Au relâchement, la variable est
+   retirée : retour élastique en 300 ms (ou enchaînement sur la slide
+   voisine si le seuil de 15 % est franchi). */
+.hero-slider__media,
+.hero-slider__layer[data-active="true"] {
+  transition: opacity 600ms ease, transform 300ms cubic-bezier(.22, 1, 0.36, 1);
+}
+.hero-slider:not([data-dragging="true"]) .hero-slider__media,
+.hero-slider:not([data-dragging="true"]) .hero-slider__layer[data-active="true"] {
+  transform: translateX(0);
+}
+.hero-slider[data-dragging="true"] .hero-slider__media,
+.hero-slider[data-dragging="true"] .hero-slider__layer[data-active="true"] {
+  transition: none;
+  transform: translateX(var(--hero-drag-x, 0px));
 }

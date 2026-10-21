@@ -383,11 +383,18 @@
   border-color: rgba(15, 27, 45, 0.14) !important;
   color: var(--text-strong) !important;
 }
+/* Variante primaire dans une carte : pilule champagne dorée, exactement
+   comme le reste des actions principales du site (même dégradé, même
+   contour, même ombre) — `!important` car ces valeurs étaient fixées par
+   les couches antérieures avec une spécificité supérieure. */
 .vcard__cta.btn-primary,
 .vcard__mobile-showroom-cta.btn-primary {
-  background-color: var(--color-ink) !important;
-  border-color: var(--color-ink) !important;
-  color: #ffffff !important;
+  background-color: var(--gold) !important;
+  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%) !important;
+  border-color: rgba(169, 136, 70, 0.3) !important;
+  color: var(--on-gold) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35) !important;
 }
 @media (hover: hover) and (pointer: fine) {
   .vcard__cta.btn-secondary:hover,
@@ -398,9 +405,14 @@
   }
   .vcard__cta.btn-primary:hover,
   .vcard__mobile-showroom-cta.btn-primary:hover {
-    background-color: var(--color-ink-hover) !important;
-    border-color: var(--color-ink-hover) !important;
-    color: #ffffff !important;
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+    ) !important;
+    border-color: rgba(169, 136, 70, 0.45) !important;
+    color: var(--on-gold) !important;
+    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45) !important;
   }
 }
 

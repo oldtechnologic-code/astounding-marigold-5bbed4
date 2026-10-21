@@ -358,19 +358,6 @@ footer a:hover { color: var(--color-ink); }
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 .hero-slider__link:hover { color: #fff; text-decoration-color: #fff; }
-.hero-slider__dots {
-  position: absolute; z-index: 20; inset-inline-end: 12px; inset-block-end: calc(3rem + 22px);
-  display: flex; flex-direction: column; align-items: center;
-}
-.hero-slider__dot {
-  position: relative; inline-size: 28px; block-size: 28px; background: none; border: 0; padding: 0; cursor: pointer;
-}
-.hero-slider__dot::before {
-  content: ""; position: absolute; inset: 0; margin: auto; inline-size: 7px; block-size: 7px; border-radius: 999px;
-  background: rgba(255, 255, 255, 0.5); transition: background-color 0.3s ease, transform 0.3s ease;
-}
-.hero-slider__dot[data-active="true"]::before { background: #fff; transform: scale(1.35); }
-.hero-slider__dot:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 8px; }
 /* Téléphone : la taille vient de --text-display (36 px à 390 px), Anton étant
    étroite « LOUEZ SIMPLEMENT. » tient sur une ligne. */
 
@@ -378,13 +365,11 @@ footer a:hover { color: var(--color-ink); }
   .hero-slider { min-block-size: 580px; }
   .hero-slider__content { padding-block-end: calc(3rem + 48px); }
   .hero-slider__title { max-inline-size: 20ch; }
-  .hero-slider__dots { flex-direction: row; inset-inline-end: 32px; inset-block-end: calc(3rem + 40px); }
 }
 @media (min-width: 1024px) {
   .hero-slider { min-block-size: 640px; }
   .hero-slider__content { padding-block-start: calc(var(--header-h) + 40px); padding-block-end: calc(4.25rem + 56px); }
   .hero-slider__title { max-inline-size: 18ch; }
-  .hero-slider__dots { inset-block-end: calc(4.25rem + 48px); }
 }
 /* Slide 3 uses its own layered scrims; keep the shared hero overlay off. */
 .hero-slider__overlay { transition: opacity 1000ms ease; }
