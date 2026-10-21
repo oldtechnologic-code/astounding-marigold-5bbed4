@@ -2,11 +2,9 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getVehicleById, checkAvailability, computePricing, isRepositoryUnavailableError } from "@/lib/repo";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
-import {
-  FIRST_BOOKING_MIN_DAYS,
-  applyFirstBookingDiscount,
-} from "@/lib/first-reservation";
 import { parseIsoDateTime, validateRentalPeriod } from "@/lib/validation";
+
+export const dynamic = "force-dynamic";
 
 const schema = z.object({
   vehicleId: z.string().trim().min(1).max(100),
@@ -14,7 +12,6 @@ const schema = z.object({
   endDate: z.string().trim().min(1).max(64),
   // Extras supprimés — le champ reste accepté (vide par défaut) pour rétrocompatibilité
   options: z.string().trim().max(800).optional().default(""),
-  firstReservation: z.enum(["0", "1"]).optional(),
 });
 
 export async function GET(req: Request) {
@@ -24,7 +21,6 @@ export async function GET(req: Request) {
     startDate: searchParams.get("startDate"),
     endDate: searchParams.get("endDate"),
     options: searchParams.get("options") ?? "",
-    firstReservation: searchParams.get("firstReservation") ?? undefined,
   });
   if (!parsed.success) {
     return NextResponse.json({ error: "Paramètres invalides" }, { status: 400 });
@@ -43,8 +39,8 @@ export async function GET(req: Request) {
     return NextResponse.json({ error: period.error }, { status: 400 });
   }
 
-  // Extras totalement retirés : pricing sans options (optionsHT = 0)
-  // On ignore silencieusement tout ancien param "options" pour ne pas casser les liens existants
+  // Les anciennes options restent acceptées pour compatibilité, mais sont ignorées.
+  // Les totaux viennent exclusivement du calcul TTC canonique.
   const options: string[] = [];
 
   try {
@@ -53,13 +49,7 @@ export async function GET(req: Request) {
       return NextResponse.json({ error: "Véhicule introuvable" }, { status: 404 });
     }
 
-    let pricing = computePricing(vehicle.category, period.start, period.end, options);
-    const firstBookingDiscount =
-      parsed.data.firstReservation === "1" &&
-      pricing.days >= FIRST_BOOKING_MIN_DAYS;
-    if (firstBookingDiscount) {
-      pricing = applyFirstBookingDiscount(pricing);
-    }
+    const pricing = computePricing(vehicle.category, period.start, period.end, options);
 
     const available = await checkAvailability(vehicle.id, period.start, period.end);
 
@@ -72,8 +62,7 @@ export async function GET(req: Request) {
         category: vehicle.category,
       },
       pricing,
-      firstBookingDiscount,
-    });
+    }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (e) {
     if (isRepositoryUnavailableError(e)) {
       return NextResponse.json(

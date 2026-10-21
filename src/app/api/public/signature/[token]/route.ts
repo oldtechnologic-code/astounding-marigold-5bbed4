@@ -51,14 +51,15 @@ export async function GET(
       days: reservation.days,
       pickupLocation: reservation.pickupLocation,
       dropoffLocation: reservation.dropoffLocation,
-      subtotalHT: reservation.subtotalHT,
-      tvaAmount: reservation.tvaAmount,
-      totalTTC: reservation.totalTTC,
+      dailyRate: reservation.dailyRate,
+      discountPercent: reservation.discountPercent,
+      discountAmount: reservation.discountAmount,
+      total: reservation.total,
       depositAmount: reservation.depositAmount,
       status: reservation.status,
       alreadySigned: Boolean((reservation as any).clientSignature),
       signedAt: (reservation as any).signedAt ?? null,
-    });
+    }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (e) {
     if (isRepositoryUnavailableError(e)) {
       return NextResponse.json({ error: "Service de signature temporairement indisponible" }, { status: 503 });

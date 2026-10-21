@@ -32,7 +32,7 @@ export function buildVehicleDescription(v: {
     `Louez la ${v.brand} ${v.model} (${v.year}), un véhicule ${resultCategory(v.categoryName)} idéal pour vos trajets au Maroc.`,
     `Proposée en motorisation ${fuel} avec boîte ${trans}, elle offre ${v.seats} places pour un confort optimal.`,
     `Entretien régulier, kilométrage contrôlé (${v.mileage.toLocaleString("fr-FR")} km) et prête pour la route.`,
-    `Réservez-la en ligne chez Ahmed Red Cars avec un tarif transparent, TVA 20 % détaillée.`,
+    `Réservez-la en ligne chez Ahmed Red Cars à un tarif transparent, TVA 20 % incluse.`,
   ].join(" ");
 }
 
@@ -86,7 +86,7 @@ export function buildVehicleDescriptionEn(v: DescriptionInput): string {
     `Rent the ${clean(v.brand)} ${clean(v.model)} (${v.year}), ${CATEGORY_EN[clean(v.categoryName)] || "a vehicle"} ideal for your journeys in Morocco.`,
     `With its ${fuel} engine and ${trans} gearbox, it offers ${v.seats} seats for optimal comfort.`,
     `Regularly serviced, with checked mileage (${v.mileage.toLocaleString("en-GB")} km), it is ready for the road.`,
-    `Book it online with Ahmed Red Cars at a transparent rate, with 20% VAT itemised.`,
+    `Book it online with Ahmed Red Cars at a transparent rate, with 20% VAT included in the displayed price.`,
   ].join(" ");
 }
 
@@ -108,7 +108,7 @@ export function buildVehicleDescriptionAr(v: DescriptionInput): string {
     `استأجروا ${clean(v.brand)} ${clean(v.model)} (${v.year})، ${CATEGORY_AR[clean(v.categoryName)] || "سيارة"} مثالية لتنقلاتكم في المغرب.`,
     `بمحرك ${fuel} وناقل حركة ${trans}، توفر ${v.seats} مقاعد لراحة مثالية.`,
     `صيانة منتظمة وعدّاد مسافات مراقَب (${v.mileage.toLocaleString("en-GB")} كلم)، وهي جاهزة للطريق.`,
-    `احجزوها عبر الإنترنت لدى Ahmed Red Cars بسعر شفاف مع تفصيل الضريبة على القيمة المضافة 20%.`,
+    `احجزوها عبر الإنترنت لدى Ahmed Red Cars بسعر شفاف شامل ضريبة القيمة المضافة 20%.`,
   ].join(" ");
 }
 

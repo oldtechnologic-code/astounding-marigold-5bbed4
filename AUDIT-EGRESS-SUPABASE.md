@@ -9,6 +9,11 @@
 > `Client`, `AuditLog`, `Notification`) sont celles du tunnel de réservation,
 > inchangées. `"Vehicle"` reste en lecture seule stricte (aucun `UPDATE`,
 > aucun `INSERT`, aucun `DELETE`).
+>
+> **Note de portée :** cet audit est un instantané historique de l'audit egress. Ses références
+> aux anciens champs de tarifs dégressifs et à la remise « première réservation » ne décrivent
+> plus le calcul courant. Pour la règle tarifaire actuelle, consulter `INTEGRATION.md` et
+> `src/lib/booking-pricing.ts`.
 
 ---
 

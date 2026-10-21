@@ -11,16 +11,16 @@ application de gestion (même base Supabase), ce qui est **cohérent**, et ce qu
 | Lien | Comment |
 |---|---|
 | **Véhicules** | `Vehicle` + `VehicleCategory` via `pg` (Server Components) |
-| **Catégories & prix dégressifs** | `VehicleCategory.basePriceDay / price3to6Days / price7plusDays` |
-| **TVA 20%** | Calculée côté site (`tvaRate=0.2`) comme dans l'app |
+| **Tarif public TTC** | `VehicleCategory.basePriceDay` est la seule base tarifaire lue par le site. `computeBookingPrice` applique 10 % à l'ensemble des jours à partir de 7 jours. |
+| **TVA** | Le site affiche le tarif TTC et n'ajoute pas de TVA. Les anciens taux et colonnes restent conservés pour compatibilité, sans calcul de réservation. |
 | **Clients** | Créés/associés via `Client` (par CIN/téléphone) |
-| **Réservations** | `Reservation` créée avec statut `pending`, référence, prix, TVA, caution |
+| **Réservations** | `Reservation` créée avec statut `pending` / `unpaid`; le total TTC canonique est stocké dans les colonnes historiques existantes, avec les champs TVA à zéro. |
 | **Anti-double-réservation** | Même logique de chevauchement (`pending/confirmed/active`) que l'app |
 | **Disponibilité** | Basée sur les réservations **+** le statut réel du véhicule (`maintenance`/`out_of_service`) |
 | **Traçabilité** | Écrit dans `AuditLog` → visible dans le module Audit de l'app |
 | **Coordonnées** | Navbar/Footer/Contact/WhatsApp lisent `AgencySettings` |
 | **Descriptions** | Colonne `description` si présente, sinon générées |
-| **Options tarifées** | Catalogue `VehicleOption` (prix HT/j). Calcul `optionsHT` + `totalHT` ; la colonne `Reservation.subtotalHT` stocke `totalHT` (location + options) et les détails sont encodés dans `options` (JSON) |
+| **Options** | Les options tarifées ne sont plus proposées ni ajoutées au prix par le site. L'API tolère encore les anciens identifiants à l'entrée, mais les ignore. |
 
 ---
 
@@ -29,23 +29,26 @@ application de gestion (même base Supabase), ce qui est **cohérent**, et ce qu
 1. **Lieux de prise en charge / restitution** : votre table `Reservation` n'a pas de colonnes
    dédiées. Le site les encode dans le champ **`options` (JSON)** :
    ```json
-   {
-     "ids": ["gps", "additional_driver"],
-     "options": [
-       { "id": "gps", "label": "GPS / navigation", "pricePerDayHT": 40, "days": 5, "totalHT": 200 },
-       { "id": "additional_driver", "label": "Conducteur additionnel", "pricePerDayHT": 50, "days": 5, "totalHT": 250 }
-     ],
-     "optionsHT": 450,
-     "pickupLocation": "...",
-     "dropoffLocation": "...",
-     "licenseNumber": "...",
-     "licenseCountry": "...",
-     "nationality": "...",
-     "source": "website"
-   }
+  {
+    "ids": [],
+    "pricing": {
+      "dailyRate": 300,
+      "days": 7,
+      "discountPercent": 10,
+      "discountAmount": 210,
+      "total": 1890
+    },
+    "pickupLocation": "...",
+    "dropoffLocation": "...",
+    "licenseNumber": "...",
+    "licenseCountry": "...",
+    "nationality": "...",
+    "source": "website"
+  }
    ```
-   → L'app reste **inchangée** et peut lire `options` (déjà affiché dans les vues). Les champs
-   `ids` / `options` / `optionsHT` sont **additifs** (rétrocompatibles).
+   → Aucun montant d'option n'est écrit. Le JSON conserve les métadonnées nécessaires au site et
+   enregistre le devis canonique pour les nouvelles réservations. Les colonnes HT/TVA historiques
+   ne sont pas migrées et les réservations existantes ne sont pas modifiées.
 
 2. **Disponibilité** : un véhicule en `maintenance` / `out_of_service` n'est **plus réservable**.
 
@@ -55,7 +58,9 @@ application de gestion (même base Supabase), ce qui est **cohérent**, et ce qu
 
 ---
 
-## 🟡 À faire côté APPLICATION (je n'y touche pas — données)
+## 🟡 À faire côté APPLICATION (source admin non incluse dans ce dépôt)
+
+Les colonnes historiques `VehicleCategory.price3to6Days` et `price7plusDays` restent dans la base, mais le site ne les lit plus. Aucun projet ni fichier de formulaire back-office n'est présent dans ce checkout; ces champs admin n'ont donc pas été modifiés. Ne supprimer les colonnes qu'après examen et mise à jour séparée de l'application de gestion.
 
 ### 1. Affecter les vraies catégories véhicules
 Actuellement **tous** vos véhicules sont dans une seule catégorie (export). Affectez des catégories

@@ -190,7 +190,7 @@ export interface Dictionary {
    * calculée en direct depuis la base (nombre de véhicules réels).
    *
    * `benefits` est ordonné par force d'argument : la facturation
-   * centralisée (TVA détaillée, loyers déductibles) d'abord — c'est
+   * centralisée (tarifs TTC, loyers déductibles) d'abord — c'est
    * l'argument décisif pour les décideurs et les comptables.
    */
   pro: {
@@ -622,9 +622,6 @@ export interface Dictionary {
     unavailableMsg: string;
     checkAvail: string;
     duration: string;
-    vehicleHT: string;
-    optionsHT: string;
-    tva: string;
     totalTTC: string;
     deposit: string;
     selecting: string;
@@ -664,9 +661,6 @@ export interface Dictionary {
     days: string;
     estimatedDeposit: string;
     returned: string;
-    /** RÉDUCTION « PREMIÈRE RÉSERVATION » — -10 % automatiques (dès 3 jours,
-     *  identifiée par téléphone ou e-mail, AUCUN code promo). `{n}` est le
-     *  nombre de jours manquants (1 ou 2). */
     discountBadge: string;
     discountMissingDays: string;
     discountLine: string;
@@ -712,17 +706,14 @@ export interface Dictionary {
     termsList: string[];
     bookThis: string;
     tarif: string;
-    perDayHT: string;
-    days3to6: string;
-    days7: string;
+    discountFrom7: string;
+    vatIncluded: string;
     fuel: string;
     transmission: string;
     seats: string;
     doors: string;
     year: string;
     mileage: string;
-    /** Nouveau libellé TVA pour fiche véhicule (remplace From · VAT) */
-    priceNote?: string;
   };
   confirmation: {
     title: string;
@@ -736,9 +727,6 @@ export interface Dictionary {
     duration: string;
     totalTTC: string;
     vehicle: string;
-    tva: string;
-    optionsHT: string;
-    totalHT: string;
     question: string;
     detailsUnavailable: string;
     viewFleet: string;
@@ -905,7 +893,6 @@ export interface Dictionary {
     chosenVehicle: string;
     yourChoice: string;
     dailyRate: string;
-    ht: string;
     dayShort: string;
     requiredFields: string;
     identity: string;
@@ -932,8 +919,7 @@ export interface Dictionary {
     formNav: string;
     selected: string;
     priceSummary: string;
-    dailyRateHT: string;
-    vat: string;
+    dailyRateTTC: string;
     deposit: string;
     noHiddenFees: string;
     finalSummary: string;
@@ -951,9 +937,12 @@ export interface Dictionary {
     totalPayOnPickup?: string;
     depositDetailed?: string;
     noOnlinePayment?: string;
-    tierUpgrade?: string;
-    tierUpgradePlural?: string;
-    tierSavings?: string;
+    savingsLabel?: string;
+    discountProgressSingular?: string;
+    discountProgressPlural?: string;
+    discountApplied?: string;
+    vatIncluded?: string;
+    discountLine?: string;
     durationLabel?: string;
     economyLabel?: string;
     whatsappContact?: string;
@@ -982,7 +971,6 @@ export interface Dictionary {
     invalidTitle: string;
     invalidText: string;
     contactAgency: string;
-    vat: string;
   };
   /** Données de la base (catégories, couleurs) : libellé affiché par langue, repli sur la valeur d'origine. */
   vehicleData: { categories: Record<string, string>; colors: Record<string, string> };
@@ -1025,7 +1013,7 @@ export const fr: Dictionary = {
     back: "Retour",
     allRights: "Tous droits réservés.",
     locationPremium: "Location de voiture premium · Maroc",
-    perDay: "/ jour HT",
+    perDay: "/ jour TTC",
     from: "À partir de",
     fromShort: "dès",
     jul: "/j",
@@ -1108,7 +1096,7 @@ export const fr: Dictionary = {
         "Excellente expérience, véhicule impeccable et service attentionné.",
       testimonialName: "Yassir B.",
       premiumTitle: "Découvrez Rabat avec élégance",
-      premiumUnit: "MAD / jour HT",
+      premiumUnit: "MAD / jour TTC",
       premiumVehicles: [
         { name: "Mercedes Classe C", price: "900", img: "/veh-mercedes-classe-c.jpg" },
         { name: "BMW Série 5", price: "1100", img: "/veh-bmw-serie-5.jpg" },
@@ -1128,9 +1116,9 @@ export const fr: Dictionary = {
     vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoTitle: "Notre flotte",
-    offerTitle: "-10 % sur votre première réservation.",
+    offerTitle: "-10 % dès 7 jours.",
     offerTerms: "Dès 7 jours de location · Offre valable sur notre site.",
-    offerPill: "−10 % dès la 1ʳᵉ réservation · 7 jours min.",
+    offerPill: "−10 % dès 7 jours",
     fleetCardPerDay: "/ jour",
     fleetPhotoAlt: "La flotte Ahmed Red Cars — Opel Corsa, Peugeot, Seat et Volkswagen T-Roc 2026",
     locations: "Lieux de prise en charge",
@@ -1149,7 +1137,7 @@ export const fr: Dictionary = {
   stats: {
     vehicles: "Véhicules récents",
     categories: "Catégories",
-    tva: "TVA 20 % détaillée",
+    tva: "TVA incluse",
     support: "Assistance client",
   },
   advantages: {
@@ -1168,7 +1156,7 @@ export const fr: Dictionary = {
     title: "Des services complets pour votre mobilité",
     desc: "Pour les particuliers et les professionnels, partout au Maroc.",
     items: [
-      { title: "Location à la journée", desc: "Louez à la durée souhaitée, avec tarifs dégressifs dès 3 jours." },
+      { title: "Location à la journée", desc: "Louez à la durée souhaitée, avec remise automatique de 10 % dès 7 jours." },
       { title: "Longue durée", desc: "Formules avantageuses dès 7 jours, idéales pour les professionnels." },
       { title: "Livraison aéroport et hôtel", desc: "Votre véhicule vous attend à l'aéroport ou à votre hôtel. Prise en charge simplifiée." },
       { title: "Véhicules récents et entretenus", desc: "Flotte moderne, contrôlée et entretenue pour votre sécurité et votre confort." },
@@ -1194,16 +1182,16 @@ export const fr: Dictionary = {
       responseValue: "2 h",
       responseLabel: "de délai de réponse maximum",
       deductibleValue: "100 %",
-      deductibleLabel: "loyers déductibles, TVA détaillée",
+      deductibleLabel: "loyers déductibles, TVA incluse dans le prix affiché",
     },
     // Ordre par force d'argument : la facturation centralisée d'abord
     // (décideurs / comptables), puis la flexibilité, puis le service.
     benefits: [
-      { title: "Facturation centralisée", desc: "Loyers 100% déductibles avec TVA détaillée." },
+      { title: "Facturation centralisée", desc: "Loyers 100% déductibles, TVA 20 % incluse dans le prix affiché." },
       { title: "Court & Moyen terme", desc: "De 1 jour à 12 mois sans engagement long terme." },
       { title: "Service VIP & Livraison", desc: "Livraison sur site / aéroport & assistance 7j/7." },
     ],
-    reassurance: ["Réponse sous 2 h ouvrées", "Devis gratuit & sans engagement", "Facture avec TVA détaillée"],
+    reassurance: ["Réponse sous 2 h ouvrées", "Devis gratuit & sans engagement", "TVA 20 % incluse dans le prix affiché"],
     formTitle: "Votre devis en 1 minute",
     formDesc: "Un conseiller dédié vous répond sous 2 h ouvrées.",
     form: {
@@ -1502,7 +1490,7 @@ export const fr: Dictionary = {
     items: [
       { q: "Quels documents faut-il ?", a: "Marocains : CIN et permis de conduire valides. Étrangers : passeport et permis international (ou permis étranger valide). Une caution est demandée selon la catégorie du véhicule." },
       { q: "Quel âge minimum ?", a: "21 ans, avec au moins 1 an de permis. 2 ans de permis pour les SUV." },
-      { q: "Les prix incluent-ils la TVA ?", a: "Oui, les prix affichés sont TTC (TVA 20 % incluse). Le détail HT et TVA apparaît avant la confirmation." },
+      { q: "Les prix incluent-ils la TVA ?", a: "Oui, les prix affichés sont TTC, avec la TVA 20 % incluse." },
       { q: "Puis-je annuler ?", a: "Oui, gratuitement jusqu'à 24 h avant la prise en charge. Au-delà, des frais peuvent s'appliquer." },
       { q: "Le kilométrage est-il limité ?", a: "Kilométrage illimité sur la plupart des véhicules. Les exceptions sont indiquées sur la fiche du véhicule." },
       { q: "Livrez-vous le véhicule ?", a: "Oui, à l'aéroport Rabat-Salé, dans les gares, à l'hôtel ou à domicile à Rabat et Salé. Casablanca sur demande." },
@@ -1511,7 +1499,7 @@ export const fr: Dictionary = {
   finalCta: {
     eyebrow: "Prêt à prendre la route ?",
     title: "Réservez votre véhicule",
-    desc: "Choisissez parmi notre flotte récente. Prix TTC affichés (TVA 20 % incluse), détail HT et TVA avant la confirmation.",
+    desc: "Choisissez parmi notre flotte récente. Prix TTC affichés, TVA 20 % incluse.",
     cta: "Voir la flotte et réserver",
   },
   contact: {
@@ -1652,9 +1640,6 @@ export const fr: Dictionary = {
     unavailableMsg: "Ce véhicule n'est pas disponible sur cette période.",
     checkAvail: "Vérification de la disponibilité…",
     duration: "Durée",
-    vehicleHT: "Véhicule HT",
-    optionsHT: "Options HT",
-    tva: "TVA 20 %",
     totalTTC: "Total TTC",
     deposit: "Caution estimée",
     selecting: "Choisissez vos options",
@@ -1707,7 +1692,7 @@ export const fr: Dictionary = {
     returned: "(restituée à la restitution)",
     discountBadge: "-10 % appliqué",
     discountMissingDays: "Plus que {n} jour(s) pour profiter de -10 %",
-    discountLine: "Réduction première réservation : -10 %",
+    discountLine: "Remise 10 % (dès 7 jours)",
     onboarding: {
       titles: ["Organisez votre location", "Quand partez-vous ?", "Votre trajet est prêt"],
       subtitles: ["Choisissez vos lieux de départ et de retour.", "Un week-end ou plus ? À vous de choisir.", "Il ne reste qu’à trouver votre véhicule."],
@@ -1758,20 +1743,18 @@ export const fr: Dictionary = {
       "Âge minimum 21 ans, permis depuis au moins 1 an",
       "Caution estimée, restituée à la restitution",
       "Kilométrage selon formule, souvent illimité",
-      "TVA 20 % détaillée, total TTC affiché",
+      "TVA 20 % incluse dans le prix affiché",
     ],
     bookThis: "Réserver ce véhicule",
     tarif: "Tarif",
-    perDayHT: "/ jour HT",
-    days3to6: "3 à 6 jours",
-    days7: "7 jours et plus",
+    discountFrom7: "10 % de remise sur tous les jours dès 7 jours · {price} / jour TTC",
+    vatIncluded: "TVA 20 % incluse",
     fuel: "Carburant",
     transmission: "Transmission",
     seats: "Places",
     doors: "Portes",
     year: "Année",
     mileage: "Kilométrage",
-    priceNote: "TVA 20 % détaillée à la réservation",
   },
   confirmation: {
     title: "Réservation enregistrée",
@@ -1785,9 +1768,6 @@ export const fr: Dictionary = {
     duration: "Durée",
     totalTTC: "Total TTC",
     vehicle: "Véhicule",
-    tva: "TVA 20 %",
-    optionsHT: "Options HT",
-    totalHT: "Total HT",
     question: "Une question ? Contactez-nous au",
     detailsUnavailable: "Détails momentanément indisponibles. Actualisez la page.",
     viewFleet: "Voir la flotte",
@@ -1953,7 +1933,6 @@ export const fr: Dictionary = {
     chosenVehicle: "Véhicule choisi",
     yourChoice: "Votre choix",
     dailyRate: "Tarif journalier",
-    ht: "HT",
     dayShort: "j",
     requiredFields: "Champs * obligatoires",
     identity: "Identité",
@@ -1981,12 +1960,11 @@ export const fr: Dictionary = {
     finalCheck: "Vérifiez votre récapitulatif avant de confirmer. Aucun frais caché.",
     pickupShort: "Prise",
     returnShort: "Retour",
-    securePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % détaillée · Aucun frais caché",
+    securePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % incluse · Aucun frais caché",
     formNav: "Navigation du formulaire",
     selected: "Sélectionné",
     priceSummary: "Récapitulatif prix",
-    dailyRateHT: "Tarif journalier HT",
-    vat: "TVA",
+    dailyRateTTC: "Tarif journalier TTC",
     deposit: "Caution",
     noHiddenFees: "Aucun frais caché",
     finalSummary: "Résumé final",
@@ -1994,7 +1972,7 @@ export const fr: Dictionary = {
     returnLabel: "Retour:",
     vehicleLabel: "Véhicule:",
     guarantees: [
-      "TVA 20 % détaillée, tarif transparent",
+      "TVA 20 % incluse, tarif transparent",
       "Annulation libre 24h",
       "Assistance routière 7j/7",
     ],
@@ -2003,10 +1981,12 @@ export const fr: Dictionary = {
     miniSummaryPrice: "{price} TTC",
     totalPayOnPickup: "Total TTC à régler à la prise en charge",
     depositDetailed: "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule",
-    noOnlinePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % détaillée · Aucun frais caché",
-    tierUpgrade: "Plus que {n} jour pour passer à {price} / jour",
-    tierUpgradePlural: "Plus que {n} jours pour passer à {price} / jour",
-    tierSavings: "Économie de {price} par rapport au tarif de base",
+    noOnlinePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % incluse · Aucun frais caché",
+    discountProgressSingular: "Plus que {n} jour pour profiter de -10 %",
+    discountProgressPlural: "Plus que {n} jours pour profiter de -10 %",
+    discountApplied: "Remise de 10 % appliquée",
+    vatIncluded: "TVA 20 % incluse",
+    discountLine: "Remise 10 % (dès 7 jours)",
     durationLabel: "{n} jours",
     economyLabel: "Économie {price}",
     whatsappContact: "Contacter sur WhatsApp",
@@ -2067,7 +2047,6 @@ export const fr: Dictionary = {
     invalidTitle: "Lien invalide",
     invalidText: "Ce lien de signature est invalide ou a expiré. Contactez l'agence pour recevoir un nouveau lien.",
     contactAgency: "Contacter l'agence",
-    vat: "TVA",
   },
   vehicleData: {
     categories: {
@@ -2126,7 +2105,7 @@ export const fr: Dictionary = {
     },
     reservation: {
       title: "Réserver {name}",
-      description: "Réservez en ligne votre {name} ({year}) chez Ahmed Red Cars. {price}/jour HT.",
+      description: "Réservez en ligne votre {name} ({year}) chez Ahmed Red Cars. {price}/jour TTC.",
       fallbackTitle: "Réserver",
     },
     confirmation: { title: "Réservation {reference}", description: "Votre demande de réservation a été enregistrée. Merci !" },
@@ -2145,7 +2124,7 @@ export const ar: Dictionary = {
     back: "رجوع",
     allRights: "جميع الحقوق محفوظة.",
     locationPremium: "تأجير فاخر · المغرب",
-    perDay: "/ يوم (بدون ضريبة)",
+    perDay: "/ يوم شامل الضريبة",
     from: "ابتداءً من",
     fromShort: "ابتداءً من",
     jul: "/ي",
@@ -2239,9 +2218,9 @@ export const ar: Dictionary = {
     vehiclesTitle: "كل رحلة تستحق ابتسامة.",
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoTitle: "أسطولنا",
-    offerTitle: "خصم 10% على حجزك الأول.",
+    offerTitle: "خصم 10% ابتداءً من 7 أيام.",
     offerTerms: "ابتداءً من 7 أيام تأجير · العرض سارٍ على موقعنا.",
-    offerPill: "−10 % على أول حجز · 7 أيام كحد أدنى",
+    offerPill: "−10% ابتداءً من 7 أيام",
     fleetCardPerDay: "/ يوم",
     fleetPhotoAlt: "أسطول Ahmed Red Cars — أوبل كورسا وبيجو و_seat وفولكس فاجن تي-روك 2026",
     locations: "نقاط الاستلام",
@@ -2295,14 +2274,14 @@ export const ar: Dictionary = {
       responseValue: "ساعتان",
       responseLabel: "الحد الأقصى للرد",
       deductibleValue: "100 %",
-      deductibleLabel: "من الإيجارات قابلة للخصم، مع تفصيل الضريبة",
+      deductibleLabel: "من الإيجارات قابلة للخصم، والضريبة مشمولة في السعر المعروض",
     },
     benefits: [
-      { title: "فاتورة موحّدة", desc: "وجبات الكراء قابلة للخصم بنسبة 100% مع تفصيل الضريبة." },
+      { title: "فاتورة موحّدة", desc: "وجبات الكراء قابلة للخصم بنسبة 100%، والضريبة مشمولة في السعر المعروض." },
       { title: "قصير ومتوسط المدى", desc: "من يوم واحد إلى 12 شهرًا دون التزام طويل المدى." },
       { title: "خدمة VIP والتوصيل", desc: "توصيل إلى مقر الشركة أو المطار ودعم 7 أيام/7." },
     ],
-    reassurance: ["رد خلال ساعتين في أوقات العمل", "تسعيرة مجانية ودون التزام", "فاتورة مع تفصيل الضريبة"],
+    reassurance: ["رد خلال ساعتين في أوقات العمل", "تسعيرة مجانية ودون التزام", "ضريبة 20% مشمولة في السعر المعروض"],
     formTitle: "تسعيرتكم في دقيقة",
     formDesc: "مستشار مخصص يجيبكم خلال ساعتين في أوقات العمل.",
     form: {
@@ -2601,7 +2580,7 @@ export const ar: Dictionary = {
     items: [
       { q: "ما الوثائق المطلوبة؟", a: "للمغاربة: بطاقة التعريف الوطنية ورخصة سياقة صالحتان. للأجانب: جواز السفر ورخصة دولية (أو رخصة أجنبية صالحة). يُطلب ضمان حسب فئة السيارة." },
       { q: "ما السن الأدنى؟", a: "21 سنة، مع رخصة منذ سنة واحدة على الأقل. سنتان من الرخصة لسيارات SUV." },
-      { q: "هل الأسعار تشمل الضريبة؟", a: "نعم، الأسعار المعروضة شاملة للضريبة (TVA 20 % مشمولة). يظهر تفصيل السعر بدون ضريبة والضريبة قبل التأكيد." },
+      { q: "هل الأسعار تشمل الضريبة؟", a: "نعم، الأسعار المعروضة شاملة للضريبة (TVA 20% مشمولة)." },
       { q: "هل يمكنني الإلغاء؟", a: "نعم، مجانًا حتى 24 ساعة قبل الاستلام. بعد ذلك قد تُطبّق رسوم." },
       { q: "هل الكيلومترات محدودة؟", a: "الكيلومترات غير محدودة في معظم السيارات. تظهر الاستثناءات في صفحة السيارة." },
       { q: "هل توصلون السيارة؟", a: "نعم، إلى مطار الرباط-سلا، ومحطات القطار، والفندق أو المنزل في الرباط وسلا. الدار البيضاء عند الطلب." },
@@ -2751,9 +2730,6 @@ export const ar: Dictionary = {
     unavailableMsg: "هذه السيارة محجوزة في هذه الفترة.",
     checkAvail: "جارٍ التحقق من التوفر…",
     duration: "المدة",
-    vehicleHT: "السيارة (بدون ضريبة)",
-    optionsHT: "الخيارات (بدون ضريبة)",
-    tva: "الضريبة 20%",
     totalTTC: "المجموع شاملاً الضريبة",
     deposit: "الضمان التقديري",
     selecting: "اختر خياراتك",
@@ -2806,7 +2782,7 @@ export const ar: Dictionary = {
     returned: "(يُعاد عند الإرجاع)",
     discountBadge: "تم تطبيق خصم 10%",
     discountMissingDays: "بقي {n} يوم (أيام) فقط للاستفادة من خصم 10%",
-    discountLine: "خصم الحجز الأول: -10%",
+    discountLine: "خصم 10% (ابتداءً من 7 أيام)",
     onboarding: {
       titles: ["نظّم كراءك", "متى تنطلق؟", "رحلتك جاهزة"],
       subtitles: ["اختر مكان الاستلام والإرجاع.", "عطلة قصيرة أم رحلة أطول؟ الخيار لك.", "بقي فقط اختيار سيارتك."],
@@ -2857,13 +2833,12 @@ export const ar: Dictionary = {
       "الحد الأدنى 21 سنة ورخصة منذ سنة",
       "ضمان تقديري (يُعاد عند الإرجاع)",
       "أميال حسب الصيغة (غالبًا غير محدودة)",
-      "الضريبة 20% مشمولة في المجموع",
+      "ضريبة 20% مشمولة في السعر المعروض",
     ],
     bookThis: "احجز هذه السيارة",
     tarif: "السعر ابتداءً من",
-    perDayHT: "/ يوم (بدون ضريبة) · ضريبة 20%",
-    days3to6: "3 إلى 6 أيام",
-    days7: "7 أيام فأكثر",
+    discountFrom7: "خصم 10% على جميع الأيام ابتداءً من 7 أيام · {price} / يوم شامل الضريبة",
+    vatIncluded: "ضريبة 20% مشمولة",
     fuel: "الوقود",
     transmission: "ناقل الحركة",
     seats: "المقاعد",
@@ -2883,13 +2858,14 @@ export const ar: Dictionary = {
     duration: "المدة",
     totalTTC: "المجموع شاملاً الضريبة",
     vehicle: "المركبة",
-    tva: "الضريبة 20%",
-    optionsHT: "الخيارات (بدون ضريبة)",
-    totalHT: "المجموع (بدون ضريبة)",
     question: "لأي استفسار، اتصل بنا على",
     detailsUnavailable: "التفاصيل غير متوفرة. إذا أُنشئ هذا الطلب للتو، فحدّث الصفحة.",
     viewFleet: "عرض الأسطول",
     backHome: "العودة إلى الرئيسية",
+    whatsappContact: "تواصلوا معنا عبر واتساب",
+    totalToPayOnSite: "المجموع المستحق عند الاستلام",
+    depositInfo: "الضمان يؤدى عند الاستلام ويُعاد عند إعادة السيارة",
+    backToFleet: "العودة إلى الأسطول",
   },
   signature: {
     title: "توقيع العقد",
@@ -3047,7 +3023,6 @@ export const ar: Dictionary = {
     chosenVehicle: "السيارة المختارة",
     yourChoice: "اختياركم",
     dailyRate: "السعر اليومي",
-    ht: "بدون ضريبة",
     dayShort: "يوم",
     requiredFields: "الحقول المميزة بـ * إلزامية",
     identity: "الهوية",
@@ -3075,23 +3050,38 @@ export const ar: Dictionary = {
     finalCheck: "راجعوا ملخص الحجز قبل التأكيد. بدون أي رسوم خفية.",
     pickupShort: "الاستلام",
     returnShort: "الإرجاع",
-    securePayment: "دفع آمن · ضريبة 20% مفصّلة · بدون رسوم خفية",
+    securePayment: "لا يوجد دفع عبر الإنترنت · الأداء عند الاستلام · ضريبة 20% مشمولة",
     formNav: "التنقل بين خطوات الاستمارة",
     selected: "مختارة",
     priceSummary: "ملخص السعر",
-    dailyRateHT: "السعر اليومي (بدون ضريبة)",
-    vat: "الضريبة",
+    dailyRateTTC: "السعر اليومي شامل الضريبة",
     deposit: "الضمان",
     noHiddenFees: "بدون رسوم خفية",
+    totalPayOnPickup: "المجموع شامل الضريبة المستحق عند الاستلام",
+    depositDetailed: "الضمان {price}، يؤدى عند الاستلام ويُعاد عند إرجاع السيارة",
+    noOnlinePayment: "لا يوجد دفع عبر الإنترنت · الأداء عند الاستلام · ضريبة 20% مشمولة",
+    discountProgressSingular: "بقي {n} يوم للاستفادة من خصم 10%",
+    discountProgressPlural: "بقي {n} أيام للاستفادة من خصم 10%",
+    discountApplied: "تم تطبيق خصم 10%",
+    vatIncluded: "ضريبة 20% مشمولة",
+    discountLine: "خصم 10% (ابتداءً من 7 أيام)",
     finalSummary: "الملخص النهائي",
     pickupLabel: "الاستلام:",
     returnLabel: "الإرجاع:",
     vehicleLabel: "السيارة:",
     guarantees: [
-      "ضريبة 20% مفصّلة وسعر شفاف",
+      "ضريبة 20% مشمولة في السعر المعروض",
       "إلغاء مجاني حتى 24 ساعة قبل الموعد",
       "مساعدة على الطريق طوال أيام الأسبوع",
     ],
+    changeVehicle: "تغيير السيارة",
+    miniSummaryDuration: "{n} أيام",
+    miniSummaryPrice: "{price} شامل الضريبة",
+    durationLabel: "{n} أيام",
+    economyLabel: "التوفير {price}",
+    whatsappContact: "تواصلوا معنا عبر واتساب",
+    reservationRecorded: "تم تسجيل طلب الحجز",
+    reservationRecordedLead: "تم تسجيل طلبكم تحت المرجع {reference}. سنتواصل معكم قريبًا. المبلغ عند الاستلام: {total}.",
     customerErrors: {
       firstNameRequired: "الاسم الشخصي مطلوب.",
       lastNameRequired: "الاسم العائلي مطلوب.",
@@ -3147,7 +3137,6 @@ export const ar: Dictionary = {
     invalidTitle: "رابط غير صالح",
     invalidText: "رابط التوقيع هذا غير صالح أو منتهي الصلاحية. تواصلوا مع الوكالة للحصول على رابط جديد.",
     contactAgency: "التواصل مع الوكالة",
-    vat: "الضريبة",
   },
   vehicleData: {
     categories: {
@@ -3206,7 +3195,7 @@ export const ar: Dictionary = {
     },
     reservation: {
       title: "احجز {name}",
-      description: "احجزوا {name} ({year}) عبر الإنترنت لدى Ahmed Red Cars. {price} / يوم (بدون ضريبة).",
+      description: "احجزوا {name} ({year}) عبر الإنترنت لدى Ahmed Red Cars. {price} / يوم شامل الضريبة.",
       fallbackTitle: "احجز",
     },
     confirmation: { title: "الحجز {reference}", description: "تم تسجيل طلب الحجز الخاص بكم. شكرًا!" },

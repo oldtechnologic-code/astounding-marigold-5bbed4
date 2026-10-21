@@ -33,7 +33,7 @@ export async function GET(req: Request) {
     const safe = vehicles.map(({ plate: _plate, ...v }) => v);
     return NextResponse.json(safe, {
       headers: {
-        "Cache-Control": "public, s-maxage=30, stale-while-revalidate=60",
+        "Cache-Control": "no-store, max-age=0",
         "X-Fleet-Limit": String(limit),
         "X-Fleet-Offset": String(offset),
       },

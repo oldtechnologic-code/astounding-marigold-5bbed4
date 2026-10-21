@@ -168,16 +168,12 @@ const PAIRS = [
   ["gold-lift", "charcoal", 4.5, "accent or sur carte d'encre"],
 
   // ------------------------------------------------------------------
-  // Indicateur d'étapes de la page de réservation — cercles noirs + icônes
-  // lime (`--accent-lime`, globals.css). Les pastilles active et terminée
-  // sont en encre pleine (`#0A0A0A`, 19,80:1 sur le blanc du bandeau
-  // sticky) et portent le numéro ou la coche en `--accent-lime` (#D4FF00,
-  // 17,07:1 sur `#0A0A0A`). Le filet des pas parcourus est également en
-  // encre (`--step-done-line`). Le gris de la bordure des pas à venir
-  // (`--step-idle-edge`, rgba(0,0,0,0.2)) est décoratif : la pastille est
-  // déjà identifiée par son numéro et son libellé gris, testés ci-dessous.
-  ["accent-lime", "ink", 4.5, "stepper : numéro / coche lime sur pastille noire"],
-  ["ink", "background", 3, "stepper : pastille noire et filet des étapes parcourues sur bandeau blanc"],
+  // Indicateur d'étapes de la page de réservation (globals.css) : l'étape
+  // active est lime avec texte noir, les terminées gardent le cercle noir
+  // et la coche lime ; le filet des étapes parcourues est noir.
+  ["ink", "accent-lime", 4.5, "stepper : numéro noir sur pastille active lime"],
+  ["accent-lime", "ink", 4.5, "stepper : coche lime sur pastille terminée noire"],
+  ["ink", "background", 3, "stepper : filet des étapes parcourues sur bandeau blanc"],
   ["ink", "background", 4.5, "stepper : libellé de l'étape active (encre, gras) sur blanc"],
   ["text-muted-on-light", "background", 4.5, "stepper : numéro / libellé des étapes à venir sur blanc"],
   ["on-night-soft", "ink", 4.5, "stepper (fond sombre) : numéro / libellé des étapes à venir sur encre"],

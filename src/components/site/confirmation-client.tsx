@@ -6,7 +6,6 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { specLabels } from "@/components/site/vehicle-card";
 import type { Locale } from "@/lib/messages";
 import { formatMAD, formatDateShort, formatDateTime } from "@/lib/format";
-import { readFirstBookingDiscount } from "@/lib/first-reservation";
 import { Button } from "@/components/ui/button";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
@@ -73,13 +72,13 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
                   label={t.confirmation.duration}
                   value={`${reservation.days} ${reservation.days > 1 ? t.booking.days : t.booking.day}`}
                 />
-                <FactLine icon={FileCheck2} label={t.confirmation.totalTTC} value={`${formatMAD(reservation.totalTTC, locale)} à régler sur place`} strong />
+                <FactLine icon={FileCheck2} label={t.bookingForm.totalPayOnPickup || t.confirmation.totalTTC} value={formatMAD(reservation.total, locale)} strong />
               </dl>
             </div>
 
             <div className="panel mt-6 p-6">
               <p className="font-sans text-[13px] font-medium uppercase tracking-[0.12em] text-muted-on-light">
-                {t.booking.vehicleHT}
+                {t.bookingForm.priceSummary}
               </p>
               <PricingDetail reservation={reservation} t={t} locale={locale} />
               <p className="mt-4 rounded-lg bg-surface-muted px-3 py-2 text-xs leading-5 text-foreground-soft">
@@ -114,7 +113,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
             </div>
 
             <p className="mt-6 text-center text-xs leading-5 text-foreground-faint">
-              Aucun paiement en ligne · Total TTC à régler à la prise en charge · TVA 20% détaillée
+              Aucun paiement en ligne · {t.bookingForm.vatIncluded || "TVA 20 % incluse"}
             </p>
           </div>
         ) : (
@@ -157,37 +156,24 @@ function FactLine({
   );
 }
 
-function PricingDetail({ reservation, t, locale }: { reservation: any; t: any; locale: Locale }) {
-  const discount = readFirstBookingDiscount(reservation.options);
-  const vehicleHT = reservation.subtotalHT;
-
+function PricingDetail({ reservation, t, locale }: { reservation: ConfirmationReservationDto; t: any; locale: Locale }) {
   return (
     <dl className="mt-4 space-y-2.5 text-[13.5px]">
       <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-foreground-soft">
-          {t.confirmation.vehicle} · {formatDateShort(reservation.startDate, locale)} → {formatDateShort(reservation.endDate, locale)} · {reservation.days} {reservation.days > 1 ? t.booking.days : t.booking.day}
-        </dt>
-        <dd className="font-medium tabular-nums text-foreground">{formatMAD(vehicleHT, locale)}</dd>
+        <dt className="text-foreground-soft">{t.bookingForm.dailyRateTTC || "Tarif journalier TTC"}</dt>
+        <dd className="font-medium tabular-nums text-foreground">{formatMAD(reservation.dailyRate, locale)}</dd>
       </div>
-      {discount && (
+      {reservation.discountPercent === 10 && (
         <div className="flex items-baseline justify-between gap-3">
-          <dt className="font-medium text-ok">{t.booking.discountLine}</dt>
-          <dd className="font-medium tabular-nums text-ok">-{formatMAD(discount.ht, locale)}</dd>
+          <dt className="font-medium text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"}</dt>
+          <dd className="font-medium tabular-nums text-foreground">-{formatMAD(reservation.discountAmount, locale)}</dd>
         </div>
       )}
-      <div className="flex items-baseline justify-between gap-3">
-        <dt className="text-foreground-faint">{t.booking.tva}</dt>
-        <dd className="tabular-nums text-foreground-soft">{formatMAD(reservation.tvaAmount, locale)}</dd>
-      </div>
       <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
-        <dt className="font-sans text-[13px] font-medium uppercase tracking-[0.08em] text-foreground">Total TTC à régler à la prise en charge</dt>
-        <dd className="flex items-baseline gap-2">
-          {discount?.totalTTCBeforeDiscount != null && (
-            <s className="text-[12px] font-medium tabular-nums text-foreground-faint">{formatMAD(discount.totalTTCBeforeDiscount, locale)}</s>
-          )}
-          <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(reservation.totalTTC, locale)}</span>
-        </dd>
+        <dt className="font-sans text-[13px] font-medium uppercase tracking-[0.08em] text-foreground">{t.bookingForm.totalPayOnPickup || "Total TTC à régler à la prise en charge"}</dt>
+        <dd className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(reservation.total, locale)}</dd>
       </div>
+      <p className="text-[11px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
     </dl>
   );
 }

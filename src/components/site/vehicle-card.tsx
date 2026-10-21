@@ -197,8 +197,8 @@ interface UnifiedCardProps {
   priority?: boolean;
   // Optional pricing for search results (daily + total)
   pricing?: {
-    dailyPriceHT: number;
-    totalTTC?: number;
+    dailyRate: number;
+    total?: number;
     days?: number;
   } | null;
   // Optional badge override (for availability search)
@@ -227,7 +227,7 @@ function UnifiedVehicleCard({
   const fuelLabel = labels.fuel(vehicle.fuelType) || vehicle.fuelType;
   const seatsLabel = labels.seats(vehicle.seats);
 
-  const dailyPrice = pricing?.dailyPriceHT ?? vehicle.category.basePriceDay;
+  const dailyPrice = pricing?.dailyRate ?? vehicle.category.basePriceDay;
   const statusLabel = availabilityLabel ?? statusLabelFrom(vehicle.status, t);
   const vehicleName = `${vehicle.brand} ${vehicle.model}`;
 
@@ -358,9 +358,9 @@ function UnifiedVehicleCard({
             </span>
           </div>
           {/* Total pour les résultats de recherche (dates connues). */}
-          {pricing?.totalTTC && pricing?.days && (
+          {pricing?.total != null && pricing?.days && (
             <p className="vcard__total tnum mt-2">
-              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.totalTTC, locale)} TTC
+              {pricing.days} {pricing.days > 1 ? "jours" : "jour"} · Total {formatMAD(pricing.total, locale)} TTC
             </p>
           )}
         </div>
@@ -403,7 +403,7 @@ export function VehicleCardWithPricing({
 }: {
   vehicle: VehicleForCard;
   href: string;
-  pricing: { dailyPriceHT: number; totalTTC: number; days: number } | null;
+  pricing: { dailyRate: number; total: number; days: number } | null;
   className?: string;
 }) {
   return <UnifiedVehicleCard vehicle={vehicle} href={href} variant="light" pricing={pricing} className={className} />;
