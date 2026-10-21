@@ -128,3 +128,70 @@
 }
 
 @keyframes hero-progress-fill { from { inline-size: 0; } to { inline-size: 100%; } }
+
+/* ============================================================
+   HERO — trait rouge animé sous le titre de chaque slide (3 visuels).
+   Mobile d'abord ; identique sur tablette et desktop.
+   ============================================================ */
+
+/* Couleur du trait : une seule source de vérité, #F82223 par défaut
+   (identique à la référence). Facile à surcharger depuis n'importe où. */
+:root {
+  --hero-line-color: #F82223;
+}
+
+/* Conteneur : placé dans le bloc-titre (position: relative de l'ancêtre),
+   14 px sous sa dernière ligne, sur toute la largeur de l'écran. */
+.hero-line {
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  /* height: auto — le ratio du viewBox (360 × 48) détermine la hauteur. */
+  top: calc(100% + 14px);
+  transform: translateX(-50%);
+  z-index: -1;            /* sous tout texte/bouton, au-dessus de l'image de fond */
+  pointer-events: none;
+}
+
+/* Trait net et plat : 2,5 px, bouts droits, angles arrondis, pas d'halo. */
+.hero-line__path {
+  fill: none;
+  stroke: var(--hero-line-color);
+  stroke-width: 2.5px;
+  stroke-linecap: butt;
+  stroke-linejoin: round;
+
+  /* Cycle 5 s, linéaire, en boucle tant que la slide est active :
+     dessin 0 % → 30 % (0 → 1,5 s),
+     pause 30 % → 38 % (1,5 → 1,9 s),
+     effacement 38 % → 47 % (1,9 → 2,35 s),
+     invisible 47 % → 100 % (2,35 → 5 s). */
+  animation: hero-line 5s linear infinite;
+  animation-play-state: paused;
+}
+
+/* Seule la slide active anime le trait. */
+.hero-slider__content[data-active="true"] .hero-line__path {
+  animation-play-state: running;
+}
+/* Carrousel en pause (survol, appui clavier, onglet masqué) : le trait aussi. */
+.hero-slider[data-paused="true"] .hero-line__path {
+  animation-play-state: paused;
+}
+
+@keyframes hero-line {
+  0%   { stroke-dasharray: 0 100;   stroke-dashoffset: 0; }
+  30%  { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
+  38%  { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
+  47%  { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
+  100% { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
+}
+
+/* Mouvement réduit : trait complètement visible et figé, sans animation. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-line__path {
+    animation: none;
+    stroke-dasharray: 100 100;
+    stroke-dashoffset: 0;
+  }
+}
