@@ -1,8 +1,7 @@
 /* Arrivée aéroport — styles cantonnés à l'accueil, /aeroport et à sa variante de barre mobile. */
-/* Ivoire partagé par l'accueil (A) et la page (B) : une seule valeur à changer
-   pour basculer les deux surfaces (mettre #fff suffit, aucun autre réglage). */
+/* Fond blanc partagé par l'accueil (A) et la page dédiée (B). */
 :root {
-  --arrivee-bg: color-mix(in srgb, var(--gold) 6%, var(--color-background));
+  --arrivee-bg: #fff;
 }
 
 .airport-shell,
@@ -14,17 +13,17 @@
 }
 
 /* Le seul eyebrow sur photo reste blanc ; celui de l'accueil et de la page
-   reprend l'encre du composant (Eyebrow), lisible sur ivoire. */
+   reprend l'encre du composant (Eyebrow), lisible sur blanc. */
 .airport-hero .airport-arrival__eyebrow.arc-eyebrow,
 .hero-slider__slide--airport .airport-arrival__eyebrow.arc-eyebrow {
   color: #fff;
 }
 
-/* Accueil : section pleine largeur claire, coins arrondis laissant apparaître le blanc dans les coins. */
+/* Accueil : section pleine largeur blanche, séparée des sections voisines par deux filets 1 px noir 8 %. */
 .airport-home {
-  --arrivee-radius: 28px;
+  --arrivee-radius: 0;
   padding: 0;
-  background: var(--color-background);
+  background: var(--arrivee-bg);
   color: var(--color-ink);
 }
 .airport-home .airport-arrival__eyebrow.arc-eyebrow {
@@ -34,17 +33,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  border-block-start: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+  border-block: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
   border-radius: var(--arrivee-radius);
   background-color: var(--arrivee-bg);
-}
-/* Repli tant que /public/images/arrivee-aeroport.jpg est absente : dégradé ivoire → or 10%. */
-.airport-home__panel:not(:has(.airport-home__photo)) {
-  background-image: linear-gradient(
-    to top,
-    var(--arrivee-bg) 48%,
-    color-mix(in srgb, var(--gold) 10%, var(--arrivee-bg)) 100%
-  );
 }
 /* Image facultative : chargée uniquement si le fichier est livré. Dimensions fixes, fondue vers --arrivee-bg. */
 .airport-home__photo {
@@ -80,7 +71,7 @@
   grid-template-areas: "intro" "board" "steps" "action";
   gap: 28px;
   min-inline-size: 0;
-  padding: 36px 16px 40px;
+  padding: 56px 16px;
 }
 .airport-home__intro { grid-area: intro; min-inline-size: 0; }
 .airport-home__title.arc-section-title {
@@ -116,7 +107,7 @@
   min-inline-size: 0;
 }
 /* Toute la tuile est le lien : ≥ 72 px, ratio 4/5, photo en cover.
-   Le repli (photo absente) est un dégradé ivoire → or 10 %, posé sous l'étiquette. */
+   Repli si photo absente : fond noir 4 % uni (sans ivoire ni dégradé doré). */
 .airport-home__tile {
   position: relative;
   display: block;
@@ -125,12 +116,7 @@
   aspect-ratio: 4 / 5;
   min-block-size: 72px;
   border-radius: 24px;
-  background-color: var(--arrivee-bg);
-  background-image: linear-gradient(
-    to top,
-    var(--arrivee-bg) 0%,
-    color-mix(in srgb, var(--gold) 10%, var(--arrivee-bg)) 100%
-  );
+  background-color: color-mix(in srgb, var(--color-ink) 4%, transparent);
   color: #fff;
   text-decoration: none;
 }
@@ -175,18 +161,23 @@
   letter-spacing: 0.08em;
   white-space: nowrap;
 }
-/* Nom de l'aéroport, bas gauche, condensée blanche. */
+/* Nom de l'aéroport, bas gauche, condensée blanche.
+   La largeur laisse la place de la pastille-flèche (28 px + 8 px d'air) :
+   à 360 px, « Rabat-Salé » ne passe plus sous la flèche. Le corps suit la
+   largeur des tuiles (deux colonnes sous 640 px) : 22 px au bureau, jamais
+   moins de 16 px, donc « Casablanca · Mohammed V » tient sur deux lignes
+   sans troncature. */
 .airport-home__tile-name {
   position: absolute;
   inset-block-end: 12px;
   left: 12px;
   z-index: 2;
-  max-inline-size: calc(100% - 24px);
+  max-inline-size: calc(100% - 60px);
   color: #fff;
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: clamp(16px, 4.6vw, 22px);
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.1;
   letter-spacing: 0;
   text-align: start;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
@@ -216,7 +207,7 @@
   outline: 2px solid var(--color-ink);
   outline-offset: 2px;
 }
-/* Repli sans photo : nom en encre sur le dégradé ivoire → or 10 %. */
+/* Repli sans photo : nom en noir sur fond noir 4 %. */
 .airport-home__tile[data-photo="false"] .airport-home__tile-name {
   color: var(--color-ink);
   text-shadow: none;
@@ -289,41 +280,21 @@
 }
 /* Le CTA conserve ses états de couleur, sans mouvement supplémentaire. */
 .airport-home .airport-home__button:is(:hover, :active) { transform: none; }
-.airport-home__note {
-  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
-  font-size: 13px;
-  line-height: 1.5;
-}
 
 @media (min-width: 640px) {
-  .airport-home__inner { padding: 48px 36px; gap: 36px; }
+  .airport-home__inner { padding: 56px 36px; gap: 36px; }
   /* Une seule colonne jusqu'à 1024 px : on borne les tuiles pour garder
      un ratio 4/5 confortable sur tablette. */
   .airport-home__tiles { max-inline-size: 560px; }
   .airport-home__meeting { font-size: 13px; }
 }
 @media (min-width: 1024px) {
-  .airport-home { --arrivee-radius: 40px; }
-  .airport-home__panel:not(:has(.airport-home__photo)) {
-    background-image: linear-gradient(
-      to right,
-      var(--arrivee-bg) 45%,
-      color-mix(in srgb, var(--gold) 10%, var(--arrivee-bg)) 100%
-    );
-  }
-  [dir="rtl"] .airport-home__panel:not(:has(.airport-home__photo)) {
-    background-image: linear-gradient(
-      to left,
-      var(--arrivee-bg) 45%,
-      color-mix(in srgb, var(--gold) 10%, var(--arrivee-bg)) 100%
-    );
-  }
   .airport-home__inner {
     grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
     grid-template-areas: "intro board" "steps board" "action board";
     column-gap: clamp(32px, 4vw, 68px);
     row-gap: 26px;
-    padding: clamp(48px, 5vw, 72px);
+    padding: 96px clamp(48px, 5vw, 72px);
   }
   .airport-home__board { align-self: center; }
   /* Colonne de droite inchangée : les deux tuiles y restent côte à côte. */
@@ -473,7 +444,7 @@
   }
 }
 
-/* Deux onglets sous l'en-tête fixe, sur le même ivoire que la page.
+/* Deux onglets sous l'en-tête fixe, sur le même blanc que la page.
    Plus de verre fumé ni de filet blanc : un seul filet bas encre 8 %. */
 .airport-selector {
   position: sticky;
@@ -521,7 +492,7 @@
   outline-offset: 2px;
 }
 
-/* Frise quatre temps sur ivoire : verticale sur téléphone, horizontale au bureau. */
+/* Frise quatre temps sur blanc : verticale sur téléphone, horizontale au bureau. */
 .airport-process {
   padding-block: 64px 72px;
   background: var(--arrivee-bg);
@@ -606,7 +577,7 @@
 
 /* Deux cartes de contenu sur une surface claire, sans carte interactive. */
 .airport-details {
-  /* Transition douce depuis la frise ivoire : un filet encre 8 %, jamais de coupure sèche. */
+  /* Transition douce depuis la frise blanche : un filet encre 8 %, jamais de coupure sèche. */
   padding-block: 64px 80px;
   border-block-start: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
   background: var(--color-surface-muted);
@@ -754,7 +725,12 @@
 #parcours,
 #arrivee { scroll-margin-top: calc(var(--header-h) + 100px); }
 
-.airport-faq { padding-block: 64px 96px; background: var(--color-background); }
+/* Dernière section de la page : filet noir 8 % pour le raccord avec ce qui suit. */
+.airport-faq {
+  padding-block: 64px 96px;
+  border-block-start: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+  background: var(--color-background);
+}
 /* Téléphone : réserve la hauteur de la barre flottante sous le dernier contenu. */
 @media (max-width: 639px) {
   .airport-faq { padding-block-end: calc(96px + 62px + 14px + env(safe-area-inset-bottom, 0px)); }

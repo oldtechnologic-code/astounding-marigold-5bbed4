@@ -12,8 +12,8 @@ import "./airport-arrival.css";
 
 /** Photos 1200 × 1500 (4/5) attendues dans /public/images/aeroports. */
 const TILE_PHOTO: Record<AirportId, string> = {
-  "rabat-sale": "/images/aeroports/rabat-sale.jpg",
-  casablanca: "/images/aeroports/casablanca-mohammed-v.jpg",
+  "rabat-sale": "/images/aeroports/rabat-sale.webp",
+  casablanca: "/images/aeroports/casablanca-mohammed-v.webp",
 };
 
 /** Un seul chapitre de l'accueil, entre la réassurance et la sélection. */
@@ -105,7 +105,6 @@ export function AirportHomeSection({
                 <ArrowUpRight size={18} strokeWidth={1.8} className="rtl-flip" aria-hidden="true" />
               </Link>
             </Button>
-            <p className="airport-home__note">{copy.home.reassurance}</p>
           </div>
         </div>
       </div>
