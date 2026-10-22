@@ -2034,24 +2034,26 @@ export function AtoutsSection({
             </Link>
           </Reveal>
 
-          {/* Carte 2 — rouge → réservation */}
+          {/* Carte 2 — action principale (réservation) : surface d'encre,
+              filet or 40 % + halo du CTA, pastille or en bas à droite. */}
           <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal min-w-0">
             <a
               href="#reservation"
               aria-label={t.atouts.cardBooking.aria}
               className="atouts-card atouts-card--booking"
             >
-              <span className="atouts-card__pill">
-                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
-              </span>
               <span className="atouts-card__body">
                 <h3 className="atouts-card__title">{t.atouts.cardBooking.title}</h3>
                 <span className="atouts-card__text">{t.atouts.cardBooking.text}</span>
               </span>
+              <span className="atouts-card__cta" aria-hidden="true">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
+              </span>
             </a>
           </Reveal>
 
-          {/* Carte 3 — blanche → WhatsApp de l'agence */}
+          {/* Carte 3 — WhatsApp de l'agence : même surface d'encre, même
+              pastille or en bas à droite, filet blanc 8 % seulement. */}
           <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal min-w-0">
             <a
               href={waHref}
@@ -2064,7 +2066,7 @@ export function AtoutsSection({
                 <h3 className="atouts-card__title">{t.atouts.cardWhatsapp.title}</h3>
                 <span className="atouts-card__text">{t.atouts.cardWhatsapp.text}</span>
               </span>
-              <span className="atouts-card__square">
+              <span className="atouts-card__cta" aria-hidden="true">
                 <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
               </span>
             </a>
