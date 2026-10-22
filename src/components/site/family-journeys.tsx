@@ -10,7 +10,40 @@ import { vehicleSlug } from "@/lib/utils";
 import { PhotoCard } from "@/components/site/photo-card";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import type { PublicVehicle } from "@/lib/types";
+import { fill } from "@/lib/messages";
+import { formatDateShort } from "@/lib/format";
 import "./family-journeys.css";
+
+/**
+ * TODO — Ligne « Retour prévu : [date] » sous le nom de chaque carte
+ * (blanc 70 %, 13 px). Aucune date inventée : la ligne ne s'affiche que
+ * si la donnée existe déjà sur le véhicule.
+ *
+ * Champ attendu (au choix, premier trouvé) :
+ *   vehicle.expectedReturnDate | vehicle.availableFrom | vehicle.returnDate | vehicle.nextAvailableAt
+ * Valeur : ISO 8601 (ex. "2026-10-28" ou "2026-10-28T10:00:00Z") ou Date.
+ * Format d'affichage : JJ/MM/AAAA via formatDateShort(locale).
+ *
+ * → Fournisseur : ajouter l'un de ces champs à PublicVehicle (API publique / repo.ts -> SELECT)
+ *   et le remplir depuis la réservation active (endDate) ou la maintenance prévue.
+ *   Sans ce champ, les cartes restent sans ligne « Retour prévu ».
+ */
+const EXPECTED_RETURN_FIELDS_TODO = [
+  "expectedReturnDate",
+  "availableFrom",
+  "returnDate",
+  "nextAvailableAt",
+] as const;
+
+function getExpectedReturnRaw(vehicle: PublicVehicle): string | Date | null {
+  const anyV = vehicle as unknown as Record<string, unknown>;
+  for (const key of EXPECTED_RETURN_FIELDS_TODO) {
+    const v = anyV[key];
+    if (typeof v === "string" && v.trim()) return v;
+    if (v instanceof Date) return v;
+  }
+  return null;
+}
 
 /**
  * Chapitre « Votre voyage, notre passion. »
@@ -33,7 +66,7 @@ export function FamilyJourneys({
   price: number | null;
   vehicles?: PublicVehicle[];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   /* MÊME source que la page flotte : le hook relit l'API de lecture et
      remplace les statuts/photos venus du serveur — la grille suit la base
      sans déploiement. */
@@ -60,8 +93,8 @@ export function FamilyJourneys({
      « En maintenance » (maintenance) entrent dans la grille.
      Mélange équilibré : on alterne les deux listes pour que la grille ne
      montre pas quatre fois le même état quand les deux existent.
-     Aucune date de retour ni horodatage n'est exposé côté public :
-     l'ordre de la flotte (donc de la base) fait foi.
+     « Retour prévu : [date] » ne s'affiche que si la donnée existe déjà
+     sur le véhicule (voir TODO en tête de fichier) — aucune date inventée.
      Moins de 4 : on affiche ceux qui existent, la grille s'adapte.
      Aucun : la section entière est masquée (aucun espace vide). */
   const featured = useMemo(() => {
@@ -117,17 +150,16 @@ export function FamilyJourneys({
           </div>
         </div>
 
-        {/* SOUS-EN-TÊTE « Bientôt de retour » : titre + compteur
-            dynamique (nombre de cartes affichées), plus discret que le
-            titre principal. Toute la section est déjà masquée quand
-            aucune carte n'est éligible — le sous-en-tête suit. */}
+        {/* SOUS-EN-TÊTE « Bientôt de retour » — EN-TÊTE REWORK :
+            eyebrow filet rouge-or (même Eyebrow que le catalogue « 7 VÉHICULES · DÈS 300 MAD / JOUR »),
+            nombre dynamique DANS l'eyebrow → le compteur à droite du titre disparaît ;
+            titre en condensée (Barlow Condensed), même échelle que les autres H2, noir ;
+            sous-titre sur UNE ligne, noir 60 %. */}
         <div className="family-subhead">
-          <div className="family-subhead__row">
-            <h3 className="family-subhead__title">{t.home.backSoonTitle}</h3>
-            <span className="family-subhead__count">
-              {t.home.backSoonCount.replace("{count}", String(featured.length))}
-            </span>
-          </div>
+          <Eyebrow className="family-subhead__eyebrow">
+            {fill(t.home.backSoonEyebrow, { count: String(featured.length) })}
+          </Eyebrow>
+          <h3 className="family-subhead__title">{t.home.backSoonTitle}</h3>
           <p className="family-subhead__text">{t.home.backSoonText}</p>
         </div>
 
@@ -151,6 +183,13 @@ export function FamilyJourneys({
             const detailHref = slug
               ? `/vehicules/${slug}`
               : `/vehicules?categorie=${encodeURIComponent(vehicle.category?.name ?? "")}`;
+            // Ligne « Retour prévu : [date] » — blanche 70 %, 13 px, sous le nom.
+            // N'affiche rien si la donnée n'existe pas (voir TODO en tête de fichier).
+            const rawReturnDate = getExpectedReturnRaw(vehicle);
+            const formattedReturnDate = rawReturnDate ? formatDateShort(rawReturnDate as string, locale as any) : null;
+            const returnLabel = formattedReturnDate
+              ? fill(t.home.backSoonExpectedReturn, { date: formattedReturnDate })
+              : null;
             return (
               <li key={vehicle.id} className="arc-intents__cell">
                 <PhotoCard
@@ -171,8 +210,9 @@ export function FamilyJourneys({
                     </span>
                   }
                   title={
-                    <span className="family-card__title">
-                      {name.toLocaleUpperCase("fr-FR")}
+                    <span className="family-card__names">
+                      <span className="family-card__title">{name.toLocaleUpperCase("fr-FR")}</span>
+                      {returnLabel ? <span className="family-card__return">{returnLabel}</span> : null}
                     </span>
                   }
                   href={detailHref}

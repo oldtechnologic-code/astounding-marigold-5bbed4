@@ -142,7 +142,9 @@ export interface Dictionary {
     familyPhotoAlt: string;
     backSoonTitle: string;
     backSoonCount: string;
+    backSoonEyebrow: string;
     backSoonText: string;
+    backSoonExpectedReturn: string;
     familyJourneySubtitle: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
@@ -1152,7 +1154,9 @@ export const fr: Dictionary = {
     familyFleetTitle: "La route est plus belle en famille.",
     backSoonTitle: "Bientôt de retour",
     backSoonCount: "{count} véhicules",
-    backSoonText: "En location ou en entretien, ces véhicules seront bientôt à nouveau disponibles.",
+    backSoonEyebrow: "{count} VÉHICULES · BIENTÔT DISPONIBLES",
+    backSoonText: "En location ou en entretien, de retour très bientôt.",
+    backSoonExpectedReturn: "Retour prévu : {date}",
     familyJourneyTitle: "La route est plus belle en famille.",
     familyJourneySubtitle: "Votre voiture est prête. Il ne manque que vous.",
     vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
@@ -2284,7 +2288,9 @@ export const ar: Dictionary = {
     familyFleetTitle: "الطريق أجمل مع العائلة",
     backSoonTitle: "تعود قريبًا",
     backSoonCount: "{count} مركبات",
-    backSoonText: "قيد الإيجار أو الصيانة حاليًا، وستتوفر قريبًا.",
+    backSoonEyebrow: "{count} مركبات · ستعود قريبًا",
+    backSoonText: "قيد الإيجار أو الصيانة حاليًا — تعود قريبًا جدًا.",
+    backSoonExpectedReturn: "العودة المتوقعة : {date}",
     familyJourneyTitle: "الطريق أجمل مع العائلة",
     familyJourneySubtitle: "سيارتكم جاهزة، ولا ينقصها سواكم.",
     vehiclesTitle: "كل رحلة تستحق ابتسامة.",

@@ -19,7 +19,9 @@
 .family-journeys {
   position: relative;
   isolation: isolate;
-  background: var(--color-background);
+  /* Même stack, aucune dépendance : fond ivoire partagé via --arrivee-bg
+     (airport-arrival.css) — doux, remarquable sans concurrencer le catalogue blanc. */
+  background: var(--arrivee-bg);
   /* L'écart avec « Notre sélection » est déjà porté par le padding bas
      de cette section (48 px / 56 px). Ici : l'écart avec le Showroom
      (48 → 64 px), avant le fond gris de la section suivante. */
@@ -141,48 +143,53 @@
   .family-banner__subtitle { font-size: 0.875rem; }
 }
 
-/* ---------- 2. SOUS-EN-TÊTE « Bientôt de retour » ----------
-   Entre le bandeau et la grille : titre (même police que « Notre
-   sélection ») + compteur dynamique aligné sur la ligne de base, puis
-   une ligne de contexte en gris. Plus discret que le titre principal :
-   ni eyebrow rouge, ni H2. */
+/* ---------- 2. SOUS-EN-TÊTE « Bientôt de retour » — REWORK ----------
+   EN-TÊTE (priorité haute) :
+   · Eyebrow même style que le catalogue (filet rouge-or via <Eyebrow />)
+     + « 4 VÉHICULES · BIENTÔT DISPONIBLES » — nombre dynamique DANS l'eyebrow,
+     le compteur à droite du titre disparaît ;
+   · Titre « Bientôt de retour » en condensée (Barlow Condensed), même échelle
+     que les autres H2 de l'accueil (var(--fs-h2)), noir (#0A0A0A) ;
+   · Sous-titre sur UNE ligne, noir 60 % : « En location ou en entretien, de retour très bientôt. »
+   Fond ivoire (--arrivee-bg) : la section est remarquée sans concurrencer le catalogue blanc.
+   Même stack, aucune dépendance, aucune nouvelle couleur ni police. */
 .family-subhead {
   margin-block-start: 56px;
 }
-.family-subhead__row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
+.family-subhead__eyebrow {
+  margin: 0;
 }
 .family-subhead__title {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 26px;
+  margin: 10px 0 0;
+  /* Police condensée (Barlow Condensed), même échelle que les autres H2 de l'accueil */
+  font-family: var(--font-heading);
+  font-size: var(--fs-h2);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-heading);
   color: var(--text-strong);
   text-wrap: balance;
 }
-.family-subhead__count {
-  flex: none;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.3;
-  color: var(--text-muted-on-light);
-  white-space: nowrap;
-}
 .family-subhead__text {
-  margin: 6px 0 0;
-  max-inline-size: 34rem;
-  font-size: 15px;
+  margin: 8px 0 0;
+  max-inline-size: none;
+  font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  color: var(--text-muted-on-light);
+  /* Noir 60 % — même jeton que le hero H1 voilé, lisible sur ivoire */
+  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  /* Sur UNE ligne — le texte complet reste dans le DOM, lisible au lecteur d'écran */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @media (min-width: 768px) {
   .family-subhead { margin-block-start: 80px; }
+  .family-subhead__text { font-size: 15px; }
+}
+/* RTL : ni capitales ni crénage sur l'eyebrow arabe — Eyebrow gère déjà, mais garde la phrase lisible */
+[dir="rtl"] .family-subhead__text {
+  white-space: nowrap;
 }
 
 /* ---------- 3. GRILLE de cartes ----------
@@ -193,16 +200,57 @@
   margin-block-start: 20px;
   gap: 12px;
 }
+/* Photos ATTIRANTES — pas de désaturation (le catalogue reste blanc, l'ivoire
+   suffit à distinguer la section sans ternir les véhicules). */
+.family-journeys .arc-intent__photo,
+.family-journeys .arc-intent__photo img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
 /* Titre de carte limité à DEUX lignes. La flèche reste calée sur le
    bas du pied (`flex-end`, scopé à cette section) : à la même distance
    du bas de carte d'une carte à l'autre, même quand un titre passe sur
    deux lignes. */
 .family-journeys .arc-intent__foot { align-items: flex-end; }
+.family-journeys .family-card__names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
 .family-journeys .family-card__title {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+/* Ligne « Retour prévu : [date] » — blanc 70 %, 13 px, sous le nom.
+   N'apparaît que si la donnée existe (voir TODO dans family-journeys.tsx) ;
+   aucune date inventée. */
+.family-journeys .family-card__return {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-journeys .family-card__return { transition: none; }
+}
+
+/* Pastille flèche inchangée — hover : avance de 4 px (au lieu de 2 px global).
+   Scopé à .family-journeys pour ne pas toucher les autres sections (« Découvrir »). */
+@media (hover: hover) and (pointer: fine) {
+  .family-journeys .arc-intent:hover .arc-intent__go {
+    transform: translateX(4px);
+  }
+  [dir="rtl"] .family-journeys .arc-intent:hover .arc-intent__go {
+    transform: translateX(-4px);
+  }
 }
 
 /* ---------- 4. Pastille promo + lien secondaire ----------
