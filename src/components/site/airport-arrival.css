@@ -237,6 +237,33 @@
   outline-offset: 3px;
 }
 
+/* Même hero, simplement contenu dans la hauteur déjà définie par le diaporama.
+   Ses styles de photo, dégradé, typographie et actions restent partagés. */
+/* Le visuel 03 est monté d'avance : son image invisible ne doit pas capter
+   les clics sur les liens du visuel aéroport. */
+.hero-slider__slide--airport[data-active="true"] { z-index: 1; }
+.airport-hero.airport-hero--slide {
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: none;
+  aspect-ratio: auto;
+}
+.hero-slider__slide--airport > .hero-pills {
+  position: absolute;
+  z-index: 2;
+  inset-block-start: calc(var(--header-h) + 16px);
+  inset-inline-end: clamp(16px, 3vw, 40px);
+  margin-block-end: 0;
+}
+/* Le zoom des autres photos du diaporama ne modifie pas ce cadrage partagé. */
+.hero-slider__slide--airport[data-active="true"] .airport-hero__photo { animation: none; }
+@media (max-width: 639px) {
+  /* À faible hauteur, garder les pastilles au-dessus de l'eyebrow sans le chevaucher. */
+  .hero-slider__slide--airport > .hero-pills {
+    inset-block-start: calc(var(--header-h) - 12px);
+  }
+}
+
 /* Deux onglets sous l'en-tête fixe ; le panneau en dessous garde ses dimensions. */
 .airport-selector {
   position: sticky;

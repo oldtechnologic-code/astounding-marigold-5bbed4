@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { AIRPORTS, airportFaq, airportFromParam, airportTranslations, type AirportId } from "@/data/airports";
 import { useI18n } from "@/components/site/i18n-provider";
+import { AirportHero } from "@/components/site/airport-hero";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
@@ -14,10 +14,6 @@ import { Button } from "@/components/ui/button";
 import { FieldLabel, Input, Select } from "@/components/ui/input";
 import { localizedPath } from "@/lib/i18n-routing";
 import "./airport-arrival.css";
-
-// Photo d'aéroport déjà publique. La remplacer par /images/aeroport-hero.webp
-// dès que ce fichier sera fourni ; ne pas référencer une URL encore absente.
-const HERO_IMAGE = "/travel-airport-rabat-sale.jpg";
 
 type VehicleOption = { id: string; brand: string; model: string };
 type Field = "airport" | "flight" | "arrival" | "name" | "phone" | "car";
@@ -136,31 +132,7 @@ export function AirportPageClient({
 
   return (
     <div className="airport-page">
-      <section className="airport-hero" aria-labelledby="airport-hero-title">
-        <div className="airport-hero__media">
-          <Image
-            src={HERO_IMAGE}
-            alt={copy.page.heroAlt}
-            fill
-            sizes="100vw"
-            priority
-            className="airport-hero__photo"
-          />
-        </div>
-        <div className="airport-shell airport-hero__content">
-          <Eyebrow tone="dark" className="airport-arrival__eyebrow">{copy.eyebrow}</Eyebrow>
-          <h1 id="airport-hero-title" className="airport-hero__title">{copy.page.heroTitle}</h1>
-          <p className="airport-hero__subtitle">{copy.page.heroSubtitle}</p>
-          <div className="airport-hero__actions">
-            <Button asChild variant="primary" className="airport-hero__button btn-primary--on-dark">
-              <a href="#arrivee">{copy.form.title}<ArrowRight className="rtl-flip" size={18} aria-hidden="true" /></a>
-            </Button>
-            <a className="airport-hero__secondary" href="#parcours">
-              {copy.page.seeSteps}<ArrowRight className="rtl-flip" size={17} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-      </section>
+      <AirportHero />
 
       <div className="airport-selector">
         <div className="airport-shell">
