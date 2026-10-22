@@ -7,7 +7,7 @@ export type HeroLineAnchor = "title" | "cta";
 interface HeroLineProps {
   /** Clé de redémarrage : change à chaque visuel du carrousel. */
   restartKey: string;
-  /** Emplacement du trait : "title" (défaut, slides 1 et 3) ou "cta" (slide 2). */
+  /** Emplacement du trait : "title" (défaut, visuel 01) ou "cta". */
   lineAnchor?: HeroLineAnchor;
   /** Ref sur le dernier span (dernière ligne) du titre, pour mesurer sa fin. */
   titleRef: React.RefObject<HTMLElement | null>;

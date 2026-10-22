@@ -1,12 +1,23 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpDown,
   CalendarCheck,
+  ChevronDown,
   Search,
   SlidersHorizontal,
   ShieldCheck,
@@ -31,7 +42,7 @@ import {
 import { useI18n } from "@/components/site/i18n-provider";
 import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
-import { Select, FieldLabel } from "@/components/ui/input";
+import { FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
 import { formatDateShortMonth, formatPlural } from "@/lib/format";
@@ -105,6 +116,158 @@ function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, 
 function formatDay(dateStr: string): string {
   const [y, m, d] = dateStr.split("-");
   return d && m && y ? `${d}/${m}/${y}` : dateStr;
+}
+
+/* ============================================================
+   SÉLECTEUR DE FILTRE À BOUTON COURT (étape « Véhicules disponibles »).
+   ------------------------------------------------------------…
+   Le BOUTON n'affiche jamais que le libellé court (`short`, sinon
+   `label`) — aucun « … » dès 360 px — tandis que le menu
+   (role="listbox") affiche les libellés COMPLETS. Le focus reste sur
+   le bouton (aria-activedescendant) : le menu ne vole jamais le focus.
+   Ancrage inline : la 1ʳᵉ colonne pousse son menu depuis son bord de
+   départ, la 2ᵉ depuis son bord de fin → le menu pousse vers
+   l'intérieur de la carte, LTR comme RTL, sans jamais croiser le
+   filet doré.
+   ============================================================ */
+type FilterOption = { value: string; label: string; short?: string };
+
+function FilterSelect({
+  ariaLabel,
+  value,
+  onChange,
+  options,
+  leadingIcon,
+  menuAlign = "start",
+}: {
+  ariaLabel: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: FilterOption[];
+  leadingIcon?: ReactNode;
+  menuAlign?: "start" | "end";
+}) {
+  const [open, setOpen] = useState(false);
+  const selected = options.find((option) => option.value === value);
+  const selectedIndex = options.indexOf(selected as FilterOption);
+  const [active, setActive] = useState(selectedIndex < 0 ? 0 : selectedIndex);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const listId = useId();
+
+  const optionId = (index: number) => `${listId}-option-${index}`;
+
+  // Fermeture au clic ou au pointeur hors du contrôle.
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    return () => document.removeEventListener("pointerdown", onPointerDown);
+  }, [open]);
+
+  // Navigation clavier dans le menu ouvert : l'option active reste dans
+  // la fenêtre de défilement (le focus, lui, reste sur le bouton).
+  useEffect(() => {
+    if (!open) return;
+    document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, active]);
+
+  const openMenu = () => {
+    const current = options.findIndex((option) => option.value === value);
+    setActive(current < 0 ? 0 : current);
+    setOpen(true);
+  };
+
+  const commit = (index: number) => {
+    const option = options[index];
+    if (option) onChange(option.value);
+    setOpen(false);
+  };
+
+  const onButtonClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    // Clic produit au clavier (detail === 0) : déjà traité par onKeyDown.
+    if (event.detail === 0) return;
+    if (open) setOpen(false);
+    else openMenu();
+  };
+
+  const onButtonKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
+    const count = options.length;
+    if (!open) {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openMenu();
+      }
+      return;
+    }
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setActive((current) => (current + 1) % count);
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setActive((current) => (current - 1 + count) % count);
+    } else if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      commit(active);
+    } else if (event.key === "Escape" || event.key === "Tab") {
+      setOpen(false);
+    }
+  };
+
+  return (
+    <div className="booking-filters-row__control" ref={rootRef}>
+      <button
+        type="button"
+        className="booking-filters-row__select"
+        aria-label={ariaLabel}
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={open ? listId : undefined}
+        aria-activedescendant={open ? optionId(active) : undefined}
+        onClick={onButtonClick}
+        onKeyDown={onButtonKeyDown}
+      >
+        {leadingIcon && (
+          <span className="booking-filters-row__icon" aria-hidden="true">
+            {leadingIcon}
+          </span>
+        )}
+        <span className="booking-filters-row__value">
+          {selected ? (selected.short ?? selected.label) : ""}
+        </span>
+        <ChevronDown className="booking-filters-row__chevron h-4 w-4" strokeWidth={2} aria-hidden="true" />
+      </button>
+      {open && (
+        <ul
+          id={listId}
+          role="listbox"
+          aria-label={ariaLabel}
+          className={cn(
+            "booking-filters-row__menu",
+            menuAlign === "end" ? "booking-filters-row__menu--end" : "booking-filters-row__menu--start",
+          )}
+        >
+          {options.map((option, index) => (
+            <li
+              key={option.value}
+              id={optionId(index)}
+              role="option"
+              aria-selected={option.value === value}
+              className={cn("booking-filters-row__option", index === active && "is-active")}
+              /* Focus (souris) ignoré : le focus reste sur le bouton. */
+              onMouseDown={(event) => event.preventDefault()}
+              onMouseMove={() => setActive(index)}
+              onClick={() => commit(index)}
+            >
+              {option.label}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
 }
 
 /* TOUTES les dates du widget sont en HEURE DU MAROC (= UTC, voir
@@ -768,28 +931,33 @@ function ResultsList({
 
       {data.results.length > 1 && (
         <div className="booking-filters-row">
-          <Select
+          {/* Bouton = libellé COURT (« Catégories » / nom choisi, ex. « SUV ») ;
+              menu = libellés complets (« Toutes catégories » + catégories). */}
+          <FilterSelect
+            ariaLabel={t.fleet.category}
             value={category}
-            onChange={(e) => setCategory(e.target.value)}
-            aria-label={t.fleet.category}
+            onChange={setCategory}
+            options={[
+              { value: "", label: t.fleet.allCategories, short: t.fleet.filterShort.categories },
+              ...categories.map((name) => ({ value: name, label: labels.category(name) })),
+            ]}
             leadingIcon={<SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} />}
-            selectClassName="booking-filters-row__select"
-          >
-            <option value="">{t.fleet.allCategories}</option>
-            {categories.map((c) => (
-              <option key={c} value={c}>{labels.category(c)}</option>
-            ))}
-          </Select>
-          <Select
+            menuAlign="start"
+          />
+          {/* Tri : bouton « Prix ↑ » / « Prix ↓ » / libellé court (≤ 10 car.) ;
+              menu = libellés complets « Trier : … » traduits. */}
+          <FilterSelect
+            ariaLabel={t.fleet.sort}
             value={sort}
-            onChange={(e) => setSort(e.target.value as AvailabilitySort)}
-            aria-label={t.fleet.sort}
-            selectClassName="booking-filters-row__select"
-          >
-            <option value="price_asc">{t.fleet.sortPriceAsc}</option>
-            <option value="price_desc">{t.fleet.sortPriceDesc}</option>
-            <option value="year_desc">{t.fleet.sortNewest}</option>
-          </Select>
+            onChange={(next) => setSort(next as AvailabilitySort)}
+            options={[
+              { value: "price_asc", label: t.fleet.sortPriceAsc, short: t.fleet.filterShort.priceAsc },
+              { value: "price_desc", label: t.fleet.sortPriceDesc, short: t.fleet.filterShort.priceDesc },
+              { value: "year_desc", label: t.fleet.sortNewest, short: t.fleet.filterShort.newest },
+            ]}
+            leadingIcon={<ArrowUpDown className="h-3.5 w-3.5" strokeWidth={2} />}
+            menuAlign="end"
+          />
         </div>
       )}
 

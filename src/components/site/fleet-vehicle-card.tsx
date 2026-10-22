@@ -100,7 +100,7 @@ export function FleetVehicleCard({
           imgClassName="fleet-card__img"
           sizes={
             isResults
-              ? "(max-width: 639px) calc(100vw - 28px), (max-width: 1023px) calc(50vw - 32px), 390px"
+              ? "(max-width: 639px) calc(100vw - 72px), (max-width: 1023px) calc(50vw - 52px), 390px"
               : view === "grid"
                 ? "(max-width: 639px) 46vw, (max-width: 1023px) 46vw, 30vw"
                 : "(max-width: 639px) 92vw, (max-width: 1023px) 46vw, 30vw"

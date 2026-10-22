@@ -114,8 +114,9 @@
 }
 
 /* ============================================================
-   HERO — trait rouge animé sous le titre de chaque slide (3 visuels).
-   Mobile d'abord ; identique sur tablette et desktop.
+   HERO — trait rouge animé sous le titre du SEUL visuel 01
+   (les visuels 02 et 3 n'en portent pas — voir hero-slider.tsx
+   et rental-hero-content.tsx).
    ============================================================ */
 
 /* Couleur du trait : une seule source de vérité, alignée sur --brand-red. */

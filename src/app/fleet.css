@@ -505,9 +505,12 @@
 
 /* ---------- 6. Variante « résultats de réservation » ----------
    Réutilise `.fleet-card` (coins 20 px, bordure 1 px rgba(0,0,0,0.06),
-   ombre douce, photo 16:10) en conservant le voile sombre et le nom +
-   logo en bas de la photo, avec pastille catégorie 28 px en haut à
-   droite, ligne unique de spécifications et total TTC pour la période. */
+   ombre douce) avec photo plus compacte 4:3 (recadrée au niveau du
+   capot, center 40 %), pied de carte à 14 px et SÉPARATEUR remplacé
+   par 12 px d'air entre specs et ligne prix/bouton. Nom + logo en bas
+   de la photo, pastille catégorie 28 px en haut à droite, ligne unique
+   de spécifications et total TTC pour la période — prix, typographie,
+   badges et bouton inchangés. */
 .fleet-card--results .fleet-card__cat-overlay {
   position: absolute;
   inset-block-start: 10px;
@@ -536,25 +539,36 @@
   background: #8a8a86; /* point gris */
 }
 .fleet-card--results .fleet-card__body {
-  gap: 0;
-  padding: 0;
+  gap: 12px;
+  padding: 14px;
 }
+/* Photo 4:3 (et non 16:10) : carte plus basse ; cadrée au centre-40 %
+   pour garder la carrosserie dans le cadre. */
+.fleet-card--results .fleet-card__media { aspect-ratio: 4 / 3; }
+.fleet-card--results .fleet-card__img { object-position: center 40%; }
 .fleet-card--results .fleet-card__specs {
   flex-wrap: wrap;
   row-gap: 4px;
-  padding: 14px;
+  padding: 0;
   overflow: visible;
   color: #646462;
   font-size: 0.875rem; /* 14 px */
   line-height: 1.3;
   white-space: normal;
 }
+/* Ligne de specs SUR UNE SEULE ligne à 360 px (les séparateurs · se
+   resserrent de 7 à 2 px et le couple icône/texte de 5 à 4 px — ~20 px
+   gagnés, les libellés et la typographie ne bougent pas). */
+.fleet-card--results .fleet-card__spec + .fleet-card__spec::before { margin-inline: 2px; }
+.fleet-card--results .fleet-card__spec { gap: 4px; }
 .fleet-card--results .fleet-card__foot {
   align-items: center;
   gap: 12px;
   margin-block-start: auto;
-  padding: 11px 14px 13px;
-  border-block-start: 1px solid rgba(0, 0, 0, 0.06);
+  /* Plus de filet : 12 px d'air (le gap du corps) séparent specs et
+     ligne prix / bouton ; le pavé de 14 px vient de `.fleet-card__body`. */
+  padding: 0;
+  border-block-start: 0;
 }
 .fleet-card--results .fleet-card__pricing {
   display: flex;
@@ -597,6 +611,18 @@
   padding-inline: 16px;
   font-size: 0.875rem; /* 14 px */
   gap: 6px;
+}
+/* Petits écrans (≤ 429 px) : la ligne prix / bouton ne tient plus sur
+   une rangée — le prix (158 px) + le bouton (117 px) dépassent les
+   258 px utiles de la carte, et le prix passait SOUS le bouton. Le pavé
+   prix + total prend la pleine largeur, le bouton (inchangé : pilule
+   doré, 44 px) se pose dessous, centré ; 12 px d'air entre les deux
+   rangées (gap du pied). À 430 px et au-dessus : side-by-side comme
+   avant, total sur une seule ligne. */
+@media (max-width: 429px) {
+  .fleet-card--results .fleet-card__foot { flex-wrap: wrap; }
+  .fleet-card--results .fleet-card__pricing { inline-size: 100%; }
+  .fleet-card--results .fleet-card__cta.btn-primary { inline-size: 100%; justify-content: center; }
 }
 
 /* ---------- 7. Mouvements réduits ---------- */

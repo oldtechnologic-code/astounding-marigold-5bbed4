@@ -23,7 +23,6 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
 import { HeroPills } from "./hero-pills";
-import { HeroLine } from "./hero-line";
 import "./hero-mobile-refinement.css";
 
 /** Temps d'affichage d'un visuel (ms). */
@@ -215,10 +214,6 @@ export function HeroSlider() {
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const firstSlide = index === 0;
-
-  /* Ref sur le dernier span (dernière ligne) du titre de la slide 3,
-   * pour mesurer sa largeur et placer la marche juste après la fin du texte. */
-  const csTitleRef = useRef<HTMLSpanElement>(null);
 
   /* Swipe horizontal : le geste suit le doigt (photo + contenu actif
      translatés via `--hero-drag-x`), seuil de 15 % de la largeur pour
@@ -441,16 +436,12 @@ export function HeroSlider() {
       >
         <div className="hero-cs__upper relative">
           <Eyebrow tone="dark" className="hero-cs__kicker">{cs.kicker}</Eyebrow>
+          {/* Pas de trait rouge sur ce visuel : la ligne animée n'existe
+              QUE sur le slide 1 (voir rental-hero-content.tsx). */}
           <p className="hero-slider__title hero-cs__title font-display tracking-display">
             <span>{cs.title}</span>
-            <span ref={csTitleRef} className="hero-cs__accent" style={{ display: "inline-block" }}>{cs.titleAccent}</span>
+            <span className="hero-cs__accent">{cs.titleAccent}</span>
           </p>
-          {/* Trait rouge animé : ancré sous la dernière ligne du titre. */}
-          <HeroLine
-            restartKey={comingSoon ? "hero-line-3-active" : "hero-line-3-inactive"}
-            lineAnchor="title"
-            titleRef={csTitleRef}
-          />
         </div>
         <div className="hero-slider__lower">
           {/* Pastilles du carrousel : en bas à gauche, au-dessus du texte. */}

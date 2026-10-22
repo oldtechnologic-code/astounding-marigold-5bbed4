@@ -605,6 +605,12 @@ export const en: Dictionary = {
     sortPriceAsc: "Sort: price low to high",
     sortPriceDesc: "Sort: price high to low",
     sortNewest: "Sort: newest",
+    filterShort: {
+      categories: "Categories",
+      priceAsc: "Price ↑",
+      priceDesc: "Price ↓",
+      newest: "Newest",
+    },
     results: "vehicle(s)",
     viewMode: "View mode",
     viewList: "List",

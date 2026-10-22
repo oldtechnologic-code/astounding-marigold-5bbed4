@@ -2098,7 +2098,11 @@ export function TestimonialsSection() {
   const { t, locale } = useI18n();
   const isAr = locale === "ar";
   return (
-    <section className="section-y bg-background">
+    /* `section-y--top` seul : le bas de section est porté par la FAQ
+       voisine (`section-y`) — deux paddings additionnés faisaient ~2×
+       l'écart voulu entre la carte noire et « Questions fréquentes »
+       (64 px mobile / 96 px desktop au total, pas plus). */
+    <section className="section-y--top bg-background">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <Eyebrow>{t.testimonials.eyebrow}</Eyebrow>
@@ -2110,7 +2114,7 @@ export function TestimonialsSection() {
           </div>
         </Reveal>
 
-        <Reveal variant="card" delay={60}>
+        <Reveal variant="card" delay={60} className="mt-8">
           <TestimonialSwitcher
             items={t.testimonials.items}
             lang={locale}

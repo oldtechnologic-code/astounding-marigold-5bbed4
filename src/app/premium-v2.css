@@ -376,11 +376,10 @@ footer a:hover { color: var(--color-ink); }
 .hero-slider[data-coming-soon="true"] .hero-slider__overlay { opacity: 0; }
 .hero-slider__layer { transition: opacity 600ms ease; }
 .hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
-/* Slide 3 only: match the established red-and-ink treatment. */
-.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: var(--brand-red); }
-.hero-slider[data-coming-soon="true"] .hero-cs__kicker > span > span {
-  background: var(--brand-red);
-}
+/* Slide 3 only: match the established red-and-ink treatment — texte de
+   l'eyebrow en blanc (comme les autres eyebrows sur photo), seul le petit
+   trait garde le rouge de signature (traitement standard des Eyebrow). */
+.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: rgba(255, 255, 255, 0.9); }
 .hero-slide--3::before,
 .hero-slide--3::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
