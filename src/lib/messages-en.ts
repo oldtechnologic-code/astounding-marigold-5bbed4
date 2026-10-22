@@ -119,6 +119,9 @@ export const en: Dictionary = {
     familyPhotoAlt: "A family with two children in a car on a mountain road",
     familyJourneyHeading: "Your journey, our passion.",
     familyFleetTitle: "The road is better with family.",
+    backSoonTitle: "Back soon",
+    backSoonCount: "{count} vehicles",
+    backSoonText: "Currently rented or in maintenance, available again soon.",
     familyJourneyTitle: "The road is better with family.",
     familyJourneySubtitle: "Your car is ready. All that's missing is you.",
     vehiclesTitle: "Every trip deserves a smile.",
@@ -941,7 +944,6 @@ export const en: Dictionary = {
   homeExtra: {
     ratingAria: "Rated 4.8 out of 5, more than 250 reviews",
     ratingCount: "250+ reviews",
-    selectionKicker: "OUR SELECTION",
     fromPricePerDay: "From {price} MAD / day",
     hoursValue: "8 am – 8 pm",
   },

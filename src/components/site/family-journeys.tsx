@@ -103,7 +103,7 @@ export function FamilyJourneys({
             className="family-banner__photo"
             src="/images/famille-route-1080.webp"
             srcSet="/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w"
-            sizes="(min-width: 960px) 896px, 100vw"
+            sizes="(min-width: 768px) 1280px, 100vw"
             alt={t.home.familyPhotoAlt}
             width={1600}
             height={885}
@@ -115,6 +115,20 @@ export function FamilyJourneys({
             <h3 className="family-banner__title">{t.home.familyFleetTitle}</h3>
             <p className="family-banner__subtitle">{t.home.vehiclesSubtitle}</p>
           </div>
+        </div>
+
+        {/* SOUS-EN-TÊTE « Bientôt de retour » : titre + compteur
+            dynamique (nombre de cartes affichées), plus discret que le
+            titre principal. Toute la section est déjà masquée quand
+            aucune carte n'est éligible — le sous-en-tête suit. */}
+        <div className="family-subhead">
+          <div className="family-subhead__row">
+            <h3 className="family-subhead__title">{t.home.backSoonTitle}</h3>
+            <span className="family-subhead__count">
+              {t.home.backSoonCount.replace("{count}", String(featured.length))}
+            </span>
+          </div>
+          <p className="family-subhead__text">{t.home.backSoonText}</p>
         </div>
 
         {/* GRILLE 2 × 2 (mobile) / 4 colonnes (desktop) de cartes photo —
@@ -156,7 +170,11 @@ export function FamilyJourneys({
                       {statusLabelFrom(vehicle.status, t)}
                     </span>
                   }
-                  title={name.toLocaleUpperCase("fr-FR")}
+                  title={
+                    <span className="family-card__title">
+                      {name.toLocaleUpperCase("fr-FR")}
+                    </span>
+                  }
                   href={detailHref}
                   ariaLabel={`${t.common.seeDetails} — ${name}`}
                 />
