@@ -5605,7 +5605,8 @@ textarea.pro-field {
 @media (min-width: 900px) {
   .atouts-grid {
     grid-template-columns: 1.6fr 1fr 1fr;
-    gap: 16px;
+    /* 20 px entre les cartes dès qu'elles passent côte à côte. */
+    gap: 20px;
   }
 }
 .atouts-reveal {
@@ -5804,16 +5805,7 @@ textarea.pro-field {
   }
 }
 
-/* Carte 2 — rouge : pastille blanche fléchée en haut (côté
-   logique « start » : gauche en FR, droite en AR), texte en bas. */
-.atouts-card--booking {
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px;
-  background-color: var(--brand-red);
-  color: #ffffff;
-}
+/* Pastille de la carte photo (inchangée) : blanche, flèche rouge. */
 .atouts-card__pill {
   display: inline-flex;
   align-items: center;
@@ -5824,46 +5816,104 @@ textarea.pro-field {
   background-color: #ffffff;
   color: var(--brand-red);
 }
-.atouts-card--booking .atouts-card__title,
-.atouts-card--booking .atouts-card__text {
-  color: #ffffff;
+
+/* ------------------------------------------------------------------
+   CARTES 2 & 3 — MÊME SURFACE D'ENCRE, MÊME GÉOMÉTRIE.
+   Plus d'aplat rouge ni de carte blanche : les deux cartes reprennent
+   la surface des cartes sombres du site (`panel-night` : --color-charcoal,
+   un cran au-dessus de l'encre #0A0A0A de la lame) et un filet blanc 8 %.
+   Le rouge ne sert plus ici : l'action est portée par l'or du CTA.
+   · Carte « Réserver » : filet or 40 % + halo doré du CTA principal.
+   · Carte « Confort »   : filet blanc 8 % seulement.
+   Hauteur : plancher de 200 px sur mobile (les deux cartes s'alignent),
+   hauteur selon le contenu à partir de 768 px ; la grille étire de
+   toute façon les deux colonnes à la même hauteur en desktop.
+   ------------------------------------------------------------------ */
+.atouts-card--booking,
+.atouts-card--whatsapp {
+  min-height: 200px;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-card);
+  background-color: var(--color-charcoal);
+  color: var(--text-strong-on-dark);
 }
-@media (min-width: 900px) {
-  .atouts-card--booking {
-    padding: 20px;
+@media (min-width: 768px) {
+  .atouts-card--booking,
+  .atouts-card--whatsapp {
+    min-height: 0;
   }
 }
+/* Pas d'élévation au survol : seule la flèche bouge (4 px). */
+.atouts-card--booking,
+.atouts-card--whatsapp,
+.atouts-card--booking:hover,
+.atouts-card--whatsapp:hover,
+.atouts-card--booking:active,
+.atouts-card--whatsapp:active {
+  transform: none;
+}
+.atouts-card--booking:focus-visible,
+.atouts-card--whatsapp:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
 
-/* Carte 3 — blanche : titre rouge de marque, texte rouge de marque, bouton
-   carré rouge en bas côté « end » (droite en FR, gauche en AR). */
-.atouts-card--whatsapp {
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 24px;
-  padding: 16px;
-  background-color: #ffffff;
+/* Le corps occupe l'espace libre : la pastille tombe en bas à droite. */
+.atouts-card--booking .atouts-card__body,
+.atouts-card--whatsapp .atouts-card__body {
+  flex: 1 1 auto;
+  gap: 8px;
 }
+.atouts-card--booking .atouts-card__title,
 .atouts-card--whatsapp .atouts-card__title {
-  color: var(--brand-red);
+  color: var(--text-strong-on-dark);
 }
+.atouts-card--booking .atouts-card__text,
 .atouts-card--whatsapp .atouts-card__text {
-  color: var(--brand-red);
+  /* Blanc 70 % : 8,9:1 sur la surface #1a1a1f — lecture secondaire nette. */
+  color: color-mix(in srgb, var(--text-strong-on-dark) 70%, transparent);
 }
-.atouts-card__square {
+
+/* La carte d'action : filet or 40 % + halo du CTA principal. */
+.atouts-card--booking {
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
+  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+}
+
+/* Pastille d'action commune aux deux cartes : ronde 44 px, dégradé vertical
+   du CTA principal (--gold-light → --gold), flèche --on-gold (#0A0A0A,
+   ≥ 8:1 sur le dégradé), alignée en bas côté « end » (droite en FR,
+   gauche en AR). */
+.atouts-card__cta {
   display: inline-flex;
+  flex: none;
   align-items: center;
   justify-content: center;
   align-self: flex-end;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-field);
-  background-color: var(--brand-red);
-  color: #ffffff;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius-pill);
+  background-color: var(--gold);
+  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
+  color: var(--on-gold);
 }
-@media (min-width: 900px) {
-  .atouts-card--whatsapp {
-    padding: 20px;
-  }
+
+/* Survol / tap : la flèche avance de 4 px le long de sa diagonale
+   (2,83 px par axe ≈ 4 px), sans lever la carte. */
+.atouts-card--booking:hover .atouts-card__arrow,
+.atouts-card--whatsapp:hover .atouts-card__arrow,
+.atouts-card--booking:active .atouts-card__arrow,
+.atouts-card--whatsapp:active .atouts-card__arrow {
+  transform: translate(2.83px, -2.83px);
+}
+/* RTL : flèche miroir ↖, décalage haut-gauche (miroir exact). */
+[dir="rtl"] .atouts-card--booking:hover .atouts-card__arrow,
+[dir="rtl"] .atouts-card--whatsapp:hover .atouts-card__arrow,
+[dir="rtl"] .atouts-card--booking:active .atouts-card__arrow,
+[dir="rtl"] .atouts-card--whatsapp:active .atouts-card__arrow {
+  transform: scaleX(-1) translate(2.83px, -2.83px);
 }
 
 /* Aucune animation ni décalage de survol sous prefers-reduced-motion
@@ -5884,6 +5934,19 @@ textarea.pro-field {
   /* En RTL on conserve toutefois le miroir ↖ (état de repos). */
   [dir="rtl"] .atouts-card:hover .atouts-card__arrow,
   [dir="rtl"] .atouts-card:active .atouts-card__arrow {
+    transform: scaleX(-1);
+  }
+  /* Cartes 2 & 3 : la flèche ne bouge pas du tout. */
+  .atouts-card--booking:hover .atouts-card__arrow,
+  .atouts-card--whatsapp:hover .atouts-card__arrow,
+  .atouts-card--booking:active .atouts-card__arrow,
+  .atouts-card--whatsapp:active .atouts-card__arrow {
+    transform: none;
+  }
+  [dir="rtl"] .atouts-card--booking:hover .atouts-card__arrow,
+  [dir="rtl"] .atouts-card--whatsapp:hover .atouts-card__arrow,
+  [dir="rtl"] .atouts-card--booking:active .atouts-card__arrow,
+  [dir="rtl"] .atouts-card--whatsapp:active .atouts-card__arrow {
     transform: scaleX(-1);
   }
 }
