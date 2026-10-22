@@ -46,8 +46,8 @@ export default async function HomePage() {
       <AirportHomeSection
         hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))}
         tilePhotos={{
-          "rabat-sale": existsSync(join(process.cwd(), "public", "images", "aeroports", "rabat-sale.jpg")),
-          casablanca: existsSync(join(process.cwd(), "public", "images", "aeroports", "casablanca-mohammed-v.jpg")),
+          "rabat-sale": existsSync(join(process.cwd(), "public", "images", "aeroports", "rabat-sale.webp")),
+          casablanca: existsSync(join(process.cwd(), "public", "images", "aeroports", "casablanca-mohammed-v.webp")),
         }}
       />
       {/* 3. Flotte (carrousel) */}
