@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { getVehicles, getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import {
@@ -41,7 +43,7 @@ export default async function HomePage() {
       <QuickBooking />
       {/* 2. Bande de réassurance unique */}
       <ReassuranceStrip />
-      <AirportHomeSection />
+      <AirportHomeSection hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))} />
       {/* 3. Flotte (carrousel) */}
       <FleetShowroom vehicles={vehicles} />
       {/* 3b. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}

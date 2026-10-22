@@ -11,140 +11,253 @@
   color: #fff;
 }
 
-/* Accueil : entre les quatre garanties et « Notre sélection ». */
+/* Accueil : un panneau autonome sur la page blanche, sans modifier /aeroport. */
 .airport-home {
-  padding-block: 64px;
-  background: var(--color-ink);
-  color: #fff;
+  padding: 16px 12px;
+  background: var(--color-background);
+  color: var(--color-background);
 }
-.airport-arrival__reveal.reveal {
-  transform: translateY(12px);
+.airport-home__panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-background) 8%, transparent);
+  border-radius: 30px;
+  background: radial-gradient(
+    ellipse 82% 65% at 88% 5%,
+    color-mix(in srgb, var(--gold-dark) 30%, var(--color-ink)),
+    var(--color-ink) 78%
+  );
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--gold) 18%, transparent);
 }
-.airport-arrival__reveal.reveal[data-visible="true"] {
-  transform: none;
+/* Image facultative : chargée uniquement si le fichier est livré. Son espace est réservé. */
+.airport-home__photo {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: min(60%, 580px);
+  pointer-events: none;
 }
-.airport-home__title.arc-section-title {
-  max-width: 690px;
-  margin-block-start: 18px;
-  color: #fff;
+.airport-home__photo-image {
+  object-fit: cover;
+  object-position: 78% 18%; /* cadrage distinct du hero */
 }
-.airport-home__subtitle {
-  max-width: 590px;
-  margin-block-start: 12px;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 15px;
-  line-height: 1.65;
+.airport-home__photo::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 25%, transparent), var(--color-ink) 100%),
+    linear-gradient(to right, var(--color-ink) 0%, color-mix(in srgb, var(--color-ink) 60%, transparent) 100%);
+  content: "";
 }
-.airport-home__cards {
+[dir="rtl"] .airport-home__photo::after {
+  background:
+    linear-gradient(to bottom, color-mix(in srgb, var(--color-ink) 25%, transparent), var(--color-ink) 100%),
+    linear-gradient(to left, var(--color-ink) 0%, color-mix(in srgb, var(--color-ink) 60%, transparent) 100%);
+}
+.airport-home__inner {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-block-start: 30px;
+  grid-template-areas: "intro" "board" "steps" "action";
+  gap: 28px;
+  min-inline-size: 0;
+  padding: 32px 20px 36px;
 }
-.airport-home__cards > .reveal { min-width: 0; }
-.airport-home__card {
-  display: flex;
-  min-block-size: 185px;
-  flex-direction: column;
-  padding: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 20px;
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
-  text-decoration: none;
-  transition: border-color 180ms ease, background-color 180ms ease;
-}
-.airport-home__card:hover,
-.airport-home__card:active {
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-  background: rgba(255, 255, 255, 0.09);
-}
-.airport-home__card:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 3px;
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-}
-.airport-home__code {
-  align-self: flex-start;
-  font-family: var(--font-display);
-  font-size: clamp(42px, 10vw, 68px);
+.airport-home__intro { grid-area: intro; min-inline-size: 0; }
+.airport-home__title.arc-section-title {
+  max-inline-size: 16ch;
+  margin-block-start: 20px;
+  color: var(--color-background);
+  font-family: var(--font-hero);
+  font-size: clamp(39px, 9vw, 68px);
   font-weight: 400;
-  line-height: 1;
-  letter-spacing: 0.025em;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
 }
-.airport-home__name {
+[dir="rtl"] .airport-home__title.arc-section-title { line-height: 1.25; }
+.airport-home__subtitle {
+  max-inline-size: 40ch;
+  margin-block-start: 16px;
+  color: color-mix(in srgb, var(--color-background) 84%, transparent);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Deux destinations, mais un seul bloc : les liens occupent toute la ligne. */
+.airport-home__board {
+  grid-area: board;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-background) 8%, transparent);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--color-background) 4%, var(--color-ink));
+}
+.airport-home__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 38px;
+  align-items: center;
+  gap: 10px;
+  min-inline-size: 0;
+  min-block-size: 72px;
+  padding: 18px 14px;
+  color: var(--color-background);
+  text-decoration: none;
+}
+.airport-home__row + .airport-home__row {
+  border-block-start: 1px solid color-mix(in srgb, var(--color-background) 8%, transparent);
+}
+.airport-home__row:is(:hover, :active, :focus-visible) {
+  background: color-mix(in srgb, var(--color-background) 4%, transparent);
+}
+.airport-home__row:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: -2px;
+}
+.airport-home__row:is(:hover, :active, :focus-visible) .airport-home__arrow svg { translate: 4px 0; }
+[dir="rtl"] .airport-home__row:is(:hover, :active, :focus-visible) .airport-home__arrow svg { translate: -4px 0; }
+
+/* Cellules fixes : le SSR montre la dernière lettre même sans JavaScript. */
+.airport-home__code {
+  display: inline-flex;
+  flex: none;
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-size: clamp(46px, 9vw, 76px);
+  font-weight: 700;
+  line-height: 1;
+}
+.airport-home__cell {
   display: block;
-  min-block-size: 2.65em;
-  margin-block-start: 10px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.32;
-  text-wrap: balance;
+  inline-size: 0.63em;
+  block-size: 1em;
+  flex: none;
+  overflow: hidden;
+}
+.airport-home__reel {
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-75%);
+}
+.airport-home__frame {
+  display: grid;
+  block-size: 1em;
+  flex: none;
+  place-items: center;
+  line-height: 1;
+}
+.airport-home__reel[data-flipping="true"] {
+  animation: airport-home-flap 600ms steps(3, end) var(--flap-delay) forwards;
+}
+@keyframes airport-home-flap {
+  from { transform: translateY(0); }
+  to { transform: translateY(-75%); }
+}
+.airport-home__details { display: grid; gap: 6px; min-inline-size: 0; }
+.airport-home__name {
+  font-family: var(--font-heading);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+.airport-home__meeting {
+  color: color-mix(in srgb, var(--color-background) 80%, transparent);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
 }
 .airport-home__arrow {
   display: grid;
-  inline-size: 34px;
-  block-size: 34px;
+  inline-size: 38px;
+  block-size: 38px;
   flex: none;
-  align-self: flex-end;
   place-items: center;
-  margin-block-start: auto;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid color-mix(in srgb, var(--color-background) 22%, transparent);
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--color-background) 6%, transparent);
 }
+
 .airport-home__steps {
+  grid-area: steps;
   display: grid;
-  gap: 0;
-  margin-block-start: 40px;
+  max-inline-size: 570px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .airport-home__step {
-  position: relative;
-  display: flex;
-  min-block-size: 56px;
-  align-items: flex-start;
-  gap: 15px;
-  padding-block-end: 20px;
-  color: #fff;
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 12px;
+  padding-block: 12px;
+  border-block-start: 1px solid color-mix(in srgb, var(--color-background) 15%, transparent);
   font-size: 15px;
   line-height: 1.45;
 }
-.airport-home__step:not(:last-child)::after {
-  position: absolute;
-  inset-block-start: 31px;
-  inset-block-end: -1px;
-  inset-inline-start: 16px;
-  inline-size: 1px;
-  background: rgba(255, 255, 255, 0.24);
-  content: "";
+.airport-home__step:last-child {
+  border-block-end: 1px solid color-mix(in srgb, var(--color-background) 15%, transparent);
 }
 .airport-home__step-number {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  inline-size: 34px;
-  flex: none;
-  background: var(--color-ink);
   color: var(--gold-light);
-  font-family: var(--font-display);
+  font-family: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", sans-serif;
   font-size: 23px;
-  line-height: 1.1;
+  font-weight: 600;
+  line-height: 1;
 }
 .airport-home__action {
+  grid-area: action;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 13px;
-  margin-block-start: 14px;
 }
-.airport-home__button {
-  width: 100%;
-  max-width: 340px;
+.airport-home .airport-home__button {
+  max-inline-size: 100%;
+  block-size: auto;
+  min-block-size: 52px;
+  padding-block: 12px;
+  white-space: normal;
+  text-align: start;
+  transition: none;
 }
+/* Le CTA conserve ses états de couleur, sans mouvement supplémentaire. */
+.airport-home .airport-home__button:is(:hover, :active) { transform: none; }
 .airport-home__note {
-  color: rgba(255, 255, 255, 0.66);
+  color: color-mix(in srgb, var(--color-background) 72%, transparent);
   font-size: 13px;
   line-height: 1.5;
+}
+
+@media (min-width: 640px) {
+  .airport-home { padding: 20px 16px; }
+  .airport-home__inner { padding: 44px 36px; gap: 36px; }
+  .airport-home__row { gap: 20px; padding: 24px; }
+  .airport-home__meeting { font-size: 13px; }
+}
+@media (min-width: 1024px) {
+  .airport-home { padding: 24px; }
+  .airport-home__inner {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    grid-template-areas: "intro board" "steps board" "action board";
+    column-gap: clamp(32px, 4vw, 68px);
+    row-gap: 26px;
+    padding: clamp(44px, 5vw, 72px);
+  }
+  .airport-home__board { align-self: center; }
+  .airport-home__row { gap: 14px; padding: 22px 18px; }
+  .airport-home__code { font-size: clamp(56px, 5.2vw, 76px); }
+  .airport-home__name { font-size: 20px; }
+  .airport-home__subtitle { font-size: 16px; }
+  .airport-home__photo { block-size: min(80%, 760px); }
+}
+@media (min-width: 1280px) {
+  .airport-home__inner { padding-inline: 56px; }
+  .airport-home__row { gap: 20px; padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .airport-home__reel[data-flipping="true"] { animation: none; }
+  .airport-home__reel { transform: translateY(-75%); }
 }
 
 /* Hero de la page : photo déjà présente sur le site jusqu'à livraison du WebP demandé. */
@@ -546,13 +659,7 @@
 }
 
 @media (min-width: 640px) {
-  .airport-shell,
-  .airport-home__inner { padding-inline: 24px; }
-  .airport-home__cards { gap: 16px; }
-  .airport-home__card { min-block-size: 205px; padding: 24px; }
-  .airport-home__name { font-size: 15px; }
-  .airport-home__action { margin-block-start: 30px; }
-  .airport-home__button { width: auto; }
+  .airport-shell { padding-inline: 24px; }
   .airport-hero__content { padding-block-end: 70px; }
   .airport-selector .airport-shell { padding-block: 10px; }
   .airport-selector__tab { min-block-size: 48px; font-size: 15px; gap: 6px; }
@@ -566,19 +673,6 @@
 }
 
 @media (min-width: 768px) {
-  .airport-home__steps { position: relative; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-block-start: 56px; }
-  .airport-home__steps::before {
-    position: absolute;
-    inset-block-start: 15px;
-    inset-inline: 16px;
-    block-size: 1px;
-    background: rgba(255, 255, 255, 0.24);
-    content: "";
-  }
-  .airport-home__step { display: block; min-block-size: 0; padding-block-end: 0; }
-  .airport-home__step:not(:last-child)::after { display: none; }
-  .airport-home__step-number { width: auto; padding-inline-end: 14px; }
-  .airport-home__step > span:last-child { display: block; margin-block-start: 12px; }
   .airport-hero { aspect-ratio: 16 / 9; min-block-size: 520px; max-block-size: 760px; }
   .airport-hero__content { padding-block-end: 95px; }
   .airport-hero__subtitle { font-size: 16px; }
@@ -597,12 +691,7 @@
 }
 
 @media (min-width: 1024px) {
-  .airport-shell,
-  .airport-home__inner { padding-inline: 32px; }
-  .airport-home { padding-block: 96px; }
-  .airport-home__cards { margin-block-start: 40px; gap: 20px; }
-  .airport-home__card { min-block-size: 220px; }
-  .airport-home__subtitle { font-size: 16px; }
+  .airport-shell { padding-inline: 32px; }
   .airport-process { padding-block: 88px 100px; }
   .airport-details { padding-block: 96px; }
   .airport-details__grid { grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: 24px; }
@@ -611,14 +700,8 @@
 }
 
 @media (min-width: 1280px) {
-  .airport-shell,
-  .airport-home__inner { padding-inline: 40px; }
+  .airport-shell { padding-inline: 40px; }
 }
 @media (min-width: 1536px) {
-  .airport-shell,
-  .airport-home__inner { max-width: 90rem; padding-inline: 48px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .airport-arrival__reveal.reveal { opacity: 1; transform: none; }
+  .airport-shell { max-width: 90rem; padding-inline: 48px; }
 }
