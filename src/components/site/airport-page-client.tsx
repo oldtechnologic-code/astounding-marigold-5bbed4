@@ -163,7 +163,7 @@ export function AirportPageClient({
       <div id="airport-panel" role="tabpanel" aria-labelledby={`airport-tab-${selected}`} tabIndex={0}>
         <section id="parcours" className="airport-process" aria-labelledby="airport-process-title">
           <div className="airport-shell">
-            <Eyebrow tone="dark" className="airport-arrival__eyebrow">{copy.eyebrow}</Eyebrow>
+            <Eyebrow className="airport-arrival__eyebrow">{copy.eyebrow}</Eyebrow>
             <h2 id="airport-process-title" className="airport-process__title arc-section-title">{copy.page.stepsTitle}</h2>
             <ol className="airport-process__steps">
               {copy.steps.map((step, index) => (

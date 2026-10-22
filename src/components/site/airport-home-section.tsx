@@ -1,66 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { AIRPORTS, airportTranslations } from "@/data/airports";
+import { AIRPORTS, airportTranslations, type AirportId } from "@/data/airports";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { Button } from "@/components/ui/button";
 import { localizedPath } from "@/lib/i18n-routing";
 import "./airport-arrival.css";
 
-const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-
-/** Dernière lettre visible dès le SSR ; le lien fournit aussi son code final aux lecteurs d'écran. */
-function CodeFlap({ code, row, flipping }: { code: string; row: number; flipping: boolean }) {
-  return (
-    <span className="airport-home__code" dir="ltr" aria-label={code}>
-      {[...code].map((letter, column) => {
-        const position = ALPHABET.indexOf(letter);
-        const frames = [7, 15, 22].map((step) => ALPHABET[(position + step + column) % ALPHABET.length]);
-        frames.push(letter);
-
-        return (
-          <span
-            className="airport-home__cell"
-            aria-hidden="true"
-            key={column}
-            style={{ "--flap-delay": `${row * 150 + column * 60}ms` } as CSSProperties}
-          >
-            <span className="airport-home__reel" data-flipping={flipping}>
-              {frames.map((frame, frameIndex) => (
-                <span className="airport-home__frame" key={frameIndex}>{frame}</span>
-              ))}
-            </span>
-          </span>
-        );
-      })}
-    </span>
-  );
-}
+/** Photos 1200 × 1500 (4/5) attendues dans /public/images/aeroports. */
+const TILE_PHOTO: Record<AirportId, string> = {
+  "rabat-sale": "/images/aeroports/rabat-sale.jpg",
+  casablanca: "/images/aeroports/casablanca-mohammed-v.jpg",
+};
 
 /** Un seul chapitre de l'accueil, entre la réassurance et la sélection. */
-export function AirportHomeSection({ hasPhoto }: { hasPhoto: boolean }) {
+export function AirportHomeSection({
+  hasPhoto,
+  tilePhotos,
+}: {
+  hasPhoto: boolean;
+  tilePhotos: Record<AirportId, boolean>;
+}) {
   const { locale } = useI18n();
   const copy = airportTranslations[locale];
   const path = localizedPath("/aeroport", locale);
-  const boardRef = useRef<HTMLDivElement>(null);
-  const [flipping, setFlipping] = useState(false);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !boardRef.current || !("IntersectionObserver" in window)) return;
-
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
-        setFlipping(true);
-        observer.disconnect();
-      }
-    }, { threshold: 0.4 });
-    observer.observe(boardRef.current);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section className="airport-home" aria-labelledby="airport-home-title">
@@ -87,24 +53,41 @@ export function AirportHomeSection({ hasPhoto }: { hasPhoto: boolean }) {
             <p className="airport-home__subtitle">{copy.home.subtitle}</p>
           </div>
 
-          <div className="airport-home__board" ref={boardRef}>
-            {AIRPORTS.map((airport, index) => (
-              <Link
-                key={airport.id}
-                className="airport-home__row"
-                href={`${path}?airport=${airport.id}`}
-                aria-label={`${airport.code} — ${copy.home.cardAria.replace("{airport}", copy.names[airport.id].full)}. ${copy.meeting}`}
-              >
-                <CodeFlap code={airport.code} row={index} flipping={flipping} />
-                <span className="airport-home__details">
-                  <span className="airport-home__name">{copy.names[airport.id].full}</span>
-                  <span className="airport-home__meeting">{copy.meeting}</span>
-                </span>
-                <span className="airport-home__arrow" aria-hidden="true">
-                  <ArrowUpRight size={20} strokeWidth={1.8} className="rtl-flip" />
-                </span>
-              </Link>
-            ))}
+          <div className="airport-home__board">
+            <div className="airport-home__tiles">
+              {AIRPORTS.map((airport) => {
+                const name = copy.names[airport.id].short;
+
+                return (
+                  <Link
+                    key={airport.id}
+                    className="airport-home__tile"
+                    data-photo={tilePhotos[airport.id] ? "true" : "false"}
+                    href={`${path}?airport=${airport.id}`}
+                    aria-label={`${name}, ${airport.code}`}
+                  >
+                    {tilePhotos[airport.id] && (
+                      <Image
+                        src={TILE_PHOTO[airport.id]}
+                        alt=""
+                        width={1200}
+                        height={1500}
+                        sizes="(min-width: 1024px) 24vw, (min-width: 640px) 36vw, 44vw"
+                        loading="lazy"
+                        decoding="async"
+                        className="airport-home__tile-image"
+                      />
+                    )}
+                    <span className="airport-home__tile-code" dir="ltr">{airport.code}</span>
+                    <span className="airport-home__tile-name">{name}</span>
+                    <span className="airport-home__tile-arrow" aria-hidden="true">
+                      <ArrowUpRight size={18} strokeWidth={2} className="rtl-flip" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="airport-home__meeting">{copy.meeting}</p>
           </div>
 
           <ol className="airport-home__steps" aria-label={copy.eyebrow}>
