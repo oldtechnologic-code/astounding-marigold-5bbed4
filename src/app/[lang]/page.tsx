@@ -43,7 +43,13 @@ export default async function HomePage() {
       <QuickBooking />
       {/* 2. Bande de réassurance unique */}
       <ReassuranceStrip />
-      <AirportHomeSection hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))} />
+      <AirportHomeSection
+        hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))}
+        tilePhotos={{
+          "rabat-sale": existsSync(join(process.cwd(), "public", "images", "aeroports", "rabat-sale.jpg")),
+          casablanca: existsSync(join(process.cwd(), "public", "images", "aeroports", "casablanca-mohammed-v.jpg")),
+        }}
+      />
       {/* 3. Flotte (carrousel) */}
       <FleetShowroom vehicles={vehicles} />
       {/* 3b. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
