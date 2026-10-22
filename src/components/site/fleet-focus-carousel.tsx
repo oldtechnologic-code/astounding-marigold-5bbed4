@@ -96,7 +96,7 @@ export function objectPositionFor(vehicle: PublicVehicle): string {
 }
 
 /** Cadrage des cartes produit : la voiture entièrement visible. */
-const CARD_OBJECT_POSITION = "center 40%";
+const CARD_OBJECT_POSITION = "center 45%";
 
 function pad(value: number): string {
   return String(value).padStart(2, "0");

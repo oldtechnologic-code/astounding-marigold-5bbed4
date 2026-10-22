@@ -247,12 +247,13 @@
   overflow: hidden;
 }
 
-/* Photo : 4/3, recadrage couvert centré un peu bas — la voiture
-   entièrement visible. */
+/* Photo : 5/4, recadrage couvert centré un peu bas — les sources
+   étant presque portrait, le format plus haut que 4/3 laisse la
+   voiture entièrement visible avec de l'air autour. */
 .fleet-slide__media {
   position: relative;
   inline-size: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 5 / 4;
   overflow: hidden;
   background: #101014;
 }
