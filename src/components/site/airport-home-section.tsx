@@ -70,9 +70,11 @@ export function AirportHomeSection({ hasPhoto }: { hasPhoto: boolean }) {
             <Image
               src="/images/arrivee-aeroport.jpg"
               alt=""
-              fill
-              sizes="(min-width: 1024px) 96vw, 100vw"
+              width={1600}
+              height={1067}
+              sizes="(min-width: 1024px) 62vw, 100vw"
               loading="lazy"
+              decoding="async"
               className="airport-home__photo-image"
             />
           </div>
@@ -80,7 +82,7 @@ export function AirportHomeSection({ hasPhoto }: { hasPhoto: boolean }) {
 
         <div className="airport-home__inner">
           <div className="airport-home__intro">
-            <Eyebrow tone="dark" className="airport-arrival__eyebrow">{copy.eyebrow}</Eyebrow>
+            <Eyebrow className="airport-arrival__eyebrow">{copy.eyebrow}</Eyebrow>
             <h2 id="airport-home-title" className="airport-home__title arc-section-title">{copy.home.title}</h2>
             <p className="airport-home__subtitle">{copy.home.subtitle}</p>
           </div>
