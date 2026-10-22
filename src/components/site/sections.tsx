@@ -74,6 +74,8 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleCard, VehicleImage, FUEL_LABEL, specLabels } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
 import { requestPickupPreset } from "@/lib/pickup-intent";
+import { airportTranslations } from "@/data/airports";
+import { localizedPath } from "@/lib/i18n-routing";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { getBrandEmblem, type ResolvedBrandEmblem } from "@/components/site/brand-emblem";
@@ -1079,13 +1081,9 @@ export function TravelAdvisorSection({
 
   /* LES QUATRE FLÈCHES — chaque carte ouvre un outil EXISTANT de cette
      même page, sans rechargement ni nouvelle route :
-     · « J’arrive à Rabat » / « Je découvre Rabat » → la réservation
-       existante (#reservation), lieu de prise en charge pré-rempli via
-       LE MÊME événement existant que le sélecteur de prise en charge
-       (lib/pickup-intent) : index 1 = « Aéroport de Rabat-Salé »,
-       index 3 = « Centre-ville de Rabat » dans booking.pickupLocations
-       (même ordre en fr et en ar). Le formulaire repasse à l’étape 1,
-       la sélection est visible, le visiteur poursuit le parcours.
+     · « J’arrive à Rabat » mène désormais à la page d'arrivée aéroport
+       avec Rabat-Salé présélectionné ; « Je découvre Rabat » garde
+       l'événement de lieu du formulaire existant (#reservation).
      · « Je pars en escapade » → la même réservation, SANS lieu
        pré-rempli : le formulaire n’a pas de champ destination
        (Salé / Bouznika / Kénitra / Asilah n’existent pas dans
@@ -1123,7 +1121,7 @@ export function TravelAdvisorSection({
   };
 
   const intentDefs = [
-    { icon: Plane, image: "/travel-card-arrival.jpg", action: () => goReservation(1) },
+    { icon: Plane, image: "/travel-card-arrival.jpg", href: `${localizedPath("/aeroport", locale)}?airport=rabat-sale` },
     { icon: Landmark, image: "/travel-card-discover.jpg", action: () => goReservation(3) },
     { icon: Waves, image: "/travel-escapade-bouznika.jpg", action: () => goReservation() },
     { icon: Mountain, image: "/travel-card-roadtrip.jpg", action: () => scrollToId("voiture-ideale") },
@@ -1347,7 +1345,11 @@ export function TravelAdvisorSection({
                     </span>
                   }
                   title={item.title}
-                  onSelect={def.action}
+                  href={"href" in def ? def.href : undefined}
+                  ariaLabel={index === 0
+                    ? airportTranslations[locale].home.cardAria.replace("{airport}", airportTranslations[locale].names["rabat-sale"].full)
+                    : undefined}
+                  onSelect={"action" in def ? def.action : undefined}
                   arrowLabel={item.aria}
                 />
               </Reveal>

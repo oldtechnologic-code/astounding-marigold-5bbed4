@@ -38,6 +38,7 @@ import { DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX, locationAt } from "@/lib/c
 import {
   PICKUP_PRESET_EVENT,
   isPickupPresetEvent,
+  requestPickupPreset,
 } from "@/lib/pickup-intent";
 import { useI18n } from "@/components/site/i18n-provider";
 import { apiErrorMessage } from "@/lib/api-error";
@@ -475,6 +476,13 @@ export function FleetSearchForm() {
       setStep(0);
     };
     window.addEventListener(PICKUP_PRESET_EVENT, onPreset);
+    // Depuis /aeroport, l'index du lieu voyage dans le lien vers l'accueil.
+    // À l'arrivée, il est remis au MÊME événement et à la MÊME liste de lieux
+    // que le sélecteur local : aucun second formulaire / catalogue de lieux.
+    const requested = new URLSearchParams(window.location.search).get("pickup");
+    if (requested !== null && /^(0|[1-9]\d*)$/.test(requested)) {
+      requestPickupPreset(Number(requested));
+    }
     return () => window.removeEventListener(PICKUP_PRESET_EVENT, onPreset);
   }, [locations.length]);
 

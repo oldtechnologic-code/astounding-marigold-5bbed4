@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { stripLocale } from "@/lib/i18n-routing";
+import { localizedPath, stripLocale } from "@/lib/i18n-routing";
+import { airportTranslations } from "@/data/airports";
 import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -39,10 +40,9 @@ const MOBILE_MAX = 1023;
  * existants, numérotés, et les trois actions de contact (réservation,
  * WhatsApp, téléphone).
  *
- * Fonctionnalités inchangées : mêmes liens, mêmes libellés et mêmes
- * traductions, même bascule de langue, même verrouillage du défilement à
- * l'ouverture, même fermeture au changement de route. Desktop (≥ 1024 px) :
- * strictement rien de changé.
+ * Les liens existants, la bascule de langue et le verrouillage du défilement
+ * sont conservés. Le menu aéroport s'ajoute aux deux navigations ; les
+ * espacements desktop sont resserrés pour lui faire place.
  */
 export function Navbar({ agency }: { agency?: Agency }) {
   const { t, locale, setLocale } = useI18n();
@@ -72,6 +72,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
     () => [
       { href: "/vehicules", label: t.nav.fleet },
       { href: "/services", label: t.nav.services },
+      { href: "/aeroport", label: airportTranslations[locale].nav },
       // Lien B2B : ancre de la section « Solutions Mobilité Pro » de la
       // page d'accueil. Depuis une autre page, Next y ramène ; depuis
       // l'accueil, le navigateur défile en douceur (scroll-behavior).
@@ -79,8 +80,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
       { href: "/a-propos", label: t.nav.about },
       { href: "/contact", label: t.nav.contact },
     ],
-    [t],
+    [t, locale],
   );
+  const navHref = (href: string) => href === "/aeroport" ? localizedPath(href, locale) : href;
 
   // Défilement : un seul écouteur passif, une seule lecture par frame
   // (requestAnimationFrame). Deux booléens seulement — pilule d'encre
@@ -373,9 +375,9 @@ export function Navbar({ agency }: { agency?: Agency }) {
             {NAV_LINKS.map((l) => (
               <Link
                 key={l.href}
-                href={l.href}
+                href={navHref(l.href)}
                 className={cn(
-                  "group relative rounded-lg px-4 py-2 text-[13.5px] font-medium transition-colors duration-200",
+                  "group relative rounded-lg px-2 py-2 text-[13.5px] font-medium transition-colors duration-200 xl:px-2.5 2xl:px-4",
                   isActive(l.href)
                     ? "text-ivory"
                     : "text-on-night-soft hover:text-ivory",
@@ -407,7 +409,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
             <a
               href={`tel:${phone}`}
               dir="ltr"
-              className="hidden items-center gap-1.5 text-[13px] font-medium tabular-nums text-on-night-soft transition-colors hover:text-ivory xl:inline-flex"
+              className="hidden items-center gap-1.5 whitespace-nowrap text-[13px] font-medium tabular-nums text-on-night-soft transition-colors hover:text-ivory xl:inline-flex"
             >
               <Phone className="h-3.5 w-3.5" strokeWidth={2} />
               {phone}
@@ -469,7 +471,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
             {NAV_LINKS.map((l, i) => (
               <Link
                 key={l.href}
-                href={l.href}
+                href={navHref(l.href)}
                 onClick={() => {
                   const hashIndex = l.href.indexOf("#");
                   const hash = hashIndex >= 0 ? `#${l.href.slice(hashIndex + 1)}` : "";

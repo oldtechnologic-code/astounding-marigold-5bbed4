@@ -14,6 +14,7 @@ import {
   ContactSection,
 } from "@/components/site/sections";
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
+import { AirportHomeSection } from "@/components/site/airport-home-section";
 import { ShowroomWheel } from "@/components/site/showroom-wheel";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
 import { CarOfMonthSection } from "@/components/site/car-of-month";
@@ -40,6 +41,7 @@ export default async function HomePage() {
       <QuickBooking />
       {/* 2. Bande de réassurance unique */}
       <ReassuranceStrip />
+      <AirportHomeSection />
       {/* 3. Flotte (carrousel) */}
       <FleetShowroom vehicles={vehicles} />
       {/* 3b. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
