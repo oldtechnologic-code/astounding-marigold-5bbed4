@@ -18,10 +18,11 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //   01 — voiture rouge : SUV Mercedes-AMG GTS en studio (≥ 640 px) /
 //        SUV Genesis rouge, route de montagne au coucher du soleil,
 //        en portrait (< 640 px), voir HERO1_SRCSET / HERO1_MOBILE_SRC ;
-//   02 — voyage en famille, voiture rouge au bord de la mer (hero-slide-2.webp) ;
+//   02 — arrivée aéroport : le même hero que /aeroport (AirportHero) ;
 //   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
 //        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
+import { AirportHero } from "./airport-hero";
 import { HeroPills } from "./hero-pills";
 import "./hero-mobile-refinement.css";
 
@@ -52,14 +53,7 @@ const HERO1_SRCSET = [
   "/images/hero-1-2560.webp 2560w",
 ].join(", ");
 
-const SLIDES = [
-  {
-    key: "famille",
-    src: "/hero-slide-2.webp",
-    width: 864,
-    height: 1536,
-  },
-] as const;
+const SLIDES = [{ key: "aeroport" }] as const;
 
 /** Visuel 03 « Coming soon » : il a SON propre contenu (voir `ComingSoonContent`).
  *  Art direction : BMW X5 en paysage (≥ 1024 px) / en portrait (mobile). */
@@ -210,7 +204,7 @@ export function HeroSlider() {
     heroRef,
   );
   const comingSoon = index === COMING_SOON_INDEX;
-  const familySlide = index === 1;
+  const airportSlide = index === 1;
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const firstSlide = index === 0;
@@ -327,7 +321,7 @@ export function HeroSlider() {
       aria-label={t.a11y.heroImages}
       data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
-      data-family-slide={familySlide ? "true" : undefined}
+      data-airport-slide={airportSlide ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -366,21 +360,13 @@ export function HeroSlider() {
           return (
             <div
               key={slide.key}
-              className="hero-slider__slide hero-slide--2"
+              className="hero-slider__slide hero-slider__slide--airport"
               data-active={active ? "true" : "false"}
               aria-hidden={active ? undefined : "true"}
+              inert={!active}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- fichier hero WebP fourni, déjà optimisé */}
-              <img
-                src={slide.src}
-                alt={t.hero.slide2Alt}
-                width={slide.width}
-                height={slide.height}
-                decoding="async"
-                loading="lazy"
-                fetchPriority="low"
-                className="absolute inset-0 h-full w-full object-cover"
-              />
+              <AirportHero slide />
+              <HeroPills index={index} count={SLIDE_COUNT} select={select} />
             </div>
           );
         })}
@@ -418,8 +404,7 @@ export function HeroSlider() {
 
       <RentalHeroContent
         firstSlide={firstSlide}
-        familySlide={familySlide}
-        inactive={comingSoon}
+        inactive={!firstSlide}
         index={index}
         count={SLIDE_COUNT}
         select={select}

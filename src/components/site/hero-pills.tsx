@@ -4,8 +4,8 @@ import { fill } from "@/lib/messages";
 import { useI18n } from "./i18n-provider";
 
 /**
- * Indicateur du carrousel du héros : trois pastilles, en bas à gauche,
- * juste au-dessus de la ligne « Rabat-Salé · Livraison aéroport ».
+ * Indicateur du carrousel du héros : trois pastilles, sous le texte du
+ * visuel 01, en retrait dans le visuel aéroport et en bas du visuel 03.
  *
  *   · inactive — point de 6 px, blanc 40 % ;
  *   · active   — pilule de 32 × 6 px, fond blanc 25 %, remplissage doré
