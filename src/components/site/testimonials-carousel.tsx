@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BadgeCheck, ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -8,10 +8,11 @@ import { fill } from "@/lib/messages";
 
 export type Testimonial = {
   name: string;
-  role: string;
+  role?: string;
   quote: string;
-  avatarUrl?: string;
   vehicle?: string;
+  rating: number;
+  avatarUrl?: string;
 };
 
 const AUTO_ADVANCE_MS = 7000;
@@ -83,7 +84,7 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
   const [manualUntil, setManualUntil] = useState(0);
   const reduceMotion = useRef(false);
 
-  const slides = useMemo(() => items.slice(0, 6), [items]);
+  const slides = items;
   const [inView, setInView] = useState(false);
 
   // Scroll horizontal STRICTEMENT confiné au conteneur `rail` —
@@ -214,14 +215,20 @@ export function TestimonialsCarousel({ items }: { items: Testimonial[] }) {
               <TestimonialAvatar name={tm.name} avatarUrl={tm.avatarUrl} />
               <div className="min-w-0">
                 <p className="break-words text-sm font-medium leading-5 text-foreground">{tm.name}</p>
-                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={ui.stars}>
+                <div className="mt-1.5 flex items-center gap-0.5" role="img" aria-label={fill(ui.starsN, { n: tm.rating })}>
                   {Array.from({ length: 5 }).map((_, s) => (
-                    <Star key={s} className="h-3.5 w-3.5 fill-gold text-gold" aria-hidden="true" />
+                    <Star
+                      key={s}
+                      className={cn("h-3.5 w-3.5", s < tm.rating ? "fill-gold text-gold" : "text-gold/30")}
+                      aria-hidden="true"
+                    />
                   ))}
                 </div>
-                <p className="mt-1.5 break-words text-xs leading-5 text-foreground-faint">
-                  {tm.role}{tm.vehicle ? ` · ${tm.vehicle}` : ""}
-                </p>
+                {tm.role || tm.vehicle ? (
+                  <p className="mt-1.5 break-words text-xs leading-5 text-foreground-faint">
+                    {[tm.role, tm.vehicle].filter(Boolean).join(" · ")}
+                  </p>
+                ) : null}
               </div>
             </figcaption>
 
