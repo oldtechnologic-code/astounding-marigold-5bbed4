@@ -1,85 +1,42 @@
 /* ============================================================
-   Ahmed Red Cars — SYSTÈME DE BOUTONS
-   DEUX VARIANTES, UNE SEULE GÉOMÉTRIE.
+   Ahmed Red Cars — SYSTÈME DE BOUTONS UNIFIÉ (JETONS OR & ENCRE)
    ------------------------------------------------------------
-   Chargée EN DERNIER (layout.tsx, après premium-v2.css) : c'est la
-   seule source de vérité des boutons d'action du site. Aucune logique,
-   aucune donnée : uniquement des styles.
-
-   POURQUOI UNE SEULE GÉOMÉTRIE.
-   `.btn-primary` (doré plein) et `.btn-secondary` (contour) sortent du
-   MÊME bloc de mesures : hauteur, padding horizontal, rayon, graisse,
-   épaisseur de bordure et taille de texte identiques. Une carte qui
-   change d'état — « Réserver » quand le véhicule est disponible, « Voir
-   le détail » quand il ne l'est pas — échange donc la variante SANS
-   déplacer un seul pixel : ni la largeur du texte, ni la hauteur de la
-   ligne ne bougent. C'est la règle qui rend la hiérarchie lisible : plein
-   = action principale, contour = tout le reste.
-
-     1 · PRIMAIRE  (plein)
-         fond    dégradé vertical --gold-light → --gold
-                 (#D8BF8A → #C6A56B, champagne doré)
-         texte   --on-gold (#0a0a0a — 8,5:1 sur --gold, au-dessus du
-                 7:1 exigé), graisse 600, flèche incluse
-         ombre   0 8px 24px rgba(198,165,107,.35)
-         survol  dégradé un peu plus lumineux + élévation d'un pixel
-         actif   dégradé pressé (--gold → --gold-dark) + scale(.98)
-         focus   anneau 2 px --gold-dark, décalé de 2 px
-         désactivé doré à 40 % d'opacité, sans ombre
-     2 · SECONDAIRE (contour)
-         fond    transparent       (ou blanc sur photo claire)
-         bordure 1,5 px --color-ink (12,1:1 avec le fond blanc — très
-                 au-dessus des 3:1 exigés pour un élément d'interface)
-         texte   --color-ink       (17,0:1 sur blanc)
-         survol  fond --color-ink + texte blanc (bascule franche, jamais
-                 d'état intermédiaire gris qui laisserait croire à un
-                 troisième niveau d'action)
-     FOCUS (les deux) : outline 2 px --color-brand, décalé de 2 px —
-        même anneau pour tout le site, clavier compris.
-     CIBLE TACTILE : 52 px de haut (48 px dans une carte), jamais moins
-        de 44 px d'aire cliquable.
-
-   SUR FOND SOMBRE / PHOTOGRAPHIE : deux modificateurs seulement.
-     · `.btn-primary--on-dark`  : le bouton reste plein ; un liseré blanc
-       de 1 px (posé en `box-shadow` — il ne change donc pas la boîte) le
-       détache de la photo.
-     · `.btn-secondary--on-dark` : contour et texte blancs, survol blanc
-       sur encre (bascule inverse), pour être lisible sur une photo sombre.
-   Le reste de la charte ne bouge pas : statuts (vert / bleu), bouton
-   WhatsApp vert, bouton téléphone, en-tête flottant, sélecteur de langue
-   et touches rouges de marque (filet, titre, prix du hero, carrousel)
-   gardent leurs styles d'origine.
-
-   ALIAS HISTORIQUES : `.btn-main`, `.btn-satin`, `.btn-ink`, `.btn-luxe`
-   désignent tous la variante PRIMAIRE (mêmes couleurs, mêmes mesures).
-   `.btn-pro` (espace Pro) est la variante primaire elle aussi, avec le
-   même gabarit et un liseré champagne : c'est la seule nuance admise sur
-   un aplat plein — elle change la couleur d'un filet, jamais la boîte.
-   `.btn-outline` devient la variante secondaire. Ils ne servent qu'aux
-   boutons laissés volontairement tels quels (barre mobile, en-tête
-   flottant, menu) — les composants du site utilisent les deux classes
-   partagées ci-dessus.
+   Source unique des jetons de boutons du site :
+     --btn-gold-from     #D9B35F   haut du dégradé primaire
+     --btn-gold-to       #BC9038   bas du dégradé primaire
+     --btn-gold-text     #0A0A0A   texte sur primaire (9,96:1 → 6,77:1)
+     --btn-dark-bg       #0A0A0A   fond secondaire sur blanc (19,80:1)
+     --btn-dark-text     #fff      texte secondaire (blanc / noir)
+     --btn-disabled-bg   #E5E5E5   fond désactivé (jamais d'opacité sur l'or)
+     --btn-disabled-text #8A8A8A   texte désactivé
    ============================================================ */
 
 :root {
-  /* Mesures partagées — une seule valeur par rôle. */
-  --btn-h: 48px;          /* hauteur de référence (hors carte) */
-  --btn-h-card: 48px;     /* hauteur DANS une carte */
-  --btn-px: 28px;         /* padding horizontal de référence */
-  --btn-px-card: 20px;    /* padding horizontal dans une carte (cartes étroites) */
-  --btn-radius: var(--radius-pill);  /* pilule : les deux variantes */
-  --btn-border: 1px;      /* contour : épaisseur commune aux deux variantes */
+  /* --- Tokens centralisés des boutons (unique source de vérité) --- */
+  --btn-gold-from: #D9B35F;
+  --btn-gold-to: #BC9038;
+  --btn-gold-text: #0A0A0A;
+  --btn-dark-bg: #0A0A0A;
+  --btn-dark-text: #fff;
+  --btn-disabled-bg: #E5E5E5;
+  --btn-disabled-text: #8A8A8A;
+
+  /* --- Mesures partagées — une seule géométrie --- */
+  --btn-h: 48px;
+  --btn-h-card: 48px;
+  --btn-px: 28px;
+  --btn-px-card: 20px;
+  --btn-radius: var(--radius-pill);
+  --btn-border: 1px;
   --btn-font-size: var(--fs-16);
   --btn-font-size-card: var(--fs-16);
-  --btn-weight: 500;      /* graisse 500 — les deux variantes */
-  --btn-gap: 8px;         /* icône ↔ libellé */
+  --btn-weight: 500;
+  --btn-gap: 8px;
 }
 
 /* ------------------------------------------------------------------
-   LA BOÎTE — identique pour les deux variantes.
-   La bordure de 1,5 px existe sur les DEUX (transparente sur le plein) :
-   sans cela, le contenu du bouton se décalerait de 1,5 px en changeant
-   de variante.
+   LA BOÎTE — identique pour toutes les variantes (aucun décalage).
+   Aucune animation ajoutée : seules les couleurs transitionnent.
    ------------------------------------------------------------------ */
 .btn-primary,
 .btn-secondary,
@@ -109,190 +66,225 @@
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
+  transform: none;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color 0.2s ease,
     background-image 0.2s ease,
     border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
+    color 0.2s ease;
 }
 
 /* ------------------------------------------------------------------
-   1 · PRIMAIRE — champagne doré, texte noir.
-   Les alias historiques (`.btn-main`, `.btn-satin`, `.btn-ink`,
-   `.btn-luxe`) partagent EXACTEMENT ce rendu : une seule source de
-   vérité pour toutes les actions principales du site (formulaires,
-   cartes véhicule, en-tête flottant, menu, barre fixe du bas).
-   Dégradé vertical --gold-light → --gold, contour fin --gold-dark
-   à 30 % (lisibilité sur fond clair), ombre douce dorée.
+   1 · PRIMAIRE — dégradé vertical or (from → to), texte noir.
+   Hover : +6 % clarté · Active : −6 % clarté.
+   Focus-visible : anneau noir 2 px décalé 2 px (blanc sur fond noir).
    ------------------------------------------------------------------ */
 .btn-primary,
+.btn-pro,
 .btn-main,
 .btn-satin,
 .btn-ink,
 .btn-luxe {
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  border-color: rgba(169, 136, 70, 0.3);
-  color: var(--on-gold);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  border-color: transparent;
+  color: var(--btn-gold-text);
   font-weight: 600;
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+  box-shadow: none;
 }
 
 /* ------------------------------------------------------------------
-   2 · SECONDAIRE — pilule blanche, filet de 1 px, ombre très légère,
-   texte encre. Le fond de page étant blanc, c'est le filet (navy 14 %)
-   et l'ombre qui détachent le bouton — sans eux il disparaîtrait.
+   2 · SECONDAIRE SUR BLANC — fond noir, texte blanc.
+   Hover : noir +8 % clarté. Remplace les boutons contour gris faibles.
    ------------------------------------------------------------------ */
-.btn-secondary {
-  background-color: #ffffff;
-  border-color: rgba(15, 27, 45, 0.14);
-  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.05);
-  color: var(--text-strong);
+.btn-secondary,
+.btn-outline,
+.btn-ghost {
+  background-color: var(--btn-dark-bg);
+  background-image: none;
+  border-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  box-shadow: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Survol : dégradé un peu plus lumineux + légère élévation. */
   .btn-primary:hover,
+  .btn-pro:hover,
   .btn-main:hover,
   .btn-satin:hover,
   .btn-ink:hover,
   .btn-luxe:hover {
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
     );
-    border-color: rgba(169, 136, 70, 0.45);
-    color: var(--on-gold);
-    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
-    transform: translateY(-1px);
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+    );
+    border-color: transparent;
+    color: var(--btn-gold-text);
+    box-shadow: none;
+    transform: none;
   }
-  .btn-secondary:hover {
-    background-color: #f5f5f5;
-    border-color: rgba(15, 27, 45, 0.24);
-    color: var(--text-strong);
+
+  .btn-secondary:hover,
+  .btn-outline:hover,
+  .btn-ghost:hover {
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    color: var(--btn-dark-text);
+    transform: none;
   }
 }
 
-/* Retour tactile : doré pressé, léger scale. */
 .btn-primary:active,
+.btn-pro:active,
 .btn-main:active,
 .btn-satin:active,
 .btn-ink:active,
 .btn-luxe:active {
-  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-  border-color: rgba(169, 136, 70, 0.5);
-  color: var(--on-gold);
-  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
-  transform: scale(0.98);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+  border-color: transparent;
+  color: var(--btn-gold-text);
+  box-shadow: none;
+  transform: none;
 }
-.btn-secondary:active {
-  background-color: #ededed;
-  border-color: rgba(15, 27, 45, 0.24);
-  color: var(--text-strong);
+
+.btn-secondary:active,
+.btn-outline:active,
+.btn-ghost:active {
+  background-color: var(--btn-dark-bg);
+  border-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  transform: none;
 }
+
+/* ------------------------------------------------------------------
+   3 · SECONDAIRE SUR NOIR — contour blanc 24 %, texte blanc.
+   Hover : fond blanc 8 %.
+   ------------------------------------------------------------------ */
+.btn-secondary--on-dark,
+:where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) .btn-secondary {
+  background-color: transparent;
+  background-image: none;
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
+  color: var(--btn-dark-text);
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary--on-dark:hover,
+  :where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) .btn-secondary:hover {
+    background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
+    border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
+    color: var(--btn-dark-text);
+    transform: none;
+  }
+}
+
+.btn-secondary--on-dark:active,
+:where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) .btn-secondary:active {
+  background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
+  color: var(--btn-dark-text);
+  transform: none;
+}
+
+/* ------------------------------------------------------------------
+   FOCUS CLAVIER — anneau noir 2 px décalé 2 px (blanc sur fond noir).
+   ------------------------------------------------------------------ */
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-pro:focus-visible,
+.btn-main:focus-visible,
+.btn-satin:focus-visible,
+.btn-ink:focus-visible,
+.btn-luxe:focus-visible,
+.btn-outline:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.btn-primary--on-dark {
+  box-shadow: none;
+}
+
+.btn-primary--on-dark:focus-visible,
+.btn-secondary--on-dark:focus-visible,
+:where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) :is(.btn-primary, .btn-secondary, .btn-pro, .btn-main, .btn-satin, .btn-ink, .btn-luxe):focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------------
+   4 · DÉSACTIVÉ — tokens disabled uniquement, jamais d'opacité sur l'or.
+   ------------------------------------------------------------------ */
 .btn-primary:disabled,
 .btn-secondary:disabled,
 .btn-pro:disabled,
+.btn-main:disabled,
+.btn-satin:disabled,
+.btn-ink:disabled,
+.btn-luxe:disabled,
+.btn-outline:disabled,
+.btn-ghost:disabled,
 .btn-primary[aria-disabled="true"],
 .btn-secondary[aria-disabled="true"],
-.btn-pro[aria-disabled="true"] {
-  opacity: 0.5;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-/* Doré désactivé : 40 % d'opacité, sans ombre. */
-.btn-primary:disabled,
-.btn-primary[aria-disabled="true"],
-.btn-main:disabled,
+.btn-pro[aria-disabled="true"],
 .btn-main[aria-disabled="true"],
-.btn-satin:disabled,
 .btn-satin[aria-disabled="true"],
-.btn-ink:disabled,
 .btn-ink[aria-disabled="true"],
-.btn-luxe:disabled,
-.btn-luxe[aria-disabled="true"] {
-  opacity: 0.4;
-  box-shadow: none;
-}
-/* État de chargement : même voile que l'état désactivé, même curseur. */
+.btn-luxe[aria-disabled="true"],
+.btn-outline[aria-disabled="true"],
+.btn-ghost[aria-disabled="true"],
 .btn-primary[data-loading="true"],
 .btn-secondary[data-loading="true"],
 .btn-primary[aria-busy="true"],
 .btn-secondary[aria-busy="true"] {
-  opacity: 0.5;
-  cursor: progress;
+  background-color: var(--btn-disabled-bg) !important;
+  background-image: none !important;
+  border-color: var(--btn-disabled-bg) !important;
+  color: var(--btn-disabled-text) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  cursor: not-allowed;
   pointer-events: none;
 }
 
-/* ------------------------------------------------------------------
-   FOCUS CLAVIER — anneau doré pour les actions principales.
-   `box-shadow: none` neutralise l'anneau (ring) qu'une utilitaire
-   Tailwind aurait laissé sur le bouton : le cerclage EST l'outline.
-   ------------------------------------------------------------------ */
-.btn-secondary:focus-visible {
-  outline: 2px solid var(--color-brand);
-  outline-offset: 2px;
-  box-shadow: none;
-}
-.btn-primary:focus-visible,
-.btn-main:focus-visible,
-.btn-satin:focus-visible,
-.btn-ink:focus-visible,
-.btn-luxe:focus-visible {
-  outline: 2px solid var(--gold-dark);
-  outline-offset: 2px;
-}
-
-/* Le CTA du quiz (`.arc-config__cta`) n'a plus d'exception de focus :
-   `premium.css` n'impose plus de rayon au focus (voir ci-dessus), la
-   pilule bleu nuit du bouton n'est donc plus écrasée. Son style propre
-   vit dans globals.css et ne passe volontairement pas par `.btn-*`.
-
-/* ------------------------------------------------------------------
-   SUR FOND SOMBRE / PHOTOGRAPHIE.
-   · primaire : plein encre + liseré blanc de 1 px (en `box-shadow` :
-     la boîte ne change pas, le liseré ne pousse rien) ;
-   · secondaire : contour et texte blancs, survol blanc sur encre.
-   ------------------------------------------------------------------ */
-.btn-primary--on-dark {
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-}
-.btn-primary--on-dark:focus-visible {
-  outline-color: #ffffff;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 0 0 2px var(--color-ink);
-}
-.btn-secondary--on-dark {
-  background-color: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn-secondary--on-dark:hover {
-    background-color: #ffffff;
-    border-color: #ffffff;
-    color: var(--color-ink);
-  }
-}
-.btn-secondary--on-dark:active {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  color: var(--color-ink);
-}
-.btn-secondary--on-dark:focus-visible {
-  outline-color: #ffffff;
-  box-shadow: 0 0 0 2px var(--color-ink);
+.btn-primary[data-loading="true"],
+.btn-secondary[data-loading="true"],
+.btn-primary[aria-busy="true"],
+.btn-secondary[aria-busy="true"] {
+  cursor: progress;
 }
 
 /* ------------------------------------------------------------------
-   3 · LIEN — sans fond, sans cadre. Texte 16 px / 500, souligné au
-   survol seulement ; la zone tactile reste à 44 px de haut (padding
-   vertical logique, donc identique en LTR et en RTL).
+   LIEN — sans fond, sans cadre (liens texte inchangés).
    ------------------------------------------------------------------ */
 .btn-link {
   box-sizing: border-box;
@@ -320,28 +312,25 @@
   text-underline-offset: 0.25em;
 }
 .btn-link:focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
 .btn-link:disabled,
 .btn-link[aria-disabled="true"] {
-  opacity: 0.5;
+  color: var(--btn-disabled-text);
+  opacity: 1;
   cursor: not-allowed;
 }
 .btn-link--on-dark {
-  color: #ffffff;
+  color: var(--btn-dark-text);
+}
+.btn-link--on-dark:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
 }
 
 /* ------------------------------------------------------------------
-   MODIFICATEUR COMPACT — pour les OUTILS posés SUR une ligne de texte
-   (ex. « Effacer » sous le pavé de signature). Même matière que la
-   variante secondaire (contour d'encre, texte encre, survol encre
-   pleine) : seuls l'échelle et le rayon changent. La hauteur descend
-   jusqu'au PLANCHER tactile du site, 44 px — jamais en dessous, WCAG
-   2.5.5 (cible 24 px) et le confort au pouce (44 px) sont tenus.
-   C'est la seule exception de taille, et elle ne concerne QUE ces
-   outils : jamais une action de page, qui reste à 52 px (48 px dans une
-   carte). Un outil ne change jamais de variante — aucun saut possible.
+   MODIFICATEUR COMPACT — outils posés sur une ligne (ex. pavé signature).
    ------------------------------------------------------------------ */
 .btn-secondary--compact {
   --btn-h: 44px;
@@ -351,12 +340,7 @@
 }
 
 /* ------------------------------------------------------------------
-   DANS UNE CARTE — 48 px, padding resserré, texte 14 px.
-   MÊME règle pour les deux variantes : la carte véhicule échange
-   « Réserver » (plein) et « Voir le détail » (contour) sans bouger.
-   `!important` : les couches antérieures (refonte.css / premium-v2.css)
-   fixaient déjà ces valeurs sur `.vcard__mobile-showroom-cta` avec une
-   spécificité supérieure — on les remplace ici, une fois pour toutes.
+   DANS UNE CARTE — même boîte (48 px) pour primaire et secondaire.
    ------------------------------------------------------------------ */
 .vcard__cta,
 .vcard__mobile-showroom-cta,
@@ -372,89 +356,76 @@
   font-weight: var(--btn-weight) !important;
   line-height: 1 !important;
 }
-/* Les deux variantes de la carte gardent leurs couleurs propres : la
-   refonte mobile fixait `color: #fff` sur la carte de la section
-   « Nos véhicules » — la variante contour y serait invisible. */
+
 .vcard__cta.btn-secondary,
 .vcard__mobile-showroom-cta.btn-secondary {
-  /* Même matière que la variante secondaire (pilule blanche, filet 1 px) :
-     sur une carte claire comme sur une carte d'encre, elle reste lisible. */
-  background-color: #ffffff !important;
-  border-color: rgba(15, 27, 45, 0.14) !important;
-  color: var(--text-strong) !important;
+  background-color: var(--btn-dark-bg) !important;
+  background-image: none !important;
+  border-color: var(--btn-dark-bg) !important;
+  color: var(--btn-dark-text) !important;
+  box-shadow: none !important;
 }
-/* Variante primaire dans une carte : pilule champagne dorée, exactement
-   comme le reste des actions principales du site (même dégradé, même
-   contour, même ombre) — `!important` car ces valeurs étaient fixées par
-   les couches antérieures avec une spécificité supérieure. */
+
 .vcard__cta.btn-primary,
 .vcard__mobile-showroom-cta.btn-primary {
-  background-color: var(--gold) !important;
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%) !important;
-  border-color: rgba(169, 136, 70, 0.3) !important;
-  color: var(--on-gold) !important;
+  background-color: var(--btn-gold-to) !important;
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%) !important;
+  border-color: transparent !important;
+  color: var(--btn-gold-text) !important;
   font-weight: 600 !important;
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35) !important;
+  box-shadow: none !important;
 }
+
 @media (hover: hover) and (pointer: fine) {
   .vcard__cta.btn-secondary:hover,
   .vcard__mobile-showroom-cta.btn-secondary:hover {
-    background-color: #f5f5f5 !important;
-    border-color: rgba(15, 27, 45, 0.24) !important;
-    color: var(--text-strong) !important;
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text)) !important;
+    background-color: hsl(from var(--btn-dark-bg) h s calc(l + 8)) !important;
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text)) !important;
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8)) !important;
+    color: var(--btn-dark-text) !important;
   }
+
   .vcard__cta.btn-primary:hover,
   .vcard__mobile-showroom-cta.btn-primary:hover {
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) !important;
+    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6)) !important;
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
     ) !important;
-    border-color: rgba(169, 136, 70, 0.45) !important;
-    color: var(--on-gold) !important;
-    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45) !important;
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+    ) !important;
+    border-color: transparent !important;
+    color: var(--btn-gold-text) !important;
+    box-shadow: none !important;
   }
 }
 
-/* ------------------------------------------------------------------
-   ALIAS HISTORIQUES — mêmes mesures et MÊMES couleurs dorées que la
-   variante primaire (règle partagée plus haut). Ils ne servent plus
-   qu'aux boutons volontairement laissés en place (en-tête flottant,
-   menu mobile, barre d'actions) : aucune seconde source de vérité.
-   ------------------------------------------------------------------ */
-/* Espace Pro : la variante primaire, cerclée de champagne — c'est la
-   seule nuance admise sur un bouton plein (elle ne change ni la boîte ni
-   la hiérarchie : un seul bouton plein par écran). Hors doré : c'est la
-   variante B2B, délibérément encre. */
-.btn-pro {
-  border-color: rgba(201, 164, 76, 0.55);
-  color: #fafafa;
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn-pro:hover {
-    background-color: var(--color-ink-hover);
-    border-color: rgba(201, 164, 76, 0.85);
-    color: #ffffff;
-  }
-}
-/* Bouton secondaire générique (dialogue, outils) : alias de la variante
-   secondaire, mêmes mesures. */
-.btn-outline,
-.btn-ghost {
-  background-color: transparent;
-  border-color: var(--color-ink);
-  color: var(--color-ink);
-}
-@media (hover: hover) and (pointer: fine) {
-  .btn-outline:hover,
-  .btn-ghost:hover {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #ffffff;
-  }
+.vcard__cta.btn-primary:active,
+.vcard__mobile-showroom-cta.btn-primary:active {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000) !important;
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6)) !important;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  ) !important;
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  ) !important;
+  border-color: transparent !important;
+  color: var(--btn-gold-text) !important;
+  box-shadow: none !important;
 }
 
-/* Mouvement réduit : aucune bascule animée, l'état reste lisible. */
+/* Mouvement réduit : aucune transition. */
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,

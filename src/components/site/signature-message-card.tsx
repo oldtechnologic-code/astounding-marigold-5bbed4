@@ -21,7 +21,7 @@ export function SignatureMessageCard({ kind }: { kind: "tooMany" | "unavailable"
             </div>
             <h1 className="mt-5 font-heading text-2xl font-medium tracking-heading text-foreground">{title}</h1>
             <p className="mx-auto mt-3 max-w-sm text-sm leading-7 text-foreground-soft">{message}</p>
-            <Link href="/contact" className="mt-6 inline-flex select-none items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] transition-all duration-200 ease-out active:scale-[0.985] focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-45 border border-border-strong bg-transparent text-foreground hover:bg-surface-muted hover:border-foreground/30 focus-visible:ring-foreground/20 h-11 px-5 text-sm">
+            <Link href="/contact" className="btn-secondary mt-6 [--btn-h:44px] [--btn-px:20px] !text-sm">
               {texts.contactAgency}
             </Link>
           </div>

@@ -484,15 +484,22 @@
 }
 .booking-onboarding :is(.btn-primary, .btn-secondary, .booking-onboarding__chip, .booking-onboarding__swap-btn) {
   transition:
-    transform 120ms ease,
     background-color 0.2s ease,
+    background-image 0.2s ease,
     border-color 0.2s ease,
     color 0.2s ease;
 }
-.booking-onboarding :is(.btn-primary, .btn-secondary, .booking-onboarding__chip):active:not(:disabled) {
+.booking-onboarding .booking-onboarding__chip:active:not(:disabled) {
   transform: scale(.97);
 }
-.booking-onboarding button:disabled { background: #ecedef; border-color: #ecedef; color: #7a7e85; cursor: not-allowed; }
+.booking-onboarding button:disabled {
+  background: var(--btn-disabled-bg);
+  background-image: none;
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
 
 /* ------------------------------------------------------------
    RÉASSURANCE COMPACTE — SOUS la carte blanche, sur le fond
@@ -539,12 +546,13 @@
 }
 @media (hover: hover) {
   .booking-onboarding__chip:not(:disabled):hover { background: #f0f1f3; border-color: #0b0b0c; }
-  .booking-onboarding__chip[aria-checked="true"]:hover,
-  .booking-onboarding .btn-primary:not(:disabled):hover { background: var(--color-ink-hover); color: #fff; }
+  .booking-onboarding__chip[aria-checked="true"]:hover { background: var(--color-ink-hover); color: #fff; }
   .booking-onboarding .btn-secondary:not(:disabled):hover {
-    background: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #fff;
+    background: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    color: var(--btn-dark-text);
   }
 }
 @media (min-width: 700px) {
@@ -800,58 +808,75 @@
 }
 .booking-onboarding__note svg { inline-size: 14px; block-size: 14px; color: var(--bk-label); }
 
-/* Actions : un seul bouton plein, 52 px, pilule champagne dorée
-   (dégradé --gold-light → --gold, texte noir) — la même action
-   principale que le reste du site. */
+/* Actions : primaire unifié (dégradé vertical or from → to, texte noir),
+   hover +6 %, active −6 %, focus noir 2 px décalé 2 px, désactivé sans opacité. */
 .booking-onboarding__actions { margin-block-start: 20px; gap: 0; }
 .booking-onboarding__actions .btn-primary,
 .booking-onboarding__actions .btn-primary.booking-onboarding__next {
   block-size: 52px;
   min-block-size: 52px;
   inline-size: 100%;
-  border: 1px solid rgba(169, 136, 70, 0.3);
+  border: 1px solid transparent;
   border-radius: 999px;
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  color: var(--on-gold);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  color: var(--btn-gold-text);
   font-size: 16px;
   font-weight: 600;
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+  box-shadow: none;
 }
 .booking-onboarding__actions .btn-primary:not(:disabled):hover {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
   );
-  border-color: rgba(169, 136, 70, 0.45);
-  box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
-  color: var(--on-gold);
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+  );
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--btn-gold-text);
 }
 .booking-onboarding__actions .btn-primary:not(:disabled):active {
-  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
-  color: var(--on-gold);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+  box-shadow: none;
+  color: var(--btn-gold-text);
 }
 .booking-onboarding__actions .btn-primary:focus-visible {
-  outline: 2px solid var(--gold-dark);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
-/* Désactivé : doré à 40 % d'opacité, sans ombre (même règle que le
-   système de boutons — spécificité alignée sur la règle ci-dessus). */
+/* Désactivé : tokens disabled uniquement, jamais d'opacité sur l'or. */
 .booking-onboarding__actions .btn-primary.booking-onboarding__next:disabled,
 .booking-onboarding__actions .btn-primary.booking-onboarding__next[aria-disabled="true"],
 .booking-onboarding__actions .btn-primary:disabled,
 .booking-onboarding__actions .btn-primary[aria-disabled="true"] {
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  color: var(--on-gold);
-  opacity: 0.4;
+  background-color: var(--btn-disabled-bg);
+  background-image: none;
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  opacity: 1;
   box-shadow: none;
 }
-.booking-onboarding__actions .btn-primary svg { color: var(--on-gold); }
+.booking-onboarding__actions .btn-primary svg { color: var(--btn-gold-text); }
 .booking-onboarding__actions .btn-primary:disabled svg {
-  color: var(--on-gold);
+  color: var(--btn-disabled-text);
 }
 
 /* « Retour » (étapes 2 et 3) : lien discret en haut de la carte. */

@@ -16,7 +16,7 @@
   --arcf-link: rgba(255, 255, 255, 0.7);
   --arcf-link-strong: #ffffff;
   --arcf-muted: rgba(255, 255, 255, 0.55);
-  --arcf-gold: #c9a25e;
+  --arcf-gold: var(--btn-gold-from);
   --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
@@ -130,39 +130,62 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Action principale : pilule champagne dorée, comme les actions
-   principales du reste du site. */
+/* Action principale : primaire unifié (dégradé vertical or from → to, texte noir). */
 .arcf__pill--solid {
-  border: 1px solid rgba(169, 136, 70, 0.3);
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
-  color: var(--on-gold);
+  border: 1px solid transparent;
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  box-shadow: none;
+  color: var(--btn-gold-text);
   font-weight: 600;
 }
 .arcf__pill--solid:hover {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
   );
-  border-color: rgba(169, 136, 70, 0.45);
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+  );
+  border-color: transparent;
+}
+.arcf__pill--solid:active {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+  transform: none;
+  opacity: 1;
 }
 
-/* Action secondaire : filet blanc à 28 %, aucun aplat. */
+/* Action secondaire sur noir : contour blanc 24 %, texte blanc, hover blanc 8 %. */
 .arcf__pill--outline {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
   background: transparent;
-  color: #ffffff;
+  color: var(--btn-dark-text);
 }
 .arcf__pill--outline:hover {
-  background: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.4);
+  background: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
 }
-
-.arcf__pill:active {
-  transform: scale(0.99);
-  opacity: 0.9;
+.arcf__pill--outline:active {
+  background: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
+  transform: none;
+  opacity: 1;
 }
 
 /* ---------- 3. Copyright (filet de séparation au-dessus) ---------- */
@@ -193,7 +216,11 @@
   outline-offset: 3px;
   border-radius: 4px;
 }
-.arcf__pill:focus-visible { outline-offset: 2px; border-radius: var(--radius-pill, 999px); }
+.arcf .arcf__pill:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill, 999px);
+}
 
 /* ---------- 4. Tablette : logo en tête, 4 colonnes de liens ---------- */
 @media (min-width: 768px) {

@@ -411,10 +411,10 @@
   text-decoration-color: rgba(255, 255, 255, 0.55);
   text-underline-offset: 5px;
 }
-.airport-hero__secondary:hover { text-decoration-color: var(--gold-light); }
+.airport-hero__secondary:hover { text-decoration-color: var(--btn-gold-from); }
 .airport-hero__secondary:focus-visible {
-  outline: 2px solid var(--gold-light);
-  outline-offset: 3px;
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
 }
 
 /* Même hero, simplement contenu dans la hauteur déjà définie par le diaporama.

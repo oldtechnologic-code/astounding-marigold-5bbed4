@@ -134,9 +134,16 @@
   outline: none;
   box-shadow: 0 0 0 4px rgba(10, 10, 10, 0.1);
 }
-/* Les boutons de la carte de réservation lisent la géométrie partagée
-   (`.btn-primary`, 52 px, graisse 600) : plus de règle locale. */
-.booking-card :where(button):disabled { opacity: 0.55; filter: saturate(0.7); }
+/* Les boutons de la carte de réservation lisent les jetons partagés
+   (`buttons.css`) : désactivé sans opacité ni filtre. */
+.booking-card :where(button):disabled {
+  background-color: var(--btn-disabled-bg);
+  background-image: none;
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  opacity: 1;
+  filter: none;
+}
 
 /* ---------- Pied de page : plus sobre, filet bordeaux ---------- */
 footer { border-block-start: 1px solid var(--color-border); }
@@ -249,11 +256,11 @@ footer a:hover { color: var(--color-ink); }
   min-block-size: 44px;
   padding-block: 0;
   padding-inline: 20px;
-  border: 1px solid rgba(15, 27, 45, 0.14);
+  border: 1px solid var(--btn-dark-bg);
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 1px 2px rgba(15, 27, 45, 0.05);
-  color: #0a0a0a;
+  background: var(--btn-dark-bg);
+  box-shadow: none;
+  color: var(--btn-dark-text);
   font-family: var(--font-sans, inherit);
   font-size: 16px;
   font-weight: 500;
@@ -265,7 +272,7 @@ footer a:hover { color: var(--color-ink); }
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 .fleet-all-pill__arrow {
   flex: none;
@@ -273,32 +280,30 @@ footer a:hover { color: var(--color-ink); }
   block-size: 18px;
   transition: transform 150ms ease;
 }
-/* RTL : la flexion place déjà la flèche À GAUCHE du texte ; le miroir la
-   fait pointer vers la gauche. Pas de `.rtl-flip` ici — la règle
-   `transform` de l'appui prendrait le pas sur le miroir : le décalage de
-   3 px est composé DANS `scaleX(-1)`, il part donc vers la gauche (sens
-   de la progression en arabe). */
 [dir="rtl"] .fleet-all-pill__arrow { transform: scaleX(-1); }
-/* Appui : fond #F4F4F2 (150 ms) et la flèche avance de 3 px. */
-.fleet-all-pill:active { background: #f4f4f2; }
+.fleet-all-pill:active {
+  background: var(--btn-dark-bg);
+  border-color: var(--btn-dark-bg);
+}
 .fleet-all-pill:active .fleet-all-pill__arrow { transform: translateX(3px); }
 [dir="rtl"] .fleet-all-pill:active .fleet-all-pill__arrow {
   transform: scaleX(-1) translateX(3px);
 }
-/* Même retour au survol, uniquement au pointeur fin : sans lui le bouton
-   resterait muet au curseur sur ordinateur. */
 @media (hover: hover) and (pointer: fine) {
-  .fleet-all-pill:hover { background: #f4f4f2; }
+  .fleet-all-pill:hover {
+    background: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+  }
   .fleet-all-pill:hover .fleet-all-pill__arrow { transform: translateX(3px); }
   [dir="rtl"] .fleet-all-pill:hover .fleet-all-pill__arrow {
     transform: scaleX(-1) translateX(3px);
   }
 }
-/* Focus clavier : anneau bleu nuit de 2 px, décalé de 2 px. Le rayon est
-   réaffirmé — le focus global de premium.css pose `border-radius: 8px`. */
 .fleet-all-pill:focus-visible {
   border-radius: 999px;
-  outline: 2px solid var(--surface-navy);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -414,15 +419,44 @@ footer a:hover { color: var(--color-ink); }
 .hero-cs__cta {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-block-size: 48px; padding-inline: 24px;
-  border: 1.5px solid #fff; border-radius: var(--btn-radius, 12px);
-  background-color: #fff; color: var(--color-ink);
+  border: 1px solid transparent; border-radius: var(--btn-radius, 999px);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  color: var(--btn-gold-text);
   font-size: 14.5px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, background-image 0.2s ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .hero-cs__cta:hover { background-color: #ececec; border-color: #ececec; }
+  .hero-cs__cta:hover {
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+    );
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+    );
+  }
 }
-.hero-cs__cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hero-cs__cta:active {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+}
+.hero-cs__cta:focus-visible { outline: 2px solid var(--btn-dark-text); outline-offset: 2px; }
 /* Visuel 01 — SUV rouge en studio. Le voile commun (35 → 60 %) est retiré ;
    seul un dégradé léger, hors voiture, porte le texte. Image jamais
    retournée en RTL (la plaque resterait lisible) : seul le dégradé s'inverse.
@@ -454,39 +488,56 @@ footer a:hover { color: var(--color-ink); }
 /* Le visuel 02 porte déjà le dégradé du hero partagé avec /aeroport. */
 .hero-slider[data-airport-slide="true"] .hero-slider__overlay { opacity: 0; }
 
-/* « Réserver » : pilule champagne dorée (dégradé --gold-light →
-   --gold, texte noir) — la même action principale que le reste du
-   site, posée sur tous les visuels du hero. */
+/* « Réserver » : primaire unifié via les tokens de buttons.css, anneau blanc 2 px sur le hero. */
 .hero-slider__cta.btn-primary,
 .hero-slider__cta.btn-primary--on-dark {
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  color: var(--on-gold);
-  border-color: rgba(169, 136, 70, 0.3);
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  color: var(--btn-gold-text);
+  border-color: transparent;
+  box-shadow: none;
   font-weight: 600;
 }
 @media (hover: hover) and (pointer: fine) {
   .hero-slider__cta.btn-primary:hover {
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
     );
-    border-color: rgba(169, 136, 70, 0.45);
-    color: var(--on-gold);
-    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+    );
+    border-color: transparent;
+    color: var(--btn-gold-text);
+    box-shadow: none;
   }
 }
 .hero-slider__cta.btn-primary:active {
-  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-  border-color: rgba(169, 136, 70, 0.5);
-  color: var(--on-gold);
-  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+  border-color: transparent;
+  color: var(--btn-gold-text);
+  box-shadow: none;
 }
-.hero-slider__cta.btn-primary:focus-visible {
-  outline: 2px solid var(--gold-dark);
-  outline-offset: 3px;
+.hero-slider__cta.btn-primary:focus-visible,
+.hero-slider__cta.btn-primary--on-dark:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
   box-shadow: none;
 }
 @media (prefers-reduced-motion: reduce) {

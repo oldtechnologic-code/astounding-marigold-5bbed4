@@ -88,6 +88,18 @@ const TOKENS = {
   // pleins noirs (`ink` #0A0A0A).
   "accent-lime": "#D4FF00",
   "step-idle-edge": "#cccccc", // rgba(0,0,0,0.2) posé sur blanc — décoratif, non testé
+
+  // Système de boutons unifié (buttons.css `:root`)
+  "btn-gold-from": "#D9B35F",
+  "btn-gold-to": "#BC9038",
+  "btn-gold-from-hover": "#DFBF78", // +6 % clarté HSL
+  "btn-gold-to-hover": "#C99F4A",   // +6 % clarté HSL
+  "btn-gold-from-active": "#D3A746",// -6 % clarté HSL
+  "btn-gold-to-active": "#A47E31",  // -6 % clarté HSL
+  "btn-gold-text": "#0A0A0A",
+  "btn-dark-bg": "#0A0A0A",
+  "btn-dark-bg-hover": "#1E1E1E",   // noir +8 % clarté HSL (et blanc 8 % sur #0A0A0A)
+  "btn-dark-text": "#ffffff",
 };
 
 /** paires [texte, fond, seuil, usage] */
@@ -190,11 +202,19 @@ const PAIRS = [
   // Variante LIEN (sans fond) : encre sur blanc.
   ["text-strong", "background", 4.5, "bouton lien — texte encre sur page blanche"],
 
-  // BARRE FIXE DU BAS (mobile-booking-bar) : pilule sombre + CTA blanc.
+  // BARRE FIXE DU BAS (mobile-booking-bar) : pilule sombre + CTA doré.
   ["white", "ink", 4.5, "barre du bas — « Appeler » / « WhatsApp » (blanc sur encre)"],
-  ["ink", "white", 4.5, "barre du bas — « Réserver » (encre sur pilule blanche)"],
-  ["text-muted-on-light", "white", 4.5, "barre du bas — prix d'appel 12 px sur pilule blanche"],
   ["on-night-soft", "ink", 4.5, "barre du bas — prix / libellés secondaires sur encre"],
+
+  // SYSTÈME DE BOUTONS UNIFIÉ (buttons.css) : tous les états actifs AA
+  ["btn-gold-text", "btn-gold-from", 4.5, "bouton primaire — #0A0A0A sur haut du dégradé #D9B35F"],
+  ["btn-gold-text", "btn-gold-to", 4.5, "bouton primaire — #0A0A0A sur bas du dégradé #BC9038"],
+  ["btn-gold-text", "btn-gold-from-hover", 4.5, "bouton primaire hover (+6 %) — #0A0A0A sur #DFBF78"],
+  ["btn-gold-text", "btn-gold-to-hover", 4.5, "bouton primaire hover (+6 %) — #0A0A0A sur #C99F4A"],
+  ["btn-gold-text", "btn-gold-from-active", 4.5, "bouton primaire active (−6 %) — #0A0A0A sur #D3A746"],
+  ["btn-gold-text", "btn-gold-to-active", 4.5, "bouton primaire active (−6 %) — #0A0A0A sur #A47E31"],
+  ["btn-dark-text", "btn-dark-bg", 4.5, "bouton secondaire sur blanc & sur noir — #fff sur #0A0A0A"],
+  ["btn-dark-text", "btn-dark-bg-hover", 4.5, "bouton secondaire hover (+8 % / blanc 8 %) — #fff sur #1E1E1E"],
 
   // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
   // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en

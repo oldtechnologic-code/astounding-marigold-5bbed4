@@ -1,3 +1,4 @@
+import "./buttons.css";
 import Link from "next/link";
 
 /**
@@ -8,11 +9,11 @@ import Link from "next/link";
 export default function GlobalNotFound() {
   return (
     <html lang="fr" dir="ltr">
-      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "#0a0a0a", color: "#f5f1ea", fontFamily: "system-ui, sans-serif", textAlign: "center" }}>
+      <body style={{ margin: 0, minHeight: "100vh", display: "grid", placeItems: "center", background: "var(--btn-dark-bg)", color: "#f5f1ea", fontFamily: "system-ui, sans-serif", textAlign: "center" }}>
         <main style={{ padding: 24 }}>
           <p style={{ fontSize: 64, margin: 0 }}>404</p>
           <p style={{ margin: "12px 0 24px" }}>Page introuvable · Page not found · الصفحة غير موجودة</p>
-          <Link href="/" style={{ color: "#c9a44c" }}>Ahmed Red Cars</Link>
+          <Link href="/" style={{ color: "var(--btn-gold-from)" }}>Ahmed Red Cars</Link>
         </main>
       </body>
     </html>

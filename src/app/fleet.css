@@ -467,7 +467,12 @@
   font-size: 0.8125rem; /* 13 px */
 }
 .fleet-card__cta--off.btn-primary {
-  opacity: 0.4;
+  background-color: var(--btn-disabled-bg);
+  background-image: none;
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  box-shadow: none;
+  opacity: 1;
   cursor: not-allowed;
 }
 

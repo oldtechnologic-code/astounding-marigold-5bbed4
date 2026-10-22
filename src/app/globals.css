@@ -93,21 +93,12 @@
      posée en rgba() au plus près de son usage, jamais comme un jeton
      de couleur supplémentaire. */
 
-  /* --- Champagne doré : couleur des BOUTONS D'ACTION PRINCIPAUX ---
-     Jetons dédiés (aucune valeur en dur dans les feuilles de boutons) :
-       --gold        fond du dégradé des actions principales ;
-       --gold-light  haut du dégradé (extrémité claire) ;
-       --gold-dark   contour fin (30 %), anneau de focus, état pressé ;
-       --on-gold     texte + flèches SUR doré (noir, 8,5:1 sur --gold,
-                     au-dessus du 7:1 exigé pour le texte).
-       --gold-line   filet discret (carte de réservation) : même ton
-                     sombre que --gold-dark, sémantique distincte —
-                     un CONTOUR de finition, jamais une action. */
-  --gold: #C6A56B;
-  --gold-light: #D8BF8A;
-  --gold-dark: #A98846;
-  --on-gold: #0a0a0a;
-  --gold-line: #A98846;
+  /* --- Champagne doré : alias vers les jetons centralisés de buttons.css --- */
+  --gold: var(--btn-gold-from);
+  --gold-light: var(--btn-gold-from);
+  --gold-dark: var(--btn-gold-to);
+  --on-gold: var(--btn-gold-text);
+  --gold-line: var(--btn-gold-to);
 
   /* --- Lime du stepper — ENTRÉE DE THÈME UNIQUEMENT ---
      Alias Tailwind (`bg-accent-lime`, `text-accent-lime`,
@@ -124,7 +115,7 @@
      Elles complètent — sans remplacer — les tokens de marque ci-dessus. */
   --nv-ink: #0b0908;
   --nv-ivory: #f7f2ea;
-  --nv-sand: #c9a66b;
+  --nv-sand: var(--btn-gold-from);
   --nv-red: var(--brand-red);
   --nv-red-deep: var(--brand-red-strong);
 
@@ -191,7 +182,7 @@
   --color-hairline: rgba(255, 255, 255, 0.09);
   --color-hairline-strong: rgba(255, 255, 255, 0.16);
   /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
-  --color-hairline-gold: rgba(201, 164, 76, 0.28);
+  --color-hairline-gold: color-mix(in srgb, var(--color-gold) 28%, transparent);
 
   /* --- États (teintes sourdes, jamais agressives) --- */
   --color-ok: #1f7449;
@@ -363,7 +354,6 @@
   --brand-red: #E01E2D;  /* rouge de marque unique */
   --brand-red-soft: rgba(224, 30, 45, 0.08); /* fond léger pastilles / badges */
   --brand-red-strong: #B5121F; /* petit texte rouge (< 18 px) sur fond clair si contraste < 4,5:1 */
-  --gold: #C9A44C;       /* or champagne (valeur de référence) */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
@@ -804,8 +794,8 @@
     color: var(--color-ink);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.65),
-      0 1px 2px rgba(122, 94, 30, 0.08),
-      0 3px 8px -3px rgba(201, 164, 76, 0.16);
+      0 1px 2px color-mix(in srgb, var(--color-gold-deep) 8%, transparent),
+      0 3px 8px -3px color-mix(in srgb, var(--color-gold) 16%, transparent);
     transition:
       transform 0.45s var(--ease-soft),
       border-color 0.45s ease,
@@ -813,11 +803,11 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .group:hover .icon-medal {
-      border-color: rgba(201, 164, 76, 0.62);
+      border-color: color-mix(in srgb, var(--color-gold) 62%, transparent);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.7),
-        0 2px 4px rgba(122, 94, 30, 0.08),
-        0 8px 18px -8px rgba(201, 164, 76, 0.42);
+        0 2px 4px color-mix(in srgb, var(--color-gold-deep) 8%, transparent),
+        0 8px 18px -8px color-mix(in srgb, var(--color-gold) 42%, transparent);
     }
   }
 
@@ -826,7 +816,7 @@
      lieu de champagne), pour les sections d'encre (Espace Pro). Les
      contours et les jetons restent ceux de la charte. */
   .icon-medal--night {
-    border-color: rgba(201, 164, 76, 0.3);
+    border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
     background: var(--color-ink);
     color: var(--color-gold);
     box-shadow:
@@ -835,10 +825,10 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .group:hover .icon-medal--night {
-      border-color: rgba(201, 164, 76, 0.55);
+      border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.11),
-        0 8px 18px -8px rgba(201, 164, 76, 0.28);
+        0 8px 18px -8px color-mix(in srgb, var(--color-gold) 28%, transparent);
     }
   }
 
@@ -857,7 +847,7 @@
     position: absolute;
     inset: -3px;
     border-radius: 999px;
-    border: 1px solid rgba(201, 164, 76, 0.55);
+    border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
     opacity: 0;
     animation: arc-pulse-ring 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   }
@@ -967,16 +957,16 @@
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover {
       transform: translateY(-7px);
-      border-color: rgba(201, 164, 76, 0.32);
+      border-color: color-mix(in srgb, var(--color-gold) 32%, transparent);
       box-shadow:
         var(--shadow-card-hover),
-        0 30px 60px -38px rgba(201, 164, 76, 0.22);
+        0 30px 60px -38px color-mix(in srgb, var(--color-gold) 22%, transparent);
     }
     .card-vehicle--night:hover {
-      border-color: rgba(201, 164, 76, 0.3);
+      border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
       box-shadow:
         var(--shadow-card-night-hover),
-        0 30px 60px -38px rgba(201, 164, 76, 0.18);
+        0 30px 60px -38px color-mix(in srgb, var(--color-gold) 18%, transparent);
     }
   }
   /* Le mouvement de la photo est porté par l'image elle-même : un zoom
@@ -1195,57 +1185,65 @@
      la matière change. Réservé au CTA « Demander un Devis Pro ».
      ------------------------------------------------------------ */
   .btn-pro {
-    border: 1px solid rgba(201, 164, 76, 0.55);
-    background-image: none;
-    background-color: var(--color-ink);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 1px 2px rgba(0, 0, 0, 0.4),
-      0 10px 22px -14px rgba(0, 0, 0, 0.8);
+    border: 1px solid transparent;
+    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+    background-color: var(--btn-gold-to);
+    color: var(--btn-gold-text);
+    box-shadow: none;
     transition:
-      border-color 0.3s ease,
-      box-shadow 0.3s ease,
-      transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+      background-color 0.2s ease,
+      background-image 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-pro:hover {
-      border-color: rgba(201, 164, 76, 0.85);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 2px 4px rgba(0, 0, 0, 0.42),
-        0 16px 30px -16px rgba(0, 0, 0, 0.9);
-      transform: translateY(-1px);
+      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+      background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
+      background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+        color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+      );
+      background-image: linear-gradient(
+        180deg,
+        hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+        hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+      );
+      border-color: transparent;
+      box-shadow: none;
+      transform: none;
     }
   }
   .btn-pro:active {
-    transform: translateY(0) scale(0.986);
+    background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+    background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    );
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+    );
+    transform: none;
   }
 
-  /* ------------------------------------------------------------
-     BOUTON LUXE (hero) — le seul bouton blanc du site.
-     La profondeur est construite, pas dessinée : un blanc légèrement
-     dégradé (la lumière tombe du haut), un filet intérieur clair, une
-     ombre de contact nette sous le pouce, puis deux ombres portées de
-     plus en plus larges. Au survol, la forme se soulève de 2 px, l'or
-     du cerclage s'allume et un balayage champagne traverse le bouton
-     UNE seule fois — le geste d'un écrin que l'on ouvre.
-     ------------------------------------------------------------ */
   .btn-luxe {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-image: none;
-    background-color: var(--color-background);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.95),
-      inset 0 0 0 1px rgba(255, 255, 255, 0.6),
-      0 1px 2px rgba(8, 8, 10, 0.16),
-      0 10px 20px -12px rgba(8, 8, 10, 0.45),
-      0 26px 48px -30px rgba(8, 8, 10, 0.55);
+    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+    background-color: var(--btn-gold-to);
+    color: var(--btn-gold-text);
+    box-shadow: none;
     transition:
-      transform 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
-      box-shadow 0.36s cubic-bezier(0.2, 0.8, 0.2, 1),
-      border-color 0.36s ease;
+      background-color 0.2s ease,
+      background-image 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
   }
   .btn-luxe__sheen {
     position: absolute;
@@ -1258,22 +1256,22 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-luxe:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.65),
-        0 2px 4px rgba(8, 8, 10, 0.18),
-        0 16px 30px -14px rgba(8, 8, 10, 0.5),
-        0 34px 60px -30px rgba(201, 164, 76, 0.5);
-    }
-    .btn-luxe:hover .btn-luxe__sheen {
-      opacity: 1;
-      transform: translateX(130%);
-      transition: transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+      background-image: linear-gradient(
+        180deg,
+        hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+        hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+      );
+      box-shadow: none;
+      transform: none;
     }
   }
   .btn-luxe:active {
-    transform: translateY(-1px) scale(0.988);
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+    );
+    transform: none;
   }
 
   /* ------------------------------------------------------------
@@ -1481,9 +1479,9 @@
         100deg,
         #fafafa 0%,
         #fafafa 45%,
-        #f6e7c6 46.7%,
-        #ddc081 47.6%,
-        #f6e7c6 48.5%,
+        var(--color-gold-lift) 46.7%,
+        var(--btn-gold-from) 47.6%,
+        var(--color-gold-lift) 48.5%,
         #fafafa 50.2%,
         #fafafa 100%
       );
@@ -1529,7 +1527,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: 1px solid rgba(231, 207, 158, 0.85);
+    border: 1px solid color-mix(in srgb, var(--color-gold-lift) 85%, transparent);
     pointer-events: none;
     opacity: 0;
     animation: sig-cta-ring 5.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
@@ -1840,7 +1838,7 @@
     border: 1px solid rgba(255, 255, 255, 0.12);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.16),
-      inset 0 0 0 1px rgba(201, 164, 76, 0.1),
+      inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 10%, transparent),
       0 1px 2px rgba(0, 0, 0, 0.28),
       0 8px 20px -12px rgba(0, 0, 0, 0.62);
     backdrop-filter: blur(12px) saturate(1.05);
@@ -1851,19 +1849,19 @@
      où l'or porte l'information au lieu de la décorer. */
   .arc-badge-status--accent {
     background: rgba(10, 10, 10, 0.72);
-    border-color: rgba(231, 207, 158, 0.34);
+    border-color: color-mix(in srgb, var(--color-gold-lift) 34%, transparent);
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.2),
       0 1px 2px rgba(0, 0, 0, 0.3),
       0 8px 20px -12px rgba(0, 0, 0, 0.6);
-    color: #f6ead2;
+    color: var(--color-gold-lift);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover .arc-badge-status {
-      border-color: rgba(231, 207, 158, 0.48);
+      border-color: color-mix(in srgb, var(--color-gold-lift) 48%, transparent);
       box-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.18),
-        inset 0 0 0 1px rgba(201, 164, 76, 0.22),
+        inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 22%, transparent),
         0 2px 4px rgba(0, 0, 0, 0.3),
         0 12px 26px -12px rgba(0, 0, 0, 0.7);
       transform: translateY(-1px);
@@ -2654,20 +2652,17 @@
       border-color 250ms var(--ease-soft),
       color 250ms var(--ease-soft);
   }
-  /* Active: le doré remplit la pastille (dégradé champagne), numéro
-     noir, fin contour --gold-dark. */
   .arc-step-dot--active {
-    background-color: var(--gold);
-    background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-    border: 2px solid var(--gold-dark);
-    color: var(--on-gold);
+    background-color: var(--btn-gold-to);
+    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+    border: 2px solid var(--btn-gold-to);
+    color: var(--btn-gold-text);
     font-weight: 700;
   }
-  /* Completed: doré foncé, coche noire. */
   .arc-step-dot--done {
-    background-color: var(--step-fill);
+    background-color: var(--btn-gold-to);
     border-color: transparent;
-    color: var(--on-gold);
+    color: var(--btn-gold-text);
   }
   /* Étape à venir : cercle transparent, bordure grise 1 px, numéro gris. */
   .arc-step-dot--todo {
@@ -3340,12 +3335,12 @@
 /* Liseré d'arrivée du panneau d'étape : un filet qui s'éteint. */
 @keyframes arc-step-panel {
   from {
-    border-color: rgba(201, 164, 76, 0.5);
-    box-shadow: 0 0 0 3px rgba(201, 164, 76, 0.08);
+    border-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 8%, transparent);
   }
   to {
     border-color: var(--color-border);
-    box-shadow: 0 0 0 0 rgba(201, 164, 76, 0);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 0%, transparent);
   }
 }
 
@@ -4504,7 +4499,7 @@
   margin-bottom: 10px;
   padding: 6px 11px 6px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(201, 164, 76, 0.55);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
   background: rgba(10, 10, 12, 0.84);
   -webkit-backdrop-filter: blur(10px) saturate(1.15);
   backdrop-filter: blur(10px) saturate(1.15);
@@ -4832,12 +4827,6 @@
   background: var(--color-border);
 }
 
-/* Flash « réservation ouverte » — quand l'une des cartes destinations
-   (« Votre voyage commence ici ») conduit vers la carte de réservation
-   existante, un cerclage d'or (le cerclage de la charte, #c9a44c)
-   s'allume brièvement autour d'elle puis s'éteint. Feedback pur :
-   aucune géométrie, couleur de fond, espacement ou animation existante
-   n'est modifiée — la classe .is-flash est retirée au bout de 1,6 s. */
 .booking-card.is-flash { animation: booking-flash 1.5s ease-out; }
 @keyframes booking-flash {
   30% {
@@ -4845,8 +4834,8 @@
       0 1px 2px rgba(22, 21, 26, 0.05),
       0 10px 24px -14px rgba(22, 21, 26, 0.16),
       0 28px 56px -28px rgba(22, 21, 26, 0.24),
-      0 0 0 4px rgba(201, 164, 76, 0.45),
-      0 0 30px 4px rgba(201, 164, 76, 0.22);
+      0 0 0 4px color-mix(in srgb, var(--color-gold) 45%, transparent),
+      0 0 30px 4px color-mix(in srgb, var(--color-gold) 22%, transparent);
   }
 }
 }
@@ -5390,27 +5379,64 @@
   justify-content: center;
   gap: 8px;
   padding-inline: 24px;
-  background-color: #FFFFFF !important;
-  color: var(--color-ink) !important;
-  border: 1px solid #FFFFFF !important;
+  background-color: var(--btn-gold-to) !important;
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%) !important;
+  color: var(--btn-gold-text) !important;
+  border: 1px solid transparent !important;
   border-radius: var(--radius-pill) !important;
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, background-image 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .pro-btn-primary:hover {
-  background-color: #F5F5F5 !important;
-  border-color: #F5F5F5 !important;
-  color: var(--color-ink) !important;
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) !important;
+  background-color: hsl(from var(--btn-gold-to) h s calc(l + 6)) !important;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+  ) !important;
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+  ) !important;
+  border-color: transparent !important;
+  color: var(--btn-gold-text) !important;
+}
+
+.pro-btn-primary:active {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000) !important;
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6)) !important;
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  ) !important;
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  ) !important;
+  color: var(--btn-gold-text) !important;
+}
+
+.pro-btn-primary:focus-visible {
+  outline: 2px solid var(--btn-dark-text) !important;
+  outline-offset: 2px !important;
 }
 
 .pro-btn-primary:disabled {
-  opacity: 0.5;
+  background-color: var(--btn-disabled-bg) !important;
+  background-image: none !important;
+  border-color: var(--btn-disabled-bg) !important;
+  color: var(--btn-disabled-text) !important;
+  opacity: 1 !important;
   cursor: not-allowed;
   pointer-events: none;
 }
@@ -5426,8 +5452,9 @@
   gap: 8px;
   padding-inline: 24px;
   background-color: transparent !important;
-  color: #FFFFFF !important;
-  border: 1px solid #FFFFFF !important;
+  background-image: none !important;
+  color: var(--btn-dark-text) !important;
+  border: 1px solid color-mix(in srgb, var(--btn-dark-text) 24%, transparent) !important;
   border-radius: var(--radius-pill) !important;
   font-family: var(--font-sans);
   font-size: 14px;
@@ -5435,12 +5462,18 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .pro-btn-whatsapp:hover {
-  background-color: rgba(255, 255, 255, 0.08) !important;
-  color: #FFFFFF !important;
+  background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent) !important;
+  color: var(--btn-dark-text) !important;
+}
+
+.pro-btn-whatsapp:focus-visible {
+  outline: 2px solid var(--btn-dark-text) !important;
+  outline-offset: 2px !important;
 }
 
 .pro-form-container {
@@ -5482,7 +5515,7 @@ textarea.pro-field {
 .pro-field:focus,
 .pro-field:focus-visible {
   border-color: var(--color-gold) !important;
-  box-shadow: 0 0 0 3px rgba(201, 164, 76, 0.2) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 20%, transparent) !important;
   outline: none !important;
 }
 
@@ -5529,7 +5562,7 @@ textarea.pro-field {
   inset-inline: 0;
   top: 0;
   height: 1px;
-  background-color: rgba(201, 162, 75, 0.4);
+  background-color: color-mix(in srgb, var(--color-gold) 40%, transparent);
   pointer-events: none;
 }
 
@@ -5876,16 +5909,13 @@ textarea.pro-field {
   color: color-mix(in srgb, var(--text-strong-on-dark) 70%, transparent);
 }
 
-/* La carte d'action : filet or 40 % + halo du CTA principal. */
+/* La carte d'action : filet or 40 % + halo discret dérivé du jeton or. */
 .atouts-card--booking {
-  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
+  border-color: color-mix(in srgb, var(--btn-gold-from) 40%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--btn-gold-from) 35%, transparent);
 }
 
-/* Pastille d'action commune aux deux cartes : ronde 44 px, dégradé vertical
-   du CTA principal (--gold-light → --gold), flèche --on-gold (#0A0A0A,
-   ≥ 8:1 sur le dégradé), alignée en bas côté « end » (droite en FR,
-   gauche en AR). */
+/* Pastille d'action commune aux deux cartes : dégradé vertical or centralisé. */
 .atouts-card__cta {
   display: inline-flex;
   flex: none;
@@ -5895,9 +5925,9 @@ textarea.pro-field {
   inline-size: 44px;
   block-size: 44px;
   border-radius: var(--radius-pill);
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  color: var(--on-gold);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  color: var(--btn-gold-text);
 }
 
 /* Survol / tap : la flèche avance de 4 px le long de sa diagonale
@@ -6015,30 +6045,33 @@ textarea.pro-field {
   justify-content: center;
 }
 
-/* « Modifier » : action secondaire, discrète. */
+/* « Modifier » : secondaire sur blanc (fond noir, texte blanc, hover noir +8 %). */
 .arc-collapse__modify {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
   min-height: 48px;
   padding-inline: 0.9rem;
-  border: 1px solid rgba(43, 37, 39, 0.14);
+  border: 1px solid var(--btn-dark-bg);
   border-radius: var(--radius-pill);
-  background: #ffffff;
-  color: var(--color-ink);
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
   font: 500 var(--fs-14)/1 var(--font-sans, inherit);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .arc-collapse__modify:hover {
-  background: #f6f4f2;
-  border-color: rgba(43, 37, 39, 0.28);
+  background: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+  background: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+  border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+  border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+  color: var(--btn-dark-text);
 }
 .arc-collapse__modify:focus-visible,
 .arc-collapse__close:focus-visible,
 .arc-collapse__cta:focus-visible {
-  outline: 2px solid var(--color-ink);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
 

@@ -24,7 +24,7 @@
     --mnav-bg: rgba(10, 10, 12, 1);
     --mnav-bg-compact: rgba(10, 10, 12, 1);
     --mnav-bg-fallback: rgba(10, 10, 12, 1);
-    --mnav-gold: #c9a96e;
+    --mnav-gold: var(--btn-gold-from);
     --mnav-wa: #1a9a4f;
     --mnav-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='8' y='8' width='16' height='16' transform='rotate(45 16 16)'/%3E%3Cpath d='M16 0L32 16L16 32L0 16Z'/%3E%3C/g%3E%3C/svg%3E");
     --mnav-inset: 16px;
@@ -293,16 +293,16 @@
 
   .arc-header :focus-visible,
   .arc-menu :focus-visible {
-    outline: 2px solid var(--color-gold-lift, #e7cf9e);
+    outline: 2px solid var(--btn-dark-text);
     outline-offset: 2px;
   }
   .arc-header a:focus-visible,
   .arc-header button:focus-visible {
-    outline: 2px solid var(--color-gold-lift, #e7cf9e);
+    outline: 2px solid var(--btn-dark-text);
     outline-offset: 2px;
   }
   .arc-header .lang-flags--segmented .lang-flag:focus-visible {
-    outline: 2px solid var(--color-gold-lift, #e7cf9e) !important;
+    outline: 2px solid var(--btn-dark-text) !important;
   }
   .arc-burger:focus-visible {
     border-radius: 12px;
@@ -490,10 +490,8 @@
     align-items: center;
     gap: 12px;
   }
-  /* Bouton RÉSERVER — style d'origine (commit b7cf869, avant la refonte) :
-     fond blanc, texte #0a0a0a, rayon 14 px, min-height 52 px, 16 px / 500,
-     survol et appui #ececec. Seule adaptation : il partage sa ligne avec
-     WhatsApp et le téléphone (flex 1), ces deux boutons ne changent pas. */
+  /* Bouton RÉSERVER (menu mobile sombre) — primaire or unifié :
+     dégradé vertical from → to, texte noir, hover +6 %, active −6 %. */
   .arc-menu__cta {
     display: inline-flex;
     flex: 1 1 auto;
@@ -504,20 +502,43 @@
     min-block-size: 52px;
     border: 0;
     border-radius: 14px;
-    background: #fff;
-    color: #0a0a0a;
+    background-color: var(--btn-gold-to);
+    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+    color: var(--btn-gold-text);
     font-size: 16px;
-    font-weight: 500;
+    font-weight: 600;
     line-height: 1;
     text-decoration: none;
-    transition: background-color 180ms var(--mnav-ease);
+    transition: background-color 180ms var(--mnav-ease), background-image 180ms var(--mnav-ease);
   }
   .arc-menu__cta:active {
-    background: #ececec;
+    background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+    background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+    background-image: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    );
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+    );
   }
   @media (hover: hover) {
     .arc-menu__cta:hover {
-      background: #ececec;
+      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+      background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
+      background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+        color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+      );
+      background-image: linear-gradient(
+        180deg,
+        hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+        hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+      );
     }
   }
   .arc-menu__icon {
@@ -527,9 +548,9 @@
     justify-content: center;
     inline-size: 56px;
     block-size: 56px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
     border-radius: 16px;
-    color: #fff;
+    color: var(--btn-dark-text);
     text-decoration: none;
     transition: border-color 180ms var(--mnav-ease), background-color 180ms var(--mnav-ease);
   }
@@ -540,7 +561,8 @@
   }
   @media (hover: hover) {
     .arc-menu__icon:hover {
-      border-color: rgba(255, 255, 255, 0.45);
+      background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
+      border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
     }
     .arc-menu__icon--wa:hover {
       border-color: transparent;

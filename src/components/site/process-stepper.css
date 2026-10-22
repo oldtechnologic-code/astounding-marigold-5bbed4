@@ -427,7 +427,7 @@
 
 /* Même anneau de focus que partout ailleurs sur le site. */
 .stepflow__ghost:focus-visible {
-  outline: 2px solid var(--color-brand);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
 
