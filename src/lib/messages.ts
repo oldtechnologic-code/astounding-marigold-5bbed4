@@ -140,6 +140,9 @@ export interface Dictionary {
     familyJourneyHeading: string;
     familyFleetTitle: string;
     familyPhotoAlt: string;
+    backSoonTitle: string;
+    backSoonCount: string;
+    backSoonText: string;
     familyJourneySubtitle: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
@@ -901,7 +904,6 @@ export interface Dictionary {
   homeExtra: {
     ratingAria: string;
     ratingCount: string;
-    selectionKicker: string;
     fromPricePerDay: string;
     hoursValue: string;
   };
@@ -1137,6 +1139,9 @@ export const fr: Dictionary = {
     familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
     familyJourneyHeading: "Votre voyage, notre passion.",
     familyFleetTitle: "La route est plus belle en famille.",
+    backSoonTitle: "Bientôt de retour",
+    backSoonCount: "{count} véhicules",
+    backSoonText: "En location ou en entretien, ces véhicules seront bientôt à nouveau disponibles.",
     familyJourneyTitle: "La route est plus belle en famille.",
     familyJourneySubtitle: "Votre voiture est prête. Il ne manque que vous.",
     vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
@@ -1964,7 +1969,6 @@ export const fr: Dictionary = {
   homeExtra: {
     ratingAria: "Note de 4,8 sur 5, plus de 250 avis",
     ratingCount: "250+ avis",
-    selectionKicker: "NOTRE SÉLECTION",
     fromPricePerDay: "À partir de {price} MAD / jour",
     hoursValue: "8h – 20h",
   },
@@ -2261,6 +2265,9 @@ export const ar: Dictionary = {
     familyPhotoAlt: "عائلة مع طفلين داخل سيارة على طريق جبلي",
     familyJourneyHeading: "رحلتكم، شغفنا.",
     familyFleetTitle: "الطريق أجمل مع العائلة",
+    backSoonTitle: "تعود قريبًا",
+    backSoonCount: "{count} مركبات",
+    backSoonText: "قيد الإيجار أو الصيانة حاليًا، وستتوفر قريبًا.",
     familyJourneyTitle: "الطريق أجمل مع العائلة",
     familyJourneySubtitle: "سيارتكم جاهزة، ولا ينقصها سواكم.",
     vehiclesTitle: "كل رحلة تستحق ابتسامة.",
@@ -3076,7 +3083,6 @@ export const ar: Dictionary = {
   homeExtra: {
     ratingAria: "تقييم 4.8 من 5، أكثر من 250 تقييماً",
     ratingCount: "250+ تقييم",
-    selectionKicker: "اختيارنا",
     fromPricePerDay: "ابتداءً من {price} درهم / يوم",
     hoursValue: "8:00 – 20:00",
   },

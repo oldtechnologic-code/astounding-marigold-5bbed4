@@ -26,10 +26,6 @@ import brandLogo from "@public/brand/logo-ahmed-red-cars-CA0215-framed.png";
 // Seat grise et Volkswagen T-Roc — plaques floutées à la source, AUCUN
 // texte ni logo incrusté (les textes de la photo sont posés en HTML).
 // Pour changer de photo : remplacer ce fichier ou pointer vers un autre.
-// Photo de « Notre sélection » : servie par la flotte (voir
-// lib/featured-vehicle.ts). L'ancienne photo de studio de la Peugeot 208
-// a été retirée — le véhicule mis en avant vient désormais des données.
-import { FEATURED_VEHICLE, selectFeaturedVehicle } from "@/lib/featured-vehicle";
 import {
   Armchair,
   ArrowRight,
@@ -880,99 +876,22 @@ export function PromoBanner() {
 }
 
 /**
- * Deux sections sœurs : carte « Notre sélection » sur le blanc de Voiture
- * du mois, puis FamilyJourneys (en-tête surtitre + H2, puis carte d'encre).
- * Le véhicule de la carte — nom, prix, photo, lien — vient de la FLOTTE
- * (`lib/featured-vehicle.ts`), jamais d'un texte en dur.
- * Le prix d'appel de la famille est lui aussi lu dans la flotte
- * (`fleetFromPrice`) : aucun tarif commercial écrit en dur.
+ * Signature de l'accueil : le chapitre « Votre voyage, notre passion. »
+ * (en-tête + bandeau photo + grille de véhicules en location ou en
+ * entretien) — voir FamilyJourneys. La bannière « Notre sélection »
+ * (carte photo + capsule) a été retirée : plus aucun véhicule mis en
+ * avant sous cette forme.
+ *
+ * Le prix d'appel de la famille est lu dans la flotte (`fleetFromPrice`)
+ * : aucun tarif commercial écrit en dur.
  */
 export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
-  const { t, locale } = useI18n();
-  /* Véhicule de « Notre sélection », lu dans la flotte : tout (titre,
-     prix, lien, texte alternatif) se déduit de la fiche choisie. Aucun
-     véhicule disponible (base momentanément injoignable) : la carte est
-     simplement omise, jamais remplie d'un texte en dur. */
-  const featured = selectFeaturedVehicle(vehicles);
-  const featuredName = featured ? `${featured.brand} ${featured.model}` : "";
-  const featuredPrice = featured?.category?.basePriceDay ?? null;
-  const featuredPhoto = featured?.imageUrl ?? FEATURED_VEHICLE.photo;
-  const featuredAlt = featured
-    ? fill(t.a11y.vehicleAlt, {
-        name: `${featured.brand} ${featured.model}`,
-        category: specLabels(locale).category(featured.category?.name ?? ""),
-      })
-    : "";
+  const { t } = useI18n();
   /* Prix d'appel du chapitre famille : minimum réel de la flotte,
      ou rien si aucun tarif n'est lisible (jamais de valeur inventée). */
   const familyFromPrice = fleetFromPrice(vehicles);
 
-  return (
-    <>
-      {/* 1. NOTRE SÉLECTION — carte (ratio 358/300) illustrée par la
-          photo de la flotte du véhicule choisi (lib/featured-vehicle.ts). */}
-      {featured ? (
-      <section className="notre-selection bg-background">
-        <div className="mx-auto max-w-6xl px-4 pb-12 pt-12 md:px-6 md:pb-14 md:pt-20">
-          <Reveal variant="card">
-            <div className="ns-window mx-auto w-full scroll-mt-[calc(var(--header-h)+env(safe-area-inset-top,0px)+1rem)] md:max-w-[560px]">
-              {/* Photo de la flotte : `fill` dans la fenêtre (ratio fixe
-                  358/300, aucun saut de mise en page) ; le cadrage
-                  (object-position) garde la voiture entière — logo,
-                  calandre, phares et bas du pare-chocs. */}
-              <div className="ns-photo">
-                {featured ? (
-                  <Image
-                    src={featuredPhoto}
-                    alt={featuredAlt}
-                    fill
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 767px) calc(100vw - 32px), 560px"
-                    quality={82}
-                    className="ns-photo__img"
-                  />
-                ) : null}
-              </div>
-              {/* Dégradé sombre léger : lisibilité du badge et de la
-                  capsule, sans masquer le bas de la voiture. */}
-              <div className="ns-scrim" aria-hidden="true" />
-              {/* Pastille « Notre sélection » — décorative (l'info est dans
-                  la capsule), d'où aria-hidden. */}
-              <span className="ns-badge" aria-hidden="true">
-                <span className="ns-badge__stroke" />
-                {t.homeExtra.selectionKicker}
-              </span>
-              {/* Capsule d'infos — verre dépoli flottant (filet blanc
-                  12 %, ombre diffuse, plus de contour rouge) ; titre,
-                  prix et lien tirés de la fiche de la flotte. */}
-              <div className="ns-capsule">
-                <span className="arc-nav__zellige" aria-hidden="true" />
-                <div className="ns-capsule__text">
-                  {/* Nom, prix et lien : tirés des données de la flotte. */}
-                  <h2 className="ns-capsule__title">{featuredName}</h2>
-                  <p className="ns-capsule__price">
-                    {t.common.from} <strong>{formatMAD(featuredPrice, locale)}</strong>{" "}
-                    {t.home.fleetCardPerDay}
-                  </p>
-                </div>
-                <Link
-                  href={featured ? `/vehicules/${vehicleSlug(featured)}` : "/vehicules"}
-                  className="ns-capsule__cta"
-                  aria-label={`${t.common.seeDetails} — ${featuredName}`}
-                >
-                  <ArrowUpRight strokeWidth={1.6} aria-hidden="true" className="rtl-flip" />
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-      ) : null}
-
-      <FamilyJourneys price={familyFromPrice} vehicles={vehicles} />
-    </>
-  );
+  return <FamilyJourneys price={familyFromPrice} vehicles={vehicles} />;
 }
 
 
@@ -989,16 +908,16 @@ function AdvantagePictogram({ Icon, index }: { Icon?: LucideIcon; index: number 
         <Icon className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
       ) : null}
 
-      {isRecentCar && (
+      {isRecentCar ? (
         <span
           className="absolute -bottom-1 -right-1 inline-flex h-4 w-4 items-center justify-center rounded-full bg-ink text-white ring-2 ring-surface"
           aria-hidden="true"
         >
           <Check className="h-2.5 w-2.5" strokeWidth={3} />
         </span>
-      )}
+      ) : null}
 
-      {isWithoutCreditCard && (
+      {isWithoutCreditCard ? (
         <>
           <span
             className="absolute left-1/2 top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border border-ink/70"
@@ -1009,10 +928,11 @@ function AdvantagePictogram({ Icon, index }: { Icon?: LucideIcon; index: number 
             aria-hidden="true"
           />
         </>
-      )}
+      ) : null}
     </span>
   );
 }
+
 
 // ============================================================
 // POURQUOI Ahmed Red Cars — quatre bénéfices concrets, lisibles
