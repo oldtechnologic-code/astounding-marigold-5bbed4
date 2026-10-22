@@ -903,17 +903,17 @@
 .booking-onboarding__stop strong { font-weight: 500; }
 .booking-onboarding__stop dd > span { color: var(--bk-label); }
 
-/* Résultats (étape 3) : surface blanche, marges latérales de 14 px sur mobile. */
+/* Résultats (étape 3) : même pavé horizontal que les autres étapes —
+   le padding de 20 px de `.reservation-widget` et AUCUNE marge négative.
+   (Une `margin-inline: -22px` héritée de l'ancienne coque débordait de
+   2 px hors du filet doré : titre, compteur, récap, filtres et cartes
+   traversaient la bordure — corrigé à la source ici.) */
 .booking-onboarding__form + div,
 .booking-results {
   background: transparent;
   border: 0;
   padding: 20px 0 4px;
-}
-@media (max-width: 639px) {
-  .reservation-section .booking-results {
-    margin-inline: -22px;
-  }
+  margin-inline: 0;
 }
 @media (min-width: 640px) {
   .reservation-widget:has(.booking-results) {
@@ -1012,9 +1012,12 @@
   font-size: 14px;
   line-height: 1.3;
   color: #646462;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* Le récap entre désormais ENTIREMENT dans le filet doré (plus de
+     marge négative : 44 px de largeur en moins sur petit écran) : la
+     ligne dépose/retour se replie sur 2 lignes plutôt que de masquer
+     la destination derrière des points de suspension. */
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .booking-filters-row {
@@ -1023,22 +1026,101 @@
   gap: 8px;
   margin-block-start: 12px;
 }
+/* Deux boutons de filtre (catégorie / tri) : le BOUTON affiche un
+   libellé COURT (aucune troncature dès 360 px), le MENU garde les
+   libellés complets. Largeurs égales (2 colonnes identiques),
+   icône à gauche + chevron à droite, cible 44 px — mêmes mesures que
+   l'ancien <select> natif (la troncature « … » venait de `pe-9` +
+   `truncate` du composant Select posé sur des libellés longs). */
+.booking-filters-row__control {
+  position: relative;
+  min-inline-size: 0;
+}
 .booking-filters-row__select {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  inline-size: 100%;
+  min-inline-size: 0;
   block-size: 44px;
   min-block-size: 44px;
-  padding-block: 0;
+  padding-inline: 10px 8px;
   border-radius: 12px;
   border: 1px solid #e5e5e5;
   background-color: #ffffff;
+  color: var(--bk-ink, #0a0a0a);
   font-size: 15px;
   font-weight: 400;
   line-height: 1.2;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-@media (min-width: 1024px) {
-  .booking-filters-row__select {
-    min-block-size: 44px;
-    font-size: 15px;
+.booking-filters-row__icon,
+.booking-filters-row__chevron {
+  flex: none;
+  display: inline-flex;
+  color: var(--bk-label, #8a8a8a);
+}
+.booking-filters-row__chevron {
+  margin-inline-start: auto;
+  transition: transform 150ms ease;
+}
+.booking-filters-row__select[aria-expanded="true"] .booking-filters-row__chevron {
+  transform: rotate(180deg);
+}
+.booking-filters-row__value {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.booking-filters-row__select:focus-visible {
+  outline: 2px solid var(--bk-ink, #0a0a0a);
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .booking-filters-row__select:hover {
+    border-color: #cfcfcf;
+    background-color: #fafafa;
   }
+}
+
+/* Menu déroulant : libellés COMPLETS. Il pousse vers l'INTÉRIEUR de la
+   carte (ancré sur son bord inline de départ pour la 1ʳᵉ colonne, de fin
+   pour la 2ᵉ) — en LTR comme en RTL il reste dans le filet doré. */
+.booking-filters-row__menu {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  z-index: 60;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  max-block-size: min(240px, 50vh);
+  overflow-y: auto;
+  border: 1px solid var(--bk-line, #e2e2e2);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+.booking-filters-row__menu--start { inset-inline-start: 0; }
+.booking-filters-row__menu--end { inset-inline-end: 0; }
+.booking-filters-row__option {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--bk-ink, #0a0a0a);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.booking-filters-row__option.is-active {
+  background: var(--color-surface-muted, #f2f2f2);
+}
+.booking-filters-row__option[aria-selected="true"] {
+  font-weight: 500;
 }
 
 .booking-results__grid {

@@ -321,7 +321,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
           </div>
 
           {/* Bloc d'infos : prix à gauche, « Réserver » sur tout le reste,
-              puis la réassurance — centrée, sous un fin filet de validation. */}
+              puis la réassurance alignée à gauche sur la marge du prix. */}
           <div className="fleet-slide__info" dir={dir}>
             <div className="fleet-slide__buy">
               <div className="vdm-price">
@@ -340,7 +340,11 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                 onClick={scrollToBooking}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="fleet-slide__cta"
+                /* Même pilule dorée que tous les boutons principaux du site
+                   (`.btn-primary` — dégradé --gold-light → --gold, texte noir).
+                   SANS cette classe, la règle gabarit `.fleet-slide__cta` ne
+                   pose que mesures et rayon : le fond doré n'était pas peint. */
+                className="fleet-slide__cta btn-primary"
               >
                 {t.common.reserve}
               </a>

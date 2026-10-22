@@ -587,6 +587,17 @@ export interface Dictionary {
     sortPriceAsc: string;
     sortPriceDesc: string;
     sortNewest: string;
+    /**
+     * Libellés COURTS affichés par les deux boutons de filtre de
+     * l'étape « Véhicules disponibles » (réservation) — le menu
+     * déroulant, lui, garde les libellés complets ci-dessus.
+     */
+    filterShort: {
+      categories: string;
+      priceAsc: string;
+      priceDesc: string;
+      newest: string;
+    };
     results: string;
     /** Interrupteur d'affichage : liste compacte ou grille 2 colonnes. */
     viewMode: string;
@@ -1630,6 +1641,12 @@ export const fr: Dictionary = {
     sortPriceAsc: "Trier : tarif croissant",
     sortPriceDesc: "Trier : tarif décroissant",
     sortNewest: "Trier : plus récents",
+    filterShort: {
+      categories: "Catégories",
+      priceAsc: "Prix ↑",
+      priceDesc: "Prix ↓",
+      newest: "Nouveaux",
+    },
     results: "véhicule(s)",
     viewMode: "Affichage",
     viewList: "Liste",
@@ -2744,6 +2761,12 @@ export const ar: Dictionary = {
     sortPriceAsc: "ترتيب: السعر تصاعديًا",
     sortPriceDesc: "ترتيب: السعر تنازليًا",
     sortNewest: "ترتيب: الأحدث",
+    filterShort: {
+      categories: "الفئات",
+      priceAsc: "السعر ↑",
+      priceDesc: "السعر ↓",
+      newest: "الأحدث",
+    },
     results: "سيارة",
     viewMode: "طريقة العرض",
     viewList: "قائمة",
