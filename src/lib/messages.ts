@@ -483,7 +483,7 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     desc: string;
-    items: { name: string; role: string; quote: string }[];
+    items: { name: string; role?: string; vehicle?: string; quote: string; rating: number }[];
   };
   faq: {
     eyebrow: string;
@@ -894,7 +894,7 @@ export interface Dictionary {
     itemN: string;
     prev: string;
     next: string;
-    stars: string;
+    starsN: string;
     source: string;
     verified: string;
     quoteOpen: string;
@@ -1509,9 +1509,13 @@ export const fr: Dictionary = {
     title: "Ils nous ont fait confiance",
     desc: "La satisfaction de nos clients est notre meilleure référence.",
     items: [
-      { name: "Youssef El Amrani", role: "Professionnel · Casablanca", quote: "Service impeccable, véhicule récent et propre, prise en charge rapide. Réservation en ligne simple et efficace." },
-      { name: "Sophie Dubois", role: "Touriste · France", quote: "Location sans difficulté au Maroc. Équipe accueillante, tarifs clairs et contrat transparent. Véhicule parfait pour nos déplacements." },
-      { name: "Karim Berrada", role: "Entrepreneur · Rabat", quote: "Je loue régulièrement pour mes déplacements professionnels. Suivi sérieux et disponibilité fiable. Service de qualité." },
+      { name: "Hassan Tazi", role: "Professionnel · Casablanca", rating: 5, quote: "Service impeccable, véhicule récent et propre, prise en charge rapide. Réservation en ligne simple et efficace." },
+      { name: "Sophie", role: "Touriste · France", rating: 5, quote: "Location sans difficulté au Maroc. Équipe accueillante, tarifs clairs et contrat transparent. Véhicule parfait pour nos déplacements." },
+      { name: "Karim Hamou", role: "Entrepreneur · Rabat", rating: 5, quote: "Je loue régulièrement pour mes déplacements professionnels. Suivi sérieux et disponibilité fiable. Service de qualité." },
+      { name: "Oussama B.", rating: 5, quote: "Location pour un week-end à Chefchaouen. Livraison à l'hôtel près de la gare d'Agdal, voiture propre et plein fait. Contrôle transparent au retour, aucun souci. Service pro." },
+      { name: "Stéphanie M.", rating: 5, quote: "Arrivée à Rabat-Salé un dimanche soir, service prêt en 10 minutes. Le chauffeur m'attendait avec un panneau. Voiture nickel et ils m'ont même donné un plan des parkings gratuits du centre-ville." },
+      { name: "Souhail A.", vehicle: "Peugeot 208", rating: 4, quote: "Peugeot 208 pendant une semaine. Prix correct, voiture en très bon état. Petit bémol : le siège conducteur avait un léger jeu. Par contre très réactifs, ils m'ont apporté un siège bébé en 30 minutes." },
+      { name: "Thomas L.", vehicle: "Seat Ateca", rating: 5, quote: "Location 3 semaines d'une Seat Ateca. Tarif dégressif + changement de voiture gratuit en cours de route. Entretien fait à mi-parcours à Hay Riad. Vraiment une agence qui s'adapte." },
     ],
   },
   faq: {
@@ -1960,7 +1964,7 @@ export const fr: Dictionary = {
     itemN: "Témoignage {n} sur {total}",
     prev: "Témoignage précédent",
     next: "Témoignage suivant",
-    stars: "5 étoiles sur 5",
+    starsN: "{n} sur 5",
     source: "Avis Google",
     verified: "Vérifié",
     quoteOpen: "« ",
@@ -2623,9 +2627,13 @@ export const ar: Dictionary = {
     title: "لقد وثقوا بنا",
     desc: "رضا عملائنا هو أفضل إعلان لنا.",
     items: [
-      { name: "يوسف العمراني", role: "مهني · الدار البيضاء", quote: "خدمة ممتازة، سيارة حديثة ونظيفة، واستلام سريع. الحجز عبر الإنترنت كان سهلًا جدًا. أنصح بها بشدة." },
-      { name: "صوفي دوبوا", role: "سياحة · فرنسا", quote: "تأجير بدون عناء في المغرب. فريق مرحّب، أسعار شفافة وعقد واضح." },
-      { name: "كريم برادة", role: "مقاول · الرباط", quote: "أستأجر سيارات SUV بانتظام لتنقلاتي المهنية. المتابعة والتوفر ممتازان، خدمة راقية حقًا." },
+      { name: "حسن التازي", role: "مهني · الدار البيضاء", rating: 5, quote: "خدمة ممتازة، سيارة حديثة ونظيفة، واستلام سريع. الحجز عبر الإنترنت كان سهلًا جدًا. أنصح بها بشدة." },
+      { name: "صوفي", role: "سياحة · فرنسا", rating: 5, quote: "تأجير بدون عناء في المغرب. فريق مرحّب، أسعار شفافة وعقد واضح." },
+      { name: "كريم حمو", role: "مقاول · الرباط", rating: 5, quote: "أستأجر سيارات SUV بانتظام لتنقلاتي المهنية. المتابعة والتوفر ممتازان، خدمة راقية حقًا." },
+      { name: "أسامة ب.", rating: 5, quote: "كراء لنهاية أسبوع في شفشاون. التسليم في الفندق قرب محطة أكدال، سيارة نظيفة والوقود معبأ. فحص شفاف عند الإرجاع، بدون أي مشكل. خدمة احترافية." },
+      { name: "ستيفاني م.", rating: 5, quote: "وصلت إلى الرباط سلا ليلة الأحد، الخدمة جاهزة في 10 دقائق. كان السائق ينتظرني بلافتة. السيارة نظيفة كالجديدة وأعطوني حتى خريطة مواقف السيارات المجانية في وسط المدينة." },
+      { name: "سهيل أ.", vehicle: "Peugeot 208", rating: 4, quote: "Peugeot 208 لمدة أسبوع. سعر معقول، السيارة في حالة جيدة جداً. ملاحظة صغيرة: مقعد السائق كان يتحرك قليلاً. لكن الفريق متفاعل بسرعة، أحضروا لي مقعد طفل في 30 دقيقة." },
+      { name: "توماس ل.", vehicle: "Seat Ateca", rating: 5, quote: "كراء سيارة Seat Ateca لمدة 3 أسابيع. تعرفة تنازلية + تغيير مجاني للسيارة في الطريق. صيانة عند منتصف المدة في حي الرياض. حقاً وكالة تتكيف." },
     ],
   },
   faq: {
@@ -3074,7 +3082,7 @@ export const ar: Dictionary = {
     itemN: "الرأي {n} من {total}",
     prev: "الرأي السابق",
     next: "الرأي التالي",
-    stars: "٥ من ٥ نجوم",
+    starsN: "{n} من 5",
     source: "تقييم Google",
     verified: "موثّق",
     quoteOpen: "« ",

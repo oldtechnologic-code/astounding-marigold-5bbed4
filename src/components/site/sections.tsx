@@ -86,7 +86,7 @@ import { Reveal, stagger } from "@/components/site/reveal";
 import { ProcessStepper } from "@/components/site/process-stepper";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { BrandEmblem } from "@/components/site/brand-emblem";
-import { TestimonialSwitcher } from "@/components/site/testimonial-switcher";
+import { TestimonialsCarousel } from "@/components/site/testimonials-carousel";
 import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
 import { ProQuotePanel } from "@/components/site/pro-quote-panel";
@@ -2091,12 +2091,11 @@ export function AtoutsSection({
 }
 
 // ============================================================
-// TÉMOIGNAGES — rail éditorial sur mobile, trois colonnes sur
-// desktop. Les citations sont celles du projet.
+// TÉMOIGNAGES — carrousel d'avis clients (swipe mobile, étoiles
+// par avis). Les citations sont celles du projet.
 // ============================================================
 export function TestimonialsSection() {
-  const { t, locale } = useI18n();
-  const isAr = locale === "ar";
+  const { t } = useI18n();
   return (
     <section className="section-y bg-background">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -2111,13 +2110,7 @@ export function TestimonialsSection() {
         </Reveal>
 
         <Reveal variant="card" delay={60}>
-          <TestimonialSwitcher
-            items={t.testimonials.items}
-            lang={locale}
-            dir={isAr ? "rtl" : "ltr"}
-            ariaLabel={t.testimonials.eyebrow}
-            controlsLabel={t.testimonials.eyebrow}
-          />
+          <TestimonialsCarousel items={t.testimonials.items} />
         </Reveal>
       </div>
     </section>
