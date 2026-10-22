@@ -46,8 +46,13 @@
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__actions > a { flex: none; }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__whatsapp {
     display: inline-flex; align-items: center; justify-content: center;
-    inline-size: 52px; block-size: 52px; color: #fff; background: rgb(255 255 255 / .12);
-    border: 1px solid rgb(255 255 255 / .4); border-radius: var(--btn-radius, 12px);
+    inline-size: 52px; block-size: 52px; color: var(--btn-dark-text); background: transparent;
+    border: 1px solid color-mix(in srgb, var(--btn-dark-text) 24%, transparent); border-radius: var(--btn-radius, 12px);
+    transition: background-color 0.2s ease;
+  }
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__whatsapp:hover,
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__whatsapp:active {
+    background: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
   }
 
   /* Genesis slide 1: preserve its approved mobile veil and contrast. */

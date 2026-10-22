@@ -308,7 +308,7 @@ export function ProQuoteForm({ onSent }: { onSent?: (company: string) => void } 
 
       <button type="submit" disabled={loading} className="pro-btn-primary pro-btn-primary--submit">
         {loading ? (
-          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-[var(--color-ink)]" strokeWidth={2.2} />
+          <Loader2 className="h-4 w-4 shrink-0 animate-spin text-current" strokeWidth={2.2} />
         ) : null}
         {loading ? f.sending : f.submit}
       </button>

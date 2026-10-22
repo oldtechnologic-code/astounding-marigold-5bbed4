@@ -139,8 +139,8 @@ a:focus-visible {
 }
 .arc-header a:focus-visible,
 .arc-header button:focus-visible {
-  outline: 2px solid rgba(231, 207, 158, 0.8);
-  outline-offset: 3px;
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
 }
 
 /* ============================================================

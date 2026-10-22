@@ -1852,7 +1852,7 @@ export function ProSection({
                 href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${whatsappMessage}`}
                 target="_blank"
                 rel="noreferrer"
-                className="pro-btn-primary"
+                className="pro-btn-whatsapp"
               >
                 <WhatsAppGlyph className="h-4 w-4 shrink-0" />
                 {t.pro.form.orWhatsapp}
@@ -2248,7 +2248,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
             </dl>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Button asChild variant="outline" size="md" className="!border-ink">
+              <Button asChild variant="secondary" size="md">
                 <a href={`tel:${phone}`}>
                   <PhoneCall className="h-4 w-4" strokeWidth={2} />
                   <span dir="ltr" className="tabular-nums">{phone}</span>

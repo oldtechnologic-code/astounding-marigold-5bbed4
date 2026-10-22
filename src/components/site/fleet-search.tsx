@@ -822,7 +822,7 @@ export function FleetSearchForm() {
             className={cn("btn-primary booking-onboarding__next", isLast && "booking-onboarding__search")}
           >
             {state.kind === "loading" ? (
-              <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-white/70 border-t-transparent" aria-hidden="true" />
+              <span className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />
             ) : isLast ? <Search size={18} aria-hidden="true" /> : null}
             {state.kind === "loading" ? t.booking.searching : isLast ? copy.search : t.booking.wizard.next}
             {!isLast && state.kind !== "loading" && <ArrowRight className="rtl-flip" size={18} aria-hidden="true" />}

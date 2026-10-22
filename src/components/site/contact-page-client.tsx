@@ -92,7 +92,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           <div className="mt-4 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
             <a
               href={`tel:${phone}`}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-border-strong bg-white px-5 text-sm font-medium text-foreground transition-all duration-300 ease-out hover:-translate-y-px hover:border-gold/55 hover:bg-surface-muted hover:shadow-[0_10px_22px_-14px_rgba(22,21,26,0.35)] active:translate-y-0"
+              className="btn-secondary [--btn-h:44px] [--btn-px:20px] !text-sm"
             >
               <Phone className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
               <span dir="ltr" className="tabular-nums">{phone}</span>

@@ -54,21 +54,22 @@ p {
   /* Aucun rayon imposé : le focus suit la forme du composant. */
 }
 
-/* ---------- Boutons : un principal (bordeaux), un secondaire (contour) ---------- */
+/* ---------- Boutons : un principal (or), un secondaire (noir / blanc 24 %) ---------- */
 .btn-satin,
 .btn-luxe,
 .btn-pro {
   min-block-size: 48px;
-  font-weight: 500;
+  font-weight: 600;
   transition:
-    transform 0.25s var(--premium-ease),
-    box-shadow 0.25s var(--premium-ease),
-    filter 0.25s var(--premium-ease);
+    background-color 0.2s var(--premium-ease),
+    background-image 0.2s var(--premium-ease),
+    border-color 0.2s var(--premium-ease),
+    color 0.2s var(--premium-ease);
 }
 .btn-satin:active,
 .btn-luxe:active,
 .btn-pro:active {
-  transform: translateY(1px) scale(0.99);
+  transform: none;
 }
 
 /* ---------- Cartes véhicule : cadre image fixe (zéro saut de mise en page) ---------- */
@@ -294,38 +295,52 @@ p {
   justify-content: space-between;
   gap: 8px;
   margin-block: 6px;
-  margin-inline-start: 2px;
+  margin-inline-start: 4px;
   margin-inline-end: 6px;
   padding-block: 0;
   padding-inline: 18px 14px;
-  border: 1px solid rgba(169, 136, 70, 0.3);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
-  color: var(--on-gold);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  box-shadow: none;
+  color: var(--btn-gold-text);
   text-decoration: none;
   transition:
-    background-image 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.2s ease,
+    background-image 0.2s ease;
 }
 .mbp__cta:active {
-  background-image: linear-gradient(180deg, var(--gold) 0%, var(--gold-dark) 100%);
-  box-shadow: 0 4px 12px rgba(198, 165, 107, 0.3);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+  box-shadow: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .mbp__cta:hover {
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-      color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
     );
-    box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
+    background-image: linear-gradient(
+      180deg,
+      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+    );
+    box-shadow: none;
   }
-}
-.mbp__cta:focus-visible {
-  outline: 2px solid var(--gold-dark);
-  outline-offset: 2px;
 }
 .mbp__cta-text {
   display: flex;
@@ -336,33 +351,28 @@ p {
   max-inline-size: 100%;
 }
 .mbp__cta-price {
-  /* 12 px minimum : c'est le prix d'appel, pas un texte de lecture. */
   font-size: var(--fs-12);
   font-weight: 500;
   line-height: 1.2;
-  color: var(--on-gold);
+  color: var(--btn-gold-text);
   max-inline-size: 100%;
-  /* Sur écran étroit (360 px) le prix passe sur deux lignes plutôt que
-     d'être tronqué — toutes les valeurs typographiques restent intactes. */
 }
 .mbp__cta-label {
   font-size: var(--fs-16);
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.15;
-  color: var(--on-gold);
+  color: var(--btn-gold-text);
 }
-.mbp__cta-arrow { flex: none; color: var(--text-strong, #0A0A0A); }
-/* Focus visible : 2 px, décalé de 2 px. L'offset est négatif ici (la
-   pilule est en `overflow: hidden`) mais la couleur suit le fond : encre
-   sur la pilule blanche, blanc sur les segments sombres. */
+.mbp__cta-arrow { flex: none; color: var(--btn-gold-text); }
+/* Focus visible : anneau blanc 2 px sur la coque noire de la barre flottante. */
 .mbp a:focus-visible {
-  outline: 2px solid #ffffff;
+  outline: 2px solid var(--btn-dark-text);
   outline-offset: -2px;
 }
-.mbp__cta:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: -2px;
+.mbp .mbp__cta:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {
   .mbp { transition: none; }

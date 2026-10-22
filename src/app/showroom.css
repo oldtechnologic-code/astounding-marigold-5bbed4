@@ -171,7 +171,6 @@
    ne le masquent jamais. */
 .showroom__btn {
   position: absolute;
-  /* Près du panneau actif, sans dépasser le bord du conteneur (mobile). */
   inset-inline-start: min(calc(50% + var(--sr-panel-w) / 2 + 40px), calc(100% - var(--sr-btn)));
   z-index: 5;
   display: grid;
@@ -179,14 +178,15 @@
   width: var(--sr-btn);
   height: var(--sr-btn);
   padding: 0;
-  border: 1.5px solid #0a0a0a;
+  border: 1px solid var(--btn-dark-bg);
   border-radius: var(--radius-pill);
-  background: transparent;
-  color: #0a0a0a;
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color 200ms ease,
+    border-color 200ms ease,
     color 200ms ease;
 }
 .showroom__btn svg {
@@ -204,30 +204,34 @@
   margin-inline-start: calc((var(--sr-btn) - 44px) / 2);
   width: 44px;
   height: 44px;
-  border-color: #6b6b6b;
-  color: var(--text-muted-on-light);
 }
 .showroom__btn--autoplay svg {
   width: 16px;
   height: 16px;
 }
 .showroom__btn--autoplay:disabled {
-  opacity: 0.45;
-  cursor: default;
+  background: var(--btn-disabled-bg);
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
 }
-.showroom__btn:active {
-  background: #0a0a0a;
-  color: #fff;
+.showroom__btn:not(:disabled):active {
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
 }
 @media (hover: hover) {
-  .showroom__btn:hover {
-    background: #0a0a0a;
-    color: #fff;
+  .showroom__btn:not(:disabled):hover {
+    background: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    color: var(--btn-dark-text);
   }
 }
 .showroom__btn:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
 }
 
 /* Détails du véhicule actif, sous la roue. */
@@ -283,30 +287,52 @@
   min-height: 48px;
   margin-top: 16px;
   padding-inline: 28px;
-  border: 1px solid rgba(169, 136, 70, 0.3);
+  border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  background-color: var(--gold);
-  background-image: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 100%);
-  box-shadow: 0 8px 24px rgba(198, 165, 107, 0.35);
-  color: var(--on-gold);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  box-shadow: none;
+  color: var(--btn-gold-text);
   font-size: var(--fs-16);
   font-weight: 600;
   letter-spacing: 0;
   text-decoration: none;
-  transition: background-image 200ms ease, box-shadow 200ms ease;
+  transition: background-color 200ms ease, background-image 200ms ease;
 }
 .showroom__cta:hover {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--gold-light) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--gold) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
   );
-  border-color: rgba(169, 136, 70, 0.45);
-  box-shadow: 0 12px 30px rgba(198, 165, 107, 0.45);
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
+  );
+  border-color: transparent;
+  box-shadow: none;
+}
+.showroom__cta:active {
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
+  background-image: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+  );
+  background-image: linear-gradient(
+    180deg,
+    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
+    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
+  );
+  box-shadow: none;
 }
 .showroom__cta:focus-visible {
-  outline: 2px solid var(--color-gold);
-  outline-offset: 3px;
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
 }
 
 /* Mouvement réduit : pas de rotation animée — changement instantané,

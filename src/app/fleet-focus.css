@@ -31,7 +31,7 @@
      clavier générique du bloc). La ligne d'indicateur et les flèches
      ont leurs propres valeurs, documentées à leur règle. */
   --fleet-red: var(--brand-red);
-  --fleet-gold: var(--gold);
+  --fleet-gold: var(--btn-gold-from);
 }
 
 /* ---------- En-tête « Notre sélection » : titre · flèches, puis sous-titre ----------
@@ -91,24 +91,18 @@
   inline-size: 40px;
   block-size: 40px;
   padding: 0;
-  border: 1px solid rgba(15, 27, 45, 0.14);
+  border: 1px solid var(--btn-dark-bg);
   border-radius: 999px;
-  background: transparent;
+  background: var(--btn-dark-bg);
   box-shadow: none;
-  color: var(--surface-navy);
+  color: var(--btn-dark-text);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
     background-color 150ms ease,
     border-color 150ms ease,
-    color 150ms ease,
-    opacity 150ms ease;
+    color 150ms ease;
 }
-/* 44 px de cible tactile pour 40 px de boîte visible : le pseudo-élément
-   est centré sur le bouton (propriétés physiques — `inset` se calerait
-   sur la boîte de contenu, réduite par la bordure de 1 px, et donnerait
-   42 px). La rangée ne s'épaissit pas et l'écart de 10 px entre les deux
-   boutons garde 6 px de vide : aucune cible n'en chevauche une autre. */
 .fleet-rail-arrow::after {
   content: "";
   position: absolute;
@@ -120,32 +114,29 @@
   border-radius: 999px;
 }
 .fleet-rail-arrow svg { inline-size: 18px; block-size: 18px; }
-/* Appui : bleu nuit plein, flèche blanche (150 ms). */
 .fleet-rail-arrow:not(:disabled):active {
-  background-color: var(--surface-navy);
-  border-color: var(--surface-navy);
-  color: #ffffff;
+  background-color: var(--btn-dark-bg);
+  border-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
 }
-/* Même retour au survol, uniquement au pointeur fin (le tactile n'a pas
-   de survol : il garde le seul `:active`). */
 @media (hover: hover) and (pointer: fine) {
   .fleet-rail-arrow:not(:disabled):hover {
-    background-color: var(--surface-navy);
-    border-color: var(--surface-navy);
-    color: #ffffff;
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    color: var(--btn-dark-text);
   }
 }
 .fleet-rail-arrow:disabled {
-  opacity: 0.35;
+  background-color: var(--btn-disabled-bg);
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  opacity: 1;
   cursor: not-allowed;
 }
-/* Anneau de focus : bleu nuit, 2 px, décalé de 2 px. Il prime le contour
-   or posé plus bas sur `.fleet-focus :where(a, button):focus-visible`
-   (spécificité supérieure). Aucun rayon n'est imposé : la flèche garde
-   sa forme. */
 .fleet-focus .fleet-rail-arrow:focus-visible {
-  /* Plus de rayon imposé au focus (l'anneau suit la forme du bouton). */
-  outline: 2px solid var(--surface-navy);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
 
@@ -200,22 +191,14 @@
 }
 .fleet-rail::-webkit-scrollbar { display: none; }
 
-/* Effacement en douceur de la carte qui dépasse : la piste se fond dans
-   le fond de page sur ses 15 % de droite (l'aperçu n'est plus coupé
-   net). Retiré sur la DERNIÈRE carte (`data-at-end`) : plus rien ne
-   dépasse, le fondu n'aurait plus de sens. Inversé en RTL (la carte
-   suivante dépasse à GAUCHE). */
-.fleet-rail {
-  -webkit-mask-image: linear-gradient(to right, #000 85%, transparent 100%);
-  mask-image: linear-gradient(to right, #000 85%, transparent 100%);
-}
-.fleet-rail[data-at-end="true"] {
+/* Pas de fondu d'opacité sur le bord de piste : le bouton « Réserver »
+   de la 3e / dernière carte visible garde 100 % de sa netteté et ne peut
+   jamais paraître désactivé. */
+.fleet-rail,
+.fleet-rail[data-at-end="true"],
+[dir="rtl"] .fleet-rail {
   -webkit-mask-image: none;
   mask-image: none;
-}
-[dir="rtl"] .fleet-rail {
-  -webkit-mask-image: linear-gradient(to left, #000 85%, transparent 100%);
-  mask-image: linear-gradient(to left, #000 85%, transparent 100%);
 }
 
 /* Positionnement initial : la piste est masquée jusqu'à ce que la slide
@@ -466,10 +449,10 @@
   white-space: nowrap;
 }
 
-/* ---------- Focus clavier : contour or ---------- */
+/* ---------- Focus clavier : anneau noir 2 px décalé 2 px ---------- */
 .fleet-focus :where(a, button):focus-visible,
 .fleet-region:focus-visible {
-  outline: 2px solid var(--fleet-gold);
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
 
