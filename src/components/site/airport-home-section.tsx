@@ -106,7 +106,12 @@ export function AirportHomeSection({
             <Button asChild variant="primary" className="airport-home__button">
               <Link href={path}>
                 {copy.form.title}
-                <ArrowUpRight size={18} strokeWidth={1.8} className="rtl-flip" aria-hidden="true" />
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.8}
+                  className="rtl-flip airport-home__button-arrow"
+                  aria-hidden="true"
+                />
               </Link>
             </Button>
           </div>
