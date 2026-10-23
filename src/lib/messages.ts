@@ -146,6 +146,18 @@ export interface Dictionary {
     backSoonText: string;
     backSoonExpectedReturn: string;
     familyJourneySubtitle: string;
+    /** Sous-titre du chapitre véhicules : « Famille, affaires ou plaisir… »
+     *  (sous le H2 « Votre voyage, notre passion. »). */
+    journeyPickerSubtitle: string;
+    /** Trois intentions de voyage, sous la photo du chapitre véhicules.
+     *  Chaque carte mène au CATALOGUE filtré sur sa catégorie. */
+    journeyCards: {
+      family: { title: string; text: string };
+      elegance: { title: string; text: string };
+      sensations: { title: string; text: string };
+    };
+    /** Bouton doré « Voir les véhicules » → défilement vers #showroom. */
+    journeyCta: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
     offerTerms: string;
@@ -1159,6 +1171,13 @@ export const fr: Dictionary = {
     backSoonExpectedReturn: "Retour prévu : {date}",
     familyJourneyTitle: "La route est plus belle en famille.",
     familyJourneySubtitle: "Votre voiture est prête. Il ne manque que vous.",
+    journeyPickerSubtitle: "Famille, affaires ou plaisir : choisissez la voiture qui correspond à votre route.",
+    journeyCards: {
+      family: { title: "En famille", text: "SUV spacieux et confortables pour les longs trajets." },
+      elegance: { title: "Élégance", text: "Berline raffinée pour vos déplacements professionnels." },
+      sensations: { title: "Sensations", text: "Performance et caractère au volant." },
+    },
+    journeyCta: "Voir les véhicules",
     vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoTitle: "Notre flotte",
@@ -2293,6 +2312,13 @@ export const ar: Dictionary = {
     backSoonExpectedReturn: "العودة المتوقعة : {date}",
     familyJourneyTitle: "الطريق أجمل مع العائلة",
     familyJourneySubtitle: "سيارتكم جاهزة، ولا ينقصها سواكم.",
+    journeyPickerSubtitle: "عائلة، عمل أو متعة: اختاروا السيارة التي تناسب طريقكم.",
+    journeyCards: {
+      family: { title: "مع العائلة", text: "سيارات SUV فسيحة ومريحة للرحلات الطويلة." },
+      elegance: { title: "أناقة", text: "سيدان راقية لتنقلاتكم المهنية." },
+      sensations: { title: "إحساس", text: "أداء وطابع خاص خلف المقود." },
+    },
+    journeyCta: "عرض السيارات",
     vehiclesTitle: "كل رحلة تستحق ابتسامة.",
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoTitle: "أسطولنا",

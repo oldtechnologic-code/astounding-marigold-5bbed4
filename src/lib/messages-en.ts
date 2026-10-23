@@ -126,6 +126,13 @@ export const en: Dictionary = {
     backSoonExpectedReturn: "Expected return: {date}",
     familyJourneyTitle: "The road is better with family.",
     familyJourneySubtitle: "Your car is ready. All that's missing is you.",
+    journeyPickerSubtitle: "Family, business or pleasure: pick the car that matches your road.",
+    journeyCards: {
+      family: { title: "With family", text: "Spacious, comfortable SUVs for long drives." },
+      elegance: { title: "Elegance", text: "A refined saloon for your business trips." },
+      sensations: { title: "Thrills", text: "Performance and character behind the wheel." },
+    },
+    journeyCta: "See the vehicles",
     vehiclesTitle: "Every trip deserves a smile.",
     vehiclesSubtitle: "Modern vehicles for every journey.",
     vehiclesPhotoTitle: "Our fleet",
