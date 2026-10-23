@@ -414,17 +414,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
               <Phone className="h-3.5 w-3.5" strokeWidth={2} />
               {phone}
             </a>
-            {/* UN SEUL BOUTON DORÉ PAR ÉCRAN. Sur l'accueil, le héros et la
-                carte de réservation portent déjà le CTA principal : celui de
-                l'en-tête passe en SECONDAIRE (contour fin). Sur les pages
-                intérieures, il redevient le bouton principal de l'en-tête. */}
-            <Link
-              href="/vehicules"
-              className={cn(
-                "h-10 px-5 text-[13px]",
-                pathname === "/" ? "btn-secondary" : "btn-primary btn-primary--on-dark",
-              )}
-            >
+            <Link href="/vehicules" className="btn-primary btn-primary--on-dark h-10 px-5 text-[13px]">
               <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
               {t.nav.book}
             </Link>

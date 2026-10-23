@@ -7,7 +7,6 @@ import {
   QuickBooking,
   FleetShowroom,
   SignatureSection,
-  BackSoonSection,
   ProSection,
   ProcessSection,
   AtoutsSection,
@@ -18,7 +17,6 @@ import {
   ContactSection,
 } from "@/components/site/sections";
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
-import { ComingSoonBand } from "@/components/site/coming-soon-band";
 import { AirportHomeSection } from "@/components/site/airport-home-section";
 import { ShowroomWheel } from "@/components/site/showroom-wheel";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
@@ -31,58 +29,29 @@ import { CarOfMonthSection } from "@/components/site/car-of-month";
 export const revalidate = 60;
 
 /**
- * DISPONIBLES D'ABORD — tri STABLE : les véhicules louables passent en
- * tête, les autres gardent entre eux l'ordre du dépôt. Aucun véhicule
- * n'est retiré, aucun champ n'est modifié.
- */
-function availableFirst<T extends { status: string }>(vehicles: T[]): T[] {
-  return [...vehicles].sort((a, b) => Number(b.status === "available") - Number(a.status === "available"));
-}
-
-/**
  * PAGE D'ACCUEIL — un récit, pas une succession de blocs.
  */
 export default async function HomePage() {
-  const [rawVehicles, agency] = await Promise.all([
+  const [vehicles, agency] = await Promise.all([
     getVehicles({ includeUnavailable: true }).catch(fallbackOnRepositoryUnavailable([], "home:vehicles")),
     getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "home:agency")),
   ]);
-  /* Une seule liste triée, passée à toutes les sections : la flotte
-     réellement disponible en tête, partout sur la page. */
-  const vehicles = availableFirst(rawVehicles);
 
   return (
     <>
-      {/* ============================================================
-          ORDRE DE L'ACCUEIL — du plus fort au plus discret.
-          1. Héros
-          2. Carte de réservation
-          3. Réassurances (version DISCISCRÈTE) + bandeau
-             « Bientôt dans notre flotte » — deux lignes fines, jamais
-             des sections : rien ne concurrence les deux premiers blocs.
-          4. Notre sélection            (majeure)
-          5. Voiture du mois            (majeure)
-          6. Arrivée aéroport           (standard)
-          7. Showroom                   (majeure)
-          8. Comment ça marche          (standard)
-          9. Atouts                     (standard)
-         10. Marques                    (mineure)
-         11. Votre voyage              (majeure)
-         12. Trouvez votre voiture      (majeure)
-         13. Témoignages                (standard)
-         14. Bientôt de retour          (mineure)
-         15. FAQ                        (standard)
-         16. Espace Pro                 (standard)
-         17. Contact                    (standard)
-          ============================================================ */}
+      {/* 1. Hero + formulaire (#reservation) — son stepper est le seul de la page */}
       <Hero />
       <QuickBooking />
-      {/* Réassurances en version discrète, puis annonce des arrivages :
-          le contenu du visuel « Coming soon » vit désormais ici. */}
+      {/* 2. Bande de réassurance unique */}
       <ReassuranceStrip />
-      <ComingSoonBand />
+      {/* 3. Flotte (carrousel) — « Notre sélection » PASSE AVANT l'arrivée
+          aéroport : les deux sections sont posées côte à côte sur fond blanc,
+          séparées par le seul filet 1 px 8 % du panneau aéroport (border-block,
+          airport-arrival.css). Aucune marge inter-sections : chacune garde son
+          propre padding vertical, aucune ne s'additionne. */}
       <FleetShowroom vehicles={vehicles} />
-      <CarOfMonthSection vehicles={vehicles} phone={agency.phone} />
+      {/* 3b. Arrivée aéroport (le déplacement ne change que l'ordre du récit :
+          le contenu, les liens et les styles internes sont inchangés). */}
       <AirportHomeSection
         hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))}
         tilePhotos={{
@@ -90,17 +59,27 @@ export default async function HomePage() {
           casablanca: existsSync(join(process.cwd(), "public", "images", "aeroports", "casablanca-mohammed-v.webp")),
         }}
       />
-      <ShowroomWheel vehicles={vehicles} />
-      <ProcessSection />
-      <AtoutsSection agency={agency} vehicles={vehicles} />
-      <BrandsStrip vehicles={vehicles} />
+      {/* 3c. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
+      <CarOfMonthSection vehicles={vehicles} phone={agency.phone} />
+      {/* 4. « La route, c'est nous. » */}
       <SignatureSection vehicles={vehicles} />
+      {/* 4b. Showroom — roue 3D des véhicules disponibles */}
+      <ShowroomWheel vehicles={vehicles} />
+      {/* 5. Comment ça marche (une seule version) */}
+      <ProcessSection />
+      {/* 5b. « Des atouts qui font la différence » (3 cartes-liens) */}
+      <AtoutsSection agency={agency} vehicles={vehicles} />
+      {/* 5b-bis. Marques — bandeau défilant, sur la surface claire */}
+      <BrandsStrip vehicles={vehicles} />
+      {/* 5c. « Votre voyage commence ici » (4 intentions + configurateur) */}
       <TravelAdvisorSection vehicles={vehicles} phone={agency.phone} />
+      {/* 6. Avis clients */}
       <TestimonialsSection />
-      {/* « Bientôt de retour » : section mineure, après les avis. */}
-      <BackSoonSection vehicles={vehicles} />
+      {/* 7. FAQ */}
       <FaqSection />
+      {/* 8. Espace Pro (#pro) */}
       <ProSection vehicles={vehicles} agency={agency} />
+      {/* 9. Contact + CTA final, puis footer (layout) */}
       <ContactSection agency={agency} />
       {/* Barre fixe « Réserver » — téléphone uniquement (sm:hidden) ; porte le
           seul raccourci WhatsApp de l'accueil sur mobile. */}

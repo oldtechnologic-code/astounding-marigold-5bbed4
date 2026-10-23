@@ -3994,7 +3994,7 @@
    ============================================================ */
 .arc-advisor {
   position: relative;
-  /* Respiration : `data-weight="major"` (section-hierarchy.css). */
+  padding-block: var(--section-y);
   background: var(--color-background);
 }
 
@@ -5948,7 +5948,7 @@ textarea.pro-field {
 .atouts-section {
   position: relative;
   background-color: hsl(var(--neutral-4));
-  /* Respiration : `data-weight="standard"` (section-hierarchy.css). */
+  padding-block: var(--section-y);
 }
 /* Raccord avec la section blanche du dessus : filet doré 1 px, pleine
    largeur, en haut de la lame. Pas de dégradé. En bas, la section suivante
