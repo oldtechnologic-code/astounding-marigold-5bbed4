@@ -1285,6 +1285,7 @@ export function TravelAdvisorSection({
             le titre du configurateur, qui est le vrai sujet de la section. */}
         <Reveal variant="lead" className="min-w-0">
           <SectionHeading
+            className="arc-section-head--long-title"
             eyebrow={t.travelAdvisor.eyebrow}
             title={
               <>
