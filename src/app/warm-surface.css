@@ -1,0 +1,83 @@
+/* ============================================================
+   SURFACE « WARM » — MISE EN ŒUVRE
+   ------------------------------------------------------------
+   Une section devient « warm » en portant l'attribut et la classe
+   sémantique (même jeton, les deux lisent `--surface-warm`) :
+
+       <section data-surface="warm" className="section-y bg-surface-warm">
+
+   · le fond vient de `--surface-warm` (classe `bg-surface-warm`, et la
+     règle de repli ci-dessous pour toute section marquée sans la classe) ;
+   · le filet des cartes blanches posées dessus vient de
+     `--surface-warm-border` ;
+   · la variante (neutral / crème) se choisit sur <html data-warm="…">
+     (globals.css pour les canaux, `[lang]/layout.tsx` pour la valeur).
+
+   AUCUNE VALEUR LITTÉRALE ici : uniquement les deux jetons et l'encre
+   du site pour l'ombre. Changer de variante ne touche pas ce fichier.
+
+   Chargé EN DERNIER par `[lang]/layout.tsx` : ses règles non
+   « layerées » priment sur les utilitaires Tailwind (`bg-background`,
+   `bg-surface`…) et sur `white-surface-system.css`, sans jamais
+   toucher aux surfaces d'encre, à la navigation ou aux photos.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. LE FOND — la classe `bg-surface-warm` le pose sur chaque section ;
+   cette règle est le filet de sécurité : toute section marquée
+   `data-surface="warm"` est peinte même si la classe a été oubliée.
+   Les deux lisent le MÊME canal : changer de variante suffit.
+   L'ombre des cartes est déclarée ici, dans le périmètre warm : la
+   distinction carte/fond reste identique dans les deux variantes.
+   ------------------------------------------------------------------ */
+[data-surface="warm"] {
+  background-color: hsl(var(--surface-warm));
+  /* Filet 1 px + deux ombres très douces (2 % / 6 % d'encre) : le blanc
+     pur reste LISIBLE comme une carte, sans effet de relief appuyé.
+     `-14px` de diffusion négative garde le halo collé au bord. */
+  --warm-card-shadow: 0 1px 2px hsl(var(--neutral-4) / 0.06),
+    0 10px 24px -14px hsl(var(--neutral-4) / 0.18);
+  --warm-card-shadow-hover: 0 1px 2px hsl(var(--neutral-4) / 0.08),
+    0 14px 28px -14px hsl(var(--neutral-4) / 0.22);
+}
+
+/* ------------------------------------------------------------------
+   2. LES CARTES BLANCHES POSÉES SUR LE FOND WARM.
+   Sans cela, une carte blanche sur un fond à 96 % ne se lit que par
+   un écart de 1,09:1 (invisible sur un téléphone en plein soleil).
+   Le filet `--surface-warm-border` (1,25:1 sur le blanc) + l'ombre
+   donnent le bord net qui manque, dans les DEUX variantes.
+
+   `.on-warm-card` s'applique aux cartes qui n'ont pas de classe
+   propre ; les cartes de flotte sont couvertes d'office pour les
+   sections qui les accueilleront plus tard.
+   ------------------------------------------------------------------ */
+[data-surface="warm"]
+  :is(.on-warm-card, .fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card) {
+  background-color: hsl(var(--neutral-100));
+  border: 1px solid hsl(var(--surface-warm-border));
+  box-shadow: var(--warm-card-shadow);
+}
+
+/* Survol / focus : le filet reste celui de la variante (le survol se
+   lit à l'ombre, pas à la couleur) — même geste que sur fond blanc. */
+[data-surface="warm"]
+  :is(.on-warm-card, .fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card):is(
+    :hover,
+    :focus-within
+  ) {
+  border-color: hsl(var(--surface-warm-border));
+  box-shadow: var(--warm-card-shadow-hover);
+}
+
+/* ------------------------------------------------------------------
+   3. LES SOUS-SURFACES GRISES (--color-surface-muted, #f5f5f5) ne se
+   distinguent plus du fond en variante neutre (96 %). Là où elles
+   servent de pastille ou de bouton fantôme, elles empruntent le blanc
+   de carte et le filet warm : la pastille reste visible, sans couleur
+   ajoutée. (Aucune de ces règles ne touche à la mise en page.)
+   ------------------------------------------------------------------ */
+[data-surface="warm"] :is(.stepflow__duration, .stepflow__ghost:is(:hover, :active)) {
+  background-color: hsl(var(--neutral-100));
+  border-color: hsl(var(--surface-warm-border));
+}

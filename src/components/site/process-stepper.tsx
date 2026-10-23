@@ -11,8 +11,9 @@ import "./process-stepper.css";
 // STEPPER « RÉSERVEZ EN 3 ÉTAPES » — reproduction du composant
 // Stepper de HorizonX, INVERSÉE pour le registre clair du site :
 // l'original pose des éléments blancs sur une carte noire, ici les
-// mêmes éléments sont d'encre sur le blanc de la page. Le fond de la
-// section ne change pas (`bg-background`), aucune carte n'est ajoutée.
+// mêmes éléments sont d'encre sur la surface claire de la page. Le fond
+// de la section est la surface « warm » de son parent (`data-surface`
+// ="warm"), aucune carte n'est ajoutée.
 //
 // TROIS PIÈCES, dans cet ordre :
 //   1. le RAIL — trois cercles de 32 px reliés par deux filets fins

@@ -1863,9 +1863,9 @@ export function ProSection({
 // PROCESS — « Réservez en 3 étapes » : STEPPER HORIZONTAL
 // INTERACTIF (composant « Stepper » de HorizonX, inversé sur le blanc
 // de la page : éléments d'encre au lieu d'éléments blancs sur carte
-// noire). Le fond de la section reste `bg-background` — aucune carte,
-// aucun changement de fond — et le titre comme le sous-titre sont
-// inchangés.
+// noire). Le fond de la section est la surface « warm »
+// (`data-surface="warm"`, voir warm-surface.css) : aucune carte, aucun
+// décalage de mise en page — le titre et le sous-titre sont inchangés.
 //
 // La timeline verticale (filet de fuite, points dorés, libellés
 // « 01 / 02 / 03 ») disparaît : le parcours se lit désormais sur un
@@ -1883,7 +1883,8 @@ export function ProcessSection() {
   return (
     <section
       id="comment-ca-marche"
-      className="section-y scroll-mt-[calc(var(--header-h)+1rem)] bg-background"
+      data-surface="warm"
+      className="section-y scroll-mt-[calc(var(--header-h)+1rem)] bg-surface-warm"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
@@ -2115,7 +2116,7 @@ export function TestimonialsSection() {
        voisine (`section-y`) — deux paddings additionnés faisaient ~2×
        l'écart voulu entre la carte noire et « Questions fréquentes »
        (64 px mobile / 96 px desktop au total, pas plus). */
-    <section className="section-y--top bg-background">
+    <section className="section-y--top bg-surface-warm" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <SectionHeading
@@ -2145,7 +2146,7 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-background">
+    <section className="section-y bg-surface-warm" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         {/* En-tête centré (composant unique), accordéon dessous à 28 px. */}
         <Reveal variant="lead">

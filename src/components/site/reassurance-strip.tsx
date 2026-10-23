@@ -17,10 +17,12 @@ const ICONS = [Receipt, CalendarCheck, MessageCircle, CreditCard];
 export function ReassuranceStrip() {
   const { t } = useI18n();
   return (
-    <section aria-label={t.reassurance.label} className="bg-background">
+    <section aria-label={t.reassurance.label} className="bg-surface-warm" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
         <Reveal variant="line">
-          <ul className="grid grid-cols-2 gap-3 rounded-2xl border border-hairline bg-surface p-4 md:grid-cols-4 md:gap-4 md:p-5">
+          {/* Carte blanche sur la surface « warm » : le filet et l'ombre
+              viennent de `--surface-warm-border` (warm-surface.css). */}
+          <ul className="on-warm-card grid grid-cols-2 gap-3 rounded-2xl p-4 md:grid-cols-4 md:gap-4 md:p-5">
             {t.reassurance.items.map((label, i) => {
               const Icon = ICONS[i] ?? Receipt;
               return (

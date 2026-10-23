@@ -39,6 +39,12 @@ import "../virtuo.css";
 import "../action-buttons.css";
 // Hiérarchie de surfaces claires : tokens et états des cartes/formulaires.
 import "../white-surface-system.css";
+// Surface « warm » (sections `data-surface="warm"`) — chargée EN DERNIER :
+// le fond vient de `bg-surface-warm` / `--surface-warm`, le filet des
+// cartes blanches de `--surface-warm-border`. Les deux variantes
+// (neutral / crème) sont dans globals.css ; le choix se fait sur <html
+// data-warm="…"> ci-dessous, avec `neutral` pour défaut.
+import "../warm-surface.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Barlow Condensed UNIQUEMENT (une seule famille de titrage,
 // graisses 500 et 600 chargées — 500 pour les titres, 600 pour les H1),
@@ -64,6 +70,7 @@ import { DemoBanner } from "@/components/site/demo-banner";
 import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
 import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
 import { isDemoMode } from "@/lib/demo-mode";
+import { WARM_OVERRIDE_ENABLED, warmOverrideScript, type WarmVariant } from "@/lib/warm-surface";
 import { getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import { dictionaries, type Locale } from "@/lib/messages";
@@ -90,6 +97,14 @@ const instrumentSerif = Instrument_Serif({
 
 const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = SITE_URL;
+// ============================================================
+// SURFACE « WARM » — LA VARIANTE PAR DÉFAUT, DÉFINIE ICI ET NULLE PART AILLEURS.
+// `neutral` (gris neutre) ou `cream` (crème). Les canaux HSL des deux
+// variantes sont dans `globals.css` ; les sections concernées portent
+// `data-surface="warm"`. Pour changer de teinte sur tout le site :
+// cette seule ligne (ou `?warm=cream` en développement / preview).
+// ============================================================
+const DEFAULT_WARM_VARIANT: WarmVariant = "neutral";
 // Mode démo (DEMO_MODE=true) : bannière sur toutes les pages + noindex.
 // NB : DEMO_MODE doit être identique au build et au runtime pour que les
 // pages statiques et la bannière restent cohérentes.
@@ -173,8 +188,24 @@ export default async function RootLayout({ children, params }: { children: React
   const locale = layoutLocale(lang);
   const agency = await getAgencyForLayout();
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${barlowCondensed.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale}
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      className={`${barlowCondensed.variable} ${instrumentSerif.variable}`}
+      data-warm={DEFAULT_WARM_VARIANT}
+      suppressHydrationWarning
+    >
       <body className="bg-background font-sans text-foreground antialiased">
+        {/* APERÇU DE LA SURFACE « WARM » — développement et previews Vercel
+            uniquement (`?warm=neutral` / `?warm=cream`). Le script tourne
+            avant tout contenu du corps : aucune bascule visible. En
+            production il n'est pas émis, le paramètre est ignoré. */}
+        {WARM_OVERRIDE_ENABLED ? (
+          <script
+            id="warm-variant-override"
+            dangerouslySetInnerHTML={{ __html: warmOverrideScript() }}
+          />
+        ) : null}
         <I18nProvider initialLocale={locale}>
           <div className="flex min-h-screen flex-col">
             {demoMode ? <DemoBanner /> : null}
