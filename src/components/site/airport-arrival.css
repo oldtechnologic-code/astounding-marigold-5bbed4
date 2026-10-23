@@ -162,9 +162,9 @@
   color: #fff;
   font-family: var(--font-heading);
   font-size: clamp(16px, 4.6vw, 22px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0;
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   text-align: start;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
@@ -347,9 +347,10 @@
   color: #fff;
   font-family: var(--font-hero);
   font-size: clamp(39px, 10vw, 78px);
-  font-weight: 400;
-  line-height: 1.06;
-  letter-spacing: -0.015em;
+  /* H1 de page : 600, l'interlignage et le crénage des jetons de titres. */
+  font-weight: var(--title-weight-hero, 600);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   text-wrap: balance;
 }
 .airport-hero__subtitle {
@@ -468,15 +469,15 @@
   background: var(--arrivee-bg);
   color: var(--color-ink);
 }
-/* Titre : la condensée du H1 de l'accueil (Anton), même échelle. */
+/* Titre : la condensée des H2 de l'accueil, même échelle et même graisse. */
 .airport-process__title.arc-section-title {
   margin-block-start: 16px;
   color: var(--title-on-light);
   font-family: var(--font-hero);
   font-size: var(--fs-h2);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
 }
 [dir="rtl"] .airport-process__title.arc-section-title {
   font-weight: 700;
@@ -526,7 +527,7 @@
   color: var(--color-ink);
   font-family: var(--font-heading);
   font-size: 24px;
-  font-weight: 600;
+  font-weight: var(--title-weight, 500);
   line-height: 1;
 }
 .airport-process__step h3 {
@@ -534,9 +535,9 @@
   color: var(--color-ink);
   font-family: var(--font-heading);
   font-size: 20px;
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.005em;
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
 }
 .airport-process__step p {
   max-width: 300px;
@@ -569,9 +570,9 @@
   color: var(--title-on-light);
   font-family: var(--font-hero);
   font-size: var(--fs-h2);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   text-wrap: balance;
 }
 .airport-meeting__location {
@@ -591,8 +592,9 @@
   border-radius: 12px;
   background: var(--color-ink);
   color: var(--gold-light);
-  font-family: var(--font-display);
+  font-family: var(--font-heading);
   font-size: 27px;
+  font-weight: 600;
 }
 .airport-meeting__airport {
   display: flex;

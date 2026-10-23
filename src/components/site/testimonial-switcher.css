@@ -88,9 +88,9 @@
   position: absolute;
   z-index: 1;
   color: var(--ts-ornament);
-  font-family: var(--font-display, var(--font-sans, inherit));
+  font-family: var(--font-heading, var(--font-sans, inherit));
   font-size: 2.6em;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: var(--tracking-display, 0);
   pointer-events: none;

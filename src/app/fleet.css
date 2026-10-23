@@ -331,10 +331,10 @@
   margin: 0;
   font-family: var(--font-heading, inherit);
   font-size: 1.25rem; /* 20 px */
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-ink);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-light);
 }
 .fleet-card__emblem {
   display: inline-flex;
@@ -416,14 +416,17 @@
 }
 .fleet-card__from,
 .fleet-card__per {
-  color: #646462;
-  font-size: 0.75rem; /* 12 px */
+  /* Libellé du prix : Inter 14 px, encre 62 % — jamais dans la famille
+     de titrage, jamais en gras. */
+  color: var(--text-muted-on-light);
+  font-family: var(--font-sans);
+  font-size: 0.875rem; /* 14 px */
   font-weight: 400;
 }
 .fleet-card__amount {
-  color: var(--color-ink);
+  color: var(--title-on-light);
   font-size: 1.0625rem; /* 17 px */
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.1;
 }
 
@@ -443,15 +446,17 @@
   white-space: nowrap;
 }
 .fleet-price-tag__amount {
+  /* Valeur du prix : Barlow Condensed 500, encre pleine. */
   font-family: var(--font-heading, inherit);
   font-size: 1.5rem; /* 24 px */
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-ink);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-light);
 }
 .fleet-price-tag__per {
-  color: #646462;
+  color: var(--text-muted-on-light);
+  font-family: var(--font-sans);
   font-size: 0.875rem; /* 14 px */
   font-weight: 400;
 }
@@ -495,7 +500,7 @@
   block-size: 15px;
 }
 .fleet-card--grid .fleet-card__amount {
-  font-size: 0.8125rem; /* 13 px */
+  font-size: 0.9375rem; /* 15 px — la valeur reste au-dessus du libellé */
 }
 .fleet-card--grid .fleet-card__from,
 .fleet-card--grid .fleet-card__per {
@@ -589,13 +594,14 @@
 .fleet-card--results .fleet-card__amount {
   font-family: var(--font-heading, inherit);
   font-size: 1.5rem; /* 24 px */
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.05;
-  letter-spacing: var(--tracking-heading);
-  color: var(--color-ink);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-light);
 }
 .fleet-card--results .fleet-card__per {
-  color: #646462;
+  color: var(--text-muted-on-light);
+  font-family: var(--font-sans);
   font-size: 0.875rem; /* 14 px */
   font-weight: 400;
 }
@@ -606,8 +612,8 @@
   line-height: 1.35;
 }
 .fleet-card--results .fleet-card__total-strong {
-  color: var(--color-ink);
-  font-weight: 700;
+  color: var(--title-on-light);
+  font-weight: 500;
 }
 .fleet-card--results .fleet-card__cta.btn-primary {
   inline-size: auto;

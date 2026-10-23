@@ -35,9 +35,9 @@
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__price-row > p { display: flex; align-items: center; gap: 3px; }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__price-row strong {
-    /* Anton n'existe qu'en 400 (font-synthesis-weight: none) :
-       la demande de graisse 700 est retirée — rendu identique. */
-    font-family: var(--font-display); font-size: 22px; font-weight: 400; line-height: 1;
+    /* Prix du visuel 01 : Barlow Condensed 600 (seule famille de titrage,
+       seules graisses 500 / 600 chargées). */
+    font-family: var(--font-heading); font-size: 22px; font-weight: 600; line-height: 1;
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__divider {
     inline-size: 1px; block-size: 18px; background: rgb(255 255 255 / .4); flex: none;

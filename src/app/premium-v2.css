@@ -317,8 +317,9 @@ footer a:hover { color: var(--color-ink); }
   margin: 0; max-inline-size: 100%; text-align: start; text-transform: uppercase;
   /* `--text-display-hero` = l'échelle d'affichage, plancher à 1,28 × --h2-size
      (le H1 reste toujours au moins 1,25 fois plus grand qu'un H2 de section). */
-  font-size: var(--text-display-hero); font-weight: 400; line-height: var(--text-display--line-height);
-  letter-spacing: var(--tracking-display); text-wrap: balance; color: #fff;
+  font-size: var(--text-display-hero); font-weight: var(--title-weight-hero, 600);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0); text-wrap: balance; color: #fff;
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 .hero-slider__lower { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
@@ -349,8 +350,8 @@ footer a:hover { color: var(--color-ink); }
   transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 .hero-slider__link:hover { color: #fff; text-decoration-color: #fff; }
-/* Téléphone : la taille vient de --text-display (36 px à 390 px), Anton étant
-   étroite « LOUEZ SIMPLEMENT. » tient sur une ligne. */
+/* Téléphone : la taille vient de --text-display-hero ; Barlow Condensed 600
+   reste assez étroite pour que le H1 tienne sur trois lignes maximum. */
 
 @media (min-width: 640px) {
   .hero-slider { min-block-size: 580px; }

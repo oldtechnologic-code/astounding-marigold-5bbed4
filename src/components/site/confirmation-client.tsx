@@ -25,7 +25,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full border border-ok-border bg-ok-bg">
             <CircleCheck className="h-8 w-8 text-ok" strokeWidth={2} />
           </div>
-          <h1 className="mt-6 font-display text-page-title font-normal tracking-display text-foreground">
+          <h1 className="mt-6 font-display text-page-title font-semibold tracking-display text-foreground">
             {t.confirmation.title}
           </h1>
           <p className="mx-auto mt-3 max-w-md text-[14.5px] leading-7 text-foreground-soft">{t.confirmation.lead}</p>
@@ -42,7 +42,7 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
 
         {reservation ? (
           <div className="mt-12">
-            <h2 className="font-heading text-[17px] font-medium uppercase tracking-[0.06em] text-foreground/80">
+            <h2 className="font-heading text-[17px] font-medium tracking-heading text-foreground/80">
               {t.confirmation.summary}
             </h2>
             <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />

@@ -28,17 +28,17 @@
 }
 
 /* ---------- Titres ----------
-   La graisse 800 ne reste que sur le H1 (le hero
-   est Anton, qui ne rend que du 400 — synthèse
-   désactivée — donc aucun rendu ne change). Les H2
-   de section portent le style unique
-   `.arc-section-title` (globals.css) ; les H3 de
-   section sont plafonnés par leurs règles propres.
-   Les forcages de crénage / interlignage sont
-   retirés : les règles globales et de section
-   suffisent. */
+   Hiérarchie de graisses ramenée à deux valeurs, les seules chargées :
+   600 pour le H1 (toutes pages), 500 partout ailleurs via
+   `--title-weight` (globals.css). Plus de 700 ni de 800 : la synthèse
+   est désactivée, donc demander une graisse absente ne produirait
+   qu'un rendu aléatoire selon le navigateur.
+   Les H2 de section portent le style unique `.arc-section-title`
+   (globals.css) ; les H3 de section sont plafonnés par leurs règles
+   propres. Aucun forçage de crénage / interlignage ici : les jetons
+   `--title-leading` et `--title-tracking` font foi. */
 h1 {
-  font-weight: 800;
+  font-weight: var(--title-weight-hero, 600);
 }
 
 /* ---------- Boutons ----------
@@ -356,9 +356,9 @@ footer h3 {
     color: #111114;
     font-family: var(--font-heading);
     font-size: 16px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: var(--tracking-heading);
+    font-weight: var(--title-weight, 500);
+    line-height: var(--title-leading, 1.04);
+    letter-spacing: var(--title-tracking, 0);
     overflow-wrap: anywhere;
   }
 

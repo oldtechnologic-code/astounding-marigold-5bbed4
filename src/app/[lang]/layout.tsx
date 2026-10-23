@@ -33,8 +33,9 @@ import "../footer.css";
 // casse normale. Aucune couleur, police ni animation ajoutée.
 import "../virtuo.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
-// Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
-// auto-hébergées par next/font (aucune requête vers Google au runtime).
+// Titres : Barlow Condensed UNIQUEMENT (une seule famille de titrage,
+// graisses 500 et 600 chargées — 500 pour les titres, 600 pour les H1),
+// auto-hébergée par next/font (aucune requête vers Google au runtime).
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
 import "@fontsource/inter/600.css";
@@ -47,7 +48,7 @@ import "@fontsource/tajawal/500.css";
 import "@fontsource/tajawal/700.css";
 import "@fontsource/tajawal/800.css";
 import "@fontsource/tajawal/900.css";
-import { Anton, Barlow_Condensed, Instrument_Serif } from "next/font/google";
+import { Barlow_Condensed, Instrument_Serif } from "next/font/google";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
@@ -62,21 +63,16 @@ import { dictionaries, type Locale } from "@/lib/messages";
 import { LOCALES, isLocale } from "@/lib/i18n-routing";
 import { languageAlternates, OG_LOCALES } from "@/lib/seo";
 
-const anton = Anton({
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-anton",
-});
 const barlowCondensed = Barlow_Condensed({
-  weight: ["300", "500", "600", "700", "800"],
+  // Deux graisses, pas une de plus : 500 (titres) et 600 (H1).
+  weight: ["500", "600"],
   subsets: ["latin"],
   display: "swap",
   variable: "--font-barlow-condensed",
 });
 // Signature du pied de page : Instrument Serif (Google Fonts, gratuite),
-// normale ET italique, en 400. Auto-hébergée par next/font comme Anton et
-// Barlow Condensed — aucune requête vers Google au runtime.
+// normale ET italique, en 400. Auto-hébergée par next/font comme Barlow
+// Condensed — aucune requête vers Google au runtime.
 const instrumentSerif = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
@@ -170,7 +166,7 @@ export default async function RootLayout({ children, params }: { children: React
   const locale = layoutLocale(lang);
   const agency = await getAgencyForLayout();
   return (
-    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${anton.variable} ${barlowCondensed.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
+    <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} className={`${barlowCondensed.variable} ${instrumentSerif.variable}`} suppressHydrationWarning>
       <body className="bg-background font-sans text-foreground antialiased">
         <I18nProvider initialLocale={locale}>
           <div className="flex min-h-screen flex-col">

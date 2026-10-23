@@ -114,8 +114,10 @@
   margin-top: 2px;
   font-family: var(--font-heading);
   font-size: 25px;
-  font-weight: 300;
-  line-height: 1.08;
+  /* Nom de voiture : 500 (jamais 300 — cette graisse n'est plus chargée). */
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   overflow-wrap: anywhere;
 }
 /* Voile de zone (arrière / reflet). */
@@ -257,9 +259,11 @@
 }
 .showroom__unit {
   /* L'unité reste plus petite que le prix et passe en gris atténué :
-     la hiérarchie prix > unité est portée par la taille ET la couleur. */
+     la hiérarchie prix > unité est portée par la taille, la couleur ET
+     la famille (Inter 14 px, encre 62 % — hors famille de titrage). */
+  font-family: var(--font-sans);
   font-size: var(--fs-14);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text-muted-on-light);
 }
 .showroom__cta {

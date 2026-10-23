@@ -105,9 +105,9 @@
   margin: 0;
   font-family: var(--font-heading);
   font-size: 1.25rem; /* 20 px — mesure du bandeau, pas un titre de section */
-  font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: var(--tracking-heading);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   color: var(--title-on-dark);
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   text-wrap: balance;
