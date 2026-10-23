@@ -32,6 +32,11 @@ import "../footer.css";
 // 1 px noir 10 %, aucune ombre), pilules secondaires d'encre et titres en
 // casse normale. Aucune couleur, police ni animation ajoutée.
 import "../virtuo.css";
+// Boutons d'action pleine largeur (« Organiser mon arrivée »,
+// « Découvrir nos véhicules ») — chargé APRÈS virtuo.css, qui fige la
+// pilule à 48 px : mobile 56 px pleine largeur, desktop largeur auto.
+// Aucune couleur, police ni rayon ajoutés ; seule la flèche bouge.
+import "../action-buttons.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Barlow Condensed UNIQUEMENT (une seule famille de titrage,
 // graisses 500 et 600 chargées — 500 pour les titres, 600 pour les H1),
