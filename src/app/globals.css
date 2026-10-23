@@ -159,6 +159,50 @@
 
 
 /* ============================================================
+   SURFACE « WARM » — DEUX PALETTES, UN SEUL JEU DE JETONS
+   ------------------------------------------------------------
+   Les sections marquées `data-surface="warm"` (voir `warm-surface.css`,
+   chargé en dernier par `[lang]/layout.tsx`) peignent leur fond avec
+   `--surface-warm` et le filet de leurs cartes blanches avec
+   `--surface-warm-border`. Ces deux canaux sont la SEULE source de la
+   teinte chaude : aucune valeur littérale ailleurs dans le code.
+
+   LE CHOIX SE FAIT SUR <html data-warm="neutral|cream">
+   (attribut posé par `src/app/[lang]/layout.tsx`, défaut « neutral »).
+   `:root` porte la variante active : si l'attribut manquait, le site
+   resterait juste.
+
+   CHANGER DE VARIANTE : une seule ligne, `DEFAULT_WARM_VARIANT` dans
+   `src/app/[lang]/layout.tsx` (ou `?warm=cream` en développement et
+   sur les previews Vercel). Pour figer la teinte dans le CSS à la
+   place, commenter les deux lignes de la variante A ci-dessous et
+   décommenter celles de B — le bloc `[data-warm="cream"]` plus bas
+   porte les mêmes valeurs et doit rester aligné.
+
+   CONTRASTE : `--text-muted-on-light` (le gris des textes secondaires)
+   composé sur les deux fonds donne 5,51:1 — AA confortable (>= 4,5:1).
+   Vérifié par `node scripts/check-contrast.mjs`.
+   ============================================================ */
+:root,
+[data-warm="neutral"] {
+  /* --- VARIANTE A — GRIS NEUTRE (ACTIVE PAR DÉFAUT) --- */
+  --surface-warm: 0 0% 96%;
+  --surface-warm-border: 0 0% 90%;
+
+  /* --- VARIANTE B — CRÈME — prête à être échangée avec A : ---
+  --surface-warm: 40 20% 96%;
+  --surface-warm-border: 40 15% 89%;
+  */
+}
+
+/* --- VARIANTE B — CRÈME (activée par <html data-warm="cream">) --- */
+[data-warm="cream"] {
+  --surface-warm: 40 20% 96%;
+  --surface-warm-border: 40 15% 89%;
+}
+
+
+/* ============================================================
    Ahmed Red Cars — Design System « Showroom »
    ------------------------------------------------------------
    Le smartphone est la cible primaire (320 / 360 / 390 / 430).
@@ -508,6 +552,11 @@
    ------------------------------------------------------------------ */
 @theme inline {
   --color-surface-dark: hsl(var(--surface-dark));
+  /* Surface « warm » : `bg-surface-warm` / `border-surface-warm-border`
+     pointent sur les canaux choisis par `data-warm` (globals.css, plus
+     haut). Aucune valeur en dur dans les composants. */
+  --color-surface-warm: hsl(var(--surface-warm));
+  --color-surface-warm-border: hsl(var(--surface-warm-border));
   --color-accent-gold: hsl(var(--accent));
   --color-accent-gold-dark: hsl(var(--accent-dark));
   --color-status-rental: hsl(var(--status-rental));

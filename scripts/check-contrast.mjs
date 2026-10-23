@@ -43,6 +43,14 @@ const TOKENS = {
   surface: "#ffffff",
   "surface-muted": "#f5f5f5",
   "warm-white": "#fafafa",
+
+  // Surface « warm » (globals.css : --surface-warm / --surface-warm-border).
+  // Variante A — neutre : 0 0% 96% / 0 0% 90%
+  "surface-warm-neutral": "#f5f5f5",
+  "surface-warm-border-neutral": "#e6e6e6",
+  // Variante B — crème : 40 20% 96% / 40 15% 89%
+  "surface-warm-cream": "#f7f5f3",
+  "surface-warm-border-cream": "#e7e4df",
   stage: "#efefef", // fond showroom + widget de réservation (booking-onboarding.css)
 
   // Fonds d'encre — en-tête et bannière uniquement
@@ -151,6 +159,25 @@ const PAIRS = [
   ["foreground-soft", "surface-muted", 4.5, "texte secondaire sur pastille"],
   ["foreground-faint", "surface-muted", 4.5, "mention sur pastille"],
   ["foreground", "warm-white", 4.5, "texte sur encart gris"],
+
+  // ------------------------------------------------------------------
+  // SURFACE « WARM » — les deux variantes (neutral / crème) doivent tenir
+  // AA pour le texte secondaire ET le texte courant. Le rouge de marque
+  // pur (#E01E2D) tombe à 4,38:1 sur la variante neutre : sur une surface
+  // warm, le petit texte rouge passe par --brand-red-strong (6,27:1).
+  // Le filet --surface-warm-border (1,25:1 sur le blanc de carte, 1,14:1
+  // / 1,17:1 sur les fonds) est DÉCORATIF : c'est l'ombre qui porte la
+  // distinction de la carte, il n'est donc pas soumis au seuil 3:1.
+  ["text-muted-on-light", "surface-warm-neutral", 4.5, "texte secondaire (text-muted) sur warm neutre"],
+  ["text-muted-on-light", "surface-warm-cream", 4.5, "texte secondaire (text-muted) sur warm crème"],
+  ["foreground-soft", "surface-warm-neutral", 4.5, "sous-titre sur warm neutre"],
+  ["foreground-soft", "surface-warm-cream", 4.5, "sous-titre sur warm crème"],
+  ["foreground", "surface-warm-neutral", 4.5, "texte courant sur warm neutre"],
+  ["foreground", "surface-warm-cream", 4.5, "texte courant sur warm crème"],
+  ["text-strong", "surface-warm-neutral", 4.5, "titre sur warm neutre"],
+  ["text-strong", "surface-warm-cream", 4.5, "titre sur warm crème"],
+  ["brand-red-strong", "surface-warm-neutral", 4.5, "petit texte rouge sur warm neutre"],
+  ["brand-red-strong", "surface-warm-cream", 4.5, "petit texte rouge sur warm crème"],
   ["foreground-soft", "stage", 4.5, "texte secondaire sur fond showroom / widget (#efefef)"],
 
   // Ivoire sur encre
