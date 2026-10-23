@@ -37,6 +37,8 @@ import "../virtuo.css";
 // pilule à 48 px : mobile 56 px pleine largeur, desktop largeur auto.
 // Aucune couleur, police ni rayon ajoutés ; seule la flèche bouge.
 import "../action-buttons.css";
+// Hiérarchie de surfaces claires : tokens et états des cartes/formulaires.
+import "../white-surface-system.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Barlow Condensed UNIQUEMENT (une seule famille de titrage,
 // graisses 500 et 600 chargées — 500 pour les titres, 600 pour les H1),
