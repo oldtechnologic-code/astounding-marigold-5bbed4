@@ -161,7 +161,7 @@ export function FleetVehicleCard({
               {pricing?.total != null && pricing.days != null && (
                 <p className="fleet-card__total tnum">
                   <span>{formatPlural(pricing.days, locale, t.booking.durationDays)}</span>
-                  <span className="mx-1.5 text-[#a3a39e]" aria-hidden="true">·</span>
+                  <span className="mx-1.5 text-[hsl(var(--grey-63))]" aria-hidden="true">·</span>
                   <strong className="fleet-card__total-strong">
                     {fill(t.booking.cardTotalTTC, { amount: formatMAD(pricing.total, locale) })}
                   </strong>

@@ -4,18 +4,18 @@
    Fond noir profond uniforme, logo de l'en-tête à taille mesurée,
    liens gris clair, pilule blanche pour « Réserver », pilule à
    filet blanc pour WhatsApp, filets horizontaux de séparation.
-   Plus de beige, plus de #141414, plus de nom géant en lettres
+   Plus de beige, plus de --ink-deep, plus de nom géant en lettres
    creuses. L'or ne sert qu'à un filet de 20 px (accent, jamais
    en grande surface).
    ============================================================ */
 
 .arcf {
-  --arcf-bg: #0a0a0a;
-  --arcf-line: rgba(255, 255, 255, 0.08);
-  --arcf-title: rgba(255, 255, 255, 0.5);
-  --arcf-link: rgba(255, 255, 255, 0.7);
-  --arcf-link-strong: #ffffff;
-  --arcf-muted: rgba(255, 255, 255, 0.55);
+  --arcf-bg: hsl(var(--neutral-4));
+  --arcf-line: hsl(var(--neutral-100) / 0.08);
+  --arcf-title: hsl(var(--neutral-100) / 0.5);
+  --arcf-link: hsl(var(--neutral-100) / 0.7);
+  --arcf-link-strong: hsl(var(--neutral-100));
+  --arcf-muted: hsl(var(--neutral-100) / 0.55);
   --arcf-gold: var(--btn-gold-from);
   --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -24,7 +24,7 @@
   box-shadow: none;
   padding: 40px 20px 28px;
   background: var(--arcf-bg);
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
 }
 
 .arcf__inner {
@@ -140,12 +140,12 @@
   font-weight: 600;
 }
 .arcf__pill--solid:hover {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
   background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
   );
   background-image: linear-gradient(
     180deg,
@@ -212,7 +212,7 @@
 }
 
 .arcf a:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.85);
+  outline: 2px solid hsl(var(--neutral-100) / 0.85);
   outline-offset: 3px;
   border-radius: 4px;
 }

@@ -2,16 +2,16 @@
    Chargé après les styles de pages pour neutraliser les habillages historiques,
    sans toucher aux surfaces d'encre, à la navigation ou aux photos. */
 :root {
-  --ink: #0A0A0A;
-  --ink-3: rgba(10,10,10,.03);
-  --line-1: rgba(10,10,10,.08);
-  --line-2: rgba(10,10,10,.10);
-  --line-3: rgba(10,10,10,.16);
-  --text-1: #0A0A0A;
-  --text-2: rgba(10,10,10,.62);
-  --shadow-hover: 0 1px 2px rgba(10,10,10,.06);
-  --gold-tint: rgba(188,144,56,.10);
-  --gold-line: rgba(188,144,56,.50);
+  --ink: hsl(var(--neutral-4));
+  --ink-3: hsl(var(--neutral-4) / .03);
+  --line-1: hsl(var(--neutral-4) / .08);
+  --line-2: hsl(var(--neutral-4) / .10);
+  --line-3: hsl(var(--neutral-4) / .16);
+  --text-1: hsl(var(--neutral-4));
+  --text-2: hsl(var(--neutral-4) / .62);
+  --shadow-hover: 0 1px 2px hsl(var(--neutral-4) / .06);
+  --gold-tint: hsl(var(--gold-cta-to) / .10);
+  --gold-line: hsl(var(--gold-cta-to) / .50);
 }
 
 /* Surfaces de formulaire : champs, pastilles inactives et replis d'image. */
@@ -58,7 +58,7 @@
   box-shadow: none;
 }
 :is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card) {
-  background-color: #fff;
+  background-color: hsl(var(--neutral-100));
   border: 1px solid var(--line-2);
   box-shadow: none;
 }
@@ -78,6 +78,6 @@
 .fleet-tools hr { border-color: var(--line-1); }
 
 /* La scène showroom est une section claire ; les panneaux photographiques eux-mêmes sont préservés. */
-.showroom { background-color: #fff; }
+.showroom { background-color: hsl(var(--neutral-100)); }
 .showroom__intro :is(p, small) { color: var(--text-2); }
 .showroom__intro :is(h1, h2, h3) { color: var(--text-1); }

@@ -12,7 +12,7 @@
 }
 
 @media (max-width: 639px) {
-  .rental-hero--slide1 .rental-hero__whatsapp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .rental-hero--slide1 .rental-hero__whatsapp:focus-visible { outline: 2px solid hsl(var(--neutral-100)); outline-offset: 2px; }
 
   /* Compact text, details and button spacing belong to Genesis slide 1. */
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__title { letter-spacing: 0; }
@@ -23,7 +23,7 @@
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__details {
     display: flex; flex-direction: column; justify-content: space-between;
-    block-size: 43.5px; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .6);
+    block-size: 43.5px; color: hsl(var(--neutral-100)); text-shadow: 0 1px 8px hsl(var(--neutral-0) / .6);
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__details p { margin: 0; }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__location {
@@ -40,7 +40,7 @@
     font-family: var(--font-heading); font-size: 22px; font-weight: 600; line-height: 1;
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__divider {
-    inline-size: 1px; block-size: 18px; background: rgb(255 255 255 / .4); flex: none;
+    inline-size: 1px; block-size: 18px; background: hsl(var(--neutral-100) / .4); flex: none;
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__no-card { display: flex; align-items: center; gap: 4px; }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__actions { flex-wrap: nowrap; gap: 18px; }
@@ -59,22 +59,22 @@
   /* Genesis slide 1: preserve its approved mobile veil and contrast. */
   .hero-slider[data-first-slide="true"] .hero-s1__shade {
     background:
-      linear-gradient(to bottom, rgb(11 11 12 / .55) 0%, rgb(11 11 12 / .55) 14%, rgb(11 11 12 / .45) 26%, rgb(11 11 12 / 0) 40%),
-      linear-gradient(to top, rgb(26 11 13 / .88) 0%, rgb(20 10 12 / .62) 14%, rgb(20 10 12 / 0) 38%),
-      radial-gradient(90% 34% at 92% 100%, rgb(20 10 12 / .42) 0%, rgb(20 10 12 / 0) 72%);
+      linear-gradient(to bottom, hsl(var(--scrim-ink) / .55) 0%, hsl(var(--scrim-ink) / .55) 14%, hsl(var(--scrim-ink) / .45) 26%, transparent 40%),
+      linear-gradient(to top, hsl(var(--scrim-red) / .88) 0%, hsl(var(--scrim-red-deep) / .62) 14%, transparent 38%),
+      radial-gradient(90% 34% at 92% 100%, hsl(var(--scrim-red-deep) / .42) 0%, transparent 72%);
   }
   [dir="rtl"] .hero-slider[data-first-slide="true"] .hero-s1__shade {
     background:
-      linear-gradient(to bottom, rgb(11 11 12 / .55) 0%, rgb(11 11 12 / .55) 14%, rgb(11 11 12 / .45) 26%, rgb(11 11 12 / 0) 40%),
-      linear-gradient(to top, rgb(26 11 13 / .88) 0%, rgb(20 10 12 / .62) 14%, rgb(20 10 12 / 0) 38%),
-      radial-gradient(90% 34% at 8% 100%, rgb(20 10 12 / .42) 0%, rgb(20 10 12 / 0) 72%);
+      linear-gradient(to bottom, hsl(var(--scrim-ink) / .55) 0%, hsl(var(--scrim-ink) / .55) 14%, hsl(var(--scrim-ink) / .45) 26%, transparent 40%),
+      linear-gradient(to top, hsl(var(--scrim-red) / .88) 0%, hsl(var(--scrim-red-deep) / .62) 14%, transparent 38%),
+      radial-gradient(90% 34% at 8% 100%, hsl(var(--scrim-red-deep) / .42) 0%, transparent 72%);
   }
   /* Contrast treatments are explicitly limited to slide 1 on mobile. */
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__title {
-    text-shadow: 0 2px 14px rgb(0 0 0 / .45), 0 1px 4px rgb(0 0 0 / .65);
+    text-shadow: 0 2px 14px hsl(var(--neutral-0) / .45), 0 1px 4px hsl(var(--neutral-0) / .65);
   }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__accent {
-    text-shadow: 0 1px 3px rgb(0 0 0 / .85), 0 2px 10px rgb(0 0 0 / .6), 0 2px 14px rgb(0 0 0 / .38);
+    text-shadow: 0 1px 3px hsl(var(--neutral-0) / .85), 0 2px 10px hsl(var(--neutral-0) / .6), 0 2px 14px hsl(var(--neutral-0) / .38);
   }
 }
 
@@ -181,7 +181,7 @@
   block-size: 6px;
   border-radius: 999px;
   overflow: hidden;
-  background: rgb(255 255 255 / 0.4);
+  background: hsl(var(--neutral-100) / 0.4);
   transition:
     inline-size 300ms cubic-bezier(.22, 1, 0.36, 1),
     background-color 300ms ease,
@@ -189,8 +189,8 @@
 }
 .hero-pill[data-active="true"] .hero-pill__track {
   inline-size: 32px;
-  background: rgb(255 255 255 / 0.25);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
+  background: hsl(var(--neutral-100) / 0.25);
+  box-shadow: 0 1px 4px hsl(var(--neutral-0) / 0.25);
 }
 /* Remplissage doré : progresse avec l'autoplay via la variable
    `--hero-pill-progress` (0 → 1) posée par la boucle requestAnimationFrame
@@ -222,7 +222,7 @@
   }
 }
 .hero-pill:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 2px;
   border-radius: 999px;
 }

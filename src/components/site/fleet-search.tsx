@@ -604,7 +604,7 @@ export function FleetSearchForm() {
 
   return (
     <div className="booking-onboarding" dir={locale === "ar" ? "rtl" : "ltr"}>
-      {/* Progression — « Étape X sur 3 » + barre de 3 px (fond #ECECEC,
+      {/* Progression — « Étape X sur 3 » + barre de 3 px (fond --neutral-93,
           remplissage accent). Remplace les ronds numérotés. */}
       <div className="booking-onboarding__progress">
         <p className="booking-onboarding__progress-label">
@@ -1034,7 +1034,7 @@ function ResultsSkeleton() {
       </p>
       <div className="booking-results__grid">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="overflow-hidden rounded-[20px] border border-black/[0.06] bg-[#ffffff]">
+          <div key={i} className="overflow-hidden rounded-[20px] border border-black/[0.06] bg-surface">
             <div className="skeleton aspect-[16/10] w-full" />
             <div className="space-y-2.5 p-3.5">
               <div className="skeleton h-3.5 w-3/5 rounded-md" />

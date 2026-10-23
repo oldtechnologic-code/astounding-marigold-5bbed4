@@ -119,7 +119,7 @@ export function ProQuoteForm({ onSent }: { onSent?: (company: string) => void } 
     return (
       <div
         role="status"
-        className="flex flex-col items-center border border-[#2A2A2D] bg-[#161617] px-6 py-12 text-center"
+        className="flex flex-col items-center border border-[hsl(var(--neutral-15))] bg-[hsl(var(--neutral-9))] px-6 py-12 text-center"
       >
         <CircleCheck className="h-10 w-10 text-gold" strokeWidth={1.8} />
         <h3 className="mt-4 font-heading text-lg font-medium tracking-heading text-white">

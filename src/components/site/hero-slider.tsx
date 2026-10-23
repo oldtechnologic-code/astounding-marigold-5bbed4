@@ -315,7 +315,7 @@ export function HeroSlider() {
   return (
     <section
       ref={heroRef}
-      className="hero-slider relative isolate overflow-hidden bg-[#1a1416] text-white"
+      className="hero-slider relative isolate overflow-hidden bg-[hsl(var(--ink-photo))] text-white"
       role="region"
       aria-roledescription={t.a11y.carousel}
       aria-label={t.a11y.heroImages}

@@ -10,7 +10,7 @@
   --sr-btn: 52px;
   --sr-ease: cubic-bezier(0.35, 0.7, 0.2, 1);
   position: relative;
-  background: #efefef;
+  background: hsl(var(--neutral-94));
   padding-block: clamp(56px, 9vw, 96px);
   color: var(--title-on-light);
   /* Les panneaux inclinés débordent latéralement : contenus ici, sans
@@ -72,8 +72,8 @@
   pointer-events: none;
   user-select: none;
   will-change: transform;
-  background: #1a1a1a;
-  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.45);
+  background: hsl(var(--ink-soft));
+  box-shadow: 0 18px 40px -20px hsl(var(--neutral-0) / 0.45);
   transition:
     transform 900ms var(--sr-ease),
     opacity 500ms ease;
@@ -91,7 +91,7 @@
   position: absolute;
   inset: 42% 0 0 0;
   z-index: 1;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+  background: linear-gradient(to top, hsl(var(--neutral-0) / 0.8), transparent);
 }
 .showroom__label {
   position: absolute;
@@ -100,7 +100,7 @@
   z-index: 2;
   display: flex;
   flex-direction: column;
-  color: #fff;
+  color: hsl(var(--neutral-100));
   text-align: start; /* en bas à gauche — à droite en RTL */
 }
 .showroom__brand {
@@ -146,7 +146,7 @@
   height: 28px;
   margin-left: -130px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.2);
+  background: hsl(var(--neutral-0) / 0.2);
   filter: blur(14px);
   pointer-events: none;
 }
@@ -242,7 +242,7 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 1.25;
-  color: #0a0a0a;
+  color: hsl(var(--neutral-4));
 }
 .showroom__specs {
   margin-top: 4px;
@@ -287,12 +287,12 @@
   transition: background-color 200ms ease, background-image 200ms ease;
 }
 .showroom__cta:hover {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
   background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
   );
   background-image: linear-gradient(
     180deg,

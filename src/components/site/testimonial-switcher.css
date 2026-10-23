@@ -7,12 +7,12 @@
 .testimonial-switcher {
   --ts-q: var(--fs-16, 1rem);
   --ts-n: var(--fs-12, 0.75rem);
-  --ts-card: #161616;
-  --ts-ornament: #2e2e2e;
-  --ts-pill-ink: #302e2c;
+  --ts-card: hsl(var(--neutral-9));
+  --ts-ornament: hsl(var(--grey-18));
+  --ts-pill-ink: hsl(var(--grey-18));
 
   inline-size: 100%;
-  color: var(--text-strong-on-dark, #fff);
+  color: var(--text-strong-on-dark, hsl(var(--neutral-100)));
 }
 
 .testimonial-switcher__card {
@@ -48,7 +48,7 @@
   inset-inline: 0;
   inline-size: 100%;
   margin: 0;
-  color: var(--text-strong-on-dark, #fff);
+  color: var(--text-strong-on-dark, hsl(var(--neutral-100)));
   font-family: var(--font-sans, inherit);
   font-size: var(--ts-q);
   font-weight: 400;
@@ -129,7 +129,7 @@
   align-items: center;
   justify-content: center;
   margin: 0;
-  color: var(--text-muted-on-dark, #969696);
+  color: var(--text-muted-on-dark, hsl(var(--neutral-59)));
   font-family: var(--font-sans, inherit);
   font-size: max(var(--fs-12, 0.75rem), 0.55em);
   font-weight: 400;
@@ -195,12 +195,12 @@
   max-inline-size: 100%;
   padding-block: 0.25em;
   padding-inline: 0.25em 1.15em;
-  background: #fff;
+  background: hsl(var(--neutral-100));
   color: var(--ts-pill-ink);
 }
 
 .testimonial-switcher__avatar:focus-visible {
-  outline: 2px solid var(--text-strong-on-dark, #fff);
+  outline: 2px solid var(--text-strong-on-dark, hsl(var(--neutral-100)));
   outline-offset: 3px;
 }
 
@@ -216,7 +216,7 @@
 .testimonial-switcher__person {
   inline-size: 1.7em;
   block-size: 1.7em;
-  color: #fff;
+  color: hsl(var(--neutral-100));
 }
 
 .testimonial-switcher__name {

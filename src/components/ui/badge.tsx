@@ -12,7 +12,7 @@ const tones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-foreground-soft border-border-strong/60",
   success: "bg-ok-bg text-ok border-ok-border", // « Disponible » : vert discret
   info: "bg-info-bg text-info border-info-border",
-  violet: "bg-[#efeff6] text-[#54508a] border-[#dddae9]",
+  violet: "bg-[hsl(var(--slate-95))] text-[hsl(var(--violet))] border-[hsl(var(--slate-88))]",
   amber: "bg-amber-bg text-amber border-amber-border",
   danger: "bg-danger-bg text-danger border-danger-border",
   accent: "bg-brand-red-soft text-brand-red-strong border-brand-red/20",
@@ -28,7 +28,7 @@ const dots: Record<Tone, string> = {
   neutral: "bg-foreground-faint",
   success: "bg-ok",
   info: "bg-info",
-  violet: "bg-[#54508a]",
+  violet: "bg-[hsl(var(--violet))]",
   amber: "bg-amber",
   danger: "bg-danger",
   accent: "bg-brand-red",

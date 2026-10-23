@@ -30,19 +30,19 @@
 }
 
 .reservation-widget {
-  --booking-ink: var(--color-ink);        /* #0A0A0A — le noir de la charte */
+  --booking-ink: var(--color-ink);        /* --neutral-4 — le noir de la charte */
   --booking-accent: var(--brand-red);     /* rouge unique de marque */
-  --booking-border: #d5d7db;
+  --booking-border: hsl(var(--grey-cool-84));
   --booking-muted: var(--text-muted-on-light);
   /* Gris secondaire de référence du site (globals.css) : 5,16:1 sur le
-     gris clair du widget (#efefef, et ~5,0:1 sur --color-surface-muted
-     #f5f5f5), 5,93:1 sur blanc — AA sur les deux. */
+     gris clair du widget (--neutral-94, et ~5,0:1 sur --color-surface-muted
+     --neutral-96), 5,93:1 sur blanc — AA sur les deux. */
   --booking-secondary: var(--text-muted-on-light);
   --booking-field: var(--color-surface-muted); /* gris très clair des blocs */
   /* « Gris clair » de la charte pour les filets : c'est le gris du
-     séparateur pointillé (#d4d4d8), réutilisé pour le trait de
+     séparateur pointillé (--grey-cool-84), réutilisé pour le trait de
      l'en-tête et les traits de liaison de l'indicateur d'étapes. */
-  --booking-rule: #d4d4d8;
+  --booking-rule: hsl(var(--grey-cool-84));
   max-inline-size: 820px;
   margin-inline: auto;
   /* Feuille claire de la section (le gris clair déjà utilisé sur le
@@ -123,13 +123,13 @@
   height: 7px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #22c55e;
-  box-shadow: 0 0 0 3px rgba(34, 197, 94, .25);
+  background: hsl(var(--green));
+  box-shadow: 0 0 0 3px hsl(var(--green) / .25);
   animation: reservation-live-pulse 2.4s ease-in-out infinite;
 }
 @keyframes reservation-live-pulse {
-  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, .25); }
-  50% { box-shadow: 0 0 0 5px rgba(34, 197, 94, .12); }
+  0%, 100% { box-shadow: 0 0 0 3px hsl(var(--green) / .25); }
+  50% { box-shadow: 0 0 0 5px hsl(var(--green) / .12); }
 }
 @media (prefers-reduced-motion: reduce) {
   .reservation-widget__live > span { animation: none; }
@@ -142,13 +142,13 @@
 .booking-onboarding__ticket {
   margin: 14px 14px 0;
   background: transparent;
-  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, .08));
+  filter: drop-shadow(0 10px 30px hsl(var(--neutral-0) / .08));
 }
 
 .booking-onboarding__form {
   --booking-form-px: 18px;
   padding: 18px var(--booking-form-px);
-  background: #fff;
+  background: hsl(var(--neutral-100));
   border-radius: 28px;
   /* La zone résultats (bas de carte) épouse les coins arrondis. */
   overflow: hidden;
@@ -267,11 +267,11 @@
 /* Ouvert / invalide : le filet se pose sur le bloc gris (pas de bord
    blanc parasite — les encoches du ticket n'ont pas de bordure non plus). */
 .booking-location:has(.booking-location__trigger[aria-expanded="true"]) {
-  background: #fff;
+  background: hsl(var(--neutral-100));
   box-shadow: inset 0 0 0 1.5px var(--booking-ink);
 }
 .booking-location:has(.booking-location__trigger[aria-invalid="true"]) {
-  background: #fff;
+  background: hsl(var(--neutral-100));
   box-shadow: inset 0 0 0 1.5px var(--color-danger);
 }
 /* Libellé et valeur alignés sur la même colonne, à droite de l'icône. */
@@ -320,10 +320,10 @@
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 3px solid #fff;
+  border: 3px solid hsl(var(--neutral-100));
   border-radius: 50%;
   background: var(--booking-ink);
-  color: #fff;
+  color: hsl(var(--neutral-100));
   cursor: pointer;
   transition: transform 120ms ease, background-color 150ms ease;
 }
@@ -372,7 +372,7 @@
   white-space: nowrap;
 }
 /* Pastille de caractéristique, même surface que les facettes de la
-   flotte : gris #F0F0F0, texte encre 70 % ; retenue = encre, texte blanc. */
+   flotte : gris --neutral-94, texte encre 70 % ; retenue = encre, texte blanc. */
 .booking-onboarding__chip {
   display: inline-flex;
   align-items: center;
@@ -453,9 +453,9 @@
    ÉTAPE 3 — récapitulatif : bloc noir (mêmes couleurs de la
    charte), rayon 20 px comme les blocs de champs.
    ------------------------------------------------------------ */
-.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: 20px; background: var(--booking-ink); color: #fff; }
+.booking-onboarding__summary { display: grid; gap: 23px; margin: 0; padding: 22px 20px; border-radius: 20px; background: var(--booking-ink); color: hsl(var(--neutral-100)); }
 .booking-onboarding__stop { display: flex; gap: 12px; align-items: baseline; }
-.booking-onboarding__dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+.booking-onboarding__dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: hsl(var(--neutral-100)); }
 .booking-onboarding__stop:last-child .booking-onboarding__dot { background: var(--brand-red); }
 .booking-onboarding__stop dt { flex-shrink: 0; }
 .booking-onboarding__stop dd { margin: 0; min-width: 0; }
@@ -547,8 +547,8 @@
   box-shadow: none;
 }
 @media (hover: hover) {
-  .booking-onboarding__chip:not(:disabled):hover { background: #f0f1f3; border-color: #0b0b0c; }
-  .booking-onboarding__chip[aria-checked="true"]:hover { background: var(--color-ink-hover); color: #fff; }
+  .booking-onboarding__chip:not(:disabled):hover { background: hsl(var(--slate-95)); border-color: hsl(var(--scrim-ink)); }
+  .booking-onboarding__chip[aria-checked="true"]:hover { background: var(--color-ink-hover); color: hsl(var(--neutral-100)); }
   .booking-onboarding .btn-secondary:not(:disabled):hover {
     background: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
     background: hsl(from var(--btn-dark-bg) h s calc(l + 8));
@@ -597,12 +597,12 @@
 .booking-location__menu,
 .booking-location-sheet {
   --bk-accent: var(--brand-red);
-  --bk-on-accent: #FFFFFF;
-  --bk-card: #FFFFFF;
-  --bk-line: #E2E2E2;
-  --bk-track: #ECECEC;
-  --bk-label: #8A8A8A;
-  --bk-ink: #0A0A0A;
+  --bk-on-accent: hsl(var(--neutral-100));
+  --bk-card: hsl(var(--neutral-100));
+  --bk-line: hsl(var(--neutral-89));
+  --bk-track: hsl(var(--neutral-93));
+  --bk-label: hsl(var(--neutral-54));
+  --bk-ink: hsl(var(--neutral-4));
   --bk-radius-card: 20px;
   --bk-radius-field: 12px;
   --bk-pad: 20px;
@@ -618,7 +618,7 @@
   border-radius: var(--bk-radius-card);
   /* Ombre NEUTRE : aucune teinte dorée, aucun halo — juste la carte
      qui se détache du fond (même profondeur sur toutes les étapes). */
-  box-shadow: 0 16px 40px rgba(0, 0, 0, .14), 0 2px 6px rgba(0, 0, 0, .06);
+  box-shadow: 0 16px 40px hsl(var(--neutral-0) / .14), 0 2px 6px hsl(var(--neutral-0) / .06);
   padding: var(--bk-pad);
   overflow: visible;
   /* Une seule famille, poids 400 / 500. */
@@ -647,9 +647,9 @@
     color-mix(in srgb, var(--gold-line) 20%, transparent) 50%,
     transparent 100%
   );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(hsl(var(--neutral-100)) 0 0) content-box, linear-gradient(hsl(var(--neutral-100)) 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(hsl(var(--neutral-100)) 0 0) content-box, linear-gradient(hsl(var(--neutral-100)) 0 0);
   mask-composite: exclude;
   pointer-events: none;
 }
@@ -828,12 +828,12 @@
   box-shadow: none;
 }
 .booking-onboarding__actions .btn-primary:not(:disabled):hover {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
   background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
   );
   background-image: linear-gradient(
     180deg,
@@ -976,14 +976,14 @@
   font-size: 14px;
   font-weight: 500;
   line-height: 1.25;
-  color: #646462;
+  color: hsl(var(--neutral-39));
 }
 
 .booking-summary-card {
   padding: 14px;
-  border: 1px solid #e5e5e5;
+  border: 1px solid hsl(var(--neutral-90));
   border-radius: 16px;
-  background: #ffffff;
+  background: hsl(var(--neutral-100));
 }
 .booking-summary-card__row {
   display: flex;
@@ -1015,7 +1015,7 @@
   padding: 2px 8px;
   border-radius: 999px;
   background: var(--color-ink);
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
   font-size: 12px;
   font-weight: 500;
   line-height: 1.3;
@@ -1038,7 +1038,7 @@
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.3;
-  color: #646462;
+  color: hsl(var(--neutral-39));
   /* Le récap entre désormais ENTIREMENT dans le filet doré (plus de
      marge négative : 44 px de largeur en moins sur petit écran) : la
      ligne dépose/retour se replie sur 2 lignes plutôt que de masquer
@@ -1073,9 +1073,9 @@
   min-block-size: 44px;
   padding-inline: 10px 8px;
   border-radius: 12px;
-  border: 1px solid #e5e5e5;
-  background-color: #ffffff;
-  color: var(--bk-ink, #0a0a0a);
+  border: 1px solid hsl(var(--neutral-90));
+  background-color: hsl(var(--neutral-100));
+  color: var(--bk-ink, hsl(var(--neutral-4)));
   font-size: 15px;
   font-weight: 400;
   line-height: 1.2;
@@ -1088,7 +1088,7 @@
 .booking-filters-row__chevron {
   flex: none;
   display: inline-flex;
-  color: var(--bk-label, #8a8a8a);
+  color: var(--bk-label, hsl(var(--neutral-54)));
 }
 .booking-filters-row__chevron {
   margin-inline-start: auto;
@@ -1103,13 +1103,13 @@
   text-overflow: ellipsis;
 }
 .booking-filters-row__select:focus-visible {
-  outline: 2px solid var(--bk-ink, #0a0a0a);
+  outline: 2px solid var(--bk-ink, hsl(var(--neutral-4)));
   outline-offset: 2px;
 }
 @media (hover: hover) and (pointer: fine) {
   .booking-filters-row__select:hover {
-    border-color: #cfcfcf;
-    background-color: #fafafa;
+    border-color: hsl(var(--grey-81));
+    background-color: hsl(var(--neutral-98));
   }
 }
 
@@ -1127,24 +1127,24 @@
   min-inline-size: 100%;
   max-block-size: min(240px, 50vh);
   overflow-y: auto;
-  border: 1px solid var(--bk-line, #e2e2e2);
+  border: 1px solid var(--bk-line, hsl(var(--neutral-89)));
   border-radius: 12px;
-  background: #ffffff;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  background: hsl(var(--neutral-100));
+  box-shadow: 0 12px 32px hsl(var(--neutral-0) / 0.14);
 }
 .booking-filters-row__menu--start { inset-inline-start: 0; }
 .booking-filters-row__menu--end { inset-inline-end: 0; }
 .booking-filters-row__option {
   padding: 7px 10px;
   border-radius: 8px;
-  color: var(--bk-ink, #0a0a0a);
+  color: var(--bk-ink, hsl(var(--neutral-4)));
   font-size: 13px;
   line-height: 1.3;
   white-space: nowrap;
   cursor: pointer;
 }
 .booking-filters-row__option.is-active {
-  background: var(--color-surface-muted, #f2f2f2);
+  background: var(--color-surface-muted, hsl(var(--neutral-94)));
 }
 .booking-filters-row__option[aria-selected="true"] {
   font-weight: 500;
@@ -1190,7 +1190,7 @@
 /* Clavier uniquement : anneau fin encre. */
 .booking-location:has(.booking-location__trigger:focus-visible) .booking-location__field {
   border-color: var(--bk-ink);
-  box-shadow: 0 0 0 2px rgba(10, 10, 10, 0.16);
+  box-shadow: 0 0 0 2px hsl(var(--neutral-4) / 0.16);
 }
 /* Icône : plus de rouge dans le widget. */
 .booking-location__trigger:focus-visible { outline: none; }
@@ -1260,7 +1260,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.booking-location__option[data-active="true"] { background: #F6F6F6; }
+.booking-location__option[data-active="true"] { background: hsl(var(--neutral-96)); }
 /* Ligne choisie : teinte légère rouge de marque, texte encre 500, coche rouge à droite. */
 .booking-location__option[aria-selected="true"] {
   background: var(--brand-red-soft);
@@ -1294,7 +1294,7 @@
 .booking-location-layer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.4);
+  background: hsl(var(--neutral-0) / 0.4);
   opacity: 0;
   transition: opacity 200ms ease;
   touch-action: none;
@@ -1326,7 +1326,7 @@
   block-size: 4px;
   margin: 8px auto 4px;
   border-radius: 999px;
-  background: #D4D4D8;
+  background: hsl(var(--grey-cool-84));
   flex: 0 0 auto;
 }
 .booking-location-sheet__head {
@@ -1359,7 +1359,7 @@
   color: var(--bk-ink);
   cursor: pointer;
 }
-.booking-location-sheet__close:hover { background: #F4F4F4; }
+.booking-location-sheet__close:hover { background: hsl(var(--neutral-96)); }
 .booking-location-sheet__close:focus-visible {
   outline: 2px solid var(--bk-accent);
   outline-offset: 2px;

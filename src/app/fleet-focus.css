@@ -189,10 +189,10 @@
   flex-direction: column;
   inline-size: var(--fleet-slide-w);
   scroll-snap-align: start;
-  background: #ffffff;
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  background: hsl(var(--neutral-100));
+  border: 1px solid hsl(var(--neutral-0) / 0.06);
   border-radius: var(--radius-card);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 30px hsl(var(--neutral-0) / 0.08);
   overflow: hidden;
 }
 
@@ -204,7 +204,7 @@
   inline-size: 100%;
   aspect-ratio: 5 / 4;
   overflow: hidden;
-  background: #101014;
+  background: hsl(var(--surface-graphite));
 }
 .fleet-slide__media img,
 .fleet-slide__img {
@@ -256,7 +256,7 @@
   line-height: 1.2;
   letter-spacing: var(--label-tracking, 0.08em);
   text-transform: uppercase;
-  color: #646462;
+  color: hsl(var(--neutral-39));
   white-space: nowrap;
 }
 [dir="rtl"] .fleet-slide__brand {
@@ -283,7 +283,7 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 1.35;
-  color: #646462;
+  color: hsl(var(--neutral-39));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -295,11 +295,11 @@
   vertical-align: middle;
   white-space: nowrap;
 }
-.fleet-slide__spec-icon { flex: none; color: #8a8a8a; }
+.fleet-slide__spec-icon { flex: none; color: hsl(var(--neutral-54)); }
 .fleet-slide__spec-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 .fleet-slide__spec-sep {
   margin-inline: 6px;
-  color: #b9b9b3;
+  color: hsl(var(--grey-warm-71));
 }
 /* Prix (étiquette partagée `PriceTag`) à gauche, « Réserver » compact à
    droite ; la ligne se cale en bas de carte (hauteurs de titre
@@ -333,7 +333,7 @@
    la gauche. Les nombres sont décoratifs (`aria-hidden`) ; la région
    `aria-live="polite"` annonce, elle, le libellé traduit (« Véhicule 2
    sur 7 »). MASQUÉ dès 768 px (les flèches d'en-tête prennent le relais).
-   Plus de bleu marine ici : trait #E5E5E5, segment doré discret
+   Plus de bleu marine ici : trait --neutral-90, segment doré discret
    (`--gold-line`), compteur gris. */
 .fleet-progress {
   display: flex;
@@ -350,7 +350,7 @@
   min-inline-size: 0;
   block-size: 2px;
   border-radius: 999px;
-  background: #E5E5E5;
+  background: hsl(var(--neutral-90));
   overflow: hidden;
 }
 .fleet-progress__segment {
@@ -369,10 +369,10 @@
   font-size: 13px;
   font-weight: 400;
   line-height: 1;
-  color: #646462;
+  color: hsl(var(--neutral-39));
 }
 .fleet-progress__num { font-variant-numeric: tabular-nums; }
-.fleet-progress__slash { color: #b9b9b3; }
+.fleet-progress__slash { color: hsl(var(--grey-warm-71)); }
 @media (min-width: 768px) {
   .fleet-progress { display: none; }
 }
