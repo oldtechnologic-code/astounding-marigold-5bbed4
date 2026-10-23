@@ -284,7 +284,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     .join(" ");
 
   return (
-    <section id="voiture-du-mois" aria-labelledby="vdm-title" className="vdm-section section-y--bottom bg-background pt-0">
+    <section id="voiture-du-mois" aria-labelledby="vdm-title" className="vdm-section" data-surface="dark">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="vdm-title" eyebrow={month} title={c.eyebrow} description={c.subtitle} />
         <p className="vdm-tagline">{c.tagline}</p>
@@ -381,7 +381,10 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
             </div>
           </div>
 
-          {/* Caractéristiques : 2 × 2 sur mobile, 4 colonnes sur desktop. */}
+          {/* Panneau posé sur le bas de l'image (desktop) / sous l'image
+              (mobile) : caractéristiques 2 × 2 + barre prix / Réserver. */}
+          <div className="vdm-panel">
+          {/* Caractéristiques : 2 × 2. */}
           <dl className="vdm-specs" dir={dir}>
             {specItems.map(({ key, Icon, label, value }) => (
               <div className="vdm-spec" key={key}>
@@ -436,6 +439,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
               <Check className="vdm-reassure__icon" size={14} strokeWidth={2.6} aria-hidden="true" />
               <span>{t.home.fleetReassurance}</span>
             </p>
+          </div>
           </div>
         </div>
       </div>

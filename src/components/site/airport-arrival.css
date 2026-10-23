@@ -20,10 +20,10 @@
 }
 
 /* Accueil : section pleine largeur blanche, séparée des sections voisines par deux filets 1 px noir 8 %. */
+/* Le fond et l'espacement vertical de l'accueil viennent de
+   `data-surface` et de `home-layout.css` (`.home-airport`). */
 .airport-home {
   --arrivee-radius: 0;
-  padding: 0;
-  background: var(--arrivee-bg);
   color: var(--title-on-light);
 }
 .airport-home .airport-arrival__eyebrow.arc-eyebrow {

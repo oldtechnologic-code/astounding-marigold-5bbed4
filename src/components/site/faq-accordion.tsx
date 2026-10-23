@@ -26,9 +26,10 @@ export function FaqAccordion({
       {items.map((item, index) => (
         <Reveal key={index} variant="line" delay={stagger(index)}>
           <details className="group border-b border-border-strong/60">
-            <summary className="flex min-h-[50px] cursor-pointer list-none items-center justify-between gap-4 py-3 text-[14.5px] font-medium text-foreground transition-colors duration-300 hover:text-ink [&::-webkit-details-marker]:hidden sm:text-[15px]">
-              <span className="flex min-w-0 items-baseline gap-3">
-                <span className="tnum hidden text-xs font-medium tracking-[0.06em] text-ink/70 transition-colors duration-300 group-hover:text-ink sm:inline">
+            <summary className="faq-q flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium text-foreground transition-colors duration-300 hover:text-ink [&::-webkit-details-marker]:hidden sm:text-base">
+              <span className="flex min-w-0 items-baseline gap-3 sm:gap-4">
+                {/* Numéro XXL : typographie de titre, présent sur mobile aussi. */}
+                <span className="faq-num tnum shrink-0 font-medium text-ink/45 transition-colors duration-300 group-open:text-ink/70 group-hover:text-ink/70">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <span className="min-w-0">{item.q}</span>

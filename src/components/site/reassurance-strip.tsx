@@ -17,7 +17,7 @@ const ICONS = [Receipt, CalendarCheck, MessageCircle, CreditCard];
 export function ReassuranceStrip() {
   const { t } = useI18n();
   return (
-    <section aria-label={t.reassurance.label} className="bg-surface-warm" data-surface="warm">
+    <section aria-label={t.reassurance.label} className="reassurance-strip" data-surface="dark">
       <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
         <Reveal variant="line">
           {/* Carte blanche sur la surface « warm » : le filet et l'ombre
