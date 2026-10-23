@@ -415,6 +415,8 @@ export interface Dictionary {
     eyebrow: string;
     /** Sous-titre de la section (même en-tête que « Notre flotte »). */
     subtitle: string;
+    /** Phrase d'accroche, sous le sous-titre. */
+    tagline: string;
     hint: string;
     exterior: string;
     interior: string;
@@ -423,8 +425,19 @@ export interface Dictionary {
     sliderLabel: string;
     exteriorAlt: string;
     interiorAlt: string;
+    /** Libellés courts des 4 caractéristiques affichées sous le slider. */
+    specs: {
+      seats: string;
+      gearbox: string;
+      fuel: string;
+      luggage: string;
+    };
+    /** Pastille de disponibilité, près du prix. */
+    availableNow: string;
     /** Message WhatsApp pré-rempli ; {car} = nom de la voiture du mois. */
     whatsappMsg: string;
+    /** Complément du message quand des dates sont choisies ; {from} / {to} = dates. */
+    whatsappDates: string;
   };
   /**
    * Section « Réservez en 3 étapes » (accueil) — STEPPER HORIZONTAL
@@ -1468,6 +1481,7 @@ export const fr: Dictionary = {
   carOfMonth: {
     eyebrow: "Voiture du mois",
     subtitle: "Notre sélection du moment.",
+    tagline: "Citadine moderne, idéale pour la ville comme pour la route.",
     hint: "Glissez pour voir l'intérieur",
     exterior: "Extérieur",
     interior: "Intérieur",
@@ -1475,7 +1489,15 @@ export const fr: Dictionary = {
     sliderLabel: "Comparer l'extérieur et l'intérieur",
     exteriorAlt: "Peugeot 208 grise, vue de face",
     interiorAlt: "Intérieur de la Peugeot 208 : volant GT et écran tactile",
+    specs: {
+      seats: "Places",
+      gearbox: "Boîte",
+      fuel: "Carburant",
+      luggage: "Bagages",
+    },
+    availableNow: "Disponible dès aujourd'hui",
     whatsappMsg: "Bonjour Ahmed Red Cars, je souhaite réserver la {car}, voiture du mois.",
+    whatsappDates: "Dates souhaitées : du {from} au {to}.",
   },
   process: {
     eyebrow: "Comment ça marche",
@@ -2597,6 +2619,7 @@ export const ar: Dictionary = {
   carOfMonth: {
     eyebrow: "سيارة الشهر",
     subtitle: "اختيارنا لهذا الشهر.",
+    tagline: "سيارة مدينة عصرية، مثالية داخل المدينة وعلى الطريق.",
     hint: "اسحب لرؤية المقصورة",
     exterior: "الخارج",
     interior: "الداخل",
@@ -2604,7 +2627,15 @@ export const ar: Dictionary = {
     sliderLabel: "قارن بين الخارج والداخل",
     exteriorAlt: "بيجو 208 رمادية، منظر أمامي",
     interiorAlt: "مقصورة بيجو 208: مقود GT وشاشة لمس",
+    specs: {
+      seats: "المقاعد",
+      gearbox: "ناقل الحركة",
+      fuel: "الوقود",
+      luggage: "الأمتعة",
+    },
+    availableNow: "متاح ابتداءً من اليوم",
     whatsappMsg: "مرحبًا Ahmed Red Cars، أرغب في حجز {car}، سيارة الشهر.",
+    whatsappDates: "التواريخ المطلوبة: من {from} إلى {to}.",
   },
   process: {
     eyebrow: "كيف تعمل الخدمة",

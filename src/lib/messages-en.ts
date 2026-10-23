@@ -418,6 +418,7 @@ export const en: Dictionary = {
   carOfMonth: {
     eyebrow: "Car of the month",
     subtitle: "Our pick of the moment.",
+    tagline: "A modern city car, at home in town and on the open road.",
     hint: "Drag to see the interior",
     exterior: "Exterior",
     interior: "Interior",
@@ -425,7 +426,15 @@ export const en: Dictionary = {
     sliderLabel: "Compare exterior and interior",
     exteriorAlt: "Grey Peugeot 208, front view",
     interiorAlt: "Peugeot 208 interior: GT steering wheel and touchscreen",
+    specs: {
+      seats: "Seats",
+      gearbox: "Gearbox",
+      fuel: "Fuel",
+      luggage: "Luggage",
+    },
+    availableNow: "Available from today",
     whatsappMsg: "Hello Ahmed Red Cars, I would like to book the {car}, car of the month.",
+    whatsappDates: "Preferred dates: from {from} to {to}.",
   },
   process: {
     eyebrow: "How it works",
