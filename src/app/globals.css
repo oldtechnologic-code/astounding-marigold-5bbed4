@@ -57,6 +57,14 @@
   /* Échelle fluide (mobile 390 px → desktop) */
   --text-display: clamp(2.25rem, 0.9rem + 5.6vw, 5rem);        /* 36 → 80 px */
   --text-display--line-height: 0.98;
+  /* H2 DE SECTION — définie UNE seule fois (palier desktop plus bas, dans
+     le bloc `:root` de `@media (min-width: 1024px)`).
+     Mobile : clamp(2.25rem, 10vw, 2.75rem) → 36 px à 360 px, 44 px max. */
+  --h2-size: clamp(2.25rem, 10vw, 2.75rem);
+  /* Garde-fou de hiérarchie : le H1 du hero reste TOUJOURS au moins
+     1,28 × un H2 (marge au-dessus du minimum requis de 1,25). Au-delà de
+     1024 px, `--text-display` est déjà plus grand : `max()` le conserve. */
+  --text-display-hero: max(var(--text-display), calc(var(--h2-size) * 1.28));
   --text-page-title: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);     /* 28 → 48 px */
   --text-page-title--line-height: 1.02;
   --text-section: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);         /* 24 → 32 px */
@@ -334,7 +342,11 @@
   --fs-14: 14px;   /* texte secondaire */
   --fs-16: 16px;   /* texte courant, boutons, champs */
   --fs-24: 24px;   /* titres de cartes, H3, prix de carte */
-  --fs-h2: clamp(28px, 6vw, 40px); /* titres de section (H2) */
+  /* Taille héritée des titres de CARTES / pages intérieures (devis Pro,
+     /aeroport) : elle ne suit volontairement PAS `--h2-size`, pour ne pas
+     agrandir les titres des cartes. */
+  --fs-h2-legacy: clamp(28px, 6vw, 40px);
+  --fs-h2: var(--fs-h2-legacy); /* alias conservé (compatibilité) */
   --text-strong: var(--title-on-light);        /* titres sur fond clair */
   --text-body: #404040;          /* texte courant sur fond clair */
   --text-strong-on-dark: var(--title-on-dark); /* titres sur fond sombre */
@@ -373,6 +385,9 @@
   :root {
     --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
     --section-y: 6rem; /* 96px — desktop : respiration premium */
+    /* H2 de section — même jeton, palier desktop :
+       clamp(2.75rem, 1.5rem + 3vw, 4rem) → 54,7 px à 1024, 64 px max. */
+    --h2-size: clamp(2.75rem, 1.5rem + 3vw, 4rem);
   }
 }
 
@@ -1837,17 +1852,41 @@
      ------------------------------------------------------------ */
   /* Titre de section (H2) — UN SEUL style sur tout le site :
      police condensée du H1 (Anton via --font-hero, Tajawal en arabe),
-     graisse 400 (700 en RTL), échelle unifiée --fs-h2, interlignage 1.05,
-     crénage --tracking-display, couleur --title-on-light (#0A0A0A) sur
-     fond clair et --title-on-dark (#fff) sur fond noir. */
+     graisse 400 (700 en RTL), échelle unifiée `--h2-size` (36 → 44 px en
+     mobile, 54,7 → 64 px dès 1024), interlignage 1, crénage -0.01em,
+     couleur --title-on-light (#0A0A0A) sur fond clair et
+     --title-on-dark (#fff) sur fond noir. */
   .arc-section-title {
     font-family: var(--font-hero);
     font-weight: 400;
-    font-size: var(--fs-h2);
-    line-height: 1.05;
-    letter-spacing: var(--tracking-display);
+    font-size: var(--h2-size);
+    line-height: 1;
+    letter-spacing: -0.01em;
     text-wrap: balance;
     color: var(--title-on-light);
+  }
+  /* Sous 1024 px, les H2 passent sur deux lignes : interlignage resserré
+     à 0,95 pour que les deux lignes se lisent comme un seul bloc. Dès
+     1024 px, tous les titres tiennent sur une ligne (vérifié) → 1. */
+  @media (max-width: 1023.98px) {
+    .arc-section-title {
+      line-height: 0.95;
+    }
+  }
+  /* EXCEPTION UNIQUE, documentée : le seul H2 de plus de 50 caractères
+     (« Une voiture. Une destination. Nous préparons le reste. ») garde
+     l'échelle historique (28 → 40 px). À `--h2-size`, son libellé
+     occuperait 3 lignes dès 360 px — la règle « aucun titre au-delà de
+     2 lignes » prime donc pour lui seul. */
+  .arc-section-head--long-title .arc-section-head__title {
+    font-size: var(--fs-h2-legacy);
+  }
+  /* Sous 360 px (hors plage de test, garde-fou) : un cran plus bas pour que
+     ce même titre reste sur deux lignes. */
+  @media (max-width: 359.98px) {
+    .arc-section-head--long-title .arc-section-head__title {
+      font-size: 1.5rem;
+    }
   }
   :where(.band-dark, .band-pro, .atouts-section) .arc-section-title {
     color: var(--title-on-dark);
@@ -1966,7 +2005,8 @@
   }
   .arc-section-head__desc {
     max-width: 36ch;
-    margin: 10px auto 0;
+    /* Espacement constant : eyebrow → titre 12 px, titre → sous-titre 12 px. */
+    margin: 12px auto 0;
     font-family: var(--font-sans);
     font-size: var(--fs-16);
     font-weight: 400;

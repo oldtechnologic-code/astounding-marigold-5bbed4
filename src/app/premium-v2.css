@@ -315,7 +315,9 @@ footer a:hover { color: var(--color-ink); }
 }
 .hero-slider__title {
   margin: 0; max-inline-size: 100%; text-align: start; text-transform: uppercase;
-  font-size: var(--text-display); font-weight: 400; line-height: var(--text-display--line-height);
+  /* `--text-display-hero` = l'échelle d'affichage, plancher à 1,28 × --h2-size
+     (le H1 reste toujours au moins 1,25 fois plus grand qu'un H2 de section). */
+  font-size: var(--text-display-hero); font-weight: 400; line-height: var(--text-display--line-height);
   letter-spacing: var(--tracking-display); text-wrap: balance; color: #fff;
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.35);
 }
