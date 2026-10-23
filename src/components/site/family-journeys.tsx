@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
@@ -44,6 +44,29 @@ function getExpectedReturnRaw(vehicle: PublicVehicle): string | Date | null {
   }
   return null;
 }
+
+/**
+ * SÉLECTEUR D'INTENTION — trois cartes compactes sous la photo du chapitre
+ * véhicules. Aide à choisir selon le voyage (famille / affaires / plaisir)
+ * sans répéter les informations des sections aéroport, WhatsApp et prix.
+ *
+ * CIBLE COMMERCIALE (modèles cités par le brief) :
+ *   · famille    → Kia (Sportage) et Tiguan ;
+ *   · élégance   → Mercedes Classe C ;
+ *   · sensations → BMW M5.
+ *
+ * ⚠ ÉTAT RÉEL DE LA FLOTTE (src/lib/seed.ts) : Kia Sportage, Hyundai Tucson,
+ *   Mercedes Classe C et BMW Série 3 sont présents ; **Tiguan** et **M5** ne
+ *   le sont PAS. Aucun lien ne pointe donc vers un modèle inexistant : chaque
+ *   carte ouvre le CATALOGUE filtré sur la catégorie qui porte ces modèles
+ *   (SUV / Premium). Le jour où Tiguan et M5 rejoignent la flotte, ils
+ *   apparaissent d'eux-mêmes dans le filtre — rien à changer ici.
+ */
+const JOURNEY_CARDS = [
+  { key: "family", href: "/vehicules?categorie=SUV", Icon: Users },
+  { key: "elegance", href: "/vehicules?categorie=Premium", Icon: Briefcase },
+  { key: "sensations", href: "/vehicules?categorie=Premium", Icon: Gauge },
+] as const;
 
 /**
  * Chapitre « Votre voyage, notre passion. »
@@ -122,6 +145,7 @@ export function FamilyJourneys({
           id="family-journey-title"
           eyebrow={t.home.vehiclesEyebrow}
           title={t.home.familyJourneyHeading}
+          description={t.home.journeyPickerSubtitle}
         />
 
         {/* BANDEAU photo (plus de carte noire) : un seul titre et une seule
@@ -149,6 +173,42 @@ export function FamilyJourneys({
             <p className="family-banner__subtitle">{t.home.vehiclesSubtitle}</p>
           </div>
         </div>
+
+        {/* SÉLECTEUR D'INTENTION — 3 cartes compactes, une colonne en
+            téléphone / trois en desktop. Chaque carte mène au catalogue
+            filtré sur sa catégorie (aucun modèle inventé : voir
+            JOURNEY_CARDS). Le bouton doré, lui, défile vers la roue de
+            véhicules de la section suivante (#showroom). */}
+        <ul className="family-picker">
+          {JOURNEY_CARDS.map(({ key, href, Icon }) => {
+            const card = t.home.journeyCards[key];
+            return (
+              <li key={key} className="family-picker__cell">
+                <Link href={href} className="family-picker__card">
+                  <span className="family-picker__icon" aria-hidden="true">
+                    <Icon size={20} strokeWidth={1.8} />
+                  </span>
+                  <span className="family-picker__body">
+                    <span className="family-picker__title">{card.title}</span>
+                    <span className="family-picker__text">{card.text}</span>
+                  </span>
+                  <ArrowRight
+                    className="family-picker__arrow rtl-flip"
+                    size={16}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <p className="family-picker__cta">
+          <Link href="#showroom" className="btn-primary family-picker__button">
+            {t.home.journeyCta}
+            <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
+          </Link>
+        </p>
 
         {/* SOUS-EN-TÊTE « Bientôt de retour » — EN-TÊTE REWORK :
             eyebrow filet rouge-or (même Eyebrow que le catalogue « 7 VÉHICULES · DÈS 300 MAD / JOUR »),

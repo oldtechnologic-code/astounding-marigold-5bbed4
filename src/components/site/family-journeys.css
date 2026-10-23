@@ -165,6 +165,115 @@
 }
 /* Espace en-tête → bandeau photo : 28 px, comme partout. */
 .family-journeys .family-banner { margin-block-start: 28px; }
+
+/* ---------- 2 bis. SÉLECTEUR D'INTENTION ----------
+   Trois cartes compactes sous la photo, avant « Bientôt de retour » :
+   une colonne en téléphone, trois en desktop (>= 768 px).
+   Cartes sur fond blanc : contour 1 px encre 10 %, rayon du système,
+   AUCUN relief. Aucune couleur nouvelle : tous les tons sont des canaux
+   HSL déjà déclarés. Marges logiques -> RTL natif. */
+.family-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: var(--block-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .family-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.family-picker__cell {
+  display: flex;
+  min-inline-size: 0;
+}
+.family-picker__card {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 12px;
+  min-block-size: 100%;
+  padding: 16px;
+  border: 1px solid hsl(var(--neutral-4) / 0.1);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--text-strong);
+  text-align: start;
+  text-decoration: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.family-picker__card:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+}
+/* Pastille d'icône : gris clair du système, encre pour le trait. */
+.family-picker__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+.family-picker__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.family-picker__title {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem; /* 17 px */
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-light);
+}
+.family-picker__text {
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  color: var(--text-muted-on-light);
+}
+.family-picker__arrow {
+  flex: none;
+  align-self: center;
+  color: hsl(var(--neutral-39));
+  transition: transform 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .family-picker__card:hover {
+    border-color: hsl(var(--neutral-4) / 0.22);
+  }
+  .family-picker__card:hover .family-picker__arrow { transform: translateX(2px); }
+  [dir="rtl"] .family-picker__card:hover .family-picker__arrow {
+    transform: scaleX(-1) translateX(2px);
+  }
+}
+/* Bouton « Voir les véhicules » — style doré du système (.btn-primary),
+   centré, 28 px sous les cartes. Il défile vers la roue de véhicules. */
+.family-picker__cta {
+  display: flex;
+  justify-content: center;
+  margin: var(--block-gap) 0 0;
+}
+.family-picker__button.btn-primary {
+  min-block-size: 48px;
+  padding-inline: 24px;
+  font-size: var(--fs-16);
+  font-weight: var(--btn-weight, 500);
+  gap: 8px;
+}
+/* Cible du défilement : l'en-tête flottante ne doit pas recouvrir le titre
+   de la roue de véhicules (même valeur que les autres ancres du site). */
+#showroom {
+  scroll-margin-block-start: calc(var(--header-h) + 1rem);
+}
 /* Photos ATTIRANTES — pas de désaturation (le catalogue reste blanc, l'ivoire
    suffit à distinguer la section sans ternir les véhicules). */
 .family-journeys .arc-intent__photo,
@@ -300,6 +409,8 @@
 
 @media (scripting: enabled) {
   .family-banner,
+  .family-picker,
+  .family-picker__cta,
   .family-subhead,
   .family-photos,
   .family-foot {
@@ -309,12 +420,16 @@
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .family-journeys.is-revealed .family-banner { animation: family-fade 500ms both; }
+  .family-journeys.is-revealed .family-picker,
+  .family-journeys.is-revealed .family-picker__cta { animation: family-rise 380ms 40ms both; }
   .family-journeys.is-revealed .family-subhead { animation: family-rise 380ms 40ms both; }
   .family-journeys.is-revealed .family-photos { animation: family-rise 380ms 60ms both; }
   .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }
 }
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-banner,
+  .family-journeys .family-picker,
+  .family-journeys .family-picker__cta,
   .family-journeys .family-subhead,
   .family-journeys .family-photos,
   .family-journeys .family-foot {
@@ -322,5 +437,6 @@
     transform: none !important;
     animation: none;
   }
-  .family-link svg { transition: none; }
+  .family-link svg,
+  .family-picker__arrow { transition: none; }
 }
