@@ -182,6 +182,10 @@ const PAIRS = [
   ["gold-deep", "gold-soft", 4.5, "texte or sur encart champagne"],
   ["gold-lift", "ink", 4.5, "accent or sur encre"],
   ["gold-lift", "charcoal", 4.5, "accent or sur carte d'encre"],
+  // Preuve sociale (chiffre « 50+ » de la section atouts) : l'or du CTA
+  // employé comme TEXTE sur l'encre de la section.
+  ["btn-gold-from", "ink", 4.5, "chiffre de preuve sociale — or du CTA (#D9B35F) sur l'encre (#0A0A0A)"],
+  ["text-muted-on-dark", "ink", 4.5, "libellé de preuve sociale — blanc 70 % sur l'encre"],
 
   // ------------------------------------------------------------------
   // Indicateur d'étapes de la page de réservation (globals.css) : l'étape

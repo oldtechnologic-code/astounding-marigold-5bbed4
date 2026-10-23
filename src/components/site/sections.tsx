@@ -1922,6 +1922,21 @@ export function ProcessSection() {
 // ============================================================
 const ATOUTS_WHATSAPP_FALLBACK = "+212661412759";
 
+/**
+ * PREUVE SOCIALE — en tête de la section « Des atouts qui font la différence ».
+ *
+ * TODO (contenu à fournir par l'agence) : `label` est VIDE → le bloc n'est PAS
+ * rendu (aucun chiffre orphelin, aucun libellé inventé). Renseigner un seul
+ * mot ou une courte formule, par exemple :
+ *   label: "clients accompagnés" | "locations réalisées" | "avis 5 étoiles"
+ * `value` reste "50+" jusqu'à confirmation du chiffre réel.
+ *
+ * Rendu (CSS `.atouts-proof`, globals.css) : chiffre en Barlow Condensed 600,
+ * or du CTA (--btn-gold-from), 56 px mobile / 72 px desktop ; libellé Inter
+ * 14 px blanc 70 % juste dessous ; les deux centrés.
+ */
+const SOCIAL_PROOF = { value: "50+", label: "" } as const;
+
 function AtoutsArrowIcon({ className }: { className?: string }) {
   return (
     <svg
@@ -1972,6 +1987,15 @@ export function AtoutsSection({
   return (
     <section id="atouts" aria-labelledby="atouts-title" className="atouts-section">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
+        {/* Preuve sociale : rendue UNIQUEMENT si le libellé est renseigné
+            (voir SOCIAL_PROOF). Aucun mouvement : ce n'est pas un `Reveal`. */}
+        {SOCIAL_PROOF.label ? (
+          <p className="atouts-proof">
+            <span className="atouts-proof__value">{SOCIAL_PROOF.value}</span>
+            <span className="atouts-proof__label">{SOCIAL_PROOF.label}</span>
+          </p>
+        ) : null}
+
         <Reveal variant="lead">
           <SectionHeading
             id="atouts-title"

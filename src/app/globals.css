@@ -5658,6 +5658,46 @@ textarea.pro-field {
   pointer-events: none;
 }
 
+/* ------------------------------------------------------------------
+   PREUVE SOCIALE — EN TÊTE DE LA SECTION « Des atouts qui font la
+   différence » (sections.tsx → SOCIAL_PROOF).
+   Le bloc n'existe que si son libellé est renseigné : aucun chiffre
+   orphelin, aucun texte inventé.
+   · chiffre : Barlow Condensed 600, or du CTA (--btn-gold-from, 9,96:1
+     sur l'encre #0A0A0A), 56 px en mobile / 72 px dès 768 px ;
+   · libellé : Inter 14 px, blanc 70 % (--text-muted-on-dark) ;
+   · les deux centrés, 28 px sous le bloc avant le titre de section.
+   Aucune animation, aucune ombre.
+   ------------------------------------------------------------------ */
+.atouts-proof {
+  margin: 0 0 var(--block-gap);
+  text-align: center;
+  text-wrap: balance;
+}
+.atouts-proof__value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: var(--title-leading);
+  letter-spacing: var(--title-tracking);
+  color: var(--btn-gold-from);
+}
+.atouts-proof__label {
+  display: block;
+  margin-block-start: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-14);
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-muted-on-dark);
+}
+@media (min-width: 768px) {
+  .atouts-proof__value {
+    font-size: 72px;
+  }
+}
+
 /* Bandeau « Marques disponibles » — dernier élément de la lame, sans fond
    propre. 48 px après les cartes en mobile, 64 px à partir de 768 px. */
 .atouts-brands {

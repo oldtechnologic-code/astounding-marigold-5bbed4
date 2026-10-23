@@ -11,10 +11,10 @@ import { isDemoMode } from "@/lib/demo-mode";
 import { formatMAD, formatDate, formatDateShort } from "@/lib/format";
 import { errorMessage, logEvent } from "@/lib/log";
 import { stripHeaderValue } from "@/lib/security";
+import { SITE_URL } from "@/lib/site-url";
 import type { PublicReservation } from "@/lib/types";
 
 const SITE_NAME = OFFICIAL_BRAND_NAME;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
 const FROM =
   process.env.RESEND_FROM ||
   `${OFFICIAL_BRAND_NAME} <no-reply@ahmed-red-cars.ma>`;
