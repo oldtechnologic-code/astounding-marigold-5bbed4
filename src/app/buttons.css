@@ -1,25 +1,27 @@
 /* ============================================================
    Ahmed Red Cars — SYSTÈME DE BOUTONS UNIFIÉ (JETONS OR & ENCRE)
    ------------------------------------------------------------
-   Source unique des jetons de boutons du site :
-     --btn-gold-from     #D9B35F   haut du dégradé primaire
-     --btn-gold-to       #BC9038   bas du dégradé primaire
-     --btn-gold-text     #0A0A0A   texte sur primaire (9,96:1 → 6,77:1)
-     --btn-dark-bg       #0A0A0A   fond secondaire sur blanc (19,80:1)
-     --btn-dark-text     #fff      texte secondaire (blanc / noir)
-     --btn-disabled-bg   #E5E5E5   fond désactivé (jamais d'opacité sur l'or)
-     --btn-disabled-text #8A8A8A   texte désactivé
+   Source unique des jetons de boutons du site. Chaque jeton pointe un
+   CANAL HSL de la palette (globals.css) — plus aucune valeur littérale :
+
+     --btn-gold-from      → --gold-cta-from   haut du dégradé primaire
+     --btn-gold-to        → --gold-cta-to     bas du dégradé primaire
+     --btn-gold-text      → --neutral-4       texte sur primaire (9,96:1 → 6,77:1)
+     --btn-dark-bg        → --neutral-4       fond secondaire sur blanc (19,80:1)
+     --btn-dark-text      → --neutral-100     texte secondaire (blanc / noir)
+     --btn-disabled-bg    → --neutral-90      fond désactivé (jamais d'opacité sur l'or)
+     --btn-disabled-text  → --neutral-54      texte désactivé
    ============================================================ */
 
 :root {
   /* --- Tokens centralisés des boutons (unique source de vérité) --- */
-  --btn-gold-from: #D9B35F;
-  --btn-gold-to: #BC9038;
-  --btn-gold-text: #0A0A0A;
-  --btn-dark-bg: #0A0A0A;
-  --btn-dark-text: #fff;
-  --btn-disabled-bg: #E5E5E5;
-  --btn-disabled-text: #8A8A8A;
+  --btn-gold-from: hsl(var(--gold-cta-from));
+  --btn-gold-to: hsl(var(--gold-cta-to));
+  --btn-gold-text: hsl(var(--neutral-4));
+  --btn-dark-bg: hsl(var(--neutral-4));
+  --btn-dark-text: hsl(var(--neutral-100));
+  --btn-disabled-bg: hsl(var(--neutral-90));
+  --btn-disabled-text: hsl(var(--neutral-54));
 
   /* --- Mesures partagées — une seule géométrie --- */
   --btn-h: 48px;
@@ -115,12 +117,12 @@
   .btn-satin:hover,
   .btn-ink:hover,
   .btn-luxe:hover {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
     background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+      color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
     );
     background-image: linear-gradient(
       180deg,
@@ -388,12 +390,12 @@
 
   .vcard__cta.btn-primary:hover,
   .vcard__mobile-showroom-cta.btn-primary:hover {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) !important;
+    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) !important;
     background-color: hsl(from var(--btn-gold-to) h s calc(l + 6)) !important;
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+      color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
     ) !important;
     background-image: linear-gradient(
       180deg,

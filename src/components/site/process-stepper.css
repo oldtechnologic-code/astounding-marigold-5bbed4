@@ -14,16 +14,16 @@
        « Continuer » (pilule d'encre = `.btn-primary` du site) à la fin.
 
    COULEURS — les jetons du site priment dès qu'ils correspondent :
-     · l'encre `--color-ink` (#0A0A0A) tient le #0B0B0B de la référence
+     · l'encre `--color-ink` (--neutral-4) tient le --neutral-4 de la référence
        (écart d'un cran sur 255, invisible) : cercle en cours, filet
        parcouru, pilule « Continuer » ;
-     · `--text-strong` (#0A0A0A) pour le titre, `--color-foreground-soft`
-       (#646462, gris de référence AA du site) pour la description — la
-       référence demandait #0B0B0B / #6B6B6B, mêmes rôles, mêmes tons ;
+     · `--text-strong` (--neutral-4) pour le titre, `--color-foreground-soft`
+       (--neutral-39, gris de référence AA du site) pour la description — la
+       référence demandait --neutral-4 / --grey-warm-41, mêmes rôles, mêmes tons ;
      · les quatre neutres propres au stepper (à venir, numéro à venir,
        terminé, filet à venir) n'ont pas d'équivalent dans la charte :
        ils sont déclarés UNE fois ici, en variables locales.
-       Le numéro #8A8A8A sur #ECECEC (2,9:1) est décoratif : il vit
+       Le numéro --neutral-54 sur --neutral-93 (2,9:1) est décoratif : il vit
        dans un cercle `aria-hidden`, et le même numéro est porté par le
        nom accessible de l'étape (« Étape n : titre »).
 
@@ -55,10 +55,10 @@
   --step-slide: 24px;         /* course du texte, entrée comme sortie */
 
   /* --- Neutres propres au stepper (aucun équivalent dans la charte) --- */
-  --step-todo-bg: #ececec;    /* cercle à venir */
-  --step-todo-ink: #8a8a8a;   /* numéro à venir (décoratif, voir en-tête) */
-  --step-done-bg: #2b2b2b;    /* cercle terminé */
-  --step-line-idle: #d9d9d9;  /* filet à venir */
+  --step-todo-bg: hsl(var(--neutral-93));    /* cercle à venir */
+  --step-todo-ink: hsl(var(--neutral-54));   /* numéro à venir (décoratif, voir en-tête) */
+  --step-done-bg: hsl(var(--grey-18));    /* cercle terminé */
+  --step-line-idle: hsl(var(--grey-85));  /* filet à venir */
 }
 
 /* ------------------------------------------------------------------
@@ -128,7 +128,7 @@
   inline-size: var(--step-pip);
   block-size: var(--step-pip);
   border-radius: 50%;
-  background-color: #ffffff;
+  background-color: hsl(var(--neutral-100));
   opacity: 0;
   transform: scale(0.4);
 }
@@ -136,7 +136,7 @@
 .stepflow__check {
   inline-size: var(--step-check);
   block-size: var(--step-check);
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
   opacity: 0;
   transform: scale(0.5);
 }

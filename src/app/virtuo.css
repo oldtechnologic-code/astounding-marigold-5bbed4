@@ -7,7 +7,7 @@
 
      1. CARTES SUR BLANC — contour 1 px noir 10 %, rayon existant,
         AUCUNE ombre (ni au repos, ni au survol) ;
-     2. BOUTONS SECONDAIRES SUR BLANC — pilule encre #0A0A0A, texte
+     2. BOUTONS SECONDAIRES SUR BLANC — pilule encre --neutral-4, texte
         blanc, hauteur ≥ 48 px (« Voir toute la flotte »,
         « Découvrir nos véhicules ») ;
      3. ÉTIQUETTES DE DURÉE des étapes — pastille gris clair, texte
@@ -38,7 +38,7 @@
 .arc-config,
 .panel:not(.panel-night) {
   border-width: 1px !important;
-  border-color: rgba(10, 10, 10, 0.1) !important;
+  border-color: hsl(var(--neutral-4) / 0.1) !important;
   box-shadow: none !important;
 }
 

@@ -211,7 +211,7 @@ function BrandSignature({
 //   2. `background-image` peint sur le conteneur (globals.css) : même
 //      si l'optimiseur d'images ou la balise <img> sont indisponibles,
 //      le fond reste une photo ;
-//   3. fond opaque `#2e2618` sous la photo : jamais de trou blanc.
+//   3. fond opaque `--ink-warm-2` sous la photo : jamais de trou blanc.
 // Le voile directionnel (globals.css) n'assombrit que le côté du
 // texte : le véhicule et la kasbah gardent toute leur lumière.
 // ============================================================
@@ -2201,11 +2201,11 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
 
         <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
           <Reveal variant="line" delay={60}>
-            <dl className="border-t border-[#E7E5E0]">
+            <dl className="border-t border-[hsl(var(--beige-89))]">
               {rows.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-start gap-3.5 border-b border-[#E7E5E0] py-3"
+                  className="flex items-start gap-3.5 border-b border-[hsl(var(--beige-89))] py-3"
                 >
                   <row.icon
                     className="mt-0.5 h-4 w-4 shrink-0 text-foreground"
@@ -2246,7 +2246,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 asChild
                 variant="primary"
                 size="md"
-                className="!border-[#126F39] !bg-[#126F39] !bg-none !text-white hover:!bg-[#105B30] active:!bg-[#105B30]"
+                className="!border-[hsl(var(--green-25))] !bg-[hsl(var(--green-25))] !bg-none !text-white hover:!bg-[hsl(var(--green-21))] active:!bg-[hsl(var(--green-21))]"
               >
                 <a
                   href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
@@ -2271,7 +2271,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                   {t.contact.zones.map((zone) => (
                     <li
                       key={zone}
-                      className="inline-flex min-h-8 items-center rounded-full border border-border bg-[#F5F5F5] px-3 text-xs font-medium text-foreground"
+                      className="inline-flex min-h-8 items-center rounded-full border border-border bg-surface-muted px-3 text-xs font-medium text-foreground"
                     >
                       {zone}
                     </li>

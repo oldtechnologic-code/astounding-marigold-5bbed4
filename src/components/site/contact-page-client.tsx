@@ -101,7 +101,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[#1FA855] px-5 text-sm font-medium text-white shadow-soft transition-[filter,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:brightness-105 hover:shadow-[0_12px_24px_-12px_rgba(31,168,85,0.45)] active:translate-y-0 active:scale-[0.98]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[hsl(var(--green-39))] px-5 text-sm font-medium text-white shadow-soft transition-[filter,transform,box-shadow] duration-300 ease-out hover:-translate-y-px hover:brightness-105 hover:shadow-[0_12px_24px_-12px_hsl(var(--green-39)/0.45)] active:translate-y-0 active:scale-[0.98]"
             >
               <WhatsAppGlyph className="h-4 w-4" />
               WhatsApp

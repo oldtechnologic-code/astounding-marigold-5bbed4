@@ -24,7 +24,7 @@ import "../pro-mobile.css";
 // source de vérité de la pilule mobile et du panneau plein écran. Le
 // desktop (≥ 1024 px) n'y est pas touché.
 import "../mobile-nav.css";
-// Pied de page (fond #141414, colonnes, nom géant) — chargé EN DERNIER :
+// Pied de page (fond --ink-deep, colonnes, nom géant) — chargé EN DERNIER :
 // ses règles priment sur les habillages historiques de `footer` encore
 // présents dans refonte.css / premium.css / premium-v2.css.
 import "../footer.css";
@@ -160,7 +160,7 @@ export async function generateMetadata({ params }: { params: LayoutParams }): Pr
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "hsl(0 0% 4%)",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

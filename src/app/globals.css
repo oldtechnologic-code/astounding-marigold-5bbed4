@@ -1,6 +1,164 @@
 @import "tailwindcss";
 
 /* ============================================================
+   PALETTE — UNE SEULE SOURCE DE VÉRITÉ, EN CANAUX HSL
+   ------------------------------------------------------------
+   Toute couleur du site vient d'ici. Aucune valeur littérale
+   (code hexadécimal, notation fonctionnelle RGB) n'existe ailleurs
+   dans le code : les feuilles de style et les composants écrivent
+
+       hsl(var(--canal))            → opaque
+       hsl(var(--canal) / 0.42)     → avec opacité
+
+   `--canal` est un triplet de CANAUX NUS (« H S% L% », sans hsl()),
+   ce qui permet l'opacité libre sans variable supplémentaire — et
+   c'est la forme attendue par Tailwind v4 (`@theme inline` plus bas),
+   donc `bg-primary/50` fonctionne.
+
+   Les noms portent leur rôle, pas leur apparence : renommer une
+   teinte ne demande qu'une ligne, ici. Les valeurs sont les valeurs
+   EXACTES du site d'avant la migration : chaque canal a été arrondi
+   au nombre de décimales qui REDONNE l'octet d'origine (un aller-retour
+   HSL → RGB est vérifié pour les 116 canaux). Le suffixe numérique des
+   noms (`neutral-90`, `green-39`…) est la clarté ARRONDIE, d'où les
+   décimales quand l'arrondi changerait la couleur d'un cran.
+   ============================================================ */
+:root {
+  /* --- NEUTRES --- */
+  --neutral-0: 0 0% 0%;
+  --neutral-4: 0 0% 4%;
+  --neutral-9: 0 0% 9%;
+  --neutral-15: 0 0% 15%;
+  --neutral-25: 0 0% 25%;
+  --neutral-39: 60 1% 39%;
+  --neutral-45: 0 0% 45%;
+  --neutral-54: 0 0% 54%;
+  --neutral-59: 0 0% 59%;
+  --neutral-89: 0 0% 88.6%;
+  --neutral-90: 0 0% 89.8%;
+  --neutral-93: 0 0% 92.5%;
+  --neutral-94: 0 0% 94%;
+  --neutral-96: 0 0% 96%;
+  --neutral-98: 0 0% 98%;
+  --neutral-100: 0 0% 100%;
+  /* --- SURFACES D'ENCRE --- */
+  --surface-graphite: 240 11% 7%;
+  --surface-charcoal: 240 9% 11%;
+  --surface-smoke: 240 7% 16%;
+  --ink-deep: 0 0% 8%;
+  --ink-soft: 0 0% 10%;
+  --ink-warm: 20 15.8% 3.7%;
+  --ink-warm-2: 38.2 31.4% 13.7%;
+  --ink-photo: 340 13% 9%;
+  --ink-photo-2: 340 7.5% 15.7%;
+  --ink-photo-3: 345 14.3% 5.5%;
+  --grey-8: 40 7% 8.4%;
+  --grey-18: 0 0% 18%;
+  --grey-31: 0 0% 31%;
+  --grey-63: 60 3% 63%;
+  --grey-81: 0 0% 81%;
+  /* --- VOILES PHOTOGRAPHIQUES --- */
+  --scrim-ink: 240 9.1% 4.3%;
+  --scrim-night: 252 10.6% 9.2%;
+  --scrim-ink-2: 230 11.5% 10.2%;
+  --scrim-warm: 30 37.5% 6.3%;
+  --scrim-red: 0 41.2% 6.7%;
+  --scrim-red-deep: 348 33% 6%;
+  --scrim-navy: 218.2 52.4% 8.2%;
+  /* --- MARQUE — ROUGE --- */
+  --primary: 355.4 76.4% 49.8%;
+  --primary-strong: 355 82% 39%;
+    /* ! gold absent */
+  /* --- MARQUE — OR --- */
+  --gold-cta-from: 41.3 61.6% 61.2%;
+  --gold-cta-to: 40 54% 48%;
+  --gold-deep: 41.7 60.5% 29.8%;
+  --gold-lift: 40.3 60.3% 76.3%;
+  --gold-soft: 44.3 59% 92.4%;
+  /* --- ACCENTS --- */
+  --lime: 70 100% 50%;
+  --lime-soft: 143.7 100% 68.2%;
+  --navy: 216 50% 11.8%;
+  --navy-hover: 214.3 44.7% 18.4%;
+  --violet: 244.1 26.6% 42.7%;
+  --ivory-warm: 36.9 44.8% 94.3%;
+  /* --- ÉTATS --- */
+  --ok: 149.6 57.8% 28.8%;
+  --ok-bg: 144 28% 93%;
+  --ok-border: 145 27% 84%;
+  --info: 204 35% 31%;
+  --info-bg: 204 33% 94%;
+  --info-border: 205 33% 87%;
+  --amber: 39 76.9% 30.6%;
+  --amber-bg: 41.5 61.9% 91.8%;
+  --amber-border: 42.9 52.7% 81.8%;
+  --danger: 355.2 81.7% 38.6%;
+  --danger-bg: 7.5 50% 93.7%;
+  --danger-border: 8.3 48.6% 85.5%;
+  --green-21: 145.6 70.1% 21%;
+  --green-25: 145.2 72.1% 25.3%;
+  --green-30: 141.7 69.5% 29.6%;
+  --green-35: 144.8 71.1% 35.3%;
+  --green-39: 143.6 68.8% 39%;
+  --google-green: 136 53% 43%;
+  --green-58: 142 69% 58%;
+  --green-69: 145.4 61% 68.8%;
+  --green-73: 141.7 76.6% 73.1%;
+  --amber-bright: 37.7 92.1% 50.2%;
+  --amber-deep: 26 90.5% 37.1%;
+  --coral: 354.7 100% 71%;
+  /* --- GRIS COLORÉS & DIVERS --- */
+  --grey-cool-84: 240 5% 84%;
+  --grey-cool-92: 240 15% 92%;
+  --grey-warm-11: 60 3.7% 10.6%;
+  --grey-warm-41: 60 1.4% 41.4%;
+  --grey-warm-53: 60 1.7% 53.3%;
+  --grey-warm-71: 60 4.1% 71.4%;
+  --placeholder: 264 5% 39%;
+  --slate-46: 220 9% 46%;
+  --slate-88: 252 25.4% 88.4%;
+  --slate-95: 220 11.1% 94.7%;
+  --beige-87: 42.9 10.8% 87.3%;
+  --beige-91: 60 22.7% 91.4%;
+  --beige-95: 40 21.4% 94.5%;
+  --beige-98: 60 16.7% 97.6%;
+  --blush-97: 350 42.9% 97.3%;
+  --avatar-olive: 74.5 40.7% 52.4%;
+  --avatar-tan: 34.8 46.3% 54.7%;
+  /* --- MARQUES TIERCES (couleurs imposées) --- */
+  --google-blue: 217.4 89% 60.8%;
+  --google-green: 136 53% 43%;
+  --google-yellow: 44.6 96.9% 50.2%;
+  --google-red: 4.6 81.2% 56.3%;
+  --green: 142 71% 45%;
+  --beige-95-2: 60 11% 95%;
+  /* --- TEINTES PONCTUELLES (une occurrence, nommées par famille + clarté) --- */
+  --beige-89: 42.9 12.7% 89.2%;
+  --border-cool: 213 27% 84%;
+  --gold-detail: 42.2 53.6% 54.3%;
+  --green: 142.1 70.6% 45.3%;
+  --green-41: 144 68.7% 41.4%;
+  --grey-13: 240 3.1% 12.5%;
+  --grey-16: 0 0% 16.5%;
+  --grey-19: 240 4.1% 19.2%;
+  --grey-23: 0 0% 22.7%;
+  --grey-32: 60 3.7% 32.2%;
+  --grey-55: 240 2.6% 55.3%;
+  --grey-69: 60 3.8% 69.4%;
+  --grey-73: 240 4% 73%;
+  --grey-83: 0 6% 83%;
+  --grey-85: 0 0% 85%;
+  --menu-panel: 240 15% 5%;
+  --scrim-ink-0: 240 11.1% 3.5%;
+  --scrim-ink-3: 240 13% 6%;
+  --scrim-void: 240 20% 3%;
+  --surface-slate: 226.7 9.7% 18.2%;
+  --tone-53: 39.4 39.7% 52.5%;
+
+}
+
+
+/* ============================================================
    Ahmed Red Cars — Design System « Showroom »
    ------------------------------------------------------------
    Le smartphone est la cible primaire (320 / 360 / 390 / 430).
@@ -31,8 +189,8 @@
    aux bannières. Plus d'alternance noir / beige / blanc.
 
    TEXTES SECONDAIRES — DEUX GRIS DE RÉFÉRENCE.
-   `--text-muted-on-light` #646462 sur fonds clairs, `--text-muted-on-dark`
-   #969696 sur fonds d'encre (définis dans `:root`, repris par les jetons
+   `--text-muted-on-light` --neutral-39 sur fonds clairs, `--text-muted-on-dark`
+   --neutral-59 sur fonds d'encre (définis dans `:root`, repris par les jetons
    foreground-soft/faint, muted-foreground, on-night-soft/faint et
    --vcard-muted). Vérifiés AA par `node scripts/check-contrast.mjs`.
    Placeholders et états désactivés gardent leurs gris historiques.
@@ -102,14 +260,14 @@
   --color-brand-night: var(--brand-red);
 
   /* --- Or champagne : exclusivité, décor uniquement --- */
-  --color-gold: #c9a44c;         /* Accent de détail, SUR ENCRE UNIQUEMENT : 8,39:1 sur #0A0A0A, 2,36:1 sur blanc (échoue 3:1) */
-  --color-gold-deep: #7a5e1e;    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
-  --color-gold-lift: #e7cf9e;    /* 13,17:1 sur encre — seul or qui écrit sur sombre */
-  --color-gold-soft: #f7f1e0;    /* Encart champagne très clair */
+  --color-gold: hsl(var(--gold-detail));         /* Accent de détail, SUR ENCRE UNIQUEMENT : 8,39:1 sur --neutral-4, 2,36:1 sur blanc (échoue 3:1) */
+  --color-gold-deep: hsl(var(--gold-deep));    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
+  --color-gold-lift: hsl(var(--gold-lift));    /* 13,17:1 sur encre — seul or qui écrit sur sombre */
+  --color-gold-soft: hsl(var(--gold-soft));    /* Encart champagne très clair */
   /* L'or de détail ne sert JAMAIS à écrire : les valeurs ci-dessus
      (gold-deep, gold-lift) sont les seules à porter du texte. Tout le
      reste est un liseré, un halo ou un fond de survol — la nuance est
-     posée en rgba() au plus près de son usage, jamais comme un jeton
+     posée en couleur translucide au plus près de son usage, jamais comme un jeton
      de couleur supplémentaire. */
 
   /* --- Champagne doré : alias vers les jetons centralisés de buttons.css --- */
@@ -132,37 +290,37 @@
      (raccord avec la section flotte), sable des annotations, rouge du logo
      (réservé au point final du titre) et son repli profond sur dégradés.
      Elles complètent — sans remplacer — les tokens de marque ci-dessus. */
-  --nv-ink: #0b0908;
-  --nv-ivory: #f7f2ea;
+  --nv-ink: hsl(var(--ink-warm));
+  --nv-ivory: hsl(var(--ivory-warm));
   --nv-sand: var(--btn-gold-from);
   --nv-red: var(--brand-red);
   --nv-red-deep: var(--brand-red-strong);
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
-  --color-ink: #0A0A0A;          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
-  --color-ink-hover: #262626;    /* Survol des boutons d'encre — blanc dessus : 15,13:1 */
-  --color-graphite: #101014;     /* Graphite — surfaces d'encre */
-  --color-charcoal: #1a1a1f;     /* Charcoal — cartes sur encre */
-  --color-smoke: #26262c;        /* Filets sur encre */
+  --color-ink: hsl(var(--neutral-4));          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
+  --color-ink-hover: hsl(var(--neutral-15));    /* Survol des boutons d'encre — blanc dessus : 15,13:1 */
+  --color-graphite: hsl(var(--surface-graphite));     /* Graphite — surfaces d'encre */
+  --color-charcoal: hsl(var(--surface-charcoal));     /* Charcoal — cartes sur encre */
+  --color-smoke: hsl(var(--surface-smoke));        /* Filets sur encre */
 
   /* --- Fondations claires — échelle neutre, plus de beige/crème --- */
-  --color-ivory: #fafafa;        /* Off-white — texte sur encre, encarts */
-  --color-warm-white: #fafafa;   /* Encarts et sous-surfaces sur blanc */
+  --color-ivory: hsl(var(--neutral-98));        /* Off-white — texte sur encre, encarts */
+  --color-warm-white: hsl(var(--neutral-98));   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
-  --color-background: #ffffff;      /* blanc pur — fond de page et surfaces */
-  --color-surface: #ffffff;         /* cartes */
-  --color-surface-muted: #f5f5f5;   /* zones secondaires : filtres, groupes de contrôles, panneaux (avec parcimonie) */
-  --color-foreground: #171717;
+  --color-background: hsl(var(--neutral-100));      /* blanc pur — fond de page et surfaces */
+  --color-surface: hsl(var(--neutral-100));         /* cartes */
+  --color-surface-muted: hsl(var(--neutral-96));   /* zones secondaires : filtres, groupes de contrôles, panneaux (avec parcimonie) */
+  --color-foreground: hsl(var(--neutral-9));
   --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — gris de référence clair (5,93:1 sur blanc) */
   --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul gris par registre */
-  --color-border: #e5e5e5;          /* séparateurs */
-  --color-border-strong: #cbd5e1;   /* bordures des champs et cartes */
-  --color-input: #cbd5e1;
+  --color-border: hsl(var(--neutral-90));          /* séparateurs */
+  --color-border-strong: hsl(var(--border-cool));   /* bordures des champs et cartes */
+  --color-input: hsl(var(--border-cool));
   --color-ring: var(--color-ink);
 
   /* --- Textes secondaires : alias utilitaires des gris de référence ---
-     `--text-muted-on-light` (#646462) et `--text-muted-on-dark` (#969696),
+     `--text-muted-on-light` (--neutral-39) et `--text-muted-on-dark` (--neutral-59),
      définis dans `:root`, sont la source unique de tous les textes gris
      du site : les jetons foreground-soft/faint, muted-foreground et
      on-night-soft/faint y pointent déjà ; ces deux alias donnent en plus
@@ -171,51 +329,51 @@
   --color-muted-on-light: var(--text-muted-on-light);
   --color-muted-on-dark: var(--text-muted-on-dark);
   /* Placeholders et états désactivés — HORS harmonisation : valeurs
-     historiques conservées à l'identique (#625e68, utilisé avec /80, et
-     #737373) pour que ni un placeholder ni un champ désactivé ne
+     historiques conservées à l'identique (--placeholder, utilisé avec /80, et
+     --neutral-45) pour que ni un placeholder ni un champ désactivé ne
      ressemblent à une valeur saisie. Réservés aux variantes
      `placeholder:`, `disabled:` et `data-[placeholder]:` — jamais pour
      du texte secondaire. */
-  --color-placeholder: #625e68;
-  --color-disabled: #737373;
+  --color-placeholder: hsl(var(--placeholder));
+  --color-disabled: hsl(var(--neutral-45));
 
   /* --- Jetons shadcn/ui (clair uniquement) --- */
-  --color-primary: #0A0A0A;     /* le bordeaux ne vit plus que dans le logo */
-  --color-primary-foreground: #ffffff;
-  --color-accent: #f5f5f5;            /* neutre de survol (listes, squelettes) — plus de rouge */
-  --color-accent-foreground: #0A0A0A;
-  --color-muted: #f5f5f5;
+  --color-primary: hsl(var(--neutral-4));     /* le bordeaux ne vit plus que dans le logo */
+  --color-primary-foreground: hsl(var(--neutral-100));
+  --color-accent: hsl(var(--neutral-96));            /* neutre de survol (listes, squelettes) — plus de rouge */
+  --color-accent-foreground: hsl(var(--neutral-4));
+  --color-muted: hsl(var(--neutral-96));
   --color-muted-foreground: var(--text-muted-on-light);
-  --color-secondary: #f5f5f5;
-  --color-secondary-foreground: #171717;
-  --color-card: #ffffff;
-  --color-card-foreground: #171717;
-  --color-popover: #ffffff;
-  --color-popover-foreground: #171717;
-  --color-destructive: #b3121f;
+  --color-secondary: hsl(var(--neutral-96));
+  --color-secondary-foreground: hsl(var(--neutral-9));
+  --color-card: hsl(var(--neutral-100));
+  --color-card-foreground: hsl(var(--neutral-9));
+  --color-popover: hsl(var(--neutral-100));
+  --color-popover-foreground: hsl(var(--neutral-9));
+  --color-destructive: hsl(var(--danger));
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
   --color-on-night: var(--title-on-dark);
   --color-on-night-soft: var(--text-muted-on-dark);   /* blanc 70 % sur encre */
   --color-on-night-faint: var(--text-muted-on-dark);  /* même registre secondaire sombre */
-  --color-hairline: rgba(255, 255, 255, 0.09);
-  --color-hairline-strong: rgba(255, 255, 255, 0.16);
+  --color-hairline: hsl(var(--neutral-100) / 0.09);
+  --color-hairline-strong: hsl(var(--neutral-100) / 0.16);
   /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
   --color-hairline-gold: color-mix(in srgb, var(--color-gold) 28%, transparent);
 
   /* --- États (teintes sourdes, jamais agressives) --- */
-  --color-ok: #1f7449;
-  --color-ok-bg: #e8f2ec;
-  --color-ok-border: #cbe1d4;
-  --color-info: #33556b;
-  --color-info-bg: #ebf1f5;
-  --color-info-border: #d3e0e9;
-  --color-amber: #8a6012;
-  --color-amber-bg: #f7efdd;
-  --color-amber-border: #e9dbb8;
-  --color-danger: #b3121f;
-  --color-danger-bg: #f7e9e7;
-  --color-danger-border: #eccdc8;
+  --color-ok: hsl(var(--ok));
+  --color-ok-bg: hsl(var(--ok-bg));
+  --color-ok-border: hsl(var(--ok-border));
+  --color-info: hsl(var(--info));
+  --color-info-bg: hsl(var(--info-bg));
+  --color-info-border: hsl(var(--info-border));
+  --color-amber: hsl(var(--amber));
+  --color-amber-bg: hsl(var(--amber-bg));
+  --color-amber-border: hsl(var(--amber-border));
+  --color-danger: hsl(var(--danger));
+  --color-danger-bg: hsl(var(--danger-bg));
+  --color-danger-border: hsl(var(--danger-border));
 
   /* --- Hauteur d'en-tête (une seule source de vérité) ---
      MOBILE D'ABORD : 80 px. Cette valeur n'est pas une décoration —
@@ -263,19 +421,19 @@
      Une ombre d'une seule couche se lit toujours comme un contour :
      c'est ce qui distingue une carte de gabarit d'une carte premium. */
   --shadow-soft:
-    0 1px 2px rgba(22, 21, 26, 0.04),
-    0 4px 12px -8px rgba(22, 21, 26, 0.05),
-    0 14px 32px -20px rgba(22, 21, 26, 0.1);
+    0 1px 2px hsl(var(--scrim-night) / 0.04),
+    0 4px 12px -8px hsl(var(--scrim-night) / 0.05),
+    0 14px 32px -20px hsl(var(--scrim-night) / 0.1);
   --shadow-lift:
-    0 1px 2px rgba(22, 21, 26, 0.04),
-    0 8px 20px -12px rgba(22, 21, 26, 0.08),
-    0 30px 60px -28px rgba(22, 21, 26, 0.18);
-  --shadow-deep: 0 24px 64px -28px rgba(0, 0, 0, 0.55);
-  --shadow-night: 0 20px 60px -30px rgba(0, 0, 0, 0.9);
+    0 1px 2px hsl(var(--scrim-night) / 0.04),
+    0 8px 20px -12px hsl(var(--scrim-night) / 0.08),
+    0 30px 60px -28px hsl(var(--scrim-night) / 0.18);
+  --shadow-deep: 0 24px 64px -28px hsl(var(--neutral-0) / 0.55);
+  --shadow-night: 0 20px 60px -30px hsl(var(--neutral-0) / 0.9);
   --shadow-card:
-    0 1px 2px rgba(22, 21, 26, 0.03),
-    0 6px 16px -12px rgba(22, 21, 26, 0.055),
-    0 20px 44px -28px rgba(22, 21, 26, 0.13);
+    0 1px 2px hsl(var(--scrim-night) / 0.03),
+    0 6px 16px -12px hsl(var(--scrim-night) / 0.055),
+    0 20px 44px -28px hsl(var(--scrim-night) / 0.13);
   /* Survol de carte : l'ombre devient PLUS MARQUÉE ET PLUS DOUCE en même
      temps — les décalages et les rayons s'ouvrent largement (jusqu'à
      84 px d'ambiance) pendant que les opacités restent basses. C'est ce
@@ -283,36 +441,134 @@
      foncée lit comme un contour, une ombre longue et pâle lit comme une
      élévation. */
   --shadow-card-hover:
-    0 2px 4px rgba(22, 21, 26, 0.04),
-    0 14px 30px -18px rgba(22, 21, 26, 0.1),
-    0 44px 84px -40px rgba(22, 21, 26, 0.26);
+    0 2px 4px hsl(var(--scrim-night) / 0.04),
+    0 14px 30px -18px hsl(var(--scrim-night) / 0.1),
+    0 44px 84px -40px hsl(var(--scrim-night) / 0.26);
   /* Carte d'encre : l'ombre devient une réserve de lumière, pas un flou. */
   --shadow-card-night:
-    0 1px 2px rgba(0, 0, 0, 0.4),
-    0 10px 24px -18px rgba(0, 0, 0, 0.7),
-    0 22px 44px -30px rgba(0, 0, 0, 0.9);
+    0 1px 2px hsl(var(--neutral-0) / 0.4),
+    0 10px 24px -18px hsl(var(--neutral-0) / 0.7),
+    0 22px 44px -30px hsl(var(--neutral-0) / 0.9);
   --shadow-card-night-hover:
-    0 2px 8px rgba(0, 0, 0, 0.5),
-    0 20px 42px -22px rgba(0, 0, 0, 0.78),
-    0 54px 96px -42px rgba(0, 0, 0, 0.95);
+    0 2px 8px hsl(var(--neutral-0) / 0.5),
+    0 20px 42px -22px hsl(var(--neutral-0) / 0.78),
+    0 54px 96px -42px hsl(var(--neutral-0) / 0.95);
   /* Bouton principal : encre pleine. */
-  --btn-solid: #0A0A0A;
-  --btn-solid-hover: #262626;
+  --btn-solid: hsl(var(--neutral-4));
+  --btn-solid-hover: hsl(var(--neutral-15));
+}
+
+/* ============================================================
+   COUCHE SÉMANTIQUE — les noms stables du design system
+   ------------------------------------------------------------
+   Les canaux bruts (ci-dessus) décrivent des TEINTES ; cette couche
+   décrit des INTENTIONS. C'est elle qu'un thème (sombre, marque
+   partenaire) a le droit de redéfinir, jamais les canaux.
+
+   Correspondance avec les noms demandés au brief :
+     --background          fond de page                 → neutral-100 (blanc)
+     --foreground          texte principal              → neutral-9
+     --muted               texte secondaire             → neutral-39
+     --primary             rouge de marque              → canal `primary`
+     --accent              or des CTA                   → gold-cta-from
+     --accent-dark         or enfoncé (survol/appui)    → gold-cta-to
+     --surface-dark        navbar et cartes sombres     → surface-charcoal
+     --status-rental       pastille « En location »     → amber-deep
+     --status-maintenance  pastille « En maintenance »  → slate-46
+
+   Deux noms du brief existaient déjà avec un AUTRE sens dans le
+   projet (contrat shadcn/ui) : `--color-primary` (encre, 0 usage) et
+   `--color-accent` (gris de survol, 4 usages réels : skeleton, select,
+   dialog). Les repeindre en rouge/or changerait le rendu — donc :
+     · le rouge de marque reste `--primary` (canal) → utilitaire
+       `bg-brand-red` / `text-brand-red` ;
+     · l'or devient `--accent` (canal) → utilitaires `bg-accent-gold`,
+       `text-accent-gold`, `bg-accent-gold-dark` ;
+     · `bg-accent` reste le neutre de survol shadcn, inchangé.
+   ============================================================ */
+:root {
+  --background: var(--neutral-100);
+  --foreground: var(--neutral-9);
+  --muted: var(--neutral-39);
+  --accent: var(--gold-cta-from);
+  --accent-dark: var(--gold-cta-to);
+  --surface-dark: var(--surface-charcoal);
+  --status-rental: 26 90% 37%;          /* = --amber-deep, la teinte exacte du site */
+  --status-maintenance: 220 9% 46%;     /* = --slate-46, idem */
+  /* Le rouge de marque a déjà son canal : `--primary`. */
+}
+
+/* ------------------------------------------------------------------
+   TAILWIND v4 — `@theme inline` : la valeur est INLINÉE dans
+   l'utilitaire généré (`.bg-surface-dark { background-color:
+   hsl(var(--surface-dark)) }`) et la variable de thème n'est pas
+   réémise. C'est le mode recommandé dès qu'une couleur dérive d'une
+   autre variable — donc `bg-accent-gold/50` fonctionne, et un thème
+   peut redéfinir `--accent` sans régénérer le CSS.
+   ------------------------------------------------------------------ */
+@theme inline {
+  --color-surface-dark: hsl(var(--surface-dark));
+  --color-accent-gold: hsl(var(--accent));
+  --color-accent-gold-dark: hsl(var(--accent-dark));
+  --color-status-rental: hsl(var(--status-rental));
+  --color-status-maintenance: hsl(var(--status-maintenance));
+  --color-primary-red: hsl(var(--primary));
+}
+
+/* ------------------------------------------------------------------
+   THÈME SOMBRE — OPTIONNEL, JAMAIS ACTIVÉ PAR DÉFAUT.
+   Le thème clair reste le défaut : ce bloc ne s'applique que si un
+   ancêtre porte `data-theme="dark"` (posé par l'application, jamais
+   par le site public aujourd'hui).
+   Il ne redéfinit QUE des intentions : les canaux restent intacts,
+   donc les voiles photo, les ombres et les dégradés de marque ne
+   bougent pas.
+   ------------------------------------------------------------------ */
+:root[data-theme="dark"],
+[data-theme="dark"] {
+  --background: var(--neutral-4);
+  --foreground: var(--neutral-98);
+  --muted: var(--neutral-59);
+  --surface-dark: var(--surface-graphite);
+
+  /* Surfaces sémantiques dérivées : les composants qui lisent déjà
+     `--color-*` suivent le thème sans une ligne de plus. */
+  --color-background: hsl(var(--background));
+  --color-surface: hsl(var(--surface-graphite));
+  --color-card: hsl(var(--surface-graphite));
+  --color-popover: hsl(var(--surface-graphite));
+  --color-surface-muted: hsl(var(--surface-charcoal));
+  --color-secondary: hsl(var(--surface-charcoal));
+  --color-accent: hsl(var(--surface-charcoal));
+  --color-muted: hsl(var(--surface-charcoal));
+  --color-foreground: hsl(var(--foreground));
+  --color-card-foreground: hsl(var(--foreground));
+  --color-popover-foreground: hsl(var(--foreground));
+  --color-secondary-foreground: hsl(var(--foreground));
+  --color-primary-foreground: hsl(var(--neutral-4));
+  --color-border: hsl(var(--surface-smoke));
+  --color-input: hsl(var(--surface-smoke));
+  --color-border-strong: hsl(var(--surface-smoke));
+  --title-on-light: hsl(var(--neutral-98));
+  --text-muted-on-light: hsl(var(--neutral-100) / 0.7);
+  --color-foreground-soft: hsl(var(--neutral-100) / 0.7);
+  --color-foreground-faint: hsl(var(--neutral-100) / 0.7);
+  --color-muted-foreground: hsl(var(--neutral-100) / 0.7);
 }
 
 :root {
   /* --- Tokens centralisés des titres et sous-titres (accueil & site) --- */
-  --title-on-light: #0A0A0A;
-  --text-muted-on-light: rgba(10, 10, 10, 0.62);
-  --title-on-dark: #fff;
-  --text-muted-on-dark: rgba(255, 255, 255, 0.70);
+  --title-on-light: hsl(var(--neutral-4));
+  --text-muted-on-light: hsl(var(--neutral-4) / 0.62);
+  --title-on-dark: hsl(var(--neutral-100));
+  --text-muted-on-dark: hsl(var(--neutral-100) / 0.70);
   /* --- Pastilles de caractéristiques (identiques partout) ---
-     Repos : gris #F0F0F0, texte encre 70 % (rendu #4F4F4F, 7,1:1 → AA).
+     Repos : gris --neutral-94, texte encre 70 % (rendu --grey-31, 7,1:1 → AA).
      Active : encre pleine, texte blanc (19,1:1). Aucune ombre. */
-  --chip-bg: #F0F0F0;
+  --chip-bg: hsl(var(--neutral-94));
   --chip-ink: color-mix(in srgb, var(--title-on-light) 70%, transparent);
   --chip-active-bg: var(--color-ink);
-  --chip-active-ink: #fff;
+  --chip-active-ink: hsl(var(--neutral-100));
   /* Courbe de mouvement partagée : une seule signature temporelle pour
      tous les gestes fins (cartes, liserés, médailles). Sortie douce,
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
@@ -322,12 +578,12 @@
      fois pour être réutilisables : bleu nuit de surface et accent ambré.
      Contrastes calculés : blanc sur bleu nuit 17,28:1 (AAA), ambré sur
      bleu nuit 8,05:1, bleu nuit sur ambré 8,05:1 (coche des choix). */
-  --surface-navy: #0f1b2d;
-  --surface-navy-hover: #1a2c44; /* survol : blanc dessus 14,12:1 */
-  --accent-amber: #f59e0b;
+  --surface-navy: hsl(var(--navy));
+  --surface-navy-hover: hsl(var(--navy-hover)); /* survol : blanc dessus 14,12:1 */
+  --accent-amber: hsl(var(--amber-bright));
 
   /* --- LIME DE L'INDICATEUR D'ÉTAPES (page de réservation) ---
-     L'étape active est en lime (#D4FF00), avec numéro noir et une
+     L'étape active est en lime (--lime), avec numéro noir et une
      bordure noire de 2 px à l'intérieur du cercle. Les étapes terminées
      gardent leur cercle noir et leur coche lime.
      · `--step-done-line`   : filet noir des segments parcourus ;
@@ -336,10 +592,10 @@
      · `--step-idle-text`   : gris des numéros et libellés non actifs ;
      · `--step-active-label`: couleur du libellé de l'étape active.
      Contrastes vérifiés par `node scripts/check-contrast.mjs`. */
-  --accent-lime: #D4FF00;
+  --accent-lime: hsl(var(--lime));
   --step-fill: var(--gold-dark);
   --step-done-line: var(--gold);
-  --step-idle-edge: rgba(0, 0, 0, 0.2);
+  --step-idle-edge: hsl(var(--neutral-0) / 0.2);
   --step-idle-line: var(--color-border-strong);
   --step-idle-text: var(--text-muted-on-light);
   --step-active-label: var(--color-ink);
@@ -351,8 +607,8 @@
      et H3 --fs-24 ; les H2 de section --fs-h2 (fluide).
      Couleurs de texte : trois registres clairs (--text-strong pour
      les titres, --text-body pour le courant, --text-muted-on-light
-     pour le secondaire) et leurs homologues sombres (#fff,
-     #e5e5e5, #969696). Rayons : quatre valeurs seulement — champ /
+     pour le secondaire) et leurs homologues sombres (--neutral-100,
+     --neutral-90, --neutral-59). Rayons : quatre valeurs seulement — champ /
      option carrée (14), carte / photo (24), pilule bouton / chip
      (999), rond (50 %). Marque : le bordeaux et l'or de la charte,
      valeurs de référence pour tout le site. */
@@ -366,17 +622,17 @@
   --fs-h2-legacy: clamp(28px, 6vw, 40px);
   --fs-h2: var(--fs-h2-legacy); /* alias conservé (compatibilité) */
   --text-strong: var(--title-on-light);        /* titres sur fond clair */
-  --text-body: #404040;          /* texte courant sur fond clair */
+  --text-body: hsl(var(--neutral-25));          /* texte courant sur fond clair */
   --text-strong-on-dark: var(--title-on-dark); /* titres sur fond sombre */
-  --text-body-on-dark: #e5e5e5;     /* courant sur fond sombre */
-  /* (--text-muted-on-dark #969696 : déjà défini plus haut,
+  --text-body-on-dark: hsl(var(--neutral-90));     /* courant sur fond sombre */
+  /* (--text-muted-on-dark --neutral-59 : déjà défini plus haut,
      secondaire sur fond sombre — pas de doublon.) */
   --radius-field: 14px;  /* champs, options carrées */
   --radius-card: 24px;   /* cartes, photos */
   --radius-pill: 999px;  /* boutons, chips */
-  --brand-red: #E01E2D;  /* rouge de marque unique */
-  --brand-red-soft: rgba(224, 30, 45, 0.08); /* fond léger pastilles / badges */
-  --brand-red-strong: #B5121F; /* petit texte rouge (< 18 px) sur fond clair si contraste < 4,5:1 */
+  --brand-red: hsl(var(--primary));  /* rouge de marque unique */
+  --brand-red-soft: hsl(var(--primary) / 0.08); /* fond léger pastilles / badges */
+  --brand-red-strong: hsl(var(--primary-strong)); /* petit texte rouge (< 18 px) sur fond clair si contraste < 4,5:1 */
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
@@ -538,13 +794,13 @@
     background: transparent;
   }
   ::-webkit-scrollbar-thumb {
-    background-color: #d4d4d8;
+    background-color: hsl(var(--grey-cool-84));
     border-radius: 999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background-color: #b7b7bd;
+    background-color: hsl(var(--grey-73));
   }
 
   :focus-visible {
@@ -666,7 +922,7 @@
     padding: 4px 10px;
     border-radius: 0.625rem;
     background-color: var(--title-on-light);
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px hsl(var(--neutral-100) / 0.08);
   }
 
   /* Échelle mobile : la marque doit être RECONNUE d'un coup d'œil sur
@@ -816,11 +1072,11 @@
     justify-content: center;
     flex: none;
     border-radius: 0.75rem;
-    border: 1px solid rgba(10, 10, 10, 0.14);
+    border: 1px solid hsl(var(--neutral-4) / 0.14);
     background: var(--color-background);
     color: var(--color-ink);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.65),
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.65),
       0 1px 2px color-mix(in srgb, var(--color-gold-deep) 8%, transparent),
       0 3px 8px -3px color-mix(in srgb, var(--color-gold) 16%, transparent);
     transition:
@@ -832,7 +1088,7 @@
     .group:hover .icon-medal {
       border-color: color-mix(in srgb, var(--color-gold) 62%, transparent);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        inset 0 1px 0 hsl(var(--neutral-100) / 0.7),
         0 2px 4px color-mix(in srgb, var(--color-gold-deep) 8%, transparent),
         0 8px 18px -8px color-mix(in srgb, var(--color-gold) 42%, transparent);
     }
@@ -847,14 +1103,14 @@
     background: var(--color-ink);
     color: var(--color-gold);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.09),
-      0 3px 10px -4px rgba(0, 0, 0, 0.55);
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.09),
+      0 3px 10px -4px hsl(var(--neutral-0) / 0.55);
   }
   @media (hover: hover) and (pointer: fine) {
     .group:hover .icon-medal--night {
       border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.11),
+        inset 0 1px 0 hsl(var(--neutral-100) / 0.11),
         0 8px 18px -8px color-mix(in srgb, var(--color-gold) 28%, transparent);
     }
   }
@@ -901,7 +1157,7 @@
   @media (hover: hover) and (pointer: fine) {
     .fleet-cat:hover .fleet-cat__icon {
       background: var(--color-ink);
-      color: #fff;
+      color: hsl(var(--neutral-100));
     }
   }
 
@@ -926,7 +1182,7 @@
      mouvement comme une réponse au curseur et non comme une animation.
      ------------------------------------------------------------ */
   .card-vehicle {
-    border-color: rgba(22, 21, 26, 0.07);
+    border-color: hsl(var(--scrim-night) / 0.07);
     box-shadow: var(--shadow-card);
     transition:
       transform var(--dur-card) var(--ease-card),
@@ -978,7 +1234,7 @@
     background-color: var(--color-graphite);
   }
   .card-vehicle--night {
-    border-color: rgba(255, 255, 255, 0.08);
+    border-color: hsl(var(--neutral-100) / 0.08);
     box-shadow: var(--shadow-card-night);
   }
   @media (hover: hover) and (pointer: fine) {
@@ -1057,9 +1313,9 @@
      dépendre de l'ordre des règles.
      ------------------------------------------------------------ */
   .card-vehicle.vcard {
-    --vcard-bg: #ffffff;
-    --vcard-border: #ececec;
-    --vcard-rule: #ececec;
+    --vcard-bg: hsl(var(--neutral-100));
+    --vcard-border: hsl(var(--neutral-93));
+    --vcard-rule: hsl(var(--neutral-93));
     --vcard-ink: var(--color-foreground);
     --vcard-muted: var(--text-muted-on-light);
     --vcard-icon: var(--color-ink);
@@ -1067,26 +1323,26 @@
        la largeur RÉELLE de la carte, pas celle de la fenêtre. */
     container-type: inline-size;
     /* Blanc pur, aplat — aucun dégradé ni voile crème. Le mode sombre
-       ne redéfinit que les variables (plus bas) : son fond reste #17181d. */
+       ne redéfinit que les variables (plus bas) : son fond reste --scrim-ink-2. */
     background-color: var(--vcard-bg);
     background-image: none;
     border: 1px solid var(--vcard-border);
     border-radius: var(--radius-card);
     /* Ombre neutre, sans teinte brune ni rouge. Elle bat `--shadow-card`
        (encre chaude) et le halo champagne du survol générique. */
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 6px 18px hsl(var(--neutral-0) / 0.08);
     color: var(--vcard-ink);
   }
   .card-vehicle.vcard.vcard--night,
   :where(.dark, [data-theme="dark"]) .card-vehicle.vcard {
-    --vcard-bg: #17181d;
-    --vcard-border: #2a2c33;
-    --vcard-rule: #2a2c33;
-    --vcard-ink: #f4f2ee;
+    --vcard-bg: hsl(var(--scrim-ink-2));
+    --vcard-border: hsl(var(--surface-slate));
+    --vcard-rule: hsl(var(--surface-slate));
+    --vcard-ink: hsl(var(--beige-95));
     --vcard-muted: var(--text-muted-on-dark);
     --vcard-icon: var(--brand-red);
     /* Mode sombre inchangé : même ombre qu'avant le passage au blanc. */
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.09);
+    box-shadow: 0 6px 18px hsl(var(--neutral-0) / 0.09);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle.vcard:hover {
@@ -1094,14 +1350,14 @@
       /* Le survol générique pose un liseré or et une ombre champagne :
          on les annule. L'ombre reste noire, jamais brune ni rouge. */
       box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.08),
-        0 22px 44px -24px rgba(0, 0, 0, 0.22);
+        0 6px 18px hsl(var(--neutral-0) / 0.08),
+        0 22px 44px -24px hsl(var(--neutral-0) / 0.22);
     }
     .card-vehicle.vcard.vcard--night:hover,
     :where(.dark, [data-theme="dark"]) .card-vehicle.vcard:hover {
       box-shadow:
-        0 6px 18px rgba(0, 0, 0, 0.09),
-        0 22px 44px -24px rgba(0, 0, 0, 0.22);
+        0 6px 18px hsl(var(--neutral-0) / 0.09),
+        0 22px 44px -24px hsl(var(--neutral-0) / 0.22);
     }
   }
   /* Photo : coins hauts suivant le rayon de la carte (--radius-card, 24 px
@@ -1111,12 +1367,12 @@
   }
   .vcard__frame {
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.05);
+    box-shadow: inset 0 0 0 1px hsl(var(--neutral-0) / 0.05);
   }
   /* Voile bas : transparent → noir 75 %, 80 px de haut. */
   .vcard__veil {
     height: 80px;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 100%);
+    background: linear-gradient(180deg, transparent 0%, hsl(var(--neutral-0) / 0.75) 100%);
   }
   /* Nom dans la photo : 20 px, gras, blanc. */
   .vcard__name {
@@ -1125,8 +1381,8 @@
     font-weight: var(--title-weight);
     line-height: var(--title-leading);
     letter-spacing: var(--title-tracking);
-    color: #ffffff;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    color: hsl(var(--neutral-100));
+    text-shadow: 0 1px 2px hsl(var(--neutral-0) / 0.35);
   }
   /* Caractéristiques : 3 colonnes égales, filet VERTICAL entre elles,
      aucune ligne horizontale. Le libellé passe à la ligne, jamais coupé. */
@@ -1231,12 +1487,12 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-pro:hover {
-      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
       background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
       background-image: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-        color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+        color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+        color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
       );
       background-image: linear-gradient(
         180deg,
@@ -1383,13 +1639,13 @@
     /* Couleur normale sur photo : ivoire, comme la devise. Seul le mot
        « Red » (`BrandNameText`, classe `text-brand-night`) porte le rouge
        du thème monté en clarté (`--color-brand-night`). */
-    color: rgba(250, 250, 250, 0.96);
+    color: hsl(var(--neutral-98) / 0.96);
     text-shadow:
-      0 1px 2px rgba(8, 8, 10, 0.6),
-      0 2px 14px rgba(8, 8, 10, 0.45);
+      0 1px 2px hsl(var(--scrim-ink-0) / 0.6),
+      0 2px 14px hsl(var(--scrim-ink-0) / 0.45);
   }
   .sig-lockup--night .sig-lockup__tagline {
-    color: rgba(250, 250, 250, 0.9);
+    color: hsl(var(--neutral-98) / 0.9);
   }
 
   /* ------------------------------------------------------------
@@ -1472,7 +1728,7 @@
     line-height: var(--title-leading, 1.04);
     letter-spacing: var(--sig-track);
     color: var(--title-on-dark);
-    text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
+    text-shadow: 0 2px 28px hsl(var(--neutral-0) / 0.55);
     text-wrap: balance;
     opacity: 0;
     transform: translateY(14px);
@@ -1606,12 +1862,12 @@
     height: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 3.75rem);
     background-image: linear-gradient(
       180deg,
-      rgba(8, 8, 10, 0.66) 0%,
-      rgba(8, 8, 10, 0.56) 16%,
-      rgba(8, 8, 10, 0.38) 42%,
-      rgba(8, 8, 10, 0.18) 68%,
-      rgba(8, 8, 10, 0.06) 86%,
-      rgba(8, 8, 10, 0) 100%
+      hsl(var(--scrim-ink-0) / 0.66) 0%,
+      hsl(var(--scrim-ink-0) / 0.56) 16%,
+      hsl(var(--scrim-ink-0) / 0.38) 42%,
+      hsl(var(--scrim-ink-0) / 0.18) 68%,
+      hsl(var(--scrim-ink-0) / 0.06) 86%,
+      transparent 100%
     );
   }
   /* Desktop : la lame d'origine, strictement inchangée. */
@@ -1620,9 +1876,9 @@
       height: calc(var(--header-h) + env(safe-area-inset-top, 0px) + 1.5rem);
       background-image: linear-gradient(
         180deg,
-        rgba(8, 8, 10, 0.9) 0%,
-        rgba(8, 8, 10, 0.62) 52%,
-        rgba(8, 8, 10, 0) 100%
+        hsl(var(--scrim-ink-0) / 0.9) 0%,
+        hsl(var(--scrim-ink-0) / 0.62) 52%,
+        transparent 100%
       );
     }
   }
@@ -1675,11 +1931,11 @@
   .hero-scrim {
     background-image: linear-gradient(
       180deg,
-      rgba(24, 18, 10, 0.58) 0%,
-      rgba(24, 18, 10, 0.44) 30%,
-      rgba(24, 18, 10, 0.34) 54%,
-      rgba(24, 18, 10, 0.22) 76%,
-      rgba(24, 18, 10, 0.42) 100%
+      hsl(var(--scrim-warm) / 0.58) 0%,
+      hsl(var(--scrim-warm) / 0.44) 30%,
+      hsl(var(--scrim-warm) / 0.34) 54%,
+      hsl(var(--scrim-warm) / 0.22) 76%,
+      hsl(var(--scrim-warm) / 0.42) 100%
     );
   }
   @media (min-width: 1024px) {
@@ -1687,17 +1943,17 @@
       background-image:
         linear-gradient(
           90deg,
-          rgba(22, 16, 9, 0.68) 0%,
-          rgba(22, 16, 9, 0.5) 32%,
-          rgba(22, 16, 9, 0.16) 56%,
-          rgba(22, 16, 9, 0) 72%
+          hsl(var(--scrim-warm) / 0.68) 0%,
+          hsl(var(--scrim-warm) / 0.5) 32%,
+          hsl(var(--scrim-warm) / 0.16) 56%,
+          transparent 72%
         ),
         linear-gradient(
           180deg,
-          rgba(22, 16, 9, 0.42) 0%,
-          rgba(22, 16, 9, 0.08) 32%,
-          rgba(22, 16, 9, 0) 58%,
-          rgba(22, 16, 9, 0.26) 100%
+          hsl(var(--scrim-warm) / 0.42) 0%,
+          hsl(var(--scrim-warm) / 0.08) 32%,
+          transparent 58%,
+          hsl(var(--scrim-warm) / 0.26) 100%
         );
     }
     /* RTL : la photographie est miroitée (véhicule à gauche), la colonne
@@ -1706,17 +1962,17 @@
       background-image:
         linear-gradient(
           270deg,
-          rgba(22, 16, 9, 0.68) 0%,
-          rgba(22, 16, 9, 0.5) 32%,
-          rgba(22, 16, 9, 0.16) 56%,
-          rgba(22, 16, 9, 0) 72%
+          hsl(var(--scrim-warm) / 0.68) 0%,
+          hsl(var(--scrim-warm) / 0.5) 32%,
+          hsl(var(--scrim-warm) / 0.16) 56%,
+          transparent 72%
         ),
         linear-gradient(
           180deg,
-          rgba(22, 16, 9, 0.42) 0%,
-          rgba(22, 16, 9, 0.08) 32%,
-          rgba(22, 16, 9, 0) 58%,
-          rgba(22, 16, 9, 0.26) 100%
+          hsl(var(--scrim-warm) / 0.42) 0%,
+          hsl(var(--scrim-warm) / 0.08) 32%,
+          transparent 58%,
+          hsl(var(--scrim-warm) / 0.26) 100%
         );
     }
   }
@@ -1725,9 +1981,9 @@
   .hero-vignette {
     background-image: radial-gradient(
       122% 96% at 50% 42%,
-      rgba(8, 8, 10, 0) 42%,
-      rgba(8, 8, 10, 0.1) 68%,
-      rgba(8, 8, 10, 0.3) 100%
+      transparent 42%,
+      hsl(var(--scrim-ink-0) / 0.1) 68%,
+      hsl(var(--scrim-ink-0) / 0.3) 100%
     );
   }
   /* L'ancien contre-jour radial (`.hero-backlight`) a été retiré : le
@@ -1772,26 +2028,26 @@
      actifs, petits accents.
      ------------------------------------------------------------ */
   .booking-card {
-    background: rgba(250, 250, 248, 0.975);
-    border: 1px solid rgba(226, 224, 219, 0.9);
+    background: hsl(var(--beige-98) / 0.975);
+    border: 1px solid hsl(var(--beige-87) / 0.9);
     box-shadow:
-      0 1px 2px rgba(22, 21, 26, 0.05),
-      0 10px 24px -14px rgba(22, 21, 26, 0.16),
-      0 28px 56px -28px rgba(22, 21, 26, 0.24);
+      0 1px 2px hsl(var(--scrim-night) / 0.05),
+      0 10px 24px -14px hsl(var(--scrim-night) / 0.16),
+      0 28px 56px -28px hsl(var(--scrim-night) / 0.24);
     backdrop-filter: blur(8px) saturate(1.02);
     -webkit-backdrop-filter: blur(8px) saturate(1.02);
   }
   @supports not (backdrop-filter: blur(8px)) {
     .booking-card {
-      background: rgba(250, 250, 248, 0.99);
+      background: hsl(var(--beige-98) / 0.99);
     }
   }
   /* En-tête de carte : légèrement plus sombre que le corps, mais
      jamais un bloc noir ou contrasté — juste une nuance, dans la
      même famille chaude que le fond de la carte. */
   .booking-card__header {
-    background: rgba(244, 243, 240, 0.72);
-    border-bottom: 1px solid rgba(228, 225, 219, 0.7);
+    background: hsl(var(--beige-95) / 0.72);
+    border-bottom: 1px solid hsl(var(--beige-87) / 0.7);
   }
   /* ------------------------------------------------------------
      ACCORDÉON (FAQ) — la réponse se DÉPLOIE au lieu de sauter.
@@ -1827,13 +2083,13 @@
      d'un pixel et ravive l'or.
      ------------------------------------------------------------ */
   .arc-badge-status {
-    background: rgba(10, 10, 10, 0.58);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: hsl(var(--neutral-4) / 0.58);
+    border: 1px solid hsl(var(--neutral-100) / 0.12);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.16),
       inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 10%, transparent),
-      0 1px 2px rgba(0, 0, 0, 0.28),
-      0 8px 20px -12px rgba(0, 0, 0, 0.62);
+      0 1px 2px hsl(var(--neutral-0) / 0.28),
+      0 8px 20px -12px hsl(var(--neutral-0) / 0.62);
     backdrop-filter: blur(12px) saturate(1.05);
     -webkit-backdrop-filter: blur(12px) saturate(1.05);
     transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -1841,22 +2097,22 @@
   /* Variante champagne : réservée aux marqueurs de durée / de sélection,
      où l'or porte l'information au lieu de la décorer. */
   .arc-badge-status--accent {
-    background: rgba(10, 10, 10, 0.72);
+    background: hsl(var(--neutral-4) / 0.72);
     border-color: color-mix(in srgb, var(--color-gold-lift) 34%, transparent);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.2),
-      0 1px 2px rgba(0, 0, 0, 0.3),
-      0 8px 20px -12px rgba(0, 0, 0, 0.6);
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.2),
+      0 1px 2px hsl(var(--neutral-0) / 0.3),
+      0 8px 20px -12px hsl(var(--neutral-0) / 0.6);
     color: var(--color-gold-lift);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover .arc-badge-status {
       border-color: color-mix(in srgb, var(--color-gold-lift) 48%, transparent);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        inset 0 1px 0 hsl(var(--neutral-100) / 0.18),
         inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 22%, transparent),
-        0 2px 4px rgba(0, 0, 0, 0.3),
-        0 12px 26px -12px rgba(0, 0, 0, 0.7);
+        0 2px 4px hsl(var(--neutral-0) / 0.3),
+        0 12px 26px -12px hsl(var(--neutral-0) / 0.7);
       transform: translateY(-1px);
     }
   }
@@ -1883,8 +2139,8 @@
      Barlow Condensed via --font-hero (Tajawal en arabe), graisse 500
      (700 en RTL, la arabe a besoin de plus de corps), échelle unifiée
      `--h2-size` (36 → 44 px en mobile, 54,7 → 64 px dès 1024),
-     interlignage 1,04, crénage 0, couleur --title-on-light (#0A0A0A) sur
-     fond clair et --title-on-dark (#fff) sur fond noir. */
+     interlignage 1,04, crénage 0, couleur --title-on-light (--neutral-4) sur
+     fond clair et --title-on-dark (--neutral-100) sur fond noir. */
   .arc-section-title {
     font-family: var(--font-hero);
     font-weight: var(--title-weight);
@@ -2161,15 +2417,15 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    background: linear-gradient(90deg, transparent, hsl(var(--neutral-100) / 0.65), transparent);
     transform: translateX(-100%);
     animation: arc-shimmer 1.4s ease-in-out infinite;
   }
   .skeleton-night {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: hsl(var(--neutral-100) / 0.06);
   }
   .skeleton-night::after {
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+    background: linear-gradient(90deg, transparent, hsl(var(--neutral-100) / 0.08), transparent);
   }
 
   /* Apparition douce (menus mobiles, panneaux) */
@@ -2264,11 +2520,11 @@
   .promo-scrim--m {
     background: linear-gradient(
       to bottom,
-      rgba(24, 10, 10, 0.88) 0%,
-      rgba(24, 10, 10, 0.66) 30%,
-      rgba(24, 10, 10, 0.3) 56%,
-      rgba(24, 10, 10, 0.1) 78%,
-      rgba(24, 10, 10, 0) 100%
+      hsl(var(--scrim-red) / 0.88) 0%,
+      hsl(var(--scrim-red) / 0.66) 30%,
+      hsl(var(--scrim-red) / 0.3) 56%,
+      hsl(var(--scrim-red) / 0.1) 78%,
+      transparent 100%
     );
   }
   /* Voile desktop : l'encre porte le texte à gauche et S'EFFACE avant la
@@ -2277,12 +2533,12 @@
   .promo-scrim--d {
     background: linear-gradient(
       97deg,
-      #180a0a 0%,
-      #180a0a 16%,
-      rgba(24, 10, 10, 0.84) 32%,
-      rgba(24, 10, 10, 0.52) 50%,
-      rgba(24, 10, 10, 0.18) 68%,
-      rgba(24, 10, 10, 0) 84%
+      hsl(var(--scrim-red)) 0%,
+      hsl(var(--scrim-red)) 16%,
+      hsl(var(--scrim-red) / 0.84) 32%,
+      hsl(var(--scrim-red) / 0.52) 50%,
+      hsl(var(--scrim-red) / 0.18) 68%,
+      transparent 84%
     );
   }
   [dir="rtl"] .promo-scrim--d {
@@ -2290,7 +2546,7 @@
   }
   /* Bande de transition encre → blanc (sous le bandeau). */
   .promo-fade {
-    background: linear-gradient(to bottom, rgba(8, 8, 10, 0.30), rgba(8, 8, 10, 0));
+    background: linear-gradient(to bottom, hsl(var(--scrim-ink-0) / 0.30), transparent);
     filter: blur(9px);
     transform: translateZ(0);
   }
@@ -2425,7 +2681,7 @@
       scale(1.1);
     transform-origin: center 55%;
     will-change: transform;
-    background-color: #2e2618;
+    background-color: hsl(var(--ink-warm-2));
   }
 
   /* ------------------------------------------------------------
@@ -2631,12 +2887,12 @@
     font-size: 10px;
     font-weight: 600;
     letter-spacing: 0.14em;
-    color: rgb(255 255 255 / 0.6);
-    text-shadow: 0 1px 10px rgb(0 0 0 / 0.45);
+    color: hsl(var(--neutral-100) / 0.6);
+    text-shadow: 0 1px 10px hsl(var(--neutral-0) / 0.45);
   }
   .hero-dots__sep {
     padding-inline: 2px;
-    color: rgb(255 255 255 / 0.35);
+    color: hsl(var(--neutral-100) / 0.35);
   }
   .hero-dot {
     display: inline-flex;
@@ -2656,23 +2912,23 @@
     height: 2px;
     overflow: hidden;
     border-radius: 999px;
-    background: rgb(255 255 255 / 0.3);
-    box-shadow: 0 1px 6px rgb(0 0 0 / 0.3);
+    background: hsl(var(--neutral-100) / 0.3);
+    box-shadow: 0 1px 6px hsl(var(--neutral-0) / 0.3);
     transition:
       width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
       background-color 320ms ease;
   }
   .hero-dot[data-active="true"] .hero-dot__track {
     width: 34px;
-    background: rgb(255 255 255 / 0.22);
+    background: hsl(var(--neutral-100) / 0.22);
   }
   @media (hover: hover) and (pointer: fine) {
     .hero-dot:hover .hero-dot__track {
-      background: rgb(255 255 255 / 0.55);
+      background: hsl(var(--neutral-100) / 0.55);
     }
   }
   .hero-dot:focus-visible {
-    outline: 2px solid rgb(255 255 255 / 0.85);
+    outline: 2px solid hsl(var(--neutral-100) / 0.85);
     outline-offset: 3px;
     border-radius: 999px;
   }
@@ -2747,7 +3003,7 @@
      ------------------------------------------------------------ */
   :where(.dark, [data-theme="dark"], .band-dark, .band-pro, .panel-night) {
     --step-done-line: var(--color-on-night);
-    --step-idle-edge: rgba(255, 255, 255, 0.25);
+    --step-idle-edge: hsl(var(--neutral-100) / 0.25);
     --step-idle-line: var(--color-hairline-strong);
     --step-idle-text: var(--text-muted-on-dark);
     --step-active-label: var(--color-on-night);
@@ -2813,7 +3069,7 @@
     transition: color 250ms var(--ease-soft);
   }
   .arc-step-label--active {
-    /* L'encre du site (#0A0A0A), en gras : 19,80:1 sur le blanc du
+    /* L'encre du site (--neutral-4), en gras : 19,80:1 sur le blanc du
        bandeau. Le libellé actif se lit donc même sans regarder la
        pastille — la couleur n'est jamais le seul indice. */
     color: var(--step-active-label);
@@ -3739,7 +3995,7 @@
   width: 19px;
   height: 19px;
   border-radius: 999px;
-  border: 1px solid rgba(43, 37, 39, 0.16);
+  border: 1px solid hsl(var(--ink-photo-2) / 0.16);
   color: var(--color-foreground-faint);
   font: 500 var(--fs-12)/1 var(--font-sans, inherit);
   letter-spacing: 0;
@@ -3753,7 +4009,7 @@
   width: 12px;
   height: 1px;
   margin-inline-end: 0.15rem;
-  background: rgba(10, 10, 10, 0.2);
+  background: hsl(var(--neutral-4) / 0.2);
 }
 /* Très petits écrans : les trois temps tiennent sur UNE ligne — les
    connecteurs s'effacent plutôt que de faire passer « Choisir » seul
@@ -3767,7 +4023,7 @@
   color: var(--color-foreground-soft);
 }
 .arc-journey__step.is-done .arc-journey__num {
-  border-color: rgba(10, 10, 10, 0.45);
+  border-color: hsl(var(--neutral-4) / 0.45);
   background: var(--color-surface-muted);
   color: var(--color-ink);
 }
@@ -3777,7 +4033,7 @@
 .arc-journey__step.is-current .arc-journey__num {
   border-color: var(--color-ink);
   background: var(--color-ink);
-  color: #fff;
+  color: hsl(var(--neutral-100));
 }
 
 /* --- 2 · DÉCOUVRIR -----------------------------------------
@@ -3824,11 +4080,11 @@
   aspect-ratio: 4 / 5;
   padding: 0.7rem;
   border-radius: var(--radius-card);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #fff;
+  border: 1px solid hsl(var(--neutral-100) / 0.18);
+  color: hsl(var(--neutral-100));
   box-shadow:
-    0 1px 2px rgba(22, 21, 26, 0.08),
-    0 16px 30px -22px rgba(22, 21, 26, 0.5);
+    0 1px 2px hsl(var(--scrim-night) / 0.08),
+    0 16px 30px -22px hsl(var(--scrim-night) / 0.5);
   transition: transform 0.32s var(--ease-soft), box-shadow 0.32s var(--ease-soft);
 }
 /* Sur grand écran, la photographie reprend de la hauteur : la carte reste
@@ -3859,10 +4115,10 @@
   z-index: -1;
   background: linear-gradient(
     180deg,
-    rgba(16, 12, 13, 0) 46%,
-    rgba(16, 12, 13, 0.16) 64%,
-    rgba(16, 12, 13, 0.52) 82%,
-    rgba(16, 12, 13, 0.8) 100%
+    transparent 46%,
+    hsl(var(--ink-photo-3) / 0.16) 64%,
+    hsl(var(--ink-photo-3) / 0.52) 82%,
+    hsl(var(--ink-photo-3) / 0.8) 100%
   );
 }
 .arc-intent__top {
@@ -3878,10 +4134,10 @@
   height: 29px;
   flex: none;
   border-radius: 0.5rem;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid hsl(var(--neutral-100) / 0.22);
+  background: hsl(var(--neutral-100) / 0.14);
   backdrop-filter: blur(6px);
-  box-shadow: 0 1px 8px rgba(16, 12, 13, 0.28);
+  box-shadow: 0 1px 8px hsl(var(--ink-photo-3) / 0.28);
 }
 /* Pied de carte : le titre à gauche, la flèche à droite, SUR UNE SEULE
    ligne. Les deux sont dans le flux — l'alignement vertical est donc
@@ -3902,8 +4158,8 @@
   letter-spacing: var(--tracking-heading);
   text-wrap: balance;
   text-shadow:
-    0 1px 3px rgba(16, 12, 13, 0.62),
-    0 2px 12px rgba(16, 12, 13, 0.45);
+    0 1px 3px hsl(var(--ink-photo-3) / 0.62),
+    0 2px 12px hsl(var(--ink-photo-3) / 0.45);
 }
 @media (min-width: 640px) {
   .arc-intent__copy h3 {
@@ -3923,10 +4179,10 @@
   height: 27px;
   padding: 0;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  background: rgba(12, 10, 11, 0.18);
+  border: 1px solid hsl(var(--neutral-100) / 0.42);
+  background: hsl(var(--neutral-4) / 0.18);
   backdrop-filter: blur(6px);
-  color: #fff;
+  color: hsl(var(--neutral-100));
   cursor: pointer;
   transition:
     transform 0.25s var(--ease-soft),
@@ -3951,8 +4207,8 @@
   .arc-intent:hover {
     transform: translateY(-2px);
     box-shadow:
-      0 2px 4px rgba(22, 21, 26, 0.1),
-      0 26px 46px -26px rgba(22, 21, 26, 0.6);
+      0 2px 4px hsl(var(--scrim-night) / 0.1),
+      0 26px 46px -26px hsl(var(--scrim-night) / 0.6);
   }
   .arc-intent:hover .arc-intent__photo {
     transform: scale(1.045);
@@ -3970,7 +4226,7 @@
   }
 }
 .arc-intent__go:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 2px;
 }
 
@@ -3995,10 +4251,10 @@
   gap: 6px;
   padding: 4px 9px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: hsl(var(--neutral-100) / 0.85);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  color: #1c1c1a;
+  color: hsl(var(--grey-warm-11));
   font-size: 0.6875rem; /* 11 px — comme les badges de la flotte */
   font-weight: 600;
   line-height: 1.1;
@@ -4011,10 +4267,10 @@
   border-radius: 999px;
 }
 .arc-intent__status[data-status="rented"] .arc-intent__status-dot {
-  background: #b45309; /* orange — « En location » */
+  background: hsl(var(--amber-deep)); /* orange — « En location » */
 }
 .arc-intent__status[data-status="maintenance"] .arc-intent__status-dot {
-  background: #6b7280; /* gris sobre — « En maintenance » */
+  background: hsl(var(--slate-46)); /* gris sobre — « En maintenance » */
 }
 
 /* Mouvement réduit : ni élévation de carte ni zoom de photo au survol. */
@@ -4052,9 +4308,9 @@
   border: 1px solid var(--color-border);
   background: var(--color-background);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 3px -1px rgba(26, 20, 22, 0.08),
-    0 30px 60px -40px rgba(26, 20, 22, 0.42);
+    inset 0 1px 0 hsl(var(--neutral-100) / 0.9),
+    0 1px 3px -1px hsl(var(--ink-photo) / 0.08),
+    0 30px 60px -40px hsl(var(--ink-photo) / 0.42);
 }
 /* Filet signature, unique sur le panneau : le bordeaux s'estompe en
    champagne — jamais l'inverse, jamais deux filets or. */
@@ -4132,7 +4388,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 /* Pastille de caractéristique — UN style, partagé par les facettes de la
-   flotte et le configurateur : fond gris #F0F0F0, texte encre 70 %, aucun
+   flotte et le configurateur : fond gris --neutral-94, texte encre 70 %, aucun
    relief (les ombres sont bannies). L'état actif est encre pleine, texte
    blanc ; la coche suit la couleur du texte. */
 .arc-option {
@@ -4201,7 +4457,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-option:hover {
     border-color: color-mix(in srgb, var(--title-on-light) 28%, transparent);
-    background-color: color-mix(in srgb, var(--chip-bg) 82%, #fff);
+    background-color: color-mix(in srgb, var(--chip-bg) 82%, hsl(var(--neutral-100)));
     color: var(--title-on-light);
   }
   .arc-option:hover .arc-option__icon {
@@ -4249,12 +4505,12 @@
 .arc-config__groups .arc-option.is-selected {
   border-color: var(--color-ink);
   background-color: var(--color-ink);
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
   font-weight: var(--arc-config-control-font-weight);
   box-shadow: none;
 }
 .arc-config__groups .arc-option.is-selected .arc-option__icon {
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
 }
 /* Coche SVG de 17 px, trait fin de 1,8 px et extrémités arrondies. Elle
    réserve sa place à chaque option pour qu'un changement de sélection ne
@@ -4290,7 +4546,7 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-config__groups .arc-option:hover {
     border-color: color-mix(in srgb, var(--title-on-light) 28%, transparent);
-    background-color: color-mix(in srgb, var(--chip-bg) 82%, #fff);
+    background-color: color-mix(in srgb, var(--chip-bg) 82%, hsl(var(--neutral-100)));
     color: var(--title-on-light);
   }
   .arc-config__groups .arc-option:hover .arc-option__icon {
@@ -4299,7 +4555,7 @@
   .arc-config__groups .arc-option.is-selected:hover {
     border-color: var(--color-ink-hover);
     background-color: var(--color-ink-hover);
-    color: #ffffff;
+    color: hsl(var(--neutral-100));
   }
 }
 /* Rebond au choix : écrasé à 0,97 à l'appui (instantané), retour à 1 en
@@ -4360,13 +4616,13 @@
   inline-size: 22px;
   border-start-start-radius: var(--radius-field);
   border-end-start-radius: var(--radius-field);
-  background: linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(to right, hsl(var(--neutral-100)) 0%, transparent 100%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.2s ease;
 }
 [dir="rtl"] .arc-config__groups .arc-options--voyage .arc-option::after {
-  background: linear-gradient(to left, #ffffff 0%, rgba(255, 255, 255, 0) 100%);
+  background: linear-gradient(to left, hsl(var(--neutral-100)) 0%, transparent 100%);
 }
 .arc-config__groups .arc-options--voyage .arc-option:first-child::after {
   opacity: 1;
@@ -4432,7 +4688,7 @@
   padding: 4px 8px;
   border: 1px solid var(--color-border);
   border-radius: 999px;
-  background: #ffffff;
+  background: hsl(var(--neutral-100));
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -4443,8 +4699,8 @@
     transform 120ms var(--ease-soft);
 }
 .arc-criteria__item:hover {
-  border-color: rgba(10, 10, 10, 0.3);
-  background-color: #f5f5f5;
+  border-color: hsl(var(--neutral-4) / 0.3);
+  background-color: hsl(var(--neutral-96));
 }
 .arc-criteria__item:active {
   transform: scale(0.97);
@@ -4570,10 +4826,10 @@
   padding: 6px 11px 6px 9px;
   border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-  background: rgba(10, 10, 12, 0.84);
+  background: hsl(var(--scrim-ink) / 0.84);
   -webkit-backdrop-filter: blur(10px) saturate(1.15);
   backdrop-filter: blur(10px) saturate(1.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 6px 18px rgba(0, 0, 0, 0.24);
+  box-shadow: inset 0 1px 0 hsl(var(--neutral-100) / 0.08), 0 6px 18px hsl(var(--neutral-0) / 0.24);
   color: var(--color-gold-lift);
   font: 600 11px/1.2 var(--font-sans, inherit);
   letter-spacing: 0.12em;
@@ -4622,7 +4878,7 @@
 .arc-alts__more {
   margin-top: auto;
   padding-top: 16px;
-  border-top: 1px solid rgba(43, 37, 39, 0.08);
+  border-top: 1px solid hsl(var(--ink-photo-2) / 0.08);
   font-size: 13px;
 }
 .arc-alts__label {
@@ -4644,11 +4900,11 @@
   gap: 0.6rem;
   padding: 0.5rem;
   border-radius: var(--radius-field);
-  border: 1px solid rgba(43, 37, 39, 0.1);
-  background: #fff;
+  border: 1px solid hsl(var(--ink-photo-2) / 0.1);
+  background: hsl(var(--neutral-100));
   color: inherit;
   text-decoration: none;
-  box-shadow: 0 1px 2px rgba(26, 20, 22, 0.04);
+  box-shadow: 0 1px 2px hsl(var(--ink-photo) / 0.04);
   transition:
     border-color 0.22s ease,
     box-shadow 0.28s var(--ease-soft),
@@ -4716,7 +4972,7 @@
    l'écart qui reste sous la liste se lit comme une composition, pas
    comme un trou. */
   .arc-alts {
-    border-inline-start: 1px solid rgba(43, 37, 39, 0.08);
+    border-inline-start: 1px solid hsl(var(--ink-photo-2) / 0.08);
     padding-inline-start: 1.35rem;
   }
   .arc-alt__media {
@@ -4730,10 +4986,10 @@
 @media (hover: hover) and (pointer: fine) {
   .arc-alt:hover {
     transform: translateY(-1px);
-    border-color: rgba(10, 10, 10, 0.3);
+    border-color: hsl(var(--neutral-4) / 0.3);
     box-shadow:
-      0 2px 5px -2px rgba(26, 20, 22, 0.1),
-      0 20px 34px -26px rgba(26, 20, 22, 0.45);
+      0 2px 5px -2px hsl(var(--ink-photo) / 0.1),
+      0 20px 34px -26px hsl(var(--ink-photo) / 0.45);
   }
   .arc-alt:hover .arc-alt__go {
     transform: translateX(2px);
@@ -4764,9 +5020,9 @@
   border: 1px solid var(--color-border);
   background: var(--color-background);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 3px -1px rgba(26, 20, 22, 0.07),
-    0 22px 44px -36px rgba(26, 20, 22, 0.4);
+    inset 0 1px 0 hsl(var(--neutral-100) / 0.9),
+    0 1px 3px -1px hsl(var(--ink-photo) / 0.07),
+    0 22px 44px -36px hsl(var(--ink-photo) / 0.4);
 }
 /* Filet signature, unique sur le panneau : le bordeaux s'estompe en
    champagne — jamais l'inverse, jamais deux filets or. */
@@ -4871,7 +5127,7 @@
   height: 18px;
   flex: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
+  background: hsl(var(--neutral-100) / 0.18);
   transition: background-color 0.18s ease;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -4880,7 +5136,7 @@
     background: var(--color-ink-hover);
   }
   .arc-chip:hover .arc-chip__x {
-    background: rgba(255, 255, 255, 0.28);
+    background: hsl(var(--neutral-100) / 0.28);
   }
 }
 .arc-chip:focus-visible {
@@ -4903,9 +5159,9 @@
 @keyframes booking-flash {
   30% {
     box-shadow:
-      0 1px 2px rgba(22, 21, 26, 0.05),
-      0 10px 24px -14px rgba(22, 21, 26, 0.16),
-      0 28px 56px -28px rgba(22, 21, 26, 0.24),
+      0 1px 2px hsl(var(--scrim-night) / 0.05),
+      0 10px 24px -14px hsl(var(--scrim-night) / 0.16),
+      0 28px 56px -28px hsl(var(--scrim-night) / 0.24),
       0 0 0 4px color-mix(in srgb, var(--color-gold) 45%, transparent),
       0 0 30px 4px color-mix(in srgb, var(--color-gold) 22%, transparent);
   }
@@ -5107,10 +5363,10 @@
         composant (`hidden sm:block`, sections.tsx), pas ici ;
      4. le nom de marque « Ahmed Red Cars » posé sous le titre s'efface ;
         la devise, elle, reste ;
-     5. un dégradé noir (transparent en haut → rgba(0,0,0,.65) en bas)
+     5. un dégradé noir (transparent en haut → --neutral-0 en bas)
         assoit le bas de la PHOTOGRAPHIE, sur LES DEUX diapos ;
      6. la carte de réservation est blanche, ombrée
-        (0 8px 24px rgba(0,0,0,.14)), opaque, et chevauche le bas du
+        (0 8px 24px --neutral-0), opaque, et chevauche le bas du
         héros de 40 px.
 
    CES RÈGLES SONT HORS COUCHE (aucun `@layer`) — et c'est volontaire :
@@ -5218,10 +5474,10 @@
        où vivent le titre, la phrase et le bouton. */
     background-image: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.42) 0%,
-      rgba(0, 0, 0, 0.3) 30%,
-      rgba(0, 0, 0, 0.58) 65%,
-      rgba(0, 0, 0, 0.8) 100%
+      hsl(var(--neutral-0) / 0.42) 0%,
+      hsl(var(--neutral-0) / 0.3) 30%,
+      hsl(var(--neutral-0) / 0.58) 65%,
+      hsl(var(--neutral-0) / 0.8) 100%
     );
   }
 
@@ -5234,8 +5490,8 @@
      retiré (et avec lui son `@supports`). La bordure fine et l'en-tête
      (sa nuance ivoire) restent tels quels. */
   .booking-card {
-    background: #ffffff;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+    background: hsl(var(--neutral-100));
+    box-shadow: 0 8px 24px hsl(var(--neutral-0) / 0.14);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
@@ -5302,7 +5558,7 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    background: linear-gradient(180deg, rgba(11, 11, 15, 0.15) 0%, rgba(11, 11, 15, 0.4) 45%, var(--color-ink) 100%);
+    background: linear-gradient(180deg, hsl(var(--menu-panel) / 0.15) 0%, hsl(var(--menu-panel) / 0.4) 45%, var(--color-ink) 100%);
   }
   .pro-section__header {
     position: relative;
@@ -5375,8 +5631,8 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: 0;
-  border-top: 1px solid #2A2A2A;
-  border-bottom: 1px solid #2A2A2A;
+  border-top: 1px solid hsl(var(--grey-16));
+  border-bottom: 1px solid hsl(var(--grey-16));
 }
 
 .pro-section__stat {
@@ -5389,7 +5645,7 @@
 }
 
 .pro-section__stat--divider {
-  border-inline-start: 1px solid #2A2A2A;
+  border-inline-start: 1px solid hsl(var(--grey-16));
   padding-inline-start: 16px;
   padding-inline-end: 0;
 }
@@ -5401,7 +5657,7 @@
   font-weight: 500;
   line-height: 1;
   letter-spacing: var(--tracking-heading);
-  color: #FFFFFF;
+  color: hsl(var(--neutral-100));
 }
 
 .pro-section__stat-label {
@@ -5423,7 +5679,7 @@
   gap: 16px;
   padding-block: 20px;
   border: 0;
-  border-bottom: 1px solid #2A2A2A;
+  border-bottom: 1px solid hsl(var(--grey-16));
   border-radius: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
@@ -5444,7 +5700,7 @@
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 500;
-  color: #FFFFFF;
+  color: hsl(var(--neutral-100));
 }
 
 .pro-section__benefit-desc {
@@ -5486,12 +5742,12 @@
 }
 
 .pro-btn-primary:hover {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) !important;
+  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) !important;
   background-color: hsl(from var(--btn-gold-to) h s calc(l + 6)) !important;
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+    color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
   ) !important;
   background-image: linear-gradient(
     180deg,
@@ -5569,7 +5825,7 @@
 }
 
 .pro-form-container {
-  background-color: #121212 !important;
+  background-color: hsl(var(--surface-graphite)) !important;
   padding: 24px !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -5585,10 +5841,10 @@
 .pro-field {
   height: 52px;
   min-height: 52px;
-  background-color: #1A1A1A !important;
-  border: 1px solid #3A3A3A !important;
+  background-color: hsl(var(--ink-soft)) !important;
+  border: 1px solid hsl(var(--grey-23)) !important;
   border-radius: var(--radius-field) !important;
-  color: #FFFFFF !important;
+  color: hsl(var(--neutral-100)) !important;
   box-shadow: none !important;
   outline: none !important;
   transition: none !important;
@@ -5600,7 +5856,7 @@ textarea.pro-field {
 }
 
 .pro-field::placeholder {
-  color: #8A8A8A !important;
+  color: hsl(var(--neutral-54)) !important;
   opacity: 1;
 }
 
@@ -5617,7 +5873,7 @@ textarea.pro-field {
   font-size: 14px !important;
   font-weight: 500 !important;
   line-height: 1.4;
-  color: #E5E5E5 !important;
+  color: hsl(var(--neutral-90)) !important;
 }
 
 .pro-field-asterisk {
@@ -5625,7 +5881,7 @@ textarea.pro-field {
 }
 
 .pro-form-container svg.lucide-chevron-down {
-  color: #8A8A8A;
+  color: hsl(var(--neutral-54));
 }
 
 [dir="rtl"] .pro-section__eyebrow {
@@ -5642,7 +5898,7 @@ textarea.pro-field {
    ------------------------------------------------------------ */
 .atouts-section {
   position: relative;
-  background-color: #0a0a0a;
+  background-color: hsl(var(--neutral-4));
   padding-block: var(--section-y);
 }
 /* Raccord avec la section blanche du dessus : filet doré 1 px, pleine
@@ -5664,7 +5920,7 @@ textarea.pro-field {
    Le bloc n'existe que si son libellé est renseigné : aucun chiffre
    orphelin, aucun texte inventé.
    · chiffre : Barlow Condensed 600, or du CTA (--btn-gold-from, 9,96:1
-     sur l'encre #0A0A0A), 56 px en mobile / 72 px dès 768 px ;
+     sur l'encre --neutral-4), 56 px en mobile / 72 px dès 768 px ;
    · libellé : Inter 14 px, blanc 70 % (--text-muted-on-dark) ;
    · les deux centrés, 28 px sous le bloc avant le titre de section.
    Aucune animation, aucune ombre.
@@ -5733,7 +5989,7 @@ textarea.pro-field {
   font-size: 14px;
   font-weight: 500;
   line-height: 1;
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
 }
 .atouts-brands__logo {
   width: 20px;
@@ -5894,16 +6150,16 @@ textarea.pro-field {
 }
 /* UN SEUL CONTENEUR (la carte, arrondie aux 4 coins + overflow:hidden) :
    la photo en 1/1, puis la zone titre en dessous. Fond de la zone titre :
-   #141414 — légèrement plus clair que l'encre, plus sombre que la page.
+   --ink-deep — légèrement plus clair que l'encre, plus sombre que la page.
    Le titre ne recouvre pas la photo : pleine luminosité, aucun dégradé. */
 .atouts-card__band {
   flex: none;
-  background-color: #141414;
+  background-color: hsl(var(--ink-deep));
   padding: 16px;
 }
 .atouts-card__caption {
   display: block;
-  color: #ffffff;
+  color: hsl(var(--neutral-100));
   font-family: var(--font-heading);
   font-size: 22px;
   font-weight: var(--title-weight, 500);
@@ -5943,8 +6199,8 @@ textarea.pro-field {
     inset: 0;
     background: linear-gradient(
       to top,
-      rgba(0, 0, 0, 0.75) 0%,
-      rgba(0, 0, 0, 0.22) 30%,
+      hsl(var(--neutral-0) / 0.75) 0%,
+      hsl(var(--neutral-0) / 0.22) 30%,
       transparent 52%
     );
     pointer-events: none;
@@ -5965,7 +6221,7 @@ textarea.pro-field {
     inset-block-end: 16px;
     inset-inline-start: 16px;
     max-width: calc(100% - 32px);
-    color: #ffffff;
+    color: hsl(var(--neutral-100));
     font-size: 22px;
     font-weight: var(--title-weight, 500);
     line-height: var(--title-leading, 1.04);
@@ -5982,7 +6238,7 @@ textarea.pro-field {
   width: 44px;
   height: 44px;
   border-radius: var(--radius-pill);
-  background-color: #ffffff;
+  background-color: hsl(var(--neutral-100));
   color: var(--brand-red);
 }
 
@@ -5990,7 +6246,7 @@ textarea.pro-field {
    CARTES 2 & 3 — MÊME SURFACE D'ENCRE, MÊME GÉOMÉTRIE.
    Plus d'aplat rouge ni de carte blanche : les deux cartes reprennent
    la surface des cartes sombres du site (`panel-night` : --color-charcoal,
-   un cran au-dessus de l'encre #0A0A0A de la lame) et un filet blanc 8 %.
+   un cran au-dessus de l'encre --neutral-4 de la lame) et un filet blanc 8 %.
    Le rouge ne sert plus ici : l'action est portée par l'or du CTA.
    · Carte « Réserver » : filet or 40 % + halo doré du CTA principal.
    · Carte « Confort »   : filet blanc 8 % seulement.
@@ -6003,7 +6259,7 @@ textarea.pro-field {
   min-height: 200px;
   gap: 16px;
   padding: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid hsl(var(--neutral-100) / 0.08);
   border-radius: var(--radius-card);
   background-color: var(--color-charcoal);
   color: var(--text-strong-on-dark);
@@ -6042,7 +6298,7 @@ textarea.pro-field {
 }
 .atouts-card--booking .atouts-card__text,
 .atouts-card--whatsapp .atouts-card__text {
-  /* Blanc 70 % : 8,9:1 sur la surface #1a1a1f — lecture secondaire nette. */
+  /* Blanc 70 % : 8,9:1 sur la surface --surface-charcoal — lecture secondaire nette. */
   color: color-mix(in srgb, var(--text-strong-on-dark) 70%, transparent);
 }
 
@@ -6161,7 +6417,7 @@ textarea.pro-field {
 }
 .arc-criteria__item--static:hover {
   border-color: var(--color-border);
-  background-color: #ffffff;
+  background-color: hsl(var(--neutral-100));
 }
 /* Pas de flèche « ↗ » sur un rappel non cliquable. */
 .arc-criteria__item--static::after {

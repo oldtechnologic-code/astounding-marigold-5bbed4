@@ -21,11 +21,11 @@
     --header-h: calc(env(safe-area-inset-top, 0px) + 84px);
 
     /* Géométrie mobile, sans modifier les tokens partagés avec la barre d'actions. */
-    --mnav-bg: rgba(10, 10, 12, 1);
-    --mnav-bg-compact: rgba(10, 10, 12, 1);
-    --mnav-bg-fallback: rgba(10, 10, 12, 1);
+    --mnav-bg: hsl(var(--scrim-ink));
+    --mnav-bg-compact: hsl(var(--scrim-ink));
+    --mnav-bg-fallback: hsl(var(--scrim-ink));
     --mnav-gold: var(--btn-gold-from);
-    --mnav-wa: #1a9a4f;
+    --mnav-wa: hsl(var(--green-35));
     --mnav-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='8' y='8' width='16' height='16' transform='rotate(45 16 16)'/%3E%3Cpath d='M16 0L32 16L16 32L0 16Z'/%3E%3C/g%3E%3C/svg%3E");
     --mnav-inset: 16px;
     --mnav-top: calc(env(safe-area-inset-top, 0px) + 16px);
@@ -65,9 +65,9 @@
     pointer-events: none;
     background: linear-gradient(
       180deg,
-      rgba(10, 10, 10, 0.38) 0%,
-      rgba(10, 10, 10, 0.2) 42%,
-      rgba(10, 10, 10, 0) 100%
+      hsl(var(--neutral-4) / 0.38) 0%,
+      hsl(var(--neutral-4) / 0.2) 42%,
+      transparent 100%
     );
     opacity: 1;
   }
@@ -81,14 +81,14 @@
     block-size: var(--mnav-h);
     overflow: visible; /* ne rogne pas les anneaux de focus */
     /* The closest existing contrast token is --text-strong-on-dark; the 10% alpha is a new surface value. */
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border: 1px solid color-mix(in srgb, var(--text-strong-on-dark, #fff) 10%, transparent);
+    border: 1px solid hsl(var(--neutral-100) / 0.1);
+    border: 1px solid color-mix(in srgb, var(--text-strong-on-dark, hsl(var(--neutral-100))) 10%, transparent);
     border-radius: var(--mnav-radius);
     /* Fallback before color-mix; glass remains translucent without blur support. */
-    background-color: rgba(10, 10, 10, 0.76);
-    background-color: color-mix(in srgb, var(--color-ink, #0a0a0a) 76%, transparent);
-    background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.055), transparent 52%);
-    box-shadow: var(--shadow-deep, 0 24px 64px -28px rgba(0, 0, 0, 0.55));
+    background-color: hsl(var(--neutral-4) / 0.76);
+    background-color: color-mix(in srgb, var(--color-ink, hsl(var(--neutral-4))) 76%, transparent);
+    background-image: linear-gradient(135deg, hsl(var(--neutral-100) / 0.055), transparent 52%);
+    box-shadow: var(--shadow-deep, 0 24px 64px -28px hsl(var(--neutral-0) / 0.55));
     -webkit-backdrop-filter: blur(16px) saturate(145%);
     backdrop-filter: blur(16px) saturate(145%);
     transition:
@@ -105,7 +105,7 @@
   }
   @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
     .arc-header__shell {
-      background-color: var(--color-ink, #0a0a0a);
+      background-color: var(--color-ink, hsl(var(--neutral-4)));
     }
   }
 
@@ -192,7 +192,7 @@
     display: block;
     inline-size: 26px;
     block-size: 26px;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid hsl(var(--neutral-100) / 0.2);
     border-radius: 50%;
     object-fit: cover;
     opacity: 0.78;
@@ -205,7 +205,7 @@
   .arc-mnav .lang-flag[aria-current="true"] .lang-flag__img,
   .arc-header .lang-flags--segmented .lang-flag[aria-pressed="true"] .lang-flag__img,
   .arc-header .lang-flags--segmented .lang-flag[aria-current="true"] .lang-flag__img {
-    border-color: var(--text-strong-on-dark, #fff);
+    border-color: var(--text-strong-on-dark, hsl(var(--neutral-100)));
     opacity: 1;
   }
   @media (hover: hover) and (pointer: fine) {
@@ -215,7 +215,7 @@
   }
   .arc-mnav .lang-flag:active {
     transform: scale(0.94);
-    background-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: hsl(var(--neutral-100) / 0.08) !important;
   }
 
   /* Séparateur discret intégré au contrôle menu (aucun changement de markup). */
@@ -233,7 +233,7 @@
     border: 1px solid transparent;
     border-radius: var(--radius-pill, 999px);
     background: transparent;
-    color: var(--text-strong-on-dark, #fff);
+    color: var(--text-strong-on-dark, hsl(var(--neutral-100)));
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: border-color 160ms var(--mnav-ease), background-color 160ms var(--mnav-ease);
@@ -244,15 +244,15 @@
     inset-inline-start: -7px;
     inline-size: 1px;
     block-size: 24px;
-    background: rgba(255, 255, 255, 0.2);
+    background: hsl(var(--neutral-100) / 0.2);
     pointer-events: none;
   }
   .arc-burger[aria-expanded="true"] {
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: hsl(var(--neutral-100) / 0.2);
   }
   @media (hover: hover) {
     .arc-burger:hover {
-      background-color: rgba(255, 255, 255, 0.06);
+      background-color: hsl(var(--neutral-100) / 0.06);
     }
   }
   .arc-burger__box {
@@ -317,7 +317,7 @@
     position: fixed;
     inset: 0;
     z-index: 44;
-    background: rgba(0, 0, 0, 0.55);
+    background: hsl(var(--neutral-0) / 0.55);
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
     opacity: 0;
@@ -345,9 +345,9 @@
     justify-content: space-between;
     padding: 24px;
     border-radius: 28px;
-    background: #0b0b0f;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: hsl(var(--menu-panel));
+    border: 1px solid hsl(var(--neutral-100) / 0.08);
+    color: hsl(var(--neutral-100));
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -385,13 +385,13 @@
     background-size: 32px 32px;
     opacity: 0.05;
     pointer-events: none;
-    -webkit-mask-image: radial-gradient(130% 100% at 100% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
-    mask-image: radial-gradient(130% 100% at 100% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
+    -webkit-mask-image: radial-gradient(130% 100% at 100% 0%, hsl(var(--neutral-0)) 0%, hsl(var(--neutral-0) / 0.55) 38%, transparent 72%);
+    mask-image: radial-gradient(130% 100% at 100% 0%, hsl(var(--neutral-0)) 0%, hsl(var(--neutral-0) / 0.55) 38%, transparent 72%);
   }
 
   [dir="rtl"] .arc-menu__pattern {
-    -webkit-mask-image: radial-gradient(130% 100% at 0% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
-    mask-image: radial-gradient(130% 100% at 0% 0%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.55) 38%, transparent 72%);
+    -webkit-mask-image: radial-gradient(130% 100% at 0% 0%, hsl(var(--neutral-0)) 0%, hsl(var(--neutral-0) / 0.55) 38%, transparent 72%);
+    mask-image: radial-gradient(130% 100% at 0% 0%, hsl(var(--neutral-0)) 0%, hsl(var(--neutral-0) / 0.55) 38%, transparent 72%);
   }
 
   /* --- Liens du menu : sans-serif, casse normale, 20px / 500, ligne 52px --- */
@@ -421,7 +421,7 @@
     letter-spacing: -0.01em;
     text-transform: none;
     white-space: nowrap;
-    color: #fff;
+    color: hsl(var(--neutral-100));
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     transition: background-color 150ms ease, color 150ms ease;
@@ -437,7 +437,7 @@
     white-space: nowrap;
   }
   .arc-menu__link:active {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: hsl(var(--neutral-100) / 0.06);
   }
   .arc-menu__link.is-active,
   .arc-menu__link.is-active .arc-menu__label {
@@ -527,12 +527,12 @@
   }
   @media (hover: hover) {
     .arc-menu__cta:hover {
-      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff);
+      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
       background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
       background-image: linear-gradient(
         180deg,
-        color-mix(in srgb, var(--btn-gold-from) 85%, #ffffff) 0%,
-        color-mix(in srgb, var(--btn-gold-to) 88%, #ffffff) 100%
+        color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
+        color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
       );
       background-image: linear-gradient(
         180deg,
@@ -557,7 +557,7 @@
   .arc-menu__icon--wa {
     border-color: transparent;
     background: var(--mnav-wa);
-    color: #fff;
+    color: hsl(var(--neutral-100));
   }
   @media (hover: hover) {
     .arc-menu__icon:hover {
@@ -566,7 +566,7 @@
     }
     .arc-menu__icon--wa:hover {
       border-color: transparent;
-      background: #21b25b;
+      background: hsl(var(--green-41));
     }
   }
 
@@ -604,14 +604,14 @@
 
   @media (prefers-reduced-transparency: reduce) {
     .arc-header__shell {
-      background-color: var(--color-ink, #0a0a0a);
+      background-color: var(--color-ink, hsl(var(--neutral-4)));
       background-image: none;
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
-      border-color: rgba(255, 255, 255, 0.24);
+      border-color: hsl(var(--neutral-100) / 0.24);
     }
     .arc-header[data-bar="clear"] .arc-header__veil {
-      background: linear-gradient(180deg, rgba(10, 10, 10, 0.72), transparent);
+      background: linear-gradient(180deg, hsl(var(--neutral-4) / 0.72), transparent);
     }
   }
 
@@ -671,7 +671,7 @@
   border: 0;
   border-radius: 10px;
   background: none;
-  color: #fff;
+  color: hsl(var(--neutral-100));
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -694,7 +694,7 @@
 }
 .lang-compact__btn:focus-visible,
 .lang-compact__option:focus-visible {
-  outline: 2px solid #fff;
+  outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 2px;
 }
 .lang-compact__list {
@@ -706,9 +706,9 @@
   padding: 6px;
   list-style: none;
   border-radius: 14px;
-  background: #0f0f10;
-  box-shadow: 0 16px 36px -12px rgba(0, 0, 0, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: hsl(var(--scrim-ink-3));
+  box-shadow: 0 16px 36px -12px hsl(var(--neutral-0) / 0.55);
+  border: 1px solid hsl(var(--neutral-100) / 0.08);
 }
 .lang-compact__option {
   display: flex;
@@ -720,7 +720,7 @@
   border: 0;
   border-radius: 10px;
   background: none;
-  color: #fff;
+  color: hsl(var(--neutral-100));
   font-size: 14px;
   font-weight: 500;
   text-align: start;
@@ -733,10 +733,10 @@
   object-fit: cover;
 }
 .lang-compact__option[aria-current="true"] {
-  background: rgba(255, 255, 255, 0.1);
+  background: hsl(var(--neutral-100) / 0.1);
 }
 .lang-compact__option[aria-current="true"] .lang-flag__img {
-  outline: 2px solid #fff;
+  outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {

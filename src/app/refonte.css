@@ -23,8 +23,8 @@
      `--refonte-radius-control` reste propre à cette couche (carrés
      arrondis des flèches du carrousel — hors famille, volontairement). */
   --refonte-radius-card: var(--radius-card);
-  --refonte-shadow-soft: 0 1px 2px rgba(8, 8, 10, 0.04), 0 8px 24px -12px rgba(8, 8, 10, 0.14);
-  --refonte-shadow-lift: 0 2px 4px rgba(8, 8, 10, 0.05), 0 24px 48px -20px rgba(8, 8, 10, 0.28);
+  --refonte-shadow-soft: 0 1px 2px hsl(var(--scrim-ink-0) / 0.04), 0 8px 24px -12px hsl(var(--scrim-ink-0) / 0.14);
+  --refonte-shadow-lift: 0 2px 4px hsl(var(--scrim-ink-0) / 0.05), 0 24px 48px -20px hsl(var(--scrim-ink-0) / 0.28);
 }
 
 /* ---------- Titres ----------
@@ -65,7 +65,7 @@ a:focus-visible {
 /* ---------- Cartes véhicule : surface nette, élévation au survol ---------- */
 .card-vehicle {
   border-radius: var(--radius-card);
-  border: 1px solid rgba(8, 8, 10, 0.06) !important;
+  border: 1px solid hsl(var(--scrim-ink-0) / 0.06) !important;
   box-shadow: var(--refonte-shadow-soft) !important;
   overflow: hidden;
 }
@@ -102,8 +102,8 @@ a:focus-visible {
   gap: 10px;
   padding: 7px 14px 7px 12px;
   border-radius: 999px;
-  background: rgba(8, 8, 10, 0.32);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: hsl(var(--scrim-ink-0) / 0.32);
+  border: 1px solid hsl(var(--neutral-100) / 0.16);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   letter-spacing: 0.14em;
@@ -129,13 +129,13 @@ a:focus-visible {
   transition: background-color 200ms ease, color 200ms ease;
 }
 .arc-header nav[aria-label="Navigation principale"] a:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: hsl(var(--neutral-100) / 0.06);
 }
 .arc-header nav[aria-label="Navigation principale"] a[aria-current="page"] {
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: hsl(var(--neutral-100) / 0.08);
 }
 .arc-header [class*="backdrop-blur-xl"] {
-  box-shadow: 0 12px 32px -20px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 12px 32px -20px hsl(var(--neutral-0) / 0.7);
 }
 .arc-header a:focus-visible,
 .arc-header button:focus-visible {
@@ -150,14 +150,14 @@ a:focus-visible {
 /* Flotte : flèches du carrousel en carrés arrondis, plus nettes. */
 .fleet-arrow {
   border-radius: var(--refonte-radius-control) !important;
-  background-color: rgba(255, 255, 255, 0.96) !important;
+  background-color: hsl(var(--neutral-100) / 0.96) !important;
   box-shadow: var(--refonte-shadow-soft);
   transition: background-color 200ms ease, transform 200ms ease, box-shadow 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .fleet-arrow:hover {
     background-color: var(--color-ink) !important;
-    color: #fff;
+    color: hsl(var(--neutral-100));
     box-shadow: var(--refonte-shadow-lift);
   }
 }
@@ -168,7 +168,7 @@ a:focus-visible {
 /* Avantages : grille de tuiles, icône mise en avant, survol élevé. */
 .adv-card {
   border-radius: var(--refonte-radius-card) !important;
-  border-color: rgba(8, 8, 10, 0.07) !important;
+  border-color: hsl(var(--scrim-ink-0) / 0.07) !important;
   box-shadow: var(--refonte-shadow-soft) !important;
   padding: 22px !important;
 }
@@ -201,7 +201,7 @@ a:focus-visible {
 /* Témoignages : cartes à élévation douce, citation plus aérée. */
 .snap-rail article[class*="max-w-[26rem]"] {
   border-radius: var(--refonte-radius-card) !important;
-  border-color: rgba(8, 8, 10, 0.07) !important;
+  border-color: hsl(var(--scrim-ink-0) / 0.07) !important;
   box-shadow: var(--refonte-shadow-soft) !important;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -239,12 +239,12 @@ details.group > div {
 .band-dark [class*="rounded-xl"][class*="border-hairline"] {
   border-radius: var(--radius-card) !important;
 }
-.band-dark [class*="bg-[#1FA855]"] {
+.band-dark [class*="bg-[hsl(var(--green-39))]"] {
   /* bouton WhatsApp = bouton -> pilule (famille des CTA) */
   border-radius: var(--radius-pill) !important;
 }
 .band-dark [class*="rounded-xl"][class*="border-hairline-gold"] {
-  box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 24px 48px -28px hsl(var(--neutral-0) / 0.8);
 }
 
 /* ============================================================
@@ -280,7 +280,7 @@ footer h3 {
 
 @media (max-width: 639px) {
   .fleet-section {
-    background-color: #ffffff;
+    background-color: hsl(var(--neutral-100));
     /* Les 28px !important mobiles sont retirés : le rythme de la flotte
        passe par `.section-y` (globals.css), resserré localement par
        fleet-focus.css sous 768px. */
@@ -353,7 +353,7 @@ footer h3 {
 
   .fleet-section .fleet-showroom-card .vcard__mobile-showroom-name {
     min-width: 0;
-    color: #111114;
+    color: hsl(var(--surface-graphite));
     font-family: var(--font-heading);
     font-size: 16px;
     font-weight: var(--title-weight, 500);

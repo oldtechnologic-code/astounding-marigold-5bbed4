@@ -34,7 +34,7 @@ const MOBILE_MAX = 1023;
  * TOUJOURS visible : aucun retrait au défilement, aucun seuil
  * d'apparition, aucun état caché au premier rendu.
  *
- * Le menu burger est un panneau plein écran #0b0b0f qui se déploie en
+ * Le menu burger est un panneau plein écran --menu-panel qui se déploie en
  * cercle DEPUIS le burger : la pilule reste au-dessus (z-50 > z-45), le
  * burger se transforme en croix sur place. Le panneau reprend les liens
  * existants, numérotés, et les trois actions de contact (réservation,

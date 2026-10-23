@@ -17,7 +17,7 @@ export function FooterBrand() {
           <svg className="arcf-brand__svg" viewBox="0 0 1000 250" opacity="0.5" focusable="false" aria-hidden="true">
             <text className="arcf-brand__text arcf-brand__italic" x="10" y="210" textLength="980" lengthAdjust="spacingAndGlyphs">
               <tspan fill="var(--brand-red)">Red</tspan>
-              <tspan fill="#EEEEE4" xmlSpace="preserve">{" Cars"}</tspan>
+              <tspan fill="hsl(var(--beige-91))" xmlSpace="preserve">{" Cars"}</tspan>
             </text>
           </svg>
         </div>
@@ -29,7 +29,7 @@ export function FooterBrand() {
             <text className="arcf-brand__text" x="10" y="145" textLength="980" lengthAdjust="spacingAndGlyphs">
               <tspan className="arcf-brand__outline">Ahmed</tspan>
               <tspan className="arcf-brand__italic" fill="var(--brand-red)" xmlSpace="preserve">{" Red"}</tspan>
-              <tspan className="arcf-brand__italic" fill="#EEEEE4" xmlSpace="preserve">{" Cars"}</tspan>
+              <tspan className="arcf-brand__italic" fill="hsl(var(--beige-91))" xmlSpace="preserve">{" Cars"}</tspan>
             </text>
           </svg>
         </div>

@@ -33,9 +33,9 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "#171614";
+    ctx.strokeStyle = "hsl(40 7% 8.4%)"; // --grey-8
     // Fond blanc opaque : le PNG exporté reste lisible sur tout support.
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "hsl(0 0% 100%)"; // --neutral-100
     ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
   }, []);
 
@@ -81,7 +81,7 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d");
     if (!canvas || !ctx) return;
-    ctx.fillStyle = "#ffffff";
+    ctx.fillStyle = "hsl(0 0% 100%)"; // --neutral-100
     ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);
     setHasSigned(false);
     onChange(null);
