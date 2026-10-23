@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import Link from "next/link";
 import { ArrowDown, ArrowUp, Pause, Play } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { Eyebrow } from "@/components/site/eyebrow";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
 import { objectPositionFor } from "@/components/site/fleet-focus-carousel";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -201,13 +201,12 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
       }}
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="showroom__head">
-          <Eyebrow>{t.showroom.eyebrow}</Eyebrow>
-          <h2 id="showroom-title" className="arc-section-title showroom__title">
-            {t.showroom.title}
-          </h2>
-          <p className="showroom__sub">{t.showroom.subtitle}</p>
-        </div>
+        <SectionHeading
+          id="showroom-title"
+          eyebrow={t.showroom.eyebrow}
+          title={t.showroom.title}
+          description={t.showroom.subtitle}
+        />
 
         <div
           className="showroom__stage"

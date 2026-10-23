@@ -34,62 +34,38 @@
   --fleet-gold: var(--btn-gold-from);
 }
 
-/* ---------- En-tête « Notre sélection » : titre · flèches, puis sous-titre ----------
-   Le sous-titre ne s'affiche qu'à partir de 768 px (masqué sur mobile :
-   redondant avec les cartes — voir la fin de fichier). Espacements :
-   H2 → sous-titre 8 px ; sous-titre → carrousel 24 px (desktop) ;
-   titre → carrousel 20 px (mobile, sous-titre masqué). */
-/* Étiquette en arabe : ni majuscules ni crénage (la casse n'existe pas
-   en arabe et l'espacement se dessine mal). Le reste de l'étiquette
-   (trait rouge et or, 12 px) est inchangé. */
+/* ---------- En-tête « Notre sélection » ----------
+   Rendu par le composant partagé `SectionHeading` (eyebrow encadré de deux
+   filets, titre et sous-titre empilés et centrés). Aucun alignement local.
+   Espace titre → contenu : 28 px (`--block-gap`). */
+/* Étiquette en arabe : ni majuscules ni crénage. */
 .fleet-section .fleet-section__eyebrow.fleet-section__eyebrow--ar {
   text-transform: none;
   letter-spacing: 0;
 }
-.fleet-section .fleet-head {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: flex-start;
-  gap: 14px;
-  padding-block-end: 0;
-}
-.fleet-section .fleet-head__row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
-.fleet-section .fleet-head__row > .fleet-head__title {
-  margin: 0 !important;
-  min-inline-size: 0;
-}
-.fleet-section .fleet-head .fleet-head__desc {
-  margin: 8px 0 24px;
-  max-inline-size: 34rem;
-}
+.fleet-rail-wrap { margin-block-start: 28px; }
+
+/* ---------- Flèches précédent / suivant : SOUS les cartes, centrées ----------
+   44 × 44 px (cible tactile), rondes, fond encre / texte blanc ; désactivées
+   aux extrémités avec les jetons `--btn-disabled-*`. */
 .fleet-rail-head__nav {
   display: flex;
-  flex: none;
   align-items: center;
-  gap: 10px;
-  margin-inline-start: auto;
+  justify-content: center;
+  gap: 12px;
+  inline-size: 100%;
+  margin-block-start: 20px;
 }
 
-/* ---------- Flèches précédent / suivant : 40 px, dans l'en-tête ----------
-   Visibles à partir de 768 px (masquées sur mobile : le swipe suffit).
-   Fond transparent, filet de 1 px navy 14 %, flèche fine (SVG 18 px,
-   trait 1,5 px). La cible tactile est portée à 44 px par un
-   pseudo-élément. Le rail n'est PAS infini : aux extrémités, le
-   bouton est désactivé et tombe à 35 % d'opacité. */
+/* 44 px de cible tactile réelle : la boîte visible EST la cible. */
 .fleet-rail-arrow {
   position: relative;
   flex: none;
   display: grid;
   place-items: center;
   box-sizing: border-box;
-  inline-size: 40px;
-  block-size: 40px;
+  inline-size: 44px;
+  block-size: 44px;
   padding: 0;
   border: 1px solid var(--btn-dark-bg);
   border-radius: 999px;
@@ -102,16 +78,6 @@
     background-color 150ms ease,
     border-color 150ms ease,
     color 150ms ease;
-}
-.fleet-rail-arrow::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  inline-size: 44px;
-  block-size: 44px;
-  transform: translate(-50%, -50%);
-  border-radius: 999px;
 }
 .fleet-rail-arrow svg { inline-size: 18px; block-size: 18px; }
 .fleet-rail-arrow:not(:disabled):active {
@@ -371,9 +337,11 @@
 .fleet-progress {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 14px;
   inline-size: 100%;
-  margin-block-start: 16px;
+  max-inline-size: 22rem;
+  margin: 16px auto 0;
 }
 .fleet-progress__track {
   position: relative;
@@ -407,7 +375,6 @@
 @media (min-width: 768px) {
   .fleet-progress { display: none; }
 }
-
 /* ---------- « Découvrir nos véhicules » : 24 px sous le carrousel ----------
    (premium-v2.css pose 16 px ; cette règle, chargée après, gagne.) */
 .fleet-section .fleet-section__all-cta { margin-block: 24px 0; }
@@ -468,25 +435,19 @@
   }
 }
 
-/* ---------- Mobile (< 768 px) : pas de flèches, pas de sous-titre ----------
-   Le swipe et l'indicateur sous la piste suffisent. Le sous-titre
-   redondant disparaît ; l'espace titre → carrousel se resserre à
-   ~20 px. Le défilement vers une carte tient compte de la barre fixe
-   (76 px) et de la zone sûre iOS. */
+/* ---------- Mobile (< 768 px) : indicateur sous les flèches ----------
+   Les flèches restent visibles et centrées ; l'indicateur de progression
+   apporte le compteur. Le défilement vers une carte tient compte de la
+   barre fixe (76 px) et de la zone sûre iOS. */
 @media (width < 768px) {
   .fleet-section {
     min-block-size: 0;
     /* Surcharge les padding !important historiques de refonte.css. */
     padding-block: 16px !important;
   }
-  .fleet-section .fleet-head { gap: 8px; }
-  /* Le swipe suffit : les flèches rondes n'apparaissent qu'à partir de
-     768 px (l'indicateur, lui, disparaît alors). */
-  .fleet-rail-head__nav { display: none; }
-  /* Sous-titre redondant sur mobile : les cartes parlent d'elles-mêmes. */
-  .fleet-section .fleet-head__desc { display: none; }
-  /* Titre → carrousel : ~20 px. */
-  .fleet-rail-wrap { margin-block-start: 20px; }
+  .fleet-rail-head__nav { margin-block-start: 16px; }
+  .fleet-progress { margin-block-start: 12px; }
+  .fleet-section .fleet-section__carousel { padding-block-start: 20px; }
   .fleet-focus,
   .fleet-region,
   .fleet-rail { min-block-size: 0; }

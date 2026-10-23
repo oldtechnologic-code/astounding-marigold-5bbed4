@@ -271,37 +271,14 @@
     );
   }
 
+  /* En-tête centré (composant partagé `SectionHeading`) posé sur la photo. */
   .pro-section__header {
     min-height: clamp(260px, 68vw, 290px);
     margin-top: calc(-1 * clamp(260px, 68vw, 290px));
     padding: 20px;
+    align-items: center;
     justify-content: flex-end;
-  }
-
-  .pro-section__eyebrow {
-    font-size: 0.75rem; /* 12 px */
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-  }
-
-  .pro-section__title {
-    margin-block-start: 0.5rem;
-    font-size: var(--fs-h2);
-    line-height: 1.05;
-    text-wrap: balance;
-    hyphens: manual;
-  }
-
-  /* Sous-titre sur fond noir : 70 % blanc via --text-muted-on-dark. */
-  .pro-section__lede {
-    margin-block-start: 0.5rem;
-    font-size: 0.8125rem; /* 13 px */
-    line-height: 1.45;
-    color: var(--text-muted-on-dark);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    text-align: center;
   }
 
   /* 2 · CHIFFRES CLÉS — 3 colonnes égales, filets verticaux 1 px. */

@@ -193,33 +193,18 @@ footer a:hover { color: var(--color-ink); }
   }
 }
 
-/* ---------- Flotte : en-tête structuré, points seuls ---------- */
+/* ---------- Flotte : en-tête centré (composant `SectionHeading`) ---------- */
 .fleet-section { background: #fff; }
-/* Le filet d'encre de 56 px et la bordure basse ont cédé la place à
-   l'en-tête de piste du carrousel à focus central (« Nos véhicules » +
-   les deux flèches rondes + filet 1 px, fleet-focus.css). */
-.fleet-head {
-  display: flex; flex-direction: column; gap: 14px;
-  /* Espace resserré sous le titre : le bouton « Voir toute la flotte »
-     a quitté l'en-tête (il passe sous la pagination). */
-  padding-block-end: 8px;
-}
-.fleet-head__text { max-inline-size: 40rem; text-align: start; }
+/* L'en-tête de piste est rendu par `SectionHeading` (eyebrow encadré de deux
+   filets, titre et sous-titre empilés et centrés) : plus aucun alignement
+   local ici. Seule l'étiquette garde son affichage en ligne. */
 .fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
-/* Le titre de piste porte le style H2 unique
-   (`.arc-section-title`) : plus de taille forcée. */
-.fleet-section .fleet-head__title {
-  margin: 8px 0 0 !important; text-align: start;
-}
-.fleet-section .fleet-head__desc {
-  margin: 10px 0 0; max-inline-size: 34rem; font-size: var(--fs-16); line-height: 1.5; color: var(--text-muted-on-light);
-}
 /* « Voir toute la flotte » : sous la progression du carrousel, pleine
-   largeur du conteneur de la section. Cette classe ne pose QUE la mise en
-   page — elle est partagée avec le CTA homonyme de la section « Vos
-   trajets en famille » (family-journeys.tsx), qui reste en
-   `.btn-secondary` (buttons.css). La matière de la pilule vient de
-   `.fleet-all-pill` ci-dessous, posée sur le bouton du carrousel SEUL.
+   largeur du conteneur. Cette classe ne pose QUE la mise en page — elle est
+   partagée avec le CTA homonyme de la section « Vos trajets en famille »
+   (family-journeys.tsx), qui reste en `.btn-secondary` (buttons.css). La
+   matière de la pilule vient de `.fleet-all-pill` ci-dessous, posée sur le
+   bouton du carrousel SEUL.
    C'est elle qui porte l'écart avec la section suivante (40 px à partir
    de 640 px, le padding bas de la section étant neutralisé). */
 .fleet-section__all-cta {
@@ -228,7 +213,6 @@ footer a:hover { color: var(--color-ink); }
   white-space: nowrap;
 }
 @media (min-width: 640px) {
-  .fleet-head { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 32px; padding-block-end: 16px; }
   /* 40 px (et non 64) : la section « Voiture du mois » suit directement,
      le flux doit rester continu (sa marge haute est nulle). */
   .fleet-section__all-cta { margin-block: 16px 40px; }

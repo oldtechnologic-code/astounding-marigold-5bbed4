@@ -219,10 +219,10 @@
      une seule valeur de base suffit à rééquilibrer tout le site. */
   --section-y: 4rem;       /* 64px — mobile */
   --section-y-tight: calc(var(--section-y) * 0.5); /* 32px — Services */
-  /* Écart titre (+ sous-titre) ↔ contenu d'une section : 24px, à tous
-     les paliers — une seule valeur, jamais un cumul de `mt-*` locaux. */
-  --block-gap: 1.5rem;   /* 24px */
-  --block-gap-lg: 1.5rem;
+  /* Écart en-tête (eyebrow + titre + sous-titre) ↔ contenu d'une section :
+     28px partout, à tous les paliers. */
+  --block-gap: 1.75rem;   /* 28px */
+  --block-gap-lg: 1.75rem; /* 28px */
 
   /* --- Rayons : échelle courte et cohérente --- */
   --radius: 1rem;
@@ -1883,15 +1883,115 @@
     letter-spacing: var(--tracking-heading);
   }
   /* Chapeau de section : la phrase qui suit un titre et empêche la zone
-     de paraître vide. Interlettre neutre, mesure bornée (jamais plus de
-     65 caractères par ligne). */
+     de paraître vide. Interlettre neutre, mesure bornée à 36ch centrée. */
   .arc-lede {
-    /* Texte de lecture : --fs-16 et interlignage 1,5 sur mobile. */
     font-size: var(--fs-16);
     line-height: 1.5;
     letter-spacing: -0.005em;
     color: var(--color-foreground-soft);
-    max-width: 60ch;
+    max-width: 36ch;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* En-tête de section unifié (composant unique `SectionHeading`) :
+     eyebrow encadré de deux filets rouge-or (écart 12 px), titre condensé
+     et sous-titre empilés et centrés sur mobile comme sur desktop ≥ 1024 px. */
+  .arc-section-head {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .arc-section-head__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    max-inline-size: 100%;
+    margin: 0 auto 12px;
+    /* Les deux filets restent collés au texte : il se replie dans une
+       mesure bornée, jamais jusqu'aux bords de la page. */
+    width: fit-content;
+    flex-wrap: nowrap;
+    font-family: var(--font-sans);
+    font-size: var(--fs-12);
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--title-on-light);
+  }
+  .arc-section-head--dark .arc-section-head__eyebrow {
+    color: var(--title-on-dark);
+  }
+  .arc-section-head__eyebrow-text {
+    min-inline-size: 0;
+    max-inline-size: 24ch;
+    text-align: center;
+    text-wrap: balance;
+  }
+  /* Dès la tablette, l'étiquette du catalogue (« 10 VÉHICULES · DÈS 250
+     MAD / JOUR ») tient sur UNE ligne : les deux filets restent à 12 px. */
+  @media (min-width: 640px) {
+    .arc-section-head__eyebrow-text {
+      max-inline-size: 40ch;
+    }
+  }
+  [dir="rtl"] .arc-section-head__eyebrow {
+    font-family: var(--font-arabic);
+    font-size: 0.8125rem;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
+  .arc-section-head__rule {
+    display: flex;
+    flex: none;
+    inline-size: 24px;
+    block-size: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+  }
+  .arc-section-head__title {
+    margin: 0 auto;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--title-on-light);
+  }
+  .arc-section-head--dark .arc-section-head__title {
+    color: var(--title-on-dark);
+  }
+  .arc-section-head__desc {
+    max-width: 36ch;
+    margin: 10px auto 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-16);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--text-muted-on-light);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .arc-section-head--dark .arc-section-head__desc {
+    color: var(--text-muted-on-dark);
+  }
+
+  /* FAQ : accordéon centré sous l'en-tête, espace titre → contenu 28 px. */
+  .arc-faq-body {
+    max-inline-size: 52rem;
+    margin-inline: auto;
+    margin-block-start: 28px;
+  }
+  .arc-faq-more {
+    margin: 20px 0 0;
+    text-align: center;
+  }
+  .arc-faq-more a {
+    justify-content: center;
   }
 
   /* ------------------------------------------------------------
@@ -3539,31 +3639,22 @@
 .arc-advisor__aside {
   min-width: 0;
 }
-/* Le titre du conseiller porte la classe arc-section-title
-   (style unique des H2 de section) — cette règle ne garde
-   que sa marge. */
-.arc-advisor__title {
-  margin-top: 8px;
+.arc-advisor__head {
+  display: block;
+  text-align: center;
 }
 .arc-advisor__title-accent {
   color: var(--title-on-light);
 }
-@media (min-width: 900px) {
-  .arc-advisor__head {
-    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-    align-items: end;
-    gap: 1rem 2.5rem;
-  }
-}
 
-/* Le parcours, en trois temps — c'est lui que la section raconte, et
-   il avance avec le visiteur : découverte, affinage, choix. */
+/* Le parcours, en trois temps — centré sous l'en-tête. */
 .arc-journey {
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 0.4rem 0.45rem;
-  margin-top: 16px;
+  margin-top: 28px;
   padding: 0;
   list-style: none;
 }
@@ -3633,7 +3724,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.55rem;
-  margin-top: 16px;
+  margin-top: 28px;
 }
 .arc-intents__cell {
   display: flex;
@@ -3642,14 +3733,14 @@
 @media (min-width: 640px) {
   .arc-intents {
     gap: 0.7rem;
-    margin-top: 24px;
+    margin-top: 28px;
   }
 }
 @media (min-width: 1024px) {
   .arc-intents {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.9rem;
-    margin-top: 1.5rem;
+    margin-top: 28px;
   }
 }
 
@@ -3919,45 +4010,7 @@
 .arc-config__decision {
   min-width: 0;
 }
-/* H3 du configurateur : ne dépasse JAMAIS le H2 de sa
-   section — plafond --fs-24, graisse 500. */
-/* Le titre du configurateur porte `.arc-section-title` (style unique des
-   H2 de section, comme « Notre flotte » et « Voiture du mois ») : cette
-   règle ne garde que sa marge. */
-.arc-config__title {
-  margin-top: 8px;
-}
-.arc-config__lede {
-  margin-top: 0.5rem;
-  max-width: 34ch;
-  font-size: var(--fs-16);
-  line-height: 1.5;
-  color: var(--color-foreground-soft);
-}
-@media (min-width: 900px) {
-  .arc-config {
-    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-    gap: 1.1rem 2rem;
-  }
-  .arc-config__intro {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .arc-config__groups {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-    align-content: start;
-  }
-  .arc-config__decision {
-    grid-column: 1;
-    grid-row: 2;
-    align-self: end;
-  }
-  .arc-results {
-    grid-column: 1 / -1;
-    grid-row: 3;
-  }
-}
+/* Colonne de lecture du configurateur : titre centré au-dessus du panneau. */
 
 /* --- Le groupe de choix : une carte, un intitulé, des pastilles. --- */
 .arc-config__groups {
@@ -4804,6 +4857,17 @@
 }
 
 /* ============================================================
+   EN-TÊTE DE SECTION — sous-titre équilibré (hors couche).
+   `premium.css` pose `p { text-wrap: pretty }` hors couche : cette règle,
+   elle aussi hors couche, garantit `balance` sur le sous-titre partagé.
+   ============================================================ */
+.arc-section-head__desc,
+.arc-section-head__eyebrow-text,
+.arc-section-head__title {
+  text-wrap: balance;
+}
+
+/* ============================================================
    MENTIONS LÉGALES — le papier ivoire du document.
    ------------------------------------------------------------
    La page /mentions-legales est un document d'information : son
@@ -4849,13 +4913,13 @@
   }
 
   .arc-lede {
-    max-width: 70ch;
+    max-width: 36ch;
     font-size: clamp(18px, 1.3vw, 20px);
     line-height: 1.65;
   }
 
   [dir="rtl"] .arc-lede {
-    max-width: 65ch;
+    max-width: 36ch;
     font-size: clamp(18px, 1.3vw, 20px);
     line-height: 1.75;
   }
@@ -5144,11 +5208,15 @@
 }
 
 .pro-section__header {
-  padding: 24px;
+  padding: 28px 24px 0;
+  text-align: center;
+}
+.pro-section__stats-wrap {
+  margin-top: 28px;
 }
 
-/* Mobile : photo intérieur plus haute, en-tête (label, titre, phrase)
-   posé en bas de l'image ; le fondu vers l'encre remplace le filet or. */
+/* Mobile : photo intérieur plus haute, en-tête centré posé en bas de l'image ;
+   le fondu vers l'encre remplace le filet or. */
 @media (max-width: 768px) {
   .pro-section__photo-wrap {
     aspect-ratio: auto;
@@ -5171,12 +5239,12 @@
     z-index: 1;
     display: flex;
     flex-direction: column;
+    align-items: center;
     justify-content: flex-end;
     min-height: clamp(420px, 56svh, 520px);
     margin-top: calc(-1 * clamp(420px, 56svh, 520px));
-  }
-  .pro-section__lede {
-    color: var(--text-muted-on-dark);
+    padding: 24px 20px 0;
+    text-align: center;
   }
 }
 
@@ -5945,7 +6013,7 @@ textarea.pro-field {
    ============================================================ */
 .arc-config > .arc-advisor-card {
   display: grid;
-  gap: 1.1rem;
+  gap: 28px;
   min-width: 0;
 }
 

@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AIRPORTS, airportTranslations, type AirportId } from "@/data/airports";
 import { useI18n } from "@/components/site/i18n-provider";
-import { Eyebrow } from "@/components/site/eyebrow";
 import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { localizedPath } from "@/lib/i18n-routing";
 import "./airport-arrival.css";
 
@@ -38,7 +38,7 @@ export function AirportHomeSection({
               alt=""
               width={1600}
               height={1067}
-              sizes="(min-width: 1024px) 62vw, 100vw"
+              sizes="100vw"
               loading="lazy"
               decoding="async"
               className="airport-home__photo-image"
@@ -46,11 +46,14 @@ export function AirportHomeSection({
           </div>
         )}
 
-        <div className="airport-home__inner">
+        <div className="airport-home__inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="airport-home__intro">
-            <Eyebrow className="airport-arrival__eyebrow">{copy.eyebrow}</Eyebrow>
-            <h2 id="airport-home-title" className="airport-home__title arc-section-title">{copy.home.title}</h2>
-            <p className="airport-home__subtitle">{copy.home.subtitle}</p>
+            <SectionHeading
+              id="airport-home-title"
+              eyebrow={copy.eyebrow}
+              title={copy.home.title}
+              description={copy.home.subtitle}
+            />
           </div>
 
           <div className="airport-home__board">
@@ -72,7 +75,7 @@ export function AirportHomeSection({
                         alt=""
                         width={1200}
                         height={1500}
-                        sizes="(min-width: 1024px) 24vw, (min-width: 640px) 36vw, 44vw"
+                        sizes="(min-width: 1280px) 600px, 48vw"
                         loading="lazy"
                         decoding="async"
                         className="airport-home__tile-image"
@@ -98,6 +101,7 @@ export function AirportHomeSection({
               </li>
             ))}
           </ol>
+
           <div className="airport-home__action" data-booking-cta>
             <Button asChild variant="primary" className="airport-home__button">
               <Link href={path}>

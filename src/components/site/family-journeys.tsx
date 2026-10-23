@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Eyebrow } from "@/components/site/eyebrow";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
@@ -115,14 +115,14 @@ export function FamilyJourneys({
   return (
     <section ref={ref} className="family-journeys" aria-labelledby="family-journey-title">
       <div className="family-shell">
-        {/* En-tête de section : même surtitre et même H2 que « Notre flotte »
-            et « Voiture du mois » (Eyebrow + `.arc-section-title`). */}
-        <div className="family-heading">
-          <Eyebrow className="family-heading__eyebrow">{t.home.vehiclesEyebrow}</Eyebrow>
-          <h2 id="family-journey-title" className="family-heading__title arc-section-title fleet-head__title">
-            {t.home.familyJourneyHeading}
-          </h2>
-        </div>
+        {/* En-tête de section — composant unique `SectionHeading` :
+            eyebrow encadré de deux filets, titre et sous-titre empilés
+            et centrés. */}
+        <SectionHeading
+          id="family-journey-title"
+          eyebrow={t.home.vehiclesEyebrow}
+          title={t.home.familyJourneyHeading}
+        />
 
         {/* BANDEAU photo (plus de carte noire) : un seul titre et une seule
             ligne de sous-titre, directement sur l'image, sous un dégradé
@@ -156,11 +156,12 @@ export function FamilyJourneys({
             titre en condensée (Barlow Condensed), même échelle que les autres H2, noir ;
             sous-titre sur UNE ligne, noir 60 %. */}
         <div className="family-subhead">
-          <Eyebrow className="family-subhead__eyebrow">
-            {fill(t.home.backSoonEyebrow, { count: String(featured.length) })}
-          </Eyebrow>
-          <h3 className="family-subhead__title">{t.home.backSoonTitle}</h3>
-          <p className="family-subhead__text">{t.home.backSoonText}</p>
+          <SectionHeading
+            as="h3"
+            eyebrow={fill(t.home.backSoonEyebrow, { count: String(featured.length) })}
+            title={t.home.backSoonTitle}
+            description={t.home.backSoonText}
+          />
         </div>
 
         {/* GRILLE 2 × 2 (mobile) / 4 colonnes (desktop) de cartes photo —
