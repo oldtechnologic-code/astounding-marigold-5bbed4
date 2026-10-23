@@ -74,6 +74,12 @@ import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
 import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
 import { isDemoMode } from "@/lib/demo-mode";
 import { WARM_OVERRIDE_ENABLED, warmOverrideScript, type WarmVariant } from "@/lib/warm-surface";
+import {
+  DARK_OVERRIDE_ENABLED,
+  DARK_THEME_COLOR,
+  darkOverrideScript,
+  type DarkVariant,
+} from "@/lib/dark-surface";
 import { getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import { dictionaries, type Locale } from "@/lib/messages";
@@ -108,6 +114,14 @@ const siteUrl = SITE_URL;
 // cette seule ligne (ou `?warm=cream` en développement / preview).
 // ============================================================
 const DEFAULT_WARM_VARIANT: WarmVariant = "neutral";
+
+/**
+ * VARIANTE DE LA SURFACE SOMBRE — « navy » (noir légèrement bleuté,
+ * style Audi) par défaut. Passer à « neutral » restitue exactement
+ * l'ancien noir neutre, pour comparer. Les canaux HSL des deux
+ * variantes sont dans `globals.css` (bloc « SURFACE DARK »).
+ */
+const DEFAULT_DARK_VARIANT: DarkVariant = "navy";
 // Mode démo (DEMO_MODE=true) : bannière sur toutes les pages + noindex.
 // NB : DEMO_MODE doit être identique au build et au runtime pour que les
 // pages statiques et la bannière restent cohérentes.
@@ -178,7 +192,10 @@ export async function generateMetadata({ params }: { params: LayoutParams }): Pr
 }
 
 export const viewport: Viewport = {
-  themeColor: "hsl(0 0% 4%)",
+  // Barre système du navigateur : même noir que la surface sombre du site
+  // (valeur du canal `--surface-dark` de la variante par défaut — `var()`
+  // n'est pas permis ici).
+  themeColor: DARK_THEME_COLOR[DEFAULT_DARK_VARIANT],
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -196,6 +213,7 @@ export default async function RootLayout({ children, params }: { children: React
       dir={locale === "ar" ? "rtl" : "ltr"}
       className={`${barlowCondensed.variable} ${instrumentSerif.variable}`}
       data-warm={DEFAULT_WARM_VARIANT}
+      data-dark={DEFAULT_DARK_VARIANT}
       suppressHydrationWarning
     >
       <body className="bg-background font-sans text-foreground antialiased">
@@ -207,6 +225,15 @@ export default async function RootLayout({ children, params }: { children: React
           <script
             id="warm-variant-override"
             dangerouslySetInnerHTML={{ __html: warmOverrideScript() }}
+          />
+        ) : null}
+        {/* APERÇU DE LA SURFACE « DARK » — développement et previews Vercel
+            uniquement (`?dark=navy` / `?dark=neutral`), pour comparer les
+            deux noirs. En production le script n'est pas émis. */}
+        {DARK_OVERRIDE_ENABLED ? (
+          <script
+            id="dark-variant-override"
+            dangerouslySetInnerHTML={{ __html: darkOverrideScript() }}
           />
         ) : null}
         <I18nProvider initialLocale={locale}>

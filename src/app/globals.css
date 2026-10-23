@@ -58,7 +58,7 @@
   --grey-63: 60 3% 63%;
   --grey-81: 0 0% 81%;
   /* --- VOILES PHOTOGRAPHIQUES --- */
-  --scrim-ink: 240 9.1% 4.3%;
+  --scrim-ink: var(--surface-dark);
   --scrim-night: 252 10.6% 9.2%;
   --scrim-ink-2: 230 11.5% 10.2%;
   --scrim-warm: 30 37.5% 6.3%;
@@ -149,7 +149,7 @@
   --grey-83: 0 6% 83%;
   --grey-85: 0 0% 85%;
   --menu-panel: 240 15% 5%;
-  --scrim-ink-0: 240 11.1% 3.5%;
+  --scrim-ink-0: var(--surface-dark);
   --scrim-ink-3: 240 13% 6%;
   --scrim-void: 240 20% 3%;
   --surface-slate: 226.7 9.7% 18.2%;
@@ -199,6 +199,55 @@
 [data-warm="cream"] {
   --surface-warm: 40 20% 96%;
   --surface-warm-border: 40 15% 89%;
+}
+
+/* ============================================================
+   SURFACE « DARK » — NOIR LÉGÈREMENT BLEUTÉ (style Audi)
+   ------------------------------------------------------------
+   Cinq canaux, une seule source. Toutes les surfaces sombres du site
+   (sections `data-surface="dark"`, en-tête, barre fixe du bas, cartes
+   des Atouts, panneau de la Voiture du mois, pied de page) et tous les
+   dégradés posés sur les photos lisent CES variables — aucune valeur
+   littérale ailleurs dans le code.
+
+     --surface-dark        fond des sections sombres      222 25% 8%
+     --surface-dark-raised cartes et panneaux             222 22% 12%
+     --surface-dark-border filets sur fond sombre         222 18% 20%
+     --foreground-on-dark  texte principal                0 0% 98%
+     --muted-on-dark       texte secondaire               222 10% 70%
+
+   LE CHOIX SE FAIT SUR <html data-dark="navy|neutral">
+   (attribut posé par `src/app/[lang]/layout.tsx`, défaut « navy »).
+   « neutral » reprend exactement l'ancien noir neutre (encre #0A0A0A,
+   charbon #1A1A1A), pour comparer les deux rendus côte à côte.
+
+   CONTRASTE (calculé sur --surface-dark : #0F121A, et #181C25 pour
+   les cartes ; script `check-contrast.mjs`) :
+     · texte principal 98 %        → 17,9:1
+     · texte secondaire 70 %       → 8,5:1  (8,5 sur le fond, 7,8 sur carte)
+     · or du CTA (#D9B35F → #BC9038) → 9,4:1 à 6,4:1
+     · pastille « disponible » (vert clair sur vert 15 %) → 11,2:1
+     · rouge du logo (#E01E2D)     → 3,9:1  (3,6:1 sur carte ; AA graphique
+       et grand texte), sans halo ni ombre portée
+   Vérifié par `node scripts/check-contrast.mjs`.
+   ============================================================ */
+:root,
+[data-dark="navy"] {
+  /* --- VARIANTE A — BLEU NOIR (ACTIVE PAR DÉFAUT) --- */
+  --surface-dark: 222 25% 8%;
+  --surface-dark-raised: 222 22% 12%;
+  --surface-dark-border: 222 18% 20%;
+  --foreground-on-dark: 0 0% 98%;
+  --muted-on-dark: 222 10% 70%;
+}
+
+/* --- VARIANTE B — NOIR NEUTRE (anciennes valeurs, pour comparer) --- */
+[data-dark="neutral"] {
+  --surface-dark: 0 0% 4%;
+  --surface-dark-raised: 240 9% 11%;
+  --surface-dark-border: 0 0% 17%;
+  --foreground-on-dark: 0 0% 100%;
+  --muted-on-dark: 0 0% 75%;
 }
 
 
@@ -343,8 +392,11 @@
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
   --color-ink: hsl(var(--neutral-4));          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
   --color-ink-hover: hsl(var(--neutral-15));    /* Survol des boutons d'encre — blanc dessus : 15,13:1 */
-  --color-graphite: hsl(var(--surface-graphite));     /* Graphite — surfaces d'encre */
-  --color-charcoal: hsl(var(--surface-charcoal));     /* Charcoal — cartes sur encre */
+  /* Graphite et charcoal ne sont plus des teintes neutres figées : ils
+     sont les alias Tailwind de la surface sombre et de sa version
+     surélevée (`bg-graphite` / `bg-charcoal`), donc de `data-dark`. */
+  --color-graphite: hsl(var(--surface-dark));          /* surfaces d'encre */
+  --color-charcoal: hsl(var(--surface-dark-raised));   /* cartes sur encre */
   --color-smoke: hsl(var(--surface-smoke));        /* Filets sur encre */
 
   /* --- Fondations claires — échelle neutre, plus de beige/crème --- */
@@ -398,10 +450,10 @@
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
   --color-on-night: var(--title-on-dark);
-  --color-on-night-soft: var(--text-muted-on-dark);   /* blanc 70 % sur encre */
+  --color-on-night-soft: var(--text-muted-on-dark);   /* texte secondaire sur encre */
   --color-on-night-faint: var(--text-muted-on-dark);  /* même registre secondaire sombre */
-  --color-hairline: hsl(var(--neutral-100) / 0.09);
-  --color-hairline-strong: hsl(var(--neutral-100) / 0.16);
+  --color-hairline: hsl(var(--surface-dark-border) / 0.65);
+  --color-hairline-strong: hsl(var(--surface-dark-border));
   /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
   --color-hairline-gold: color-mix(in srgb, var(--color-gold) 28%, transparent);
 
@@ -516,7 +568,11 @@
      --primary             rouge de marque              → canal `primary`
      --accent              or des CTA                   → gold-cta-from
      --accent-dark         or enfoncé (survol/appui)    → gold-cta-to
-     --surface-dark        navbar et cartes sombres     → surface-charcoal
+     --surface-dark        fond des sections sombres     → bloc « SURFACE DARK »
+     --surface-dark-raised cartes et panneaux sombres     → idem
+     --surface-dark-border filets sur fond sombre         → idem
+     --foreground-on-dark  texte sur fond sombre          → idem
+     --muted-on-dark       texte secondaire sur fond sombre → idem
      --status-rental       pastille « En location »     → amber-deep
      --status-maintenance  pastille « En maintenance »  → slate-46
 
@@ -536,7 +592,8 @@
   --muted: var(--neutral-39);
   --accent: var(--gold-cta-from);
   --accent-dark: var(--gold-cta-to);
-  --surface-dark: var(--surface-charcoal);
+  /* `--surface-dark` et ses compagnons sont définis plus haut (bloc
+     « SURFACE DARK ») : ils ne dérivent plus de --surface-charcoal. */
   --status-rental: 26 90% 37%;          /* = --amber-deep, la teinte exacte du site */
   --status-maintenance: 220 9% 46%;     /* = --slate-46, idem */
   /* Le rouge de marque a déjà son canal : `--primary`. */
@@ -552,6 +609,9 @@
    ------------------------------------------------------------------ */
 @theme inline {
   --color-surface-dark: hsl(var(--surface-dark));
+  --color-surface-dark-raised: hsl(var(--surface-dark-raised));
+  --color-surface-dark-border: hsl(var(--surface-dark-border));
+  --color-foreground-on-dark: hsl(var(--foreground-on-dark));
   /* Surface « warm » : `bg-surface-warm` / `border-surface-warm-border`
      pointent sur les canaux choisis par `data-warm` (globals.css, plus
      haut). Aucune valeur en dur dans les composants. */
@@ -578,18 +638,20 @@
   --background: var(--neutral-4);
   --foreground: var(--neutral-98);
   --muted: var(--neutral-59);
-  --surface-dark: var(--surface-graphite);
+  /* `--surface-dark` et ses compagnons ne sont PAS redéfinis ici : ils
+     suivent la variante `data-dark` (bleu noir par défaut). Ce bloc ne
+     touche qu'aux intentions claires. */
 
   /* Surfaces sémantiques dérivées : les composants qui lisent déjà
      `--color-*` suivent le thème sans une ligne de plus. */
   --color-background: hsl(var(--background));
-  --color-surface: hsl(var(--surface-graphite));
-  --color-card: hsl(var(--surface-graphite));
-  --color-popover: hsl(var(--surface-graphite));
-  --color-surface-muted: hsl(var(--surface-charcoal));
-  --color-secondary: hsl(var(--surface-charcoal));
-  --color-accent: hsl(var(--surface-charcoal));
-  --color-muted: hsl(var(--surface-charcoal));
+  --color-surface: hsl(var(--surface-dark-raised));
+  --color-card: hsl(var(--surface-dark-raised));
+  --color-popover: hsl(var(--surface-dark-raised));
+  --color-surface-muted: hsl(var(--surface-dark-raised));
+  --color-secondary: hsl(var(--surface-dark-raised));
+  --color-accent: hsl(var(--surface-dark-raised));
+  --color-muted: hsl(var(--surface-dark-raised));
   --color-foreground: hsl(var(--foreground));
   --color-card-foreground: hsl(var(--foreground));
   --color-popover-foreground: hsl(var(--foreground));
@@ -609,8 +671,10 @@
   /* --- Tokens centralisés des titres et sous-titres (accueil & site) --- */
   --title-on-light: hsl(var(--neutral-4));
   --text-muted-on-light: hsl(var(--neutral-4) / 0.62);
-  --title-on-dark: hsl(var(--neutral-100));
-  --text-muted-on-dark: hsl(var(--neutral-100) / 0.70);
+  /* Textes sur fond sombre : ils suivent la variante `data-dark`
+     (« navy » par défaut, « neutral » pour l'ancien noir). */
+  --title-on-dark: hsl(var(--foreground-on-dark));
+  --text-muted-on-dark: hsl(var(--muted-on-dark));
   /* --- Pastilles de caractéristiques (identiques partout) ---
      Repos : gris --neutral-94, texte encre 70 % (rendu --grey-31, 7,1:1 → AA).
      Active : encre pleine, texte blanc (19,1:1). Aucune ombre. */
@@ -908,7 +972,7 @@
      SURFACES D'ENCRE
      ------------------------------------------------------------ */
   .band-dark {
-    background-color: var(--color-ink);
+    background-color: hsl(var(--surface-dark));
     background-image: none;
   }
 
@@ -1079,8 +1143,8 @@
 
   /* Surface sur encre : filet clair, pas de halo. */
   .panel-night {
-    background-color: var(--color-charcoal);
-    border: 1px solid var(--color-hairline);
+    background-color: hsl(var(--surface-dark-raised));
+    border: 1px solid hsl(var(--surface-dark-border));
     border-radius: var(--radius-card);
   }
 
@@ -2132,7 +2196,7 @@
      d'un pixel et ravive l'or.
      ------------------------------------------------------------ */
   .arc-badge-status {
-    background: hsl(var(--neutral-4) / 0.58);
+    background: hsl(var(--surface-dark) / 0.58);
     border: 1px solid hsl(var(--neutral-100) / 0.12);
     box-shadow:
       inset 0 1px 0 hsl(var(--neutral-100) / 0.16),
@@ -2146,7 +2210,7 @@
   /* Variante champagne : réservée aux marqueurs de durée / de sélection,
      où l'or porte l'information au lieu de la décorer. */
   .arc-badge-status--accent {
-    background: hsl(var(--neutral-4) / 0.72);
+    background: hsl(var(--surface-dark) / 0.72);
     border-color: color-mix(in srgb, var(--color-gold-lift) 34%, transparent);
     box-shadow:
       inset 0 1px 0 hsl(var(--neutral-100) / 0.2),
@@ -5874,7 +5938,7 @@
 }
 
 .pro-form-container {
-  background-color: hsl(var(--surface-graphite)) !important;
+  background-color: hsl(var(--surface-dark-raised)) !important;
   padding: 24px !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -5947,7 +6011,7 @@ textarea.pro-field {
    ------------------------------------------------------------ */
 .atouts-section {
   position: relative;
-  background-color: hsl(var(--neutral-4));
+  background-color: hsl(var(--surface-dark));
   padding-block: var(--section-y);
 }
 /* Raccord avec la section blanche du dessus : filet doré 1 px, pleine
@@ -6285,9 +6349,9 @@ textarea.pro-field {
   min-height: 200px;
   gap: 16px;
   padding: 24px;
-  border: 1px solid hsl(var(--neutral-100) / 0.08);
+  border: 1px solid hsl(var(--surface-dark-border));
   border-radius: var(--radius-card);
-  background-color: var(--color-charcoal);
+  background-color: hsl(var(--surface-dark-raised));
   color: var(--text-strong-on-dark);
 }
 @media (min-width: 768px) {

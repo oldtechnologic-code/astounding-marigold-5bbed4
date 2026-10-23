@@ -8,11 +8,9 @@
    lisible quelle que soit la photo du héros (AA).
    ============================================================ */
 
-/* Alias local : la bordure se lit `hsl(var(--foreground-on-dark) / …)`
-   comme partout sur les surfaces d'encre, sans redéfinir le jeton
-   global. */
+/* `--foreground-on-dark` est un jeton global (globals.css, bloc
+   « SURFACE DARK ») : plus d'alias local. */
 .hero-reviews {
-  --foreground-on-dark: var(--neutral-100);
   display: flex;
   flex-wrap: nowrap;
   gap: 0.5rem; /* flex gap-2 */
