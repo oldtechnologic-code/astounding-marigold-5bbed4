@@ -42,8 +42,9 @@ export function RentalHeroContent({
         <span>{t.hero.subtitle.slice(0, splitAt)}</span>{" "}<span ref={titleRef} className="rental-hero__accent" style={{ display: "inline-block" }}>{t.hero.subtitle.slice(splitAt).trimStart()}</span>
       </> : t.hero.subtitle}
       {/* Trait décoratif rouge : visuel 01 UNIQUEMENT (les visuels 02 et 03
-          n'en portent pas). Il se dessine à l'arrivée sur la slide puis
-          s'efface en fondu à la sortie (voir hero-mobile-refinement.css). */}
+          n'en portent pas). Il se dessine et s'efface en boucle de 5 s tant
+          que la slide est active, et se fige quand le carrousel est en pause
+          (voir hero-mobile-refinement.css). */}
       {firstSlide && (
         <HeroLine restartKey="hero-line-1" lineAnchor="title" titleRef={titleRef} />
       )}

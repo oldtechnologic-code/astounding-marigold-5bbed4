@@ -322,6 +322,9 @@ export function HeroSlider() {
       data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
       data-airport-slide={airportSlide ? "true" : undefined}
+      /* Pause du carrousel (survol, focus clavier, onglet masqué) :
+         `hero-mobile-refinement.css` gèle aussi le trait rouge animé. */
+      data-paused={paused || tabHidden ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
