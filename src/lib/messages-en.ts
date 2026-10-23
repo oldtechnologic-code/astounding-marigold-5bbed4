@@ -344,7 +344,7 @@ export const en: Dictionary = {
       },
     ],
     configEyebrow: "YOUR NEXT ROAD",
-    configTitle: "FIND YOUR IDEAL CAR",
+    configTitle: "Find your ideal car",
     configDesc: "Three choices are enough: we'll point you to the best-suited available vehicle.",
     groups: {
       voyage: {

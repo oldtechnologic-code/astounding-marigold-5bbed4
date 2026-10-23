@@ -101,6 +101,8 @@ const TOKENS = {
   "btn-dark-bg": "#0A0A0A",
   "btn-dark-bg-hover": "#1E1E1E",   // noir +8 % clarté HSL (et blanc 8 % sur #0A0A0A)
   "btn-dark-text": "#ffffff",
+  // Pastille de durée des étapes : noir 70 % composé sur #f5f5f5 → #505050.
+  "step-duration-ink": "#505050",
 };
 
 /** paires [texte, fond, seuil, usage] */
@@ -216,6 +218,9 @@ const PAIRS = [
   ["btn-gold-text", "btn-gold-to-active", 4.5, "bouton primaire active (−6 %) — #0A0A0A sur #A47E31"],
   ["btn-dark-text", "btn-dark-bg", 4.5, "bouton secondaire sur blanc & sur noir — #fff sur #0A0A0A"],
   ["btn-dark-text", "btn-dark-bg-hover", 4.5, "bouton secondaire hover (+8 % / blanc 8 %) — #fff sur #1E1E1E"],
+  // ÉTIQUETTE DE DURÉE des étapes (pastille gris clair, principe Virtuo n° 3) :
+  // noir 70 % composé sur --color-surface-muted (#f5f5f5) → #505050.
+  ["step-duration-ink", "surface-muted", 4.5, "pastille de durée — noir 70 % sur gris clair"],
 
   // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
   // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en

@@ -243,14 +243,25 @@
   line-height: 1.3;
 }
 .family-link {
+  /* « Voir toute la flotte » — pilule encre pleine (principe 2) :
+     même matière que `.btn-secondary` sur blanc (fond #0A0A0A, texte
+     blanc), hauteur 48 px, rayon pilule. Le lien et son libellé sont
+     inchangés ; seul l'habillage change. */
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-block-size: 44px;
-  color: var(--color-ink);
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 48px;
+  block-size: 48px;
+  padding-inline: 24px;
+  border: 1px solid var(--btn-dark-bg);
+  border-radius: 999px;
+  background-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
   font-size: var(--fs-14);
   font-weight: 500;
   text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease;
 }
 .family-link svg {
   inline-size: 15px;
@@ -258,14 +269,24 @@
   transition: transform 200ms ease;
 }
 @media (hover: hover) and (pointer: fine) {
-  .family-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .family-link:hover {
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    color: var(--btn-dark-text);
+    text-decoration: none;
+  }
   .family-link:hover svg { transform: translateX(2px); }
 }
 [dir="rtl"] .family-link:hover svg { transform: translateX(-2px) scaleX(-1); }
+.family-link:active {
+  background-color: var(--btn-dark-bg);
+  border-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+}
 .family-link:focus-visible {
-  outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
-  border-radius: 4px;
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+  border-radius: 999px;
 }
 
 /* Arabe : ni capitales ni interlettrage sur les libellés latins/arabes. */
