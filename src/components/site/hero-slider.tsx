@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { preload } from "react-dom";
 import {
   useCallback,
@@ -10,17 +9,14 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { Eyebrow } from "@/components/site/eyebrow";
-import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 // Visuels du diaporama :
 //   01 — voiture rouge : SUV Mercedes-AMG GTS en studio (≥ 640 px) /
 //        SUV Genesis rouge, route de montagne au coucher du soleil,
 //        en portrait (< 640 px), voir HERO1_SRCSET / HERO1_MOBILE_SRC ;
-//   02 — arrivée aéroport : le même hero que /aeroport (AirportHero) ;
-//   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
-//        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
+//   02 — arrivée aéroport : le même hero que /aeroport (AirportHero).
+//   Le « Coming soon » n'est plus un visuel : il est devenu le bandeau
+//   fin « Bientôt dans notre flotte », sous la carte de réservation.
 import { RentalHeroContent } from "./rental-hero-content";
 import { AirportHero } from "./airport-hero";
 import { HeroPills } from "./hero-pills";
@@ -55,26 +51,14 @@ const HERO1_SRCSET = [
 
 const SLIDES = [{ key: "aeroport" }] as const;
 
-/** Visuel 03 « Coming soon » : il a SON propre contenu (voir `ComingSoonContent`).
- *  Art direction : BMW X5 en paysage (≥ 1024 px) / en portrait (mobile). */
-const COMING_SOON_KEY = "coming-soon";
-const COMING_SOON_INDEX = SLIDES.length + 1;
-const COMING_SOON_SRCSET_WIDE = [
-  "/images/hero-coming-soon-bmw-1280.webp 1280w",
-  "/images/hero-coming-soon-bmw-1920.webp 1920w",
-  "/images/hero-coming-soon-bmw-2560.webp 2560w",
-].join(", ");
-// Portrait 9:16 : la BMW entière est dans la bande centrale, fond flouté autour.
-const COMING_SOON_SRCSET_MOBILE = [
-  "/images/hero-coming-soon-bmw-portrait-640.webp 640w",
-  "/images/hero-coming-soon-bmw-portrait-828.webp 828w",
-  "/images/hero-coming-soon-bmw-portrait-1080.webp 1080w",
-  "/images/hero-coming-soon-bmw-portrait-1440.webp 1440w",
-].join(", ");
 /** Même numéro WhatsApp que le bouton flottant du site. */
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
 
-const SLIDE_KEYS = [HERO1_KEY, ...SLIDES.map((slide) => slide.key), COMING_SOON_KEY];
+/* DEUX VISUELS, PAS TROIS. Le visuel « Coming soon » ne vit plus dans le
+   diaporama : son contenu est devenu le bandeau « Bientôt dans notre
+   flotte » (`coming-soon-band.tsx`), placé sous la carte de réservation —
+   il annonce la suite sans concurrencer le héros (brief, point 3). */
+const SLIDE_KEYS = [HERO1_KEY, ...SLIDES.map((slide) => slide.key)];
 const SLIDE_COUNT = SLIDE_KEYS.length;
 
 /**
@@ -203,10 +187,7 @@ export function HeroSlider() {
     SLIDE_COUNT,
     heroRef,
   );
-  const comingSoon = index === COMING_SOON_INDEX;
   const airportSlide = index === 1;
-  const cs = t.hero.comingSoon;
-  const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const firstSlide = index === 0;
 
   /* Swipe horizontal : le geste suit le doigt (photo + contenu actif
@@ -319,8 +300,10 @@ export function HeroSlider() {
       role="region"
       aria-roledescription={t.a11y.carousel}
       aria-label={t.a11y.heroImages}
-      data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
+      /* Zone du bouton principal : la pilule mobile masque SON
+         « Réserver » tant que le héros est à l'écran. */
+      data-reserve-primary
       data-airport-slide={airportSlide ? "true" : undefined}
       /* Pause du carrousel (survol, focus clavier, onglet masqué) :
          `hero-mobile-refinement.css` gèle aussi le trait rouge animé. */
@@ -373,34 +356,9 @@ export function HeroSlider() {
             </div>
           );
         })}
-        {mounted.includes(COMING_SOON_INDEX) && (
-          <div
-            key={COMING_SOON_KEY}
-            className="hero-slider__slide hero-slide--3"
-            data-active={comingSoon ? "true" : "false"}
-            aria-hidden={comingSoon ? undefined : "true"}
-          >
-            <picture>
-              <source media="(min-width: 1024px), (orientation: landscape)" srcSet={COMING_SOON_SRCSET_WIDE} sizes="100vw" width={2560} height={1440} />
-              {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisé */}
-              <img
-                src="/images/hero-coming-soon-bmw-portrait-828.webp"
-                srcSet={COMING_SOON_SRCSET_MOBILE}
-                sizes="100vw"
-                alt={cs.alt}
-                width={1440}
-                height={2560}
-                loading="lazy"
-                decoding="async"
-                className="hero-cs__img absolute inset-0 h-full w-full object-cover"
-              />
-            </picture>
-          </div>
-        )}
       </div>
 
-      {/* Voile de lisibilité : 35 % en haut → 60 % en bas. Aucun flou.
-          Retiré sur le visuel 03 (photo déjà sombre, voir premium-v2.css). */}
+      {/* Voile de lisibilité : 35 % en haut → 60 % en bas. Aucun flou. */}
       <div className="hero-slider__overlay" aria-hidden="true" />
       {/* Visuel 01 : pas de voile global, seulement un dégradé léger hors voiture. */}
       <div className="hero-s1__shade" aria-hidden="true" />
@@ -414,39 +372,6 @@ export function HeroSlider() {
         onReserve={scrollToBooking}
         whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
       />
-
-      {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
-          texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
-      <div
-        className="hero-slider__content hero-slider__layer hero-cs absolute inset-0 z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12"
-        data-active={comingSoon ? "true" : "false"}
-        inert={!comingSoon}
-      >
-        <div className="hero-cs__upper relative">
-          <Eyebrow tone="dark" className="hero-cs__kicker">{cs.kicker}</Eyebrow>
-          {/* Pas de trait rouge sur ce visuel : la ligne animée n'existe
-              QUE sur le slide 1 (voir rental-hero-content.tsx). */}
-          <p className="hero-slider__title hero-cs__title font-display tracking-display">
-            <span>{cs.title}</span>
-            <span className="hero-cs__accent">{cs.titleAccent}</span>
-          </p>
-        </div>
-        <div className="hero-slider__lower">
-          {/* Pastilles du carrousel : en bas à gauche, au-dessus du texte. */}
-          <HeroPills index={index} count={SLIDE_COUNT} select={select} />
-          <p className="hero-slider__sub">{cs.text}</p>
-          <div className="hero-slider__actions">
-            <a href={waHref} target="_blank" rel="noopener noreferrer" className="hero-cs__cta">
-              <WhatsAppGlyph className="h-5 w-5 shrink-0" />
-              {cs.cta}
-            </a>
-            <Link href="/vehicules" className="hero-slider__link">
-              {t.hero.ctaSecondary}
-              <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
