@@ -385,6 +385,13 @@
    d'état déjà posées (--color-ok / --ok-bg / --ok-border), 11,5 px,
    pastille ronde de la même couleur que le texte. Affichée seulement si
    les données portent une disponibilité — sinon le bloc n'existe pas. */
+/* Pastille « Disponible dès aujourd'hui » : posée sur la surface sombre de
+   la section, elle prend le vert du statut dans SA version sombre
+   (canaux HSL en variables ci-dessous) — 9,4:1 sur le panneau (AA). */
+.vdm-section {
+  --vdm-ok: 142 60% 40%;
+  --vdm-ok-text: 142 70% 70%;
+}
 .vdm-available {
   display: inline-flex;
   align-items: center;
@@ -392,10 +399,10 @@
   gap: 6px;
   margin: 6px 0 0;
   padding: 4px 9px;
-  border: 1px solid var(--color-ok-border);
+  border: 1px solid hsl(var(--vdm-ok) / 0.45);
   border-radius: 999px;
-  background: var(--color-ok-bg);
-  color: var(--color-ok);
+  background: hsl(var(--vdm-ok) / 0.15);
+  color: hsl(var(--vdm-ok-text));
   font-family: var(--font-sans);
   font-size: 11.5px;
   font-weight: 600;

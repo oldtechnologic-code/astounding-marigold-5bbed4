@@ -104,60 +104,81 @@ section.frise-section {
     );
 }
 
-/* Segmented control — pilule translucide, deux segments. */
+/* Segmented control — DEUX SEGMENTS DE LARGEUR ÉGALE.
+   Hauteur fixe : la piste fait 48 px, la pastille active les remplit
+   exactement (aucun décalage entre l'état actif et le contrôle).
+   Le contenu de chaque segment est centré verticalement ET
+   horizontalement ; les libellés ne débordent jamais : ils sont bornés
+   (`nowrap` + ellipse) et le code RBA/CMN disparaît sous 520 px. */
 .airport-seg {
   position: absolute;
-  inset-block-start: 1rem;
-  inset-inline: 1rem;
+  inset-block-start: 0.75rem;
+  inset-inline: 0;
   z-index: 2;
-  display: flex;
-  gap: 4px;
-  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-inline: auto;
-  inline-size: fit-content;
-  max-inline-size: calc(100% - 2rem);
+  inline-size: min(22rem, calc(100% - 1.5rem));
+  block-size: 48px;
+  overflow: hidden;
   border-radius: var(--radius-pill);
   border: 1px solid hsl(var(--neutral-100) / 0.22);
-  background: hsl(var(--surface-dark) / 0.42);
+  background: hsl(var(--surface-dark) / 0.5);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   backdrop-filter: blur(14px) saturate(120%);
 }
+@media (min-width: 768px) {
+  .airport-seg { inset-block-start: 1rem; }
+}
 .airport-seg__btn {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.45rem;
-  min-block-size: 44px;
-  padding-inline: 1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  block-size: 100%;
+  min-inline-size: 0;
+  padding-inline: 0.625rem;
   border: 0;
-  border-radius: var(--radius-pill);
+  border-radius: 0;
   background: transparent;
   color: hsl(var(--neutral-100) / 0.82);
   font-family: var(--font-sans, inherit);
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
   line-height: 1;
+  white-space: nowrap;
   cursor: pointer;
   transition: background-color 180ms ease, color 180ms ease;
   -webkit-tap-highlight-color: transparent;
 }
 .airport-seg__code {
+  flex: none;
   font-family: var(--font-heading, inherit);
-  font-size: 1rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: var(--label-tracking, 0.08em);
+  opacity: 0.72;
 }
 .airport-seg__name {
+  min-inline-size: 0;
+  overflow: hidden;
   font-size: 0.8125rem;
-  font-weight: 400;
+  font-weight: 500;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+/* Sous 520 px : le code s'efface, le nom garde toute la largeur du segment. */
+@media (max-width: 519px) {
+  .airport-seg__code { display: none; }
 }
 .airport-seg__btn[aria-pressed="true"] {
   background: hsl(var(--neutral-100));
   color: hsl(var(--neutral-4));
 }
+.airport-seg__btn[aria-pressed="true"] .airport-seg__code { opacity: 0.6; }
 .airport-seg__btn:focus-visible {
   outline: 2px solid hsl(var(--neutral-100));
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 @media (hover: hover) and (pointer: fine) {
   .airport-seg__btn[aria-pressed="false"]:hover {
@@ -166,7 +187,8 @@ section.frise-section {
   }
 }
 
-/* Légende : code, nom, phrase d'accueil. */
+/* Légende : la phrase d'accueil seulement — le nom et le code vivent
+   dans le contrôle segmenté, jamais deux fois sur la photo. */
 .airport-shot__caption {
   position: absolute;
   inset-inline-start: 1.25rem;
@@ -181,24 +203,8 @@ section.frise-section {
     inset-block-end: 2rem;
   }
 }
-.airport-shot__code {
-  margin: 0;
-  font-family: var(--font-heading, inherit);
-  font-size: 0.875rem;
-  font-weight: 600;
-  letter-spacing: var(--label-tracking, 0.08em);
-  color: hsl(var(--neutral-100) / 0.86);
-}
-.airport-shot__name {
-  margin: 0.25rem 0 0;
-  font-family: var(--font-heading, inherit);
-  font-size: clamp(1.75rem, 6vw, 3rem);
-  font-weight: var(--title-weight, 500);
-  line-height: 1.02;
-  letter-spacing: var(--title-tracking, 0);
-}
 .airport-shot__meeting {
-  margin: 0.5rem 0 0;
+  margin: 0;
   max-inline-size: 42ch;
   font-size: 0.9375rem;
   line-height: 1.55;
@@ -368,6 +374,9 @@ section.frise-section {
   );
 }
 
+/* Le bloc texte réserve la hauteur de la flèche : elle est posée en bas
+   à droite, le texte s'arrête AU-DESSUS d'elle. Aucun chevauchement,
+   même sur les deux petites tuiles (où la largeur est comptée). */
 .fj-tile__copy {
   position: absolute;
   inset-inline: 0;
@@ -376,10 +385,10 @@ section.frise-section {
   flex-direction: column;
   gap: 0.4rem;
   padding: 1rem;
-  padding-inline-end: 3.5rem;
+  padding-block-end: 4.25rem;
 }
 @media (min-width: 768px) {
-  .fj-tile__copy { padding: 1.5rem; padding-inline-end: 4.5rem; }
+  .fj-tile__copy { padding: 1.5rem; padding-block-end: 4.75rem; }
 }
 .fj-tile__kicker {
   display: inline-flex;
@@ -624,30 +633,30 @@ section.frise-section {
   .vdm-section .vdm-stage { aspect-ratio: 21 / 9; }
 }
 
-/* Le panneau : sous l'image sur mobile, posé en bas à droite sur desktop. */
+/* Le panneau : TOUJOURS sous l'image, jamais par-dessus. Les pastilles
+   Extérieur / Intérieur vivent au bas de la photo et restent cliquables ;
+   le panneau ne les recouvre donc à aucune largeur. */
 .vdm-section .vdm-panel {
   position: relative;
   z-index: 3;
   display: grid;
   gap: 0.75rem;
-  margin-block-start: -1.5rem;
-  margin-inline: 1rem;
+  margin-block-start: 1rem;
+  margin-inline: clamp(1rem, 4vw, 3rem);
   padding: 1.25rem;
   border-radius: var(--radius-card);
   border: 1px solid hsl(var(--neutral-100) / 0.14);
-  background: hsl(var(--surface-dark) / 0.86);
-  -webkit-backdrop-filter: blur(18px) saturate(120%);
-  backdrop-filter: blur(18px) saturate(120%);
+  background: hsl(var(--surface-charcoal) / 0.96);
 }
 @media (min-width: 900px) {
   .vdm-section .vdm-panel {
-    position: absolute;
-    inset-block-end: 2rem;
-    inset-inline-end: 2rem;
-    inline-size: min(30rem, 42vw);
-    margin: 0;
-    padding: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 1.5rem 2.5rem;
+    margin-block-start: 1.25rem;
+    padding: 1.5rem 2rem;
   }
+  .vdm-section .vdm-panel .fleet-slide__buy { border-block-start: 0; padding-block-start: 0; }
 }
 
 /* Caractéristiques : 2 × 2, dans le panneau. */
@@ -698,7 +707,9 @@ section.frise-section {
   line-height: 1;
   color: hsl(var(--neutral-100));
 }
-.vdm-section .vdm-panel .vdm-available { color: hsl(var(--neutral-100) / 0.78); }
+/* La pastille de disponibilité garde SES couleurs (vert sombre) : on ne
+   les écrase pas avec le registre clair du panneau. */
+.vdm-section .vdm-panel .vdm-available__dot { background: currentColor; }
 .vdm-section .vdm-panel .fleet-slide__reassure {
   color: hsl(var(--neutral-100) / 0.72);
   font-size: 0.8125rem;
@@ -709,11 +720,13 @@ section.frise-section {
    7 · SHOWROOM (dark) — visuel très grand, sélecteur dessous
    ------------------------------------------------------------------ */
 .showroom { padding-block: clamp(4rem, 8vw, 6rem); }
+/* La scène n'est plus haute que la roue : sa hauteur est calculée dans
+   showroom.css (carte + contrôles). Rien n'est réservé « au cas où ». */
 .showroom__stage {
   margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
-  /* Le visuel prend de la hauteur : c'est la pièce de la section. */
-  min-block-size: min(58vh, 34rem);
+  min-block-size: 0;
 }
+.showroom__details { margin-block-start: 0.75rem; }
 .showroom__intro :is(h1, h2, h3) { color: hsl(var(--neutral-100)); }
 .showroom__intro :is(p, small) { color: hsl(var(--neutral-100) / 0.74); }
 .showroom__price { color: hsl(var(--neutral-100)); }
@@ -1129,6 +1142,22 @@ section.frise-section {
   background-color: hsl(var(--neutral-100) / 0.12);
 }
 .arc-advisor .arc-criteria__item::after { color: hsl(var(--gold-cta-to)); }
+
+/* ÉTAPE ACTIVE — le numéro doit se lire comme les autres, pas
+   disparaître : pastille BLANCHE, chiffre en encre. (Sur la surface
+   sombre, `--color-ink` vaut blanc : on écrit donc les deux couleurs
+   explicitement, sinon « 01 » serait blanc sur blanc.) */
+.arc-advisor .arc-journey__step.is-current .arc-journey__num {
+  border-color: hsl(var(--neutral-100));
+  background: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-4));
+  font-weight: 600;
+}
+.arc-advisor .arc-journey__step.is-done .arc-journey__num {
+  border-color: hsl(var(--neutral-100) / 0.45);
+  background: hsl(var(--neutral-100) / 0.1);
+  color: hsl(var(--neutral-100));
+}
 
 /* Cartes d'intention : le titre reste lisible sur la photo. */
 .arc-advisor .arc-intent__title { color: hsl(var(--neutral-100)); }
