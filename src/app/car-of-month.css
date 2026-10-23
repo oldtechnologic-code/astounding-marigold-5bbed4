@@ -261,8 +261,9 @@
 }
 .vdm-caption__brand {
   font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  /* Petite étiquette condensée : 600 + crénage unique des étiquettes. */
+  font-weight: 600;
+  letter-spacing: var(--label-tracking, 0.08em);
   text-transform: uppercase;
   color: #ffffff;
 }
@@ -305,7 +306,7 @@
   font-size: var(--fs-12);
   font-weight: 500;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-tracking, 0.08em);
   text-transform: uppercase;
   color: var(--text-muted-on-light);
 }
