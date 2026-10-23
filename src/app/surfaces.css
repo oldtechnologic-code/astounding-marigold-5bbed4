@@ -51,32 +51,28 @@
 }
 
 [data-surface="dark"] {
-  /* Noir bleuté (ou noir neutre si <html data-dark="neutral">) : le fond,
-  les cartes, les filets et les textes viennent des cinq canaux
-  --surface-dark[-raised|-border] / --foreground-on-dark / --muted-on-dark
-  définis dans globals.css. Aucune valeur littérale ici. */
-  background-color: hsl(var(--surface-dark));
-  color: hsl(var(--foreground-on-dark));
-  --surface-page: hsl(var(--surface-dark));
-  --surface-card: hsl(var(--surface-dark-raised));
-  --surface-card-line: hsl(var(--surface-dark-border));
+  background-color: hsl(var(--neutral-4));
+  color: hsl(var(--neutral-100));
+  --surface-page: hsl(var(--neutral-4));
+  --surface-card: hsl(var(--surface-charcoal));
+  --surface-card-line: hsl(var(--neutral-100) / 0.14);
 
   /* --- Jetons de texte : inversion locale complète --- */
-  --title-on-light: hsl(var(--foreground-on-dark));
-  --text-muted-on-light: hsl(var(--muted-on-dark));
-  --color-foreground: hsl(var(--foreground-on-dark));
-  --color-foreground-soft: hsl(var(--muted-on-dark));
-  --color-foreground-faint: hsl(var(--muted-on-dark));
-  --color-muted-foreground: hsl(var(--muted-on-dark));
-  --color-ink: hsl(var(--foreground-on-dark));
-  --color-primary: hsl(var(--foreground-on-dark));
-  --color-primary-foreground: hsl(var(--surface-dark));
+  --title-on-light: hsl(var(--neutral-100));
+  --text-muted-on-light: hsl(var(--neutral-100) / 0.74); /* 9,1:1 */
+  --color-foreground: hsl(var(--neutral-100));
+  --color-foreground-soft: hsl(var(--neutral-100) / 0.74);
+  --color-foreground-faint: hsl(var(--neutral-100) / 0.74);
+  --color-muted-foreground: hsl(var(--neutral-100) / 0.74);
+  --color-ink: hsl(var(--neutral-100));
+  --color-primary: hsl(var(--neutral-100));
+  --color-primary-foreground: hsl(var(--neutral-4));
 
   /* --- Surfaces et filets --- */
-  --color-background: hsl(var(--surface-dark));
-  --color-surface: hsl(var(--surface-dark-raised));
-  --color-card: hsl(var(--surface-dark-raised));
-  --color-popover: hsl(var(--surface-dark-raised));
+  --color-background: hsl(var(--neutral-4));
+  --color-surface: hsl(var(--surface-charcoal));
+  --color-card: hsl(var(--surface-charcoal));
+  --color-popover: hsl(var(--surface-graphite));
   --color-surface-muted: hsl(var(--neutral-100) / 0.07);
   --color-secondary: hsl(var(--neutral-100) / 0.07);
   --color-accent: hsl(var(--neutral-100) / 0.1);
@@ -84,21 +80,21 @@
   --color-secondary-foreground: hsl(var(--neutral-100));
   --color-card-foreground: hsl(var(--neutral-100));
   --color-popover-foreground: hsl(var(--neutral-100));
-  --color-border: hsl(var(--surface-dark-border));
-  --color-border-strong: color-mix(in srgb, hsl(var(--surface-dark-border)) 70%, hsl(var(--foreground-on-dark)) 30%);
-  --color-input: hsl(var(--surface-dark-border));
-  --color-ring: hsl(var(--foreground-on-dark));
-  --color-hairline: hsl(var(--surface-dark-border) / 0.8);
-  --color-hairline-strong: hsl(var(--surface-dark-border));
+  --color-border: hsl(var(--neutral-100) / 0.14);
+  --color-border-strong: hsl(var(--neutral-100) / 0.2);
+  --color-input: hsl(var(--neutral-100) / 0.2);
+  --color-ring: hsl(var(--neutral-100));
+  --color-hairline: hsl(var(--neutral-100) / 0.12);
+  --color-hairline-strong: hsl(var(--neutral-100) / 0.2);
 
   /* --- Filets et ombres de white-surface-system.css --- */
-  --ink: hsl(var(--foreground-on-dark));
-  --ink-3: hsl(var(--surface-dark-border) / 0.55);
-  --line-1: hsl(var(--surface-dark-border) / 0.7);
-  --line-2: hsl(var(--surface-dark-border));
-  --line-3: color-mix(in srgb, hsl(var(--surface-dark-border)) 82%, hsl(var(--foreground-on-dark)) 18%);
-  --text-1: hsl(var(--foreground-on-dark));
-  --text-2: hsl(var(--muted-on-dark));
+  --ink: hsl(var(--neutral-100));
+  --ink-3: hsl(var(--neutral-100) / 0.07);
+  --line-1: hsl(var(--neutral-100) / 0.12);
+  --line-2: hsl(var(--neutral-100) / 0.16);
+  --line-3: hsl(var(--neutral-100) / 0.24);
+  --text-1: hsl(var(--neutral-100));
+  --text-2: hsl(var(--neutral-100) / 0.74);
   --shadow-hover: 0 1px 2px hsl(var(--neutral-0) / 0.4);
   --gold-tint: hsl(var(--gold-cta-to) / 0.18);
   --gold-line: hsl(var(--gold-cta-from) / 0.6);
@@ -137,8 +133,8 @@
    l'encre. Aucune ombre — elle ne se lit pas sur du noir.
    ------------------------------------------------------------------ */
 [data-surface="dark"] :is(.on-dark-card) {
-  background-color: hsl(var(--surface-dark-raised));
-  border: 1px solid hsl(var(--surface-dark-border));
+  background-color: hsl(var(--surface-charcoal));
+  border: 1px solid hsl(var(--neutral-100) / 0.14);
   box-shadow: none;
 }
 

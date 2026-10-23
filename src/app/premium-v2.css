@@ -617,7 +617,7 @@ footer a:hover { color: var(--color-ink); }
 .booking-card > .booking-card__header {
   position: relative;
   isolation: isolate;
-  background: hsl(var(--surface-dark)) !important;
+  background: hsl(var(--neutral-4)) !important;
 }
 .booking-card__header::before {
   content: "";
@@ -648,11 +648,11 @@ footer a:hover { color: var(--color-ink); }
   /* Jamais de motif derrière du texte : les deux prennent un fond uni. */
   position: relative;
   z-index: 1;
-  background-color: hsl(var(--surface-dark));
+  background-color: hsl(var(--neutral-4));
 }
 .booking-card__live {
   /* Pastille verte sur aplat d'encre : fond uni, aucun motif dessous. */
-  background: hsl(var(--surface-dark));
+  background: hsl(var(--neutral-4));
 }
 [dir="rtl"] .booking-card__header::before {
   /* Même géométrie, vue en miroir : fondu vers la droite, pavage ancré à
@@ -666,7 +666,7 @@ footer a:hover { color: var(--color-ink); }
   box-sizing: border-box;
   block-size: 6px;
   border-block: 1px solid color-mix(in srgb, var(--brand-red) 60%, transparent);
-  background: hsl(var(--surface-dark));
+  background: hsl(var(--neutral-4));
 }
 .booking-card form { background: hsl(var(--neutral-100)); }
 .booking-card label { color: var(--bk-label); }

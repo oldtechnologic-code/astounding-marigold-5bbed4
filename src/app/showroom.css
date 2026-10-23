@@ -80,7 +80,7 @@
   pointer-events: none;
   user-select: none;
   will-change: transform;
-  background: hsl(var(--surface-dark-raised));
+  background: hsl(var(--ink-soft));
   box-shadow: 0 18px 40px -20px hsl(var(--neutral-0) / 0.45);
   transition:
     transform 900ms var(--sr-ease),

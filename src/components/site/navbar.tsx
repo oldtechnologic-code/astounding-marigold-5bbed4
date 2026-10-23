@@ -352,7 +352,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
         className={cn(
           "arc-header__shell transition-colors duration-300",
           solid
-            ? "border-b border-surface-dark-border bg-surface-dark/[0.94] backdrop-blur-xl"
+            ? "border-b border-white/[0.07] bg-ink/[0.94] backdrop-blur-xl"
             : "border-b border-transparent bg-transparent",
         )}
       >
