@@ -41,6 +41,12 @@ const TOKENS = {
   // 142 60% 40% composé à 15 % sur le panneau charbon (#1B1B1B).
   "vdm-ok-text": "#7ce8a4",
   "vdm-ok-bg": "#1d2f23",
+  // Badge d'avis du héros : --surface-graphite composé à 71 % sur le pixel
+  // le plus clair possible de la photo (blanc pur) — pire cas mesuré.
+  "review-badge-worst": "#565659",
+  // Blanc 78 % et 72 % composés sur la pastille ci-dessus.
+  "review-muted": "#dadada",
+  "review-scale": "#d0d0d1",
   "dark-chip": "#1d1d1d",
 
   // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
@@ -291,6 +297,11 @@ const PAIRS = [
   ["white", "dark-chip", 4.5, "pastille non retenue de la section sombre — blanc sur blanc 8 %"],
   ["ink", "gold-cta-to", 4.5, "pastille retenue de la section sombre — encre sur or du CTA"],
   ["vdm-ok-text", "vdm-ok-bg", 4.5, "pastille « disponible » de la Voiture du mois — vert clair sur vert 15 %"],
+  // BADGES D'AVIS DU HÉROS : fond translucide composé sur le pixel le plus
+  // clair possible de la photo (blanc pur) — pire cas mesuré.
+  ["white", "review-badge-worst", 4.5, "badge d'avis du héros — nom et note blancs sur fond translucide"],
+  ["review-muted", "review-badge-worst", 4.5, "badge d'avis du héros — volume d'avis (blanc 78 %) sur le même fond"],
+  ["review-scale", "review-badge-worst", 4.5, "badge d'avis du héros — barème « /5 » (blanc 72 %) sur le même fond"],
 
   // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
   // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en

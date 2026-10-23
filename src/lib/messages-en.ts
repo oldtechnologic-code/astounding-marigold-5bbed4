@@ -66,6 +66,12 @@ export const en: Dictionary = {
     },
     slide1Alt: "Red Genesis SUV on a desert mountain road",
     slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
+    reviews: {
+      label: "Customer reviews",
+      count: "{count} reviews",
+      ariaRating: "{source} rating: {rating} out of 5",
+      ariaSee: "see the reviews",
+    },
     comingSoon: {
       kicker: "New · Winter 2026",
       title: "Coming soon",

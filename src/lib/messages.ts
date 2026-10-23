@@ -83,6 +83,22 @@ export interface Dictionary {
     slide1Alt: string;
     /** Texte alternatif du visuel 02 : départ en famille en voiture rouge. */
     slide2Alt: string;
+    /**
+     * BADGES D'AVIS du héros (Google / Trustpilot). Les notes, volumes et
+     * URL ne sont PAS ici : ils vivent dans `src/lib/reviews.ts`. Ici,
+     * seulement les libellés. `{source}`, `{rating}` et `{count}` sont
+     * remplacés au rendu.
+     */
+    reviews: {
+      /** Nom accessible de la rangée. */
+      label: string;
+      /** « {count} avis » — affiché en petit sous la note. */
+      count: string;
+      /** « Note {source} : {rating} sur 5 ». */
+      ariaRating: string;
+      /** « voir les avis » — fin du libellé accessible. */
+      ariaSee: string;
+    };
     comingSoon: {
       kicker: string;
       title: string;
@@ -1118,6 +1134,12 @@ export const fr: Dictionary = {
     },
     slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
+    reviews: {
+      label: "Avis clients",
+      count: "{count} avis",
+      ariaRating: "Note {source} : {rating} sur 5",
+      ariaSee: "voir les avis",
+    },
     comingSoon: {
       kicker: "Nouveauté · Hiver 2026",
       title: "Bientôt",
@@ -2277,6 +2299,12 @@ export const ar: Dictionary = {
     },
     slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
+    reviews: {
+      label: "تقييمات العملاء",
+      count: "{count} تقييم",
+      ariaRating: "{source}: التقييم {rating} من 5",
+      ariaSee: "اطّلع على التقييمات",
+    },
     comingSoon: {
       kicker: "جديد · شتاء 2026",
       title: "قريباً",
