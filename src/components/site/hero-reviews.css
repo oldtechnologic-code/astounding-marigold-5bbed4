@@ -1,0 +1,209 @@
+/* ============================================================
+   BADGES D'AVIS DU HÉROS — Google + Trustpilot
+   ------------------------------------------------------------
+   Deux pastilles de largeur ÉGALE, côte à côte, sur une seule ligne
+   dès 360 px. Hauteur bornée (56 px) pour que le héros ne dépasse
+   jamais l'écran sur téléphone.
+   Fond translucide sombre + flou d'arrière-plan : le texte reste
+   lisible quelle que soit la photo du héros (AA).
+   ============================================================ */
+
+/* Alias local : la bordure se lit `hsl(var(--foreground-on-dark) / …)`
+   comme partout sur les surfaces d'encre, sans redéfinir le jeton
+   global. */
+.hero-reviews {
+  --foreground-on-dark: var(--neutral-100);
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem; /* flex gap-2 */
+  align-items: stretch;
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-reviews__item {
+  display: flex;
+  flex: 1 1 0;
+  min-inline-size: 0; /* la pastille ne pousse jamais la rangée hors écran */
+}
+/* Une seule note renseignée : la pastille garde sa largeur naturelle au
+   lieu de s'étirer sur toute la colonne. */
+.hero-reviews[data-count="1"] .hero-reviews__item {
+  flex: 0 1 auto;
+  max-inline-size: 12rem;
+}
+
+.hero-review {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-inline-size: 0;
+  block-size: 56px;
+  padding: 6px 10px;
+  border: 1px solid hsl(var(--foreground-on-dark) / 0.15);
+  border-radius: 1rem; /* rounded-2xl */
+  /* Teinte demandée : `hsl(var(--surface-dark) / .55)`. Un second voile de
+     la MÊME couleur (+ .35) la porte à ~71 % d'opacité : sans lui, la bande
+     claire de la photo du héros (route au soleil) laissait le texte sous
+     3,9:1. Mesuré sur les deux photos du visuel 01 : ≥ 6,5:1 partout. */
+  background-color: hsl(var(--surface-dark) / 0.55);
+  background-image: linear-gradient(
+    hsl(var(--surface-dark) / 0.35),
+    hsl(var(--surface-dark) / 0.35)
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  backdrop-filter: blur(12px) saturate(120%);
+  color: hsl(var(--neutral-100));
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ligne 1 — logo + nom de la plateforme. */
+.hero-review__head {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-inline-size: 0;
+}
+.hero-review__logo {
+  display: inline-flex;
+  flex: none;
+  inline-size: 14px;
+  block-size: 14px;
+}
+.hero-review__mark {
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+.hero-review__name {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Ligne 2 — étoiles, note, volume d'avis. */
+.hero-review__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-inline-size: 0;
+  line-height: 1;
+}
+.hero-review__stars {
+  display: inline-flex;
+  flex: none;
+  gap: 1px;
+}
+.hero-review__star {
+  position: relative;
+  flex: none;
+  inline-size: 10px;
+  block-size: 10px;
+}
+.hero-review__star-base {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  color: hsl(var(--neutral-100) / 0.3);
+}
+/* Remplissage partiel : la largeur vient du composant, le sens suit le
+   document (droite → gauche en RTL). */
+.hero-review__star-fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  overflow: hidden;
+}
+.hero-review__star-on {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 10px;
+  block-size: 10px;
+  color: var(--review-star, hsl(var(--accent)));
+}
+.hero-review__rating {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--neutral-100));
+}
+.hero-review__scale {
+  font-weight: 500;
+  color: hsl(var(--neutral-100) / 0.72);
+}
+.hero-review__count {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: hsl(var(--neutral-100) / 0.78);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-review:hover {
+    background-color: hsl(var(--surface-dark) / 0.7);
+    border-color: hsl(var(--foreground-on-dark) / 0.28);
+  }
+}
+.hero-review:focus-visible {
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 2px;
+}
+
+/* Desktop : la rangée garde la largeur de la colonne de texte et reste
+   alignée à gauche (aucun étirement pleine page). */
+@media (min-width: 640px) {
+  .hero-reviews { max-inline-size: 24rem; }
+  .hero-review { block-size: 58px; padding: 8px 12px; }
+}
+
+/* Très petits écrans (≤ 519 px) : les deux pastilles doivent tenir sur
+   UNE ligne à 360 px. Étoiles et chiffres d'avis rétrécissent d'un cran ;
+   le volume d'avis s'abrège en ellipse s'il est très long. */
+@media (max-width: 519px) {
+  /* 360 px : 2 × 160 px de pastille + 8 px de gouttière = 328 px de
+     contenu disponible. Mesuré avec les polices du site (Inter/Tajawal,
+     EN compris) : 319 px au pire → tient sans ellipse. */
+  .hero-review { padding: 6px 8px; gap: 2px; }
+  .hero-review__stars { gap: 0; }
+  .hero-review__star,
+  .hero-review__star-on { inline-size: 8px; block-size: 8px; }
+  .hero-review__meta { gap: 3px; }
+  .hero-review__rating { font-size: 11px; }
+  .hero-review__count { font-size: 9.5px; }
+  .hero-review__name { font-size: 11.5px; }
+}
+
+/* Téléphone : la rangée compacte remplace l'espace perdu autour d'elle
+   (le héros ne grandit pas de la hauteur du bloc). */
+@media (max-width: 639px) {
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__lower {
+    gap: 10px;
+  }
+  /* La rangée prend la place du bas de colonne : le héros ne grandit
+     pas de ses 56 px (l'espacement voisin diminue d'autant). */
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1.hero-slider__content:has(.hero-reviews) {
+    gap: 14px;
+    padding-block-end: 3.25rem; /* 52 px au lieu de 68 px */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-review { transition: none; }
+}

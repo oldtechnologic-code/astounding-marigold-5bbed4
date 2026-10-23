@@ -8,6 +8,7 @@ import { useI18n } from "./i18n-provider";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
 import { HeroLine } from "./hero-line";
 import { HeroPills } from "./hero-pills";
+import { HeroReviews } from "./hero-reviews";
 
 /** Contenu du visuel 01. Le visuel 02 utilise AirportHero, le 03 sa propre couche. */
 export function RentalHeroContent({
@@ -61,6 +62,10 @@ export function RentalHeroContent({
           <p className="rental-hero__no-card"><Check size={13} aria-hidden="true" />{mobile.noCard}</p>
         </div>
       </div> : <p className="hero-slider__sub">{t.hero.sliderSub}</p>}
+      {/* Preuve sociale : juste sous la ligne « Dès 300 MAD / jour · Sans
+          carte de crédit », juste au-dessus des boutons. Ne s'affiche que
+          si `src/lib/reviews.ts` porte au moins une note réelle. */}
+      {firstSlide && <HeroReviews />}
       <div className="hero-slider__actions relative">
         <a href="#reservation" onClick={onReserve} className="btn-primary btn-primary--on-dark hero-slider__cta">
           {t.hero.ctaPrimary}<ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
