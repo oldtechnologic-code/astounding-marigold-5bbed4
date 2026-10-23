@@ -306,6 +306,34 @@
   max-inline-size: 46ch;
 }
 
+/* --- ÉTIQUETTE DE DURÉE (principe Virtuo n° 3) ---
+   Pastille gris clair (`--color-surface-muted`, le gris du site — aucune
+   nouvelle couleur), texte noir 70 % (`--title-on-light` composé), posée
+   sous la description de l'étape. Les valeurs viennent de
+   `STEP_DURATIONS_TODO` (process-stepper.tsx) : aucune durée inventée,
+   et pas de pastille vide quand la donnée manque. */
+.stepflow__duration {
+  display: inline-flex;
+  align-items: center;
+  margin-block-start: 10px;
+  padding-block: 4px;
+  padding-inline: 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface-muted);
+  color: color-mix(in srgb, var(--title-on-light) 70%, transparent);
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+[dir="rtl"] .stepflow__duration {
+  font-family: var(--font-arabic);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 /* --- Le geste du texte : fondu croisé, entrée et sortie simultanées ---
    `--dx` porte le sens de la course ; il est retourné en RTL, où
    l'étape suivante arrive du côté gauche. */

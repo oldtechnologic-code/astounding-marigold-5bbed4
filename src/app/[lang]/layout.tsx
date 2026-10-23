@@ -28,6 +28,10 @@ import "../mobile-nav.css";
 // ses règles priment sur les habillages historiques de `footer` encore
 // présents dans refonte.css / premium.css / premium-v2.css.
 import "../footer.css";
+// Principes Virtuo (accueil) — chargé EN DERNIER : cartons nets (contour
+// 1 px noir 10 %, aucune ombre), pilules secondaires d'encre et titres en
+// casse normale. Aucune couleur, police ni animation ajoutée.
+import "../virtuo.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Anton (affichage) + Barlow Condensed (sections, véhicules),
 // auto-hébergées par next/font (aucune requête vers Google au runtime).

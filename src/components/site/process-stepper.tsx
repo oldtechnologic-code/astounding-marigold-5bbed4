@@ -47,8 +47,31 @@ import "./process-stepper.css";
 // boutons inversés par `[dir="rtl"]` (CSS).
 // ============================================================
 
-/** Durée du geste complet — strictement alignée sur `process-stepper.css`. */
+/**
+ * Durée du geste complet — strictement alignée sur `process-stepper.css`. */
 const MOTION_MS = 450;
+
+/* ============================================================
+   TODO — DURÉES DES ÉTAPES (à fournir par l'agence)
+   ------------------------------------------------------------
+   Chaque étape affiche, sous sa description, une étiquette de durée
+   (pastille gris clair, texte noir 70 %). AUCUNE valeur n'est
+   inventée ici : la constante reste à `null` tant que les durées
+   réelles ne sont pas communiquées, et l'étiquette n'est alors pas
+   rendue.
+
+   À FOURNIR — une durée par étape, dans l'unité de votre choix
+   (ex. « ≈ 1 min », « 2 min », « immédiat ») :
+     1. « Choisissez le lieu et les dates »  → STEP_DURATIONS_TODO[0]
+     2. « Choisissez votre voiture »         → STEP_DURATIONS_TODO[1]
+     3. « Confirmez et partez »              → STEP_DURATIONS_TODO[2]
+
+   Dès qu'une valeur est renseignée, la pastille apparaît (et la
+   hauteur du bloc est déjà réservée par le gabarit `.stepflow__sizer`,
+   donc aucun saut de mise en page).
+   ============================================================ */
+const STEP_DURATIONS_TODO: readonly (string | null)[] = [null, null, null];
+
 
 /** Sens du geste : `fwd` = vers l'étape suivante, `back` = retour (ou réinitialisation). */
 type Direction = "fwd" | "back";
@@ -144,6 +167,7 @@ export function ProcessStepper() {
             <div className="stepflow__panel" key={`sizer-${i}`}>
               <h3 className="stepflow__title">{step.title}</h3>
               <p className="stepflow__desc">{step.desc}</p>
+              <StepDuration duration={STEP_DURATIONS_TODO[i]} />
             </div>
           ))}
         </div>
@@ -152,6 +176,7 @@ export function ProcessStepper() {
           <StepPanel
             key={`out-${leaving}-${dir}`}
             step={steps[leaving]}
+            duration={STEP_DURATIONS_TODO[leaving]}
             n={leaving + 1}
             total={steps.length}
             labels={labels}
@@ -163,6 +188,7 @@ export function ProcessStepper() {
         <StepPanel
           key={`in-${index}-${dir}`}
           step={steps[index]}
+          duration={STEP_DURATIONS_TODO[index]}
           n={index + 1}
           total={steps.length}
           labels={labels}
@@ -193,6 +219,7 @@ export function ProcessStepper() {
  */
 function StepPanel({
   step,
+  duration,
   n,
   total,
   labels,
@@ -200,6 +227,8 @@ function StepPanel({
   hidden = false,
 }: {
   step: Step;
+  /** Durée réelle de l'étape — `null` tant que l'agence ne l'a pas fournie. */
+  duration?: string | null;
   n: number;
   total: number;
   labels: { live: string };
@@ -211,6 +240,18 @@ function StepPanel({
       <p className="sr-only stepflow__count">{fill(labels.live, { n, total })}</p>
       <h3 className="stepflow__title">{step.title}</h3>
       <p className="stepflow__desc">{step.desc}</p>
+      <StepDuration duration={duration} />
     </div>
   );
+}
+
+/**
+ * ÉTIQUETTE DE DURÉE — pastille gris clair, texte noir 70 %, posée sous
+ * la description de l'étape. Rendue UNIQUEMENT si une durée réelle est
+ * fournie (`STEP_DURATIONS_TODO`) : aucune valeur inventée, aucun
+ * espace réservé quand la donnée manque.
+ */
+function StepDuration({ duration }: { duration?: string | null }) {
+  if (!duration) return null;
+  return <span className="stepflow__duration">{duration}</span>;
 }

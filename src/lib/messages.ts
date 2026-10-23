@@ -1382,7 +1382,7 @@ export const fr: Dictionary = {
       },
     ],
     configEyebrow: "VOTRE PROCHAINE ROUTE",
-    configTitle: "TROUVEZ VOTRE VOITURE IDÉALE",
+    configTitle: "Trouvez votre voiture idéale",
     configDesc: "Trois choix suffisent : nous vous orientons vers le véhicule disponible le plus juste.",
     groups: {
       voyage: {
