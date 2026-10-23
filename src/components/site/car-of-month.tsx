@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -11,13 +12,21 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Check } from "lucide-react";
+import { Check, Fuel, Luggage, Settings2, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { carOfMonth, carOfMonthPrice } from "@/lib/car-of-month";
+import {
+  carOfMonth,
+  carOfMonthAvailable,
+  carOfMonthPrice,
+  carOfMonthSpecs,
+} from "@/lib/car-of-month";
+import { specLabels } from "@/lib/vehicle-labels";
 import { fill } from "@/lib/messages";
-import { formatNumber } from "@/lib/format";
+import { formatDateShortMonth, formatNumber } from "@/lib/format";
+import { readBookingDates } from "@/lib/booking-dates";
+import { cn } from "@/lib/utils";
 import type { PublicVehicle } from "@/lib/types";
 
 /* ============================================================
@@ -27,16 +36,31 @@ import type { PublicVehicle } from "@/lib/types";
    le fond, l'intérieur est révélé par un clip-path oblique piloté
    par `--vdm-p` (8 → 92 %, départ 50 %). Glisser (doigt, souris),
    toucher simple = bascule d'un côté à l'autre, flèches du clavier
-   sur la poignée (role="slider"). `touch-action: pan-y` : le
-   défilement vertical de la page reste libre sur la photo.
-   Indice automatique UNE fois, quand la photo est visible à 50 %.
-   Sous `prefers-reduced-motion` : ni indice, ni animation.
-   La voiture (nom, prix, photos, lien) vient de lib/car-of-month.ts.
+   sur la poignée (role="slider", aria-label). `touch-action: pan-y`
+   (car-of-month.css) : le défilement vertical de la page reste libre
+   sur la photo.
+   Au PREMIER affichage dans le viewport, la poignée fait UN court
+   va-et-vient (droite → gauche → centre) : une seule fois, jamais
+   sous `prefers-reduced-motion`, et interrompu au premier geste.
+   Les pastilles « Extérieur » / « Intérieur » suivent la position du
+   curseur ; un clic glisse vers le côté choisi.
+
+   Sous la photo : la rangée des 4 caractéristiques (places, boîte,
+   carburant, bagages). Les valeurs viennent du véhicule de la flotte
+   rapproché (mêmes règles que le prix) ; les champs absents sont
+   déclarés dans lib/car-of-month.ts (`specs`) et jamais inventés.
+   La pastille « Disponible dès aujourd'hui », près du prix, n'apparaît
+   que si les données portent une disponibilité.
+
+   « Réserver » ouvre WhatsApp dans un nouvel onglet : le message contient
+   le nom de la voiture et, quand le formulaire en a une, la sélection de
+   dates courante (lib/booking-dates.ts — aucune date inventée).
 
    RTL : la scène reste LTR (le comparateur est une image, pas du
    texte) ; les libellés « Extérieur » / « Intérieur » restent donc
    à gauche / à droite, du même côté que la photo qu'ils nomment.
-   Leurs textes, eux, suivent la direction de la langue.
+   Leurs textes, eux, suivent la direction de la langue — comme la
+   rangée de caractéristiques et le bloc prix / bouton.
    ============================================================ */
 
 const P_MIN = 8;
@@ -52,24 +76,32 @@ const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) /
 
 const MONTH_LOCALES = { fr: "fr-FR", en: "en-GB", ar: "ar-MA-u-nu-latn" } as const;
 
+/** Côté lisible du comparateur. `null` au centre exact : les deux photos
+ *  sont visibles à parts égales, aucune pastille n'est « enfoncée ». */
+type Side = "ext" | "int";
+const sideFromPosition = (p: number): Side | null => (p > 50 ? "ext" : p < 50 ? "int" : null);
+
 export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle[]; phone?: string }) {
   const { t, locale, dir } = useI18n();
   const c = t.carOfMonth;
+  const labels = specLabels(locale);
   const liveVehicles = useLiveVehicles(vehicles);
   const price = useMemo(() => carOfMonthPrice(liveVehicles), [liveVehicles]);
+  const specs = useMemo(() => carOfMonthSpecs(liveVehicles), [liveVehicles]);
+  const available = useMemo(() => carOfMonthAvailable(liveVehicles), [liveVehicles]);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
   const pos = useRef(P_START);
   const raf = useRef(0);
   const drag = useRef<{ x0: number; p0: number; moved: boolean } | null>(null);
-  const [touched, setTouched] = useState(false);
   const touchedRef = useRef(false);
+  const [touched, setTouched] = useState(false);
   /** Indice de découverte : un seul passage à l'entrée dans l'écran. */
   const [hinting, setHinting] = useState(false);
   const [month, setMonth] = useState("");
   /** Côté affiché par le comparateur : pilote les libellés-sélecteurs. */
-  const [side, setSide] = useState<"ext" | "int">(P_START > 50 ? "ext" : "int");
+  const [side, setSide] = useState<Side | null>(null);
 
   // Mois courant, dans la langue active, chiffres latins (après hydratation :
   // aucun écart serveur / navigateur au changement de mois).
@@ -79,54 +111,71 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     );
   }, [locale]);
 
-  const set = (v: number) => {
-    pos.current = clamp(v);
-    stageRef.current?.style.setProperty("--vdm-p", String(pos.current));
-    handleRef.current?.setAttribute("aria-valuenow", String(Math.round(pos.current)));
-    const nextSide: "ext" | "int" = pos.current > 50 ? "ext" : "int";
-    if (nextSide !== side) setSide(nextSide);
-  };
+  const set = useCallback((v: number) => {
+    const next = clamp(v);
+    pos.current = next;
+    stageRef.current?.style.setProperty("--vdm-p", String(next));
+    handleRef.current?.setAttribute("aria-valuenow", String(Math.round(next)));
+    const nextSide = sideFromPosition(next);
+    setSide((prev) => (prev === nextSide ? prev : nextSide));
+  }, []);
 
-  const animateTo = (to: number, ms: number, done?: () => void) => {
-    cancelAnimationFrame(raf.current);
-    const from = pos.current;
-    const t0 = performance.now();
-    const step = (now: number) => {
-      const k = Math.min(1, (now - t0) / ms);
-      set(from + (to - from) * ease(k));
-      if (k < 1) raf.current = requestAnimationFrame(step);
-      else done?.();
-    };
-    raf.current = requestAnimationFrame(step);
-  };
+  const animateTo = useCallback(
+    (to: number, ms: number, done?: () => void) => {
+      cancelAnimationFrame(raf.current);
+      /* Mouvement réduit : on va directement au côté choisi — le geste
+         reste possible, seule l'animation disparaît. */
+      if (
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        set(to);
+        done?.();
+        return;
+      }
+      const from = pos.current;
+      const t0 = performance.now();
+      const step = (now: number) => {
+        const k = Math.min(1, (now - t0) / ms);
+        set(from + (to - from) * ease(k));
+        if (k < 1) raf.current = requestAnimationFrame(step);
+        else done?.();
+      };
+      raf.current = requestAnimationFrame(step);
+    },
+    [set],
+  );
 
-  const markUsed = () => {
+  const markUsed = useCallback(() => {
     setHinting(false);
     if (touchedRef.current) return;
     touchedRef.current = true;
     setTouched(true);
-  };
+  }, []);
 
-  // Indice unique à 50 % de visibilité (rien sous mouvement réduit).
+  // Indice UNIQUE à la première apparition dans le viewport (rien sous
+  // mouvement réduit) : un court va-et-vient de la poignée, droite → gauche
+  // → centre, environ 1,6 s. Le moindre geste l'interrompt pour de bon.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || typeof IntersectionObserver === "undefined") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let timer = 0;
     let hintTimer = 0;
     const io = new IntersectionObserver(
       (entries) => {
         if (!entries[0]?.isIntersecting) return;
         io.disconnect();
-        if (reduced) return;
+        if (reduced.matches) return;
         timer = window.setTimeout(() => {
-          if (touchedRef.current) return;
-          /* Petit mouvement unique 50 → 58 → 50 : la poignée montre qu'elle
-             est glissable, sans jamais partir de 0 % ou de 100 %. */
+          if (touchedRef.current || reduced.matches) return;
           setHinting(true);
-          hintTimer = window.setTimeout(() => setHinting(false), 1500);
-          animateTo(58, 650, () => {
-            if (!touchedRef.current) animateTo(P_START, 650);
+          hintTimer = window.setTimeout(() => setHinting(false), 1600);
+          animateTo(60, 460, () => {
+            if (touchedRef.current) return;
+            animateTo(40, 640, () => {
+              if (!touchedRef.current) animateTo(P_START, 460);
+            });
           });
         }, 700);
       },
@@ -139,8 +188,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
       window.clearTimeout(hintTimer);
       cancelAnimationFrame(raf.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [animateTo]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     cancelAnimationFrame(raf.current);
@@ -179,24 +227,40 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     set(next);
   };
 
-  // « Réserver » : même action que la barre fixe (défilement vers le
-  // formulaire #reservation). Si le formulaire est absent de la page (ou
-  // sans JavaScript), le lien ouvre WhatsApp avec un message pré-rempli
-  // mentionnant la voiture du mois, dans la langue active.
-  const scrollToBooking = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-    const target = carOfMonth.bookingHref.replace(/^#/, "");
-    const card = document.getElementById(target);
-    if (!card) return;
-    event.preventDefault();
-    const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
-    if (window.location.hash !== carOfMonth.bookingHref) {
-      window.history.pushState(null, "", carOfMonth.bookingHref);
-    }
-  };
-
   const digits = (phone || FALLBACK_PHONE).replace(/[^0-9]/g, "");
-  const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(fill(c.whatsappMsg, { car: carOfMonth.name }))}`;
+
+  /* Message WhatsApp pré-rempli : nom de la voiture, puis les dates
+     choisies dans le formulaire quand elles sont présentes. */
+  const whatsappHref = useCallback(
+    (dates: { from: string; to: string } | null) => {
+      const message = [
+        fill(c.whatsappMsg, { car: carOfMonth.name }),
+        dates
+          ? fill(c.whatsappDates, {
+              from: formatDateShortMonth(dates.from, locale),
+              to: formatDateShortMonth(dates.to, locale),
+            })
+          : "",
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+    },
+    [c.whatsappMsg, c.whatsappDates, digits, locale],
+  );
+
+  /* WhatsApp est l'action du bouton « Réserver » (nom de la voiture +
+     dates réellement choisies). Sans JavaScript, le href statique ouvre
+     déjà WhatsApp avec le nom, sans les dates. */
+  const onReserve = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    /* Dates réellement sélectionnées dans le formulaire (null si aucune
+       n'est disponible) — voir lib/booking-dates.ts. Le href rendu par le
+       serveur porte déjà le message sans dates : on ne l'enrichit que
+       quand il y a quelque chose à ajouter. */
+    const chosen = readBookingDates();
+    if (!chosen) return;
+    event.currentTarget.href = whatsappHref({ from: chosen.start, to: chosen.end });
+  };
 
   /* Nom en superposition : marque en petites capitales, modèle en gros. */
   const [brand = "", model = ""] = carOfMonth.name.split(" ");
@@ -206,23 +270,24 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     animateTo(p, 700);
   };
 
+  /* Rangée de caractéristiques : libellé court + valeur issue des données
+     du véhicule. Valeur absente = « — » (jamais une valeur inventée). */
+  const specItems = [
+    { key: "seats", Icon: Users, label: c.specs.seats, value: specs.seats != null ? formatNumber(specs.seats, locale) : null },
+    { key: "gearbox", Icon: Settings2, label: c.specs.gearbox, value: specs.gearbox ? labels.trans(specs.gearbox) : null },
+    { key: "fuel", Icon: Fuel, label: c.specs.fuel, value: specs.fuel ? labels.fuel(specs.fuel) : null },
+    { key: "luggage", Icon: Luggage, label: c.specs.luggage, value: specs.luggage != null ? formatNumber(specs.luggage, locale) : null },
+  ] as const;
+
   const stageClassName = ["vdm-stage", touched && "is-touched", hinting && "is-hinting"]
     .filter(Boolean)
     .join(" ");
 
   return (
-    <section
-      id="voiture-du-mois"
-      aria-labelledby="vdm-title"
-      className="vdm-section section-y--bottom bg-background pt-0"
-    >
+    <section id="voiture-du-mois" aria-labelledby="vdm-title" className="vdm-section section-y--bottom bg-background pt-0">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          id="vdm-title"
-          eyebrow={month}
-          title={c.eyebrow}
-          description={c.subtitle}
-        />
+        <SectionHeading id="vdm-title" eyebrow={month} title={c.eyebrow} description={c.subtitle} />
+        <p className="vdm-tagline">{c.tagline}</p>
 
         <div className="vdm-card">
           <div
@@ -316,8 +381,21 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
             </div>
           </div>
 
-          {/* Bloc d'infos : prix à gauche, « Réserver » sur tout le reste,
-              puis la réassurance alignée à gauche sur la marge du prix. */}
+          {/* Caractéristiques : 2 × 2 sur mobile, 4 colonnes sur desktop. */}
+          <dl className="vdm-specs" dir={dir}>
+            {specItems.map(({ key, Icon, label, value }) => (
+              <div className="vdm-spec" key={key}>
+                <Icon className="vdm-spec__icon" size={18} strokeWidth={1.9} aria-hidden="true" />
+                <div className="vdm-spec__text">
+                  <dt className="vdm-spec__label">{label}</dt>
+                  <dd className={cn("vdm-spec__value", value == null && "is-missing")}>{value ?? "—"}</dd>
+                </div>
+              </div>
+            ))}
+          </dl>
+
+          {/* Bloc d'infos : prix (et disponibilité) à gauche, « Réserver » sur
+              tout le reste, puis la réassurance alignée sur la marge du prix. */}
           <div className="fleet-slide__info" dir={dir}>
             <div className="fleet-slide__buy">
               <div className="vdm-price">
@@ -330,10 +408,19 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
                     {t.common.mad} {t.home.fleetCardPerDay}
                   </span>
                 </p>
+                {available && (
+                  <p className="vdm-available">
+                    <span className="vdm-available__dot" aria-hidden="true" />
+                    {c.availableNow}
+                  </p>
+                )}
               </div>
+              {/* Sans JavaScript, le lien ouvre déjà WhatsApp avec le nom de
+                  la voiture ; avec JavaScript, le clic y ajoute les dates
+                  choisies dans le formulaire (voir `onReserve`). */}
               <a
-                href={waHref}
-                onClick={scrollToBooking}
+                href={whatsappHref(null)}
+                onClick={onReserve}
                 target="_blank"
                 rel="noopener noreferrer"
                 /* Même pilule dorée que tous les boutons principaux du site

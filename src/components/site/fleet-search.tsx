@@ -40,6 +40,7 @@ import {
   isPickupPresetEvent,
   requestPickupPreset,
 } from "@/lib/pickup-intent";
+import { rememberBookingDates } from "@/lib/booking-dates";
 import { useI18n } from "@/components/site/i18n-provider";
 import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
@@ -459,6 +460,15 @@ export function FleetSearchForm() {
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
   }, [startDate]);
+
+  /* DATES PUBLIÉES HORS DU FORMULAIRE (voir lib/booking-dates.ts) : le
+     bouton « Réserver » de la voiture du mois les ajoute à son message
+     WhatsApp. Aucune donnée nouvelle : c'est la sélection courante du
+     formulaire, y compris après un changement d'étape (les champs date
+     sont alors démontés). */
+  useEffect(() => {
+    rememberBookingDates(startDate, endDate);
+  }, [startDate, endDate]);
 
   /* LIEU TRANSMIS PAR LE SÉLECTEUR D'ACCUEIL — quand le visiteur clique
      sur « Réserver à la gare » (section lieu de prise en charge), le
