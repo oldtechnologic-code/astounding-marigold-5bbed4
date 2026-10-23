@@ -12,7 +12,7 @@ import {
 } from "react";
 import Image from "next/image";
 import { Check } from "lucide-react";
-import { Eyebrow } from "@/components/site/eyebrow";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { carOfMonth, carOfMonthPrice } from "@/lib/car-of-month";
@@ -217,16 +217,12 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
       className="vdm-section section-y--bottom bg-background pt-0"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* En-tête de section, même langage que « Notre flotte ». */}
-        <div className="fleet-head">
-          <div className="fleet-head__text">
-            <Eyebrow className="fleet-section__eyebrow">{month}</Eyebrow>
-            <h2 id="vdm-title" className="arc-section-title fleet-head__title">
-              {c.eyebrow}
-            </h2>
-            <p className="fleet-section__description fleet-head__desc">{c.subtitle}</p>
-          </div>
-        </div>
+        <SectionHeading
+          id="vdm-title"
+          eyebrow={month}
+          title={c.eyebrow}
+          description={c.subtitle}
+        />
 
         <div className="vdm-card">
           <div

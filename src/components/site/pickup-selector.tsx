@@ -6,7 +6,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { pickupSpots } from "@/lib/content";
 import { requestPickupPreset } from "@/lib/pickup-intent";
 import { useI18n } from "@/components/site/i18n-provider";
-import { Eyebrow } from "@/components/site/eyebrow";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/utils";
 
 /**
@@ -97,21 +97,17 @@ export function PickupSelector() {
         <span className="h-1 flex-1 rounded-full bg-border" aria-hidden="true" />
       </div>
 
-      {/* 1 — BADGE « ÉTAPE 1 SUR 3 » : la même information, écrite,
-          dans le plus petit registre de la charte (bordeaux profond
-          sur la teinte `red-soft`, liseré bordeaux). */}
-      <p className="mt-2.5 inline-flex items-center rounded-full border border-ink/25 bg-surface-muted px-2.5 py-1 text-xs font-medium uppercase leading-none tracking-[0.16em] text-ink">
-        {t.pickupZone.stepBadge}
-      </p>
+      {/* 1 — BADGE « ÉTAPE 1 SUR 3 », centré sous la barre de progression. */}
+      <div className="mt-2.5 flex justify-center">
+        <p className="inline-flex items-center rounded-full border border-ink/25 bg-surface-muted px-2.5 py-1 text-xs font-medium uppercase leading-none tracking-[0.16em] text-ink">
+          {t.pickupZone.stepBadge}
+        </p>
+      </div>
 
-      {/* 2 — Chapeau : sourcil, titre, une phrase. Rien de plus. */}
-      <Eyebrow className="mt-3">{t.pickupZone.eyebrow}</Eyebrow>
-      <h2 className="arc-section-title mt-1.5">
-        {t.pickupZone.title}
-      </h2>
-      <p className="mt-1 text-[12.5px] leading-[1.4] text-foreground-soft sm:text-[13px]">
-        {t.pickupZone.desc}
-      </p>
+      {/* 2 — Chapeau centré : composant unique `SectionHeading`. */}
+      <div className="mt-4">
+        <SectionHeading eyebrow={t.pickupZone.eyebrow} title={t.pickupZone.title} description={t.pickupZone.desc} />
+      </div>
 
       {/* 3 — LES QUATRE BOUTONS, en grille 2 × 2 (deux lignes de texte :
           le lieu, puis sa précision en petit gris). Rayon `rounded-2xl`
@@ -121,7 +117,7 @@ export function PickupSelector() {
       <div
         role="tablist"
         aria-label={t.pickupZone.a11yGroup}
-        className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:max-w-[34rem]"
+        className="mx-auto mt-7 grid grid-cols-2 gap-2 sm:max-w-[34rem]"
       >
         {spots.map((s, i) => {
           const SpotIcon = pickupSpots[i]?.icon;
@@ -188,7 +184,7 @@ export function PickupSelector() {
         id="pickup-panel"
         role="tabpanel"
         aria-labelledby={`pickup-tab-${spot?.id}`}
-        className="mt-3 sm:mt-4 sm:max-w-[34rem]"
+        className="mx-auto mt-3 sm:max-w-[34rem]"
       >
         <div
           /* Voile champagne en tête de carte, blanc en bas : la seule

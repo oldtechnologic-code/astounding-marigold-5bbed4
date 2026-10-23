@@ -87,6 +87,7 @@ import { Reveal, stagger } from "@/components/site/reveal";
 // Stepper horizontal interactif de la section « Réservez en 3 étapes ».
 import { ProcessStepper } from "@/components/site/process-stepper";
 import { Eyebrow } from "@/components/site/eyebrow";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialSwitcher } from "@/components/site/testimonial-switcher";
 import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
@@ -357,13 +358,9 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
       ? fill(t.fleet.summary, { n: shown.length, prix: formatNumber(fromPrice, locale) })
       : t.fleet.eyebrow;
   const head: FleetHeadProps = {
-    eyebrow: (
-      <Eyebrow
-        className={cn("fleet-section__eyebrow", locale === "ar" && "fleet-section__eyebrow--ar")}
-      >
-        {eyebrowLabel}
-      </Eyebrow>
-    ),
+    /* Libellé passé en TEXTE : `SectionHeading` dessine lui-même les deux
+       filets rouge-or autour de l'étiquette. */
+    eyebrow: eyebrowLabel,
     title: t.home.fleet.title,
     description: t.common.fleetPreviewDesc,
   };
@@ -946,11 +943,11 @@ export function AdvantagesSection() {
     <section className="section-y bg-background">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
-          <Eyebrow>{t.advantages.eyebrow}</Eyebrow>
-          <h2 className="arc-section-title mt-2 max-w-2xl">
-            {t.advantages.title}
-          </h2>
-          {t.advantages.desc ? <p className="arc-lede mt-2">{t.advantages.desc}</p> : null}
+          <SectionHeading
+            eyebrow={t.advantages.eyebrow}
+            title={t.advantages.title}
+            description={t.advantages.desc || undefined}
+          />
         </Reveal>
 
         <div className="adv-grid section-gap grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4">
@@ -1287,38 +1284,34 @@ export function TravelAdvisorSection({
             Le titre ouvre le récit ; il reste volontairement plus bas que
             le titre du configurateur, qui est le vrai sujet de la section. */}
         <Reveal variant="lead" className="min-w-0">
-          <div className="arc-advisor__head">
-            <div className="arc-advisor__intro-block">
-              <Eyebrow>{t.travelAdvisor.eyebrow}</Eyebrow>
-              <h2 className="arc-advisor__title arc-section-title">
+          <SectionHeading
+            eyebrow={t.travelAdvisor.eyebrow}
+            title={
+              <>
                 {t.travelAdvisor.titleMain}
                 <span className="arc-advisor__title-accent"> {t.travelAdvisor.titleAccent}</span>
-              </h2>
-            </div>
-            <div className="arc-advisor__aside">
-              <p className="arc-lede">
-                {t.travelAdvisor.desc}
-              </p>
-              <ol className="arc-journey" aria-label={t.travelAdvisor.journeyLabel}>
-                {t.travelAdvisor.journeySteps.map((step, index) => (
-                  <li
-                    key={step}
-                    className={cn(
-                      "arc-journey__step",
-                      stage === index + 1 && "is-current",
-                      stage > index + 1 && "is-done",
-                    )}
-                    aria-current={stage === index + 1 ? "step" : undefined}
-                  >
-                    <span className="arc-journey__num tnum" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <span className="arc-journey__label">{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+              </>
+            }
+            description={t.travelAdvisor.desc}
+          />
+          <ol className="arc-journey" aria-label={t.travelAdvisor.journeyLabel}>
+            {t.travelAdvisor.journeySteps.map((step, index) => (
+              <li
+                key={step}
+                className={cn(
+                  "arc-journey__step",
+                  stage === index + 1 && "is-current",
+                  stage > index + 1 && "is-done",
+                )}
+                aria-current={stage === index + 1 ? "step" : undefined}
+              >
+                <span className="arc-journey__num tnum" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="arc-journey__label">{step}</span>
+              </li>
+            ))}
+          </ol>
         </Reveal>
 
         {/* ── DÉCOUVRIR ──────────────────────────────────────────────────
@@ -1382,13 +1375,12 @@ export function TravelAdvisorSection({
             {({ open: configOpen, triggerProps, renderPanel }) => (
               <>
                 <div className="arc-config__intro">
-                  {/* Même en-tête que « Notre flotte » et « Voiture du mois » :
-                      surtitre à filet rouge et or, puis H2 de section. */}
-                  <Eyebrow>{t.travelAdvisor.configEyebrow}</Eyebrow>
-                  <h2 className="arc-config__title arc-section-title">{t.travelAdvisor.configTitle}</h2>
-                  <p className="arc-config__lede">
-                    {t.travelAdvisor.configDesc}
-                  </p>
+                  {/* En-tête centré, composant unique `SectionHeading`. */}
+                  <SectionHeading
+                    eyebrow={t.travelAdvisor.configEyebrow}
+                    title={t.travelAdvisor.configTitle}
+                    description={t.travelAdvisor.configDesc}
+                  />
                 </div>
 
                 {/* ÉTAT REPLIÉ — résumé des critères (les valeurs de départ
@@ -1776,19 +1768,13 @@ export function ProSection({
       <div className="mx-auto max-w-6xl">
         <Reveal variant="lead" className="min-w-0">
           <div className="pro-section__header">
-            <p className="pro-section__eyebrow">
-              <span className="pro-section__eyebrow-rule" aria-hidden="true">
-                <span className="pro-section__eyebrow-brand" />
-                <span className="pro-section__eyebrow-gold" />
-              </span>
-              <span>{t.pro.eyebrow}</span>
-            </p>
-            <h2 id="pro-title" className="pro-section__title arc-section-title">
-              {t.pro.titlePre} {t.pro.titleAccent} {t.pro.titlePost}
-            </h2>
-            <p className="pro-section__lede">
-              {t.pro.lede}
-            </p>
+            <SectionHeading
+              id="pro-title"
+              tone="dark"
+              eyebrow={t.pro.eyebrow}
+              title={`${t.pro.titlePre} ${t.pro.titleAccent} ${t.pro.titlePost}`}
+              description={t.pro.lede}
+            />
           </div>
 
           {/* 2. Chiffres clés : trois colonnes sur une ligne (mobile),
@@ -1900,10 +1886,8 @@ export function ProcessSection() {
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <h2 className="arc-section-title max-w-2xl">{t.process.title}</h2>
-            <p className="arc-lede sm:max-w-sm sm:text-end">{t.process.desc}</p>
-          </div>
+          {/* Sous-titre SOUS le titre, centré (composant unique). */}
+          <SectionHeading eyebrow={t.process.eyebrow} title={t.process.title} description={t.process.desc} />
         </Reveal>
 
         <Reveal variant="line" className="section-gap">
@@ -1988,12 +1972,12 @@ export function AtoutsSection({
     <section id="atouts" aria-labelledby="atouts-title" className="atouts-section">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
-          <div className="text-center">
-            <h2 id="atouts-title" className="arc-section-title text-white">
-              {t.atouts.title}
-            </h2>
-            <p className="atouts-subtitle">{t.atouts.subtitle}</p>
-          </div>
+          <SectionHeading
+            id="atouts-title"
+            tone="dark"
+            title={t.atouts.title}
+            description={t.atouts.subtitle}
+          />
         </Reveal>
 
         <div className="atouts-grid section-gap">
@@ -2109,16 +2093,14 @@ export function TestimonialsSection() {
     <section className="section-y--top bg-background">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
-          <Eyebrow>{t.testimonials.eyebrow}</Eyebrow>
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
-            <div className="max-w-2xl">
-              <h2 className="arc-section-title">{t.testimonials.title}</h2>
-              <p className="arc-lede mt-2">{t.testimonials.desc}</p>
-            </div>
-          </div>
+          <SectionHeading
+            eyebrow={t.testimonials.eyebrow}
+            title={t.testimonials.title}
+            description={t.testimonials.desc}
+          />
         </Reveal>
 
-        <Reveal variant="card" delay={60} className="mt-8">
+        <Reveal variant="card" delay={60} className="section-gap">
           <TestimonialSwitcher
             items={t.testimonials.items}
             lang={locale}
@@ -2140,27 +2122,19 @@ export function FaqSection() {
   return (
     <section className="section-y bg-background">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.7fr)_minmax(0,1.3fr)] lg:gap-10">
-          {/* Rail gauche — la question posée au lecteur, pas un titre
-              solitaire : chapeau, mesure, et une porte de sortie
-              (contacter l'agence) pour ceux dont la question n'y est pas. */}
-          <Reveal variant="lead" className="min-w-0 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-            <h2 className="arc-section-title mt-2">{t.faq.title}</h2>
-            <p className="arc-lede mt-2">{t.faq.desc}</p>
-            <Link
-              href="/contact"
-              className="group/faq mt-5 inline-flex items-center gap-2 text-[13px] font-medium text-ink transition-colors duration-200 hover:text-ink"
-            >
-              {t.contact.send}
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover/faq:translate-x-0.5 group-hover/faq:-translate-y-0.5"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </Link>
-          </Reveal>
+        {/* En-tête centré (composant unique), accordéon dessous à 28 px. */}
+        <Reveal variant="lead">
+          <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} description={t.faq.desc} />
+        </Reveal>
 
+        <div className="arc-faq-body">
           <FaqAccordion items={t.faq.items} />
+          <p className="arc-faq-more">
+            <Link href="/contact" className="link-accent text-[13px] font-medium text-ink">
+              {t.contact.send}
+              <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </p>
         </div>
       </div>
     </section>
@@ -2197,21 +2171,10 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
     <section className="section-y bg-background text-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between md:gap-8">
-            <div className="min-w-0">
-              <span
-                className="mb-3 block h-[2px] w-8 rounded-full bg-[linear-gradient(90deg,var(--color-brand),var(--color-gold))] rtl:bg-[linear-gradient(270deg,var(--color-brand),var(--color-gold))]"
-                aria-hidden="true"
-              />
-              <h2 className="arc-section-title max-w-2xl">{t.contact.title}</h2>
-            </div>
-            <p className="arc-lede mt-2 max-w-md text-end md:mt-0 md:mb-1">
-              {t.contact.desc}
-            </p>
-          </div>
+          <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.desc} />
         </Reveal>
 
-        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
+        <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
           <Reveal variant="line" delay={60}>
             <dl className="border-t border-[#E7E5E0]">
               {rows.map((row) => (

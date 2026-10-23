@@ -16,6 +16,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Fuel, Gauge, Users } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Reveal } from "@/components/site/reveal";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
@@ -286,23 +287,14 @@ export interface FleetHeadProps {
 }
 
 /**
- * En-tête de la section « Notre sélection » : étiquette, puis une rangée
- * « H2 · commandes » (les flèches, s'il y en a, sont à droite — à gauche en
- * RTL — centrées sur le titre), puis le sous-titre (masqué sur mobile :
- * redondant avec les cartes). Les marges sont posées dans fleet-focus.css
- * (`.fleet-head`).
+ * En-tête de la section « Notre sélection » — le composant partagé
+ * `SectionHeading` : eyebrow encadré de deux filets, titre et sous-titre
+ * empilés et centrés, à tous les paliers (mobile comme desktop ≥ 1024).
+ * Les flèches précédent / suivant ne vivent plus ici : elles passent sous
+ * les cartes (voir `FleetFocusCarousel`).
  */
-export function FleetHead({ eyebrow, title, description, nav }: FleetHeadProps & { nav?: ReactNode }) {
-  return (
-    <div className="fleet-head">
-      {eyebrow}
-      <div className="fleet-head__row">
-        <h2 className="arc-section-title fleet-head__title">{title}</h2>
-        {nav}
-      </div>
-      <p className="fleet-section__description fleet-head__desc">{description}</p>
-    </div>
-  );
+export function FleetHead({ eyebrow, title, description }: FleetHeadProps & { nav?: ReactNode }) {
+  return <SectionHeading eyebrow={eyebrow} title={title} description={description} />;
 }
 
 export function FleetFocusCarousel({
@@ -524,36 +516,10 @@ export function FleetFocusCarousel({
 
   return (
     <div className="fleet-focus">
-      {/* En-tête : titre et DEUX flèches rondes sur la même ligne (flèches
-          à droite en LTR, à gauche en RTL), sous-titre dessous. Les
-          flèches sont masquées sur mobile (le swipe suffit) — voir
-          fleet-focus.css. Le compteur « 02 / 07 » vit SOUS la piste. */}
+      {/* En-tête centré unique (eyebrow + titre + sous-titre). Les deux
+          flèches rondes passent SOUS les cartes, centrées (voir plus bas). */}
       <Reveal variant="lead">
-        <FleetHead
-          {...head}
-          nav={
-            <div className="fleet-rail-head__nav">
-              <button
-                type="button"
-                className="fleet-rail-arrow fleet-rail-arrow--prev"
-                aria-label={t.home.fleetPrev}
-                disabled={edges.start}
-                onClick={() => step(-1)}
-              >
-                <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                className="fleet-rail-arrow fleet-rail-arrow--next"
-                aria-label={t.home.fleetNext}
-                disabled={edges.end}
-                onClick={() => step(1)}
-              >
-                <ArrowRight className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
-              </button>
-            </div>
-          }
-        />
+        <FleetHead {...head} />
       </Reveal>
 
       <div className="fleet-rail-wrap">
@@ -584,13 +550,34 @@ export function FleetFocusCarousel({
         </div>
       </div>
 
-      {/* Indicateur discret (mobile) : trait fin gris + segment qui suit
-          le défilement, compteur « 02 / 07 » gris 13 px à droite. Le
-          compteur est décoratif (aria-hidden sur les nombres) ; la région
-          `aria-live="polite"` annonce, elle, le libellé traduit
-          (« Véhicule 2 sur 7 »). Les nombres viennent des DONNÉES
-          (`count`), jamais écrits en dur. Masqué dès que les flèches
-          d'en-tête apparaissent (≥ 768 px). */}
+      {/* Flèches précédent / suivant — SOUS les cartes, centrées, cible ≥ 44 px. */}
+      <div className="fleet-rail-head__nav">
+        <button
+          type="button"
+          className="fleet-rail-arrow fleet-rail-arrow--prev"
+          aria-label={t.home.fleetPrev}
+          disabled={edges.start}
+          onClick={() => step(-1)}
+        >
+          <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="fleet-rail-arrow fleet-rail-arrow--next"
+          aria-label={t.home.fleetNext}
+          disabled={edges.end}
+          onClick={() => step(1)}
+        >
+          <ArrowRight className="rtl-flip" size={18} strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Indicateur discret : trait fin gris + segment qui suit le
+          défilement, compteur « 02 / 07 ». Le compteur est décoratif
+          (aria-hidden sur les nombres) ; la région `aria-live="polite"`
+          annonce le libellé traduit (« Véhicule 2 sur 7 »). Les nombres
+          viennent des DONNÉES (`count`), jamais écrits en dur.
+          Affiché sous les flèches, en mobile uniquement. */}
       <div className="fleet-progress">
         <span className="fleet-progress__track" aria-hidden="true">
           <span

@@ -26,32 +26,14 @@
   }
 }
 
-.showroom__head {
-  text-align: start;
-}
-.showroom__title {
-  margin-top: 8px;
-  color: var(--title-on-light);
-}
-.showroom__sub {
-  margin-top: 8px;
-  max-width: 310px;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--text-muted-on-light);
-}
-@media (min-width: 1024px) {
-  .showroom__sub {
-    max-width: 420px;
-    font-size: 16px;
-  }
-}
+/* En-tête : rendu par le composant partagé `SectionHeading` (centré).
+   Seul l'écart titre → contenu est posé ici : 28 px, comme partout. */
 
 /* Scène : hauteur réservée (aucun CLS), perspective centrée sur l'axe. */
 .showroom__stage {
   position: relative;
   height: var(--sr-stage-h);
-  margin-top: clamp(12px, 3vw, 28px);
+  margin-top: 28px;
   perspective: 900px;
   perspective-origin: 50% 50%;
   /* Swipe horizontal, sans bloquer le scroll vertical ni le zoom natifs. */

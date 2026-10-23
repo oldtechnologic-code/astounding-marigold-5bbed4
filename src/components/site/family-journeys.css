@@ -40,21 +40,9 @@
   .family-shell { padding-inline: 24px; }
 }
 
-/* ---------- En-tête : surtitre + titre ---------- */
-.family-heading {
-  margin-block-end: 24px;
-  text-align: start;
-}
-.family-heading__eyebrow {
-  display: flex;
-  inline-size: fit-content;
-  margin: 0;
-}
-.family-heading__title {
-  margin-block: 8px 0;
-  margin-inline: 0;
-  text-align: start;
-}
+/* ---------- En-tête : composant unique `SectionHeading` ----------
+   Eyebrow encadré de deux filets, titre et sous-titre empilés et centrés.
+   Espace titre → contenu : 28 px (`--block-gap`). */
 
 /* ---------- 1. BANDEAU photo ----------
    Téléphone : PLEINE LARGEUR bord à bord (marge négative égale à la
@@ -163,43 +151,8 @@
 .family-subhead {
   margin-block-start: 56px;
 }
-.family-subhead__eyebrow {
-  margin: 0;
-}
-.family-subhead__title {
-  margin: 10px 0 0;
-  /* Police condensée du H1 (Anton via --font-hero), même échelle --fs-h2 */
-  font-family: var(--font-hero);
-  font-size: var(--fs-h2);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
-  color: var(--title-on-light);
-  text-wrap: balance;
-}
-[dir="rtl"] .family-subhead__title {
-  font-weight: 700;
-  line-height: 1.25;
-}
-.family-subhead__text {
-  margin: 8px 0 0;
-  max-inline-size: none;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--text-muted-on-light);
-  /* Sur UNE ligne — le texte complet reste dans le DOM, lisible au lecteur d'écran */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 @media (min-width: 768px) {
   .family-subhead { margin-block-start: 80px; }
-  .family-subhead__text { font-size: 15px; }
-}
-/* RTL : ni capitales ni crénage sur l'eyebrow arabe — Eyebrow gère déjà, mais garde la phrase lisible */
-[dir="rtl"] .family-subhead__text {
-  white-space: nowrap;
 }
 
 /* ---------- 3. GRILLE de cartes ----------
@@ -207,9 +160,11 @@
    sélecteur composé bat `.arc-intents` (globals) quel que soit
    l'ordre de chargement des feuilles. */
 .family-journeys .family-photos {
-  margin-block-start: 20px;
+  margin-block-start: 28px;
   gap: 12px;
 }
+/* Espace en-tête → bandeau photo : 28 px, comme partout. */
+.family-journeys .family-banner { margin-block-start: 28px; }
 /* Photos ATTIRANTES — pas de désaturation (le catalogue reste blanc, l'ivoire
    suffit à distinguer la section sans ternir les véhicules). */
 .family-journeys .arc-intent__photo,

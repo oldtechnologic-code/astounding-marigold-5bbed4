@@ -17,21 +17,12 @@
 .vdm-section *::before,
 .vdm-section *::after { box-sizing: border-box; }
 
-/* ---------- En-tête de section : mêmes règles que « Notre flotte » ---------- */
-.vdm-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
-.vdm-section .fleet-head__title {
-  /* Style H2 unique via .arc-section-title :
-     plus de taille forcée (audit de hiérarchie). */
-  margin: 8px 0 0 !important; text-align: start;
-}
-.vdm-section .fleet-head__desc {
-  margin: 8px 0 0; max-inline-size: 34rem; font-size: var(--fs-16); line-height: 1.5; color: var(--text-muted-on-light);
-}
-
-/* ---------- Conteneur : fond blanc, la photo porte le rayon ---------- */
+/* ---------- En-tête de section : rendu par `SectionHeading` ----------
+   L'eyebrow, le titre et le sous-titre sont empilés et centrés par le
+   composant partagé : aucune règle d'alignement locale ici. */
 .vdm-card {
   display: block;
-  margin-block-start: 16px;   /* + 8px de padding-bas .fleet-head = 24px mobile */
+  margin-block-start: 28px;   /* espace titre → contenu : 28 px partout */
 }
 
 /* ---------- Zone image : ratio FIXE (aucun saut de mise en page) ----------
@@ -390,7 +381,7 @@ html[lang="ar"] .vdm-badge {
 
 @media (min-width: 768px) {
   .vdm-stage { aspect-ratio: 2.4 / 1; min-block-size: 0; max-block-size: 440px; }
-  .vdm-card { margin-block-start: 16px; }
+  .vdm-card { margin-block-start: 28px; }
   .vdm-badge { top: 18px; left: 18px; }
   .vdm-hint { top: 61px; left: 18px; }
   .vdm-labels { inset-block-end: 16px; inset-inline: 18px; }

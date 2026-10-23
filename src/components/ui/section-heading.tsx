@@ -1,66 +1,63 @@
+import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * SectionHeading — hiérarchie éditoriale : eyebrow (filet + petites capitales),
- * titre Manrope resserré, description discrète. Rouge réservé à l'eyebrow :
- * le segment extérieur du filet porte la signature (`--color-brand`, ou sa
- * variante nuit `--color-brand-night` sur fond d'encre), le segment proche
- * du texte reste en or champagne.
+ * SectionHeading — composant unique d'en-tête de section (accueil & pages).
+ *
+ * Structure unique, empilée et centrée à tous les paliers (mobile → desktop ≥ 1024) :
+ *   1. Eyebrow centré entouré d'un filet rouge-or de chaque côté (écart 12 px) ;
+ *   2. Titre condensé (Anton via `.arc-section-title`), `text-wrap: balance` ;
+ *   3. Sous-titre centré (`max-width: 36ch`, `margin-inline: auto`, `text-wrap: balance`).
  */
 export function SectionHeading({
   eyebrow,
+  eyebrowClassName,
   title,
   description,
-  align = "center",
   tone = "light",
+  as = "h2",
+  id,
   className,
 }: {
-  eyebrow?: string;
-  title: string;
-  description?: string;
+  eyebrow?: React.ReactNode;
+  eyebrowClassName?: string;
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  /** Conservé pour compatibilité des appels existants : toujours centré. */
   align?: "center" | "left";
   tone?: "light" | "dark";
+  as?: "h2" | "h3";
+  id?: string;
   className?: string;
 }) {
+  const Tag = as;
+
   return (
-    <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
-      {eyebrow && (
-        <p
-          className={cn(
-            "mb-3 inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em]",
-            tone === "dark" ? "text-[var(--title-on-dark)]" : "text-[var(--title-on-light)]"
-          )}
-        >
-          <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
+    <div
+      className={cn(
+        "arc-section-head",
+        tone === "dark" && "arc-section-head--dark",
+        className,
+      )}
+    >
+      {eyebrow != null && eyebrow !== "" && (
+        <p className={cn("arc-section-head__eyebrow", eyebrowClassName)}>
+          <span className="arc-section-head__rule" aria-hidden="true">
             <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
             <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
           </span>
-          {eyebrow}
-          {align === "center" && (
-            <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
-              <span className="h-full w-[28%] bg-gold/80" />
-              <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
-            </span>
-          )}
+          <span className="arc-section-head__eyebrow-text">{eyebrow}</span>
+          <span className="arc-section-head__rule" aria-hidden="true">
+            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
+            <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
+          </span>
         </p>
       )}
-      <h2
-        className={cn(
-          "arc-section-title",
-          tone === "dark" ? "text-[var(--title-on-dark)]" : "text-[var(--title-on-light)]"
-        )}
-      >
+      <Tag id={id} className="arc-section-title arc-section-head__title">
         {title}
-      </h2>
-      {description && (
-        <p
-          className={cn(
-            "mt-3.5 text-[14.5px] leading-7",
-            tone === "dark" ? "text-muted-on-dark" : "text-foreground-soft"
-          )}
-        >
-          {description}
-        </p>
+      </Tag>
+      {description != null && description !== "" && (
+        <p className="arc-section-head__desc">{description}</p>
       )}
     </div>
   );
