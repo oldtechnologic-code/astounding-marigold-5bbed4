@@ -43,6 +43,14 @@ export default async function HomePage() {
       <QuickBooking />
       {/* 2. Bande de réassurance unique */}
       <ReassuranceStrip />
+      {/* 3. Flotte (carrousel) — « Notre sélection » PASSE AVANT l'arrivée
+          aéroport : les deux sections sont posées côte à côte sur fond blanc,
+          séparées par le seul filet 1 px 8 % du panneau aéroport (border-block,
+          airport-arrival.css). Aucune marge inter-sections : chacune garde son
+          propre padding vertical, aucune ne s'additionne. */}
+      <FleetShowroom vehicles={vehicles} />
+      {/* 3b. Arrivée aéroport (le déplacement ne change que l'ordre du récit :
+          le contenu, les liens et les styles internes sont inchangés). */}
       <AirportHomeSection
         hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))}
         tilePhotos={{
@@ -50,9 +58,7 @@ export default async function HomePage() {
           casablanca: existsSync(join(process.cwd(), "public", "images", "aeroports", "casablanca-mohammed-v.webp")),
         }}
       />
-      {/* 3. Flotte (carrousel) */}
-      <FleetShowroom vehicles={vehicles} />
-      {/* 3b. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
+      {/* 3c. Voiture du mois (#voiture-du-mois) — pilotée par lib/car-of-month.ts */}
       <CarOfMonthSection vehicles={vehicles} phone={agency.phone} />
       {/* 4. « La route, c'est nous. » */}
       <SignatureSection vehicles={vehicles} />
