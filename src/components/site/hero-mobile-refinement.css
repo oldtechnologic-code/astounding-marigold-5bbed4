@@ -121,32 +121,41 @@
   stroke-linecap: butt;
   stroke-linejoin: round;
 
-  /* Invisible tant que la slide n'est pas active ; à la sortie de la
-     slide, l'animation est retirée et ce fondu de 250 ms efface le
-     trait — aucun flash résiduel, aucune boucle. */
-  opacity: 0;
-  transition: opacity 250ms ease;
+  /* Cycle 5 s, linéaire, en boucle tant que la slide est active :
+     dessin 0 % → 30 % (0 → 1,5 s),
+     pause 30 % → 38 % (1,5 → 1,9 s),
+     effacement 38 % → 47 % (1,9 → 2,35 s),
+     invisible 47 % → 100 % (2,35 → 5 s).
+     `paused` au repos : le tracé ne démarre qu'une fois la slide active
+     (voir la règle suivante) et se fige quand le carrousel s'arrête. */
+  animation: hero-line 5s linear infinite;
+  animation-play-state: paused;
 }
 
-/* Seule la slide active dessine le trait, UNE fois : tracé de gauche à
-   droite en 700 ms (courbe de décélération), puis il reste en place. */
+/* Seule la slide active anime le trait. */
 .hero-slider__content[data-active="true"] .hero-line__path {
-  animation: hero-line-draw 700ms cubic-bezier(.22, 1, 0.36, 1) forwards;
+  animation-play-state: running;
+}
+/* Carrousel en pause (survol, focus clavier, onglet masqué) : le trait aussi.
+   `data-paused` est posé par hero-slider.tsx (`paused || tabHidden`). */
+.hero-slider[data-paused="true"] .hero-line__path {
+  animation-play-state: paused;
 }
 
-@keyframes hero-line-draw {
-  from { stroke-dasharray: 0 100; stroke-dashoffset: 0; opacity: 1; }
-  to   { stroke-dasharray: 100 100; stroke-dashoffset: 0; opacity: 1; }
+@keyframes hero-line {
+  0%   { stroke-dasharray: 0 100;   stroke-dashoffset: 0; }
+  30%  { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
+  38%  { stroke-dasharray: 100 100; stroke-dashoffset: 0; }
+  47%  { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
+  100% { stroke-dasharray: 100 100; stroke-dashoffset: -100; }
 }
 
-/* Mouvement réduit : trait visible et figé sur la slide active,
-   aucune animation de tracé. */
+/* Mouvement réduit : trait complètement visible et figé, sans animation. */
 @media (prefers-reduced-motion: reduce) {
-  .hero-slider__content[data-active="true"] .hero-line__path {
+  .hero-line__path {
     animation: none;
     stroke-dasharray: 100 100;
     stroke-dashoffset: 0;
-    opacity: 1;
   }
 }
 
