@@ -1551,8 +1551,9 @@
      assez contrasté sur l'encre de l'affiche (le rouge de la règle
      globale s'y perdrait). */
   .sig-cta__btn:focus-visible {
-    outline: 2px solid var(--color-gold-lift);
-    outline-offset: 3px;
+    /* Bouton posé sur l'affiche (surface sombre) : anneau blanc 2 px / 2 px. */
+    outline: 2px solid var(--btn-dark-text);
+    outline-offset: 2px;
   }
 
   /* ------------------------------------------------------------
@@ -4920,8 +4921,9 @@
    contre l'encre générique, quelle que soit sa spécificité).
    ============================================================ */
 .arc-intent__link:focus-visible {
-  outline: 2px solid var(--gold-dark);
-  outline-offset: 3px;
+  /* Carte photo (surface sombre) : anneau blanc du système, 2 px / 2 px. */
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
 }
 
 /* ============================================================
@@ -5770,8 +5772,10 @@ textarea.pro-field {
   transform: translateY(-3px);
 }
 .atouts-card:focus-visible {
-  outline: 2px solid var(--gold); /* or champagne */
-  outline-offset: 3px;
+  /* Anneau du système : la carte est sur fond d'encre → blanc 2 px,
+     décalé de 2 px (jamais l'or, qui ne porte pas un état de focus). */
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
 }
 
 .atouts-card__body {
@@ -5981,7 +5985,8 @@ textarea.pro-field {
 }
 .atouts-card--booking:focus-visible,
 .atouts-card--whatsapp:focus-visible {
-  outline: 2px solid var(--gold);
+  /* Même anneau que les cartes posées sur l'encre : blanc, 2 px / 2 px. */
+  outline: 2px solid var(--btn-dark-text);
   outline-offset: 2px;
 }
 

@@ -150,14 +150,19 @@ footer { border-block-start: 1px solid var(--color-border); }
 footer a { transition: color 0.2s var(--v2-ease); }
 footer a:hover { color: var(--color-ink); }
 
-/* ---------- Focus clavier visible partout ---------- */
+/* ---------- Focus clavier visible partout ----------
+   Un seul jeu de valeurs pour tout le site : anneau de 2 px, décalé de 2 px,
+   encre sur les surfaces claires et blanc sur les surfaces d'encre. */
 :where(a, button, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid var(--color-ink);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
-/* Focus discret en or sur les surfaces d'encre (8,39:1). */
+/* Focus sur les surfaces d'encre : anneau BLANC du système de boutons
+   (19,80:1 sur l'encre). L'or ne porte jamais un état de focus : il reste
+   réservé aux filets et aux pastilles d'action. */
 :where(.arc-header, .band-dark, .band-pro, .page-band) :where(a, button, input, select, textarea, [tabindex]):focus-visible {
-  outline-color: var(--color-gold);
+  outline-color: var(--btn-dark-text);
+  outline-offset: 2px;
 }
 
 /* ---------- Mobile : retour tactile des liens ----------
@@ -736,3 +741,24 @@ footer a:hover { color: var(--color-ink); }
    1 px sur photo) — définis dans buttons.css, chargé après ce fichier. */
 
 /* Family chapter styles are isolated; fleet teaser styles remain unchanged. */
+
+/* ------------------------------------------------------------------
+   ANNEAUX DE FOCUS DES CONTRÔLES — HORS COUCHE, VOLONTAIREMENT.
+   Plusieurs règles de composants vivent dans `@layer components`
+   (globals.css) : une règle en couche perd toujours contre la règle
+   générique ci-dessus, elle aussi hors couche. Ces trois sélecteurs sont
+   donc répétés ici pour que le focus garde les valeurs du système
+   (2 px, décalé de 2 px) au lieu de retomber sur l'anneau générique.
+   ------------------------------------------------------------------ */
+.arc-option:focus-visible,
+.arc-config__groups .arc-option:focus-visible {
+  /* Pastille de caractéristique, sur blanc : encre. */
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+.sig-cta__btn:focus-visible {
+  /* Bouton posé sur l'affiche photo : blanc, comme sur l'encre. */
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
+}
