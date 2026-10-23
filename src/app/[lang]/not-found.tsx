@@ -13,7 +13,7 @@ export default function NotFound() {
   return (
     <section className="band-dark relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-28 text-center text-ivory sm:px-6">
       <div className="relative mx-auto max-w-md">
-        <p className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.24em] text-gold">
+        <p className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.24em] text-[var(--title-on-dark)]">
           <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
           {t.notFound.kicker}
           <span className="h-px w-7 bg-ink/60" aria-hidden="true" />

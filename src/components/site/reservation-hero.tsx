@@ -28,7 +28,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
           <ChevronLeft className="rtl-flip h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-x-0.5" /> {t.common.back}
         </Link>
         {/* Label ONLINE BOOKING — mêmes marges que le reste, trait décoratif aligné à gauche */}
-        <p className="mb-2.5 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-gold">
+        <p className="mb-2.5 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--title-on-dark)]">
           <span className="h-px w-7 shrink-0 bg-gold/60" aria-hidden="true" />
           {t.booking.eyebrow}
         </p>

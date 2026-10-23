@@ -162,7 +162,7 @@ a:focus-visible {
   }
 }
 .fleet-section h2 {
-  letter-spacing: -0.03em;
+  letter-spacing: var(--tracking-display);
 }
 
 /* Avantages : grille de tuiles, icône mise en avant, survol élevé. */

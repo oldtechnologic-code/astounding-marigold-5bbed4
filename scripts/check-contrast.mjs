@@ -52,20 +52,21 @@ const TOKENS = {
   graphite: "#101014",
   charcoal: "#1a1a1f",
 
-  // Texte — registres de l'audit de cohérence (globals.css `:root`) :
-  // clair → strong #0A0A0A / body #404040 / muted #646462 ;
-  // sombre → #ffffff / #e5e5e5 / #969696.
+  // Texte — tokens centralisés des titres & sous-titres (globals.css `:root`) :
+  "title-on-light": "#0A0A0A",
+  "text-muted-on-light": "rgba(10,10,10,.62)",
+  "title-on-dark": "#fff",
+  "text-muted-on-dark": "rgba(255,255,255,.70)",
   "text-strong": "#0A0A0A",
   "text-body": "#404040",
-  "text-strong-on-dark": "#ffffff",
+  "text-strong-on-dark": "#fff",
   "text-body-on-dark": "#e5e5e5",
   foreground: "#171717",
-  "foreground-soft": "#646462", // = --text-muted-on-light (globals.css)
-  "text-muted-on-light": "#646462", // nom du jeton : gris secondaire sur fond clair
-  "foreground-faint": "#646462", // = --text-muted-on-light
+  "foreground-soft": "rgba(10,10,10,.62)",
+  "foreground-faint": "rgba(10,10,10,.62)",
   ivory: "#fafafa",
-  "on-night-soft": "#969696", // = --text-muted-on-dark
-  "on-night-faint": "#969696", // = --text-muted-on-dark
+  "on-night-soft": "rgba(255,255,255,.70)",
+  "on-night-faint": "rgba(255,255,255,.70)",
   border: "#e5e5e5",
   "border-strong": "#cbd5e1",
 
@@ -228,18 +229,34 @@ function channel(v) {
   return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
 }
 
-function luminance(hex) {
-  const h = hex.replace("#", "");
+function parseColor(value, bgRgb = [255, 255, 255]) {
+  const m = value.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/i);
+  if (m) {
+    const [r, g, b, a = 1] = [Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4] ?? 1)];
+    return [
+      r * a + bgRgb[0] * (1 - a),
+      g * a + bgRgb[1] * (1 - a),
+      b * a + bgRgb[2] * (1 - a),
+    ];
+  }
+  const h = value.replace("#", "");
   const n = h.length === 3 ? h.split("").map((c) => c + c).join("") : h;
-  const r = parseInt(n.slice(0, 2), 16);
-  const g = parseInt(n.slice(2, 4), 16);
-  const b = parseInt(n.slice(4, 6), 16);
+  return [
+    parseInt(n.slice(0, 2), 16),
+    parseInt(n.slice(2, 4), 16),
+    parseInt(n.slice(4, 6), 16),
+  ];
+}
+
+function luminanceRgb([r, g, b]) {
   return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
 }
 
 export function ratio(a, b) {
-  const la = luminance(a);
-  const lb = luminance(b);
+  const bgRgb = parseColor(b);
+  const fgRgb = parseColor(a, bgRgb);
+  const la = luminanceRgb(fgRgb);
+  const lb = luminanceRgb(bgRgb);
   const [hi, lo] = la > lb ? [la, lb] : [lb, la];
   return (hi + 0.05) / (lo + 0.05);
 }

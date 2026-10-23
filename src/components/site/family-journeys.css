@@ -82,16 +82,21 @@
   object-fit: cover;
   object-position: center 40%;
 }
-/* Dégradé uniquement en bas : lisibilité de la légende, sans voiler
-   le reste de la photo. */
+/* Dégradé noir 0 → 65 % sur le tiers bas de la photo (Règle 6) :
+   courbe amortie garantissant ≥ 5,39:1 WCAG AA sur chaque pixel du titre (#fff)
+   et du sous-titre (blanc 85 %) à 360 / 390 / 768 / 1280 px sans voiler les 2/3 hauts. */
 .family-banner__veil {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 33.3333%;
   pointer-events: none;
   background: linear-gradient(
-    to top,
-    rgba(0, 0, 0, 0.55) 0%,
-    rgba(0, 0, 0, 0) 55%
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.56) 24%,
+    rgba(0, 0, 0, 0.63) 55%,
+    rgba(0, 0, 0, 0.65) 100%
   );
 }
 /* Légende en bas à gauche ; padding-inline = marge de page (16 px) :
@@ -105,7 +110,7 @@
   gap: 4px;
   padding: 16px;
   padding-inline: 16px;
-  color: #ffffff;
+  color: var(--title-on-dark);
   text-align: start;
 }
 .family-banner__title {
@@ -115,7 +120,8 @@
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: var(--tracking-heading);
-  color: #ffffff;
+  color: var(--title-on-dark);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
   text-wrap: balance;
 }
 .family-banner__subtitle {
@@ -123,7 +129,8 @@
   font-size: 0.8125rem; /* 13 px */
   font-weight: 400;
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
   /* Une seule ligne : le texte complet reste dans le DOM. */
   white-space: nowrap;
   overflow: hidden;
@@ -161,14 +168,18 @@
 }
 .family-subhead__title {
   margin: 10px 0 0;
-  /* Police condensée (Barlow Condensed), même échelle que les autres H2 de l'accueil */
-  font-family: var(--font-heading);
+  /* Police condensée du H1 (Anton via --font-hero), même échelle --fs-h2 */
+  font-family: var(--font-hero);
   font-size: var(--fs-h2);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: var(--tracking-heading);
-  color: var(--text-strong);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: var(--title-on-light);
   text-wrap: balance;
+}
+[dir="rtl"] .family-subhead__title {
+  font-weight: 700;
+  line-height: 1.25;
 }
 .family-subhead__text {
   margin: 8px 0 0;
@@ -176,8 +187,7 @@
   font-size: 14px;
   font-weight: 400;
   line-height: 1.5;
-  /* Noir 60 % — même jeton que le hero H1 voilé, lisible sur ivoire */
-  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  color: var(--text-muted-on-light);
   /* Sur UNE ligne — le texte complet reste dans le DOM, lisible au lecteur d'écran */
   white-space: nowrap;
   overflow: hidden;

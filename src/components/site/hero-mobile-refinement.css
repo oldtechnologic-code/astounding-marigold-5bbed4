@@ -2,7 +2,8 @@
  * Mobile-only refinements for slide 1. The airport slide reuses the hero
  * of /aeroport; slide 3 keeps its dedicated Coming soon layer.
  */
-.rental-hero__accent { color: var(--brand-red); }
+/* Jamais de rouge ni d'or en texte de titre : H1 intégralement blanc. */
+.rental-hero__accent { color: var(--title-on-dark); }
 
 /* Keep the already-approved desktop hero unchanged; only mobile shows these. */
 @media (min-width: 640px) {
@@ -15,7 +16,7 @@
 
   /* Compact text, details and button spacing belong to Genesis slide 1. */
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__title { letter-spacing: 0; }
-  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__accent { color: var(--brand-red); }
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__accent { color: var(--title-on-dark); }
   .hero-slider[data-first-slide="true"] .rental-hero--slide1 .rental-hero__legacy-sub {
     position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
     overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

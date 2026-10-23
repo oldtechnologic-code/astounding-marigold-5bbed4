@@ -28,9 +28,7 @@ export function SectionHeading({
         <p
           className={cn(
             "mb-3 inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.22em]",
-            // Sur l'encre, le rouge de travail manque de contraste :
-            // on utilise le rouge levé (5,7:1 sur #08080A).
-            tone === "dark" ? "text-gold" : "text-ink"
+            tone === "dark" ? "text-[var(--title-on-dark)]" : "text-[var(--title-on-light)]"
           )}
         >
           <span className="flex h-[2px] w-6 shrink-0 overflow-hidden rounded-full" aria-hidden="true">
@@ -49,7 +47,7 @@ export function SectionHeading({
       <h2
         className={cn(
           "arc-section-title",
-          tone === "dark" ? "text-ivory" : "text-foreground"
+          tone === "dark" ? "text-[var(--title-on-dark)]" : "text-[var(--title-on-light)]"
         )}
       >
         {title}

@@ -106,7 +106,7 @@ export function PickupSelector() {
 
       {/* 2 — Chapeau : sourcil, titre, une phrase. Rien de plus. */}
       <Eyebrow className="mt-3">{t.pickupZone.eyebrow}</Eyebrow>
-      <h2 className="mt-1.5 font-heading text-section font-medium tracking-heading text-foreground text-balance">
+      <h2 className="arc-section-title mt-1.5">
         {t.pickupZone.title}
       </h2>
       <p className="mt-1 text-[12.5px] leading-[1.4] text-foreground-soft sm:text-[13px]">

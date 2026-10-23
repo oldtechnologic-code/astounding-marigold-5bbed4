@@ -16,7 +16,7 @@
    reprend l'encre du composant (Eyebrow), lisible sur blanc. */
 .airport-hero .airport-arrival__eyebrow.arc-eyebrow,
 .hero-slider__slide--airport .airport-arrival__eyebrow.arc-eyebrow {
-  color: #fff;
+  color: var(--title-on-dark);
 }
 
 /* Accueil : section pleine largeur blanche, séparée des sections voisines par deux filets 1 px noir 8 %. */
@@ -24,10 +24,10 @@
   --arrivee-radius: 0;
   padding: 0;
   background: var(--arrivee-bg);
-  color: var(--color-ink);
+  color: var(--title-on-light);
 }
 .airport-home .airport-arrival__eyebrow.arc-eyebrow {
-  color: var(--color-ink);
+  color: var(--title-on-light);
 }
 .airport-home__panel {
   position: relative;
@@ -77,18 +77,21 @@
 .airport-home__title.arc-section-title {
   max-inline-size: 16ch;
   margin-block-start: 20px;
-  color: var(--color-ink);
+  color: var(--title-on-light);
   font-family: var(--font-hero);
-  font-size: clamp(39px, 9vw, 68px);
+  font-size: var(--fs-h2);
   font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: var(--tracking-display);
 }
-[dir="rtl"] .airport-home__title.arc-section-title { line-height: 1.25; }
+[dir="rtl"] .airport-home__title.arc-section-title {
+  font-weight: 700;
+  line-height: 1.25;
+}
 .airport-home__subtitle {
   max-inline-size: 40ch;
   margin-block-start: 16px;
-  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  color: var(--text-muted-on-light);
   font-size: 15px;
   line-height: 1.6;
 }
@@ -152,8 +155,8 @@
   z-index: 2;
   padding: 4px 10px;
   border-radius: 999px;
-  background: #000;
-  color: #fff;
+  background: var(--title-on-light);
+  color: var(--title-on-dark);
   font-family: var(--font-heading);
   font-size: 14px;
   font-weight: 600;
@@ -215,7 +218,7 @@
 
 /* Point de rendez-vous : une seule fois, sous les tuiles, petit et atténué. */
 .airport-home__meeting {
-  color: color-mix(in srgb, var(--color-ink) 60%, transparent);
+  color: var(--text-muted-on-light);
   font-size: 12px;
   line-height: 1.45;
   overflow-wrap: anywhere;
@@ -498,17 +501,18 @@
   background: var(--arrivee-bg);
   color: var(--color-ink);
 }
-/* Titre : la condensée du H1 de l'accueil (Anton), en encre. */
+/* Titre : la condensée du H1 de l'accueil (Anton), même échelle. */
 .airport-process__title.arc-section-title {
   margin-block-start: 16px;
-  color: var(--color-ink);
+  color: var(--title-on-light);
   font-family: var(--font-hero);
-  font-size: clamp(32px, 5.4vw, 54px);
+  font-size: var(--fs-h2);
   font-weight: 400;
-  line-height: 1.04;
-  letter-spacing: -0.015em;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
 }
 [dir="rtl"] .airport-process__title.arc-section-title {
+  font-weight: 700;
   line-height: 1.25;
   letter-spacing: 0;
 }
@@ -595,11 +599,12 @@
 .airport-meeting__title,
 .airport-form__title {
   margin-block-start: 14px;
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: clamp(26px, 3.5vw, 34px);
-  font-weight: 500;
-  line-height: 1.14;
+  color: var(--title-on-light);
+  font-family: var(--font-hero);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 .airport-meeting__location {
