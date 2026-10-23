@@ -90,6 +90,13 @@ const TOKENS = {
   violet: "#54508a",
   "violet-bg": "#efeff6",
   white: "#ffffff",
+  // Tuiles photographiques du carrousel « Notre sélection » (fleet-focus.css) :
+  // voile --surface-dark 75 % au pied, ≥ 62 % à la hauteur du texte. Le pire
+  // cas est une photo BLANCHE : le voile composé se lit alors comme
+  // rgba(16,16,20,.62) sur #ffffff. Le texte de tuile est posé dessus.
+  "tile-scrim": "rgba(16,16,20,.62)",
+  "tile-scrim-foot": "rgba(16,16,20,.70)",
+  "tile-text-soft": "rgba(255,255,255,.92)",
 
   // Lime de l'indicateur d'étapes (globals.css `:root`) — réservé aux
   // icônes (numéro actif et coche) des pastilles « Lieux / Dates /
@@ -189,6 +196,12 @@ const PAIRS = [
   ["on-night-faint", "charcoal", 4.5, "mention sur carte sombre"],
   ["on-night-soft", "graphite", 4.5, "texte secondaire sur graphite (cartes Process, monogramme)"],
   ["white", "ink", 4.5, "blanc sur encre"],
+
+  // Tuiles du carrousel « Notre sélection » — texte sur photo voilée.
+  // Seuils tenus même sur la photo la plus claire possible (blanc pur).
+  ["white", "tile-scrim", 4.5, "nom / prix de la tuile — blanc sur voile 62 %"],
+  ["white", "tile-scrim-foot", 4.5, "nom / prix de la tuile — blanc sur voile 70 %"],
+  ["tile-text-soft", "tile-scrim", 4.5, "catégorie / caractéristiques — blanc 92 % sur voile 62 %"],
 
   // États
   ["ok", "background", 4.5, "statut disponible"],

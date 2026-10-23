@@ -1,147 +1,96 @@
 /* ============================================================
-   « NOTRE SÉLECTION » — rail de CARTES PRODUIT
+   « NOTRE SÉLECTION » — CARROUSEL DE GRANDES TUILES
    ------------------------------------------------------------
    Styles de `fleet-focus-carousel.tsx` (section « Notre
    sélection » de l'accueil). PRÉSENTATION SEULE : ni les
    données, ni les prix, ni les traductions, ni les destinations
-   de réservation ne vivent ici.
+   des liens ne vivent ici.
 
-   Géométrie : la piste est un défilement horizontal NATIF avec
-   scroll-snap (`x mandatory`, `align: start`) — toutes les
-   cartes ont la MÊME taille, aucune mise à l'échelle de
-   voisine. Le wrapper déborde de la gouttière de page et la
-   piste reprend cette gouttière en `padding-inline` +
-   `scroll-padding-inline-start` : la première carte tient la
-   marge de page, la suivante dépasse d'environ 40 px
-   (invitation au swipe).
+   Géométrie : défilement horizontal NATIF + scroll-snap
+   (`x mandatory`, `align: start`). Le rail est PLEINE LARGEUR
+   (il déborde du cadre de page) ; sa gouttière de départ reprend
+   celle du contenu, si bien que la première tuile s'aligne sur
+   le titre et que la dernière va jusqu'au bord de l'écran.
 
-   Carte : photo 4/3 (badge de catégorie seul dessus), pied
-   blanc 16 px — titre display, caractéristiques une ligne,
-   prix + « Réserver » compact. Rayon 24 px, ombre neutre
-   douce, filet 1 px.
+   Tuile : photographie plein cadre, coins 28 px, voile sombre en
+   bas (--surface-dark 70 %), texte blanc posé dessus. Toute la
+   tuile est un lien ; une seule pastille ronde (flèche).
    ============================================================ */
 
 .fleet-focus {
-  /* Mobile : min(76vw, 320px) — l'aperçu de la carte suivante
-     (~50-60 px) en découle. Desktop (≥ 768 px) : ~300px (3 à 4
-     cartes visibles selon la largeur). */
-  --fleet-slide-w: min(76vw, 320px);
-  --fleet-gap: 12px;
-  /* Teintes de la charte : bordeaux (libellés), or (anneau de focus
-     clavier générique du bloc). La ligne d'indicateur et les flèches
-     ont leurs propres valeurs, documentées à leur règle. */
+  /* Gouttière de page : 16 px (mobile) → 24 px (≥ 640) → 32 px (≥ 1024),
+     alignée sur le conteneur de la section (`max-w-7xl px-4 sm:px-6
+     lg:px-8`). `--fleet-frame` est la largeur de ce conteneur. */
+  --fleet-px: 16px;
+  --fleet-frame: 80rem;
+  /* Cible de la pastille ronde et des flèches : 44 px (cible tactile). */
+  --fleet-hit: 44px;
   --fleet-red: var(--brand-red);
   --fleet-gold: var(--btn-gold-from);
+}
+
+@media (min-width: 640px) {
+  .fleet-focus { --fleet-px: 24px; }
+}
+@media (min-width: 1024px) {
+  .fleet-focus { --fleet-px: 32px; }
 }
 
 /* ---------- En-tête « Notre sélection » ----------
    Rendu par le composant partagé `SectionHeading` (eyebrow encadré de deux
    filets, titre et sous-titre empilés et centrés). Aucun alignement local.
-   Espace titre → contenu : 28 px (`--block-gap`). */
-/* Étiquette en arabe : ni majuscules ni crénage. */
+   Étiquette en arabe : ni majuscules ni crénage. */
 .fleet-section .fleet-section__eyebrow.fleet-section__eyebrow--ar {
   text-transform: none;
   letter-spacing: 0;
 }
 .fleet-rail-wrap { margin-block-start: 28px; }
 
-/* ---------- Flèches précédent / suivant : SOUS les cartes, centrées ----------
-   44 × 44 px (cible tactile), rondes, fond encre / texte blanc ; désactivées
-   aux extrémités avec les jetons `--btn-disabled-*`. */
-.fleet-rail-head__nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  inline-size: 100%;
-  margin-block-start: 20px;
+/* ---------- Pleine largeur, sans déborder de la page ----------
+   Le rail prend toute la largeur du viewport (il part du contenu et
+   finit au bord de l'écran) ; `overflow-x: clip` sur la section
+   empêche la page de gagner une barre de défilement horizontale.
+   Les tuiles gardent leur propre défilement : rien n'est rogné. */
+.fleet-section {
+  /* `hidden` d'abord (repli des navigateurs sans `clip`), `clip` ensuite :
+     aucun conteneur de défilement supplémentaire, la page ne gagne jamais
+     de barre horizontale. */
+  overflow-x: hidden;
+  overflow-x: clip;
 }
-
-/* 44 px de cible tactile réelle : la boîte visible EST la cible. */
-.fleet-rail-arrow {
+.fleet-rail-wrap {
   position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  box-sizing: border-box;
-  inline-size: 44px;
-  block-size: 44px;
-  padding: 0;
-  border: 1px solid var(--btn-dark-bg);
-  border-radius: 999px;
-  background: var(--btn-dark-bg);
-  box-shadow: none;
-  color: var(--btn-dark-text);
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
+  inline-size: 100vw;
+  margin-inline: calc(50% - 50vw);
 }
-.fleet-rail-arrow svg { inline-size: 18px; block-size: 18px; }
-.fleet-rail-arrow:not(:disabled):active {
-  background-color: var(--btn-dark-bg);
-  border-color: var(--btn-dark-bg);
-  color: var(--btn-dark-text);
-}
-@media (hover: hover) and (pointer: fine) {
-  .fleet-rail-arrow:not(:disabled):hover {
-    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
-    background-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
-    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
-    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
-    color: var(--btn-dark-text);
+@supports (width: 100dvw) {
+  .fleet-rail-wrap {
+    inline-size: 100dvw;
+    margin-inline: calc(50% - 50dvw);
   }
-}
-.fleet-rail-arrow:disabled {
-  background-color: var(--btn-disabled-bg);
-  border-color: var(--btn-disabled-bg);
-  color: var(--btn-disabled-text);
-  opacity: 1;
-  cursor: not-allowed;
-}
-.fleet-focus .fleet-rail-arrow:focus-visible {
-  outline: 2px solid var(--btn-dark-bg);
-  outline-offset: 2px;
 }
 
 /* ---------- Piste ----------
-   Le wrapper DÉBORDE de la gouttière de page ; la piste la reprend en
-   `padding-inline` ET en `scroll-padding-inline-start` : sans le
-   `scroll-padding`, le snap alignerait la carte au bord du viewport et
-   la première carte ne tiendrait plus la marge de page. */
-.fleet-rail-wrap {
-  position: relative;
-  margin-inline: -16px;
-}
-@media (min-width: 640px) {
-  .fleet-rail-wrap { margin-inline: -24px; }
-}
-@media (min-width: 1024px) {
-  .fleet-rail-wrap { margin-inline: -32px; }
-}
-@media (min-width: 768px) {
-  .fleet-focus {
-    --fleet-slide-w: 300px;
-  }
-}
-
+   `padding-inline-start` ET `scroll-padding-inline-start` valent la
+   position du contenu dans la page : sans le `scroll-padding`, le snap
+   alignerait la tuile au bord de l'écran et la première ne tiendrait plus
+   la marge de page. Le padding de fin (petit) laisse la dernière tuile se
+   poser au ras de la gouttière. */
 .fleet-rail {
+  --fleet-inset: calc(max(0px, (100vw - var(--fleet-frame)) / 2) + var(--fleet-px));
   position: relative;
   display: flex;
-  gap: var(--fleet-gap);
+  gap: 16px;
   inline-size: 100%;
-  /* Gouttière de page : 16 px (mobile) → 24 px (≥ 640) → 32 px (≥ 1024),
-     alignée sur le conteneur de la section. */
-  padding-inline: 16px;
-  scroll-padding-inline-start: 16px;
-  /* Dégagement sous les cartes : l'ombre et l'anneau de focus ne sont
-     jamais rognés par `overflow-y: hidden` (imposé par le défilement
-     horizontal). */
-  padding-block-end: 16px;
+  padding-inline-start: var(--fleet-inset);
+  padding-inline-end: var(--fleet-px);
+  scroll-padding-inline-start: var(--fleet-inset);
+  padding-block: 4px 20px;
   overflow-x: auto;
   overflow-y: hidden;
+  /* Le geste horizontal pilote la piste, le geste vertical fait défiler
+     la page — jamais l'inverse. */
+  touch-action: pan-x pan-y;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
   overscroll-behavior-x: contain;
@@ -149,200 +98,260 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-@media (min-width: 640px) {
-  .fleet-rail { padding-inline: 24px; scroll-padding-inline-start: 24px; }
+@supports (width: 100dvw) {
+  .fleet-rail {
+    --fleet-inset: calc(max(0px, (100dvw - var(--fleet-frame)) / 2) + var(--fleet-px));
+  }
+}
+/* Barre de défilement masquée VISUELLEMENT seulement (le défilement reste). */
+.fleet-rail::-webkit-scrollbar { inline-size: 0; block-size: 0; display: none; }
+/* Aucun fondu d'opacité sur le bord : la tuile qui dépasse reste nette. */
+.fleet-rail { -webkit-mask-image: none; mask-image: none; }
+
+.fleet-region { position: relative; }
+
+/* ---------- La tuile ----------
+   82 % sur mobile (la suivante dépasse : invitation au balayage),
+   45 % sur tablette, 30 % sur desktop. Même hauteur pour toutes
+   (`aspect-ratio` sur le lien), donc même ligne de texte. */
+.fleet-tile {
+  position: relative;
+  flex: 0 0 auto;
+  inline-size: 82%;
+  scroll-snap-align: start;
+  /* Une tuile atteinte au clavier s'aligne sur la gouttière. */
+  scroll-margin-inline-start: var(--fleet-inset, 16px);
+  border-radius: 28px;
+  /* Le rayon rogne la photo, le voile et l'anneau de focus. */
+  overflow: hidden;
+  /* Le fond de la tuile n'apparaît que si la photo manque. */
+  background: hsl(var(--surface-graphite));
+}
+@media (min-width: 768px) {
+  .fleet-tile { inline-size: 45%; }
 }
 @media (min-width: 1024px) {
-  .fleet-rail { padding-inline: 32px; scroll-padding-inline-start: 32px; }
-}
-.fleet-rail::-webkit-scrollbar { display: none; }
-
-/* Pas de fondu d'opacité sur le bord de piste : le bouton « Réserver »
-   de la 3e / dernière carte visible garde 100 % de sa netteté et ne peut
-   jamais paraître désactivé. */
-.fleet-rail,
-.fleet-rail[data-at-end="true"],
-[dir="rtl"] .fleet-rail {
-  -webkit-mask-image: none;
-  mask-image: none;
+  .fleet-tile { inline-size: 30%; }
 }
 
-/* Positionnement initial : la piste est masquée jusqu'à ce que la slide
-   de départ soit à l'amorce (useLayoutEffect, avant le premier rendu
-   visible) — aucun saut perceptible au chargement. Filet de sécurité :
-   même si l'effet ne s'exécute jamais (JS coupé), la piste réapparaît. */
-.fleet-rail[data-ready="false"] {
-  visibility: hidden;
-  animation: fleet-rail-reveal 0s linear 1.2s forwards;
-}
-@keyframes fleet-rail-reveal {
-  to { visibility: visible; }
-}
-
-/* ---------- Carte produit : MÊME taille pour toutes ----------
-   Blanche, rayon 24 px, filet 1 px, ombre neutre douce. Photo 4/3 en
-   haut ; pied blanc 16 px en bas. */
-.fleet-slide {
+/* Le LIEN EST la tuile : un seul arrêt de tabulation, aucun élément
+   interactif imbriqué, pastille ronde purement décorative. */
+.fleet-tile__link {
   position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  flex-direction: column;
-  inline-size: var(--fleet-slide-w);
-  scroll-snap-align: start;
-  background: hsl(var(--neutral-100));
-  border: 1px solid hsl(var(--neutral-0) / 0.06);
-  border-radius: var(--radius-card);
-  box-shadow: 0 10px 30px hsl(var(--neutral-0) / 0.08);
-  overflow: hidden;
-}
-
-/* Photo : 5/4, recadrage couvert centré un peu bas — les sources
-   étant presque portrait, le format plus haut que 4/3 laisse la
-   voiture entièrement visible avec de l'air autour. */
-.fleet-slide__media {
-  position: relative;
+  display: block;
   inline-size: 100%;
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 5;
+  border-radius: inherit;
+  overflow: hidden;
+  color: hsl(var(--neutral-100));
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Effet d'appui / de survol : 0,98 en 150 ms (200 ms au relâchement). */
+  transform: scale(1);
+  transition: transform 150ms var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-tile__link:hover { transform: scale(0.98); }
+}
+.fleet-tile__link:active { transform: scale(0.98); }
+
+.fleet-tile__media {
+  position: absolute;
+  inset: 0;
+  display: block;
   overflow: hidden;
   background: hsl(var(--surface-graphite));
 }
-.fleet-slide__media img,
-.fleet-slide__img {
+.fleet-tile__media img,
+.fleet-tile__img {
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
 }
-/* Badge de catégorie : seule inscription sur la photo (haut à gauche),
-   même matière que les badges de la page flotte (`.fleet-card__status`,
-   fleet.css). Au-dessus du lien étiré, sans capturer le geste. */
-.fleet-slide__cat {
-  z-index: 3;
-  pointer-events: none;
-}
-/* Lien étiré : TOUTE la carte mène à la fiche (un seul arrêt de
-   tabulation). Le bouton « Réserver » (z-index 3) et le badge
-   passent au-dessus et gardent leur propre comportement. */
-.fleet-slide__hit {
+
+/* Voile sombre du bas : `--surface-dark` à 70 % au pied, transparent
+   vers 76 % de la hauteur. C'est lui qui garantit la lisibilité du texte
+   quelle que soit la photo (carrosserie claire comme scène de nuit) :
+   à la hauteur du bloc de texte (≈ 35-47 % du bas), l'assombrissement
+   reste ≥ 0,60 — du blanc pur y tient AA même sur une photo blanche. */
+.fleet-tile__shade {
   position: absolute;
   inset: 0;
-  z-index: 2;
-  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    to top,
+    hsl(var(--surface-dark) / 0.75) 0%,
+    hsl(var(--surface-dark) / 0.7) 22%,
+    hsl(var(--surface-dark) / 0.62) 42%,
+    hsl(var(--surface-dark) / 0.34) 56%,
+    hsl(var(--surface-dark) / 0.1) 68%,
+    transparent 76%
+  );
 }
 
-/* ---------- Pied de carte ----------
-   Marque (gris, réduite) + modèle (display), caractéristiques sur UNE
-   ligne, puis prix + « Réserver » compact. */
-.fleet-slide__body {
+/* ---------- Texte posé sur la photo ---------- */
+.fleet-tile__body {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
   display: flex;
-  flex: 1;
   flex-direction: column;
-  /* Rythme : nom → specs 8 px, specs → prix/bouton 16 px (gap 8 + marge
-     8 de la rangée), haut 12 px. */
-  gap: 8px;
-  padding: 12px 14px 14px;
+  gap: 6px;
+  padding: 20px;
+  color: hsl(var(--neutral-100));
 }
-.fleet-slide__name {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  min-inline-size: 0;
+.fleet-tile__cat {
   margin: 0;
-}
-.fleet-slide__brand {
-  flex: none;
-  font-size: 12px;
+  font-size: 11px;
   /* Petite étiquette condensée : 600 + crénage unique des étiquettes. */
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: var(--label-tracking, 0.08em);
   text-transform: uppercase;
-  color: hsl(var(--neutral-39));
-  white-space: nowrap;
+  color: hsl(var(--neutral-100) / 0.92);
 }
-[dir="rtl"] .fleet-slide__brand {
+[dir="rtl"] .fleet-tile__cat {
   letter-spacing: normal;
+  text-transform: none;
 }
-.fleet-slide__model {
-  min-inline-size: 0;
+.fleet-tile__name {
+  margin: 0;
   font-family: var(--font-heading, inherit);
-  font-size: 22px;
+  font-size: clamp(28px, 7vw, 34px);
   font-weight: var(--title-weight, 500);
   line-height: var(--title-leading, 1.04);
   letter-spacing: var(--title-tracking, 0);
-  color: var(--color-ink);
-  white-space: nowrap;
+  color: hsl(var(--neutral-100));
+  /* Jamais plus de deux lignes : la tuile garde sa hauteur. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
-/* Caractéristiques : UNE seule ligne, petites icônes, points de
-   séparation ; tronquée proprement (ellipse) si la ligne déborde. */
-.fleet-slide__specs {
-  display: block;
-  min-inline-size: 0;
+.fleet-tile__specs {
   margin: 0;
   font-size: 13px;
   font-weight: 400;
   line-height: 1.35;
-  color: hsl(var(--neutral-39));
+  color: hsl(var(--neutral-100) / 0.92);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.fleet-slide__spec {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  vertical-align: middle;
-  white-space: nowrap;
-}
-.fleet-slide__spec-icon { flex: none; color: hsl(var(--neutral-54)); }
-.fleet-slide__spec-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
-.fleet-slide__spec-sep {
-  margin-inline: 6px;
-  color: hsl(var(--grey-warm-71));
-}
-/* Prix (étiquette partagée `PriceTag`) à gauche, « Réserver » compact à
-   droite ; la ligne se cale en bas de carte (hauteurs de titre
-   identiques d'une carte à l'autre). */
-.fleet-slide__buy {
+.fleet-tile__foot {
   display: flex;
-  align-items: center; /* bouton centré face au prix */
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  inline-size: 100%;
-  /* 16 px sous les specs : 8 px de gap de colonne + 8 px de marge. */
-  margin-block-start: 8px;
+  margin-block-start: 10px;
 }
-/* « Réserver » : pilule dorée partagée (`.btn-primary`, buttons.css) en
-   gabarit compact — 44 px de haut, 20 px de padding horizontal, 13 px.
-   Au-dessus du lien étiré : le bouton garde sa propre action. */
-.fleet-slide__cta {
-  position: relative;
-  z-index: 3;
-  flex: none;
-  block-size: 44px;
-  min-block-size: 44px;
-  --btn-px: 20px;
-  font-size: 13px;
+/* Prix : mêmes données et même étiquette (`PriceTag`) que la page
+   résultats — seules les couleurs changent (surface photographique). */
+.fleet-tile__price.fleet-card__price {
+  margin: 0;
+  color: hsl(var(--neutral-100));
+}
+.fleet-tile__price .fleet-card__amount,
+.fleet-tile__price.fleet-price-tag .fleet-price-tag__amount {
+  color: hsl(var(--neutral-100));
+}
+.fleet-tile__price .fleet-card__per,
+.fleet-tile__price.fleet-price-tag .fleet-price-tag__per {
+  color: hsl(var(--neutral-100) / 0.92);
 }
 
-/* ---------- Indicateur (mobile) : trait gris + segment, « 02 / 07 » ----------
-   Le segment suit `scrollLeft` frame par frame (peint en JS, hors rendu
-   React) ; sa largeur vaut `100 / n` % de la ligne — n lu dans les
-   DONNÉES, jamais en dur. En RTL il est ancré à droite et translate vers
-   la gauche. Les nombres sont décoratifs (`aria-hidden`) ; la région
-   `aria-live="polite"` annonce, elle, le libellé traduit (« Véhicule 2
-   sur 7 »). MASQUÉ dès 768 px (les flèches d'en-tête prennent le relais).
-   Plus de bleu marine ici : trait --neutral-90, segment doré discret
-   (`--gold-line`), compteur gris. */
+/* Pastille ronde : elle APPARTIENT au lien (décor), 44 px, fond blanc,
+   flèche encre. RTL : `margin-inline` et `.rtl-flip` inversent tout. */
+.fleet-tile__round {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: var(--fleet-hit);
+  block-size: var(--fleet-hit);
+  border-radius: var(--radius-pill);
+  background: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-4));
+  transition: transform 200ms var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-tile__link:hover .fleet-tile__round { transform: translateX(2px); }
+  [dir="rtl"] .fleet-tile__link:hover .fleet-tile__round {
+    transform: translateX(-2px);
+  }
+}
+
+/* Focus clavier : anneau blanc DANS la tuile (le rayon rogne l'extérieur). */
+.fleet-focus .fleet-tile__link:focus-visible,
+.fleet-focus .fleet-region:focus-visible,
+.fleet-focus .fleet-nav__arrow:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+}
+.fleet-focus .fleet-tile__link:focus-visible {
+  outline-color: hsl(var(--neutral-100));
+  outline-offset: -6px;
+  outline-width: 3px;
+}
+
+/* ---------- Commandes : UN SEUL repère sous le carrousel ----------
+   Trait fin + segment (tuile active) + compteur « 02 / 07 », encadré
+   des deux flèches rondes sur desktop. Sur mobile, les flèches
+   disparaissent : le balayage et le compteur suffisent. */
+.fleet-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  inline-size: 100%;
+  margin-block-start: 4px;
+}
+.fleet-nav__arrow {
+  display: none;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: var(--fleet-hit);
+  block-size: var(--fleet-hit);
+  padding: 0;
+  border: 1px solid var(--btn-dark-bg);
+  border-radius: var(--radius-pill);
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.fleet-nav__arrow svg { inline-size: 18px; block-size: 18px; }
+@media (min-width: 768px) {
+  .fleet-nav__arrow { display: grid; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-nav__arrow:not(:disabled):hover {
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
+  }
+}
+.fleet-nav__arrow:disabled {
+  background-color: var(--btn-disabled-bg);
+  border-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Le trait : 100 % de la largeur utile, hauteur 2 px, segment doré de
+   1/n de la piste qui glisse d'une tuile à l'autre (transition 300 ms,
+   jamais d'écouteur de défilement). */
 .fleet-progress {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 14px;
-  inline-size: 100%;
-  max-inline-size: 22rem;
-  margin: 16px auto 0;
+  flex: 0 1 22rem;
+  min-inline-size: 0;
+  margin: 0;
 }
 .fleet-progress__track {
   position: relative;
@@ -359,7 +368,7 @@
   inset-inline-start: 0;
   border-radius: inherit;
   background: var(--gold-line);
-  will-change: transform;
+  transition: transform 300ms var(--ease-soft);
 }
 .fleet-progress__count {
   flex: none;
@@ -373,31 +382,45 @@
 }
 .fleet-progress__num { font-variant-numeric: tabular-nums; }
 .fleet-progress__slash { color: hsl(var(--grey-warm-71)); }
-@media (min-width: 768px) {
-  .fleet-progress { display: none; }
-}
+
 /* ---------- « Découvrir nos véhicules » : 24 px sous le carrousel ----------
    (premium-v2.css pose 16 px en haut et 40 px en bas ; cette règle, plus
    spécifique et chargée après, gagne à tous les paliers.)
-   PAS de marge basse : les 40 px historiques n'existaient que parce que la
-   « Voiture du mois » (padding haut nul) suivait directement. Depuis
-   l'inversion « Notre sélection » → « Arrivée aéroport », c'est une section
-   PLEINEMENT rembourrée qui suit : cette marge s'ajouterait à son padding et
-   créerait un double espace. L'écart entre les deux sections vient donc
-   uniquement de leurs paddings (16 + 56 px à 360, 80 + 64 px à 768,
-   96 + 80 px à 1280) — voir l'ordre des sections dans page.tsx. */
+   PAS de marge basse : c'est une section PLEINEMENT rembourrée qui suit,
+   ses paddings suffisent à l'écart. */
 .fleet-section .fleet-section__all-cta { margin-block: 24px 0; }
 
 /* ---------- Bloc d'infos — CONSERVÉ pour la « Voiture du mois » ----------
-   Le carrousel ne rend PLUS ce bloc (prix et bouton vivent désormais
-   dans chaque carte) ; `car-of-month.tsx` reste la seule utilisatrice
-   de `.fleet-slide__info` et garde ses valeurs d'origine. */
+   Le carrousel ne rend plus ces blocs ; `car-of-month.tsx` reste la seule
+   utilisatrice de `.fleet-slide__info` / `__buy` / `__cta` / `__reassure`
+   et garde ses valeurs d'origine. Ne pas supprimer : ce sont les styles
+   partagés de la carte « Voiture du mois ». */
 .fleet-slide__info {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
   margin-block-start: 2px;
+}
+.fleet-slide__buy {
+  display: flex;
+  align-items: center; /* bouton centré face au prix */
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  /* 16 px sous les specs : 8 px de gap de colonne + 8 px de marge. */
+  margin-block-start: 8px;
+}
+/* « Réserver » : pilule dorée partagée (`.btn-primary`, buttons.css) en
+   gabarit compact — 44 px de haut, 20 px de padding horizontal, 13 px. */
+.fleet-slide__cta {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  block-size: 44px;
+  min-block-size: 44px;
+  --btn-px: 20px;
+  font-size: 13px;
 }
 .fleet-slide__reassure {
   margin: 0;
@@ -420,43 +443,40 @@
   white-space: nowrap;
 }
 
-/* ---------- Focus clavier : anneau noir 2 px décalé 2 px ---------- */
-.fleet-focus :where(a, button):focus-visible,
-.fleet-region:focus-visible {
-  outline: 2px solid var(--btn-dark-bg);
-  outline-offset: 2px;
-}
-
 /* ---------- Mouvement réduit ----------
-   Pas de défilement animé ; aucune transition sur les commandes. La
-   ligne d'indicateur n'a, elle, JAMAIS de transition : elle suit
-   `scrollLeft` frame par frame. */
+   Aucun défilement animé, aucune mise à l'échelle, aucune transition :
+   le contenu est simplement là (l'apparition `reveal` est déjà neutralisée
+   par la règle globale de globals.css). */
 @media (prefers-reduced-motion: reduce) {
   .fleet-rail { scroll-behavior: auto; }
-  .fleet-slide__cta,
-  .fleet-rail-arrow {
+  .fleet-tile__link,
+  .fleet-tile__round,
+  .fleet-nav__arrow,
+  .fleet-progress__segment {
     transition: none;
+  }
+  .fleet-tile__link:hover,
+  .fleet-tile__link:active,
+  .fleet-tile__link:hover .fleet-tile__round {
+    transform: none;
   }
 }
 
-/* ---------- Mobile (< 768 px) : indicateur sous les flèches ----------
-   Les flèches restent visibles et centrées ; l'indicateur de progression
-   apporte le compteur. Le défilement vers une carte tient compte de la
-   barre fixe (76 px) et de la zone sûre iOS. */
+/* ---------- Mobile (< 768 px) ----------
+   Le défilement vers une tuile tient compte de la barre fixe (76 px) et
+   de la zone sûre iOS ; l'indicateur passe sous la piste, sans flèches. */
 @media (width < 768px) {
   .fleet-section {
     min-block-size: 0;
     /* Surcharge les padding !important historiques de refonte.css. */
     padding-block: 16px !important;
   }
-  .fleet-rail-head__nav { margin-block-start: 16px; }
-  .fleet-progress { margin-block-start: 12px; }
   .fleet-section .fleet-section__carousel { padding-block-start: 20px; }
   .fleet-focus,
   .fleet-region,
   .fleet-rail { min-block-size: 0; }
-  .fleet-slide,
-  .fleet-slide__cta {
+  .fleet-tile {
     scroll-margin-block-end: calc(84px + env(safe-area-inset-bottom, 0px));
   }
+  .fleet-nav { margin-block-start: 0; }
 }
