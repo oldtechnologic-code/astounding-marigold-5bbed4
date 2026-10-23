@@ -167,41 +167,35 @@
 .family-journeys .family-banner { margin-block-start: 28px; }
 
 /* ---------- 2 bis. SÉLECTEUR D'INTENTION ----------
-   Trois cartes COMPACTES sous la photo, avant « Bientôt de retour » :
-   une colonne en téléphone, trois en desktop (>= 768 px). Elles sont la
-   seule action du bloc (plus de bouton « Voir les véhicules »).
+   Trois cartes compactes sous la photo, avant « Bientôt de retour » :
+   une colonne en téléphone, trois en desktop (>= 768 px).
    Cartes sur fond blanc : contour 1 px encre 10 %, rayon du système,
    AUCUN relief. Aucune couleur nouvelle : tous les tons sont des canaux
-   HSL déjà déclarés (--primary = rouge de marque, --accent = or des CTA).
-   Marges logiques -> RTL natif. */
+   HSL déjà déclarés. Marges logiques -> RTL natif. */
 .family-picker {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
-  margin: 20px 0 0;
+  gap: 12px;
+  margin: var(--block-gap) 0 0;
   padding: 0;
   list-style: none;
 }
 @media (min-width: 768px) {
   .family-picker {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-block-start: var(--block-gap);
   }
 }
 .family-picker__cell {
   display: flex;
   min-inline-size: 0;
 }
-/* Padding vertical réduit (10 px) : trois cartes + le début de la section
-   suivante tiennent dans un écran de téléphone. */
 .family-picker__card {
   display: flex;
   flex: 1 1 auto;
-  align-items: center;
-  gap: 10px;
+  align-items: flex-start;
+  gap: 12px;
   min-block-size: 100%;
-  padding: 10px 12px;
+  padding: 16px;
   border: 1px solid hsl(var(--neutral-4) / 0.1);
   border-radius: var(--radius);
   background: var(--color-surface);
@@ -210,95 +204,75 @@
   text-decoration: none;
   box-shadow: none;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 200ms ease;
-}
-@media (min-width: 768px) {
-  .family-picker__card { padding: 12px 14px; }
 }
 .family-picker__card:focus-visible {
   outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
-/* Pastille d'icône : rouge de marque sur fond de la même teinte à 8 %
-   (= --brand-red-soft), 32 px au lieu de 40. */
+/* Pastille d'icône : gris clair du système, encre pour le trait. */
 .family-picker__icon {
   display: grid;
   flex: none;
   place-items: center;
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: 40px;
+  block-size: 40px;
   border-radius: 50%;
-  background: hsl(var(--primary) / 0.08);
-  color: hsl(var(--primary));
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
 }
 .family-picker__body {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
   min-inline-size: 0;
 }
 .family-picker__title {
   font-family: var(--font-heading);
-  font-size: 0.9375rem; /* 15 px */
+  font-size: 1.0625rem; /* 17 px */
   font-weight: var(--title-weight, 500);
   line-height: var(--title-leading, 1.04);
   letter-spacing: var(--title-tracking, 0);
   color: var(--title-on-light);
 }
-/* Phrase : une ligne quand elle tient, deux au plus (jamais coupée en
-   plein mot sans ellipse). */
 .family-picker__text {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-size: 0.8125rem; /* 13 px */
-  line-height: 1.35;
+  font-size: var(--fs-14);
+  line-height: 1.4;
   color: var(--text-muted-on-light);
-}
-/* Ligne discrète « Modèles : … » générée depuis la flotte — 12 px, encre
-   atténuée, toujours sur une ligne. */
-.family-picker__models {
-  margin-block-start: 2px;
-  font-size: 0.75rem; /* 12 px */
-  line-height: 1.3;
-  color: hsl(var(--neutral-39));
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .family-picker__arrow {
   flex: none;
   align-self: center;
   color: hsl(var(--neutral-39));
-  transition: transform 200ms ease, color 200ms ease;
+  transition: transform 200ms ease;
 }
-/* Survol (pointeur fin) ET appui (tactile) : bordure or (--accent),
-   flèche qui avance de 3 px dans le sens de lecture. En RTL, `.rtl-flip`
-   retourne déjà la flèche (scaleX(-1)) : on conserve le miroir et la
-   translation se fait vers la gauche. */
 @media (hover: hover) and (pointer: fine) {
   .family-picker__card:hover {
-    border-color: hsl(var(--accent));
+    border-color: hsl(var(--neutral-4) / 0.22);
   }
-  .family-picker__card:hover .family-picker__arrow {
-    color: var(--title-on-light);
-    transform: translateX(3px);
-  }
+  .family-picker__card:hover .family-picker__arrow { transform: translateX(2px); }
   [dir="rtl"] .family-picker__card:hover .family-picker__arrow {
-    transform: scaleX(-1) translateX(3px);
+    transform: scaleX(-1) translateX(2px);
   }
 }
-.family-picker__card:active {
-  border-color: hsl(var(--accent));
+/* Bouton « Voir les véhicules » — style doré du système (.btn-primary),
+   centré, 28 px sous les cartes. Il défile vers la roue de véhicules. */
+.family-picker__cta {
+  display: flex;
+  justify-content: center;
+  margin: var(--block-gap) 0 0;
 }
-.family-picker__card:active .family-picker__arrow {
-  color: var(--title-on-light);
-  transform: translateX(3px);
+.family-picker__button.btn-primary {
+  min-block-size: 48px;
+  padding-inline: 24px;
+  font-size: var(--fs-16);
+  font-weight: var(--btn-weight, 500);
+  gap: 8px;
 }
-[dir="rtl"] .family-picker__card:active .family-picker__arrow {
-  transform: scaleX(-1) translateX(3px);
+/* Cible du défilement : l'en-tête flottante ne doit pas recouvrir le titre
+   de la roue de véhicules (même valeur que les autres ancres du site). */
+#showroom {
+  scroll-margin-block-start: calc(var(--header-h) + 1rem);
 }
 /* Photos ATTIRANTES — pas de désaturation (le catalogue reste blanc, l'ivoire
    suffit à distinguer la section sans ternir les véhicules). */
@@ -436,6 +410,7 @@
 @media (scripting: enabled) {
   .family-banner,
   .family-picker,
+  .family-picker__cta,
   .family-subhead,
   .family-photos,
   .family-foot {
@@ -445,7 +420,8 @@
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .family-journeys.is-revealed .family-banner { animation: family-fade 500ms both; }
-  .family-journeys.is-revealed .family-picker { animation: family-rise 380ms 40ms both; }
+  .family-journeys.is-revealed .family-picker,
+  .family-journeys.is-revealed .family-picker__cta { animation: family-rise 380ms 40ms both; }
   .family-journeys.is-revealed .family-subhead { animation: family-rise 380ms 40ms both; }
   .family-journeys.is-revealed .family-photos { animation: family-rise 380ms 60ms both; }
   .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }
@@ -453,6 +429,7 @@
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-banner,
   .family-journeys .family-picker,
+  .family-journeys .family-picker__cta,
   .family-journeys .family-subhead,
   .family-journeys .family-photos,
   .family-journeys .family-foot {
@@ -461,6 +438,5 @@
     animation: none;
   }
   .family-link svg,
-  .family-picker__card,
   .family-picker__arrow { transition: none; }
 }

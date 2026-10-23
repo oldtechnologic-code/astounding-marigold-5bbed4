@@ -156,13 +156,8 @@ export interface Dictionary {
       elegance: { title: string; text: string };
       sensations: { title: string; text: string };
     };
-    /** Ligne discrète sous chaque carte : modèles réels de la catégorie
-     *  (générés depuis la flotte, jamais en dur). `{models}` = « A · B · C ». */
-    journeyModels: string;
-    /** Suffixe quand plus de 3 modèles : « +{count} ». */
-    journeyModelsMore: string;
-    /** Nom accessible du lien-carte (aria-label) : `{title}` / `{text}`. */
-    journeyCardAria: string;
+    /** Bouton doré « Voir les véhicules » → défilement vers #showroom. */
+    journeyCta: string;
     vehiclesPhotoTitle: string;
     offerTitle: string;
     offerTerms: string;
@@ -1182,9 +1177,7 @@ export const fr: Dictionary = {
       elegance: { title: "Élégance", text: "Berline raffinée pour vos déplacements professionnels." },
       sensations: { title: "Sensations", text: "Performance et caractère au volant." },
     },
-    journeyModels: "Modèles : {models}",
-    journeyModelsMore: "+{count}",
-    journeyCardAria: "{title} — {text}",
+    journeyCta: "Voir les véhicules",
     vehiclesTitle: "Chaque trajet mérite un sourire\u202F.",
     vehiclesSubtitle: "Des véhicules modernes pour tous vos déplacements.",
     vehiclesPhotoTitle: "Notre flotte",
@@ -2325,9 +2318,7 @@ export const ar: Dictionary = {
       elegance: { title: "أناقة", text: "سيدان راقية لتنقلاتكم المهنية." },
       sensations: { title: "إحساس", text: "أداء وطابع خاص خلف المقود." },
     },
-    journeyModels: "الموديلات : {models}",
-    journeyModelsMore: "+{count}",
-    journeyCardAria: "{title} — {text}",
+    journeyCta: "عرض السيارات",
     vehiclesTitle: "كل رحلة تستحق ابتسامة.",
     vehiclesSubtitle: "سيارات حديثة لجميع تنقلاتك.",
     vehiclesPhotoTitle: "أسطولنا",

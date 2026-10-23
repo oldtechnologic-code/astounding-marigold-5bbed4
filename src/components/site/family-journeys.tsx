@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
@@ -50,76 +50,23 @@ function getExpectedReturnRaw(vehicle: PublicVehicle): string | Date | null {
  * véhicules. Aide à choisir selon le voyage (famille / affaires / plaisir)
  * sans répéter les informations des sections aéroport, WhatsApp et prix.
  *
- * Chaque carte est liée à une FAMILLE DE CATÉGORIES de la flotte, par ordre
- * de préférence : la première catégorie qui compte au moins un véhicule
- * fournit à la fois le lien (catalogue filtré) et la ligne « Modèles »
- * (noms réels, dédoublonnés, jamais écrits en dur).
- *   · famille    → SUV ;
- *   · élégance   → berline ;
- *   · sensations → sportive — catégorie absente de la base aujourd'hui :
- *                  repli sur Premium (BMW / Mercedes) tant qu'elle n'existe
- *                  pas. Le jour où une catégorie « Sportive » est créée, la
- *                  carte la suit d'elle-même — rien à changer ici.
- * Aucun lien ne pointe vers un modèle inexistant : sans véhicule dans
- * aucune catégorie de la liste, la ligne « Modèles » est masquée et le
- * lien ouvre le catalogue filtré sur la catégorie principale.
+ * CIBLE COMMERCIALE (modèles cités par le brief) :
+ *   · famille    → Kia (Sportage) et Tiguan ;
+ *   · élégance   → Mercedes Classe C ;
+ *   · sensations → BMW M5.
+ *
+ * ⚠ ÉTAT RÉEL DE LA FLOTTE (src/lib/seed.ts) : Kia Sportage, Hyundai Tucson,
+ *   Mercedes Classe C et BMW Série 3 sont présents ; **Tiguan** et **M5** ne
+ *   le sont PAS. Aucun lien ne pointe donc vers un modèle inexistant : chaque
+ *   carte ouvre le CATALOGUE filtré sur la catégorie qui porte ces modèles
+ *   (SUV / Premium). Le jour où Tiguan et M5 rejoignent la flotte, ils
+ *   apparaissent d'eux-mêmes dans le filtre — rien à changer ici.
  */
 const JOURNEY_CARDS = [
-  { key: "family", categories: ["SUV", "4x4", "Monospace"], Icon: Users },
-  { key: "elegance", categories: ["Berline", "Premium", "Luxe"], Icon: Briefcase },
-  { key: "sensations", categories: ["Sportive", "Sport", "Coupé", "Premium"], Icon: Gauge },
+  { key: "family", href: "/vehicules?categorie=SUV", Icon: Users },
+  { key: "elegance", href: "/vehicules?categorie=Premium", Icon: Briefcase },
+  { key: "sensations", href: "/vehicules?categorie=Premium", Icon: Gauge },
 ] as const;
-
-/** Nombre de modèles affichés sur la ligne discrète ; le reste devient « +N ». */
-const JOURNEY_MODELS_MAX = 3;
-
-/** Normalisation tolérante (casse, accents, espaces) pour comparer des libellés venus de la base. */
-function normalizeLabel(value: string): string {
-  return value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
-}
-
-/** « Marque Modèle » nettoyé (la base contient des espaces parasites : « PEUGEOT  », « Tucson   »). */
-function vehicleDisplayName(vehicle: PublicVehicle): string {
-  return `${vehicle.brand} ${vehicle.model}`.replace(/\s+/g, " ").trim();
-}
-
-/**
- * Résout, pour une carte, la catégorie réellement peuplée et la liste de ses
- * modèles distincts. Les véhicules disponibles passent en premier : ce sont
- * ceux que le visiteur pourra réserver tout de suite.
- */
-function resolveJourney(
-  vehicles: PublicVehicle[],
-  categories: readonly string[],
-): { category: string; models: string[] } {
-  for (const wanted of categories) {
-    const target = normalizeLabel(wanted);
-    const matching = vehicles.filter((v) => normalizeLabel(v.category?.name ?? "") === target);
-    if (matching.length === 0) continue;
-    const ordered = [
-      ...matching.filter((v) => v.status === "available"),
-      ...matching.filter((v) => v.status !== "available"),
-    ];
-    const seen = new Set<string>();
-    const models: string[] = [];
-    for (const v of ordered) {
-      const name = vehicleDisplayName(v);
-      const id = normalizeLabel(name);
-      if (!name || seen.has(id)) continue;
-      seen.add(id);
-      models.push(name);
-    }
-    /* Nom de catégorie tel qu'il existe en base (casse réelle) : le filtre
-       `?categorie=` du catalogue compare les libellés exacts. */
-    return { category: matching[0].category?.name ?? wanted, models };
-  }
-  return { category: categories[0], models: [] };
-}
 
 /**
  * Chapitre « Votre voyage, notre passion. »
@@ -228,39 +175,22 @@ export function FamilyJourneys({
         </div>
 
         {/* SÉLECTEUR D'INTENTION — 3 cartes compactes, une colonne en
-            téléphone / trois en desktop. Chaque carte est l'UNIQUE action :
-            un lien vers le catalogue filtré sur la catégorie peuplée
-            (aucun modèle inventé : voir JOURNEY_CARDS / resolveJourney).
-            La ligne « Modèles » est générée depuis la flotte réelle. */}
+            téléphone / trois en desktop. Chaque carte mène au catalogue
+            filtré sur sa catégorie (aucun modèle inventé : voir
+            JOURNEY_CARDS). Le bouton doré, lui, défile vers la roue de
+            véhicules de la section suivante (#showroom). */}
         <ul className="family-picker">
-          {JOURNEY_CARDS.map(({ key, categories, Icon }) => {
+          {JOURNEY_CARDS.map(({ key, href, Icon }) => {
             const card = t.home.journeyCards[key];
-            const { category, models } = resolveJourney(liveVehicles, categories);
-            const href = `/vehicules?categorie=${encodeURIComponent(category)}`;
-            const shown = models.slice(0, JOURNEY_MODELS_MAX).join(" · ");
-            const rest = models.length - JOURNEY_MODELS_MAX;
-            const modelsLine = models.length
-              ? fill(t.home.journeyModels, {
-                  models: rest > 0 ? `${shown} ${fill(t.home.journeyModelsMore, { count: rest })}` : shown,
-                })
-              : null;
-            const ariaLabel = [fill(t.home.journeyCardAria, { title: card.title, text: card.text }), modelsLine]
-              .filter(Boolean)
-              .join(" ");
             return (
               <li key={key} className="family-picker__cell">
-                <Link href={href} className="family-picker__card" aria-label={ariaLabel}>
+                <Link href={href} className="family-picker__card">
                   <span className="family-picker__icon" aria-hidden="true">
-                    <Icon size={16} strokeWidth={1.8} />
+                    <Icon size={20} strokeWidth={1.8} />
                   </span>
                   <span className="family-picker__body">
                     <span className="family-picker__title">{card.title}</span>
                     <span className="family-picker__text">{card.text}</span>
-                    {modelsLine ? (
-                      <span className="family-picker__models" title={models.join(" · ")}>
-                        {modelsLine}
-                      </span>
-                    ) : null}
                   </span>
                   <ArrowRight
                     className="family-picker__arrow rtl-flip"
@@ -273,6 +203,12 @@ export function FamilyJourneys({
             );
           })}
         </ul>
+        <p className="family-picker__cta">
+          <Link href="#showroom" className="btn-primary family-picker__button">
+            {t.home.journeyCta}
+            <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
+          </Link>
+        </p>
 
         {/* SOUS-EN-TÊTE « Bientôt de retour » — EN-TÊTE REWORK :
             eyebrow filet rouge-or (même Eyebrow que le catalogue « 7 VÉHICULES · DÈS 300 MAD / JOUR »),
