@@ -19,12 +19,12 @@ export default function NotFound() {
           <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
         </p>
         <p
-          className="mt-6 font-display text-[4.5rem] font-normal leading-none tracking-display text-white/90 tnum sm:text-[5.5rem]"
+          className="mt-6 font-display text-[4.5rem] font-semibold leading-none tracking-display text-white/90 tnum sm:text-[5.5rem]"
           aria-hidden="true"
         >
           404
         </p>
-        <h1 className="mt-4 font-heading text-page-title font-medium tracking-heading text-white">
+        <h1 className="mt-4 font-heading text-page-title font-semibold tracking-heading text-white">
           {t.notFound.title}
         </h1>
         <p className="mt-3 text-[14.5px] leading-7 text-muted-on-dark">

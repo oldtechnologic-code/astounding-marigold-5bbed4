@@ -43,16 +43,22 @@
 @theme {
   /* --- Typographie --- */
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Système typographique automobile — trois rôles, trois familles :
-     · display (Anton) : titres d'affichage, titres de page, bannières ;
-     · heading (Barlow Condensed) : titres de section, noms de véhicules,
-       chiffres mis en avant, labels compacts ;
+  /* Système typographique automobile — DEUX familles :
+     · heading (Barlow Condensed) : TOUS les titres — H1, H2, titres de page,
+       noms de véhicules, chiffres mis en avant, labels compacts. Deux
+       graisses seulement sont chargées : 500 (titres) et 600 (H1) ;
      · sans (Inter) : texte, navigation, formulaires, prix, boutons, statuts.
-     Anton et Barlow Condensed sont auto-hébergées par next/font (layout.tsx),
-     avec polices de repli à métriques ajustées (pas de décalage au chargement). */
-  --font-display: var(--font-anton), "Anton", Impact, "Arial Narrow", sans-serif;
+     `display` et `hero` pointent désormais sur Barlow Condensed : une seule
+     famille de titrage, aucun troisième registre. Auto-hébergée par
+     next/font (layout.tsx), avec police de repli à métriques ajustées. */
   --font-heading: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
-  --font-hero: var(--font-display);
+  --font-display: var(--font-heading);
+  --font-hero: var(--font-heading);
+  /* Titres : une seule graisse, un seul interlignage, aucun crénage. */
+  --title-weight: 500;
+  --title-weight-hero: 600;
+  --title-leading: 1.04;
+  --title-tracking: 0;
 
   /* Échelle fluide (mobile 390 px → desktop) */
   --text-display: clamp(2.25rem, 0.9rem + 5.6vw, 5rem);        /* 36 → 80 px */
@@ -66,13 +72,13 @@
      1024 px, `--text-display` est déjà plus grand : `max()` le conserve. */
   --text-display-hero: max(var(--text-display), calc(var(--h2-size) * 1.28));
   --text-page-title: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);     /* 28 → 48 px */
-  --text-page-title--line-height: 1.02;
+  --text-page-title--line-height: 1.04;
   --text-section: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);         /* 24 → 32 px */
   --text-section--line-height: 1.08;
   --text-vehicle: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);     /* 20 → 28 px */
   --text-vehicle--line-height: 1.1;
-  --tracking-display: -0.01em;
-  --tracking-heading: -0.01em;
+  --tracking-display: 0;
+  --tracking-heading: 0;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque : un seul rouge de référence --- */
@@ -295,6 +301,13 @@
   --text-muted-on-light: rgba(10, 10, 10, 0.62);
   --title-on-dark: #fff;
   --text-muted-on-dark: rgba(255, 255, 255, 0.70);
+  /* --- Pastilles de caractéristiques (identiques partout) ---
+     Repos : gris #F0F0F0, texte encre 70 % (rendu #4F4F4F, 7,1:1 → AA).
+     Active : encre pleine, texte blanc (19,1:1). Aucune ombre. */
+  --chip-bg: #F0F0F0;
+  --chip-ink: color-mix(in srgb, var(--title-on-light) 70%, transparent);
+  --chip-active-bg: var(--color-ink);
+  --chip-active-ink: #fff;
   /* Courbe de mouvement partagée : une seule signature temporelle pour
      tous les gestes fins (cartes, liserés, médailles). Sortie douce,
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
@@ -482,15 +495,16 @@
     letter-spacing: 0 !important;
   }
 
-  /* Pas de graisse synthétique : Anton n'existe qu'en 400. */
+  /* Pas de graisse synthétique : seules les graisses réellement chargées
+     (Barlow Condensed 500 / 600) doivent être rendues. */
   html {
     font-synthesis-weight: none;
   }
 
   h1, h2, h3, h4 {
     font-family: var(--font-heading);
-    font-weight: 500;
-    letter-spacing: var(--tracking-heading);
+    font-weight: var(--title-weight);
+    letter-spacing: var(--title-tracking);
     text-wrap: balance;
   }
 
@@ -1103,9 +1117,9 @@
   .vcard__name {
     font-family: var(--font-heading);
     font-size: 20px;
-    font-weight: 500;
-    line-height: 1.2;
-    letter-spacing: var(--tracking-heading);
+    font-weight: var(--title-weight);
+    line-height: var(--title-leading);
+    letter-spacing: var(--title-tracking);
     color: #ffffff;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   }
@@ -1149,18 +1163,22 @@
     text-transform: uppercase;
     color: var(--vcard-muted);
   }
+  /* Valeur du prix : condensée 500, encre pleine. Le libellé qui suit
+     (« / jour ») est en Inter 14 px, encre 62 % — jamais dans la famille
+     de titrage. */
   .vcard__price {
     font-family: var(--font-heading);
     font-size: var(--fs-24);
     font-weight: 500;
     line-height: 1;
-    letter-spacing: var(--tracking-heading);
-    color: var(--color-ink);
+    letter-spacing: var(--title-tracking);
+    color: var(--title-on-light);
   }
   .vcard__per {
+    font-family: var(--font-sans);
     font-size: var(--fs-14);
-    font-weight: 500;
-    color: var(--vcard-muted);
+    font-weight: 400;
+    color: var(--text-muted-on-light);
   }
   .vcard__total {
     font-size: var(--fs-12);
@@ -1436,12 +1454,15 @@
      ------------------------------------------------------------ */
   /* Titre blanc uni sur photographie (aucun or ni rouge en texte de titre). */
   .sig-title {
+    /* Lockup de signature : il garde son crénage propre (--sig-track),
+       ce n'est pas un titre de section. Graisse et interlignage suivent
+       toutefois les jetons de titres. */
     --sig-track: -0.026em;
     max-width: 40ch;
     font-family: var(--font-heading);
-    font-weight: 500;
+    font-weight: var(--title-weight, 500);
     font-size: 1.4rem;
-    line-height: 1.12;
+    line-height: var(--title-leading, 1.04);
     letter-spacing: var(--sig-track);
     color: var(--title-on-dark);
     text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
@@ -1851,27 +1872,19 @@
      se lise d'un coup d'œil. Aucun titre de section ne dépasse 2,2 rem.
      ------------------------------------------------------------ */
   /* Titre de section (H2) — UN SEUL style sur tout le site :
-     police condensée du H1 (Anton via --font-hero, Tajawal en arabe),
-     graisse 400 (700 en RTL), échelle unifiée `--h2-size` (36 → 44 px en
-     mobile, 54,7 → 64 px dès 1024), interlignage 1, crénage -0.01em,
-     couleur --title-on-light (#0A0A0A) sur fond clair et
-     --title-on-dark (#fff) sur fond noir. */
+     Barlow Condensed via --font-hero (Tajawal en arabe), graisse 500
+     (700 en RTL, la arabe a besoin de plus de corps), échelle unifiée
+     `--h2-size` (36 → 44 px en mobile, 54,7 → 64 px dès 1024),
+     interlignage 1,04, crénage 0, couleur --title-on-light (#0A0A0A) sur
+     fond clair et --title-on-dark (#fff) sur fond noir. */
   .arc-section-title {
     font-family: var(--font-hero);
-    font-weight: 400;
+    font-weight: var(--title-weight);
     font-size: var(--h2-size);
-    line-height: 1;
-    letter-spacing: -0.01em;
+    line-height: var(--title-leading);
+    letter-spacing: var(--title-tracking);
     text-wrap: balance;
     color: var(--title-on-light);
-  }
-  /* Sous 1024 px, les H2 passent sur deux lignes : interlignage resserré
-     à 0,95 pour que les deux lignes se lisent comme un seul bloc. Dès
-     1024 px, tous les titres tiennent sur une ligne (vérifié) → 1. */
-  @media (max-width: 1023.98px) {
-    .arc-section-title {
-      line-height: 0.95;
-    }
   }
   /* EXCEPTION UNIQUE, documentée : le seul H2 de plus de 50 caractères
      (« Une voiture. Une destination. Nous préparons le reste. ») garde
@@ -1899,10 +1912,10 @@
      blanc, encre franche : le titre EST la décoration. */
   .arc-title-jumbo {
     font-family: var(--font-heading);
-    font-weight: 500;
+    font-weight: var(--title-weight);
     font-size: 2.45rem; /* 39,2 px — mobile */
-    line-height: 1.02;
-    letter-spacing: var(--tracking-heading);
+    line-height: var(--title-leading);
+    letter-spacing: var(--title-tracking);
     text-wrap: balance;
     color: var(--color-foreground);
   }
@@ -1916,10 +1929,14 @@
      négative supplémentaire suffit à faire « tenir » le mot. */
   .arc-block-title {
     font-family: var(--font-heading);
-    font-weight: 500;
+    font-weight: var(--title-weight);
     font-size: 1rem;
-    line-height: 1.35;
-    letter-spacing: var(--tracking-heading);
+    /* Exception assumée à `--title-leading: 1.04` : ces titres de bloc
+       vivent entre 14 et 17 px et se replient souvent sur deux lignes —
+       1,25 garde les lignes détachées. Crénage et graisse suivent la
+       règle générale. */
+    line-height: 1.25;
+    letter-spacing: var(--title-tracking);
   }
   /* Chapeau de section : la phrase qui suit un titre et empêche la zone
      de paraître vide. Interlettre neutre, mesure bornée à 36ch centrée. */
@@ -3045,7 +3062,7 @@
   }
   [dir="rtl"] .vcard__per {
     font-size: var(--fs-14);
-    font-weight: 500;
+    font-weight: 400;
   }
   [dir="rtl"] .vcard__total {
     font-size: 12.5px;
@@ -4106,6 +4123,10 @@
 .arc-options--priorite {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+/* Pastille de caractéristique — UN style, partagé par les facettes de la
+   flotte et le configurateur : fond gris #F0F0F0, texte encre 70 %, aucun
+   relief (les ombres sont bannies). L'état actif est encre pleine, texte
+   blanc ; la coche suit la couleur du texte. */
 .arc-option {
   position: relative;
   display: flex;
@@ -4115,26 +4136,23 @@
   min-height: 44px;
   padding: 0.45rem 0.55rem;
   border-radius: var(--radius-field);
-  border: 1px solid rgba(43, 37, 39, 0.14);
-  background-color: #ffffff;
-  color: #3c3538;
+  border: 1px solid var(--chip-bg);
+  background-color: var(--chip-bg);
+  color: var(--chip-ink);
   font: 500 12px/1.2 var(--font-sans, inherit);
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
   text-align: start;
   cursor: pointer;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 1px 2px rgba(26, 20, 22, 0.045);
+  box-shadow: none;
   transition:
     border-color 0.18s ease,
     background-color 0.18s ease,
     color 0.18s ease,
-    box-shadow 0.2s ease,
     transform 0.12s ease;
 }
 .arc-option__icon {
   flex: none;
-  color: var(--color-foreground-faint);
+  color: var(--chip-ink);
   transition: color 0.18s ease;
 }
 .arc-option__label {
@@ -4158,16 +4176,15 @@
   }
 }
 .arc-option.is-selected {
-  border-color: rgba(10, 10, 10, 0.55);
-  background-color: var(--brand-red-soft);
-  color: var(--color-ink);
+  border-color: var(--chip-active-bg);
+  background-color: var(--chip-active-bg);
+  color: var(--chip-active-ink);
   font-weight: 500;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    0 4px 12px -8px rgba(10, 10, 10, 0.45);
+  box-shadow: none;
 }
-.arc-option.is-selected .arc-option__icon {
-  color: var(--color-ink);
+.arc-option.is-selected .arc-option__icon,
+.arc-option.is-selected .arc-option__check {
+  color: var(--chip-active-ink);
 }
 .arc-option.is-selected .arc-option__check {
   opacity: 1;
@@ -4175,15 +4192,17 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-option:hover {
-    border-color: rgba(10, 10, 10, 0.32);
-    background-color: #fffdfa;
-    color: #211b1e;
+    border-color: color-mix(in srgb, var(--title-on-light) 28%, transparent);
+    background-color: color-mix(in srgb, var(--chip-bg) 82%, #fff);
+    color: var(--title-on-light);
   }
   .arc-option:hover .arc-option__icon {
-    color: var(--color-ink);
+    color: var(--title-on-light);
   }
   .arc-option.is-selected:hover {
-    background-color: color-mix(in srgb, var(--brand-red) 12%, #ffffff);
+    background-color: var(--color-ink-hover);
+    border-color: var(--color-ink-hover);
+    color: var(--chip-active-ink);
   }
 }
 .arc-option:active {
@@ -4206,9 +4225,9 @@
   letter-spacing: 0;
   min-height: 48px;
   border-radius: var(--radius-field);
-  border-color: var(--color-border);
-  background-color: #ffffff;
-  color: #0b0b0f;
+  border-color: var(--chip-bg);
+  background-color: var(--chip-bg);
+  color: var(--chip-ink);
   box-shadow: none;
   transition:
     border-color 0.18s ease,
@@ -4217,7 +4236,7 @@
     transform 150ms var(--ease-soft);
 }
 .arc-config__groups .arc-option__icon {
-  color: #6b6b73;
+  color: var(--chip-ink);
 }
 .arc-config__groups .arc-option.is-selected {
   border-color: var(--color-ink);
@@ -4262,12 +4281,12 @@
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-config__groups .arc-option:hover {
-    border-color: rgba(11, 11, 15, 0.26);
-    background-color: #ffffff;
-    color: #0b0b0f;
+    border-color: color-mix(in srgb, var(--title-on-light) 28%, transparent);
+    background-color: color-mix(in srgb, var(--chip-bg) 82%, #fff);
+    color: var(--title-on-light);
   }
   .arc-config__groups .arc-option:hover .arc-option__icon {
-    color: #0b0b0f;
+    color: var(--title-on-light);
   }
   .arc-config__groups .arc-option.is-selected:hover {
     border-color: var(--color-ink-hover);
@@ -4820,6 +4839,8 @@
   gap: 0.4rem;
   margin-top: 0.7rem;
 }
+/* Pastille de critère RETENU (au-dessus de la flotte) : c'est l'état
+   actif de la famille « caractéristiques » — encre pleine, texte blanc. */
 .arc-chip {
   display: inline-flex;
   align-items: center;
@@ -4827,11 +4848,11 @@
   min-height: 34px;
   padding: 0.3rem 0.45rem 0.3rem 0.7rem;
   border-radius: var(--radius-pill);
-  border: 1px solid rgba(10, 10, 10, 0.22);
-  background: var(--brand-red-soft);
-  color: var(--color-ink);
+  border: 1px solid var(--chip-active-bg);
+  background: var(--chip-active-bg);
+  color: var(--chip-active-ink);
   font: 500 var(--fs-12)/1 var(--font-sans, inherit);
-  letter-spacing: -0.005em;
+  letter-spacing: 0;
   cursor: pointer;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
@@ -4842,16 +4863,16 @@
   height: 18px;
   flex: none;
   border-radius: 999px;
-  background: rgba(10, 10, 10, 0.1);
+  background: rgba(255, 255, 255, 0.18);
   transition: background-color 0.18s ease;
 }
 @media (hover: hover) and (pointer: fine) {
   .arc-chip:hover {
-    border-color: rgba(10, 10, 10, 0.45);
-    background: color-mix(in srgb, var(--brand-red) 12%, #ffffff);
+    border-color: var(--color-ink-hover);
+    background: var(--color-ink-hover);
   }
   .arc-chip:hover .arc-chip__x {
-    background: rgba(10, 10, 10, 0.18);
+    background: rgba(255, 255, 255, 0.28);
   }
 }
 .arc-chip:focus-visible {
@@ -5327,9 +5348,9 @@
   margin: 12px 0 0;
   font-family: var(--font-hero);
   font-size: var(--fs-h2);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: var(--tracking-display);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   color: var(--title-on-dark);
 }
 
@@ -5755,8 +5776,8 @@ textarea.pro-field {
 .atouts-card__title {
   font-family: var(--font-heading);
   font-size: 22px;
-  font-weight: 500;
-  line-height: 1.2;
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
   /* Passage du <span> au <h3> : neutralise les règles
      globales h3 (crénage, balance) pour garder le rendu
      inchangé — apparence préservée au pixel. */
@@ -5834,8 +5855,9 @@ textarea.pro-field {
   color: #ffffff;
   font-family: var(--font-heading);
   font-size: 22px;
-  font-weight: 500;
-  line-height: 1.25;
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
   text-align: start;
 }
 @media (min-width: 900px) {
@@ -5894,8 +5916,9 @@ textarea.pro-field {
     max-width: calc(100% - 32px);
     color: #ffffff;
     font-size: 22px;
-    font-weight: 500;
-    line-height: 1.2;
+    font-weight: var(--title-weight, 500);
+    line-height: var(--title-leading, 1.04);
+    letter-spacing: var(--title-tracking, 0);
     text-align: start;
   }
 }

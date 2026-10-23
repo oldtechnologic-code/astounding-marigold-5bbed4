@@ -90,7 +90,8 @@ p {
   object-fit: cover;
 }
 .vcard__name {
-  letter-spacing: -0.02em;
+  /* Crénage 0 : les titres n'en portent plus (jeton --title-tracking). */
+  letter-spacing: var(--title-tracking, 0);
 }
 /* Le prix « à partir de » devient le point focal de la carte. */
 .vcard__price {

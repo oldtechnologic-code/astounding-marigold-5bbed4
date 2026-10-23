@@ -32,7 +32,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
           <span className="h-px w-7 shrink-0 bg-gold/60" aria-hidden="true" />
           {t.booking.eyebrow}
         </p>
-        <h1 className="font-display text-page-title font-normal tracking-display text-balance text-white">
+        <h1 className="font-display text-page-title font-semibold tracking-display text-balance text-white">
           {t.booking.title} · {vehicle.brand} {vehicle.model}
         </h1>
         {/* Sous-titre supprimé — infos déjà dans carte compacte */}
