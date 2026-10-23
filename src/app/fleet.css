@@ -361,7 +361,7 @@
   font-weight: 500;
   line-height: 1.3;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-tracking, 0.08em);
 }
 [dir="rtl"] .fleet-card__cat {
   text-transform: none;

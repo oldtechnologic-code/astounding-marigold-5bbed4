@@ -142,9 +142,10 @@
   color: var(--title-on-dark);
   font-family: var(--font-heading);
   font-size: 14px;
+  /* Étiquette code : petite étiquette condensée → 600, crénage unique. */
   font-weight: 600;
   line-height: 1.15;
-  letter-spacing: 0.08em;
+  letter-spacing: var(--label-tracking, 0.08em);
   white-space: nowrap;
 }
 /* Nom de l'aéroport, bas gauche, condensée blanche.
@@ -250,9 +251,10 @@
   padding-inline: 2px;
   background: var(--arrivee-bg);
   color: var(--color-ink);
-  font-family: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", sans-serif;
+  /* Numéro d'étape : famille de titrage, graisse 500 (comme les titres). */
+  font-family: var(--font-heading);
   font-size: 23px;
-  font-weight: 600;
+  font-weight: var(--title-weight, 500);
   line-height: 1;
   text-align: center;
 }

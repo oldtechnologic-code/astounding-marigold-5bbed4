@@ -114,9 +114,11 @@
 }
 
 .stepflow__num {
-  font-family: var(--font-sans);
+  /* Numéro d'étape : famille de titrage, graisse 500 (même registre que
+     les titres et les numéros 01-03 de l'accueil aéroport). */
+  font-family: var(--font-heading);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: var(--title-weight, 500);
   line-height: 1;
   font-variant-numeric: tabular-nums;
   color: var(--step-todo-ink);

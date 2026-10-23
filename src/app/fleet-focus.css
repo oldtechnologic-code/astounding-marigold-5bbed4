@@ -251,9 +251,10 @@
 .fleet-slide__brand {
   flex: none;
   font-size: 12px;
-  font-weight: 500;
+  /* Petite étiquette condensée : 600 + crénage unique des étiquettes. */
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--label-tracking, 0.08em);
   text-transform: uppercase;
   color: #646462;
   white-space: nowrap;

@@ -54,15 +54,20 @@
   --font-heading: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
   --font-display: var(--font-heading);
   --font-hero: var(--font-heading);
-  /* Titres : une seule graisse, un seul interlignage, aucun crénage. */
+  /* Titres : une seule graisse, un seul interlignage, aucun crénage.
+     `--title-leading` ne descend JAMAIS sous 1 : les accents des capitales
+     accentuées (É, Ô, À) ne doivent jamais toucher la ligne au-dessus.
+     `--label-tracking` est le crénage UNIQUE des petites étiquettes
+     condensées (marque, code, « à partir de ») : 0,08em, ni plus ni moins. */
   --title-weight: 500;
   --title-weight-hero: 600;
   --title-leading: 1.04;
   --title-tracking: 0;
+  --label-tracking: 0.08em;
 
   /* Échelle fluide (mobile 390 px → desktop) */
   --text-display: clamp(2.25rem, 0.9rem + 5.6vw, 5rem);        /* 36 → 80 px */
-  --text-display--line-height: 0.98;
+  --text-display--line-height: var(--title-leading); /* 1.04 — jamais sous 1 */
   /* H2 DE SECTION — définie UNE seule fois (palier desktop plus bas, dans
      le bloc `:root` de `@media (min-width: 1024px)`).
      Mobile : clamp(2.25rem, 10vw, 2.75rem) → 36 px à 360 px, 44 px max. */
@@ -74,9 +79,9 @@
   --text-page-title: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);     /* 28 → 48 px */
   --text-page-title--line-height: 1.04;
   --text-section: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);         /* 24 → 32 px */
-  --text-section--line-height: 1.08;
+  --text-section--line-height: var(--title-leading);           /* 1.04 — mêmes règles que les titres */
   --text-vehicle: clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem);     /* 20 → 28 px */
-  --text-vehicle--line-height: 1.1;
+  --text-vehicle--line-height: var(--title-leading);           /* 1.04 — idem */
   --tracking-display: 0;
   --tracking-heading: 0;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
@@ -1156,10 +1161,12 @@
   }
   /* Bloc prix. */
   .vcard__from {
+    /* Petite étiquette (« À PARTIR DE ») : un seul crénage pour toutes
+       les étiquettes du site, 0,08em. */
     font-size: var(--fs-12);
     font-weight: 500;
     line-height: 1.2;
-    letter-spacing: 2px;
+    letter-spacing: var(--label-tracking, 0.08em);
     text-transform: uppercase;
     color: var(--vcard-muted);
   }
