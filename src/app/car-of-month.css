@@ -242,7 +242,11 @@
   border-color: rgba(255, 255, 255, 0.92);
   color: var(--color-ink);
 }
-.vdm-pill:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
+.vdm-pill:focus-visible {
+  /* Pastille posée sur la photo : anneau blanc du système, 2 px / 2 px. */
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
+}
 
 /* ---------- Nom en superposition, en bas À GAUCHE — au-dessus de la
    ligne des libellés, et hors de portée du trait oblique (qui s'estompe
