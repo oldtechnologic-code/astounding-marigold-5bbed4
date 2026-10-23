@@ -377,13 +377,16 @@
   .fleet-progress { display: none; }
 }
 /* ---------- « Découvrir nos véhicules » : 24 px sous le carrousel ----------
-   (premium-v2.css pose 16 px ; cette règle, chargée après, gagne.) */
+   (premium-v2.css pose 16 px en haut et 40 px en bas ; cette règle, plus
+   spécifique et chargée après, gagne à tous les paliers.)
+   PAS de marge basse : les 40 px historiques n'existaient que parce que la
+   « Voiture du mois » (padding haut nul) suivait directement. Depuis
+   l'inversion « Notre sélection » → « Arrivée aéroport », c'est une section
+   PLEINEMENT rembourrée qui suit : cette marge s'ajouterait à son padding et
+   créerait un double espace. L'écart entre les deux sections vient donc
+   uniquement de leurs paddings (16 + 56 px à 360, 80 + 64 px à 768,
+   96 + 80 px à 1280) — voir l'ordre des sections dans page.tsx. */
 .fleet-section .fleet-section__all-cta { margin-block: 24px 0; }
-@media (min-width: 640px) {
-  /* 40 px en bas : la section « Voiture du mois » suit directement, le
-     flux doit rester continu (sa marge haute est nulle). */
-  .fleet-section .fleet-section__all-cta { margin-block: 24px 40px; }
-}
 
 /* ---------- Bloc d'infos — CONSERVÉ pour la « Voiture du mois » ----------
    Le carrousel ne rend PLUS ce bloc (prix et bouton vivent désormais
