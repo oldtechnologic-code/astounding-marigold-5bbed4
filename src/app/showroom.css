@@ -6,7 +6,13 @@
 .showroom {
   --sr-panel-w: 160px;
   --sr-panel-h: 210px;
-  --sr-stage-h: 440px;
+  /* Hauteur de scène = carte + un peu d'air au-dessus + la place des
+     contrôles sous l'axe. Aucune zone vide sous les panneaux. */
+  --sr-stage-top: 20px;
+  --sr-stage-under: 128px;
+  --sr-stage-h: calc(var(--sr-panel-h) + var(--sr-stage-top) + var(--sr-stage-under));
+  /* Position de l'axe de la roue, mesurée depuis le haut de la scène. */
+  --sr-axis: calc(var(--sr-stage-top) + var(--sr-panel-h));
   --sr-btn: 52px;
   --sr-ease: cubic-bezier(0.35, 0.7, 0.2, 1);
   position: relative;
@@ -21,7 +27,6 @@
   .showroom {
     --sr-panel-w: 220px;
     --sr-panel-h: 290px;
-    --sr-stage-h: 560px;
     --sr-btn: 56px;
   }
 }
@@ -35,7 +40,8 @@
   height: var(--sr-stage-h);
   margin-top: 28px;
   perspective: 900px;
-  perspective-origin: 50% 50%;
+  /* Point de fuite sur l'axe de la roue, pas au milieu de la boîte. */
+  perspective-origin: 50% var(--sr-axis);
   /* Swipe horizontal, sans bloquer le scroll vertical ni le zoom natifs. */
   touch-action: pan-y pinch-zoom;
   border-radius: var(--radius-card);
@@ -50,7 +56,7 @@
 .showroom__wheel {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: var(--sr-axis);
   width: 0;
   height: 0;
   transform-style: preserve-3d;
@@ -67,8 +73,10 @@
   opacity: var(--sr-op, 1);
   border-radius: 14px;
   overflow: hidden;
-  /* Visible : le panneau retourné apparaît à l'envers, comme un reflet. */
-  backface-visibility: visible;
+  /* Face arrière JAMAIS visible : au-delà de 90°, le panneau disparaît
+     au lieu de se retourner (aucun texte en miroir à l'écran). */
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
   pointer-events: none;
   user-select: none;
   will-change: transform;
@@ -141,7 +149,7 @@
 .showroom__shadow {
   position: absolute;
   left: 50%;
-  top: calc(50% + var(--sr-panel-h) - 6px);
+  top: calc(var(--sr-axis) - 6px);
   width: 260px;
   height: 28px;
   margin-left: -130px;
@@ -179,13 +187,13 @@
   height: 20px;
 }
 .showroom__btn--up {
-  top: calc(50% - 12px - var(--sr-btn));
+  top: calc(var(--sr-axis) - 12px - var(--sr-btn));
 }
 .showroom__btn--down {
-  top: calc(50% + 12px);
+  top: calc(var(--sr-axis) + 12px);
 }
 .showroom__btn--autoplay {
-  top: calc(50% + 24px + var(--sr-btn));
+  top: calc(var(--sr-axis) + 24px + var(--sr-btn));
   margin-inline-start: calc((var(--sr-btn) - 44px) / 2);
   width: 44px;
   height: 44px;
@@ -219,10 +227,11 @@
   outline-offset: 2px;
 }
 
-/* Détails du véhicule actif, sous la roue. */
+/* Détails du véhicule actif, JUSTE sous la roue : plus de hauteur
+   réservée à vide entre la carte et ses informations. */
 .showroom__details {
-  margin-top: clamp(4px, 1.5vw, 16px);
-  min-height: 150px; /* hauteur réservée : aucun décalage au changement */
+  margin-top: 12px;
+  min-height: 0;
   text-align: start;
 }
 .showroom__details-inner[data-animate] {

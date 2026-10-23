@@ -79,7 +79,10 @@ export function AirportHomeSection({
             {/* Segmented control RBA / CMN — change l'image, pas l'URL. */}
             <div className="airport-seg" role="group" aria-label={copy.eyebrow}>
               {AIRPORTS.map((item) => {
-                const itemName = copy.names[item.id].short;
+                /* `tab` est le libellé le plus court de la source
+                   (« Casablanca », « الرباط-سلا ») : c'est lui qui tient
+                   dans un segment, jamais `short` (« Casablanca · Mohammed V »). */
+                const itemName = copy.names[item.id].tab;
                 const active = item.id === airport.id;
                 return (
                   <button
@@ -98,11 +101,10 @@ export function AirportHomeSection({
               })}
             </div>
 
+            {/* Le nom et le code sont déjà portés par le contrôle
+                segmenté : la légende ne garde que la phrase d'accueil
+                (aucun doublon sur la photo). */}
             <div className="airport-shot__caption">
-              <p className="airport-shot__code" dir="ltr">
-                {airport.code}
-              </p>
-              <p className="airport-shot__name">{name}</p>
               <p className="airport-shot__meeting">{copy.meeting}</p>
             </div>
 
