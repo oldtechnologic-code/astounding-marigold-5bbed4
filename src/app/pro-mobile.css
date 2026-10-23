@@ -19,8 +19,8 @@
   --pro-surface-2: #1f1f21;
   --pro-border: #2a2a2d;
   --pro-field-border: #2f2f33;
-  --pro-text: #ffffff;
-  --pro-muted: #a8a8ae;
+  --pro-text: var(--title-on-dark);
+  --pro-muted: var(--text-muted-on-dark);
   --pro-placeholder: #8a8a90;
   --pro-gold: var(--btn-gold-from);
   --pro-red: var(--brand-red);
@@ -35,11 +35,11 @@
    ------------------------------------------------------------ */
 .pro-form-title {
   margin: 0;
-  font-family: var(--font-heading);
-  font-size: 2.125rem; /* 34 px */
-  font-weight: 500;
+  font-family: var(--font-hero);
+  font-size: var(--fs-h2);
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: var(--tracking-heading);
+  letter-spacing: var(--tracking-display);
   text-wrap: balance;
 }
 
@@ -287,18 +287,18 @@
 
   .pro-section__title {
     margin-block-start: 0.5rem;
-    font-size: 2.5rem; /* 40 px */
-    line-height: 1;
+    font-size: var(--fs-h2);
+    line-height: 1.05;
     text-wrap: balance;
     hyphens: manual;
   }
 
-  /* Sous-titre : une seule ligne (le texte complet reste dans le DOM). */
+  /* Sous-titre sur fond noir : 70 % blanc via --text-muted-on-dark. */
   .pro-section__lede {
     margin-block-start: 0.5rem;
     font-size: 0.8125rem; /* 13 px */
     line-height: 1.45;
-    color: rgba(255, 255, 255, 0.82);
+    color: var(--text-muted-on-dark);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -485,12 +485,12 @@
 }
 
 .pro-quote__cta:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   );
   background-image: linear-gradient(
     180deg,

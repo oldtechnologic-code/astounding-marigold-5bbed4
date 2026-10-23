@@ -384,7 +384,7 @@ footer a:hover { color: var(--color-ink); }
 /* Slide 3 only: match the established red-and-ink treatment — texte de
    l'eyebrow en blanc (comme les autres eyebrows sur photo), seul le petit
    trait garde le rouge de signature (traitement standard des Eyebrow). */
-.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: rgba(255, 255, 255, 0.9); }
+.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: var(--title-on-dark); }
 .hero-slide--3::before,
 .hero-slide--3::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -406,7 +406,7 @@ footer a:hover { color: var(--color-ink); }
 }
 .hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: normal; }
 .hero-cs__title > span { display: block; }
-.hero-cs__accent { color: var(--brand-red); }
+.hero-cs__accent { color: var(--title-on-dark); }
 /* Desktop : la bande des voitures (37–57 % de la photo) occupe le centre
    du héros → kicker + titre remontés sous l'en-tête, texte + boutons
    descendus juste au-dessus de la carte de réservation (--overlap 68 px). */
@@ -443,12 +443,12 @@ footer a:hover { color: var(--color-ink); }
   }
 }
 .hero-cs__cta:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   );
   background-image: linear-gradient(
     180deg,
@@ -518,12 +518,12 @@ footer a:hover { color: var(--color-ink); }
   }
 }
 .hero-slider__cta.btn-primary:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   );
   background-image: linear-gradient(
     180deg,
@@ -637,8 +637,8 @@ footer a:hover { color: var(--color-ink); }
   /* La tuile porte 45 % d'opacité : le rapport rend --zl-opacity lisible
      comme l'opacité FINALE du trait (.45 par défaut → facteur 1). */
   opacity: calc(var(--zl-opacity) / 0.45);
-  -webkit-mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), #000 90%);
-  mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), #000 90%);
+  -webkit-mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), rgba(0, 0, 0, 1) 90%);
+  mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), rgba(0, 0, 0, 1) 90%);
   -webkit-mask-size: 80px 80px, 100% 100%;
   mask-size: 80px 80px, 100% 100%;
   /* Ancre le pavage sur le bord opposé au titre : l'étoile la plus proche
@@ -665,8 +665,8 @@ footer a:hover { color: var(--color-ink); }
 [dir="rtl"] .booking-card__header::before {
   /* Même géométrie, vue en miroir : fondu vers la droite, pavage ancré à
      gauche, donc la symétrie est exacte. */
-  -webkit-mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), #000 90%);
-  mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), #000 90%);
+  -webkit-mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), rgba(0, 0, 0, 1) 90%);
+  mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), rgba(0, 0, 0, 1) 90%);
   -webkit-mask-position: 0 50%, 0 0;
   mask-position: 0 50%, 0 0;
 }

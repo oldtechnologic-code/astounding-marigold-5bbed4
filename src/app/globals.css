@@ -176,9 +176,9 @@
   --color-destructive: #b3121f;
 
   /* --- Sémantique sombre (en-tête et bannières) --- */
-  --color-on-night: #fafafa;
-  --color-on-night-soft: var(--text-muted-on-dark);   /* gris de référence sombre (6,69:1 sur encre) */
-  --color-on-night-faint: var(--text-muted-on-dark);  /* même gris de référence — un seul gris par registre */
+  --color-on-night: var(--title-on-dark);
+  --color-on-night-soft: var(--text-muted-on-dark);   /* blanc 70 % sur encre */
+  --color-on-night-faint: var(--text-muted-on-dark);  /* même registre secondaire sombre */
   --color-hairline: rgba(255, 255, 255, 0.09);
   --color-hairline-strong: rgba(255, 255, 255, 0.16);
   /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
@@ -282,18 +282,11 @@
 }
 
 :root {
-  /* --- Textes secondaires — les deux gris de référence du site ---
-     TOUT texte gris (sous-titres, descriptions, libellés, mentions,
-     cartes de la flotte, pied de page…) passe par l'une de ces deux
-     variables, selon le fond : clair → #646462 (5,93:1 sur blanc,
-     5,16:1 sur #efefef), sombre → #969696 (6,69:1 sur encre, 5,86:1
-     sur charcoal). Les jetons @theme foreground-soft/faint,
-     muted-foreground et on-night-soft/faint y pointent : ne jamais
-     écrire un gris de texte en dur dans un composant. Exceptions
-     assumées : placeholders et états désactivés (plus clairs — voir
-     --color-placeholder / --color-disabled) et textes sur photo. */
-  --text-muted-on-light: #646462;
-  --text-muted-on-dark: #969696;
+  /* --- Tokens centralisés des titres et sous-titres (accueil & site) --- */
+  --title-on-light: #0A0A0A;
+  --text-muted-on-light: rgba(10, 10, 10, 0.62);
+  --title-on-dark: #fff;
+  --text-muted-on-dark: rgba(255, 255, 255, 0.70);
   /* Courbe de mouvement partagée : une seule signature temporelle pour
      tous les gestes fins (cartes, liserés, médailles). Sortie douce,
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
@@ -342,9 +335,9 @@
   --fs-16: 16px;   /* texte courant, boutons, champs */
   --fs-24: 24px;   /* titres de cartes, H3, prix de carte */
   --fs-h2: clamp(28px, 6vw, 40px); /* titres de section (H2) */
-  --text-strong: #0A0A0A;        /* titres sur fond clair */
+  --text-strong: var(--title-on-light);        /* titres sur fond clair */
   --text-body: #404040;          /* texte courant sur fond clair */
-  --text-strong-on-dark: #ffffff;   /* titres sur fond sombre */
+  --text-strong-on-dark: var(--title-on-dark); /* titres sur fond sombre */
   --text-body-on-dark: #e5e5e5;     /* courant sur fond sombre */
   /* (--text-muted-on-dark #969696 : déjà défini plus haut,
      secondaire sur fond sombre — pas de doublon.) */
@@ -638,7 +631,7 @@
   .arc-lockup__mark--plaque {
     padding: 4px 10px;
     border-radius: 0.625rem;
-    background-color: #000;
+    background-color: var(--title-on-light);
     box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   }
 
@@ -1216,12 +1209,12 @@
     }
   }
   .btn-pro:active {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+    background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
     background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
     background-image: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+      color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+      color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
     );
     background-image: linear-gradient(
       180deg,
@@ -1426,10 +1419,8 @@
      lisibilité du texte : sous `prefers-reduced-motion`, la règle
      globale fige tout sur l'état de repos (ivoire, sans or, sans halo).
      ------------------------------------------------------------ */
+  /* Titre blanc uni sur photographie (aucun or ni rouge en texte de titre). */
   .sig-title {
-    /* Interlettre de repos : définie ICI et nulle part ailleurs —
-       l'animation d'entrée se termine dessus, donc aucune
-       désynchronisation possible entre le repos et la fin du geste. */
     --sig-track: -0.026em;
     max-width: 40ch;
     font-family: var(--font-heading);
@@ -1437,13 +1428,9 @@
     font-size: 1.4rem;
     line-height: 1.12;
     letter-spacing: var(--sig-track);
-    color: var(--color-ivory);
+    color: var(--title-on-dark);
     text-shadow: 0 2px 28px rgba(0, 0, 0, 0.55);
     text-wrap: balance;
-    /* État de repos AVANT l'entrée : le titre n'est pas encore posé.
-       L'animation (remplissage `both`) prend le relais dès qu'il est
-       visible ; sans JavaScript, la règle `scripting: none` plus bas
-       rend le titre à son état normal. */
     opacity: 0;
     transform: translateY(14px);
   }
@@ -1462,46 +1449,8 @@
     --sig-track: 0em;
     letter-spacing: 0 !important;
   }
-  /* Entrée du titre : 0,9 s. La courbe est une sortie longue (l'œil ne
-     voit pas la fin du geste, il voit le titre POSÉ) ; à 1,15 s, cette
-     queue de courbe donnait l'impression que le titre « mettait deux
-     secondes à venir ». Un peu plus court, donc — pas plus nerveux : le
-     fil de champagne, lui, garde son rythme. */
   .sig-title[data-visible="true"] {
     animation: sig-title-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  }
-  /* Le fil de champagne : réservé aux navigateurs qui savent peindre le
-     fond dans les lettres. Ailleurs, le titre reste ivoire — jamais
-     transparent. */
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .sig-title {
-      background-image: linear-gradient(
-        100deg,
-        #fafafa 0%,
-        #fafafa 45%,
-        var(--color-gold-lift) 46.7%,
-        var(--btn-gold-from) 47.6%,
-        var(--color-gold-lift) 48.5%,
-        #fafafa 50.2%,
-        #fafafa 100%
-      );
-      background-size: 260% 100%;
-      background-position: 100% 0;
-      -webkit-background-clip: text;
-      background-clip: text;
-      /* L'ombre portée se peindrait PAR-DESSUS les lettres transparentes. */
-      text-shadow: none;
-      -webkit-text-fill-color: transparent;
-    }
-    .sig-title[data-visible="true"] {
-      animation:
-        sig-title-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
-        sig-sheen 7.6s linear 1.5s infinite;
-    }
-    /* RTL : le fil repart de la droite, comme la lecture. */
-    [dir="rtl"] .sig-title[data-visible="true"] {
-      animation-direction: normal, reverse;
-    }
   }
 
   .sig-cta {
@@ -1886,22 +1835,22 @@
      plus bas que le hero (qui culmine à 4,9 rem) afin que la hiérarchie
      se lise d'un coup d'œil. Aucun titre de section ne dépasse 2,2 rem.
      ------------------------------------------------------------ */
-  /* Titre de section — UN SEUL style (référence :
-     « Nos véhicules »). Inter (Tajawal en arabe via
-     --font-sans), graisse 400, taille fluide --fs-h2,
-     interlignage 1.1, crénage -0.02 em (neutralisé en
-     arabe par la règle RTL globale), casse normale,
-     encre forte. Sur fond sombre, la classe utilitaire
-     text-white du composant reprend la main (couche
-     utilitaires > composants). */
+  /* Titre de section (H2) — UN SEUL style sur tout le site :
+     police condensée du H1 (Anton via --font-hero, Tajawal en arabe),
+     graisse 400 (700 en RTL), échelle unifiée --fs-h2, interlignage 1.05,
+     crénage --tracking-display, couleur --title-on-light (#0A0A0A) sur
+     fond clair et --title-on-dark (#fff) sur fond noir. */
   .arc-section-title {
-    font-family: var(--font-sans);
+    font-family: var(--font-hero);
     font-weight: 400;
     font-size: var(--fs-h2);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    line-height: 1.05;
+    letter-spacing: var(--tracking-display);
     text-wrap: balance;
-    color: var(--text-strong);
+    color: var(--title-on-light);
+  }
+  :where(.band-dark, .band-pro, .atouts-section) .arc-section-title {
+    color: var(--title-on-dark);
   }
   /* Titre XXL des deux sections mobiles (« Plus qu'une location »,
      « Roulez en 3 étapes ») : volontairement AU-DESSUS de l'échelle
@@ -2876,10 +2825,11 @@
       font-size: 2.7rem;
     }
   }
-  /* 2 bis. Titres H2 de section — plus de surdefinition
-     RTL : --font-sans devient Tajawal en arabe (règle
-     globale [dir="rtl"]) et le crénage est neutralisé
-     par la règle universelle des titres RTL. */
+  /* 2 bis. Titres H2 de section en RTL (Tajawal via --font-hero). */
+  [dir="rtl"] .arc-section-title {
+    font-weight: 700;
+    line-height: 1.25;
+  }
 
   /* 3. Titres H3 de bloc / cartes / services */
   [dir="rtl"] .arc-block-title {
@@ -3596,7 +3546,7 @@
   margin-top: 8px;
 }
 .arc-advisor__title-accent {
-  color: var(--color-ink);
+  color: var(--title-on-light);
 }
 @media (min-width: 900px) {
   .arc-advisor__head {
@@ -5226,7 +5176,7 @@
     margin-top: calc(-1 * clamp(420px, 56svh, 520px));
   }
   .pro-section__lede {
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--text-muted-on-dark);
   }
 }
 
@@ -5241,7 +5191,7 @@
   line-height: 1.35;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #FFFFFF;
+  color: var(--title-on-dark);
 }
 
 .pro-section__eyebrow-rule {
@@ -5267,13 +5217,17 @@
 
 .pro-section__title {
   margin: 12px 0 0;
-  font-family: var(--font-heading);
-  color: #FFFFFF;
+  font-family: var(--font-hero);
+  font-size: var(--fs-h2);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: var(--tracking-display);
+  color: var(--title-on-dark);
 }
 
 .pro-section__lede {
   margin: 8px 0 0;
-  /* Sous-titre de section : texte de lecture, --fs-16 / 1,5. */
+  /* Sous-titre sur fond noir : 70 % blanc via --text-muted-on-dark. */
   font-size: var(--fs-16);
   line-height: 1.5;
   color: var(--text-muted-on-dark);
@@ -5411,12 +5365,12 @@
 }
 
 .pro-btn-primary:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000) !important;
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) !important;
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6)) !important;
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   ) !important;
   background-image: linear-gradient(
     180deg,

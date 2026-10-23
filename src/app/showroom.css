@@ -12,7 +12,7 @@
   position: relative;
   background: #efefef;
   padding-block: clamp(56px, 9vw, 96px);
-  color: #0a0a0a;
+  color: var(--title-on-light);
   /* Les panneaux inclinés débordent latéralement : contenus ici, sans
      jamais toucher au défilement vertical de la page. */
   overflow: clip;
@@ -31,7 +31,7 @@
 }
 .showroom__title {
   margin-top: 8px;
-  color: #0a0a0a;
+  color: var(--title-on-light);
 }
 .showroom__sub {
   margin-top: 8px;
@@ -141,7 +141,7 @@
   position: absolute;
   inset: 0;
   z-index: 3;
-  background: #000;
+  background: var(--title-on-light);
   opacity: var(--sr-veil, 0);
   transition: opacity 600ms ease;
 }
@@ -316,12 +316,12 @@
   box-shadow: none;
 }
 .showroom__cta:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   );
   background-image: linear-gradient(
     180deg,

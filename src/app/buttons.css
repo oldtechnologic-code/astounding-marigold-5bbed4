@@ -151,12 +151,12 @@
 .btn-satin:active,
 .btn-ink:active,
 .btn-luxe:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000);
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   );
   background-image: linear-gradient(
     180deg,
@@ -408,12 +408,12 @@
 
 .vcard__cta.btn-primary:active,
 .vcard__mobile-showroom-cta.btn-primary:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, #000000) !important;
+  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) !important;
   background-color: hsl(from var(--btn-gold-to) h s calc(l - 6)) !important;
   background-image: linear-gradient(
     180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, #000000) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, #000000) 100%
+    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
+    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
   ) !important;
   background-image: linear-gradient(
     180deg,
