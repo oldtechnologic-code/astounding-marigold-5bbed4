@@ -195,9 +195,6 @@ p {
    passe jamais dessous.
    ============================================================ */
 .mbp {
-  /* La barre est une surface SURÉLEVÉE : un cran au-dessus du noir
-     bleuté des sections qu'elle survole. */
-  --mnav-bg: hsl(var(--surface-dark-raised));
   inset-inline: var(--mnav-inset, 16px);
   inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
   /* Le pied de page visible chasse la barre : fondu + glissement de
@@ -217,11 +214,7 @@ p {
   block-size: 62px;
   border-radius: 999px;
   overflow: hidden;
-  /* Barre fixe = surface SURÉLEVÉE (un cran au-dessus du fond des
-     sections sombres) + filet fin : elle se détache nettement, même
-     posée sur une section `data-surface="dark"`. */
-  background-color: var(--mnav-bg, hsl(var(--surface-dark-raised)));
-  border: 1px solid hsl(var(--surface-dark-border));
+  background-color: var(--mnav-bg, hsl(var(--scrim-ink)));
   box-shadow: 0 12px 32px hsl(var(--neutral-0) / 0.45);
 }
 /* Motif zellige : la classe de la NAVBAR (même tuile `--mnav-zellige`,

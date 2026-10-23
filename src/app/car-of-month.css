@@ -59,7 +59,7 @@
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
-  background: hsl(var(--surface-dark));
+  background: var(--color-ink);
   direction: ltr;
 }
 .vdm-layer { position: absolute; inset: 0; }

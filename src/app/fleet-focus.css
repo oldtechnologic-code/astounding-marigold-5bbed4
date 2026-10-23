@@ -125,7 +125,7 @@
   /* Le rayon rogne la photo, le voile et l'anneau de focus. */
   overflow: hidden;
   /* Le fond de la tuile n'apparaît que si la photo manque. */
-  background: hsl(var(--surface-dark-raised));
+  background: hsl(var(--surface-graphite));
 }
 @media (min-width: 768px) {
   .fleet-tile { inline-size: 45%; }
@@ -160,7 +160,7 @@
   inset: 0;
   display: block;
   overflow: hidden;
-  background: hsl(var(--surface-dark-raised));
+  background: hsl(var(--surface-graphite));
 }
 .fleet-tile__media img,
 .fleet-tile__img {

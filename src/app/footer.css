@@ -10,14 +10,12 @@
    ============================================================ */
 
 .arcf {
-  --arcf-bg: hsl(var(--surface-dark));
-  --arcf-line: hsl(var(--surface-dark-border) / 0.8);
-  /* Les quatre registres de texte du pied de page dérivent des canaux
-     « on dark » : ils suivent la variante (navy / neutral) et restent AA. */
-  --arcf-title: hsl(var(--muted-on-dark) / 0.85);
-  --arcf-link: hsl(var(--foreground-on-dark) / 0.78);
-  --arcf-link-strong: hsl(var(--foreground-on-dark));
-  --arcf-muted: hsl(var(--muted-on-dark) / 0.8);
+  --arcf-bg: hsl(var(--neutral-4));
+  --arcf-line: hsl(var(--neutral-100) / 0.08);
+  --arcf-title: hsl(var(--neutral-100) / 0.5);
+  --arcf-link: hsl(var(--neutral-100) / 0.7);
+  --arcf-link-strong: hsl(var(--neutral-100));
+  --arcf-muted: hsl(var(--neutral-100) / 0.55);
   --arcf-gold: var(--btn-gold-from);
   --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -26,7 +24,7 @@
   box-shadow: none;
   padding: 40px 20px 28px;
   background: var(--arcf-bg);
-  color: hsl(var(--foreground-on-dark));
+  color: hsl(var(--neutral-100));
 }
 
 .arcf__inner {
@@ -251,16 +249,9 @@
 /* Arabe : pas d'interlettrage sur les titres. */
 [dir="rtl"] .arcf__title { letter-spacing: 0; }
 
-/* Le pied de page s'ajoute à l'espace de la barre fixe sur mobile :
-   24 px de respiration + hauteur de la pilule (62 px) + son retrait
-   (16 px) + zone de sécurité. Rien n'est jamais masqué en fin de page. */
+/* Le pied de page s'ajoute à l'espace de la barre fixe sur mobile. */
 @media (max-width: 639px) {
   body.arc-has-mobile-bar .arcf {
-    padding-block-end: calc(24px + env(safe-area-inset-bottom, 0px) + 62px + 16px);
-  }
-  /* Filet de sécurité : une page qui affiche la barre sans pied de page
-     réserve le même dégagement sur son contenu. */
-  body.arc-has-mobile-bar:not(:has(.arcf)) main {
     padding-block-end: calc(24px + env(safe-area-inset-bottom, 0px) + 62px + 16px);
   }
 }

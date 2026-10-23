@@ -41,13 +41,12 @@ const TOKENS = {
   // 142 60% 40% composé à 15 % sur le panneau charbon (#1B1B1B).
   "vdm-ok-text": "#7ce8a4",
   "vdm-ok-bg": "#1d2f23",
-  // Badge d'avis du héros : --surface-dark (bleu noir) composé à ~71 %
-  // (55 % + 35 %) sur le pixel le plus clair possible de la photo (blanc
-  // pur) — pire cas mesuré.
-  "review-badge-worst": "#55585d",
+  // Badge d'avis du héros : --surface-graphite composé à 71 % sur le pixel
+  // le plus clair possible de la photo (blanc pur) — pire cas mesuré.
+  "review-badge-worst": "#565659",
   // Blanc 78 % et 72 % composés sur la pastille ci-dessus.
-  "review-muted": "#dadadb",
-  "review-scale": "#cfd0d2",
+  "review-muted": "#dadada",
+  "review-scale": "#d0d0d1",
   "dark-chip": "#1d1d1d",
 
   // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
@@ -69,29 +68,6 @@ const TOKENS = {
   "surface-warm-cream": "#f7f5f3",
   "surface-warm-border-cream": "#e7e4df",
   stage: "#efefef", // fond showroom + widget de réservation (booking-onboarding.css)
-
-  // Surface « dark » (globals.css, bloc « SURFACE DARK »).
-  // Variante A — bleu noir (ACTIVE PAR DÉFAUT) : 222 25% 8% / 222 22% 12% /
-  // 222 18% 20% / 0 0% 98% / 222 10% 70%.
-  "surface-dark": "#0f121a",
-  "surface-dark-raised": "#181c25",
-  "surface-dark-border": "#2a2f3c",
-  "foreground-on-dark": "#fafafa",
-  "muted-on-dark": "#abafba",
-  // Variante B — noir neutre (`<html data-dark="neutral">`) : 0 0% 4% /
-  // 240 9% 11% / 0 0% 17% / 0 0% 100% / 0 0% 75%. Doit rester AA aussi.
-  "surface-dark-neutral": "#0a0a0a",
-  "surface-dark-raised-neutral": "#1a1a1f",
-  "surface-dark-border-neutral": "#2b2b2b",
-  "foreground-on-dark-neutral": "#ffffff",
-  "muted-on-dark-neutral": "#bfbfbf",
-  // Pastille « disponible » de la Voiture du mois : vert 142 60% 40% à 15 %
-  // composé sur la surface bleu noir (#0f121a) → #131f1e.
-  "vdm-ok-bg-navy": "#131f1e",
-  // Pied de page : composites des canaux « on dark » sur #0f121a.
-  "arcf-title": "#9497a2", // muted 70 % à 85 %
-  "arcf-link": "#c6c7c9", // texte 98 % à 78 %
-  "arcf-muted": "#8c909a", // muted 70 % à 80 %
 
   // Fonds d'encre — en-tête et bannière uniquement
   ink: "#0A0A0A",
@@ -326,38 +302,6 @@ const PAIRS = [
   ["white", "review-badge-worst", 4.5, "badge d'avis du héros — nom et note blancs sur fond translucide"],
   ["review-muted", "review-badge-worst", 4.5, "badge d'avis du héros — volume d'avis (blanc 78 %) sur le même fond"],
   ["review-scale", "review-badge-worst", 4.5, "badge d'avis du héros — barème « /5 » (blanc 72 %) sur le même fond"],
-
-  // ------------------------------------------------------------------
-  // SURFACE « DARK » — le noir bleuté (variante « navy », par défaut) et
-  // son jumeau neutre (`data-dark="neutral"`). Les deux doivent passer :
-  // la variante se change sans repasser par la feuille de style.
-  // Fond des sections sombres
-  ["foreground-on-dark", "surface-dark", 4.5, "surface dark — texte principal (98 %) sur bleu noir 222 25% 8%"],
-  ["muted-on-dark", "surface-dark", 4.5, "surface dark — texte secondaire (222 10% 70 %) sur le fond"],
-  ["muted-on-dark", "surface-dark-raised", 4.5, "surface dark — texte secondaire sur une carte (222 22% 12 %)"],
-  ["foreground-on-dark", "surface-dark-raised", 4.5, "surface dark — texte principal sur une carte"],
-  ["btn-gold-from", "surface-dark", 4.5, "surface dark — or clair du CTA sur le fond"],
-  ["btn-gold-to", "surface-dark", 4.5, "surface dark — or enfoncé du CTA sur le fond"],
-  ["btn-gold-from", "surface-dark-raised", 4.5, "surface dark — or clair du CTA sur une carte"],
-  ["btn-gold-text", "btn-gold-from", 4.5, "surface dark — texte du bouton doré (inchangé, pour mémoire)"],
-  ["gold-deep", "surface-dark", 3, "surface dark — étoiles des avis et filets dorés (graphique 3:1)"],
-  ["brand-red", "surface-dark", 3, "surface dark — rouge du logo sur le fond (graphique / grand texte)"],
-  ["brand-red", "surface-dark-raised", 3, "surface dark — rouge du logo sur une carte"],
-  ["vdm-ok-text", "vdm-ok-bg-navy", 4.5, "surface dark — pastille « disponible » de la Voiture du mois"],
-  ["white", "surface-dark-border", 1.4, "surface dark — filet 222 18% 20 % visible sur le fond (décoratif, non textuel)"],
-  // PIED DE PAGE : quatre registres de texte dérivés des canaux « on dark »
-  // (title = muted 85 %, link = texte 78 %, link-strong = texte plein,
-  // muted = muted 80 %), composés sur la surface bleu noir.
-  ["arcf-title", "surface-dark", 4.5, "pied de page — titre de colonne (muted 85 %) sur le fond"],
-  ["arcf-link", "surface-dark", 4.5, "pied de page — liens (texte 78 %) sur le fond"],
-  ["foreground-on-dark", "surface-dark", 4.5, "pied de page — liens forts (texte plein) sur le fond"],
-  ["arcf-muted", "surface-dark", 4.5, "pied de page — mentions secondaires (muted 80 %) sur le fond"],
-  // Jumeau NEUTRE : mêmes couples, anciennes valeurs
-  ["foreground-on-dark-neutral", "surface-dark-neutral", 4.5, "surface dark neutre — texte principal sur #0A0A0A"],
-  ["muted-on-dark-neutral", "surface-dark-neutral", 4.5, "surface dark neutre — texte secondaire sur #0A0A0A"],
-  ["muted-on-dark-neutral", "surface-dark-raised-neutral", 4.5, "surface dark neutre — texte secondaire sur #1A1A1F"],
-  ["brand-red", "surface-dark-neutral", 3, "surface dark neutre — rouge du logo sur #0A0A0A"],
-  ["btn-gold-to", "surface-dark-neutral", 4.5, "surface dark neutre — or enfoncé sur #0A0A0A"],
 
   // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
   // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en
