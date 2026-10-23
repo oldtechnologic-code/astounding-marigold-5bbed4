@@ -7,6 +7,7 @@ import { toRouteLocale } from "@/lib/i18n-routing";
 import { specLabels } from "@/lib/vehicle-labels";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
+import { SITE_URL } from "@/lib/site-url";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { VehicleDetailClient } from "@/components/site/vehicle-detail-client";
 
@@ -92,7 +93,7 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
     name: `${vehicle.brand} ${vehicle.model}`,
     description: fill(dictionaries[locale].seo.vehicle.jsonLdDescription, { category: specLabels(locale).category(vehicle.category.name), year: vehicle.year }),
     image: vehicle.imageUrl
-      ? [vehicle.imageUrl.startsWith("/") ? `${process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma"}${vehicle.imageUrl}` : vehicle.imageUrl]
+      ? [vehicle.imageUrl.startsWith("/") ? `${SITE_URL}${vehicle.imageUrl}` : vehicle.imageUrl]
       : undefined,
     brand: { "@type": "Brand", name: vehicle.brand },
     offers: {

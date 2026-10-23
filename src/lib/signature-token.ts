@@ -8,6 +8,7 @@
 
 import { createHmac, timingSafeEqual } from "crypto";
 import { isProduction } from "@/lib/security";
+import { SITE_URL } from "@/lib/site-url";
 
 const FALLBACK_SECRET = "ahmed-red-cars-dev-secret-change-me";
 let warnedFallback = false;
@@ -51,7 +52,6 @@ export function verifySignatureToken(token: string): string | null {
 
 /** Construit l'URL publique de signature pour un client. */
 export function signatureUrl(reference: string): string {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "https://ahmed-red-cars.ma";
   const token = makeSignatureToken(reference);
-  return `${base}/signature/${token}`;
+  return `${SITE_URL}/signature/${token}`;
 }
