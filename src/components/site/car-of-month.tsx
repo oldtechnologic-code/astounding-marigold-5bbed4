@@ -284,7 +284,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     .join(" ");
 
   return (
-    <section id="voiture-du-mois" aria-labelledby="vdm-title" className="vdm-section" data-surface="dark" data-weight="major">
+    <section id="voiture-du-mois" aria-labelledby="vdm-title" className="vdm-section" data-surface="dark">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading id="vdm-title" eyebrow={month} title={c.eyebrow} description={c.subtitle} />
         <p className="vdm-tagline">{c.tagline}</p>

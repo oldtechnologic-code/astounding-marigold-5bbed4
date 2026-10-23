@@ -71,13 +71,7 @@ export function RentalHeroContent({
           {t.hero.ctaPrimary}<ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
         </a>
         {firstSlide && <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="rental-hero__whatsapp" aria-label={mobile.whatsappLabel}><WhatsAppGlyph className="h-6 w-6" /></a>}
-        {/* SECOND AIRE — « Voir la flotte » : contour fin sur la photo
-            (dans `.hero-slider`, `.btn-secondary` prend la variante claire).
-            Un seul bouton DORÉ à l'écran : « Réserver », juste à gauche. */}
-        <Link href="/vehicules" className="btn-secondary hero-slider__link">
-          {t.hero.ctaSecondary}
-          <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
-        </Link>
+        <Link href="/vehicules" className="hero-slider__link">{t.hero.ctaSecondary}<ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" /></Link>
       </div>
     </div>
   </div>;

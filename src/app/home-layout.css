@@ -33,10 +33,14 @@
   .home-shell { padding-inline: 2rem; }
 }
 
-/* RYTHME VERTICAL — il appartient à `data-weight` (voir
-   `section-hierarchy.css`, chargé en dernier) : plus aucune section de
-   l'accueil ne déclare son propre `padding-block`.
-   Deux sections voisines de même surface ne s'additionnent jamais :
+/* Espacement vertical généreux : 64 px sur mobile, 96 px au desktop. */
+.airport-home.home-airport,
+.family-journeys.home-passion,
+section.back-soon,
+section.frise-section {
+  padding-block: clamp(4rem, 8vw, 6rem);
+}
+/* Deux sections voisines de même surface ne s'additionnent jamais :
    le padding bas de l'une est le seul espace. */
 
 /* Mise en avant des titres de section : la même échelle partout
@@ -600,7 +604,7 @@
    ------------------------------------------------------------------ */
 .vdm-section {
   overflow-x: clip;
-  padding-block: var(--section-y-major);
+  padding-block: clamp(4rem, 8vw, 6rem) clamp(4rem, 8vw, 6rem);
 }
 .vdm-section .vdm-card {
   position: relative;
@@ -715,7 +719,7 @@
 /* ------------------------------------------------------------------
    7 · SHOWROOM (dark) — visuel très grand, sélecteur dessous
    ------------------------------------------------------------------ */
-.showroom { padding-block: var(--section-y-major); }
+.showroom { padding-block: clamp(4rem, 8vw, 6rem); }
 /* La scène n'est plus haute que la roue : sa hauteur est calculée dans
    showroom.css (carte + contrôles). Rien n'est réservé « au cas où ». */
 .showroom__stage {
@@ -859,7 +863,7 @@
 /* ------------------------------------------------------------------
    11 · TÉMOIGNAGES (warm) — UNE GRANDE CITATION CENTRÉE, POINTS DESSOUS
    ------------------------------------------------------------------ */
-.testimonials-section { padding-block: var(--section-y-standard); }
+.testimonials-section { padding-block: clamp(4rem, 8vw, 6rem) clamp(4rem, 8vw, 6rem); }
 .testimonials-section .testimonial-switcher { background: none; }
 .testimonials-section .testimonial-switcher__card {
   border: 0;

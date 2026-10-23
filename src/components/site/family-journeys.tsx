@@ -69,26 +69,6 @@ const JOURNEY_CARDS = [
 ] as const;
 
 /**
- * Sélection « BIENTÔT DE RETOUR » — uniquement les véhicules NON
- * disponibles (en location, en entretien), mélangés pour que la liste ne
- * montre pas quatre fois le même état. Partagée par les deux composants
- * du fichier : la grille « Votre voyage » s'en sert pour savoir si elle
- * affiche quelque chose, le bandeau « Bientôt de retour » pour sa liste.
- */
-function useBackSoonVehicles(vehicles: PublicVehicle[]) {
-  return useMemo(() => {
-    const rented = vehicles.filter((v) => v.status === "rented");
-    const maintenance = vehicles.filter((v) => v.status === "maintenance");
-    const mixed: PublicVehicle[] = [];
-    for (let i = 0; mixed.length < 4 && (i < rented.length || i < maintenance.length); i += 1) {
-      if (i < rented.length) mixed.push(rented[i]);
-      if (mixed.length < 4 && i < maintenance.length) mixed.push(maintenance[i]);
-    }
-    return mixed;
-  }, [vehicles]);
-}
-
-/**
  * Chapitre « Votre voyage, notre passion. »
  *
  * Refonte premium / minimale : plus de bloc noir, plus de prix doré
@@ -109,12 +89,12 @@ export function FamilyJourneys({
   price: number | null;
   vehicles?: PublicVehicle[];
 }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   /* MÊME source que la page flotte : le hook relit l'API de lecture et
      remplace les statuts/photos venus du serveur — la grille suit la base
      sans déploiement. */
   const liveVehicles = useLiveVehicles(vehicles);
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   /* Apparition à l'entrée dans le viewport (même principe que le reste
      du site) : la classe `is-revealed` déclenche les fondus du CSS. */
@@ -140,7 +120,16 @@ export function FamilyJourneys({
      sur le véhicule (voir TODO en tête de fichier) — aucune date inventée.
      Moins de 4 : on affiche ceux qui existent, la grille s'adapte.
      Aucun : la section entière est masquée (aucun espace vide). */
-  const featured = useBackSoonVehicles(liveVehicles);
+  const featured = useMemo(() => {
+    const rented = liveVehicles.filter((v) => v.status === "rented");
+    const maintenance = liveVehicles.filter((v) => v.status === "maintenance");
+    const mixed: PublicVehicle[] = [];
+    for (let i = 0; mixed.length < 4 && (i < rented.length || i < maintenance.length); i += 1) {
+      if (i < rented.length) mixed.push(rented[i]);
+      if (mixed.length < 4 && i < maintenance.length) mixed.push(maintenance[i]);
+    }
+    return mixed;
+  }, [liveVehicles]);
 
   /* Sans véhicule éligible : toute la section disparaît — aucun espace
      vide, aucun bandeau orphelin. */
@@ -155,18 +144,16 @@ export function FamilyJourneys({
   };
 
   return (
-    <section
-      className="family-journeys home-passion"
-      data-surface="warm"
-      data-weight="major"
-      aria-labelledby="family-journey-title"
-      ref={ref}
-    >
-      <div className="home-shell">
-        {/* Mosaïque : 1 grande tuile (En famille) + 2 petites côte à
-            côte (Élégance, Sensations). Chaque tuile garde son lien et
-            son texte d'origine. */}
-        <SectionHeading
+    <div ref={ref} className="family-block">
+      {/* ============================================================
+          4 · « VOTRE VOYAGE, NOTRE PASSION » — surface LIGHT
+          Mosaïque : 1 grande tuile (En famille) + 2 petites côte à
+          côte (Élégance, Sensations). Chaque tuile garde son lien et
+          son texte d'origine.
+          ============================================================ */}
+      <section className="family-journeys home-passion" data-surface="light" aria-labelledby="family-journey-title">
+        <div className="home-shell">
+          <SectionHeading
             id="family-journey-title"
             eyebrow={t.home.vehiclesEyebrow}
             title={t.home.familyJourneyHeading}
@@ -215,40 +202,22 @@ export function FamilyJourneys({
           </ul>
 
           <p className="family-picker__cta">
-            {/* NAVIGATION, PAS CONVERSION : le seul bouton doré de la page
-                reste « Réserver » (héros + carte de réservation). */}
-            <Link href="#showroom" className="btn-secondary family-picker__button">
+            <Link href="#showroom" className="btn-primary family-picker__button">
               {t.home.journeyCta}
               <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
             </Link>
           </p>
         </div>
-    </section>
-  );
-}
+      </section>
 
-/**
- * BANDEAU « BIENTÔT DE RETOUR » — section MINEURE (poids `minor`).
- *
- * Même contenu qu'avant (en-tête, liste de véhicules, pastille d'offre,
- * lien « Voir toute la flotte ») ; seul son RANG change : il descend
- * après les témoignages et prend l'échelle la plus discrète du site.
- */
-export function BackSoon({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
-  const { t, locale } = useI18n();
-  const liveVehicles = useLiveVehicles(vehicles);
-  const featured = useBackSoonVehicles(liveVehicles);
-
-  if (featured.length === 0) return null;
-
-  return (
-    <section
-      className="back-soon"
-      data-surface="light"
-      data-weight="minor"
-      aria-labelledby="back-soon-title"
-    >
-      <div className="home-shell">
+      {/* ============================================================
+          5 · « BIENTÔT DE RETOUR » — surface WARM
+          Liste en lignes compactes : miniature carrée à gauche, nom et
+          statut à droite, séparateurs fins. Mêmes véhicules, mêmes
+          liens, même texte de retour prévu.
+          ============================================================ */}
+      <section className="back-soon" data-surface="warm" aria-labelledby="back-soon-title">
+        <div className="home-shell">
           <SectionHeading
             id="back-soon-title"
             as="h3"
@@ -312,5 +281,6 @@ export function BackSoon({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
           </div>
         </div>
       </section>
+    </div>
   );
 }

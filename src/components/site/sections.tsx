@@ -3,7 +3,7 @@
 import type { ComponentType, CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BackSoon, FamilyJourneys } from "@/components/site/family-journeys";
+import { FamilyJourneys } from "@/components/site/family-journeys";
 import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
@@ -366,7 +366,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   };
 
   return (
-    <section className="fleet-section" data-surface="warm" data-weight="major">
+    <section className="fleet-section section-y" data-surface="warm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {shown.length > 0 ? (
           <div className="fleet-section__carousel">
@@ -884,15 +884,6 @@ export function PromoBanner() {
  * Le prix d'appel de la famille est lu dans la flotte (`fleetFromPrice`)
  * : aucun tarif commercial écrit en dur.
  */
-/**
- * « BIENTÔT DE RETOUR » — sorti du chapitre « Votre voyage » pour prendre
- * son RANG dans l'ordre de la page : section mineure, après les avis.
- * Le composant et ses données sont inchangés (voir `family-journeys.tsx`).
- */
-export function BackSoonSection({ vehicles }: { vehicles: PublicVehicle[] }) {
-  return <BackSoon vehicles={vehicles} />;
-}
-
 export function SignatureSection({ vehicles }: { vehicles: PublicVehicle[] }) {
   const { t } = useI18n();
   /* Prix d'appel du chapitre famille : minimum réel de la flotte,
@@ -1292,7 +1283,7 @@ export function TravelAdvisorSection({
   const stage = featured ? 3 : refined ? 2 : 1;
 
   return (
-    <section className="arc-advisor" data-surface="dark" data-weight="major">
+    <section className="arc-advisor" data-surface="dark">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
 
         {/* ── LE CHAPITRE ────────────────────────────────────────────────
@@ -1801,7 +1792,6 @@ export function ProSection({
       aria-labelledby="pro-title"
       className="band-pro pro-section relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-white"
       data-surface="dark"
-      data-weight="standard"
     >
       {/* 1. Photo d'en-tête pleine largeur, sans voile ni filtre, filet 2px or en bas */}
       <div className="pro-section__photo-wrap">
@@ -1936,7 +1926,6 @@ export function ProcessSection() {
     <section
       id="comment-ca-marche"
       data-surface="light"
-      data-weight="standard"
       className="frise-section scroll-mt-[calc(var(--header-h)+1rem)]"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
@@ -2039,7 +2028,7 @@ export function AtoutsSection({
   }, [vehicles]);
 
   return (
-    <section id="atouts" aria-labelledby="atouts-title" className="atouts-section" data-surface="warm" data-weight="standard">
+    <section id="atouts" aria-labelledby="atouts-title" className="atouts-section" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         {/* Preuve sociale : rendue UNIQUEMENT si le libellé est renseigné
             (voir SOCIAL_PROOF). Aucun mouvement : ce n'est pas un `Reveal`. */}
@@ -2179,7 +2168,7 @@ export function BrandsStrip({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   );
 
   return (
-    <section className="brands-strip" data-surface="light" data-weight="minor" aria-label={t.atouts.brands.label}>
+    <section className="brands-strip" data-surface="light" aria-label={t.atouts.brands.label}>
       <div className="home-shell">
         <p className="brands-strip__label">{t.atouts.brands.label}</p>
       </div>
@@ -2204,10 +2193,11 @@ export function TestimonialsSection() {
   const { t, locale } = useI18n();
   const isAr = locale === "ar";
   return (
-    /* Poids STANDARD : la respiration vient de `data-weight` et ne
-       s'additionne plus avec celle de la FAQ voisine (elles partagent le
-       même registre). */
-    <section className="testimonials-section" data-surface="warm" data-weight="standard">
+    /* `section-y--top` seul : le bas de section est porté par la FAQ
+       voisine (`section-y`) — deux paddings additionnés faisaient ~2×
+       l'écart voulu entre la carte noire et « Questions fréquentes »
+       (64 px mobile / 96 px desktop au total, pas plus). */
+    <section className="section-y--top testimonials-section" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <SectionHeading
@@ -2237,7 +2227,7 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="faq-section" data-surface="warm" data-weight="standard">
+    <section className="section-y" data-surface="light">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         {/* Desktop : le titre reste collé à gauche, les questions défilent
             à droite. Mobile : tout est empilé, dans l'ordre de lecture. */}
@@ -2288,7 +2278,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
   ];
 
   return (
-    <section className="contact-section" data-surface="warm" data-weight="standard">
+    <section className="section-y contact-section" data-surface="warm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.desc} />
@@ -2316,7 +2306,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                         href={row.href}
                         dir={row.ltr ? "ltr" : undefined}
                         {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="rounded-sm underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                        className="rounded-sm underline-offset-4 transition-colors hover:text-brand hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                       >
                         {row.value}
                       </a>
@@ -2374,7 +2364,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                 </ul>
                 <Link
                   href="/contact"
-                  className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand-red-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                 >
                   {t.contact.send}
                   <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />

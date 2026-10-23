@@ -14,15 +14,8 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * Sur l'accueil : Appeler, WhatsApp et « Réserver » vers #reservation.
  * Sur /aeroport : « Organiser mon arrivée » vers #arrivee et WhatsApp.
  * Même coque visuelle (voir premium.css, préfixe `mbp`) ; cachée à partir
- * de 640 px.
- *
- * UN SEUL BOUTON PRINCIPAL PAR ÉCRAN (brief, point 1). La barre reste en
- * place, mais son bouton « Réserver » s'efface tant que le héros ou la
- * carte de réservation est à l'écran (IntersectionObserver sur
- * `[data-reserve-primary]` et `#reservation`), ainsi que devant tout CTA
- * qui porte déjà un « Réserver » (carrousel, carte du recommandeur).
- * « Appeler » et « WhatsApp » restent disponibles. Le pied de page, lui,
- * efface la pilule entière : elle n'a plus rien à faire là.
+ * de 640 px. Elle s'efface devant son CTA de page ou le pied de page,
+ * avec les autres règles de masquage de l'accueil conservées.
  */
 export function MobileBookingBar({
   phone,
@@ -52,10 +45,6 @@ export function MobileBookingBar({
    *  de réservation sont à l'écran : la pilule les recouvrirait (elle est
    *  fixée en bas), elle s'efface selon la règle déjà en place. */
   const [bookingCtaVisible, setBookingCtaVisible] = useState(false);
-  /** Vrai quand le héros ou la carte de réservation occupe l'écran :
-   *  leurs propres boutons dorés tiennent le rôle de CTA principal, le
-   *  bouton « Réserver » de la pilule se retire (la pilule reste). */
-  const [reserveZoneVisible, setReserveZoneVisible] = useState(false);
   useEffect(() => setMounted(true), []);
 
   // Le pied de page réserve la hauteur de la pilule : la classe est posée
@@ -157,31 +146,6 @@ export function MobileBookingBar({
     return () => observer.disconnect();
   }, [mounted, isAirport]);
 
-  // HÉROS + CARTE DE RÉSERVATION : ce sont les deux zones qui portent le
-  // bouton doré « Réserver » en haut de page. Tant que l'une d'elles est
-  // visible, la pilule masque SON bouton (elle ne disparaît pas : appeler
-  // et WhatsApp restent à portée de pouce).
-  useEffect(() => {
-    if (!mounted || isAirport || typeof IntersectionObserver === "undefined") return;
-    const zones = Array.from(document.querySelectorAll<HTMLElement>("[data-reserve-primary]"));
-    const reservation = document.getElementById("reservation");
-    if (reservation) zones.push(reservation);
-    if (zones.length === 0) return;
-    const visible = new Set<Element>();
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) visible.add(entry.target);
-          else visible.delete(entry.target);
-        }
-        setReserveZoneVisible(visible.size > 0);
-      },
-      { threshold: 0.12 },
-    );
-    zones.forEach((zone) => observer.observe(zone));
-    return () => observer.disconnect();
-  }, [mounted, isAirport]);
-
   const raw = phone || FALLBACK_PHONE;
   const digits = raw.replace(/[^0-9]/g, "");
   const telHref = `tel:+${digits.replace(/^\+/, "")}`;
@@ -201,15 +165,10 @@ export function MobileBookingBar({
 
   if (!mounted) return null;
 
-  /* Deux niveaux de retrait :
-     · la PILULE entière s'efface devant le pied de page (`inert` retire
-       alors ses liens de l'ordre de tabulation) ;
-     · son bouton « Réserver » seul se retire quand un autre bouton
-       principal est déjà à l'écran. Le bouton n'est pas rendu du tout :
-       il quitte aussi l'ordre de tabulation, sans piège au clavier. */
-  const hidden = footerVisible;
-  const reserveHidden =
-    !isAirport && (reserveZoneVisible || bookingCtaVisible || fleetCtaVisible || advisorCtaVisible);
+  /* Un seul « Réserver » à l'écran : la pilule s'efface devant le bloc du
+     carrousel comme devant le pied de page. `inert` retire ses liens de
+     l'ordre de tabulation pendant qu'elle est invisible. */
+  const hidden = footerVisible || bookingCtaVisible || (!isAirport && (fleetCtaVisible || advisorCtaVisible));
   const whatsappAction = (
     <a
       href={waHref}
@@ -228,7 +187,7 @@ export function MobileBookingBar({
 
   return createPortal(
     <div
-      className={`mbp fixed z-40 sm:hidden${isAirport ? " mbp--airport" : ""}${hidden ? " mbp--is-hidden" : ""}${reserveHidden ? " mbp--reserve-hidden" : ""}`}
+      className={`mbp fixed z-40 sm:hidden${isAirport ? " mbp--airport" : ""}${hidden ? " mbp--is-hidden" : ""}`}
       aria-hidden={hidden ? true : undefined}
       inert={hidden || undefined}
     >
@@ -251,15 +210,13 @@ export function MobileBookingBar({
             </a>
             <span className="mbp__sep" aria-hidden="true" />
             {whatsappAction}
-            {reserveHidden ? null : (
-              <a href="#reservation" onClick={(event) => scrollToAnchor(event, "reservation")} className="mbp__cta">
-                <span className="mbp__cta-text">
-                  <span className="mbp__cta-price" dir="auto">{t.home.stickyPrice}</span>
-                  <span className="mbp__cta-label">{t.common.reserve}</span>
-                </span>
-                <ArrowRight size={18} strokeWidth={1.5} className="mbp__cta-arrow rtl-flip" aria-hidden="true" />
-              </a>
-            )}
+            <a href="#reservation" onClick={(event) => scrollToAnchor(event, "reservation")} className="mbp__cta">
+              <span className="mbp__cta-text">
+                <span className="mbp__cta-price" dir="auto">{t.home.stickyPrice}</span>
+                <span className="mbp__cta-label">{t.common.reserve}</span>
+              </span>
+              <ArrowRight size={18} strokeWidth={1.5} className="mbp__cta-arrow rtl-flip" aria-hidden="true" />
+            </a>
           </>
         )}
       </div>
