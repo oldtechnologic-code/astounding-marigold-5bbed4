@@ -49,7 +49,12 @@ export function AirportHomeSection({
   const photoSrc = tilePhotos[airport.id] ? TILE_PHOTO[airport.id] : hasPhoto ? "/images/arrivee-aeroport.jpg" : null;
 
   return (
-    <section className="airport-home home-airport" data-surface="light" aria-labelledby="airport-home-title">
+    <section
+      className="airport-home home-airport"
+      data-surface="light"
+      data-weight="standard"
+      aria-labelledby="airport-home-title"
+    >
       <div className="home-shell">
         <SectionHeading
           id="airport-home-title"
@@ -131,8 +136,12 @@ export function AirportHomeSection({
             ))}
           </ol>
 
-          <div className="airport-home__action" data-booking-cta>
-            <Button asChild variant="primary" className="airport-home__button">
+          {/* NAVIGATION, PAS CONVERSION : « Organiser mon arrivée » est un
+              bouton SECONDAIRE (contour fin). Le seul bouton doré de
+              l'accueil reste « Réserver » — on ne lui laisse donc pas
+              les marqueurs de CTA principal (`data-booking-cta`). */}
+          <div className="airport-home__action">
+            <Button asChild variant="secondary" className="airport-home__button">
               <Link href={path}>
                 {copy.form.title}
                 <ArrowUpRight

@@ -48,6 +48,10 @@ import "../surfaces.css";
 // Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
 // système de surfaces, qui reste la seule source des fonds.
 import "../home-layout.css";
+// HIÉRARCHIE DES SECTIONS (poids major / standard / minor) — chargé EN
+// DERNIER : il possède la respiration verticale, l'échelle des H2, le
+// style du sous-titre et l'élévation des cartes de l'accueil.
+import "../section-hierarchy.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Barlow Condensed UNIQUEMENT (une seule famille de titrage,
 // graisses 500 et 600 chargées — 500 pour les titres, 600 pour les H1),
