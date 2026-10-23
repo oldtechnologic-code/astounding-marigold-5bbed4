@@ -33,6 +33,12 @@ const TOKENS = {
   "brand-red-strong": "#B5121F",
   gold: "#C9A44C",
 
+  // Or du CTA principal (--gold-cta-to : 40 54% 48%) et puces de la
+  // section sombre « Trouvez votre voiture » (blanc 8 % composé sur encre).
+  "gold-cta-to": "#b88a36",
+  "white-60": "#9d9d9d", // blanc 60 % composé sur encre (#0A0A0A)
+  "dark-chip": "#1d1d1d",
+
   // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
   "gold-deep": "#7a5e1e",
   "gold-lift": "#e7cf9e",
@@ -277,6 +283,9 @@ const PAIRS = [
   // pleine + texte blanc quand la pastille est retenue.
   ["chip-ink", "chip-bg", 4.5, "pastille de caractéristique au repos — encre 70 % sur #F0F0F0"],
   ["chip-active-ink", "chip-active-bg", 4.5, "pastille de caractéristique retenue — blanc sur encre"],
+  ["white-60", "ink", 4.5, "légende de l'indicateur d'étape — blanc composé 8 % sur encre"],
+  ["white", "dark-chip", 4.5, "pastille non retenue de la section sombre — blanc sur blanc 8 %"],
+  ["ink", "gold-cta-to", 4.5, "pastille retenue de la section sombre — encre sur or du CTA"],
 
   // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
   // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en

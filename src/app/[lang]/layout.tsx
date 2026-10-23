@@ -39,12 +39,15 @@ import "../virtuo.css";
 import "../action-buttons.css";
 // Hiérarchie de surfaces claires : tokens et états des cartes/formulaires.
 import "../white-surface-system.css";
-// Surface « warm » (sections `data-surface="warm"`) — chargée EN DERNIER :
-// le fond vient de `bg-surface-warm` / `--surface-warm`, le filet des
-// cartes blanches de `--surface-warm-border`. Les deux variantes
-// (neutral / crème) sont dans globals.css ; le choix se fait sur <html
-// data-warm="…"> ci-dessous, avec `neutral` pour défaut.
-import "../warm-surface.css";
+// SYSTÈME DE SURFACES (sections `data-surface="light|warm|dark"`) —
+// chargé EN DERNIER : il peint le fond de chaque section et, sur les
+// surfaces d'encre, réécrit localement les jetons de texte et de filet
+// (contraste AA). Les deux variantes de warm (neutral / crème) sont dans
+// globals.css ; le choix se fait sur <html data-warm="…"> ci-dessous.
+import "../surfaces.css";
+// Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
+// système de surfaces, qui reste la seule source des fonds.
+import "../home-layout.css";
 // Texte : Inter (latin) + Tajawal (arabe), via @fontsource.
 // Titres : Barlow Condensed UNIQUEMENT (une seule famille de titrage,
 // graisses 500 et 600 chargées — 500 pour les titres, 600 pour les H1),

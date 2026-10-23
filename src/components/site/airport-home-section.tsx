@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -16,7 +17,19 @@ const TILE_PHOTO: Record<AirportId, string> = {
   casablanca: "/images/aeroports/casablanca-mohammed-v.webp",
 };
 
-/** Un seul chapitre de l'accueil, entre la réassurance et la sélection. */
+/**
+ * ARRIVÉE AÉROPORT — UN SEUL GRAND VISUEL (surface `light`).
+ * ------------------------------------------------------------
+ * Un segmented control RBA / CMN change la photographie du visuel ; les
+ * trois étapes (01 / 02 / 03) deviennent des puces horizontales
+ * défilables juste dessous. Le visuel garde son lien vers la page
+ * aéroport de l'aéroport ACTIF (même URL que la tuile d'avant) et le
+ * bouton doré mène toujours à la page « Arrivée aéroport ».
+ *
+ * Aucun contenu n'est réécrit : le code et le nom viennent de
+ * `airports.ts`, la phrase d'accueil et les étapes des traductions.
+ * PRÉSENTATION SEULEMENT.
+ */
 export function AirportHomeSection({
   hasPhoto,
   tilePhotos,
@@ -27,77 +40,91 @@ export function AirportHomeSection({
   const { locale } = useI18n();
   const copy = airportTranslations[locale];
   const path = localizedPath("/aeroport", locale);
+  const [selected, setSelected] = useState<AirportId>(AIRPORTS[0].id);
+
+  const airport = AIRPORTS.find((item) => item.id === selected) ?? AIRPORTS[0];
+  const name = copy.names[airport.id].short;
+  /* Photo de l'aéroport choisi ; à défaut, la photo d'arrivée générique
+     (ou un aplat d'encre, jamais une image cassée). */
+  const photoSrc = tilePhotos[airport.id] ? TILE_PHOTO[airport.id] : hasPhoto ? "/images/arrivee-aeroport.jpg" : null;
 
   return (
-    <section className="airport-home" aria-labelledby="airport-home-title">
-      <div className="airport-home__panel">
-        {hasPhoto && (
-          <div className="airport-home__photo" aria-hidden="true">
-            <Image
-              src="/images/arrivee-aeroport.jpg"
-              alt=""
-              width={1600}
-              height={1067}
-              sizes="100vw"
-              loading="lazy"
-              decoding="async"
-              className="airport-home__photo-image"
-            />
-          </div>
-        )}
+    <section className="airport-home home-airport" data-surface="light" aria-labelledby="airport-home-title">
+      <div className="home-shell">
+        <SectionHeading
+          id="airport-home-title"
+          eyebrow={copy.eyebrow}
+          title={copy.home.title}
+          description={copy.home.subtitle}
+        />
 
-        <div className="airport-home__inner mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="airport-home__intro">
-            <SectionHeading
-              id="airport-home-title"
-              eyebrow={copy.eyebrow}
-              title={copy.home.title}
-              description={copy.home.subtitle}
-            />
-          </div>
+        <div className="airport-shot">
+          <div className="airport-shot__stage">
+            {photoSrc ? (
+              <Image
+                key={photoSrc}
+                src={photoSrc}
+                alt=""
+                fill
+                sizes="(min-width: 1024px) 1200px, 100vw"
+                quality={82}
+                priority={false}
+                className="airport-shot__img"
+              />
+            ) : null}
 
-          <div className="airport-home__board">
-            <div className="airport-home__tiles">
-              {AIRPORTS.map((airport) => {
-                const name = copy.names[airport.id].short;
+            {/* Voile : le texte reste lisible sur n'importe quelle photo. */}
+            <span className="airport-shot__scrim" aria-hidden="true" />
 
+            {/* Segmented control RBA / CMN — change l'image, pas l'URL. */}
+            <div className="airport-seg" role="group" aria-label={copy.eyebrow}>
+              {AIRPORTS.map((item) => {
+                const itemName = copy.names[item.id].short;
+                const active = item.id === airport.id;
                 return (
-                  <Link
-                    key={airport.id}
-                    className="airport-home__tile"
-                    data-photo={tilePhotos[airport.id] ? "true" : "false"}
-                    href={`${path}?airport=${airport.id}`}
-                    aria-label={`${name}, ${airport.code}`}
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="airport-seg__btn"
+                    aria-pressed={active}
+                    onClick={() => setSelected(item.id)}
                   >
-                    {tilePhotos[airport.id] && (
-                      <Image
-                        src={TILE_PHOTO[airport.id]}
-                        alt=""
-                        width={1200}
-                        height={1500}
-                        sizes="(min-width: 1280px) 600px, 48vw"
-                        loading="lazy"
-                        decoding="async"
-                        className="airport-home__tile-image"
-                      />
-                    )}
-                    <span className="airport-home__tile-code" dir="ltr">{airport.code}</span>
-                    <span className="airport-home__tile-name">{name}</span>
-                    <span className="airport-home__tile-arrow" aria-hidden="true">
-                      <ArrowUpRight size={18} strokeWidth={2} className="rtl-flip" />
+                    <span className="airport-seg__code" dir="ltr">
+                      {item.code}
                     </span>
-                  </Link>
+                    <span className="airport-seg__name">{itemName}</span>
+                  </button>
                 );
               })}
             </div>
-            <p className="airport-home__meeting">{copy.meeting}</p>
+
+            <div className="airport-shot__caption">
+              <p className="airport-shot__code" dir="ltr">
+                {airport.code}
+              </p>
+              <p className="airport-shot__name">{name}</p>
+              <p className="airport-shot__meeting">{copy.meeting}</p>
+            </div>
+
+            <Link
+              className="airport-shot__link"
+              href={`${path}?airport=${airport.id}`}
+              aria-label={`${name}, ${airport.code}`}
+            >
+              <span className="airport-shot__link-arrow" aria-hidden="true">
+                <ArrowUpRight size={20} strokeWidth={1.8} className="rtl-flip" />
+              </span>
+            </Link>
           </div>
 
-          <ol className="airport-home__steps" aria-label={copy.eyebrow}>
+          {/* Étapes 01 / 02 / 03 — puces horizontales défilables. */}
+          <ol className="airport-steps" aria-label={copy.eyebrow}>
             {copy.home.steps.map((step, index) => (
-              <li className="airport-home__step" key={index}>
-                <span className="airport-home__step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-                <span>{step}</span>
+              <li className="airport-steps__item" key={index}>
+                <span className="airport-steps__num" aria-hidden="true">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="airport-steps__text">{step}</span>
               </li>
             ))}
           </ol>

@@ -110,9 +110,49 @@ export function TestimonialSwitcher({
     setTimerReset((value) => value + 1);
   };
 
+  /* Balayage horizontal (tactile) : un glissement franc fait passer au
+     témoignage précédent / suivant. Le sens suit la direction du document
+     (en RTL, glisser vers la droite avance). Le balayage vertical reste
+     rendu au navigateur : on ne verrouille le geste qu'une fois l'axe
+     horizontal clairement engagé. */
+  const swipe = useRef<{ x: number; y: number; locked: boolean } | null>(null);
+
+  const onPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") return;
+    swipe.current = { x: event.clientX, y: event.clientY, locked: false };
+  };
+
+  const onPointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = swipe.current;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (!start.locked && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy)) {
+      start.locked = true;
+    }
+  };
+
+  const endSwipe = (event: React.PointerEvent<HTMLDivElement>) => {
+    const start = swipe.current;
+    swipe.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(event.clientY - start.y)) return;
+    const forward = dir === "rtl" ? dx > 0 : dx < 0;
+    choose((currentIndex + (forward ? 1 : -1) + items.length) % items.length);
+  };
+
   return (
     <section className="testimonial-switcher" lang={lang} dir={dir} aria-label={ariaLabel}>
-      <div className="testimonial-switcher__card">
+      <div
+        className="testimonial-switcher__card"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endSwipe}
+        onPointerCancel={() => {
+          swipe.current = null;
+        }}
+      >
         <div className="testimonial-switcher__stack" ref={stageRef}>
           <div
             className="testimonial-switcher__quote-region"

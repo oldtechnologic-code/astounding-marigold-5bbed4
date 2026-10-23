@@ -16,16 +16,12 @@
    véhicules et leurs tarifs viennent de la flotte (lib/repo).
    ============================================================ */
 
+/* Fond et espacement viennent désormais de `data-surface` et de
+   `home-layout.css` : ce fichier ne garde que la mise en page interne
+   des anciens blocs (bandeau photo, sélecteur, cartes). */
 .family-journeys {
   position: relative;
   isolation: isolate;
-  /* Même stack, aucune dépendance : fond ivoire partagé via --arrivee-bg
-     (airport-arrival.css) — doux, remarquable sans concurrencer le catalogue blanc. */
-  background: var(--arrivee-bg);
-  /* L'écart avec « Notre sélection » est déjà porté par le padding bas
-     de cette section (48 px / 56 px). Ici : l'écart avec le Showroom
-     (48 → 64 px), avant le fond gris de la section suivante. */
-  padding-block: 0 clamp(48px, 5vw, 64px);
 }
 
 /* Colonne de lecture : 16 px de marge en téléphone (comme le reste de

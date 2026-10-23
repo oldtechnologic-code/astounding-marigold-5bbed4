@@ -1,13 +1,13 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
 import { vehicleSlug } from "@/lib/utils";
-import { PhotoCard } from "@/components/site/photo-card";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import type { PublicVehicle } from "@/lib/types";
 import { fill } from "@/lib/messages";
@@ -94,7 +94,7 @@ export function FamilyJourneys({
      remplace les statuts/photos venus du serveur — la grille suit la base
      sans déploiement. */
   const liveVehicles = useLiveVehicles(vehicles);
-  const ref = useRef<HTMLElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
 
   /* Apparition à l'entrée dans le viewport (même principe que le reste
      du site) : la classe `is-revealed` déclenche les fondus du CSS. */
@@ -135,164 +135,152 @@ export function FamilyJourneys({
      vide, aucun bandeau orphelin. */
   if (featured.length === 0) return null;
 
+  /* Photos de la mosaïque : uniquement des fichiers DÉJÀ présents dans le
+     projet (aucun visuel inventé, aucune requête externe). */
+  const MOSAIC_PHOTO: Record<(typeof JOURNEY_CARDS)[number]["key"], string> = {
+    family: "/images/famille-route-1080.webp",
+    elegance: "/images/voiture-du-mois/peugeot-208-exterieur.webp",
+    sensations: "/images/hero-coming-soon-bmw-1280.webp",
+  };
+
   return (
-    <section ref={ref} className="family-journeys" aria-labelledby="family-journey-title">
-      <div className="family-shell">
-        {/* En-tête de section — composant unique `SectionHeading` :
-            eyebrow encadré de deux filets, titre et sous-titre empilés
-            et centrés. */}
-        <SectionHeading
-          id="family-journey-title"
-          eyebrow={t.home.vehiclesEyebrow}
-          title={t.home.familyJourneyHeading}
-          description={t.home.journeyPickerSubtitle}
-        />
-
-        {/* BANDEAU photo (plus de carte noire) : un seul titre et une seule
-            ligne de sous-titre, directement sur l'image, sous un dégradé
-            léger qui laisse voir la photo. */}
-        <div className="family-banner">
-          {/* WebP déjà présent dans le projet, en srcSet : le navigateur
-              choisit la définition utile. Dimensions déclarées + ratio CSS
-              fixes : aucun saut de mise en page. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- existing responsive WebP assets */}
-          <img
-            className="family-banner__photo"
-            src="/images/famille-route-1080.webp"
-            srcSet="/images/famille-route-640.webp 640w, /images/famille-route-1080.webp 1080w, /images/famille-route.webp 1360w, /images/famille-route-1600.webp 1600w"
-            sizes="(min-width: 768px) 1280px, 100vw"
-            alt={t.home.familyPhotoAlt}
-            width={1600}
-            height={885}
-            loading="lazy"
-            decoding="async"
-          />
-          <span className="family-banner__veil" aria-hidden="true" />
-          <div className="family-banner__copy">
-            <h3 className="family-banner__title">{t.home.familyFleetTitle}</h3>
-            <p className="family-banner__subtitle">{t.home.vehiclesSubtitle}</p>
-          </div>
-        </div>
-
-        {/* SÉLECTEUR D'INTENTION — 3 cartes compactes, une colonne en
-            téléphone / trois en desktop. Chaque carte mène au catalogue
-            filtré sur sa catégorie (aucun modèle inventé : voir
-            JOURNEY_CARDS). Le bouton doré, lui, défile vers la roue de
-            véhicules de la section suivante (#showroom). */}
-        <ul className="family-picker">
-          {JOURNEY_CARDS.map(({ key, href, Icon }) => {
-            const card = t.home.journeyCards[key];
-            return (
-              <li key={key} className="family-picker__cell">
-                <Link href={href} className="family-picker__card">
-                  <span className="family-picker__icon" aria-hidden="true">
-                    <Icon size={20} strokeWidth={1.8} />
-                  </span>
-                  <span className="family-picker__body">
-                    <span className="family-picker__title">{card.title}</span>
-                    <span className="family-picker__text">{card.text}</span>
-                  </span>
-                  <ArrowRight
-                    className="family-picker__arrow rtl-flip"
-                    size={16}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                  />
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-        <p className="family-picker__cta">
-          <Link href="#showroom" className="btn-primary family-picker__button">
-            {t.home.journeyCta}
-            <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
-          </Link>
-        </p>
-
-        {/* SOUS-EN-TÊTE « Bientôt de retour » — EN-TÊTE REWORK :
-            eyebrow filet rouge-or (même Eyebrow que le catalogue « 7 VÉHICULES · DÈS 300 MAD / JOUR »),
-            nombre dynamique DANS l'eyebrow → le compteur à droite du titre disparaît ;
-            titre en condensée (Barlow Condensed), même échelle que les autres H2, noir ;
-            sous-titre sur UNE ligne, noir 60 %. */}
-        <div className="family-subhead">
+    <div ref={ref} className="family-block">
+      {/* ============================================================
+          4 · « VOTRE VOYAGE, NOTRE PASSION » — surface LIGHT
+          Mosaïque : 1 grande tuile (En famille) + 2 petites côte à
+          côte (Élégance, Sensations). Chaque tuile garde son lien et
+          son texte d'origine.
+          ============================================================ */}
+      <section className="family-journeys home-passion" data-surface="light" aria-labelledby="family-journey-title">
+        <div className="home-shell">
           <SectionHeading
+            id="family-journey-title"
+            eyebrow={t.home.vehiclesEyebrow}
+            title={t.home.familyJourneyHeading}
+            description={t.home.journeyPickerSubtitle}
+          />
+
+          <ul className="fj-mosaic">
+            {JOURNEY_CARDS.map(({ key, href, Icon }, index) => {
+              const card = t.home.journeyCards[key];
+              const isLead = index === 0;
+              return (
+                <li key={key} className={isLead ? "fj-mosaic__cell fj-mosaic__cell--lead" : "fj-mosaic__cell"}>
+                  <Link href={href} className="fj-tile">
+                    <Image
+                      src={MOSAIC_PHOTO[key]}
+                      alt=""
+                      fill
+                      sizes={isLead ? "(min-width: 1024px) 780px, 100vw" : "(min-width: 1024px) 380px, 50vw"}
+                      quality={74}
+                      loading="lazy"
+                      className="fj-tile__img"
+                    />
+                    <span className="fj-tile__scrim" aria-hidden="true" />
+                    <span className="fj-tile__copy">
+                      <span className="fj-tile__kicker">
+                        <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                        {card.title}
+                      </span>
+                      {isLead ? (
+                        <>
+                          <span className="fj-tile__title">{t.home.familyFleetTitle}</span>
+                          <span className="fj-tile__text">{card.text}</span>
+                          <span className="fj-tile__note">{t.home.vehiclesSubtitle}</span>
+                        </>
+                      ) : (
+                        <span className="fj-tile__text">{card.text}</span>
+                      )}
+                    </span>
+                    <span className="fj-tile__arrow" aria-hidden="true">
+                      <ArrowRight className="rtl-flip" size={18} strokeWidth={1.8} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <p className="family-picker__cta">
+            <Link href="#showroom" className="btn-primary family-picker__button">
+              {t.home.journeyCta}
+              <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* ============================================================
+          5 · « BIENTÔT DE RETOUR » — surface WARM
+          Liste en lignes compactes : miniature carrée à gauche, nom et
+          statut à droite, séparateurs fins. Mêmes véhicules, mêmes
+          liens, même texte de retour prévu.
+          ============================================================ */}
+      <section className="back-soon" data-surface="warm" aria-labelledby="back-soon-title">
+        <div className="home-shell">
+          <SectionHeading
+            id="back-soon-title"
             as="h3"
             eyebrow={fill(t.home.backSoonEyebrow, { count: String(featured.length) })}
             title={t.home.backSoonTitle}
             description={t.home.backSoonText}
           />
-        </div>
 
-        {/* GRILLE 2 × 2 (mobile) / 4 colonnes (desktop) de cartes photo —
-            EXACTEMENT la carte partagée de « Votre voyage commence ici »
-            (mêmes classes `.arc-intent*`, mêmes rayons, ombres, ratio 4/5,
-            mêmes effets de survol). Plus de carrousel, plus de prix :
-            photo plein cadre, pastille de statut en haut à gauche, marque +
-            modèle en bas à gauche, flèche en bas à droite. La carte mène à
-            la fiche du véhicule ; sans fiche, à la flotte filtrée sur sa
-            catégorie. Jamais de bouton de réservation ici. */}
-        <ul className="arc-intents family-photos">
-          {featured.map((vehicle) => {
-            const name = `${vehicle.brand} ${vehicle.model}`;
-            /* La fiche détail est résolue à la demande pour TOUT véhicule
-               de la flotte (même source de données, route ISR) : le lien
-               pointe donc toujours la fiche. Repli défensif — si jamais un
-               slug ne pouvait pas être calculé — vers la flotte filtrée
-               sur la catégorie du véhicule. */
-            const slug = vehicleSlug(vehicle);
-            const detailHref = slug
-              ? `/vehicules/${slug}`
-              : `/vehicules?categorie=${encodeURIComponent(vehicle.category?.name ?? "")}`;
-            // Ligne « Retour prévu : [date] » — blanche 70 %, 13 px, sous le nom.
-            // N'affiche rien si la donnée n'existe pas (voir TODO en tête de fichier).
-            const rawReturnDate = getExpectedReturnRaw(vehicle);
-            const formattedReturnDate = rawReturnDate ? formatDateShort(rawReturnDate as string, locale as any) : null;
-            const returnLabel = formattedReturnDate
-              ? fill(t.home.backSoonExpectedReturn, { date: formattedReturnDate })
-              : null;
-            return (
-              <li key={vehicle.id} className="arc-intents__cell">
-                <PhotoCard
-                  photo={
-                    <div className="arc-intent__photo">
+          <ul className="bs-list">
+            {featured.map((vehicle) => {
+              const name = `${vehicle.brand} ${vehicle.model}`;
+              const slug = vehicleSlug(vehicle);
+              const detailHref = slug
+                ? `/vehicules/${slug}`
+                : `/vehicules?categorie=${encodeURIComponent(vehicle.category?.name ?? "")}`;
+              const rawReturnDate = getExpectedReturnRaw(vehicle);
+              const formattedReturnDate = rawReturnDate
+                ? formatDateShort(rawReturnDate as string, locale as any)
+                : null;
+              const returnLabel = formattedReturnDate
+                ? fill(t.home.backSoonExpectedReturn, { date: formattedReturnDate })
+                : null;
+              return (
+                <li key={vehicle.id} className="bs-row">
+                  <Link
+                    href={detailHref}
+                    className="bs-row__link"
+                    aria-label={`${t.common.seeDetails} — ${name}`}
+                  >
+                    <span className="bs-row__thumb">
                       <VehicleImage
                         vehicle={vehicle}
                         className="absolute inset-0"
-                        sizes="(max-width: 767px) 45vw, 22vw"
-                        quality={74}
+                        sizes="96px"
+                        quality={70}
                       />
-                    </div>
-                  }
-                  badge={
-                    <span className="arc-intent__status" data-status={vehicle.status}>
-                      <span className="arc-intent__status-dot" aria-hidden="true" />
-                      {statusLabelFrom(vehicle.status, t)}
                     </span>
-                  }
-                  title={
-                    <span className="family-card__names">
-                      <span className="family-card__title">{name.toLocaleUpperCase("fr-FR")}</span>
-                      {returnLabel ? <span className="family-card__return">{returnLabel}</span> : null}
+                    <span className="bs-row__body">
+                      <span className="bs-row__name">{name}</span>
+                      <span className="bs-row__status" data-status={vehicle.status}>
+                        <span className="bs-row__dot" aria-hidden="true" />
+                        {statusLabelFrom(vehicle.status, t)}
+                      </span>
+                      {returnLabel ? <span className="bs-row__return">{returnLabel}</span> : null}
                     </span>
-                  }
-                  href={detailHref}
-                  ariaLabel={`${t.common.seeDetails} — ${name}`}
-                />
-              </li>
-            );
-          })}
-        </ul>
+                    <span className="bs-row__arrow" aria-hidden="true">
+                      <ArrowRight className="rtl-flip" size={18} strokeWidth={1.6} />
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
 
-        {/* Pastille promo discrète + UN SEUL lien secondaire. */}
-        <div className="family-foot">
-          <p className="family-offer-pill">{t.home.offerPill}</p>
-          <Link href="/vehicules" className="family-link">
-            {t.home.allFleet}
-            <ArrowRight className="rtl-flip" strokeWidth={1.8} aria-hidden="true" />
-          </Link>
+          <div className="family-foot">
+            <p className="family-offer-pill">{t.home.offerPill}</p>
+            <Link href="/vehicules" className="family-link">
+              {t.home.allFleet}
+              <ArrowRight className="rtl-flip" strokeWidth={1.8} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }

@@ -238,7 +238,7 @@ export function Hero() {
 // ============================================================
 export function QuickBooking() {
   return (
-    <section className="reservation-section relative [--overlap:1.5rem]">
+    <section className="reservation-section relative [--overlap:1.5rem]" data-surface="light">
       {/* Fond de page (var(--color-background)) à partir du pied du héros —
           la bande au-dessus reste transparente pour laisser voir la photo. */}
       <div
@@ -366,7 +366,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   };
 
   return (
-    <section className="fleet-section section-y bg-background">
+    <section className="fleet-section section-y" data-surface="warm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {shown.length > 0 ? (
           <div className="fleet-section__carousel">
@@ -1075,6 +1075,10 @@ export function TravelAdvisorSection({
      relais — les valeurs de départ (Ville, 1–2, Économique) étant déjà des
      choix, le résumé est de toute façon affiché dès le premier écran. */
   const [pristine, setPristine] = useState(true);
+  /* Une seule question visible à la fois : l'indicateur d'étape (01/02/03)
+     sert aussi de navigation. L'ordre des groupes, leurs choix et les
+     valeurs par défaut sont inchangés. */
+  const [question, setQuestion] = useState(0);
 
   /* LES QUATRE FLÈCHES — chaque carte ouvre un outil EXISTANT de cette
      même page, sans rechargement ni nouvelle route :
@@ -1214,15 +1218,17 @@ export function TravelAdvisorSection({
   /* Une puce de « Vos critères » ramène à sa question : défilement doux
      puis focus sur la pastille retenue. */
   const goToQuestion = (id: AdvisorGroup["id"]) => {
-    const group = ADVISOR_GROUPS.find((g) => g.id === id);
-    if (!group) return;
-    const container = document.getElementById(`arc-group-${id}`);
+    const index = ADVISOR_GROUPS.findIndex((g) => g.id === id);
+    if (index < 0) return;
+    setQuestion(index);
+    const container = document.getElementById("voiture-ideale");
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     container?.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });
     window.setTimeout(() => {
-      container?.querySelector<HTMLButtonElement>('[role="radio"][aria-checked="true"]')?.focus({
-        preventScroll: true,
-      });
+      document
+        .getElementById(`arc-group-${id}`)
+        ?.querySelector<HTMLButtonElement>('[role="radio"][aria-checked="true"]')
+        ?.focus({ preventScroll: true });
     }, smooth ? 300 : 0);
   };
 
@@ -1277,7 +1283,7 @@ export function TravelAdvisorSection({
   const stage = featured ? 3 : refined ? 2 : 1;
 
   return (
-    <section className="arc-advisor">
+    <section className="arc-advisor" data-surface="dark">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
 
         {/* ── LE CHAPITRE ────────────────────────────────────────────────
@@ -1447,13 +1453,48 @@ export function TravelAdvisorSection({
 
                 {renderPanel(
                   <div className="arc-config__panel-body">
+                    {/* INDICATEUR D'ÉTAPE — trois numéros, un seul actif.
+                        Chaque numéro porte le libellé de sa question
+                        (texte existant) et sert de navigation. */}
+                    <ol className="arc-steps" aria-label={t.travelAdvisor.criteriaKicker}>
+                      {ADVISOR_GROUPS.map((group, index) => {
+                        const groupData = t.travelAdvisor.groups[group.id];
+                        const isCurrent = index === question;
+                        return (
+                          <li key={group.id} className="arc-steps__item">
+                            <button
+                              type="button"
+                              className={cn("arc-steps__btn", isCurrent && "is-current")}
+                              aria-current={isCurrent ? "step" : undefined}
+                              onClick={() => setQuestion(index)}
+                            >
+                              <span className="arc-steps__num tnum" aria-hidden="true">
+                                {String(index + 1).padStart(2, "0")}
+                              </span>
+                              <span className="arc-steps__label">{groupData.label}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+
                     <div className="arc-config__groups">
-                      {ADVISOR_GROUPS.map((group) => {
+                      {ADVISOR_GROUPS.map((group, groupIndex) => {
                         const GroupIcon = group.icon;
                         const groupData = t.travelAdvisor.groups[group.id];
                         const value = selections[group.id];
+                        /* Une seule question à l'écran ; les autres restent
+                           dans le DOM (masquées) pour que le clavier et les
+                           lecteurs d'écran gardent leurs repères. */
+                        const isCurrent = groupIndex === question;
                         return (
-                          <div className="arc-group" key={group.id} id={`arc-group-${group.id}`}>
+                          <div
+                            className={cn("arc-group", isCurrent ? "is-current" : "is-offscreen")}
+                            key={group.id}
+                            id={`arc-group-${group.id}`}
+                            aria-hidden={isCurrent ? undefined : true}
+                            hidden={!isCurrent}
+                          >
                             <div className="arc-group__head">
                               <span className="arc-group__icon" aria-hidden="true">
                                 <GroupIcon size={14} strokeWidth={1.8} />
@@ -1750,6 +1791,7 @@ export function ProSection({
       id="pro"
       aria-labelledby="pro-title"
       className="band-pro pro-section relative isolate scroll-mt-[calc(var(--header-h)+1rem)] overflow-hidden text-white"
+      data-surface="dark"
     >
       {/* 1. Photo d'en-tête pleine largeur, sans voile ni filtre, filet 2px or en bas */}
       <div className="pro-section__photo-wrap">
@@ -1883,8 +1925,8 @@ export function ProcessSection() {
   return (
     <section
       id="comment-ca-marche"
-      data-surface="warm"
-      className="section-y scroll-mt-[calc(var(--header-h)+1rem)] bg-surface-warm"
+      data-surface="light"
+      className="frise-section scroll-mt-[calc(var(--header-h)+1rem)]"
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
@@ -1986,7 +2028,7 @@ export function AtoutsSection({
   }, [vehicles]);
 
   return (
-    <section id="atouts" aria-labelledby="atouts-title" className="atouts-section">
+    <section id="atouts" aria-labelledby="atouts-title" className="atouts-section" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         {/* Preuve sociale : rendue UNIQUEMENT si le libellé est renseigné
             (voir SOCIAL_PROOF). Aucun mouvement : ce n'est pas un `Reveal`. */}
@@ -2000,7 +2042,6 @@ export function AtoutsSection({
         <Reveal variant="lead">
           <SectionHeading
             id="atouts-title"
-            tone="dark"
             title={t.atouts.title}
             description={t.atouts.subtitle}
           />
@@ -2083,22 +2124,62 @@ export function AtoutsSection({
           </Reveal>
         </div>
 
-        {/* Bandeau « Marques disponibles » — dernier élément de la section.
-            Pas de fond propre : il vit sur le noir de la lame. */}
-        {brandItems.length > 0 && (
-          <Reveal variant="line" delay={stagger(3, 80)} className="atouts-brands">
-            <p className="atouts-brands__label">{t.atouts.brands.label}</p>
-            <ul className="atouts-brands__list">
-              {brandItems.map(({ label, Emblem }) => (
-                <li key={label} className="atouts-brands__item">
-                  <Emblem className="atouts-brands__logo" />
-                  <span>{label}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="atouts-brands__note">{t.atouts.brands.note}</p>
-          </Reveal>
-        )}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * MARQUES — BANDEAU DÉFILANT (surface `light`).
+ *
+ * Les marques sont les mêmes que celles de la flotte réelle (voir
+ * `brandItems` dans `AtoutsSection`) : aucun logo ajouté. Elles défilent
+ * en continu, en niveaux de gris, à vitesse lente ; le défilement se met
+ * en pause au toucher / au survol et s'arrête complètement sous
+ * `prefers-reduced-motion` (CSS seul). La liste est rendue deux fois :
+ * la seconde copie est `aria-hidden` (le lecteur d'écran n'entend
+ * chaque marque qu'une fois).
+ */
+export function BrandsStrip({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
+  const { t } = useI18n();
+  const brandItems = useMemo(() => {
+    const byKey = new Map<string, { label: string; Emblem: ResolvedBrandEmblem["Emblem"]; count: number }>();
+    for (const v of vehicles) {
+      const resolved = getBrandEmblem(v.brand);
+      if (!resolved) continue;
+      const entry = byKey.get(resolved.key);
+      if (entry) entry.count += 1;
+      else byKey.set(resolved.key, { label: resolved.label, Emblem: resolved.Emblem, count: 1 });
+    }
+    return [...byKey.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  }, [vehicles]);
+
+  if (brandItems.length === 0) return null;
+
+  const row = (copy: number) => (
+    <ul className="brands-marquee__row" key={copy} aria-hidden={copy > 0 ? "true" : undefined}>
+      {brandItems.map(({ label, Emblem }) => (
+        <li key={`${copy}-${label}`} className="brands-marquee__item">
+          <Emblem className="brands-marquee__logo" />
+          <span>{label}</span>
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <section className="brands-strip" data-surface="light" aria-label={t.atouts.brands.label}>
+      <div className="home-shell">
+        <p className="brands-strip__label">{t.atouts.brands.label}</p>
+      </div>
+      <div className="brands-marquee">
+        <div className="brands-marquee__track">
+          {row(0)}
+          {row(1)}
+        </div>
+      </div>
+      <div className="home-shell">
+        <p className="brands-strip__note">{t.atouts.brands.note}</p>
       </div>
     </section>
   );
@@ -2116,7 +2197,7 @@ export function TestimonialsSection() {
        voisine (`section-y`) — deux paddings additionnés faisaient ~2×
        l'écart voulu entre la carte noire et « Questions fréquentes »
        (64 px mobile / 96 px desktop au total, pas plus). */
-    <section className="section-y--top bg-surface-warm" data-surface="warm">
+    <section className="section-y--top testimonials-section" data-surface="warm">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="lead">
           <SectionHeading
@@ -2146,14 +2227,16 @@ export function TestimonialsSection() {
 export function FaqSection() {
   const { t } = useI18n();
   return (
-    <section className="section-y bg-surface-warm" data-surface="warm">
+    <section className="section-y" data-surface="light">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        {/* En-tête centré (composant unique), accordéon dessous à 28 px. */}
-        <Reveal variant="lead">
+        {/* Desktop : le titre reste collé à gauche, les questions défilent
+            à droite. Mobile : tout est empilé, dans l'ordre de lecture. */}
+        <div className="faq-split">
+        <Reveal variant="lead" className="faq-split__head">
           <SectionHeading eyebrow={t.faq.eyebrow} title={t.faq.title} description={t.faq.desc} />
         </Reveal>
 
-        <div className="arc-faq-body">
+        <div className="arc-faq-body faq-split__body">
           <FaqAccordion items={t.faq.items} />
           <p className="arc-faq-more">
             <Link href="/contact" className="link-accent text-[13px] font-medium text-ink">
@@ -2161,6 +2244,7 @@ export function FaqSection() {
               <ArrowUpRight className="h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
             </Link>
           </p>
+        </div>
         </div>
       </div>
     </section>
@@ -2194,7 +2278,7 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
   ];
 
   return (
-    <section className="section-y bg-background text-foreground">
+    <section className="section-y contact-section" data-surface="warm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.desc} />
