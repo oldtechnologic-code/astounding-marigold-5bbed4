@@ -473,10 +473,19 @@ export const en: Dictionary = {
       text: "From 300 MAD / day. Free cancellation up to 24 h.",
       aria: "Book a car without a credit card",
     },
+    cardContract: {
+      title: "100% digital contract",
+      text: "Zero paperwork. Sign from your phone in 2 minutes.",
+      badge: "Signed ✓",
+    },
     cardWhatsapp: {
       title: "Comfort and peace of mind",
       text: "WhatsApp assistance 7 days a week, at every stage of your rental.",
       aria: "Contact the agency on WhatsApp",
+    },
+    cardPricing: {
+      title: "All-inclusive price, no surprises",
+      text: "The price shown is the final price, VAT included.",
     },
     brands: {
       label: "Available brands",
