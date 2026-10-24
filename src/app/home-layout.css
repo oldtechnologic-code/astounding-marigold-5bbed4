@@ -309,6 +309,418 @@ section.frise-section {
 }
 
 /* ------------------------------------------------------------------
+   1b · ARRIVÉE AÉROPORT — VERSION MOBILE UNIQUEMENT (< 768 px)
+   Desktop (≥ 768 px) conserve `.airport-shot--desktop` à l'identique.
+   ------------------------------------------------------------------ */
+:root {
+  --airport-m-card-radius: 28px;
+}
+
+@media (max-width: 767.98px) {
+  .home-airport .airport-shot--desktop {
+    display: none;
+  }
+  html[data-airport-cta-visible] .mbp {
+    opacity: 0;
+    transform: translateY(calc(100% + 20px));
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .home-airport .airport-m {
+    display: none;
+  }
+}
+
+.airport-m {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.airport-m__card {
+  overflow: hidden;
+  border-radius: var(--airport-m-card-radius);
+  background-color: hsl(var(--neutral-4));
+  color: hsl(var(--neutral-100));
+}
+
+.airport-m__banner {
+  position: relative;
+  isolation: isolate;
+  inline-size: 100%;
+  block-size: 170px;
+  overflow: hidden;
+  background-color: hsl(var(--neutral-4));
+}
+
+.airport-m__banner-img {
+  object-fit: cover;
+  object-position: 46% 47%;
+}
+
+.airport-m__banner[data-airport="casablanca"] .airport-m__banner-img {
+  object-position: 60% 86%;
+}
+
+.airport-m__banner-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    hsl(var(--neutral-4) / 0.22) 0%,
+    hsl(var(--neutral-4) / 0.08) 38%,
+    hsl(var(--neutral-4) / 0.72) 78%,
+    hsl(var(--neutral-4)) 100%
+  );
+}
+
+.airport-m__badge {
+  position: absolute;
+  inset-block-start: 0.875rem;
+  inset-inline-start: 0.875rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.75rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid hsl(var(--neutral-100) / 0.16);
+  background-color: hsl(var(--neutral-4) / 0.72);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100));
+}
+
+[dir="rtl"] .airport-m__badge {
+  font-family: var(--font-arabic, inherit);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.airport-m__badge-dot {
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-radius: 50%;
+  background-color: hsl(var(--gold-cta-from));
+}
+
+.airport-m__body {
+  padding: 0.375rem 1.125rem 1.125rem;
+}
+
+.airport-m__label {
+  margin: 0 0 0.625rem;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.66);
+}
+
+[dir="rtl"] .airport-m__label {
+  font-family: var(--font-arabic, inherit);
+  font-size: var(--fs-12);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.airport-m__rows {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.airport-m__row {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-block-size: 76px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.875rem;
+  padding-block: 0.75rem;
+  padding-inline: 1rem;
+  border-radius: 1.125rem;
+  border: 1px solid hsl(var(--neutral-100) / 0.12);
+  background-color: hsl(var(--neutral-100) / 0.04);
+  color: hsl(var(--neutral-100));
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.airport-m__row[aria-pressed="true"] {
+  border-color: hsl(var(--gold-cta-from) / 0.88);
+  background-color: hsl(var(--gold-cta-from) / 0.11);
+  box-shadow: inset 0 0 0 0.5px hsl(var(--gold-cta-from) / 0.35);
+}
+
+.airport-m__row:focus-visible {
+  outline: 2px solid hsl(var(--gold-cta-from));
+  outline-offset: 2px;
+}
+
+.airport-m__code {
+  min-inline-size: 3.375rem;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.875rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: hsl(var(--gold-cta-from));
+  font-variant-numeric: tabular-nums;
+}
+
+.airport-m__info {
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.1875rem;
+}
+
+.airport-m__name {
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-16);
+  font-weight: 600;
+  line-height: 1.2;
+  color: hsl(var(--neutral-100));
+}
+
+.airport-m__sub {
+  font-family: var(--font-sans, inherit);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: hsl(var(--neutral-100) / 0.66);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[dir="rtl"] .airport-m__name,
+[dir="rtl"] .airport-m__sub,
+[dir="rtl"] .airport-m__meeting-note,
+[dir="rtl"] .airport-m__step-text,
+[dir="rtl"] .airport-m__reassurance {
+  font-family: var(--font-arabic, inherit);
+}
+
+.airport-m__radio {
+  flex: none;
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid hsl(var(--neutral-100) / 0.28);
+  background-color: transparent;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.airport-m__radio-dot {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background-color: hsl(var(--gold-cta-from));
+  transform: scale(0);
+  transition: transform 180ms ease;
+}
+
+.airport-m__row[aria-pressed="true"] .airport-m__radio {
+  border-color: hsl(var(--gold-cta-from));
+  background-color: hsl(var(--gold-cta-from) / 0.14);
+}
+
+.airport-m__row[aria-pressed="true"] .airport-m__radio-dot {
+  transform: scale(1);
+}
+
+.airport-m__meeting {
+  margin-block-start: 0.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  column-gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1rem;
+  border: 1px solid hsl(var(--neutral-100) / 0.1);
+  background-color: hsl(var(--neutral-100) / 0.045);
+}
+
+.airport-m__wa {
+  flex: none;
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: hsl(var(--green) / 0.15);
+  border: 1px solid hsl(var(--green) / 0.3);
+  color: hsl(var(--green-58));
+}
+
+.airport-m__wa-icon {
+  inline-size: 1.0625rem;
+  block-size: 1.0625rem;
+}
+
+.airport-m__meeting-copy {
+  min-inline-size: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.airport-m__meeting-kicker {
+  margin: 0;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+  color: hsl(var(--gold-lift));
+}
+
+[dir="rtl"] .airport-m__meeting-kicker {
+  font-family: var(--font-arabic, inherit);
+  font-size: var(--fs-12);
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.airport-m__meeting-note {
+  margin: 0;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.84375rem;
+  line-height: 1.45;
+  color: hsl(var(--neutral-100) / 0.82);
+}
+
+.airport-m__how {
+  display: grid;
+  gap: 1rem;
+}
+
+.airport-m__how-title {
+  margin: 0;
+  font-family: var(--font-heading, inherit);
+  font-size: var(--fs-24);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.08);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-light, hsl(var(--neutral-4)));
+}
+
+[dir="rtl"] .airport-m__how-title {
+  font-family: var(--font-arabic, inherit);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.airport-m__steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0;
+}
+
+.airport-m__step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: 0.875rem;
+  align-items: stretch;
+}
+
+.airport-m__step-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.airport-m__step-circle {
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background-color: hsl(var(--neutral-4));
+  color: hsl(var(--gold-lift));
+  font-family: var(--font-heading, inherit);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.airport-m__step-line {
+  flex: 1 1 auto;
+  inline-size: 1.5px;
+  min-block-size: 1.125rem;
+  margin-block: 0.25rem;
+  background-color: hsl(var(--neutral-4) / 0.16);
+}
+
+.airport-m__step-text {
+  padding-block-start: 0.3125rem;
+  padding-block-end: 1.125rem;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--title-on-light, hsl(var(--neutral-4)));
+}
+
+.airport-m__step-text--last {
+  padding-block-end: 0;
+}
+
+.airport-m__action {
+  display: grid;
+  gap: 0.625rem;
+}
+
+.home-airport .airport-m__cta.btn-primary {
+  --btn-h: 60px;
+  inline-size: 100%;
+  block-size: 60px;
+  min-block-size: 60px;
+  border-radius: var(--radius-pill);
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  color: var(--btn-gold-text);
+  font-size: var(--fs-16);
+  font-weight: 600;
+}
+
+.airport-m__cta-arrow {
+  flex: none;
+}
+
+.airport-m__reassurance {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-sans, inherit);
+  font-size: var(--fs-12);
+  line-height: 1.45;
+  color: var(--text-muted-on-light, hsl(var(--neutral-39)));
+}
+
+/* ------------------------------------------------------------------
    2 · VOTRE VOYAGE, NOTRE PASSION — MOSAÏQUE (light)
    1 grande tuile (En famille) + 2 petites côte à côte.
    ------------------------------------------------------------------ */

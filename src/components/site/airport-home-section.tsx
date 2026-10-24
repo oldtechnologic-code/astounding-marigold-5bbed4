@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AIRPORTS, airportTranslations, type AirportId } from "@/data/airports";
 import { useI18n } from "@/components/site/i18n-provider";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { localizedPath } from "@/lib/i18n-routing";
+import type { Locale } from "@/lib/messages";
 import "./airport-arrival.css";
 
 /** Photos 1200 × 1500 (4/5) attendues dans /public/images/aeroports. */
@@ -17,18 +19,63 @@ const TILE_PHOTO: Record<AirportId, string> = {
   casablanca: "/images/aeroports/casablanca-mohammed-v.webp",
 };
 
+type MobileAirportCopy = {
+  arrivalsBadge: string;
+  chooseLabel: string;
+  subtitles: Record<AirportId, string>;
+  meetingPrefix: string;
+  meetingNote: string;
+  howTitle: string;
+  reassurance: string;
+};
+
+const MOBILE_COPY: Record<Locale, MobileAirportCopy> = {
+  fr: {
+    arrivalsBadge: "ARRIVÉES",
+    chooseLabel: "CHOISISSEZ VOTRE AÉROPORT",
+    subtitles: {
+      "rabat-sale": "Aéroport Rabat-Salé",
+      casablanca: "Aéroport Mohammed V",
+    },
+    meetingPrefix: "RENDEZ-VOUS",
+    meetingNote: "Le point exact est confirmé par WhatsApp avant votre arrivée.",
+    howTitle: "Comment ça se passe",
+    reassurance: "Sans carte de crédit · Annulation gratuite jusqu'à 24 h",
+  },
+  en: {
+    arrivalsBadge: "ARRIVALS",
+    chooseLabel: "CHOOSE YOUR AIRPORT",
+    subtitles: {
+      "rabat-sale": "Rabat-Salé Airport",
+      casablanca: "Mohammed V Airport",
+    },
+    meetingPrefix: "MEETING POINT",
+    meetingNote: "The exact spot is confirmed via WhatsApp before your arrival.",
+    howTitle: "How it works",
+    reassurance: "No credit card required · Free cancellation up to 24 h",
+  },
+  ar: {
+    arrivalsBadge: "الوصول",
+    chooseLabel: "اختر مطارك",
+    subtitles: {
+      "rabat-sale": "مطار الرباط-سلا",
+      casablanca: "مطار محمد الخامس",
+    },
+    meetingPrefix: "نقطة اللقاء",
+    meetingNote: "نؤكد لك نقطة اللقاء الدقيقة عبر واتساب قبل وصولك.",
+    howTitle: "كيف تتم العملية",
+    reassurance: "بدون بطاقة ائتمان · إلغاء مجاني حتى 24 ساعة",
+  },
+};
+
 /**
- * ARRIVÉE AÉROPORT — UN SEUL GRAND VISUEL (surface `light`).
+ * ARRIVÉE AÉROPORT — Accueil (surface `light`).
  * ------------------------------------------------------------
- * Un segmented control RBA / CMN change la photographie du visuel ; les
- * trois étapes (01 / 02 / 03) deviennent des puces horizontales
- * défilables juste dessous. Le visuel garde son lien vers la page
- * aéroport de l'aéroport ACTIF (même URL que la tuile d'avant) et le
- * bouton doré mène toujours à la page « Arrivée aéroport ».
- *
- * Aucun contenu n'est réécrit : le code et le nom viennent de
- * `airports.ts`, la phrase d'accueil et les étapes des traductions.
- * PRÉSENTATION SEULEMENT.
+ * · Desktop (≥ 768 px) : grand visuel unique avec segmented control RBA / CMN,
+ *   flèche ronde sur l'image et étapes horizontales défilables (inchangé).
+ * · Mobile (< 768 px) : carte noire arrondie (28 px) avec bandeau photo 170 px,
+ *   sélecteur en deux vrais boutons pleine largeur (≥ 76 px), encart WhatsApp,
+ *   liste verticale des étapes « Comment ça se passe » et CTA doré unique (60 px).
  */
 export function AirportHomeSection({
   hasPhoto,
@@ -39,14 +86,38 @@ export function AirportHomeSection({
 }) {
   const { locale } = useI18n();
   const copy = airportTranslations[locale];
+  const mCopy = MOBILE_COPY[locale];
   const path = localizedPath("/aeroport", locale);
   const [selected, setSelected] = useState<AirportId>(AIRPORTS[0].id);
+  const mobileCtaRef = useRef<HTMLDivElement | null>(null);
 
   const airport = AIRPORTS.find((item) => item.id === selected) ?? AIRPORTS[0];
   const name = copy.names[airport.id].short;
+  const chosenTabName = copy.names[airport.id].tab;
   /* Photo de l'aéroport choisi ; à défaut, la photo d'arrivée générique
      (ou un aplat d'encre, jamais une image cassée). */
   const photoSrc = tilePhotos[airport.id] ? TILE_PHOTO[airport.id] : hasPhoto ? "/images/arrivee-aeroport.jpg" : null;
+
+  /* Masque la barre fixe du bas (Appeler / WhatsApp / Réserver) dès que le CTA
+     mobile « Organiser mon arrivée » est visible à l'écran. */
+  useEffect(() => {
+    const node = mobileCtaRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const root = document.documentElement;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          root.toggleAttribute("data-airport-cta-visible", entry.isIntersecting);
+        }
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      root.removeAttribute("data-airport-cta-visible");
+    };
+  }, []);
 
   return (
     <section className="airport-home home-airport" data-surface="light" aria-labelledby="airport-home-title">
@@ -58,7 +129,114 @@ export function AirportHomeSection({
           description={copy.home.subtitle}
         />
 
-        <div className="airport-shot">
+        {/* ==================== MOBILE UNIQUEMENT (< 768 px) ==================== */}
+        <div className="airport-m">
+          <div className="airport-m__card">
+            <div className="airport-m__banner" data-airport={airport.id}>
+              {photoSrc ? (
+                <Image
+                  key={photoSrc}
+                  src={photoSrc}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  quality={82}
+                  priority={false}
+                  className="airport-m__banner-img"
+                />
+              ) : null}
+              <span className="airport-m__banner-scrim" aria-hidden="true" />
+              <span className="airport-m__badge">
+                <span className="airport-m__badge-dot" aria-hidden="true" />
+                {mCopy.arrivalsBadge}
+              </span>
+            </div>
+
+            <div className="airport-m__body">
+              <p className="airport-m__label" id="airport-m-choose-label">
+                {mCopy.chooseLabel}
+              </p>
+
+              <div className="airport-m__rows" role="group" aria-labelledby="airport-m-choose-label">
+                {AIRPORTS.map((item) => {
+                  const active = item.id === airport.id;
+                  const itemName = copy.names[item.id].tab;
+                  const itemSub = mCopy.subtitles[item.id];
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      className="airport-m__row"
+                      aria-pressed={active}
+                      onClick={() => setSelected(item.id)}
+                    >
+                      <span className="airport-m__code" dir="ltr">
+                        {item.code}
+                      </span>
+                      <span className="airport-m__info">
+                        <span className="airport-m__name">{itemName}</span>
+                        <span className="airport-m__sub">{itemSub}</span>
+                      </span>
+                      <span className="airport-m__radio" aria-hidden="true">
+                        <span className="airport-m__radio-dot" />
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="airport-m__meeting">
+                <span className="airport-m__wa" aria-hidden="true">
+                  <WhatsAppGlyph className="airport-m__wa-icon" />
+                </span>
+                <div className="airport-m__meeting-copy">
+                  <p className="airport-m__meeting-kicker">
+                    {mCopy.meetingPrefix} · {chosenTabName}
+                  </p>
+                  <p className="airport-m__meeting-note">{mCopy.meetingNote}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="airport-m__how">
+            <h3 className="airport-m__how-title">{mCopy.howTitle}</h3>
+            <ol className="airport-m__steps">
+              {copy.home.steps.map((step, index) => {
+                const isLast = index === copy.home.steps.length - 1;
+                return (
+                  <li className="airport-m__step" key={index}>
+                    <span className="airport-m__step-rail" aria-hidden="true">
+                      <span className="airport-m__step-circle">{index + 1}</span>
+                      {!isLast ? <span className="airport-m__step-line" /> : null}
+                    </span>
+                    <span className={`airport-m__step-text${isLast ? " airport-m__step-text--last" : ""}`}>
+                      {step}
+                    </span>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+
+          <div className="airport-m__action" ref={mobileCtaRef} data-booking-cta>
+            <Button asChild variant="primary" className="airport-m__cta">
+              <Link href={path}>
+                {copy.form.title}
+                <ArrowUpRight
+                  size={18}
+                  strokeWidth={1.9}
+                  className="rtl-flip airport-m__cta-arrow"
+                  aria-hidden="true"
+                />
+              </Link>
+            </Button>
+            <p className="airport-m__reassurance">{mCopy.reassurance}</p>
+          </div>
+        </div>
+
+        {/* ==================== DESKTOP INCHANGÉ (≥ 768 px) ==================== */}
+        <div className="airport-shot airport-shot--desktop">
           <div className="airport-shot__stage">
             {photoSrc ? (
               <Image
