@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
+import { ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
@@ -136,23 +136,49 @@ export function FamilyJourneys({
 
   useEffect(() => {
     const passion = passionRef.current;
-    if (!passion || passion.classList.contains("is-revealed")) return;
+    if (!passion) return;
+    const head = passion.querySelector<HTMLElement>(".arc-section-head");
+    const cells = Array.from(passion.querySelectorAll<HTMLElement>(".fj-mosaic__cell"));
+    const targets = [head, ...cells].filter((el): el is HTMLElement => Boolean(el));
+    if (targets.length === 0) return;
+
     if (typeof IntersectionObserver === "undefined") {
       passion.classList.add("is-revealed");
+      for (const target of targets) target.classList.add("is-revealed");
       return;
     }
+
     const observer = new IntersectionObserver(
       (entries) => {
+        let headInBatch = false;
         for (const entry of entries) {
-          if (entry.isIntersecting) {
+          if (!entry.isIntersecting) continue;
+          if (entry.target === head) {
+            headInBatch = true;
+            head.classList.add("is-revealed");
             passion.classList.add("is-revealed");
-            observer.disconnect();
+            observer.unobserve(head);
           }
         }
+        let cellBatchIndex = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting || entry.target === head) continue;
+          const cell = entry.target as HTMLElement;
+          const delayMs = (headInBatch ? 260 : 0) + cellBatchIndex * 130;
+          cell.style.setProperty("--passion-cell-d", `${delayMs}ms`);
+          cell.classList.add("is-revealed");
+          cellBatchIndex += 1;
+          observer.unobserve(cell);
+        }
       },
-      { threshold: 0.06, rootMargin: "0px 0px -6% 0px" },
+      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" },
     );
-    observer.observe(passion);
+
+    for (const target of targets) {
+      if (!target.classList.contains("is-revealed")) {
+        observer.observe(target);
+      }
+    }
     return () => observer.disconnect();
   }, [hasFeatured]);
 
@@ -230,13 +256,6 @@ export function FamilyJourneys({
               );
             })}
           </ul>
-
-          <p className="family-picker__cta">
-            <Link href="#showroom" className="btn-primary family-picker__button">
-              {t.home.journeyCta}
-              <ArrowDown size={16} strokeWidth={1.8} aria-hidden="true" />
-            </Link>
-          </p>
         </div>
       </section>
 

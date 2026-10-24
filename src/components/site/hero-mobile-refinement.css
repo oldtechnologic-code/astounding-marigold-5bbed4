@@ -274,14 +274,20 @@
 
 /* ============================================================
    HERO SLIDES 1, 2, 3 — apparition subtile en cascade.
-   Fondu + courte montée verticale (0.625rem), courbe douce du
-   site, fill-mode `backwards` pour libérer `transform` au repos.
+   Fondu + montée verticale douce (1.25rem), courbe --ease-soft,
+   fill-mode `backwards` pour libérer `transform` au repos.
+   - Slide 1 attend `data-hero-entered="true"` (double rAF après
+     hydratation) afin que la cascade se joue réellement à l'écran,
+     avec repli automatique à 1.6s si le script tardait.
+   - Slides 2 et 3 démarrent après l'amorce du fondu croisé des
+     couches (.hero-slider__slide / .hero-slider__layer) pour que
+     chaque élément soit pleinement lisible lors de son entrée.
    Strictement désactivé sous `prefers-reduced-motion: reduce`.
    ============================================================ */
 @keyframes hero-stagger-appear {
   from {
     opacity: 0;
-    transform: translateY(0.625rem);
+    transform: translateY(1.25rem);
   }
   to {
     opacity: 1;
@@ -289,13 +295,72 @@
   }
 }
 
+@keyframes hero-stagger-rescue {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  /* --- Slide 1 (RentalHeroContent) --- */
-  .rental-hero--slide1[data-active="true"] > .hero-slider__title,
-  .rental-hero--slide1[data-active="true"] .hero-pills,
-  .rental-hero--slide1[data-active="true"] .hero-slider__cta,
-  .rental-hero--slide1[data-active="true"] .rental-hero__whatsapp,
-  .rental-hero--slide1[data-active="true"] .hero-slider__link,
+  /* État initial avant hydratation (Slide 1) + secours automatique */
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] > .hero-slider__title,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .hero-pills,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .hero-slider__cta,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__whatsapp,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .hero-slider__link {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    animation: hero-stagger-rescue 1ms 1600ms forwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__legacy-sub {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    animation: hero-stagger-rescue 1ms 1600ms forwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 639px) {
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__location,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__price-row {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    animation: hero-stagger-rescue 1ms 1600ms forwards;
+  }
+}
+
+@media (scripting: none) {
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] > .hero-slider__title,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .hero-pills,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__legacy-sub,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__location,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__price-row,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .hero-slider__cta,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .rental-hero__whatsapp,
+  .hero-slider:not([data-hero-entered="true"]) .rental-hero--slide1[data-active="true"] .hero-slider__link {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slider {
+    --hero-s1-base: 60ms;
+  }
+  .hero-slider[data-slide-cycled="true"] {
+    --hero-s1-base: 200ms;
+  }
+
+  /* --- Slide 1 (RentalHeroContent, une fois hydraté) --- */
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] > .hero-slider__title,
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-pills,
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-slider__cta,
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__whatsapp,
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-slider__link,
   /* --- Slide 2 (AirportHero en mode slide uniquement) --- */
   .hero-slider__slide--airport[data-active="true"] > .hero-pills,
   .hero-slider__slide--airport[data-active="true"] .airport-arrival__eyebrow,
@@ -311,50 +376,68 @@
   .hero-cs[data-active="true"] .hero-slider__sub,
   .hero-cs[data-active="true"] .hero-cs__cta,
   .hero-cs[data-active="true"] .hero-slider__link {
-    animation: hero-stagger-appear 500ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1))
+    animation: hero-stagger-appear 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1))
       var(--hero-stagger-d, 0ms) backwards;
   }
 
   /* Délais — Slide 1 (commun + desktop >= 640px) */
-  .rental-hero--slide1[data-active="true"] > .hero-slider__title { --hero-stagger-d: 0ms; }
-  .rental-hero--slide1[data-active="true"] .hero-pills { --hero-stagger-d: 65ms; }
-  .rental-hero--slide1[data-active="true"] .hero-slider__cta { --hero-stagger-d: 195ms; }
-  .rental-hero--slide1[data-active="true"] .hero-slider__link { --hero-stagger-d: 255ms; }
-
-  @media (min-width: 640px) {
-    .rental-hero--slide1[data-active="true"] .rental-hero__legacy-sub {
-      animation: hero-stagger-appear 500ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1))
-        130ms backwards;
-    }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] > .hero-slider__title {
+    --hero-stagger-d: var(--hero-s1-base);
   }
-
-  @media (max-width: 639px) {
-    .rental-hero--slide1[data-active="true"] .rental-hero__location,
-    .rental-hero--slide1[data-active="true"] .rental-hero__price-row {
-      animation: hero-stagger-appear 500ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1))
-        var(--hero-stagger-d, 0ms) backwards;
-    }
-    .rental-hero--slide1[data-active="true"] .rental-hero__location { --hero-stagger-d: 120ms; }
-    .rental-hero--slide1[data-active="true"] .rental-hero__price-row { --hero-stagger-d: 175ms; }
-    .rental-hero--slide1[data-active="true"] .hero-slider__cta { --hero-stagger-d: 230ms; }
-    .rental-hero--slide1[data-active="true"] .rental-hero__whatsapp { --hero-stagger-d: 280ms; }
-    .rental-hero--slide1[data-active="true"] .hero-slider__link { --hero-stagger-d: 330ms; }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-pills {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 110ms);
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-slider__cta {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 330ms);
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-slider__link {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 440ms);
   }
 
   /* Délais — Slide 2 (Arrivée aéroport dans le carrousel) */
-  .hero-slider__slide--airport[data-active="true"] > .hero-pills { --hero-stagger-d: 20ms; }
-  .hero-slider__slide--airport[data-active="true"] .airport-arrival__eyebrow { --hero-stagger-d: 50ms; }
-  .hero-slider__slide--airport[data-active="true"] .airport-hero__title { --hero-stagger-d: 115ms; }
-  .hero-slider__slide--airport[data-active="true"] .airport-hero__subtitle { --hero-stagger-d: 180ms; }
-  .hero-slider__slide--airport[data-active="true"] .airport-hero__button { --hero-stagger-d: 245ms; }
-  .hero-slider__slide--airport[data-active="true"] .airport-hero__secondary { --hero-stagger-d: 305ms; }
+  .hero-slider__slide--airport[data-active="true"] > .hero-pills { --hero-stagger-d: 220ms; }
+  .hero-slider__slide--airport[data-active="true"] .airport-arrival__eyebrow { --hero-stagger-d: 320ms; }
+  .hero-slider__slide--airport[data-active="true"] .airport-hero__title { --hero-stagger-d: 430ms; }
+  .hero-slider__slide--airport[data-active="true"] .airport-hero__subtitle { --hero-stagger-d: 540ms; }
+  .hero-slider__slide--airport[data-active="true"] .airport-hero__button { --hero-stagger-d: 650ms; }
+  .hero-slider__slide--airport[data-active="true"] .airport-hero__secondary { --hero-stagger-d: 760ms; }
 
   /* Délais — Slide 3 (Coming soon) */
-  .hero-cs[data-active="true"] .hero-cs__kicker { --hero-stagger-d: 40ms; }
-  .hero-cs[data-active="true"] .hero-cs__title > span:first-child { --hero-stagger-d: 100ms; }
-  .hero-cs[data-active="true"] .hero-cs__title > .hero-cs__accent { --hero-stagger-d: 160ms; }
-  .hero-cs[data-active="true"] .hero-pills { --hero-stagger-d: 215ms; }
-  .hero-cs[data-active="true"] .hero-slider__sub { --hero-stagger-d: 270ms; }
-  .hero-cs[data-active="true"] .hero-cs__cta { --hero-stagger-d: 325ms; }
-  .hero-cs[data-active="true"] .hero-slider__link { --hero-stagger-d: 380ms; }
+  .hero-cs[data-active="true"] .hero-cs__kicker { --hero-stagger-d: 200ms; }
+  .hero-cs[data-active="true"] .hero-cs__title > span:first-child { --hero-stagger-d: 300ms; }
+  .hero-cs[data-active="true"] .hero-cs__title > .hero-cs__accent { --hero-stagger-d: 400ms; }
+  .hero-cs[data-active="true"] .hero-pills { --hero-stagger-d: 500ms; }
+  .hero-cs[data-active="true"] .hero-slider__sub { --hero-stagger-d: 600ms; }
+  .hero-cs[data-active="true"] .hero-cs__cta { --hero-stagger-d: 700ms; }
+  .hero-cs[data-active="true"] .hero-slider__link { --hero-stagger-d: 800ms; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 640px) {
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__legacy-sub {
+    animation: hero-stagger-appear 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1))
+      calc(var(--hero-s1-base, 60ms) + 220ms) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 639px) {
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__location,
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__price-row {
+    animation: hero-stagger-appear 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1))
+      var(--hero-stagger-d, 0ms) backwards;
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__location {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 205ms);
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__price-row {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 300ms);
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-slider__cta {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 395ms);
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .rental-hero__whatsapp {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 490ms);
+  }
+  .hero-slider[data-hero-entered="true"] .rental-hero--slide1[data-active="true"] .hero-slider__link {
+    --hero-stagger-d: calc(var(--hero-s1-base) + 585ms);
+  }
 }
