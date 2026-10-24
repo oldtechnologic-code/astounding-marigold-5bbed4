@@ -491,8 +491,6 @@ export const en: Dictionary = {
           code: "Art. 2",
           title: "Zero paperwork",
           desc: "100\u202F% digital contract, signed on phone.",
-          showExample: "See an example",
-          hideExample: "Hide example",
         },
         art3: {
           code: "Art. 3",

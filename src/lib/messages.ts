@@ -506,13 +506,7 @@ export interface Dictionary {
       headerNumber: string;
       articles: {
         art1: { code: string; title: string; desc: string };
-        art2: {
-          code: string;
-          title: string;
-          desc: string;
-          showExample: string;
-          hideExample: string;
-        };
+        art2: { code: string; title: string; desc: string };
         art3: { code: string; title: string; desc: string };
         art4: { code: string; title: string; desc: string };
       };
@@ -1600,8 +1594,6 @@ export const fr: Dictionary = {
           code: "Art. 2",
           title: "Zéro paperasse",
           desc: "Contrat 100\u202F% numérique, signé sur téléphone.",
-          showExample: "Voir un exemple",
-          hideExample: "Masquer l'exemple",
         },
         art3: {
           code: "Art. 3",
@@ -1624,7 +1616,7 @@ export const fr: Dictionary = {
         fields: {
           renter: { label: "Locataire", value: "Sara Benali" },
           vehicle: { label: "Véhicule", value: "Peugeot 208" },
-          dates: { label: "Du / au", value: "12 au 15 nov." },
+          dates: { label: "Du-au", value: "12 au 15 nov." },
           total: { label: "Total TTC", value: "900 MAD" },
         },
       },
@@ -2786,8 +2778,6 @@ export const ar: Dictionary = {
           code: "بند 2",
           title: "صفر أوراق",
           desc: "عقد رقمي 100\u202F%، يُوقَّع من الهاتف.",
-          showExample: "عرض نموذج",
-          hideExample: "إخفاء النموذج",
         },
         art3: {
           code: "بند 3",
