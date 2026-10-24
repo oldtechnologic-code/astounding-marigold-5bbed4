@@ -93,7 +93,6 @@ import { BrandEmblem } from "@/components/site/brand-emblem";
 import { TestimonialSwitcher } from "@/components/site/testimonial-switcher";
 import { FleetFocusCarousel, FleetHead, type FleetHeadProps } from "@/components/site/fleet-focus-carousel";
 import { FaqAccordion } from "@/components/site/faq-accordion";
-export { ProSection } from "@/components/site/pro-section";
 // Carte repliable partagée : carte de devis (Espace Pro) et configurateur.
 import { CollapsibleCard } from "@/components/site/collapsible-card";
 import { BRAND_SIGNATURE } from "@/components/ui/brand-signature";
@@ -2983,7 +2982,10 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
   ];
 
   return (
-    <section className="section-y contact-section" data-surface="warm">
+    <section
+      className="section-y contact-section pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-20"
+      data-surface="warm"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
           <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.desc} />

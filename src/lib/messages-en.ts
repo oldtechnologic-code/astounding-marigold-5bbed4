@@ -269,31 +269,31 @@ export const en: Dictionary = {
     heroFigure: {
       value: "100% deductible",
       sub: "VAT included in the displayed price",
-      metaResponse: "2 h response time",
+      metaResponse: "Reply within 2 h",
       metaFleet: "{count} vehicles for business fleets",
     },
     roadmap: [
       {
         title: "Request",
-        badge: "Short & medium term",
-        desc: "From 1 day to 12 months, with no long-term commitment.",
+        desc: "Short and medium term, 1 day to 12 months.",
       },
       {
-        title: "Quote in 2 h",
-        desc: "Reply within 2 business hours, free no-obligation quote.",
+        title: "Free quote",
+        desc: "Tailored offer, no commitment.",
       },
       {
-        title: "VIP delivery",
-        desc: "On-site or airport delivery, dedicated assistance 7 days a week.",
+        title: "VIP delivery on site or airport",
+        desc: "Direct handover and 24/7 support.",
       },
       {
         title: "Single monthly invoice",
-        desc: "100% deductible rentals, 20% VAT included in the displayed price.",
+        desc: "One clear statement for accounting.",
       },
     ],
     quickForm: {
       companyLabel: "Company",
       phoneLabel: "Phone",
+      addDetail: "+ Add a detail",
       needLabel: "Need",
       needPh: "E.g. 2 vehicles for 1 month, on-site or airport delivery…",
     },
