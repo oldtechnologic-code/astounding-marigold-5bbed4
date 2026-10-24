@@ -1,13 +1,14 @@
 /* ============================================================
-   ATOUTS — CONCEPT « CONTRAT VIVANT » (MOBILE UNIQUEMENT < 768 PX)
+   ATOUTS — CONCEPT « CONTRAT VIVANT » COMPACT (MOBILE < 768 PX)
    ------------------------------------------------------------
    Feuille locale au composant AtoutsSection (sections.tsx).
    · Desktop (>= 768 px) : strictement intact (le bloc mobile y est
      masqué et aucune règle desktop n'est modifiée).
    · Mobile (< 768 px) : échelle de neutres purs (fond gris clair
-     Showroom, feuille blanche nette, mini-contrat d'exemple toujours
-     affiché sous l'Art. 2, deux signatures dorées animées en boucle
-     et fondu de couture haut/bas de 56 px vers les sections voisines).
+     Showroom, feuille blanche compacte, fenêtre d'article unique en
+     stepper animé + 4 marqueurs interactifs, mini-contrat d'exemple
+     2x2 toujours affiché, deux signatures dorées en boucle indépendante
+     et coutures verticales de 56 px vers les sections voisines).
    Toutes les couleurs passent par des canaux HSL définis dans :root.
    ============================================================ */
 
@@ -21,6 +22,7 @@
   --lc-stamp: 351.71 79.35% 30.39%;
   --lc-sheet-radius: 1rem;
   --lc-sample-radius: 0.75rem;
+  --lc-focus-radius: 0.5rem;
   --lc-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
 }
 
@@ -33,19 +35,17 @@
 @media (max-width: 767.98px) {
   /* ----------------------------------------------------------
      1 · FOND NEUTRE (TOKEN SHOWROOM), COUTURES 56 PX & PADDING
+     Padding vertical compact : 48 px en haut, 56 px en bas.
      ---------------------------------------------------------- */
   .atouts-section[data-surface="warm"] {
     --lc-seam-top: hsl(var(--neutral-100));
     --lc-seam-bottom: hsl(var(--neutral-100));
     position: relative;
     background-color: hsl(var(--neutral-94));
-    padding-block-start: 4.5rem;
-    padding-block-end: 5rem;
+    padding-block-start: 3rem;
+    padding-block-end: 3.5rem;
   }
 
-  /* Supprime le filet doré historique de globals.css et le remplace
-     par une couture verticale douce de 56 px vers la section du dessus
-     et celle du dessous (bande des marques), lues via getComputedStyle. */
   .atouts-section::before,
   .atouts-section::after {
     content: "";
@@ -87,7 +87,7 @@
   }
 
   .atouts-section .arc-section-head {
-    margin-block-end: 1.5rem;
+    margin-block-end: 0.75rem;
   }
 
   /* Neutralise le wrapper Reveal one-shot pour laisser le titre
@@ -120,7 +120,7 @@
   }
 
   /* ----------------------------------------------------------
-     2 · FEUILLE DE CONTRAT BLANCHE (NIVEAU 2)
+     2 · FEUILLE DE CONTRAT BLANCHE COMPACTE (PADDING 16 PX)
      ---------------------------------------------------------- */
   .atouts-section .lc-wrap {
     display: block;
@@ -132,7 +132,7 @@
     border: 1px solid hsl(var(--lc-sheet-border));
     border-radius: var(--lc-sheet-radius);
     box-shadow: 0 0.875rem 2.25rem hsl(var(--neutral-0) / 0.07);
-    padding: 1.125rem;
+    padding: 1rem;
     overflow: visible;
     opacity: 0;
     transform: translate3d(0, 1.5rem, 0);
@@ -152,12 +152,12 @@
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem;
-    padding-block-end: 0.75rem;
+    padding-block-end: 0.375rem;
     border-block-end: 1px solid hsl(var(--lc-sheet-border));
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 500;
-    line-height: 1.25;
+    line-height: 1.2;
     color: hsl(var(--lc-muted));
   }
 
@@ -171,47 +171,52 @@
   }
 
   /* ----------------------------------------------------------
-     3 · LES 4 ARTICLES (PADDING 16 PX, TITRE 16 PX, DESC 14 PX)
+     3 · FENÊTRE D'ARTICLE UNIQUE (~76 PX FIXES) + STEPPER
+     Un seul article visible à la fois ; hauteur verrouillée.
      ---------------------------------------------------------- */
-  .atouts-section .lc-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    overflow: visible;
+  .atouts-section .lc-stepper-viewport {
+    position: relative;
+    display: grid;
+    block-size: 4.75rem;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
   }
 
-  .atouts-section .lc-item {
-    border-block-end: 1px solid hsl(var(--lc-sheet-border));
-    overflow: visible;
-  }
-
-  .atouts-section .lc-row {
+  .atouts-section .lc-step-item {
+    grid-area: 1 / 1;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
-    column-gap: 0.625rem;
+    column-gap: 0.5rem;
     inline-size: 100%;
-    padding-block: 1rem;
+    block-size: 100%;
     text-align: start;
     opacity: 0;
-    transform: translate3d(0, 0.625rem, 0);
-    transition:
-      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--lc-row-delay, 0ms),
-      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--lc-row-delay, 0ms);
-    will-change: transform, opacity;
+    transform: translate3d(0, 0.75rem, 0);
+    pointer-events: none;
   }
-  .atouts-section .lc-row--with-sample {
-    padding-block-end: 0.875rem;
-  }
-  .atouts-section .lc-row[data-visible="true"] {
+
+  /* Avant démarrage du stepper : l'Art. 1 est posé proprement sans trou blanc. */
+  .atouts-section .lc-sheet[data-stepper-ready="false"] .lc-step-item[data-state="active"] {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    will-change: auto;
+    pointer-events: auto;
+  }
+
+  /* En cours de stepper : entrée par le bas (+12 px -> 0, 350 ms) et sortie
+     simultanée du précédent vers le haut (0 -> -12 px, 350 ms). */
+  .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="active"] {
+    pointer-events: auto;
+    animation: lc-step-enter 350ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+  .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="exiting"] {
+    pointer-events: none;
+    animation: lc-step-exit 350ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
 
   .atouts-section .lc-row__code {
-    align-self: start;
-    padding-block-start: 0.1875rem;
+    align-self: center;
     font-family: var(--lc-mono);
     font-size: 0.6875rem;
     font-weight: 500;
@@ -227,16 +232,20 @@
   .atouts-section .lc-row__main {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     min-inline-size: 0;
   }
 
   .atouts-section .lc-row__title {
     display: block;
     font-family: var(--font-sans);
-    font-size: 1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
-    line-height: 1.25;
+    line-height: 1.22;
     color: hsl(var(--lc-ink));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .atouts-section .lc-row__desc {
@@ -244,16 +253,16 @@
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     overflow: hidden;
-    margin-block-start: 0.1875rem;
+    margin-block-start: 0.125rem;
     font-family: var(--font-sans);
-    font-size: min(0.875rem, 3.6vw);
+    font-size: min(0.8125rem, 3.6vw);
     font-weight: 400;
-    line-height: 1.32;
+    line-height: 1.26;
     color: hsl(var(--lc-desc));
     text-wrap: balance;
   }
   [dir="rtl"] .atouts-section .lc-row__desc {
-    line-height: 1.45;
+    line-height: 1.38;
   }
 
   /* Coche dorée dans un cercle de 22 px (~500 ms : cercle puis check). */
@@ -271,25 +280,127 @@
     stroke-dashoffset: 1;
     opacity: 0;
   }
-  .atouts-section .lc-row[data-visible="true"] .lc-check__circle {
-    animation: lc-path-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--lc-row-delay, 0ms) + 110ms) 1 forwards;
+  .atouts-section .lc-sheet[data-stepper-ready="false"] .lc-step-item[data-state="active"] .lc-check__circle,
+  .atouts-section .lc-sheet[data-stepper-ready="false"] .lc-step-item[data-state="active"] .lc-check__tick {
+    opacity: 1;
+    stroke-dashoffset: 0;
   }
-  .atouts-section .lc-row[data-visible="true"] .lc-check__tick {
-    animation: lc-path-draw 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--lc-row-delay, 0ms) + 370ms) 1 forwards;
+  .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="active"] .lc-check__circle {
+    animation: lc-path-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) 180ms 1 forwards;
+  }
+  .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="active"] .lc-check__tick {
+    animation: lc-path-draw 220ms cubic-bezier(0.22, 1, 0.36, 1) 430ms 1 forwards;
+  }
+  .atouts-section .lc-step-item[data-state="exiting"] .lc-check__circle,
+  .atouts-section .lc-step-item[data-state="exiting"] .lc-check__tick {
+    opacity: 1;
+    stroke-dashoffset: 0;
   }
 
   /* ----------------------------------------------------------
-     4 · MINI-CONTRAT D'EXEMPLE TOUJOURS AFFICHÉ SOUS L'ART. 2
-     Wrapper 100 % transparent, sans bordure ni ombre, overflow
-     visible et 6 px de marge latérale pour ne jamais couper -1°.
+     4 · MARQUEURS « 1 2 3 4 » (PASTILLES 28 PX, CIBLE 44 PX)
+     ---------------------------------------------------------- */
+  .atouts-section .lc-markers {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
+  }
+
+  .atouts-section .lc-marker {
+    appearance: none;
+    margin: 0;
+    padding-block: 0;
+    padding-inline: 0.375rem;
+    min-inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border: 0;
+    background: transparent;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .atouts-section .lc-marker:focus-visible {
+    outline: 2px solid hsl(var(--lc-gold));
+    outline-offset: -2px;
+    border-radius: var(--lc-focus-radius);
+  }
+
+  .atouts-section .lc-marker__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.75rem;
+    block-size: 1.75rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid hsl(var(--lc-sheet-border));
+    background-color: hsl(var(--neutral-100));
+    font-family: var(--lc-mono);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: hsl(var(--lc-muted));
+    transition:
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .atouts-section .lc-marker[aria-selected="true"] .lc-marker__pill {
+    background-color: hsl(var(--lc-gold));
+    border-color: hsl(var(--lc-gold));
+    color: hsl(var(--neutral-100));
+  }
+
+  /* Fine barre de progression dorée sous la pastille active (2,4 s ou 8 s). */
+  .atouts-section .lc-marker__bar {
+    display: block;
+    inline-size: 1.75rem;
+    block-size: 2px;
+    margin-block-start: 0.1875rem;
+    border-radius: var(--radius-pill);
+    background-color: hsl(var(--lc-sheet-border));
+    overflow: hidden;
+    opacity: 0;
+  }
+  .atouts-section .lc-marker[aria-selected="true"] .lc-marker__bar {
+    opacity: 1;
+  }
+
+  .atouts-section .lc-marker__fill {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    background-color: hsl(var(--lc-gold));
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+  }
+  [dir="rtl"] .atouts-section .lc-marker__fill {
+    transform-origin: right center;
+  }
+  .atouts-section .lc-sheet[data-stepper-active="true"] .lc-marker[aria-selected="true"] .lc-marker__fill {
+    animation: lc-marker-progress var(--lc-step-ms, 2400ms) linear 1 forwards;
+  }
+  .atouts-section .lc-sheet[data-step-paused="true"] .lc-marker[aria-selected="true"] .lc-marker__fill {
+    animation-play-state: paused;
+  }
+
+  /* ----------------------------------------------------------
+     5 · MINI-CONTRAT D'EXEMPLE COMPACT (GRILLE 2x2, ~150 PX)
+     Wrapper 100 % transparent, overflow visible, marge latérale
+     de 6 px pour ne jamais couper l'inclinaison de -1°.
      ---------------------------------------------------------- */
   .atouts-section .lc-sample-slot {
     background: transparent;
     border: 0;
     box-shadow: none;
     overflow: visible;
-    margin-block-start: 0;
-    margin-block-end: 0.875rem;
+    margin-block: 0.375rem;
     margin-inline: 0.375rem;
   }
 
@@ -298,32 +409,38 @@
     border: 1px solid hsl(var(--lc-sample-border));
     border-radius: var(--lc-sample-radius);
     box-shadow: 0 0.375rem 1rem hsl(var(--neutral-0) / 0.06);
-    padding: 0.875rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
     transform: rotate(-1deg);
     overflow: visible;
   }
 
   .atouts-section .lc-sample__head {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.375rem;
-    padding-block-end: 0.5rem;
+    padding-block-end: 0.375rem;
     border-block-end: 1px solid hsl(var(--lc-sheet-border));
   }
 
   .atouts-section .lc-sample__title {
+    min-inline-size: 0;
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 500;
-    line-height: 1.25;
+    line-height: 1.2;
     color: hsl(var(--lc-muted));
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .atouts-section .lc-sample__fictional {
     display: inline-flex;
     align-items: center;
+    flex-shrink: 0;
     padding-block: 0.125rem;
     padding-inline: 0.4375rem;
     border-radius: var(--radius-pill);
@@ -337,19 +454,29 @@
     white-space: nowrap;
   }
 
+  /* Grille 2 x 2 : un seul filet continu entre la 1re et la 2e ligne. */
   .atouts-section .lc-sample__fields {
     margin: 0;
     padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Hauteur fixe par ligne de champ : aucun saut de mise en page. */
   .atouts-section .lc-sample__field {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.625rem;
-    min-block-size: 2rem;
-    padding-block: 0.375rem;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    min-block-size: 2.125rem;
+    padding-block: 0.25rem;
+  }
+  .atouts-section .lc-sample__field:nth-child(odd) {
+    padding-inline-end: 0.375rem;
+  }
+  .atouts-section .lc-sample__field:nth-child(even) {
+    padding-inline-start: 0.375rem;
+  }
+  .atouts-section .lc-sample__field:nth-child(-n + 2) {
     border-block-end: 1px solid hsl(var(--lc-sheet-border));
   }
 
@@ -358,23 +485,26 @@
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 400;
-    line-height: 1.25;
+    line-height: 1.2;
     color: hsl(var(--lc-muted));
-    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .atouts-section .lc-sample__value {
     margin: 0;
+    margin-block-start: 0.125rem;
     display: inline-grid;
     align-items: center;
-    justify-items: end;
-    text-align: end;
+    justify-items: start;
+    text-align: start;
     min-inline-size: 0;
-    min-block-size: 1.25rem;
+    min-block-size: 1.125rem;
     font-family: var(--font-sans);
-    font-size: 0.875rem;
+    font-size: min(0.875rem, 3.65vw);
     font-weight: 500;
-    line-height: 1.25;
+    line-height: 1.2;
     color: hsl(var(--lc-ink));
   }
 
@@ -382,6 +512,7 @@
     grid-area: 1 / 1;
     visibility: hidden;
     pointer-events: none;
+    white-space: nowrap;
   }
 
   .atouts-section .lc-sample__typed {
@@ -389,6 +520,7 @@
     display: inline-flex;
     align-items: center;
     opacity: 1;
+    white-space: nowrap;
   }
 
   .atouts-section .lc-sample__caret {
@@ -399,14 +531,14 @@
     background-color: hsl(var(--lc-gold));
   }
 
-  /* Zone de signature fixe dans le mini-contrat (~120×40 px + Signé ✓). */
+  /* Dernière rangée de l'exemple : signature ~110×36 px + Signé ✓. */
   .atouts-section .lc-sample__foot {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem;
-    min-block-size: 2.875rem;
-    padding-block-start: 0.5rem;
+    min-block-size: 2.375rem;
+    padding-block-start: 0.25rem;
   }
 
   .atouts-section .lc-sample__sig-wrap {
@@ -418,10 +550,10 @@
 
   .atouts-section .lc-sample__sig {
     display: block;
-    inline-size: min(7.5rem, 100%);
-    aspect-ratio: 120 / 40;
+    inline-size: min(6.875rem, 100%);
+    aspect-ratio: 110 / 36;
     block-size: auto;
-    max-block-size: 2.5rem;
+    max-block-size: 2.25rem;
     overflow: visible;
     direction: ltr;
   }
@@ -446,15 +578,17 @@
   }
 
   /* ----------------------------------------------------------
-     5 · PIED DE FEUILLE (SIGNATURE ~220×64 PX + TAMPON 64 PX)
+     6 · PIED DE FEUILLE (~84 PX, FILET 1 PX AU-DESSUS)
+     Signature ~180×54 px à gauche, tampon bordeaux 56 px à droite.
      ---------------------------------------------------------- */
   .atouts-section .lc-footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
-    min-block-size: 6.25rem;
-    padding-block-start: 1rem;
+    gap: 0.625rem;
+    min-block-size: 5.25rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid hsl(var(--lc-sheet-border));
   }
 
   .atouts-section .lc-footer__sig-col {
@@ -469,17 +603,17 @@
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 400;
-    line-height: 1.25;
+    line-height: 1.2;
     color: hsl(var(--lc-muted));
   }
 
   .atouts-section .lc-footer__sig {
     display: block;
-    margin-block-start: 0.25rem;
-    inline-size: min(13.75rem, 100%);
-    aspect-ratio: 220 / 64;
+    margin-block-start: 0.125rem;
+    inline-size: min(11.25rem, 100%);
+    aspect-ratio: 180 / 54;
     block-size: auto;
-    max-block-size: 4rem;
+    max-block-size: 3.375rem;
     overflow: visible;
     direction: ltr;
   }
@@ -494,7 +628,6 @@
     opacity: 0;
   }
 
-  /* Point doré « stylo » piloté via getPointAtLength. */
   .atouts-section .lc-sig-pen {
     opacity: 0;
     pointer-events: none;
@@ -511,7 +644,7 @@
     fill: hsl(var(--lc-gold));
   }
 
-  /* Tampon rond bordeaux 64 px, bordure 1.5 px, rotation -8°. */
+  /* Tampon rond bordeaux 56 px, bordure 1.5 px, rotation -8°. */
   .atouts-section .lc-stamp {
     position: relative;
     display: inline-flex;
@@ -519,8 +652,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    inline-size: 4rem;
-    block-size: 4rem;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
     border-radius: 50%;
     border: 1.5px solid hsl(var(--lc-stamp));
     color: hsl(var(--lc-stamp));
@@ -532,7 +665,7 @@
   .atouts-section .lc-stamp::before {
     content: "";
     position: absolute;
-    inset: 0.21875rem;
+    inset: 0.1875rem;
     border-radius: 50%;
     border: 1px dashed hsl(var(--lc-stamp) / 0.36);
     pointer-events: none;
@@ -541,7 +674,7 @@
   .atouts-section .lc-stamp__line {
     display: block;
     font-family: var(--font-heading);
-    font-size: 0.59375rem;
+    font-size: 0.53125rem;
     font-weight: 600;
     line-height: 1.06;
     letter-spacing: 0.06em;
@@ -549,11 +682,9 @@
   }
 
   /* ----------------------------------------------------------
-     6 · MACHINE D'ÉTATS DE LA BOUCLE (data-phase SUR .lc-sheet)
+     7 · MACHINE D'ÉTATS DE LA BOUCLE SIGNATURE (data-phase)
      typing -> sign-example -> sign-footer -> hold (3,5 s) -> reset
      ---------------------------------------------------------- */
-
-  /* Phase sign-example : signature de l'exemple (~1,4 s) + pop Signé ✓ (~300 ms). */
   .atouts-section .lc-sheet[data-phase="sign-example"] .lc-sample__sig-path {
     animation: lc-path-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
@@ -561,7 +692,6 @@
     animation: lc-badge-pop 300ms cubic-bezier(0.22, 1, 0.36, 1) 1380ms 1 forwards;
   }
 
-  /* Phases sign-footer & hold : l'exemple signé reste affiché sans saut. */
   .atouts-section .lc-sheet[data-phase="sign-footer"] .lc-sample__sig-path,
   .atouts-section .lc-sheet[data-phase="hold"] .lc-sample__sig-path {
     opacity: 1;
@@ -573,7 +703,6 @@
     transform: scale(1);
   }
 
-  /* Phase sign-footer : signature ample du pied (~1,6 s) + tampon (~350 ms). */
   .atouts-section .lc-sheet[data-phase="sign-footer"] .lc-footer__sig-path {
     animation: lc-path-draw 1600ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
@@ -581,7 +710,6 @@
     animation: lc-stamp-press 350ms cubic-bezier(0.22, 1, 0.36, 1) 1560ms 1 forwards;
   }
 
-  /* Phase hold (pause visible de 3,5 s) : tout reste affiché. */
   .atouts-section .lc-sheet[data-phase="hold"] .lc-footer__sig-path {
     opacity: 1;
     stroke-dashoffset: 0;
@@ -591,7 +719,6 @@
     transform: scale(1) rotate(-8deg);
   }
 
-  /* Phase reset : effacement doux en fondu (0,6 s), puis 0,4 s de blanc. */
   .atouts-section .lc-sheet[data-loop-ready="true"][data-phase="reset"] .lc-sample__typed {
     opacity: 0;
     transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -611,6 +738,37 @@
     opacity: 0;
     transform: scale(1) rotate(-8deg);
     transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@keyframes lc-step-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lc-step-exit {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -0.75rem, 0);
+  }
+}
+
+@keyframes lc-marker-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
   }
 }
 
@@ -655,17 +813,40 @@
   }
 }
 
-/* prefers-reduced-motion : pas de boucle ni de mouvement ; état final
-   affiché directement (valeurs, deux signatures, Signé ✓, tampon) avec
-   un simple fondu de 400 ms. */
+/* ----------------------------------------------------------
+   8 · REPLI : prefers-reduced-motion OU JavaScript indisponible
+   Pas de stepper : liste compacte des 4 articles (~52 px/ligne,
+   coches déjà tracées, filets --lc-sheet-border) + état final.
+   ---------------------------------------------------------- */
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .atouts-section .arc-section-head__title,
-  .atouts-section .lc-sheet,
-  .atouts-section .lc-row {
+  .atouts-section .lc-sheet {
     transform: none !important;
     filter: none !important;
     transition: opacity 400ms ease !important;
     will-change: auto !important;
+  }
+
+  .atouts-section .lc-markers {
+    display: none !important;
+  }
+
+  .atouts-section .lc-stepper-viewport {
+    display: block !important;
+    block-size: auto !important;
+    overflow: visible !important;
+    user-select: auto !important;
+  }
+
+  .atouts-section .lc-step-item {
+    min-block-size: 3.25rem;
+    block-size: auto !important;
+    padding-block: 0.5rem;
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    animation: none !important;
   }
 
   .atouts-section .lc-check__circle,
@@ -706,7 +887,6 @@
 @media (max-width: 767.98px) and (scripting: none) {
   .atouts-section .arc-section-head__title,
   .atouts-section .lc-sheet,
-  .atouts-section .lc-row,
   .atouts-section .lc-sample__signed,
   .atouts-section .lc-stamp {
     opacity: 1 !important;
@@ -715,9 +895,32 @@
     transition: none !important;
     animation: none !important;
   }
+
+  .atouts-section .lc-markers {
+    display: none !important;
+  }
+
+  .atouts-section .lc-stepper-viewport {
+    display: block !important;
+    block-size: auto !important;
+    overflow: visible !important;
+  }
+
+  .atouts-section .lc-step-item {
+    min-block-size: 3.25rem;
+    block-size: auto !important;
+    padding-block: 0.5rem;
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+    animation: none !important;
+  }
+
   .atouts-section .lc-stamp {
     transform: rotate(-8deg) !important;
   }
+
   .atouts-section .lc-check__circle,
   .atouts-section .lc-check__tick,
   .atouts-section .lc-sample__sig-path,
@@ -726,9 +929,11 @@
     stroke-dashoffset: 0 !important;
     animation: none !important;
   }
+
   .atouts-section .lc-sample__ghost {
     visibility: visible !important;
   }
+
   .atouts-section .lc-sample__typed {
     display: none !important;
   }

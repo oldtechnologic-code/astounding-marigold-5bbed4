@@ -481,6 +481,7 @@ export const en: Dictionary = {
     livingContract: {
       headerTitle: "Ahmed Red Cars · Contract",
       headerNumber: "No. 0001",
+      stepperLabel: "Contract articles",
       articles: {
         art1: {
           code: "Art. 1",
@@ -490,7 +491,7 @@ export const en: Dictionary = {
         art2: {
           code: "Art. 2",
           title: "Zero paperwork",
-          desc: "100\u202F% digital contract, signed on phone.",
+          desc: "100\u202F% digital contract.",
         },
         art3: {
           code: "Art. 3",

@@ -504,6 +504,7 @@ export interface Dictionary {
     livingContract: {
       headerTitle: string;
       headerNumber: string;
+      stepperLabel: string;
       articles: {
         art1: { code: string; title: string; desc: string };
         art2: { code: string; title: string; desc: string };
@@ -1584,6 +1585,7 @@ export const fr: Dictionary = {
     livingContract: {
       headerTitle: "Ahmed Red Cars · Contrat",
       headerNumber: "N° 0001",
+      stepperLabel: "Articles du contrat",
       articles: {
         art1: {
           code: "Art. 1",
@@ -1593,7 +1595,7 @@ export const fr: Dictionary = {
         art2: {
           code: "Art. 2",
           title: "Zéro paperasse",
-          desc: "Contrat 100\u202F% numérique, signé sur téléphone.",
+          desc: "Contrat 100\u202F% numérique.",
         },
         art3: {
           code: "Art. 3",
@@ -2768,6 +2770,7 @@ export const ar: Dictionary = {
     livingContract: {
       headerTitle: "Ahmed Red Cars · عقد",
       headerNumber: "رقم 0001",
+      stepperLabel: "بنود العقد",
       articles: {
         art1: {
           code: "بند 1",
@@ -2777,7 +2780,7 @@ export const ar: Dictionary = {
         art2: {
           code: "بند 2",
           title: "صفر أوراق",
-          desc: "عقد رقمي 100\u202F%، يُوقَّع من الهاتف.",
+          desc: "عقد رقمي 100\u202F%.",
         },
         art3: {
           code: "بند 3",
