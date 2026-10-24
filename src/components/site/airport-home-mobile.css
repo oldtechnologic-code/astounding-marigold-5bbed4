@@ -1,9 +1,9 @@
 /* ==========================================================================
-   ARRIVÉE AÉROPORT — Correctifs & améliorations de la carte photo MOBILE
+   ARRIVÉE AÉROPORT — Améliorations de la carte photo MOBILE (< 768 px)
    --------------------------------------------------------------------------
    Portée stricte : `< 768 px` dans `.airport-home.home-airport` uniquement.
-   Le rendu desktop (`>= 768 px`), les textes des étapes 01/02/03, la carte
-   de réservation et toutes les autres sections restent strictement intacts.
+   Le rendu desktop (`>= 768 px`), la page dédiée `/aeroport` et toutes les
+   autres sections restent strictement intacts.
    Toutes les couleurs passent par des canaux HSL exacts dans `:root`.
    ========================================================================== */
 
@@ -14,21 +14,41 @@
   --ap-btn-bg: 240 4.76% 4.12%;
   /* État pressé du CTA mobile : équivalent exact de 26 / 26 / 29 */
   --ap-btn-active: 240 5.45% 10.78%;
-  /* Or de la flèche CTA et de la barre active : équivalent exact de 217 / 169 / 62 */
+  /* Or de la flèche CTA, du numéro d'étape et de la barre active : 217 / 169 / 62 */
   --ap-gold: 41.42 67.1% 54.71%;
   /* Fond vitré de la barre d'onglets : équivalent exact de 10 / 10 / 12 */
   --ap-tabs-bg: 240 9.09% 4.31%;
-  /* Noir pur pour l'ombre portée de la légende */
+  /* Noir pur pour l'ombre portée des textes sur photo */
   --ap-black: 0 0% 0%;
 }
 
-/* Desktop (>= 768 px) : masque uniquement le lien plein-cadre mobile et le
-   badge flèche visuel mobile afin de préserver le DOM et le rendu desktop
-   strictement à l'identique. */
+.airport-home.home-airport .airport-shot__photo-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+/* Desktop (>= 768 px) : masque les éléments réservés au mobile et conserve
+   strictement l'apparence des onglets sous `role="tablist"` + `aria-selected`. */
 @media (min-width: 768px) {
   .airport-home.home-airport .airport-shot__card-link,
   .airport-home.home-airport .airport-shot__arrow-badge {
     display: none;
+  }
+
+  .airport-home.home-airport .airport-seg__btn[aria-selected="true"] {
+    background: hsl(var(--neutral-100));
+    color: hsl(var(--neutral-4));
+  }
+
+  .airport-home.home-airport .airport-seg__btn[aria-selected="true"] .airport-seg__code {
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .airport-home.home-airport .airport-seg__btn[aria-selected="false"]:hover {
+    background: hsl(var(--neutral-100) / 0.16);
+    color: hsl(var(--neutral-100));
   }
 }
 
@@ -39,49 +59,131 @@
   .airport-home.home-airport .airport-shot__stage {
     aspect-ratio: 7 / 10;
     min-block-size: 29.25rem;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
   }
 
-  /* 1. Cadrage constant avec le sujet dans le tiers haut :
-     chaque photo reçoit ses propres variables (--airport-photo-scale,
-     --airport-photo-pos, --airport-photo-origin) depuis `AIRPORTS`.
-     Aucun mouvement entre légende -> 01 -> 02 -> 03 ; fondu croisé pur au
-     changement d'aéroport. */
+  /* 1. Calques photo & transition séquencée (Partie C.2) :
+     `transform` et `opacity` uniquement ; `will-change` appliqué uniquement
+     pendant la transition puis retiré. */
   .airport-home.home-airport .airport-shot__photo-layer {
     inset: 0;
-    transform: none;
-    will-change: opacity;
+    transform-origin: 50% 50%;
+    transform: scale(1);
+    animation: none;
+    will-change: auto;
   }
 
-  .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="leaving"] {
-    z-index: 1;
-    opacity: 1;
-    transform: none;
+  .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="hidden"] {
+    z-index: 0;
+    opacity: 0;
+    transform: scale(1);
     animation: none;
   }
 
   .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="active"] {
     z-index: 2;
     opacity: 1;
-    transform: none;
+    transform: scale(1);
     animation: none;
   }
 
-  .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="enter-cmn"],
-  .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="enter-rba"] {
+  .airport-home.home-airport .airport-shot[data-transitioning="true"] .airport-shot__photo-layer,
+  .airport-home.home-airport .airport-shot[data-transitioning="true"] .airport-seg__thumb,
+  .airport-home.home-airport .airport-shot[data-transitioning="true"] .airport-shot__center,
+  .airport-home.home-airport .airport-shot[data-transitioning="true"] .airport-rotator__viewport {
+    will-change: transform, opacity;
+  }
+
+  /* Transition automatique (~950 ms) :
+     nouvelle photo opacity 0->1 (800 ms) + scale 1.06->1.0 (1100 ms) ;
+     ancienne photo opacity 1->0 + scale 1.0->1.03. */
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="auto"]
+    .airport-shot__photo-layer[data-photo-state="entering"] {
     z-index: 2;
+    opacity: 1;
+    animation:
+      ap-photo-fade-in 800ms cubic-bezier(0.4, 0, 0.2, 1) both,
+      ap-photo-zoom-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="auto"]
+    .airport-shot__photo-layer[data-photo-state="leaving"] {
+    z-index: 1;
+    opacity: 1;
+    animation:
+      ap-photo-fade-out 550ms cubic-bezier(0.4, 0, 0.2, 1) 250ms both,
+      ap-photo-zoom-out 800ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* Transition déclenchée par l'utilisateur (onglet ou glissement) : plus rapide
+     (photos 500 ms, zoom 680 ms, pastille onglet 300 ms). */
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="user"]
+    .airport-shot__photo-layer[data-photo-state="entering"] {
+    z-index: 2;
+    opacity: 1;
+    animation:
+      ap-photo-fade-in 500ms cubic-bezier(0.4, 0, 0.2, 1) both,
+      ap-photo-zoom-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="user"]
+    .airport-shot__photo-layer[data-photo-state="leaving"] {
+    z-index: 1;
+    opacity: 1;
+    animation:
+      ap-photo-fade-out 350ms cubic-bezier(0.4, 0, 0.2, 1) 150ms both,
+      ap-photo-zoom-out 500ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+
+  /* Transition prefers-reduced-motion : simple fondu de 200 ms. */
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="reduced"]
+    .airport-shot__photo-layer[data-photo-state="entering"] {
+    z-index: 2;
+    opacity: 1;
     transform: none;
-    animation: airport-short-fade-in 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: ap-photo-fade-in 200ms ease both;
+  }
+
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="reduced"]
+    .airport-shot__photo-layer[data-photo-state="leaving"] {
+    z-index: 1;
+    opacity: 1;
+    transform: none;
+    animation: ap-photo-fade-out 200ms ease both;
+  }
+
+  /* Cadrage fixe par aéroport (Partie A : légère remontée -3.5 % sur Rabat-Salé
+     pour dégager >= 28 px sous le train d'atterrissage sans réduire le texte). */
+  .airport-home.home-airport .airport-shot__photo-canvas {
+    position: absolute;
+    inset: 0;
+    transform-origin: var(--airport-photo-origin, 50% 100%);
+    transform: translateY(var(--airport-photo-ty, 0%)) scale(var(--airport-photo-scale, 1.22));
+  }
+
+  .airport-home.home-airport .airport-shot__photo-canvas[data-bleed="true"] {
+    inset-inline: 0;
+    inset-block-start: -3.4%;
+    inset-block-end: auto;
+    block-size: 106.8%;
   }
 
   .airport-home.home-airport .airport-shot__img {
     object-fit: cover;
     object-position: var(--airport-photo-pos, 45% 68%);
-    transform-origin: var(--airport-photo-origin, 50% 100%);
-    transform: scale(var(--airport-photo-scale, 1.22));
+    transform: none;
   }
 
-  /* 2. Luminosité constante : voile permanent identique dans toutes les phases
-     + scrim radial local uniquement derrière la légende (fondu 350 ms). */
+  /* 2. Voiles fixes (haut, bas et scrim radial de légende à 56 %) :
+     aucune variation de luminosité pendant les phases ni les transitions. */
   .airport-home.home-airport .airport-shot__scrim {
     background:
       linear-gradient(
@@ -97,43 +199,40 @@
       );
   }
 
-  /* 3. Légende centrée horizontalement, dans la bande 38 % – 66 % de la carte
-     (sous l'avion, sans jamais le recouvrir). */
+  /* 3. Partie A — Légende centrée dans la zone verticale 44 % – 70 % de la carte
+     (>= 28 px sous le point le plus bas de l'avion), scrim radial centré à 56 %. */
   .airport-home.home-airport .airport-shot__center {
     position: absolute;
     inset-inline: 0;
-    inset-block-start: 38%;
-    inset-block-end: 34%;
+    inset-block-start: 46.5%;
+    inset-block-end: 30%;
     z-index: 3;
     flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding-inline: 1.75rem;
-    padding-block: 1.5rem 0;
+    padding-inline: 1.5rem;
+    padding-block: 0;
     text-align: center;
     pointer-events: none;
   }
 
+  /* Boîte 42 % -> 70 % : centre géométrique exact à 56 % de la hauteur de la carte */
   .airport-home.home-airport .airport-shot__center::before {
     content: "";
     position: absolute;
-    inset-inline: 0;
-    inset-block: -0.75rem;
+    inset-inline: -4%;
+    inset-block: -19% 0;
     z-index: -1;
     background: radial-gradient(
-      ellipse 85% 55% at 50% 52%,
+      ellipse 85% 55% at 50% 50%,
       hsl(var(--ap-scrim-warm) / 0.58) 0%,
       hsl(var(--ap-scrim-warm) / 0.38) 55%,
       transparent 100%
     );
-    opacity: 0;
-    transition: opacity 350ms ease;
-    pointer-events: none;
-  }
-
-  .airport-home.home-airport .airport-shot__center[data-active="true"]::before {
     opacity: 1;
+    transition: none;
+    pointer-events: none;
   }
 
   .airport-home.home-airport .airport-rotator__meeting {
@@ -141,9 +240,9 @@
     inline-size: 100%;
     max-inline-size: none;
     font-family: var(--font-sans, inherit);
-    font-size: var(--meeting-fit-fs, clamp(24px, 7.2vw, 28px));
+    font-size: var(--meeting-fit-fs, clamp(1.4375rem, 6.8vw, 1.6875rem));
     font-weight: 600;
-    line-height: 1.2;
+    line-height: 1.18;
     letter-spacing: -0.015em;
     color: hsl(var(--neutral-100));
     text-align: center;
@@ -162,16 +261,45 @@
     white-space: nowrap;
   }
 
+  .airport-home.home-airport .airport-rotator__meeting--idle {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
   .airport-home.home-airport .airport-rotator__meeting--enter {
-    animation: airport-short-fade-in 350ms ease 0ms both;
+    animation: ap-phase-rise-in 350ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
   }
 
   .airport-home.home-airport .airport-rotator__meeting--exit {
-    animation: airport-short-fade-out 350ms ease forwards;
+    animation: ap-phase-fade-out 250ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
-  /* 4. Bouton « Organiser mon arrivée » : noir profond, texte blanc, flèche or,
-     bordure 1 px blanc 12 %, état pressé plus clair, mêmes dimensions (56 px). */
+  /* Sortie du texte en début de changement d'aéroport : 250 ms (auto) / 150 ms (utilisateur) */
+  .airport-home.home-airport
+    .airport-shot__center[data-text-stage="out-auto"]
+    .airport-rotator__meeting--idle,
+  .airport-home.home-airport
+    .airport-shot__center[data-text-stage="out-auto"]
+    .airport-rotator__meeting--enter,
+  .airport-home.home-airport
+    .airport-rotator__viewport[data-text-stage="out-auto"]
+    .airport-rotator__slide {
+    animation: ap-phase-fade-out 250ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  .airport-home.home-airport
+    .airport-shot__center[data-text-stage="out-user"]
+    .airport-rotator__meeting--idle,
+  .airport-home.home-airport
+    .airport-shot__center[data-text-stage="out-user"]
+    .airport-rotator__meeting--enter,
+  .airport-home.home-airport
+    .airport-rotator__viewport[data-text-stage="out-user"]
+    .airport-rotator__slide {
+    animation: ap-phase-fade-out 150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* 4. Bouton « Organiser mon arrivée » : style noir profond & flèche or intact. */
   .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary {
     background-color: hsl(var(--ap-btn-bg));
     background-image: none;
@@ -197,8 +325,8 @@
     box-shadow: 0 0 0 1px hsl(var(--ap-gold));
   }
 
-  /* 5. Onglets : conserve le style existant, améliore le contraste de l'onglet
-     inactif (blanc 92 %) sur fond vitré noir 55 % + blur 10 px (>= 4,5:1). */
+  /* 5. Onglets (`role="tablist"`, `aria-selected`) : style existant préservé,
+     pastille glissant en 450 ms (auto) / 300 ms (utilisateur), texte en 250 ms. */
   .airport-home.home-airport .airport-seg {
     z-index: 4;
     background: hsl(var(--ap-tabs-bg) / 0.55);
@@ -206,8 +334,33 @@
     backdrop-filter: blur(10px);
   }
 
-  .airport-home.home-airport .airport-seg__btn[aria-pressed="false"],
-  .airport-home.home-airport .airport-seg__btn[aria-pressed="false"] .airport-seg__code {
+  .airport-home.home-airport .airport-seg__thumb {
+    transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .airport-home.home-airport
+    .airport-shot[data-airport-transition="user"]
+    .airport-seg__thumb {
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .airport-home.home-airport .airport-seg__btn,
+  .airport-home.home-airport .airport-seg__code {
+    transition: color 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .airport-home.home-airport .airport-seg__btn[aria-selected="true"] {
+    background: transparent;
+    color: hsl(var(--neutral-4));
+  }
+
+  .airport-home.home-airport .airport-seg__btn[aria-selected="true"] .airport-seg__code {
+    opacity: 1;
+    color: hsl(var(--gold-deep));
+  }
+
+  .airport-home.home-airport .airport-seg__btn[aria-selected="false"],
+  .airport-home.home-airport .airport-seg__btn[aria-selected="false"] .airport-seg__code {
     color: hsl(var(--neutral-100) / 0.92);
   }
 
@@ -216,11 +369,10 @@
     outline-offset: -3px;
   }
 
-  /* 6. Navigation de la carte :
-     - Toute la carte (hors onglets et barres) ouvre le lien de réservation.
-     - La flèche ronde blanche reste un pur indicateur visuel, sans 2e lien.
-     - Les 4 barres (tablist) ont une cible tactile de 44 px de haut et la
-       barre active est dorée. */
+  /* 6. Navigation de la carte & Partie B — 5 barres + bloc d'étape fixe en bas à gauche :
+     - `padding-inline-end: 5.5rem` (88 px) : ne passe jamais sous la flèche ronde blanche.
+     - Hauteur réservée constante pour 1 ligne de titre + 2 lignes de description :
+       ni le bloc, ni les 5 barres, ni la flèche ne bougent entre les phases. */
   .airport-home.home-airport .airport-shot__card-link {
     position: absolute;
     inset: 0;
@@ -242,6 +394,8 @@
   }
 
   .airport-home.home-airport .airport-shot__arrow-badge {
+    inset-block-end: 1.375rem;
+    inset-inline-end: 1.375rem;
     z-index: 3;
     pointer-events: none;
   }
@@ -251,8 +405,19 @@
   }
 
   .airport-home.home-airport .airport-shot__caption {
+    inset-inline-start: 1.375rem;
+    inset-inline-end: 0;
+    inset-block-end: 1.375rem;
+    padding-inline-end: 5.5rem;
+    max-inline-size: none;
     z-index: 4;
     pointer-events: none;
+  }
+
+  .airport-home.home-airport .airport-rotator {
+    display: grid;
+    gap: 0.375rem;
+    min-inline-size: 0;
   }
 
   .airport-home.home-airport .airport-rotator__bars {
@@ -288,11 +453,180 @@
   }
 
   .airport-home.home-airport .airport-rotator__bar-line {
+    inline-size: 1.5rem;
     background-color: hsl(var(--neutral-100) / 0.36);
+    transition: background-color 200ms ease;
+  }
+
+  .airport-home.home-airport
+    .airport-rotator[data-bars-reset="true"]
+    .airport-rotator__bar-line {
+    transition: background-color 200ms ease;
   }
 
   .airport-home.home-airport .airport-rotator__bar[aria-selected="true"] .airport-rotator__bar-line {
     background-color: hsl(var(--ap-gold));
+  }
+
+  /* Hauteur fixe réservée (ligne 1 + 2 lignes de description 14 px × 1,4) */
+  .airport-home.home-airport .airport-rotator__viewport {
+    position: relative;
+    display: grid;
+    grid-template-areas: "slot";
+    align-items: end;
+    block-size: 4.375rem;
+    min-block-size: 4.375rem;
+    min-inline-size: 0;
+  }
+
+  .airport-home.home-airport .airport-rotator__slide {
+    grid-area: slot;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    inline-size: 100%;
+  }
+
+  .airport-home.home-airport .airport-rotator__slide--idle {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    animation: none;
+  }
+
+  .airport-home.home-airport .airport-rotator__slide--enter {
+    animation: ap-phase-rise-in 350ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  }
+
+  .airport-home.home-airport .airport-rotator__slide--exit {
+    pointer-events: none;
+    animation: ap-phase-fade-out 250ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+
+  /* Ligne 1 : numéro doré en police condensée + titre blanc ~22 px */
+  .airport-home.home-airport .airport-rotator__head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4375rem;
+    inline-size: 100%;
+    min-inline-size: 0;
+    overflow: hidden;
+  }
+
+  .airport-home.home-airport .airport-rotator__num,
+  .airport-home.home-airport .airport-rotator__slide--enter .airport-rotator__num {
+    flex: none;
+    font-family: var(--font-heading, inherit);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: 0.02em;
+    color: hsl(var(--ap-gold));
+    font-variant-numeric: tabular-nums;
+    animation: none;
+  }
+
+  .airport-home.home-airport .airport-rotator__step-title {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--font-heading, inherit);
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: 0.005em;
+    color: hsl(var(--neutral-100));
+    text-shadow: 0 2px 10px hsl(var(--ap-black) / 0.45);
+  }
+
+  [dir="rtl"] .airport-home.home-airport .airport-rotator__step-title {
+    font-family: var(--font-arabic, inherit);
+    letter-spacing: normal;
+    line-height: 1.2;
+  }
+
+  /* Ligne 2 : 14 px, blanc à 80 %, interligne 1,4, 2 lignes max, text-wrap: balance */
+  .airport-home.home-airport .airport-rotator__desc {
+    margin: 0;
+    inline-size: 100%;
+    max-inline-size: 100%;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4;
+    color: hsl(var(--neutral-100) / 0.8);
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-shadow: 0 1px 8px hsl(var(--ap-black) / 0.5);
+  }
+
+  [dir="rtl"] .airport-home.home-airport .airport-rotator__desc {
+    font-family: var(--font-arabic, inherit);
+    line-height: 1.4;
+  }
+}
+
+@keyframes ap-photo-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ap-photo-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ap-photo-zoom-in {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes ap-photo-zoom-out {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+@keyframes ap-phase-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.625rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ap-phase-fade-out {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -304,7 +638,7 @@
     color: hsl(var(--neutral-100));
   }
 
-  .airport-home.home-airport .airport-seg__btn[aria-pressed="false"]:hover {
+  .airport-home.home-airport .airport-seg__btn[aria-selected="false"]:hover {
     background: transparent;
     color: hsl(var(--neutral-100));
   }
@@ -314,44 +648,32 @@
   }
 }
 
-/* prefers-reduced-motion sur mobile : uniquement des fondus de 300 ms,
-   aucun mouvement de glissement ou d'échelle dynamique (le cadrage fixe
-   `.airport-shot__img` reste strictement identique). */
+/* prefers-reduced-motion sur mobile : aucun changement automatique, uniquement
+   un simple fondu de 200 ms au changement manuel. */
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
-  .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="enter-cmn"],
-  .airport-home.home-airport .airport-shot__photo-layer[data-photo-state="enter-rba"] {
-    transform: none;
-    animation: airport-short-fade-in 300ms ease both;
-  }
-
-  .airport-home.home-airport .airport-shot__center::before {
-    transition: opacity 300ms ease;
-  }
-
   .airport-home.home-airport .airport-seg__thumb {
     transition: none !important;
   }
 
   .airport-home.home-airport .airport-seg__btn,
   .airport-home.home-airport .airport-seg__code {
-    transition: color 300ms ease !important;
+    transition: color 200ms ease !important;
   }
 
   .airport-home.home-airport .airport-rotator__bar-line {
-    transition: background-color 300ms ease;
+    transition: background-color 200ms ease;
   }
 
   .airport-home.home-airport .airport-rotator__meeting--enter,
-  .airport-home.home-airport .airport-rotator__slide--enter .airport-rotator__num,
-  .airport-home.home-airport .airport-rotator__slide--enter .airport-rotator__step-text {
+  .airport-home.home-airport .airport-rotator__slide--enter {
     transform: none;
-    animation: airport-short-fade-in 300ms ease 0ms both;
+    animation: ap-photo-fade-in 200ms ease 0ms both;
   }
 
   .airport-home.home-airport .airport-rotator__meeting--exit,
   .airport-home.home-airport .airport-rotator__slide--exit {
     transform: none;
-    animation: airport-short-fade-out 300ms ease forwards;
+    animation: ap-photo-fade-out 200ms ease forwards;
   }
 
   .airport-home.home-airport .airport-shot__arrow-badge,
@@ -362,6 +684,6 @@
   }
 
   .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary {
-    transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
   }
 }
