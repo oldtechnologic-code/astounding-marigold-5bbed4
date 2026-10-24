@@ -1,11 +1,13 @@
 /* ============================================================
-   Voiture du mois — section warm (mobile-first, style Samsung)
+   Voiture du mois — section warm (mobile-first)
    ------------------------------------------------------------
-   Fond gris neutre clair (`data-surface="warm"`), bande image
-   pleine largeur sur mobile (4/5, max 62svh, sans arrondi) et
-   16/9 arrondie sur desktop (max 1100 px), sélecteur segmenté
-   extérieur / intérieur superposé (-mt-6, hauteur 44 px) et
-   carte blanche d'informations en dessous.
+   Mobile (< 768 px) : bande image pleine largeur (4/5, max 62svh,
+   sans arrondi), dégradé sombre de lisibilité en bas, informations
+   posées dans l'image sur le modèle de « Notre sélection » + bouton
+   rond blanc à flèche, sélecteur segmenté superposé (-mt-6, h 44 px),
+   carte blanche masquée.
+   Desktop (≥ 768 px) : image 16/9 arrondie (max 1100 px), sélecteur
+   segmenté et carte d'informations blanche en dessous.
    Toutes les couleurs utilisent les canaux HSL en variables.
    ============================================================ */
 
@@ -65,17 +67,34 @@
   will-change: clip-path;
 }
 
-/* Léger dégradé sombre en bas de la bande : hsl(var(--surface-dark) / 0.5) → transparent */
+/* Dégradé sombre en bas de l'image :
+   Mobile (< 768 px) : voile progressif identique à « Notre sélection »
+   (`.fleet-tile__shade`) assurant la lisibilité du texte sur l'extérieur
+   comme sur l'intérieur.
+   Desktop (≥ 768 px) : léger dégradé inchangé. */
 .vdm-scrim {
   z-index: 1;
   background: linear-gradient(
     to top,
-    hsl(var(--surface-dark) / 0.5) 0%,
-    transparent 100%
+    hsl(var(--surface-dark) / 0.78) 0%,
+    hsl(var(--surface-dark) / 0.72) 22%,
+    hsl(var(--surface-dark) / 0.62) 42%,
+    hsl(var(--surface-dark) / 0.34) 56%,
+    hsl(var(--surface-dark) / 0.1) 68%,
+    transparent 76%
   );
 }
+@media (min-width: 768px) {
+  .vdm-scrim {
+    background: linear-gradient(
+      to top,
+      hsl(var(--surface-dark) / 0.5) 0%,
+      transparent 100%
+    );
+  }
+}
 
-/* Trait oblique de séparation (s'estompe au bas près du sélecteur superposé) */
+/* Trait oblique de séparation (s'estompe avant le bloc d'infos sur mobile) */
 .vdm-line {
   z-index: 2;
 }
@@ -87,15 +106,15 @@
     to bottom,
     transparent 0%,
     hsl(var(--neutral-0)) 5%,
-    hsl(var(--neutral-0)) 80%,
-    transparent 96%
+    hsl(var(--neutral-0)) 56%,
+    transparent 70%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
     hsl(var(--neutral-0)) 5%,
-    hsl(var(--neutral-0)) 80%,
-    transparent 96%
+    hsl(var(--neutral-0)) 56%,
+    transparent 70%
   );
   clip-path: polygon(
     calc(var(--vdm-p) * 1% + var(--vdm-tilt)) 0,
@@ -104,6 +123,24 @@
     calc(var(--vdm-p) * 1% - var(--vdm-tilt)) 100%
   );
   will-change: clip-path;
+}
+@media (min-width: 768px) {
+  .vdm-line > i {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      hsl(var(--neutral-0)) 5%,
+      hsl(var(--neutral-0)) 80%,
+      transparent 96%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      hsl(var(--neutral-0)) 5%,
+      hsl(var(--neutral-0)) 80%,
+      transparent 96%
+    );
+  }
 }
 
 /* Poignée centrale (44 px, utilisable au clavier, focus visible, transparente au pointeur) */
@@ -174,6 +211,112 @@
   line-height: 1;
 }
 
+/* ---------- Infos dans l'image (mobile < 768 px, modèle « Notre sélection ») ----------
+   Polices et tailles identiques à `.fleet-tile__*` (`fleet-focus.css`).
+   `pointer-events: none` partout sauf sur le bouton flèche `.vdm-overlay__cta`.
+   `padding-block-end: 44px` laisse 20 px de marge au-dessus du toggle (-mt-6 = 24 px). */
+.vdm-section .vdm-overlay {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1.25rem 1.25rem 2.75rem;
+  color: hsl(var(--neutral-100));
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .vdm-section .vdm-overlay {
+    display: none;
+  }
+}
+
+.vdm-section .vdm-overlay__cat {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.92);
+}
+
+.vdm-section .vdm-overlay__name {
+  margin: 0;
+  font-family: var(--font-heading, inherit);
+  font-size: clamp(28px, 7vw, 34px);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: hsl(var(--neutral-100));
+}
+
+.vdm-section .vdm-overlay__specs {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: hsl(var(--neutral-100) / 0.92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vdm-section .vdm-overlay__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: 0.625rem;
+}
+
+.vdm-section .vdm-overlay__price.fleet-card__price {
+  margin: 0;
+  color: hsl(var(--neutral-100));
+}
+.vdm-section .vdm-overlay__price .fleet-card__amount {
+  color: hsl(var(--neutral-100));
+}
+.vdm-section .vdm-overlay__price .fleet-card__per {
+  color: hsl(var(--neutral-100) / 0.92);
+}
+
+/* Même bouton rond blanc avec flèche que `.fleet-tile__round` (44 × 44 px) */
+.vdm-section .vdm-overlay__cta {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: var(--radius-pill);
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-4));
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms var(--ease-soft);
+}
+@media (hover: hover) and (pointer: fine) {
+  .vdm-section .vdm-overlay__cta:hover {
+    transform: translateX(2px);
+  }
+  [dir="rtl"] .vdm-section .vdm-overlay__cta:hover {
+    transform: translateX(-2px);
+  }
+}
+.vdm-section .vdm-overlay__cta:active {
+  transform: scale(0.96);
+}
+.vdm-section .vdm-overlay__cta:focus-visible {
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px hsl(var(--surface-dark) / 0.85);
+}
+
 /* ---------- Sélecteur segmenté Extérieur / Intérieur ---------- */
 .vdm-section .vdm-seg {
   background-color: hsl(var(--neutral-100));
@@ -194,11 +337,17 @@
   outline-offset: 2px;
 }
 
-/* ---------- Carte d'informations blanche ---------- */
+/* ---------- Carte d'informations blanche (desktop ≥ 768 px uniquement) ---------- */
 .vdm-section .vdm-info-card {
+  display: none;
   background-color: hsl(var(--neutral-100));
   border: 1px solid hsl(var(--surface-warm-border));
   box-shadow: var(--warm-card-shadow);
+}
+@media (min-width: 768px) {
+  .vdm-section .vdm-info-card {
+    display: block;
+  }
 }
 .vdm-section .vdm-brand {
   color: var(--text-muted-on-light);
@@ -244,12 +393,15 @@
   letter-spacing: 0;
   text-transform: none;
 }
-html[lang="ar"] .vdm-section .vdm-brand {
+html[lang="ar"] .vdm-section .vdm-brand,
+html[lang="ar"] .vdm-section .vdm-overlay__cat {
   font-family: var(--font-sans);
   letter-spacing: var(--label-tracking, 0.08em);
 }
 html[lang="ar"] .vdm-section .vdm-model,
-html[lang="ar"] .vdm-section .vdm-price__amount {
+html[lang="ar"] .vdm-section .vdm-overlay__name,
+html[lang="ar"] .vdm-section .vdm-price__amount,
+html[lang="ar"] .vdm-section .vdm-overlay__price .fleet-card__amount {
   font-family: var(--font-heading);
 }
 
