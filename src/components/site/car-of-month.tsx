@@ -12,9 +12,10 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Fuel, Luggage, Settings2, Users } from "lucide-react";
+import { ArrowRight, Fuel, Luggage, Settings2, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
+import { PriceTag } from "@/components/site/price-tag";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import {
   carOfMonth,
@@ -32,21 +33,12 @@ import type { PublicVehicle } from "@/lib/types";
 /* ============================================================
    VOITURE DU MOIS — refonte mobile-first sur surface warm.
    ------------------------------------------------------------
-   1. Fond gris neutre clair (`data-surface="warm"`), `pt-14 pb-12`.
-   2. En-tête centré : eyebrow mois/année + filets rouge/or, grand H2
-      « Voiture du mois », sous-titre + phrase d'accroche compacts
-      en muted (max 2 lignes).
-   3. Bande image pleine largeur bord à bord sur mobile (4/5, max 62svh,
-      sans arrondi), 16/9 arrondie sur desktop (max 1100 px) ; curseur
-      oblique extérieur / intérieur (`touch-action: pan-y`), badge
-      discret en haut à gauche et léger dégradé sombre en bas.
-   4. Sélecteur segmenté Extérieur / Intérieur hors de l'image, centré
-      sous la bande avec léger chevauchement (`-mt-6`), hauteur 44 px,
-      synchronisé avec la poignée.
-   5. Carte blanche (`rounded-3xl`) en dessous : marque + « 208 »,
-      rangée de 4 caractéristiques (colonne masquée si vide), ligne
-      prix + bouton Réserver doré, pastille « Disponible dès
-      aujourd'hui » + réassurance.
+   Mobile (< 768 px) : informations superposées en bas de l'image
+   sur le modèle de « Notre sélection » (marque, modèle, boîte ·
+   places · carburant, prix + pastille ronde blanche à flèche),
+   sans carte blanche sous l'image.
+   Desktop (≥ 768 px) : image 16/9 arrondie + sélecteur segmenté
+   + carte d'informations blanche en dessous (inchangé).
    ============================================================ */
 
 const P_MIN = 8;
@@ -258,6 +250,24 @@ export function CarOfMonthSection({
     animateTo(p, 700);
   };
 
+  /* Mobile : ordre identique à « Notre sélection » (boîte · places · carburant). */
+  const mobileSpecs = useMemo(() => {
+    const items: string[] = [];
+    if (specs.gearbox) {
+      const transLabel = labels.trans(specs.gearbox).trim();
+      if (transLabel) items.push(transLabel);
+    }
+    if (typeof specs.seats === "number" && Number.isFinite(specs.seats) && specs.seats > 0) {
+      const seatsLabel = labels.seats(specs.seats).trim();
+      if (seatsLabel) items.push(seatsLabel);
+    }
+    if (specs.fuel) {
+      const fuelLabel = labels.fuel(specs.fuel).trim();
+      if (fuelLabel) items.push(fuelLabel);
+    }
+    return items;
+  }, [specs.gearbox, specs.seats, specs.fuel, labels]);
+
   const specItems = [
     {
       key: "seats",
@@ -349,10 +359,10 @@ export function CarOfMonthSection({
               />
             </div>
 
-            {/* Léger dégradé sombre en bas de la bande : hsl(var(--surface-dark) / 0.5) vers transparent */}
+            {/* Dégradé sombre en bas de la bande : renforcé sur mobile pour la lisibilité du texte sur extérieur & intérieur */}
             <div
               aria-hidden="true"
-              className="vdm-scrim pointer-events-none absolute inset-x-0 bottom-0 h-2/5"
+              className="vdm-scrim pointer-events-none absolute inset-0 md:top-auto md:h-2/5"
             />
 
             {/* Trait oblique de séparation + poignée utilisable au clavier */}
@@ -395,6 +405,35 @@ export function CarOfMonthSection({
               </span>
               <span>{c.mostRequested}</span>
             </p>
+
+            {/* Infos sur l'image (mobile uniquement < 768 px, modèle « Notre sélection ») */}
+            <div dir={dir} className="vdm-overlay md:hidden">
+              <p dir="ltr" className="vdm-overlay__cat">
+                {brand}
+              </p>
+              <p dir="ltr" className="vdm-overlay__name">
+                {model}
+              </p>
+              {mobileSpecs.length > 0 ? (
+                <p className="vdm-overlay__specs" lang={labels.lang}>
+                  {mobileSpecs.join(" · ")}
+                </p>
+              ) : null}
+              <div className="vdm-overlay__foot">
+                <PriceTag amount={price} className="fleet-tile__price vdm-overlay__price" />
+                <a
+                  href={whatsappHref(null)}
+                  onClick={onReserve}
+                  onPointerDown={(e) => e.stopPropagation()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.common.reserve} — ${carOfMonth.name}`}
+                  className="vdm-overlay__cta"
+                >
+                  <ArrowRight className="rtl-flip" size={18} strokeWidth={1.6} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -433,10 +472,10 @@ export function CarOfMonthSection({
           </div>
         </div>
 
-        {/* 5. Carte d'infos blanche sous le sélecteur */}
+        {/* 5. Carte d'infos blanche sous le sélecteur (desktop uniquement ≥ 768 px) */}
         <div
           dir={dir}
-          className="vdm-info-card on-warm-card mt-3.5 w-full rounded-3xl p-4 sm:mt-4 sm:p-6"
+          className="vdm-info-card on-warm-card mt-3.5 hidden w-full rounded-3xl p-4 sm:mt-4 sm:p-6 md:block"
         >
           {/* Ligne 1 : marque en petit + « 208 » en grand */}
           <div className="flex flex-col items-start gap-0.5">
