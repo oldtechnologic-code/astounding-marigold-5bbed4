@@ -78,6 +78,28 @@ section.frise-section {
   .airport-shot__stage { aspect-ratio: 21 / 9; }
 }
 
+.airport-shot__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+.airport-shot__photo-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+}
+
+.airport-shot__photo-layer[data-photo-state="active"],
+.airport-shot__photo-layer[data-photo-state="enter-cmn"],
+.airport-shot__photo-layer[data-photo-state="enter-rba"] {
+  z-index: 2;
+  opacity: 1;
+}
+
 .airport-shot__img {
   object-fit: cover;
   object-position: center 55%;
@@ -88,6 +110,7 @@ section.frise-section {
 .airport-shot__scrim {
   position: absolute;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   background:
     linear-gradient(
@@ -310,10 +333,12 @@ section.frise-section {
 
 /* ------------------------------------------------------------------
    1b · ARRIVÉE AÉROPORT — MOBILE UNIQUEMENT (< 768 px)
-   Desktop (≥ 768 px) conserve la légende fixe, la frise horizontale
-   d'étapes et le bouton doré sans aucun changement.
+   Desktop (≥ 768 px) conserve le visuel, le segmented control, la
+   légende fixe, la frise horizontale d'étapes et le bouton doré sans
+   aucun changement.
    ------------------------------------------------------------------ */
 @media (min-width: 768px) {
+  .airport-seg__thumb,
   .airport-rotator {
     display: none;
   }
@@ -341,26 +366,202 @@ section.frise-section {
   }
 }
 
+@keyframes airport-photo-in-left {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes airport-photo-in-right {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0) scale(1.05);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes airport-short-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes airport-short-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
 @media (max-width: 767.98px) {
-  /* 1. Supprime la rangée horizontale d'étapes sous la photo. */
+  /* Supprime la rangée horizontale d'étapes sous la photo. */
   .home-airport .airport-steps {
     display: none;
   }
 
-  /* 2–5. Légende animée (4 messages) + 4 traits de progression,
-     hauteur fixe de 3 lignes pour que la carte ne saute jamais. */
+  /* 2. Photos empilées : débord latéral de 24 px pour absorber le
+     glissement sans jamais découvrir le bord, fondu enchaîné 600 ms. */
+  .airport-shot__photo-layer {
+    inset-block: 0;
+    inset-inline: -1.5rem;
+    will-change: transform, opacity;
+  }
+
+  .airport-shot__photo-layer[data-photo-state="leaving"] {
+    z-index: 1;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .airport-shot__photo-layer[data-photo-state="active"] {
+    z-index: 2;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .airport-shot__photo-layer[data-photo-state="enter-cmn"] {
+    z-index: 2;
+    animation: airport-photo-in-left 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .airport-shot__photo-layer[data-photo-state="enter-rba"] {
+    z-index: 2;
+    animation: airport-photo-in-right 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  /* Dégradé sombre étendu pour couvrir le tiers bas où remonte la légende. */
+  .airport-shot__scrim {
+    background:
+      linear-gradient(
+        to top,
+        hsl(var(--neutral-4) / 0.88) 0%,
+        hsl(var(--neutral-4) / 0.76) 28%,
+        hsl(var(--neutral-4) / 0.52) 48%,
+        hsl(var(--neutral-4) / 0.18) 64%,
+        transparent 78%
+      ),
+      linear-gradient(
+        to bottom,
+        hsl(var(--neutral-4) / 0.38) 0%,
+        transparent 28%
+      );
+  }
+
+  /* 3. Contrôle segmenté en verre (48 px, blur 14 px, padding visuel 4 px)
+     avec pastille ivoire (--ivory-warm) glissante en 350 ms. */
+  .airport-seg {
+    inline-size: min(23rem, calc(100% - 1.5rem));
+    block-size: 48px;
+    padding: 0;
+    overflow: visible;
+    border-radius: var(--radius-pill);
+    border: 1px solid hsl(var(--neutral-100) / 0.18);
+    background: hsl(var(--neutral-4) / 0.45);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+
+  .airport-seg__thumb {
+    position: absolute;
+    inset-block: 0.25rem;
+    inset-inline-start: 0.25rem;
+    z-index: 0;
+    inline-size: calc(50% - 0.25rem);
+    border-radius: var(--radius-pill);
+    background-color: hsl(var(--ivory-warm));
+    box-shadow:
+      0 2px 8px hsl(var(--neutral-4) / 0.22),
+      0 1px 2px hsl(var(--neutral-4) / 0.12);
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+    transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .airport-seg[data-active-index="1"] .airport-seg__thumb {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  [dir="rtl"] .airport-seg[data-active-index="1"] .airport-seg__thumb {
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  .airport-seg__btn {
+    position: relative;
+    z-index: 1;
+    min-block-size: 48px;
+    block-size: 48px;
+    margin-block: -0.0625rem;
+    padding-inline: 0.5rem;
+    gap: 0.375rem;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: hsl(var(--neutral-100) / 0.85);
+    transition: color 250ms ease;
+  }
+
+  .airport-seg__btn[aria-pressed="true"] {
+    background: transparent;
+    color: hsl(var(--neutral-4));
+  }
+
+  .airport-seg__name {
+    order: 1;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  [dir="rtl"] .airport-seg__name {
+    font-family: var(--font-arabic, inherit);
+  }
+
+  .airport-seg__code {
+    order: 2;
+    display: inline-block;
+    font-family: var(--font-heading, inherit);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    opacity: 1;
+    color: hsl(var(--neutral-100) / 0.72);
+    transition: color 250ms ease;
+  }
+
+  .airport-seg__btn[aria-pressed="true"] .airport-seg__code {
+    opacity: 1;
+    color: hsl(var(--gold-deep));
+  }
+
+  /* 1. Bloc fixe remonté d'environ 64 px (1.25rem → 5.25rem) dans le tiers
+     bas de la photo : traits immobiles + hauteur réservée à 3 lignes. */
   .airport-shot__meeting--desktop {
     display: none;
   }
 
   .airport-shot__caption {
-    inset-inline-start: 1.25rem;
-    inset-inline-end: 5.25rem;
-    inset-block-end: 1.25rem;
+    inset-inline: 1.125rem;
+    inset-block-end: 5.25rem;
     max-inline-size: none;
   }
 
   .airport-rotator {
+    --rotator-fs: clamp(1.25rem, 5.4vw, 1.375rem);
+    --rotator-lh: 1.3;
     display: grid;
     gap: 0.5rem;
     min-inline-size: 0;
@@ -408,15 +609,15 @@ section.frise-section {
     background-color: hsl(var(--gold-cta-from));
   }
 
-  /* Réserve strictement 3 lignes (3 × 21 px = 63 px / 3.9375rem). */
+  /* Réserve strictement 3 lignes (20–22 px × 1,3 × 3) : aucun saut. */
   .airport-rotator__viewport {
     position: relative;
     display: grid;
     grid-template-areas: "slot";
     align-items: start;
-    block-size: 3.9375rem;
-    min-block-size: 3.9375rem;
-    max-block-size: 3.9375rem;
+    block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 3);
+    min-block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 3);
+    max-block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 3);
     min-inline-size: 0;
   }
 
@@ -428,10 +629,11 @@ section.frise-section {
   .airport-rotator__meeting {
     margin: 0;
     font-family: var(--font-sans, inherit);
-    font-size: var(--fs-14);
-    font-weight: 400;
-    line-height: 1.5;
-    color: hsl(var(--neutral-100) / 0.92);
+    font-size: var(--rotator-fs);
+    font-weight: 500;
+    line-height: var(--rotator-lh);
+    letter-spacing: -0.015em;
+    color: hsl(var(--neutral-100) / 0.95);
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -449,9 +651,9 @@ section.frise-section {
   .airport-rotator__num {
     flex: none;
     font-family: var(--font-heading, inherit);
-    font-size: 2.125rem;
+    font-size: clamp(2.125rem, 8.5vw, 2.375rem);
     font-weight: 600;
-    line-height: 1;
+    line-height: 0.95;
     letter-spacing: 0.02em;
     color: hsl(var(--gold-cta-from));
     font-variant-numeric: tabular-nums;
@@ -460,19 +662,21 @@ section.frise-section {
   .airport-rotator__step-text {
     min-inline-size: 0;
     font-family: var(--font-sans, inherit);
-    font-size: 0.9375rem;
+    font-size: var(--rotator-fs);
     font-weight: 500;
-    line-height: 1.35;
+    line-height: var(--rotator-lh);
+    letter-spacing: -0.01em;
     color: hsl(var(--neutral-100));
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     overflow: hidden;
   }
 
   [dir="rtl"] .airport-rotator__meeting,
   [dir="rtl"] .airport-rotator__step-text {
     font-family: var(--font-arabic, inherit);
+    letter-spacing: normal;
   }
 
   .airport-rotator__slide--exit {
@@ -492,7 +696,7 @@ section.frise-section {
     animation: airport-rotator-in 450ms ease-out 100ms both;
   }
 
-  /* 6. Bouton « Organiser mon arrivée ↗ » en pilule noire pleine largeur,
+  /* Bouton « Organiser mon arrivée ↗ » en pilule noire pleine largeur,
      même style que « Découvrir nos véhicules » (.fleet-all-pill). */
   .home-airport .airport-home__action {
     inline-size: 100%;
@@ -540,6 +744,11 @@ section.frise-section {
 }
 
 @media (max-width: 767.98px) and (hover: hover) and (pointer: fine) {
+  .airport-seg__btn[aria-pressed="false"]:hover {
+    background: transparent;
+    color: hsl(var(--neutral-100));
+  }
+
   .home-airport .airport-home__button.btn-primary:hover {
     background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
     background-image: none;
@@ -548,20 +757,38 @@ section.frise-section {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .airport-rotator__bar-line {
+/* Avec prefers-reduced-motion : pas de glissement ni de zoom,
+   seulement un fondu court. */
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .airport-shot__photo-layer[data-photo-state="enter-cmn"],
+  .airport-shot__photo-layer[data-photo-state="enter-rba"] {
+    transform: none;
+    animation: airport-short-fade-in 200ms ease both;
+  }
+
+  .airport-seg__thumb {
     transition: none;
   }
-  .airport-rotator__slide--exit {
-    display: none;
-    animation: none;
+
+  .airport-seg__btn,
+  .airport-seg__code {
+    transition: color 180ms ease;
   }
+
+  .airport-rotator__bar-line {
+    transition: background-color 180ms ease;
+  }
+
+  .airport-rotator__slide--exit {
+    transform: none;
+    animation: airport-short-fade-out 180ms ease forwards;
+  }
+
   .airport-rotator__slide--enter .airport-rotator__meeting,
   .airport-rotator__slide--enter .airport-rotator__num,
   .airport-rotator__slide--enter .airport-rotator__step-text {
-    animation: none;
-    opacity: 1;
     transform: none;
+    animation: airport-short-fade-in 180ms ease 0ms both;
   }
 }
 

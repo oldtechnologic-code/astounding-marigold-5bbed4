@@ -12,7 +12,8 @@ import { localizedPath } from "@/lib/i18n-routing";
 import "./airport-arrival.css";
 
 const ROTATION_INTERVAL_MS = 3500;
-const TRANSITION_CLEANUP_MS = 560;
+const TEXT_TRANSITION_CLEANUP_MS = 560;
+const PHOTO_TRANSITION_CLEANUP_MS = 620;
 
 /** Photos 1200 × 1500 (4/5) attendues dans /public/images/aeroports. */
 const TILE_PHOTO: Record<AirportId, string> = {
@@ -55,9 +56,10 @@ function RotatorSlideView({
  * ------------------------------------------------------------
  * · Desktop (≥ 768 px) : visuel inchangé, étapes horizontales sous la photo
  *   et bouton primaire doré.
- * · Mobile (< 768 px) : même carte photo (onglets RBA / CMN, photo, flèche
- *   ronde), légende rotative sur 4 messages (accueil + étapes 01 / 02 / 03)
- *   pilotée par 4 traits de progression, et pilule noire pleine largeur.
+ * · Mobile (< 768 px) : deux photos empilées et préchargées (fondu enchaîné
+ *   600 ms + léger zoom / glissement), contrôle segmenté en verre avec
+ *   pastille ivoire glissante, bloc de texte fixe (3 lignes, 20–22 px) placé
+ *   dans le tiers bas de la photo et pilule noire pleine largeur.
  */
 export function AirportHomeSection({
   hasPhoto,
@@ -69,7 +71,13 @@ export function AirportHomeSection({
   const { locale } = useI18n();
   const copy = airportTranslations[locale];
   const path = localizedPath("/aeroport", locale);
+
   const [selected, setSelected] = useState<AirportId>(AIRPORTS[0].id);
+  const [prevAirport, setPrevAirport] = useState<AirportId | null>(null);
+  const [photoAnimTick, setPhotoAnimTick] = useState(0);
+
+  const selectedRef = useRef<AirportId>(AIRPORTS[0].id);
+  const photoCleanupRef = useRef<number | null>(null);
 
   const slides: RotatorSlide[] = [
     { kind: "meeting", text: copy.meeting, ariaLabel: copy.meeting },
@@ -98,18 +106,7 @@ export function AirportHomeSection({
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const syncMobile = () => setIsMobile(mqMobile.matches);
-    const syncMotion = () => {
-      const reduced = mqMotion.matches;
-      setReducedMotion(reduced);
-      if (reduced) {
-        if (cleanupTimerRef.current !== null) {
-          window.clearTimeout(cleanupTimerRef.current);
-          cleanupTimerRef.current = null;
-        }
-        setExitingIndex(null);
-        setHasAnimated(false);
-      }
-    };
+    const syncMotion = () => setReducedMotion(mqMotion.matches);
 
     syncMobile();
     syncMotion();
@@ -126,7 +123,30 @@ export function AirportHomeSection({
       if (cleanupTimerRef.current !== null) {
         window.clearTimeout(cleanupTimerRef.current);
       }
+      if (photoCleanupRef.current !== null) {
+        window.clearTimeout(photoCleanupRef.current);
+      }
     };
+  }, []);
+
+  const chooseAirport = useCallback((nextId: AirportId) => {
+    const prev = selectedRef.current;
+    if (nextId === prev) return;
+    selectedRef.current = nextId;
+
+    if (photoCleanupRef.current !== null) {
+      window.clearTimeout(photoCleanupRef.current);
+      photoCleanupRef.current = null;
+    }
+
+    setPrevAirport(prev);
+    setSelected(nextId);
+    setPhotoAnimTick((t) => t + 1);
+
+    photoCleanupRef.current = window.setTimeout(() => {
+      setPrevAirport(null);
+      photoCleanupRef.current = null;
+    }, PHOTO_TRANSITION_CLEANUP_MS);
   }, []);
 
   const advanceTo = useCallback((nextIndex: number) => {
@@ -134,20 +154,9 @@ export function AirportHomeSection({
     if (nextIndex === prev) return;
     activeRef.current = nextIndex;
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
     if (cleanupTimerRef.current !== null) {
       window.clearTimeout(cleanupTimerRef.current);
       cleanupTimerRef.current = null;
-    }
-
-    if (prefersReduced) {
-      setExitingIndex(null);
-      setHasAnimated(false);
-      setActiveIndex(nextIndex);
-      return;
     }
 
     setExitingIndex(prev);
@@ -157,7 +166,7 @@ export function AirportHomeSection({
     cleanupTimerRef.current = window.setTimeout(() => {
       setExitingIndex(null);
       cleanupTimerRef.current = null;
-    }, TRANSITION_CLEANUP_MS);
+    }, TEXT_TRANSITION_CLEANUP_MS);
   }, []);
 
   useEffect(() => {
@@ -174,11 +183,25 @@ export function AirportHomeSection({
     advanceTo(index);
   };
 
-  const airport = AIRPORTS.find((item) => item.id === selected) ?? AIRPORTS[0];
+  const selectedAirportIndex = Math.max(
+    0,
+    AIRPORTS.findIndex((item) => item.id === selected),
+  );
+  const airport = AIRPORTS[selectedAirportIndex] ?? AIRPORTS[0];
   const name = copy.names[airport.id].short;
-  /* Photo de l'aéroport choisi ; à défaut, la photo d'arrivée générique
-     (ou un aplat d'encre, jamais une image cassée). */
-  const photoSrc = tilePhotos[airport.id] ? TILE_PHOTO[airport.id] : hasPhoto ? "/images/arrivee-aeroport.jpg" : null;
+
+  const photoByAirport: Record<AirportId, string | null> = {
+    "rabat-sale": tilePhotos["rabat-sale"]
+      ? TILE_PHOTO["rabat-sale"]
+      : hasPhoto
+        ? "/images/arrivee-aeroport.jpg"
+        : null,
+    casablanca: tilePhotos.casablanca
+      ? TILE_PHOTO.casablanca
+      : hasPhoto
+        ? "/images/arrivee-aeroport.jpg"
+        : null,
+  };
 
   const safeActive = activeIndex < slidesCount ? activeIndex : 0;
   const safeExiting = exitingIndex !== null && exitingIndex < slidesCount ? exitingIndex : null;
@@ -195,24 +218,56 @@ export function AirportHomeSection({
 
         <div className="airport-shot">
           <div className="airport-shot__stage">
-            {photoSrc ? (
-              <Image
-                key={photoSrc}
-                src={photoSrc}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 1200px, 100vw"
-                quality={82}
-                priority={false}
-                className="airport-shot__img"
-              />
-            ) : null}
+            {/* Deux photos empilées en position absolue et préchargées :
+                changement par fondu enchaîné de 600 ms sur mobile. */}
+            <div className="airport-shot__media" aria-hidden="true">
+              {AIRPORTS.map((item) => {
+                const src = photoByAirport[item.id];
+                if (!src) return null;
+                const isActive = item.id === airport.id;
+                const isLeaving = prevAirport === item.id && !isActive;
+                let layerState: "active" | "enter-cmn" | "enter-rba" | "leaving" | "hidden" = "hidden";
+                if (isActive) {
+                  layerState =
+                    photoAnimTick === 0
+                      ? "active"
+                      : item.id === "casablanca"
+                        ? "enter-cmn"
+                        : "enter-rba";
+                } else if (isLeaving) {
+                  layerState = "leaving";
+                }
+                return (
+                  <div
+                    key={item.id}
+                    className="airport-shot__photo-layer"
+                    data-photo-state={layerState}
+                  >
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1024px) 1200px, 100vw"
+                      quality={82}
+                      loading="eager"
+                      className="airport-shot__img"
+                    />
+                  </div>
+                );
+              })}
+            </div>
 
             {/* Voile : le texte reste lisible sur n'importe quelle photo. */}
             <span className="airport-shot__scrim" aria-hidden="true" />
 
             {/* Segmented control RBA / CMN — change l'image, pas l'URL. */}
-            <div className="airport-seg" role="group" aria-label={copy.eyebrow}>
+            <div
+              className="airport-seg"
+              role="group"
+              aria-label={copy.eyebrow}
+              data-active-index={selectedAirportIndex}
+            >
+              <span className="airport-seg__thumb" aria-hidden="true" />
               {AIRPORTS.map((item) => {
                 /* `tab` est le libellé le plus court de la source
                    (« Casablanca », « الرباط-سلا ») : c'est lui qui tient
@@ -225,7 +280,7 @@ export function AirportHomeSection({
                     type="button"
                     className="airport-seg__btn"
                     aria-pressed={active}
-                    onClick={() => setSelected(item.id)}
+                    onClick={() => chooseAirport(item.id)}
                   >
                     <span className="airport-seg__code" dir="ltr">
                       {item.code}
@@ -238,8 +293,8 @@ export function AirportHomeSection({
 
             {/* Légende :
                 · Desktop (≥ 768 px) : phrase d'accueil statique d'origine.
-                · Mobile (< 768 px) : 4 traits de progression + texte animé
-                  alternant entre la phrase d'accueil et les étapes 01 / 02 / 03. */}
+                · Mobile (< 768 px) : 4 traits immobiles + bloc fixe (3 lignes)
+                  remonté dans le tiers bas de la photo. */}
             <div className="airport-shot__caption">
               <p className="airport-shot__meeting airport-shot__meeting--desktop">{copy.meeting}</p>
 
@@ -276,7 +331,7 @@ export function AirportHomeSection({
                   <RotatorSlideView
                     key={`active-${safeActive}-${transitionTick}`}
                     slide={slides[safeActive]}
-                    phase={hasAnimated && !reducedMotion ? "enter" : "idle"}
+                    phase={hasAnimated ? "enter" : "idle"}
                   />
                 </div>
               </div>
