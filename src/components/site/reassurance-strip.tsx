@@ -1,41 +1,27 @@
 "use client";
 
-import { CreditCard, MessageCircle, Receipt, CalendarCheck } from "lucide-react";
+import { HeroReviews } from "@/components/site/hero-reviews";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Reveal } from "@/components/site/reveal";
+import { getUsableReviewEntries } from "@/lib/reviews";
 
 /**
- * BANDE DE RÉASSURANCE UNIQUE — quatre engagements, une seule ligne sur
- * desktop (4 colonnes), grille 2×2 sur mobile. Remplace « Plus qu'une
- * location », « Pourquoi nous choisir » et la rangée de chiffres.
- * Fond clair, filets fins ; icônes dans un cercle de 48 px à contour fin
- * (1 px, navy 14 %), fond transparent, trait fin 1,5 px en --neutral-4.
- * Marges logiques (RTL natif).
+ * BANDE D'AVIS CLIENTS (Google & Trustpilot) — placée directement sous la
+ * carte de réservation (`QuickBooking`) sur une surface blanc cassé.
+ * Ne rend rien si `src/lib/reviews.ts` ne porte aucune note exploitable.
  */
-const ICONS = [Receipt, CalendarCheck, MessageCircle, CreditCard];
-
 export function ReassuranceStrip() {
   const { t } = useI18n();
+  if (getUsableReviewEntries().length === 0) return null;
+
   return (
-    <section aria-label={t.reassurance.label} className="reassurance-strip" data-surface="dark">
-      <div className="mx-auto max-w-6xl px-4 py-6 md:px-6 md:py-8">
-        <Reveal variant="line">
-          {/* Carte blanche sur la surface « warm » : le filet et l'ombre
-              viennent de `--surface-warm-border` (warm-surface.css). */}
-          <ul className="on-warm-card grid grid-cols-2 gap-3 rounded-2xl p-4 md:grid-cols-4 md:gap-4 md:p-5">
-            {t.reassurance.items.map((label, i) => {
-              const Icon = ICONS[i] ?? Receipt;
-              return (
-                <li key={label} className="flex items-center gap-3">
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[hsl(var(--navy)/0.14)] bg-transparent text-ink">
-                    <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                  <span className="text-[13px] font-medium leading-snug text-foreground md:text-[14px]">{label}</span>
-                </li>
-              );
-            })}
-          </ul>
-        </Reveal>
+    <section aria-label={t.hero.reviews.label} className="reassurance-strip">
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 md:py-5 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+        <div className="reassurance-strip__inner">
+          <Reveal variant="line">
+            <HeroReviews variant="offwhite" />
+          </Reveal>
+        </div>
       </div>
     </section>
   );
