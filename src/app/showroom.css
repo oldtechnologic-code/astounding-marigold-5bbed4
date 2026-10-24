@@ -7,7 +7,9 @@
   --sr-panel-w: 160px;
   --sr-panel-h: 210px;
   /* Hauteur de scène = carte + un peu d'air au-dessus + la place des
-     contrôles sous l'axe. Aucune zone vide sous les panneaux. */
+     contrôles sous l'axe (desktop). Sous 640 px, la scène se réduit à
+     la carte + 24 px et les contrôles passent en rangée sous la carte
+     (voir le bloc mobile en fin de fichier). */
   --sr-stage-top: 20px;
   --sr-stage-under: 128px;
   --sr-stage-h: calc(var(--sr-panel-h) + var(--sr-stage-top) + var(--sr-stage-under));
@@ -34,11 +36,31 @@
 /* En-tête : rendu par le composant partagé `SectionHeading` (centré).
    Seul l'écart titre → contenu est posé ici : 28 px, comme partout. */
 
+/* Conteneur de la scène ET des commandes : c'est lui qui sert de repère
+   aux boutons verticaux du desktop (`position: absolute`), donc son bord
+   haut DOIT coïncider avec celui de la scène (aucun padding, marge portée
+   par cette boîte). */
+.showroom__carousel {
+  position: relative;
+  /* Seul écart titre → bloc ; la scène, elle, n'a AUCUNE marge propre,
+     sinon les deux s'additionneraient. home-layout.css ajuste cette
+     valeur (clamp) pour l'accueil. */
+  margin-block-start: 28px;
+}
+
+/* Commandes : en desktop, la boîte disparaît de la mise en page
+   (`display: contents`) et chaque bouton retrouve sa position absolue
+   autour de l'axe. Sous 640 px, elle devient la rangée horizontale
+   compacte décrite plus bas. */
+.showroom__controls {
+  display: contents;
+}
+
 /* Scène : hauteur réservée (aucun CLS), perspective centrée sur l'axe. */
 .showroom__stage {
   position: relative;
   height: var(--sr-stage-h);
-  margin-top: 28px;
+  margin-block-start: 0;
   perspective: 900px;
   /* Point de fuite sur l'axe de la roue, pas au milieu de la boîte. */
   perspective-origin: 50% var(--sr-axis);
@@ -230,7 +252,7 @@
 /* Détails du véhicule actif, JUSTE sous la roue : plus de hauteur
    réservée à vide entre la carte et ses informations. */
 .showroom__details {
-  margin-top: 12px;
+  margin-block-start: 12px;
   min-height: 0;
   text-align: start;
 }
@@ -251,7 +273,10 @@
   font-size: 20px;
   font-weight: 500;
   line-height: 1.25;
-  color: hsl(var(--neutral-4));
+  /* Jeton de titre, inversé par le système de surfaces : la section porte
+     `data-surface="dark"` (fond neutral-4), un `--neutral-4` en dur
+     rendait le nom du véhicule noir sur noir. */
+  color: var(--title-on-light);
 }
 .showroom__specs {
   margin-top: 4px;
@@ -350,5 +375,116 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+/* ============================================================
+   MOBILE (≤ 639 px) — SHOWROOM COMPACT
+   ------------------------------------------------------------
+   Objectif : un seul écran de téléphone pour le sur-titre, le titre,
+   la carte, les infos et le bouton. La scène n'a plus de hauteur
+   fixe : elle vaut la carte active + 24 px, d'où la disparition du
+   grand vide sous les cartes (128 px réservés auparavant).
+   Les spécificités (`.showroom .…`) sont volontairement supérieures
+   à celles de home-layout.css, qui est chargé après ce fichier.
+   ============================================================ */
+@media (max-width: 639px) {
+  section.showroom {
+    --sr-pad-y: 40px;          /* py-10 : sous le plafond py-12/py-16 */
+    --sr-stage-top: 0px;       /* la carte touche le haut de la scène */
+    --sr-stage-under: 24px;    /* marge unique sous la carte */
+    padding-block: var(--sr-pad-y);
+  }
+  /* Barre fixe du bas (pilule de 62 px, posée à 14 px du bord) : la
+     section lui réserve sa place, le bouton « Réserver » ne finit jamais
+     sous la pilule. */
+  body.arc-has-mobile-bar section.showroom {
+    padding-block-end: max(76px, var(--sr-pad-y)); /* 62 px de pilule + 14 px de retrait */
+  }
+
+  /* En-tête : écart sous le sous-titre ramené à 12 px (mb-3 ≤ mb-6),
+     titre sur une seule ligne (30 px ≈ 240 px de large à 360 px). */
+  .showroom .arc-section-head { margin-block-end: 12px; }
+  .showroom .arc-section-head__eyebrow { margin-block-end: 8px; font-size: 0.6875rem; }
+  .showroom .arc-section-head__title { font-size: 1.875rem; }
+  .showroom .arc-section-head__desc {
+    margin-block-start: 8px;
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  /* L'écart titre → scène est porté par l'en-tête ci-dessus. */
+  .showroom .showroom__carousel { margin-block-start: 0; }
+  .showroom .showroom__stage { margin-block-start: 0; }
+
+  /* Commandes : une rangée horizontale de 40 px, centrée sous la carte,
+     dans l'ordre précédent · pause · suivant. */
+  .showroom .showroom__controls {
+    position: relative;
+    z-index: 2; /* un coin de carte inclinée ne passe pas devant les boutons */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-block-start: 6px;
+  }
+  .showroom .showroom__btn,
+  .showroom .showroom__btn--autoplay {
+    position: static;
+    inset: auto;
+    inline-size: 40px;
+    block-size: 40px;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+  }
+  .showroom .showroom__btn svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  /* Infos du véhicule : nom + caractéristiques sur une ligne (elles se
+     replient si le libellé est long), puis prix à gauche et « Réserver »
+     à droite sur une seule ligne. */
+  .showroom .showroom__details {
+    position: relative;
+    z-index: 2; /* les coins inclinés des cartes voisines passent dessous */
+    margin-block-start: 6px;
+  }
+  .showroom .showroom__headline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 8px;
+  }
+  .showroom .showroom__name {
+    font-size: 0.9375rem;
+    line-height: 1.3;
+  }
+  .showroom .showroom__specs {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.3;
+  }
+  .showroom .showroom__price-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-block-start: 4px;
+  }
+  .showroom .showroom__price {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .showroom .showroom__unit { font-size: 0.75rem; }
+  .showroom .showroom__cta {
+    flex: none;
+    margin: 0;
+    min-block-size: 40px;
+    min-height: 40px;
+    padding-inline: 18px;
+    font-size: 0.875rem;
   }
 }

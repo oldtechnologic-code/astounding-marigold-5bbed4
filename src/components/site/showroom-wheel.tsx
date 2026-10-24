@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
@@ -167,9 +167,12 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   const active = ((pos % count) + count) % count;
   const current = shown[active];
 
+  // « Suivant » = bas ou droite, « précédent » = haut ou gauche : les deux
+  // paires restent actives (les commandes sont verticales sur desktop,
+  // horizontales sous la carte sur mobile).
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "ArrowDown") go(1);
-    else if (event.key === "ArrowUp") go(-1);
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") go(1);
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") go(-1);
     else return;
     event.preventDefault();
   };
@@ -209,14 +212,19 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
           description={t.showroom.subtitle}
         />
 
+        {/* SCÈNE + COMMANDES. Sur desktop, les trois boutons restent la
+            colonne accrochée à l'axe (`.showroom__controls` en
+            `display: contents`) ; sous 640 px, ils forment une rangée
+            horizontale de 40 px juste sous la carte. */}
         <div
-          className="showroom__stage"
-          data-ready={ready}
+          className="showroom__carousel"
           role="group"
           aria-roledescription={t.a11y.carousel}
           aria-label={t.showroom.wheelLabel}
-          tabIndex={0}
           onKeyDown={onKeyDown}
+          /* Le survol met en pause la roue : l'écoute reste sur le bloc
+             entier (scène + commandes), sinon viser un bouton relancerait
+             la rotation sous le doigt. */
           onPointerEnter={(event) => {
             if (event.pointerType !== "touch") setHovered(true);
           }}
@@ -226,132 +234,151 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
               resetTimer();
             }
           }}
-          onTouchStart={(event) => {
-            const touch = event.touches[0];
-            touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
-            setTouching(true);
-            resetTimer();
-          }}
-          onTouchEnd={(event) => {
-            const start = touchStart.current;
-            const touch = event.changedTouches[0];
-            touchStart.current = null;
-            setTouching(event.touches.length > 0);
-            resetTimer();
-            if (!start || event.touches.length > 0) return;
-            const dx = touch.clientX - start.x;
-            const dy = touch.clientY - start.y;
-            // Swipe horizontal seulement : le scroll vertical natif reste libre.
-            if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
-              go((dx < 0 ? 1 : -1) * leanSign);
-            }
-          }}
-          onTouchCancel={() => {
-            touchStart.current = null;
-            setTouching(false);
-            resetTimer();
-          }}
         >
-          <span className="showroom__shadow" aria-hidden="true" />
-          <div className="showroom__wheel" ref={wheelRef}>
-            {shown.map((vehicle, index) => {
-              const phi = (index - pos) * step;
-              const zone = zoneFor(normalize(phi), count);
-              const isActive = index === active;
-              const style = {
-                "--sr-phi": `${phi}deg`,
-                "--sr-lean": `${zone.lean * leanSign}deg`,
-                "--sr-veil": zone.veil,
-                "--sr-op": zone.opacity,
-              } as CSSProperties;
-              const src = vehicle.imageUrl;
-              return (
-                <div
-                  key={vehicle.id}
-                  className="showroom__panel"
-                  style={style}
-                  aria-hidden={isActive ? undefined : true}
-                >
-                  {src && !failed[vehicle.id] ? (
-                    // eslint-disable-next-line @next/next/no-img-element -- srcset 480/800 manuel sur l'optimiseur Next ; panneau transformé en 3D
-                    <img
-                      src={optimized(src, 480)}
-                      srcSet={`${optimized(src, 480)} 480w, ${optimized(src, 800)} 800w`}
-                      sizes="(min-width: 1024px) 220px, 160px"
-                      alt={isActive ? `${clean(vehicle.brand)} ${clean(vehicle.model)}` : ""}
-                      width={480}
-                      height={630}
-                      loading={index < EAGER_PANELS ? "eager" : "lazy"}
-                      decoding="async"
-                      draggable={false}
-                      className="showroom__img"
-                      style={{ objectPosition: objectPositionFor(vehicle) }}
-                      onError={() => setFailed((f) => ({ ...f, [vehicle.id]: true }))}
-                    />
-                  ) : (
-                    <VehicleImage vehicle={{ ...vehicle, imageUrl: null }} className="absolute inset-0 h-full w-full" />
-                  )}
-                  <span className="showroom__scrim" aria-hidden="true" />
-                  <span className="showroom__label">
-                    <span className="showroom__brand">{clean(vehicle.brand)}</span>
-                    <span className="showroom__model">{clean(vehicle.model)}</span>
-                  </span>
-                  <span className="showroom__veil" aria-hidden="true" />
-                </div>
-              );
-            })}
-          </div>
-
-          <button
-            type="button"
-            className="showroom__btn showroom__btn--up"
-            aria-label={t.home.fleetPrev}
-            onClick={() => go(-1)}
-          >
-            <ArrowUp strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="showroom__btn showroom__btn--down"
-            aria-label={t.home.fleetNext}
-            onClick={() => go(1)}
-          >
-            <ArrowDown strokeWidth={1.8} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="showroom__btn showroom__btn--autoplay"
-            aria-label={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
-            title={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
-            disabled={reducedMotion}
-            onClick={() => {
-              setPaused((value) => !value);
+          <div
+            className="showroom__stage"
+            data-ready={ready}
+            tabIndex={0}
+            onTouchStart={(event) => {
+              const touch = event.touches[0];
+              touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+              setTouching(true);
+              resetTimer();
+            }}
+            onTouchEnd={(event) => {
+              const start = touchStart.current;
+              const touch = event.changedTouches[0];
+              touchStart.current = null;
+              setTouching(event.touches.length > 0);
+              resetTimer();
+              if (!start || event.touches.length > 0) return;
+              const dx = touch.clientX - start.x;
+              const dy = touch.clientY - start.y;
+              // Swipe horizontal seulement : le scroll vertical natif reste libre.
+              if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+                go((dx < 0 ? 1 : -1) * leanSign);
+              }
+            }}
+            onTouchCancel={() => {
+              touchStart.current = null;
+              setTouching(false);
               resetTimer();
             }}
           >
-            {paused || reducedMotion
-              ? <Play strokeWidth={1.8} aria-hidden="true" />
-              : <Pause strokeWidth={1.8} aria-hidden="true" />}
-          </button>
+            <span className="showroom__shadow" aria-hidden="true" />
+            <div className="showroom__wheel" ref={wheelRef}>
+              {shown.map((vehicle, index) => {
+                const phi = (index - pos) * step;
+                const zone = zoneFor(normalize(phi), count);
+                const isActive = index === active;
+                const style = {
+                  "--sr-phi": `${phi}deg`,
+                  "--sr-lean": `${zone.lean * leanSign}deg`,
+                  "--sr-veil": zone.veil,
+                  "--sr-op": zone.opacity,
+                } as CSSProperties;
+                const src = vehicle.imageUrl;
+                return (
+                  <div
+                    key={vehicle.id}
+                    className="showroom__panel"
+                    style={style}
+                    aria-hidden={isActive ? undefined : true}
+                  >
+                    {src && !failed[vehicle.id] ? (
+                      // eslint-disable-next-line @next/next/no-img-element -- srcset 480/800 manuel sur l'optimiseur Next ; panneau transformé en 3D
+                      <img
+                        src={optimized(src, 480)}
+                        srcSet={`${optimized(src, 480)} 480w, ${optimized(src, 800)} 800w`}
+                        sizes="(min-width: 1024px) 220px, 160px"
+                        alt={isActive ? `${clean(vehicle.brand)} ${clean(vehicle.model)}` : ""}
+                        width={480}
+                        height={630}
+                        loading={index < EAGER_PANELS ? "eager" : "lazy"}
+                        decoding="async"
+                        draggable={false}
+                        className="showroom__img"
+                        style={{ objectPosition: objectPositionFor(vehicle) }}
+                        onError={() => setFailed((f) => ({ ...f, [vehicle.id]: true }))}
+                      />
+                    ) : (
+                      <VehicleImage vehicle={{ ...vehicle, imageUrl: null }} className="absolute inset-0 h-full w-full" />
+                    )}
+                    <span className="showroom__scrim" aria-hidden="true" />
+                    <span className="showroom__label">
+                      <span className="showroom__brand">{clean(vehicle.brand)}</span>
+                      <span className="showroom__model">{clean(vehicle.model)}</span>
+                    </span>
+                    <span className="showroom__veil" aria-hidden="true" />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* COMMANDES — même ordre logique que la lecture (précédent ·
+              pause · suivant). Desktop : colonne verticale accrochée à
+              l'axe, positionnée par `.showroom__btn--up / --down` ;
+              mobile : rangée horizontale de 40 px sous la carte. */}
+          <div className="showroom__controls">
+            <button
+              type="button"
+              className="showroom__btn showroom__btn--up"
+              aria-label={t.home.fleetPrev}
+              onClick={() => go(-1)}
+            >
+              <ArrowLeft className="rtl-flip" strokeWidth={1.8} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="showroom__btn showroom__btn--autoplay"
+              aria-label={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
+              title={paused || reducedMotion ? t.showroom.play : t.showroom.pause}
+              disabled={reducedMotion}
+              onClick={() => {
+                setPaused((value) => !value);
+                resetTimer();
+              }}
+            >
+              {paused || reducedMotion
+                ? <Play strokeWidth={1.8} aria-hidden="true" />
+                : <Pause strokeWidth={1.8} aria-hidden="true" />}
+            </button>
+            <button
+              type="button"
+              className="showroom__btn showroom__btn--down"
+              aria-label={t.home.fleetNext}
+              onClick={() => go(1)}
+            >
+              <ArrowRight className="rtl-flip" strokeWidth={1.8} aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="showroom__details" aria-live={autoplay ? "off" : "polite"}>
           <div key={pos} className="showroom__details-inner" data-animate={changed || undefined}>
-            <p className="showroom__name">
-              {clean(current.brand)} {clean(current.model)}
-            </p>
-            <p className="showroom__specs" lang={labels.lang}>
-              {specs}
-            </p>
-            <p className="showroom__price">
-              <span className="tnum">{formatNumber(current.category.basePriceDay, locale)}</span>{" "}
-              <span className="showroom__unit">
-                {t.common.mad} {t.home.fleetCardPerDay}
-              </span>
-            </p>
-            <Link className="showroom__cta" href={href}>
-              {isVehicleBookable(current.status) ? t.common.reserve : t.common.seeDetails}
-            </Link>
+            {/* Nom + caractéristiques sur une seule ligne (elle se replie
+                au-delà de 360 px) : le bloc d'infos reste compact. */}
+            <div className="showroom__headline">
+              <p className="showroom__name">
+                {clean(current.brand)} {clean(current.model)}
+              </p>
+              <p className="showroom__specs" lang={labels.lang}>
+                {specs}
+              </p>
+            </div>
+            {/* Prix à gauche, « Réserver » à droite : une seule ligne. */}
+            <div className="showroom__price-row">
+              <p className="showroom__price">
+                <span className="tnum">{formatNumber(current.category.basePriceDay, locale)}</span>{" "}
+                <span className="showroom__unit">
+                  {t.common.mad} {t.home.fleetCardPerDay}
+                </span>
+              </p>
+              <Link className="showroom__cta" href={href}>
+                {isVehicleBookable(current.status) ? t.common.reserve : t.common.seeDetails}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
