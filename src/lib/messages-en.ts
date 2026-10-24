@@ -266,6 +266,37 @@ export const en: Dictionary = {
       orWhatsapp: "Or message us on WhatsApp",
       whatsappMsg: "Hello Ahmed Red Cars, I would like a business quote for my company.",
     },
+    heroFigure: {
+      value: "100% deductible",
+      sub: "VAT included in the displayed price",
+      metaResponse: "2 h response time",
+      metaFleet: "{count} vehicles for business fleets",
+    },
+    roadmap: [
+      {
+        title: "Request",
+        badge: "Short & medium term",
+        desc: "From 1 day to 12 months, with no long-term commitment.",
+      },
+      {
+        title: "Quote in 2 h",
+        desc: "Reply within 2 business hours, free no-obligation quote.",
+      },
+      {
+        title: "VIP delivery",
+        desc: "On-site or airport delivery, dedicated assistance 7 days a week.",
+      },
+      {
+        title: "Single monthly invoice",
+        desc: "100% deductible rentals, 20% VAT included in the displayed price.",
+      },
+    ],
+    quickForm: {
+      companyLabel: "Company",
+      phoneLabel: "Phone",
+      needLabel: "Need",
+      needPh: "E.g. 2 vehicles for 1 month, on-site or airport delivery…",
+    },
   },
   promo: {
     kicker: "Simple · Fast · Secure",
