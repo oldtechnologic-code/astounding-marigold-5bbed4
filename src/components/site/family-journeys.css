@@ -421,6 +421,157 @@
   .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }
 }
 
+@media (min-width: 768px) {
+  .family-journeys.home-passion .fj-tile__media,
+  .family-journeys.home-passion .fj-tile__text--mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .family-journeys.home-passion {
+    --fj-mobile-bg: 240 4.8% 4.12%;
+  }
+
+  .family-journeys.home-passion .fj-mosaic {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell--lead {
+    grid-column: 1 / -1;
+  }
+
+  .family-journeys.home-passion .fj-tile {
+    display: grid;
+    aspect-ratio: auto;
+    background-color: hsl(var(--fj-mobile-bg));
+    touch-action: manipulation;
+  }
+
+  .family-journeys.home-passion .fj-tile::before {
+    content: "";
+    display: block;
+    pointer-events: none;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell--lead .fj-tile {
+    aspect-ratio: auto;
+    min-block-size: 0;
+    grid-template-rows: minmax(15.5rem, 70fr) minmax(min-content, 30fr);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile {
+    aspect-ratio: auto;
+    min-block-size: 0;
+    grid-template-rows: minmax(13.25rem, 66fr) minmax(min-content, 34fr);
+  }
+
+  .family-journeys.home-passion .fj-tile:active {
+    transform: scale(0.98);
+  }
+
+  .family-journeys.home-passion .fj-tile__img--desktop,
+  .family-journeys.home-passion .fj-tile__scrim,
+  .family-journeys.home-passion .fj-tile__note,
+  .family-journeys.home-passion .fj-tile__text--desktop {
+    display: none;
+  }
+
+  .family-journeys.home-passion .fj-tile__media {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      hsl(var(--neutral-0)) 0%,
+      hsl(var(--neutral-0)) 72%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      hsl(var(--neutral-0)) 0%,
+      hsl(var(--neutral-0)) 72%,
+      transparent 100%
+    );
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell--lead .fj-tile__media {
+    block-size: 70%;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile__media {
+    block-size: 66%;
+  }
+
+  .family-journeys.home-passion .fj-tile__img--mobile {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: none;
+  }
+
+  .family-journeys.home-passion .fj-tile[data-card="family"] .fj-tile__img--mobile {
+    object-position: center 32%;
+  }
+
+  .family-journeys.home-passion .fj-tile[data-card="elegance"] .fj-tile__img--mobile {
+    object-position: center 70%;
+  }
+
+  .family-journeys.home-passion .fj-tile[data-card="sensations"] .fj-tile__img--mobile {
+    object-position: center 80%;
+  }
+
+  .family-journeys.home-passion .fj-tile__copy {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    align-self: end;
+    gap: 0.375rem;
+    padding-block: 0 1rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 4.5rem;
+  }
+
+  .family-journeys.home-passion .fj-tile__kicker {
+    gap: 0.4rem;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: hsl(var(--neutral-100));
+  }
+
+  .family-journeys.home-passion .fj-tile__kicker svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: 0 0 1rem;
+  }
+
+  [dir="rtl"] .family-journeys.home-passion .fj-tile__kicker {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .family-journeys.home-passion .fj-tile__title {
+    color: hsl(var(--neutral-100));
+  }
+
+  .family-journeys.home-passion .fj-tile__text {
+    color: hsl(var(--neutral-100) / 0.88);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile__text {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    min-block-size: calc(3 * 1em * 1.45);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   /* Apparition subtile en cascade — « Votre voyage, notre passion. »
      Chaque groupe (en-tête puis chaque tuile de la mosaïque) se révèle
@@ -450,6 +601,32 @@
     transform: none;
   }
 }
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
+    transform: scale(1.06);
+    transform-origin: center center;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed .fj-tile__img--mobile {
+    transform: scale(1);
+  }
+}
+
 @media (scripting: none) {
   .family-journeys.home-passion .arc-section-head__eyebrow,
   .family-journeys.home-passion .arc-section-head__title,
@@ -458,7 +635,11 @@
     opacity: 1 !important;
     transform: none !important;
   }
+  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
+    transform: none !important;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .family-journeys .family-banner,
   .family-journeys .family-picker,
@@ -468,8 +649,7 @@
   .family-journeys .family-foot,
   .family-journeys.home-passion .arc-section-head__eyebrow,
   .family-journeys.home-passion .arc-section-head__title,
-  .family-journeys.home-passion .arc-section-head__desc,
-  .family-journeys.home-passion .fj-mosaic__cell {
+  .family-journeys.home-passion .arc-section-head__desc {
     opacity: 1;
     transform: none !important;
     animation: none;
@@ -477,4 +657,34 @@
   }
   .family-link svg,
   .family-picker__arrow { transition: none; }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 0;
+    transform: none !important;
+    animation: none !important;
+    transition-property: opacity !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: ease !important;
+    transition-delay: var(--passion-cell-d, 0ms) !important;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
+    opacity: 1;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
+    transform: none !important;
+    transition: none !important;
+  }
 }
