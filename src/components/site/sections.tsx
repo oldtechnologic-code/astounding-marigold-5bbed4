@@ -2016,62 +2016,73 @@ function LivingContractCheckIcon() {
         cy="11"
         r="9.75"
         strokeWidth={1.35}
-        pathLength={100}
+        pathLength={1}
         className="lc-check__circle"
       />
       <path
         d="m7.2 11.3 2.5 2.5 5.1-5.3"
         strokeWidth={1.6}
-        pathLength={100}
+        pathLength={1}
         className="lc-check__tick"
       />
     </svg>
   );
 }
 
-function LivingContractChevronIcon() {
-  return (
-    <svg
-      viewBox="0 0 12 12"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.6}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="lc-row__chevron"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="m2.75 4.5 3.25 3.25 3.25-3.25" />
-    </svg>
-  );
+const LIVING_CONTRACT_SAMPLE_SIG_D =
+  "M 7 28 C 11 17, 18 7, 22 9 C 25 11, 16 29, 20 31 C 24 33, 33 15, 38 16 C 41 17, 36 27, 41 28 C 46 29, 53 16, 58 17 C 61 18, 58 26, 63 26 C 69 26, 76 12, 81 13 C 84 14, 79 26, 85 26 C 92 26, 101 19, 113 17";
+
+const LIVING_CONTRACT_FOOTER_SIG_D =
+  "M 10 39 C 17 22, 29 8, 35 11 C 40 14, 24 41, 31 43 C 38 45, 52 19, 60 21 C 65 22, 57 38, 65 39 C 74 40, 86 21, 94 22 C 99 23, 94 36, 103 36 C 113 36, 125 14, 133 16 C 138 17, 130 36, 140 36 C 152 36, 172 24, 184 18 C 193 14, 195 24, 178 31 C 142 45, 62 50, 24 53 C 16 54, 22 56, 38 55 C 88 52, 156 49, 210 47";
+
+/** Évalue exactement cubic-bezier(0.22, 1, 0.36, 1) pour synchroniser la pointe « stylo » avec le CSS. */
+function easeContractOut(x: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const x1 = 0.22;
+  const y1 = 1.0;
+  const x2 = 0.36;
+  const y2 = 1.0;
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+
+  let t = x;
+  for (let i = 0; i < 6; i += 1) {
+    const xEst = ((ax * t + bx) * t + cx) * t - x;
+    if (Math.abs(xEst) < 1e-5) break;
+    const dx = (3 * ax * t + 2 * bx) * t + cx;
+    if (Math.abs(dx) < 1e-6) break;
+    t -= xEst / dx;
+  }
+  return ((ay * t + by) * t + cy) * t;
 }
 
-function LivingContractFooterSignature() {
-  return (
-    <svg
-      viewBox="0 0 110 44"
-      fill="none"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="lc-footer__sig"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M8 31c5.5-11 12.5-19 16-18 3.2.9-3.8 15.5-1 17 3.1 1.6 10.5-12.5 14.5-12 2.8.4.4 9.5 4.2 10 4.2.5 9.2-8.8 13.5-8.5 3.2.2 2.2 6.8 6.4 6.8 5.2 0 11.4-6.4 17.4-7.2 6.8-.9 15.2.8 23-2.6"
-        strokeWidth={1.55}
-        pathLength={100}
-        className="lc-footer__sig-path"
-      />
-    </svg>
-  );
+function readOpaqueBackgroundColor(el: Element | null): string | null {
+  let cursor: Element | null = el;
+  while (cursor) {
+    const bg = window.getComputedStyle(cursor).backgroundColor;
+    if (bg && bg !== "transparent" && !/,\s*0\s*\)$/.test(bg)) {
+      return bg;
+    }
+    cursor = cursor.parentElement;
+  }
+  return null;
 }
 
-function LivingContractSampleSignature() {
+function LivingContractSampleSignature({
+  pathRef,
+  penRef,
+}: {
+  pathRef: React.RefObject<SVGPathElement | null>;
+  penRef: React.RefObject<SVGGElement | null>;
+}) {
   return (
     <svg
-      viewBox="0 0 88 30"
+      viewBox="0 0 120 40"
       fill="none"
       strokeLinecap="round"
       strokeLinejoin="round"
@@ -2080,14 +2091,53 @@ function LivingContractSampleSignature() {
       focusable="false"
     >
       <path
-        d="M5 22c4.4-8.2 10-14 12.8-13.2 2.5.7-3 11.5-.8 12.6 2.5 1.2 8.4-9.2 11.6-8.8 2.2.3.3 7 3.4 7.4 3.4.4 7.4-6.5 10.8-6.3 2.5.2 1.8 5 5.1 5 4.2 0 9.1-4.8 14-5.4 5.4-.7 12 .6 18.4-2"
-        strokeWidth={1.5}
-        pathLength={100}
+        ref={pathRef}
+        d={LIVING_CONTRACT_SAMPLE_SIG_D}
+        strokeWidth={2}
+        pathLength={1}
         className="lc-sample__sig-path"
       />
+      <g ref={penRef} className="lc-sig-pen" data-active="false" transform="translate(7, 28)">
+        <circle cx="0" cy="0" r="4.5" className="lc-sig-pen__halo" />
+        <circle cx="0" cy="0" r="2.1" className="lc-sig-pen__dot" />
+      </g>
     </svg>
   );
 }
+
+function LivingContractFooterSignature({
+  pathRef,
+  penRef,
+}: {
+  pathRef: React.RefObject<SVGPathElement | null>;
+  penRef: React.RefObject<SVGGElement | null>;
+}) {
+  return (
+    <svg
+      viewBox="0 0 220 64"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-footer__sig"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        ref={pathRef}
+        d={LIVING_CONTRACT_FOOTER_SIG_D}
+        strokeWidth={2}
+        pathLength={1}
+        className="lc-footer__sig-path"
+      />
+      <g ref={penRef} className="lc-sig-pen" data-active="false" transform="translate(10, 39)">
+        <circle cx="0" cy="0" r="5" className="lc-sig-pen__halo" />
+        <circle cx="0" cy="0" r="2.3" className="lc-sig-pen__dot" />
+      </g>
+    </svg>
+  );
+}
+
+type ContractLoopPhase = "typing" | "sign-example" | "sign-footer" | "hold" | "reset";
 
 export function AtoutsSection({
   agency,
@@ -2106,9 +2156,12 @@ export function AtoutsSection({
   const titleTriggerRef = useRef<HTMLDivElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
   const rowRefs = useRef<Array<HTMLElement | null>>([null, null, null, null]);
-  const footerRef = useRef<HTMLElement | null>(null);
-  const previewRef = useRef<HTMLDivElement | null>(null);
-  const sampleRef = useRef<HTMLDivElement | null>(null);
+  const samplePathRef = useRef<SVGPathElement | null>(null);
+  const samplePenRef = useRef<SVGGElement | null>(null);
+  const footerPathRef = useRef<SVGPathElement | null>(null);
+  const footerPenRef = useRef<SVGGElement | null>(null);
+  const loopTimerRef = useRef<number | null>(null);
+  const penRafRef = useRef<number | null>(null);
 
   const [titleVisible, setTitleVisible] = useState(false);
   const [sheetVisible, setSheetVisible] = useState(false);
@@ -2118,13 +2171,13 @@ export function AtoutsSection({
     { visible: false, delay: 0 },
     { visible: false, delay: 0 },
   ]);
-  const [footerVisible, setFooterVisible] = useState(false);
 
-  const [exampleOpen, setExampleOpen] = useState(false);
-  const [openRunId, setOpenRunId] = useState(0);
+  const [loopActive, setLoopActive] = useState(false);
+  const [loopReady, setLoopReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [phase, setPhase] = useState<ContractLoopPhase>("reset");
   const [typedCounts, setTypedCounts] = useState<[number, number, number, number]>([0, 0, 0, 0]);
   const [activeField, setActiveField] = useState<number>(-1);
-  const [sampleStage, setSampleStage] = useState<"typing" | "sign" | "done">("typing");
 
   const sampleFields = useMemo(
     () => [
@@ -2136,8 +2189,59 @@ export function AtoutsSection({
     [lc.sample.fields.dates, lc.sample.fields.renter, lc.sample.fields.total, lc.sample.fields.vehicle],
   );
 
-  // Apparitions au scroll sur mobile (et réinitialisation quand la section sort
-  // complètement de l'écran afin que les animations rejouent au retour).
+  const clearLoopHandles = () => {
+    if (loopTimerRef.current !== null) {
+      window.clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
+    }
+    if (penRafRef.current !== null) {
+      window.cancelAnimationFrame(penRafRef.current);
+      penRafRef.current = null;
+    }
+    if (samplePenRef.current) samplePenRef.current.setAttribute("data-active", "false");
+    if (footerPenRef.current) footerPenRef.current.setAttribute("data-active", "false");
+  };
+
+  // Lit via getComputedStyle le vrai fond des sections adjacentes (au-dessus et
+  // bande des marques en dessous) pour alimenter les coutures de 56 px.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const syncSeams = () => {
+      const topBg = readOpaqueBackgroundColor(sectionEl.previousElementSibling);
+      const bottomBg = readOpaqueBackgroundColor(sectionEl.nextElementSibling);
+      if (topBg) sectionEl.style.setProperty("--lc-seam-top", topBg);
+      if (bottomBg) sectionEl.style.setProperty("--lc-seam-bottom", bottomBg);
+    };
+
+    syncSeams();
+    window.addEventListener("resize", syncSeams, { passive: true });
+    const htmlObserver = new MutationObserver(syncSeams);
+    htmlObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-warm", "class"],
+    });
+
+    return () => {
+      window.removeEventListener("resize", syncSeams);
+      htmlObserver.disconnect();
+    };
+  }, []);
+
+  // Suit prefers-reduced-motion en direct (y compris bascule système à chaud).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Apparitions au scroll + déclenchement de la boucle uniquement quand la feuille
+  // est visible (threshold: 0.35), avec pause immédiate (clearTimeout) à la sortie.
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (typeof IntersectionObserver === "undefined") {
@@ -2149,7 +2253,7 @@ export function AtoutsSection({
         { visible: true, delay: 0 },
         { visible: true, delay: 0 },
       ]);
-      setFooterVisible(true);
+      setLoopActive(true);
       return;
     }
 
@@ -2167,7 +2271,8 @@ export function AtoutsSection({
         { visible: false, delay: 0 },
         { visible: false, delay: 0 },
       ]);
-      setFooterVisible(false);
+      clearLoopHandles();
+      setLoopActive(false);
     };
 
     const sectionObserver = new IntersectionObserver(
@@ -2190,7 +2295,7 @@ export function AtoutsSection({
       { threshold: 0.25 },
     );
 
-    const sheetObserver = new IntersectionObserver(
+    const sheetRevealObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) setSheetVisible(true);
@@ -2235,136 +2340,200 @@ export function AtoutsSection({
       { threshold: 0.6 },
     );
 
-    const footerObserver = new IntersectionObserver(
+    const sheetLoopObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting) setFooterVisible(true);
+          if (entry.isIntersecting) {
+            setLoopActive(true);
+          } else {
+            clearLoopHandles();
+            setLoopActive(false);
+          }
         }
       },
-      { threshold: 0.5 },
+      { threshold: 0.35 },
     );
 
     if (sectionRef.current) sectionObserver.observe(sectionRef.current);
     if (titleTriggerRef.current) titleObserver.observe(titleTriggerRef.current);
-    if (sheetRef.current) sheetObserver.observe(sheetRef.current);
+    if (sheetRef.current) {
+      sheetRevealObserver.observe(sheetRef.current);
+      sheetLoopObserver.observe(sheetRef.current);
+    }
     for (const el of rowRefs.current) {
       if (el) rowObserver.observe(el);
     }
-    if (footerRef.current) footerObserver.observe(footerRef.current);
 
     return () => {
+      clearLoopHandles();
       sectionObserver.disconnect();
       titleObserver.disconnect();
-      sheetObserver.disconnect();
+      sheetRevealObserver.disconnect();
       rowObserver.disconnect();
-      footerObserver.disconnect();
+      sheetLoopObserver.disconnect();
     };
   }, []);
 
-  // Séquence machine à écrire (~3,5 s au total) rejouée à chaque ouverture de l'Art. 2.
+  // Machine d'états unique de la boucle (typing -> sign-example -> sign-footer -> hold -> reset).
+  // Un seul timer actif à la fois (loopTimerRef), jamais lancé au montage de la page.
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (!exampleOpen) {
-      setActiveField(-1);
-      return;
-    }
+    clearLoopHandles();
 
-    const codePointArrays = sampleFields.map((f) => Array.from(f.value));
     const fullLengths: [number, number, number, number] = [
-      codePointArrays[0].length,
-      codePointArrays[1].length,
-      codePointArrays[2].length,
-      codePointArrays[3].length,
+      Array.from(sampleFields[0].value).length,
+      Array.from(sampleFields[1].value).length,
+      Array.from(sampleFields[2].value).length,
+      Array.from(sampleFields[3].value).length,
     ];
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+    if (reducedMotion) {
+      setLoopReady(false);
+      setPhase("hold");
       setTypedCounts(fullLengths);
       setActiveField(-1);
-      setSampleStage("done");
-    } else {
+      return () => clearLoopHandles();
+    }
+
+    if (!loopActive) {
+      setActiveField(-1);
+      return () => clearLoopHandles();
+    }
+
+    let cancelled = false;
+
+    const trackPenAlongPath = (
+      pathEl: SVGPathElement | null,
+      penEl: SVGGElement | null,
+      durationMs: number,
+    ) => {
+      if (!pathEl || !penEl) return;
+      let totalLen = 0;
+      try {
+        totalLen = pathEl.getTotalLength();
+      } catch {
+        return;
+      }
+      if (totalLen <= 0) return;
+
+      const startAt = performance.now();
+      penEl.setAttribute("data-active", "true");
+
+      const frame = (now: number) => {
+        if (cancelled) return;
+        const progress = Math.min(1, Math.max(0, (now - startAt) / durationMs));
+        const eased = easeContractOut(progress);
+        try {
+          const pt = pathEl.getPointAtLength(eased * totalLen);
+          penEl.setAttribute("transform", `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+        } catch {
+          penEl.setAttribute("data-active", "false");
+          penRafRef.current = null;
+          return;
+        }
+        if (progress < 1) {
+          penRafRef.current = window.requestAnimationFrame(frame);
+        } else {
+          penEl.setAttribute("data-active", "false");
+          penRafRef.current = null;
+        }
+      };
+
+      penRafRef.current = window.requestAnimationFrame(frame);
+    };
+
+    const charStepMs = 45;
+    const betweenFieldsMs = 250;
+
+    const startCycle = () => {
+      if (cancelled) return;
+      setLoopReady(true);
+      setPhase("typing");
       setTypedCounts([0, 0, 0, 0]);
       setActiveField(0);
-      setSampleStage("typing");
-    }
 
-    const timers: number[] = [];
+      let fieldIdx = 0;
+      let charIdx = 0;
 
-    if (!reduced) {
-      const charStepMs = 45;
-      const betweenFieldsMs = 250;
-      let cursorMs = 100;
-
-      for (let fieldIdx = 0; fieldIdx < 4; fieldIdx += 1) {
-        const len = fullLengths[fieldIdx];
-        const startMs = cursorMs;
-        timers.push(
-          window.setTimeout(() => {
-            setActiveField(fieldIdx);
-          }, startMs),
-        );
-        for (let c = 1; c <= len; c += 1) {
-          const tickAt = startMs + c * charStepMs;
-          timers.push(
-            window.setTimeout(() => {
-              setTypedCounts((prev) => {
-                const next: [number, number, number, number] = [...prev] as [
-                  number,
-                  number,
-                  number,
-                  number,
-                ];
-                next[fieldIdx] = c;
-                return next;
-              });
-            }, tickAt),
-          );
-        }
-        cursorMs = startMs + len * charStepMs + (fieldIdx < 3 ? betweenFieldsMs : 0);
-      }
-
-      const signAt = cursorMs + 60;
-      timers.push(
-        window.setTimeout(() => {
-          setActiveField(-1);
-          setSampleStage("sign");
-        }, signAt),
-      );
-      timers.push(
-        window.setTimeout(() => {
-          setSampleStage("done");
-        }, signAt + 480),
-      );
-    }
-
-    // Défilement doux uniquement si l'aperçu dépasse le bas visible de l'écran.
-    timers.push(
-      window.setTimeout(() => {
-        const target = sampleRef.current ?? previewRef.current;
-        if (!target) return;
-        const rect = target.getBoundingClientRect();
-        const bottomSafeZone = 76;
-        if (rect.bottom > window.innerHeight - bottomSafeZone) {
-          target.scrollIntoView({
-            behavior: reduced ? "auto" : "smooth",
-            block: "nearest",
+      const stepTyping = () => {
+        if (cancelled) return;
+        const fieldLen = fullLengths[fieldIdx];
+        if (charIdx < fieldLen) {
+          charIdx += 1;
+          const currentField = fieldIdx;
+          const currentChar = charIdx;
+          setActiveField(currentField);
+          setTypedCounts((prev) => {
+            const next: [number, number, number, number] = [...prev] as [
+              number,
+              number,
+              number,
+              number,
+            ];
+            next[currentField] = currentChar;
+            return next;
           });
+          const nextDelay =
+            currentChar < fieldLen
+              ? charStepMs
+              : currentField < 3
+                ? betweenFieldsMs
+                : 80;
+          loopTimerRef.current = window.setTimeout(stepTyping, nextDelay);
+          return;
         }
-      }, 320),
-    );
+
+        if (fieldIdx < 3) {
+          fieldIdx += 1;
+          charIdx = 0;
+          setActiveField(fieldIdx);
+          loopTimerRef.current = window.setTimeout(stepTyping, charStepMs);
+          return;
+        }
+
+        // 2. Signature de l'exemple (~1,4 s) + pop « Signé ✓ » (~300 ms)
+        setActiveField(-1);
+        setPhase("sign-example");
+        trackPenAlongPath(samplePathRef.current, samplePenRef.current, 1400);
+        loopTimerRef.current = window.setTimeout(enterSignFooter, 1700);
+      };
+
+      const enterSignFooter = () => {
+        if (cancelled) return;
+        // 3. Signature du pied (~1,6 s) + tampon bordeaux (~350 ms)
+        setPhase("sign-footer");
+        trackPenAlongPath(footerPathRef.current, footerPenRef.current, 1600);
+        loopTimerRef.current = window.setTimeout(enterHold, 1950);
+      };
+
+      const enterHold = () => {
+        if (cancelled) return;
+        // 4. Pause visible de 3,5 s où tout reste affiché
+        setPhase("hold");
+        loopTimerRef.current = window.setTimeout(enterReset, 3500);
+      };
+
+      const enterReset = () => {
+        if (cancelled) return;
+        // 5. Effacement en fondu (0,6 s), puis 0,4 s de blanc avant reprise
+        setPhase("reset");
+        loopTimerRef.current = window.setTimeout(() => {
+          if (cancelled) return;
+          setTypedCounts([0, 0, 0, 0]);
+          loopTimerRef.current = window.setTimeout(startCycle, 400);
+        }, 600);
+      };
+
+      loopTimerRef.current = window.setTimeout(stepTyping, 120);
+    };
+
+    startCycle();
 
     return () => {
-      for (const id of timers) window.clearTimeout(id);
+      cancelled = true;
+      clearLoopHandles();
     };
-  }, [exampleOpen, openRunId, sampleFields]);
-
-  const handleToggleExample = () => {
-    setExampleOpen((prev) => {
-      const next = !prev;
-      if (next) setOpenRunId((n) => n + 1);
-      return next;
-    });
-  };
+  }, [loopActive, reducedMotion, sampleFields]);
 
   // Bandeau « Marques disponibles » : les marques RÉELLEMENT présentes dans
   // la flotte (Vehicle.brand), avec leur emblème officiel du registre. Une
@@ -2481,12 +2650,14 @@ export function AtoutsSection({
           </Reveal>
         </div>
 
-        {/* Mobile (< 768 px) — feuille de « contrat vivant » + aperçu interactif sur l'Art. 2 */}
+        {/* Mobile (< 768 px) — feuille de « contrat vivant », exemple toujours affiché et double signature en boucle */}
         <div className="lc-wrap">
           <div
             ref={sheetRef}
             className="lc-sheet"
             data-visible={sheetVisible ? "true" : "false"}
+            data-phase={phase}
+            data-loop-ready={loopReady ? "true" : "false"}
           >
             <div className="lc-sheet__head">
               <span>{lc.headerTitle}</span>
@@ -2515,17 +2686,13 @@ export function AtoutsSection({
                 </li>
               ))}
 
-              {/* Art. 2 — déclencheur interactif + aperçu dépliable sans modale */}
+              {/* Art. 2 + mini-contrat d'exemple toujours affiché dessous */}
               <li className="lc-item">
-                <button
+                <div
                   ref={(el) => {
                     rowRefs.current[1] = el;
                   }}
-                  type="button"
-                  className="lc-row lc-row--btn"
-                  aria-expanded={exampleOpen}
-                  aria-controls="atouts-contract-preview"
-                  onClick={handleToggleExample}
+                  className="lc-row lc-row--with-sample"
                   data-visible={rowStates[1].visible ? "true" : "false"}
                   style={{ "--lc-row-delay": `${rowStates[1].delay}ms` } as CSSProperties}
                 >
@@ -2533,66 +2700,50 @@ export function AtoutsSection({
                   <span className="lc-row__main">
                     <span className="lc-row__title">{lc.articles.art2.title}</span>
                     <span className="lc-row__desc">{lc.articles.art2.desc}</span>
-                    <span className="lc-row__action">
-                      <span>
-                        {exampleOpen ? lc.articles.art2.hideExample : lc.articles.art2.showExample}
-                      </span>
-                      <LivingContractChevronIcon />
-                    </span>
                   </span>
                   <LivingContractCheckIcon />
-                </button>
+                </div>
 
-                <div
-                  id="atouts-contract-preview"
-                  ref={previewRef}
-                  className="lc-preview"
-                  data-open={exampleOpen ? "true" : "false"}
-                  inert={!exampleOpen ? true : undefined}
-                  aria-hidden={!exampleOpen}
-                >
-                  <div className="lc-preview__clip">
-                    <div className="lc-preview__pad">
-                      <div
-                        ref={sampleRef}
-                        className="lc-sample"
-                        data-stage={sampleStage}
-                      >
-                        <div className="lc-sample__head">
-                          <span className="lc-sample__title">{lc.sample.title}</span>
-                          <span className="lc-sample__fictional">{lc.sample.fictionalBadge}</span>
-                        </div>
+                <div className="lc-sample-slot">
+                  <div className="lc-sample">
+                    <div className="lc-sample__head">
+                      <span className="lc-sample__title">{lc.sample.title}</span>
+                      <span className="lc-sample__fictional">{lc.sample.fictionalBadge}</span>
+                    </div>
 
-                        <dl className="lc-sample__fields">
-                          {sampleFields.map((field, idx) => {
-                            const typedText = Array.from(field.value)
-                              .slice(0, typedCounts[idx])
-                              .join("");
-                            return (
-                              <div key={field.label} className="lc-sample__field">
-                                <dt className="lc-sample__label">{field.label}</dt>
-                                <dd className="lc-sample__value">
-                                  <span className="lc-sample__ghost" aria-hidden="true">
-                                    {field.value}
-                                  </span>
-                                  <span className="lc-sample__typed" aria-hidden="true">
-                                    <span>{typedText}</span>
-                                    {activeField === idx ? (
-                                      <span className="lc-sample__caret" />
-                                    ) : null}
-                                  </span>
-                                  <span className="sr-only">{field.value}</span>
-                                </dd>
-                              </div>
-                            );
-                          })}
-                        </dl>
+                    <dl className="lc-sample__fields">
+                      {sampleFields.map((field, idx) => {
+                        const typedText = Array.from(field.value)
+                          .slice(0, typedCounts[idx])
+                          .join("");
+                        return (
+                          <div key={field.label} className="lc-sample__field">
+                            <dt className="lc-sample__label">{field.label}</dt>
+                            <dd className="lc-sample__value">
+                              <span className="lc-sample__ghost" aria-hidden="true">
+                                {field.value}
+                              </span>
+                              <span className="lc-sample__typed" aria-hidden="true">
+                                <span>{typedText}</span>
+                                {activeField === idx ? (
+                                  <span className="lc-sample__caret" />
+                                ) : null}
+                              </span>
+                              <span className="sr-only">{field.value}</span>
+                            </dd>
+                          </div>
+                        );
+                      })}
+                    </dl>
 
-                        <div key={openRunId} className="lc-sample__foot">
-                          <LivingContractSampleSignature />
-                          <span className="lc-sample__signed">{lc.sample.signedBadge}</span>
-                        </div>
+                    <div className="lc-sample__foot">
+                      <div className="lc-sample__sig-wrap">
+                        <LivingContractSampleSignature
+                          pathRef={samplePathRef}
+                          penRef={samplePenRef}
+                        />
                       </div>
+                      <span className="lc-sample__signed">{lc.sample.signedBadge}</span>
                     </div>
                   </div>
                 </div>
@@ -2623,14 +2774,13 @@ export function AtoutsSection({
               })}
             </ol>
 
-            <footer
-              ref={footerRef}
-              className="lc-footer"
-              data-visible={footerVisible ? "true" : "false"}
-            >
+            <footer className="lc-footer">
               <div className="lc-footer__sig-col">
-                <LivingContractFooterSignature />
                 <span className="lc-footer__caption">{lc.footerSigned}</span>
+                <LivingContractFooterSignature
+                  pathRef={footerPathRef}
+                  penRef={footerPenRef}
+                />
               </div>
               <div className="lc-stamp" aria-hidden="true">
                 <span className="lc-stamp__line">{lc.stampLine1}</span>
