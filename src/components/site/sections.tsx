@@ -1080,6 +1080,10 @@ export function TravelAdvisorSection({
      sert aussi de navigation. L'ordre des groupes, leurs choix et les
      valeurs par défaut sont inchangés. */
   const [question, setQuestion] = useState(0);
+  const [activeIntent, setActiveIntent] = useState<number | null>(null);
+  const [pressingIntent, setPressingIntent] = useState<number | null>(null);
+  const [mobileInView, setMobileInView] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   /* LES QUATRE FLÈCHES — chaque carte ouvre un outil EXISTANT de cette
      même page, sans rechargement ni nouvelle route :
@@ -1095,12 +1099,44 @@ export function TravelAdvisorSection({
      Un bref flash or confirme l’ouverture de la carte de réservation
      (classe .is-flash → animation booking-flash dans globals.css). */
   const flashTimer = useRef<number | null>(null);
+  const pressTimer = useRef<number | null>(null);
   useEffect(
     () => () => {
       if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+      if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
     },
     [],
   );
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setMobileInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setMobileInView(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { threshold: 0.01 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  const triggerTilePress = (index: number) => {
+    setPressingIntent(index);
+    if (pressTimer.current !== null) window.clearTimeout(pressTimer.current);
+    pressTimer.current = window.setTimeout(() => {
+      setPressingIntent(null);
+      pressTimer.current = null;
+    }, 120);
+  };
   const scrollToId = (id: string) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -1123,10 +1159,10 @@ export function TravelAdvisorSection({
   };
 
   const intentDefs = [
-    { icon: Plane, image: "/travel-card-arrival.jpg", href: `${localizedPath("/aeroport", locale)}?airport=rabat-sale` },
-    { icon: Landmark, image: "/travel-card-discover.jpg", action: () => goReservation(3) },
-    { icon: Waves, image: "/travel-escapade-bouznika.jpg", action: () => goReservation() },
-    { icon: Mountain, image: "/travel-card-roadtrip.jpg", action: () => scrollToId("voiture-ideale") },
+    { photoKey: "arrival", icon: Plane, href: `${localizedPath("/aeroport", locale)}?airport=rabat-sale` },
+    { photoKey: "discover", icon: Landmark, action: () => goReservation(3) },
+    { photoKey: "escapade", icon: Waves, action: () => goReservation() },
+    { photoKey: "roadtrip", icon: Mountain, action: () => scrollToId("voiture-ideale") },
   ] as const;
   /* LE CLASSEMENT — REPRIS TEL QUEL : mêmes critères, mêmes poids, même
      ordre, même repli quand aucun véhicule n'est disponible. Seul le MOMENT
@@ -1284,7 +1320,11 @@ export function TravelAdvisorSection({
   const stage = featured ? 3 : refined ? 2 : 1;
 
   return (
-    <section className="arc-advisor" data-surface="dark">
+    <section
+      ref={sectionRef}
+      className={cn("arc-advisor", mobileInView && "is-m-inview")}
+      data-surface="dark"
+    >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
 
         {/* ── LE CHAPITRE ────────────────────────────────────────────────
@@ -1322,11 +1362,74 @@ export function TravelAdvisorSection({
           </ol>
         </Reveal>
 
-        {/* ── DÉCOUVRIR ──────────────────────────────────────────────────
-            Quatre intentions de voyage. Ce sont les SEULES photographies de
-            la section : le reste est en ivoire. Sur téléphone, les quatre
-            tiennent en deux rangées — aucune bande à faire défiler pour
-            voir ce qui existe. */}
+        {/* ── DÉCOUVRIR (MOBILE < 768 PX) ────────────────────────────────
+            Grille 2x2 de tuiles texte claires sans aucune photo chargée. */}
+        <div className="arc-m-intents" data-booking-cta>
+          {intentDefs.map((def, index) => {
+            const item = t.travelAdvisor.intents[index] ?? {
+              title: "",
+              aria: "",
+            };
+            const Icon = def.icon;
+            const isSelected = activeIntent === index;
+            const isPressing = pressingIntent === index;
+            const tileContent = (
+              <>
+                <span className="arc-m-tile__icon" aria-hidden="true">
+                  <Icon size={22} strokeWidth={1.75} />
+                </span>
+                <span className="arc-m-tile__label">{item.title}</span>
+                <span className="arc-m-tile__arrow" aria-hidden="true">
+                  <ArrowRight size={12} strokeWidth={1.9} className="rtl-flip" />
+                </span>
+              </>
+            );
+            return (
+              <div
+                key={def.photoKey}
+                className="arc-m-intents__item"
+                style={{ "--m-idx": index } as CSSProperties}
+              >
+                {"href" in def ? (
+                  <Link
+                    href={def.href}
+                    aria-label={airportTranslations[locale].home.cardAria.replace(
+                      "{airport}",
+                      airportTranslations[locale].names["rabat-sale"].full,
+                    )}
+                    className={cn("arc-m-tile", isSelected && "is-active")}
+                    data-pressing={isPressing ? "true" : undefined}
+                    onPointerDown={() => triggerTilePress(index)}
+                    onMouseDown={() => triggerTilePress(index)}
+                    onTouchStart={() => triggerTilePress(index)}
+                    onClick={() => setActiveIntent(index)}
+                  >
+                    {tileContent}
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    className={cn("arc-m-tile", isSelected && "is-active")}
+                    data-pressing={isPressing ? "true" : undefined}
+                    onPointerDown={() => triggerTilePress(index)}
+                    onMouseDown={() => triggerTilePress(index)}
+                    onTouchStart={() => triggerTilePress(index)}
+                    onClick={() => {
+                      setActiveIntent(index);
+                      def.action();
+                    }}
+                  >
+                    {tileContent}
+                  </button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* ── DÉCOUVRIR (DESKTOP ≥ 768 PX) ───────────────────────────────
+            Quatre intentions de voyage photographiques conservées sur desktop. */}
         <div className="arc-intents">
           {intentDefs.map((def, index) => {
             const item = t.travelAdvisor.intents[index] ?? {
@@ -1338,7 +1441,7 @@ export function TravelAdvisorSection({
               <Reveal key={index} variant="card" delay={stagger(index)} className="arc-intents__cell">
                 <PhotoCard
                   photo={
-                    <span className="arc-intent__photo" style={{ backgroundImage: `url(${def.image})` }} aria-hidden="true" />
+                    <span className="arc-intent__photo" data-photo={def.photoKey} aria-hidden="true" />
                   }
                   badge={
                     <span className="arc-intent__icon">
@@ -1363,7 +1466,11 @@ export function TravelAdvisorSection({
             de boutons. Chaque groupe est une carte ; chaque choix est une
             pastille qui ne s'éclaire au rouge de la marque QUE lorsqu'elle
             est retenue. */}
-        <div id="voiture-ideale" className="arc-config scroll-mt-[calc(var(--header-h)+1rem)]">
+        <div
+          id="voiture-ideale"
+          data-booking-cta
+          className="arc-config scroll-mt-[calc(var(--header-h)+1rem)]"
+        >
           {/* CARTE REPLIABLE — même composant partagé que la carte de devis
               de l'Espace Pro (`CollapsibleCard`). Repliée : surtitre, titre,
               sous-titre, puis le résumé « VOS CRITÈRES » et l'action. Les
