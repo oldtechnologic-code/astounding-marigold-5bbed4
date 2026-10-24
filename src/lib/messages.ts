@@ -317,6 +317,7 @@ export interface Dictionary {
     quickForm: {
       companyLabel: string;
       phoneLabel: string;
+      addDetail: string;
       needLabel: string;
       needPh: string;
     };
@@ -1398,31 +1399,31 @@ export const fr: Dictionary = {
     heroFigure: {
       value: "100 % déductible",
       sub: "TVA incluse dans le prix affiché",
-      metaResponse: "2 h de délai de réponse",
+      metaResponse: "Réponse sous 2 h",
       metaFleet: "{count} véhicules pour flottes pro",
     },
     roadmap: [
       {
         title: "Demande",
-        badge: "Court & moyen terme",
-        desc: "De 1 jour à 12 mois sans engagement long terme.",
+        desc: "Court et moyen terme, de 1 jour à 12 mois.",
       },
       {
-        title: "Devis en 2 h",
-        desc: "Réponse sous 2 h ouvrées, devis gratuit et sans engagement.",
+        title: "Devis gratuit",
+        desc: "Offre sur mesure, sans engagement.",
       },
       {
-        title: "Livraison VIP",
-        desc: "Livraison sur site ou à l’aéroport, assistance dédiée 7j/7.",
+        title: "Livraison VIP sur site ou aéroport",
+        desc: "Remise des clés et assistance 7j/7.",
       },
       {
         title: "Facture mensuelle unique",
-        desc: "Loyers 100 % déductibles, TVA 20 % incluse dans le prix affiché.",
+        desc: "Un seul relevé clair pour votre comptabilité.",
       },
     ],
     quickForm: {
       companyLabel: "Société",
       phoneLabel: "Téléphone",
+      addDetail: "+ Ajouter un détail",
       needLabel: "Besoin",
       needPh: "Ex. : 2 véhicules pour 1 mois, livraison sur site ou aéroport…",
     },
@@ -2625,31 +2626,31 @@ export const ar: Dictionary = {
     heroFigure: {
       value: "100 % قابل للخصم",
       sub: "الضريبة مشمولة في السعر المعروض",
-      metaResponse: "ساعتان كحد أقصى للرد",
+      metaResponse: "رد خلال ساعتين",
       metaFleet: "{count} مركبة لأساطيل الشركات",
     },
     roadmap: [
       {
         title: "الطلب",
-        badge: "قصير ومتوسط المدى",
-        desc: "من يوم واحد إلى 12 شهرًا دون التزام طويل المدى.",
+        desc: "قصير ومتوسط المدى، من يوم إلى 12 شهرًا.",
       },
       {
-        title: "تسعيرة خلال ساعتين",
-        desc: "رد خلال ساعتين في أوقات العمل، تسعيرة مجانية ودون التزام.",
+        title: "تسعيرة مجانية",
+        desc: "عرض مخصص ودون أي التزام.",
       },
       {
-        title: "توصيل VIP",
-        desc: "توصيل إلى مقر الشركة أو المطار ودعم مخصص 7 أيام/7.",
+        title: "توصيل VIP للمقر أو المطار",
+        desc: "تسليم مباشر ودعم متواصل 7/7.",
       },
       {
         title: "فاتورة شهرية موحّدة",
-        desc: "وجبات الكراء قابلة للخصم بنسبة 100%، والضريبة مشمولة في السعر المعروض.",
+        desc: "كشف واحد مبسّط لمحاسبتكم.",
       },
     ],
     quickForm: {
       companyLabel: "الشركة",
       phoneLabel: "الهاتف",
+      addDetail: "+ إضافة تفصيل",
       needLabel: "الحاجة",
       needPh: "مثال: مركبتان لمدة شهر، توصيل إلى مقر الشركة أو المطار…",
     },

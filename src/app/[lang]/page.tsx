@@ -2,12 +2,13 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { getVehicles, getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
+import { isLocale } from "@/lib/i18n-routing";
+import type { Locale } from "@/lib/messages";
 import {
   Hero,
   QuickBooking,
   FleetShowroom,
   SignatureSection,
-  ProSection,
   ProcessSection,
   AtoutsSection,
   BrandsStrip,
@@ -16,6 +17,7 @@ import {
   FaqSection,
   ContactSection,
 } from "@/components/site/sections";
+import { ProSection } from "@/components/site/pro-section";
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
 import { AirportHomeSection } from "@/components/site/airport-home-section";
 import { ShowroomWheel } from "@/components/site/showroom-wheel";
@@ -31,7 +33,9 @@ export const revalidate = 60;
 /**
  * PAGE D'ACCUEIL — un récit, pas une succession de blocs.
  */
-export default async function HomePage() {
+export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  const locale: Locale = isLocale(lang) ? lang : "fr";
   const [vehicles, agency] = await Promise.all([
     getVehicles({ includeUnavailable: true }).catch(fallbackOnRepositoryUnavailable([], "home:vehicles")),
     getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "home:agency")),
@@ -78,7 +82,7 @@ export default async function HomePage() {
       {/* 7. FAQ */}
       <FaqSection />
       {/* 8. Espace Pro (#pro) */}
-      <ProSection vehicles={vehicles} agency={agency} />
+      <ProSection locale={locale} vehicles={vehicles} agency={agency} />
       {/* 9. Contact + CTA final, puis footer (layout) */}
       <ContactSection agency={agency} />
       {/* Barre fixe « Réserver » — téléphone uniquement (sm:hidden) ; porte le

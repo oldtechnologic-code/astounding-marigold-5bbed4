@@ -356,6 +356,8 @@
   --color-background: hsl(var(--neutral-100));      /* blanc pur — fond de page et surfaces */
   --color-surface: hsl(var(--neutral-100));         /* cartes */
   --color-surface-muted: hsl(var(--neutral-96));   /* zones secondaires : filtres, groupes de contrôles, panneaux (avec parcimonie) */
+  --color-surface-warm: hsl(var(--surface-warm));
+  --color-surface-warm-border: hsl(var(--surface-warm-border));
   --color-foreground: hsl(var(--neutral-9));
   --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — gris de référence clair (5,93:1 sur blanc) */
   --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul gris par registre */
