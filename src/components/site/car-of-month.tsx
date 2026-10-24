@@ -12,7 +12,7 @@ import {
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import Image from "next/image";
-import { Check, Fuel, Luggage, Settings2, Users } from "lucide-react";
+import { Fuel, Luggage, Settings2, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -23,50 +23,34 @@ import {
   carOfMonthSpecs,
 } from "@/lib/car-of-month";
 import { specLabels } from "@/lib/vehicle-labels";
-import { fill } from "@/lib/messages";
+import { fill, type Locale } from "@/lib/messages";
 import { formatDateShortMonth, formatNumber } from "@/lib/format";
 import { readBookingDates } from "@/lib/booking-dates";
 import { cn } from "@/lib/utils";
 import type { PublicVehicle } from "@/lib/types";
 
 /* ============================================================
-   VOITURE DU MOIS — « la plus demandée » (accueil, sous « Notre flotte »).
+   VOITURE DU MOIS — refonte mobile-first sur surface warm.
    ------------------------------------------------------------
-   Curseur oblique extérieur / intérieur : la photo extérieure est
-   le fond, l'intérieur est révélé par un clip-path oblique piloté
-   par `--vdm-p` (8 → 92 %, départ 50 %). Glisser (doigt, souris),
-   toucher simple = bascule d'un côté à l'autre, flèches du clavier
-   sur la poignée (role="slider", aria-label). `touch-action: pan-y`
-   (car-of-month.css) : le défilement vertical de la page reste libre
-   sur la photo.
-   Au PREMIER affichage dans le viewport, la poignée fait UN court
-   va-et-vient (droite → gauche → centre) : une seule fois, jamais
-   sous `prefers-reduced-motion`, et interrompu au premier geste.
-   Les pastilles « Extérieur » / « Intérieur » suivent la position du
-   curseur ; un clic glisse vers le côté choisi.
-
-   Sous la photo : la rangée des 4 caractéristiques (places, boîte,
-   carburant, bagages). Les valeurs viennent du véhicule de la flotte
-   rapproché (mêmes règles que le prix) ; les champs absents sont
-   déclarés dans lib/car-of-month.ts (`specs`) et jamais inventés.
-   La pastille « Disponible dès aujourd'hui », près du prix, n'apparaît
-   que si les données portent une disponibilité.
-
-   « Réserver » ouvre WhatsApp dans un nouvel onglet : le message contient
-   le nom de la voiture et, quand le formulaire en a une, la sélection de
-   dates courante (lib/booking-dates.ts — aucune date inventée).
-
-   RTL : la scène reste LTR (le comparateur est une image, pas du
-   texte) ; les libellés « Extérieur » / « Intérieur » restent donc
-   à gauche / à droite, du même côté que la photo qu'ils nomment.
-   Leurs textes, eux, suivent la direction de la langue — comme la
-   rangée de caractéristiques et le bloc prix / bouton.
+   1. Fond gris neutre clair (`data-surface="warm"`), `pt-14 pb-12`.
+   2. En-tête centré : eyebrow mois/année + filets rouge/or, grand H2
+      « Voiture du mois », sous-titre + phrase d'accroche compacts
+      en muted (max 2 lignes).
+   3. Bande image pleine largeur bord à bord sur mobile (4/5, max 62svh,
+      sans arrondi), 16/9 arrondie sur desktop (max 1100 px) ; curseur
+      oblique extérieur / intérieur (`touch-action: pan-y`), badge
+      discret en haut à gauche et léger dégradé sombre en bas.
+   4. Sélecteur segmenté Extérieur / Intérieur hors de l'image, centré
+      sous la bande avec léger chevauchement (`-mt-6`), hauteur 44 px,
+      synchronisé avec la poignée.
+   5. Carte blanche (`rounded-3xl`) en dessous : marque + « 208 »,
+      rangée de 4 caractéristiques (colonne masquée si vide), ligne
+      prix + bouton Réserver doré, pastille « Disponible dès
+      aujourd'hui » + réassurance.
    ============================================================ */
 
 const P_MIN = 8;
 const P_MAX = 92;
-/** Position initiale : AU CENTRE (50 %) — moitié extérieur à gauche,
- *  moitié intérieur à droite, trait et poignée centrés. */
 const P_START = 50;
 const KEY_STEP = 6;
 const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
@@ -74,14 +58,38 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 const clamp = (v: number) => Math.max(P_MIN, Math.min(P_MAX, v));
 const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
 
-const MONTH_LOCALES = { fr: "fr-FR", en: "en-GB", ar: "ar-MA-u-nu-latn" } as const;
+const MONTH_LOCALES = {
+  fr: "fr-FR",
+  en: "en-GB",
+  ar: "ar-MA-u-nu-latn",
+} as const;
 
-/** Côté lisible du comparateur. `null` au centre exact : les deux photos
- *  sont visibles à parts égales, aucune pastille n'est « enfoncée ». */
 type Side = "ext" | "int";
-const sideFromPosition = (p: number): Side | null => (p > 50 ? "ext" : p < 50 ? "int" : null);
+const sideFromPosition = (p: number): Side => (p >= 50 ? "ext" : "int");
 
-export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle[]; phone?: string }) {
+function isSpecEmpty(v: string | null | undefined): boolean {
+  return v == null || v.trim() === "" || v.trim() === "—";
+}
+
+function formatMonthYear(locale: Locale, now: Date = new Date()): string {
+  try {
+    return new Intl.DateTimeFormat(MONTH_LOCALES[locale], {
+      month: "long",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(now);
+  } catch {
+    return "";
+  }
+}
+
+export function CarOfMonthSection({
+  vehicles,
+  phone,
+}: {
+  vehicles: PublicVehicle[];
+  phone?: string;
+}) {
   const { t, locale, dir } = useI18n();
   const c = t.carOfMonth;
   const labels = specLabels(locale);
@@ -97,18 +105,12 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const drag = useRef<{ x0: number; p0: number; moved: boolean } | null>(null);
   const touchedRef = useRef(false);
   const [touched, setTouched] = useState(false);
-  /** Indice de découverte : un seul passage à l'entrée dans l'écran. */
   const [hinting, setHinting] = useState(false);
-  const [month, setMonth] = useState("");
-  /** Côté affiché par le comparateur : pilote les libellés-sélecteurs. */
-  const [side, setSide] = useState<Side | null>(null);
+  const [month, setMonth] = useState(() => formatMonthYear(locale));
+  const [side, setSide] = useState<Side>(() => sideFromPosition(P_START));
 
-  // Mois courant, dans la langue active, chiffres latins (après hydratation :
-  // aucun écart serveur / navigateur au changement de mois).
   useEffect(() => {
-    setMonth(
-      new Intl.DateTimeFormat(MONTH_LOCALES[locale], { month: "long", year: "numeric" }).format(new Date()),
-    );
+    setMonth(formatMonthYear(locale));
   }, [locale]);
 
   const set = useCallback((v: number) => {
@@ -123,8 +125,6 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const animateTo = useCallback(
     (to: number, ms: number, done?: () => void) => {
       cancelAnimationFrame(raf.current);
-      /* Mouvement réduit : on va directement au côté choisi — le geste
-         reste possible, seule l'animation disparaît. */
       if (
         typeof window !== "undefined" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -153,9 +153,6 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     setTouched(true);
   }, []);
 
-  // Indice UNIQUE à la première apparition dans le viewport (rien sous
-  // mouvement réduit) : un court va-et-vient de la poignée, droite → gauche
-  // → centre, environ 1,6 s. Le moindre geste l'interrompt pour de bon.
   useEffect(() => {
     const stage = stageRef.current;
     if (!stage || typeof IntersectionObserver === "undefined") return;
@@ -191,6 +188,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   }, [animateTo]);
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
     cancelAnimationFrame(raf.current);
     drag.current = { x0: e.clientX, p0: pos.current, moved: false };
     e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -201,7 +199,9 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     if (!d) return;
     const dx = e.clientX - d.x0;
     if (Math.abs(dx) > 5) d.moved = true;
-    if (d.moved) set(d.p0 + (dx / e.currentTarget.offsetWidth) * 100);
+    if (d.moved && e.currentTarget.offsetWidth > 0) {
+      set(d.p0 + (dx / e.currentTarget.offsetWidth) * 100);
+    }
   };
   const onPointerUp = () => {
     const d = drag.current;
@@ -211,9 +211,7 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
   const onPointerCancel = () => {
     drag.current = null;
   };
-  /* Flèches : la scène est LTR dans toutes les langues, la carte
-     (gauche) reste donc associée à « Extérieur » et la droite à
-     « Intérieur » — même repère visuel en FR, EN et AR. */
+
   const onKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     let next: number | null = null;
     if (e.key === "ArrowLeft" || e.key === "ArrowDown") next = pos.current - KEY_STEP;
@@ -229,8 +227,6 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
 
   const digits = (phone || FALLBACK_PHONE).replace(/[^0-9]/g, "");
 
-  /* Message WhatsApp pré-rempli : nom de la voiture, puis les dates
-     choisies dans le formulaire quand elles sont présentes. */
   const whatsappHref = useCallback(
     (dates: { from: string; to: string } | null) => {
       const message = [
@@ -249,20 +245,12 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     [c.whatsappMsg, c.whatsappDates, digits, locale],
   );
 
-  /* WhatsApp est l'action du bouton « Réserver » (nom de la voiture +
-     dates réellement choisies). Sans JavaScript, le href statique ouvre
-     déjà WhatsApp avec le nom, sans les dates. */
   const onReserve = (event: ReactMouseEvent<HTMLAnchorElement>) => {
-    /* Dates réellement sélectionnées dans le formulaire (null si aucune
-       n'est disponible) — voir lib/booking-dates.ts. Le href rendu par le
-       serveur porte déjà le message sans dates : on ne l'enrichit que
-       quand il y a quelque chose à ajouter. */
     const chosen = readBookingDates();
     if (!chosen) return;
     event.currentTarget.href = whatsappHref({ from: chosen.start, to: chosen.end });
   };
 
-  /* Nom en superposition : marque en petites capitales, modèle en gros. */
   const [brand = "", model = ""] = carOfMonth.name.split(" ");
 
   const switchSide = (p: number) => {
@@ -270,66 +258,108 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
     animateTo(p, 700);
   };
 
-  /* Rangée de caractéristiques : libellé court + valeur issue des données
-     du véhicule. Valeur absente = « — » (jamais une valeur inventée). */
   const specItems = [
-    { key: "seats", Icon: Users, label: c.specs.seats, value: specs.seats != null ? formatNumber(specs.seats, locale) : null },
-    { key: "gearbox", Icon: Settings2, label: c.specs.gearbox, value: specs.gearbox ? labels.trans(specs.gearbox) : null },
-    { key: "fuel", Icon: Fuel, label: c.specs.fuel, value: specs.fuel ? labels.fuel(specs.fuel) : null },
-    { key: "luggage", Icon: Luggage, label: c.specs.luggage, value: specs.luggage != null ? formatNumber(specs.luggage, locale) : null },
+    {
+      key: "seats",
+      Icon: Users,
+      label: c.specs.seats,
+      value: specs.seats != null ? formatNumber(specs.seats, locale) : null,
+    },
+    {
+      key: "gearbox",
+      Icon: Settings2,
+      label: c.specs.gearbox,
+      value: specs.gearbox ? labels.trans(specs.gearbox) : null,
+    },
+    {
+      key: "fuel",
+      Icon: Fuel,
+      label: c.specs.fuel,
+      value: specs.fuel ? labels.fuel(specs.fuel) : null,
+    },
+    {
+      key: "luggage",
+      Icon: Luggage,
+      label: c.specs.luggage,
+      value: specs.luggage != null ? formatNumber(specs.luggage, locale) : null,
+    },
   ] as const;
 
-  const stageClassName = ["vdm-stage", touched && "is-touched", hinting && "is-hinting"]
-    .filter(Boolean)
-    .join(" ");
+  const visibleSpecs = specItems.filter((item) => !isSpecEmpty(item.value));
 
   return (
-    <section id="voiture-du-mois" aria-labelledby="vdm-title" className="vdm-section" data-surface="dark">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading id="vdm-title" eyebrow={month} title={c.eyebrow} description={c.subtitle} />
-        <p className="vdm-tagline">{c.tagline}</p>
+    <section
+      id="voiture-du-mois"
+      aria-labelledby="vdm-title"
+      data-surface="warm"
+      className="vdm-section overflow-x-clip pt-14 pb-12"
+    >
+      <div className="mx-auto w-full max-w-[1148px] px-4 sm:px-6">
+        {/* 2. En-tête centré */}
+        <SectionHeading
+          id="vdm-title"
+          eyebrow={month ? <span suppressHydrationWarning>{month}</span> : undefined}
+          title={c.eyebrow}
+          description={
+            <>
+              {c.subtitle} {c.tagline}
+            </>
+          }
+        />
 
-        <div className="vdm-card">
+        {/* 3. Image pleine largeur mobile (4/5, max 62svh, sans arrondi) / 16:9 arrondie desktop (max 1100 px) */}
+        <div className="mt-6 -mx-4 sm:-mx-6 md:mx-0">
           <div
             ref={stageRef}
             dir="ltr"
-            className={stageClassName}
+            className={cn(
+              "vdm-stage relative mx-auto aspect-[4/5] max-h-[62svh] w-full max-w-[1100px] overflow-hidden rounded-none select-none md:aspect-video md:max-h-none md:rounded-3xl",
+              touched && "is-touched",
+              hinting && "is-hinting",
+            )}
             style={{ "--vdm-p": P_START } as CSSProperties}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
             onPointerUp={onPointerUp}
             onPointerCancel={onPointerCancel}
           >
-            <div className="vdm-layer vdm-layer--ext">
+            <div className="vdm-layer vdm-layer--ext absolute inset-0">
               <Image
                 src={carOfMonth.exterior.src}
-                width={carOfMonth.exterior.width}
-                height={carOfMonth.exterior.height}
                 alt={c.exteriorAlt}
-                loading="lazy"
-                decoding="async"
-                sizes="(min-width: 1280px) 1152px, 100vw"
+                fill
+                sizes="100vw"
+                priority={false}
+                quality={75}
                 draggable={false}
+                className="pointer-events-none object-cover object-[50%_58%]"
               />
             </div>
-            <div className="vdm-layer vdm-layer--int">
+
+            <div className="vdm-layer vdm-layer--int absolute inset-0">
               <Image
                 src={carOfMonth.interior.src}
-                width={carOfMonth.interior.width}
-                height={carOfMonth.interior.height}
                 alt={c.interiorAlt}
-                loading="lazy"
-                decoding="async"
-                sizes="(min-width: 1280px) 1152px, 100vw"
+                fill
+                sizes="100vw"
+                priority={false}
+                quality={75}
                 draggable={false}
+                className="pointer-events-none object-cover object-[62%_50%] md:object-[60%_30%]"
               />
             </div>
-            {/* Dégradé sombre : assoit le titre, les libellés et la poignée
-                sur la photo, quel que soit l'endroit où le curseur s'arrête. */}
-            <div className="vdm-scrim" aria-hidden="true" />
-            <div className="vdm-line" aria-hidden="true">
+
+            {/* Léger dégradé sombre en bas de la bande : hsl(var(--surface-dark) / 0.5) vers transparent */}
+            <div
+              aria-hidden="true"
+              className="vdm-scrim pointer-events-none absolute inset-x-0 bottom-0 h-2/5"
+            />
+
+            {/* Trait oblique de séparation + poignée utilisable au clavier */}
+            <div className="vdm-line pointer-events-none absolute inset-0" aria-hidden="true">
               <i />
             </div>
+
             <div
               ref={handleRef}
               className="vdm-handle"
@@ -342,104 +372,156 @@ export function CarOfMonthSection({ vehicles, phone }: { vehicles: PublicVehicle
               aria-orientation="horizontal"
               onKeyDown={onKeyDown}
             >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
                 <path d="M8 7l-5 5 5 5M16 7l5 5-5 5" />
               </svg>
             </div>
-            <p className="vdm-badge" dir={dir}>
-              <span className="vdm-badge__star" aria-hidden="true">★</span>
-              {c.mostRequested}
+
+            {/* Badge « La plus demandée » discret en haut à gauche */}
+            <p
+              dir={dir}
+              className="vdm-badge pointer-events-none absolute top-3.5 left-3.5 m-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] leading-tight font-medium tracking-[0.06em] uppercase backdrop-blur-md md:top-4 md:left-4"
+            >
+              <span className="vdm-badge__star" aria-hidden="true">
+                ★
+              </span>
+              <span>{c.mostRequested}</span>
             </p>
-            <p className="vdm-hint" dir={dir} aria-hidden={touched}>
-              {c.hint}
+          </div>
+        </div>
+
+        {/* 4. Sélecteur Extérieur / Intérieur (hors image, centré, -mt-6, 2 segments égaux, h 44 px) */}
+        <div className="relative z-10 -mt-6 flex justify-center">
+          <div
+            dir="ltr"
+            role="group"
+            aria-label={c.sliderLabel}
+            className="vdm-seg grid h-11 w-full max-w-[260px] grid-cols-2 rounded-full p-[3px]"
+          >
+            <button
+              type="button"
+              dir={dir}
+              aria-pressed={side === "ext"}
+              onClick={() => switchSide(82)}
+              className={cn(
+                "vdm-seg__btn relative inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full px-3 text-[13px] leading-none transition-colors",
+                side === "ext" ? "font-semibold" : "font-medium",
+              )}
+            >
+              {c.exterior}
+            </button>
+            <button
+              type="button"
+              dir={dir}
+              aria-pressed={side === "int"}
+              onClick={() => switchSide(18)}
+              className={cn(
+                "vdm-seg__btn relative inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full px-3 text-[13px] leading-none transition-colors",
+                side === "int" ? "font-semibold" : "font-medium",
+              )}
+            >
+              {c.interior}
+            </button>
+          </div>
+        </div>
+
+        {/* 5. Carte d'infos blanche sous le sélecteur */}
+        <div
+          dir={dir}
+          className="vdm-info-card on-warm-card mt-3.5 w-full rounded-3xl p-4 sm:mt-4 sm:p-6"
+        >
+          {/* Ligne 1 : marque en petit + « 208 » en grand */}
+          <div className="flex flex-col items-start gap-0.5">
+            <span
+              dir="ltr"
+              className="vdm-brand text-[11px] leading-tight font-semibold tracking-[var(--label-tracking,0.08em)] uppercase sm:text-xs"
+            >
+              {brand}
+            </span>
+            <p
+              dir="ltr"
+              className="vdm-model m-0 font-heading text-[2rem] leading-[1.02] font-medium tracking-[var(--title-tracking,0)] sm:text-[2.375rem]"
+            >
+              {model}
             </p>
-            <div className="vdm-labels">
-              <button
-                type="button"
-                className="vdm-pill"
-                dir={dir}
-                aria-pressed={side === "ext"}
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={() => switchSide(82)}
-              >
-                {c.exterior}
-              </button>
-              <button
-                type="button"
-                className="vdm-pill"
-                dir={dir}
-                aria-pressed={side === "int"}
-                onPointerDown={(e) => e.stopPropagation()}
-                onClick={() => switchSide(18)}
-              >
-                {c.interior}
-              </button>
-            </div>
-            <div className="vdm-caption" dir="ltr" aria-hidden="true">
-              <span className="vdm-caption__brand">{brand}</span>
-              <span className="vdm-caption__model">{model}</span>
-            </div>
           </div>
 
-          {/* Panneau posé sur le bas de l'image (desktop) / sous l'image
-              (mobile) : caractéristiques 2 × 2 + barre prix / Réserver. */}
-          <div className="vdm-panel">
-          {/* Caractéristiques : 2 × 2. */}
-          <dl className="vdm-specs" dir={dir}>
-            {specItems.map(({ key, Icon, label, value }) => (
-              <div className="vdm-spec" key={key}>
-                <Icon className="vdm-spec__icon" size={18} strokeWidth={1.9} aria-hidden="true" />
-                <div className="vdm-spec__text">
-                  <dt className="vdm-spec__label">{label}</dt>
-                  <dd className={cn("vdm-spec__value", value == null && "is-missing")}>{value ?? "—"}</dd>
+          {/* Ligne 2 : les 4 caractéristiques sur une rangée de 4 colonnes (colonne masquée si vide) */}
+          {visibleSpecs.length > 0 && (
+            <dl className="vdm-specs m-0 mt-3.5 grid grid-flow-col auto-cols-fr gap-1.5 border-t border-[hsl(var(--neutral-93))] pt-3.5 sm:mt-4 sm:gap-4 sm:pt-4">
+              {visibleSpecs.map(({ key, Icon, label, value }) => (
+                <div
+                  key={key}
+                  className="vdm-spec flex min-w-0 flex-col items-center gap-0.5 text-center sm:flex-row sm:items-center sm:justify-start sm:gap-2.5 sm:text-start"
+                >
+                  <Icon
+                    className="vdm-spec__icon shrink-0"
+                    size={16}
+                    strokeWidth={1.85}
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0 max-w-full">
+                    <dd className="vdm-spec__value m-0 truncate text-xs leading-snug font-semibold sm:text-sm">
+                      {value}
+                    </dd>
+                    <dt className="vdm-spec__label m-0 truncate text-[10px] leading-tight font-medium tracking-[0.04em] uppercase sm:text-[11px]">
+                      {label}
+                    </dt>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </dl>
+              ))}
+            </dl>
+          )}
 
-          {/* Bloc d'infos : prix (et disponibilité) à gauche, « Réserver » sur
-              tout le reste, puis la réassurance alignée sur la marge du prix. */}
-          <div className="fleet-slide__info" dir={dir}>
-            <div className="fleet-slide__buy">
-              <div className="vdm-price">
-                <p className="vdm-price__from">{t.common.from}</p>
-                {/* Prix : MÊMES classes que la section Showroom
-                    (showroom.css) — aucun style dupliqué. */}
-                <p className="showroom__price">
-                  <span className="tnum">{formatNumber(price, locale)}</span>{" "}
-                  <span className="showroom__unit">
-                    {t.common.mad} {t.home.fleetCardPerDay}
-                  </span>
-                </p>
-                {available && (
-                  <p className="vdm-available">
-                    <span className="vdm-available__dot" aria-hidden="true" />
-                    {c.availableNow}
-                  </p>
-                )}
-              </div>
-              {/* Sans JavaScript, le lien ouvre déjà WhatsApp avec le nom de
-                  la voiture ; avec JavaScript, le clic y ajoute les dates
-                  choisies dans le formulaire (voir `onReserve`). */}
-              <a
-                href={whatsappHref(null)}
-                onClick={onReserve}
-                target="_blank"
-                rel="noopener noreferrer"
-                /* Même pilule dorée que tous les boutons principaux du site
-                   (`.btn-primary` — dégradé --gold-light → --gold, texte noir).
-                   SANS cette classe, la règle gabarit `.fleet-slide__cta` ne
-                   pose que mesures et rayon : le fond doré n'était pas peint. */
-                className="fleet-slide__cta btn-primary"
-              >
-                {t.common.reserve}
-              </a>
+          {/* Ligne 3 : prix à gauche + bouton Réserver doré à droite, sur la même ligne */}
+          <div className="mt-3.5 flex items-center justify-between gap-3 border-t border-[hsl(var(--neutral-93))] pt-3.5 sm:mt-4 sm:gap-6 sm:pt-4">
+            <div className="vdm-price flex min-w-0 flex-col gap-0.5">
+              <p className="vdm-price__from m-0 text-[11px] leading-tight font-medium tracking-[var(--label-tracking,0.08em)] uppercase sm:text-xs">
+                {t.common.from}
+              </p>
+              <p className="m-0 flex items-baseline gap-1.5 whitespace-nowrap">
+                <span className="vdm-price__amount tnum font-heading text-[1.75rem] leading-none font-medium tracking-[var(--title-tracking,0)] sm:text-[2.125rem]">
+                  {formatNumber(price, locale)}
+                </span>
+                <span className="vdm-price__unit font-sans text-xs leading-tight font-normal sm:text-sm">
+                  {t.common.mad} {t.home.fleetCardPerDay}
+                </span>
+              </p>
             </div>
-            <p className="fleet-slide__reassure">
-              <Check className="vdm-reassure__icon" size={14} strokeWidth={2.6} aria-hidden="true" />
-              <span>{t.home.fleetReassurance}</span>
-            </p>
+
+            <a
+              href={whatsappHref(null)}
+              onClick={onReserve}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary vdm-cta shrink-0"
+            >
+              {t.common.reserve}
+            </a>
           </div>
+
+          {/* Ligne 4 : pastille « Disponible dès aujourd'hui » + réassurance en petit muted */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 pt-0.5 sm:mt-3.5 sm:gap-x-3">
+            {available && (
+              <p className="vdm-available m-0 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11.5px] leading-tight font-semibold whitespace-nowrap">
+                <span
+                  className="vdm-available__dot h-1.5 w-1.5 shrink-0 rounded-full bg-current"
+                  aria-hidden="true"
+                />
+                <span>{c.availableNow}</span>
+              </p>
+            )}
+            <p className="vdm-reassure m-0 text-xs leading-snug">
+              {t.home.fleetReassurance}
+            </p>
           </div>
         </div>
       </div>
