@@ -1,0 +1,382 @@
+/* ============================================================
+   ATOUTS — REFONTE MOBILE UNIQUEMENT (< 768 px)
+   ------------------------------------------------------------
+   Feuille locale au composant AtoutsSection (sections.tsx).
+   · Desktop (>= 768 px) : strictement intact (les 4 cartes
+     mobiles y sont masquées, aucune règle desktop modifiée).
+   · Mobile (< 768 px) : grille 2x2 de cartes sombres avec
+     mini-visuels SVG animés une seule fois au défilement et
+     apparitions fluides (transform / opacity, easing doux).
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .atouts-section .atouts-mcard-wrap {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* Masque les 2 cartes-liens desktop sur mobile au profit de la grille 2x2. */
+  .atouts-section .atouts-grid > .atouts-reveal.atouts-reveal--desktop {
+    display: none;
+  }
+
+  /* ----------------------------------------------------------
+     1 · APPARITIONS EN-TÊTE & PHOTO (UNE SEULE FOIS AU SCROLL)
+     ---------------------------------------------------------- */
+  .atouts-section .atouts-head-reveal.reveal,
+  .atouts-section .atouts-head-reveal.reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  /* Titre : fondu + remontée 16 px + flou 6 px -> net (~600 ms). */
+  .atouts-section .atouts-head-reveal .arc-section-head__title {
+    opacity: 0;
+    transform: translate3d(0, 1rem, 0);
+    filter: blur(6px);
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, opacity, filter;
+  }
+  .atouts-section .atouts-head-reveal[data-visible="true"] .arc-section-head__title {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0px);
+    will-change: auto;
+  }
+
+  /* Sous-titre : fondu en cascade après le titre. */
+  .atouts-section .atouts-head-reveal .arc-section-head__desc {
+    opacity: 0;
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+    will-change: opacity;
+  }
+  .atouts-section .atouts-head-reveal[data-visible="true"] .arc-section-head__desc {
+    opacity: 1;
+    will-change: auto;
+  }
+
+  /* Grande carte photo : fondu en cascade + photo scale 1.06 -> 1 (~900 ms). */
+  .atouts-section .atouts-reveal--photo.reveal {
+    opacity: 0;
+    transform: none;
+    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    will-change: opacity;
+  }
+  .atouts-section .atouts-reveal--photo.reveal[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+  .atouts-section .atouts-reveal--photo .atouts-card__img {
+    transform: scale(1.06);
+    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
+    will-change: transform;
+  }
+  .atouts-section .atouts-reveal--photo[data-visible="true"] .atouts-card__img {
+    transform: scale(1);
+    will-change: auto;
+  }
+
+  /* ----------------------------------------------------------
+     2 · GRILLE 2x2 DE CARTES SOMBRES (MOBILE)
+     ---------------------------------------------------------- */
+  .atouts-section .atouts-mcard-wrap {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+    transition:
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--mcard-delay, 0ms),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--mcard-delay, 0ms);
+    will-change: transform, opacity;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  .atouts-section .atouts-mcard {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    block-size: 100%;
+    min-inline-size: 0;
+    gap: 0.875rem;
+    padding-block: clamp(1rem, 4.2vw, 1.25rem);
+    padding-inline: min(1.125rem, 3.8vw);
+    border: 1px solid hsl(var(--neutral-100) / 0.08);
+    border-radius: var(--atouts-radius, var(--radius-card));
+    background-color: var(--color-charcoal);
+    color: var(--text-strong-on-dark);
+  }
+
+  .atouts-section .atouts-mcard__visual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.375rem;
+    min-block-size: 2.5rem;
+  }
+
+  .atouts-section .atouts-mcard__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-inline-size: 0;
+    text-align: start;
+  }
+
+  .atouts-section .atouts-mcard__title {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: min(1.25rem, 5.1vw);
+    font-weight: var(--title-weight, 500);
+    line-height: 1.08;
+    letter-spacing: 0;
+    color: var(--text-strong-on-dark);
+    text-wrap: normal;
+    overflow-wrap: break-word;
+  }
+  [dir="rtl"] .atouts-section .atouts-mcard__title {
+    line-height: 1.25;
+    font-weight: 700;
+  }
+
+  .atouts-section .atouts-mcard__text {
+    margin: 0;
+    font-size: min(var(--fs-14), 4.3vw);
+    line-height: 1.45;
+    color: color-mix(in srgb, var(--text-strong-on-dark) 72%, transparent);
+    overflow-wrap: break-word;
+  }
+  [dir="rtl"] .atouts-section .atouts-mcard__text {
+    line-height: 1.55;
+  }
+
+  /* ----------------------------------------------------------
+     3 · MINI-VISUELS SVG ANIMÉS (TRAIT FIN OR ~1,5 PX)
+     ---------------------------------------------------------- */
+  .atouts-section .atouts-mvis {
+    display: block;
+    flex-shrink: 0;
+    overflow: visible;
+    color: var(--btn-gold-from);
+  }
+  .atouts-section .atouts-mvis--icon {
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+  }
+  .atouts-section .atouts-mvis--sheet {
+    inline-size: 2.25rem;
+    block-size: 2.5rem;
+  }
+  .atouts-section .atouts-mvis--tag {
+    inline-size: 2.625rem;
+    block-size: 2.25rem;
+  }
+
+  /* Traits génériques pilotés par pathLength="100" */
+  .atouts-section .atouts-mvis__draw {
+    stroke-dasharray: 104;
+    stroke-dashoffset: 104;
+  }
+
+  /* Carte 1 — Carte bancaire barrée */
+  .atouts-section .atouts-mvis__card-outline {
+    stroke: var(--btn-gold-from);
+  }
+  .atouts-section .atouts-mvis__card-detail {
+    stroke: color-mix(in srgb, var(--btn-gold-from) 62%, transparent);
+  }
+  .atouts-section .atouts-mvis__card-slash {
+    stroke: var(--color-gold-lift);
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__card-outline {
+    animation: atouts-stroke-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 80ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__card-detail {
+    animation: atouts-stroke-draw 400ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 280ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__card-slash {
+    animation: atouts-stroke-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 480ms) 1 forwards;
+  }
+
+  /* Carte 2 — Contrat 100 % numérique (~2,2 s au total, une seule fois) :
+     feuille (0 -> 0,40 s) -> 3 lignes (0,32 -> 1,12 s) ->
+     signature dorée d'un trait (1,10 -> 1,72 s) -> pastille « Signé ✓ » (1,72 -> 2,20 s). */
+  .atouts-section .atouts-mvis__sheet {
+    stroke: color-mix(in srgb, var(--btn-gold-from) 58%, hsl(var(--neutral-100) / 0.32));
+  }
+  .atouts-section .atouts-mvis__line {
+    stroke: hsl(var(--neutral-100) / 0.54);
+  }
+  .atouts-section .atouts-mvis__sig {
+    stroke: var(--btn-gold-from);
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__sheet {
+    animation: atouts-stroke-draw 400ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 0ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__line--1 {
+    animation: atouts-stroke-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 320ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__line--2 {
+    animation: atouts-stroke-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 580ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__line--3 {
+    animation: atouts-stroke-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 840ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__sig {
+    animation: atouts-stroke-draw 620ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 1100ms) 1 forwards;
+  }
+
+  .atouts-section .atouts-mcard__badge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.1875rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid color-mix(in srgb, var(--btn-gold-from) 46%, transparent);
+    background-color: color-mix(in srgb, var(--btn-gold-from) 14%, transparent);
+    color: var(--color-gold-lift);
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mcard__badge {
+    animation: atouts-badge-pop 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 1720ms) 1 forwards;
+  }
+
+  /* Carte 3 — Bouclier */
+  .atouts-section .atouts-mvis__shield {
+    stroke: var(--btn-gold-from);
+  }
+  .atouts-section .atouts-mvis__shield-check {
+    stroke: var(--color-gold-lift);
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__shield {
+    animation: atouts-stroke-draw 580ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 80ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__shield-check {
+    animation: atouts-stroke-draw 400ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 460ms) 1 forwards;
+  }
+
+  /* Carte 4 — Étiquette de prix « TTC » */
+  .atouts-section .atouts-mvis__tag-body {
+    stroke: var(--btn-gold-from);
+  }
+  .atouts-section .atouts-mvis__tag-hole {
+    stroke: color-mix(in srgb, var(--btn-gold-from) 75%, transparent);
+  }
+  .atouts-section .atouts-mvis__ttc {
+    fill: var(--color-gold-lift);
+    stroke: none;
+    font-family: var(--font-heading);
+    font-size: 0.5625rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__tag-body {
+    animation: atouts-stroke-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 80ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__tag-hole {
+    animation: atouts-stroke-draw 260ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 380ms) 1 forwards;
+  }
+  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__ttc {
+    animation: atouts-ttc-in 380ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 500ms) 1 forwards;
+  }
+}
+
+@keyframes atouts-stroke-draw {
+  from {
+    stroke-dashoffset: 104;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atouts-badge-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes atouts-ttc-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibilité : mouvement réduit et absence de script -> tout est
+   immédiatement visible dans son état final, sans aucune animation. */
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .atouts-section .atouts-head-reveal .arc-section-head__title,
+  .atouts-section .atouts-head-reveal .arc-section-head__desc,
+  .atouts-section .atouts-reveal--photo.reveal,
+  .atouts-section .atouts-reveal--photo .atouts-card__img,
+  .atouts-section .atouts-mcard-wrap,
+  .atouts-section .atouts-mcard__badge,
+  .atouts-section .atouts-mvis__ttc {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+  .atouts-section .atouts-mvis__draw {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}
+
+@media (max-width: 767.98px) and (scripting: none) {
+  .atouts-section .atouts-head-reveal .arc-section-head__title,
+  .atouts-section .atouts-head-reveal .arc-section-head__desc,
+  .atouts-section .atouts-reveal--photo.reveal,
+  .atouts-section .atouts-reveal--photo .atouts-card__img,
+  .atouts-section .atouts-mcard-wrap,
+  .atouts-section .atouts-mcard__badge,
+  .atouts-section .atouts-mvis__ttc {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .atouts-section .atouts-mvis__draw {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+}

@@ -500,7 +500,9 @@ export interface Dictionary {
     subtitle: string;
     cardFleet: { text: string; aria: string; imgAlt: string };
     cardBooking: { title: string; text: string; aria: string };
+    cardContract: { title: string; text: string; badge: string };
     cardWhatsapp: { title: string; text: string; aria: string };
+    cardPricing: { title: string; text: string };
     brands: { label: string; note: string };
   };
   /**
@@ -1552,10 +1554,19 @@ export const fr: Dictionary = {
       text: "Dès 300 MAD / jour. Annulation gratuite jusqu'à 24 h.",
       aria: "Réserver une voiture sans carte de crédit",
     },
+    cardContract: {
+      title: "Contrat 100 % numérique",
+      text: "Zéro paperasse. Signez depuis votre téléphone en 2 minutes.",
+      badge: "Signé ✓",
+    },
     cardWhatsapp: {
       title: "Confort et tranquillité",
       text: "Assistance WhatsApp 7j/7, à chaque étape de votre location.",
       aria: "Contacter l'agence sur WhatsApp",
+    },
+    cardPricing: {
+      title: "Prix TTC, sans surprise",
+      text: "Le prix affiché est le prix final, TVA incluse.",
     },
     brands: {
       label: "Marques disponibles",
@@ -2696,10 +2707,19 @@ export const ar: Dictionary = {
       text: "ابتداءً من 300 درهم لليوم، مع إلغاء مجاني حتى 24 ساعة.",
       aria: "احجز سيارة بدون بطاقة ائتمان",
     },
+    cardContract: {
+      title: "عقد رقمي 100%",
+      text: "بدون أوراق. وقّع من هاتفك في دقيقتين.",
+      badge: "موقَّع ✓",
+    },
     cardWhatsapp: {
       title: "راحة وطمأنينة",
       text: "مساعدة عبر واتساب 7/7 في كل مرحلة من الكراء.",
       aria: "تواصل مع الوكالة عبر واتساب",
+    },
+    cardPricing: {
+      title: "سعر شامل الضريبة، بلا مفاجآت",
+      text: "السعر المعروض هو السعر النهائي، شامل الضريبة.",
     },
     brands: {
       label: "العلامات المتوفرة",

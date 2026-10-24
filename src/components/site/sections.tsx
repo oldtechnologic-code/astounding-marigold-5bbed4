@@ -4,6 +4,7 @@ import type { ComponentType, CSSProperties, KeyboardEvent as ReactKeyboardEvent,
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { FamilyJourneys } from "@/components/site/family-journeys";
+import "./atouts-mobile.css";
 import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
 // en permanence dans le site (public/banners/), INDÉPENDANTS des photos de
@@ -1999,6 +2000,150 @@ function AtoutsArrowIcon({ className }: { className?: string }) {
   );
 }
 
+function AtoutsCardSlashVisual() {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="atouts-mvis atouts-mvis--icon"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="4.5"
+        y="8.5"
+        width="27"
+        height="19"
+        rx="3.5"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__card-outline"
+      />
+      <path
+        d="M4.5 14.2h27M9.5 21.5h5.5"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__card-detail"
+      />
+      <path
+        d="M7 29 29 7"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__card-slash"
+      />
+    </svg>
+  );
+}
+
+function AtoutsContractVisual() {
+  return (
+    <svg
+      viewBox="0 0 36 40"
+      fill="none"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="atouts-mvis atouts-mvis--sheet"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <rect
+        x="5"
+        y="3"
+        width="24"
+        height="33"
+        rx="3.5"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__sheet"
+      />
+      <path
+        d="M10 11h14"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__line atouts-mvis__line--1"
+      />
+      <path
+        d="M10 16h14"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__line atouts-mvis__line--2"
+      />
+      <path
+        d="M10 21h9.5"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__line atouts-mvis__line--3"
+      />
+      <path
+        d="M9.5 29.5c2.1-3.6 4.1-4.2 4.7-1.1.4 2.1 2.2-2.5 3.8-2.3 1.2.2 1.1 2.2 2.6 1.9 1.6-.3 3.3-1.8 5.4-2.1"
+        pathLength={100}
+        strokeWidth={1.6}
+        className="atouts-mvis__draw atouts-mvis__sig"
+      />
+    </svg>
+  );
+}
+
+function AtoutsShieldVisual() {
+  return (
+    <svg
+      viewBox="0 0 36 36"
+      fill="none"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="atouts-mvis atouts-mvis--icon"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M18 4.5 28.5 8.5v8.2c0 6.9-4.5 12.6-10.5 14.8C12 29.3 7.5 23.6 7.5 16.7V8.5L18 4.5Z"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__shield"
+      />
+      <path
+        d="m13.5 18 3.1 3.1 6.2-6.4"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__shield-check"
+      />
+    </svg>
+  );
+}
+
+function AtoutsPriceTagVisual() {
+  return (
+    <svg
+      viewBox="0 0 42 36"
+      fill="none"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      direction="ltr"
+      className="atouts-mvis atouts-mvis--tag"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M13.5 7.5h19a3.5 3.5 0 0 1 3.5 3.5v14a3.5 3.5 0 0 1-3.5 3.5h-19L5.5 18l8-10.5Z"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__tag-body"
+      />
+      <circle
+        cx="11.5"
+        cy="18"
+        r="1.5"
+        pathLength={100}
+        className="atouts-mvis__draw atouts-mvis__tag-hole"
+      />
+      <text
+        x="25"
+        y="21"
+        textAnchor="middle"
+        className="atouts-mvis__ttc"
+      >
+        TTC
+      </text>
+    </svg>
+  );
+}
+
 export function AtoutsSection({
   agency,
   vehicles = [],
@@ -2010,6 +2155,108 @@ export function AtoutsSection({
   const waNumber = (agency?.phone?.trim() || process.env.NEXT_PUBLIC_WHATSAPP || ATOUTS_WHATSAPP_FALLBACK)
     .replace(/[^0-9]/g, "");
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+
+  const mobileCardRefs = useRef<Array<HTMLDivElement | null>>([null, null, null, null]);
+  const [mobileCardReveal, setMobileCardReveal] = useState<Array<{ visible: boolean; delay: number }>>([
+    { visible: false, delay: 0 },
+    { visible: false, delay: 80 },
+    { visible: false, delay: 160 },
+    { visible: false, delay: 240 },
+  ]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setMobileCardReveal([
+        { visible: true, delay: 0 },
+        { visible: true, delay: 0 },
+        { visible: true, delay: 0 },
+        { visible: true, delay: 0 },
+      ]);
+      return;
+    }
+
+    const seen = new Set<number>();
+    let lastScheduledAt = 0;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const newlyVisible: number[] = [];
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const idx = mobileCardRefs.current.indexOf(entry.target as HTMLDivElement);
+          if (idx !== -1 && !seen.has(idx)) {
+            seen.add(idx);
+            newlyVisible.push(idx);
+            observer.unobserve(entry.target);
+          }
+        }
+        if (newlyVisible.length === 0) return;
+        newlyVisible.sort((a, b) => a - b);
+
+        const now = performance.now();
+        const assigned = new Map<number, number>();
+        for (const idx of newlyVisible) {
+          const scheduledAt = lastScheduledAt === 0 ? now : Math.max(now, lastScheduledAt + 80);
+          lastScheduledAt = scheduledAt;
+          assigned.set(idx, Math.round(scheduledAt - now));
+        }
+
+        setMobileCardReveal((prev) =>
+          prev.map((item, idx) =>
+            assigned.has(idx) ? { visible: true, delay: assigned.get(idx)! } : item,
+          ),
+        );
+
+        if (seen.size >= 4) {
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 },
+    );
+
+    for (const el of mobileCardRefs.current) {
+      if (el) observer.observe(el);
+    }
+    return () => observer.disconnect();
+  }, []);
+
+  const mobileCards: Array<{
+    key: string;
+    title: string;
+    text: string;
+    visual: ReactNode;
+    badge?: string;
+  }> = [
+    {
+      key: "booking",
+      title: t.atouts.cardBooking.title,
+      text: t.atouts.cardBooking.text,
+      visual: <AtoutsCardSlashVisual />,
+    },
+    {
+      key: "contract",
+      title: t.atouts.cardContract.title,
+      text: t.atouts.cardContract.text,
+      visual: <AtoutsContractVisual />,
+      badge: t.atouts.cardContract.badge,
+    },
+    {
+      key: "whatsapp",
+      title: t.atouts.cardWhatsapp.title,
+      text: t.atouts.cardWhatsapp.text,
+      visual: <AtoutsShieldVisual />,
+    },
+    {
+      key: "pricing",
+      title: t.atouts.cardPricing.title,
+      text: t.atouts.cardPricing.text,
+      visual: <AtoutsPriceTagVisual />,
+    },
+  ];
 
   // Bandeau « Marques disponibles » : les marques RÉELLEMENT présentes dans
   // la flotte (Vehicle.brand), avec leur emblème officiel du registre. Une
@@ -2039,7 +2286,7 @@ export function AtoutsSection({
           </p>
         ) : null}
 
-        <Reveal variant="lead">
+        <Reveal variant="lead" className="atouts-head-reveal">
           <SectionHeading
             id="atouts-title"
             title={t.atouts.title}
@@ -2049,7 +2296,7 @@ export function AtoutsSection({
 
         <div className="atouts-grid section-gap">
           {/* Carte 1 — photo de flotte → page flotte */}
-          <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal min-w-0">
+          <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal atouts-reveal--photo min-w-0">
             <Link
               href="/vehicules"
               aria-label={t.atouts.cardFleet.aria}
@@ -2085,9 +2332,8 @@ export function AtoutsSection({
             </Link>
           </Reveal>
 
-          {/* Carte 2 — action principale (réservation) : surface d'encre,
-              filet or 40 % + halo du CTA, pastille or en bas à droite. */}
-          <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal min-w-0">
+          {/* Desktop (>= 768 px) — les 2 cartes-liens historiques, strictement identiques */}
+          <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal atouts-reveal--desktop min-w-0">
             <a
               href="#reservation"
               aria-label={t.atouts.cardBooking.aria}
@@ -2103,9 +2349,7 @@ export function AtoutsSection({
             </a>
           </Reveal>
 
-          {/* Carte 3 — WhatsApp de l'agence : même surface d'encre, même
-              pastille or en bas à droite, filet blanc 8 % seulement. */}
-          <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal min-w-0">
+          <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal atouts-reveal--desktop min-w-0">
             <a
               href={waHref}
               target="_blank"
@@ -2122,6 +2366,37 @@ export function AtoutsSection({
               </span>
             </a>
           </Reveal>
+
+          {/* Mobile (< 768 px) — grille 2x2 de 4 atouts avec mini-visuels SVG animés */}
+          {mobileCards.map((card, idx) => {
+            const state = mobileCardReveal[idx];
+            return (
+              <div
+                key={card.key}
+                ref={(el) => {
+                  mobileCardRefs.current[idx] = el;
+                }}
+                data-visible={state.visible ? "true" : "false"}
+                className="atouts-mcard-wrap"
+                style={{ "--mcard-delay": `${state.delay}ms` } as CSSProperties}
+              >
+                <article className="atouts-mcard">
+                  <div className="atouts-mcard__visual">
+                    {card.visual}
+                    {card.badge ? (
+                      <span className="atouts-mcard__badge" aria-hidden="true">
+                        {card.badge}
+                      </span>
+                    ) : null}
+                  </div>
+                  <div className="atouts-mcard__body">
+                    <h3 className="atouts-mcard__title">{card.title}</h3>
+                    <p className="atouts-mcard__text">{card.text}</p>
+                  </div>
+                </article>
+              </div>
+            );
+          })}
         </div>
 
       </div>
