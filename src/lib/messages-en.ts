@@ -81,6 +81,12 @@ export const en: Dictionary = {
       whatsappMsg: "Hello, I would like to be informed about your upcoming vehicle arrivals.",
       alt: "New SUV coming soon to the Ahmed Red Cars fleet",
     },
+    slide3Mobile: {
+      title1: "DISCOVER MOROCCO.",
+      title2: "HIT THE ROAD.",
+      location: "Rabat-Salé · Casablanca · Airport delivery",
+      alt: "Black SUV driving through golden Moroccan sand dunes",
+    },
     slides: [
       {
         eyebrow: "Car rental · Rabat-Salé",

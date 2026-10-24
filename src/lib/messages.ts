@@ -109,6 +109,12 @@ export interface Dictionary {
       whatsappMsg: string;
       alt: string;
     };
+    slide3Mobile: {
+      title1: string;
+      title2: string;
+      location: string;
+      alt: string;
+    };
     /**
      * LES DEUX SCÈNES DU HÉROS — chaque photographie a SON texte.
      * Elles s'affichent exactement le même temps et se croisent en
@@ -1173,6 +1179,12 @@ export const fr: Dictionary = {
       cta: "Être prévenu",
       whatsappMsg: "Bonjour, je souhaite être informé des prochains arrivages de véhicules.",
       alt: "Nouveau SUV bientôt disponible dans la flotte Ahmed Red Cars",
+    },
+    slide3Mobile: {
+      title1: "DÉCOUVREZ LE MAROC.",
+      title2: "PRENEZ LA ROUTE.",
+      location: "Rabat-Salé · Casablanca · Livraison aéroport",
+      alt: "SUV noir traversant les dunes dorées du Maroc dans un nuage de sable",
     },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
@@ -2379,6 +2391,12 @@ export const ar: Dictionary = {
       cta: "أعلموني عبر واتساب",
       whatsappMsg: "مرحباً، أرغب في أن أكون على علم بوصول السيارات الجديدة القادمة.",
       alt: "سيارة دفع رباعي جديدة ستتوفر قريباً ضمن أسطول Ahmed Red Cars",
+    },
+    slide3Mobile: {
+      title1: "اكتشفوا المغرب.",
+      title2: "انطلقوا في الطريق.",
+      location: "الرباط-سلا · الدار البيضاء · توصيل إلى المطار",
+      alt: "سيارة دفع رباعي سوداء وسط الكثبان الرملية الذهبية في المغرب",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — رحلة عائلية على الساحل بسيارة حمراء.
