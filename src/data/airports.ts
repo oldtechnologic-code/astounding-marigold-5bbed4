@@ -1,9 +1,36 @@
 import { dictionaries, type Locale } from "@/lib/messages";
 
+export type AirportMobileFraming = {
+  /** Facteur de zoom mobile (ancré en bas via `transformOrigin`). */
+  scale: number;
+  /** Point focal `object-position` plaçant le sujet dans le tiers haut. */
+  objectPosition: string;
+  /** Origine du zoom (`50% 100%` pour remonter le sujet sans découvrir le bas). */
+  transformOrigin: string;
+};
+
 /** Les index pointent vers la liste de lieux du parcours de réservation existant. */
 export const AIRPORTS = [
-  { id: "rabat-sale", code: "RBA", bookingIndex: 1 },
-  { id: "casablanca", code: "CMN", bookingIndex: 0 },
+  {
+    id: "rabat-sale",
+    code: "RBA",
+    bookingIndex: 1,
+    mobileFraming: {
+      scale: 1.22,
+      objectPosition: "45% 68%",
+      transformOrigin: "50% 100%",
+    },
+  },
+  {
+    id: "casablanca",
+    code: "CMN",
+    bookingIndex: 0,
+    mobileFraming: {
+      scale: 1.22,
+      objectPosition: "60% 50%",
+      transformOrigin: "50% 100%",
+    },
+  },
 ] as const;
 
 export type AirportId = (typeof AIRPORTS)[number]["id"];
@@ -20,6 +47,8 @@ type AirportCopy = {
     title: string;
     subtitle: string;
     steps: [string, string, string];
+    phaseLabels: [string, string, string, string];
+    phasesGroupLabel: string;
     cardAria: string;
     reassurance: string;
   };
@@ -93,6 +122,8 @@ export const airportTranslations: Record<Locale, AirportCopy> = {
       title: "Votre voiture vous attend à l'arrivée.",
       subtitle: "Rabat-Salé ou Casablanca : descendez de l'avion, on s'occupe du reste.",
       steps: ["Indiquez votre vol", "Nous vous attendons", "Prenez les clés et partez"],
+      phaseLabels: ["Légende", "Étape 1", "Étape 2", "Étape 3"],
+      phasesGroupLabel: "Phases de l'arrivée",
       cardAria: "Découvrir l'arrivée à {airport}",
       reassurance: "Annulation gratuite jusqu'à 24 h · Sans carte de crédit",
     },
@@ -178,6 +209,8 @@ export const airportTranslations: Record<Locale, AirportCopy> = {
       title: "سيارتك بانتظارك عند الوصول.",
       subtitle: "الرباط-سلا أو الدار البيضاء: انزل من الطائرة، ونحن نتكفل بالباقي.",
       steps: ["أخبرنا برحلتك", "ننتظرك عند الوصول", "استلم المفاتيح وانطلق"],
+      phaseLabels: ["نبذة الوصول", "الخطوة 1", "الخطوة 2", "الخطوة 3"],
+      phasesGroupLabel: "مراحل الوصول",
       cardAria: "اكتشف خدمة الوصول إلى {airport}",
       reassurance: "إلغاء مجاني حتى 24 ساعة · بدون بطاقة ائتمان",
     },
@@ -263,6 +296,8 @@ export const airportTranslations: Record<Locale, AirportCopy> = {
       title: "Your car is waiting when you land.",
       subtitle: "Rabat-Salé or Casablanca: step off the plane and we'll take care of the rest.",
       steps: ["Share your flight", "We'll be there", "Take the keys and go"],
+      phaseLabels: ["Caption", "Step 1", "Step 2", "Step 3"],
+      phasesGroupLabel: "Arrival phases",
       cardAria: "Explore arrival at {airport}",
       reassurance: "Free cancellation up to 24 h · No credit card required",
     },
