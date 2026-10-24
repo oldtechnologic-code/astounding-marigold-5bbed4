@@ -10,7 +10,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Check, MapPin } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Eyebrow } from "@/components/site/eyebrow";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
@@ -19,12 +19,13 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 //        SUV Genesis rouge, route de montagne au coucher du soleil,
 //        en portrait (< 640 px), voir HERO1_SRCSET / HERO1_MOBILE_SRC ;
 //   02 — arrivée aéroport : le même hero que /aeroport (AirportHero) ;
-//   03 — « Coming soon » : trois voitures dans la pénombre, phares allumés
-//        (public/images/hero-coming-soon*.webp, voir COMING_SOON_SRCSET).
+//   03 — « Coming soon » sur desktop (≥ 640 px) / scène « Maroc & voyage »
+//        dans les dunes sur mobile (< 640 px, voir HERO3_MOBILE_SRCSET).
 import { RentalHeroContent } from "./rental-hero-content";
 import { AirportHero } from "./airport-hero";
 import { HeroPills } from "./hero-pills";
 import "./hero-mobile-refinement.css";
+import "./hero-slide3-mobile.css";
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
@@ -71,6 +72,9 @@ const COMING_SOON_SRCSET_MOBILE = [
   "/images/hero-coming-soon-bmw-portrait-1080.webp 1080w",
   "/images/hero-coming-soon-bmw-portrait-1440.webp 1440w",
 ].join(", ");
+/** Visuel 03 mobile (< 640 px) : résolution native 736×1308 sans sur-échantillonnage. */
+const HERO3_MOBILE_SRC = "/hero/slide-3-mobile-736.webp";
+const HERO3_MOBILE_SRCSET = "/hero/slide-3-mobile-736.webp 736w";
 /** Même numéro WhatsApp que le bouton flottant du site. */
 const WHATSAPP_NUMBER = (process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
 
@@ -206,10 +210,42 @@ export function HeroSlider() {
   const comingSoon = index === COMING_SOON_INDEX;
   const airportSlide = index === 1;
   const cs = t.hero.comingSoon;
+  const s3 = t.hero.slide3Mobile;
+  const mobile = t.hero.mobileFirst;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
+  const rentalWaHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
   const firstSlide = index === 0;
   const [heroEntered, setHeroEntered] = useState(false);
   const [slideCycled, setSlideCycled] = useState(false);
+  const [slide3Visit, setSlide3Visit] = useState(0);
+  const [isMobileViewport, setIsMobileViewport] = useState(false);
+
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setIsMobileViewport(mq.matches);
+    sync();
+    mq.addEventListener?.("change", sync);
+    return () => mq.removeEventListener?.("change", sync);
+  }, []);
+
+  /* Précharge le visuel 03 mobile dès que le slide 2 devient actif. */
+  useEffect(() => {
+    if (!airportSlide) return;
+    preload(HERO3_MOBILE_SRC, {
+      as: "image",
+      imageSrcSet: HERO3_MOBILE_SRCSET,
+      imageSizes: "100vw",
+      media: HERO1_MOBILE_MEDIA,
+    });
+  }, [airportSlide]);
+
+  /* Relance le drift lent de l'image à chaque passage sur le slide 3. */
+  useEffect(() => {
+    if (comingSoon) {
+      setSlide3Visit((v) => (v === 1 ? 2 : 1));
+    }
+  }, [comingSoon]);
 
   useEffect(() => {
     let raf2 = 0;
@@ -397,16 +433,18 @@ export function HeroSlider() {
             key={COMING_SOON_KEY}
             className="hero-slider__slide hero-slide--3"
             data-active={comingSoon ? "true" : "false"}
+            data-visit={slide3Visit || undefined}
             aria-hidden={comingSoon ? undefined : "true"}
           >
             <picture>
+              <source media={HERO1_MOBILE_MEDIA} srcSet={HERO3_MOBILE_SRCSET} sizes="100vw" width={736} height={1308} />
               <source media="(min-width: 1024px), (orientation: landscape)" srcSet={COMING_SOON_SRCSET_WIDE} sizes="100vw" width={2560} height={1440} />
               {/* eslint-disable-next-line @next/next/no-img-element -- srcset WebP déjà optimisé */}
               <img
                 src="/images/hero-coming-soon-bmw-portrait-828.webp"
                 srcSet={COMING_SOON_SRCSET_MOBILE}
                 sizes="100vw"
-                alt={cs.alt}
+                alt={isMobileViewport ? s3.alt : cs.alt}
                 width={1440}
                 height={2560}
                 loading="lazy"
@@ -414,6 +452,7 @@ export function HeroSlider() {
                 className="hero-cs__img absolute inset-0 h-full w-full object-cover"
               />
             </picture>
+            <span className="hero-slide--3__tone" aria-hidden="true" />
           </div>
         )}
       </div>
@@ -431,11 +470,10 @@ export function HeroSlider() {
         count={SLIDE_COUNT}
         select={select}
         onReserve={scrollToBooking}
-        whatsappHref={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
+        whatsappHref={rentalWaHref}
       />
 
-      {/* Visuel 03 « Coming soon » : kicker + titre AU-DESSUS des voitures,
-          texte + boutons EN DESSOUS (bande 37–57 % de la photo laissée libre). */}
+      {/* Visuel 03 « Coming soon » (desktop / tablette >= 640 px) : strictement intact. */}
       <div
         className="hero-slider__content hero-slider__layer hero-cs absolute inset-0 z-20 mx-auto flex w-full max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12"
         data-active={comingSoon ? "true" : "false"}
@@ -460,6 +498,68 @@ export function HeroSlider() {
               {cs.cta}
             </a>
             <Link href="/vehicules" className="hero-slider__link">
+              {t.hero.ctaSecondary}
+              <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Visuel 03 mobile uniquement (< 640 px) : « location + Maroc + voyage ». */}
+      <div
+        className="hero-slider__content hero-slider__layer hero-m3 z-20 mx-auto w-full max-w-7xl"
+        data-active={comingSoon ? "true" : "false"}
+        inert={!comingSoon}
+      >
+        <div className="hero-m3__upper">
+          <p className="hero-slider__title hero-m3__title font-display tracking-display">
+            <span className="hero-m3__mask">
+              <span className="hero-m3__line hero-m3__line--1">{s3.title1}</span>
+            </span>
+            <span className="hero-m3__mask">
+              <span className="hero-m3__line hero-m3__line--2 hero-m3__line--gold">{s3.title2}</span>
+            </span>
+          </p>
+        </div>
+        <div className="hero-m3__car-zone" aria-hidden="true" />
+        <div className="hero-slider__lower hero-m3__lower">
+          <HeroPills index={index} count={SLIDE_COUNT} select={select} />
+          <p className="hero-m3__location">
+            <MapPin size={13} aria-hidden="true" />
+            <span>{s3.location}</span>
+          </p>
+          <div className="hero-m3__pills">
+            <span className="hero-m3__pill">
+              {mobile.from}{" "}
+              <strong>
+                <bdi dir="ltr">300 {t.common.mad}</bdi>
+              </strong>{" "}
+              <span>{mobile.perDay}</span>
+            </span>
+            <span className="hero-m3__pill">
+              <Check size={13} aria-hidden="true" />
+              <span>{mobile.noCard}</span>
+            </span>
+          </div>
+          <div className="hero-slider__actions hero-m3__actions">
+            <a
+              href="#reservation"
+              onClick={scrollToBooking}
+              className="btn-primary hero-slider__cta hero-m3__cta"
+            >
+              {t.hero.ctaPrimary}
+              <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.4} aria-hidden="true" />
+            </a>
+            <a
+              href={rentalWaHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-m3__whatsapp"
+              aria-label={mobile.whatsappLabel}
+            >
+              <WhatsAppGlyph className="h-5 w-5" />
+            </a>
+            <Link href="/vehicules" className="hero-slider__link hero-m3__link">
               {t.hero.ctaSecondary}
               <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.2} aria-hidden="true" />
             </Link>

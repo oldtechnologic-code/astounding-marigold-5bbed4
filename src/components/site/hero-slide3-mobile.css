@@ -1,0 +1,426 @@
+/* ============================================================
+   HERO SLIDE 03 — VARIANTE MOBILE UNIQUEMENT (< 640 px)
+   ------------------------------------------------------------
+   Scène « location + Maroc + voyage » (SUV noir dans les dunes).
+   Desktop (>= 640 px), slides 1 et 2, logique du carrousel,
+   en-tête flottant et barre fixe du bas restent intacts.
+   ============================================================ */
+
+:root {
+  /* Canaux HSL locaux du visuel 03 mobile (zéro littéral hors :root) */
+  --m3-scrim-top: 30 33.33% 3.53%;
+  --m3-scrim-bot: 30 33.33% 2.35%;
+  --m3-tone-mult: 30 42.86% 5.49%;
+  --m3-pill-ink: 240 9.09% 4.31%;
+  --m3-gold-title: 41.06 75.46% 68.04%;
+  --m3-cta-text: 42 33.33% 5.88%;
+}
+
+/* Desktop & tablette (>= 640 px) : la couche mobile et sa teinte
+   sont totalement retirées du flux et de l'arbre d'accessibilité. */
+@media (min-width: 640px) {
+  .hero-m3,
+  .hero-slide--3__tone {
+    display: none;
+  }
+}
+
+/* Mobile (< 640 px) : remplacement ciblé du seul slide 3. */
+@media (max-width: 639px) {
+  /* Masque la couche « Coming soon » desktop sur téléphone uniquement. */
+  .hero-slider .hero-cs {
+    display: none;
+  }
+
+  /* Cellule unique partagée entre les couches en flux pour garantir
+     zéro décalage de hauteur (CLS = 0) entre les 3 slides, y compris
+     sous zoom d'affichage Android élevé. */
+  .hero-slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-slider > .hero-slider__content {
+    grid-area: 1 / 1;
+    position: relative;
+  }
+
+  /* Fondu croisé de 600 ms avec la courbe demandée sur le slide 3 mobile. */
+  .hero-slider .hero-slide--3,
+  .hero-slider .hero-m3 {
+    transition:
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Cadrage de la photo 736x1308 : ciel en haut, voiture entière au centre-bas,
+     dunes sombres en bas. Neutralise le filtre desktop. */
+  .hero-slider .hero-slide--3 img {
+    object-fit: cover;
+    object-position: 52.5% 48%;
+    transform-origin: 52.5% 46%;
+    filter: none;
+    animation: none;
+  }
+
+  /* Légère tonalité globale en produit pour calmer l'éclat du ciel. */
+  .hero-slide--3__tone {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: multiply;
+    background-color: hsl(var(--m3-tone-mult) / 0.06);
+  }
+
+  /* Voile haut renforcé localement (sans halo rouge desktop) : garantit >= 4,5:1
+     sur les 5 points du titre, y compris la 2e phrase en or clair. */
+  .hero-slider .hero-slide--3::before {
+    z-index: 2;
+    mix-blend-mode: normal;
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--m3-scrim-top) / 0.76) 0%,
+      hsl(var(--m3-scrim-top) / 0.68) 26%,
+      hsl(var(--m3-scrim-top) / 0.55) 35%,
+      hsl(var(--m3-scrim-top) / 0.2) 48%,
+      transparent 62%
+    );
+  }
+
+  /* Voile bas sur les dunes sombres pour la ligne de lieu, les pastilles et les CTA. */
+  .hero-slider .hero-slide--3::after {
+    z-index: 2;
+    background: linear-gradient(
+      to top,
+      hsl(var(--m3-scrim-bot) / 0.72) 0%,
+      hsl(var(--m3-scrim-bot) / 0.4) 30%,
+      transparent 55%
+    );
+  }
+
+  /* Mise en page interne : 24 px de marge latérale, réserve centrale dédiée
+     au SUV entier (>= 24 px sous la dernière ligne du titre). */
+  .hero-slider .hero-m3 {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-inline: 1.5rem;
+    padding-block-start: calc(var(--header-h) - 0.25rem);
+    padding-block-end: 2.375rem;
+    gap: 0;
+  }
+
+  .hero-m3__upper {
+    position: relative;
+    inline-size: 100%;
+  }
+
+  .hero-slider .hero-m3__title {
+    margin: 0;
+    max-inline-size: 100%;
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 10.6vw, 2.75rem);
+    font-size: min(2.75rem, 10.6vw);
+    font-weight: var(--title-weight-hero, 600);
+    line-height: 0.95;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    text-wrap: initial;
+    color: hsl(var(--neutral-100));
+    text-shadow: 0 2px 18px hsl(var(--neutral-0) / 0.35);
+  }
+
+  [dir="rtl"] .hero-slider .hero-m3__title {
+    font-family: var(--font-arabic);
+    font-size: min(2.5rem, 9.8vw);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .hero-m3__mask {
+    display: block;
+    overflow: hidden;
+    padding-block: 0.09em;
+    margin-block: -0.09em;
+  }
+
+  .hero-m3__mask + .hero-m3__mask {
+    margin-block-start: 0.04em;
+  }
+
+  .hero-m3__line {
+    display: block;
+  }
+
+  .hero-m3__line--gold {
+    color: hsl(var(--m3-gold-title));
+  }
+
+  /* Réserve verticale garantissant >= 24 px entre le titre et le toit du SUV
+     ainsi que l'absence totale de chevauchement avec les roues en bas. */
+  .hero-m3__car-zone {
+    flex: 1 0 auto;
+    min-block-size: calc(100vw * 362 / 736 + 2.25rem);
+    pointer-events: none;
+  }
+
+  /* Bloc bas : 16 px (1rem) d'écart strict entre les rangées de contenu. */
+  .hero-slider .hero-m3__lower {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    inline-size: 100%;
+    gap: 1rem;
+  }
+
+  .hero-m3__lower > .hero-pills {
+    margin-block-end: -0.375rem;
+  }
+
+  .hero-m3__location {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: min(0.8125rem, 3.6vw);
+    font-weight: 500;
+    line-height: 1.3;
+    color: hsl(var(--neutral-100));
+    text-shadow: 0 1px 8px hsl(var(--neutral-0) / 0.45);
+  }
+
+  .hero-m3__location svg {
+    flex: none;
+    color: var(--gold);
+  }
+
+  .hero-m3__pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hero-m3__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    padding-block: 0.3125rem;
+    padding-inline: 0.6875rem;
+    border: 1px solid hsl(var(--neutral-100) / 0.16);
+    border-radius: var(--radius-pill);
+    background-color: hsl(var(--m3-pill-ink) / 0.58);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: hsl(var(--neutral-100));
+    font-size: min(0.75rem, 3.25vw);
+    font-weight: 500;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .hero-m3__pill strong {
+    font-weight: 700;
+    color: hsl(var(--neutral-100));
+  }
+
+  .hero-slider .hero-m3__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.625rem 0.6875rem;
+  }
+
+  /* Bouton « Réserver » : or du hero uni, texte sombre contrasté, sans halo. */
+  .hero-slider .hero-m3__cta.btn-primary {
+    min-block-size: 48px;
+    padding-block: 0;
+    padding-inline: clamp(0.875rem, 5vw, 1.375rem);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    background-color: var(--gold);
+    background-image: none;
+    color: hsl(var(--m3-cta-text));
+    box-shadow: none;
+    font-size: min(0.9375rem, 3.9vw);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .hero-slider .hero-m3__cta.btn-primary:active {
+    background-color: var(--btn-gold-to);
+    background-image: none;
+    color: hsl(var(--m3-cta-text));
+  }
+
+  .hero-slider .hero-m3__cta.btn-primary:focus-visible {
+    outline: 2px solid hsl(var(--neutral-100));
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  /* Bouton WhatsApp : verre sombre flouté, bordure blanche 35 %, icône blanche. */
+  .hero-m3__whatsapp {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    inline-size: 48px;
+    block-size: 48px;
+    border: 1px solid hsl(var(--neutral-100) / 0.35);
+    border-radius: var(--radius-pill);
+    background-color: hsl(var(--m3-pill-ink) / 0.5);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    color: hsl(var(--neutral-100));
+    transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-m3__whatsapp:active {
+    background-color: hsl(var(--m3-pill-ink) / 0.68);
+    border-color: hsl(var(--neutral-100) / 0.55);
+  }
+
+  .hero-m3__whatsapp:focus-visible {
+    outline: 2px solid hsl(var(--neutral-100));
+    outline-offset: 2px;
+  }
+
+  /* Lien « Voir la flotte » : blanc, soulignement or. */
+  .hero-slider .hero-m3__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3125rem;
+    min-block-size: 44px;
+    font-size: min(0.875rem, 3.6vw);
+    font-weight: 600;
+    color: hsl(var(--neutral-100));
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+    text-underline-offset: 5px;
+    white-space: nowrap;
+  }
+}
+
+/* ============================================================
+   ANIMATIONS MOBILE DU SLIDE 3 (mouvement autorisé)
+   ------------------------------------------------------------
+   - Lignes du titre : montée depuis un masque (600 ms, décalage 90 ms)
+   - Pastilles et boutons : fondu + montée de 16 px (1rem) en cascade
+   - Image : drift lent scale(1.08 -> 1.02) sur 8 s, relancé à chaque
+     passage sur le slide via l'alternance `data-visit="0|1"` sans
+     saut brusque pendant le fondu de sortie.
+   ============================================================ */
+@keyframes hero-m3-line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-m3-rise-16 {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-m3-drift-a {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes hero-m3-drift-b {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .hero-slider .hero-slide--3[data-visit="1"] img {
+    animation: hero-m3-drift-a 8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-slider .hero-slide--3[data-visit="2"] img {
+    animation: hero-m3-drift-b 8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__line {
+    animation: hero-m3-line-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__line--1 {
+    animation-delay: 80ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__line--2 {
+    animation-delay: 170ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-pills,
+  .hero-m3[data-active="true"] .hero-m3__location,
+  .hero-m3[data-active="true"] .hero-m3__pill,
+  .hero-m3[data-active="true"] .hero-m3__cta,
+  .hero-m3[data-active="true"] .hero-m3__whatsapp,
+  .hero-m3[data-active="true"] .hero-m3__link {
+    animation: hero-m3-rise-16 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .hero-m3[data-active="true"] .hero-pills {
+    animation-delay: 230ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__location {
+    animation-delay: 300ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__pill:nth-child(1) {
+    animation-delay: 370ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__pill:nth-child(2) {
+    animation-delay: 430ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__cta {
+    animation-delay: 490ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__whatsapp {
+    animation-delay: 550ms;
+  }
+
+  .hero-m3[data-active="true"] .hero-m3__link {
+    animation-delay: 610ms;
+  }
+}
+
+/* Mouvement réduit : simple fondu de 400 ms, aucun drift ni translation. */
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide--3,
+  .hero-slider .hero-m3 {
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .hero-slider .hero-slide--3 img {
+    animation: none !important;
+    transform: none !important;
+  }
+}
