@@ -95,21 +95,7 @@ export function FamilyJourneys({
      sans déploiement. */
   const liveVehicles = useLiveVehicles(vehicles);
   const ref = useRef<HTMLDivElement>(null);
-
-  /* Apparition à l'entrée dans le viewport (même principe que le reste
-     du site) : la classe `is-revealed` déclenche les fondus du CSS. */
-  useEffect(() => {
-    const section = ref.current;
-    if (!section || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
-        section.classList.add("is-revealed");
-        observer.disconnect();
-      }
-    }, { threshold: 0.1, rootMargin: "0px 0px -10% 0px" });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
+  const passionRef = useRef<HTMLElement>(null);
 
   /* QUATRE cartes photo, JAMAIS les « disponibles » (ils portent déjà
      toute la page) : seuls les statuts « En location » (rented) et
@@ -131,9 +117,48 @@ export function FamilyJourneys({
     return mixed;
   }, [liveVehicles]);
 
+  const hasFeatured = featured.length > 0;
+
+  /* Apparition à l'entrée dans le viewport (même principe que le reste
+     du site) : la classe `is-revealed` déclenche les fondus du CSS. */
+  useEffect(() => {
+    const section = ref.current;
+    if (!section || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.1) {
+        section.classList.add("is-revealed");
+        observer.disconnect();
+      }
+    }, { threshold: 0.1, rootMargin: "0px 0px -10% 0px" });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [hasFeatured]);
+
+  useEffect(() => {
+    const passion = passionRef.current;
+    if (!passion || passion.classList.contains("is-revealed")) return;
+    if (typeof IntersectionObserver === "undefined") {
+      passion.classList.add("is-revealed");
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            passion.classList.add("is-revealed");
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -6% 0px" },
+    );
+    observer.observe(passion);
+    return () => observer.disconnect();
+  }, [hasFeatured]);
+
   /* Sans véhicule éligible : toute la section disparaît — aucun espace
      vide, aucun bandeau orphelin. */
-  if (featured.length === 0) return null;
+  if (!hasFeatured) return null;
 
   /* Photos de la mosaïque : uniquement des fichiers DÉJÀ présents dans le
      projet (aucun visuel inventé, aucune requête externe). */
@@ -151,7 +176,12 @@ export function FamilyJourneys({
           côte (Élégance, Sensations). Chaque tuile garde son lien et
           son texte d'origine.
           ============================================================ */}
-      <section className="family-journeys home-passion" data-surface="light" aria-labelledby="family-journey-title">
+      <section
+        ref={passionRef}
+        className="family-journeys home-passion"
+        data-surface="light"
+        aria-labelledby="family-journey-title"
+      >
         <div className="home-shell">
           <SectionHeading
             id="family-journey-title"
