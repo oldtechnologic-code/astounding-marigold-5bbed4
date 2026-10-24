@@ -316,6 +316,12 @@ section.frise-section {
   color: var(--text-muted-on-light, hsl(var(--neutral-4) / 0.62));
 }
 
+:root {
+  --airport-cta-bg: 160 52% 19%;
+  --airport-cta-hover: 160 52% 26%;
+  --airport-cta-active: 160 52% 15%;
+}
+
 .home-airport .airport-home__action {
   grid-area: auto;
   display: flex;
@@ -325,17 +331,53 @@ section.frise-section {
   gap: 0;
   margin-block-start: 1rem;
 }
-.home-airport .airport-home__button {
+.home-airport .airport-home__button,
+.home-airport .airport-home__button.btn-primary {
   margin-inline: 0;
   min-block-size: 52px;
   inline-size: auto;
+  background-color: hsl(var(--airport-cta-bg));
+  background-image: none;
+  border-color: hsl(var(--airport-cta-bg));
+  color: hsl(var(--neutral-100));
+  box-shadow: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+.home-airport .airport-home__button.btn-primary .airport-home__button-arrow {
+  color: hsl(var(--neutral-100));
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-airport .airport-home__button.btn-primary:hover {
+    background-color: hsl(var(--airport-cta-hover));
+    background-image: none;
+    border-color: hsl(var(--airport-cta-hover));
+    color: hsl(var(--neutral-100));
+  }
+}
+.home-airport .airport-home__button.btn-primary:active {
+  background-color: hsl(var(--airport-cta-active));
+  background-image: none;
+  border-color: hsl(var(--airport-cta-active));
+  color: hsl(var(--neutral-100));
+}
+.home-airport .airport-home__button.btn-primary:focus-visible {
+  outline: 2px solid hsl(var(--airport-cta-bg));
+  outline-offset: 3px;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-airport .airport-home__button.btn-primary {
+    transition: none;
+  }
 }
 
 /* ------------------------------------------------------------------
    1b · ARRIVÉE AÉROPORT — MOBILE UNIQUEMENT (< 768 px)
    Desktop (≥ 768 px) conserve le visuel, le segmented control, la
-   légende fixe, la frise horizontale d'étapes et le bouton doré sans
-   aucun changement.
+   légende fixe et la frise horizontale d'étapes.
    ------------------------------------------------------------------ */
 @media (min-width: 768px) {
   .airport-seg__thumb,
@@ -696,8 +738,8 @@ section.frise-section {
     animation: airport-rotator-in 450ms ease-out 100ms both;
   }
 
-  /* Bouton « Organiser mon arrivée ↗ » en pilule noire pleine largeur,
-     même style que « Découvrir nos véhicules » (.fleet-all-pill). */
+  /* Bouton « Organiser mon arrivée ↗ » : pleine largeur sur mobile,
+     couleurs vert Porsche partagées avec le desktop. */
   .home-airport .airport-home__action {
     inline-size: 100%;
     margin-block-start: 0;
@@ -716,30 +758,12 @@ section.frise-section {
     text-align: start;
     gap: 1rem;
     border-radius: var(--radius-pill);
-    border-color: var(--btn-dark-bg);
-    background-color: var(--btn-dark-bg);
-    background-image: none;
-    color: var(--btn-dark-text);
     font-family: var(--font-sans, inherit);
     font-size: 0.9375rem;
     font-weight: 500;
     line-height: 1;
     letter-spacing: 0.02em;
     text-transform: none;
-    box-shadow: none;
-  }
-
-  .home-airport .airport-home__button.btn-primary:active {
-    background-color: var(--btn-dark-bg);
-    background-image: none;
-    border-color: var(--btn-dark-bg);
-    color: var(--btn-dark-text);
-  }
-
-  .home-airport .airport-home__button.btn-primary:focus-visible {
-    outline: 2px solid var(--btn-dark-bg);
-    outline-offset: 2px;
-    box-shadow: none;
   }
 }
 
@@ -747,13 +771,6 @@ section.frise-section {
   .airport-seg__btn[aria-pressed="false"]:hover {
     background: transparent;
     color: hsl(var(--neutral-100));
-  }
-
-  .home-airport .airport-home__button.btn-primary:hover {
-    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
-    background-image: none;
-    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
-    color: var(--btn-dark-text);
   }
 }
 
