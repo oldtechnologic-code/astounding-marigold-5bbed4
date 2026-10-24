@@ -2094,6 +2094,7 @@ function LivingContractSampleSignature({
         ref={pathRef}
         d={LIVING_CONTRACT_SAMPLE_SIG_D}
         strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
         pathLength={1}
         className="lc-sample__sig-path"
       />
@@ -2126,6 +2127,7 @@ function LivingContractFooterSignature({
         ref={pathRef}
         d={LIVING_CONTRACT_FOOTER_SIG_D}
         strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
         pathLength={1}
         className="lc-footer__sig-path"
       />
@@ -2139,6 +2141,9 @@ function LivingContractFooterSignature({
 
 type ContractLoopPhase = "typing" | "sign-example" | "sign-footer" | "hold" | "reset";
 
+const STEPPER_AUTO_MS = 2400;
+const STEPPER_MANUAL_HOLD_MS = 8000;
+
 export function AtoutsSection({
   agency,
   vehicles = [],
@@ -2146,7 +2151,7 @@ export function AtoutsSection({
   agency?: Agency | null;
   vehicles?: PublicVehicle[];
 }) {
-  const { t } = useI18n();
+  const { t, dir } = useI18n();
   const lc = t.atouts.livingContract;
   const waNumber = (agency?.phone?.trim() || process.env.NEXT_PUBLIC_WHATSAPP || ATOUTS_WHATSAPP_FALLBACK)
     .replace(/[^0-9]/g, "");
@@ -2155,22 +2160,32 @@ export function AtoutsSection({
   const sectionRef = useRef<HTMLElement | null>(null);
   const titleTriggerRef = useRef<HTMLDivElement | null>(null);
   const sheetRef = useRef<HTMLDivElement | null>(null);
-  const rowRefs = useRef<Array<HTMLElement | null>>([null, null, null, null]);
+  const markerRefs = useRef<Array<HTMLButtonElement | null>>([null, null, null, null]);
   const samplePathRef = useRef<SVGPathElement | null>(null);
   const samplePenRef = useRef<SVGGElement | null>(null);
   const footerPathRef = useRef<SVGPathElement | null>(null);
   const footerPenRef = useRef<SVGGElement | null>(null);
+
+  // Deux minuteurs strictement indépendants :
+  // · stepperTimerRef : défilement des 4 articles (2,4 s, pause 8 s au clic).
+  // · loopTimerRef + penRafRef : boucle du mini-contrat et des 2 signatures.
+  const stepperTimerRef = useRef<number | null>(null);
+  const stepRemainingMsRef = useRef<number>(STEPPER_AUTO_MS);
+  const stepStartedAtRef = useRef<number>(0);
+  const activeStepRef = useRef<number>(0);
+
   const loopTimerRef = useRef<number | null>(null);
   const penRafRef = useRef<number | null>(null);
 
   const [titleVisible, setTitleVisible] = useState(false);
   const [sheetVisible, setSheetVisible] = useState(false);
-  const [rowStates, setRowStates] = useState<Array<{ visible: boolean; delay: number }>>([
-    { visible: false, delay: 0 },
-    { visible: false, delay: 0 },
-    { visible: false, delay: 0 },
-    { visible: false, delay: 0 },
-  ]);
+
+  const [activeStep, setActiveStep] = useState(0);
+  const [exitingStep, setExitingStep] = useState<number | null>(null);
+  const [stepperReady, setStepperReady] = useState(false);
+  const [stepDurationMs, setStepDurationMs] = useState<number>(STEPPER_AUTO_MS);
+  const [stepCycleKey, setStepCycleKey] = useState(0);
+  const [windowHeld, setWindowHeld] = useState(false);
 
   const [loopActive, setLoopActive] = useState(false);
   const [loopReady, setLoopReady] = useState(false);
@@ -2178,6 +2193,11 @@ export function AtoutsSection({
   const [phase, setPhase] = useState<ContractLoopPhase>("reset");
   const [typedCounts, setTypedCounts] = useState<[number, number, number, number]>([0, 0, 0, 0]);
   const [activeField, setActiveField] = useState<number>(-1);
+
+  const contractArticles = useMemo(
+    () => [lc.articles.art1, lc.articles.art2, lc.articles.art3, lc.articles.art4],
+    [lc.articles.art1, lc.articles.art2, lc.articles.art3, lc.articles.art4],
+  );
 
   const sampleFields = useMemo(
     () => [
@@ -2188,6 +2208,13 @@ export function AtoutsSection({
     ],
     [lc.sample.fields.dates, lc.sample.fields.renter, lc.sample.fields.total, lc.sample.fields.vehicle],
   );
+
+  const clearStepperHandle = () => {
+    if (stepperTimerRef.current !== null) {
+      window.clearTimeout(stepperTimerRef.current);
+      stepperTimerRef.current = null;
+    }
+  };
 
   const clearLoopHandles = () => {
     if (loopTimerRef.current !== null) {
@@ -2240,39 +2267,30 @@ export function AtoutsSection({
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // Apparitions au scroll + déclenchement de la boucle uniquement quand la feuille
-  // est visible (threshold: 0.35), avec pause immédiate (clearTimeout) à la sortie.
+  // Apparitions au scroll + déclenchement uniquement quand la feuille est visible
+  // (IntersectionObserver, threshold: 0.35), avec mise en pause à la sortie.
   useEffect(() => {
     if (typeof window === "undefined") return;
     if (typeof IntersectionObserver === "undefined") {
       setTitleVisible(true);
       setSheetVisible(true);
-      setRowStates([
-        { visible: true, delay: 0 },
-        { visible: true, delay: 0 },
-        { visible: true, delay: 0 },
-        { visible: true, delay: 0 },
-      ]);
       setLoopActive(true);
       return;
     }
 
-    let seenRows = new Set<number>();
-    let lastRowScheduledAt = 0;
-
     const resetSection = () => {
-      seenRows = new Set<number>();
-      lastRowScheduledAt = 0;
       setTitleVisible(false);
       setSheetVisible(false);
-      setRowStates([
-        { visible: false, delay: 0 },
-        { visible: false, delay: 0 },
-        { visible: false, delay: 0 },
-        { visible: false, delay: 0 },
-      ]);
+      clearStepperHandle();
       clearLoopHandles();
       setLoopActive(false);
+      setWindowHeld(false);
+      setStepperReady(false);
+      activeStepRef.current = 0;
+      stepRemainingMsRef.current = STEPPER_AUTO_MS;
+      setExitingStep(null);
+      setActiveStep(0);
+      setStepDurationMs(STEPPER_AUTO_MS);
     };
 
     const sectionObserver = new IntersectionObserver(
@@ -2304,50 +2322,18 @@ export function AtoutsSection({
       { threshold: 0.1 },
     );
 
-    const rowObserver = new IntersectionObserver(
-      (entries) => {
-        const newlyVisible: number[] = [];
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const idx = rowRefs.current.indexOf(entry.target as HTMLElement);
-          if (idx !== -1 && !seenRows.has(idx)) {
-            seenRows.add(idx);
-            newlyVisible.push(idx);
-          }
-        }
-        if (newlyVisible.length === 0) return;
-        newlyVisible.sort((a, b) => a - b);
-
-        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const now = performance.now();
-        const assigned = new Map<number, number>();
-        for (const idx of newlyVisible) {
-          if (reduced) {
-            assigned.set(idx, 0);
-          } else {
-            const scheduledAt = lastRowScheduledAt === 0 ? now : Math.max(now, lastRowScheduledAt + 90);
-            lastRowScheduledAt = scheduledAt;
-            assigned.set(idx, Math.round(scheduledAt - now));
-          }
-        }
-
-        setRowStates((prev) =>
-          prev.map((item, idx) =>
-            assigned.has(idx) ? { visible: true, delay: assigned.get(idx)! } : item,
-          ),
-        );
-      },
-      { threshold: 0.6 },
-    );
-
     const sheetLoopObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
             setLoopActive(true);
           } else {
+            clearStepperHandle();
             clearLoopHandles();
             setLoopActive(false);
+            setStepperReady(false);
+            setWindowHeld(false);
+            stepRemainingMsRef.current = STEPPER_AUTO_MS;
           }
         }
       },
@@ -2360,19 +2346,107 @@ export function AtoutsSection({
       sheetRevealObserver.observe(sheetRef.current);
       sheetLoopObserver.observe(sheetRef.current);
     }
-    for (const el of rowRefs.current) {
-      if (el) rowObserver.observe(el);
-    }
 
     return () => {
+      clearStepperHandle();
       clearLoopHandles();
       sectionObserver.disconnect();
       titleObserver.disconnect();
       sheetRevealObserver.disconnect();
-      rowObserver.disconnect();
       sheetLoopObserver.disconnect();
     };
   }, []);
+
+  // Minuteur 1 (indépendant) : stepper des 4 articles (~2,4 s/article, pause
+  // sur survol ou appui maintenu, et suspension 8 s après sélection manuelle).
+  const scheduleNextAutoStep = (delayMs: number) => {
+    clearStepperHandle();
+    stepStartedAtRef.current = performance.now();
+    stepperTimerRef.current = window.setTimeout(() => {
+      const prevIdx = activeStepRef.current;
+      const nextIdx = (prevIdx + 1) % 4;
+      activeStepRef.current = nextIdx;
+      stepRemainingMsRef.current = STEPPER_AUTO_MS;
+      setExitingStep(prevIdx);
+      setActiveStep(nextIdx);
+      setStepDurationMs(STEPPER_AUTO_MS);
+      setStepCycleKey((k) => k + 1);
+      scheduleNextAutoStep(STEPPER_AUTO_MS);
+    }, delayMs);
+  };
+
+  // Démarre / met en pause le stepper selon la visibilité (threshold 0.35),
+  // prefers-reduced-motion et le maintien/survol de la fenêtre.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if (reducedMotion || !loopActive) {
+      if (stepperTimerRef.current !== null && stepStartedAtRef.current > 0) {
+        const elapsed = performance.now() - stepStartedAtRef.current;
+        stepRemainingMsRef.current = Math.max(160, stepRemainingMsRef.current - elapsed);
+      }
+      clearStepperHandle();
+      return () => clearStepperHandle();
+    }
+
+    if (!stepperReady) {
+      setStepperReady(true);
+      stepRemainingMsRef.current = STEPPER_AUTO_MS;
+      setStepDurationMs(STEPPER_AUTO_MS);
+      setStepCycleKey((k) => k + 1);
+    }
+
+    if (windowHeld) {
+      if (stepperTimerRef.current !== null && stepStartedAtRef.current > 0) {
+        const elapsed = performance.now() - stepStartedAtRef.current;
+        stepRemainingMsRef.current = Math.max(160, stepRemainingMsRef.current - elapsed);
+      }
+      clearStepperHandle();
+      return () => clearStepperHandle();
+    }
+
+    scheduleNextAutoStep(stepRemainingMsRef.current);
+
+    return () => {
+      clearStepperHandle();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loopActive, reducedMotion, windowHeld, stepperReady]);
+
+  const handleSelectStep = (targetIdx: number) => {
+    clearStepperHandle();
+    const prevIdx = activeStepRef.current;
+    activeStepRef.current = targetIdx;
+    stepRemainingMsRef.current = STEPPER_MANUAL_HOLD_MS;
+    setStepperReady(true);
+    setExitingStep(prevIdx !== targetIdx ? prevIdx : null);
+    setActiveStep(targetIdx);
+    setStepDurationMs(STEPPER_MANUAL_HOLD_MS);
+    setStepCycleKey((k) => k + 1);
+
+    if (loopActive && !reducedMotion && !windowHeld) {
+      scheduleNextAutoStep(STEPPER_MANUAL_HOLD_MS);
+    }
+  };
+
+  const handleMarkerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const isRtl = dir === "rtl";
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight") {
+      nextIdx = isRtl ? (idx + 3) % 4 : (idx + 1) % 4;
+    } else if (event.key === "ArrowLeft") {
+      nextIdx = isRtl ? (idx + 1) % 4 : (idx + 3) % 4;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = 3;
+    }
+    if (nextIdx !== null) {
+      event.preventDefault();
+      markerRefs.current[nextIdx]?.focus();
+      handleSelectStep(nextIdx);
+    }
+  };
 
   // Machine d'états unique de la boucle (typing -> sign-example -> sign-footer -> hold -> reset).
   // Un seul timer actif à la fois (loopTimerRef), jamais lancé au montage de la page.
@@ -2551,9 +2625,6 @@ export function AtoutsSection({
     return [...byKey.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   }, [vehicles]);
 
-  const staticArticlesBefore = [lc.articles.art1];
-  const staticArticlesAfter = [lc.articles.art3, lc.articles.art4];
-
   return (
     <section
       ref={sectionRef}
@@ -2650,7 +2721,7 @@ export function AtoutsSection({
           </Reveal>
         </div>
 
-        {/* Mobile (< 768 px) — feuille de « contrat vivant », exemple toujours affiché et double signature en boucle */}
+        {/* Mobile (< 768 px) — feuille compacte : stepper d'article unique + exemple 2x2 + double signature */}
         <div className="lc-wrap">
           <div
             ref={sheetRef}
@@ -2658,121 +2729,133 @@ export function AtoutsSection({
             data-visible={sheetVisible ? "true" : "false"}
             data-phase={phase}
             data-loop-ready={loopReady ? "true" : "false"}
+            data-stepper-ready={stepperReady && !reducedMotion ? "true" : "false"}
+            data-stepper-active={loopActive && !reducedMotion ? "true" : "false"}
+            data-step-paused={windowHeld ? "true" : "false"}
+            style={{ "--lc-step-ms": `${stepDurationMs}ms` } as CSSProperties}
           >
             <div className="lc-sheet__head">
               <span>{lc.headerTitle}</span>
               <span className="lc-sheet__num">{lc.headerNumber}</span>
             </div>
 
-            <ol className="lc-list">
-              {/* Art. 1 */}
-              {staticArticlesBefore.map((art) => (
-                <li key={art.code} className="lc-item">
+            {/* Fenêtre fixe ~76 px (liste compacte 4 lignes en prefers-reduced-motion / sans JS) */}
+            <div
+              className="lc-stepper-viewport"
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setWindowHeld(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse") setWindowHeld(false);
+              }}
+              onPointerDown={() => setWindowHeld(true)}
+              onPointerUp={() => setWindowHeld(false)}
+              onPointerCancel={() => setWindowHeld(false)}
+            >
+              {contractArticles.map((art, idx) => {
+                const isActive = activeStep === idx;
+                const isExiting = exitingStep === idx && !isActive;
+                const itemState = isActive ? "active" : isExiting ? "exiting" : "idle";
+                return (
                   <div
-                    ref={(el) => {
-                      rowRefs.current[0] = el;
-                    }}
-                    className="lc-row"
-                    data-visible={rowStates[0].visible ? "true" : "false"}
-                    style={{ "--lc-row-delay": `${rowStates[0].delay}ms` } as CSSProperties}
+                    key={art.code}
+                    id={`atouts-article-panel-${idx}`}
+                    role={reducedMotion ? undefined : "tabpanel"}
+                    aria-labelledby={reducedMotion ? undefined : `atouts-article-tab-${idx}`}
+                    aria-hidden={reducedMotion ? undefined : !isActive}
+                    className="lc-step-item"
+                    data-state={itemState}
                   >
                     <span className="lc-row__code">{art.code}</span>
                     <span className="lc-row__main">
                       <span className="lc-row__title">{art.title}</span>
                       <span className="lc-row__desc">{art.desc}</span>
                     </span>
-                    <LivingContractCheckIcon />
+                    <LivingContractCheckIcon key={isActive ? stepCycleKey : 0} />
                   </div>
-                </li>
-              ))}
-
-              {/* Art. 2 + mini-contrat d'exemple toujours affiché dessous */}
-              <li className="lc-item">
-                <div
-                  ref={(el) => {
-                    rowRefs.current[1] = el;
-                  }}
-                  className="lc-row lc-row--with-sample"
-                  data-visible={rowStates[1].visible ? "true" : "false"}
-                  style={{ "--lc-row-delay": `${rowStates[1].delay}ms` } as CSSProperties}
-                >
-                  <span className="lc-row__code">{lc.articles.art2.code}</span>
-                  <span className="lc-row__main">
-                    <span className="lc-row__title">{lc.articles.art2.title}</span>
-                    <span className="lc-row__desc">{lc.articles.art2.desc}</span>
-                  </span>
-                  <LivingContractCheckIcon />
-                </div>
-
-                <div className="lc-sample-slot">
-                  <div className="lc-sample">
-                    <div className="lc-sample__head">
-                      <span className="lc-sample__title">{lc.sample.title}</span>
-                      <span className="lc-sample__fictional">{lc.sample.fictionalBadge}</span>
-                    </div>
-
-                    <dl className="lc-sample__fields">
-                      {sampleFields.map((field, idx) => {
-                        const typedText = Array.from(field.value)
-                          .slice(0, typedCounts[idx])
-                          .join("");
-                        return (
-                          <div key={field.label} className="lc-sample__field">
-                            <dt className="lc-sample__label">{field.label}</dt>
-                            <dd className="lc-sample__value">
-                              <span className="lc-sample__ghost" aria-hidden="true">
-                                {field.value}
-                              </span>
-                              <span className="lc-sample__typed" aria-hidden="true">
-                                <span>{typedText}</span>
-                                {activeField === idx ? (
-                                  <span className="lc-sample__caret" />
-                                ) : null}
-                              </span>
-                              <span className="sr-only">{field.value}</span>
-                            </dd>
-                          </div>
-                        );
-                      })}
-                    </dl>
-
-                    <div className="lc-sample__foot">
-                      <div className="lc-sample__sig-wrap">
-                        <LivingContractSampleSignature
-                          pathRef={samplePathRef}
-                          penRef={samplePenRef}
-                        />
-                      </div>
-                      <span className="lc-sample__signed">{lc.sample.signedBadge}</span>
-                    </div>
-                  </div>
-                </div>
-              </li>
-
-              {/* Art. 3 & Art. 4 */}
-              {staticArticlesAfter.map((art, offset) => {
-                const rowIdx = offset + 2;
-                return (
-                  <li key={art.code} className="lc-item">
-                    <div
-                      ref={(el) => {
-                        rowRefs.current[rowIdx] = el;
-                      }}
-                      className="lc-row"
-                      data-visible={rowStates[rowIdx].visible ? "true" : "false"}
-                      style={{ "--lc-row-delay": `${rowStates[rowIdx].delay}ms` } as CSSProperties}
-                    >
-                      <span className="lc-row__code">{art.code}</span>
-                      <span className="lc-row__main">
-                        <span className="lc-row__title">{art.title}</span>
-                        <span className="lc-row__desc">{art.desc}</span>
-                      </span>
-                      <LivingContractCheckIcon />
-                    </div>
-                  </li>
                 );
               })}
-            </ol>
+            </div>
+
+            {/* 4 marqueurs « 1 2 3 4 » (pastilles 28 px, zone tactile 44 px, progression dorée) */}
+            <div className="lc-markers" role="tablist" aria-label={lc.stepperLabel}>
+              {contractArticles.map((art, idx) => {
+                const isSelected = activeStep === idx;
+                return (
+                  <button
+                    key={art.code}
+                    ref={(el) => {
+                      markerRefs.current[idx] = el;
+                    }}
+                    id={`atouts-article-tab-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls={`atouts-article-panel-${idx}`}
+                    aria-label={`${art.code} — ${art.title}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    className="lc-marker"
+                    onClick={() => handleSelectStep(idx)}
+                    onKeyDown={(e) => handleMarkerKeyDown(e, idx)}
+                  >
+                    <span className="lc-marker__pill" aria-hidden="true">
+                      {idx + 1}
+                    </span>
+                    <span className="lc-marker__bar" aria-hidden="true">
+                      <span
+                        key={isSelected ? stepCycleKey : 0}
+                        className="lc-marker__fill"
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mini-contrat d'exemple compact (grille 2 x 2, toujours affiché) */}
+            <div className="lc-sample-slot">
+              <div className="lc-sample">
+                <div className="lc-sample__head">
+                  <span className="lc-sample__title">{lc.sample.title}</span>
+                  <span className="lc-sample__fictional">{lc.sample.fictionalBadge}</span>
+                </div>
+
+                <dl className="lc-sample__fields">
+                  {sampleFields.map((field, idx) => {
+                    const typedText = Array.from(field.value)
+                      .slice(0, typedCounts[idx])
+                      .join("");
+                    return (
+                      <div key={field.label} className="lc-sample__field">
+                        <dt className="lc-sample__label">{field.label}</dt>
+                        <dd className="lc-sample__value">
+                          <span className="lc-sample__ghost" aria-hidden="true">
+                            {field.value}
+                          </span>
+                          <span className="lc-sample__typed" aria-hidden="true">
+                            <span>{typedText}</span>
+                            {activeField === idx ? (
+                              <span className="lc-sample__caret" />
+                            ) : null}
+                          </span>
+                          <span className="sr-only">{field.value}</span>
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+
+                <div className="lc-sample__foot">
+                  <div className="lc-sample__sig-wrap">
+                    <LivingContractSampleSignature
+                      pathRef={samplePathRef}
+                      penRef={samplePenRef}
+                    />
+                  </div>
+                  <span className="lc-sample__signed">{lc.sample.signedBadge}</span>
+                </div>
+              </div>
+            </div>
 
             <footer className="lc-footer">
               <div className="lc-footer__sig-col">
