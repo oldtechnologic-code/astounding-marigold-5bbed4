@@ -2000,146 +2000,91 @@ function AtoutsArrowIcon({ className }: { className?: string }) {
   );
 }
 
-function AtoutsCardSlashVisual() {
+function LivingContractCheckIcon() {
   return (
     <svg
-      viewBox="0 0 36 36"
+      viewBox="0 0 22 22"
       fill="none"
-      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className="atouts-mvis atouts-mvis--icon"
+      className="lc-check"
       aria-hidden="true"
       focusable="false"
     >
-      <rect
-        x="4.5"
-        y="8.5"
-        width="27"
-        height="19"
-        rx="3.5"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__card-outline"
-      />
-      <path
-        d="M4.5 14.2h27M9.5 21.5h5.5"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__card-detail"
-      />
-      <path
-        d="M7 29 29 7"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__card-slash"
-      />
-    </svg>
-  );
-}
-
-function AtoutsContractVisual() {
-  return (
-    <svg
-      viewBox="0 0 36 40"
-      fill="none"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="atouts-mvis atouts-mvis--sheet"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <rect
-        x="5"
-        y="3"
-        width="24"
-        height="33"
-        rx="3.5"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__sheet"
-      />
-      <path
-        d="M10 11h14"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__line atouts-mvis__line--1"
-      />
-      <path
-        d="M10 16h14"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__line atouts-mvis__line--2"
-      />
-      <path
-        d="M10 21h9.5"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__line atouts-mvis__line--3"
-      />
-      <path
-        d="M9.5 29.5c2.1-3.6 4.1-4.2 4.7-1.1.4 2.1 2.2-2.5 3.8-2.3 1.2.2 1.1 2.2 2.6 1.9 1.6-.3 3.3-1.8 5.4-2.1"
-        pathLength={100}
-        strokeWidth={1.6}
-        className="atouts-mvis__draw atouts-mvis__sig"
-      />
-    </svg>
-  );
-}
-
-function AtoutsShieldVisual() {
-  return (
-    <svg
-      viewBox="0 0 36 36"
-      fill="none"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="atouts-mvis atouts-mvis--icon"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M18 4.5 28.5 8.5v8.2c0 6.9-4.5 12.6-10.5 14.8C12 29.3 7.5 23.6 7.5 16.7V8.5L18 4.5Z"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__shield"
-      />
-      <path
-        d="m13.5 18 3.1 3.1 6.2-6.4"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__shield-check"
-      />
-    </svg>
-  );
-}
-
-function AtoutsPriceTagVisual() {
-  return (
-    <svg
-      viewBox="0 0 42 36"
-      fill="none"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      direction="ltr"
-      className="atouts-mvis atouts-mvis--tag"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path
-        d="M13.5 7.5h19a3.5 3.5 0 0 1 3.5 3.5v14a3.5 3.5 0 0 1-3.5 3.5h-19L5.5 18l8-10.5Z"
-        pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__tag-body"
-      />
       <circle
-        cx="11.5"
-        cy="18"
-        r="1.5"
+        cx="11"
+        cy="11"
+        r="9.75"
+        strokeWidth={1.35}
         pathLength={100}
-        className="atouts-mvis__draw atouts-mvis__tag-hole"
+        className="lc-check__circle"
       />
-      <text
-        x="25"
-        y="21"
-        textAnchor="middle"
-        className="atouts-mvis__ttc"
-      >
-        TTC
-      </text>
+      <path
+        d="m7.2 11.3 2.5 2.5 5.1-5.3"
+        strokeWidth={1.6}
+        pathLength={100}
+        className="lc-check__tick"
+      />
+    </svg>
+  );
+}
+
+function LivingContractChevronIcon() {
+  return (
+    <svg
+      viewBox="0 0 12 12"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-row__chevron"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="m2.75 4.5 3.25 3.25 3.25-3.25" />
+    </svg>
+  );
+}
+
+function LivingContractFooterSignature() {
+  return (
+    <svg
+      viewBox="0 0 110 44"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-footer__sig"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M8 31c5.5-11 12.5-19 16-18 3.2.9-3.8 15.5-1 17 3.1 1.6 10.5-12.5 14.5-12 2.8.4.4 9.5 4.2 10 4.2.5 9.2-8.8 13.5-8.5 3.2.2 2.2 6.8 6.4 6.8 5.2 0 11.4-6.4 17.4-7.2 6.8-.9 15.2.8 23-2.6"
+        strokeWidth={1.55}
+        pathLength={100}
+        className="lc-footer__sig-path"
+      />
+    </svg>
+  );
+}
+
+function LivingContractSampleSignature() {
+  return (
+    <svg
+      viewBox="0 0 88 30"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-sample__sig"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M5 22c4.4-8.2 10-14 12.8-13.2 2.5.7-3 11.5-.8 12.6 2.5 1.2 8.4-9.2 11.6-8.8 2.2.3.3 7 3.4 7.4 3.4.4 7.4-6.5 10.8-6.3 2.5.2 1.8 5 5.1 5 4.2 0 9.1-4.8 14-5.4 5.4-.7 12 .6 18.4-2"
+        strokeWidth={1.5}
+        pathLength={100}
+        className="lc-sample__sig-path"
+      />
     </svg>
   );
 }
@@ -2152,111 +2097,274 @@ export function AtoutsSection({
   vehicles?: PublicVehicle[];
 }) {
   const { t } = useI18n();
+  const lc = t.atouts.livingContract;
   const waNumber = (agency?.phone?.trim() || process.env.NEXT_PUBLIC_WHATSAPP || ATOUTS_WHATSAPP_FALLBACK)
     .replace(/[^0-9]/g, "");
   const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
 
-  const mobileCardRefs = useRef<Array<HTMLDivElement | null>>([null, null, null, null]);
-  const [mobileCardReveal, setMobileCardReveal] = useState<Array<{ visible: boolean; delay: number }>>([
-    { visible: false, delay: 0 },
-    { visible: false, delay: 80 },
-    { visible: false, delay: 160 },
-    { visible: false, delay: 240 },
-  ]);
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const titleTriggerRef = useRef<HTMLDivElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const rowRefs = useRef<Array<HTMLElement | null>>([null, null, null, null]);
+  const footerRef = useRef<HTMLElement | null>(null);
+  const previewRef = useRef<HTMLDivElement | null>(null);
+  const sampleRef = useRef<HTMLDivElement | null>(null);
 
+  const [titleVisible, setTitleVisible] = useState(false);
+  const [sheetVisible, setSheetVisible] = useState(false);
+  const [rowStates, setRowStates] = useState<Array<{ visible: boolean; delay: number }>>([
+    { visible: false, delay: 0 },
+    { visible: false, delay: 0 },
+    { visible: false, delay: 0 },
+    { visible: false, delay: 0 },
+  ]);
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  const [exampleOpen, setExampleOpen] = useState(false);
+  const [openRunId, setOpenRunId] = useState(0);
+  const [typedCounts, setTypedCounts] = useState<[number, number, number, number]>([0, 0, 0, 0]);
+  const [activeField, setActiveField] = useState<number>(-1);
+  const [sampleStage, setSampleStage] = useState<"typing" | "sign" | "done">("typing");
+
+  const sampleFields = useMemo(
+    () => [
+      lc.sample.fields.renter,
+      lc.sample.fields.vehicle,
+      lc.sample.fields.dates,
+      lc.sample.fields.total,
+    ],
+    [lc.sample.fields.dates, lc.sample.fields.renter, lc.sample.fields.total, lc.sample.fields.vehicle],
+  );
+
+  // Apparitions au scroll sur mobile (et réinitialisation quand la section sort
+  // complètement de l'écran afin que les animations rejouent au retour).
   useEffect(() => {
     if (typeof window === "undefined") return;
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      setMobileCardReveal([
+    if (typeof IntersectionObserver === "undefined") {
+      setTitleVisible(true);
+      setSheetVisible(true);
+      setRowStates([
         { visible: true, delay: 0 },
         { visible: true, delay: 0 },
         { visible: true, delay: 0 },
         { visible: true, delay: 0 },
       ]);
+      setFooterVisible(true);
       return;
     }
 
-    const seen = new Set<number>();
-    let lastScheduledAt = 0;
+    let seenRows = new Set<number>();
+    let lastRowScheduledAt = 0;
 
-    const observer = new IntersectionObserver(
+    const resetSection = () => {
+      seenRows = new Set<number>();
+      lastRowScheduledAt = 0;
+      setTitleVisible(false);
+      setSheetVisible(false);
+      setRowStates([
+        { visible: false, delay: 0 },
+        { visible: false, delay: 0 },
+        { visible: false, delay: 0 },
+        { visible: false, delay: 0 },
+      ]);
+      setFooterVisible(false);
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            resetSection();
+          }
+        }
+      },
+      { threshold: 0 },
+    );
+
+    const titleObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setTitleVisible(true);
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    const sheetObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setSheetVisible(true);
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    const rowObserver = new IntersectionObserver(
       (entries) => {
         const newlyVisible: number[] = [];
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
-          const idx = mobileCardRefs.current.indexOf(entry.target as HTMLDivElement);
-          if (idx !== -1 && !seen.has(idx)) {
-            seen.add(idx);
+          const idx = rowRefs.current.indexOf(entry.target as HTMLElement);
+          if (idx !== -1 && !seenRows.has(idx)) {
+            seenRows.add(idx);
             newlyVisible.push(idx);
-            observer.unobserve(entry.target);
           }
         }
         if (newlyVisible.length === 0) return;
         newlyVisible.sort((a, b) => a - b);
 
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const now = performance.now();
         const assigned = new Map<number, number>();
         for (const idx of newlyVisible) {
-          const scheduledAt = lastScheduledAt === 0 ? now : Math.max(now, lastScheduledAt + 80);
-          lastScheduledAt = scheduledAt;
-          assigned.set(idx, Math.round(scheduledAt - now));
+          if (reduced) {
+            assigned.set(idx, 0);
+          } else {
+            const scheduledAt = lastRowScheduledAt === 0 ? now : Math.max(now, lastRowScheduledAt + 90);
+            lastRowScheduledAt = scheduledAt;
+            assigned.set(idx, Math.round(scheduledAt - now));
+          }
         }
 
-        setMobileCardReveal((prev) =>
+        setRowStates((prev) =>
           prev.map((item, idx) =>
             assigned.has(idx) ? { visible: true, delay: assigned.get(idx)! } : item,
           ),
         );
-
-        if (seen.size >= 4) {
-          observer.disconnect();
-        }
       },
-      { rootMargin: "0px 0px -6% 0px", threshold: 0.12 },
+      { threshold: 0.6 },
     );
 
-    for (const el of mobileCardRefs.current) {
-      if (el) observer.observe(el);
+    const footerObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setFooterVisible(true);
+        }
+      },
+      { threshold: 0.5 },
+    );
+
+    if (sectionRef.current) sectionObserver.observe(sectionRef.current);
+    if (titleTriggerRef.current) titleObserver.observe(titleTriggerRef.current);
+    if (sheetRef.current) sheetObserver.observe(sheetRef.current);
+    for (const el of rowRefs.current) {
+      if (el) rowObserver.observe(el);
     }
-    return () => observer.disconnect();
+    if (footerRef.current) footerObserver.observe(footerRef.current);
+
+    return () => {
+      sectionObserver.disconnect();
+      titleObserver.disconnect();
+      sheetObserver.disconnect();
+      rowObserver.disconnect();
+      footerObserver.disconnect();
+    };
   }, []);
 
-  const mobileCards: Array<{
-    key: string;
-    title: string;
-    text: string;
-    visual: ReactNode;
-    badge?: string;
-  }> = [
-    {
-      key: "booking",
-      title: t.atouts.cardBooking.title,
-      text: t.atouts.cardBooking.text,
-      visual: <AtoutsCardSlashVisual />,
-    },
-    {
-      key: "contract",
-      title: t.atouts.cardContract.title,
-      text: t.atouts.cardContract.text,
-      visual: <AtoutsContractVisual />,
-      badge: t.atouts.cardContract.badge,
-    },
-    {
-      key: "whatsapp",
-      title: t.atouts.cardWhatsapp.title,
-      text: t.atouts.cardWhatsapp.text,
-      visual: <AtoutsShieldVisual />,
-    },
-    {
-      key: "pricing",
-      title: t.atouts.cardPricing.title,
-      text: t.atouts.cardPricing.text,
-      visual: <AtoutsPriceTagVisual />,
-    },
-  ];
+  // Séquence machine à écrire (~3,5 s au total) rejouée à chaque ouverture de l'Art. 2.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!exampleOpen) {
+      setActiveField(-1);
+      return;
+    }
+
+    const codePointArrays = sampleFields.map((f) => Array.from(f.value));
+    const fullLengths: [number, number, number, number] = [
+      codePointArrays[0].length,
+      codePointArrays[1].length,
+      codePointArrays[2].length,
+      codePointArrays[3].length,
+    ];
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      setTypedCounts(fullLengths);
+      setActiveField(-1);
+      setSampleStage("done");
+    } else {
+      setTypedCounts([0, 0, 0, 0]);
+      setActiveField(0);
+      setSampleStage("typing");
+    }
+
+    const timers: number[] = [];
+
+    if (!reduced) {
+      const charStepMs = 45;
+      const betweenFieldsMs = 250;
+      let cursorMs = 100;
+
+      for (let fieldIdx = 0; fieldIdx < 4; fieldIdx += 1) {
+        const len = fullLengths[fieldIdx];
+        const startMs = cursorMs;
+        timers.push(
+          window.setTimeout(() => {
+            setActiveField(fieldIdx);
+          }, startMs),
+        );
+        for (let c = 1; c <= len; c += 1) {
+          const tickAt = startMs + c * charStepMs;
+          timers.push(
+            window.setTimeout(() => {
+              setTypedCounts((prev) => {
+                const next: [number, number, number, number] = [...prev] as [
+                  number,
+                  number,
+                  number,
+                  number,
+                ];
+                next[fieldIdx] = c;
+                return next;
+              });
+            }, tickAt),
+          );
+        }
+        cursorMs = startMs + len * charStepMs + (fieldIdx < 3 ? betweenFieldsMs : 0);
+      }
+
+      const signAt = cursorMs + 60;
+      timers.push(
+        window.setTimeout(() => {
+          setActiveField(-1);
+          setSampleStage("sign");
+        }, signAt),
+      );
+      timers.push(
+        window.setTimeout(() => {
+          setSampleStage("done");
+        }, signAt + 480),
+      );
+    }
+
+    // Défilement doux uniquement si l'aperçu dépasse le bas visible de l'écran.
+    timers.push(
+      window.setTimeout(() => {
+        const target = sampleRef.current ?? previewRef.current;
+        if (!target) return;
+        const rect = target.getBoundingClientRect();
+        const bottomSafeZone = 76;
+        if (rect.bottom > window.innerHeight - bottomSafeZone) {
+          target.scrollIntoView({
+            behavior: reduced ? "auto" : "smooth",
+            block: "nearest",
+          });
+        }
+      }, 320),
+    );
+
+    return () => {
+      for (const id of timers) window.clearTimeout(id);
+    };
+  }, [exampleOpen, openRunId, sampleFields]);
+
+  const handleToggleExample = () => {
+    setExampleOpen((prev) => {
+      const next = !prev;
+      if (next) setOpenRunId((n) => n + 1);
+      return next;
+    });
+  };
 
   // Bandeau « Marques disponibles » : les marques RÉELLEMENT présentes dans
   // la flotte (Vehicle.brand), avec leur emblème officiel du registre. Une
@@ -2274,8 +2382,18 @@ export function AtoutsSection({
     return [...byKey.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
   }, [vehicles]);
 
+  const staticArticlesBefore = [lc.articles.art1];
+  const staticArticlesAfter = [lc.articles.art3, lc.articles.art4];
+
   return (
-    <section id="atouts" aria-labelledby="atouts-title" className="atouts-section" data-surface="warm">
+    <section
+      ref={sectionRef}
+      id="atouts"
+      aria-labelledby="atouts-title"
+      className="atouts-section"
+      data-surface="warm"
+      data-lc-title={titleVisible ? "true" : "false"}
+    >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         {/* Preuve sociale : rendue UNIQUEMENT si le libellé est renseigné
             (voir SOCIAL_PROOF). Aucun mouvement : ce n'est pas un `Reveal`. */}
@@ -2286,29 +2404,28 @@ export function AtoutsSection({
           </p>
         ) : null}
 
-        <Reveal variant="lead" className="atouts-head-reveal">
-          <SectionHeading
-            id="atouts-title"
-            title={t.atouts.title}
-            description={t.atouts.subtitle}
-          />
-        </Reveal>
+        <div ref={titleTriggerRef}>
+          <Reveal variant="lead" className="atouts-head-reveal">
+            <SectionHeading
+              id="atouts-title"
+              title={t.atouts.title}
+              description={t.atouts.subtitle}
+            />
+          </Reveal>
+        </div>
 
+        {/* Desktop (>= 768 px) — grille bento historique strictement intacte */}
         <div className="atouts-grid section-gap">
           {/* Carte 1 — photo de flotte → page flotte */}
-          <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal atouts-reveal--photo min-w-0">
+          <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal min-w-0">
             <Link
               href="/vehicules"
               aria-label={t.atouts.cardFleet.aria}
               className="atouts-card atouts-card--photo"
             >
-              {/* L'icône est affichée sur mobile comme sur les cartes voisines.
-                  Le lien reste celui de la carte entière vers la flotte. */}
               <span className="atouts-card__pill atouts-card__photo-pill" aria-hidden="true">
                 <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
               </span>
-              {/* Photo avec cadrage plein cadre ; en mobile, la zone média
-                  occupe toute la carte, sous l'icône et le titre. */}
               <div className="atouts-card__media">
                 {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
                 <img
@@ -2323,17 +2440,13 @@ export function AtoutsSection({
                   className="atouts-card__img"
                 />
               </div>
-              {/* Bande quasi noire collée SOUS la photo, dans la même
-                  carte aux coins arrondis : le titre ne recouvre pas
-                  l'image. */}
               <div className="atouts-card__band">
                 <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
               </div>
             </Link>
           </Reveal>
 
-          {/* Desktop (>= 768 px) — les 2 cartes-liens historiques, strictement identiques */}
-          <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal atouts-reveal--desktop min-w-0">
+          <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal min-w-0">
             <a
               href="#reservation"
               aria-label={t.atouts.cardBooking.aria}
@@ -2349,7 +2462,7 @@ export function AtoutsSection({
             </a>
           </Reveal>
 
-          <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal atouts-reveal--desktop min-w-0">
+          <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal min-w-0">
             <a
               href={waHref}
               target="_blank"
@@ -2366,37 +2479,165 @@ export function AtoutsSection({
               </span>
             </a>
           </Reveal>
+        </div>
 
-          {/* Mobile (< 768 px) — grille 2x2 de 4 atouts avec mini-visuels SVG animés */}
-          {mobileCards.map((card, idx) => {
-            const state = mobileCardReveal[idx];
-            return (
-              <div
-                key={card.key}
-                ref={(el) => {
-                  mobileCardRefs.current[idx] = el;
-                }}
-                data-visible={state.visible ? "true" : "false"}
-                className="atouts-mcard-wrap"
-                style={{ "--mcard-delay": `${state.delay}ms` } as CSSProperties}
-              >
-                <article className="atouts-mcard">
-                  <div className="atouts-mcard__visual">
-                    {card.visual}
-                    {card.badge ? (
-                      <span className="atouts-mcard__badge" aria-hidden="true">
-                        {card.badge}
+        {/* Mobile (< 768 px) — feuille de « contrat vivant » + aperçu interactif sur l'Art. 2 */}
+        <div className="lc-wrap">
+          <div
+            ref={sheetRef}
+            className="lc-sheet"
+            data-visible={sheetVisible ? "true" : "false"}
+          >
+            <div className="lc-sheet__head">
+              <span>{lc.headerTitle}</span>
+              <span className="lc-sheet__num">{lc.headerNumber}</span>
+            </div>
+
+            <ol className="lc-list">
+              {/* Art. 1 */}
+              {staticArticlesBefore.map((art) => (
+                <li key={art.code} className="lc-item">
+                  <div
+                    ref={(el) => {
+                      rowRefs.current[0] = el;
+                    }}
+                    className="lc-row"
+                    data-visible={rowStates[0].visible ? "true" : "false"}
+                    style={{ "--lc-row-delay": `${rowStates[0].delay}ms` } as CSSProperties}
+                  >
+                    <span className="lc-row__code">{art.code}</span>
+                    <span className="lc-row__main">
+                      <span className="lc-row__title">{art.title}</span>
+                      <span className="lc-row__desc">{art.desc}</span>
+                    </span>
+                    <LivingContractCheckIcon />
+                  </div>
+                </li>
+              ))}
+
+              {/* Art. 2 — déclencheur interactif + aperçu dépliable sans modale */}
+              <li className="lc-item">
+                <button
+                  ref={(el) => {
+                    rowRefs.current[1] = el;
+                  }}
+                  type="button"
+                  className="lc-row lc-row--btn"
+                  aria-expanded={exampleOpen}
+                  aria-controls="atouts-contract-preview"
+                  onClick={handleToggleExample}
+                  data-visible={rowStates[1].visible ? "true" : "false"}
+                  style={{ "--lc-row-delay": `${rowStates[1].delay}ms` } as CSSProperties}
+                >
+                  <span className="lc-row__code">{lc.articles.art2.code}</span>
+                  <span className="lc-row__main">
+                    <span className="lc-row__title">{lc.articles.art2.title}</span>
+                    <span className="lc-row__desc">{lc.articles.art2.desc}</span>
+                    <span className="lc-row__action">
+                      <span>
+                        {exampleOpen ? lc.articles.art2.hideExample : lc.articles.art2.showExample}
                       </span>
-                    ) : null}
+                      <LivingContractChevronIcon />
+                    </span>
+                  </span>
+                  <LivingContractCheckIcon />
+                </button>
+
+                <div
+                  id="atouts-contract-preview"
+                  ref={previewRef}
+                  className="lc-preview"
+                  data-open={exampleOpen ? "true" : "false"}
+                  inert={!exampleOpen ? true : undefined}
+                  aria-hidden={!exampleOpen}
+                >
+                  <div className="lc-preview__clip">
+                    <div className="lc-preview__pad">
+                      <div
+                        ref={sampleRef}
+                        className="lc-sample"
+                        data-stage={sampleStage}
+                      >
+                        <div className="lc-sample__head">
+                          <span className="lc-sample__title">{lc.sample.title}</span>
+                          <span className="lc-sample__fictional">{lc.sample.fictionalBadge}</span>
+                        </div>
+
+                        <dl className="lc-sample__fields">
+                          {sampleFields.map((field, idx) => {
+                            const typedText = Array.from(field.value)
+                              .slice(0, typedCounts[idx])
+                              .join("");
+                            return (
+                              <div key={field.label} className="lc-sample__field">
+                                <dt className="lc-sample__label">{field.label}</dt>
+                                <dd className="lc-sample__value">
+                                  <span className="lc-sample__ghost" aria-hidden="true">
+                                    {field.value}
+                                  </span>
+                                  <span className="lc-sample__typed" aria-hidden="true">
+                                    <span>{typedText}</span>
+                                    {activeField === idx ? (
+                                      <span className="lc-sample__caret" />
+                                    ) : null}
+                                  </span>
+                                  <span className="sr-only">{field.value}</span>
+                                </dd>
+                              </div>
+                            );
+                          })}
+                        </dl>
+
+                        <div key={openRunId} className="lc-sample__foot">
+                          <LivingContractSampleSignature />
+                          <span className="lc-sample__signed">{lc.sample.signedBadge}</span>
+                        </div>
+                      </div>
+                    </div>
                   </div>
-                  <div className="atouts-mcard__body">
-                    <h3 className="atouts-mcard__title">{card.title}</h3>
-                    <p className="atouts-mcard__text">{card.text}</p>
-                  </div>
-                </article>
+                </div>
+              </li>
+
+              {/* Art. 3 & Art. 4 */}
+              {staticArticlesAfter.map((art, offset) => {
+                const rowIdx = offset + 2;
+                return (
+                  <li key={art.code} className="lc-item">
+                    <div
+                      ref={(el) => {
+                        rowRefs.current[rowIdx] = el;
+                      }}
+                      className="lc-row"
+                      data-visible={rowStates[rowIdx].visible ? "true" : "false"}
+                      style={{ "--lc-row-delay": `${rowStates[rowIdx].delay}ms` } as CSSProperties}
+                    >
+                      <span className="lc-row__code">{art.code}</span>
+                      <span className="lc-row__main">
+                        <span className="lc-row__title">{art.title}</span>
+                        <span className="lc-row__desc">{art.desc}</span>
+                      </span>
+                      <LivingContractCheckIcon />
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+
+            <footer
+              ref={footerRef}
+              className="lc-footer"
+              data-visible={footerVisible ? "true" : "false"}
+            >
+              <div className="lc-footer__sig-col">
+                <LivingContractFooterSignature />
+                <span className="lc-footer__caption">{lc.footerSigned}</span>
               </div>
-            );
-          })}
+              <div className="lc-stamp" aria-hidden="true">
+                <span className="lc-stamp__line">{lc.stampLine1}</span>
+                <span className="lc-stamp__line">{lc.stampLine2}</span>
+              </div>
+            </footer>
+          </div>
         </div>
 
       </div>
