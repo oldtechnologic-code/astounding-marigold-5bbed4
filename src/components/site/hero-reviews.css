@@ -156,7 +156,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .hero-review:hover {
+  a.hero-review:hover {
     background-color: hsl(var(--surface-dark) / 0.7);
     border-color: hsl(var(--foreground-on-dark) / 0.28);
   }
@@ -206,4 +206,78 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-review { transition: none; }
+}
+
+/* ============================================================
+   BANDE D'AVIS SOUS LA CARTE DE RÉSERVATION — FOND BLANC CASSÉ
+   ------------------------------------------------------------
+   Placée directement sous `BookingCard` à la place des 4 icônes
+   d'engagements. Surface blanc cassé (`--beige-98`, pas purement
+   blanc) et pastilles blanc ivoire (`--neutral-98`), en conservant
+   intégralement le design existant des badges Google / Trustpilot.
+   ============================================================ */
+.reservation-section:has(+ .reassurance-strip) {
+  z-index: 1;
+}
+
+.reassurance-strip {
+  background-color: hsl(var(--beige-98));
+  color: hsl(var(--neutral-9));
+  border-block: 1px solid hsl(var(--neutral-4) / 0.06);
+}
+
+.reassurance-strip__inner {
+  max-inline-size: 51.25rem;
+  margin-inline: auto;
+}
+
+.hero-reviews.hero-reviews--offwhite {
+  margin-inline: auto;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  gap: 0.625rem;
+}
+
+@media (min-width: 640px) {
+  .hero-reviews.hero-reviews--offwhite {
+    max-inline-size: 28rem;
+    gap: 0.75rem;
+  }
+}
+
+.hero-reviews--offwhite .hero-review {
+  background-color: hsl(var(--neutral-98));
+  background-image: none;
+  border-color: hsl(var(--beige-89));
+  color: hsl(var(--neutral-9));
+  box-shadow:
+    0 1px 2px hsl(var(--neutral-4) / 0.05),
+    0 8px 20px -12px hsl(var(--neutral-4) / 0.12);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.hero-reviews--offwhite .hero-review__star-base {
+  color: hsl(var(--neutral-4) / 0.16);
+}
+
+.hero-reviews--offwhite .hero-review__rating {
+  color: hsl(var(--neutral-9));
+}
+
+.hero-reviews--offwhite .hero-review__scale,
+.hero-reviews--offwhite .hero-review__count {
+  color: var(--text-muted-on-light);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hero-reviews--offwhite a.hero-review:hover {
+    background-color: hsl(var(--beige-95-2));
+    border-color: hsl(var(--neutral-4) / 0.18);
+  }
+}
+
+.hero-reviews--offwhite .hero-review:focus-visible {
+  outline: 2px solid hsl(var(--neutral-9));
+  outline-offset: 2px;
 }

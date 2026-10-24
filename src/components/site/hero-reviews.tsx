@@ -1,33 +1,36 @@
+"use client";
+
 import type { CSSProperties } from "react";
 import { fill } from "@/lib/messages";
 import {
   REVIEW_BRAND,
-  REVIEW_PROFILES,
   REVIEW_SCALE,
-  isReviewProfileUsable,
-  type ReviewProfile,
-  type ReviewSource,
+  getUsableReviewEntries,
+  hasUsableReviewUrl,
 } from "@/lib/reviews";
 import { useI18n } from "./i18n-provider";
 import "./hero-reviews.css";
 
 /**
- * BADGES D'AVIS DU HÉROS (Google + Trustpilot)
+ * BADGES D'AVIS CLIENTS (Google + Trustpilot)
  * ------------------------------------------------------------
- * Deux pastilles translucides, une par plateforme, placées entre la
- * ligne « Dès 300 MAD / jour · Sans carte de crédit » et les boutons.
+ * Deux pastilles côte à côte, une par plateforme :
  *
  * · Les NOTES, VOLUMES et URL vivent dans `src/lib/reviews.ts` — une
  *   seule source. Tant qu'une entrée y vaut `null`, son badge n'existe
  *   pas ; si les deux valent `null`, RIEN n'est rendu (aucune note
  *   inventée, aucun espace réservé).
+ * · Si l'URL publique n'est pas encore renseignée (`url: null`), la
+ *   pastille s'affiche sans lien externe cassé.
  * · Aucune image externe, aucun script tiers : les logos sont des SVG
  *   inline, les étoiles sont dessinées en CSS (remplissage partiel
  *   exact, y compris en RTL).
- * · Le libellé accessible reprend la note, le volume et l'action :
- *   « Note Google : 4,9 sur 5, 128 avis, voir les avis ».
  */
-export function HeroReviews() {
+export function HeroReviews({
+  variant = "dark",
+}: {
+  variant?: "dark" | "offwhite";
+} = {}) {
   const { t, locale } = useI18n();
   const copy = t.hero.reviews;
 
@@ -41,17 +44,16 @@ export function HeroReviews() {
     }).format(value);
   const formatCount = (value: number) => new Intl.NumberFormat(numberLocale).format(value);
 
-  const entries = (Object.keys(REVIEW_PROFILES) as ReviewSource[])
-    .map((source) => ({ source, profile: REVIEW_PROFILES[source] }))
-    .filter((entry): entry is { source: ReviewSource; profile: ReviewProfile } =>
-      isReviewProfileUsable(entry.profile),
-    );
+  const entries = getUsableReviewEntries();
 
   /* Les deux entrées absentes : la zone n'est pas rendue du tout. */
   if (entries.length === 0) return null;
 
+  const listClassName =
+    variant === "offwhite" ? "hero-reviews hero-reviews--offwhite" : "hero-reviews";
+
   return (
-    <ul className="hero-reviews" data-count={entries.length} aria-label={copy.label}>
+    <ul className={listClassName} data-count={entries.length} aria-label={copy.label}>
       {entries.map(({ source, profile }) => {
         const brand = REVIEW_BRAND[source];
         const ratingText = formatRating(profile.rating);
@@ -59,45 +61,65 @@ export function HeroReviews() {
           profile.count !== null && profile.count > 0
             ? fill(copy.count, { count: formatCount(profile.count) })
             : null;
+        const safeUrl = hasUsableReviewUrl(profile.url) ? profile.url.trim() : null;
 
-        /* Libellé accessible complet — la note, le volume, l'action. */
+        /* Libellé accessible complet — la note, le volume, et l'action si lien actif. */
         const ariaLabel = [
           fill(copy.ariaRating, { source: brand.name, rating: ratingText }),
           countText,
-          copy.ariaSee,
+          safeUrl ? copy.ariaSee : null,
         ]
           .filter(Boolean)
           .join(", ");
 
+        const style = { "--review-star": brand.star } as CSSProperties;
+
+        const badgeContent = (
+          <>
+            <span className="hero-review__head">
+              <span className="hero-review__logo" aria-hidden="true">
+                {source === "google" ? <GoogleGlyph /> : <TrustpilotGlyph />}
+              </span>
+              <span className="hero-review__name" lang="en" dir="ltr">
+                {brand.name}
+              </span>
+            </span>
+            <span className="hero-review__meta">
+              <Stars rating={profile.rating} />
+              {/* Note et barème restent d'un seul bloc, jamais coupés
+                  par la direction du document (RTL). */}
+              <bdi className="hero-review__rating" dir="ltr">
+                {ratingText}
+                <span className="hero-review__scale">/{REVIEW_SCALE}</span>
+              </bdi>
+              {countText && <span className="hero-review__count">{countText}</span>}
+            </span>
+          </>
+        );
+
         return (
           <li className="hero-reviews__item" key={source}>
-            <a
-              className="hero-review"
-              href={profile.url.trim()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={ariaLabel}
-              style={{ "--review-star": brand.star } as CSSProperties}
-            >
-              <span className="hero-review__head">
-                <span className="hero-review__logo" aria-hidden="true">
-                  {source === "google" ? <GoogleGlyph /> : <TrustpilotGlyph />}
-                </span>
-                <span className="hero-review__name" lang="en" dir="ltr">
-                  {brand.name}
-                </span>
-              </span>
-              <span className="hero-review__meta">
-                <Stars rating={profile.rating} />
-                {/* Note et barème restent d'un seul bloc, jamais coupés
-                    par la direction du document (RTL). */}
-                <bdi className="hero-review__rating" dir="ltr">
-                  {ratingText}
-                  <span className="hero-review__scale">/{REVIEW_SCALE}</span>
-                </bdi>
-                {countText && <span className="hero-review__count">{countText}</span>}
-              </span>
-            </a>
+            {safeUrl ? (
+              <a
+                className="hero-review"
+                href={safeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={ariaLabel}
+                style={style}
+              >
+                {badgeContent}
+              </a>
+            ) : (
+              <div
+                className="hero-review"
+                role="img"
+                aria-label={ariaLabel}
+                style={style}
+              >
+                {badgeContent}
+              </div>
+            )}
           </li>
         );
       })}
