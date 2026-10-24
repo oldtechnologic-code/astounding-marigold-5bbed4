@@ -473,19 +473,52 @@ export const en: Dictionary = {
       text: "From 300 MAD / day. Free cancellation up to 24 h.",
       aria: "Book a car without a credit card",
     },
-    cardContract: {
-      title: "100% digital contract",
-      text: "Zero paperwork. Sign from your phone in 2 minutes.",
-      badge: "Signed ✓",
-    },
     cardWhatsapp: {
       title: "Comfort and peace of mind",
       text: "WhatsApp assistance 7 days a week, at every stage of your rental.",
       aria: "Contact the agency on WhatsApp",
     },
-    cardPricing: {
-      title: "All-inclusive price, no surprises",
-      text: "The price shown is the final price, VAT included.",
+    livingContract: {
+      headerTitle: "Ahmed Red Cars · Contract",
+      headerNumber: "No. 0001",
+      articles: {
+        art1: {
+          code: "Art. 1",
+          title: "No credit card",
+          desc: "Free cancellation up to 24 h.",
+        },
+        art2: {
+          code: "Art. 2",
+          title: "Zero paperwork",
+          desc: "100\u202F% digital contract, signed on phone.",
+          showExample: "See an example",
+          hideExample: "Hide example",
+        },
+        art3: {
+          code: "Art. 3",
+          title: "Final price, VAT included",
+          desc: "From 300 MAD / day, no surprises.",
+        },
+        art4: {
+          code: "Art. 4",
+          title: "7/7 assistance",
+          desc: "WhatsApp reply at every step.",
+        },
+      },
+      footerSigned: "Signed electronically",
+      stampLine1: "Ahmed",
+      stampLine2: "Red Cars",
+      sample: {
+        title: "Sample contract",
+        fictionalBadge: "Sample data",
+        signedBadge: "Signed ✓",
+        fields: {
+          renter: { label: "Renter", value: "Sara Benali" },
+          vehicle: { label: "Vehicle", value: "Peugeot 208" },
+          dates: { label: "From / to", value: "Nov 12 – 15" },
+          total: { label: "Total incl. VAT", value: "900 MAD" },
+        },
+      },
     },
     brands: {
       label: "Available brands",

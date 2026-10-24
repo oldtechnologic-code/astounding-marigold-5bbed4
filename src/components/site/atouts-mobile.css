@@ -1,29 +1,57 @@
 /* ============================================================
-   ATOUTS — REFONTE MOBILE UNIQUEMENT (< 768 px)
+   ATOUTS — CONCEPT « CONTRAT VIVANT » (MOBILE UNIQUEMENT < 768 PX)
    ------------------------------------------------------------
    Feuille locale au composant AtoutsSection (sections.tsx).
-   · Desktop (>= 768 px) : strictement intact (les 4 cartes
-     mobiles y sont masquées, aucune règle desktop modifiée).
-   · Mobile (< 768 px) : grille 2x2 de cartes sombres avec
-     mini-visuels SVG animés une seule fois au défilement et
-     apparitions fluides (transform / opacity, easing doux).
+   · Desktop (>= 768 px) : strictement intact (le bloc mobile y est
+     masqué et aucune règle desktop n'est modifiée).
+   · Mobile (< 768 px) : fond blanc cassé chaud, feuille unique de
+     contrat (4 articles signés au fil du scroll, pied signé +
+     tampon bordeaux, et aperçu interactif dépliable sur l'Art. 2).
+   Toutes les couleurs passent par des canaux HSL définis dans :root.
    ============================================================ */
 
+:root {
+  --lc-section-bg: 40 37.5% 96.86%;
+  --lc-sheet-bg: 40 100% 98.82%;
+  --lc-sheet-border: 40.8 35.21% 86.08%;
+  --lc-sheet-shadow: 37.5 50% 15.69%;
+  --lc-muted: 41.89 23.77% 43.73%;
+  --lc-gold: 39.42 59.31% 45.29%;
+  --lc-desc: 42.86 8.05% 34.12%;
+  --lc-ink: 240 6.9% 11.37%;
+  --lc-stamp: 351.71 79.35% 30.39%;
+  --lc-sheet-radius: 1rem;
+  --lc-sample-radius: 0.75rem;
+  --lc-focus-radius: 0.5rem;
+  --lc-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
 @media (min-width: 768px) {
-  .atouts-section .atouts-mcard-wrap {
+  .atouts-section .lc-wrap {
     display: none;
   }
 }
 
 @media (max-width: 767.98px) {
-  /* Masque les 2 cartes-liens desktop sur mobile au profit de la grille 2x2. */
-  .atouts-section .atouts-grid > .atouts-reveal.atouts-reveal--desktop {
+  /* ----------------------------------------------------------
+     1 · FOND DE SECTION COMPACT & ÉLÉMENTS MASQUÉS SUR MOBILE
+     ---------------------------------------------------------- */
+  .atouts-section[data-surface="warm"] {
+    background-color: hsl(var(--lc-section-bg));
+    padding-block: 2.875rem;
+  }
+
+  .atouts-section .atouts-grid,
+  .atouts-section .arc-section-head__desc {
     display: none;
   }
 
-  /* ----------------------------------------------------------
-     1 · APPARITIONS EN-TÊTE & PHOTO (UNE SEULE FOIS AU SCROLL)
-     ---------------------------------------------------------- */
+  .atouts-section .arc-section-head {
+    margin-block-end: 1.25rem;
+  }
+
+  /* Neutralise le wrapper Reveal one-shot pour laisser le titre
+     rejouer proprement quand on quitte et revient sur la section. */
   .atouts-section .atouts-head-reveal.reveal,
   .atouts-section .atouts-head-reveal.reveal[data-visible="true"] {
     opacity: 1;
@@ -32,8 +60,8 @@
     will-change: auto;
   }
 
-  /* Titre : fondu + remontée 16 px + flou 6 px -> net (~600 ms). */
-  .atouts-section .atouts-head-reveal .arc-section-head__title {
+  /* Titre : fondu + remontée 16 px + flou 6 px -> net (600 ms). */
+  .atouts-section .arc-section-head__title {
     opacity: 0;
     transform: translate3d(0, 1rem, 0);
     filter: blur(6px);
@@ -43,267 +71,461 @@
       filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity, filter;
   }
-  .atouts-section .atouts-head-reveal[data-visible="true"] .arc-section-head__title {
+  .atouts-section[data-lc-title="true"] .arc-section-head__title {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     filter: blur(0px);
     will-change: auto;
   }
 
-  /* Sous-titre : fondu en cascade après le titre. */
-  .atouts-section .atouts-head-reveal .arc-section-head__desc {
-    opacity: 0;
-    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
-    will-change: opacity;
-  }
-  .atouts-section .atouts-head-reveal[data-visible="true"] .arc-section-head__desc {
-    opacity: 1;
-    will-change: auto;
-  }
-
-  /* Grande carte photo : fondu en cascade + photo scale 1.06 -> 1 (~900 ms). */
-  .atouts-section .atouts-reveal--photo.reveal {
-    opacity: 0;
-    transform: none;
-    transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
-    will-change: opacity;
-  }
-  .atouts-section .atouts-reveal--photo.reveal[data-visible="true"] {
-    opacity: 1;
-    transform: none;
-    will-change: auto;
-  }
-  .atouts-section .atouts-reveal--photo .atouts-card__img {
-    transform: scale(1.06);
-    transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 220ms;
-    will-change: transform;
-  }
-  .atouts-section .atouts-reveal--photo[data-visible="true"] .atouts-card__img {
-    transform: scale(1);
-    will-change: auto;
-  }
-
   /* ----------------------------------------------------------
-     2 · GRILLE 2x2 DE CARTES SOMBRES (MOBILE)
+     2 · FEUILLE DE CONTRAT UNIQUE
      ---------------------------------------------------------- */
-  .atouts-section .atouts-mcard-wrap {
-    display: flex;
-    flex-direction: column;
-    min-inline-size: 0;
+  .atouts-section .lc-wrap {
+    display: block;
+  }
+
+  .atouts-section .lc-sheet {
+    background-color: hsl(var(--lc-sheet-bg));
+    border: 1px solid hsl(var(--lc-sheet-border));
+    border-radius: var(--lc-sheet-radius);
+    box-shadow: 0 0.5rem 1.5rem hsl(var(--lc-sheet-shadow) / 0.06);
+    padding: 1.125rem;
     opacity: 0;
     transform: translate3d(0, 1.5rem, 0);
     transition:
-      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--mcard-delay, 0ms),
-      transform 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--mcard-delay, 0ms);
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity;
   }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] {
+  .atouts-section .lc-sheet[data-visible="true"] {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     will-change: auto;
   }
 
-  .atouts-section .atouts-mcard {
+  .atouts-section .lc-sheet__head {
     display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    block-size: 100%;
-    min-inline-size: 0;
-    gap: 0.875rem;
-    padding-block: clamp(1rem, 4.2vw, 1.25rem);
-    padding-inline: min(1.125rem, 3.8vw);
-    border: 1px solid hsl(var(--neutral-100) / 0.08);
-    border-radius: var(--atouts-radius, var(--radius-card));
-    background-color: var(--color-charcoal);
-    color: var(--text-strong-on-dark);
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-end: 0.625rem;
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: hsl(var(--lc-muted));
   }
 
-  .atouts-section .atouts-mcard__visual {
+  .atouts-section .lc-sheet__num {
+    font-family: var(--lc-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  [dir="rtl"] .atouts-section .lc-sheet__num {
+    font-family: var(--font-arabic);
+  }
+
+  /* ----------------------------------------------------------
+     3 · LES 4 ARTICLES COMPACTS + COCHE DORÉE 22 PX
+     ---------------------------------------------------------- */
+  .atouts-section .lc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .atouts-section .lc-item {
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
+  }
+
+  .atouts-section .lc-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 0.5rem;
+    inline-size: 100%;
+    padding-block: 0.5rem;
+    text-align: start;
+    opacity: 0;
+    transform: translate3d(0, 0.625rem, 0);
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--lc-row-delay, 0ms),
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1) var(--lc-row-delay, 0ms);
+    will-change: transform, opacity;
+  }
+  .atouts-section .lc-row[data-visible="true"] {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+
+  .atouts-section .lc-row--btn {
+    appearance: none;
+    margin: 0;
+    padding-inline: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .atouts-section .lc-row--btn:focus-visible {
+    outline: 2px solid hsl(var(--lc-gold));
+    outline-offset: 3px;
+    border-radius: var(--lc-focus-radius);
+  }
+
+  .atouts-section .lc-row__code {
+    align-self: start;
+    padding-block-start: 0.1875rem;
+    font-family: var(--lc-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: hsl(var(--lc-gold));
+    white-space: nowrap;
+  }
+  [dir="rtl"] .atouts-section .lc-row__code {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+  }
+
+  .atouts-section .lc-row__main {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .atouts-section .lc-row__title {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: hsl(var(--lc-ink));
+  }
+
+  .atouts-section .lc-row__desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin-block-start: 0.125rem;
+    font-family: var(--font-sans);
+    font-size: min(0.8125rem, 3.35vw);
+    font-weight: 400;
+    line-height: 1.28;
+    color: hsl(var(--lc-desc));
+    text-wrap: balance;
+  }
+  [dir="rtl"] .atouts-section .lc-row__desc {
+    line-height: 1.4;
+  }
+
+  .atouts-section .lc-row__action {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-block-start: 0.1875rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: hsl(var(--lc-gold));
+  }
+
+  .atouts-section .lc-row__chevron {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    flex-shrink: 0;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .atouts-section .lc-row--btn[aria-expanded="true"] .lc-row__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Coche dorée dans un cercle de 22 px (~500 ms : cercle puis check). */
+  .atouts-section .lc-check {
+    display: block;
+    inline-size: 1.375rem;
+    block-size: 1.375rem;
+    flex-shrink: 0;
+    overflow: visible;
+  }
+  .atouts-section .lc-check__circle,
+  .atouts-section .lc-check__tick {
+    stroke: hsl(var(--lc-gold));
+    stroke-dasharray: 104;
+    stroke-dashoffset: 104;
+  }
+  .atouts-section .lc-row[data-visible="true"] .lc-check__circle {
+    animation: lc-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--lc-row-delay, 0ms) + 120ms) 1 forwards;
+  }
+  .atouts-section .lc-row[data-visible="true"] .lc-check__tick {
+    animation: lc-draw 220ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--lc-row-delay, 0ms) + 380ms) 1 forwards;
+  }
+
+  /* ----------------------------------------------------------
+     4 · APERÇU INTERACTIF SOUS L'ART. 2 (0FR -> 1FR, ~450 MS)
+     ---------------------------------------------------------- */
+  .atouts-section .lc-preview {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 450ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .atouts-section .lc-preview[data-open="true"] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .atouts-section .lc-preview__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .atouts-section .lc-preview__pad {
+    padding-block-start: 0.25rem;
+    padding-block-end: 0.75rem;
+    padding-inline: 0.25rem;
+  }
+
+  .atouts-section .lc-sample {
+    background-color: hsl(var(--lc-sheet-bg));
+    border: 1px solid hsl(var(--lc-sheet-border));
+    border-radius: var(--lc-sample-radius);
+    box-shadow: 0 0.25rem 0.75rem hsl(var(--lc-sheet-shadow) / 0.05);
+    padding: 0.875rem;
+    transform: rotate(-1deg);
+  }
+
+  .atouts-section .lc-sample__head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 0.375rem;
-    min-block-size: 2.5rem;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
   }
 
-  .atouts-section .atouts-mcard__body {
+  .atouts-section .lc-sample__title {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: hsl(var(--lc-muted));
+  }
+
+  .atouts-section .lc-sample__fictional {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.125rem;
+    padding-inline: 0.4375rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid hsl(var(--lc-sheet-border));
+    background-color: hsl(var(--lc-section-bg));
+    font-family: var(--font-sans);
+    font-size: 0.625rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: hsl(var(--lc-muted));
+    white-space: nowrap;
+  }
+
+  .atouts-section .lc-sample__fields {
+    margin: 0;
+    padding: 0;
+  }
+
+  .atouts-section .lc-sample__field {
     display: flex;
-    flex: 1 1 auto;
-    flex-direction: column;
-    gap: 0.375rem;
-    min-inline-size: 0;
-    text-align: start;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.625rem;
+    padding-block: 0.375rem;
+    border-block-end: 1px solid hsl(var(--lc-sheet-border));
   }
 
-  .atouts-section .atouts-mcard__title {
+  .atouts-section .lc-sample__label {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: min(1.25rem, 5.1vw);
-    font-weight: var(--title-weight, 500);
-    line-height: 1.08;
-    letter-spacing: 0;
-    color: var(--text-strong-on-dark);
-    text-wrap: normal;
-    overflow-wrap: break-word;
-  }
-  [dir="rtl"] .atouts-section .atouts-mcard__title {
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 400;
     line-height: 1.25;
-    font-weight: 700;
-  }
-
-  .atouts-section .atouts-mcard__text {
-    margin: 0;
-    font-size: min(var(--fs-14), 4.3vw);
-    line-height: 1.45;
-    color: color-mix(in srgb, var(--text-strong-on-dark) 72%, transparent);
-    overflow-wrap: break-word;
-  }
-  [dir="rtl"] .atouts-section .atouts-mcard__text {
-    line-height: 1.55;
-  }
-
-  /* ----------------------------------------------------------
-     3 · MINI-VISUELS SVG ANIMÉS (TRAIT FIN OR ~1,5 PX)
-     ---------------------------------------------------------- */
-  .atouts-section .atouts-mvis {
-    display: block;
+    color: hsl(var(--lc-muted));
     flex-shrink: 0;
-    overflow: visible;
-    color: var(--btn-gold-from);
-  }
-  .atouts-section .atouts-mvis--icon {
-    inline-size: 2.25rem;
-    block-size: 2.25rem;
-  }
-  .atouts-section .atouts-mvis--sheet {
-    inline-size: 2.25rem;
-    block-size: 2.5rem;
-  }
-  .atouts-section .atouts-mvis--tag {
-    inline-size: 2.625rem;
-    block-size: 2.25rem;
   }
 
-  /* Traits génériques pilotés par pathLength="100" */
-  .atouts-section .atouts-mvis__draw {
+  .atouts-section .lc-sample__value {
+    margin: 0;
+    display: inline-grid;
+    justify-items: end;
+    text-align: end;
+    min-inline-size: 0;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25;
+    color: hsl(var(--lc-ink));
+  }
+
+  .atouts-section .lc-sample__ghost {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .atouts-section .lc-sample__typed {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .atouts-section .lc-sample__caret {
+    display: inline-block;
+    inline-size: 1.5px;
+    block-size: 0.85em;
+    margin-inline-start: 0.125rem;
+    background-color: hsl(var(--lc-gold));
+  }
+
+  .atouts-section .lc-sample__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding-block-start: 0.5rem;
+  }
+
+  .atouts-section .lc-sample__sig {
+    display: block;
+    inline-size: 5.5rem;
+    block-size: 1.875rem;
+    overflow: visible;
+  }
+
+  .atouts-section .lc-sample__sig-path {
+    stroke: hsl(var(--lc-gold));
     stroke-dasharray: 104;
     stroke-dashoffset: 104;
   }
-
-  /* Carte 1 — Carte bancaire barrée */
-  .atouts-section .atouts-mvis__card-outline {
-    stroke: var(--btn-gold-from);
-  }
-  .atouts-section .atouts-mvis__card-detail {
-    stroke: color-mix(in srgb, var(--btn-gold-from) 62%, transparent);
-  }
-  .atouts-section .atouts-mvis__card-slash {
-    stroke: var(--color-gold-lift);
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__card-outline {
-    animation: atouts-stroke-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 80ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__card-detail {
-    animation: atouts-stroke-draw 400ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 280ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__card-slash {
-    animation: atouts-stroke-draw 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 480ms) 1 forwards;
+  .atouts-section .lc-sample[data-stage="sign"] .lc-sample__sig-path,
+  .atouts-section .lc-sample[data-stage="done"] .lc-sample__sig-path {
+    animation: lc-draw 480ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
 
-  /* Carte 2 — Contrat 100 % numérique (~2,2 s au total, une seule fois) :
-     feuille (0 -> 0,40 s) -> 3 lignes (0,32 -> 1,12 s) ->
-     signature dorée d'un trait (1,10 -> 1,72 s) -> pastille « Signé ✓ » (1,72 -> 2,20 s). */
-  .atouts-section .atouts-mvis__sheet {
-    stroke: color-mix(in srgb, var(--btn-gold-from) 58%, hsl(var(--neutral-100) / 0.32));
-  }
-  .atouts-section .atouts-mvis__line {
-    stroke: hsl(var(--neutral-100) / 0.54);
-  }
-  .atouts-section .atouts-mvis__sig {
-    stroke: var(--btn-gold-from);
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__sheet {
-    animation: atouts-stroke-draw 400ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 0ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__line--1 {
-    animation: atouts-stroke-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 320ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__line--2 {
-    animation: atouts-stroke-draw 300ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 580ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__line--3 {
-    animation: atouts-stroke-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 840ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__sig {
-    animation: atouts-stroke-draw 620ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 1100ms) 1 forwards;
-  }
-
-  .atouts-section .atouts-mcard__badge {
+  .atouts-section .lc-sample__signed {
     display: inline-flex;
     align-items: center;
     padding-block: 0.1875rem;
     padding-inline: 0.5rem;
     border-radius: var(--radius-pill);
-    border: 1px solid color-mix(in srgb, var(--btn-gold-from) 46%, transparent);
-    background-color: color-mix(in srgb, var(--btn-gold-from) 14%, transparent);
-    color: var(--color-gold-lift);
+    border: 1px solid hsl(var(--lc-gold) / 0.45);
+    background-color: hsl(var(--lc-gold) / 0.12);
     font-family: var(--font-sans);
     font-size: 0.6875rem;
     font-weight: 600;
     line-height: 1.2;
-    letter-spacing: 0.01em;
+    color: hsl(var(--lc-gold));
     white-space: nowrap;
     opacity: 0;
     transform: scale(0.86);
   }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mcard__badge {
-    animation: atouts-badge-pop 480ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 1720ms) 1 forwards;
+  .atouts-section .lc-sample[data-stage="done"] .lc-sample__signed {
+    animation: lc-badge-pop 330ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
 
-  /* Carte 3 — Bouclier */
-  .atouts-section .atouts-mvis__shield {
-    stroke: var(--btn-gold-from);
-  }
-  .atouts-section .atouts-mvis__shield-check {
-    stroke: var(--color-gold-lift);
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__shield {
-    animation: atouts-stroke-draw 580ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 80ms) 1 forwards;
-  }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__shield-check {
-    animation: atouts-stroke-draw 400ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 460ms) 1 forwards;
+  /* ----------------------------------------------------------
+     5 · PIED DE FEUILLE (SIGNATURE DORÉE ~1,6 S + TAMPON -8°)
+     ---------------------------------------------------------- */
+  .atouts-section .lc-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-block-start: 0.6875rem;
   }
 
-  /* Carte 4 — Étiquette de prix « TTC » */
-  .atouts-section .atouts-mvis__tag-body {
-    stroke: var(--btn-gold-from);
+  .atouts-section .lc-footer__sig-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-inline-size: 0;
   }
-  .atouts-section .atouts-mvis__tag-hole {
-    stroke: color-mix(in srgb, var(--btn-gold-from) 75%, transparent);
+
+  .atouts-section .lc-footer__sig {
+    display: block;
+    inline-size: 6.875rem;
+    block-size: 2.75rem;
+    overflow: visible;
   }
-  .atouts-section .atouts-mvis__ttc {
-    fill: var(--color-gold-lift);
-    stroke: none;
-    font-family: var(--font-heading);
-    font-size: 0.5625rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
+
+  .atouts-section .lc-footer__sig-path {
+    stroke: hsl(var(--lc-gold));
+    stroke-dasharray: 104;
+    stroke-dashoffset: 104;
+  }
+  .atouts-section .lc-footer[data-visible="true"] .lc-footer__sig-path {
+    animation: lc-draw 1600ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+  }
+
+  .atouts-section .lc-footer__caption {
+    margin-block-start: 0.125rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: hsl(var(--lc-muted));
+  }
+
+  /* Tampon rond bordeaux 56 px, bordure 1.5 px, rotation -8°. */
+  .atouts-section .lc-stamp {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: 50%;
+    border: 1.5px solid hsl(var(--lc-stamp));
+    color: hsl(var(--lc-stamp));
+    text-align: center;
+    direction: ltr;
     opacity: 0;
-    transform: translateY(2px);
+    transform: scale(1.4) rotate(2deg);
   }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__tag-body {
-    animation: atouts-stroke-draw 560ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 80ms) 1 forwards;
+  .atouts-section .lc-stamp::before {
+    content: "";
+    position: absolute;
+    inset: 0.1875rem;
+    border-radius: 50%;
+    border: 1px dashed hsl(var(--lc-stamp) / 0.36);
+    pointer-events: none;
   }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__tag-hole {
-    animation: atouts-stroke-draw 260ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 380ms) 1 forwards;
+  .atouts-section .lc-footer[data-visible="true"] .lc-stamp {
+    animation: lc-stamp-press 350ms cubic-bezier(0.22, 1, 0.36, 1) 1520ms 1 forwards;
   }
-  .atouts-section .atouts-mcard-wrap[data-visible="true"] .atouts-mvis__ttc {
-    animation: atouts-ttc-in 380ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--mcard-delay, 0ms) + 500ms) 1 forwards;
+
+  .atouts-section .lc-stamp__line {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 0.53125rem;
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 }
 
-@keyframes atouts-stroke-draw {
+@keyframes lc-draw {
   from {
     stroke-dashoffset: 104;
   }
@@ -312,14 +534,29 @@
   }
 }
 
-@keyframes atouts-badge-pop {
+@keyframes lc-stamp-press {
+  0% {
+    opacity: 0;
+    transform: scale(1.4) rotate(2deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.97) rotate(-8.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes lc-badge-pop {
   0% {
     opacity: 0;
     transform: scale(0.86);
   }
   65% {
     opacity: 1;
-    transform: scale(1.04);
+    transform: scale(1.05);
   }
   100% {
     opacity: 1;
@@ -327,55 +564,73 @@
   }
 }
 
-@keyframes atouts-ttc-in {
-  from {
-    opacity: 0;
-    transform: translateY(2px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Accessibilité : mouvement réduit et absence de script -> tout est
-   immédiatement visible dans son état final, sans aucune animation. */
+/* prefers-reduced-motion : pas de mouvement, fondu simple 400 ms sur la
+   section et coches/signature/tampon affichés directement ; aperçu Art. 2
+   sans mouvement avec fondu 300 ms et champs/signature/pastille directs. */
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
-  .atouts-section .atouts-head-reveal .arc-section-head__title,
-  .atouts-section .atouts-head-reveal .arc-section-head__desc,
-  .atouts-section .atouts-reveal--photo.reveal,
-  .atouts-section .atouts-reveal--photo .atouts-card__img,
-  .atouts-section .atouts-mcard-wrap,
-  .atouts-section .atouts-mcard__badge,
-  .atouts-section .atouts-mvis__ttc {
-    opacity: 1 !important;
+  .atouts-section .arc-section-head__title,
+  .atouts-section .lc-sheet,
+  .atouts-section .lc-row {
     transform: none !important;
     filter: none !important;
-    transition: none !important;
-    animation: none !important;
+    transition: opacity 400ms ease !important;
     will-change: auto !important;
   }
-  .atouts-section .atouts-mvis__draw {
+
+  .atouts-section .lc-check__circle,
+  .atouts-section .lc-check__tick,
+  .atouts-section .lc-footer__sig-path,
+  .atouts-section .lc-sample__sig-path {
     stroke-dashoffset: 0 !important;
     animation: none !important;
+  }
+
+  .atouts-section .lc-stamp {
+    animation: none !important;
+    transform: rotate(-8deg) !important;
+    opacity: 0;
+    transition: opacity 400ms ease !important;
+  }
+  .atouts-section .lc-footer[data-visible="true"] .lc-stamp {
+    opacity: 1;
+  }
+
+  .atouts-section .lc-row__chevron {
+    transition: none !important;
+  }
+
+  .atouts-section .lc-preview {
+    transition: opacity 300ms ease !important;
+  }
+
+  .atouts-section .lc-sample__signed {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .atouts-section .lc-sample__caret {
+    display: none !important;
   }
 }
 
 @media (max-width: 767.98px) and (scripting: none) {
-  .atouts-section .atouts-head-reveal .arc-section-head__title,
-  .atouts-section .atouts-head-reveal .arc-section-head__desc,
-  .atouts-section .atouts-reveal--photo.reveal,
-  .atouts-section .atouts-reveal--photo .atouts-card__img,
-  .atouts-section .atouts-mcard-wrap,
-  .atouts-section .atouts-mcard__badge,
-  .atouts-section .atouts-mvis__ttc {
+  .atouts-section .arc-section-head__title,
+  .atouts-section .lc-sheet,
+  .atouts-section .lc-row,
+  .atouts-section .lc-stamp {
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
     transition: none !important;
     animation: none !important;
   }
-  .atouts-section .atouts-mvis__draw {
+  .atouts-section .lc-stamp {
+    transform: rotate(-8deg) !important;
+  }
+  .atouts-section .lc-check__circle,
+  .atouts-section .lc-check__tick,
+  .atouts-section .lc-footer__sig-path {
     stroke-dashoffset: 0 !important;
     animation: none !important;
   }

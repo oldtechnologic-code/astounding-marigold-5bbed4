@@ -500,9 +500,37 @@ export interface Dictionary {
     subtitle: string;
     cardFleet: { text: string; aria: string; imgAlt: string };
     cardBooking: { title: string; text: string; aria: string };
-    cardContract: { title: string; text: string; badge: string };
     cardWhatsapp: { title: string; text: string; aria: string };
-    cardPricing: { title: string; text: string };
+    livingContract: {
+      headerTitle: string;
+      headerNumber: string;
+      articles: {
+        art1: { code: string; title: string; desc: string };
+        art2: {
+          code: string;
+          title: string;
+          desc: string;
+          showExample: string;
+          hideExample: string;
+        };
+        art3: { code: string; title: string; desc: string };
+        art4: { code: string; title: string; desc: string };
+      };
+      footerSigned: string;
+      stampLine1: string;
+      stampLine2: string;
+      sample: {
+        title: string;
+        fictionalBadge: string;
+        signedBadge: string;
+        fields: {
+          renter: { label: string; value: string };
+          vehicle: { label: string; value: string };
+          dates: { label: string; value: string };
+          total: { label: string; value: string };
+        };
+      };
+    };
     brands: { label: string; note: string };
   };
   /**
@@ -1554,19 +1582,52 @@ export const fr: Dictionary = {
       text: "Dès 300 MAD / jour. Annulation gratuite jusqu'à 24 h.",
       aria: "Réserver une voiture sans carte de crédit",
     },
-    cardContract: {
-      title: "Contrat 100 % numérique",
-      text: "Zéro paperasse. Signez depuis votre téléphone en 2 minutes.",
-      badge: "Signé ✓",
-    },
     cardWhatsapp: {
       title: "Confort et tranquillité",
       text: "Assistance WhatsApp 7j/7, à chaque étape de votre location.",
       aria: "Contacter l'agence sur WhatsApp",
     },
-    cardPricing: {
-      title: "Prix TTC, sans surprise",
-      text: "Le prix affiché est le prix final, TVA incluse.",
+    livingContract: {
+      headerTitle: "Ahmed Red Cars · Contrat",
+      headerNumber: "N° 0001",
+      articles: {
+        art1: {
+          code: "Art. 1",
+          title: "Sans carte de crédit",
+          desc: "Annulation gratuite jusqu'à 24 h.",
+        },
+        art2: {
+          code: "Art. 2",
+          title: "Zéro paperasse",
+          desc: "Contrat 100\u202F% numérique, signé sur téléphone.",
+          showExample: "Voir un exemple",
+          hideExample: "Masquer l'exemple",
+        },
+        art3: {
+          code: "Art. 3",
+          title: "Prix final, TVA incluse",
+          desc: "Dès 300 MAD / jour, sans surprise.",
+        },
+        art4: {
+          code: "Art. 4",
+          title: "Assistance 7j/7",
+          desc: "Réponse WhatsApp à chaque étape.",
+        },
+      },
+      footerSigned: "Signé électroniquement",
+      stampLine1: "Ahmed",
+      stampLine2: "Red Cars",
+      sample: {
+        title: "Exemple de contrat",
+        fictionalBadge: "Données fictives",
+        signedBadge: "Signé ✓",
+        fields: {
+          renter: { label: "Locataire", value: "Sara Benali" },
+          vehicle: { label: "Véhicule", value: "Peugeot 208" },
+          dates: { label: "Du / au", value: "12 au 15 nov." },
+          total: { label: "Total TTC", value: "900 MAD" },
+        },
+      },
     },
     brands: {
       label: "Marques disponibles",
@@ -2707,19 +2768,52 @@ export const ar: Dictionary = {
       text: "ابتداءً من 300 درهم لليوم، مع إلغاء مجاني حتى 24 ساعة.",
       aria: "احجز سيارة بدون بطاقة ائتمان",
     },
-    cardContract: {
-      title: "عقد رقمي 100%",
-      text: "بدون أوراق. وقّع من هاتفك في دقيقتين.",
-      badge: "موقَّع ✓",
-    },
     cardWhatsapp: {
       title: "راحة وطمأنينة",
       text: "مساعدة عبر واتساب 7/7 في كل مرحلة من الكراء.",
       aria: "تواصل مع الوكالة عبر واتساب",
     },
-    cardPricing: {
-      title: "سعر شامل الضريبة، بلا مفاجآت",
-      text: "السعر المعروض هو السعر النهائي، شامل الضريبة.",
+    livingContract: {
+      headerTitle: "Ahmed Red Cars · عقد",
+      headerNumber: "رقم 0001",
+      articles: {
+        art1: {
+          code: "بند 1",
+          title: "بدون بطاقة ائتمان",
+          desc: "إلغاء مجاني حتى 24 ساعة.",
+        },
+        art2: {
+          code: "بند 2",
+          title: "صفر أوراق",
+          desc: "عقد رقمي 100\u202F%، يُوقَّع من الهاتف.",
+          showExample: "عرض نموذج",
+          hideExample: "إخفاء النموذج",
+        },
+        art3: {
+          code: "بند 3",
+          title: "سعر نهائي شامل الضريبة",
+          desc: "ابتداءً من 300 درهم/اليوم، بلا مفاجآت.",
+        },
+        art4: {
+          code: "بند 4",
+          title: "مساعدة 7/7",
+          desc: "رد عبر واتساب في كل خطوة.",
+        },
+      },
+      footerSigned: "موقَّع إلكترونيًا",
+      stampLine1: "Ahmed",
+      stampLine2: "Red Cars",
+      sample: {
+        title: "نموذج عقد",
+        fictionalBadge: "بيانات افتراضية",
+        signedBadge: "موقَّع ✓",
+        fields: {
+          renter: { label: "المستأجر", value: "سارة بنعلي" },
+          vehicle: { label: "السيارة", value: "Peugeot 208" },
+          dates: { label: "من / إلى", value: "12 إلى 15 نونبر" },
+          total: { label: "المجموع شامل الضريبة", value: "900 درهم" },
+        },
+      },
     },
     brands: {
       label: "العلامات المتوفرة",
