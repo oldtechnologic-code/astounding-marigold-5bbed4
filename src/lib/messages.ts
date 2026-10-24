@@ -177,7 +177,7 @@ export interface Dictionary {
      *  Chaque carte mène au CATALOGUE filtré sur sa catégorie. */
     journeyCards: {
       family: { title: string; text: string };
-      elegance: { title: string; text: string };
+      elegance: { title: string; text: string; desktopText?: string };
       sensations: { title: string; text: string };
     };
     /** Bouton doré « Voir les véhicules » → défilement vers #showroom. */
@@ -1249,7 +1249,11 @@ export const fr: Dictionary = {
     journeyPickerSubtitle: "Famille, affaires ou plaisir : choisissez la voiture qui correspond à votre route.",
     journeyCards: {
       family: { title: "En famille", text: "SUV spacieux et confortables pour les longs trajets." },
-      elegance: { title: "Élégance", text: "Berline raffinée pour vos déplacements professionnels." },
+      elegance: {
+        title: "Élégance",
+        text: "Une allure raffinée pour vos déplacements professionnels.",
+        desktopText: "Berline raffinée pour vos déplacements professionnels.",
+      },
       sensations: { title: "Sensations", text: "Performance et caractère au volant." },
     },
     journeyCta: "Voir les véhicules",
@@ -2453,7 +2457,11 @@ export const ar: Dictionary = {
     journeyPickerSubtitle: "عائلة، عمل أو متعة: اختاروا السيارة التي تناسب طريقكم.",
     journeyCards: {
       family: { title: "مع العائلة", text: "سيارات SUV فسيحة ومريحة للرحلات الطويلة." },
-      elegance: { title: "أناقة", text: "سيدان راقية لتنقلاتكم المهنية." },
+      elegance: {
+        title: "أناقة",
+        text: "إطلالة راقية لتنقلاتكم المهنية.",
+        desktopText: "سيدان راقية لتنقلاتكم المهنية.",
+      },
       sensations: { title: "إحساس", text: "أداء وطابع خاص خلف المقود." },
     },
     journeyCta: "عرض السيارات",

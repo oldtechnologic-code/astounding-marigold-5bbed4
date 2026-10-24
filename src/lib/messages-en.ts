@@ -142,7 +142,11 @@ export const en: Dictionary = {
     journeyPickerSubtitle: "Family, business or pleasure: pick the car that matches your road.",
     journeyCards: {
       family: { title: "With family", text: "Spacious, comfortable SUVs for long drives." },
-      elegance: { title: "Elegance", text: "A refined saloon for your business trips." },
+      elegance: {
+        title: "Elegance",
+        text: "A refined presence for your business trips.",
+        desktopText: "A refined saloon for your business trips.",
+      },
       sensations: { title: "Thrills", text: "Performance and character behind the wheel." },
     },
     journeyCta: "See the vehicles",
