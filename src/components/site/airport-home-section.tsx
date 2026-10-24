@@ -205,6 +205,20 @@ export function AirportHomeSection({
 
   const safeActive = activeIndex < slidesCount ? activeIndex : 0;
   const safeExiting = exitingIndex !== null && exitingIndex < slidesCount ? exitingIndex : null;
+  const isMeetingActive = safeActive === 0;
+  const isMeetingExiting = safeExiting === 0;
+  const meetingPhase: "idle" | "enter" | "exit" | "hidden" = isMeetingActive
+    ? hasAnimated
+      ? "enter"
+      : "idle"
+    : isMeetingExiting
+      ? "exit"
+      : "hidden";
+  const meetingKey = isMeetingActive
+    ? `meeting-active-${transitionTick}`
+    : isMeetingExiting
+      ? `meeting-exit-${transitionTick}`
+      : "meeting-hidden";
 
   return (
     <section className="airport-home home-airport" data-surface="light" aria-labelledby="airport-home-title">
@@ -291,10 +305,26 @@ export function AirportHomeSection({
               })}
             </div>
 
+            {/* Texte principal sans numéro (mobile < 768 px) : centré au milieu
+                de la photo, s'efface en fondu vers les étapes 01 → 02 → 03 en bas. */}
+            <div
+              className="airport-shot__center"
+              data-active={isMeetingActive ? "true" : "false"}
+              aria-live={userInteracted && isMeetingActive ? "polite" : "off"}
+            >
+              <p
+                key={meetingKey}
+                className={`airport-rotator__meeting airport-rotator__meeting--${meetingPhase}`}
+                aria-hidden={meetingPhase === "hidden" || meetingPhase === "exit" ? true : undefined}
+              >
+                {copy.meeting}
+              </p>
+            </div>
+
             {/* Légende :
                 · Desktop (≥ 768 px) : phrase d'accueil statique d'origine.
-                · Mobile (< 768 px) : 4 traits immobiles + bloc fixe (3 lignes)
-                  remonté dans le tiers bas de la photo. */}
+                · Mobile (< 768 px) : 4 traits immobiles + étapes 01 → 02 → 03
+                  ancrées en bas à gauche (~28 px). */}
             <div className="airport-shot__caption">
               <p className="airport-shot__meeting airport-shot__meeting--desktop">{copy.meeting}</p>
 
@@ -319,20 +349,22 @@ export function AirportHomeSection({
 
                 <div
                   className="airport-rotator__viewport"
-                  aria-live={userInteracted ? "polite" : "off"}
+                  aria-live={userInteracted && !isMeetingActive ? "polite" : "off"}
                 >
-                  {safeExiting !== null ? (
+                  {safeExiting !== null && slides[safeExiting].kind === "step" ? (
                     <RotatorSlideView
                       key={`exit-${safeExiting}-${transitionTick}`}
                       slide={slides[safeExiting]}
                       phase="exit"
                     />
                   ) : null}
-                  <RotatorSlideView
-                    key={`active-${safeActive}-${transitionTick}`}
-                    slide={slides[safeActive]}
-                    phase={hasAnimated ? "enter" : "idle"}
-                  />
+                  {slides[safeActive].kind === "step" ? (
+                    <RotatorSlideView
+                      key={`active-${safeActive}-${transitionTick}`}
+                      slide={slides[safeActive]}
+                      phase={hasAnimated ? "enter" : "idle"}
+                    />
+                  ) : null}
                 </div>
               </div>
             </div>
