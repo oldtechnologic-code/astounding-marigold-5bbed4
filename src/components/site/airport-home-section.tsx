@@ -1,6 +1,14 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -10,10 +18,15 @@ import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { localizedPath } from "@/lib/i18n-routing";
 import "./airport-arrival.css";
+import "./airport-home-mobile.css";
 
 const ROTATION_INTERVAL_MS = 3500;
+const MANUAL_PAUSE_MS = 8000;
 const TEXT_TRANSITION_CLEANUP_MS = 560;
 const PHOTO_TRANSITION_CLEANUP_MS = 620;
+const MEETING_MIN_FS_PX = 22;
+const MEETING_MAX_LINES = 4;
+const MEETING_LINE_HEIGHT = 1.2;
 
 /** Photos 1200 × 1500 (4/5) attendues dans /public/images/aeroports. */
 const TILE_PHOTO: Record<AirportId, string> = {
@@ -24,6 +37,21 @@ const TILE_PHOTO: Record<AirportId, string> = {
 type RotatorSlide =
   | { kind: "meeting"; text: string; ariaLabel: string }
   | { kind: "step"; num: string; text: string; ariaLabel: string };
+
+/** Empêche toute coupure à l'intérieur de « rendez-vous » (U+2011 + nowrap). */
+function renderNonBreakingMeeting(text: string): ReactNode {
+  if (!/rendez-vous/i.test(text)) return text;
+  const parts = text.split(/(rendez-vous)/gi);
+  return parts.map((part, idx) =>
+    /^rendez-vous$/i.test(part) ? (
+      <span key={idx} className="airport-rotator__nowrap">
+        {part.replace("-", "\u2011")}
+      </span>
+    ) : (
+      part
+    ),
+  );
+}
 
 function RotatorSlideView({
   slide,
@@ -38,7 +66,7 @@ function RotatorSlideView({
       aria-hidden={phase === "exit" ? true : undefined}
     >
       {slide.kind === "meeting" ? (
-        <p className="airport-rotator__meeting">{slide.text}</p>
+        <p className="airport-rotator__meeting">{renderNonBreakingMeeting(slide.text)}</p>
       ) : (
         <p className="airport-rotator__step">
           <span className="airport-rotator__num" dir="ltr" aria-hidden="true">
@@ -55,11 +83,11 @@ function RotatorSlideView({
  * ARRIVÉE AÉROPORT — UN SEUL GRAND VISUEL (surface `light`).
  * ------------------------------------------------------------
  * · Desktop (≥ 768 px) : visuel inchangé, étapes horizontales sous la photo
- *   et bouton primaire doré.
- * · Mobile (< 768 px) : deux photos empilées et préchargées (fondu enchaîné
- *   600 ms + léger zoom / glissement), contrôle segmenté en verre avec
- *   pastille ivoire glissante, bloc de texte fixe (3 lignes, 20–22 px) placé
- *   dans le tiers bas de la photo et pilule noire pleine largeur.
+ *   et bouton primaire existant.
+ * · Mobile (< 768 px) : cadrage constant par aéroport (sujet dans le tiers
+ *   haut), luminosité constante avec scrim local sur la légende uniquement,
+ *   4 barres interactives (`role="tablist"`, pause 8 s), carte cliquable vers
+ *   le parcours d'arrivée et bouton noir profond à flèche dorée.
  */
 export function AirportHomeSection({
   hasPhoto,
@@ -71,6 +99,7 @@ export function AirportHomeSection({
   const { locale } = useI18n();
   const copy = airportTranslations[locale];
   const path = localizedPath("/aeroport", locale);
+  const isRtl = locale === "ar";
 
   const [selected, setSelected] = useState<AirportId>(AIRPORTS[0].id);
   const [prevAirport, setPrevAirport] = useState<AirportId | null>(null);
@@ -80,10 +109,11 @@ export function AirportHomeSection({
   const photoCleanupRef = useRef<number | null>(null);
 
   const slides: RotatorSlide[] = [
-    { kind: "meeting", text: copy.meeting, ariaLabel: copy.meeting },
+    { kind: "meeting", text: copy.meeting, ariaLabel: copy.home.phaseLabels[0] },
     ...copy.home.steps.map((step, index): RotatorSlide => {
       const num = String(index + 1).padStart(2, "0");
-      return { kind: "step", num, text: step, ariaLabel: `${num} — ${step}` };
+      const phaseLabel = copy.home.phaseLabels[(index + 1) as 1 | 2 | 3];
+      return { kind: "step", num, text: step, ariaLabel: phaseLabel };
     }),
   ];
   const slidesCount = slides.length;
@@ -93,20 +123,32 @@ export function AirportHomeSection({
   const [hasAnimated, setHasAnimated] = useState(false);
   const [transitionTick, setTransitionTick] = useState(0);
   const [timerEpoch, setTimerEpoch] = useState(0);
+  const [isPausedByUser, setIsPausedByUser] = useState(false);
   const [userInteracted, setUserInteracted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   const activeRef = useRef(0);
+  const isMobileRef = useRef(false);
+  const reducedMotionRef = useRef(false);
   const cleanupTimerRef = useRef<number | null>(null);
+  const pauseTimerRef = useRef<number | null>(null);
+  const centerRef = useRef<HTMLDivElement>(null);
+  const barRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
     const mqMobile = window.matchMedia("(max-width: 767.98px)");
     const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const syncMobile = () => setIsMobile(mqMobile.matches);
-    const syncMotion = () => setReducedMotion(mqMotion.matches);
+    const syncMobile = () => {
+      isMobileRef.current = mqMobile.matches;
+      setIsMobile(mqMobile.matches);
+    };
+    const syncMotion = () => {
+      reducedMotionRef.current = mqMotion.matches;
+      setReducedMotion(mqMotion.matches);
+    };
 
     syncMobile();
     syncMotion();
@@ -126,8 +168,59 @@ export function AirportHomeSection({
       if (photoCleanupRef.current !== null) {
         window.clearTimeout(photoCleanupRef.current);
       }
+      if (pauseTimerRef.current !== null) {
+        window.clearTimeout(pauseTimerRef.current);
+      }
     };
   }, []);
+
+  /* Garde la légende mobile sur 4 lignes maximum (en réduisant jusqu'à 22 px
+     minimum si une langue dépasse 4 lignes à la largeur courante). */
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const centerEl = centerRef.current;
+    if (!centerEl) return;
+
+    const fitCaption = () => {
+      if (!window.matchMedia("(max-width: 767.98px)").matches) {
+        centerEl.style.removeProperty("--meeting-fit-fs");
+        return;
+      }
+      const pEl = centerEl.querySelector<HTMLElement>(".airport-rotator__meeting");
+      if (!pEl) return;
+
+      centerEl.style.removeProperty("--meeting-fit-fs");
+      const baseFs = parseFloat(window.getComputedStyle(pEl).fontSize);
+      if (!Number.isFinite(baseFs) || baseFs <= MEETING_MIN_FS_PX) return;
+
+      const maxHeightFor = (fs: number) => Math.ceil(MEETING_MAX_LINES * fs * MEETING_LINE_HEIGHT + 2);
+      if (pEl.scrollHeight <= maxHeightFor(baseFs)) return;
+
+      let fs = Math.floor(baseFs * 2) / 2;
+      while (fs > MEETING_MIN_FS_PX) {
+        fs = Math.max(MEETING_MIN_FS_PX, fs - 0.5);
+        centerEl.style.setProperty("--meeting-fit-fs", `${fs}px`);
+        if (pEl.scrollHeight <= maxHeightFor(fs)) break;
+      }
+    };
+
+    fitCaption();
+    let cancelled = false;
+    document.fonts?.ready?.then(() => {
+      if (!cancelled) fitCaption();
+    });
+
+    const ro =
+      typeof ResizeObserver === "function" ? new ResizeObserver(() => fitCaption()) : null;
+    ro?.observe(centerEl);
+    window.addEventListener("resize", fitCaption, { passive: true });
+
+    return () => {
+      cancelled = true;
+      ro?.disconnect();
+      window.removeEventListener("resize", fitCaption);
+    };
+  }, [locale, copy.meeting]);
 
   const chooseAirport = useCallback((nextId: AirportId) => {
     const prev = selectedRef.current;
@@ -170,18 +263,55 @@ export function AirportHomeSection({
   }, []);
 
   useEffect(() => {
-    if (!isMobile || reducedMotion || slidesCount <= 1) return;
+    if (!isMobile || reducedMotion || isPausedByUser || slidesCount <= 1) return;
     const id = window.setInterval(() => {
       advanceTo((activeRef.current + 1) % slidesCount);
     }, ROTATION_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [isMobile, reducedMotion, timerEpoch, slidesCount, advanceTo]);
+  }, [isMobile, reducedMotion, isPausedByUser, timerEpoch, slidesCount, advanceTo]);
 
-  const handleBarSelect = (index: number) => {
-    setUserInteracted(true);
-    setTimerEpoch((n) => n + 1);
-    advanceTo(index);
-  };
+  const handleBarSelect = useCallback(
+    (index: number) => {
+      setUserInteracted(true);
+      advanceTo(index);
+
+      if (pauseTimerRef.current !== null) {
+        window.clearTimeout(pauseTimerRef.current);
+        pauseTimerRef.current = null;
+      }
+
+      setIsPausedByUser(true);
+      pauseTimerRef.current = window.setTimeout(() => {
+        pauseTimerRef.current = null;
+        if (isMobileRef.current && !reducedMotionRef.current && slidesCount > 1) {
+          advanceTo((activeRef.current + 1) % slidesCount);
+        }
+        setIsPausedByUser(false);
+        setTimerEpoch((n) => n + 1);
+      }, MANUAL_PAUSE_MS);
+    },
+    [advanceTo, slidesCount],
+  );
+
+  const handleBarKeyDown = useCallback(
+    (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+      let next: number | null = null;
+      if (event.key === "Home") {
+        next = 0;
+      } else if (event.key === "End") {
+        next = slidesCount - 1;
+      } else if (event.key === "ArrowRight") {
+        next = (index + (isRtl ? -1 : 1) + slidesCount) % slidesCount;
+      } else if (event.key === "ArrowLeft") {
+        next = (index + (isRtl ? 1 : -1) + slidesCount) % slidesCount;
+      }
+      if (next === null) return;
+      event.preventDefault();
+      handleBarSelect(next);
+      barRefs.current[next]?.focus();
+    },
+    [handleBarSelect, isRtl, slidesCount],
+  );
 
   const selectedAirportIndex = Math.max(
     0,
@@ -233,7 +363,8 @@ export function AirportHomeSection({
         <div className="airport-shot">
           <div className="airport-shot__stage">
             {/* Deux photos empilées en position absolue et préchargées :
-                changement par fondu enchaîné de 600 ms sur mobile. */}
+                cadrage constant par aéroport (zoom + point focal de `AIRPORTS`)
+                et changement par fondu croisé sur mobile. */}
             <div className="airport-shot__media" aria-hidden="true">
               {AIRPORTS.map((item) => {
                 const src = photoByAirport[item.id];
@@ -251,11 +382,17 @@ export function AirportHomeSection({
                 } else if (isLeaving) {
                   layerState = "leaving";
                 }
+                const framingStyle = {
+                  "--airport-photo-scale": String(item.mobileFraming.scale),
+                  "--airport-photo-pos": item.mobileFraming.objectPosition,
+                  "--airport-photo-origin": item.mobileFraming.transformOrigin,
+                } as CSSProperties;
                 return (
                   <div
                     key={item.id}
                     className="airport-shot__photo-layer"
                     data-photo-state={layerState}
+                    style={framingStyle}
                   >
                     <Image
                       src={src}
@@ -271,7 +408,7 @@ export function AirportHomeSection({
               })}
             </div>
 
-            {/* Voile : le texte reste lisible sur n'importe quelle photo. */}
+            {/* Voile permanent : identique dans toutes les phases. */}
             <span className="airport-shot__scrim" aria-hidden="true" />
 
             {/* Segmented control RBA / CMN — change l'image, pas l'URL. */}
@@ -305,9 +442,18 @@ export function AirportHomeSection({
               })}
             </div>
 
-            {/* Texte principal sans numéro (mobile < 768 px) : centré au milieu
-                de la photo, s'efface en fondu vers les étapes 01 → 02 → 03 en bas. */}
+            {/* Lien plein-cadre mobile (< 768 px) vers le même lien que
+                « Organiser mon arrivée » ; onglets et barres restent au-dessus. */}
+            <Link
+              className="airport-shot__card-link"
+              href={path}
+              aria-label={copy.form.title}
+            />
+
+            {/* Texte principal sans numéro (mobile < 768 px) : centré dans la
+                zone 38 % – 66 % sous l'avion, avec scrim radial local. */}
             <div
+              ref={centerRef}
               className="airport-shot__center"
               data-active={isMeetingActive ? "true" : "false"}
               aria-live={userInteracted && isMeetingActive ? "polite" : "off"}
@@ -317,29 +463,38 @@ export function AirportHomeSection({
                 className={`airport-rotator__meeting airport-rotator__meeting--${meetingPhase}`}
                 aria-hidden={meetingPhase === "hidden" || meetingPhase === "exit" ? true : undefined}
               >
-                {copy.meeting}
+                {renderNonBreakingMeeting(copy.meeting)}
               </p>
             </div>
 
             {/* Légende :
                 · Desktop (≥ 768 px) : phrase d'accueil statique d'origine.
-                · Mobile (< 768 px) : 4 traits immobiles + étapes 01 → 02 → 03
-                  ancrées en bas à gauche (~28 px). */}
+                · Mobile (< 768 px) : 4 barres interactives (`role="tablist"`,
+                  hauteur tactile 44 px) + étapes 01 → 02 → 03 en bas. */}
             <div className="airport-shot__caption">
               <p className="airport-shot__meeting airport-shot__meeting--desktop">{copy.meeting}</p>
 
               <div className="airport-rotator">
-                <div className="airport-rotator__bars" role="group" aria-label={copy.eyebrow}>
+                <div
+                  className="airport-rotator__bars"
+                  role="tablist"
+                  aria-label={copy.home.phasesGroupLabel}
+                >
                   {slides.map((slide, index) => {
                     const active = index === safeActive;
                     return (
                       <button
                         key={index}
+                        ref={(el) => {
+                          barRefs.current[index] = el;
+                        }}
                         type="button"
+                        role="tab"
                         className="airport-rotator__bar"
-                        aria-pressed={active}
+                        aria-selected={active}
                         aria-label={slide.ariaLabel}
                         onClick={() => handleBarSelect(index)}
+                        onKeyDown={(e) => handleBarKeyDown(e, index)}
                       >
                         <span className="airport-rotator__bar-line" aria-hidden="true" />
                       </button>
@@ -369,8 +524,16 @@ export function AirportHomeSection({
               </div>
             </div>
 
+            {/* Indicateur visuel rond blanc sur mobile (< 768 px), sans 2e lien. */}
+            <span className="airport-shot__link airport-shot__arrow-badge" aria-hidden="true">
+              <span className="airport-shot__link-arrow">
+                <ArrowUpRight size={20} strokeWidth={1.8} className="rtl-flip" />
+              </span>
+            </span>
+
+            {/* Lien rond desktop (≥ 768 px) : strictement identique à l'origine. */}
             <Link
-              className="airport-shot__link"
+              className="airport-shot__link airport-shot__link--desktop"
               href={`${path}?airport=${airport.id}`}
               aria-label={`${name}, ${airport.code}`}
             >
