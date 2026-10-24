@@ -92,6 +92,8 @@ export interface Dictionary {
     reviews: {
       /** Nom accessible de la rangée. */
       label: string;
+      /** Surtitre du panneau mobile d'avis (« Ils nous recommandent »). */
+      recommendedBy: string;
       /** « {count} avis » — affiché en petit sous la note. */
       count: string;
       /** « Note {source} : {rating} sur 5 ». */
@@ -1167,6 +1169,7 @@ export const fr: Dictionary = {
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     reviews: {
       label: "Avis clients",
+      recommendedBy: "Ils nous recommandent",
       count: "{count} avis",
       ariaRating: "Note {source} : {rating} sur 5",
       ariaSee: "voir les avis",
@@ -2379,6 +2382,7 @@ export const ar: Dictionary = {
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     reviews: {
       label: "تقييمات العملاء",
+      recommendedBy: "يوصون بنا",
       count: "{count} تقييم",
       ariaRating: "{source}: التقييم {rating} من 5",
       ariaSee: "اطّلع على التقييمات",

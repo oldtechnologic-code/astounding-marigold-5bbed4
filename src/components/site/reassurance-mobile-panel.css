@@ -1,0 +1,384 @@
+/* ============================================================
+   PANNEAU D'AVIS MOBILE (< 640 px) — Google & Trustpilot
+   ------------------------------------------------------------
+   Panneau blanc unique aligné sur la coque de BookingCard
+   (`.reservation-widget` dans booking-onboarding.css et
+   `--gold-line` dans white-surface-system.css).
+   Desktop et tablette (>= 640 px) strictement inchangés.
+   ============================================================ */
+
+:root {
+  /* Canaux HSL locaux du panneau d'avis mobile (aucun littéral hors :root) */
+  --rp-kicker: 240 3.83% 46.08%;
+  --rp-divider: 240 5.88% 90%;
+  --rp-name: 240 5.2% 33.92%;
+  --rp-score: 240 5.88% 10%;
+  --rp-google-gold: 41.42 67.1% 54.71%;
+  --rp-tp-green: 160.22 100% 35.69%;
+  --rp-card-radius-default: 1.25rem;
+  --rp-tp-box-radius: 0.125rem;
+}
+
+/* Desktop & tablette (>= 640 px) : le panneau mobile n'existe pas. */
+@media (min-width: 640px) {
+  .reassurance-strip__mobile {
+    display: none;
+  }
+}
+
+/* Mobile (< 640 px) : un seul panneau blanc sur le fond clair de page,
+   sans bande blanc cassé ni filets gris d'encadrement. */
+@media (max-width: 639px) {
+  section.reassurance-strip {
+    background-color: var(--color-background);
+    border-block: 0;
+  }
+
+  .reassurance-strip__desktop {
+    display: none;
+  }
+
+  /* Marges latérales identiques à QuickBooking (px-4 = 1rem) ;
+     espacement vertical : 16 px (1rem) au-dessus, 24 px (1.5rem) en dessous. */
+  .reassurance-strip__mobile {
+    max-inline-size: 80rem;
+    margin-inline: auto;
+    padding-block-start: 1rem;
+    padding-block-end: 1.5rem;
+    padding-inline: var(--rp-gutter, 1rem);
+  }
+
+  .reassurance-strip__mobile-inner {
+    max-inline-size: var(--rp-max-w, 51.25rem);
+    margin-inline: auto;
+  }
+
+  /* Coque identique à `.reservation-widget` (fond, rayon, ombre, filet doré). */
+  .reassurance-panel {
+    position: relative;
+    background: var(--rp-card-bg, hsl(var(--neutral-100)));
+    color: hsl(var(--rp-score));
+    border: 0;
+    border-radius: var(--rp-card-radius, var(--rp-card-radius-default));
+    box-shadow: var(
+      --rp-card-shadow,
+      0 16px 40px hsl(var(--neutral-0) / 0.14),
+      0 2px 6px hsl(var(--neutral-0) / 0.06)
+    );
+    padding-block: 1.125rem;
+    padding-inline: 0.5rem;
+    font-family: var(--font-sans);
+  }
+
+  .reassurance-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    padding: 1px;
+    background: var(
+      --rp-card-border-bg,
+      linear-gradient(
+        to bottom,
+        color-mix(in srgb, var(--gold-line) 50%, transparent) 0%,
+        color-mix(in srgb, var(--gold-line) 20%, transparent) 50%,
+        transparent 100%
+      )
+    );
+    -webkit-mask:
+      linear-gradient(hsl(var(--neutral-100)) 0 0) content-box,
+      linear-gradient(hsl(var(--neutral-100)) 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(hsl(var(--neutral-100)) 0 0) content-box,
+      linear-gradient(hsl(var(--neutral-100)) 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* Ligne supérieure centrée « Ils nous recommandent » : 11 px, majuscules
+     espacées, marge basse 12 px (0.75rem). */
+  .reassurance-panel__kicker {
+    margin-block: 0 0.75rem;
+    margin-inline: 0;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: min(0.6875rem, 3.2vw);
+    font-weight: 600;
+    line-height: 1.15;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: hsl(var(--rp-kicker));
+  }
+
+  [dir="rtl"] .reassurance-panel__kicker {
+    font-family: var(--font-arabic);
+    font-size: min(0.75rem, 3.4vw);
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  /* Deux colonnes égales séparées par un filet vertical 1 px (inset 12 px). */
+  .reassurance-panel__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .reassurance-panel__grid[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reassurance-panel__divider {
+    inline-size: 1px;
+    align-self: stretch;
+    margin-block: 0.75rem;
+    background-color: hsl(var(--rp-divider));
+  }
+
+  /* Colonne : padding interne 8 px (0.5rem) × 12 px (0.75rem), centré. */
+  .reassurance-panel__col {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    min-block-size: 3rem;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 0.75rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .reassurance-panel__col--link:active {
+    background-color: hsl(var(--neutral-4) / 0.03);
+  }
+
+  .reassurance-panel__col--link:focus-visible {
+    outline: 2px solid hsl(var(--rp-score));
+    outline-offset: 2px;
+  }
+
+  /* Petite flèche 14 px en haut à droite si la colonne est un lien. */
+  .reassurance-panel__ext {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.375rem;
+    inline-size: 14px;
+    block-size: 14px;
+    color: hsl(var(--rp-kicker));
+  }
+
+  /* Ligne 1 : logo 24 px + nom 14 px semi-bold. */
+  .reassurance-panel__head {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    max-inline-size: 100%;
+  }
+
+  .reassurance-panel__logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 24px;
+    block-size: 24px;
+  }
+
+  .reassurance-panel__mark {
+    inline-size: 24px;
+    block-size: 24px;
+    display: block;
+  }
+
+  .reassurance-panel__mark--tp {
+    color: hsl(var(--rp-tp-green));
+  }
+
+  .reassurance-panel__name {
+    font-family: var(--font-sans);
+    font-size: min(0.875rem, 3.9vw);
+    font-weight: 600;
+    line-height: 1.2;
+    color: hsl(var(--rp-name));
+    white-space: nowrap;
+  }
+
+  /* Ligne 2 : note 38 px (2.375rem) en police condensée + « /5 » en 15 px. */
+  .reassurance-panel__score-row {
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.125rem;
+    margin-block-start: 0.0625rem;
+    line-height: 0.92;
+  }
+
+  .reassurance-panel__score {
+    font-family: var(--font-display);
+    font-size: min(2.375rem, 10.6vw);
+    font-weight: 600;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: hsl(var(--rp-score));
+    white-space: nowrap;
+  }
+
+  .reassurance-panel__scale {
+    font-family: var(--font-sans);
+    font-size: min(0.9375rem, 4.1vw);
+    font-weight: 500;
+    line-height: 1;
+    color: hsl(var(--rp-kicker));
+    white-space: nowrap;
+  }
+
+  /* Ligne 3 : 5 étoiles de 18 px, espacement 3 px (0.1875rem). */
+  .reassurance-panel__stars {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1875rem;
+    margin-block-start: 0.125rem;
+  }
+
+  /* Étoiles Google : or sur base grise claire. */
+  .reassurance-panel__star {
+    position: relative;
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+  }
+
+  .reassurance-panel__star-base {
+    inline-size: 18px;
+    block-size: 18px;
+    display: block;
+    color: hsl(var(--rp-divider));
+  }
+
+  .reassurance-panel__star-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    overflow: hidden;
+    inline-size: var(--star-target, 100%);
+  }
+
+  .reassurance-panel__star-on {
+    inline-size: 18px;
+    block-size: 18px;
+    display: block;
+    color: hsl(var(--rp-google-gold));
+  }
+
+  /* Étoiles Trustpilot : étoiles blanches dans des carrés verts de marque. */
+  .reassurance-panel__tp-box {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 18px;
+    block-size: 18px;
+    flex: none;
+    border-radius: var(--rp-tp-box-radius);
+    overflow: hidden;
+    background-color: hsl(var(--rp-divider));
+  }
+
+  .reassurance-panel__tp-fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: var(--star-target, 100%);
+    background-color: hsl(var(--rp-tp-green));
+    transform-origin: left center;
+  }
+
+  [dir="rtl"] .reassurance-panel__tp-fill {
+    transform-origin: right center;
+  }
+
+  .reassurance-panel__tp-star {
+    position: relative;
+    z-index: 1;
+    inline-size: 12px;
+    block-size: 12px;
+    display: block;
+    color: hsl(var(--neutral-100));
+  }
+}
+
+/* Garde-fou zoom d'affichage Android élevé / écrans très étroits (< 360 px) :
+   la note descend à 32 px (2rem) et les 2 colonnes restent côte à côte. */
+@media (max-width: 359px) {
+  .reassurance-panel .reassurance-panel__col {
+    padding-inline: 0.375rem;
+  }
+
+  .reassurance-panel .reassurance-panel__score {
+    font-size: min(2rem, 10vw);
+  }
+}
+
+/* ============================================================
+   ANIMATION D'ENTRÉE MOBILE (IntersectionObserver, threshold 0.4)
+   ============================================================ */
+@media (max-width: 639px) and (prefers-reduced-motion: no-preference) {
+  .reassurance-panel[data-reveal-state="pending"] {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  .reassurance-panel[data-reveal-state="visible"] {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .reassurance-panel[data-reveal-state="pending"] .reassurance-panel__star-fill {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  [dir="rtl"] .reassurance-panel[data-reveal-state="pending"] .reassurance-panel__star-fill {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  .reassurance-panel[data-reveal-state="visible"] .reassurance-panel__star-fill {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 220ms cubic-bezier(0.22, 1, 0.36, 1) var(--star-delay, 0ms);
+  }
+
+  .reassurance-panel[data-reveal-state="pending"] .reassurance-panel__tp-fill {
+    transform: scaleX(0);
+  }
+
+  .reassurance-panel[data-reveal-state="visible"] .reassurance-panel__tp-fill {
+    transform: scaleX(1);
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1) var(--star-delay, 0ms);
+  }
+}
+
+/* Mouvement réduit : valeurs et étoiles affichées directement, fondu 300 ms. */
+@media (max-width: 639px) and (prefers-reduced-motion: reduce) {
+  .reassurance-panel[data-reveal-state="pending"] {
+    opacity: 0;
+    transform: none;
+  }
+
+  .reassurance-panel[data-reveal-state="visible"] {
+    opacity: 1;
+    transform: none;
+    transition: opacity 300ms ease;
+  }
+}

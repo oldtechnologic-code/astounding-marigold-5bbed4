@@ -68,6 +68,7 @@ export const en: Dictionary = {
     slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
     reviews: {
       label: "Customer reviews",
+      recommendedBy: "They recommend us",
       count: "{count} reviews",
       ariaRating: "{source} rating: {rating} out of 5",
       ariaSee: "see the reviews",
