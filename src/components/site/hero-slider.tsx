@@ -208,6 +208,23 @@ export function HeroSlider() {
   const cs = t.hero.comingSoon;
   const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(cs.whatsappMsg)}`;
   const firstSlide = index === 0;
+  const [heroEntered, setHeroEntered] = useState(false);
+  const [slideCycled, setSlideCycled] = useState(false);
+
+  useEffect(() => {
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setHeroEntered(true));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (index !== 0) setSlideCycled(true);
+  }, [index]);
 
   /* Swipe horizontal : le geste suit le doigt (photo + contenu actif
      translatés via `--hero-drag-x`), seuil de 15 % de la largeur pour
@@ -322,6 +339,8 @@ export function HeroSlider() {
       data-coming-soon={comingSoon ? "true" : undefined}
       data-first-slide={firstSlide ? "true" : undefined}
       data-airport-slide={airportSlide ? "true" : undefined}
+      data-hero-entered={heroEntered ? "true" : undefined}
+      data-slide-cycled={slideCycled ? "true" : undefined}
       /* Pause du carrousel (survol, focus clavier, onglet masqué) :
          `hero-mobile-refinement.css` gèle aussi le trait rouge animé. */
       data-paused={paused || tabHidden ? "true" : undefined}

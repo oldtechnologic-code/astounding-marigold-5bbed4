@@ -419,38 +419,44 @@
   .family-journeys.is-revealed .family-subhead { animation: family-rise 380ms 40ms both; }
   .family-journeys.is-revealed .family-photos { animation: family-rise 380ms 60ms both; }
   .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }
+}
 
-  /* Apparition subtile en cascade — « Votre voyage, notre passion. » */
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition subtile en cascade — « Votre voyage, notre passion. »
+     Chaque groupe (en-tête puis chaque tuile de la mosaïque) se révèle
+     au moment précis où IL entre dans le champ de vision, afin qu'aucune
+     animation ne se joue hors écran sous la ligne de flottaison. */
   .family-journeys.home-passion .arc-section-head__eyebrow,
   .family-journeys.home-passion .arc-section-head__title,
   .family-journeys.home-passion .arc-section-head__desc,
-  .family-journeys.home-passion .fj-mosaic__cell,
-  .family-journeys.home-passion .family-picker__cta {
+  .family-journeys.home-passion .fj-mosaic__cell {
     opacity: 0;
-    transform: translateY(0.75rem);
+    transform: translateY(1.25rem);
     transition:
-      opacity 540ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
-      transform 540ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
-    transition-delay: var(--passion-stagger-d, 0ms);
-    will-change: opacity, transform;
+      opacity 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
   }
 
-  .family-journeys.home-passion .arc-section-head__eyebrow { --passion-stagger-d: 0ms; }
-  .family-journeys.home-passion .arc-section-head__title { --passion-stagger-d: 65ms; }
-  .family-journeys.home-passion .arc-section-head__desc { --passion-stagger-d: 130ms; }
-  .family-journeys.home-passion .fj-mosaic__cell:nth-child(1) { --passion-stagger-d: 195ms; }
-  .family-journeys.home-passion .fj-mosaic__cell:nth-child(2) { --passion-stagger-d: 265ms; }
-  .family-journeys.home-passion .fj-mosaic__cell:nth-child(3) { --passion-stagger-d: 335ms; }
-  .family-journeys.home-passion .family-picker__cta { --passion-stagger-d: 400ms; }
+  .family-journeys.home-passion .arc-section-head__eyebrow { transition-delay: 0ms; }
+  .family-journeys.home-passion .arc-section-head__title { transition-delay: 115ms; }
+  .family-journeys.home-passion .arc-section-head__desc { transition-delay: 230ms; }
+  .family-journeys.home-passion .fj-mosaic__cell { transition-delay: var(--passion-cell-d, 0ms); }
 
-  .family-journeys.home-passion.is-revealed .arc-section-head__eyebrow,
-  .family-journeys.home-passion.is-revealed .arc-section-head__title,
-  .family-journeys.home-passion.is-revealed .arc-section-head__desc,
-  .family-journeys.home-passion.is-revealed .fj-mosaic__cell,
-  .family-journeys.home-passion.is-revealed .family-picker__cta {
+  .family-journeys.home-passion .arc-section-head.is-revealed .arc-section-head__eyebrow,
+  .family-journeys.home-passion .arc-section-head.is-revealed .arc-section-head__title,
+  .family-journeys.home-passion .arc-section-head.is-revealed .arc-section-head__desc,
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
     opacity: 1;
     transform: none;
-    will-change: auto;
+  }
+}
+@media (scripting: none) {
+  .family-journeys.home-passion .arc-section-head__eyebrow,
+  .family-journeys.home-passion .arc-section-head__title,
+  .family-journeys.home-passion .arc-section-head__desc,
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 @media (prefers-reduced-motion: reduce) {
