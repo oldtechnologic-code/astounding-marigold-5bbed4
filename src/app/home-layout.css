@@ -309,6 +309,263 @@ section.frise-section {
 }
 
 /* ------------------------------------------------------------------
+   1b · ARRIVÉE AÉROPORT — MOBILE UNIQUEMENT (< 768 px)
+   Desktop (≥ 768 px) conserve la légende fixe, la frise horizontale
+   d'étapes et le bouton doré sans aucun changement.
+   ------------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .airport-rotator {
+    display: none;
+  }
+}
+
+@keyframes airport-rotator-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes airport-rotator-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* 1. Supprime la rangée horizontale d'étapes sous la photo. */
+  .home-airport .airport-steps {
+    display: none;
+  }
+
+  /* 2–5. Légende animée (4 messages) + 4 traits de progression,
+     hauteur fixe de 3 lignes pour que la carte ne saute jamais. */
+  .airport-shot__meeting--desktop {
+    display: none;
+  }
+
+  .airport-shot__caption {
+    inset-inline-start: 1.25rem;
+    inset-inline-end: 5.25rem;
+    inset-block-end: 1.25rem;
+    max-inline-size: none;
+  }
+
+  .airport-rotator {
+    display: grid;
+    gap: 0.5rem;
+    min-inline-size: 0;
+  }
+
+  .airport-rotator__bars {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    justify-self: start;
+    margin-inline-start: -0.1875rem;
+  }
+
+  .airport-rotator__bar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    block-size: 24px;
+    padding-block: 0;
+    padding-inline: 0.1875rem;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .airport-rotator__bar:focus-visible {
+    outline: 2px solid hsl(var(--gold-cta-from));
+    outline-offset: 2px;
+  }
+
+  .airport-rotator__bar-line {
+    display: block;
+    inline-size: 1.5rem;
+    block-size: 3px;
+    border-radius: var(--radius-pill);
+    background-color: hsl(var(--neutral-100) / 0.36);
+    transition: background-color 200ms ease;
+  }
+
+  .airport-rotator__bar[aria-pressed="true"] .airport-rotator__bar-line {
+    background-color: hsl(var(--gold-cta-from));
+  }
+
+  /* Réserve strictement 3 lignes (3 × 21 px = 63 px / 3.9375rem). */
+  .airport-rotator__viewport {
+    position: relative;
+    display: grid;
+    grid-template-areas: "slot";
+    align-items: start;
+    block-size: 3.9375rem;
+    min-block-size: 3.9375rem;
+    max-block-size: 3.9375rem;
+    min-inline-size: 0;
+  }
+
+  .airport-rotator__slide {
+    grid-area: slot;
+    min-inline-size: 0;
+  }
+
+  .airport-rotator__meeting {
+    margin: 0;
+    font-family: var(--font-sans, inherit);
+    font-size: var(--fs-14);
+    font-weight: 400;
+    line-height: 1.5;
+    color: hsl(var(--neutral-100) / 0.92);
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
+
+  .airport-rotator__step {
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.625rem;
+    min-inline-size: 0;
+  }
+
+  .airport-rotator__num {
+    flex: none;
+    font-family: var(--font-heading, inherit);
+    font-size: 2.125rem;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: hsl(var(--gold-cta-from));
+    font-variant-numeric: tabular-nums;
+  }
+
+  .airport-rotator__step-text {
+    min-inline-size: 0;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: hsl(var(--neutral-100));
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  [dir="rtl"] .airport-rotator__meeting,
+  [dir="rtl"] .airport-rotator__step-text {
+    font-family: var(--font-arabic, inherit);
+  }
+
+  .airport-rotator__slide--exit {
+    pointer-events: none;
+    animation: airport-rotator-out 450ms ease-out forwards;
+  }
+
+  .airport-rotator__slide--enter .airport-rotator__meeting {
+    animation: airport-rotator-in 450ms ease-out 0ms both;
+  }
+
+  .airport-rotator__slide--enter .airport-rotator__num {
+    animation: airport-rotator-in 450ms ease-out 0ms both;
+  }
+
+  .airport-rotator__slide--enter .airport-rotator__step-text {
+    animation: airport-rotator-in 450ms ease-out 100ms both;
+  }
+
+  /* 6. Bouton « Organiser mon arrivée ↗ » en pilule noire pleine largeur,
+     même style que « Découvrir nos véhicules » (.fleet-all-pill). */
+  .home-airport .airport-home__action {
+    inline-size: 100%;
+    margin-block-start: 0;
+  }
+
+  .home-airport .airport-home__button.btn-primary {
+    --btn-h: 56px;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 56px;
+    min-block-size: 56px;
+    margin-inline: 0;
+    padding-block: 0;
+    padding-inline: 1.5rem;
+    justify-content: space-between;
+    text-align: start;
+    gap: 1rem;
+    border-radius: var(--radius-pill);
+    border-color: var(--btn-dark-bg);
+    background-color: var(--btn-dark-bg);
+    background-image: none;
+    color: var(--btn-dark-text);
+    font-family: var(--font-sans, inherit);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: none;
+    box-shadow: none;
+  }
+
+  .home-airport .airport-home__button.btn-primary:active {
+    background-color: var(--btn-dark-bg);
+    background-image: none;
+    border-color: var(--btn-dark-bg);
+    color: var(--btn-dark-text);
+  }
+
+  .home-airport .airport-home__button.btn-primary:focus-visible {
+    outline: 2px solid var(--btn-dark-bg);
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 767.98px) and (hover: hover) and (pointer: fine) {
+  .home-airport .airport-home__button.btn-primary:hover {
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    background-image: none;
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    color: var(--btn-dark-text);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airport-rotator__bar-line {
+    transition: none;
+  }
+  .airport-rotator__slide--exit {
+    display: none;
+    animation: none;
+  }
+  .airport-rotator__slide--enter .airport-rotator__meeting,
+  .airport-rotator__slide--enter .airport-rotator__num,
+  .airport-rotator__slide--enter .airport-rotator__step-text {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------
    2 · VOTRE VOYAGE, NOTRE PASSION — MOSAÏQUE (light)
    1 grande tuile (En famille) + 2 petites côte à côte.
    ------------------------------------------------------------------ */
