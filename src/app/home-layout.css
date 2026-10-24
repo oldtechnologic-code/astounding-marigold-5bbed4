@@ -381,6 +381,7 @@ section.frise-section {
    ------------------------------------------------------------------ */
 @media (min-width: 768px) {
   .airport-seg__thumb,
+  .airport-shot__center,
   .airport-rotator {
     display: none;
   }
@@ -454,6 +455,16 @@ section.frise-section {
     display: none;
   }
 
+  /* Carte portrait Sixt (3 / 4) et coins ~20 % plus nets (28 px → 22 px).
+     Flex colonne afin que le bloc central serve aussi de garde-fou de
+     hauteur sous zoom d'affichage Android élevé (aucun texte coupé). */
+  .airport-shot__stage {
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 3 / 4;
+    border-radius: 1.375rem;
+  }
+
   /* 2. Photos empilées : débord latéral de 24 px pour absorber le
      glissement sans jamais découvrir le bord, fondu enchaîné 600 ms. */
   .airport-shot__photo-layer {
@@ -484,21 +495,20 @@ section.frise-section {
     animation: airport-photo-in-right 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
-  /* Dégradé sombre étendu pour couvrir le tiers bas où remonte la légende. */
+  /* Dégradé noir en bas (~85 % → transparent vers 55 % de la hauteur,
+     façon Sixt) + léger voile haut pour les onglets. */
   .airport-shot__scrim {
     background:
       linear-gradient(
         to top,
-        hsl(var(--neutral-4) / 0.88) 0%,
-        hsl(var(--neutral-4) / 0.76) 28%,
-        hsl(var(--neutral-4) / 0.52) 48%,
-        hsl(var(--neutral-4) / 0.18) 64%,
-        transparent 78%
+        hsl(var(--neutral-0) / 0.85) 0%,
+        hsl(var(--neutral-0) / 0.48) 26%,
+        transparent 55%
       ),
       linear-gradient(
         to bottom,
-        hsl(var(--neutral-4) / 0.38) 0%,
-        transparent 28%
+        hsl(var(--neutral-0) / 0.28) 0%,
+        transparent 24%
       );
   }
 
@@ -589,23 +599,67 @@ section.frise-section {
     color: hsl(var(--gold-deep));
   }
 
-  /* 1. Bloc fixe remonté d'environ 64 px (1.25rem → 5.25rem) dans le tiers
-     bas de la photo : traits immobiles + hauteur réservée à 3 lignes. */
+  /* Texte principal sans numéro : centré horizontalement et verticalement
+     au milieu de la photo (padding horizontal 32 px), avec garde symétrique
+     en haut et en bas pour ne jamais chevaucher ni les onglets ni les étapes. */
+  .airport-shot__center {
+    position: relative;
+    z-index: 2;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-inline: 2rem;
+    padding-block: 6.875rem;
+    pointer-events: none;
+  }
+
+  /* Halo radial doux lié au texte central : garantit la lisibilité sur le
+     marbre clair de Rabat-Salé comme sur le contre-jour de Casablanca, puis
+     s'efface avec le texte lors du passage aux étapes 01 → 02 → 03. */
+  .airport-shot__center::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      ellipse 92% 48% at 50% 50%,
+      hsl(var(--neutral-0) / 0.38) 0%,
+      hsl(var(--neutral-0) / 0.18) 62%,
+      transparent 100%
+    );
+    opacity: 0;
+    transition: opacity 450ms ease-out;
+  }
+
+  .airport-shot__center[data-active="true"]::before {
+    opacity: 1;
+  }
+
   .airport-shot__meeting--desktop {
     display: none;
   }
 
+  /* Bloc des étapes (numéro doré + titre) ancré en bas à gauche (~28 px) ;
+     bouton rond blanc à flèche ancré en bas à droite (~28 px). */
   .airport-shot__caption {
-    inset-inline: 1.125rem;
-    inset-block-end: 5.25rem;
+    inset-inline-start: 1.75rem;
+    inset-inline-end: 5.75rem;
+    inset-block-end: 1.75rem;
     max-inline-size: none;
   }
 
+  .airport-shot__link {
+    inset-block-end: 1.75rem;
+    inset-inline-end: 1.75rem;
+  }
+
   .airport-rotator {
-    --rotator-fs: clamp(1.25rem, 5.4vw, 1.375rem);
-    --rotator-lh: 1.3;
+    --rotator-fs: clamp(1.0625rem, 4.7vw, 1.25rem);
+    --rotator-lh: 1.28;
     display: grid;
-    gap: 0.5rem;
+    gap: 0.375rem;
     min-inline-size: 0;
   }
 
@@ -651,15 +705,14 @@ section.frise-section {
     background-color: hsl(var(--gold-cta-from));
   }
 
-  /* Réserve strictement 3 lignes (20–22 px × 1,3 × 3) : aucun saut. */
+  /* Réserve au moins 2 lignes pour les étapes 01 → 02 → 03, tout en
+     s'adaptant sans coupure sous zoom d'affichage Android élevé. */
   .airport-rotator__viewport {
     position: relative;
     display: grid;
     grid-template-areas: "slot";
-    align-items: start;
-    block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 3);
-    min-block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 3);
-    max-block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 3);
+    align-items: end;
+    min-block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 2);
     min-inline-size: 0;
   }
 
@@ -670,16 +723,35 @@ section.frise-section {
 
   .airport-rotator__meeting {
     margin: 0;
+    max-inline-size: 22ch;
     font-family: var(--font-sans, inherit);
-    font-size: var(--rotator-fs);
-    font-weight: 500;
-    line-height: var(--rotator-lh);
-    letter-spacing: -0.015em;
-    color: hsl(var(--neutral-100) / 0.95);
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
+    font-size: clamp(1.75rem, 7.2vw, 2rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: hsl(var(--neutral-100));
+    text-align: center;
+    text-wrap: balance;
+    text-shadow:
+      0 2px 16px hsl(var(--neutral-0) / 0.5),
+      0 1px 3px hsl(var(--neutral-0) / 0.35);
+  }
+
+  .airport-rotator__meeting--idle {
+    opacity: 1;
+  }
+
+  .airport-rotator__meeting--enter {
+    animation: airport-short-fade-in 450ms ease-out 0ms both;
+  }
+
+  .airport-rotator__meeting--exit {
+    animation: airport-short-fade-out 450ms ease-out forwards;
+  }
+
+  .airport-rotator__meeting--hidden {
+    opacity: 0;
+    visibility: hidden;
   }
 
   .airport-rotator__step {
@@ -709,10 +781,6 @@ section.frise-section {
     line-height: var(--rotator-lh);
     letter-spacing: -0.01em;
     color: hsl(var(--neutral-100));
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    overflow: hidden;
   }
 
   [dir="rtl"] .airport-rotator__meeting,
@@ -724,10 +792,6 @@ section.frise-section {
   .airport-rotator__slide--exit {
     pointer-events: none;
     animation: airport-rotator-out 450ms ease-out forwards;
-  }
-
-  .airport-rotator__slide--enter .airport-rotator__meeting {
-    animation: airport-rotator-in 450ms ease-out 0ms both;
   }
 
   .airport-rotator__slide--enter .airport-rotator__num {
@@ -801,7 +865,16 @@ section.frise-section {
     animation: airport-short-fade-out 180ms ease forwards;
   }
 
-  .airport-rotator__slide--enter .airport-rotator__meeting,
+  .airport-shot__center::before {
+    transition: opacity 180ms ease;
+  }
+
+  .airport-rotator__meeting--exit {
+    transform: none;
+    animation: airport-short-fade-out 180ms ease forwards;
+  }
+
+  .airport-rotator__meeting--enter,
   .airport-rotator__slide--enter .airport-rotator__num,
   .airport-rotator__slide--enter .airport-rotator__step-text {
     transform: none;
