@@ -37,10 +37,10 @@ const TOKENS = {
   // section sombre « Trouvez votre voiture » (blanc 8 % composé sur encre).
   "gold-cta-to": "#b88a36",
   "white-60": "#9d9d9d", // blanc 60 % composé sur encre (#0A0A0A)
-  // Pastille « Disponible dès aujourd'hui » : vert 142 70% 70% sur le vert
-  // 142 60% 40% composé à 15 % sur le panneau charbon (#1B1B1B).
-  "vdm-ok-text": "#7ce8a4",
-  "vdm-ok-bg": "#1d2f23",
+  // Pastille « Disponible dès aujourd'hui » : vert hsl(142 70% 28%) sur
+  // hsl(142 60% 40% / 0.12) composé sur la carte blanche (#FFFFFF).
+  "vdm-ok-text": "#15793a",
+  "vdm-ok-bg": "rgba(41,163,86,.12)",
   // Badge d'avis du héros : --surface-graphite composé à 71 % sur le pixel
   // le plus clair possible de la photo (blanc pur) — pire cas mesuré.
   "review-badge-worst": "#565659",
@@ -296,7 +296,9 @@ const PAIRS = [
   ["white-60", "ink", 4.5, "légende de l'indicateur d'étape — blanc composé 8 % sur encre"],
   ["white", "dark-chip", 4.5, "pastille non retenue de la section sombre — blanc sur blanc 8 %"],
   ["ink", "gold-cta-to", 4.5, "pastille retenue de la section sombre — encre sur or du CTA"],
-  ["vdm-ok-text", "vdm-ok-bg", 4.5, "pastille « disponible » de la Voiture du mois — vert clair sur vert 15 %"],
+  ["vdm-ok-text", "vdm-ok-bg", 4.5, "pastille « disponible » de la Voiture du mois — vert 142 70% 28% sur vert 142 60% 40% / 12 %"],
+  ["white", "charcoal", 4.5, "sélecteur segmenté Voiture du mois (actif) — texte clair sur --surface-dark"],
+  ["foreground", "white", 4.5, "sélecteur segmenté Voiture du mois (inactif) — texte foncé sur fond blanc"],
   // BADGES D'AVIS DU HÉROS : fond translucide composé sur le pixel le plus
   // clair possible de la photo (blanc pur) — pire cas mesuré.
   ["white", "review-badge-worst", 4.5, "badge d'avis du héros — nom et note blancs sur fond translucide"],

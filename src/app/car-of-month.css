@@ -1,519 +1,264 @@
 /* ============================================================
-   VOITURE DU MOIS (accueil, sous « Notre flotte ») — préfixe `vdm`.
-   Même langage visuel que la section « Notre flotte » : en-tête
-   `.fleet-head` (trait + eyebrow, titre, sous-titre), photo à coins
-   arrondis --radius-card (24 px), titre en superposition et bloc
-   d'infos sur fond blanc.
-   Composant : components/site/car-of-month.tsx.
-
-   Rendu « premium » : dégradé sombre en bas de la photo (titre et
-   libellés lisibles quel que soit l'endroit du curseur), badge verre
-   dépoli liseré d'or, poignée discrète, prix à gauche et « Réserver »
-   pilule dorée sur toute la largeur restante, réassurance alignée
-   à gauche sur la marge du prix.
+   Voiture du mois — section warm (mobile-first, style Samsung)
+   ------------------------------------------------------------
+   Fond gris neutre clair (`data-surface="warm"`), bande image
+   pleine largeur sur mobile (4/5, max 62svh, sans arrondi) et
+   16/9 arrondie sur desktop (max 1100 px), sélecteur segmenté
+   extérieur / intérieur superposé (-mt-6, hauteur 44 px) et
+   carte blanche d'informations en dessous.
+   Toutes les couleurs utilisent les canaux HSL en variables.
    ============================================================ */
 
-.vdm-section *,
-.vdm-section *::before,
-.vdm-section *::after { box-sizing: border-box; }
+:root {
+  --vdm-ok: 142 60% 40%;
+  --vdm-ok-text: 142 70% 28%;
+}
 
-/* ---------- En-tête de section : rendu par `SectionHeading` ----------
-   L'eyebrow, le titre et le sous-titre sont empilés et centrés par le
-   composant partagé : aucune règle d'alignement locale ici. */
-/* Phrase d'accroche, SOUS le sous-titre : même famille, même taille et
-   même gris que `.arc-section-head__desc` (une seule mesure de 36ch,
-   centrée) ; 6 px seulement l'en séparent pour qu'elle se lise comme la
-   seconde ligne du même propos. */
-.vdm-tagline {
-  max-inline-size: 36ch;
-  margin: 6px auto 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-16);
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.005em;
+.vdm-section {
+  --vdm-tilt: 7%;
+  position: relative;
+  isolation: isolate;
+}
+
+/* En-tête centré : sous-titre + phrase d'accroche compacts, muted, max 2 lignes. */
+.vdm-section .arc-section-head__desc {
+  max-width: 46ch;
+  margin: 0.5rem auto 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
   color: var(--text-muted-on-light);
-  text-align: center;
-  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  text-wrap: pretty;
 }
-.vdm-card {
-  display: block;
-  margin-block-start: 28px;   /* espace titre → contenu : 28 px partout */
+@media (min-width: 640px) {
+  .vdm-section .arc-section-head__desc {
+    max-width: 58ch;
+    font-size: 0.875rem;
+  }
+}
+[dir="rtl"] .vdm-section .arc-section-head__desc {
+  line-height: 1.6;
 }
 
-/* ---------- Zone image : ratio FIXE (aucun saut de mise en page) ----------
-   Toujours LTR (même en arabe) : le comparateur est une image, pas du
-   texte — « Extérieur » reste à gauche, du côté de la photo extérieure.
-   --vdm-p posé à 50 dans le CSS (ET en JS, même valeur) : pas de saut
-   ni de flash au chargement, et le comparateur reste lisible sans JS. */
+/* ---------- Scène comparateur Extérieur / Intérieur ---------- */
 .vdm-stage {
   --vdm-p: 50;
-  position: relative;
-  aspect-ratio: 1 / 0.96;
-  max-block-size: 380px;
-  inline-size: 100%;
-  overflow: hidden;
-  border-radius: var(--radius-card);
-  touch-action: pan-y;          /* le glissement vertical de la page reste libre */
-  cursor: ew-resize;
-  user-select: none;
-  -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
-  background: var(--color-ink);
   direction: ltr;
+  touch-action: pan-y;
+  cursor: ew-resize;
+  background-color: hsl(var(--surface-dark));
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.vdm-layer { position: absolute; inset: 0; }
-.vdm-layer img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  pointer-events: none;
-}
-.vdm-layer--ext img { object-position: 50% 58%; }
-.vdm-layer--int img { object-position: 62% 50%; }
-@media (min-width: 768px) { .vdm-layer--int img { object-position: 60% 30%; } }
+
 .vdm-layer--int {
   clip-path: polygon(
-    calc(var(--vdm-p) * 1% + 7%) 0, 100% 0, 100% 100%, calc(var(--vdm-p) * 1% - 7%) 100%
+    calc(var(--vdm-p) * 1% + var(--vdm-tilt)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--vdm-p) * 1% - var(--vdm-tilt)) 100%
   );
+  will-change: clip-path;
 }
 
-/* ---------- Dégradé de lisibilité : bas de photo ----------------
-   Assez dense sous le titre pour garantir son contraste, transparent
-   au-dessus pour ne pas ternir la carrosserie. */
+/* Léger dégradé sombre en bas de la bande : hsl(var(--surface-dark) / 0.5) → transparent */
 .vdm-scrim {
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  block-size: 56%;
-  /* Deux couches : un dégradé vertical (lisibilité générale) et une
-     vignette au coin bas-gauche, juste sous le titre — le texte garde
-     ainsi 5:1 même au-dessus d'une photo très claire. */
-  background:
-    radial-gradient(
-      130% 115% at 0% 100%,
-      hsl(var(--scrim-void) / 0.66) 0%,
-      hsl(var(--scrim-void) / 0.44) 38%,
-      hsl(var(--scrim-void) / 0.16) 66%,
-      transparent 86%
-    ),
-    linear-gradient(
-      to top,
-      hsl(var(--scrim-void) / 0.9) 0%,
-      hsl(var(--scrim-void) / 0.74) 22%,
-      hsl(var(--scrim-void) / 0.42) 48%,
-      hsl(var(--scrim-void) / 0.14) 74%,
-      transparent 100%
-    );
-  pointer-events: none;
-}
-
-/* Trait de séparation : FIN ET NEUTRE (blanc), plus de rouge épais. */
-.vdm-line {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-/* Le trait s'estompe en bas (et très légèrement en haut) : il ne traverse
-   jamais le titre ni les libellés, même curseur poussé à gauche. Il garde
-   toute sa présence au centre, autour de la poignée. */
-.vdm-line i {
-  position: absolute;
-  inset: 0;
-  background: hsl(var(--neutral-100));
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, hsl(var(--neutral-0)) 5%, hsl(var(--neutral-0)) 58%, transparent 70%);
-  mask-image: linear-gradient(to bottom, transparent 0%, hsl(var(--neutral-0)) 5%, hsl(var(--neutral-0)) 58%, transparent 70%);
-  clip-path: polygon(
-    calc(var(--vdm-p) * 1% + 7%) 0,
-    calc(var(--vdm-p) * 1% + 7% + 2px) 0,
-    calc(var(--vdm-p) * 1% - 7% + 2px) 100%,
-    calc(var(--vdm-p) * 1% - 7%) 100%
+  z-index: 1;
+  background: linear-gradient(
+    to top,
+    hsl(var(--surface-dark) / 0.5) 0%,
+    transparent 100%
   );
 }
 
-/* ---------- Poignée : discrète, focusable (clavier) mais transparente
-   au pointeur — la zone entière capte le glisser. ---------- */
+/* Trait oblique de séparation (s'estompe au bas près du sélecteur superposé) */
+.vdm-line {
+  z-index: 2;
+}
+.vdm-line > i {
+  position: absolute;
+  inset: 0;
+  background: hsl(var(--neutral-100) / 0.92);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    hsl(var(--neutral-0)) 5%,
+    hsl(var(--neutral-0)) 80%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    hsl(var(--neutral-0)) 5%,
+    hsl(var(--neutral-0)) 80%,
+    transparent 96%
+  );
+  clip-path: polygon(
+    calc(var(--vdm-p) * 1% + var(--vdm-tilt)) 0,
+    calc(var(--vdm-p) * 1% + var(--vdm-tilt) + 2px) 0,
+    calc(var(--vdm-p) * 1% - var(--vdm-tilt) + 2px) 100%,
+    calc(var(--vdm-p) * 1% - var(--vdm-tilt)) 100%
+  );
+  will-change: clip-path;
+}
+
+/* Poignée centrale (44 px, utilisable au clavier, focus visible, transparente au pointeur) */
 .vdm-handle {
   position: absolute;
   top: 50%;
   left: calc(var(--vdm-p) * 1%);
+  z-index: 3;
   display: grid;
   place-items: center;
-  inline-size: 40px;
-  block-size: 40px;
-  margin: -20px 0 0 -20px;
-  border: 1px solid hsl(var(--neutral-100) / 0.78);
-  border-radius: 50%;
-  background: hsl(var(--scrim-ink) / 0.42);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  box-shadow: 0 2px 10px hsl(var(--neutral-0) / 0.3), inset 0 1px 0 hsl(var(--neutral-100) / 0.18);
-  color: hsl(var(--neutral-100) / 0.95);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-pill);
+  border: 1px solid hsl(var(--neutral-100) / 0.55);
+  background: hsl(var(--neutral-100) / 0.95);
+  color: hsl(var(--surface-dark));
+  box-shadow:
+    0 6px 20px -4px hsl(var(--surface-dark) / 0.42),
+    0 0 0 4px hsl(var(--neutral-100) / 0.2);
+  transform: translate(-50%, -50%);
   pointer-events: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  will-change: left, transform;
 }
-.vdm-handle:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 4px; }
-.vdm-handle svg { inline-size: 17px; block-size: 17px; }
-/* Indice UNIQUE à l'entrée dans l'écran : un anneau doré qui s'ouvre,
-   puis plus rien. La démo de glissement (JS) accompagne ce passage. */
-.vdm-stage.is-hinting .vdm-handle { animation: vdm-hint 1.6s ease-out 1; }
+.vdm-handle:focus-visible {
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 6px hsl(var(--surface-dark) / 0.85),
+    0 8px 24px -4px hsl(var(--surface-dark) / 0.5);
+}
+.vdm-handle svg {
+  width: 18px;
+  height: 18px;
+}
+
 @keyframes vdm-hint {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 55%, transparent), 0 2px 10px hsl(var(--neutral-0) / 0.3); }
-  70% { box-shadow: 0 0 0 16px color-mix(in srgb, var(--color-gold) 0%, transparent), 0 2px 10px hsl(var(--neutral-0) / 0.3); }
-  100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 0%, transparent), 0 2px 10px hsl(var(--neutral-0) / 0.3); }
+  0% {
+    box-shadow:
+      0 0 0 0 hsl(var(--neutral-100) / 0.5),
+      0 6px 20px -4px hsl(var(--surface-dark) / 0.42);
+  }
+  70% {
+    box-shadow:
+      0 0 0 16px hsl(var(--neutral-100) / 0),
+      0 6px 20px -4px hsl(var(--surface-dark) / 0.42);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 hsl(var(--neutral-100) / 0),
+      0 6px 20px -4px hsl(var(--surface-dark) / 0.42);
+  }
+}
+.vdm-stage.is-hinting .vdm-handle {
+  animation: vdm-hint 1.6s ease-out 1;
 }
 
-/* ---------- Badge « La plus demandée » : verre dépoli, liseré doré,
-   étoile dorée, petites capitales espacées. ---------- */
-.vdm-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin: 0;
-  padding: 6px 11px 6px 9px;
-  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
-  border-radius: 999px;
-  background: hsl(var(--scrim-ink) / 0.84);
-  -webkit-backdrop-filter: blur(10px) saturate(1.15);
-  backdrop-filter: blur(10px) saturate(1.15);
-  box-shadow: inset 0 1px 0 hsl(var(--neutral-100) / 0.08), 0 6px 18px hsl(var(--neutral-0) / 0.24);
+/* Badge « La plus demandée » en haut à gauche : discret, fond --surface-dark / 0.7, texte clair */
+.vdm-section .vdm-badge {
+  z-index: 3;
+  background-color: hsl(var(--surface-dark) / 0.7);
+  border: 1px solid hsl(var(--neutral-100) / 0.16);
   color: hsl(var(--neutral-100));
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  pointer-events: none;
 }
-.vdm-badge__star {
-  flex: none;
-  font-size: 12px;
+.vdm-section .vdm-badge__star {
+  color: hsl(var(--gold-champagne));
+  font-size: 0.7rem;
   line-height: 1;
-  color: var(--color-gold-lift);
 }
 
-/* ---------- Invite de découverte : sous le badge, même matière. ---------- */
-.vdm-hint {
-  position: absolute;
-  top: 55px;
-  left: 14px;
-  max-inline-size: calc(100% - 28px);
-  margin: 0;
-  padding: 6px 10px;
-  border-radius: 999px;
-  background: hsl(var(--scrim-ink) / 0.8);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: hsl(var(--neutral-100));
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 500;
-  line-height: 1.2;
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-.vdm-stage.is-touched .vdm-hint { opacity: 0; transform: translateY(-4px); }
-
-/* ---------- Sélecteur Extérieur / Intérieur : en bas, aux deux coins
-   (dans la scène LTR : Extérieur à gauche, Intérieur à droite, comme
-   les deux moitiés de la photo). ---------- */
-.vdm-labels {
-  position: absolute;
-  inset-block-end: 12px;
-  inset-inline: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.vdm-pill {
-  margin: 0;
-  padding: 8px 12px;
-  border: 1px solid hsl(var(--neutral-100) / 0.14);
-  border-radius: 999px;
-  background: hsl(var(--scrim-ink-0) / 0.74);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: hsl(var(--neutral-100));
-  font-family: var(--font-sans);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  cursor: pointer;
-  pointer-events: auto;
+/* ---------- Sélecteur segmenté Extérieur / Intérieur ---------- */
+.vdm-section .vdm-seg {
+  background-color: hsl(var(--neutral-100));
+  border: 1px solid hsl(var(--surface-warm-border));
+  box-shadow: var(--warm-card-shadow);
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
-@media (hover: hover) and (pointer: fine) {
-  .vdm-pill:hover { background: hsl(var(--scrim-ink-0) / 0.78); border-color: hsl(var(--neutral-100) / 0.28); }
+.vdm-section .vdm-seg__btn {
+  color: hsl(var(--foreground));
+  background-color: transparent;
 }
-.vdm-pill[aria-pressed="true"] {
-  background: hsl(var(--neutral-100) / 0.92);
-  border-color: hsl(var(--neutral-100) / 0.92);
-  color: var(--color-ink);
+.vdm-section .vdm-seg__btn[aria-pressed="true"] {
+  background-color: hsl(var(--surface-dark));
+  color: hsl(var(--neutral-100));
 }
-.vdm-pill:focus-visible {
-  /* Pastille posée sur la photo : anneau blanc du système, 2 px / 2 px. */
-  outline: 2px solid var(--btn-dark-text);
+.vdm-section .vdm-seg__btn:focus-visible {
+  outline: 2px solid hsl(var(--foreground));
   outline-offset: 2px;
 }
 
-/* ---------- Nom en superposition, en bas À GAUCHE — au-dessus de la
-   ligne des libellés, et hors de portée du trait oblique (qui s'estompe
-   avant d'arriver là). Le dégradé garantit le contraste quel que soit
-   l'endroit où le curseur s'arrête. ---------- */
-.vdm-caption {
-  position: absolute;
-  inset-block-end: 50px;
-  inset-inline: 16px;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  pointer-events: none;
-  text-shadow: 0 1px 2px hsl(var(--neutral-0) / 0.5), 0 10px 28px hsl(var(--neutral-0) / 0.35);
+/* ---------- Carte d'informations blanche ---------- */
+.vdm-section .vdm-info-card {
+  background-color: hsl(var(--neutral-100));
+  border: 1px solid hsl(var(--surface-warm-border));
+  box-shadow: var(--warm-card-shadow);
 }
-.vdm-caption__brand {
-  font-size: 11px;
-  /* Petite étiquette condensée : 600 + crénage unique des étiquettes. */
-  font-weight: 600;
-  letter-spacing: var(--label-tracking, 0.08em);
-  text-transform: uppercase;
-  color: hsl(var(--neutral-100));
-}
-.vdm-caption__model {
-  font-family: var(--font-heading);
-  font-size: clamp(32px, 9vw, 38px);
-  font-weight: var(--title-weight, 500);
-  line-height: var(--title-leading, 1.04);
-  letter-spacing: var(--title-tracking, 0);
-  color: hsl(var(--neutral-100));
-}
-
-/* ---------- Caractéristiques (sous le slider) : 2 × 2 sur mobile,
-   4 colonnes dès 768 px. Filets horizontaux seulement — la rangée
-   prolonge la photo sans ajouter une carte de plus. La grille suit la
-   direction de la langue : en arabe, la première case est à droite. ---------- */
-.vdm-specs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 16px;
-  margin: 16px 0 0;
-  padding: 0;
-  border-block-start: 1px solid hsl(var(--neutral-93));
-}
-.vdm-spec {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-inline-size: 0;
-  padding-block: 12px;
-  border-block-end: 1px solid hsl(var(--neutral-93));
-}
-.vdm-spec__icon { flex: none; color: var(--text-muted-on-light); }
-.vdm-spec__text { min-inline-size: 0; }
-.vdm-spec__label {
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: var(--label-tracking, 0.08em);
-  text-transform: uppercase;
+.vdm-section .vdm-brand {
   color: var(--text-muted-on-light);
 }
-.vdm-spec__value {
-  margin: 2px 0 0;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.25;
-  color: var(--color-ink);
-  overflow-wrap: anywhere;
+.vdm-section .vdm-model {
+  color: var(--title-on-light);
 }
-/* Valeur non renseignée : « — » dans le gris secondaire, jamais une
-   valeur inventée. */
-.vdm-spec__value.is-missing { font-weight: 500; color: var(--text-muted-on-light); }
-@media (min-width: 768px) {
-  .vdm-specs { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; }
-}
-
-/* ---------- Bloc d'infos : respiration nette sous la photo ----------
-   Ligne 1 = prix à gauche | « Réserver » à droite (space-between,
-   centrés verticalement — hérité de `.fleet-slide__buy`) ;
-   Ligne 2 = réassurance, alignée à gauche sur la marge du prix.
-   20 px rangée de caractéristiques → ligne 1, 14 px ligne 1 → ligne 2
-   (toutes tailles). */
-.vdm-section .fleet-slide__info {
-  align-items: flex-start;
-  gap: 14px;
-  margin-block-start: 20px;   /* 20 px entre la photo et prix / bouton */
-}
-/* Le prix Showroom (`.showroom__price`, showroom.css) est pensé en pile
-   verticale (marge haute 8 px) : ici il est dans une colonne dédiée,
-   on le remet à zéro — le style du prix lui-même n'est pas dupliqué. */
-.vdm-section .showroom__price { margin: 0; }
-/* `.fleet-slide__buy` porte une marge haute de 8 px dans le carrousel :
-   ici le seul écart photo → ligne 1 est celui de `.fleet-slide__info`. */
-.vdm-section .fleet-slide__buy { gap: 16px; margin-block-start: 0; }
-
-.vdm-price {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 2px;
-  min-inline-size: 0;
-}
-.vdm-price__from {
-  margin: 0;
-  font-size: var(--fs-12);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: var(--label-tracking, 0.08em);
-  text-transform: uppercase;
+.vdm-section .vdm-spec__icon,
+.vdm-section .vdm-spec__label,
+.vdm-section .vdm-price__from,
+.vdm-section .vdm-price__unit,
+.vdm-section .vdm-reassure {
   color: var(--text-muted-on-light);
 }
-.vdm-price .showroom__unit { white-space: nowrap; }
-
-/* Petite pastille « Disponible dès aujourd'hui », SOUS le prix : teintes
-   d'état déjà posées (--color-ok / --ok-bg / --ok-border), 11,5 px,
-   pastille ronde de la même couleur que le texte. Affichée seulement si
-   les données portent une disponibilité — sinon le bloc n'existe pas. */
-/* Pastille « Disponible dès aujourd'hui » : posée sur la surface sombre de
-   la section, elle prend le vert du statut dans SA version sombre
-   (canaux HSL en variables ci-dessous) — 9,4:1 sur le panneau (AA). */
-.vdm-section {
-  --vdm-ok: 142 60% 40%;
-  --vdm-ok-text: 142 70% 70%;
+.vdm-section .vdm-spec__value,
+.vdm-section .vdm-price__amount {
+  color: var(--title-on-light);
 }
-.vdm-available {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  margin: 6px 0 0;
-  padding: 4px 9px;
-  border: 1px solid hsl(var(--vdm-ok) / 0.45);
-  border-radius: 999px;
-  background: hsl(var(--vdm-ok) / 0.15);
+
+/* Bouton Réserver doré : hauteur compacte adaptée à la ligne prix */
+.vdm-section .vdm-cta {
+  min-block-size: 44px;
+  padding-inline: 1.375rem;
+}
+@media (min-width: 640px) {
+  .vdm-section .vdm-cta {
+    min-block-size: 48px;
+    padding-inline: 1.75rem;
+  }
+}
+
+/* Pastille « Disponible dès aujourd'hui » : hsl(142 70% 28%) sur hsl(142 60% 40% / 0.12) */
+.vdm-section .vdm-available {
+  background-color: hsl(var(--vdm-ok) / 0.12);
   color: hsl(var(--vdm-ok-text));
-  font-family: var(--font-sans);
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-.vdm-available__dot {
-  flex: none;
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 50%;
-  background: currentColor;
-}
-/* Très petits écrans (≤ 385 px) : la pastille reste sur une ligne, sans
-   prendre la place du bouton « Réserver » à sa droite. */
-@media (max-width: 385px) {
-  .vdm-available { padding: 3px 8px; font-size: 10.5px; gap: 5px; }
 }
 
-/* « Réserver » : prend TOUT l'espace restant de la ligne, à la hauteur
-   (--btn-h, 48 px) et au rayon (pilule) des autres boutons du site. */
-.vdm-section .fleet-slide__cta {
-  flex: 1 1 auto;
-  inline-size: auto;
-  min-inline-size: 0;
-  block-size: var(--btn-h);
-  min-block-size: var(--btn-h);
-  padding-inline: 16px;
-  border-radius: var(--btn-radius);
-  font-size: var(--btn-font-size);
-  font-weight: var(--btn-weight);
-  white-space: nowrap;
-}
-.vdm-section .fleet-slide__cta:focus-visible {
-  outline: 2px solid var(--btn-dark-bg);
-  outline-offset: 2px;
-}
-
-/* ---------- Réassurance : sous le prix, ALIGNÉE À GAUCHE (même marge
-   que le prix), 13 px gris, sur UNE SEULE ligne (nowrap), coche verte
-   (--color-ok, 5,7:1 sur blanc) + texte à 5,93:1 — WCAG AA.
-   Le bloc ne dépasse JAMAIS la carte : boîte bornée à 100 % et, sous
-   386 px, interlettrage resserré (LTR uniquement) — la phrase FR fait
-   ~330 px à 13 px, soit 2 px de plus que la carte à 360 px : elle doit
-   entrer sans basculer en 12 px ni sortir du filet. ---------- */
-.vdm-section .fleet-slide__reassure {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 6px;
-  max-inline-size: 100%;
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-muted-on-light);
-  text-align: start;
-  white-space: nowrap;
-}
-/* Coche centrée sur la ligne unique (le texte ne se replie jamais). */
-.vdm-reassure__icon { flex: none; align-self: center; color: var(--color-ok); }
-/* Petits écrans : la phrase FR (la plus longue des 3 langues) tient sur
-   une seule ligne à 13 px. L'arabe, lui, garde son interlettrage nul
-   (règle RTL ci-dessus non surchargée). */
-@media (max-width: 385px) {
-  [dir="ltr"] .vdm-section .fleet-slide__reassure { letter-spacing: -0.04em; }
-}
-/* Tablette/desktop : le registre haut de la cible (14 px). */
-@media (min-width: 768px) {
-  .vdm-section .fleet-slide__reassure { font-size: 14px; }
-}
-
-/* Arabe : pas d'espacement entre lettres (ligatures), police arabe du site. */
-[dir="rtl"] .vdm-section,
-[dir="rtl"] .vdm-section *,
-html[lang="ar"] .vdm-section {
+/* ---------- Support RTL / Arabe ---------- */
+[dir="rtl"] .vdm-section .vdm-badge,
+[dir="rtl"] .vdm-section .vdm-seg__btn,
+[dir="rtl"] .vdm-section .vdm-spec__label,
+[dir="rtl"] .vdm-section .vdm-price__from {
   letter-spacing: 0;
-  font-family: var(--font-arabic);
-}
-/* Le nom du véhicule (latin) garde son tracé, comme sur les cartes du carrousel. */
-html[lang="ar"] .vdm-caption { font-family: var(--font-heading); }
-html[lang="ar"] .vdm-caption__brand { letter-spacing: 0.16em; font-family: var(--font-sans); }
-html[lang="ar"] .vdm-caption__model { font-family: var(--font-heading); }
-/* Badge arabe : ni capitales ni interlettrage — le texte garde sa casse. */
-[dir="rtl"] .vdm-badge,
-html[lang="ar"] .vdm-badge {
   text-transform: none;
-  font-size: 12px;
 }
-/* Libellés des caractéristiques : même traitement que le badge en arabe
-   (aucune capitale, 12 px — les lettres arabes sont plus petites à
-   taille égale), l'interlettrage étant déjà remis à zéro plus haut. */
-[dir="rtl"] .vdm-spec__label,
-html[lang="ar"] .vdm-spec__label {
-  text-transform: none;
-  font-size: 12px;
+html[lang="ar"] .vdm-section .vdm-brand {
+  font-family: var(--font-sans);
+  letter-spacing: var(--label-tracking, 0.08em);
+}
+html[lang="ar"] .vdm-section .vdm-model,
+html[lang="ar"] .vdm-section .vdm-price__amount {
+  font-family: var(--font-heading);
 }
 
-@media (min-width: 768px) {
-  .vdm-stage { aspect-ratio: 2.4 / 1; min-block-size: 0; max-block-size: 440px; }
-  .vdm-card { margin-block-start: 28px; }
-  .vdm-badge { top: 18px; left: 18px; }
-  .vdm-hint { top: 61px; left: 18px; }
-  .vdm-labels { inset-block-end: 16px; inset-inline: 18px; }
-  .vdm-caption { inset-block-end: 56px; inset-inline: 24px; }
-  .vdm-caption__model { font-size: 40px; }
-  /* Espacements de la ligne d'infos identiques au mobile (20 / 14 px). */
-  .vdm-section .fleet-slide__buy { gap: 24px; }
-}
-
+/* Animations coupées avec prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
   .vdm-section *,
   .vdm-section *::before,
-  .vdm-section *::after { animation: none !important; transition: none !important; }
+  .vdm-section *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
