@@ -4,6 +4,7 @@ import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import "./hero-slide-layout.css";
 
 export type HeroSlideImage =
   | string
@@ -101,9 +102,79 @@ export function HeroSlideLayout({
 
   const isHashPrimary = primaryCta.href.startsWith("#");
 
+  const renderSlidePhoto = (isBlurLayer: boolean) => {
+    const alt = isBlurLayer ? "" : imageAlt;
+    const fetchPriority = !isBlurLayer && priority ? "high" : undefined;
+
+    if (typeof image === "string") {
+      return (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={image}
+          alt={alt}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={fetchPriority}
+          decoding="async"
+          className="hero-slide__img absolute inset-0 h-full w-full object-cover"
+        />
+      );
+    }
+
+    if (image.mobileSrcSet || image.desktopSrcSet) {
+      return (
+        <picture>
+          {image.mobileSrcSet ? (
+            <source
+              media={image.mobileMedia ?? "not all and (min-width: 640px)"}
+              srcSet={image.mobileSrcSet}
+              sizes={image.sizes ?? "100vw"}
+              width={image.mobileWidth}
+              height={image.mobileHeight}
+            />
+          ) : null}
+          {image.desktopSrcSet ? (
+            <source
+              media={image.desktopMedia ?? "(min-width: 640px)"}
+              srcSet={image.desktopSrcSet}
+              sizes={image.sizes ?? "100vw"}
+              width={image.desktopWidth}
+              height={image.desktopHeight}
+            />
+          ) : null}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={image.src}
+            sizes={image.sizes ?? "100vw"}
+            alt={alt}
+            width={image.width}
+            height={image.height}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={fetchPriority}
+            decoding="async"
+            className="hero-slide__img absolute inset-0 h-full w-full object-cover"
+          />
+        </picture>
+      );
+    }
+
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={image.src}
+        alt={alt}
+        width={image.width}
+        height={image.height}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={fetchPriority}
+        decoding="async"
+        className="hero-slide__img absolute inset-0 h-full w-full object-cover"
+      />
+    );
+  };
+
   return (
     <div
-      className={`hero-slide${reserveCarZone ? " hero-slide--ref" : ""}`}
+      className={`hero-slide hero-slide--progressive${reserveCarZone ? " hero-slide--ref" : ""}`}
       data-active={active ? "true" : "false"}
       aria-hidden={active ? undefined : "true"}
       inert={!active}
@@ -116,62 +187,14 @@ export function HeroSlideLayout({
           style={mediaVars}
           aria-hidden="true"
         >
-          {typeof image === "string" ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={image}
-              alt={imageAlt}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : undefined}
-              decoding="async"
-              className="hero-slide__img absolute inset-0 h-full w-full object-cover"
-            />
-          ) : image.mobileSrcSet || image.desktopSrcSet ? (
-            <picture>
-              {image.mobileSrcSet ? (
-                <source
-                  media={image.mobileMedia ?? "not all and (min-width: 640px)"}
-                  srcSet={image.mobileSrcSet}
-                  sizes={image.sizes ?? "100vw"}
-                  width={image.mobileWidth}
-                  height={image.mobileHeight}
-                />
-              ) : null}
-              {image.desktopSrcSet ? (
-                <source
-                  media={image.desktopMedia ?? "(min-width: 640px)"}
-                  srcSet={image.desktopSrcSet}
-                  sizes={image.sizes ?? "100vw"}
-                  width={image.desktopWidth}
-                  height={image.desktopHeight}
-                />
-              ) : null}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={image.src}
-                sizes={image.sizes ?? "100vw"}
-                alt={imageAlt}
-                width={image.width}
-                height={image.height}
-                loading={priority ? "eager" : "lazy"}
-                fetchPriority={priority ? "high" : undefined}
-                decoding="async"
-                className="hero-slide__img absolute inset-0 h-full w-full object-cover"
-              />
-            </picture>
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={image.src}
-              alt={imageAlt}
-              width={image.width}
-              height={image.height}
-              loading={priority ? "eager" : "lazy"}
-              fetchPriority={priority ? "high" : undefined}
-              decoding="async"
-              className="hero-slide__img absolute inset-0 h-full w-full object-cover"
-            />
-          )}
+          <div className="hero-slide__layer hero-slide__layer--sharp">
+            {renderSlidePhoto(false)}
+          </div>
+          <div className="hero-slide__blur-mask" aria-hidden="true">
+            <div className="hero-slide__layer hero-slide__layer--blur">
+              {renderSlidePhoto(true)}
+            </div>
+          </div>
           <span className="hero-slide__tone" aria-hidden="true" />
         </div>
       ) : null}
@@ -209,8 +232,12 @@ export function HeroSlideLayout({
           </p>
 
           <div className="hero-slide__pills">
-            <span className="hero-slide__pill">{pills[0]}</span>
-            <span className="hero-slide__pill">{pills[1]}</span>
+            <span className="hero-slide__pill hero-slide__pill--price">
+              {pills[0]}
+            </span>
+            <span className="hero-slide__pill hero-slide__pill--secondary">
+              {pills[1]}
+            </span>
           </div>
 
           <div className="hero-slider__actions hero-slide__actions">

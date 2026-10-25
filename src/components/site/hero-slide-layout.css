@@ -1,0 +1,332 @@
+/* ============================================================
+   HERO — Fond progressif flouté & assombri (mobile-first 390px → desktop)
+   ------------------------------------------------------------
+   Réglage rapide du flou : ajuster `--hero-blur` ci-dessous.
+   Variante « moins flou » (si le rendu paraît trop marqué) :
+     mobile : --hero-blur: 3px; --hero-blur-brightness: 0.78; --hero-blur-scale: 1.03;
+     desktop (@media min-width: 1024px) : --hero-blur: 4px; --hero-blur-scale: 1.04;
+   ============================================================ */
+:root {
+  --hero-blur: 6px;
+  --hero-blur-brightness: 0.7;
+  --hero-blur-saturate: 1.1;
+  --hero-blur-scale: 1.05;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --hero-blur: 8px;
+    --hero-blur-scale: 1.06;
+  }
+}
+
+/* Conteneur média isolé : le fondu du carrousel n'anime que `opacity`
+   (et `transform: translateX` au glissement tactile), jamais le flou. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media {
+  isolation: isolate;
+}
+
+/* Deux couches statiques parfaitement calées (même scale, même origine,
+   même object-position) : aucune animation de zoom pour éviter tout
+   recalcul GPU du flou et du masque sur mobile. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: scale(var(--hero-blur-scale));
+  transform-origin: 50% 48%;
+  transition: none;
+  animation: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__layer--sharp {
+  z-index: 0;
+}
+
+/* Couche dédiée à l'image floutée (jamais sur le conteneur texte). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__layer--blur {
+  filter:
+    blur(var(--hero-blur))
+    brightness(var(--hero-blur-brightness))
+    saturate(var(--hero-blur-saturate));
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-visit] .hero-slide__img {
+  filter: none;
+  animation: none;
+  transition: none;
+}
+
+/* Masque progressif : flou maximal derrière le titre (haut) et les textes /
+   contrôles (bas), fenêtre nette au centre autour de la voiture. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__blur-mask {
+  --hero-progressive-mask: linear-gradient(
+    180deg,
+    hsl(var(--neutral-0) / 1) 0%,
+    hsl(var(--neutral-0) / 1) 28%,
+    hsl(var(--neutral-0) / 0.45) 36%,
+    transparent 41%,
+    transparent 52%,
+    hsl(var(--neutral-0) / 0.5) 59%,
+    hsl(var(--neutral-0) / 1) 67%,
+    hsl(var(--neutral-0) / 1) 100%
+  );
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: var(--hero-progressive-mask);
+  mask-image: var(--hero-progressive-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: none;
+  animation: none;
+}
+
+/* Sur ordinateur, le texte occupe la colonne de départ (max 46vw) et le
+   véhicule occupe le centre / côté opposé : fenêtre elliptique nette sur
+   la voiture, flou plein derrière le titre et les actions. */
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__blur-mask {
+    --hero-progressive-mask: radial-gradient(
+      ellipse 44% 33% at 63% 48%,
+      transparent 0%,
+      transparent 36%,
+      hsl(var(--neutral-0) / 0.58) 68%,
+      hsl(var(--neutral-0) / 1) 100%
+    );
+  }
+
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__blur-mask {
+    --hero-progressive-mask: radial-gradient(
+      ellipse 44% 33% at 37% 48%,
+      transparent 0%,
+      transparent 36%,
+      hsl(var(--neutral-0) / 0.58) 68%,
+      hsl(var(--neutral-0) / 1) 100%
+    );
+  }
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__tone {
+  z-index: 2;
+  background-color: hsl(var(--m3-tone-mult) / 0.08);
+}
+
+/* Voiles sombres en dégradé : contraste >= 4,5:1 (WCAG AA) garanti sur
+   toutes les diapositives, y compris sur le sable clair et la poussière,
+   tout en laissant respirer la zone centrale du véhicule. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::after {
+  z-index: 3;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before {
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--m3-scrim-top) / 0.84) 0%,
+    hsl(var(--m3-scrim-top) / 0.75) 22%,
+    hsl(var(--m3-scrim-top) / 0.62) 34%,
+    hsl(var(--m3-scrim-top) / 0.14) 45%,
+    transparent 53%
+  );
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::after {
+  background: linear-gradient(
+    to top,
+    hsl(var(--m3-scrim-bot) / 0.9) 0%,
+    hsl(var(--m3-scrim-bot) / 0.82) 22%,
+    hsl(var(--m3-scrim-bot) / 0.68) 36%,
+    hsl(var(--m3-scrim-bot) / 0.24) 47%,
+    transparent 56%
+  );
+}
+
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before {
+    background:
+      linear-gradient(
+        to right,
+        hsl(var(--m3-scrim-top) / 0.78) 0%,
+        hsl(var(--m3-scrim-top) / 0.56) 34%,
+        hsl(var(--m3-scrim-top) / 0.16) 54%,
+        transparent 68%
+      ),
+      linear-gradient(
+        to bottom,
+        hsl(var(--m3-scrim-top) / 0.8) 0%,
+        hsl(var(--m3-scrim-top) / 0.58) 28%,
+        transparent 48%
+      );
+  }
+
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before {
+    background:
+      linear-gradient(
+        to left,
+        hsl(var(--m3-scrim-top) / 0.78) 0%,
+        hsl(var(--m3-scrim-top) / 0.56) 34%,
+        hsl(var(--m3-scrim-top) / 0.16) 54%,
+        transparent 68%
+      ),
+      linear-gradient(
+        to bottom,
+        hsl(var(--m3-scrim-top) / 0.8) 0%,
+        hsl(var(--m3-scrim-top) / 0.58) 28%,
+        transparent 48%
+      );
+  }
+}
+
+/* Conteneur texte toujours net : aucun flou ni filtre. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
+  filter: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ============================================================
+   HIÉRARCHIE VISUELLE (palette or & noir, polices intactes)
+   1er plan : Titre, Prix (« Dès 300 MAD / jour »), CTA « Réserver »
+   2nd plan : Localisation, puce secondaire, WhatsApp, « Voir la flotte »
+   ============================================================ */
+
+/* 1. Titre principal : impact maximal + très léger text-shadow autorisé. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  color: hsl(var(--neutral-100));
+  text-shadow: 0 1px 10px hsl(var(--neutral-0) / 0.36);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__line--gold {
+  color: hsl(var(--m3-gold-title));
+}
+
+/* Localisation : information de contexte au second plan (contraste AA > 8:1). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location {
+  color: hsl(var(--neutral-100) / 0.84);
+  font-weight: 500;
+  text-shadow: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location svg {
+  color: hsl(var(--gold-cta-from) / 0.88);
+}
+
+/* Pastilles : suppression du backdrop-filter superposé (performance mobile). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* 2. Prix « Dès 300 MAD / jour » : mis en avant (filet or + chiffre or clair). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
+  padding-block: 0.375rem;
+  padding-inline: 0.8125rem;
+  border: 1px solid hsl(var(--gold-cta-from) / 0.72);
+  background-color: hsl(var(--m3-pill-ink) / 0.88);
+  color: hsl(var(--neutral-100));
+  font-size: min(0.84375rem, 3.6vw);
+  font-weight: 600;
+  box-shadow: 0 4px 14px -4px hsl(var(--neutral-0) / 0.5);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price strong {
+  font-weight: 700;
+  color: hsl(var(--m3-gold-title));
+}
+
+@media (min-width: 768px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
+    padding-block: 0.4375rem;
+    padding-inline: 0.9375rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Puce « Sans carte de crédit » : maintenue au second plan, toujours >= 4,5:1. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary {
+  padding-block: 0.3125rem;
+  padding-inline: 0.625rem;
+  border: 1px solid hsl(var(--neutral-100) / 0.14);
+  background-color: hsl(var(--m3-pill-ink) / 0.68);
+  color: hsl(var(--neutral-100) / 0.82);
+  font-size: min(0.75rem, 3.2vw);
+  font-weight: 500;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary svg {
+  color: hsl(var(--gold-cta-from) / 0.82);
+}
+
+/* 3. Bouton « Réserver » : action principale dominante en or plein. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
+  min-block-size: 3.125rem;
+  padding-inline: clamp(1.125rem, 4.8vw, 1.625rem);
+  border: 1px solid hsl(var(--gold-lift) / 0.45);
+  background-color: var(--gold);
+  background-image: none;
+  color: hsl(var(--m3-cta-text));
+  font-size: clamp(0.9375rem, 3.9vw, 1rem);
+  font-weight: 700;
+  box-shadow: 0 6px 20px -4px hsl(var(--neutral-0) / 0.55);
+}
+
+@media (hover: hover) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:hover {
+    background-color: var(--btn-gold-to);
+    color: hsl(var(--m3-cta-text));
+  }
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:active {
+  background-color: var(--btn-gold-to);
+  color: hsl(var(--m3-cta-text));
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:focus-visible {
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 2px;
+}
+
+/* Bouton WhatsApp : sans backdrop-filter superposé, discret mais accessible. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-color: hsl(var(--neutral-100) / 0.22);
+  background-color: hsl(var(--m3-pill-ink) / 0.72);
+  color: hsl(var(--neutral-100) / 0.9);
+}
+
+@media (hover: hover) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:hover {
+    border-color: hsl(var(--neutral-100) / 0.42);
+    background-color: hsl(var(--m3-pill-ink) / 0.86);
+    color: hsl(var(--neutral-100));
+  }
+}
+
+/* Lien « Voir la flotte » : action secondaire calme, non concurrente du CTA. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
+  color: hsl(var(--neutral-100) / 0.84);
+  font-size: min(0.84375rem, 3.5vw);
+  font-weight: 500;
+  text-decoration-color: hsl(var(--neutral-100) / 0.36);
+}
+
+@media (hover: hover) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:hover {
+    color: hsl(var(--neutral-100));
+    text-decoration-color: var(--gold);
+  }
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:focus-visible {
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
