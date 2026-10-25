@@ -191,7 +191,7 @@ const FleetTile = memo(function FleetTile({
               src={vehicle.imageUrl!}
               alt={vehicleAlt(vehicle, locale)}
               fill
-              sizes="(max-width: 1450px) 800px, (max-width: 2200px) 55vw, 1200px"
+              sizes="(max-width: 767px) 135vw, (max-width: 1023px) 80vw, (max-width: 1480px) 800px, 54vw"
               quality={74}
               priority={priority}
               loading={priority ? undefined : "lazy"}
