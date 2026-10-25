@@ -114,7 +114,7 @@ export function AirportHomeSection({ locale = "fr" }: AirportHomeSectionProps) {
 
   return (
     <section
-      className="airport-home home-airport"
+      className="airport-home home-airport section-y"
       data-surface="light"
       aria-labelledby="airport-home-title"
     >

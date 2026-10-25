@@ -74,6 +74,13 @@ function slideId(airport: AirportKey, step: number): string {
   return `${airport}-${step}`;
 }
 
+function airportForTourStep(
+  stepIndex: number,
+  airports: readonly [AirportOption, AirportOption],
+): AirportKey {
+  return stepIndex < 2 ? airports[0].key : airports[1].key;
+}
+
 export function AirportCarousel({
   isRtl,
   images,
@@ -91,6 +98,7 @@ export function AirportCarousel({
     y: number;
   } | null>(null);
 
+  const [mode, setMode] = useState<"tour" | "locked">("tour");
   const [activeAirport, setActiveAirport] = useState<AirportKey>("rba");
   const [activeStep, setActiveStep] = useState(0);
   const [leavingId, setLeavingId] = useState<string | null>(null);
@@ -194,17 +202,20 @@ export function AirportCarousel({
 
   const handleSelectAirport = useCallback(
     (nextKey: AirportKey) => {
-      if (nextKey === activeAirport) return;
+      if (mode === "locked" && nextKey === activeAirport) return;
+      setMode("locked");
       transitionTo(nextKey, 0, true);
     },
-    [activeAirport, transitionTo],
+    [activeAirport, mode, transitionTo],
   );
 
   const handleSelectStep = useCallback(
     (index: number) => {
-      transitionTo(activeAirport, index, true);
+      const nextAirport =
+        mode === "tour" ? airportForTourStep(index, airports) : activeAirport;
+      transitionTo(nextAirport, index, true);
     },
-    [activeAirport, transitionTo],
+    [activeAirport, airports, mode, transitionTo],
   );
 
   const handleRadioKeyDown = useCallback(
@@ -226,11 +237,12 @@ export function AirportCarousel({
       e.preventDefault();
       const nextOption = airports[targetIndex];
       radioRefs.current[targetIndex]?.focus();
-      if (nextOption && nextOption.key !== activeAirport) {
+      if (nextOption && (mode !== "locked" || nextOption.key !== activeAirport)) {
+        setMode("locked");
         transitionTo(nextOption.key, 0, true);
       }
     },
-    [activeAirport, airports, transitionTo],
+    [activeAirport, airports, mode, transitionTo],
   );
 
   const handlePointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
@@ -268,9 +280,13 @@ export function AirportCarousel({
       const nextStep = swipedForward
         ? (activeStep + 1) % totalSteps
         : (activeStep - 1 + totalSteps) % totalSteps;
-      transitionTo(activeAirport, nextStep, true);
+      const nextAirport =
+        mode === "tour"
+          ? airportForTourStep(nextStep, airports)
+          : activeAirport;
+      transitionTo(nextAirport, nextStep, true);
     },
-    [activeAirport, activeStep, isRtl, totalSteps, transitionTo],
+    [activeAirport, activeStep, airports, isRtl, mode, totalSteps, transitionTo],
   );
 
   const handlePointerCancel = useCallback(() => {
@@ -460,7 +476,7 @@ export function AirportCarousel({
                 {currentStep.title}
               </h3>
             </div>
-            <p className="m-0 max-w-[36ch] font-[family-name:var(--font-sans)] text-[0.9375rem] leading-[1.42] text-[hsl(var(--neutral-100)/0.88)] rtl:font-[family-name:var(--font-arabic)]">
+            <p className="airport-card__desc m-0 max-w-[36ch] font-[family-name:var(--font-sans)] text-[0.9375rem] leading-[1.42] text-[hsl(var(--neutral-100)/0.88)] rtl:font-[family-name:var(--font-arabic)]">
               {currentStep.description}
             </p>
           </div>
@@ -497,11 +513,12 @@ export function AirportCarousel({
                             if (e.target !== e.currentTarget || !autoplay) {
                               return;
                             }
-                            transitionTo(
-                              activeAirport,
-                              (activeStep + 1) % totalSteps,
-                              false,
-                            );
+                            const nextStep = (activeStep + 1) % totalSteps;
+                            const nextAirport =
+                              mode === "tour"
+                                ? airportForTourStep(nextStep, airports)
+                                : activeAirport;
+                            transitionTo(nextAirport, nextStep, false);
                           }}
                         />
                       ) : (

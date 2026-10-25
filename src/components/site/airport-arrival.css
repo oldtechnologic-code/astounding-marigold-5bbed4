@@ -4,8 +4,7 @@
   --arrivee-bg: hsl(var(--neutral-100));
 }
 
-.airport-shell,
-.airport-home__inner {
+.airport-shell {
   width: 100%;
   max-width: 80rem;
   margin-inline: auto;
@@ -67,12 +66,7 @@
 .airport-home__inner {
   position: relative;
   z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "intro" "board" "steps" "action";
-  gap: 28px;
   min-inline-size: 0;
-  padding-block: 56px;
 }
 .airport-home__intro { grid-area: intro; min-inline-size: 0; }
 
@@ -281,16 +275,11 @@
 .airport-home .airport-home__button:is(:hover, :active) { transform: none; }
 
 @media (min-width: 640px) {
-  .airport-home__inner { padding-block: 64px; gap: 28px; }
   .airport-home__meeting { font-size: 13px; }
 }
 @media (min-width: 1024px) {
   /* Desktop ≥ 1024 : même comportement centré dans la grille du site.
      Le bloc des tuiles garde 2 colonnes égales, borné pour rester lisible. */
-  .airport-home__inner {
-    padding-block: 80px;
-    gap: 28px;
-  }
   .airport-home__board {
     inline-size: 100%;
     max-inline-size: 42rem;
