@@ -454,6 +454,34 @@ export const en: Dictionary = {
     alsoAvailable: "Also available",
     perDay: "/ day",
     viewAllFleet: "View the whole fleet",
+    seeVehicle: "View this vehicle",
+    brandsShortNote: "Brands listed for reference only",
+    advisorRows: [
+      {
+        id: "arrival",
+        title: "I'm arriving in Rabat",
+        carType: "Comfortable sedan with generous boot",
+        criteria: ["Airport", "2–4 ppl", "Comfort"],
+      },
+      {
+        id: "discover",
+        title: "I'm exploring Rabat",
+        carType: "Nimble city car for easy parking",
+        criteria: ["City", "1–2 ppl", "Budget"],
+      },
+      {
+        id: "escapade",
+        title: "I'm going on a getaway",
+        carType: "Versatile compact for coastal drives",
+        criteria: ["Coast", "3–4 ppl", "Flexible"],
+      },
+      {
+        id: "roadtrip",
+        title: "I'm going on a road trip",
+        carType: "Spacious touring SUV for long distances",
+        criteria: ["Highway", "4–5 ppl", "Space"],
+      },
+    ],
   },
   showroom: {
     eyebrow: "Showroom",

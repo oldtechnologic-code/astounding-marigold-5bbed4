@@ -439,6 +439,14 @@ export interface Dictionary {
     alsoAvailable: string;
     perDay: string;
     viewAllFleet: string;
+    seeVehicle: string;
+    brandsShortNote: string;
+    advisorRows: {
+      id: "arrival" | "discover" | "escapade" | "roadtrip";
+      title: string;
+      carType: string;
+      criteria: [string, string, string];
+    }[];
   };
   /** Section « Showroom » (accueil, entre « Nos véhicules » et « Réservez
    *  en 3 étapes ») : roue de panneaux 3D des véhicules disponibles. */
@@ -1584,6 +1592,34 @@ export const fr: Dictionary = {
     alsoAvailable: "Également disponibles",
     perDay: "/ jour",
     viewAllFleet: "Voir toute la flotte",
+    seeVehicle: "Voir ce véhicule",
+    brandsShortNote: "Marques citées à titre indicatif",
+    advisorRows: [
+      {
+        id: "arrival",
+        title: "J’arrive à Rabat",
+        carType: "Berline confortable à coffre généreux",
+        criteria: ["Aéroport", "2–4 pers.", "Confort"],
+      },
+      {
+        id: "discover",
+        title: "Je découvre Rabat",
+        carType: "Citadine maniable pour circuler en ville",
+        criteria: ["Ville", "1–2 pers.", "Économique"],
+      },
+      {
+        id: "escapade",
+        title: "Je pars en escapade",
+        carType: "Compacte polyvalente pour la côte",
+        criteria: ["Plage", "3–4 pers.", "Souplesse"],
+      },
+      {
+        id: "roadtrip",
+        title: "Je fais un road-trip",
+        carType: "SUV routier spacieux pour les grands trajets",
+        criteria: ["Route", "4–5 pers.", "Espace"],
+      },
+    ],
   },
   showroom: {
     eyebrow: "Showroom",
@@ -2811,6 +2847,34 @@ export const ar: Dictionary = {
     alsoAvailable: "خيارات أخرى متاحة",
     perDay: "/ يوم",
     viewAllFleet: "عرض كل الأسطول",
+    seeVehicle: "عرض هذه السيارة",
+    brandsShortNote: "العلامات مذكورة على سبيل الإشارة فقط",
+    advisorRows: [
+      {
+        id: "arrival",
+        title: "سأصل إلى الرباط",
+        carType: "سيدان مريحة بصندوق أمتعة واسع",
+        criteria: ["المطار", "2–4 أشخاص", "راحة"],
+      },
+      {
+        id: "discover",
+        title: "سأستكشف الرباط",
+        carType: "سيارة مدينة مرنة للتنقل والركن",
+        criteria: ["المدينة", "1–2 أشخاص", "اقتصادية"],
+      },
+      {
+        id: "escapade",
+        title: "رحلة قصيرة",
+        carType: "مدمجة متعددة الاستعمالات للساحل",
+        criteria: ["الساحل", "3–4 أشخاص", "مرونة"],
+      },
+      {
+        id: "roadtrip",
+        title: "رحلة طويلة عبر الطريق",
+        carType: "سيارة SUV رحبة للمسافات الطويلة",
+        criteria: ["الطريق", "4–5 أشخاص", "مساحة"],
+      },
+    ],
   },
   showroom: {
     eyebrow: "المعرض",

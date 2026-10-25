@@ -11,12 +11,11 @@ import {
   SignatureSection,
   ProcessSection,
   AtoutsSection,
-  BrandsStrip,
-  TravelAdvisorSection,
   TestimonialsSection,
   FaqSection,
   ContactSection,
 } from "@/components/site/sections";
+import { TravelAdvisorSection } from "@/components/site/travel-advisor-section";
 import { ProSection } from "@/components/site/pro-section";
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
 import { AirportHomeSection } from "@/components/site/airport-home-section";
@@ -73,10 +72,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <ProcessSection />
       {/* 5b. « Des atouts qui font la différence » (3 cartes-liens) */}
       <AtoutsSection agency={agency} vehicles={vehicles} />
-      {/* 5b-bis. Marques — bandeau défilant, sur la surface claire */}
-      <BrandsStrip vehicles={vehicles} />
-      {/* 5c. « Votre voyage commence ici » (4 intentions + configurateur) */}
-      <TravelAdvisorSection vehicles={vehicles} phone={agency.phone} />
+      {/* 5c. « Une voiture. Une destination. Nous préparons le reste. » + Marques */}
+      <TravelAdvisorSection locale={locale} vehicles={vehicles} />
       {/* 6. Avis clients */}
       <TestimonialsSection />
       {/* 7. FAQ */}
