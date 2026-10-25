@@ -826,6 +826,8 @@ export interface Dictionary {
       tripSwitchOneWay: string;
       /** aria-label du bouton d'inversion prise en charge ↔ restitution. */
       swapLocations: string;
+      editDatesLocations: string;
+      backToStep: string;
     };
     wizard: {
       locations: string;
@@ -2026,6 +2028,8 @@ export const fr: Dictionary = {
       tripSwitchSame: "Retour au même lieu",
       tripSwitchOneWay: "Aller simple",
       swapLocations: "Inverser les lieux de prise en charge et de restitution",
+      editDatesLocations: "Modifier mes dates et lieux",
+      backToStep: "Retour à l’étape {step} : {title}",
     },
     wizard: {
       locations: "Lieux",
@@ -3281,6 +3285,8 @@ export const ar: Dictionary = {
       tripSwitchSame: "العودة إلى نفس المكان",
       tripSwitchOneWay: "اتجاه واحد",
       swapLocations: "تبديل مكان الاستلام والإعادة",
+      editDatesLocations: "تعديل التواريخ والأماكن",
+      backToStep: "الرجوع إلى الخطوة {step}: {title}",
     },
     wizard: {
       locations: "الأماكن",

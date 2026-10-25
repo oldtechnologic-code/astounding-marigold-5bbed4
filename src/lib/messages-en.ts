@@ -888,6 +888,8 @@ export const en: Dictionary = {
       tripSwitchSame: "Return to the same location",
       tripSwitchOneWay: "One-way",
       swapLocations: "Swap pick-up and return locations",
+      editDatesLocations: "Edit my dates and locations",
+      backToStep: "Back to step {step}: {title}",
     },
     wizard: {
       locations: "Locations",

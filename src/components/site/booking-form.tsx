@@ -42,6 +42,8 @@ import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { Stepper } from "@/components/ui/stepper";
 import { Badge } from "@/components/ui/badge";
+import { BrandEmblem } from "@/components/site/brand-emblem";
+import { formatVehicleDisplayName } from "@/components/site/fleet-vehicle-card";
 import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
 import { apiErrorMessage } from "@/lib/api-error";
 import { isVehicleBookable } from "@/lib/vehicle-status";
@@ -61,14 +63,16 @@ function formatDateDisplay(dateStr: string): string {
 function CompactVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
+  const displayName = formatVehicleDisplayName(vehicle.brand, vehicle.model);
   return (
     <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-soft sm:p-3.5">
       <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-surface-muted">
         <VehicleImage vehicle={vehicle} className="absolute inset-0 h-full w-full" sizes="96px" imgClassName="object-cover" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-heading text-[16px] font-medium leading-tight tracking-heading text-foreground">
-          {vehicle.brand} {vehicle.model}
+        <p className="flex items-center gap-2 font-heading text-[17px] font-medium leading-tight tracking-heading text-ink">
+          <BrandEmblem brand={vehicle.brand} className="inline-flex shrink-0 text-[hsl(var(--grey-23))] [&_svg]:size-5" />
+          <span className="min-w-0 truncate">{displayName}</span>
         </p>
         <p className="mt-0.5 truncate text-xs text-foreground-faint">
           {labels.category(vehicle.category.name)} · {vehicle.year}
