@@ -1,6 +1,13 @@
 "use client";
 
-import type { CSSProperties, MouseEvent, ReactNode } from "react";
+import {
+  cloneElement,
+  Fragment,
+  isValidElement,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
@@ -63,6 +70,101 @@ export interface HeroSlideLayoutProps {
   visit?: number;
 }
 
+const PROPER_NOUNS: Record<string, string> = {
+  maroc: "Maroc",
+  "maroc.": "Maroc.",
+  morocco: "Morocco",
+  "morocco.": "Morocco.",
+  rabat: "Rabat",
+  "rabat-salé": "Rabat-Salé",
+  casablanca: "Casablanca",
+};
+
+/**
+ * Convertit les titres tout-majuscules hérités en casse éditoriale mixte
+ * (« DÉCOUVREZ LE MAROC. » -> « Découvrez le Maroc. ») sans toucher à l'arabe
+ * ni aux chaînes déjà en casse mixte.
+ */
+function formatEditorialSentence(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return trimmed;
+  const hasLatin = /[A-Za-zÀ-ÖØ-öø-ÿ]/.test(trimmed);
+  if (!hasLatin || trimmed !== trimmed.toLocaleUpperCase("fr-FR")) {
+    return trimmed;
+  }
+
+  let isFirstWord = true;
+  return trimmed
+    .toLocaleLowerCase("fr-FR")
+    .split(/(\s+)/)
+    .map((token) => {
+      if (!token || /^\s+$/.test(token)) return token;
+      const proper = PROPER_NOUNS[token];
+      if (proper) {
+        isFirstWord = false;
+        return proper;
+      }
+      if (isFirstWord) {
+        isFirstWord = false;
+        return token.charAt(0).toLocaleUpperCase("fr-FR") + token.slice(1);
+      }
+      return token;
+    })
+    .join("");
+}
+
+/**
+ * Isole le dernier mot de la seconde ligne pour l'accent éditorial
+ * (« Prenez la *route.* » en latin, mot final doré gras en arabe).
+ */
+function splitAccentWord(raw: string): { prefix: string; accent: string } {
+  const sentence = formatEditorialSentence(raw);
+  const lastSpaceIndex = sentence.lastIndexOf(" ");
+  if (lastSpaceIndex === -1) {
+    return { prefix: "", accent: sentence };
+  }
+  return {
+    prefix: sentence.slice(0, lastSpaceIndex + 1),
+    accent: sentence.slice(lastSpaceIndex + 1),
+  };
+}
+
+/**
+ * Enveloppe la séquence numérique du tarif (« 300 ») afin d'en faire
+ * le chiffre le plus lisible avec `tabular-nums`, sans modifier les textes.
+ */
+function highlightPriceDigits(node: ReactNode): ReactNode {
+  if (typeof node === "string") {
+    const parts = node.split(/(\d+)/);
+    if (parts.length === 1) return node;
+    return parts.map((part, idx) =>
+      /^\d+$/.test(part) ? (
+        <span key={idx} className="hero-slide__price-digits">
+          {part}
+        </span>
+      ) : (
+        part
+      ),
+    );
+  }
+  if (Array.isArray(node)) {
+    return node.map((child, idx) => (
+      <Fragment key={idx}>{highlightPriceDigits(child)}</Fragment>
+    ));
+  }
+  if (
+    isValidElement<{ children?: ReactNode }>(node) &&
+    node.props.children !== undefined
+  ) {
+    return cloneElement(
+      node,
+      undefined,
+      highlightPriceDigits(node.props.children),
+    );
+  }
+  return node;
+}
+
 export function HeroSlideLayout({
   image,
   imageAlt,
@@ -86,6 +188,9 @@ export function HeroSlideLayout({
 }: HeroSlideLayoutProps) {
   const HeadingTag = headingAs;
   const shouldRenderMedia = priority || mounted;
+
+  const editorialLine1 = formatEditorialSentence(titleLine1);
+  const editorialLine2 = splitAccentWord(titleLine2);
 
   const mediaVars: CSSProperties =
     typeof objectPosition === "string"
@@ -210,12 +315,13 @@ export function HeroSlideLayout({
           >
             <span className="hero-slide__mask">
               <span className="hero-slide__line hero-slide__line--1">
-                {titleLine1}
+                {editorialLine1}
               </span>
             </span>
             <span className="hero-slide__mask">
-              <span className="hero-slide__line hero-slide__line--2 hero-slide__line--gold">
-                {titleLine2}
+              <span className="hero-slide__line hero-slide__line--2">
+                {editorialLine2.prefix}
+                <em className="hero-slide__accent">{editorialLine2.accent}</em>
               </span>
             </span>
           </HeadingTag>
@@ -227,13 +333,13 @@ export function HeroSlideLayout({
           {indicators}
 
           <p className="hero-slide__location">
-            <MapPin size={13} aria-hidden="true" />
+            <MapPin size={14} aria-hidden="true" />
             <span>{locationLine}</span>
           </p>
 
           <div className="hero-slide__pills">
             <span className="hero-slide__pill hero-slide__pill--price">
-              {pills[0]}
+              {highlightPriceDigits(pills[0])}
             </span>
             <span className="hero-slide__pill hero-slide__pill--secondary">
               {pills[1]}
