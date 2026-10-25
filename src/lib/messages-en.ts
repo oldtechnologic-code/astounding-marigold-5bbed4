@@ -88,6 +88,14 @@ export const en: Dictionary = {
       location: "Rabat-Salé · Casablanca · Airport delivery",
       alt: "Black SUV driving through golden Moroccan sand dunes",
     },
+    airportSlide: {
+      title1: "LAND.",
+      title2: "TAKE THE KEYS.",
+    },
+    rentalSlide: {
+      title1: "RENT WITH EASE.",
+      title2: "DRIVE WORRY-FREE.",
+    },
     slides: [
       {
         eyebrow: "Car rental · Rabat-Salé",
