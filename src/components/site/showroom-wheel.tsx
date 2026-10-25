@@ -190,7 +190,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
       ref={sectionRef}
       id="showroom"
       className="showroom"
-      data-surface="dark"
+      data-surface="warm"
       aria-labelledby="showroom-title"
       onFocusCapture={(event) => {
         // Le focus clavier suspend aussi la rotation, sans bloquer la reprise après un clic.
