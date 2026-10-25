@@ -123,27 +123,57 @@ export function MobileBookingBar({
     };
   }, [mounted, isAirport]);
 
-  // Même règle pour le bouton principal et les lignes de réassurance du
-  // bloc de réservation (marqués `data-booking-cta`) : dès qu'ils entrent
-  // dans l'écran, la pilule s'efface — un seul geste de réservation à la
-  // fois, et jamais recouvert par la barre.
+  // Même règle pour le bouton principal, les étapes actives et la fin de
+  // liste du bloc de réservation : dès qu'ils entrent dans l'écran, la
+  // pilule s'efface — un seul geste de réservation à la fois, et jamais
+  // recouvert par la barre.
   useEffect(() => {
     if (!mounted || typeof IntersectionObserver === "undefined") return;
-    const zones = Array.from(document.querySelectorAll<HTMLElement>(isAirport ? "[data-airport-cta]" : "[data-booking-cta]"));
-    if (zones.length === 0) return;
+    const selector = isAirport
+      ? "[data-airport-cta]"
+      : '[data-booking-cta], .booking-onboarding[data-booking-active="true"]';
     const visible = new Set<Element>();
+    const observed = new Set<Element>();
+    const sync = () => setBookingCtaVisible(visible.size > 0);
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) visible.add(entry.target);
           else visible.delete(entry.target);
         }
-        setBookingCtaVisible(visible.size > 0);
+        sync();
       },
-      { threshold: 0.25 },
+      { threshold: 0.01 },
     );
-    zones.forEach((zone) => observer.observe(zone));
-    return () => observer.disconnect();
+    const attach = () => {
+      const next = new Set<Element>(document.querySelectorAll(selector));
+      for (const el of observed) {
+        if (!next.has(el)) {
+          observer.unobserve(el);
+          observed.delete(el);
+          visible.delete(el);
+        }
+      }
+      for (const el of next) {
+        if (!observed.has(el)) {
+          observer.observe(el);
+          observed.add(el);
+        }
+      }
+      sync();
+    };
+    attach();
+    const mutations = new MutationObserver(attach);
+    mutations.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-booking-active"],
+    });
+    return () => {
+      mutations.disconnect();
+      observer.disconnect();
+    };
   }, [mounted, isAirport]);
 
   const raw = phone || FALLBACK_PHONE;

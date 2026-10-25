@@ -514,13 +514,10 @@
 }
 
 /* ---------- 6. Variante « résultats de réservation » ----------
-   Réutilise `.fleet-card` (coins 20 px, bordure 1 px --neutral-0,
-   ombre douce) avec photo plus compacte 4:3 (recadrée au niveau du
-   capot, center 40 %), pied de carte à 14 px et SÉPARATEUR remplacé
-   par 12 px d'air entre specs et ligne prix/bouton. Nom + logo en bas
-   de la photo, pastille catégorie 28 px en haut à droite, ligne unique
-   de spécifications et total TTC pour la période — prix, typographie,
-   badges et bouton inchangés. */
+   Photo 4:3 sans dégradé ni texte (seul le badge catégorie reste en haut
+   à la fin inline). Dans le corps blanc : en-tête (logo monochrome gris
+   foncé 22 px + nom condensé noir en casse normale) serré au-dessus des
+   specs, puis prix, total TTC et bouton d'action. */
 .fleet-card--results .fleet-card__cat-overlay {
   position: absolute;
   inset-block-start: 10px;
@@ -541,16 +538,64 @@
   line-height: 1;
   letter-spacing: 0.01em;
 }
-.fleet-card--results .fleet-card__status--unavailable {
-  background: hsl(var(--neutral-100) / 0.94);
-  color: hsl(var(--grey-31));
-}
-.fleet-card--results .fleet-card__status--unavailable .fleet-card__dot {
-  background: hsl(var(--grey-warm-53)); /* point gris */
-}
 .fleet-card--results .fleet-card__body {
   gap: 12px;
   padding: 14px;
+}
+/* Bloc en-tête + specs : espacement serré (5 px) entre le titre et les specs. */
+.fleet-card--results .fleet-card__results-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-inline-size: 0;
+}
+.fleet-card--results .fleet-card__results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-inline-size: 0;
+}
+.fleet-card--results .fleet-card__name {
+  gap: 8px;
+  font-family: var(--font-heading, inherit);
+  font-size: 1.3125rem; /* 21 px */
+  font-weight: var(--title-weight, 500);
+  line-height: 1.1;
+  letter-spacing: var(--title-tracking, 0);
+  text-transform: none;
+  color: hsl(var(--neutral-4));
+}
+.fleet-card--results .fleet-card__emblem {
+  color: hsl(var(--grey-23));
+}
+.fleet-card--results .fleet-card__emblem svg {
+  inline-size: 22px;
+  block-size: 22px;
+}
+.fleet-card--results .fleet-card__unavailable-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: hsl(var(--neutral-94));
+  color: hsl(var(--grey-31));
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+.fleet-card--results .fleet-card__unavailable-pill .fleet-card__dot {
+  background: hsl(var(--grey-warm-53));
+}
+.fleet-card--results.is-unavailable .fleet-card__img {
+  opacity: 0.78;
+}
+.fleet-card.fleet-card--results.is-selected,
+.fleet-card.fleet-card--results[data-selected="true"] {
+  outline: 2px solid var(--color-ink);
+  outline-offset: -2px;
 }
 /* Photo 4:3 (et non 16:10) : carte plus basse ; cadrée au centre-40 %
    pour garder la carrosserie dans le cadre. */

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, Fuel, Settings2, Users } from "lucide-react";
 import { VehicleImage, statusLabelFrom } from "@/components/site/vehicle-card";
-import { BrandEmblem } from "@/components/site/brand-emblem";
+import { BrandEmblem, getBrandEmblem } from "@/components/site/brand-emblem";
 import { useI18n } from "@/components/site/i18n-provider";
 import { PriceTag } from "@/components/site/price-tag";
 import { formatMAD, formatPlural } from "@/lib/format";
@@ -13,37 +13,35 @@ import { isVehicleBookable } from "@/lib/vehicle-status";
 import { cn, vehicleSlug } from "@/lib/utils";
 import type { PublicVehicle } from "@/lib/types";
 
-/**
- * CARTE VÉHICULE COMPACTE — page « La flotte » uniquement.
- *
- * Pourquoi une carte dédiée : `VehicleCard` sert aussi le carrousel de
- * l'accueil et le showroom, qui ont leur propre mise en page. La flotte
- * reçoit donc SA carte, plus basse (photo 16:10, contenu sur 3 lignes),
- * sans toucher au composant partagé.
- *
- *   ┌────────────────────────────────────┐
- *   │ ● Disponible                        │  photo 16:10
- *   │            photo (object-cover)     │
- *   ├────────────────────────────────────┤
- *   │ Hyundai Tucson              [SUV]   │  nom 20 px + catégorie
- *   │ ⚙ Automatique · 👥 5 · ⛽ Diesel   │  une seule ligne, 13 px
- *   │ dès 600 MAD / jour      [Réserver]  │  prix + pilule encre
- *   └────────────────────────────────────┘
- *
- * Deux présentations :
- *   · `list` (défaut) — la carte complète ci-dessus ;
- *   · `grid`         — photo + nom + prix seuls (2 colonnes sur mobile).
- *
- * La carte ENTIÈRE est cliquable (lien étiré) ; « Réserver » est un
- * second lien, distinct, posé au-dessus. Aucun comportement métier ici :
- * statut, tarif et libellés viennent des mêmes données et traductions.
- */
 type FleetCardVehicle = PublicVehicle | Omit<PublicVehicle, "plate">;
+
+function normalizeWordCase(word: string): string {
+  // Mots purement alphabétiques de 4+ lettres en MAJUSCULES (« OPEL », « CORSA »)
+  // passent en casse normale (« Opel », « Corsa ») ; les sigles courts (« BMW »,
+  // « GT », « SUV », « i10 », « 208 ») restent intacts.
+  if (/^\p{Lu}{4,}$/u.test(word)) {
+    return word.charAt(0) + word.slice(1).toLocaleLowerCase();
+  }
+  return word;
+}
+
+export function formatVehicleDisplayName(brand: string, model: string): string {
+  const cleanBrand = brand.replace(/\s+/g, " ").trim();
+  const cleanModel = model.replace(/\s+/g, " ").trim();
+  const resolvedBrand = getBrandEmblem(cleanBrand)?.label
+    ?? cleanBrand.split(" ").map(normalizeWordCase).join(" ");
+  const formattedModel = cleanModel
+    .split(/(\s+|-)/)
+    .map((part) => (/^\s+$|^-$/.test(part) ? part : normalizeWordCase(part)))
+    .join("");
+  return `${resolvedBrand} ${formattedModel}`.trim();
+}
 
 export function FleetVehicleCard({
   vehicle,
   view = "list",
   variant = "fleet",
+  selected = false,
   reserveHref: customReserveHref,
   pricing = null,
   priority = false,
@@ -52,6 +50,7 @@ export function FleetVehicleCard({
   vehicle: FleetCardVehicle;
   view?: "list" | "grid";
   variant?: "fleet" | "results";
+  selected?: boolean;
   reserveHref?: string;
   pricing?: { dailyRate: number; total?: number; days?: number } | null;
   priority?: boolean;
@@ -63,7 +62,9 @@ export function FleetVehicleCard({
   const isResults = variant === "results";
   const bookable = isVehicleBookable(vehicle.status);
   const statusLabel = statusLabelFrom(vehicle.status, t);
-  const name = `${vehicle.brand} ${vehicle.model}`;
+  const name = isResults
+    ? formatVehicleDisplayName(vehicle.brand, vehicle.model)
+    : `${vehicle.brand} ${vehicle.model}`;
   const slug = vehicleSlug(vehicle);
   const detailHref = `/vehicules/${slug}`;
   const reserveHref = customReserveHref ?? `/reservation/${slug}`;
@@ -78,11 +79,13 @@ export function FleetVehicleCard({
 
   return (
     <article
+      data-selected={selected ? "true" : undefined}
       className={cn(
         "fleet-card group",
         isResults && "fleet-card--results",
         !isResults && view === "grid" && "fleet-card--grid",
         !bookable && "is-unavailable",
+        selected && "is-selected",
         className,
       )}
     >
@@ -110,20 +113,7 @@ export function FleetVehicleCard({
         />
 
         {isResults ? (
-          <>
-            <span className="vcard__veil pointer-events-none absolute inset-x-0 bottom-0 z-[2]" aria-hidden="true" />
-            <h3 className="vcard__name absolute bottom-[12px] start-[14px] end-[14px] z-[4] m-0 flex items-center gap-2 line-clamp-2">
-              <BrandEmblem brand={vehicle.brand} className="vehicle-brand-emblem shrink-0" />
-              <span className="min-w-0">{name}</span>
-            </h3>
-            {!bookable && (
-              <span className="fleet-card__status fleet-card__status--unavailable" data-bookable="false">
-                <span className="fleet-card__dot" aria-hidden="true" />
-                {t.booking.unavailable}
-              </span>
-            )}
-            <span className="fleet-card__cat-overlay">{labels.category(vehicle.category.name)}</span>
-          </>
+          <span className="fleet-card__cat-overlay">{labels.category(vehicle.category.name)}</span>
         ) : (
           <span className="fleet-card__status" data-bookable={bookable ? "true" : "false"}>
             <span className="fleet-card__dot" aria-hidden="true" />
@@ -133,30 +123,54 @@ export function FleetVehicleCard({
       </div>
 
       <div className="fleet-card__body">
-        {!isResults && (
-          <div className="fleet-card__top">
-            <h3 className="fleet-card__name">
-              <BrandEmblem brand={vehicle.brand} className="fleet-card__emblem" />
-              <span className="fleet-card__name-text">{name}</span>
-            </h3>
-            <span className="fleet-card__cat">{labels.category(vehicle.category.name)}</span>
-          </div>
-        )}
+        {isResults ? (
+          <div className="fleet-card__results-lead">
+            <div className="fleet-card__results-head">
+              <h3 className="fleet-card__name">
+                <BrandEmblem brand={vehicle.brand} className="fleet-card__emblem" />
+                <span className="fleet-card__name-text">{name}</span>
+              </h3>
+              {!bookable && (
+                <span className="fleet-card__unavailable-pill">
+                  <span className="fleet-card__dot" aria-hidden="true" />
+                  {t.booking.unavailable}
+                </span>
+              )}
+            </div>
 
-        <ul className="fleet-card__specs" aria-label={t.a11y.specs} lang={labels.lang}>
-          {specs.map(({ key, icon: Icon, label }) => (
-            <li key={key} className="fleet-card__spec">
-              <Icon className="fleet-card__spec-icon" size={16} strokeWidth={1.8} aria-hidden="true" />
-              <span>{label}</span>
-            </li>
-          ))}
-        </ul>
+            <ul className="fleet-card__specs" aria-label={t.a11y.specs} lang={labels.lang}>
+              {specs.map(({ key, icon: Icon, label }) => (
+                <li key={key} className="fleet-card__spec">
+                  <Icon className="fleet-card__spec-icon" size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <>
+            <div className="fleet-card__top">
+              <h3 className="fleet-card__name">
+                <BrandEmblem brand={vehicle.brand} className="fleet-card__emblem" />
+                <span className="fleet-card__name-text">{name}</span>
+              </h3>
+              <span className="fleet-card__cat">{labels.category(vehicle.category.name)}</span>
+            </div>
+
+            <ul className="fleet-card__specs" aria-label={t.a11y.specs} lang={labels.lang}>
+              {specs.map(({ key, icon: Icon, label }) => (
+                <li key={key} className="fleet-card__spec">
+                  <Icon className="fleet-card__spec-icon" size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
 
         <div className="fleet-card__foot">
           {isResults ? (
             <div className="fleet-card__pricing">
-              {/* Prix : MÊME composant que la section « Notre sélection »
-                  (`PriceTag`) — montant display noir gras + « / jour ». */}
               <PriceTag amount={dailyPrice} />
               {pricing?.total != null && pricing.days != null && (
                 <p className="fleet-card__total tnum">

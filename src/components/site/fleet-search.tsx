@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  Suspense,
   useCallback,
   useEffect,
   useId,
@@ -12,6 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -42,6 +44,7 @@ import {
 } from "@/lib/pickup-intent";
 import { rememberBookingDates } from "@/lib/booking-dates";
 import { useI18n } from "@/components/site/i18n-provider";
+import { fill } from "@/lib/messages";
 import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
 import { FieldLabel } from "@/components/ui/input";
@@ -53,6 +56,80 @@ import type { AvailabilityResult, AvailabilitySearchResponse, AvailabilitySort }
 
 const VEHICLE_FILTERS = ["all", "economy", "suv", "automatic"] as const;
 type VehicleFilter = (typeof VEHICLE_FILTERS)[number];
+type TripMode = "same" | "oneway";
+
+function parseStepParam(raw: string | null, totalSteps: number): number | null {
+  if (!raw || !/^[1-9]\d*$/.test(raw)) return null;
+  const parsed = Number(raw) - 1;
+  return parsed >= 0 && parsed < totalSteps ? parsed : null;
+}
+
+function BookingStepUrlSync({
+  totalSteps,
+  onUrlStep,
+}: {
+  totalSteps: number;
+  onUrlStep: (stepIndex: number, hasParam: boolean) => void;
+}) {
+  const searchParams = useSearchParams();
+  const rawStep = searchParams.get("step");
+
+  useEffect(() => {
+    const parsed = parseStepParam(rawStep, totalSteps);
+    onUrlStep(parsed ?? 0, parsed !== null);
+  }, [rawStep, totalSteps, onUrlStep]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const sp = new URLSearchParams(window.location.search);
+      const parsed = parseStepParam(sp.get("step"), totalSteps);
+      onUrlStep(parsed ?? 0, parsed !== null);
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, [totalSteps, onUrlStep]);
+
+  return null;
+}
+
+export function BackButton({
+  variant,
+  onClick,
+  label,
+  ariaLabel,
+  fullWidth = false,
+  disabled = false,
+}: {
+  variant: "top" | "bottom";
+  onClick: () => void;
+  label?: string;
+  ariaLabel: string;
+  fullWidth?: boolean;
+  disabled?: boolean;
+}) {
+  const { t } = useI18n();
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={ariaLabel}
+      className={cn(
+        "booking-back-btn",
+        variant === "top" ? "booking-back-btn--top" : "booking-back-btn--bottom",
+        fullWidth && "booking-back-btn--full",
+      )}
+    >
+      <ArrowLeft
+        className="booking-back-btn__icon rtl:rotate-180"
+        size={20}
+        strokeWidth={2}
+        aria-hidden="true"
+      />
+      <span>{label ?? t.booking.wizard.back}</span>
+    </button>
+  );
+}
 
 function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, disabled = false, variant = "chips", hideLabel = false }: {
   id: string;
@@ -63,7 +140,7 @@ function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, 
   invalid?: boolean;
   describedBy?: string;
   disabled?: boolean;
-  /** `segments` : pastilles pleine largeur empilées (commutateur de trajet). */
+  /** `segments` : sélecteur segmenté pleine largeur en pilule (commutateur de trajet). */
   variant?: "chips" | "segments";
   /** Libellé conservé comme nom accessible du radiogroup, sans être affiché. */
   hideLabel?: boolean;
@@ -120,18 +197,6 @@ function formatDay(dateStr: string): string {
   return d && m && y ? `${d}/${m}/${y}` : dateStr;
 }
 
-/* ============================================================
-   SÉLECTEUR DE FILTRE À BOUTON COURT (étape « Véhicules disponibles »).
-   ------------------------------------------------------------…
-   Le BOUTON n'affiche jamais que le libellé court (`short`, sinon
-   `label`) — aucun « … » dès 360 px — tandis que le menu
-   (role="listbox") affiche les libellés COMPLETS. Le focus reste sur
-   le bouton (aria-activedescendant) : le menu ne vole jamais le focus.
-   Ancrage inline : la 1ʳᵉ colonne pousse son menu depuis son bord de
-   départ, la 2ᵉ depuis son bord de fin → le menu pousse vers
-   l'intérieur de la carte, LTR comme RTL, sans jamais croiser le
-   filet doré.
-   ============================================================ */
 type FilterOption = { value: string; label: string; short?: string };
 
 function FilterSelect({
@@ -158,7 +223,6 @@ function FilterSelect({
 
   const optionId = (index: number) => `${listId}-option-${index}`;
 
-  // Fermeture au clic ou au pointeur hors du contrôle.
   useEffect(() => {
     if (!open) return;
     const onPointerDown = (event: PointerEvent) => {
@@ -168,8 +232,6 @@ function FilterSelect({
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [open]);
 
-  // Navigation clavier dans le menu ouvert : l'option active reste dans
-  // la fenêtre de défilement (le focus, lui, reste sur le bouton).
   useEffect(() => {
     if (!open) return;
     document.getElementById(optionId(active))?.scrollIntoView({ block: "nearest" });
@@ -189,7 +251,6 @@ function FilterSelect({
   };
 
   const onButtonClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
-    // Clic produit au clavier (detail === 0) : déjà traité par onKeyDown.
     if (event.detail === 0) return;
     if (open) setOpen(false);
     else openMenu();
@@ -258,7 +319,6 @@ function FilterSelect({
               role="option"
               aria-selected={option.value === value}
               className={cn("booking-filters-row__option", index === active && "is-active")}
-              /* Focus (souris) ignoré : le focus reste sur le bouton. */
               onMouseDown={(event) => event.preventDefault()}
               onMouseMove={() => setActive(index)}
               onClick={() => commit(index)}
@@ -272,19 +332,14 @@ function FilterSelect({
   );
 }
 
-/* TOUTES les dates du widget sont en HEURE DU MAROC (= UTC, voir
-   lib/morocco-time.ts) : rien ne lit le fuseau de l'appareil. */
 const addDays = addCalendarDays;
 
-/** Date du jour au Maroc (`AAAA-MM-JJ`) — `min` du champ date, graine neutre des champs. */
 function todayInput(): string {
   return moroccoDate();
 }
 
-/** Date + heure choisies → instant ISO (Date.UTC, jamais new Date(a, m, j, h, min)). */
 const dateTimeToISO = moroccoDateTimeToISO;
 
-/** Message « dans le passé » si la prise en charge choisie est déjà passée, sinon `null`. */
 function pastPickupError(startDate: string, startTime: string): string | null {
   return startDate && startTime && isPickupInPast(startDate, startTime) ? RENTAL_PAST_ERROR : null;
 }
@@ -297,11 +352,11 @@ type SearchState =
 
 export function FleetSearchForm() {
   const { t, locale } = useI18n();
+  const router = useRouter();
+  const pathname = usePathname();
   const copy = t.booking.onboarding;
   const locations = t.booking.pickupLocations;
-  /* Sélecteur de lieu : nom court + ville pour l'AFFICHAGE seulement ;
-     la valeur échangée reste l'index, et l'API reçoit toujours le libellé
-     complet (`locations[index]`), comme avant. */
+
   const locationOptions = locations.map((label, index) => ({
     value: String(index),
     label,
@@ -309,31 +364,22 @@ export function FleetSearchForm() {
     city: t.booking.locationPicker.cities[index],
   }));
 
-  /* Graines NEUTRES et déterministes (date du jour, « 09:00 ») : identiques
-     au rendu serveur, elles n'ont qu'un rôle de placeholder — la prise en
-     charge réelle est calculée côté client, au montage (voir plus bas). */
   const [startDate, setStartDate] = useState(todayInput);
   const [endDate, setEndDate] = useState(() => addDays(todayInput(), 2));
   const [startTime, setStartTime] = useState("09:00");
   const [endTime, setEndTime] = useState("09:00");
   const [pickupIdx, setPickupIdx] = useState(DEFAULT_PICKUP_INDEX);
-  const [dropoffIdx, setDropoffIdx] = useState(DEFAULT_DROPOFF_INDEX);
+  const [oneWayDropoffIdx, setOneWayDropoffIdx] = useState(DEFAULT_DROPOFF_INDEX);
+  const [tripMode, setTripMode] = useState<TripMode>(
+    Number(DEFAULT_PICKUP_INDEX) === Number(DEFAULT_DROPOFF_INDEX) ? "same" : "oneway",
+  );
   const [state, setState] = useState<SearchState>({ kind: "idle" });
   const [notice, setNotice] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  /* Champs MODIFIÉS par le visiteur lui-même (saisie ou sélecteur natif) —
-     distinct de `touched`, qui se pose aussi au simple blur. Seule une
-     valeur jamais modifiée peut être recalculée automatiquement. */
   const edited = useRef({ startDate: false, startTime: false, endDate: false, endTime: false });
-  /** Première graine posée (montage) — ensuite, seul le retour sur l'étape 2 recalcule. */
   const seeded = useRef(false);
-  // UI-only draft tracking: DateField/TimeField retain their existing parsing
-  // and restore-on-blur behavior. An empty visible draft disables navigation
-  // without replacing the validated date/time in booking state.
   const [emptyDrafts, setEmptyDrafts] = useState<Record<string, boolean>>({});
 
-  /* Assistant en trois temps : Lieux → Dates & horaires → Véhicule.
-     Un seul écran de champs à la fois, au lieu de tout empiler. */
   const WIZARD_STEPS = useMemo(
     () => [
       { label: t.booking.wizard.locations, fullLabel: `${t.booking.pickup} · ${t.booking.dropoff}` },
@@ -344,56 +390,76 @@ export function FleetSearchForm() {
   );
   const [step, setStep] = useState(0);
   const [vehicleFilter, setVehicleFilter] = useState<VehicleFilter>("all");
+  const rootRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(step);
+  const historyStackRef = useRef<number[]>([0]);
+  const urlSyncedOnceRef = useRef(false);
+
+  const scrollCardAndFocusHeading = useCallback(() => {
+    const container = rootRef.current?.closest<HTMLElement>("#reservation") ?? rootRef.current;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    container?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+    requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true });
+    });
+  }, []);
+
   useEffect(() => {
     if (previousStep.current !== step) {
       setEmptyDrafts({});
-      headingRef.current?.focus({ preventScroll: true });
+      scrollCardAndFocusHeading();
     }
     previousStep.current = step;
-  }, [step]);
+  }, [step, scrollCardAndFocusHeading]);
 
-  const pickup = locationAt(locations, pickupIdx);
-  const dropoff = locationAt(locations, dropoffIdx);
-
-  /* COMMUTATEUR « TYPE DE TRAJET » — pure dérivation de l'état existant :
-     « Retour au même lieu » ⇔ pickupIdx === dropoffIdx (l'ancienne option
-     « Même lieu » de la liste de restitution). Aucun champ nouveau n'est
-     envoyé ni enregistré : le commutateur pilote les setters existants,
-     exactement comme la liste le faisait. */
-  const sameLocation = pickupIdx === dropoffIdx;
-  /* Mémoire purement UI du dernier lieu de restitution DIFFÉRENT : le
-     commutateur « Aller simple » le restitue tel quel après un aller-retour
-     par « Retour au même lieu ». Rien n'est transmis à l'API. */
-  const lastDistinctDropoff = useRef(dropoffIdx);
-  useEffect(() => {
-    if (dropoffIdx !== pickupIdx) lastDistinctDropoff.current = dropoffIdx;
-  }, [dropoffIdx, pickupIdx]);
-  const setTripType = (value: string) => {
-    if (value === "same") {
-      setDropoffIdx(pickupIdx);
-    } else if (dropoffIdx === pickupIdx) {
-      // « Aller simple » exige une restitution différente : le dernier lieu
-      // distinct choisi, sinon la valeur par défaut connue, sinon le premier
-      // autre lieu de la liste existante (jamais modifiée).
-      const remembered = lastDistinctDropoff.current;
-      if (remembered !== pickupIdx && remembered >= 0 && remembered < locations.length) {
-        setDropoffIdx(remembered);
-      } else {
-        const candidates = [DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX];
-        setDropoffIdx(candidates.find((index) => index !== pickupIdx) ?? locations.findIndex((_, index) => index !== pickupIdx));
+  const handleUrlStep = useCallback((urlStepIndex: number, hasParam: boolean) => {
+    if (!urlSyncedOnceRef.current) {
+      urlSyncedOnceRef.current = true;
+      historyStackRef.current = [urlStepIndex];
+      if (hasParam && urlStepIndex !== 0) {
+        setStep(urlStepIndex);
       }
+      return;
+    }
+    const stack = historyStackRef.current;
+    if (stack[stack.length - 1] !== urlStepIndex) {
+      if (stack.length >= 2 && stack[stack.length - 2] === urlStepIndex) {
+        stack.pop();
+      } else {
+        stack.push(urlStepIndex);
+      }
+    }
+    setNotice(null);
+    setStep((prev) => (prev === urlStepIndex ? prev : urlStepIndex));
+  }, []);
+
+  const sameLocation = tripMode === "same";
+  const effectiveDropoffIdx = sameLocation ? pickupIdx : oneWayDropoffIdx;
+  const pickup = locationAt(locations, pickupIdx);
+  const dropoff = locationAt(locations, effectiveDropoffIdx);
+
+  const setTripType = (value: string) => {
+    const nextMode: TripMode = value === "same" ? "same" : "oneway";
+    setTripMode(nextMode);
+    if (nextMode === "oneway" && oneWayDropoffIdx === pickupIdx) {
+      const candidates = [DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX];
+      const fallback =
+        candidates.find((index) => index !== pickupIdx) ??
+        locations.findIndex((_, index) => index !== pickupIdx);
+      if (fallback >= 0) setOneWayDropoffIdx(fallback);
     }
     setTouched((prev) => ({ ...prev, dropoff: true }));
   };
-  /* INVERSION prise en charge ↔ restitution : les setters existants, dans
-     l'ordre inverse. Visé uniquement en « Aller simple » (les deux valeurs
-     sont alors distinctes). La rotation de l'icône est purement visuelle. */
+
   const [swapFlip, setSwapFlip] = useState(false);
   const swapLocations = () => {
-    setPickupIdx(dropoffIdx);
-    setDropoffIdx(pickupIdx);
+    if (sameLocation) return;
+    const prevPickup = pickupIdx;
+    setPickupIdx(oneWayDropoffIdx);
+    setOneWayDropoffIdx(prevPickup);
     setTouched((prev) => ({ ...prev, pickup: true, dropoff: true }));
     setSwapFlip((flip) => !flip);
   };
@@ -418,31 +484,13 @@ export function FleetSearchForm() {
     if (startDate && endDate && startDate === endDate && startTime && endTime && endTime <= startTime) {
       e.endTime = copy.errors.timeOrder;
     }
-    /* Prise en charge déjà passée : l'instant choisi (Date.UTC, heure du
-       Maroc) est comparé à Date.now(). Le message est celui que l'API
-       renvoyait déjà — il n'apparaît plus que pour une heure RÉELLEMENT
-       passée (goNext/runSearch refont ce contrôle à l'instant du clic). */
     const past = pastPickupError(startDate, startTime);
     if (past) e.startTime = past;
     return e;
   }, [pickup, dropoff, startDate, endDate, startTime, endTime, copy.errors]);
 
-  /* PRISE EN CHARGE PAR DÉFAUT — `defaultPickupSlot()` : maintenant + 60 min,
-     secondes à zéro, arrondie aux 5 minutes supérieures (13:29 → 14:30), en
-     HEURE DU MAROC (= UTC, lib/morocco-time.ts), sans jamais lire le fuseau
-     de l'appareil. Date et heure sortent du même instant : passé minuit, la
-     date passe au lendemain.
-     Calcul CÔTÉ CLIENT uniquement, dans cet effet (jamais au rendu serveur
-     ni au build : la page est mise en cache 60 s et une valeur rendue côté
-     serveur serait à la fois périmée et source d'écart d'hydratation).
-     Il tourne au montage, puis à chaque arrivée sur l'étape « Dates &
-     horaires », TANT QUE le visiteur n'a pas modifié lui-même la date ou
-     l'heure de prise en charge — une valeur qu'il a saisie n'est jamais
-     écrasée. Le retour garde la durée en cours (48 h par défaut, ou la
-     durée choisie) : il se décale avec la prise en charge, sauf si le
-     visiteur l'a lui-même fixé. */
   useEffect(() => {
-    if (seeded.current && step !== 1) return; // montage, puis chaque arrivée sur « Dates & horaires »
+    if (seeded.current && step !== 1) return;
     seeded.current = true;
     if (edited.current.startDate || edited.current.startTime) return;
     const slot = defaultPickupSlot();
@@ -451,50 +499,69 @@ export function FleetSearchForm() {
     setStartTime(slot.time);
     if (!edited.current.endDate && shiftDays !== 0) setEndDate(addDays(endDate, shiftDays));
     if (!edited.current.endTime) setEndTime(slot.time);
-    // Dépendances volontairement limitées à l'étape : les dates sont lues
-    // telles qu'au changement d'étape, l'effet ne doit pas se relancer à
-    // chaque saisie (il écraserait ce que le visiteur vient de taper).
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [step]);
 
   useEffect(() => {
     if (endDate <= startDate) setEndDate(addDays(startDate, 1));
-  }, [startDate]);
+  }, [startDate, endDate]);
 
-  /* DATES PUBLIÉES HORS DU FORMULAIRE (voir lib/booking-dates.ts) : le
-     bouton « Réserver » de la voiture du mois les ajoute à son message
-     WhatsApp. Aucune donnée nouvelle : c'est la sélection courante du
-     formulaire, y compris après un changement d'étape (les champs date
-     sont alors démontés). */
   useEffect(() => {
     rememberBookingDates(startDate, endDate);
   }, [startDate, endDate]);
 
-  /* LIEU TRANSMIS PAR LE SÉLECTEUR D'ACCUEIL — quand le visiteur clique
-     sur « Réserver à la gare » (section lieu de prise en charge), le
-     formulaire se place sur ce lieu sans rechargement ; il revient aussi
-     à l'étape 1 pour que la sélection soit VISIBLE, sinon le client
-     croirait atterrir sur un formulaire déjà rempli à son insu.
-     L'ancre `#reservation` fait le défilement ; l'événement ne fait que
-     pré-remplir (voir lib/pickup-intent.ts). */
+  const pushStepUrl = useCallback(
+    (index: number) => {
+      if (typeof window === "undefined") return;
+      const params = new URLSearchParams(window.location.search);
+      params.set("step", String(index + 1));
+      const hash = window.location.hash || "";
+      window.history.pushState(window.history.state, "", `${pathname}?${params.toString()}${hash}`);
+    },
+    [pathname],
+  );
+
+  const goTo = useCallback(
+    (index: number) => {
+      const clamped = Math.max(0, Math.min(index, WIZARD_STEPS.length - 1));
+      setNotice(null);
+      if (clamped === step) {
+        scrollCardAndFocusHeading();
+        return;
+      }
+      const stack = historyStackRef.current;
+      if (clamped < step && stack.length >= 2 && stack[stack.length - 2] === clamped) {
+        stack.pop();
+        setStep(clamped);
+        router.back();
+        return;
+      }
+      stack.push(clamped);
+      setStep(clamped);
+      pushStepUrl(clamped);
+    },
+    [WIZARD_STEPS.length, pushStepUrl, router, scrollCardAndFocusHeading, step],
+  );
+
   useEffect(() => {
     const onPreset = (event: Event) => {
       if (!isPickupPresetEvent(event)) return;
       const index = event.detail?.index;
       if (typeof index !== "number" || index < 0 || index >= locations.length) return;
       setPickupIdx(index);
+      if (!sameLocation && oneWayDropoffIdx === index) {
+        const alt = locations.findIndex((_, i) => i !== index);
+        if (alt >= 0) setOneWayDropoffIdx(alt);
+      }
       setStep(0);
     };
     window.addEventListener(PICKUP_PRESET_EVENT, onPreset);
-    // Depuis /aeroport, l'index du lieu voyage dans le lien vers l'accueil.
-    // À l'arrivée, il est remis au MÊME événement et à la MÊME liste de lieux
-    // que le sélecteur local : aucun second formulaire / catalogue de lieux.
     const requested = new URLSearchParams(window.location.search).get("pickup");
     if (requested !== null && /^(0|[1-9]\d*)$/.test(requested)) {
       requestPickupPreset(Number(requested));
     }
     return () => window.removeEventListener(PICKUP_PRESET_EVENT, onPreset);
-  }, [locations.length]);
+  }, [locations, oneWayDropoffIdx, sameLocation]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
@@ -509,8 +576,6 @@ export function FleetSearchForm() {
       setNotice(t.booking.errorDates);
       return;
     }
-    /* Contrôle « dans le passé » refait à l'instant du clic (Date.now()),
-       pas à la dernière saisie : le visiteur a pu laisser l'onglet ouvert. */
     const past = pastPickupError(startDate, startTime);
     if (past) {
       setNotice(past);
@@ -523,8 +588,6 @@ export function FleetSearchForm() {
     abortRef.current = ctrl;
 
     setState({ kind: "loading" });
-    /* `startTime` (heure du Maroc) : l'API ne s'en sert que pour vérifier
-       que la prise en charge n'est pas passée ; la période reste calendaire. */
     const params = new URLSearchParams({ startDate, endDate, startTime, pickup, dropoff });
     try {
       const res = await fetch(`/api/public/search?${params.toString()}`, {
@@ -549,22 +612,13 @@ export function FleetSearchForm() {
       if (ctrl.signal.aborted || token !== tokenRef.current) return;
       setState({ kind: "error", message: t.booking.searchError });
     }
-  }, [dropoff, endDate, minEnd, pickup, startDate, startTime, errors, t.booking.errorDates, t.booking.searchError]);
+  }, [dropoff, endDate, minEnd, pickup, startDate, startTime, errors, t, locale]);
 
-  /* Champs vérifiés à chaque étape : on n'avance pas sur une erreur. */
   const STEP_FIELDS: string[][] = [
     ["pickup", "dropoff"],
     ["startDate", "startTime", "endDate", "endTime"],
     [],
   ];
-
-  const goTo = useCallback(
-    (index: number) => {
-      setStep(index);
-      setNotice(null);
-    },
-    [],
-  );
 
   const goNext = () => {
     const fields = STEP_FIELDS[step] ?? [];
@@ -573,8 +627,6 @@ export function FleetSearchForm() {
       for (const f of fields) next[f] = true;
       return next;
     });
-    /* À l'instant du clic : une heure valide il y a vingt minutes peut
-       être passée maintenant (`errors` n'est recalculé qu'à la saisie). */
     const firstError = fields.map((f) => errors[f]).find(Boolean) ?? (step === 1 ? pastPickupError(startDate, startTime) : null);
     if (firstError) {
       setNotice(firstError);
@@ -595,7 +647,11 @@ export function FleetSearchForm() {
   };
 
   const reset = () => setState({ kind: "idle" });
-  const oneWay = Boolean(pickup) && pickup !== dropoff;
+  const editDatesAndLocations = () => {
+    setState({ kind: "idle" });
+    goTo(0);
+  };
+  const oneWay = !sameLocation && Boolean(pickup) && pickup !== dropoff;
 
   const lastStep = WIZARD_STEPS.length - 1;
   const isLast = step === lastStep;
@@ -606,16 +662,27 @@ export function FleetSearchForm() {
   const fieldError = (field: string) => touched[field] && errors[field] ? (
     <p id={`hero-${field}-error`} className="booking-onboarding__error">{errors[field]}</p>
   ) : null;
-  const oneWayNote = oneWay && (
+  const oneWayNote = (
     <p className="booking-onboarding__note">
       <ShieldCheck size={18} aria-hidden="true" />{t.booking.oneWayNote}
     </p>
   );
 
+  const backAriaLabel = step > 0
+    ? fill(copy.backToStep, { step, title: copy.titles[step - 1] })
+    : t.booking.wizard.back;
+
   return (
-    <div className="booking-onboarding" dir={locale === "ar" ? "rtl" : "ltr"}>
-      {/* Progression — « Étape X sur 3 » + barre de 3 px (fond --neutral-93,
-          remplissage accent). Remplace les ronds numérotés. */}
+    <div
+      ref={rootRef}
+      className="booking-onboarding"
+      dir={locale === "ar" ? "rtl" : "ltr"}
+      data-booking-active={step > 0 || state.kind !== "idle" ? "true" : undefined}
+    >
+      <Suspense fallback={null}>
+        <BookingStepUrlSync totalSteps={WIZARD_STEPS.length} onUrlStep={handleUrlStep} />
+      </Suspense>
+
       <div className="booking-onboarding__progress">
         <p className="booking-onboarding__progress-label">
           {t.booking.wizard.step} {step + 1} {t.booking.wizard.of} {WIZARD_STEPS.length}
@@ -632,7 +699,6 @@ export function FleetSearchForm() {
         </div>
       </div>
 
-      {/* Carte interne du formulaire (la surface est portée par le widget). */}
       <div className="booking-onboarding__ticket">
       <form
         onSubmit={handleSubmit}
@@ -641,13 +707,12 @@ export function FleetSearchForm() {
         aria-label={t.booking.title}
       >
         <div key={step} className="booking-onboarding__step">
-          {/* Étapes 2 et 3 : « Retour » en lien discret en haut de la
-              carte (aucun second bouton plein). */}
           {step > 0 && (
-            <button type="button" className="booking-onboarding__backlink" onClick={() => goTo(step - 1)}>
-              <ArrowLeft className="rtl-flip" size={16} strokeWidth={2} aria-hidden="true" />
-              {t.booking.wizard.back}
-            </button>
+            <BackButton
+              variant="top"
+              onClick={() => goTo(step - 1)}
+              ariaLabel={backAriaLabel}
+            />
           )}
           <header className="booking-onboarding__heading">
             <h1 ref={headingRef} tabIndex={-1}>{copy.titles[step]}</h1>
@@ -656,9 +721,6 @@ export function FleetSearchForm() {
 
           {step === 0 && (
             <>
-              {/* Commutateur segmenté : deux pastilles pleine largeur, la
-                  sélectionnée en noir (style chip existant). État dérivé de
-                  pickupIdx/dropoffIdx — aucun champ transmis en plus. */}
               <ChipGroup
                 id="hero-trip-type"
                 variant="segments"
@@ -671,67 +733,77 @@ export function FleetSearchForm() {
                 ]}
                 onChange={setTripType}
               />
-              <div className="booking-onboarding__locations">
-                <div className="booking-onboarding__field-slot">
+              <div className="booking-onboarding__locations" data-oneway={!sameLocation ? "true" : "false"}>
+                <div className="booking-onboarding__field-slot booking-onboarding__field-slot--pickup">
                   <BookingLocationSelect
                     id="hero-pickup"
                     label={t.booking.pickup}
                     value={String(pickupIdx)}
                     options={locationOptions}
-                    takenValue={sameLocation ? undefined : String(dropoffIdx)}
+                    takenValue={sameLocation ? undefined : String(oneWayDropoffIdx)}
                     onChange={(value) => {
-                      // “Même lieu” continues to refer to the current pickup location.
-                      if (pickupIdx === dropoffIdx) setDropoffIdx(Number(value));
-                      setPickupIdx(Number(value));
+                      const nextIdx = Number(value);
+                      if (!sameLocation && nextIdx === oneWayDropoffIdx) {
+                        setOneWayDropoffIdx(pickupIdx);
+                      }
+                      setPickupIdx(nextIdx);
                       setTouched((prev) => ({ ...prev, pickup: true }));
                     }}
                     invalid={!!errors.pickup && touched.pickup}
                     describedBy={errors.pickup && touched.pickup ? "hero-pickup-error" : undefined}
                   />
                   {fieldError("pickup")}
-                </div>
-                {/* « Retour au même lieu » masque ce bloc : sa valeur est
-                    alors celle de la prise en charge (setters existants). */}
-                {!sameLocation && (
-                  <div className="booking-onboarding__field-slot">
-                    <BookingLocationSelect
-                      id="hero-dropoff"
-                      label={t.booking.dropoff}
-                      value={pickupIdx === dropoffIdx ? "same" : String(dropoffIdx)}
-                      options={[
-                        { value: "same", label: copy.sameLocation },
-                        ...locationOptions.filter((option) => option.value !== String(pickupIdx)),
-                      ]}
-                      takenValue={String(pickupIdx)}
-                      onChange={(value) => {
-                        setDropoffIdx(value === "same" ? pickupIdx : Number(value));
-                        setTouched((prev) => ({ ...prev, dropoff: true }));
-                      }}
-                      invalid={!!errors.dropoff && touched.dropoff}
-                      describedBy={errors.dropoff && touched.dropoff ? "hero-dropoff-error" : undefined}
-                    />
-                    {/* Inversion : rond noir 48 px sur la jonction des deux
-                        blocs (à gauche en RTL via inset-inline-end). */}
-                    <div className="booking-onboarding__swap">
-                      <button
-                        type="button"
-                        className="booking-onboarding__swap-btn"
-                        aria-label={copy.swapLocations}
-                        onClick={swapLocations}
-                      >
-                        <ArrowUpDown
-                          className="booking-onboarding__swap-icon"
-                          size={20}
-                          strokeWidth={2}
-                          aria-hidden="true"
-                          style={{ "--swap-rot": swapFlip ? "180deg" : "0deg" } as React.CSSProperties}
-                        />
-                      </button>
-                    </div>
-                    {fieldError("dropoff")}
-                    {oneWayNote}
+
+                  <div
+                    className="booking-onboarding__swap"
+                    data-open={!sameLocation ? "true" : "false"}
+                    aria-hidden={sameLocation ? "true" : undefined}
+                    inert={sameLocation || undefined}
+                  >
+                    <button
+                      type="button"
+                      className="booking-onboarding__swap-btn"
+                      aria-label={copy.swapLocations}
+                      tabIndex={sameLocation ? -1 : 0}
+                      onClick={swapLocations}
+                    >
+                      <ArrowUpDown
+                        className="booking-onboarding__swap-icon"
+                        size={20}
+                        strokeWidth={2}
+                        aria-hidden="true"
+                        style={{ "--swap-rot": swapFlip ? "180deg" : "0deg" } as React.CSSProperties}
+                      />
+                    </button>
                   </div>
-                )}
+                </div>
+
+                <div
+                  className="booking-onboarding__dropoff-collapse"
+                  data-open={!sameLocation ? "true" : "false"}
+                  aria-hidden={sameLocation ? "true" : undefined}
+                  inert={sameLocation || undefined}
+                >
+                  <div className="booking-onboarding__dropoff-inner">
+                    <div className="booking-onboarding__field-slot">
+                      <BookingLocationSelect
+                        id="hero-dropoff"
+                        label={t.booking.dropoff}
+                        value={String(oneWayDropoffIdx)}
+                        options={locationOptions.filter((option) => option.value !== String(pickupIdx))}
+                        takenValue={String(pickupIdx)}
+                        onChange={(value) => {
+                          setOneWayDropoffIdx(Number(value));
+                          setTouched((prev) => ({ ...prev, dropoff: true }));
+                        }}
+                        invalid={!sameLocation && !!errors.dropoff && touched.dropoff}
+                        describedBy={!sameLocation && errors.dropoff && touched.dropoff ? "hero-dropoff-error" : undefined}
+                      />
+                      {!sameLocation && fieldError("dropoff")}
+                      {oneWayNote}
+                    </div>
+                  </div>
+                </div>
               </div>
             </>
           )}
@@ -812,7 +884,7 @@ export function FleetSearchForm() {
                   </div>
                 ))}
               </dl>
-              {oneWayNote}
+              {oneWay && oneWayNote}
               <ChipGroup
                 id="hero-vehicle-filter"
                 label={t.fleet.filters}
@@ -824,7 +896,21 @@ export function FleetSearchForm() {
           )}
         </div>
 
-        <div className="booking-onboarding__actions" data-booking-cta>
+        <div
+          className={cn(
+            "booking-onboarding__actions",
+            step > 0 && "booking-onboarding__actions--split",
+          )}
+          data-booking-cta
+        >
+          {step > 0 && (
+            <BackButton
+              variant="bottom"
+              onClick={() => goTo(step - 1)}
+              ariaLabel={backAriaLabel}
+              disabled={state.kind === "loading"}
+            />
+          )}
           <button
             type="submit"
             disabled={state.kind === "loading" || missingRequired}
@@ -841,10 +927,12 @@ export function FleetSearchForm() {
         {notice && <p role="alert" className="booking-onboarding__error booking-onboarding__notice"><AlertCircle size={18} aria-hidden="true" />{notice}</p>}
       </form>
 
-      {state.kind !== "idle" && (
+      {isLast && state.kind !== "idle" && (
         <div ref={resultsRef} className="booking-results" aria-live="polite" aria-busy={state.kind === "loading"}>
           {state.kind === "loading" && <ResultsSkeleton />}
-          {state.kind === "error" && <ResultsError message={state.message} />}
+          {state.kind === "error" && (
+            <ResultsError message={state.message} onEditDatesLocations={editDatesAndLocations} />
+          )}
           {state.kind === "done" && (
             <ResultsList
               data={state.data}
@@ -852,6 +940,7 @@ export function FleetSearchForm() {
               oneWay={oneWay}
               stale={state.data.period.startDate !== startDate || state.data.period.endDate !== endDate || state.data.pickupLocation !== pickup || state.data.dropoffLocation !== dropoff}
               onEdit={reset}
+              onEditDatesLocations={editDatesAndLocations}
               periodHref={(vehicle) => `/reservation/${vehicleSlug(vehicle)}?${new URLSearchParams({ start: dateTimeToISO(startDate, startTime), end: dateTimeToISO(endDate, endTime), pickup, dropoff }).toString()}`}
             />
           )}
@@ -868,6 +957,7 @@ function ResultsList({
   oneWay,
   stale,
   onEdit,
+  onEditDatesLocations,
   periodHref,
 }: {
   data: AvailabilitySearchResponse;
@@ -875,12 +965,14 @@ function ResultsList({
   oneWay: boolean;
   stale: boolean;
   onEdit: () => void;
+  onEditDatesLocations: () => void;
   periodHref: (vehicle: AvailabilityResult["vehicle"]) => string;
 }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<AvailabilitySort>("price_asc");
+  const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const categories = useMemo(() => {
     const seen = new Map<string, string>();
@@ -889,7 +981,6 @@ function ResultsList({
   }, [data.results]);
 
   const shown = useMemo(() => {
-    // Presentation-only filters: API response, availability and pricing stay intact.
     let list = data.results.filter(({ vehicle }) => {
       const categoryName = vehicle.category.name.trim().toLocaleLowerCase("fr");
       if (vehicleFilter === "economy") return /citadine|économique|economique|economy/.test(categoryName);
@@ -949,8 +1040,6 @@ function ResultsList({
 
       {data.results.length > 1 && (
         <div className="booking-filters-row">
-          {/* Bouton = libellé COURT (« Catégories » / nom choisi, ex. « SUV ») ;
-              menu = libellés complets (« Toutes catégories » + catégories). */}
           <FilterSelect
             ariaLabel={t.fleet.category}
             value={category}
@@ -962,8 +1051,6 @@ function ResultsList({
             leadingIcon={<SlidersHorizontal className="h-3.5 w-3.5" strokeWidth={2} />}
             menuAlign="start"
           />
-          {/* Tri : bouton « Prix ↑ » / « Prix ↓ » / libellé court (≤ 10 car.) ;
-              menu = libellés complets « Trier : … » traduits. */}
           <FilterSelect
             ariaLabel={t.fleet.sort}
             value={sort}
@@ -988,11 +1075,13 @@ function ResultsList({
               days={days}
               href={periodHref(r.vehicle)}
               priority={index === 0}
+              selected={selectedId === r.vehicle.id}
+              onSelect={() => setSelectedId(r.vehicle.id)}
             />
           ))}
         </ul>
       ) : (
-        <div className="mt-4 rounded-2xl border border-dashed border-black/10 bg-white px-6 py-10 text-center">
+        <div className="mt-4 rounded-2xl border border-dashed border-ink/10 bg-surface px-6 py-10 text-center">
           <p className="font-heading text-[17px] font-medium text-foreground">{t.booking.resultsEmptyTitle}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] leading-6 text-foreground-soft">{t.booking.resultsEmptyDesc}</p>
           <div className="mt-5 flex flex-wrap items-center justify-center gap-4">
@@ -1001,6 +1090,16 @@ function ResultsList({
           </div>
         </div>
       )}
+
+      <div className="booking-results__footer" data-booking-cta>
+        <BackButton
+          variant="bottom"
+          fullWidth
+          label={t.booking.onboarding.editDatesLocations}
+          ariaLabel={t.booking.onboarding.editDatesLocations}
+          onClick={onEditDatesLocations}
+        />
+      </div>
     </div>
   );
 }
@@ -1010,18 +1109,23 @@ function AvailabilityResultCard({
   days,
   href,
   priority = false,
+  selected = false,
+  onSelect,
 }: {
   result: AvailabilityResult;
   days: number;
   href: string;
   priority?: boolean;
+  selected?: boolean;
+  onSelect?: () => void;
 }) {
   const { vehicle, pricing } = result;
   return (
-    <li>
+    <li onClickCapture={onSelect} onFocusCapture={onSelect}>
       <FleetVehicleCard
         vehicle={vehicle}
         variant="results"
+        selected={selected}
         reserveHref={href}
         priority={priority}
         pricing={{
@@ -1044,16 +1148,25 @@ function ResultsSkeleton() {
       </p>
       <div className="booking-results__grid">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="overflow-hidden rounded-[20px] border border-black/[0.06] bg-surface">
-            <div className="skeleton aspect-[16/10] w-full" />
-            <div className="space-y-2.5 p-3.5">
-              <div className="skeleton h-3.5 w-3/5 rounded-md" />
-              <div className="flex items-center justify-between pt-2">
-                <div className="space-y-1.5">
-                  <div className="skeleton h-5 w-24 rounded-md" />
-                  <div className="skeleton h-3 w-36 rounded-md" />
+          <div key={i} className="overflow-hidden rounded-[20px] border border-ink/10 bg-surface">
+            <div className="relative aspect-[4/3] w-full">
+              <div className="skeleton absolute inset-0" />
+              <div className="skeleton absolute end-2.5 top-2.5 h-7 w-20 rounded-full" />
+            </div>
+            <div className="flex flex-col gap-3 p-3.5">
+              <div className="flex flex-col gap-1.5">
+                <div className="flex items-center gap-2">
+                  <div className="skeleton size-[22px] shrink-0 rounded-full" />
+                  <div className="skeleton h-5 w-36 rounded-md" />
                 </div>
-                <div className="skeleton h-11 w-28 rounded-full" />
+                <div className="skeleton h-3.5 w-3/4 rounded-md" />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="space-y-1">
+                  <div className="skeleton h-6 w-24 rounded-md" />
+                  <div className="skeleton h-3.5 w-36 rounded-md" />
+                </div>
+                <div className="skeleton h-11 w-full rounded-full min-[430px]:w-28" />
               </div>
             </div>
           </div>
@@ -1064,7 +1177,13 @@ function ResultsSkeleton() {
   );
 }
 
-function ResultsError({ message }: { message: string }) {
+function ResultsError({
+  message,
+  onEditDatesLocations,
+}: {
+  message: string;
+  onEditDatesLocations: () => void;
+}) {
   const { t } = useI18n();
   return (
     <div role="alert" className="rounded-2xl border border-danger-border bg-danger-bg px-5 py-6 text-center">
@@ -1072,6 +1191,15 @@ function ResultsError({ message }: { message: string }) {
       <div className="mt-4 flex flex-wrap items-center justify-center gap-4">
         <Link href="/vehicules" className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-foreground hover:text-ink">{t.nav.fleet}<ArrowRight className="rtl-flip h-4 w-4" /></Link>
         <Link href="/contact" className="inline-flex text-[13.5px] font-medium text-foreground-soft hover:text-foreground">{t.contact.send}</Link>
+      </div>
+      <div className="booking-results__footer" data-booking-cta>
+        <BackButton
+          variant="bottom"
+          fullWidth
+          label={t.booking.onboarding.editDatesLocations}
+          ariaLabel={t.booking.onboarding.editDatesLocations}
+          onClick={onEditDatesLocations}
+        />
       </div>
     </div>
   );
