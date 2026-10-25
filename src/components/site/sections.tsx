@@ -37,7 +37,6 @@ import {
   Landmark,
   Waves,
   Mountain,
-  CalendarCheck,
   Car,
   ChevronDown,
   CarFront,
@@ -3053,43 +3052,28 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
           </Reveal>
 
           <Reveal variant="line" delay={120} className="min-w-0">
-            <div className="flex h-full flex-col gap-4">
-              <div className="rounded-2xl border border-border bg-surface-muted p-4 sm:p-5">
-                <h3 className="arc-block-title text-foreground">{t.contact.deliveryTitle}</h3>
-                <p className="mt-1.5 text-sm leading-6 text-foreground-soft">
-                  {t.contact.deliveryDesc}
-                </p>
-                <ul className="mt-3 flex flex-wrap gap-1.5">
-                  {t.contact.zones.map((zone) => (
-                    <li
-                      key={zone}
-                      className="inline-flex min-h-8 items-center rounded-full border border-border bg-surface-muted px-3 text-xs font-medium text-foreground"
-                    >
-                      {zone}
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  href="/contact"
-                  className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand-red-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                >
-                  {t.contact.send}
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-                </Link>
-              </div>
-
-              <div className="flex flex-1 flex-col items-start rounded-2xl border border-border bg-surface-muted p-4 sm:p-5">
-                <h3 className="arc-block-title text-foreground">{t.finalCta.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-foreground-soft">
-                  {t.finalCta.desc}
-                </p>
-                <Button asChild variant="primary" size="md" className="mt-4 w-full sm:w-auto">
-                  <Link href="/vehicules">
-                    <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
-                    {t.finalCta.cta}
-                  </Link>
-                </Button>
-              </div>
+            <div className="rounded-2xl border border-border bg-surface-muted p-4 sm:p-5">
+              <h3 className="arc-block-title text-foreground">{t.contact.deliveryTitle}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-foreground-soft">
+                {t.contact.deliveryDesc}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {t.contact.zones.map((zone) => (
+                  <li
+                    key={zone}
+                    className="inline-flex min-h-8 items-center rounded-full border border-border bg-surface-muted px-3 text-xs font-medium text-foreground"
+                  >
+                    {zone}
+                  </li>
+                ))}
+              </ul>
+              <Link
+                href="/contact"
+                className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand-red-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                {t.contact.send}
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </Link>
             </div>
           </Reveal>
         </div>
