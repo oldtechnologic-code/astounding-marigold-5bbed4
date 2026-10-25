@@ -152,8 +152,29 @@ export const pickupLocations = [
   "Centre-ville de Casablanca",
   "Centre-ville de Rabat",
   "Gare Casa-Voyageurs",
-  "Gare de Rabat",
+  "Gare de Rabat-Ville",
+  "Rabat — Agdal",
 ];
+
+/**
+ * Identifiants stables des lieux (prêts pour une table `locations` Supabase)
+ * alignés par index sur `pickupLocations`.
+ */
+export const BOOKING_LOCATION_IDS = [
+  "cmn-airport",
+  "rabat-sale-airport",
+  "casablanca-centre",
+  "rabat-centre",
+  "casa-voyageurs-station",
+  "rabat-ville-station",
+  "rabat-agdal",
+] as const;
+
+/**
+ * Raccourcis « Lieux populaires » du panneau mobile et du menu de recherche :
+ * 1. Aéroport Rabat-Salé · 2. Gare Rabat-Ville · 3. Centre-ville · 4. Agdal · 5. Casablanca.
+ */
+export const POPULAR_LOCATION_INDICES = [1, 5, 3, 6, 2] as const;
 
 /**
  * REGROUPEMENT DU SÉLECTEUR DE LIEU PAR VILLE — PRÉSENTATION UNIQUEMENT.
@@ -168,7 +189,7 @@ export const pickupLocations = [
  * `pickupLocations[index]`, comme avant.
  */
 export const bookingLocationGroups: number[][] = [
-  [1, 3, 5], // Rabat — aéroport, centre-ville, gare
+  [1, 5, 3, 6], // Rabat — aéroport, gare Rabat-Ville, centre-ville, Agdal
   [0, 2, 4], // Casablanca — aéroport, centre-ville, gare
 ];
 

@@ -182,18 +182,20 @@ export function MobileBookingBar({
     };
   }, [mounted, isAirport]);
 
-  // Même règle pour le bouton principal, les étapes actives et la fin de
-  // liste du bloc de réservation : dès qu'ils entrent dans l'écran, la
-  // pilule s'efface — un seul geste de réservation à la fois, et jamais
-  // recouvert par la barre.
+  // Masque la barre fixe du bas pendant que la carte de réservation
+  // (`#reservation` / `[data-booking-card]`), son panneau plein écran de lieu
+  // ou ses actions sont visibles dans l'écran.
   useEffect(() => {
     if (!mounted || typeof IntersectionObserver === "undefined") return;
     const selector = isAirport
       ? "[data-airport-cta]"
-      : '[data-booking-cta], .booking-onboarding[data-booking-active="true"]';
+      : '#reservation, [data-booking-card], [data-booking-cta], .booking-onboarding[data-booking-active="true"]';
     const visible = new Set<Element>();
     const observed = new Set<Element>();
-    const sync = () => setBookingCtaVisible(visible.size > 0);
+    const sync = () => {
+      const sheetOpen = Boolean(document.querySelector(".booking-location-layer"));
+      setBookingCtaVisible(sheetOpen || visible.size > 0);
+    };
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {

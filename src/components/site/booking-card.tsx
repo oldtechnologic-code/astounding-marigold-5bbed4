@@ -1,50 +1,32 @@
 "use client";
 
-import { Check } from "lucide-react";
 import { FleetSearchForm } from "@/components/site/fleet-search";
-import { Reveal } from "@/components/site/reveal";
 import { useI18n } from "@/components/site/i18n-provider";
 
 /**
- * CARTE DE RÉSERVATION « TICKET » — VERSION CLAIRE.
+ * CARTE DE RECHERCHE DU HERO — VERRE SOMBRE EN UN SEUL ÉCRAN.
  *
- * Carte claire unique : en-tête + badge « Disponibilité en temps réel »,
- * progression, puis le formulaire (`FleetSearchForm`) et la ligne de
- * réassurance. Le style vit dans `booking-onboarding.css` (jetons `--bk-*`).
- * Aucune donnée ni logique ici : la coque porte la présentation.
+ * En-tête minimaliste (« Disponibilité en temps réel » + point vert),
+ * recherche directe lieux + dates/heures, bouton or uni pleine largeur
+ * et mention d'annulation gratuite dessous.
  */
-
 export function BookingCard() {
   const { t } = useI18n();
   return (
     <div
       id="reservation"
-      className="reservation-widget arc-scroll-anchor"
+      data-booking-card=""
+      className="reservation-widget reservation-widget--glass arc-scroll-anchor"
       role="region"
       aria-label={t.booking.title}
     >
-      <header className="reservation-widget__header">
-        <p className="reservation-widget__title">{t.booking.title}</p>
+      <div className="reservation-widget__header">
         <span className="reservation-widget__live">
-          <span aria-hidden="true" />{t.hero.live}
+          <span className="reservation-widget__live-dot" aria-hidden="true" />
+          <span>{t.hero.live}</span>
         </span>
-      </header>
+      </div>
       <FleetSearchForm />
-      <Reveal delay={120} variant="line">
-        {/* 4 éléments de réassurance : les deux clés i18n portent deux
-            phrases chacune, séparées par « · » — le découpage est PUREMENT
-            visuel (une coche bordeaux par phrase), les textes sont intacts. */}
-        <ul className="reservation-reassurance" data-booking-cta>
-          {t.booking.onboarding.reassurance
-            .flatMap((line) => line.split(" · "))
-            .map((item) => (
-              <li key={item} className="reservation-reassurance__item">
-                <Check className="reservation-reassurance__check" size={14} strokeWidth={3} aria-hidden="true" />
-                {item}
-              </li>
-            ))}
-        </ul>
-      </Reveal>
     </div>
   );
 }
