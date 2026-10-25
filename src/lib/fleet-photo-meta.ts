@@ -78,3 +78,22 @@ export function buildFleetTileSizes(isLandscape: boolean, imageWidth: number | n
     ? "(max-width: 767px) 105vw, (max-width: 2500px) 800px, 32vw"
     : "(max-width: 767px) 135vw, (max-width: 1023px) 80vw, (max-width: 1480px) 800px, 54vw";
 }
+
+/**
+ * `sizes` adapté au panneau 4:5 du Showroom (`min(78vw, 340px)`),
+ * plafonné à `imageWidth` lorsque la source est plus petite (aucun upscaling).
+ */
+export function buildShowroomPanelSizes(isLandscape: boolean, imageWidth: number | null): string {
+  if (isLandscape) {
+    if (imageWidth !== null && imageWidth > 0 && imageWidth < 340) {
+      const bp = Math.max(1, Math.round(imageWidth / 0.78));
+      return `(max-width: ${bp}px) 78vw, ${imageWidth}px`;
+    }
+    return "(max-width: 436px) 78vw, 340px";
+  }
+  if (imageWidth !== null && imageWidth > 0 && imageWidth < 488) {
+    const bp = Math.max(1, Math.round(imageWidth / 1.12));
+    return `(max-width: ${bp}px) 112vw, ${imageWidth}px`;
+  }
+  return "(max-width: 436px) 112vw, 488px";
+}
