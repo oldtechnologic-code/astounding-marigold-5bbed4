@@ -1,0 +1,271 @@
+"use client";
+
+import type { CSSProperties, MouseEvent, ReactNode } from "react";
+import Link from "next/link";
+import { ArrowRight, MapPin } from "lucide-react";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+
+export type HeroSlideImage =
+  | string
+  | {
+      src: string;
+      width: number;
+      height: number;
+      mobileSrcSet?: string;
+      mobileMedia?: string;
+      mobileWidth?: number;
+      mobileHeight?: number;
+      desktopSrcSet?: string;
+      desktopMedia?: string;
+      desktopWidth?: number;
+      desktopHeight?: number;
+      sizes?: string;
+    };
+
+export type HeroSlideObjectPosition =
+  | string
+  | {
+      mobile: string;
+      desktop: string;
+    };
+
+export interface HeroSlidePrimaryCta {
+  label: string;
+  href: string;
+  onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
+}
+
+export interface HeroSlideSecondaryLink {
+  label: string;
+  href: string;
+}
+
+export interface HeroSlideLayoutProps {
+  image: HeroSlideImage;
+  imageAlt: string;
+  objectPosition: HeroSlideObjectPosition;
+  titleLine1: string;
+  titleLine2: string;
+  locationLine: string;
+  pills: readonly [ReactNode, ReactNode];
+  primaryCta: HeroSlidePrimaryCta;
+  whatsappHref: string;
+  secondaryLink: HeroSlideSecondaryLink;
+  active?: boolean;
+  mounted?: boolean;
+  priority?: boolean;
+  headingAs?: "h1" | "p";
+  titleScale?: number;
+  whatsappLabel: string;
+  indicators: ReactNode;
+  reserveCarZone?: boolean;
+  visit?: number;
+}
+
+export function HeroSlideLayout({
+  image,
+  imageAlt,
+  objectPosition,
+  titleLine1,
+  titleLine2,
+  locationLine,
+  pills,
+  primaryCta,
+  whatsappHref,
+  secondaryLink,
+  active = false,
+  mounted = true,
+  priority = false,
+  headingAs = "p",
+  titleScale = 1,
+  whatsappLabel,
+  indicators,
+  reserveCarZone = false,
+  visit = 0,
+}: HeroSlideLayoutProps) {
+  const HeadingTag = headingAs;
+  const shouldRenderMedia = priority || mounted;
+
+  const mediaVars: CSSProperties =
+    typeof objectPosition === "string"
+      ? ({ "--hero-obj-pos": objectPosition } as CSSProperties)
+      : ({
+          "--hero-obj-pos": objectPosition.mobile,
+          "--hero-obj-pos-sm": objectPosition.desktop,
+        } as CSSProperties);
+
+  const titleVars: CSSProperties | undefined =
+    titleScale !== 1
+      ? ({ "--hero-title-scale": String(titleScale) } as CSSProperties)
+      : undefined;
+
+  const isHashPrimary = primaryCta.href.startsWith("#");
+
+  return (
+    <div
+      className={`hero-slide${reserveCarZone ? " hero-slide--ref" : ""}`}
+      data-active={active ? "true" : "false"}
+      aria-hidden={active ? undefined : "true"}
+      inert={!active}
+    >
+      {shouldRenderMedia ? (
+        <div
+          className="hero-slider__slide hero-slide__media"
+          data-active={active ? "true" : "false"}
+          data-visit={visit || undefined}
+          style={mediaVars}
+          aria-hidden="true"
+        >
+          {typeof image === "string" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={image}
+              alt={imageAlt}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              decoding="async"
+              className="hero-slide__img absolute inset-0 h-full w-full object-cover"
+            />
+          ) : image.mobileSrcSet || image.desktopSrcSet ? (
+            <picture>
+              {image.mobileSrcSet ? (
+                <source
+                  media={image.mobileMedia ?? "not all and (min-width: 640px)"}
+                  srcSet={image.mobileSrcSet}
+                  sizes={image.sizes ?? "100vw"}
+                  width={image.mobileWidth}
+                  height={image.mobileHeight}
+                />
+              ) : null}
+              {image.desktopSrcSet ? (
+                <source
+                  media={image.desktopMedia ?? "(min-width: 640px)"}
+                  srcSet={image.desktopSrcSet}
+                  sizes={image.sizes ?? "100vw"}
+                  width={image.desktopWidth}
+                  height={image.desktopHeight}
+                />
+              ) : null}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={image.src}
+                sizes={image.sizes ?? "100vw"}
+                alt={imageAlt}
+                width={image.width}
+                height={image.height}
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : undefined}
+                decoding="async"
+                className="hero-slide__img absolute inset-0 h-full w-full object-cover"
+              />
+            </picture>
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={image.src}
+              alt={imageAlt}
+              width={image.width}
+              height={image.height}
+              loading={priority ? "eager" : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              decoding="async"
+              className="hero-slide__img absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          <span className="hero-slide__tone" aria-hidden="true" />
+        </div>
+      ) : null}
+
+      <div
+        className="hero-slider__content hero-slider__layer hero-slide__content z-20 mx-auto w-full max-w-7xl"
+        data-active={active ? "true" : "false"}
+      >
+        <div className="hero-slide__upper">
+          <HeadingTag
+            className="hero-slider__title hero-slide__title font-display tracking-display"
+            style={titleVars}
+          >
+            <span className="hero-slide__mask">
+              <span className="hero-slide__line hero-slide__line--1">
+                {titleLine1}
+              </span>
+            </span>
+            <span className="hero-slide__mask">
+              <span className="hero-slide__line hero-slide__line--2 hero-slide__line--gold">
+                {titleLine2}
+              </span>
+            </span>
+          </HeadingTag>
+        </div>
+
+        <div className="hero-slide__car-zone" aria-hidden="true" />
+
+        <div className="hero-slider__lower hero-slide__lower">
+          {indicators}
+
+          <p className="hero-slide__location">
+            <MapPin size={13} aria-hidden="true" />
+            <span>{locationLine}</span>
+          </p>
+
+          <div className="hero-slide__pills">
+            <span className="hero-slide__pill">{pills[0]}</span>
+            <span className="hero-slide__pill">{pills[1]}</span>
+          </div>
+
+          <div className="hero-slider__actions hero-slide__actions">
+            {isHashPrimary ? (
+              <a
+                href={primaryCta.href}
+                onClick={primaryCta.onClick}
+                className="btn-primary hero-slider__cta hero-slide__cta"
+              >
+                {primaryCta.label}
+                <ArrowRight
+                  className="rtl-flip h-4 w-4"
+                  strokeWidth={2.4}
+                  aria-hidden="true"
+                />
+              </a>
+            ) : (
+              <Link
+                href={primaryCta.href}
+                onClick={primaryCta.onClick}
+                className="btn-primary hero-slider__cta hero-slide__cta"
+              >
+                {primaryCta.label}
+                <ArrowRight
+                  className="rtl-flip h-4 w-4"
+                  strokeWidth={2.4}
+                  aria-hidden="true"
+                />
+              </Link>
+            )}
+
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-slide__whatsapp"
+              aria-label={whatsappLabel}
+            >
+              <WhatsAppGlyph className="h-5 w-5" />
+            </a>
+
+            <Link
+              href={secondaryLink.href}
+              className="hero-slider__link hero-slide__link"
+            >
+              {secondaryLink.label}
+              <ArrowRight
+                className="rtl-flip h-3.5 w-3.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
