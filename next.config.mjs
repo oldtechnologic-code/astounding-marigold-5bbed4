@@ -201,7 +201,7 @@ const nextConfig = {
     deviceSizes: [360, 414, 480, 640, 750, 800, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 208, 256, 384],
     // Qualités utilisées dans le site — requis dès Next.js 16
-    qualities: [70, 72, 74, 75, 82],
+    qualities: [20, 70, 72, 74, 75, 82, 85],
     // Plancher de cache de l'optimiseur. Il n'existe PAS d'invalidation :
     // une URL stable est resservie au moins pendant ce délai, même si le
     // fichier d'origine a changé. 30 jours figeait la photo d'un véhicule

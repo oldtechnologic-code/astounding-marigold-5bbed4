@@ -21,7 +21,7 @@ import { vehicleSlug, formatSlug, extractFullIdSuffix } from "./utils";
 import { normalizeBrandName } from "./brand";
 import { sameNormalizedName } from "./name-normalization";
 import { buildVehicleDescription } from "./vehicle-description";
-import { resolveFleetFocal } from "./fleet-focal";
+import { parseDataUrlDimensions, type ImageDimensions } from "./image-dimensions";
 import { notifyNewReservation } from "./notifications";
 import { uniqueOptionIds } from "./options";
 import { PICKUP_HOUR } from "./types";
@@ -111,6 +111,76 @@ interface VehicleRow {
   cat_icon: string | null;
 }
 
+const VEHICLE_DIMS_CACHE_MAX = 512;
+const globalForVehicleDims = globalThis as unknown as {
+  __moovVehicleDimsCache?: Map<string, ImageDimensions | null>;
+};
+
+function vehicleDimsCache(): Map<string, ImageDimensions | null> {
+  if (!globalForVehicleDims.__moovVehicleDimsCache) {
+    globalForVehicleDims.__moovVehicleDimsCache = new Map();
+  }
+  return globalForVehicleDims.__moovVehicleDimsCache;
+}
+
+function setCachedVehicleDims(key: string, dims: ImageDimensions | null): void {
+  const cacheMap = vehicleDimsCache();
+  if (cacheMap.size >= VEHICLE_DIMS_CACHE_MAX && !cacheMap.has(key)) {
+    const oldest = cacheMap.keys().next().value;
+    if (oldest !== undefined) cacheMap.delete(oldest);
+  }
+  cacheMap.set(key, dims);
+}
+
+async function hydrateVehicleImageDimensions(rows: VehicleRow[]): Promise<void> {
+  const cacheMap = vehicleDimsCache();
+  const missing = rows.filter(
+    (r) => r.hasImage && !cacheMap.has(`${r.id}:${vehicleImageVersion(r.updatedAt)}`)
+  );
+  if (missing.length === 0) return;
+
+  const byId = new Map(missing.map((r) => [r.id, r]));
+  try {
+    const heads = await q<{ id: string; head: string | null }>(
+      `SELECT id, LEFT("imageUrl", 65536) AS head FROM "Vehicle" WHERE id = ANY($1::text[])`,
+      [Array.from(byId.keys())]
+    );
+    const needFull: string[] = [];
+    for (const h of heads) {
+      const row = byId.get(h.id);
+      if (!row) continue;
+      const key = `${row.id}:${vehicleImageVersion(row.updatedAt)}`;
+      const raw = h.head?.trim() ?? "";
+      if (!raw || /^https?:\/\//i.test(raw)) {
+        setCachedVehicleDims(key, null);
+        continue;
+      }
+      const dims = parseDataUrlDimensions(raw);
+      if (dims) {
+        setCachedVehicleDims(key, dims);
+      } else if (h.head && h.head.length >= 65536) {
+        needFull.push(h.id);
+      } else {
+        setCachedVehicleDims(key, null);
+      }
+    }
+    if (needFull.length > 0) {
+      const fullRows = await q<{ id: string; imageUrl: string | null }>(
+        `SELECT id, "imageUrl" FROM "Vehicle" WHERE id = ANY($1::text[])`,
+        [needFull]
+      );
+      for (const f of fullRows) {
+        const row = byId.get(f.id);
+        if (!row) continue;
+        const key = `${row.id}:${vehicleImageVersion(row.updatedAt)}`;
+        setCachedVehicleDims(key, f.imageUrl ? parseDataUrlDimensions(f.imageUrl) : null);
+      }
+    }
+  } catch {
+    // Lecture d'en-tête non bloquante : le client mesurera naturalWidth/naturalHeight au chargement.
+  }
+}
+
 function rowToVehicle(r: VehicleRow): PublicVehicle {
   // `imageUrl` n'est PLUS lu depuis la base : la colonne contient une data
   // URL base64 d'environ 557 Ko par véhicule, et la moindre liste la
@@ -121,8 +191,10 @@ function rowToVehicle(r: VehicleRow): PublicVehicle {
   // (`immutable`) et revalide par ETag (dérivé de `updatedAt`) sans que le
   // blob soit relu. Le hash md5 de la photo n'est plus calculé en SQL :
   // `updatedAt` (Prisma `@updatedAt`) suffit à versionner l'URL.
-  const imageUrl = r.hasImage
-    ? vehicleImagePath(r.id, vehicleImageVersion(r.updatedAt))
+  const version = vehicleImageVersion(r.updatedAt);
+  const imageUrl = r.hasImage ? vehicleImagePath(r.id, version) : null;
+  const dims = r.hasImage
+    ? (vehicleDimsCache().get(`${r.id}:${version}`) ?? null)
     : null;
   const category = {
     id: r.categoryId,
@@ -157,7 +229,8 @@ function rowToVehicle(r: VehicleRow): PublicVehicle {
     mileage: r.mileage,
     status: r.status,
     imageUrl,
-    focal: resolveFleetFocal({ id: r.id, brand: r.brand, model: r.model }),
+    imageWidth: dims?.width ?? null,
+    imageHeight: dims?.height ?? null,
     description,
     category,
   };
@@ -301,6 +374,7 @@ export async function getVehicles(filters: VehicleFilters = {}): Promise<PublicV
       params
     );
     if (rows.length === 0) return [];
+    await hydrateVehicleImageDimensions(rows);
     return rows.map(rowToVehicle);
   } catch (e) {
     // Repli sur seed uniquement hors production (préview hors-ligne).
