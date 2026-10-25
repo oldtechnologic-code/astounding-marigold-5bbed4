@@ -21,8 +21,9 @@ export interface PublicVehicle {
   mileage: number;
   status: string;
   imageUrl: string | null;
-  /** Cadrage CSS `object-position` optionnel pour la carte portrait (défaut `"60% 55%"`). */
-  focal?: string;
+  /** Dimensions natives de la photo (orientation EXIF appliquée), pour le ratio largeur/hauteur sans upscaling. */
+  imageWidth?: number | null;
+  imageHeight?: number | null;
   description: string | null;
   category: VehicleCategory;
 }

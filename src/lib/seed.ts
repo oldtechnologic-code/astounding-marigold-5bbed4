@@ -47,24 +47,23 @@ interface SeedVehicle {
   status: string;
   categoryName: string;
   plate: string;
-  focal?: string;
 }
 
 const vehicles: SeedVehicle[] = [
-  { brand: "Dacia", model: "Logan", year: 2023, color: "Blanc", fuelType: "diesel", transmission: "manuelle", seats: 5, doors: 4, mileage: 45230, status: "available", categoryName: "Économique", plate: "12345-A-6", focal: "60% 55%" },
-  { brand: "Dacia", model: "Sandero", year: 2022, color: "Gris", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 38900, status: "rented", categoryName: "Économique", plate: "23456-B-6", focal: "60% 55%" },
-  { brand: "Renault", model: "Clio 5", year: 2024, color: "Bleu", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 8200, status: "available", categoryName: "Citadine", plate: "34567-C-6", focal: "60% 55%" },
-  { brand: "Hyundai", model: "i10", year: 2023, color: "Rouge", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 15840, status: "available", categoryName: "Citadine", plate: "45678-D-6", focal: "60% 55%" },
-  { brand: "Volkswagen", model: "Polo", year: 2023, color: "Noir", fuelType: "essence", transmission: "automatique", seats: 5, doors: 5, mileage: 22100, status: "maintenance", categoryName: "Économique", plate: "56789-E-6", focal: "60% 55%" },
-  { brand: "Peugeot", model: "208", year: 2024, color: "Blanc", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 6400, status: "available", categoryName: "Économique", plate: "67890-F-6", focal: "88% 55%" },
-  { brand: "Renault", model: "Mégane", year: 2023, color: "Gris", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 19400, status: "available", categoryName: "Berline", plate: "78901-G-6", focal: "60% 55%" },
-  { brand: "Peugeot", model: "308", year: 2024, color: "Noir", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 11800, status: "rented", categoryName: "Berline", plate: "89012-H-6", focal: "6% 55%" },
-  { brand: "Hyundai", model: "Tucson", year: 2024, color: "Gris", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 9700, status: "available", categoryName: "SUV", plate: "90123-I-6", focal: "83% 55%" },
-  { brand: "Kia", model: "Sportage", year: 2023, color: "Blanc", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 26100, status: "available", categoryName: "SUV", plate: "01234-J-6", focal: "60% 55%" },
-  { brand: "Dacia", model: "Duster", year: 2023, color: "Orange", fuelType: "diesel", transmission: "manuelle", seats: 5, doors: 5, mileage: 31900, status: "rented", categoryName: "SUV", plate: "11234-K-6", focal: "60% 55%" },
-  { brand: "Mercedes-Benz", model: "Classe C", year: 2024, color: "Noir", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 4, mileage: 8800, status: "available", categoryName: "Premium", plate: "24680-L-8", focal: "60% 55%" },
-  { brand: "BMW", model: "Série 3", year: 2023, color: "Bleu", fuelType: "essence", transmission: "automatique", seats: 5, doors: 4, mileage: 14300, status: "available", categoryName: "Premium", plate: "13579-M-8", focal: "60% 55%" },
-  { brand: "Renault", model: "Kangoo", year: 2022, color: "Blanc", fuelType: "diesel", transmission: "manuelle", seats: 2, doors: 4, mileage: 46700, status: "available", categoryName: "Utilitaire", plate: "24681-N-6", focal: "60% 55%" },
+  { brand: "Dacia", model: "Logan", year: 2023, color: "Blanc", fuelType: "diesel", transmission: "manuelle", seats: 5, doors: 4, mileage: 45230, status: "available", categoryName: "Économique", plate: "12345-A-6" },
+  { brand: "Dacia", model: "Sandero", year: 2022, color: "Gris", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 38900, status: "rented", categoryName: "Économique", plate: "23456-B-6" },
+  { brand: "Renault", model: "Clio 5", year: 2024, color: "Bleu", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 8200, status: "available", categoryName: "Citadine", plate: "34567-C-6" },
+  { brand: "Hyundai", model: "i10", year: 2023, color: "Rouge", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 15840, status: "available", categoryName: "Citadine", plate: "45678-D-6" },
+  { brand: "Volkswagen", model: "Polo", year: 2023, color: "Noir", fuelType: "essence", transmission: "automatique", seats: 5, doors: 5, mileage: 22100, status: "maintenance", categoryName: "Économique", plate: "56789-E-6" },
+  { brand: "Peugeot", model: "208", year: 2024, color: "Blanc", fuelType: "essence", transmission: "manuelle", seats: 5, doors: 5, mileage: 6400, status: "available", categoryName: "Économique", plate: "67890-F-6" },
+  { brand: "Renault", model: "Mégane", year: 2023, color: "Gris", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 19400, status: "available", categoryName: "Berline", plate: "78901-G-6" },
+  { brand: "Peugeot", model: "308", year: 2024, color: "Noir", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 11800, status: "rented", categoryName: "Berline", plate: "89012-H-6" },
+  { brand: "Hyundai", model: "Tucson", year: 2024, color: "Gris", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 9700, status: "available", categoryName: "SUV", plate: "90123-I-6" },
+  { brand: "Kia", model: "Sportage", year: 2023, color: "Blanc", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 5, mileage: 26100, status: "available", categoryName: "SUV", plate: "01234-J-6" },
+  { brand: "Dacia", model: "Duster", year: 2023, color: "Orange", fuelType: "diesel", transmission: "manuelle", seats: 5, doors: 5, mileage: 31900, status: "rented", categoryName: "SUV", plate: "11234-K-6" },
+  { brand: "Mercedes-Benz", model: "Classe C", year: 2024, color: "Noir", fuelType: "diesel", transmission: "automatique", seats: 5, doors: 4, mileage: 8800, status: "available", categoryName: "Premium", plate: "24680-L-8" },
+  { brand: "BMW", model: "Série 3", year: 2023, color: "Bleu", fuelType: "essence", transmission: "automatique", seats: 5, doors: 4, mileage: 14300, status: "available", categoryName: "Premium", plate: "13579-M-8" },
+  { brand: "Renault", model: "Kangoo", year: 2022, color: "Blanc", fuelType: "diesel", transmission: "manuelle", seats: 2, doors: 4, mileage: 46700, status: "available", categoryName: "Utilitaire", plate: "24681-N-6" },
 ];
 
 export const vehiclesSeed: PublicVehicle[] = vehicles.map((v, i) => {
@@ -83,7 +82,8 @@ export const vehiclesSeed: PublicVehicle[] = vehicles.map((v, i) => {
     mileage: v.mileage,
     status: v.status,
     imageUrl: null,
-    focal: v.focal,
+    imageWidth: null,
+    imageHeight: null,
     description: buildVehicleDescription({
       brand: v.brand,
       model: v.model,

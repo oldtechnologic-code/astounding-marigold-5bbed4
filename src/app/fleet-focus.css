@@ -170,6 +170,43 @@
   object-fit: cover;
 }
 
+/* Mode « photo entière » (ratio largeur/hauteur ≥ 1,15) :
+   1. fond plein cadre flouté, assombri (0,6) et agrandi (1,25) ;
+   2. photo entière non recadrée dans la zone haute (~62 % de la carte). */
+.fleet-tile__backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fleet-tile__backdrop img,
+.fleet-tile__backdrop-img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: blur(40px) brightness(0.6);
+  transform: scale(1.25);
+  transform-origin: center;
+}
+.fleet-tile__media--landscape {
+  inset-block: 0 38%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: transparent;
+}
+.fleet-tile__photo-box {
+  position: relative;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.fleet-tile__media.fleet-tile__media--landscape img,
+.fleet-tile__img.fleet-tile__img--contain {
+  object-fit: contain;
+  object-position: center top;
+}
+
 /* Voile sombre débutant strictement à 45 % de la hauteur de la carte :
    capot et calandre restent intacts au-dessus, puis l'assombrissement
    rejoint `--surface-graphite` à 86 % pour porter le texte blanc (AA). */

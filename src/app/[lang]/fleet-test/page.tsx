@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { FleetShowroom } from "@/components/site/sections";
+import { STATIC_FLEET_PHOTOS_BY_URL } from "@/lib/fleet-photo-meta";
 import type { PublicVehicle } from "@/lib/types";
 
 /**
@@ -74,7 +75,16 @@ function realFleet(): PublicVehicle[] {
   const { photos } = JSON.parse(readFileSync(join(dir, "photos.json"), "utf8")) as {
     photos: Record<string, string>;
   };
-  return vehicles.map((vehicle) => ({ ...vehicle, imageUrl: photos[vehicle.id] ?? null }));
+  return vehicles.map((vehicle) => {
+    const imageUrl = photos[vehicle.id] ?? null;
+    const staticImg = imageUrl ? STATIC_FLEET_PHOTOS_BY_URL[imageUrl] : undefined;
+    return {
+      ...vehicle,
+      imageUrl,
+      imageWidth: staticImg?.width ?? vehicle.imageWidth ?? null,
+      imageHeight: staticImg?.height ?? vehicle.imageHeight ?? null,
+    };
+  });
 }
 
 export default async function FleetTestPage({
