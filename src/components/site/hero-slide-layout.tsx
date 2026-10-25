@@ -64,6 +64,7 @@ export interface HeroSlideLayoutProps {
   priority?: boolean;
   headingAs?: "h1" | "p";
   titleScale?: number;
+  desktopAlign?: "center" | "left";
   whatsappLabel: string;
   indicators: ReactNode;
   reserveCarZone?: boolean;
@@ -114,7 +115,7 @@ function formatEditorialSentence(raw: string): string {
 }
 
 /**
- * Isole le dernier mot de la seconde ligne pour l'accent éditorial
+ * Isole le dernier mot de la seconde phrase pour l'accent éditorial
  * (« Prenez la *route.* » en latin, mot final doré gras en arabe).
  */
 function splitAccentWord(raw: string): { prefix: string; accent: string } {
@@ -127,6 +128,28 @@ function splitAccentWord(raw: string): { prefix: string; accent: string } {
     prefix: sentence.slice(0, lastSpaceIndex + 1),
     accent: sentence.slice(lastSpaceIndex + 1),
   };
+}
+
+/**
+ * Détecte si le cadrage horizontal desktop de l'image est centré (~50 %) :
+ * si l'image est centrée, le texte reste centré sur ordinateur, sinon aligné à gauche.
+ */
+function isDesktopImageCentered(
+  objectPosition: HeroSlideObjectPosition,
+): boolean {
+  const desktopPos = (
+    typeof objectPosition === "string" ? objectPosition : objectPosition.desktop
+  ).trim();
+  const firstToken = desktopPos.split(/\s+/)[0]?.toLowerCase() ?? "50%";
+  if (firstToken === "center") return true;
+  if (firstToken === "left" || firstToken === "right") return false;
+  if (firstToken.endsWith("%")) {
+    const pct = Number.parseFloat(firstToken);
+    if (!Number.isNaN(pct)) {
+      return pct >= 44 && pct <= 56;
+    }
+  }
+  return true;
 }
 
 /**
@@ -179,15 +202,17 @@ export function HeroSlideLayout({
   active = false,
   mounted = true,
   priority = false,
-  headingAs = "p",
-  titleScale = 1,
+  desktopAlign,
   whatsappLabel,
   indicators,
   reserveCarZone = false,
   visit = 0,
 }: HeroSlideLayoutProps) {
-  const HeadingTag = headingAs;
+  // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
+  const HeadingTag = active ? "h1" : "p";
   const shouldRenderMedia = priority || mounted;
+  const resolvedDesktopAlign =
+    desktopAlign ?? (isDesktopImageCentered(objectPosition) ? "center" : "left");
 
   const editorialLine1 = formatEditorialSentence(titleLine1);
   const editorialLine2 = splitAccentWord(titleLine2);
@@ -199,11 +224,6 @@ export function HeroSlideLayout({
           "--hero-obj-pos": objectPosition.mobile,
           "--hero-obj-pos-sm": objectPosition.desktop,
         } as CSSProperties);
-
-  const titleVars: CSSProperties | undefined =
-    titleScale !== 1
-      ? ({ "--hero-title-scale": String(titleScale) } as CSSProperties)
-      : undefined;
 
   const isHashPrimary = primaryCta.href.startsWith("#");
 
@@ -281,6 +301,7 @@ export function HeroSlideLayout({
     <div
       className={`hero-slide hero-slide--progressive${reserveCarZone ? " hero-slide--ref" : ""}`}
       data-active={active ? "true" : "false"}
+      data-desktop-align={resolvedDesktopAlign}
       aria-hidden={active ? undefined : "true"}
       inert={!active}
     >
@@ -310,19 +331,13 @@ export function HeroSlideLayout({
       >
         <div className="hero-slide__upper">
           <HeadingTag
+            dir="auto"
             className="hero-slider__title hero-slide__title font-display tracking-display"
-            style={titleVars}
           >
-            <span className="hero-slide__mask">
-              <span className="hero-slide__line hero-slide__line--1">
-                {editorialLine1}
-              </span>
-            </span>
-            <span className="hero-slide__mask">
-              <span className="hero-slide__line hero-slide__line--2">
-                {editorialLine2.prefix}
-                <em className="hero-slide__accent">{editorialLine2.accent}</em>
-              </span>
+            <span className="hero-slide__phrase">{editorialLine1}</span>{" "}
+            <span className="hero-slide__phrase">
+              {editorialLine2.prefix}
+              <em className="hero-slide__accent">{editorialLine2.accent}</em>
             </span>
           </HeadingTag>
         </div>
@@ -334,11 +349,11 @@ export function HeroSlideLayout({
 
           <p className="hero-slide__location">
             <MapPin size={14} aria-hidden="true" />
-            <span>{locationLine}</span>
+            <span dir="auto">{locationLine}</span>
           </p>
 
           <div className="hero-slide__pills">
-            <span className="hero-slide__pill hero-slide__pill--price">
+            <span className="hero-slide__pill hero-slide__pill--price" dir="auto">
               {highlightPriceDigits(pills[0])}
             </span>
             <span className="hero-slide__pill hero-slide__pill--secondary">
@@ -351,11 +366,12 @@ export function HeroSlideLayout({
               <a
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}
+                data-hero-cta=""
                 className="btn-primary hero-slider__cta hero-slide__cta"
               >
-                {primaryCta.label}
+                <span dir="auto">{primaryCta.label}</span>
                 <ArrowRight
-                  className="rtl-flip h-4 w-4"
+                  className="h-4 w-4"
                   strokeWidth={2.4}
                   aria-hidden="true"
                 />
@@ -364,38 +380,41 @@ export function HeroSlideLayout({
               <Link
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}
+                data-hero-cta=""
                 className="btn-primary hero-slider__cta hero-slide__cta"
               >
-                {primaryCta.label}
+                <span dir="auto">{primaryCta.label}</span>
                 <ArrowRight
-                  className="rtl-flip h-4 w-4"
+                  className="h-4 w-4"
                   strokeWidth={2.4}
                   aria-hidden="true"
                 />
               </Link>
             )}
 
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-slide__whatsapp"
-              aria-label={whatsappLabel}
-            >
-              <WhatsAppGlyph className="h-5 w-5" />
-            </a>
+            <div className="hero-slide__secondary-actions">
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-slide__whatsapp"
+                aria-label={whatsappLabel}
+              >
+                <WhatsAppGlyph className="h-5 w-5" />
+              </a>
 
-            <Link
-              href={secondaryLink.href}
-              className="hero-slider__link hero-slide__link"
-            >
-              {secondaryLink.label}
-              <ArrowRight
-                className="rtl-flip h-3.5 w-3.5"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </Link>
+              <Link
+                href={secondaryLink.href}
+                className="hero-slider__link hero-slide__link"
+              >
+                <span dir="auto">{secondaryLink.label}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

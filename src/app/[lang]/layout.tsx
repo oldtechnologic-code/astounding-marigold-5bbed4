@@ -55,6 +55,9 @@ import "../surfaces.css";
 // Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
 // système de surfaces, qui reste la seule source des fonds.
 import "../home-layout.css";
+// Typographie globale hors titres (Manrope + inherit formulaires/boutons)
+// et mise en page éditoriale centrée du Hero — chargé en dernier.
+import "@/components/site/hero-slide-layout.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";

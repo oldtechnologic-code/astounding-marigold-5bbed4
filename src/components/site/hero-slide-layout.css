@@ -1,12 +1,21 @@
 /* ============================================================
-   HERO — Fond progressif flouté & typographie éditoriale
+   TYPOGRAPHIE GLOBALE HORS TITRES & HERO ÉDITORIAL CENTRÉ
    ------------------------------------------------------------
-   1. Réglage du flou : ajuster `--hero-blur` ci-dessous.
-   2. Variante typographique de secours (si Fraunces paraît trop classique) :
-      passer `HERO_FONT_VARIANT` à `"modern"` dans `src/app/[lang]/layout.tsx`
-      (bascule automatiquement sur Unbounded + Readex Pro via `data-hero-font`).
+   1. `Manrope` (et `Readex Pro` en arabe) sur tout le texte hors titres :
+      corps de page, ligne de localisation, boutons, formulaires et carte
+      de réservation, avec `font-family: inherit` sur les contrôles natifs.
+   2. Hero centré mobile-first (390 px) et sur ordinateur lorsque l'image
+      est centrée (`data-desktop-align="center"`), sinon aligné à gauche
+      (`data-desktop-align="left"`), rendu identique sans inversion en RTL.
    ============================================================ */
 :root {
+  --font-sans:
+    var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-arabic:
+    var(--font-readex-pro), "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+
   --hero-blur: 6px;
   --hero-blur-brightness: 0.7;
   --hero-blur-saturate: 1.1;
@@ -14,20 +23,40 @@
 
   --hero-font-title-latin:
     var(--font-fraunces), Georgia, Cambria, "Times New Roman", Times, serif;
-  --hero-font-body-latin:
-    var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI",
-    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --hero-font-body-latin: var(--font-sans);
   --hero-font-title-ar:
     var(--font-amiri), "Geeza Pro", "Traditional Arabic", "Simplified Arabic",
     "Times New Roman", serif;
-  --hero-font-body-ar:
-    var(--font-readex-pro), "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+  --hero-font-body-ar: var(--font-arabic);
 
   --hero-title-weight: 300;
   --hero-title-accent-weight: 400;
   --hero-title-accent-style: italic;
   --hero-title-tracking: -0.03em;
   --hero-title-variant-scale: 1;
+}
+
+[dir="rtl"],
+html[lang="ar"],
+html[dir="rtl"] {
+  --font-sans: var(--font-arabic);
+  --font-heading: var(--font-arabic);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.reservation-widget,
+.reservation-widget__title {
+  font-family: var(--font-sans);
+}
+
+[dir="rtl"] .reservation-widget__title {
+  font-family: var(--font-arabic);
 }
 
 @media (min-width: 768px) {
@@ -43,20 +72,39 @@
   }
 }
 
-/* Variante de secours activée en changeant uniquement `HERO_FONT_VARIANT`
-   ("modern") dans `src/app/[lang]/layout.tsx` : Unbounded + Readex Pro. */
+/* Variante de secours (`HERO_FONT_VARIANT = "modern"`) : Unbounded + Readex Pro. */
 html[data-hero-font="modern"] {
+  --font-sans:
+    var(--font-readex-modern), ui-sans-serif, system-ui, "Segoe UI", Tahoma,
+    sans-serif;
   --hero-font-title-latin:
     var(--font-unbounded), ui-sans-serif, system-ui, "Segoe UI", Arial,
     sans-serif;
-  --hero-font-body-latin:
-    var(--font-readex-modern), ui-sans-serif, system-ui, "Segoe UI", Tahoma,
-    sans-serif;
+  --hero-font-body-latin: var(--font-sans);
   --hero-title-weight: 400;
   --hero-title-accent-weight: 600;
   --hero-title-accent-style: normal;
   --hero-title-tracking: -0.02em;
   --hero-title-variant-scale: 0.72;
+}
+
+/* Apparition en fondu de la barre fixe du bas lorsque le CTA Hero sort de l'écran. */
+.mbp {
+  transition:
+    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mbp.mbp--is-hidden {
+  opacity: 0;
+  transform: translateY(0.5rem);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mbp {
+    transition: none;
+  }
 }
 
 /* ============================================================
@@ -121,28 +169,6 @@ html[data-hero-font="modern"] {
   animation: none;
 }
 
-@media (min-width: 1024px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__blur-mask {
-    --hero-progressive-mask: radial-gradient(
-      ellipse 42% 28% at 64% 52%,
-      transparent 0%,
-      transparent 36%,
-      hsl(var(--neutral-0) / 0.62) 68%,
-      hsl(var(--neutral-0) / 1) 100%
-    );
-  }
-
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__blur-mask {
-    --hero-progressive-mask: radial-gradient(
-      ellipse 42% 28% at 36% 52%,
-      transparent 0%,
-      transparent 36%,
-      hsl(var(--neutral-0) / 0.62) 68%,
-      hsl(var(--neutral-0) / 1) 100%
-    );
-  }
-}
-
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__tone {
   z-index: 2;
   background-color: hsl(var(--m3-tone-mult) / 0.08);
@@ -157,10 +183,10 @@ html[data-hero-font="modern"] {
   background: linear-gradient(
     to bottom,
     hsl(var(--m3-scrim-top) / 0.84) 0%,
-    hsl(var(--m3-scrim-top) / 0.75) 22%,
-    hsl(var(--m3-scrim-top) / 0.62) 34%,
-    hsl(var(--m3-scrim-top) / 0.14) 45%,
-    transparent 53%
+    hsl(var(--m3-scrim-top) / 0.75) 24%,
+    hsl(var(--m3-scrim-top) / 0.6) 35%,
+    hsl(var(--m3-scrim-top) / 0.14) 46%,
+    transparent 54%
   );
 }
 
@@ -175,8 +201,20 @@ html[data-hero-font="modern"] {
   );
 }
 
+/* Sur ordinateur, si l'image n'est pas centrée (`data-desktop-align="left"`),
+   le masque et le voile s'adaptent à l'alignement gauche (sans inversion RTL). */
 @media (min-width: 1024px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__blur-mask {
+    --hero-progressive-mask: radial-gradient(
+      ellipse 42% 28% at 64% 52%,
+      transparent 0%,
+      transparent 36%,
+      hsl(var(--neutral-0) / 0.62) 68%,
+      hsl(var(--neutral-0) / 1) 100%
+    );
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__media::before {
     background:
       linear-gradient(
         to right,
@@ -192,134 +230,149 @@ html[data-hero-font="modern"] {
         transparent 50%
       );
   }
-
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before {
-    background:
-      linear-gradient(
-        to left,
-        hsl(var(--m3-scrim-top) / 0.78) 0%,
-        hsl(var(--m3-scrim-top) / 0.56) 34%,
-        hsl(var(--m3-scrim-top) / 0.16) 54%,
-        transparent 68%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--m3-scrim-top) / 0.82) 0%,
-        hsl(var(--m3-scrim-top) / 0.6) 30%,
-        transparent 50%
-      );
-  }
 }
 
+/* ============================================================
+   CONTENEUR CENTRÉ, ESPACEMENT SOUS NAVBAR (18 px) & PARITÉ RTL
+   ============================================================ */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
+  /* En mobile (<= 1023px), `--header-h` vaut déjà `bas de navbar + 12px` :
+     retrancher 0.75rem (12px) cale le départ pile au bas de la navbar,
+     puis `margin-block-start: 1.125rem` (18px) crée 18px exacts de marge. */
+  padding-block-start: calc(var(--header-h) - 0.75rem);
+  padding-inline: 1.25rem;
+  align-items: center;
+  text-align: center;
+  direction: ltr;
   font-family: var(--hero-font-body-latin);
-  text-align: start;
   filter: none;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
 
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
+  /* Rendu visuel identique sans inversion en RTL, police arabe conservée. */
+  direction: ltr;
+  align-items: center;
+  text-align: center;
   font-family: var(--hero-font-body-ar);
 }
 
-@media (min-width: 1024px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    max-inline-size: min(100%, 64rem);
-  }
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  margin-block-start: 1.125rem; /* 18 px entre la barre de navigation et le titre */
+  text-align: center;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  text-align: center;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
+  justify-content: center;
+  margin-inline: auto;
+  direction: ltr;
+}
+
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-pill__fill {
+  transform-origin: left center;
 }
 
 /* ============================================================
-   TYPOGRAPHIE ÉDITORIALE DU HERO (règles 1 à 8)
+   TYPOGRAPHIE DU HERO
    ============================================================ */
 
-/* 1 & 2. Titre latin : Fraunces (300–400, opsz auto), casse mixte,
-   clamp(2.6rem, 11vw, 7rem), interligne 0.95, interlettrage -0.03em,
-   blanc cassé + seul le mot final en italique Fraunces doré. */
+/* Un seul <h1> fusionnant les deux phrases à taille strictement identique,
+   interligne 0.95, interlettrage -0.03em, text-wrap: balance (2 à 3 lignes max à 390 px). */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  margin: 0;
+  max-inline-size: 20ch;
   font-family: var(--hero-font-title-latin);
   font-optical-sizing: auto;
   font-weight: var(--hero-title-weight);
   font-style: normal;
   font-size: calc(
-    clamp(2.6rem, 11vw, 7rem) *
-    var(--hero-title-scale, 1) *
+    clamp(2.25rem, 9.6vw, 4.75rem) *
     var(--hero-title-variant-scale, 1)
   );
   line-height: 0.95;
   letter-spacing: var(--hero-title-tracking);
   text-transform: none;
-  text-align: start;
+  text-align: center;
+  text-wrap: balance;
   color: hsl(var(--neutral-96));
   text-shadow: 0 1px 10px hsl(var(--neutral-0) / 0.36);
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__mask {
-  padding-block: 0.22em;
-  margin-block: -0.22em;
-  padding-inline-end: 0.08em;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__mask + .hero-slide__mask {
-  margin-block-start: 0.06em;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__line {
-  white-space: normal;
-  text-wrap: balance;
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent {
+  font-size: inherit;
   font-style: var(--hero-title-accent-style);
   font-weight: var(--hero-title-accent-weight);
   color: hsl(var(--m3-gold-title));
 }
 
-/* 7. Arabe (RTL) : Amiri, interligne 1.3, aucun italique, aucun interlettrage
-   négatif ; le mot mis en valeur reste en or et en gras (700). */
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
   font-family: var(--hero-font-title-ar);
   font-weight: 400;
   font-style: normal;
-  font-size: calc(clamp(2.6rem, 11vw, 6.25rem) * var(--hero-title-scale, 1));
+  font-size: clamp(2.25rem, 9.6vw, 4.5rem);
   line-height: 1.3;
   letter-spacing: 0;
   text-transform: none;
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__mask {
-  padding-block: 0.26em;
-  margin-block: -0.26em;
-  padding-inline-start: 0.06em;
-  padding-inline-end: 0;
+  text-align: center;
+  text-wrap: balance;
 }
 
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent {
+  font-size: inherit;
   font-style: normal;
   font-weight: 700;
   color: hsl(var(--m3-gold-title));
 }
 
-/* 3. Sous-titre et paragraphes : Manrope 400 (Readex Pro 400 en arabe),
-   16 à 18px, interligne 1.6, opacité 80 % (contraste AA > 8,5:1 sur voile). */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content[data-active="true"] .hero-slide__title {
+    animation: hero-slide-rise-16 600ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content[data-active="true"] .hero-slide__secondary-actions {
+    animation: hero-slide-rise-16 600ms cubic-bezier(0.22, 1, 0.36, 1) 550ms backwards;
+  }
+}
+
+/* Ligne de localisation centrée en Manrope 400 (Readex Pro en arabe). */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slider__sub {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-family: var(--hero-font-body-latin);
   font-weight: 400;
-  font-size: clamp(1rem, 1.5vw, 1.125rem);
-  line-height: 1.6;
+  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
+  line-height: 1.5;
   letter-spacing: 0;
   text-transform: none;
-  color: hsl(var(--neutral-100) / 0.8);
+  text-align: center;
+  color: hsl(var(--neutral-100) / 0.82);
   text-shadow: none;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location {
-  align-items: flex-start;
-}
-
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__location svg {
-  margin-block-start: 0.34em;
+  flex: none;
   color: hsl(var(--gold-cta-from) / 0.9);
 }
 
@@ -329,7 +382,17 @@ html[data-hero-font="modern"] {
   letter-spacing: 0;
 }
 
-/* Pastilles : aucun backdrop-filter superposé (performance mobile). */
+/* Rangée de puces centrée : les deux puces tiennent sur une seule ligne à 390 px
+   et passent proprement à la ligne sur écrans plus étroits. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  gap: 0.4375rem;
+}
+
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -340,18 +403,17 @@ html[data-hero-font="modern"] {
   font-family: var(--hero-font-body-ar);
 }
 
-/* 5. Prix « Dès 300 MAD / jour » : Manrope 700, tabular-nums, « 300 » mis
-   en avant comme le chiffre le plus lisible du Hero. */
+/* Puce tarifaire « Dès 300 MAD / jour » : Manrope 700, tabular-nums. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
-  padding-block: 0.4rem;
-  padding-inline: 0.875rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.6875rem;
   border: 1px solid hsl(var(--gold-cta-from) / 0.72);
   background-color: hsl(var(--m3-pill-ink) / 0.88);
   color: hsl(var(--neutral-96) / 0.92);
-  font-size: clamp(0.8125rem, 1.4vw, 0.875rem);
+  font-size: 0.8125rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
   text-transform: none;
   box-shadow: 0 4px 14px -4px hsl(var(--neutral-0) / 0.5);
 }
@@ -363,7 +425,7 @@ html[data-hero-font="modern"] {
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__price-digits {
-  font-size: clamp(1.125rem, 3.8vw, 1.25rem);
+  font-size: clamp(1rem, 3.6vw, 1.1875rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -371,25 +433,16 @@ html[data-hero-font="modern"] {
   color: hsl(var(--m3-gold-title));
 }
 
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
-  letter-spacing: 0;
-}
-
-/* 4. Étiquettes et puces secondaires : Manrope 600, 12 à 13px, majuscules,
-   interlettrage +0.14em (sans espacement inter-lettres ni casse en arabe). */
+/* Puce « Sans carte de crédit » : casse normale, 13 px (0.8125rem). */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary {
+  gap: 0.25rem;
   padding-block: 0.375rem;
-  padding-inline: 0.75rem;
+  padding-inline: 0.6875rem;
   border: 1px solid hsl(var(--neutral-100) / 0.16);
   background-color: hsl(var(--m3-pill-ink) / 0.68);
-  color: hsl(var(--neutral-100) / 0.86);
-  font-size: clamp(0.75rem, 1.2vw, 0.8125rem);
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary {
+  color: hsl(var(--neutral-100) / 0.88);
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 500;
   letter-spacing: 0;
   text-transform: none;
 }
@@ -398,10 +451,24 @@ html[data-hero-font="modern"] {
   color: hsl(var(--gold-cta-from) / 0.85);
 }
 
-/* 6. Boutons : Manrope 600 (Readex Pro 600 en arabe), 15 à 16px, sans majuscules. */
+/* Groupe de boutons : « Réserver » en largeur quasi complète en haut,
+   puis WhatsApp et « Voir la flotte » alignés et centrés juste en dessous. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  gap: 0.75rem;
+}
+
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: min(100%, 20.5rem);
   min-block-size: 3.125rem;
-  padding-inline: clamp(1.1875rem, 5vw, 1.6875rem);
+  padding-inline: 1.5rem;
   border: 1px solid hsl(var(--gold-lift) / 0.45);
   background-color: var(--gold);
   background-image: none;
@@ -412,6 +479,12 @@ html[data-hero-font="modern"] {
   letter-spacing: 0;
   text-transform: none;
   box-shadow: 0 6px 20px -4px hsl(var(--neutral-0) / 0.55);
+}
+
+@media (min-width: 640px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
+    inline-size: min(100%, 22rem);
+  }
 }
 
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
@@ -435,7 +508,17 @@ html[data-hero-font="modern"] {
   outline-offset: 2px;
 }
 
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+}
+
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   border-color: hsl(var(--neutral-100) / 0.22);
@@ -452,6 +535,7 @@ html[data-hero-font="modern"] {
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
+  min-block-size: 2.75rem;
   color: hsl(var(--neutral-100) / 0.86);
   font-family: var(--hero-font-body-latin);
   font-size: clamp(0.9375rem, 1.4vw, 1rem);
@@ -478,7 +562,77 @@ html[data-hero-font="modern"] {
   border-radius: var(--radius-sm);
 }
 
-/* Inversion explicite des icônes directionnelles en RTL dans le Hero. */
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .rtl-flip {
-  transform: scaleX(-1);
+/* En arabe (RTL), rendu visuel identique sans inversion des rangées ni des icônes,
+   tout en isolant la directionnalité interne des libellés arabes. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
+  direction: ltr;
 }
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary > span {
+  unicode-bidi: plaintext;
+}
+
+/* Ordinateur : centré si l'image est centrée, sinon aligné à gauche (identique en RTL). */
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
+    padding-block-start: var(--header-h);
+    padding-inline: 2.5rem;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content,
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content > * {
+    max-inline-size: min(100%, 52rem);
+    margin-inline: auto;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content,
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content > * {
+    max-inline-size: min(100%, 46vw);
+    margin-inline: 0 auto;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__upper,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__lower {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location,
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location {
+    text-align: left;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__lower > .hero-pills {
+    justify-content: flex-start;
+    margin-inline: 0;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__pills,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__secondary-actions {
+    justify-content: flex-start;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__actions {
+    align-items: flex-start;
+  }
+}
+
