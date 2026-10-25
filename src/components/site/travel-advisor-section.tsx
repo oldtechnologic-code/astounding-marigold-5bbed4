@@ -5,6 +5,7 @@ import {
   type AdvisorAccordionItem,
   type AdvisorRecommendedVehicle,
 } from "@/components/site/travel-advisor-accordion";
+import { SectionHeading } from "@/components/ui/section-heading";
 import { formatMAD } from "@/lib/format";
 import { localizedPath } from "@/lib/i18n-routing";
 import { dictionaries, type Locale } from "@/lib/messages";
@@ -119,6 +120,10 @@ export function TravelAdvisorSection({
 }) {
   const t = dictionaries[locale];
   const recommended = pickRecommendedVehicles(vehicles, locale);
+  const [titleLine1, ...restTitleLines] = t.travelAdvisor.titleMain
+    .split(/(?<=\.)\s+/)
+    .filter(Boolean);
+  const titleLine2 = restTitleLines.join(" ");
 
   const items: AdvisorAccordionItem[] = t.travelAdvisor.advisorRows.map((row) => ({
     id: row.id,
@@ -136,19 +141,25 @@ export function TravelAdvisorSection({
       className="group/advisor bg-background py-14 text-ink sm:py-20"
     >
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        {/* 1. Titre sur 2 lignes tout en noir (sans eyebrow) + sous-titre court */}
-        <header className="text-start motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-          <h2
+        {/* 1. En-tête de section partagé (SectionHeading) */}
+        <div className="motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
+          <SectionHeading
             id="travel-advisor-title"
-            className="font-heading text-[clamp(1.375rem,5.7vw,2.25rem)] font-semibold leading-[1.08] text-ink"
-          >
-            <span className="block">{t.travelAdvisor.titleMain}</span>
-            <span className="block">{t.travelAdvisor.titleAccent}</span>
-          </h2>
-          <p className="mt-2 max-w-[42ch] text-sm leading-snug text-muted-on-light">
-            {t.travelAdvisor.desc}
-          </p>
-        </header>
+            eyebrow={t.travelAdvisor.eyebrow}
+            title={
+              <>
+                <span className="block">{titleLine1}</span>
+                {titleLine2 ? (
+                  <>
+                    {" "}
+                    <span className="block">{titleLine2}</span>
+                  </>
+                ) : null}
+              </>
+            }
+            description={t.travelAdvisor.titleAccent}
+          />
+        </div>
 
         {/* 2 & 3. Liste accordéon de 4 lignes (1re ouverte par défaut) */}
         <div className="mt-6 motion-safe:transition-[opacity,transform] motion-safe:delay-75 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
