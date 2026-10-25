@@ -9,20 +9,17 @@ import {
   type CSSProperties,
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
-  type SyntheticEvent,
 } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { Reveal } from "@/components/site/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-card";
+import { specLabels, vehicleAlt } from "@/components/site/vehicle-card";
+import { VehiclePhoto } from "@/components/site/vehicle-photo";
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
-import { buildFleetTileSizes, resolveVehiclePhotoMeta } from "@/lib/fleet-photo-meta";
-import type { ImageDimensions } from "@/lib/image-dimensions";
 import { PriceTag } from "@/components/site/price-tag";
 import type { PublicVehicle } from "@/lib/types";
 
@@ -158,33 +155,11 @@ const FleetTile = memo(function FleetTile({
 }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const [measured, setMeasured] = useState<{ src: string; dims: ImageDimensions } | null>(null);
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
   const name = `${vehicle.brand} ${vehicle.model}`;
-  const imageUrl = vehicle.imageUrl;
-  const hasPhoto = !!imageUrl && failedSrc !== imageUrl;
-  const measuredDims = measured && measured.src === imageUrl ? measured.dims : null;
-  const photoMeta = resolveVehiclePhotoMeta(vehicle, measuredDims);
-  const photoSrc = photoMeta.staticImage ?? imageUrl ?? "";
-  const mainSizes = buildFleetTileSizes(photoMeta.isLandscape, photoMeta.width);
   const alt = vehicleAlt(vehicle, locale);
   const specs = buildVehicleSpecs(vehicle, labels);
   const price = vehicle.category.basePriceDay;
-
-  const handleImageLoad = useCallback(
-    (event: SyntheticEvent<HTMLImageElement>) => {
-      if (!imageUrl || (photoMeta.width && photoMeta.height)) return;
-      const { naturalWidth, naturalHeight } = event.currentTarget;
-      if (naturalWidth > 0 && naturalHeight > 0) {
-        setMeasured({
-          src: imageUrl,
-          dims: { width: naturalWidth, height: naturalHeight },
-        });
-      }
-    },
-    [imageUrl, photoMeta.height, photoMeta.width],
-  );
 
   return (
     <article
@@ -207,77 +182,12 @@ const FleetTile = memo(function FleetTile({
             : labels.category(vehicle.category.name)
         }`}
       >
-        {hasPhoto && photoMeta.isLandscape ? (
-          <>
-            <div className="fleet-tile__backdrop" aria-hidden="true">
-              <Image
-                src={photoSrc}
-                alt=""
-                fill
-                sizes="64px"
-                quality={20}
-                loading={priority ? "eager" : "lazy"}
-                decoding="async"
-                className="fleet-tile__backdrop-img object-cover blur-2xl brightness-[0.6] scale-125"
-              />
-            </div>
-            <div className="fleet-tile__media fleet-tile__media--landscape">
-              <div
-                className="fleet-tile__photo-box"
-                style={
-                  photoMeta.width && photoMeta.height
-                    ? {
-                        maxWidth: `${photoMeta.width}px`,
-                        maxHeight: `${photoMeta.height}px`,
-                      }
-                    : undefined
-                }
-              >
-                <Image
-                  src={photoSrc}
-                  alt={alt}
-                  fill
-                  sizes={mainSizes}
-                  quality={85}
-                  priority={priority}
-                  loading={priority ? undefined : "lazy"}
-                  fetchPriority={priority ? "high" : undefined}
-                  className="fleet-tile__img fleet-tile__img--contain object-contain object-top"
-                  onLoad={handleImageLoad}
-                  onError={() => {
-                    if (imageUrl) setFailedSrc(imageUrl);
-                  }}
-                />
-              </div>
-            </div>
-          </>
-        ) : (
-          <div className="fleet-tile__media">
-            {hasPhoto ? (
-              <Image
-                src={photoSrc}
-                alt={alt}
-                fill
-                sizes={mainSizes}
-                quality={85}
-                priority={priority}
-                loading={priority ? undefined : "lazy"}
-                fetchPriority={priority ? "high" : undefined}
-                className="fleet-tile__img"
-                onLoad={handleImageLoad}
-                onError={() => {
-                  if (imageUrl) setFailedSrc(imageUrl);
-                }}
-              />
-            ) : (
-              /* Photo absente ou cassée : la tuile de repli partagée du site. */
-              <VehicleImage
-                vehicle={{ ...vehicle, imageUrl: null }}
-                className="absolute inset-0 h-full w-full"
-              />
-            )}
-          </div>
-        )}
+        <VehiclePhoto
+          vehicle={vehicle}
+          alt={alt}
+          priority={priority}
+          variant="tile"
+        />
 
         {/* Voile sombre du bas : lisibilité du texte sur n'importe quelle photo. */}
         <div className="fleet-tile__shade" aria-hidden="true" />

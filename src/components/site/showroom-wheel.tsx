@@ -5,8 +5,8 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
-import { objectPositionFor } from "@/components/site/fleet-focus-carousel";
+import { specLabels } from "@/components/site/vehicle-card";
+import { VehiclePhoto } from "@/components/site/vehicle-photo";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
@@ -42,8 +42,6 @@ import type { PublicVehicle } from "@/lib/types";
 const MIN_VEHICLES = 3;
 const AUTOPLAY_DELAY = 3_000;
 const INTERACTION_DELAY = 5_000;
-/** Les deux premiers panneaux sont chargés tout de suite, les autres en lazy. */
-const EAGER_PANELS = 2;
 
 type Zone = { lean: number; veil: number; opacity: number };
 
@@ -59,11 +57,6 @@ function zoneFor(phiN: number, count: number): Zone {
   if (phiN < 90) return { lean: 24, veil: 0.18, opacity: 1 };
   if (phiN < 150 && count >= 4) return { lean: -22, veil: 0.35, opacity: 1 };
   return { lean: 14, veil: 0.45, opacity: 1 };
-}
-
-/** URL de l'optimiseur d'images Next (chargeur par défaut) : WebP/AVIF négocié, paliers 480 / 800 px. */
-function optimized(src: string, width: number): string {
-  return `/_next/image?url=${encodeURIComponent(src)}&w=${width}&q=74`;
 }
 
 /** Libellés de la base : espaces parasites (« PEUGEOT  », « Tucson  ») retirés à l'affichage. */
@@ -89,7 +82,6 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   /** Transitions coupées au premier rendu (et au changement de sens d'écriture). */
   const [ready, setReady] = useState(false);
   const [changed, setChanged] = useState(false);
-  const [failed, setFailed] = useState<Record<string, boolean>>({});
   const wheelRef = useRef<HTMLDivElement | null>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
@@ -189,7 +181,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
     <section
       ref={sectionRef}
       id="showroom"
-      className="showroom"
+      className="showroom section-y"
       data-surface="warm"
       aria-labelledby="showroom-title"
       onFocusCapture={(event) => {
@@ -277,7 +269,6 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
                   "--sr-veil": zone.veil,
                   "--sr-op": zone.opacity,
                 } as CSSProperties;
-                const src = vehicle.imageUrl;
                 return (
                   <div
                     key={vehicle.id}
@@ -285,30 +276,12 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
                     style={style}
                     aria-hidden={isActive ? undefined : true}
                   >
-                    {src && !failed[vehicle.id] ? (
-                      // eslint-disable-next-line @next/next/no-img-element -- srcset 480/800 manuel sur l'optimiseur Next ; panneau transformé en 3D
-                      <img
-                        src={optimized(src, 480)}
-                        srcSet={`${optimized(src, 480)} 480w, ${optimized(src, 800)} 800w`}
-                        sizes="(min-width: 1024px) 220px, 160px"
-                        alt={isActive ? `${clean(vehicle.brand)} ${clean(vehicle.model)}` : ""}
-                        width={480}
-                        height={630}
-                        loading={index < EAGER_PANELS ? "eager" : "lazy"}
-                        decoding="async"
-                        draggable={false}
-                        className="showroom__img"
-                        style={{ objectPosition: objectPositionFor(vehicle) }}
-                        onError={() => setFailed((f) => ({ ...f, [vehicle.id]: true }))}
-                      />
-                    ) : (
-                      <VehicleImage vehicle={{ ...vehicle, imageUrl: null }} className="absolute inset-0 h-full w-full" />
-                    )}
-                    <span className="showroom__scrim" aria-hidden="true" />
-                    <span className="showroom__label">
-                      <span className="showroom__brand">{clean(vehicle.brand)}</span>
-                      <span className="showroom__model">{clean(vehicle.model)}</span>
-                    </span>
+                    <VehiclePhoto
+                      vehicle={vehicle}
+                      alt={isActive ? `${clean(vehicle.brand)} ${clean(vehicle.model)}` : ""}
+                      priority={isActive}
+                      variant="panel"
+                    />
                     <span className="showroom__veil" aria-hidden="true" />
                   </div>
                 );
