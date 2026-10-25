@@ -157,7 +157,8 @@
 
 .fleet-tile__media {
   position: absolute;
-  inset: 0;
+  inset-inline: 0;
+  inset-block: 0 14%;
   display: block;
   overflow: hidden;
   background: hsl(var(--surface-graphite));
@@ -169,23 +170,21 @@
   object-fit: cover;
 }
 
-/* Voile sombre du bas : `--surface-dark` à 70 % au pied, transparent
-   vers 76 % de la hauteur. C'est lui qui garantit la lisibilité du texte
-   quelle que soit la photo (carrosserie claire comme scène de nuit) :
-   à la hauteur du bloc de texte (≈ 35-47 % du bas), l'assombrissement
-   reste ≥ 0,60 — du blanc pur y tient AA même sur une photo blanche. */
+/* Voile sombre débutant strictement à 45 % de la hauteur de la carte :
+   capot et calandre restent intacts au-dessus, puis l'assombrissement
+   rejoint `--surface-graphite` à 86 % pour porter le texte blanc (AA). */
 .fleet-tile__shade {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background: linear-gradient(
-    to top,
-    hsl(var(--surface-dark) / 0.75) 0%,
-    hsl(var(--surface-dark) / 0.7) 22%,
-    hsl(var(--surface-dark) / 0.62) 42%,
-    hsl(var(--surface-dark) / 0.34) 56%,
-    hsl(var(--surface-dark) / 0.1) 68%,
-    transparent 76%
+    to bottom,
+    transparent 0%,
+    transparent 45%,
+    hsl(var(--surface-graphite) / 0.16) 55%,
+    hsl(var(--surface-graphite) / 0.64) 68%,
+    hsl(var(--surface-graphite)) 86%,
+    hsl(var(--surface-graphite)) 100%
   );
 }
 

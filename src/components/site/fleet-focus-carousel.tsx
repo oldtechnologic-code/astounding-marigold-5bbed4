@@ -20,6 +20,7 @@ import { VehicleImage, specLabels, vehicleAlt } from "@/components/site/vehicle-
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
+import { DEFAULT_FLEET_FOCAL } from "@/lib/fleet-focal";
 import { PriceTag } from "@/components/site/price-tag";
 import type { PublicVehicle } from "@/lib/types";
 
@@ -75,10 +76,6 @@ const DEFAULT_OBJECT_POSITION = "50% 62%";
 export function objectPositionFor(vehicle: PublicVehicle): string {
   return OBJECT_POSITION[focalKey(vehicle.brand, vehicle.model)] ?? DEFAULT_OBJECT_POSITION;
 }
-
-/* La photo remplit la tuile : cadrage un peu bas, la voiture reste
-   entière dans le cadre quel que soit le format de la source. */
-const TILE_OBJECT_POSITION = "center 58%";
 
 /** Écart entre deux tuiles à l'apparition (60 ms, une seule fois). */
 const TILE_REVEAL_STEP = 60;
@@ -163,6 +160,7 @@ const FleetTile = memo(function FleetTile({
   const href = `/vehicules/${vehicleSlug(vehicle)}`;
   const name = `${vehicle.brand} ${vehicle.model}`;
   const hasPhoto = !!vehicle.imageUrl && !failed;
+  const objectPosition = vehicle.focal?.trim() || DEFAULT_FLEET_FOCAL;
   const specs = buildVehicleSpecs(vehicle, labels);
   const price = vehicle.category.basePriceDay;
 
@@ -193,13 +191,12 @@ const FleetTile = memo(function FleetTile({
               src={vehicle.imageUrl!}
               alt={vehicleAlt(vehicle, locale)}
               fill
-              /* La tuile occupe 82 / 45 / 30 % de la largeur du rail. */
-              sizes="(max-width: 767px) 82vw, (max-width: 1023px) 45vw, 30vw"
+              sizes="(max-width: 767px) 135vw, (max-width: 1023px) 80vw, (max-width: 1480px) 800px, 54vw"
               quality={74}
               priority={priority}
               loading={priority ? undefined : "lazy"}
               fetchPriority={priority ? "high" : undefined}
-              style={{ objectPosition: TILE_OBJECT_POSITION }}
+              style={{ objectPosition }}
               className="fleet-tile__img"
               onError={() => setFailed(true)}
             />
