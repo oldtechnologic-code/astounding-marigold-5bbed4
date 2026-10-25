@@ -39,32 +39,43 @@
    (`.arc-fleet__sep`) est le SEUL trait entre les critères et la
    flotte. `top` suit la hauteur réelle du header flottant : la barre
    ne passe jamais dessous. */
+/* ---------- 2. Barre d'outils unique, collante via StickyPill ----------
+   État non collé (haut de page) : style actuel inchangé.
+   État collé (`[data-stuck="true"]`) : `StickyPill` porte la pilule
+   flottante sous le header (mêmes marges latérales que le header,
+   fond blanc à 96 % + flou, bordure fine grise, ombre douce). */
 .fleet-tools {
-  position: sticky;
-  top: calc(var(--header-h) + env(safe-area-inset-top, 0px));
-  z-index: 30;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-inline: -16px;
-  padding: 8px 16px;
+  gap: 0.5rem;
+  margin-inline: -1rem;
+  padding: 0.5rem 1rem;
   background: hsl(var(--neutral-100) / 0.92);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
+  transition: padding 150ms ease, margin-inline 150ms ease, background-color 150ms ease;
 }
 @media (min-width: 640px) {
-  .fleet-tools { margin-inline: -24px; padding-inline: 24px; }
+  .fleet-tools { margin-inline: -1.5rem; padding-inline: 1.5rem; }
 }
 @media (min-width: 1024px) {
-  .fleet-tools { margin-inline: -32px; padding-inline: 32px; }
+  .fleet-tools { margin-inline: -2rem; padding-inline: 2rem; }
 }
 @media (min-width: 1280px) {
-  .fleet-tools { margin-inline: -40px; padding-inline: 40px; }
+  .fleet-tools { margin-inline: -2.5rem; padding-inline: 2.5rem; }
 }
 @media (min-width: 1536px) {
-  .fleet-tools { margin-inline: -48px; padding-inline: 48px; }
+  .fleet-tools { margin-inline: -3rem; padding-inline: 3rem; }
+}
+.fleet-tools-pill[data-stuck="true"] .fleet-tools {
+  margin-inline: 0;
+  padding-block: 0.375rem;
+  padding-inline: 1rem 0.5rem;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 .fleet-tools__count {
@@ -542,11 +553,11 @@
   gap: 12px;
   padding: 14px;
 }
-/* Bloc en-tête + specs : espacement serré (5 px) entre le titre et les specs. */
+/* Bloc en-tête + specs : espacement serré (4 px) entre le titre et les specs. */
 .fleet-card--results .fleet-card__results-lead {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 0.25rem;
   min-inline-size: 0;
 }
 .fleet-card--results .fleet-card__results-head {
@@ -617,23 +628,23 @@
 .fleet-card--results .fleet-card__spec + .fleet-card__spec::before { margin-inline: 2px; }
 .fleet-card--results .fleet-card__spec { gap: 4px; }
 .fleet-card--results .fleet-card__foot {
-  align-items: center;
-  gap: 12px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
   margin-block-start: auto;
-  /* Plus de filet : 12 px d'air (le gap du corps) séparent specs et
-     ligne prix / bouton ; le pavé de 14 px vient de `.fleet-card__body`. */
   padding: 0;
   border-block-start: 0;
 }
 .fleet-card--results .fleet-card__pricing {
   display: flex;
+  inline-size: 100%;
   min-inline-size: 0;
   flex-direction: column;
-  gap: 4px;
+  gap: 0.25rem;
 }
 .fleet-card--results .fleet-card__price {
   align-items: baseline;
-  gap: 5px;
+  gap: 0.3125rem;
   white-space: nowrap;
 }
 .fleet-card--results .fleet-card__amount {
@@ -661,30 +672,20 @@
   font-weight: 500;
 }
 .fleet-card--results .fleet-card__cta.btn-primary {
-  inline-size: auto;
-  block-size: 44px;
-  min-block-size: 44px;
-  padding-inline: 16px;
+  inline-size: 100%;
+  justify-content: center;
+  block-size: 2.75rem;
+  min-block-size: 2.75rem;
+  padding-inline: 1rem;
   font-size: 0.875rem; /* 14 px */
-  gap: 6px;
-}
-/* Petits écrans (≤ 429 px) : la ligne prix / bouton ne tient plus sur
-   une rangée — le prix (158 px) + le bouton (117 px) dépassent les
-   258 px utiles de la carte, et le prix passait SOUS le bouton. Le pavé
-   prix + total prend la pleine largeur, le bouton (inchangé : pilule
-   doré, 44 px) se pose dessous, centré ; 12 px d'air entre les deux
-   rangées (gap du pied). À 430 px et au-dessus : side-by-side comme
-   avant, total sur une seule ligne. */
-@media (max-width: 429px) {
-  .fleet-card--results .fleet-card__foot { flex-wrap: wrap; }
-  .fleet-card--results .fleet-card__pricing { inline-size: 100%; }
-  .fleet-card--results .fleet-card__cta.btn-primary { inline-size: 100%; justify-content: center; }
+  gap: 0.375rem;
 }
 
 /* ---------- 7. Mouvements réduits ---------- */
 @media (prefers-reduced-motion: reduce) {
   .fleet-card,
   .fleet-card__img,
+  .fleet-tools,
   .fleet-tools__control,
   .fleet-view__btn {
     transition: none;

@@ -19,7 +19,7 @@ export function BookingCard() {
   return (
     <div
       id="reservation"
-      className="reservation-widget scroll-mt-[calc(var(--header-h)+1rem)]"
+      className="reservation-widget arc-scroll-anchor"
       role="region"
       aria-label={t.booking.title}
     >

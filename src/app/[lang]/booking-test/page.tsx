@@ -44,7 +44,7 @@ export default function BookingTestPage() {
     notFound();
   }
   return (
-    <main className="mx-auto max-w-6xl bg-background px-4 pb-16 pt-header">
+    <main className="mx-auto max-w-7xl bg-background px-4 pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))] pt-header sm:px-6 lg:px-8">
       <BookingForm vehicle={vehicle} />
     </main>
   );
