@@ -503,6 +503,18 @@
   /* Bouton principal : encre pleine. */
   --btn-solid: hsl(var(--neutral-4));
   --btn-solid-hover: hsl(var(--neutral-15));
+
+  /* Marquee horizontal continu (bandeau marques « Votre voyage commence ici »). */
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 }
 
 /* ============================================================
@@ -6547,5 +6559,25 @@ textarea.pro-field {
   .arc-collapse__chevron,
   .arc-collapse__modify {
     transition: none;
+  }
+}
+
+/* ============================================================
+   BANDEAU MARQUES DÉFILANT — section « Votre voyage commence ici »
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  .voyage-marquee {
+    direction: ltr;
+    -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  }
+
+  .voyage-marquee:hover .voyage-marquee__track,
+  .voyage-marquee:active .voyage-marquee__track {
+    animation-play-state: paused;
+  }
+
+  [dir="rtl"] .voyage-marquee__track {
+    animation-direction: reverse;
   }
 }

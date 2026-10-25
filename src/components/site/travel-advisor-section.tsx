@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import Link from "next/link";
 import { getBrandEmblem } from "@/components/site/brand-emblem";
 import {
@@ -10,9 +9,20 @@ import { formatMAD } from "@/lib/format";
 import { localizedPath } from "@/lib/i18n-routing";
 import { dictionaries, type Locale } from "@/lib/messages";
 import type { PublicVehicle } from "@/lib/types";
-import { vehicleSlug } from "@/lib/utils";
+import { cn, vehicleSlug } from "@/lib/utils";
 
 type IntentId = AdvisorAccordionItem["id"];
+
+const MARQUEE_BRANDS = [
+  "Peugeot",
+  "Volkswagen",
+  "BMW",
+  "Hyundai",
+  "Kia",
+  "Mercedes-Benz",
+  "Opel",
+  "SEAT",
+] as const;
 
 function normalizeCategory(name: string): string {
   return name
@@ -100,23 +110,6 @@ function pickRecommendedVehicles(
   return result;
 }
 
-function extractBrandNames(vehicles: PublicVehicle[]): string[] {
-  const byKey = new Map<string, { label: string; count: number }>();
-  for (const v of vehicles) {
-    const raw = v.brand?.trim();
-    if (!raw) continue;
-    const resolved = getBrandEmblem(raw);
-    const key = resolved ? resolved.key : raw.toLowerCase();
-    const label = resolved ? resolved.label : raw;
-    const existing = byKey.get(key);
-    if (existing) existing.count += 1;
-    else byKey.set(key, { label, count: 1 });
-  }
-  return [...byKey.values()]
-    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label))
-    .map((entry) => entry.label);
-}
-
 export function TravelAdvisorSection({
   locale = "fr",
   vehicles = [],
@@ -126,7 +119,6 @@ export function TravelAdvisorSection({
 }) {
   const t = dictionaries[locale];
   const recommended = pickRecommendedVehicles(vehicles, locale);
-  const brandNames = extractBrandNames(vehicles);
 
   const items: AdvisorAccordionItem[] = t.travelAdvisor.advisorRows.map((row) => ({
     id: row.id,
@@ -176,30 +168,57 @@ export function TravelAdvisorSection({
           </Link>
         </div>
 
-        {/* 5. Marques : une ligne en police condensée séparée par des points rouges + mention courte */}
-        {brandNames.length > 0 ? (
-          <div className="mt-8 border-t border-ink/10 pt-5 text-start motion-safe:transition-[opacity,transform] motion-safe:delay-200 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-            <p
-              aria-label={t.atouts.brands.label}
-              className="flex flex-wrap items-center gap-x-2 gap-y-1 font-heading text-sm font-medium leading-snug text-ink sm:flex-nowrap sm:text-[0.9375rem]"
-            >
-              {brandNames.map((brand, index) => (
-                <Fragment key={brand}>
-                  {index > 0 ? (
-                    <span
-                      className="size-1.5 shrink-0 rounded-full bg-brand-red"
-                      aria-hidden="true"
-                    />
-                  ) : null}
-                  <span className="shrink-0 whitespace-nowrap">{brand}</span>
-                </Fragment>
+        {/* 5. Bandeau marques défilant continu (CSS pur) + mention courte */}
+        <div className="mt-8 border-t border-ink/10 pt-5 text-start motion-safe:transition-[opacity,transform] motion-safe:delay-200 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
+          <div className="voyage-marquee overflow-hidden">
+            <div className="voyage-marquee__track flex w-max motion-safe:animate-marquee motion-reduce:w-full">
+              {[0, 1].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-label={copy === 0 ? t.atouts.brands.label : undefined}
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                  className={cn(
+                    "m-0 flex list-none items-center gap-x-4 gap-y-2.5 p-0 motion-safe:pe-4",
+                    copy === 0 ? "motion-reduce:flex-wrap" : "motion-reduce:hidden",
+                  )}
+                >
+                  {MARQUEE_BRANDS.map((brand, index) => {
+                    const resolved = getBrandEmblem(brand);
+                    const Emblem = resolved?.Emblem;
+                    const label = resolved?.label ?? brand;
+                    const isLast = index === MARQUEE_BRANDS.length - 1;
+
+                    return (
+                      <li
+                        key={`${copy}-${brand}`}
+                        className="inline-flex shrink-0 items-center gap-x-4"
+                      >
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          {Emblem ? (
+                            <Emblem className="size-[1.125rem] shrink-0 text-ink/70" />
+                          ) : null}
+                          <span className="font-heading text-base font-medium leading-none text-ink">
+                            {label}
+                          </span>
+                        </span>
+                        <span
+                          className={cn(
+                            "size-1.5 shrink-0 rounded-full bg-brand-red",
+                            isLast && "motion-reduce:hidden",
+                          )}
+                          aria-hidden="true"
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
               ))}
-            </p>
-            <p className="mt-1.5 truncate whitespace-nowrap text-[0.6875rem] leading-tight text-muted-on-light">
-              {t.travelAdvisor.brandsShortNote}
-            </p>
+            </div>
           </div>
-        ) : null}
+          <p className="mt-2 truncate whitespace-nowrap text-[0.6875rem] leading-tight text-muted-on-light">
+            {t.travelAdvisor.brandsShortNote}
+          </p>
+        </div>
       </div>
     </section>
   );
