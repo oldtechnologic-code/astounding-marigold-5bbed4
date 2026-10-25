@@ -16,8 +16,8 @@ const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
  * Sur l'accueil : Appeler, WhatsApp et « Réserver » vers #reservation.
  * Sur /aeroport : « Organiser mon arrivée » vers #arrivee et WhatsApp.
  * Même coque visuelle (voir premium.css, préfixe `mbp`) ; cachée à partir
- * de 640 px. Elle s'efface devant son CTA de page ou le pied de page,
- * avec les autres règles de masquage de l'accueil conservées.
+ * de 640 px. Elle reste masquée tant que le bouton « Réserver » du Hero est
+ * visible à l'écran (IntersectionObserver), puis apparaît en fondu.
  */
 export function MobileBookingBar({
   phone,
@@ -35,6 +35,9 @@ export function MobileBookingBar({
   const isAirport = Boolean(arrival);
   const callLabel = t.a11y.callAgency;
   const [mounted, setMounted] = useState(false);
+  /** Vrai tant que le bouton « Réserver » du Hero est visible à l'écran :
+   *  initialisé à `!isAirport` pour éviter tout flash au premier rendu en haut de page. */
+  const [heroCtaVisible, setHeroCtaVisible] = useState(() => !isAirport);
   /** Vrai dès que le pied de page entre à l'écran : la pilule s'efface. */
   const [footerVisible, setFooterVisible] = useState(false);
   /** Vrai quand le bloc prix + « Réserver » du carrousel est à l'écran :
@@ -58,6 +61,58 @@ export function MobileBookingBar({
     document.body.classList.add("arc-has-mobile-bar");
     return () => document.body.classList.remove("arc-has-mobile-bar");
   }, [mounted, isReservationPage]);
+
+  // Masque la barre fixe du bas tant que le bouton « Réserver » du Hero
+  // actif est visible (IntersectionObserver), avec apparition en fondu dès
+  // qu'il sort du viewport. Rebranche l'observateur quand la slide active change.
+  useEffect(() => {
+    if (!mounted || isAirport || typeof IntersectionObserver === "undefined") {
+      setHeroCtaVisible(false);
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    let currentTarget: HTMLElement | null = null;
+
+    const attach = () => {
+      const target =
+        document.querySelector<HTMLElement>(
+          '.hero-slider .hero-slide[data-active="true"] [data-hero-cta]',
+        ) ?? document.querySelector<HTMLElement>(".hero-slider [data-hero-cta]");
+      if (!target) {
+        currentTarget = null;
+        observer?.disconnect();
+        setHeroCtaVisible(false);
+        return;
+      }
+      if (target === currentTarget) return;
+      currentTarget = target;
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) setHeroCtaVisible(entry.isIntersecting);
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(target);
+    };
+
+    attach();
+    const heroRoot = document.querySelector(".hero-slider") ?? document.body;
+    const mutations = new MutationObserver(attach);
+    mutations.observe(heroRoot, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["data-active"],
+    });
+
+    return () => {
+      mutations.disconnect();
+      observer?.disconnect();
+    };
+  }, [mounted, isAirport]);
 
   // Masquage doux quand le pied de page est visible, réaffichage dès
   // qu'il sort de l'écran — un seul observateur, aucun écouteur de
@@ -176,7 +231,7 @@ export function MobileBookingBar({
     });
     return () => {
       mutations.disconnect();
-      observer.disconnect();
+      observer?.disconnect();
     };
   }, [mounted, isAirport]);
 
@@ -199,10 +254,15 @@ export function MobileBookingBar({
 
   if (!mounted || isReservationPage) return null;
 
-  /* Un seul « Réserver » à l'écran : la pilule s'efface devant le bloc du
-     carrousel comme devant le pied de page. `inert` retire ses liens de
-     l'ordre de tabulation pendant qu'elle est invisible. */
-  const hidden = footerVisible || bookingCtaVisible || (!isAirport && (fleetCtaVisible || advisorCtaVisible));
+  /* Un seul « Réserver » à l'écran : la pilule reste masquée tant que le
+     bouton « Réserver » du Hero est visible, ainsi que devant les autres CTA
+     de réservation et le pied de page. `inert` retire ses liens de la tabulation. */
+  const hidden =
+    heroCtaVisible ||
+    footerVisible ||
+    bookingCtaVisible ||
+    (!isAirport && (fleetCtaVisible || advisorCtaVisible));
+
   const whatsappAction = (
     <a
       href={waHref}
