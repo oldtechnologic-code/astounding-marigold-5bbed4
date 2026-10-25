@@ -21,6 +21,7 @@ import { vehicleSlug, formatSlug, extractFullIdSuffix } from "./utils";
 import { normalizeBrandName } from "./brand";
 import { sameNormalizedName } from "./name-normalization";
 import { buildVehicleDescription } from "./vehicle-description";
+import { resolveFleetFocal } from "./fleet-focal";
 import { notifyNewReservation } from "./notifications";
 import { uniqueOptionIds } from "./options";
 import { PICKUP_HOUR } from "./types";
@@ -156,6 +157,7 @@ function rowToVehicle(r: VehicleRow): PublicVehicle {
     mileage: r.mileage,
     status: r.status,
     imageUrl,
+    focal: resolveFleetFocal({ id: r.id, brand: r.brand, model: r.model }),
     description,
     category,
   };
