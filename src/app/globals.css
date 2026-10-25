@@ -6811,3 +6811,138 @@ textarea.pro-field {
     transform: scaleX(1);
   }
 }
+
+/* ============================================================
+   PARCOURS DE RÉSERVATION — StickyPill, ancres & barre d'action basse
+   ============================================================ */
+:root {
+  --header-bottom: var(--header-h);
+  --sticky-pill-h: 0px;
+}
+
+.arc-scroll-anchor {
+  scroll-margin-top: calc(var(--header-bottom) + var(--sticky-pill-h) + 1rem);
+}
+
+.arc-sticky-pill__sentinel {
+  block-size: 1px;
+  margin-block-end: -1px;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.arc-sticky-pill {
+  position: sticky;
+  top: calc(var(--header-bottom) + 0.5rem);
+  z-index: 42;
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    border-radius 150ms ease,
+    padding 150ms ease,
+    margin-inline 150ms ease;
+}
+
+.arc-sticky-pill[data-stuck="true"] {
+  margin-inline: 0;
+  border-color: var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: hsl(var(--neutral-100) / 0.96);
+  box-shadow: var(--shadow-soft);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .arc-sticky-pill[data-stuck="true"] {
+    margin-inline: -0.5rem;
+  }
+}
+
+/* Barre d'étapes de la page de réservation (seule couche sticky) */
+.arc-booking-stepper-pill:not([data-stuck="true"]) {
+  border-color: hsl(var(--neutral-90) / 0.6);
+  border-radius: var(--radius-xl);
+  background-color: hsl(var(--neutral-100) / 0.9);
+  padding-block: 0.625rem;
+  padding-inline: 1rem;
+}
+
+.arc-booking-stepper-pill[data-stuck="true"] {
+  max-block-size: 4rem;
+  padding-block: 0.375rem;
+  padding-inline: 1rem;
+}
+
+.arc-booking-stepper-pill[data-stuck="true"] li {
+  gap: 0.125rem;
+}
+
+.arc-booking-stepper-pill[data-stuck="true"] li > div > button,
+.arc-booking-stepper-pill[data-stuck="true"] li > div > span:not(.arc-step-track) {
+  min-block-size: 1.875rem;
+  min-inline-size: 2.25rem;
+}
+
+.arc-booking-stepper-pill[data-stuck="true"] .arc-step-dot {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  font-size: var(--fs-12);
+}
+
+.arc-booking-stepper-pill[data-stuck="true"] .arc-step-label {
+  font-size: var(--fs-12);
+  line-height: 1.15;
+}
+
+/* Barre d'action fixe en bas de la page de réservation */
+.arc-res-bottom-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 40;
+  border-block-start: 1px solid var(--color-border);
+  background-color: hsl(var(--neutral-100));
+  box-shadow: 0 -4px 20px hsl(var(--neutral-0) / 0.06);
+  padding-block-start: 0.625rem;
+  padding-block-end: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+
+.arc-res-bottom-bar__actions {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, 2fr);
+  gap: 0.625rem;
+  align-items: stretch;
+}
+
+.arc-res-bottom-bar__actions .booking-back-btn--bottom {
+  inline-size: 100%;
+  min-block-size: 3rem;
+}
+
+.arc-res-bottom-bar__actions .btn-primary {
+  inline-size: 100%;
+  block-size: auto;
+  min-block-size: 3rem;
+  padding-block: 0.625rem;
+  padding-inline: 1rem;
+  line-height: 1.2;
+  white-space: normal;
+}
+
+body:has([data-reservation-bottom-bar]) .mbp {
+  display: none !important;
+}
+
+body:has([data-reservation-bottom-bar]) [data-site-footer] {
+  padding-block-end: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-sticky-pill {
+    transition: none;
+  }
+}
+

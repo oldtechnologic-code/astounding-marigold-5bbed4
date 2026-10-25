@@ -188,7 +188,11 @@
   text-overflow: ellipsis;
 }
 
-.booking-onboarding__step { animation: booking-step-enter 200ms ease-out both; }
+.booking-onboarding__step {
+  display: flex;
+  flex-direction: column;
+  animation: booking-step-enter 200ms ease-out both;
+}
 @keyframes booking-step-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
 /* ÉTAPE 1 — commutateur + deux blocs de lieu empilés (petit écart).
@@ -988,21 +992,21 @@
   color: var(--btn-disabled-text);
 }
 
-/* Bouton « Retour » unique (`BackButton`, variantes `top` et `bottom`) :
-   pilule à contour fin noir, fond transparent, hauteur min 44 px,
-   flèche 20 px + texte 16 px medium noir. */
+/* Bouton « Retour » unique (`BackButton`, variantes `top` / `bottom`, thèmes `light` / `dark`) :
+   pilule à contour fin, texte et icône dans la couleur des titres (noir sur fond clair,
+   blanc sur fond sombre, jamais gris), hauteur min 44 px, flèche 20 px + texte 16 px medium. */
 .booking-back-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-block-size: 44px;
-  padding-block: 10px;
-  padding-inline: 16px;
-  border: 1px solid var(--bk-ink);
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  padding-block: 0.625rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--title-on-light);
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--bk-ink);
+  color: var(--title-on-light);
   font-family: var(--font-sans);
   font-size: var(--fs-16);
   font-weight: 500;
@@ -1010,40 +1014,76 @@
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 .booking-back-btn__icon {
-  inline-size: 20px;
-  block-size: 20px;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
   flex-shrink: 0;
   color: currentColor;
 }
+.booking-back-btn__label {
+  display: inline-flex;
+  align-items: baseline;
+  min-inline-size: 0;
+}
+.booking-back-btn__step {
+  display: none;
+}
+@media (min-width: 420px) {
+  .booking-back-btn--top .booking-back-btn__step {
+    display: inline;
+  }
+}
 .booking-back-btn--top {
-  margin-block: 16px 24px;
+  align-self: flex-start;
+  margin-block: 1rem 1.5rem;
 }
 .booking-onboarding__actions--split .booking-back-btn--bottom {
   inline-size: 100%;
-  min-block-size: 52px;
+  min-block-size: 3.25rem;
 }
 .booking-back-btn--full {
   inline-size: 100%;
-  min-block-size: 48px;
+  min-block-size: 3rem;
   white-space: normal;
   text-align: center;
 }
+.booking-back-btn--dark {
+  border-color: hsl(var(--neutral-100) / 0.45);
+  color: var(--title-on-dark);
+}
 @media (hover: hover) {
-  .booking-back-btn:not(:disabled):hover {
+  .booking-back-btn--light:not(:disabled):hover,
+  .booking-back-btn:not(.booking-back-btn--dark):not(:disabled):hover {
     background-color: hsl(var(--neutral-4) / 0.05);
-    border-color: var(--bk-ink);
-    color: var(--bk-ink);
+    border-color: var(--title-on-light);
+    color: var(--title-on-light);
+  }
+  .booking-back-btn--dark:not(:disabled):hover {
+    background-color: hsl(var(--neutral-100) / 0.1);
+    border-color: var(--title-on-dark);
+    color: var(--title-on-dark);
   }
 }
-.booking-back-btn:not(:disabled):active {
+.booking-back-btn:not(.booking-back-btn--dark):not(:disabled):active {
   background-color: hsl(var(--neutral-4) / 0.09);
 }
+.booking-back-btn--dark:not(:disabled):active {
+  background-color: hsl(var(--neutral-100) / 0.16);
+}
 .booking-back-btn:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--title-on-light);
   outline-offset: 2px;
+}
+.booking-back-btn--dark:focus-visible {
+  outline: 2px solid var(--title-on-dark);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .booking-back-btn {
+    transition: none;
+  }
 }
 
 /* Réassurance : une seule ligne discrète, coche grise.
@@ -1275,7 +1315,7 @@
   list-style: none;
   inline-size: max-content;
   min-inline-size: 100%;
-  max-block-size: min(240px, 50vh);
+  max-block-size: min(240px, 50svh);
   overflow-y: auto;
   border: 1px solid var(--bk-line, hsl(var(--neutral-89)));
   border-radius: 12px;
@@ -1361,7 +1401,7 @@
   z-index: 60;
   inset-inline: 0;
   inset-block-start: calc(100% + 6px);
-  max-block-size: min(60vh, 420px);
+  max-block-size: min(60svh, 420px);
   overflow-y: auto;
   overscroll-behavior: contain;
   margin: 0;
@@ -1456,7 +1496,6 @@
   display: flex;
   flex-direction: column;
   inline-size: 100%;
-  max-block-size: 80vh;
   max-block-size: 80svh;
   padding-block-end: calc(8px + env(safe-area-inset-bottom, 0px));
   background: var(--bk-card);

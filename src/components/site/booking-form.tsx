@@ -11,21 +11,19 @@ import {
   type SecondDriverField,
   type SecondDriverValues,
 } from "@/lib/reservation-customer";
-import { useState, useEffect, useMemo, useCallback, useRef } from "react";
+import { Suspense, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   MapPin,
   Loader2,
   TriangleAlert,
   Clock,
-  CheckCircle2,
   AlertCircle,
   Car,
 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, vehicleSlug } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
 import {
   addCalendarDays,
@@ -35,19 +33,21 @@ import {
   moroccoDateTimeToISO,
 } from "@/lib/morocco-time";
 import { locationAt, DEFAULT_PICKUP_INDEX, DEFAULT_DROPOFF_INDEX } from "@/lib/content";
+import { computeBookingPrice } from "@/lib/booking-pricing";
 import { useI18n } from "@/components/site/i18n-provider";
 import type { PublicVehicle, PricingResult } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { Stepper } from "@/components/ui/stepper";
-import { Badge } from "@/components/ui/badge";
+import { StickyPill } from "@/components/ui/sticky-pill";
+import { BackButton } from "@/components/site/back-button";
+import { BookingStepUrlSync, useStepUrlNavigation } from "@/components/site/use-step-url";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { formatVehicleDisplayName } from "@/components/site/fleet-vehicle-card";
 import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
 import { apiErrorMessage } from "@/lib/api-error";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import { vehicleSlug } from "@/lib/utils";
 import { fill } from "@/lib/messages";
 
 const buildISO = moroccoDateTimeToISO;
@@ -59,46 +59,74 @@ function formatDateDisplay(dateStr: string): string {
   return `${d}/${m}/${y}`;
 }
 
-// Compact vehicle card — 96×64 thumb, category·year, price, Changer link
-function CompactVehicleCard({ vehicle }: { vehicle: PublicVehicle }) {
+/**
+ * Carte véhicule compacte de la page de réservation :
+ * - Nom du véhicule jamais tronqué (retour sur 2 lignes autorisé)
+ * - « Tarif journalier TTC » sur une seule ligne (« 300 MAD / jour TTC »)
+ * - Lien pilule compact « Changer de véhicule » placé sous les informations
+ */
+function CompactVehicleCard({
+  vehicle,
+  dailyRate,
+}: {
+  vehicle: PublicVehicle;
+  dailyRate: number;
+}) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
   const displayName = formatVehicleDisplayName(vehicle.brand, vehicle.model);
+
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-soft sm:p-3.5">
-      <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-[12px] bg-surface-muted">
-        <VehicleImage vehicle={vehicle} className="absolute inset-0 h-full w-full" sizes="96px" imgClassName="object-cover" />
+    <div className="flex items-start gap-3.5 rounded-2xl border border-border bg-surface p-3.5 shadow-soft sm:items-center sm:p-4">
+      <div className="relative aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-xl bg-surface-muted sm:w-28">
+        <VehicleImage
+          vehicle={vehicle}
+          className="absolute inset-0 h-full w-full"
+          sizes="(max-width: 639px) 96px, 112px"
+          imgClassName="object-cover"
+        />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="flex items-center gap-2 font-heading text-[17px] font-medium leading-tight tracking-heading text-ink">
-          <BrandEmblem brand={vehicle.brand} className="inline-flex shrink-0 text-[hsl(var(--grey-23))] [&_svg]:size-5" />
-          <span className="min-w-0 truncate">{displayName}</span>
+        <p className="flex items-start gap-2 font-heading text-[18px] font-medium leading-tight tracking-heading text-ink sm:text-[19px]">
+          <BrandEmblem
+            brand={vehicle.brand}
+            className="mt-0.5 inline-flex shrink-0 text-[hsl(var(--grey-23))] [&_svg]:size-5"
+          />
+          <span className="min-w-0 line-clamp-2 break-words">{displayName}</span>
         </p>
-        <p className="mt-0.5 truncate text-xs text-foreground-faint">
+        <p className="mt-0.5 text-xs text-foreground-faint">
           {labels.category(vehicle.category.name)} · {vehicle.year}
         </p>
-        <p className="mt-1 text-[13px] font-medium tabular-nums text-foreground">
-          <span className="font-normal text-foreground-faint">{t.bookingForm.dailyRateTTC}: </span>{formatMAD(vehicle.category.basePriceDay, locale)}
+        <p className="mt-1 whitespace-nowrap text-[13px] font-medium tabular-nums text-ink">
+          <span className="sr-only">{t.bookingForm.dailyRateTTC} : </span>
+          {formatMAD(dailyRate, locale)}{" "}
+          <span className="font-normal text-foreground-faint">{t.common.perDay}</span>
         </p>
+        <div className="mt-2">
+          <Link
+            href="/vehicules"
+            className="inline-flex min-h-[34px] items-center rounded-full border border-border bg-surface-muted/60 px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+          >
+            {t.bookingForm.changeVehicle || "Changer de véhicule"}
+          </Link>
+        </div>
       </div>
-      <Link
-        href="/vehicules"
-        className="shrink-0 rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink/30"
-      >
-        {t.bookingForm.changeVehicle || "Changer de véhicule"}
-      </Link>
     </div>
   );
 }
 
-function getDiscountMessage(price: PricingResult | null, t: any): string | null {
+function getDiscountMessage(
+  price: { days: number; discountPercent: number } | null,
+  t: any,
+): string | null {
   if (!price) return null;
   if (price.discountPercent === 10) return t.bookingForm.discountApplied || "Remise de 10 % appliquée";
   const daysRemaining = 7 - price.days;
   if (daysRemaining < 1) return null;
-  const template = daysRemaining === 1
-    ? (t.bookingForm.discountProgressSingular || "Plus que {n} jour pour profiter de -10 %")
-    : (t.bookingForm.discountProgressPlural || "Plus que {n} jours pour profiter de -10 %");
+  const template =
+    daysRemaining === 1
+      ? t.bookingForm.discountProgressSingular || "Plus que {n} jour pour profiter de -10 %"
+      : t.bookingForm.discountProgressPlural || "Plus que {n} jours pour profiter de -10 %";
   return fill(template, { n: daysRemaining });
 }
 
@@ -113,6 +141,7 @@ export function BookingForm({
   const labels = specLabels(locale);
   const router = useRouter();
   const locations = t.booking.pickupLocations;
+  const displayName = formatVehicleDisplayName(vehicle.brand, vehicle.model);
 
   const [startDate, setStartDate] = useState(() => moroccoDate());
   const [endDate, setEndDate] = useState(() => addDays(moroccoDate(), 2));
@@ -150,57 +179,116 @@ export function BookingForm({
   const [error, setError] = useState<string | null>(null);
   const [touched, setTouched] = useState<Record<string, boolean>>(() =>
     Object.fromEntries([
-      ...CUSTOMER_FIELDS.map(field => [field, false] as const),
-      ...SECOND_DRIVER_FIELDS.map(field => [`secondDriver.${field}`, false] as const),
+      ...CUSTOMER_FIELDS.map((field) => [field, false] as const),
+      ...SECOND_DRIVER_FIELDS.map((field) => [`secondDriver.${field}`, false] as const),
     ]),
   );
 
   const [apiFieldErrors, setApiFieldErrors] = useState<Record<string, string>>({});
-  const customerValues = useMemo<CustomerValues>(() => ({ firstName, lastName, nationality, city, phone, email, address, cin, passportNumber: passport, licenseNumber: license, licenseCountry, message }), [firstName, lastName, nationality, city, phone, email, address, cin, passport, license, licenseCountry, message]);
-  const customerErrorMessage = useCallback((field: string, code: string) => {
-    const customerLabels: Record<string, string> = { firstName: t.booking.firstName, lastName: t.booking.lastName, nationality: t.booking.nationality, city: t.booking.city, phone: t.booking.phone, email: t.bookingForm.email, address: t.booking.address, cin: t.booking.cin, passportNumber: t.booking.passport, licenseNumber: t.booking.license, licenseCountry: t.booking.licenseCountry, message: t.bookingForm.message };
-    return (t.bookingForm.customerErrors[code] || t.bookingForm.customerErrors.invalid).replace("{field}", (customerLabels[field] || field).replace(/\s*\*/g, ""));
-  }, [t]);
-  const secondDriverErrorMessage = useCallback((field: SecondDriverField, code: string) => {
-    const fieldLabels: Record<SecondDriverField, string> = {
-      firstName: t.booking.firstName,
-      lastName: t.booking.lastName,
-      idNumber: t.bookingForm.secondDriverIdNumber,
-      licenseNumber: t.booking.license,
-      phone: t.booking.phone,
-    };
-    const translation = t.bookingForm.secondDriverErrors[code] || t.bookingForm.customerErrors[code];
-    return translation
-      ? translation.replace("{field}", fieldLabels[field].replace(/\s*\*/g, ""))
-      : code || t.bookingForm.customerErrors.invalid.replace("{field}", fieldLabels[field].replace(/\s*\*/g, ""));
-  }, [t]);
+  const customerValues = useMemo<CustomerValues>(
+    () => ({
+      firstName,
+      lastName,
+      nationality,
+      city,
+      phone,
+      email,
+      address,
+      cin,
+      passportNumber: passport,
+      licenseNumber: license,
+      licenseCountry,
+      message,
+    }),
+    [firstName, lastName, nationality, city, phone, email, address, cin, passport, license, licenseCountry, message],
+  );
+
+  const customerErrorMessage = useCallback(
+    (field: string, code: string) => {
+      const customerLabels: Record<string, string> = {
+        firstName: t.booking.firstName,
+        lastName: t.booking.lastName,
+        nationality: t.booking.nationality,
+        city: t.booking.city,
+        phone: t.booking.phone,
+        email: t.bookingForm.email,
+        address: t.booking.address,
+        cin: t.booking.cin,
+        passportNumber: t.booking.passport,
+        licenseNumber: t.booking.license,
+        licenseCountry: t.booking.licenseCountry,
+        message: t.bookingForm.message,
+      };
+      return (t.bookingForm.customerErrors[code] || t.bookingForm.customerErrors.invalid).replace(
+        "{field}",
+        (customerLabels[field] || field).replace(/\s*\*/g, ""),
+      );
+    },
+    [t],
+  );
+
+  const secondDriverErrorMessage = useCallback(
+    (field: SecondDriverField, code: string) => {
+      const fieldLabels: Record<SecondDriverField, string> = {
+        firstName: t.booking.firstName,
+        lastName: t.booking.lastName,
+        idNumber: t.bookingForm.secondDriverIdNumber,
+        licenseNumber: t.booking.license,
+        phone: t.booking.phone,
+      };
+      const translation = t.bookingForm.secondDriverErrors[code] || t.bookingForm.customerErrors[code];
+      return translation
+        ? translation.replace("{field}", fieldLabels[field].replace(/\s*\*/g, ""))
+        : code || t.bookingForm.customerErrors.invalid.replace("{field}", fieldLabels[field].replace(/\s*\*/g, ""));
+    },
+    [t],
+  );
+
   const changeCustomer = (field: CustomerField, value: string) => {
-    const setters = { firstName: setFirstName, lastName: setLastName, nationality: setNationality, city: setCity, phone: setPhone, email: setEmail, address: setAddress, cin: setCin, passportNumber: setPassport, licenseNumber: setLicense, licenseCountry: setLicenseCountry, message: setMessage };
+    const setters = {
+      firstName: setFirstName,
+      lastName: setLastName,
+      nationality: setNationality,
+      city: setCity,
+      phone: setPhone,
+      email: setEmail,
+      address: setAddress,
+      cin: setCin,
+      passportNumber: setPassport,
+      licenseNumber: setLicense,
+      licenseCountry: setLicenseCountry,
+      message: setMessage,
+    };
     setters[field](value);
-    setApiFieldErrors(previous => {
-      const next = { ...previous }; delete next[field];
-      if (field === "nationality") { delete next.cin; delete next.passportNumber; }
+    setApiFieldErrors((previous) => {
+      const next = { ...previous };
+      delete next[field];
+      if (field === "nationality") {
+        delete next.cin;
+        delete next.passportNumber;
+      }
       return next;
     });
   };
 
   const changeSecondDriver = (field: SecondDriverField, value: string) => {
-    setSecondDriverValues(previous => ({ ...previous, [field]: value }));
+    setSecondDriverValues((previous) => ({ ...previous, [field]: value }));
     const key = `secondDriver.${field}`;
-    setApiFieldErrors(previous => {
+    setApiFieldErrors((previous) => {
       const next = { ...previous };
       delete next[key];
       return next;
     });
   };
+
   const toggleSecondDriver = (enabled: boolean) => {
     setSecondDriverEnabled(enabled);
     if (!enabled) {
-      setTouched(previous => ({
+      setTouched((previous) => ({
         ...previous,
-        ...Object.fromEntries(SECOND_DRIVER_FIELDS.map(field => [`secondDriver.${field}`, false])),
+        ...Object.fromEntries(SECOND_DRIVER_FIELDS.map((field) => [`secondDriver.${field}`, false])),
       }));
-      setApiFieldErrors(previous => {
+      setApiFieldErrors((previous) => {
         const next = { ...previous };
         for (const field of SECOND_DRIVER_FIELDS) delete next[`secondDriver.${field}`];
         return next;
@@ -219,8 +307,42 @@ export function BookingForm({
   const [step, setStep] = useState(0);
   const [stepDir, setStepDir] = useState<"forward" | "back">("forward");
   const [maxVisited, setMaxVisited] = useState(0);
-  const stepTitleRef = useRef<HTMLHeadingElement>(null);
-  const stepSectionRef = useRef<HTMLElement>(null);
+  const prevStepRef = useRef(0);
+
+  const focusAndScrollCurrentStep = useCallback((targetStep: number) => {
+    requestAnimationFrame(() => {
+      const el = document.getElementById(`step-${targetStep}`);
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (el) {
+        el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        const title = el.querySelector<HTMLElement>("h3");
+        title?.focus({ preventScroll: true });
+      }
+    });
+  }, []);
+
+  const { handleUrlStep, navigateStep } = useStepUrlNavigation({
+    step,
+    setStep,
+    totalSteps: WIZARD_STEPS.length,
+    onStepSynced: (nextStep, isInitial) => {
+      setMaxVisited((m) => Math.max(m, nextStep));
+      if (!isInitial) {
+        setStepDir(nextStep < prevStepRef.current ? "back" : "forward");
+        setError(null);
+      }
+    },
+  });
+
+  useEffect(() => {
+    if (prevStepRef.current !== step) {
+      setMaxVisited((m) => Math.max(m, step));
+      focusAndScrollCurrentStep(step);
+      prevStepRef.current = step;
+    }
+  }, [step, focusAndScrollCurrentStep]);
 
   useEffect(() => {
     const start = preset?.start ? isoToMoroccoDateTime(preset.start) : null;
@@ -248,7 +370,24 @@ export function BookingForm({
   const startISO = useMemo(() => buildISO(startDate, startTime), [startDate, startTime]);
   const endISO = useMemo(() => buildISO(endDate, endTime), [endDate, endTime]);
 
-  const datesValid = useMemo(() => endDate > startDate || (endDate === startDate && endTime > startTime), [startDate, endDate, startTime, endTime]);
+  const datesValid = useMemo(
+    () => endDate > startDate || (endDate === startDate && endTime > startTime),
+    [startDate, endDate, startTime, endTime],
+  );
+
+  // Devis immédiat canonique en attendant la réponse API (aucun clignotement dans la barre basse).
+  const fallbackQuote = useMemo(() => {
+    const msDiff = new Date(endISO).getTime() - new Date(startISO).getTime();
+    const days = Number.isFinite(msDiff) && msDiff > 0 ? Math.max(1, Math.ceil(msDiff / 86_400_000)) : 2;
+    return computeBookingPrice(vehicle.category.basePriceDay, days);
+  }, [endISO, startISO, vehicle.category.basePriceDay]);
+
+  const effectiveDailyRate = price?.dailyRate ?? fallbackQuote.dailyRate;
+  const effectiveTotal = price?.total ?? fallbackQuote.total;
+  const effectiveDays = price?.days ?? fallbackQuote.days;
+  const effectiveDiscountPercent = price?.discountPercent ?? fallbackQuote.discountPercent;
+  const effectiveDiscountAmount = price?.discountAmount ?? fallbackQuote.discountAmount;
+  const effectiveDepositAmount = price?.depositAmount ?? 600;
 
   const fieldErrors = useMemo(() => {
     const e: Record<string, string> = {};
@@ -265,17 +404,21 @@ export function BookingForm({
       else if (endDate === startDate && startTime && endTime && endTime <= startTime) e.endTime = own.timeOrder;
     }
     const parsed = reservationCustomerSchema.safeParse(customerValues);
-    if (!parsed.success) for (const issue of parsed.error.issues) {
-      const field = String(issue.path[0]);
-      if (!e[field]) e[field] = customerErrorMessage(field, issue.message);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) {
+        const field = String(issue.path[0]);
+        if (!e[field]) e[field] = customerErrorMessage(field, issue.message);
+      }
     }
     if (secondDriverEnabled) {
       const parsedSecondDriver = secondDriverSchema.safeParse(secondDriverValues);
-      if (!parsedSecondDriver.success) for (const issue of parsedSecondDriver.error.issues) {
-        const field = String(issue.path[0]) as SecondDriverField;
-        if (SECOND_DRIVER_FIELDS.includes(field)) {
-          const key = `secondDriver.${field}`;
-          if (!e[key]) e[key] = secondDriverErrorMessage(field, issue.message);
+      if (!parsedSecondDriver.success) {
+        for (const issue of parsedSecondDriver.error.issues) {
+          const field = String(issue.path[0]) as SecondDriverField;
+          if (SECOND_DRIVER_FIELDS.includes(field)) {
+            const key = `secondDriver.${field}`;
+            if (!e[key]) e[key] = secondDriverErrorMessage(field, issue.message);
+          }
         }
       }
     }
@@ -289,7 +432,21 @@ export function BookingForm({
       }
     }
     return e;
-  }, [pickup, dropoff, startDate, endDate, startTime, endTime, customerValues, customerErrorMessage, secondDriverEnabled, secondDriverValues, secondDriverErrorMessage, apiFieldErrors, t]);
+  }, [
+    pickup,
+    dropoff,
+    startDate,
+    endDate,
+    startTime,
+    endTime,
+    customerValues,
+    customerErrorMessage,
+    secondDriverEnabled,
+    secondDriverValues,
+    secondDriverErrorMessage,
+    apiFieldErrors,
+    t,
+  ]);
 
   useEffect(() => {
     if (!vehicle) return;
@@ -303,7 +460,10 @@ export function BookingForm({
     setChecking(true);
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}`, { cache: "no-store" });
+        const res = await fetch(
+          `/api/public/availability?vehicleId=${vehicle.id}&startDate=${encodeURIComponent(startISO)}&endDate=${encodeURIComponent(endISO)}`,
+          { cache: "no-store" },
+        );
         if (res.ok) {
           const data = await res.json();
           if (!cancelled) {
@@ -315,17 +475,23 @@ export function BookingForm({
           setPrice(null);
         }
       } catch {
-        if (!cancelled) { setAvailable(null); setPrice(null); }
+        if (!cancelled) {
+          setAvailable(null);
+          setPrice(null);
+        }
       } finally {
         if (!cancelled) setChecking(false);
       }
     }, 300);
-    return () => { cancelled = true; clearTimeout(timer); }
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [vehicle, startISO, endISO]);
 
   const infoFields = [
-    ...CUSTOMER_FIELDS.filter(field => field !== "message"),
-    ...(secondDriverEnabled ? SECOND_DRIVER_FIELDS.map(field => `secondDriver.${field}`) : []),
+    ...CUSTOMER_FIELDS.filter((field) => field !== "message"),
+    ...(secondDriverEnabled ? SECOND_DRIVER_FIELDS.map((field) => `secondDriver.${field}`) : []),
     "message",
   ];
   const STEP_FIELDS: string[][] = [
@@ -337,29 +503,41 @@ export function BookingForm({
   const goTo = useCallback(
     (index: number) => {
       setStepDir(index < step ? "back" : "forward");
-      setStep(index);
       setMaxVisited((m) => Math.max(m, index));
       setError(null);
-      // Scroll to step start with offset for sticky header + stepper
-      requestAnimationFrame(() => {
-        const el = document.getElementById(`step-${index}`);
-        if (el) {
-          el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-          // Focus title for accessibility
-          const title = el.querySelector("h3");
-          if (title) (title as HTMLElement).focus({ preventScroll: true });
-        }
-      });
+      const changed = navigateStep(index);
+      if (!changed) focusAndScrollCurrentStep(index);
     },
-    [step],
+    [focusAndScrollCurrentStep, navigateStep, step],
   );
 
+  const handleLeaveOrPrevStep = useCallback(() => {
+    if (step > 0) {
+      goTo(step - 1);
+      return;
+    }
+    const fallbackHref = `/vehicules/${vehicleSlug(vehicle)}`;
+    if (typeof window !== "undefined") {
+      const sameOriginReferrer =
+        Boolean(document.referrer) && document.referrer.startsWith(window.location.origin);
+      if (sameOriginReferrer && window.history.length > 1) {
+        router.back();
+        return;
+      }
+    }
+    router.push(fallbackHref);
+  }, [goTo, router, step, vehicle]);
+
   const stepClass = (extra: string) =>
-    cn("arc-step-enter scroll-mt-[calc(var(--header-h)+5.5rem)]", stepDir === "back" && "arc-step-enter--back", extra);
+    cn("arc-step-enter arc-scroll-anchor", stepDir === "back" && "arc-step-enter--back", extra);
+
   const focusAndScrollField = (field: string) => {
     const wrapper = document.getElementById(`field-${field}`);
     wrapper?.querySelector<HTMLElement>("input,select,textarea")?.focus({ preventScroll: true });
-    wrapper?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+    wrapper?.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "center",
+    });
   };
 
   const goNext = () => {
@@ -369,7 +547,7 @@ export function BookingForm({
       for (const f of fields) next[f] = true;
       return next;
     });
-    const firstInvalid = fields.find(field => fieldErrors[field]);
+    const firstInvalid = fields.find((field) => fieldErrors[field]);
     if (firstInvalid) {
       if (step === 2) {
         setError(null);
@@ -394,12 +572,12 @@ export function BookingForm({
       return;
     }
     setError(null);
-    setTouched(Object.fromEntries(STEP_FIELDS.flat().map(field => [field, true])));
+    setTouched(Object.fromEntries(STEP_FIELDS.flat().map((field) => [field, true])));
 
     if (Object.keys(fieldErrors).length > 0) {
-      const firstKey = STEP_FIELDS.flat().find(field => fieldErrors[field]) || Object.keys(fieldErrors)[0];
+      const firstKey = STEP_FIELDS.flat().find((field) => fieldErrors[field]) || Object.keys(fieldErrors)[0];
       const owner = STEP_FIELDS.findIndex((fields) => fields.includes(firstKey));
-      if (owner >= 0 && owner !== step) setStep(owner);
+      if (owner >= 0 && owner !== step) goTo(owner);
       setTimeout(() => focusAndScrollField(firstKey), 0);
       return;
     }
@@ -429,15 +607,17 @@ export function BookingForm({
           nationality,
           address,
           city,
-          options: [], // extras supprimés — toujours vide, rétrocompatibilité
+          options: [],
           message,
-          secondDriver: secondDriverEnabled ? {
-            firstName: secondDriverValues.firstName.trim(),
-            lastName: secondDriverValues.lastName.trim(),
-            idNumber: secondDriverValues.idNumber.trim(),
-            licenseNumber: secondDriverValues.licenseNumber.trim(),
-            phone: secondDriverValues.phone.trim(),
-          } : null,
+          secondDriver: secondDriverEnabled
+            ? {
+                firstName: secondDriverValues.firstName.trim(),
+                lastName: secondDriverValues.lastName.trim(),
+                idNumber: secondDriverValues.idNumber.trim(),
+                licenseNumber: secondDriverValues.licenseNumber.trim(),
+                phone: secondDriverValues.phone.trim(),
+              }
+            : null,
         }),
       });
       const data = await res.json();
@@ -453,16 +633,21 @@ export function BookingForm({
           const validSecondDriverField = SECOND_DRIVER_FIELDS.includes(secondDriverField as SecondDriverField);
           if (!validCustomerField && !validSecondDriverField) return;
           const issue = Array.isArray(issues)
-            ? issues.find(value => typeof value === "string")
-            : typeof issues === "string" ? issues : undefined;
+            ? issues.find((value) => typeof value === "string")
+            : typeof issues === "string"
+              ? issues
+              : undefined;
           if (typeof issue === "string") mapped[field] = issue;
         };
-        const hasFieldErrors = data.fieldErrors && typeof data.fieldErrors === "object" && Object.keys(data.fieldErrors).length > 0;
+        const hasFieldErrors =
+          data.fieldErrors && typeof data.fieldErrors === "object" && Object.keys(data.fieldErrors).length > 0;
         const returnedErrors = hasFieldErrors ? data.fieldErrors : data.details ?? data.fieldErrors;
         if (returnedErrors && typeof returnedErrors === "object") {
           for (const [field, issues] of Object.entries(returnedErrors)) {
             if (field === "secondDriver" && issues && typeof issues === "object" && !Array.isArray(issues)) {
-              for (const [name, nestedIssues] of Object.entries(issues)) addMappedError(`secondDriver.${name}`, nestedIssues);
+              for (const [name, nestedIssues] of Object.entries(issues)) {
+                addMappedError(`secondDriver.${name}`, nestedIssues);
+              }
             } else {
               addMappedError(field, issues);
             }
@@ -470,11 +655,16 @@ export function BookingForm({
         }
         if (Object.keys(mapped).length) {
           setApiFieldErrors(mapped);
-          setTouched(previous => ({ ...previous, ...Object.fromEntries(Object.keys(mapped).map(field => [field, true])) }));
-          setStep(2);
-          const first = STEP_FIELDS[2].find(field => mapped[field]);
+          setTouched((previous) => ({
+            ...previous,
+            ...Object.fromEntries(Object.keys(mapped).map((field) => [field, true])),
+          }));
+          goTo(2);
+          const first = STEP_FIELDS[2].find((field) => mapped[field]);
           if (first) setTimeout(() => focusAndScrollField(first), 0);
-        } else setError(apiErrorMessage(t, locale, res.status, data, t.errors.generic));
+        } else {
+          setError(apiErrorMessage(t, locale, res.status, data, t.errors.generic));
+        }
       } else if (res.status === 409) {
         setError(apiErrorMessage(t, locale, res.status, data, t.booking.unavailableMsg));
       } else {
@@ -487,94 +677,139 @@ export function BookingForm({
     }
   };
 
-  const secondDriverSummaryName = [secondDriverValues.firstName.trim(), secondDriverValues.lastName.trim()].filter(Boolean).join(" ") || "—";
+  const secondDriverSummaryName =
+    [secondDriverValues.firstName.trim(), secondDriverValues.lastName.trim()].filter(Boolean).join(" ") || "—";
   const today = moroccoDate();
   const lastStep = WIZARD_STEPS.length - 1;
-  const discountMessage = getDiscountMessage(price, t);
+  const isLastStep = step === lastStep;
+  const discountMessage = getDiscountMessage(
+    { days: effectiveDays, discountPercent: effectiveDiscountPercent },
+    t,
+  );
+
+  const stepStepTitles = [t.bookingForm.stepLocations, t.bookingForm.stepDates, t.booking.yourInfo];
+  const backAriaLabel =
+    step > 0
+      ? fill(t.booking.onboarding.backToStep, { step, title: stepStepTitles[step - 1] })
+      : `${t.common.back} — ${displayName}`;
 
   return (
-    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_24rem] xl:gap-10">
-      <div className="min-w-0 space-y-4">
-        {/* Carte véhicule compacte — remplace la grande carte du haut */}
-        <CompactVehicleCard vehicle={vehicle} />
+    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="space-y-4">
+      <Suspense fallback={null}>
+        <BookingStepUrlSync totalSteps={WIZARD_STEPS.length} onUrlStep={handleUrlStep} />
+      </Suspense>
 
-        {/* Indicateur d'étapes sticky sous header flottant */}
-        <div className="sticky top-[calc(var(--header-h)+0.5rem)] z-20 -mx-4 border-y border-border/60 bg-white/90 px-4 py-3 backdrop-blur-md sm:mx-0 sm:rounded-xl sm:border sm:px-4">
-          <Stepper
-            steps={WIZARD_STEPS}
-            current={step}
-            maxVisited={maxVisited}
-            onSelect={goTo}
-            word={t.booking.wizard.step}
-            className="gap-x-1"
-          />
-          <p className="sr-only" aria-live="polite">
-            {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}
-          </p>
-        </div>
+      {/* SEULE couche sticky de la page de réservation : la barre d'étapes (`StickyPill`) */}
+      <StickyPill className="arc-booking-stepper-pill">
+        <Stepper
+          steps={WIZARD_STEPS}
+          current={step}
+          maxVisited={maxVisited}
+          onSelect={goTo}
+          word={t.booking.wizard.step}
+          className="gap-x-1"
+        />
+        <p className="sr-only" aria-live="polite">
+          {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}
+        </p>
+      </StickyPill>
 
-        {/* Mini-résumé sticky discret — barre fine */}
-        {price && (
-          <div className="sticky top-[calc(var(--header-h)+4.75rem)] z-10 rounded-xl border border-border bg-surface-muted/60 px-4 py-2.5 text-[12px] font-medium sm:px-4 lg:hidden">
-            <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-2 text-foreground-soft"><Clock className="h-4 w-4 text-foreground-faint" />{t.bookingForm.dailyRateTTC}: {formatMAD(price.dailyRate, locale)}</span>
-              {checking ? <span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" /> : null}
-            </div>
-            {price.discountPercent === 10 && <p className="mt-1 text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"} : -{formatMAD(price.discountAmount, locale)}</p>}
-            <div className="mt-1 flex items-center justify-between gap-3">
-              <span className="font-semibold text-foreground">{t.bookingForm.totalPayOnPickup || "Total TTC à régler à la prise en charge"}</span>
-              <span className="font-semibold tabular-nums text-ink">{formatMAD(price.total, locale)}</span>
-            </div>
-            <p className="mt-0.5 text-[10px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
-          </div>
-        )}
+      <div className="mx-auto max-w-3xl space-y-4">
+        {/* Carte véhicule compacte : nom non tronqué + tarif journalier TTC sur une ligne + « Changer de véhicule » dessous */}
+        <CompactVehicleCard vehicle={vehicle} dailyRate={effectiveDailyRate} />
 
         {/* ——— ÉTAPE 1 : Lieux ——— */}
         {step === 0 && (
-          <section id="step-0" ref={step === 0 ? stepSectionRef as any : undefined} aria-labelledby="step-lieux" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-            <h3 id="step-lieux" tabIndex={-1} className="mb-4 font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]">
+          <section
+            id="step-0"
+            aria-labelledby="step-lieux"
+            className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}
+          >
+            <h3
+              id="step-lieux"
+              tabIndex={-1}
+              className="mb-4 font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]"
+            >
               {t.bookingForm.stepLocations}
             </h3>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
-              <div id="field-pickup" className="space-y-1.5">
+              <div id="field-pickup" className="arc-scroll-anchor space-y-1.5">
                 <FieldLabel className="mb-0 text-xs font-medium uppercase tracking-[0.14em] text-foreground">
                   <RedAsterisks text={t.bookingForm.pickupRequired} />
                 </FieldLabel>
                 <div className="relative group">
-                  <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
+                  <MapPin
+                    className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
                   <Select
                     value={pickup}
-                    onChange={(e) => { setPickup(e.target.value); setTouched((p) => ({ ...p, pickup: true })); }}
+                    onChange={(e) => {
+                      setPickup(e.target.value);
+                      setTouched((p) => ({ ...p, pickup: true }));
+                    }}
                     onBlur={() => setTouched((p) => ({ ...p, pickup: true }))}
                     aria-label={t.booking.pickup}
                     aria-invalid={!!fieldErrors.pickup && touched.pickup}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[16px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border")}
+                    selectClassName={cn(
+                      "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[16px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_hsl(var(--neutral-0)/0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10",
+                      fieldErrors.pickup && touched.pickup ? "border-danger" : "border-border",
+                    )}
                   >
-                    {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
+                    {locations.map((l) => (
+                      <option key={l} value={l}>
+                        {l}
+                      </option>
+                    ))}
                   </Select>
                 </div>
-                {fieldErrors.pickup && touched.pickup && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.pickup}</p>}
+                {fieldErrors.pickup && touched.pickup && (
+                  <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                    <AlertCircle className="h-3.5 w-3.5" />
+                    {fieldErrors.pickup}
+                  </p>
+                )}
               </div>
 
-              <div id="field-dropoff" className="space-y-1.5">
+              <div id="field-dropoff" className="arc-scroll-anchor space-y-1.5">
                 <FieldLabel className="mb-0 text-xs font-medium uppercase tracking-[0.14em] text-foreground">
                   <RedAsterisks text={t.bookingForm.dropoffRequired} />
                 </FieldLabel>
                 <div className="relative group">
-                  <MapPin className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink" strokeWidth={2.2} aria-hidden="true" />
+                  <MapPin
+                    className="pointer-events-none absolute start-3.5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/2 text-ink"
+                    strokeWidth={2.2}
+                    aria-hidden="true"
+                  />
                   <Select
                     value={dropoff}
-                    onChange={(e) => { setDropoff(e.target.value); setTouched((p) => ({ ...p, dropoff: true })); }}
+                    onChange={(e) => {
+                      setDropoff(e.target.value);
+                      setTouched((p) => ({ ...p, dropoff: true }));
+                    }}
                     onBlur={() => setTouched((p) => ({ ...p, dropoff: true }))}
                     aria-label={t.booking.dropoff}
                     aria-invalid={!!fieldErrors.dropoff && touched.dropoff}
-                    selectClassName={cn("h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[16px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_rgba(0,0,0,0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10", fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border")}
+                    selectClassName={cn(
+                      "h-11 rounded-xl bg-surface py-2 ps-11 pe-10 text-[16px] lg:ps-12 lg:pe-11 font-medium shadow-[inset_0_1px_0_hsl(var(--neutral-0)/0.02)] focus:border-ink/50 focus:ring-[3px] focus:ring-ink/10",
+                      fieldErrors.dropoff && touched.dropoff ? "border-danger" : "border-border",
+                    )}
                   >
-                    {locations.map((l) => (<option key={l} value={l}>{l}</option>))}
+                    {locations.map((l) => (
+                      <option key={l} value={l}>
+                        {l}
+                      </option>
+                    ))}
                   </Select>
                 </div>
-                {fieldErrors.dropoff && touched.dropoff && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5" />{fieldErrors.dropoff}</p>}
+                {fieldErrors.dropoff && touched.dropoff && (
+                  <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                    <AlertCircle className="h-3.5 w-3.5" />
+                    {fieldErrors.dropoff}
+                  </p>
+                )}
               </div>
             </div>
           </section>
@@ -582,9 +817,27 @@ export function BookingForm({
 
         {/* ——— ÉTAPE 2 : Dates & horaires ——— */}
         {step === 1 && (
-          <section id="step-1" aria-labelledby="step-dates" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-            <div className="mb-4 flex items-center justify-between">
-              <h3 id="step-dates" tabIndex={-1} className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]">
+          <section
+            id="step-1"
+            aria-labelledby="step-dates"
+            className={stepClass(
+              "arc-step-panel flex flex-col rounded-2xl border border-border bg-surface px-4 pt-0 pb-4 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6",
+            )}
+          >
+            <BackButton
+              variant="top"
+              theme="light"
+              onClick={() => goTo(0)}
+              stepName={WIZARD_STEPS[0].label}
+              ariaLabel={backAriaLabel}
+            />
+
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h3
+                id="step-dates"
+                tabIndex={-1}
+                className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]"
+              >
                 {t.bookingForm.stepDates}
               </h3>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-xs font-medium text-ink">
@@ -594,47 +847,139 @@ export function BookingForm({
             </div>
 
             {discountMessage && (
-              <p className={cn("mb-3 rounded-xl border px-3.5 py-2.5 text-[12.5px] font-medium", price?.discountPercent === 10 ? "border-ok-border bg-ok-bg text-ok" : "border-border bg-surface-muted text-foreground-soft")}>
+              <p
+                className={cn(
+                  "mb-3 rounded-xl border px-3.5 py-2.5 text-[12.5px] font-medium",
+                  effectiveDiscountPercent === 10
+                    ? "border-ok-border bg-ok-bg text-ok"
+                    : "border-border bg-surface-muted text-foreground-soft",
+                )}
+              >
                 {discountMessage}
-                {price?.discountPercent === 10 && <span> · {t.bookingForm.savingsLabel || "Économie"} {formatMAD(price.discountAmount, locale)}</span>}
+                {effectiveDiscountPercent === 10 && (
+                  <span>
+                    {" · "}
+                    {t.bookingForm.savingsLabel || "Économie"} {formatMAD(effectiveDiscountAmount, locale)}
+                  </span>
+                )}
               </p>
             )}
 
             <div className="space-y-4 xl:grid xl:grid-cols-2 xl:gap-5 xl:space-y-0">
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-ink/40 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-xs font-medium text-ink ring-1 ring-ink/20">1</span>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">{t.booking.depart}</p>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-ink/10 text-xs font-medium text-ink ring-1 ring-ink/20">
+                    1
+                  </span>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">
+                    {t.booking.depart}
+                  </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
-                  <div id="field-startDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.startDateShort}</FieldLabel>
-                    <DateField value={startDate} min={today} onChange={(v) => { setStartDate(v); setTouched((p) => ({ ...p, startDate: true })); }} onBlur={() => setTouched((p) => ({ ...p, startDate: true }))} aria-label={t.booking.startDate} aria-invalid={!!fieldErrors.startDate && touched.startDate} className={fieldErrors.startDate && touched.startDate ? "border-danger" : undefined} />
-                    {fieldErrors.startDate && touched.startDate && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.startDate}</p>}
+                  <div id="field-startDate" className="arc-scroll-anchor min-w-0 space-y-1.5">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
+                      {t.bookingForm.startDateShort}
+                    </FieldLabel>
+                    <DateField
+                      value={startDate}
+                      min={today}
+                      onChange={(v) => {
+                        setStartDate(v);
+                        setTouched((p) => ({ ...p, startDate: true }));
+                      }}
+                      onBlur={() => setTouched((p) => ({ ...p, startDate: true }))}
+                      aria-label={t.booking.startDate}
+                      aria-invalid={!!fieldErrors.startDate && touched.startDate}
+                      className={fieldErrors.startDate && touched.startDate ? "border-danger" : undefined}
+                    />
+                    {fieldErrors.startDate && touched.startDate && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.startDate}
+                      </p>
+                    )}
                   </div>
-                  <div id="field-startTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.startTimeShort}</FieldLabel>
-                    <TimeField value={startTime} step={900} onChange={(v) => { setStartTime(v); setTouched((p) => ({ ...p, startTime: true })); }} onBlur={() => setTouched((p) => ({ ...p, startTime: true }))} aria-label={t.booking.startTime} aria-invalid={!!fieldErrors.startTime && touched.startTime} className={fieldErrors.startTime && touched.startTime ? "border-danger" : undefined} />
-                    {fieldErrors.startTime && touched.startTime && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.startTime}</p>}
+                  <div id="field-startTime" className="arc-scroll-anchor min-w-0 space-y-1.5">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
+                      {t.bookingForm.startTimeShort}
+                    </FieldLabel>
+                    <TimeField
+                      value={startTime}
+                      step={900}
+                      onChange={(v) => {
+                        setStartTime(v);
+                        setTouched((p) => ({ ...p, startTime: true }));
+                      }}
+                      onBlur={() => setTouched((p) => ({ ...p, startTime: true }))}
+                      aria-label={t.booking.startTime}
+                      aria-invalid={!!fieldErrors.startTime && touched.startTime}
+                      className={fieldErrors.startTime && touched.startTime ? "border-danger" : undefined}
+                    />
+                    {fieldErrors.startTime && touched.startTime && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.startTime}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
 
               <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-xs font-medium text-ink ring-1 ring-gold/30">2</span>
-                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">{t.booking.retour}</p>
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-xs font-medium text-ink ring-1 ring-gold/30">
+                    2
+                  </span>
+                  <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">
+                    {t.booking.retour}
+                  </p>
                 </div>
                 <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:gap-5">
-                  <div id="field-endDate" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.endDateShort}</FieldLabel>
-                    <DateField value={endDate} min={startDate} onChange={(v) => { setEndDate(v); setTouched((p) => ({ ...p, endDate: true })); }} onBlur={() => setTouched((p) => ({ ...p, endDate: true }))} aria-label={t.booking.endDate} aria-invalid={!!fieldErrors.endDate && touched.endDate} className={fieldErrors.endDate && touched.endDate ? "border-danger" : undefined} />
-                    {fieldErrors.endDate && touched.endDate && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.endDate}</p>}
+                  <div id="field-endDate" className="arc-scroll-anchor min-w-0 space-y-1.5">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
+                      {t.bookingForm.endDateShort}
+                    </FieldLabel>
+                    <DateField
+                      value={endDate}
+                      min={startDate}
+                      onChange={(v) => {
+                        setEndDate(v);
+                        setTouched((p) => ({ ...p, endDate: true }));
+                      }}
+                      onBlur={() => setTouched((p) => ({ ...p, endDate: true }))}
+                      aria-label={t.booking.endDate}
+                      aria-invalid={!!fieldErrors.endDate && touched.endDate}
+                      className={fieldErrors.endDate && touched.endDate ? "border-danger" : undefined}
+                    />
+                    {fieldErrors.endDate && touched.endDate && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.endDate}
+                      </p>
+                    )}
                   </div>
-                  <div id="field-endTime" className="min-w-0 space-y-1.5">
-                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">{t.bookingForm.endTimeShort}</FieldLabel>
-                    <TimeField value={endTime} step={900} onChange={(v) => { setEndTime(v); setTouched((p) => ({ ...p, endTime: true })); }} onBlur={() => setTouched((p) => ({ ...p, endTime: true }))} aria-label={t.booking.endTime} aria-invalid={!!fieldErrors.endTime && touched.endTime} className={fieldErrors.endTime && touched.endTime ? "border-danger" : undefined} />
-                    {fieldErrors.endTime && touched.endTime && <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger"><AlertCircle className="h-3.5 w-3.5 shrink-0" />{fieldErrors.endTime}</p>}
+                  <div id="field-endTime" className="arc-scroll-anchor min-w-0 space-y-1.5">
+                    <FieldLabel className="mb-0 text-xs font-medium text-foreground-soft">
+                      {t.bookingForm.endTimeShort}
+                    </FieldLabel>
+                    <TimeField
+                      value={endTime}
+                      step={900}
+                      onChange={(v) => {
+                        setEndTime(v);
+                        setTouched((p) => ({ ...p, endTime: true }));
+                      }}
+                      onBlur={() => setTouched((p) => ({ ...p, endTime: true }))}
+                      aria-label={t.booking.endTime}
+                      aria-invalid={!!fieldErrors.endTime && touched.endTime}
+                      className={fieldErrors.endTime && touched.endTime ? "border-danger" : undefined}
+                    />
+                    {fieldErrors.endTime && touched.endTime && (
+                      <p className="flex items-center gap-1.5 text-[12px] font-medium text-danger">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                        {fieldErrors.endTime}
+                      </p>
+                    )}
                   </div>
                 </div>
               </div>
@@ -645,12 +990,32 @@ export function BookingForm({
         {/* ——— ÉTAPE 3 : Vos informations + confirmation ——— */}
         {step === 2 && (
           <div className="space-y-6">
-            <section id="step-2" aria-labelledby="step-infos" className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}>
-              <div className="mb-5 flex items-center justify-between">
-                <h3 id="step-infos" tabIndex={-1} className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]">
+            <section
+              id="step-2"
+              aria-labelledby="step-infos"
+              className={stepClass(
+                "arc-step-panel flex flex-col rounded-2xl border border-border bg-surface px-4 pt-0 pb-4 sm:px-5 sm:pb-5 lg:px-6 lg:pb-6",
+              )}
+            >
+              <BackButton
+                variant="top"
+                theme="light"
+                onClick={() => goTo(1)}
+                stepName={WIZARD_STEPS[1].label}
+                ariaLabel={backAriaLabel}
+              />
+
+              <div className="mb-5 flex items-center justify-between gap-2">
+                <h3
+                  id="step-infos"
+                  tabIndex={-1}
+                  className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]"
+                >
                   {t.booking.yourInfo}
                 </h3>
-                <span className="text-xs font-medium text-foreground-faint"><RedAsterisks text={t.bookingForm.requiredFields} /></span>
+                <span className="text-xs font-medium text-foreground-faint">
+                  <RedAsterisks text={t.bookingForm.requiredFields} />
+                </span>
               </div>
 
               <BookingCustomerFields
@@ -658,161 +1023,187 @@ export function BookingForm({
                 errors={fieldErrors}
                 touched={touched}
                 onChange={changeCustomer}
-                onBlur={field => setTouched(previous => ({ ...previous, [field]: true }))}
+                onBlur={(field) => setTouched((previous) => ({ ...previous, [field]: true }))}
                 secondDriverValues={secondDriverValues}
                 secondDriverEnabled={secondDriverEnabled}
                 onSecondDriverToggle={toggleSecondDriver}
                 onSecondDriverChange={changeSecondDriver}
-                onSecondDriverBlur={field => setTouched(previous => ({ ...previous, [`secondDriver.${field}`]: true }))}
+                onSecondDriverBlur={(field) =>
+                  setTouched((previous) => ({ ...previous, [`secondDriver.${field}`]: true }))
+                }
               />
             </section>
 
-            <section aria-labelledby="step-confirm" className={stepClass("arc-step-panel rounded-2xl border-2 border-border bg-surface p-4 sm:p-5 lg:p-6 scroll-mt-[calc(var(--header-h)+5.5rem)]")}>
-              <h3 id="step-confirm" tabIndex={-1} className="font-heading text-[18px] font-medium tracking-heading text-foreground outline-none">
+            {/* Récapitulatif de parcours (chaque info tarifaire n'apparaît qu'une seule fois sur la page) */}
+            <section
+              aria-labelledby="step-confirm"
+              className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}
+            >
+              <h3
+                id="step-confirm"
+                tabIndex={-1}
+                className="font-heading text-[18px] font-medium tracking-heading text-foreground outline-none"
+              >
                 {t.bookingForm.finalConfirmation}
               </h3>
               <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">{t.bookingForm.finalCheck}</p>
 
               <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-surface-muted/60 p-3.5 ring-1 ring-border">
                 <div className="flex items-start justify-between gap-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><MapPin className="h-3.5 w-3.5" />{t.bookingForm.pickupShort}</span>
-                  <span className="text-end font-medium text-foreground"><span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span><br /><span className="text-[12px] text-foreground-soft">{pickup}</span></span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {t.bookingForm.pickupShort}
+                  </span>
+                  <span className="text-end font-medium text-foreground">
+                    <span className="tnum">
+                      {formatDateDisplay(startDate)} · {startTime}
+                    </span>
+                    <br />
+                    <span className="text-[12px] text-foreground-soft">{pickup}</span>
+                  </span>
                 </div>
                 <div className="flex items-start justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><MapPin className="h-3.5 w-3.5" />{t.bookingForm.returnShort}</span>
-                  <span className="text-end font-medium text-foreground"><span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span><br /><span className="text-[12px] text-foreground-soft">{dropoff}</span></span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {t.bookingForm.returnShort}
+                  </span>
+                  <span className="text-end font-medium text-foreground">
+                    <span className="tnum">
+                      {formatDateDisplay(endDate)} · {endTime}
+                    </span>
+                    <br />
+                    <span className="text-[12px] text-foreground-soft">{dropoff}</span>
+                  </span>
                 </div>
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><Car className="h-3.5 w-3.5" />{t.booking.vehicle}</span>
-                  <span className="text-end font-medium text-foreground">{vehicle.brand} {vehicle.model} · {labels.category(vehicle.category.name)}</span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint">
+                    <Car className="h-3.5 w-3.5" />
+                    {t.booking.vehicle}
+                  </span>
+                  <span className="text-end font-medium text-foreground">
+                    {displayName} · {labels.category(vehicle.category.name)}
+                  </span>
                 </div>
                 {secondDriverEnabled && (
                   <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                    <span className="flex items-center gap-1.5 text-foreground-faint"><Car className="h-3.5 w-3.5" />{t.bookingForm.secondDriverSummaryLabel}</span>
+                    <span className="flex items-center gap-1.5 text-foreground-faint">
+                      <Car className="h-3.5 w-3.5" />
+                      {t.bookingForm.secondDriverSummaryLabel}
+                    </span>
                     <span className="text-end font-medium text-foreground">{secondDriverSummaryName}</span>
                   </div>
                 )}
                 <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="flex items-center gap-1.5 text-foreground-faint"><Clock className="h-3.5 w-3.5" />{t.booking.duration}</span>
-                  <span className="font-medium text-foreground tnum">{price ? `${price.days} ${price.days > 1 ? t.booking.days : t.booking.day}` : "—"}</span>
+                  <span className="flex items-center gap-1.5 text-foreground-faint">
+                    <Clock className="h-3.5 w-3.5" />
+                    {t.booking.duration}
+                  </span>
+                  <span className="font-medium text-foreground tnum">
+                    {`${effectiveDays} ${effectiveDays > 1 ? t.booking.days : t.booking.day}`}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
-                  <span className="text-foreground-faint">{t.bookingForm.dailyRateTTC}</span>
-                  <span className="font-medium text-foreground tnum">{price ? formatMAD(price.dailyRate, locale) : "—"}</span>
-                </div>
-                {price?.discountPercent === 10 && (
-                  <div className="flex items-center justify-between gap-3 text-[13px]">
-                    <span className="text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"}</span>
-                    <span className="font-medium text-foreground tnum">-{formatMAD(price.discountAmount, locale)}</span>
+                {effectiveDiscountPercent === 10 && (
+                  <div className="flex items-center justify-between gap-3 border-t border-border pt-3 text-[13px]">
+                    <span className="text-foreground-soft">
+                      {t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"}
+                    </span>
+                    <span className="font-medium text-foreground tnum">
+                      -{formatMAD(effectiveDiscountAmount, locale)}
+                    </span>
                   </div>
                 )}
-                <div className="flex items-center justify-between gap-3 border-t border-border pt-3">
-                  <span className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.bookingForm.totalPayOnPickup || t.booking.totalTTC}</span>
-                  <span className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{price ? formatMAD(price.total, locale) : "—"}</span>
-                </div>
-                <p className="text-[11px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
-                <div className="rounded-lg bg-white px-3 py-2">
+                <div className="rounded-lg bg-surface px-3 py-2">
                   <p className="text-xs leading-5 text-foreground-soft">
-                    {fill(t.bookingForm.depositDetailed || "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule", { price: price ? formatMAD(price.depositAmount, locale) : "600 MAD" })}
+                    {fill(
+                      t.bookingForm.depositDetailed ||
+                        "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule",
+                      { price: formatMAD(effectiveDepositAmount, locale) },
+                    )}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-                <Button type="button" variant="secondary" onClick={() => goTo(1)} className="min-h-[44px] flex-1 sm:flex-none">
-                  <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                  {t.booking.wizard.back}
-                </Button>
-                <Button type="submit" variant="primary" disabled={submitting || available === false} aria-busy={submitting || checking} className="min-h-[44px] flex-1">
-                  {submitting ? (<><Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}</>) : available === false ? (t.booking.unavailable) : (t.booking.confirm)}
-                </Button>
-              </div>
-
-              {available === false && <p className="mt-3 text-center text-[13px] text-foreground-soft">{t.booking.unavailableMsg}</p>}
-              <p className="mt-3.5 text-center text-xs leading-4 text-foreground-faint">{t.bookingForm.noOnlinePayment || t.bookingForm.securePayment}</p>
+              {available === false && (
+                <p className="mt-3 text-center text-[13px] text-foreground-soft">{t.booking.unavailableMsg}</p>
+              )}
             </section>
           </div>
         )}
 
         {error && (
-          <div role="alert" className="flex items-start gap-3 rounded-xl border border-danger-border bg-danger-bg p-3.5 text-[13.5px] font-medium text-danger">
-            <TriangleAlert className="mt-0.5 h-4.5 w-4.5 shrink-0" />{error}
+          <div
+            role="alert"
+            className="flex items-start gap-3 rounded-xl border border-danger-border bg-danger-bg p-3.5 text-[13.5px] font-medium text-danger"
+          >
+            <TriangleAlert className="mt-0.5 h-4.5 w-4.5 shrink-0" />
+            {error}
           </div>
-        )}
-
-        {/* Navigation assistant — sauf dernière étape où les boutons sont dans la carte */}
-        {step < lastStep && (
-          <nav aria-label={t.bookingForm.formNav} className="flex items-stretch gap-2.5">
-            {step > 0 && (
-              <Button type="button" variant="secondary" onClick={() => goTo(step - 1)} className="min-h-[44px] shrink-0">
-                <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-                {t.booking.wizard.back}
-              </Button>
-            )}
-            <Button type="button" variant="primary" onClick={goNext} className="min-h-[44px] flex-1">
-              {t.booking.wizard.next}
-              <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-            </Button>
-          </nav>
-        )}
-        {step === lastStep && step !== 2 && (
-          <nav aria-label={t.bookingForm.formNav} className="flex items-stretch gap-2.5">
-            <Button type="button" variant="secondary" onClick={() => goTo(step - 1)} className="min-h-[44px] shrink-0">
-              <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              {t.booking.wizard.back}
-            </Button>
-          </nav>
         )}
       </div>
 
-      {/* Rail latéral desktop — mini-résumé sticky */}
-      <aside className="hidden lg:block">
-        <div className="sticky top-[calc(var(--header-h)+1.5rem)] space-y-4">
-          <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-soft">
-            <div className="border-b border-border bg-surface-muted px-5 py-3">
-              <p className="font-sans text-[12px] font-medium uppercase tracking-[0.12em] text-foreground">Résumé</p>
-            </div>
-            {price ? (
-              <div className="px-5 py-4">
-                <dl className="space-y-2.5 text-[13px]">
+      {/* Barre d'action fixe en bas de la page de réservation (remplace la barre globale mobile) */}
+      <div
+        data-reservation-bottom-bar=""
+        className="arc-res-bottom-bar"
+        role="region"
+        aria-label={t.bookingForm.formNav}
+      >
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+          <p
+            className="mb-2 flex items-baseline justify-between gap-2 whitespace-nowrap text-[13px] text-foreground-soft sm:justify-start"
+            aria-live="polite"
+            aria-label={`${t.bookingForm.totalPayOnPickup || t.booking.totalTTC} : ${formatMAD(effectiveTotal, locale)} — ${t.bookingForm.vatIncluded || "TVA 20 % incluse"}`}
+          >
+            <span className="truncate">
+              <span className="font-medium text-foreground">{t.booking.totalTTC}</span>{" "}
+              <strong className="font-semibold tabular-nums text-ink">{formatMAD(effectiveTotal, locale)}</strong>
+              <span className="mx-1.5 text-foreground-faint" aria-hidden="true">
+                ·
+              </span>
+              <span>{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</span>
+            </span>
+            {checking ? (
+              <span
+                className="h-3 w-3 shrink-0 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent"
+                aria-hidden="true"
+              />
+            ) : null}
+          </p>
 
-                  <div className="flex items-baseline justify-between gap-3">
-                    <dt className="text-[12px] text-foreground-faint">{t.bookingForm.dailyRateTTC}</dt>
-                    <dd className="text-[12px] font-medium text-foreground-soft tnum">{formatMAD(price.dailyRate, locale)} {t.common.jul}</dd>
-                  </div>
-
-                  {price.discountPercent === 10 && <div className="flex items-baseline justify-between gap-3"><dt className="text-foreground-soft">{t.bookingForm.discountLine || "Remise 10 % (dès 7 jours)"}</dt><dd className="font-medium text-foreground tnum">-{formatMAD(price.discountAmount, locale)}</dd></div>}
-                  <div className="flex items-baseline justify-between gap-3 border-t border-border pt-3">
-                    <dt className="text-[13px] font-medium uppercase tracking-[0.06em] text-foreground">{t.bookingForm.totalPayOnPickup || t.booking.totalTTC}</dt>
-                    <dd className="font-sans text-[20px] font-medium tracking-[-0.02em] text-ink tnum">{formatMAD(price.total, locale)}</dd>
-                  </div>
-                  <p className="text-[11px] text-foreground-faint">{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</p>
-                  <div className="rounded-lg bg-surface-muted px-3 py-2">
-                    <p className="text-xs leading-5 text-foreground-soft">
-                      {fill(t.bookingForm.depositDetailed || "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule", { price: formatMAD(price.depositAmount, locale) })}
-                    </p>
-                  </div>
-                </dl>
-                <div className="mt-3.5 rounded-xl bg-surface-muted p-3.5">
-                  <p className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{t.bookingForm.finalSummary}</p>
-                  <div className="mt-2 space-y-1.5 text-[12px] leading-5 text-foreground-soft">
-                    <p><span className="font-medium text-foreground">{t.bookingForm.pickupLabel}</span> <span className="tnum">{formatDateDisplay(startDate)} · {startTime}</span> — {pickup}</p>
-                    <p><span className="font-medium text-foreground">{t.bookingForm.returnLabel}</span> <span className="tnum">{formatDateDisplay(endDate)} · {endTime}</span> — {dropoff}</p>
-                    <p><span className="font-medium text-foreground">{t.bookingForm.vehicleLabel}</span> {vehicle.brand} {vehicle.model} · {price.days} {t.booking.days}</p>
-                    {secondDriverEnabled && <p><span className="font-medium text-foreground">{t.bookingForm.secondDriverSummaryLabel}</span> {secondDriverSummaryName}</p>}
-                  </div>
-                </div>
-              </div>
+          <nav aria-label={t.bookingForm.formNav} className="arc-res-bottom-bar__actions">
+            <BackButton
+              variant="bottom"
+              theme="light"
+              onClick={handleLeaveOrPrevStep}
+              ariaLabel={backAriaLabel}
+              disabled={submitting}
+            />
+            {isLastStep ? (
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={submitting || available === false}
+                aria-busy={submitting || checking}
+              >
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-5 w-5 animate-spin" /> {t.booking.sending}
+                  </>
+                ) : available === false ? (
+                  t.booking.unavailable
+                ) : (
+                  t.booking.confirm
+                )}
+              </Button>
             ) : (
-              <div className="space-y-3 px-5 py-5" aria-hidden="true">
-                {[75, 60, 50, 70].map((w, i) => (<div key={i} className="skeleton h-3.5 rounded-md" style={{ width: `${w}%` }} />))}
-                <div className="skeleton mt-4 h-8 w-2/3 rounded-md" />
-              </div>
+              <Button type="button" variant="primary" onClick={goNext}>
+                {t.booking.wizard.next}
+                <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+              </Button>
             )}
-          </div>
-          {checking ? (<span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground-faint"><span className="h-3 w-3 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent" aria-hidden="true" />{t.booking.checkAvail}</span>) : available === false ? (<Badge tone="danger" dot>{t.booking.unavailable}</Badge>) : null}
+          </nav>
         </div>
-      </aside>
+      </div>
     </form>
   );
 }

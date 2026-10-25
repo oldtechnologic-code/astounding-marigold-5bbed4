@@ -13,9 +13,7 @@ import {
   type ReactNode,
 } from "react";
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpDown,
   CalendarCheck,
@@ -44,6 +42,8 @@ import {
 } from "@/lib/pickup-intent";
 import { rememberBookingDates } from "@/lib/booking-dates";
 import { useI18n } from "@/components/site/i18n-provider";
+import { BackButton } from "@/components/site/back-button";
+import { BookingStepUrlSync, useStepUrlNavigation } from "@/components/site/use-step-url";
 import { fill } from "@/lib/messages";
 import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
@@ -58,78 +58,7 @@ const VEHICLE_FILTERS = ["all", "economy", "suv", "automatic"] as const;
 type VehicleFilter = (typeof VEHICLE_FILTERS)[number];
 type TripMode = "same" | "oneway";
 
-function parseStepParam(raw: string | null, totalSteps: number): number | null {
-  if (!raw || !/^[1-9]\d*$/.test(raw)) return null;
-  const parsed = Number(raw) - 1;
-  return parsed >= 0 && parsed < totalSteps ? parsed : null;
-}
-
-function BookingStepUrlSync({
-  totalSteps,
-  onUrlStep,
-}: {
-  totalSteps: number;
-  onUrlStep: (stepIndex: number, hasParam: boolean) => void;
-}) {
-  const searchParams = useSearchParams();
-  const rawStep = searchParams.get("step");
-
-  useEffect(() => {
-    const parsed = parseStepParam(rawStep, totalSteps);
-    onUrlStep(parsed ?? 0, parsed !== null);
-  }, [rawStep, totalSteps, onUrlStep]);
-
-  useEffect(() => {
-    const onPopState = () => {
-      const sp = new URLSearchParams(window.location.search);
-      const parsed = parseStepParam(sp.get("step"), totalSteps);
-      onUrlStep(parsed ?? 0, parsed !== null);
-    };
-    window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
-  }, [totalSteps, onUrlStep]);
-
-  return null;
-}
-
-export function BackButton({
-  variant,
-  onClick,
-  label,
-  ariaLabel,
-  fullWidth = false,
-  disabled = false,
-}: {
-  variant: "top" | "bottom";
-  onClick: () => void;
-  label?: string;
-  ariaLabel: string;
-  fullWidth?: boolean;
-  disabled?: boolean;
-}) {
-  const { t } = useI18n();
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      aria-label={ariaLabel}
-      className={cn(
-        "booking-back-btn",
-        variant === "top" ? "booking-back-btn--top" : "booking-back-btn--bottom",
-        fullWidth && "booking-back-btn--full",
-      )}
-    >
-      <ArrowLeft
-        className="booking-back-btn__icon rtl:rotate-180"
-        size={20}
-        strokeWidth={2}
-        aria-hidden="true"
-      />
-      <span>{label ?? t.booking.wizard.back}</span>
-    </button>
-  );
-}
+export { BackButton } from "@/components/site/back-button";
 
 function ChipGroup({ id, label, value, options, onChange, invalid, describedBy, disabled = false, variant = "chips", hideLabel = false }: {
   id: string;
@@ -352,8 +281,6 @@ type SearchState =
 
 export function FleetSearchForm() {
   const { t, locale } = useI18n();
-  const router = useRouter();
-  const pathname = usePathname();
   const copy = t.booking.onboarding;
   const locations = t.booking.pickupLocations;
 
@@ -393,8 +320,6 @@ export function FleetSearchForm() {
   const rootRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const previousStep = useRef(step);
-  const historyStackRef = useRef<number[]>([0]);
-  const urlSyncedOnceRef = useRef(false);
 
   const scrollCardAndFocusHeading = useCallback(() => {
     const container = rootRef.current?.closest<HTMLElement>("#reservation") ?? rootRef.current;
@@ -415,26 +340,14 @@ export function FleetSearchForm() {
     previousStep.current = step;
   }, [step, scrollCardAndFocusHeading]);
 
-  const handleUrlStep = useCallback((urlStepIndex: number, hasParam: boolean) => {
-    if (!urlSyncedOnceRef.current) {
-      urlSyncedOnceRef.current = true;
-      historyStackRef.current = [urlStepIndex];
-      if (hasParam && urlStepIndex !== 0) {
-        setStep(urlStepIndex);
-      }
-      return;
-    }
-    const stack = historyStackRef.current;
-    if (stack[stack.length - 1] !== urlStepIndex) {
-      if (stack.length >= 2 && stack[stack.length - 2] === urlStepIndex) {
-        stack.pop();
-      } else {
-        stack.push(urlStepIndex);
-      }
-    }
-    setNotice(null);
-    setStep((prev) => (prev === urlStepIndex ? prev : urlStepIndex));
-  }, []);
+  const { handleUrlStep, navigateStep } = useStepUrlNavigation({
+    step,
+    setStep,
+    totalSteps: WIZARD_STEPS.length,
+    onStepSynced: (_nextStep, isInitial) => {
+      if (!isInitial) setNotice(null);
+    },
+  });
 
   const sameLocation = tripMode === "same";
   const effectiveDropoffIdx = sameLocation ? pickupIdx : oneWayDropoffIdx;
@@ -510,37 +423,16 @@ export function FleetSearchForm() {
     rememberBookingDates(startDate, endDate);
   }, [startDate, endDate]);
 
-  const pushStepUrl = useCallback(
-    (index: number) => {
-      if (typeof window === "undefined") return;
-      const params = new URLSearchParams(window.location.search);
-      params.set("step", String(index + 1));
-      const hash = window.location.hash || "";
-      window.history.pushState(window.history.state, "", `${pathname}?${params.toString()}${hash}`);
-    },
-    [pathname],
-  );
-
   const goTo = useCallback(
     (index: number) => {
       const clamped = Math.max(0, Math.min(index, WIZARD_STEPS.length - 1));
       setNotice(null);
-      if (clamped === step) {
+      const changed = navigateStep(clamped);
+      if (!changed) {
         scrollCardAndFocusHeading();
-        return;
       }
-      const stack = historyStackRef.current;
-      if (clamped < step && stack.length >= 2 && stack[stack.length - 2] === clamped) {
-        stack.pop();
-        setStep(clamped);
-        router.back();
-        return;
-      }
-      stack.push(clamped);
-      setStep(clamped);
-      pushStepUrl(clamped);
     },
-    [WIZARD_STEPS.length, pushStepUrl, router, scrollCardAndFocusHeading, step],
+    [WIZARD_STEPS.length, navigateStep, scrollCardAndFocusHeading],
   );
 
   useEffect(() => {
@@ -710,7 +602,9 @@ export function FleetSearchForm() {
           {step > 0 && (
             <BackButton
               variant="top"
+              theme="light"
               onClick={() => goTo(step - 1)}
+              stepName={WIZARD_STEPS[step - 1]?.label}
               ariaLabel={backAriaLabel}
             />
           )}
@@ -1148,25 +1042,25 @@ function ResultsSkeleton() {
       </p>
       <div className="booking-results__grid">
         {[0, 1, 2].map((i) => (
-          <div key={i} className="overflow-hidden rounded-[20px] border border-ink/10 bg-surface">
-            <div className="relative aspect-[4/3] w-full">
+          <div key={i} className="fleet-card fleet-card--results" aria-hidden="true">
+            <div className="fleet-card__media">
               <div className="skeleton absolute inset-0" />
               <div className="skeleton absolute end-2.5 top-2.5 h-7 w-20 rounded-full" />
             </div>
-            <div className="flex flex-col gap-3 p-3.5">
-              <div className="flex flex-col gap-1.5">
+            <div className="fleet-card__body">
+              <div className="fleet-card__results-lead">
                 <div className="flex items-center gap-2">
                   <div className="skeleton size-[22px] shrink-0 rounded-full" />
                   <div className="skeleton h-5 w-36 rounded-md" />
                 </div>
                 <div className="skeleton h-3.5 w-3/4 rounded-md" />
               </div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="space-y-1">
+              <div className="fleet-card__foot">
+                <div className="fleet-card__pricing">
                   <div className="skeleton h-6 w-24 rounded-md" />
                   <div className="skeleton h-3.5 w-36 rounded-md" />
                 </div>
-                <div className="skeleton h-11 w-full rounded-full min-[430px]:w-28" />
+                <div className="skeleton h-11 w-full rounded-full" />
               </div>
             </div>
           </div>

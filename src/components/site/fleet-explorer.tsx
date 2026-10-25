@@ -24,6 +24,7 @@ import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
 import { fill } from "@/lib/messages";
 import { Reveal, stagger } from "@/components/site/reveal";
 import { Input } from "@/components/ui/input";
+import { StickyPill } from "@/components/ui/sticky-pill";
 import { cn } from "@/lib/utils";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 
@@ -275,78 +276,79 @@ export function FleetExplorer({
 
   return (
     <div>
-      {/* Barre d'outils UNIQUE, collante sous le header : compteur, tri,
-          filtres (avec pastille du nombre actif) et interrupteur
-          liste / grille. Un seul niveau de contrôles avant la flotte. */}
-      <div className="fleet-tools">
-        <p className="fleet-tools__count" aria-live="polite">
-          <strong className="tnum">{filtered.length}</strong> {t.fleet.results}
-        </p>
+      {/* Barre d'outils UNIQUE, collante sous le header via StickyPill : compteur,
+          tri, filtres (avec pastille du nombre actif) et interrupteur liste / grille. */}
+      <StickyPill className="fleet-tools-pill">
+        <div className="fleet-tools">
+          <p className="fleet-tools__count" aria-live="polite">
+            <strong className="tnum">{filtered.length}</strong> {t.fleet.results}
+          </p>
 
-        <div className="fleet-tools__actions">
-          {/* Tri : le <select> natif recouvre le contrôle — un seul geste
-              ouvre le menu système, au clavier comme au doigt. */}
-          <label className="fleet-tools__control">
-            <ArrowUpDown className="fleet-tools__icon" size={15} strokeWidth={2} aria-hidden="true" />
-            <span className="fleet-tools__label">{t.fleet.sort}</span>
-            <span className="fleet-tools__value">{currentSortLabel}</span>
-            <ChevronDown className="fleet-tools__chevron" size={14} strokeWidth={2} aria-hidden="true" />
-            <select
-              className="fleet-tools__select"
-              value={sort}
-              onChange={(e) => setSort(e.target.value)}
-              aria-label={t.fleet.sort}
-            >
-              {SORTS.map((s) => (
-                <option key={s.value} value={s.value}>
-                  {t.fleet[s.labelKey]}
-                </option>
-              ))}
-            </select>
-          </label>
+          <div className="fleet-tools__actions">
+            {/* Tri : le <select> natif recouvre le contrôle — un seul geste
+                ouvre le menu système, au clavier comme au doigt. */}
+            <label className="fleet-tools__control">
+              <ArrowUpDown className="fleet-tools__icon" size={15} strokeWidth={2} aria-hidden="true" />
+              <span className="fleet-tools__label">{t.fleet.sort}</span>
+              <span className="fleet-tools__value">{currentSortLabel}</span>
+              <ChevronDown className="fleet-tools__chevron" size={14} strokeWidth={2} aria-hidden="true" />
+              <select
+                className="fleet-tools__select"
+                value={sort}
+                onChange={(e) => setSort(e.target.value)}
+                aria-label={t.fleet.sort}
+              >
+                {SORTS.map((s) => (
+                  <option key={s.value} value={s.value}>
+                    {t.fleet[s.labelKey]}
+                  </option>
+                ))}
+              </select>
+            </label>
 
-          {/* Filtres : sur mobile seulement (le panneau est toujours visible
-              en desktop), avec la pastille des filtres actifs. */}
-          <button
-            type="button"
-            onClick={() => setShowFilters((v) => !v)}
-            className="fleet-tools__control lg:hidden"
-            aria-expanded={showFilters}
-            aria-controls="arc-fleet-filters"
-            aria-label={t.fleet.filters}
-          >
-            <SlidersHorizontal className="fleet-tools__icon" size={15} strokeWidth={2} aria-hidden="true" />
-            <span className="fleet-tools__label">{t.fleet.filters}</span>
-            {hasFilters && <span className="fleet-tools__badge tnum">{activeChips.length}</span>}
-          </button>
-
-          <div className="fleet-view" role="group" aria-label={t.fleet.viewMode}>
+            {/* Filtres : sur mobile seulement (le panneau est toujours visible
+                en desktop), avec la pastille des filtres actifs. */}
             <button
               type="button"
-              onClick={() => setView("list")}
-              className="fleet-view__btn"
-              aria-pressed={view === "list"}
-              aria-label={t.fleet.viewList}
+              onClick={() => setShowFilters((v) => !v)}
+              className="fleet-tools__control lg:hidden"
+              aria-expanded={showFilters}
+              aria-controls="arc-fleet-filters"
+              aria-label={t.fleet.filters}
             >
-              <List size={16} strokeWidth={2} aria-hidden="true" />
+              <SlidersHorizontal className="fleet-tools__icon" size={15} strokeWidth={2} aria-hidden="true" />
+              <span className="fleet-tools__label">{t.fleet.filters}</span>
+              {hasFilters && <span className="fleet-tools__badge tnum">{activeChips.length}</span>}
             </button>
-            <button
-              type="button"
-              onClick={() => setView("grid")}
-              className="fleet-view__btn"
-              aria-pressed={view === "grid"}
-              aria-label={t.fleet.viewGrid}
-            >
-              <LayoutGrid size={16} strokeWidth={2} aria-hidden="true" />
-            </button>
+
+            <div className="fleet-view" role="group" aria-label={t.fleet.viewMode}>
+              <button
+                type="button"
+                onClick={() => setView("list")}
+                className="fleet-view__btn"
+                aria-pressed={view === "list"}
+                aria-label={t.fleet.viewList}
+              >
+                <List size={16} strokeWidth={2} aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("grid")}
+                className="fleet-view__btn"
+                aria-pressed={view === "grid"}
+                aria-label={t.fleet.viewGrid}
+              >
+                <LayoutGrid size={16} strokeWidth={2} aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      </StickyPill>
 
       {/* Panneau de facettes — sur mobile il s'ouvre à la demande (le
           bouton « Filtres » au-dessus), sur grand écran il est toujours
           là. Aucun champ n'a changé de valeur : seuls les contrôles. */}
-      <div id="arc-fleet-filters" className={cn("arc-fleet__panel", showFilters ? "block" : "hidden lg:block")}>
+      <div id="arc-fleet-filters" className={cn("arc-fleet__panel arc-scroll-anchor", showFilters ? "block" : "hidden lg:block")}>
         <div className="arc-fleet__facets">
           {facets.map((facet) => (
             <Facet

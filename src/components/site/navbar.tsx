@@ -12,6 +12,7 @@ import { LangSwitcher } from "@/components/site/lang-switcher";
 import { fill } from "@/lib/messages";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { useHeaderBottom } from "@/components/site/use-header-bottom";
 import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
@@ -67,6 +68,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const openingFrameRef = useRef<number | null>(null);
   const shinePlayedRef = useRef(false);
   const shineTimerRef = useRef<number | null>(null);
+
+  useHeaderBottom(headerRef);
 
   const NAV_LINKS = useMemo(
     () => [

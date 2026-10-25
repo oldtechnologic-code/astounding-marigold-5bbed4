@@ -33,7 +33,7 @@ export default async function FleetPage() {
           (sa marge haute doublait le vide entre le sous-titre et la
           barre d'outils). Un simple pt-4 donne l'écart visé de 32–40 px. */}
       <div className="bg-background">
-        <div className="mx-auto max-w-7xl px-4 pb-16 pt-4 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+        <div className="mx-auto max-w-7xl px-4 pb-[calc(4rem+env(safe-area-inset-bottom,0px))] pt-4 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
           <FleetExplorer vehicles={vehicles} categories={categories} />
         </div>
       </div>

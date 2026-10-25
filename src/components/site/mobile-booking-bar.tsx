@@ -2,9 +2,11 @@
 
 import { useEffect, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { createPortal } from "react-dom";
+import { usePathname } from "next/navigation";
 import { ArrowRight, Phone } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { stripLocale } from "@/lib/i18n-routing";
 
 const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
@@ -28,6 +30,8 @@ export function MobileBookingBar({
   arrival?: { label: string; whatsappHref: string };
 }) {
   const { t } = useI18n();
+  const pathname = stripLocale(usePathname());
+  const isReservationPage = pathname.startsWith("/reservation");
   const isAirport = Boolean(arrival);
   const callLabel = t.a11y.callAgency;
   const [mounted, setMounted] = useState(false);
@@ -50,10 +54,10 @@ export function MobileBookingBar({
   // Le pied de page réserve la hauteur de la pilule : la classe est posée
   // sur <body> tant que la barre existe (accueil, téléphone uniquement).
   useEffect(() => {
-    if (!mounted) return;
+    if (!mounted || isReservationPage) return;
     document.body.classList.add("arc-has-mobile-bar");
     return () => document.body.classList.remove("arc-has-mobile-bar");
-  }, [mounted]);
+  }, [mounted, isReservationPage]);
 
   // Masquage doux quand le pied de page est visible, réaffichage dès
   // qu'il sort de l'écran — un seul observateur, aucun écouteur de
@@ -193,7 +197,7 @@ export function MobileBookingBar({
     }
   };
 
-  if (!mounted) return null;
+  if (!mounted || isReservationPage) return null;
 
   /* Un seul « Réserver » à l'écran : la pilule s'efface devant le bloc du
      carrousel comme devant le pied de page. `inert` retire ses liens de
