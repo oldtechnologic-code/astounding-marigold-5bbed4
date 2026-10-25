@@ -6581,3 +6581,233 @@ textarea.pro-field {
     animation-direction: reverse;
   }
 }
+
+/* ============================================================
+   ARRIVÉE AÉROPORT — carrousel 4:5 (AirportHomeSection)
+   ============================================================ */
+@keyframes airport-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes airport-ken-burns-a {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes airport-ken-burns-b {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes airport-step-in-a {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes airport-step-in-b {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes airport-card-nudge-ltr {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(-0.75rem, 0, 0);
+  }
+}
+
+@keyframes airport-card-nudge-rtl {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  42% {
+    transform: translate3d(0.75rem, 0, 0);
+  }
+}
+
+.airport-card[data-nudge="true"] {
+  animation: airport-card-nudge-ltr 600ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+}
+
+[dir="rtl"] .airport-card[data-nudge="true"] {
+  animation-name: airport-card-nudge-rtl;
+}
+
+.airport-card__slide {
+  opacity: 0;
+  z-index: 0;
+  transition: none;
+}
+
+.airport-card__slide[data-state="leaving"] {
+  opacity: 1;
+  z-index: 1;
+}
+
+.airport-card__slide[data-state="active"] {
+  opacity: 1;
+  z-index: 2;
+  transition: opacity 400ms ease;
+}
+
+.airport-card__zoom[data-zoom="a"] {
+  animation: airport-ken-burns-a var(--airport-step-ms, 3000ms) linear forwards;
+}
+
+.airport-card__zoom[data-zoom="b"] {
+  animation: airport-ken-burns-b var(--airport-step-ms, 3000ms) linear forwards;
+}
+
+.airport-card[data-paused="true"] .airport-card__zoom,
+.airport-card__slide[data-state="leaving"] .airport-card__zoom {
+  animation-play-state: paused;
+}
+
+.airport-card__scrim {
+  background:
+    linear-gradient(
+      to bottom,
+      hsl(var(--neutral-0) / 0.35) 0%,
+      transparent 25%
+    ),
+    linear-gradient(
+      to top,
+      hsl(var(--neutral-0) / 0.86) 0%,
+      hsl(var(--neutral-0) / 0.66) 24%,
+      hsl(var(--neutral-0) / 0.28) 44%,
+      transparent 58%
+    ),
+    hsl(var(--neutral-0) / 0.11);
+}
+
+.airport-tabs__thumb {
+  transform: translate3d(0, 0, 0);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.airport-tabs[data-active-index="1"] .airport-tabs__thumb {
+  transform: translate3d(100%, 0, 0);
+}
+
+[dir="rtl"] .airport-tabs[data-active-index="1"] .airport-tabs__thumb {
+  transform: translate3d(-100%, 0, 0);
+}
+
+.airport-card__step[data-anim="a"] {
+  animation: airport-step-in-a 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.airport-card__step[data-anim="b"] {
+  animation: airport-step-in-b 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.airport-card__bar-fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+[dir="rtl"] .airport-card__bar-fill {
+  transform-origin: right center;
+}
+
+.airport-card__bar-fill[data-bar-state="done"] {
+  transform: scaleX(1);
+}
+
+.airport-card__bar-fill[data-bar-state="active"] {
+  animation: airport-bar-fill var(--airport-step-ms, 3000ms) linear forwards;
+}
+
+.airport-card[data-paused="true"] .airport-card__bar-fill[data-bar-state="active"] {
+  animation-play-state: paused;
+}
+
+/* Seul CTA de la section : bouton noir arrondi + flèche dorée sur tous les écrans. */
+.airport-home.home-airport .airport-home__action {
+  justify-content: center;
+  margin-block-start: 0;
+}
+
+.airport-home.home-airport .airport-home__action .airport-home__button.btn-primary {
+  background-color: var(--btn-dark-bg);
+  background-image: none;
+  border-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  box-shadow: none;
+}
+
+.airport-home.home-airport
+  .airport-home__action
+  .airport-home__button.btn-primary
+  .airport-home__button-arrow {
+  color: hsl(var(--gold-cta-from));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .airport-home.home-airport
+    .airport-home__action
+    .airport-home__button.btn-primary:hover {
+    background-color: var(--color-ink-hover);
+    border-color: var(--color-ink-hover);
+    color: var(--btn-dark-text);
+  }
+}
+
+.airport-home.home-airport
+  .airport-home__action
+  .airport-home__button.btn-primary:active {
+  background-color: var(--color-ink-hover);
+  border-color: var(--color-ink-hover);
+  color: var(--btn-dark-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .airport-card[data-nudge="true"],
+  .airport-card__zoom[data-zoom="a"],
+  .airport-card__zoom[data-zoom="b"],
+  .airport-card__step[data-anim="a"],
+  .airport-card__step[data-anim="b"] {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .airport-card__slide,
+  .airport-tabs__thumb {
+    transition: none;
+  }
+
+  .airport-card__bar-fill[data-bar-state="active"] {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

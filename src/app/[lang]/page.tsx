@@ -56,6 +56,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* 3b. Arrivée aéroport (le déplacement ne change que l'ordre du récit :
           le contenu, les liens et les styles internes sont inchangés). */}
       <AirportHomeSection
+        locale={locale}
         hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))}
         tilePhotos={{
           "rabat-sale": existsSync(join(process.cwd(), "public", "images", "aeroports", "rabat-sale.webp")),
