@@ -1178,28 +1178,18 @@ section.frise-section {
    ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------
-   7 · SHOWROOM (dark) — visuel très grand, sélecteur dessous
+   7 · SHOWROOM (gris clair --neutral-94) — visuel 3D, contrôles dessous
    ------------------------------------------------------------------ */
+section.showroom[data-surface="warm"] {
+  background-color: hsl(var(--neutral-94));
+}
 .showroom { padding-block: clamp(4rem, 8vw, 6rem); }
-/* La scène n'est plus haute que la roue : sa hauteur est calculée dans
-   showroom.css (carte + contrôles). Rien n'est réservé « au cas où ». */
-/* L'écart titre → scène est porté par le conteneur (scène + commandes) :
-   les boutons verticaux se positionnent par rapport à lui. */
+/* La scène garde sa hauteur calculée dans showroom.css (carte + ombre). */
 .showroom__carousel { margin-block-start: clamp(1.5rem, 4vw, 2.5rem); }
 .showroom__stage { min-block-size: 0; }
 .showroom__details { margin-block-start: 0.75rem; }
-.showroom__intro :is(h1, h2, h3) { color: hsl(var(--neutral-100)); }
-.showroom__intro :is(p, small) { color: hsl(var(--neutral-100) / 0.74); }
-.showroom__price { color: hsl(var(--neutral-100)); }
-.showroom__unit,
-.showroom__spec,
-.showroom__meta { color: hsl(var(--neutral-100) / 0.74); }
-.showroom__selector,
-.showroom__dots { margin-block-start: 1.5rem; }
-.showroom__selector button,
-.showroom__dots button { border-color: hsl(var(--neutral-100) / 0.3); }
 .showroom :is(a, button):focus-visible {
-  outline: 2px solid hsl(var(--neutral-100));
+  outline: 2px solid var(--btn-dark-bg);
   outline-offset: 3px;
 }
 
