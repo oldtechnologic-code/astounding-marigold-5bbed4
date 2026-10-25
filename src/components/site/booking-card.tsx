@@ -4,10 +4,10 @@ import { FleetSearchForm } from "@/components/site/fleet-search";
 import { useI18n } from "@/components/site/i18n-provider";
 
 /**
- * CARTE DE RECHERCHE DU HERO — VERRE SOMBRE EN UN SEUL ÉCRAN.
+ * CARTE DE RECHERCHE DU HERO — SURFACE CLAIRE ET NEUTRE EN UN SEUL ÉCRAN.
  *
  * En-tête minimaliste (« Disponibilité en temps réel » + point vert),
- * recherche directe lieux + dates/heures, bouton or uni pleine largeur
+ * recherche directe lieux + dates/heures, bouton dégradé or pleine largeur
  * et mention d'annulation gratuite dessous.
  */
 export function BookingCard() {
@@ -16,7 +16,7 @@ export function BookingCard() {
     <div
       id="reservation"
       data-booking-card=""
-      className="reservation-widget reservation-widget--glass arc-scroll-anchor"
+      className="reservation-widget reservation-widget--light arc-scroll-anchor"
       role="region"
       aria-label={t.booking.title}
     >
