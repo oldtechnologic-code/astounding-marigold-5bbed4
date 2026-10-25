@@ -805,6 +805,11 @@ export interface Dictionary {
     locationPicker: {
       cities: string[];
       short: string[];
+      popularHeading: string;
+      popularLabels: [string, string, string, string, string];
+      searchPlaceholder: string;
+      clearSearch: string;
+      noResults: string;
     };
     optionLabels: Record<string, string>;
     day: string;
@@ -824,7 +829,9 @@ export interface Dictionary {
       filters: [string, string, string, string];
       date: string;
       time: string;
+      datePlaceholder: string;
       search: string;
+      freeCancellation: string;
       reassurance: [string, string];
       confirmed: string;
       errors: Record<string, string>;
@@ -1983,10 +1990,10 @@ export const fr: Dictionary = {
     staleNotice: "Vos critères ont changé — relancez la recherche pour actualiser la disponibilité.",
     priceForPeriod: "Total pour la période",
     exclOptions: "hors options",
-    oneWayNote: "Lieu de restitution différent : aller simple à confirmer par l'agence.",
+    oneWayNote: "Restitution dans un autre lieu : modalités confirmées avec votre réservation.",
     vehicle: "Véhicule",
-    depart: "Prise en charge",
-    retour: "Restitution",
+    depart: "Départ",
+    retour: "Retour",
     startHour: "Heure de prise en charge",
     endHour: "Heure de restitution",
     returnDate: "Restitution",
@@ -1996,11 +2003,31 @@ export const fr: Dictionary = {
       "Centre-ville de Casablanca",
       "Centre-ville de Rabat",
       "Gare Casa-Voyageurs",
-      "Gare de Rabat",
+      "Gare de Rabat-Ville",
+      "Rabat — Agdal",
     ],
     locationPicker: {
-      cities: ["Casablanca", "Rabat", "Casablanca", "Rabat", "Casablanca", "Rabat"],
-      short: ["Aéroport Mohammed V", "Aéroport de Rabat-Salé", "Centre-ville", "Centre-ville", "Gare Casa-Voyageurs", "Gare de Rabat"],
+      cities: ["Casablanca", "Rabat", "Casablanca", "Rabat", "Casablanca", "Rabat", "Rabat"],
+      short: [
+        "Aéroport Mohammed V",
+        "Aéroport Rabat-Salé",
+        "Centre-ville",
+        "Centre-ville",
+        "Gare Casa-Voyageurs",
+        "Gare Rabat-Ville",
+        "Agdal",
+      ],
+      popularHeading: "Lieux populaires",
+      popularLabels: [
+        "Aéroport Rabat-Salé",
+        "Gare Rabat-Ville",
+        "Centre-ville",
+        "Agdal",
+        "Casablanca",
+      ],
+      searchPlaceholder: "Rechercher un aéroport, une gare, un quartier…",
+      clearSearch: "Effacer la recherche",
+      noResults: "Aucun lieu trouvé",
     },
     optionLabels: {
       gps: "GPS",
@@ -2027,7 +2054,9 @@ export const fr: Dictionary = {
       filters: ["Tous", "Économique", "SUV", "Automatique"],
       date: "Date",
       time: "Heure",
-      search: "Voir les véhicules",
+      datePlaceholder: "Choisir une date",
+      search: "Voir les voitures disponibles",
+      freeCancellation: "Annulation gratuite jusqu’à 24 h",
       reassurance: ["Annulation gratuite jusqu’à 24 h · Assistance 7j/7", "Aucun frais caché · Sans carte de crédit"],
       confirmed: "Période confirmée",
       errors: {
@@ -2042,7 +2071,7 @@ export const fr: Dictionary = {
       },
       tripSwitchLabel: "Type de trajet",
       tripSwitchSame: "Retour au même lieu",
-      tripSwitchOneWay: "Aller simple",
+      tripSwitchOneWay: "Restituer ailleurs",
       swapLocations: "Inverser les lieux de prise en charge et de restitution",
       editDatesLocations: "Modifier mes dates et lieux",
       backToStep: "Retour à l’étape {step} : {title}",
@@ -3248,7 +3277,7 @@ export const ar: Dictionary = {
     staleNotice: "تغيّرت معاييرك — أعد البحث للحصول على توفر محدّث.",
     priceForPeriod: "إجمالي الفترة",
     exclOptions: "بدون خيارات",
-    oneWayNote: "الإعادة في مكان مختلف: رسوم الاتجاه الواحد تحتاج تأكيد الوكالة.",
+    oneWayNote: "الإعادة في مكان مختلف: يتم تأكيد التفاصيل مع حجزك.",
     vehicle: "المركبة",
     depart: "الانطلاق",
     retour: "العودة",
@@ -3261,11 +3290,31 @@ export const ar: Dictionary = {
       "وسط الدار البيضاء",
       "وسط الرباط",
       "محطة القطار كازا-فواياجور",
-      "محطة القطار الرباط",
+      "محطة الرباط-المدينة",
+      "الرباط — أكدال",
     ],
     locationPicker: {
-      cities: ["الدار البيضاء", "الرباط", "الدار البيضاء", "الرباط", "الدار البيضاء", "الرباط"],
-      short: ["مطار محمد الخامس", "مطار الرباط-سلا", "وسط المدينة", "وسط المدينة", "محطة كازا-فواياجور", "محطة الرباط"],
+      cities: ["الدار البيضاء", "الرباط", "الدار البيضاء", "الرباط", "الدار البيضاء", "الرباط", "الرباط"],
+      short: [
+        "مطار محمد الخامس",
+        "مطار الرباط-سلا",
+        "وسط المدينة",
+        "وسط المدينة",
+        "محطة كازا-فواياجور",
+        "محطة الرباط-المدينة",
+        "أكدال",
+      ],
+      popularHeading: "الأماكن الشائعة",
+      popularLabels: [
+        "مطار الرباط-سلا",
+        "محطة الرباط-المدينة",
+        "وسط المدينة",
+        "أكدال",
+        "الدار البيضاء",
+      ],
+      searchPlaceholder: "ابحث عن مطار أو محطة أو حي…",
+      clearSearch: "مسح البحث",
+      noResults: "لم يتم العثور على أي مكان",
     },
     optionLabels: {
       gps: "GPS / ملاحة",
@@ -3292,7 +3341,9 @@ export const ar: Dictionary = {
       filters: ["الكل", "اقتصادية", "دفع رباعي", "أوتوماتيكية"],
       date: "التاريخ",
       time: "الوقت",
-      search: "عرض السيارات",
+      datePlaceholder: "اختر تاريخًا",
+      search: "عرض السيارات المتاحة",
+      freeCancellation: "إلغاء مجاني حتى 24 ساعة",
       reassurance: ["إلغاء مجاني حتى 24 ساعة · مساعدة طوال الأسبوع", "بدون رسوم خفية · بدون بطاقة ائتمان"],
       confirmed: "الفترة مؤكدة",
       errors: {
@@ -3307,7 +3358,7 @@ export const ar: Dictionary = {
       },
       tripSwitchLabel: "نوع الرحلة",
       tripSwitchSame: "العودة إلى نفس المكان",
-      tripSwitchOneWay: "اتجاه واحد",
+      tripSwitchOneWay: "الإعادة في مكان آخر",
       swapLocations: "تبديل مكان الاستلام والإعادة",
       editDatesLocations: "تعديل التواريخ والأماكن",
       backToStep: "الرجوع إلى الخطوة {step}: {title}",
