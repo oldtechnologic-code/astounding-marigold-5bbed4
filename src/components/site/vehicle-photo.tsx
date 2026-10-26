@@ -16,10 +16,12 @@ export interface VehiclePhotoProps {
   alt: string;
   priority?: boolean;
   /**
-   * `"tile"` = « Notre sélection » (photo calée en haut au-dessus du voile + texte).
+   * `"tile"` = « Notre sélection » (zone photo fixe 4:3 en cover + dégradé rattaché à la photo).
    * `"panel"` = « Showroom » 3D (photo centrée verticalement, miniature ~32 px étirée en cover sans filtre CSS blur).
    */
   variant?: "tile" | "panel";
+  /** Point focal CSS (`object-position`) appliqué au cadrage `cover` de la tuile. */
+  objectPosition?: string;
 }
 
 export function VehiclePhoto({
@@ -27,6 +29,7 @@ export function VehiclePhoto({
   alt,
   priority = false,
   variant = "tile",
+  objectPosition,
 }: VehiclePhotoProps) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [measured, setMeasured] = useState<{
@@ -34,6 +37,7 @@ export function VehiclePhoto({
     dims: ImageDimensions;
   } | null>(null);
 
+  const isPanel = variant === "panel";
   const imageUrl = vehicle.imageUrl;
   const hasValidUrl =
     !!imageUrl &&
@@ -42,10 +46,9 @@ export function VehiclePhoto({
       imageUrl.startsWith("data:"));
   const hasPhoto = hasValidUrl && failedSrc !== imageUrl;
   const measuredDims =
-    measured && measured.src === imageUrl ? measured.dims : null;
+    isPanel && measured && measured.src === imageUrl ? measured.dims : null;
   const photoMeta = resolveVehiclePhotoMeta(vehicle, measuredDims);
   const photoSrc = photoMeta.staticImage ?? imageUrl ?? "";
-  const isPanel = variant === "panel";
   const mainSizes = isPanel
     ? buildShowroomPanelSizes(photoMeta.isLandscape, photoMeta.width)
     : buildFleetTileSizes(photoMeta.isLandscape, photoMeta.width);
@@ -54,7 +57,7 @@ export function VehiclePhoto({
 
   const handleImageLoad = useCallback(
     (event: SyntheticEvent<HTMLImageElement>) => {
-      if (!imageUrl || (photoMeta.width && photoMeta.height)) return;
+      if (!isPanel || !imageUrl || (photoMeta.width && photoMeta.height)) return;
       const { naturalWidth, naturalHeight } = event.currentTarget;
       if (naturalWidth > 0 && naturalHeight > 0) {
         setMeasured({
@@ -63,12 +66,41 @@ export function VehiclePhoto({
         });
       }
     },
-    [imageUrl, photoMeta.height, photoMeta.width],
+    [imageUrl, isPanel, photoMeta.height, photoMeta.width],
   );
 
   const handleImageError = useCallback(() => {
     if (imageUrl) setFailedSrc(imageUrl);
   }, [imageUrl]);
+
+  if (!isPanel) {
+    return (
+      <div className="fleet-tile__media">
+        {hasPhoto ? (
+          <Image
+            src={photoSrc}
+            alt={alt}
+            fill
+            sizes={mainSizes}
+            quality={85}
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            unoptimized={isDataUrl}
+            className="fleet-tile__img"
+            style={objectPosition ? { objectPosition } : undefined}
+            onError={handleImageError}
+          />
+        ) : (
+          <VehicleImage
+            vehicle={{ ...vehicle, imageUrl: null }}
+            className="absolute inset-0 h-full w-full"
+          />
+        )}
+        <div className="fleet-tile__shade" aria-hidden="true" />
+      </div>
+    );
+  }
 
   const maxDimsStyle =
     photoMeta.width && photoMeta.height
@@ -81,77 +113,21 @@ export function VehiclePhoto({
   if (hasPhoto && photoMeta.isLandscape) {
     return (
       <>
-        {isPanel ? (
-          <div className="showroom__backdrop" aria-hidden="true">
-            <Image
-              src={photoSrc}
-              alt=""
-              width={16}
-              height={16}
-              quality={20}
-              unoptimized={isDataUrl}
-              loading={priority ? "eager" : "lazy"}
-              decoding="async"
-              draggable={false}
-              className="showroom__backdrop-img"
-            />
-          </div>
-        ) : (
-          <div className="fleet-tile__backdrop" aria-hidden="true">
-            <Image
-              src={photoSrc}
-              alt=""
-              fill
-              sizes="64px"
-              quality={20}
-              loading={priority ? "eager" : "lazy"}
-              decoding="async"
-              className="fleet-tile__backdrop-img object-cover blur-2xl brightness-[0.6] scale-125"
-            />
-          </div>
-        )}
-        <div
-          className={
-            isPanel
-              ? "showroom__media showroom__media--landscape"
-              : "fleet-tile__media fleet-tile__media--landscape"
-          }
-        >
-          <div
-            className={
-              isPanel ? "showroom__photo-box" : "fleet-tile__photo-box"
-            }
-            style={maxDimsStyle}
-          >
-            <Image
-              src={photoSrc}
-              alt={alt}
-              fill
-              sizes={mainSizes}
-              quality={85}
-              priority={priority}
-              loading={priority ? undefined : "lazy"}
-              fetchPriority={priority ? "high" : undefined}
-              draggable={isPanel ? false : undefined}
-              unoptimized={isDataUrl}
-              className={
-                isPanel
-                  ? "showroom__img showroom__img--contain object-contain object-center"
-                  : "fleet-tile__img fleet-tile__img--contain object-contain object-top"
-              }
-              onLoad={handleImageLoad}
-              onError={handleImageError}
-            />
-          </div>
+        <div className="showroom__backdrop" aria-hidden="true">
+          <Image
+            src={photoSrc}
+            alt=""
+            width={16}
+            height={16}
+            quality={20}
+            unoptimized={isDataUrl}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            draggable={false}
+            className="showroom__backdrop-img"
+          />
         </div>
-      </>
-    );
-  }
-
-  return (
-    <div className={isPanel ? "showroom__media" : "fleet-tile__media"}>
-      {hasPhoto ? (
-        isPanel ? (
+        <div className="showroom__media showroom__media--landscape">
           <div className="showroom__photo-box" style={maxDimsStyle}>
             <Image
               src={photoSrc}
@@ -164,12 +140,20 @@ export function VehiclePhoto({
               fetchPriority={priority ? "high" : undefined}
               draggable={false}
               unoptimized={isDataUrl}
-              className="showroom__img"
+              className="showroom__img showroom__img--contain object-contain object-center"
               onLoad={handleImageLoad}
               onError={handleImageError}
             />
           </div>
-        ) : (
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <div className="showroom__media">
+      {hasPhoto ? (
+        <div className="showroom__photo-box" style={maxDimsStyle}>
           <Image
             src={photoSrc}
             alt={alt}
@@ -179,11 +163,13 @@ export function VehiclePhoto({
             priority={priority}
             loading={priority ? undefined : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            className="fleet-tile__img"
+            draggable={false}
+            unoptimized={isDataUrl}
+            className="showroom__img"
             onLoad={handleImageLoad}
             onError={handleImageError}
           />
-        )
+        </div>
       ) : (
         <VehicleImage
           vehicle={{ ...vehicle, imageUrl: null }}

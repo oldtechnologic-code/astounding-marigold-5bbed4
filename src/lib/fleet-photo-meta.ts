@@ -70,13 +70,11 @@ export function resolveVehiclePhotoMeta(
  * - au moins 800 px de largeur utile quand la source l'autorise ;
  * - plafonné à `imageWidth` si la source est plus petite (aucun upscaling).
  */
-export function buildFleetTileSizes(isLandscape: boolean, imageWidth: number | null): string {
+export function buildFleetTileSizes(_isLandscape: boolean, imageWidth: number | null): string {
   if (imageWidth !== null && imageWidth > 0 && imageWidth < 800) {
     return `(max-width: 767px) 82vw, (max-width: 1023px) 45vw, ${imageWidth}px`;
   }
-  return isLandscape
-    ? "(max-width: 767px) 105vw, (max-width: 2500px) 800px, 32vw"
-    : "(max-width: 767px) 135vw, (max-width: 1023px) 80vw, (max-width: 1480px) 800px, 54vw";
+  return "(max-width: 767px) 105vw, (max-width: 1023px) 60vw, (max-width: 2500px) 800px, 32vw";
 }
 
 /**

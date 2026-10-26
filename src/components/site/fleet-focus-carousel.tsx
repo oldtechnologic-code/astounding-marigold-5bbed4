@@ -52,13 +52,15 @@ import type { PublicVehicle } from "@/lib/types";
      (propriétés logiques + sens de lecture).
    ============================================================ */
 
-/* Cadrage d'une photo de flotte — réglages conservés pour les
-   sections voisines (la roue showroom les réutilise). */
+/* Cadrage par véhicule dans la zone photo 4:3 (`object-fit: cover`) de
+   « Notre sélection » : évite de rogner la carrosserie et garde les roues
+   dégagées au-dessus du fondu bas. */
 const OBJECT_POSITION: Record<string, string> = {
-  "hyundai tucson": "38% 58%",
-  "peugeot 308": "34% 55%",
-  "peugeot 208": "62% 55%",
-  "seat ateca": "40% 58%",
+  "hyundai tucson": "50% 55%",
+  "opel corsa": "50% 55%",
+  "peugeot 308": "18% 60%",
+  "peugeot 208": "50% 60%",
+  "seat ateca": "48% 60%",
 };
 
 /** Clé de la table : « Marque Modèle » en minuscules, sans accent ni espace double. */
@@ -71,7 +73,7 @@ function focalKey(brand: string, model: string): string {
     .trim();
 }
 
-const DEFAULT_OBJECT_POSITION = "50% 62%";
+const DEFAULT_OBJECT_POSITION = "50% 58%";
 export function objectPositionFor(vehicle: PublicVehicle): string {
   return OBJECT_POSITION[focalKey(vehicle.brand, vehicle.model)] ?? DEFAULT_OBJECT_POSITION;
 }
@@ -187,10 +189,8 @@ const FleetTile = memo(function FleetTile({
           alt={alt}
           priority={priority}
           variant="tile"
+          objectPosition={objectPositionFor(vehicle)}
         />
-
-        {/* Voile sombre du bas : lisibilité du texte sur n'importe quelle photo. */}
-        <div className="fleet-tile__shade" aria-hidden="true" />
 
         <div className="fleet-tile__body">
           <p className="fleet-tile__cat" lang={labels.lang}>
