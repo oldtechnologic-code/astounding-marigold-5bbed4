@@ -22,8 +22,20 @@ export function BookingStepUrlSync({
 }) {
   const searchParams = useSearchParams();
   const rawStep = searchParams.get("step");
+  /**
+   * Dernière valeur d'URL DÉJÀ TRAITÉE. L'effet se relance à chaque rendu
+   * (l'identité de `onUrlStep` change), or `router.push` n'a pas encore
+   * commité la nouvelle URL à ce moment-là : rejouer l'ancienne valeur
+   * `?step=2` était interprété comme un retour arrière et ramenait le
+   * formulaire à l'étape précédente, avec un second défilement en sens
+   * inverse (aller-retour visible = « secousse » à chaque changement
+   * d'étape). On ne traite donc qu'une valeur réellement nouvelle.
+   */
+  const lastRawRef = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
+    if (lastRawRef.current === rawStep) return;
+    lastRawRef.current = rawStep;
     const parsed = parseStepParam(rawStep, totalSteps);
     onUrlStep(parsed ?? 0, parsed !== null);
   }, [rawStep, totalSteps, onUrlStep]);
@@ -31,7 +43,9 @@ export function BookingStepUrlSync({
   useEffect(() => {
     const onPopState = () => {
       const sp = new URLSearchParams(window.location.search);
-      const parsed = parseStepParam(sp.get("step"), totalSteps);
+      const raw = sp.get("step");
+      lastRawRef.current = raw;
+      const parsed = parseStepParam(raw, totalSteps);
       onUrlStep(parsed ?? 0, parsed !== null);
     };
     window.addEventListener("popstate", onPopState);

@@ -308,6 +308,19 @@ export function BookingForm({
   const [stepDir, setStepDir] = useState<"forward" | "back">("forward");
   const [maxVisited, setMaxVisited] = useState(0);
   const prevStepRef = useRef(0);
+  /**
+   * Horodatage de la dernière activation du bouton principal, et garde
+   * anti-double activation. Le bouton principal garde le MÊME nœud DOM
+   * quand on passe de l'étape 2 à l'étape 3 : il ne devient « Confirmer »
+   * (`type="submit"`) qu'après le rendu suivant (~130 à 650 ms, le temps
+   * que `router.push` commite l'URL). Un second appui dans cette fenêtre
+   * (double tap mobile, délai de tap de 300 ms) soumettait donc la fiche
+   * « Vos coordonnées » à peine affichée : `handleSubmit` marquait alors
+   * tous les champs comme touchés et toutes les erreurs apparaissaient
+   * dès l'arrivée sur l'étape, avant toute saisie.
+   */
+  const lastCtaAtRef = useRef(0);
+  const CTA_SETTLE_MS = 500;
 
   const focusAndScrollCurrentStep = useCallback((targetStep: number) => {
     requestAnimationFrame(() => {
@@ -541,6 +554,9 @@ export function BookingForm({
   };
 
   const goNext = () => {
+    const now = Date.now();
+    if (now - lastCtaAtRef.current < CTA_SETTLE_MS) return;
+    lastCtaAtRef.current = now;
     const fields = STEP_FIELDS[step] ?? [];
     setTouched((prev) => {
       const next = { ...prev };
@@ -567,6 +583,10 @@ export function BookingForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Même garde : une activation survenue pendant la transition d'étape
+    // n'est pas une confirmation de la part du visiteur.
+    if (Date.now() - lastCtaAtRef.current < CTA_SETTLE_MS) return;
+    lastCtaAtRef.current = Date.now();
     if (step < WIZARD_STEPS.length - 1) {
       goNext();
       return;
