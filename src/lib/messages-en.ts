@@ -96,6 +96,10 @@ export const en: Dictionary = {
       title1: "RENT WITH EASE.",
       title2: "DRIVE WORRY-FREE.",
     },
+    scrollCue: {
+      label: "Discover",
+      ariaLabel: "Discover — scroll to next section",
+    },
     slides: [
       {
         eyebrow: "Car rental · Rabat-Salé",

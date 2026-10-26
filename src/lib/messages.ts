@@ -125,6 +125,10 @@ export interface Dictionary {
       title1: string;
       title2: string;
     };
+    scrollCue: {
+      label: string;
+      ariaLabel: string;
+    };
     /**
      * LES DEUX SCÈNES DU HÉROS — chaque photographie a SON texte.
      * Elles s'affichent exactement le même temps et se croisent en
@@ -1241,6 +1245,10 @@ export const fr: Dictionary = {
     rentalSlide: {
       title1: "LOUEZ SIMPLEMENT.",
       title2: "CONDUISEZ SEREINEMENT.",
+    },
+    scrollCue: {
+      label: "Découvrir",
+      ariaLabel: "Découvrir — défiler vers la section suivante",
     },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
@@ -2551,6 +2559,10 @@ export const ar: Dictionary = {
     rentalSlide: {
       title1: "استأجر بسهولة.",
       title2: "قُد براحة بال.",
+    },
+    scrollCue: {
+      label: "اكتشف",
+      ariaLabel: "اكتشف — التمرير إلى القسم التالي",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — رحلة عائلية على الساحل بسيارة حمراء.
