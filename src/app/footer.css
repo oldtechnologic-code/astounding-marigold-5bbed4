@@ -232,8 +232,10 @@
 
 /* Le pied de page s'ajoute à l'espace de la barre fixe sur mobile. */
 @media (max-width: 639px) {
+  /* Même dégagement que la barre (jeton `--mbp-clearance`, premium.css) :
+     une seule source de vérité pour la hauteur de la pilule. */
   body.arc-has-mobile-bar .arcf {
-    padding-block-end: calc(24px + env(safe-area-inset-bottom, 0px) + 62px + 16px);
+    padding-block-end: calc(var(--mbp-clearance, 76px) + 1.5rem);
   }
 }
 
