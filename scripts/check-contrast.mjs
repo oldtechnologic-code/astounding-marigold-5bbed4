@@ -15,27 +15,31 @@
  */
 
 const TOKENS = {
-  // Marque — rouge unique (#E01E2D) + teinte légère + variante petit texte
-  red: "#E01E2D",
-  "red-deep": "#B5121F",
-  "red-lift": "#E01E2D",
-  "red-photo": "#E01E2D",
-  "red-true": "#E01E2D",
-  "red-soft": "#fcecee", // rgba(224, 30, 45, 0.08) composé sur #ffffff
+  // Marque — système de tokens unique (globals.css `:root`)
+  "brand-fill": "#D7262E",
+  "brand-fill-hover": "#B81E26",
+  "brand-fill-active": "#9E1920",
+  "brand-on-fill": "#FFFFFF",
+  "brand-text-on-dark": "#FF5C57",
+  "brand-text-on-light": "#C21F2A",
+  "brand-deep": "#9E1920",
+  "brand-soft": "rgba(215,38,46,.14)",
+  "brand-ring-light": "#D7262E",
+  "brand-ring-dark": "#FF5C57",
 
-  // Signature fine — alias de --brand-red
-  brand: "#E01E2D",
-  "brand-night": "#E01E2D",
+  // Alias sémantiques alignés sur globals.css
+  red: "#D7262E",
+  "red-deep": "#C21F2A",
+  "red-lift": "#FF5C57",
+  "red-photo": "#D7262E",
+  "red-true": "#D7262E",
+  "red-soft": "rgba(215,38,46,.14)",
+  brand: "#D7262E",
+  "brand-night": "#FF5C57",
+  "brand-red": "#D7262E",
+  "brand-red-soft": "rgba(215,38,46,.14)",
+  "brand-red-strong": "#C21F2A",
 
-  // Jetons de marque (globals.css `:root`) :
-  "brand-red": "#E01E2D",
-  "brand-red-soft": "#fcecee",
-  "brand-red-strong": "#B5121F",
-  gold: "#C9A44C",
-
-  // Or du CTA principal (--gold-cta-to : 40 54% 48%) et puces de la
-  // section sombre « Trouvez votre voiture » (blanc 8 % composé sur encre).
-  "gold-cta-to": "#b88a36",
   "white-60": "#9d9d9d", // blanc 60 % composé sur encre (#0A0A0A)
   // Pastille « Disponible dès aujourd'hui » : vert hsl(142 70% 28%) sur
   // hsl(142 60% 40% / 0.12) composé sur la carte blanche (#FFFFFF).
@@ -44,15 +48,13 @@ const TOKENS = {
   // Badge d'avis du héros : --surface-graphite composé à 71 % sur le pixel
   // le plus clair possible de la photo (blanc pur) — pire cas mesuré.
   "review-badge-worst": "#565659",
-  // Blanc 78 % et 72 % composés sur la pastille ci-dessus.
   "review-muted": "#dadada",
   "review-scale": "#d0d0d1",
   "dark-chip": "#1d1d1d",
-
-  // Or champagne — décor (gold) et les deux seules valeurs qui écrivent
-  "gold-deep": "#7a5e1e",
-  "gold-lift": "#e7cf9e",
-  "gold-soft": "#f7f1e0",
+  // Slide 1 Hero SUV rouge — voile haut sombre teinté par la carrosserie
+  "hero-red-suv-scrim": "#1C080A",
+  "hero-pill-dark": "#0A0A0C",
+  "email-dark-bg": "#0D0D11",
 
   // Fonds clairs — un seul registre
   background: "#ffffff",
@@ -94,49 +96,31 @@ const TOKENS = {
   border: "#e5e5e5",
   "border-strong": "#cbd5e1",
 
-  // États
+  // États (danger séparé en teinte + valeur du rouge de marque)
   ok: "#1f7449",
   "ok-bg": "#e8f2ec",
   amber: "#8a6012",
   "amber-bg": "#f7efdd",
-  danger: "#b3121f",
-  "danger-bg": "#f7e9e7",
+  danger: "#9A2E00",
+  "danger-bg": "#FEF4EE",
   info: "#33556b",
   "info-bg": "#ebf1f5",
   violet: "#54508a",
   "violet-bg": "#efeff6",
   white: "#ffffff",
   // Tuiles photographiques du carrousel « Notre sélection » (fleet-focus.css) :
-  // voile --surface-dark 75 % au pied, ≥ 62 % à la hauteur du texte. Le pire
-  // cas est une photo BLANCHE : le voile composé se lit alors comme
-  // rgba(16,16,20,.62) sur #ffffff. Le texte de tuile est posé dessus.
   "tile-scrim": "rgba(16,16,20,.62)",
   "tile-scrim-foot": "rgba(16,16,20,.70)",
   "tile-text-soft": "rgba(255,255,255,.92)",
 
-  // Lime de l'indicateur d'étapes (globals.css `:root`) — réservé aux
-  // icônes (numéro actif et coche) des pastilles « Lieux / Dates /
-  // Vos infos » de la page de réservation, posées dans des cercles
-  // pleins noirs (`ink` #0A0A0A).
   "accent-lime": "#D4FF00",
-  "step-idle-edge": "#cccccc", // rgba(0,0,0,0.2) posé sur blanc — décoratif, non testé
+  "step-idle-edge": "#cccccc",
 
   // Système de boutons unifié (buttons.css `:root`)
-  "btn-gold-from": "#D9B35F",
-  "btn-gold-to": "#BC9038",
-  "btn-gold-from-hover": "#DFBF78", // +6 % clarté HSL
-  "btn-gold-to-hover": "#C99F4A",   // +6 % clarté HSL
-  "btn-gold-from-active": "#D3A746",// -6 % clarté HSL
-  "btn-gold-to-active": "#A47E31",  // -6 % clarté HSL
-  "btn-gold-text": "#0A0A0A",
   "btn-dark-bg": "#0A0A0A",
-  "btn-dark-bg-hover": "#1E1E1E",   // noir +8 % clarté HSL (et blanc 8 % sur #0A0A0A)
+  "btn-dark-bg-hover": "#1E1E1E",
   "btn-dark-text": "#ffffff",
-  // Pastille de durée des étapes : noir 70 % composé sur #f5f5f5 → #505050.
   "step-duration-ink": "#505050",
-  // Pastilles de caractéristiques : gris #F0F0F0 au repos, encre pleine
-  // quand la pastille est retenue. Le texte au repos est de l'encre 70 %
-  // composée sur ce gris → #4F4F4F.
   "chip-bg": "#F0F0F0",
   "chip-ink": "#4F4F4F",
   "chip-active-bg": "#0A0A0A",
@@ -145,24 +129,29 @@ const TOKENS = {
 
 /** paires [texte, fond, seuil, usage] */
 const PAIRS = [
-  // Accent rouge unique (--brand-red / --brand-red-strong / --brand-red-soft)
-  ["white", "red", 4.5, "bouton / carte CTA : blanc sur --brand-red (#E01E2D)"],
-  ["red", "background", 4.5, "lien / titre / prix : --brand-red (#E01E2D) sur blanc (#ffffff)"],
-  ["brand-red-strong", "surface-muted", 4.5, "petit texte / lien (< 18 px) : --brand-red-strong (#B5121F) sur gris clair (#f5f5f5)"],
-  ["brand-red-strong", "red-soft", 4.5, "pastille / badge (< 18 px) : --brand-red-strong (#B5121F) sur --brand-red-soft"],
-  ["red-deep", "background", 4.5, "survol de lien / variante forte : --brand-red-strong sur blanc"],
-  ["red-lift", "ink", 3, "accent rouge (--brand-red) sur encre (sections sombres / grands titres)"],
-  ["red-lift", "charcoal", 3, "accent rouge (--brand-red) sur carte d'encre"],
-  ["red-photo", "ink", 3, "titres du hero / signature sur photo / encre (--brand-red)"],
-  ["red-photo", "charcoal", 3, "signature Ahmed Red Cars sur carton d'encre (--brand-red)"],
-
-  // Touches de signature fine (réintroduction du rouge, sans surface)
-  ["brand", "background", 4.5, "mot « Red » / prix d'appel « 300 MAD » : texte sur blanc"],
-  ["brand", "surface-muted", 3, "pastille active du carrousel flotte sur fond clair"],
-  ["brand-night", "ink", 3, "filet de marque sous l'en-tête (élément d'interface) sur encre"],
-  ["brand-night", "charcoal", 3, "eyebrow nuit (bannière « La flotte ») sur carte d'encre"],
-  // L'anneau de focus des boutons noirs (`--color-brand`) se lit sur la
-  // page claire qui les entoure : même paire que le prix d'appel ci-dessus.
+  // Jetons de marque --brand-* (theme-red)
+  ["brand-on-fill", "brand-fill", 4.5, "CTA primaire : texte/icône blanc (#FFFFFF) sur --brand-fill (#D7262E)"],
+  ["brand-on-fill", "brand-fill-hover", 4.5, "CTA primaire survol : blanc (#FFFFFF) sur --brand-fill-hover (#B81E26)"],
+  ["brand-on-fill", "brand-fill-active", 4.5, "CTA primaire actif : blanc (#FFFFFF) sur --brand-fill-active (#9E1920)"],
+  ["brand-fill", "background", 3, "composant UI --brand-fill (#D7262E) sur carte blanche (#FFFFFF)"],
+  ["brand-fill", "surface-muted", 3, "composant UI --brand-fill (#D7262E) sur surface claire (#F5F5F5)"],
+  ["brand-fill", "ink", 3, "pilule / barre de progression --brand-fill (#D7262E) sur encre (#0A0A0A)"],
+  ["brand-fill", "charcoal", 3, "pilule / puce --brand-fill (#D7262E) sur carte sombre (#1A1A1F)"],
+  ["brand-text-on-dark", "ink", 4.5, "texte/icône --brand-text-on-dark (#FF5C57) sur encre (#0A0A0A)"],
+  ["brand-text-on-dark", "graphite", 4.5, "texte/icône --brand-text-on-dark (#FF5C57) sur graphite (#101014)"],
+  ["brand-text-on-dark", "charcoal", 4.5, "texte/icône --brand-text-on-dark (#FF5C57) sur carte sombre (#1A1A1F)"],
+  ["brand-text-on-dark", "hero-pill-dark", 4.5, "prix « 300 » Hero (#FF5C57) sur pastille sombre (#0A0A0C)"],
+  ["brand-text-on-dark", "hero-red-suv-scrim", 4.5, "mot accentué Hero Slide 1 SUV rouge (#FF5C57) sur voile sombre (#1C080A)"],
+  ["brand-text-on-dark", "email-dark-bg", 4.5, "texte rouge email transactionnel (#FF5C57) sur fond sombre (#0D0D11)"],
+  ["brand-text-on-light", "background", 4.5, "liens / icônes / chiffres --brand-text-on-light (#C21F2A) sur blanc (#FFFFFF)"],
+  ["brand-text-on-light", "surface-muted", 4.5, "petit texte --brand-text-on-light (#C21F2A) sur gris clair (#F5F5F5)"],
+  ["brand-text-on-light", "surface-warm-neutral", 4.5, "texte --brand-text-on-light (#C21F2A) sur warm neutre"],
+  ["brand-text-on-light", "surface-warm-cream", 4.5, "texte --brand-text-on-light (#C21F2A) sur warm crème"],
+  ["brand-text-on-light", "brand-soft", 4.5, "texte --brand-text-on-light (#C21F2A) sur fond teinté --brand-soft"],
+  ["brand-deep", "background", 4.5, "texte appuyé --brand-deep (#9E1920) sur blanc (#FFFFFF)"],
+  ["brand-deep", "brand-soft", 4.5, "badge accent : --brand-deep (#9E1920) sur --brand-soft"],
+  ["brand-ring-light", "background", 3, "contour de focus --brand-ring sur fond clair"],
+  ["brand-ring-dark", "ink", 3, "contour de focus --brand-ring sur fond sombre"],
 
   // Jetons de cohérence — texte fort / courant (clair et sombre)
   ["text-strong", "background", 4.5, "titres de section (--text-strong) sur blanc"],
@@ -172,8 +161,6 @@ const PAIRS = [
   ["text-strong-on-dark", "ink", 4.5, "titres blancs sur encre"],
   ["text-body-on-dark", "ink", 4.5, "courant #e5e5e5 sur encre"],
   ["text-body-on-dark", "charcoal", 4.5, "courant #e5e5e5 sur carte d'encre"],
-  ["brand-red", "background", 4.5, "rouge de marque (--brand-red) sur blanc"],
-  ["gold", "ink", 3, "or champagne (--gold) sur encre — élément d'interface"],
 
   // Encre sur clair
   ["foreground", "background", 4.5, "texte principal sur fond de page"],
@@ -183,14 +170,7 @@ const PAIRS = [
   ["foreground-faint", "surface-muted", 4.5, "mention sur pastille"],
   ["foreground", "warm-white", 4.5, "texte sur encart gris"],
 
-  // ------------------------------------------------------------------
-  // SURFACE « WARM » — les deux variantes (neutral / crème) doivent tenir
-  // AA pour le texte secondaire ET le texte courant. Le rouge de marque
-  // pur (#E01E2D) tombe à 4,38:1 sur la variante neutre : sur une surface
-  // warm, le petit texte rouge passe par --brand-red-strong (6,27:1).
-  // Le filet --surface-warm-border (1,25:1 sur le blanc de carte, 1,14:1
-  // / 1,17:1 sur les fonds) est DÉCORATIF : c'est l'ombre qui porte la
-  // distinction de la carte, il n'est donc pas soumis au seuil 3:1.
+  // Surface « warm »
   ["text-muted-on-light", "surface-warm-neutral", 4.5, "texte secondaire (text-muted) sur warm neutre"],
   ["text-muted-on-light", "surface-warm-cream", 4.5, "texte secondaire (text-muted) sur warm crème"],
   ["foreground-soft", "surface-warm-neutral", 4.5, "sous-titre sur warm neutre"],
@@ -213,103 +193,49 @@ const PAIRS = [
   ["on-night-soft", "graphite", 4.5, "texte secondaire sur graphite (cartes Process, monogramme)"],
   ["white", "ink", 4.5, "blanc sur encre"],
 
-  // Tuiles du carrousel « Notre sélection » — texte sur photo voilée.
-  // Seuils tenus même sur la photo la plus claire possible (blanc pur).
+  // Tuiles du carrousel « Notre sélection »
   ["white", "tile-scrim", 4.5, "nom / prix de la tuile — blanc sur voile 62 %"],
   ["white", "tile-scrim-foot", 4.5, "nom / prix de la tuile — blanc sur voile 70 %"],
   ["tile-text-soft", "tile-scrim", 4.5, "catégorie / caractéristiques — blanc 92 % sur voile 62 %"],
 
-  // États
+  // États & pastilles d'état
   ["ok", "background", 4.5, "statut disponible"],
   ["amber", "background", 4.5, "caution / avertissement"],
-  ["danger", "background", 4.5, "erreur de saisie"],
-  ["white", "red-deep", 4.5, "bouton au survol"],
-
-  // Pastilles d'état (texte sur sa propre teinte de fond)
+  ["danger", "background", 4.5, "erreur de saisie (--danger #9A2E00 distinct du rouge de marque)"],
   ["ok", "ok-bg", 4.5, "badge disponible"],
   ["amber", "amber-bg", 4.5, "encart caution"],
-  ["danger", "danger-bg", 4.5, "encart erreur"],
+  ["danger", "danger-bg", 4.5, "encart erreur (--danger sur --danger-bg)"],
   ["info", "info-bg", 4.5, "badge info / en location"],
   ["violet", "violet-bg", 4.5, "badge réservé"],
-  ["red-deep", "red-soft", 4.5, "badge accent"],
-
-  // Or champagne — les deux seules valeurs d'or autorisées à porter du texte
-  ["gold-deep", "background", 4.5, "texte/étiquette or sur blanc"],
-  ["gold-deep", "gold-soft", 4.5, "texte or sur encart champagne"],
-  ["gold-lift", "ink", 4.5, "accent or sur encre"],
-  ["gold-lift", "charcoal", 4.5, "accent or sur carte d'encre"],
-  // Preuve sociale (chiffre « 50+ » de la section atouts) : l'or du CTA
-  // employé comme TEXTE sur l'encre de la section.
-  ["btn-gold-from", "ink", 4.5, "chiffre de preuve sociale — or du CTA (#D9B35F) sur l'encre (#0A0A0A)"],
   ["text-muted-on-dark", "ink", 4.5, "libellé de preuve sociale — blanc 70 % sur l'encre"],
 
-  // ------------------------------------------------------------------
-  // Indicateur d'étapes de la page de réservation (globals.css) : l'étape
-  // active est lime avec texte noir, les terminées gardent le cercle noir
-  // et la coche lime ; le filet des étapes parcourues est noir.
-  ["ink", "accent-lime", 4.5, "stepper : numéro noir sur pastille active lime"],
-  ["accent-lime", "ink", 4.5, "stepper : coche lime sur pastille terminée noire"],
-  ["ink", "background", 3, "stepper : filet des étapes parcourues sur bandeau blanc"],
+  // Stepper réservation
+  ["brand-on-fill", "brand-fill", 4.5, "stepper : numéro/coche blanc sur pastille active/terminée --brand-fill"],
+  ["brand-fill", "background", 3, "stepper : filet des étapes parcourues (--brand-fill) sur bandeau blanc"],
   ["ink", "background", 4.5, "stepper : libellé de l'étape active (encre, gras) sur blanc"],
   ["text-muted-on-light", "background", 4.5, "stepper : numéro / libellé des étapes à venir sur blanc"],
   ["on-night-soft", "ink", 4.5, "stepper (fond sombre) : numéro / libellé des étapes à venir sur encre"],
 
-  // ------------------------------------------------------------------
-  // Boutons (lot B) — variante PRINCIPALE : encre pleine + texte blanc,
-  // et son inverse sur fond sombre (barre du bas, hero) : fond blanc,
-  // texte encre. Les deux états de survol sont vérifiés aussi.
-  ["white", "ink", 4.5, "bouton principal — texte blanc sur #0A0A0A"],
-  ["white", "ink-hover", 4.5, "bouton principal au survol — blanc sur #262626"],
-  ["ink", "white", 4.5, "bouton principal sur fond sombre — encre sur blanc"],
-  ["ink", "white-hover", 4.5, "bouton principal sur fond sombre au survol — encre sur #ececec"],
-
-  // Variante SECONDAIRE : pilule blanche, texte encre, filet navy 14 %
-  // (décoratif, non testé au seuil 3:1 : c'est l'ombre + le texte qui
-  // portent le bouton). Le survol reste sur un gris très clair.
-  ["text-strong", "background", 4.5, "bouton secondaire — texte encre sur pilule blanche"],
+  // Boutons secondaires & tertiaires
+  ["btn-dark-text", "btn-dark-bg", 4.5, "bouton secondaire sur blanc & sur noir — #fff sur #0A0A0A"],
+  ["btn-dark-text", "btn-dark-bg-hover", 4.5, "bouton secondaire hover — #fff sur #1E1E1E"],
+  ["text-strong", "background", 4.5, "bouton secondaire / lien — texte encre sur blanc"],
   ["text-strong", "surface-muted", 4.5, "bouton secondaire au survol — encre sur #f5f5f5"],
-
-  // Variante LIEN (sans fond) : encre sur blanc.
-  ["text-strong", "background", 4.5, "bouton lien — texte encre sur page blanche"],
-
-  // BARRE FIXE DU BAS (mobile-booking-bar) : pilule sombre + CTA doré.
   ["white", "ink", 4.5, "barre du bas — « Appeler » / « WhatsApp » (blanc sur encre)"],
   ["on-night-soft", "ink", 4.5, "barre du bas — prix / libellés secondaires sur encre"],
 
-  // SYSTÈME DE BOUTONS UNIFIÉ (buttons.css) : tous les états actifs AA
-  ["btn-gold-text", "btn-gold-from", 4.5, "bouton primaire — #0A0A0A sur haut du dégradé #D9B35F"],
-  ["btn-gold-text", "btn-gold-to", 4.5, "bouton primaire — #0A0A0A sur bas du dégradé #BC9038"],
-  ["btn-gold-text", "btn-gold-from-hover", 4.5, "bouton primaire hover (+6 %) — #0A0A0A sur #DFBF78"],
-  ["btn-gold-text", "btn-gold-to-hover", 4.5, "bouton primaire hover (+6 %) — #0A0A0A sur #C99F4A"],
-  ["btn-gold-text", "btn-gold-from-active", 4.5, "bouton primaire active (−6 %) — #0A0A0A sur #D3A746"],
-  ["btn-gold-text", "btn-gold-to-active", 4.5, "bouton primaire active (−6 %) — #0A0A0A sur #A47E31"],
-  ["btn-dark-text", "btn-dark-bg", 4.5, "bouton secondaire sur blanc & sur noir — #fff sur #0A0A0A"],
-  ["btn-dark-text", "btn-dark-bg-hover", 4.5, "bouton secondaire hover (+8 % / blanc 8 %) — #fff sur #1E1E1E"],
-  // ÉTIQUETTE DE DURÉE des étapes (pastille gris clair, principe Virtuo n° 3) :
-  // noir 70 % composé sur --color-surface-muted (#f5f5f5) → #505050.
+  // Pastilles de caractéristiques & avis
   ["step-duration-ink", "surface-muted", 4.5, "pastille de durée — noir 70 % sur gris clair"],
-  // PASTILLES DE CARACTÉRISTIQUES (facettes de la flotte, configurateur,
-  // groupes de choix de la réservation) : gris #F0F0F0 au repos, encre
-  // pleine + texte blanc quand la pastille est retenue.
   ["chip-ink", "chip-bg", 4.5, "pastille de caractéristique au repos — encre 70 % sur #F0F0F0"],
   ["chip-active-ink", "chip-active-bg", 4.5, "pastille de caractéristique retenue — blanc sur encre"],
   ["white-60", "ink", 4.5, "légende de l'indicateur d'étape — blanc composé 8 % sur encre"],
   ["white", "dark-chip", 4.5, "pastille non retenue de la section sombre — blanc sur blanc 8 %"],
-  ["ink", "gold-cta-to", 4.5, "pastille retenue de la section sombre — encre sur or du CTA"],
-  ["vdm-ok-text", "vdm-ok-bg", 4.5, "pastille « disponible » de la Voiture du mois — vert 142 70% 28% sur vert 142 60% 40% / 12 %"],
+  ["vdm-ok-text", "vdm-ok-bg", 4.5, "pastille « disponible » de la Voiture du mois"],
   ["white", "charcoal", 4.5, "sélecteur segmenté Voiture du mois (actif) — texte clair sur --surface-dark"],
   ["foreground", "white", 4.5, "sélecteur segmenté Voiture du mois (inactif) — texte foncé sur fond blanc"],
-  // BADGES D'AVIS DU HÉROS : fond translucide composé sur le pixel le plus
-  // clair possible de la photo (blanc pur) — pire cas mesuré.
   ["white", "review-badge-worst", 4.5, "badge d'avis du héros — nom et note blancs sur fond translucide"],
-  ["review-muted", "review-badge-worst", 4.5, "badge d'avis du héros — volume d'avis (blanc 78 %) sur le même fond"],
-  ["review-scale", "review-badge-worst", 4.5, "badge d'avis du héros — barème « /5 » (blanc 72 %) sur le même fond"],
-
-  // `gold` pur (#C9A44C, 2,36:1 sur blanc) n'est JAMAIS testé ici : il ne
-  // porte ni texte ni état. Il n'apparaît que comme liseré de SURVOL, en
-  // complément d'une bordure neutre qui, elle, identifie déjà le composant
-  // (WCAG 1.4.11 ne s'applique donc pas). Toute information écrite en or
-  // doit passer par `gold-deep` ou `gold-lift`.
+  ["review-muted", "review-badge-worst", 4.5, "badge d'avis du héros — volume d'avis (blanc 78 %)"],
+  ["review-scale", "review-badge-worst", 4.5, "badge d'avis du héros — barème « /5 » (blanc 72 %)"],
 ];
 
 function channel(v) {

@@ -13,26 +13,26 @@ export type TestimonialSlide = {
   avatarColor?: string;
 };
 
-const AVATAR_COLORS = ["hsl(74.5 40.7% 52.4%)", "hsl(34.8 46.3% 54.7%)", "hsl(39.4 39.7% 52.5%)"] as const; // --avatar-olive / --avatar-tan
+const AVATAR_COLORS = ["hsl(var(--avatar-olive))", "var(--brand-fill)", "var(--brand-deep)"] as const;
 
 export const DEFAULT_TESTIMONIALS: TestimonialSlide[] = [
   {
     quote: "They shipped in a week what our last vendor quoted for a quarter. I keep re-reading the invoice.",
     name: "Noor Haddad",
     role: "HEAD OF PRODUCT",
-    avatarColor: "hsl(74.5 40.7% 52.4%)",
+    avatarColor: "hsl(var(--avatar-olive))",
   },
   {
     quote: "It survived our worst launch day without a single rollback. That is the whole review.",
     name: "Tomas Iriarte",
     role: "STAFF ENGINEER",
-    avatarColor: "hsl(34.8 46.3% 54.7%)",
+    avatarColor: "var(--brand-fill)",
   },
   {
     quote: "We stopped arguing about the design system and started using it.",
     name: "Priya Raman",
     role: "DESIGN LEAD",
-    avatarColor: "hsl(39.4 39.7% 52.5%)",
+    avatarColor: "var(--brand-deep)",
   },
 ];
 

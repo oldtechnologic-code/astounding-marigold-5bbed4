@@ -840,8 +840,8 @@ export function BookingForm({
               >
                 {t.bookingForm.stepDates}
               </h3>
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/30 bg-gold-soft/60 px-2.5 py-0.5 text-xs font-medium text-ink">
-                <span className="h-1.5 w-1.5 rounded-full bg-gold" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-fill/25 bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-deep">
+                <span className="h-1.5 w-1.5 rounded-full bg-brand-fill" />
                 {t.bookingForm.liveAvailability}
               </span>
             </div>
@@ -925,9 +925,9 @@ export function BookingForm({
                 </div>
               </div>
 
-              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-gold/50 sm:p-4 lg:p-5">
+              <div className="rounded-xl border border-border/70 bg-surface-muted/20 p-3.5 transition-colors duration-200 focus-within:border-brand-fill/50 sm:p-4 lg:p-5">
                 <div className="mb-2.5 flex items-center gap-2">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold-soft text-xs font-medium text-ink ring-1 ring-gold/30">
+                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-brand-soft text-xs font-medium text-brand-deep ring-1 ring-brand-fill/25">
                     2
                   </span>
                   <p className="text-xs font-medium uppercase tracking-[0.12em] text-foreground">

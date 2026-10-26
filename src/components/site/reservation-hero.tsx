@@ -43,7 +43,7 @@ export function ReservationHero({ vehicle }: { vehicle: PublicVehicle }) {
           ariaLabel={`${t.common.back} — ${displayName}`}
         />
         <p className="mb-2.5 inline-flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--title-on-dark)]">
-          <span className="h-px w-7 shrink-0 bg-gold/60" aria-hidden="true" />
+          <span className="h-px w-7 shrink-0 bg-brand-text-on-dark/70" aria-hidden="true" />
           {t.booking.eyebrow}
         </p>
         <h1 className="font-display text-page-title font-semibold tracking-display text-balance text-white">

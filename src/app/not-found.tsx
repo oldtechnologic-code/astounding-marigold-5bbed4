@@ -13,7 +13,7 @@ export default function GlobalNotFound() {
         <main style={{ padding: 24 }}>
           <p style={{ fontSize: 64, margin: 0 }}>404</p>
           <p style={{ margin: "12px 0 24px" }}>Page introuvable · Page not found · الصفحة غير موجودة</p>
-          <Link href="/" style={{ color: "var(--btn-gold-from)" }}>Ahmed Red Cars</Link>
+          <Link href="/" style={{ color: "var(--brand-text-on-dark)" }}>Ahmed Red Cars</Link>
         </main>
       </body>
     </html>

@@ -45,11 +45,11 @@ export function SectionHeading({
         <p className={cn("arc-section-head__eyebrow", eyebrowClassName)}>
           <span className="arc-section-head__rule" aria-hidden="true">
             <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
-            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
+            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-brand-text-on-dark/45" : "bg-brand-text-on-light/45")} />
           </span>
           <span className="arc-section-head__eyebrow-text">{eyebrow}</span>
           <span className="arc-section-head__rule" aria-hidden="true">
-            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-gold-lift/70" : "bg-gold/80")} />
+            <span className={cn("h-full w-[28%]", tone === "dark" ? "bg-brand-text-on-dark/45" : "bg-brand-text-on-light/45")} />
             <span className={cn("h-full flex-1", tone === "dark" ? "bg-brand-night" : "bg-brand")} />
           </span>
         </p>

@@ -243,7 +243,7 @@ details.group > div {
   /* bouton WhatsApp = bouton -> pilule (famille des CTA) */
   border-radius: var(--radius-pill) !important;
 }
-.band-dark [class*="rounded-xl"][class*="border-hairline-gold"] {
+.band-dark [class*="rounded-xl"][class*="border-hairline-brand"] {
   box-shadow: 0 24px 48px -28px hsl(var(--neutral-0) / 0.8);
 }
 

@@ -13,7 +13,7 @@
   --premium-ring: 0 0 0 1px hsl(var(--scrim-ink-0) / 0.06);
   --premium-shadow-1: 0 1px 2px hsl(var(--scrim-ink-0) / 0.05), 0 10px 28px -16px hsl(var(--scrim-ink-0) / 0.18);
   --premium-shadow-2: 0 2px 4px hsl(var(--scrim-ink-0) / 0.06), 0 28px 56px -24px hsl(var(--scrim-ink-0) / 0.32);
-  --premium-gold-line: var(--color-border);
+  --premium-divider-line: var(--color-border);
 }
 
 /* ---------- Base : rendu typographique plus fin ---------- */
@@ -118,7 +118,7 @@ p {
   inset-inline: 0;
   inset-block-start: -10px;
   block-size: 1px;
-  background: var(--premium-gold-line);
+  background: var(--premium-divider-line);
   opacity: 0.55;
   pointer-events: none;
 }
@@ -281,10 +281,6 @@ p {
    (texte encre 16 px / 500) posée dans la pilule sombre, avec 6 px de
    retrait vertical pour que les deux formes se lisent séparément.
    Hauteur du bouton ≈ 50 px, donc au-dessus du plancher tactile 44 px. */
-/* --- Réserver : tout l'espace restant, en PILULE DORÉE -------------
-   La pilule d'action du système (dégradé champagne --gold-light →
-   --gold, texte noir, ombre douce dorée) posée dans la pilule sombre :
-   même matière que les autres actions principales du site. */
 .mbp__cta {
   position: relative;
   z-index: 1;
@@ -302,44 +298,24 @@ p {
   padding-inline: 18px 14px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  background-color: var(--btn-gold-to);
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  background-color: var(--brand-fill);
+  background-image: none;
   box-shadow: none;
-  color: var(--btn-gold-text);
+  color: var(--brand-on-fill);
   text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    background-image 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 .mbp__cta:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
-  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-  );
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-  );
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
   box-shadow: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .mbp__cta:hover {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
-    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-    );
-    background-image: linear-gradient(
-      180deg,
-      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-    );
+    background-color: var(--brand-fill-hover);
+    background-image: none;
+    color: var(--brand-on-fill);
     box-shadow: none;
   }
 }
@@ -355,7 +331,7 @@ p {
   font-size: var(--fs-12);
   font-weight: 500;
   line-height: 1.2;
-  color: var(--btn-gold-text);
+  color: var(--brand-on-fill);
   max-inline-size: 100%;
 }
 .mbp__cta-label {
@@ -363,9 +339,9 @@ p {
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.15;
-  color: var(--btn-gold-text);
+  color: var(--brand-on-fill);
 }
-.mbp__cta-arrow { flex: none; color: var(--btn-gold-text); }
+.mbp__cta-arrow { flex: none; color: var(--brand-on-fill); }
 /* Focus visible : anneau blanc 2 px sur la coque noire de la barre flottante. */
 .mbp a:focus-visible {
   outline: 2px solid var(--btn-dark-text);

@@ -418,7 +418,7 @@ export function AirportCarousel({
           >
             <span
               aria-hidden="true"
-              className="airport-tabs__thumb pointer-events-none absolute inset-y-1 start-1 z-0 w-[calc(50%-0.25rem)] rounded-full bg-[hsl(var(--ivory-warm))] shadow-sm"
+              className="airport-tabs__thumb pointer-events-none absolute inset-y-1 start-1 z-0 w-[calc(50%-0.25rem)] rounded-full bg-[hsl(var(--neutral-100))] shadow-sm"
             />
             {airports.map((option, index) => {
               const isSelected = option.key === activeAirport;
@@ -434,7 +434,7 @@ export function AirportCarousel({
                   tabIndex={isSelected ? 0 : -1}
                   onClick={() => handleSelectAirport(option.key)}
                   onKeyDown={(e) => handleRadioKeyDown(e, index)}
-                  className={`relative z-[1] inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full ps-2.5 pe-2.5 font-[family-name:var(--font-sans)] text-[0.9375rem] leading-none font-semibold tracking-normal transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold-lift))] rtl:font-[family-name:var(--font-arabic)] ${
+                  className={`relative z-[1] inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-full ps-2.5 pe-2.5 font-[family-name:var(--font-sans)] text-[0.9375rem] leading-none font-semibold tracking-normal transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring rtl:font-[family-name:var(--font-arabic)] ${
                     isSelected
                       ? "text-[hsl(var(--neutral-4))]"
                       : "text-[hsl(var(--neutral-100)/0.9)] hover:text-[hsl(var(--neutral-100))]"
@@ -444,7 +444,7 @@ export function AirportCarousel({
                   <span
                     className={`font-[family-name:var(--font-heading)] text-[0.6875rem] font-semibold tracking-[var(--label-tracking)] transition-colors duration-200 ${
                       isSelected
-                        ? "text-[hsl(var(--gold-deep))]"
+                        ? "text-brand-text-on-light"
                         : "text-[hsl(var(--neutral-100)/0.78)]"
                     }`}
                   >
@@ -465,7 +465,7 @@ export function AirportCarousel({
             <div className="flex items-baseline gap-2.5">
               <span
                 aria-hidden="true"
-                className="shrink-0 font-[family-name:var(--font-heading)] text-[2rem] leading-[0.95] font-semibold tabular-nums text-[hsl(var(--gold-lift))]"
+                className="shrink-0 font-[family-name:var(--font-heading)] text-[2rem] leading-[0.95] font-semibold tabular-nums text-brand-text-on-dark"
               >
                 {formattedStepNum}
               </span>
@@ -501,13 +501,13 @@ export function AirportCarousel({
                     )}
                     aria-current={isCurrent ? "step" : undefined}
                     onClick={() => handleSelectStep(index)}
-                    className="group flex h-11 flex-1 cursor-pointer items-center rounded-full bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold-lift))]"
+                    className="group flex h-11 flex-1 cursor-pointer items-center rounded-full bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring"
                   >
                     <span className="block h-[0.21875rem] w-full overflow-hidden rounded-full bg-[hsl(var(--neutral-100)/0.32)] transition-colors group-hover:bg-[hsl(var(--neutral-100)/0.48)]">
                       {isCurrent ? (
                         <span
                           key={`${activeAirport}-${activeStep}-${timerCycle}`}
-                          className="airport-card__bar-fill block h-full w-full rounded-full bg-[hsl(var(--neutral-100))]"
+                          className="airport-card__bar-fill block h-full w-full rounded-full bg-brand-fill"
                           data-bar-state="active"
                           onAnimationEnd={(e) => {
                             if (e.target !== e.currentTarget || !autoplay) {
@@ -547,7 +547,7 @@ export function AirportCarousel({
               disabled={!canAutoplay}
               aria-pressed={paused}
               aria-label={paused ? labels.play : labels.pause}
-              className="ms-0.5 -me-1 grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full bg-transparent p-0 text-[hsl(var(--neutral-100))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[hsl(var(--gold-lift))] disabled:cursor-not-allowed disabled:opacity-45"
+              className="ms-0.5 -me-1 grid h-11 w-11 shrink-0 cursor-pointer place-items-center rounded-full bg-transparent p-0 text-[hsl(var(--neutral-100))] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-ring disabled:cursor-not-allowed disabled:opacity-45"
             >
               <span className="grid h-8 w-8 place-items-center rounded-full border border-[hsl(var(--neutral-100)/0.34)] bg-[hsl(var(--neutral-4)/0.56)] backdrop-blur-sm transition-colors hover:border-[hsl(var(--neutral-100)/0.65)] hover:bg-[hsl(var(--neutral-4)/0.78)]">
                 {paused ? (

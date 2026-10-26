@@ -3,7 +3,7 @@
    ------------------------------------------------------------
    Panneau blanc unique aligné sur la coque de BookingCard
    (`.reservation-widget` dans booking-onboarding.css et
-   `--gold-line` dans white-surface-system.css).
+   `--brand-line` dans white-surface-system.css).
    Desktop et tablette (>= 640 px) strictement inchangés.
    ============================================================ */
 
@@ -13,7 +13,6 @@
   --rp-divider: 240 5.88% 90%;
   --rp-name: 240 5.2% 33.92%;
   --rp-score: 240 5.88% 10%;
-  --rp-google-gold: 41.42 67.1% 54.71%;
   --rp-tp-green: 160.22 100% 35.69%;
   --rp-card-radius-default: 1.25rem;
   --rp-tp-box-radius: 0.125rem;
@@ -81,8 +80,8 @@
       --rp-card-border-bg,
       linear-gradient(
         to bottom,
-        color-mix(in srgb, var(--gold-line) 50%, transparent) 0%,
-        color-mix(in srgb, var(--gold-line) 20%, transparent) 50%,
+        color-mix(in srgb, var(--brand-line) 50%, transparent) 0%,
+        color-mix(in srgb, var(--brand-line) 20%, transparent) 50%,
         transparent 100%
       )
     );
@@ -278,7 +277,7 @@
     inline-size: 18px;
     block-size: 18px;
     display: block;
-    color: hsl(var(--rp-google-gold));
+    color: var(--brand-text-on-light);
   }
 
   /* Étoiles Trustpilot : étoiles blanches dans des carrés verts de marque. */

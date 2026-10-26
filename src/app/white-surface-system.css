@@ -10,8 +10,8 @@
   --text-1: hsl(var(--neutral-4));
   --text-2: hsl(var(--neutral-4) / .62);
   --shadow-hover: 0 1px 2px hsl(var(--neutral-4) / .06);
-  --gold-tint: hsl(var(--gold-cta-to) / .10);
-  --gold-line: hsl(var(--gold-cta-to) / .50);
+  --brand-tint: var(--brand-soft);
+  --brand-line: hsl(var(--brand-fill-ch) / .50);
 }
 
 /* Surfaces de formulaire : champs, pastilles inactives et replis d'image. */
@@ -29,8 +29,8 @@
 }
 .booking-onboarding__chip[aria-checked="true"],
 .booking-onboarding [aria-current="step"] {
-  background-color: var(--gold-tint);
-  border-color: var(--gold-line);
+  background-color: var(--brand-tint);
+  border-color: var(--brand-line);
   color: var(--text-1);
 }
 .booking-onboarding :is(.booking-onboarding__label, label, legend, .booking-onboarding__note) {
@@ -52,8 +52,8 @@
   box-shadow: var(--shadow-hover);
 }
 .fleet-view__btn[aria-pressed="true"] {
-  background-color: var(--gold-tint);
-  border-color: var(--gold-line);
+  background-color: var(--brand-tint);
+  border-color: var(--brand-line);
   color: var(--text-1);
   box-shadow: none;
 }

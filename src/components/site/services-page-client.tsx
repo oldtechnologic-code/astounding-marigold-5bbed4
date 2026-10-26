@@ -42,7 +42,7 @@ export function ServicesPageClient() {
                       </span>
                     </div>
                   </Reveal>
-                  <span className="rule-gold absolute inset-x-0 bottom-[-1px] h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+                  <span className="rule-brand absolute inset-x-0 bottom-[-1px] h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
                 </li>
               );
             })}
@@ -60,17 +60,17 @@ export function ServicesPageClient() {
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
                 <div className="group relative h-full bg-graphite/95 p-4 transition-colors duration-300 hover:bg-charcoal sm:p-5">
                   <div className="flex items-center justify-between">
-                    <span className="font-sans text-[13px] font-medium tracking-[0.08em] text-gold tnum">
+                    <span className="font-sans text-[13px] font-medium tracking-[0.08em] text-brand-text-on-dark tnum">
                       {bookingProcess[idx]?.step ?? String(idx + 1).padStart(2, "0")}
                     </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-gold/60 transition-transform duration-500 ease-out group-hover:scale-150" aria-hidden="true" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-brand-text-on-dark/65 transition-transform duration-500 ease-out group-hover:scale-150" aria-hidden="true" />
                   </div>
                   <h3 className="arc-block-title mt-3 text-white">
                     {p.title}
                   </h3>
                   <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">{p.desc}</p>
                   <span
-                    className="rule-gold rule-gold--night absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    className="rule-brand rule-brand--night absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     aria-hidden="true"
                   />
                 </div>

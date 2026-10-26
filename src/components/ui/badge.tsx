@@ -6,7 +6,7 @@ import { cva } from "class-variance-authority";
  * Badge — pastilles d'état sobres : teinte de fond basse saturation,
  * point de statut, typographie discrète. Aucune couleur agressive.
  */
-type Tone = "neutral" | "success" | "info" | "violet" | "amber" | "danger" | "accent" | "gold";
+type Tone = "neutral" | "success" | "info" | "violet" | "amber" | "danger" | "accent";
 
 const tones: Record<Tone, string> = {
   neutral: "bg-surface-muted text-foreground-soft border-border-strong/60",
@@ -15,8 +15,7 @@ const tones: Record<Tone, string> = {
   violet: "bg-[hsl(var(--slate-95))] text-[hsl(var(--violet))] border-[hsl(var(--slate-88))]",
   amber: "bg-amber-bg text-amber border-amber-border",
   danger: "bg-danger-bg text-danger border-danger-border",
-  accent: "bg-brand-red-soft text-brand-red-strong border-brand-red/20",
-  gold: "bg-gold-soft text-gold-deep border-gold/40 shadow-xs",
+  accent: "bg-brand-soft text-brand-deep border-brand-fill/25",
 };
 
 const badgeVariants = cva(
@@ -31,8 +30,7 @@ const dots: Record<Tone, string> = {
   violet: "bg-[hsl(var(--violet))]",
   amber: "bg-amber",
   danger: "bg-danger",
-  accent: "bg-brand-red",
-  gold: "bg-gold",
+  accent: "bg-brand-fill",
 };
 
 export function Badge({

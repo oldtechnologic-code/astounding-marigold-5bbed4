@@ -54,7 +54,7 @@ export const REVIEW_BRAND: Record<
 > = {
   google: {
     name: "Google",
-    star: "hsl(var(--accent))",
+    star: "var(--review-google-star, var(--brand-text-on-light))",
     // bleu, vert, jaune, rouge — ordre des tracés du « G ».
     colors: [
       "hsl(var(--google-blue))",

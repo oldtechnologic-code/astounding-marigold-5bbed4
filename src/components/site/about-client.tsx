@@ -46,9 +46,9 @@ export function AboutClient() {
               const Icon = stepIcons[idx];
               return (
                 <li key={idx} className="group relative border-t border-white/12 pt-6">
-                  <span className="rule-gold rule-gold--night absolute -top-px start-0 h-px w-14" aria-hidden="true" />
+                  <span className="rule-brand rule-brand--night absolute -top-px start-0 h-px w-14" aria-hidden="true" />
                   <div className="flex items-center gap-3.5">
-                    <span className="font-sans text-[13px] font-medium text-gold tnum">
+                    <span className="font-sans text-[13px] font-medium text-brand-text-on-dark tnum">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                     <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05]">

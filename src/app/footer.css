@@ -16,7 +16,7 @@
   --arcf-link: hsl(var(--neutral-100) / 0.7);
   --arcf-link-strong: hsl(var(--neutral-100));
   --arcf-muted: hsl(var(--neutral-100) / 0.55);
-  --arcf-gold: var(--btn-gold-from);
+  --arcf-accent: var(--brand-text-on-dark);
   --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   position: relative;
@@ -130,43 +130,24 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Action principale : primaire unifié (dégradé vertical or from → to, texte noir). */
 .arcf__pill--solid {
   border: 1px solid transparent;
-  background-color: var(--btn-gold-to);
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  background-color: var(--brand-fill);
+  background-image: none;
   box-shadow: none;
-  color: var(--btn-gold-text);
+  color: var(--brand-on-fill);
   font-weight: 600;
 }
 .arcf__pill--solid:hover {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
-  background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-  );
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-  );
+  background-color: var(--brand-fill-hover);
+  background-image: none;
   border-color: transparent;
+  color: var(--brand-on-fill);
 }
 .arcf__pill--solid:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
-  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-  );
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-  );
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
   transform: none;
   opacity: 1;
 }
@@ -207,7 +188,7 @@
   inline-size: 20px;
   block-size: 2px;
   border-radius: 999px;
-  background: var(--arcf-gold);
+  background: var(--arcf-accent);
   opacity: 0.85;
 }
 

@@ -4,8 +4,8 @@
    Variables de couleur propres à #reservation (aucune variable
    globale partagée n'est modifiée) : blanc pur sans teinte crème,
    champs gris pierre très clair, sélecteur actif noir profond,
-   icônes en or foncé, bouton au même dégradé or que le Hero
-   (et même or à 40 % d'opacité à l'état inactif, jamais gris).
+   icônes en rouge profond, bouton au rouge de marque du Hero
+   (et même rouge à 40 % d'opacité à l'état inactif, jamais gris).
    Structure, textes, polices, rayons, espacements et animations
    strictement inchangés.
    ============================================================ */
@@ -21,8 +21,8 @@
 
   /* 1. Coque de la carte (propre à #reservation) */
   --bk-card-bg: 0 0% 100%;
-  --bk-card-border: 41.9 52.1% 47.5%;
-  --bk-card-border-alpha: 0.28;
+  --bk-card-border: var(--brand-fill-ch);
+  --bk-card-border-alpha: 0.18;
   --bk-card-shadow-ink: 0 0% 0%;
   --bk-card-shadow-alpha: 0.45;
   --bk-card-shadow: 0 1.5rem 3.75rem -1.5rem
@@ -32,11 +32,11 @@
   --bk-field-bg: 60 5% 96%;
   --bk-field-border: 20 6% 90%;
   --bk-field-focus-bg: 0 0% 100%;
-  --bk-field-focus-border: 41.9 52.1% 47.5%;
+  --bk-field-focus-border: var(--brand-fill-ch);
   --bk-value-text: 0 0% 6.7%;
   --bk-label-text: 60 1.6% 36.7%;
   --bk-placeholder-text: 60 1.4% 41.4%;
-  --bk-icon-gold: 40.7 56.3% 42.2%;
+  --bk-icon-accent: var(--brand-text-on-light-ch);
 
   /* 3. Sélecteur « Retour au même lieu / Restituer ailleurs » */
   --bk-segment-track-bg: 60 7% 94%;
@@ -44,10 +44,7 @@
   --bk-segment-active-text: 0 0% 100%;
   --bk-segment-inactive-text: 60 1.6% 36.7%;
 
-  /* 4. Bouton « Voir les voitures disponibles » (dégradé or du Hero) */
-  --bk-cta-from: var(--gold-cta-from);
-  --bk-cta-to: var(--gold-cta-to);
-  --bk-cta-text: 0 0% 6.7%;
+  /* 4. Bouton « Voir les voitures disponibles » (rouge de marque, texte blanc) */
   --bk-cta-disabled-opacity: 0.4;
 
   /* 5. En-tête temps réel, réassurance et états */
@@ -72,7 +69,7 @@
   }
 }
 
-/* Coque claire et neutre : blanc pur, bordure or douce, ombre neutre franche,
+/* Coque claire et neutre : blanc pur, bordure rouge douce, ombre neutre franche,
    aucun flou d'arrière-plan (aucun halo sombre aux coins à 390 px). */
 .reservation-widget.reservation-widget--light {
   position: relative;
@@ -304,14 +301,14 @@
 .reservation-widget.reservation-widget--light .bk-route__marker--pickup {
   top: calc(var(--bk-loc-h) / 2);
   transform: translate(-50%, -50%);
-  border: 2px solid hsl(var(--bk-icon-gold));
+  border: 2px solid hsl(var(--bk-icon-accent));
   background-color: hsl(var(--bk-card-bg));
 }
 
 .reservation-widget.reservation-widget--light .bk-route__marker--dropoff {
   bottom: calc(var(--bk-loc-h) / 2);
   transform: translate(-50%, 50%);
-  background-color: hsl(var(--bk-icon-gold));
+  background-color: hsl(var(--bk-icon-accent));
   box-shadow: 0 0 0 0.1875rem hsl(var(--bk-field-focus-border) / 0.18);
 }
 
@@ -342,7 +339,7 @@
   border-radius: 999px;
   border: 1px solid hsl(var(--bk-field-border));
   background-color: hsl(var(--bk-card-bg));
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
   box-shadow: 0 0.125rem 0.5rem hsl(var(--bk-card-shadow-ink) / 0.08);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -456,7 +453,7 @@
 .reservation-widget.reservation-widget--light .booking-onboarding__info svg {
   flex: none;
   margin-block-start: 0.125rem;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 /* ============================================================
@@ -523,7 +520,7 @@
 
 .reservation-widget.reservation-widget--light .booking-location__pin {
   flex: none;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .reservation-widget.reservation-widget--light .booking-location__texts {
@@ -657,7 +654,7 @@
 
 .reservation-widget.reservation-widget--light .bk-datetime-cell__icon {
   flex: none;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
   pointer-events: none;
 }
 
@@ -742,13 +739,9 @@
   padding-inline: 1.25rem;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
-  background-color: hsl(var(--bk-cta-to));
-  background-image: linear-gradient(
-    180deg,
-    hsl(var(--bk-cta-from)) 0%,
-    hsl(var(--bk-cta-to)) 100%
-  );
-  color: hsl(var(--bk-cta-text));
+  background-color: var(--brand-fill);
+  background-image: none;
+  color: var(--brand-on-fill);
   font-family: var(--font-sans);
   font-size: 0.96875rem;
   font-weight: 700;
@@ -756,7 +749,6 @@
   box-shadow: none;
   transition:
     background-color 180ms var(--bk-ease),
-    background-image 180ms var(--bk-ease),
     border-color 180ms var(--bk-ease),
     color 180ms var(--bk-ease),
     opacity 180ms var(--bk-ease);
@@ -765,59 +757,38 @@
 @media (hover: hover) {
   .reservation-widget.reservation-widget--light
     .booking-onboarding__submit.btn-primary:not(:disabled):hover {
-    background-color: color-mix(
-      in srgb,
-      hsl(var(--bk-cta-to)) 88%,
-      hsl(var(--bk-card-bg))
-    );
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, hsl(var(--bk-cta-from)) 85%, hsl(var(--bk-card-bg))) 0%,
-      color-mix(in srgb, hsl(var(--bk-cta-to)) 88%, hsl(var(--bk-card-bg))) 100%
-    );
+    background-color: var(--brand-fill-hover);
+    background-image: none;
     border-color: transparent;
-    color: hsl(var(--bk-cta-text));
+    color: var(--brand-on-fill);
     box-shadow: none;
   }
 }
 
 .reservation-widget.reservation-widget--light
   .booking-onboarding__submit.btn-primary:not(:disabled):active {
-  background-color: color-mix(
-    in srgb,
-    hsl(var(--bk-cta-to)) 87%,
-    hsl(var(--bk-cta-text))
-  );
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, hsl(var(--bk-cta-from)) 88%, hsl(var(--bk-cta-text))) 0%,
-    color-mix(in srgb, hsl(var(--bk-cta-to)) 87%, hsl(var(--bk-cta-text))) 100%
-  );
-  color: hsl(var(--bk-cta-text));
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
 }
 
 .reservation-widget.reservation-widget--light
   .booking-onboarding__submit.btn-primary:focus-visible {
-  outline: 2px solid hsl(var(--bk-field-focus-border));
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
 }
 
-/* État inactif : même dégradé or à 40 % d'opacité, jamais gris
-   (surcharge locale de buttons.css sans toucher aux autres boutons du site). */
+/* État inactif : même rouge de marque à 40 % d'opacité, texte blanc. */
 .reservation-widget.reservation-widget--light
   .booking-onboarding__submit.btn-primary:disabled,
 .reservation-widget.reservation-widget--light
   .booking-onboarding__submit.btn-primary[aria-disabled="true"],
 .reservation-widget.reservation-widget--light
   .booking-onboarding__submit.btn-primary[aria-busy="true"] {
-  background-color: hsl(var(--bk-cta-to)) !important;
-  background-image: linear-gradient(
-    180deg,
-    hsl(var(--bk-cta-from)) 0%,
-    hsl(var(--bk-cta-to)) 100%
-  ) !important;
+  background-color: var(--brand-fill) !important;
+  background-image: none !important;
   border-color: transparent !important;
-  color: hsl(var(--bk-cta-text)) !important;
+  color: var(--brand-on-fill) !important;
   box-shadow: none !important;
   opacity: var(--bk-cta-disabled-opacity) !important;
   cursor: not-allowed;
@@ -852,14 +823,23 @@
   .booking-onboarding__reassurance
   svg {
   flex: none;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .reservation-widget.reservation-widget--light .booking-onboarding__error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
   margin-block-start: 0.375rem;
   font-size: 0.78125rem;
+  font-weight: 500;
   line-height: 1.45;
   color: hsl(var(--bk-error-text));
+}
+
+.reservation-widget.reservation-widget--light .booking-onboarding__error svg {
+  flex: none;
+  color: currentColor;
 }
 
 .reservation-widget.reservation-widget--light .booking-onboarding__notice {
@@ -1026,7 +1006,7 @@
 
 .booking-location__search-icon {
   flex: none;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .booking-location__controls
@@ -1120,7 +1100,7 @@
 
 .booking-location__popular-chip svg {
   flex: none;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .booking-location__popular-chip[data-selected="true"] {
@@ -1210,7 +1190,7 @@
 }
 
 .booking-location__option[aria-selected="true"] .booking-location__option-pin {
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .booking-location__option[data-taken="true"] {
@@ -1224,7 +1204,7 @@
   inline-size: 1.125rem;
   block-size: 1.125rem;
   flex: none;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .booking-location__empty {
@@ -1305,7 +1285,7 @@ body:has(.booking-location-layer) .mbp {
 }
 
 .booking-back-btn--dark {
-  border-color: hsl(var(--gold-cta-from) / 0.42);
+  border-color: hsl(var(--brand-text-on-dark-ch) / 0.42);
   color: hsl(var(--neutral-96));
 }
 
@@ -1319,18 +1299,18 @@ body:has(.booking-location-layer) .mbp {
 
   .booking-back-btn--dark:not(:disabled):hover {
     background-color: hsl(var(--neutral-100) / 0.1);
-    border-color: hsl(var(--gold-cta-from));
+    border-color: var(--brand-text-on-dark);
     color: hsl(var(--neutral-96));
   }
 }
 
 .booking-back-btn:focus-visible {
-  outline: 2px solid var(--title-on-light);
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
 }
 
 .booking-back-btn--dark:focus-visible {
-  outline: 2px solid hsl(var(--gold-cta-from));
+  outline: 2px solid var(--brand-text-on-dark);
   outline-offset: 2px;
 }
 
@@ -1384,7 +1364,7 @@ body:has(.booking-location-layer) .mbp {
 }
 
 .reservation-widget.reservation-widget--light .booking-results__stale svg {
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .reservation-widget.reservation-widget--light .booking-summary-card {
@@ -1455,7 +1435,7 @@ body:has(.booking-location-layer) .mbp {
 .reservation-widget.reservation-widget--light
   .booking-summary-card__edit.btn-link
   svg {
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .reservation-widget.reservation-widget--light .booking-summary-card__route {
@@ -1509,7 +1489,7 @@ body:has(.booking-location-layer) .mbp {
 .reservation-widget.reservation-widget--light .booking-filters-row__chevron {
   flex: none;
   display: inline-flex;
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .reservation-widget.reservation-widget--light .booking-filters-row__chevron {
@@ -1675,7 +1655,7 @@ body:has(.booking-location-layer) .mbp {
 }
 
 .reservation-widget.reservation-widget--light .booking-results__empty-link svg {
-  color: hsl(var(--bk-icon-gold));
+  color: hsl(var(--bk-icon-accent));
 }
 
 .reservation-widget.reservation-widget--light .booking-results__empty-link--muted {

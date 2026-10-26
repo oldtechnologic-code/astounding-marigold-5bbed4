@@ -512,7 +512,7 @@ section.frise-section {
   }
 
   /* 3. Contrôle segmenté en verre (48 px, blur 14 px, padding visuel 4 px)
-     avec pastille ivoire (--ivory-warm) glissante en 350 ms. */
+     avec pastille blanche glissante en 350 ms. */
   .airport-seg {
     inline-size: min(23rem, calc(100% - 1.5rem));
     block-size: 48px;
@@ -532,7 +532,7 @@ section.frise-section {
     z-index: 0;
     inline-size: calc(50% - 0.25rem);
     border-radius: var(--radius-pill);
-    background-color: hsl(var(--ivory-warm));
+    background-color: hsl(var(--neutral-100));
     box-shadow:
       0 2px 8px hsl(var(--neutral-4) / 0.22),
       0 1px 2px hsl(var(--neutral-4) / 0.12);
@@ -595,7 +595,7 @@ section.frise-section {
 
   .airport-seg__btn[aria-pressed="true"] .airport-seg__code {
     opacity: 1;
-    color: hsl(var(--gold-deep));
+    color: var(--brand-text-on-light);
   }
 
   /* Texte principal sans numéro : centré horizontalement et verticalement
@@ -687,7 +687,7 @@ section.frise-section {
   }
 
   .airport-rotator__bar:focus-visible {
-    outline: 2px solid hsl(var(--gold-cta-from));
+    outline: 2px solid var(--brand-text-on-dark);
     outline-offset: 2px;
   }
 
@@ -701,7 +701,7 @@ section.frise-section {
   }
 
   .airport-rotator__bar[aria-pressed="true"] .airport-rotator__bar-line {
-    background-color: hsl(var(--gold-cta-from));
+    background-color: var(--brand-fill);
   }
 
   /* Réserve au moins 2 lignes pour les étapes 01 → 02 → 03, tout en
@@ -768,7 +768,7 @@ section.frise-section {
     font-weight: 600;
     line-height: 0.95;
     letter-spacing: 0.02em;
-    color: hsl(var(--gold-cta-from));
+    color: var(--brand-text-on-dark);
     font-variant-numeric: tabular-nums;
   }
 
@@ -1253,8 +1253,8 @@ section.showroom[data-surface="warm"] {
   position: relative;
   overflow: hidden;
   /* Les bords s'effacent : le défilé n'a ni début ni fin visibles. */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, hsl(var(--neutral-0)) 8%, hsl(var(--neutral-0)) 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, hsl(var(--neutral-0)) 8%, hsl(var(--neutral-0)) 92%, transparent);
 }
 .brands-marquee__track {
   display: flex;
@@ -1489,11 +1489,11 @@ section.showroom[data-surface="warm"] {
 .arc-advisor {
   --chip-bg: hsl(var(--neutral-100) / 0.08);
   --chip-ink: hsl(var(--neutral-100));
-  --chip-active-bg: hsl(var(--gold-cta-to));
-  --chip-active-ink: hsl(var(--neutral-4));
+  --chip-active-bg: var(--brand-fill);
+  --chip-active-ink: var(--brand-on-fill);
   padding-block: clamp(4rem, 8vw, 6rem);
 }
-.arc-advisor :is(.arc-advisor__title-accent) { color: hsl(var(--gold-cta-to)); }
+.arc-advisor :is(.arc-advisor__title-accent) { color: var(--brand-text-on-dark); }
 
 /* L'indicateur d'étape — trois numéros, un seul actif. */
 .arc-steps {
@@ -1535,7 +1535,7 @@ section.showroom[data-surface="warm"] {
   font-weight: 500;
   line-height: 1;
 }
-.arc-steps__btn.is-current .arc-steps__num { color: hsl(var(--gold-cta-to)); }
+.arc-steps__btn.is-current .arc-steps__num { color: var(--brand-text-on-dark); }
 .arc-steps__label {
   font-size: 0.75rem;
   letter-spacing: var(--label-tracking, 0.08em);
@@ -1569,14 +1569,14 @@ section.showroom[data-surface="warm"] {
 }
 .arc-advisor .arc-option__check { margin-inline-start: auto; }
 .arc-advisor .arc-group__label { color: hsl(var(--neutral-100)); }
-.arc-advisor .arc-group__icon { color: hsl(var(--gold-cta-to)); }
+.arc-advisor .arc-group__icon { color: var(--brand-text-on-dark); }
 
 /* Le configurateur lui-même : carte de charbon sur l'encre. */
 .arc-advisor .arc-config {
   border-color: hsl(var(--neutral-100) / 0.14);
   background-color: hsl(var(--surface-charcoal));
 }
-.arc-advisor .arc-config::before { background: hsl(var(--gold-cta-to) / 0.85); }
+.arc-advisor .arc-config::before { background: var(--brand-fill); }
 .arc-advisor .arc-config :is(h1, h2, h3, .arc-block-title) { color: hsl(var(--neutral-100)); }
 .arc-advisor .arc-config__kicker { color: hsl(var(--neutral-100) / 0.6); }
 
@@ -1590,7 +1590,7 @@ section.showroom[data-surface="warm"] {
   border-color: hsl(var(--neutral-100) / 0.4);
   background-color: hsl(var(--neutral-100) / 0.12);
 }
-.arc-advisor .arc-criteria__item::after { color: hsl(var(--gold-cta-to)); }
+.arc-advisor .arc-criteria__item::after { color: var(--brand-text-on-dark); }
 
 /* ÉTAPE ACTIVE — le numéro doit se lire comme les autres, pas
    disparaître : pastille BLANCHE, chiffre en encre. (Sur la surface
@@ -1623,9 +1623,9 @@ section.showroom[data-surface="warm"] {
    ========================================================================= */
 
 :root {
-  --adv-gold-icon: 39.42 59.31% 45.29%;
-  --adv-gold-text: 37.92 62.35% 33.33%;
-  --adv-bordeaux: 351.71 79.35% 30.39%;
+  --adv-accent-icon: var(--brand-text-on-light-ch);
+  --adv-accent-text: var(--brand-text-on-light-ch);
+  --adv-bordeaux: var(--brand-deep-ch);
   --adv-sub: 0 0% 29.02%;
   --adv-pill-ink: 0 0% 10.2%;
   --adv-tile-radius: 1.125rem;
@@ -1717,7 +1717,7 @@ section.showroom[data-surface="warm"] {
     background-color: hsl(var(--adv-bordeaux));
   }
   .arc-advisor .arc-section-head__rule > span:last-child {
-    background-color: hsl(var(--adv-gold-icon));
+    background-color: hsl(var(--adv-accent-icon));
   }
   .arc-advisor .arc-section-head__title {
     margin-block-start: 0;
@@ -1740,7 +1740,7 @@ section.showroom[data-surface="warm"] {
   }
   .arc-advisor .arc-advisor__title-accent {
     display: block;
-    color: hsl(var(--adv-gold-text));
+    color: hsl(var(--adv-accent-text));
   }
   .arc-advisor .arc-section-head__desc {
     margin-block-start: 0.25rem;
@@ -1801,7 +1801,7 @@ section.showroom[data-surface="warm"] {
     inline-size: 1.375rem;
     block-size: 1.375rem;
     flex: none;
-    color: hsl(var(--adv-gold-icon));
+    color: hsl(var(--adv-accent-icon));
     transition: color 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .arc-m-tile__label {
@@ -1937,13 +1937,9 @@ section.showroom[data-surface="warm"] {
     block-size: 3.25rem;
     padding-inline: 1.25rem;
     border-radius: var(--radius-pill);
-    border: 1px solid hsl(var(--gold-cta-to) / 0.55);
-    background: linear-gradient(
-      180deg,
-      hsl(var(--gold-cta-from)) 0%,
-      hsl(var(--gold-cta-to)) 100%
-    ) !important;
-    color: hsl(var(--neutral-4)) !important;
+    border: 1px solid transparent;
+    background: var(--brand-fill) !important;
+    color: var(--brand-on-fill) !important;
     font-weight: 600;
     box-shadow: 0 6px 18px hsl(var(--neutral-0) / 0.08);
   }
@@ -2007,13 +2003,13 @@ section.showroom[data-surface="warm"] {
     color: hsl(var(--adv-sub));
   }
   .arc-advisor .arc-featured__flag {
-    border-color: hsl(var(--adv-gold-icon) / 0.45);
-    background: hsl(var(--adv-gold-icon) / 0.1);
-    color: hsl(var(--adv-gold-text));
+    border-color: hsl(var(--adv-accent-icon) / 0.45);
+    background: var(--brand-soft);
+    color: var(--brand-deep);
     box-shadow: none;
   }
   .arc-advisor .arc-featured__flag svg {
-    color: hsl(var(--adv-gold-text));
+    color: var(--brand-deep);
   }
   .arc-advisor .arc-featured__actions .btn-secondary {
     border-color: hsl(var(--neutral-0) / 0.16) !important;

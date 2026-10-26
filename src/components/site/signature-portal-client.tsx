@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CircleCheck, Car, Calendar, FileText, MapPin, ShieldCheck, Loader2 } from "lucide-react";
+import { AlertCircle, CircleCheck, Car, Calendar, FileText, MapPin, ShieldCheck, Loader2 } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { SignaturePad } from "@/components/site/signature-pad";
 import { formatMAD, formatDate } from "@/lib/format";
@@ -185,8 +185,9 @@ export function SignaturePortalClient({ token, data }: { token: string; data: Co
               </div>
 
               {state === "error" && (
-                <p role="alert" className="mt-4 rounded-lg border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
-                  {t.signature.error}
+                <p role="alert" className="mt-4 flex items-center gap-2 rounded-lg border border-danger-border bg-danger-bg px-4 py-3 text-[13px] font-medium text-danger">
+                  <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{t.signature.error}</span>
                 </p>
               )}
 

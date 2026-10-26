@@ -1,23 +1,21 @@
 /* ============================================================
-   Ahmed Red Cars — SYSTÈME DE BOUTONS UNIFIÉ (JETONS OR & ENCRE)
+   Ahmed Red Cars — SYSTÈME DE BOUTONS UNIFIÉ (JETONS ROUGE & ENCRE)
    ------------------------------------------------------------
-   Source unique des jetons de boutons du site. Chaque jeton pointe un
-   CANAL HSL de la palette (globals.css) — plus aucune valeur littérale :
+   Source unique des jetons de boutons du site. Chaque jeton pointe
+   vers la source unique de marque (globals.css) — aucune valeur littérale :
 
-     --btn-gold-from      → --gold-cta-from   haut du dégradé primaire
-     --btn-gold-to        → --gold-cta-to     bas du dégradé primaire
-     --btn-gold-text      → --neutral-4       texte sur primaire (9,96:1 → 6,77:1)
+     --brand-fill         → remplissage primaire rouge de marque
+     --brand-fill-hover   → survol primaire
+     --brand-fill-active  → état actif primaire
+     --brand-on-fill      → texte et icônes blancs sur rouge (4,99:1 → 8,03:1)
      --btn-dark-bg        → --neutral-4       fond secondaire sur blanc (19,80:1)
      --btn-dark-text      → --neutral-100     texte secondaire (blanc / noir)
-     --btn-disabled-bg    → --neutral-90      fond désactivé (jamais d'opacité sur l'or)
+     --btn-disabled-bg    → --neutral-90      fond désactivé
      --btn-disabled-text  → --neutral-54      texte désactivé
    ============================================================ */
 
 :root {
   /* --- Tokens centralisés des boutons (unique source de vérité) --- */
-  --btn-gold-from: hsl(var(--gold-cta-from));
-  --btn-gold-to: hsl(var(--gold-cta-to));
-  --btn-gold-text: hsl(var(--neutral-4));
   --btn-dark-bg: hsl(var(--neutral-4));
   --btn-dark-text: hsl(var(--neutral-100));
   --btn-disabled-bg: hsl(var(--neutral-90));
@@ -78,9 +76,7 @@
 }
 
 /* ------------------------------------------------------------------
-   1 · PRIMAIRE — dégradé vertical or (from → to), texte noir.
-   Hover : +6 % clarté · Active : −6 % clarté.
-   Focus-visible : anneau noir 2 px décalé 2 px (blanc sur fond noir).
+   1 · PRIMAIRE — remplissage rouge de marque, texte et icônes blancs.
    ------------------------------------------------------------------ */
 .btn-primary,
 .btn-pro,
@@ -88,10 +84,10 @@
 .btn-satin,
 .btn-ink,
 .btn-luxe {
-  background-color: var(--btn-gold-to);
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
+  background-color: var(--brand-fill);
+  background-image: none;
   border-color: transparent;
-  color: var(--btn-gold-text);
+  color: var(--brand-on-fill);
   font-weight: 600;
   box-shadow: none;
 }
@@ -117,20 +113,10 @@
   .btn-satin:hover,
   .btn-ink:hover,
   .btn-luxe:hover {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
-    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-    );
-    background-image: linear-gradient(
-      180deg,
-      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-    );
+    background-color: var(--brand-fill-hover);
+    background-image: none;
     border-color: transparent;
-    color: var(--btn-gold-text);
+    color: var(--brand-on-fill);
     box-shadow: none;
     transform: none;
   }
@@ -153,20 +139,10 @@
 .btn-satin:active,
 .btn-ink:active,
 .btn-luxe:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
-  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-  );
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-  );
+  background-color: var(--brand-fill-active);
+  background-image: none;
   border-color: transparent;
-  color: var(--btn-gold-text);
+  color: var(--brand-on-fill);
   box-shadow: none;
   transform: none;
 }
@@ -212,7 +188,7 @@
 }
 
 /* ------------------------------------------------------------------
-   FOCUS CLAVIER — anneau noir 2 px décalé 2 px (blanc sur fond noir).
+   FOCUS CLAVIER — contour rouge visible sur fond clair et sombre (--brand-ring).
    ------------------------------------------------------------------ */
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
@@ -223,7 +199,7 @@
 .btn-luxe:focus-visible,
 .btn-outline:focus-visible,
 .btn-ghost:focus-visible {
-  outline: 2px solid var(--btn-dark-bg);
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
   box-shadow: none;
 }
@@ -235,13 +211,13 @@
 .btn-primary--on-dark:focus-visible,
 .btn-secondary--on-dark:focus-visible,
 :where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) :is(.btn-primary, .btn-secondary, .btn-pro, .btn-main, .btn-satin, .btn-ink, .btn-luxe):focus-visible {
-  outline: 2px solid var(--btn-dark-text);
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
   box-shadow: none;
 }
 
 /* ------------------------------------------------------------------
-   4 · DÉSACTIVÉ — tokens disabled uniquement, jamais d'opacité sur l'or.
+   4 · DÉSACTIVÉ — tokens disabled uniquement, jamais d'opacité sur le rouge.
    ------------------------------------------------------------------ */
 .btn-primary:disabled,
 .btn-secondary:disabled,
@@ -314,7 +290,7 @@
   text-underline-offset: 0.25em;
 }
 .btn-link:focus-visible {
-  outline: 2px solid var(--btn-dark-bg);
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
 }
 .btn-link:disabled,
@@ -327,7 +303,7 @@
   color: var(--btn-dark-text);
 }
 .btn-link--on-dark:focus-visible {
-  outline: 2px solid var(--btn-dark-text);
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
 }
 
@@ -370,10 +346,10 @@
 
 .vcard__cta.btn-primary,
 .vcard__mobile-showroom-cta.btn-primary {
-  background-color: var(--btn-gold-to) !important;
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%) !important;
+  background-color: var(--brand-fill) !important;
+  background-image: none !important;
   border-color: transparent !important;
-  color: var(--btn-gold-text) !important;
+  color: var(--brand-on-fill) !important;
   font-weight: 600 !important;
   box-shadow: none !important;
 }
@@ -390,40 +366,20 @@
 
   .vcard__cta.btn-primary:hover,
   .vcard__mobile-showroom-cta.btn-primary:hover {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) !important;
-    background-color: hsl(from var(--btn-gold-to) h s calc(l + 6)) !important;
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-    ) !important;
-    background-image: linear-gradient(
-      180deg,
-      hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-      hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-    ) !important;
+    background-color: var(--brand-fill-hover) !important;
+    background-image: none !important;
     border-color: transparent !important;
-    color: var(--btn-gold-text) !important;
+    color: var(--brand-on-fill) !important;
     box-shadow: none !important;
   }
 }
 
 .vcard__cta.btn-primary:active,
 .vcard__mobile-showroom-cta.btn-primary:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) !important;
-  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6)) !important;
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-  ) !important;
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-  ) !important;
+  background-color: var(--brand-fill-active) !important;
+  background-image: none !important;
   border-color: transparent !important;
-  color: var(--btn-gold-text) !important;
+  color: var(--brand-on-fill) !important;
   box-shadow: none !important;
 }
 

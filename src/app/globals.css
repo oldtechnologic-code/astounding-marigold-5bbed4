@@ -65,24 +65,33 @@
   --scrim-red: 0 41.2% 6.7%;
   --scrim-red-deep: 348 33% 6%;
   --scrim-navy: 218.2 52.4% 8.2%;
-  /* --- MARQUE — ROUGE --- */
-  --primary: 355.4 76.4% 49.8%;
-  --primary-strong: 355 82% 39%;
-    /* ! gold absent */
-  /* --- MARQUE — OR --- */
-  --gold-cta-from: 41.3 61.6% 61.2%;
-  --gold-cta-to: 40 54% 48%;
-  --gold-deep: 41.7 60.5% 29.8%;
-  --gold-lift: 40.3 60.3% 76.3%;
-  --gold-soft: 44.3 59% 92.4%;
+  /* --- MARQUE — ROUGE (SOURCE UNIQUE DE VÉRITÉ) --- */
+  --brand-fill-ch: 357.29 69.96% 49.61%;
+  --brand-fill-hover-ch: 356.88 71.96% 41.96%;
+  --brand-fill-active-ch: 356.84 72.68% 35.88%;
+  --brand-on-fill-ch: 0 0% 100%;
+  --brand-text-on-dark-ch: 1.79 100% 67.06%;
+  --brand-text-on-light-ch: 355.95 72.44% 44.12%;
+  --brand-deep-ch: 356.84 72.68% 35.88%;
+  --primary: var(--brand-fill-ch);
+  --primary-strong: var(--brand-deep-ch);
+
+  --brand-fill: hsl(var(--brand-fill-ch));
+  --brand-fill-hover: hsl(var(--brand-fill-hover-ch));
+  --brand-fill-active: hsl(var(--brand-fill-active-ch));
+  --brand-on-fill: hsl(var(--brand-on-fill-ch));
+  --brand-text-on-dark: hsl(var(--brand-text-on-dark-ch));
+  --brand-text-on-light: hsl(var(--brand-text-on-light-ch));
+  --brand-deep: hsl(var(--brand-deep-ch));
+  --brand-soft: hsl(var(--brand-fill-ch) / 0.14);
+  --brand-ring: hsl(var(--brand-fill-ch));
   /* --- ACCENTS --- */
   --lime: 70 100% 50%;
   --lime-soft: 143.7 100% 68.2%;
   --navy: 216 50% 11.8%;
   --navy-hover: 214.3 44.7% 18.4%;
   --violet: 244.1 26.6% 42.7%;
-  --ivory-warm: 36.9 44.8% 94.3%;
-  /* --- ÉTATS --- */
+  /* --- ÉTATS (danger séparé en teinte et valeur du rouge de marque) --- */
   --ok: 149.6 57.8% 28.8%;
   --ok-bg: 144 28% 93%;
   --ok-border: 145 27% 84%;
@@ -92,9 +101,9 @@
   --amber: 39 76.9% 30.6%;
   --amber-bg: 41.5 61.9% 91.8%;
   --amber-border: 42.9 52.7% 81.8%;
-  --danger: 355.2 81.7% 38.6%;
-  --danger-bg: 7.5 50% 93.7%;
-  --danger-border: 8.3 48.6% 85.5%;
+  --danger: 17.92 100% 30.2%;
+  --danger-bg: 22.5 88.89% 96.47%;
+  --danger-border: 21.04 65.81% 77.06%;
   --green-21: 145.6 70.1% 21%;
   --green-25: 145.2 72.1% 25.3%;
   --green-30: 141.7 69.5% 29.6%;
@@ -104,7 +113,6 @@
   --green-58: 142 69% 58%;
   --green-69: 145.4 61% 68.8%;
   --green-73: 141.7 76.6% 73.1%;
-  --amber-bright: 37.7 92.1% 50.2%;
   --amber-deep: 26 90.5% 37.1%;
   --coral: 354.7 100% 71%;
   /* --- GRIS COLORÉS & DIVERS --- */
@@ -124,7 +132,6 @@
   --beige-98: 60 16.7% 97.6%;
   --blush-97: 350 42.9% 97.3%;
   --avatar-olive: 74.5 40.7% 52.4%;
-  --avatar-tan: 34.8 46.3% 54.7%;
   /* --- MARQUES TIERCES (couleurs imposées) --- */
   --google-blue: 217.4 89% 60.8%;
   --google-green: 136 53% 43%;
@@ -136,7 +143,6 @@
   /* --- TEINTES PONCTUELLES (une occurrence, nommées par famille + clarté) --- */
   --beige-89: 42.9 12.7% 89.2%;
   --border-cool: 213 27% 84%;
-  --gold-detail: 42.2 53.6% 54.3%;
   --green: 142.1 70.6% 45.3%;
   --green-41: 144 68.7% 41.4%;
   --grey-13: 240 3.1% 12.5%;
@@ -154,7 +160,6 @@
   --scrim-ink-3: 240 13% 6%;
   --scrim-void: 240 20% 3%;
   --surface-slate: 226.7 9.7% 18.2%;
-  --tone-53: 39.4 39.7% 52.5%;
 
 }
 
@@ -213,19 +218,12 @@
    Le rouge est la signature unique de la marque, centralisée dans
    `:root` via trois jetons vérifiés au contraste WCAG AA par
    `node scripts/check-contrast.mjs` :
-     · --brand-red        → rouge unique de marque (titres, prix, filets, liens, CTA)
-     · --brand-red-soft   → fond léger des pastilles et badges
-     · --brand-red-strong → petit texte rouge (< 18 px) sur fond clair lorsque
-                            le contraste exige >= 4,5:1
-
-   L'OR CHAMPAGNE est l'accent d'exclusivité. Il est STRICTEMENT
-   décoratif : filets de séparation, liserés de survol, cerclage des
-   insignes. Il n'écrit jamais, ne colore jamais un état, ne remplace
-   jamais le rouge — sauf `gold-deep` / `gold-lift`, seules valeurs
-   assez contrastées pour porter un texte (6,09:1 / 13,17:1).
-
-   Le rouge n'est JAMAIS décoratif : il marque l'action, l'état
-   actif et la signature.
+     · --brand-fill          → fond des CTA, pilules actives et barres de progression
+     · --brand-on-fill       → texte et icônes blancs sur fond rouge
+     · --brand-text-on-dark  → accent rouge lisible sur fond sombre
+     · --brand-text-on-light → accent rouge lisible sur fond clair
+     · --brand-soft          → fond teinté des états sélectionnés
+     · --brand-ring          → contour de focus clavier
 
    FONDS — UN SEUL REGISTRE CLAIR.
    Toutes les sections de contenu reposent sur le même blanc ; le
@@ -289,38 +287,30 @@
   --tracking-heading: 0;
   --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
-  /* --- Marque : un seul rouge de référence --- */
-  --color-brand-red: var(--brand-red);
-  --color-brand-red-soft: var(--brand-red-soft);
-  --color-brand-red-strong: var(--brand-red-strong);
+  /* --- Marque : un seul système rouge de référence --- */
+  --color-brand-fill: var(--brand-fill);
+  --color-brand-fill-hover: var(--brand-fill-hover);
+  --color-brand-fill-active: var(--brand-fill-active);
+  --color-brand-on-fill: var(--brand-on-fill);
+  --color-brand-text-on-dark: var(--brand-text-on-dark);
+  --color-brand-text-on-light: var(--brand-text-on-light);
+  --color-brand-deep: var(--brand-deep);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-ring: var(--brand-ring);
 
-  --color-red: var(--brand-red);          /* Rouge unique — actions, CTA, états actifs, liens */
-  --color-red-deep: var(--brand-red-strong); /* Variante contrastée (< 18 px sur fond clair si < 4,5:1) */
-  --color-red-lift: var(--brand-red);     /* Accent rouge unifié sur fonds sombres */
-  --color-red-photo: var(--brand-red);    /* Signature rouge unifiée sur photographie */
-  --color-red-true: var(--brand-red);     /* Filets, points, marques de signature */
-  --color-red-soft: var(--brand-red-soft);/* Fond léger des pastilles et badges */
+  --color-brand-red: var(--brand-fill);
+  --color-brand-red-soft: var(--brand-soft);
+  --color-brand-red-strong: var(--brand-text-on-light);
 
-  --color-brand: var(--brand-red);
-  --color-brand-night: var(--brand-red);
+  --color-red: var(--brand-fill);
+  --color-red-deep: var(--brand-text-on-light);
+  --color-red-lift: var(--brand-text-on-dark);
+  --color-red-photo: var(--brand-fill);
+  --color-red-true: var(--brand-fill);
+  --color-red-soft: var(--brand-soft);
 
-  /* --- Or champagne : exclusivité, décor uniquement --- */
-  --color-gold: hsl(var(--gold-detail));         /* Accent de détail, SUR ENCRE UNIQUEMENT : 8,39:1 sur --neutral-4, 2,36:1 sur blanc (échoue 3:1) */
-  --color-gold-deep: hsl(var(--gold-deep));    /* 6,09:1 sur blanc — seul or qui écrit sur clair */
-  --color-gold-lift: hsl(var(--gold-lift));    /* 13,17:1 sur encre — seul or qui écrit sur sombre */
-  --color-gold-soft: hsl(var(--gold-soft));    /* Encart champagne très clair */
-  /* L'or de détail ne sert JAMAIS à écrire : les valeurs ci-dessus
-     (gold-deep, gold-lift) sont les seules à porter du texte. Tout le
-     reste est un liseré, un halo ou un fond de survol — la nuance est
-     posée en couleur translucide au plus près de son usage, jamais comme un jeton
-     de couleur supplémentaire. */
-
-  /* --- Champagne doré : alias vers les jetons centralisés de buttons.css --- */
-  --gold: var(--btn-gold-from);
-  --gold-light: var(--btn-gold-from);
-  --gold-dark: var(--btn-gold-to);
-  --on-gold: var(--btn-gold-text);
-  --gold-line: var(--btn-gold-to);
+  --color-brand: var(--brand-fill);
+  --color-brand-night: var(--brand-text-on-dark);
 
   /* --- Lime du stepper — ENTRÉE DE THÈME UNIQUEMENT ---
      Alias Tailwind (`bg-accent-lime`, `text-accent-lime`,
@@ -330,16 +320,11 @@
      ou un filet de marque. */
   --color-accent-lime: var(--accent-lime);
 
-  /* --- Section « Nos véhicules » (photo pleine largeur, famille en route) ---
-     Jetons propres à cette section : encre des voiles, fond ivoire chaud
-     (raccord avec la section flotte), sable des annotations, rouge du logo
-     (réservé au point final du titre) et son repli profond sur dégradés.
-     Elles complètent — sans remplacer — les tokens de marque ci-dessus. */
+  /* --- Section « Nos véhicules » (photo pleine largeur, famille en route) --- */
   --nv-ink: hsl(var(--ink-warm));
-  --nv-ivory: hsl(var(--ivory-warm));
-  --nv-sand: var(--btn-gold-from);
-  --nv-red: var(--brand-red);
-  --nv-red-deep: var(--brand-red-strong);
+  --nv-ivory: hsl(var(--neutral-100));
+  --nv-red: var(--brand-fill);
+  --nv-red-deep: var(--brand-deep);
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
   --color-ink: hsl(var(--neutral-4));          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
@@ -364,7 +349,7 @@
   --color-border: hsl(var(--neutral-90));          /* séparateurs */
   --color-border-strong: hsl(var(--border-cool));   /* bordures des champs et cartes */
   --color-input: hsl(var(--border-cool));
-  --color-ring: var(--color-ink);
+  --color-ring: var(--brand-ring);
 
   /* --- Textes secondaires : alias utilitaires des gris de référence ---
      `--text-muted-on-light` (--neutral-39) et `--text-muted-on-dark` (--neutral-59),
@@ -405,8 +390,8 @@
   --color-on-night-faint: var(--text-muted-on-dark);  /* même registre secondaire sombre */
   --color-hairline: hsl(var(--neutral-100) / 0.09);
   --color-hairline-strong: hsl(var(--neutral-100) / 0.16);
-  /* Filet champagne sur encre : la seule trace d'or de la lame noire. */
-  --color-hairline-gold: color-mix(in srgb, var(--color-gold) 28%, transparent);
+  /* Filet rouge de marque sur encre. */
+  --color-hairline-brand: color-mix(in srgb, var(--brand-text-on-dark) 28%, transparent);
 
   /* --- États (teintes sourdes, jamais agressives) --- */
   --color-ok: hsl(var(--ok));
@@ -524,46 +509,33 @@
    décrit des INTENTIONS. C'est elle qu'un thème (sombre, marque
    partenaire) a le droit de redéfinir, jamais les canaux.
 
-   Correspondance avec les noms demandés au brief :
+   Correspondance avec les noms de référence :
      --background          fond de page                 → neutral-100 (blanc)
      --foreground          texte principal              → neutral-9
      --muted               texte secondaire             → neutral-39
-     --primary             rouge de marque              → canal `primary`
-     --accent              or des CTA                   → gold-cta-from
-     --accent-dark         or enfoncé (survol/appui)    → gold-cta-to
+     --primary             rouge de marque              → brand-fill-ch
+     --accent              accent de marque             → brand-fill-ch
+     --accent-dark         accent appuyé                → brand-deep-ch
      --surface-dark        navbar et cartes sombres     → surface-charcoal
      --status-rental       pastille « En location »     → amber-deep
      --status-maintenance  pastille « En maintenance »  → slate-46
-
-   Deux noms du brief existaient déjà avec un AUTRE sens dans le
-   projet (contrat shadcn/ui) : `--color-primary` (encre, 0 usage) et
-   `--color-accent` (gris de survol, 4 usages réels : skeleton, select,
-   dialog). Les repeindre en rouge/or changerait le rendu — donc :
-     · le rouge de marque reste `--primary` (canal) → utilitaire
-       `bg-brand-red` / `text-brand-red` ;
-     · l'or devient `--accent` (canal) → utilitaires `bg-accent-gold`,
-       `text-accent-gold`, `bg-accent-gold-dark` ;
-     · `bg-accent` reste le neutre de survol shadcn, inchangé.
    ============================================================ */
 :root {
   --background: var(--neutral-100);
   --foreground: var(--neutral-9);
   --muted: var(--neutral-39);
-  --accent: var(--gold-cta-from);
-  --accent-dark: var(--gold-cta-to);
+  --accent: var(--brand-fill-ch);
+  --accent-dark: var(--brand-deep-ch);
   --surface-dark: var(--surface-charcoal);
   --status-rental: 26 90% 37%;          /* = --amber-deep, la teinte exacte du site */
   --status-maintenance: 220 9% 46%;     /* = --slate-46, idem */
-  /* Le rouge de marque a déjà son canal : `--primary`. */
 }
 
 /* ------------------------------------------------------------------
    TAILWIND v4 — `@theme inline` : la valeur est INLINÉE dans
    l'utilitaire généré (`.bg-surface-dark { background-color:
    hsl(var(--surface-dark)) }`) et la variable de thème n'est pas
-   réémise. C'est le mode recommandé dès qu'une couleur dérive d'une
-   autre variable — donc `bg-accent-gold/50` fonctionne, et un thème
-   peut redéfinir `--accent` sans régénérer le CSS.
+   réémise.
    ------------------------------------------------------------------ */
 @theme inline {
   --color-surface-dark: hsl(var(--surface-dark));
@@ -572,8 +544,6 @@
      haut). Aucune valeur en dur dans les composants. */
   --color-surface-warm: hsl(var(--surface-warm));
   --color-surface-warm-border: hsl(var(--surface-warm-border));
-  --color-accent-gold: hsl(var(--accent));
-  --color-accent-gold-dark: hsl(var(--accent-dark));
   --color-status-rental: hsl(var(--status-rental));
   --color-status-maintenance: hsl(var(--status-maintenance));
   --color-primary-red: hsl(var(--primary));
@@ -637,66 +607,34 @@
      tous les gestes fins (cartes, liserés, médailles). Sortie douce,
      sans rebond — c'est elle qui donne le « luxueux » : le mouvement
      démarre nettement puis se pose longuement. */
-  /* CTA « Voir ma recommandation » (conseiller voyage, sections.tsx) —
-     les deux seules couleurs de son style « premium sobre », définies une
-     fois pour être réutilisables : bleu nuit de surface et accent ambré.
-     Contrastes calculés : blanc sur bleu nuit 17,28:1 (AAA), ambré sur
-     bleu nuit 8,05:1, bleu nuit sur ambré 8,05:1 (coche des choix). */
   --surface-navy: hsl(var(--navy));
-  --surface-navy-hover: hsl(var(--navy-hover)); /* survol : blanc dessus 14,12:1 */
-  --accent-amber: hsl(var(--amber-bright));
+  --surface-navy-hover: hsl(var(--navy-hover));
 
-  /* --- LIME DE L'INDICATEUR D'ÉTAPES (page de réservation) ---
-     L'étape active est en lime (--lime), avec numéro noir et une
-     bordure noire de 2 px à l'intérieur du cercle. Les étapes terminées
-     gardent leur cercle noir et leur coche lime.
-     · `--step-done-line`   : filet noir des segments parcourus ;
-     · `--step-idle-edge`   : bordure grise 1 px (20 % de noir) des pastilles à venir ;
-     · `--step-idle-line`   : filet gris clair des segments à venir ;
-     · `--step-idle-text`   : gris des numéros et libellés non actifs ;
-     · `--step-active-label`: couleur du libellé de l'étape active.
-     Contrastes vérifiés par `node scripts/check-contrast.mjs`. */
+  /* --- INDICATEUR D'ÉTAPES (page de réservation) --- */
   --accent-lime: hsl(var(--lime));
-  --step-fill: var(--gold-dark);
-  --step-done-line: var(--gold);
+  --step-fill: var(--brand-fill);
+  --step-done-line: var(--brand-fill);
   --step-idle-edge: hsl(var(--neutral-0) / 0.2);
   --step-idle-line: var(--color-border-strong);
   --step-idle-text: var(--text-muted-on-light);
   --step-active-label: var(--color-ink);
-  /* La pastille active reste strictement dans le diamètre de la grille. */
 
-  /* --- Jetons de cohérence (audit de hiérarchie) — source unique ---
-     Tailles : aucun texte sous 12 px hors hero ; le courant, les
-     boutons et les champs partagent --fs-16 ; les titres de cartes
-     et H3 --fs-24 ; les H2 de section --fs-h2 (fluide).
-     Couleurs de texte : trois registres clairs (--text-strong pour
-     les titres, --text-body pour le courant, --text-muted-on-light
-     pour le secondaire) et leurs homologues sombres (--neutral-100,
-     --neutral-90, --neutral-59). Rayons : quatre valeurs seulement — champ /
-     option carrée (14), carte / photo (24), pilule bouton / chip
-     (999), rond (50 %). Marque : le bordeaux et l'or de la charte,
-     valeurs de référence pour tout le site. */
   --fs-12: 12px;   /* labels, mentions */
   --fs-14: 14px;   /* texte secondaire */
   --fs-16: 16px;   /* texte courant, boutons, champs */
   --fs-24: 24px;   /* titres de cartes, H3, prix de carte */
-  /* Taille héritée des titres de CARTES / pages intérieures (devis Pro,
-     /aeroport) : elle ne suit volontairement PAS `--h2-size`, pour ne pas
-     agrandir les titres des cartes. */
   --fs-h2-legacy: clamp(28px, 6vw, 40px);
-  --fs-h2: var(--fs-h2-legacy); /* alias conservé (compatibilité) */
-  --text-strong: var(--title-on-light);        /* titres sur fond clair */
-  --text-body: hsl(var(--neutral-25));          /* texte courant sur fond clair */
-  --text-strong-on-dark: var(--title-on-dark); /* titres sur fond sombre */
-  --text-body-on-dark: hsl(var(--neutral-90));     /* courant sur fond sombre */
-  /* (--text-muted-on-dark --neutral-59 : déjà défini plus haut,
-     secondaire sur fond sombre — pas de doublon.) */
-  --radius-field: 14px;  /* champs, options carrées */
-  --radius-card: 24px;   /* cartes, photos */
-  --radius-pill: 999px;  /* boutons, chips */
-  --brand-red: hsl(var(--primary));  /* rouge de marque unique */
-  --brand-red-soft: hsl(var(--primary) / 0.08); /* fond léger pastilles / badges */
-  --brand-red-strong: hsl(var(--primary-strong)); /* petit texte rouge (< 18 px) sur fond clair si contraste < 4,5:1 */
+  --fs-h2: var(--fs-h2-legacy);
+  --text-strong: var(--title-on-light);
+  --text-body: hsl(var(--neutral-25));
+  --text-strong-on-dark: var(--title-on-dark);
+  --text-body-on-dark: hsl(var(--neutral-90));
+  --radius-field: 14px;
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --brand-red: var(--brand-fill);
+  --brand-red-soft: var(--brand-soft);
+  --brand-red-strong: var(--brand-text-on-light);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
@@ -941,7 +879,7 @@
 
   /* Filet rouge — signature de marque (une ligne, jamais plus) */
   .rule-red {
-    background-color: var(--color-gold);
+    background-color: var(--brand-fill);
   }
 
   /* Filet de marque — bas de l'en-tête UNIQUEMENT. Toujours posé sur
@@ -1141,8 +1079,8 @@
     color: var(--color-ink);
     box-shadow:
       inset 0 1px 0 hsl(var(--neutral-100) / 0.65),
-      0 1px 2px color-mix(in srgb, var(--color-gold-deep) 8%, transparent),
-      0 3px 8px -3px color-mix(in srgb, var(--color-gold) 16%, transparent);
+      0 1px 2px color-mix(in srgb, var(--brand-deep) 8%, transparent),
+      0 3px 8px -3px color-mix(in srgb, var(--brand-text-on-light) 16%, transparent);
     transition:
       transform 0.45s var(--ease-soft),
       border-color 0.45s ease,
@@ -1150,32 +1088,28 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .group:hover .icon-medal {
-      border-color: color-mix(in srgb, var(--color-gold) 62%, transparent);
+      border-color: color-mix(in srgb, var(--brand-text-on-light) 55%, transparent);
       box-shadow:
         inset 0 1px 0 hsl(var(--neutral-100) / 0.7),
-        0 2px 4px color-mix(in srgb, var(--color-gold-deep) 8%, transparent),
-        0 8px 18px -8px color-mix(in srgb, var(--color-gold) 42%, transparent);
+        0 2px 4px color-mix(in srgb, var(--brand-deep) 8%, transparent),
+        0 8px 18px -8px color-mix(in srgb, var(--brand-text-on-light) 34%, transparent);
     }
   }
 
-  /* Variante de nuit de la médaille — même forme, même or, même geste
-     d'allumage au survol : uniquement la matière s'inverse (encre au
-     lieu de champagne), pour les sections d'encre (Espace Pro). Les
-     contours et les jetons restent ceux de la charte. */
   .icon-medal--night {
-    border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
+    border-color: color-mix(in srgb, var(--brand-text-on-dark) 30%, transparent);
     background: var(--color-ink);
-    color: var(--color-gold);
+    color: var(--brand-text-on-dark);
     box-shadow:
       inset 0 1px 0 hsl(var(--neutral-100) / 0.09),
       0 3px 10px -4px hsl(var(--neutral-0) / 0.55);
   }
   @media (hover: hover) and (pointer: fine) {
     .group:hover .icon-medal--night {
-      border-color: color-mix(in srgb, var(--color-gold) 55%, transparent);
+      border-color: color-mix(in srgb, var(--brand-text-on-dark) 55%, transparent);
       box-shadow:
         inset 0 1px 0 hsl(var(--neutral-100) / 0.11),
-        0 8px 18px -8px color-mix(in srgb, var(--color-gold) 28%, transparent);
+        0 8px 18px -8px color-mix(in srgb, var(--brand-text-on-dark) 28%, transparent);
     }
   }
 
@@ -1194,7 +1128,7 @@
     position: absolute;
     inset: -3px;
     border-radius: 999px;
-    border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-fill) 55%, transparent);
     opacity: 0;
     animation: arc-pulse-ring 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
   }
@@ -1304,16 +1238,16 @@
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover {
       transform: translateY(-7px);
-      border-color: color-mix(in srgb, var(--color-gold) 32%, transparent);
+      border-color: color-mix(in srgb, var(--brand-text-on-light) 32%, transparent);
       box-shadow:
         var(--shadow-card-hover),
-        0 30px 60px -38px color-mix(in srgb, var(--color-gold) 22%, transparent);
+        0 30px 60px -38px color-mix(in srgb, var(--brand-fill) 22%, transparent);
     }
     .card-vehicle--night:hover {
-      border-color: color-mix(in srgb, var(--color-gold) 30%, transparent);
+      border-color: color-mix(in srgb, var(--brand-text-on-dark) 30%, transparent);
       box-shadow:
         var(--shadow-card-night-hover),
-        0 30px 60px -38px color-mix(in srgb, var(--color-gold) 18%, transparent);
+        0 30px 60px -38px color-mix(in srgb, var(--brand-fill) 18%, transparent);
     }
   }
   /* Le mouvement de la photo est porté par l'image elle-même : un zoom
@@ -1539,48 +1473,29 @@
      ------------------------------------------------------------ */
   .btn-pro {
     border: 1px solid transparent;
-    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
-    background-color: var(--btn-gold-to);
-    color: var(--btn-gold-text);
+    background-image: none;
+    background-color: var(--brand-fill);
+    color: var(--brand-on-fill);
     box-shadow: none;
     transition:
       background-color 0.2s ease,
-      background-image 0.2s ease,
       border-color 0.2s ease,
       color 0.2s ease;
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-pro:hover {
-      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
-      background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
-      background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-        color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-      );
-      background-image: linear-gradient(
-        180deg,
-        hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-        hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-      );
+      background-color: var(--brand-fill-hover);
+      background-image: none;
       border-color: transparent;
+      color: var(--brand-on-fill);
       box-shadow: none;
       transform: none;
     }
   }
   .btn-pro:active {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
-    background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-    );
-    background-image: linear-gradient(
-      180deg,
-      hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-      hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-    );
+    background-color: var(--brand-fill-active);
+    background-image: none;
+    color: var(--brand-on-fill);
     transform: none;
   }
 
@@ -1588,13 +1503,12 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
-    background-color: var(--btn-gold-to);
-    color: var(--btn-gold-text);
+    background-image: none;
+    background-color: var(--brand-fill);
+    color: var(--brand-on-fill);
     box-shadow: none;
     transition:
       background-color 0.2s ease,
-      background-image 0.2s ease,
       border-color 0.2s ease,
       color 0.2s ease;
   }
@@ -1609,21 +1523,17 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .btn-luxe:hover {
-      background-image: linear-gradient(
-        180deg,
-        hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-        hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-      );
+      background-color: var(--brand-fill-hover);
+      background-image: none;
+      color: var(--brand-on-fill);
       box-shadow: none;
       transform: none;
     }
   }
   .btn-luxe:active {
-    background-image: linear-gradient(
-      180deg,
-      hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-      hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-    );
+    background-color: var(--brand-fill-active);
+    background-image: none;
+    color: var(--brand-on-fill);
     transform: none;
   }
 
@@ -1839,7 +1749,7 @@
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    border: 1px solid color-mix(in srgb, var(--color-gold-lift) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--brand-text-on-dark) 85%, transparent);
     pointer-events: none;
     opacity: 0;
     animation: sig-cta-ring 5.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
@@ -2151,30 +2061,28 @@
     border: 1px solid hsl(var(--neutral-100) / 0.12);
     box-shadow:
       inset 0 1px 0 hsl(var(--neutral-100) / 0.16),
-      inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 10%, transparent),
+      inset 0 0 0 1px color-mix(in srgb, var(--brand-text-on-dark) 10%, transparent),
       0 1px 2px hsl(var(--neutral-0) / 0.28),
       0 8px 20px -12px hsl(var(--neutral-0) / 0.62);
     backdrop-filter: blur(12px) saturate(1.05);
     -webkit-backdrop-filter: blur(12px) saturate(1.05);
     transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  /* Variante champagne : réservée aux marqueurs de durée / de sélection,
-     où l'or porte l'information au lieu de la décorer. */
   .arc-badge-status--accent {
     background: hsl(var(--neutral-4) / 0.72);
-    border-color: color-mix(in srgb, var(--color-gold-lift) 34%, transparent);
+    border-color: color-mix(in srgb, var(--brand-text-on-dark) 36%, transparent);
     box-shadow:
       inset 0 1px 0 hsl(var(--neutral-100) / 0.2),
       0 1px 2px hsl(var(--neutral-0) / 0.3),
       0 8px 20px -12px hsl(var(--neutral-0) / 0.6);
-    color: var(--color-gold-lift);
+    color: var(--brand-text-on-dark);
   }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover .arc-badge-status {
-      border-color: color-mix(in srgb, var(--color-gold-lift) 48%, transparent);
+      border-color: color-mix(in srgb, var(--brand-text-on-dark) 48%, transparent);
       box-shadow:
         inset 0 1px 0 hsl(var(--neutral-100) / 0.18),
-        inset 0 0 0 1px color-mix(in srgb, var(--color-gold) 22%, transparent),
+        inset 0 0 0 1px color-mix(in srgb, var(--brand-fill) 22%, transparent),
         0 2px 4px hsl(var(--neutral-0) / 0.3),
         0 12px 26px -12px hsl(var(--neutral-0) / 0.7);
       transform: translateY(-1px);
@@ -2383,24 +2291,19 @@
      LISERÉ CHAMPAGNE — filet d'or d'un pixel, posé uniquement là
      où il sépare deux matières (et jamais deux fois de suite).
      ------------------------------------------------------------ */
-  /* Sur blanc, l'or échoue à 3:1 : le filet devient encre. L'or reste
-     réservé à la variante night (fond d'encre, 8,39:1). */
-  .rule-gold {
-    background: var(--color-ink);
-    opacity: 0.16;
+  .rule-brand {
+    background: var(--brand-text-on-light);
+    opacity: 0.38;
   }
-  .rule-gold--night {
-    background: var(--color-gold);
+  .rule-brand--night {
+    background: var(--brand-text-on-dark);
     opacity: 1;
   }
-  /* Filet à deux tons : trois quarts bordeaux, un quart champagne.
-     UN seul élément, donc utilisable sur les barres de signature déjà
-     posées sous les titres — la pointe d'or ne coûte aucun nœud DOM. */
   .rule-duo {
-    background: var(--color-ink);
+    background: var(--brand-fill);
   }
   .rule-duo--night {
-    background: var(--color-gold);
+    background: var(--brand-text-on-dark);
   }
 
   /* Lien souligné animé */
@@ -2454,7 +2357,7 @@
     bottom: -3px;
     height: 1.5px;
     width: 100%;
-    background-color: var(--color-gold);
+    background-color: var(--brand-text-on-dark);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 0.32s var(--ease-soft);
@@ -2464,7 +2367,7 @@
   }
   @media (hover: hover) and (pointer: fine) {
     .link-night:hover {
-      color: var(--color-gold);
+      color: var(--brand-text-on-dark);
     }
   }
   .link-night:hover::after {
@@ -3004,7 +2907,7 @@
     transform: scaleX(0);
     transform-origin: left center;
     border-radius: 999px;
-    background: var(--color-gold);
+    background: var(--brand-fill);
   }
   [dir="rtl"] .hero-dot__fill {
     transform-origin: right center;
@@ -3065,8 +2968,11 @@
      active est incluse dans sa boîte. La grille et les cibles tactiles
      (≥ 44 px) ne bougent pas.
      ------------------------------------------------------------ */
+  :where(.dark, [data-theme="dark"], .band-dark, .band-pro, .panel-night, .hero-slider, .arcf, .arc-header, .arc-menu, .atouts-section, .airport-hero, .page-band) {
+    --brand-ring: hsl(var(--brand-text-on-dark-ch));
+  }
   :where(.dark, [data-theme="dark"], .band-dark, .band-pro, .panel-night) {
-    --step-done-line: var(--color-on-night);
+    --step-done-line: var(--brand-fill);
     --step-idle-edge: hsl(var(--neutral-100) / 0.25);
     --step-idle-line: var(--color-hairline-strong);
     --step-idle-text: var(--text-muted-on-dark);
@@ -3082,21 +2988,20 @@
     transform: none;
     transition:
       background-color 250ms var(--ease-soft),
-      background-image 250ms var(--ease-soft),
       border-color 250ms var(--ease-soft),
       color 250ms var(--ease-soft);
   }
   .arc-step-dot--active {
-    background-color: var(--btn-gold-to);
-    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
-    border: 2px solid var(--btn-gold-to);
-    color: var(--btn-gold-text);
+    background-color: var(--brand-fill);
+    background-image: none;
+    border: 2px solid var(--brand-fill);
+    color: var(--brand-on-fill);
     font-weight: 700;
   }
   .arc-step-dot--done {
-    background-color: var(--btn-gold-to);
+    background-color: var(--brand-fill);
     border-color: transparent;
-    color: var(--btn-gold-text);
+    color: var(--brand-on-fill);
   }
   /* Étape à venir : cercle transparent, bordure grise 1 px, numéro gris. */
   .arc-step-dot--todo {
@@ -3189,7 +3094,7 @@
   .trust-row__stars {
     display: inline-flex;
     gap: 0.1rem;
-    color: var(--color-gold);
+    color: var(--brand-text-on-light);
   }
   .trust-row__rating-value,
   .trust-row__value {
@@ -3770,12 +3675,12 @@
 /* Liseré d'arrivée du panneau d'étape : un filet qui s'éteint. */
 @keyframes arc-step-panel {
   from {
-    border-color: color-mix(in srgb, var(--color-gold) 50%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 8%, transparent);
+    border-color: color-mix(in srgb, var(--brand-fill) 50%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-fill) 8%, transparent);
   }
   to {
     border-color: var(--color-border);
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-gold) 0%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--brand-fill) 0%, transparent);
   }
 }
 
@@ -4588,7 +4493,7 @@
   border: 0;
   border-radius: 0;
   background: transparent;
-  color: var(--color-gold);
+  color: var(--brand-text-on-dark);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -4889,18 +4794,18 @@
   margin-bottom: 10px;
   padding: 6px 11px 6px 9px;
   border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--color-gold) 55%, transparent);
+  border: 1px solid color-mix(in srgb, var(--brand-text-on-dark) 50%, transparent);
   background: hsl(var(--scrim-ink) / 0.84);
   -webkit-backdrop-filter: blur(10px) saturate(1.15);
   backdrop-filter: blur(10px) saturate(1.15);
   box-shadow: inset 0 1px 0 hsl(var(--neutral-100) / 0.08), 0 6px 18px hsl(var(--neutral-0) / 0.24);
-  color: var(--color-gold-lift);
+  color: var(--brand-text-on-dark);
   font: 600 11px/1.2 var(--font-sans, inherit);
   letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
 }
-.arc-featured__flag svg { flex: none; color: var(--color-gold-lift); }
+.arc-featured__flag svg { flex: none; color: var(--brand-text-on-dark); }
 /* En arabe : ni capitales ni crénage (comme le badge de la Voiture du mois). */
 [dir="rtl"] .arc-featured__flag {
   text-transform: none;
@@ -4928,7 +4833,7 @@
 }
 .arc-featured__why svg {
   flex: none;
-  color: var(--color-gold);
+  color: var(--brand-text-on-light);
 }
 
 /* La colonne des autres véhicules occupe TOUTE la hauteur de la rangée :
@@ -5226,8 +5131,8 @@
       0 1px 2px hsl(var(--scrim-night) / 0.05),
       0 10px 24px -14px hsl(var(--scrim-night) / 0.16),
       0 28px 56px -28px hsl(var(--scrim-night) / 0.24),
-      0 0 0 4px color-mix(in srgb, var(--color-gold) 45%, transparent),
-      0 0 30px 4px color-mix(in srgb, var(--color-gold) 22%, transparent);
+      0 0 0 4px color-mix(in srgb, var(--brand-fill) 45%, transparent),
+      0 0 30px 4px color-mix(in srgb, var(--brand-fill) 22%, transparent);
   }
 }
 }
@@ -5582,7 +5487,7 @@
   aspect-ratio: 4 / 3;
   border-radius: 0 !important;
   overflow: hidden;
-  border-bottom: 2px solid var(--color-gold);
+  border-bottom: 2px solid var(--brand-fill);
 }
 
 .pro-section__photo {
@@ -5662,15 +5567,9 @@
 }
 
 .pro-section__eyebrow-brand {
-  width: 16px;
+  width: 28px;
   height: 2px;
-  background-color: var(--color-brand);
-}
-
-.pro-section__eyebrow-gold {
-  width: 12px;
-  height: 2px;
-  background-color: var(--color-gold);
+  background-color: var(--brand-fill);
 }
 
 .pro-section__title {
@@ -5753,7 +5652,7 @@
   width: 24px;
   height: 24px;
   flex-shrink: 0;
-  color: var(--color-gold);
+  color: var(--brand-text-on-dark);
   background: transparent !important;
   border: 0 !important;
   border-radius: 0 !important;
@@ -5791,9 +5690,9 @@
   justify-content: center;
   gap: 8px;
   padding-inline: 24px;
-  background-color: var(--btn-gold-to) !important;
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%) !important;
-  color: var(--btn-gold-text) !important;
+  background-color: var(--brand-fill) !important;
+  background-image: none !important;
+  color: var(--brand-on-fill) !important;
   border: 1px solid transparent !important;
   border-radius: var(--radius-pill) !important;
   font-family: var(--font-sans);
@@ -5802,44 +5701,24 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, background-image 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .pro-btn-primary:hover {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) !important;
-  background-color: hsl(from var(--btn-gold-to) h s calc(l + 6)) !important;
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-  ) !important;
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-  ) !important;
+  background-color: var(--brand-fill-hover) !important;
+  background-image: none !important;
   border-color: transparent !important;
-  color: var(--btn-gold-text) !important;
+  color: var(--brand-on-fill) !important;
 }
 
 .pro-btn-primary:active {
-  background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) !important;
-  background-color: hsl(from var(--btn-gold-to) h s calc(l - 6)) !important;
-  background-image: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-    color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-  ) !important;
-  background-image: linear-gradient(
-    180deg,
-    hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-    hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-  ) !important;
-  color: var(--btn-gold-text) !important;
+  background-color: var(--brand-fill-active) !important;
+  background-image: none !important;
+  color: var(--brand-on-fill) !important;
 }
 
 .pro-btn-primary:focus-visible {
-  outline: 2px solid var(--btn-dark-text) !important;
+  outline: 2px solid var(--brand-ring) !important;
   outline-offset: 2px !important;
 }
 
@@ -5926,8 +5805,8 @@ textarea.pro-field {
 
 .pro-field:focus,
 .pro-field:focus-visible {
-  border-color: var(--color-gold) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-gold) 20%, transparent) !important;
+  border-color: var(--brand-ring) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-ring) 24%, transparent) !important;
   outline: none !important;
 }
 
@@ -5974,21 +5853,10 @@ textarea.pro-field {
   inset-inline: 0;
   top: 0;
   height: 1px;
-  background-color: color-mix(in srgb, var(--color-gold) 40%, transparent);
+  background-color: color-mix(in srgb, var(--brand-fill) 40%, transparent);
   pointer-events: none;
 }
 
-/* ------------------------------------------------------------------
-   PREUVE SOCIALE — EN TÊTE DE LA SECTION « Des atouts qui font la
-   différence » (sections.tsx → SOCIAL_PROOF).
-   Le bloc n'existe que si son libellé est renseigné : aucun chiffre
-   orphelin, aucun texte inventé.
-   · chiffre : Barlow Condensed 600, or du CTA (--btn-gold-from, 9,96:1
-     sur l'encre --neutral-4), 56 px en mobile / 72 px dès 768 px ;
-   · libellé : Inter 14 px, blanc 70 % (--text-muted-on-dark) ;
-   · les deux centrés, 28 px sous le bloc avant le titre de section.
-   Aucune animation, aucune ombre.
-   ------------------------------------------------------------------ */
 .atouts-proof {
   margin: 0 0 var(--block-gap);
   text-align: center;
@@ -6001,7 +5869,7 @@ textarea.pro-field {
   font-weight: 600;
   line-height: var(--title-leading);
   letter-spacing: var(--title-tracking);
-  color: var(--btn-gold-from);
+  color: var(--brand-text-on-dark);
 }
 .atouts-proof__label {
   display: block;
@@ -6272,9 +6140,9 @@ textarea.pro-field {
   inset-block-end: 16px;
   inset-inline-end: 16px;
   display: inline-flex;
-  background-color: var(--btn-gold-to);
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
-  color: var(--btn-gold-text);
+  background-color: var(--brand-fill);
+  background-image: none;
+  color: var(--brand-on-fill);
 }
 @media (min-width: 900px) {
   .atouts-card__photo-pill {
@@ -6343,13 +6211,11 @@ textarea.pro-field {
   color: color-mix(in srgb, var(--text-strong-on-dark) 70%, transparent);
 }
 
-/* La carte d'action : filet or 40 % + halo discret dérivé du jeton or. */
 .atouts-card--booking {
-  border-color: color-mix(in srgb, var(--btn-gold-from) 40%, transparent);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--btn-gold-from) 35%, transparent);
+  border-color: color-mix(in srgb, var(--brand-fill) 40%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--brand-fill) 28%, transparent);
 }
 
-/* Pastille d'action commune aux deux cartes : dégradé vertical or centralisé. */
 .atouts-card__cta {
   display: inline-flex;
   flex: none;
@@ -6359,9 +6225,9 @@ textarea.pro-field {
   inline-size: 44px;
   block-size: 44px;
   border-radius: var(--radius-pill);
-  background-color: var(--btn-gold-to);
-  background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
-  color: var(--btn-gold-text);
+  background-color: var(--brand-fill);
+  background-image: none;
+  color: var(--brand-on-fill);
 }
 
 /* Survol / tap : la flèche avance de 4 px le long de sa diagonale
@@ -6773,7 +6639,7 @@ textarea.pro-field {
   .airport-home__action
   .airport-home__button.btn-primary
   .airport-home__button-arrow {
-  color: hsl(var(--gold-cta-from));
+  color: var(--brand-text-on-dark);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -6960,8 +6826,6 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   --m3-scrim-bot: 30 33.33% 2.35%;
   --m3-tone-mult: 30 42.86% 5.49%;
   --m3-pill-ink: 240 9.09% 4.31%;
-  --m3-gold-title: 41.06 75.46% 68.04%;
-  --m3-cta-text: 42 33.33% 5.88%;
 
   --hero-blur: 12px;
   --hero-blur-car: 0px;
@@ -7247,8 +7111,8 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   white-space: nowrap;
 }
 
-.hero-slider .hero-slide__line--gold {
-  color: hsl(var(--m3-gold-title));
+.hero-slider .hero-slide__line--accent {
+  color: var(--brand-text-on-dark);
 }
 
 .hero-slider .hero-slide__car-zone {
@@ -7312,7 +7176,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   block-size: 100%;
   inline-size: 100%;
   border-radius: inherit;
-  background: var(--gold);
+  background: var(--brand-fill);
   transform: scaleX(var(--hero-pill-progress, 0));
   transform-origin: left center;
   opacity: 0;
@@ -7328,7 +7192,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
 }
 
 .hero-pill:focus-visible {
-  outline: 2px solid hsl(var(--neutral-100));
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
   border-radius: var(--radius-pill);
 }
@@ -7347,7 +7211,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
 
 .hero-slider .hero-slide__location svg {
   flex: none;
-  color: var(--gold);
+  color: var(--brand-text-on-dark);
 }
 
 .hero-slider .hero-slide__pills {
@@ -7394,23 +7258,29 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   padding-inline: clamp(0.875rem, 5vw, 1.375rem);
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  background-color: var(--gold);
+  background-color: var(--brand-fill);
   background-image: none;
-  color: hsl(var(--m3-cta-text));
+  color: var(--brand-on-fill);
   box-shadow: none;
   font-size: min(0.9375rem, 3.9vw);
   font-weight: 600;
   white-space: nowrap;
 }
 
-.hero-slider .hero-slide__cta.btn-primary:active {
-  background-color: var(--btn-gold-to);
+.hero-slider .hero-slide__cta.btn-primary:hover {
+  background-color: var(--brand-fill-hover);
   background-image: none;
-  color: hsl(var(--m3-cta-text));
+  color: var(--brand-on-fill);
+}
+
+.hero-slider .hero-slide__cta.btn-primary:active {
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
 }
 
 .hero-slider .hero-slide__cta.btn-primary:focus-visible {
-  outline: 2px solid hsl(var(--neutral-100));
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
   box-shadow: none;
 }
@@ -7438,7 +7308,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
 }
 
 .hero-slider .hero-slide__whatsapp:focus-visible {
-  outline: 2px solid hsl(var(--neutral-100));
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
 }
 
@@ -7451,7 +7321,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   font-weight: 600;
   color: hsl(var(--neutral-100));
   text-decoration: underline;
-  text-decoration-color: var(--gold);
+  text-decoration-color: var(--brand-text-on-dark);
   text-underline-offset: 0.3125rem;
   white-space: nowrap;
 }

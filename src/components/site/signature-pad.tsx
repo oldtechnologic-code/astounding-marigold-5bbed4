@@ -33,7 +33,7 @@ export function SignaturePad({ onChange, placeholder }: SignaturePadProps) {
     ctx.lineWidth = 2;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
-    ctx.strokeStyle = "hsl(40 7% 8.4%)"; // --grey-8
+    ctx.strokeStyle = "hsl(0 0% 8.4%)"; // encre neutre sur fond blanc
     // Fond blanc opaque : le PNG exporté reste lisible sur tout support.
     ctx.fillStyle = "hsl(0 0% 100%)"; // --neutral-100
     ctx.fillRect(0, 0, canvas.offsetWidth, canvas.offsetHeight);

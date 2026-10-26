@@ -13,6 +13,7 @@
    global. */
 .hero-reviews {
   --foreground-on-dark: var(--neutral-100);
+  --review-google-star: var(--brand-text-on-dark);
   display: flex;
   flex-wrap: nowrap;
   gap: 0.5rem; /* flex gap-2 */
@@ -232,6 +233,7 @@
 }
 
 .hero-reviews.hero-reviews--offwhite {
+  --review-google-star: var(--brand-text-on-light);
   margin-inline: auto;
   inline-size: 100%;
   max-inline-size: 100%;
@@ -278,6 +280,6 @@
 }
 
 .hero-reviews--offwhite .hero-review:focus-visible {
-  outline: 2px solid hsl(var(--neutral-9));
+  outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
 }
