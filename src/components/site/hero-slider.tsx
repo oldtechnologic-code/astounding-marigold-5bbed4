@@ -13,11 +13,17 @@
  *   si la photo source est déjà sombre.
  * - `--pos` (prop `pos`, défaut `"50% 55%"`) : règle `object-position` (`X% Y%`)
  *   de l'image en `object-fit: cover` pour cadrer le véhicule dans la fenêtre
- *   centrale dégagée (`42 % – 60 %`) du voile dégradé partagé
- *   (`.hero-slider__veil`), aussi bien sur mobile (390 px) qu'au format 16:9
- *   sur ordinateur. Si un visuel exige un cadrage distinct entre mobile et
- *   16:9 desktop, passer `{ mobile: "X% Y%", desktop: "X% Y%" }` (qui alimente
- *   `--pos` et `--pos-desktop`).
+ *   centrale dégagée du voile dégradé partagé (`.hero-slider__veil`), aussi
+ *   bien sur mobile (390 px) qu'au format 16:9 sur ordinateur. Si un visuel
+ *   exige un cadrage distinct entre mobile et 16:9 desktop, passer
+ *   `{ mobile: "X% Y%", desktop: "X% Y%" }` (qui alimente `--pos` /
+ *   `--hero-obj-pos` et `--pos-desktop` / `--hero-obj-pos-sm`).
+ * - Flou progressif (prop `blur` sur chaque slide, posé sur `.hero-slide__media`
+ *   au même endroit que `--hero-obj-pos`) :
+ *   `--hero-blur` (`12px` mobile, `14px` dès `768 px`), `--hero-blur-car`
+ *   (`0px` par défaut ; `2px` ou `3px` adoucit aussi le véhicule),
+ *   `--blur-top-end` (défaut `30%`), `--blur-clear-start` (défaut `38%`),
+ *   `--blur-clear-end` (défaut `66%`) et `--blur-bottom-start` (défaut `80%`).
  *
  * Les valeurs des 3 slides se règlent dans `SLIDE_VISUAL_TUNING` ci-dessous.
  */
@@ -39,22 +45,66 @@ import { airportTranslations } from "@/data/airports";
 import { HeroPills } from "./hero-pills";
 import {
   HeroSlideLayout,
+  type HeroSlideBlurConfig,
   type HeroSlideObjectPosition,
 } from "./hero-slide-layout";
 
-/** Réglages `--pos` et `--bright` par slide (voir commentaire en tête de fichier). */
+/** Réglages `--pos`, `--bright` et fenêtre de flou progressif par slide. */
 const SLIDE_VISUAL_TUNING: Record<
   "suv-rouge" | "aeroport" | "coming-soon",
-  { pos: string | HeroSlideObjectPosition; brightness: number }
+  {
+    pos: string | HeroSlideObjectPosition;
+    brightness: number;
+    blur: HeroSlideBlurConfig;
+  }
 > = {
-  "suv-rouge": { pos: "50% 55%", brightness: 0.68 },
+  "suv-rouge": {
+    pos: "50% 55%",
+    brightness: 0.68,
+    blur: {
+      topEnd: "29%",
+      clearStart: "39%",
+      clearEnd: "69%",
+      bottomStart: "80%",
+      desktop: {
+        topEnd: "22%",
+        clearStart: "30%",
+        clearEnd: "72%",
+        bottomStart: "84%",
+      },
+    },
+  },
   aeroport: {
     pos: { mobile: "50% 52%", desktop: "50% 40%" },
     brightness: 0.64,
+    blur: {
+      topEnd: "26%",
+      clearStart: "34%",
+      clearEnd: "64%",
+      bottomStart: "78%",
+      desktop: {
+        topEnd: "24%",
+        clearStart: "32%",
+        clearEnd: "62%",
+        bottomStart: "76%",
+      },
+    },
   },
   "coming-soon": {
     pos: { mobile: "52% 50%", desktop: "52% 46%" },
     brightness: 0.58,
+    blur: {
+      topEnd: "24%",
+      clearStart: "33%",
+      clearEnd: "66%",
+      bottomStart: "79%",
+      desktop: {
+        topEnd: "22%",
+        clearStart: "31%",
+        clearEnd: "69%",
+        bottomStart: "82%",
+      },
+    },
   },
 };
 
@@ -404,6 +454,7 @@ export function HeroSlider() {
         imageAlt={t.hero.slide1Alt}
         pos={SLIDE_VISUAL_TUNING["suv-rouge"].pos}
         brightness={SLIDE_VISUAL_TUNING["suv-rouge"].brightness}
+        blur={SLIDE_VISUAL_TUNING["suv-rouge"].blur}
         titleLine1={t.hero.rentalSlide.title1}
         titleLine2={t.hero.rentalSlide.title2}
         titleScale={locale === "fr" ? 0.9 : 1}
@@ -436,6 +487,7 @@ export function HeroSlider() {
         imageAlt={airportT.page.heroAlt}
         pos={SLIDE_VISUAL_TUNING.aeroport.pos}
         brightness={SLIDE_VISUAL_TUNING.aeroport.brightness}
+        blur={SLIDE_VISUAL_TUNING.aeroport.blur}
         titleLine1={t.hero.airportSlide.title1}
         titleLine2={t.hero.airportSlide.title2}
         locationLine={s3.location}
@@ -467,6 +519,7 @@ export function HeroSlider() {
         imageAlt={s3.alt}
         pos={SLIDE_VISUAL_TUNING["coming-soon"].pos}
         brightness={SLIDE_VISUAL_TUNING["coming-soon"].brightness}
+        blur={SLIDE_VISUAL_TUNING["coming-soon"].blur}
         titleLine1={s3.title1}
         titleLine2={s3.title2}
         locationLine={s3.location}

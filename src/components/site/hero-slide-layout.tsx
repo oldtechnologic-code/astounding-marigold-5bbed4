@@ -48,15 +48,39 @@ export interface HeroSlideSecondaryLink {
   href: string;
 }
 
+export interface HeroSlideBlurConfig {
+  /** Rayon du flou progressif haut/bas (`--hero-blur`, défaut CSS `12px` / `14px` ≥ 768 px). */
+  blur?: string;
+  /** Adoucissement optionnel sur la zone centrale (`--hero-blur-car`, défaut `0px`). */
+  blurCar?: string;
+  /** Fin du flou plein en haut (`--blur-top-end`, défaut `30%`). */
+  topEnd?: string;
+  /** Début de la fenêtre nette (`--blur-clear-start`, défaut `38%`). */
+  clearStart?: string;
+  /** Fin de la fenêtre nette (`--blur-clear-end`, défaut `66%`). */
+  clearEnd?: string;
+  /** Reprise du flou plein en bas (`--blur-bottom-start`, défaut `80%`). */
+  bottomStart?: string;
+  /** Surcharges optionnelles grand écran (≥ 1024 px). */
+  desktop?: {
+    topEnd?: string;
+    clearStart?: string;
+    clearEnd?: string;
+    bottomStart?: string;
+  };
+}
+
 export interface HeroSlideLayoutProps {
   image: HeroSlideImage;
   imageAlt: string;
-  /** Position CSS `object-position` (`--pos`, défaut `"50% 55%"`). */
+  /** Position CSS `object-position` (`--pos` / `--hero-obj-pos`, défaut `"50% 55%"`). */
   pos?: HeroSlideObjectPosition;
   /** Alias rétrocompatible de `pos`. */
   objectPosition?: HeroSlideObjectPosition;
   /** Luminosité statique du filtre photo (`--bright`, défaut `0.68`). */
   brightness?: number;
+  /** Réglages par slide du masque de flou progressif (posés sur `.hero-slide__media`). */
+  blur?: HeroSlideBlurConfig;
   titleLine1: string;
   titleLine2: string;
   locationLine: string;
@@ -199,6 +223,7 @@ export function HeroSlideLayout({
   pos,
   objectPosition,
   brightness,
+  blur,
   titleLine1,
   titleLine2,
   locationLine,
@@ -228,14 +253,29 @@ export function HeroSlideLayout({
 
   const mediaVars: Record<string, string> =
     typeof resolvedPosition === "string"
-      ? { "--pos": resolvedPosition }
+      ? {
+          "--pos": resolvedPosition,
+          "--hero-obj-pos": resolvedPosition,
+        }
       : {
           "--pos": resolvedPosition.mobile,
           "--pos-desktop": resolvedPosition.desktop,
+          "--hero-obj-pos": resolvedPosition.mobile,
+          "--hero-obj-pos-sm": resolvedPosition.desktop,
         };
   if (typeof brightness === "number") {
     mediaVars["--bright"] = String(brightness);
   }
+  if (blur?.blur) mediaVars["--hero-blur"] = blur.blur;
+  if (blur?.blurCar) mediaVars["--hero-blur-car"] = blur.blurCar;
+  if (blur?.topEnd) mediaVars["--blur-top-end"] = blur.topEnd;
+  if (blur?.clearStart) mediaVars["--blur-clear-start"] = blur.clearStart;
+  if (blur?.clearEnd) mediaVars["--blur-clear-end"] = blur.clearEnd;
+  if (blur?.bottomStart) mediaVars["--blur-bottom-start"] = blur.bottomStart;
+  if (blur?.desktop?.topEnd) mediaVars["--blur-top-end-lg"] = blur.desktop.topEnd;
+  if (blur?.desktop?.clearStart) mediaVars["--blur-clear-start-lg"] = blur.desktop.clearStart;
+  if (blur?.desktop?.clearEnd) mediaVars["--blur-clear-end-lg"] = blur.desktop.clearEnd;
+  if (blur?.desktop?.bottomStart) mediaVars["--blur-bottom-start-lg"] = blur.desktop.bottomStart;
 
   const isHashPrimary = primaryCta.href.startsWith("#");
 
@@ -325,6 +365,8 @@ export function HeroSlideLayout({
           aria-hidden="true"
         >
           {renderSlidePhoto()}
+          <span className="hero-slide__blur" aria-hidden="true" />
+          <span className="hero-slide__tone" aria-hidden="true" />
         </div>
       ) : null}
 
