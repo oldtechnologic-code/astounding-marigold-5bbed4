@@ -206,7 +206,7 @@
   color: hsl(var(--neutral-100));
 }
 .vdm-section .vdm-badge__star {
-  color: hsl(var(--gold-champagne));
+  color: var(--brand-text-on-dark);
   font-size: 0.7rem;
   line-height: 1;
 }

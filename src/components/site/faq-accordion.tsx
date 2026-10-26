@@ -34,7 +34,7 @@ export function FaqAccordion({
                 </span>
                 <span className="min-w-0">{item.q}</span>
               </span>
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-300 group-hover:border-gold/60 group-open:border-gold/70 group-open:bg-gold-soft/50">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border transition-all duration-300 group-hover:border-brand-fill/60 group-open:border-brand-fill/70 group-open:bg-brand-soft">
                 <ChevronDown
                   className="h-4 w-4 text-foreground-faint transition-transform duration-300 group-open:rotate-180 group-open:text-ink"
                   aria-hidden="true"

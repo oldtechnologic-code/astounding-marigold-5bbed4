@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { AlertCircle, ArrowUpRight, Phone } from "lucide-react";
 import { AIRPORTS, airportFaq, airportFromParam, airportTranslations, type AirportId } from "@/data/airports";
 import { useI18n } from "@/components/site/i18n-provider";
 import { AirportHero } from "@/components/site/airport-hero";
@@ -98,7 +98,10 @@ export function AirportPageClient({
   const markTouched = (field: Field) => setTouched((prev) => ({ ...prev, [field]: true }));
   const errorFor = (field: Field) => touched[field] ? errors[field] : undefined;
   const errorElement = (field: Field) => errorFor(field) ? (
-    <p id={`arrival-${field}-error`} className="airport-form__error" role="alert">{errorFor(field)}</p>
+    <p id={`arrival-${field}-error`} className="airport-form__error" role="alert">
+      <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+      <span>{errorFor(field)}</span>
+    </p>
   ) : null;
 
   const meetingText = copy.meetingMessage

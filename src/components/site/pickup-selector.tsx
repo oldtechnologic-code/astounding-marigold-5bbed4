@@ -146,7 +146,7 @@ export function PickupSelector() {
                        reste un liseré et un texte, le fond n'est que le
                        voile le plus clair de la charte (red-soft). */
                     "border-ink/45 bg-surface-muted text-ink shadow-[0_1px_2px_rgba(10,10,10,0.08),0_8px_18px_-14px_rgba(10,10,10,0.45)]"
-                  : "border-border bg-white text-foreground-soft hover:border-gold/55 hover:text-foreground",
+                  : "border-border bg-white text-foreground-soft hover:border-brand-fill/55 hover:text-foreground",
               )}
             >
               <span className="flex w-full items-center justify-center gap-1.5">
@@ -191,8 +191,7 @@ export function PickupSelector() {
               matière du bloc, et elle ne coûte aucune image. */
           className="relative overflow-hidden rounded-2xl border border-border bg-background p-3.5 shadow-[var(--shadow-soft)] sm:p-4"
         >
-          {/* Liseré de signature : la seule trace d'or du bloc, en haut. */}
-          <span className="rule-gold absolute inset-x-0 top-0 h-px" aria-hidden="true" />
+          <span className="rule-brand absolute inset-x-0 top-0 h-px" aria-hidden="true" />
           {/* `min-h` : les quatre textes n'ont pas la même longueur (un
               titre tient sur une ligne à Rabat, deux à l'Aéroport) ; sans
               ce plancher, la section respire à chaque clic. Le CTA est

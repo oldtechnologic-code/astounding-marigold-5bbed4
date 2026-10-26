@@ -8,8 +8,8 @@ import { useI18n } from "./i18n-provider";
  * visuel 01, en retrait dans le visuel aéroport et en bas du visuel 03.
  *
  *   · inactive — point de 6 px, blanc 40 % ;
- *   · active   — pilule de 32 × 6 px, fond blanc 25 %, remplissage doré
- *                (--gold) qui progresse au rythme exact de l'autoplay
+ *   · active   — pilule de 32 × 6 px, fond blanc 25 %, remplissage rouge
+ *                (--brand-fill) qui progresse au rythme exact de l'autoplay
  *                (piloté par requestAnimationFrame dans le hook du
  *                carrousel, jamais par setInterval) ;
  *   · largeur animée sur 300 ms, ombre portée très légère ;

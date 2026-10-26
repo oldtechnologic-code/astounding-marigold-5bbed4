@@ -25,8 +25,7 @@
   --fleet-frame: 80rem;
   /* Cible de la pastille ronde et des flèches : 44 px (cible tactile). */
   --fleet-hit: 44px;
-  --fleet-red: var(--brand-red);
-  --fleet-gold: var(--btn-gold-from);
+  --fleet-red: var(--brand-fill);
 }
 
 @media (min-width: 640px) {
@@ -403,7 +402,7 @@
   inset-block: 0;
   inset-inline-start: 0;
   border-radius: inherit;
-  background: var(--gold-line);
+  background: var(--brand-fill);
   transition: transform 300ms var(--ease-soft);
 }
 .fleet-progress__count {

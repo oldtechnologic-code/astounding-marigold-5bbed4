@@ -775,8 +775,9 @@ export function FleetSearchForm() {
 
   const fieldError = (field: string) =>
     touched[field] && errors[field] ? (
-      <p id={`hero-${field}-error`} className="booking-onboarding__error">
-        {errors[field]}
+      <p id={`hero-${field}-error`} role="alert" className="booking-onboarding__error">
+        <AlertCircle size={15} aria-hidden="true" />
+        <span>{errors[field]}</span>
       </p>
     ) : null;
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { EMAIL_BRAND_RED, emailBrandRedAlpha, escapeHtml, sendTransactionalEmail } from "@/lib/email";
+import { EMAIL_BRAND_RED, EMAIL_BRAND_TEXT_ON_DARK, emailBrandRedAlpha, escapeHtml, sendTransactionalEmail } from "@/lib/email";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { rateLimit, getClientIp } from "@/lib/rate-limit";
 import { stripHeaderValue } from "@/lib/security";
@@ -72,7 +72,7 @@ function quoteHtml(d: z.infer<typeof schema>): string {
           <tr>
             <td style="padding:28px 32px;background:linear-gradient(135deg,#0a0a0d,#15151b);text-align:center;border-bottom:2px solid ${EMAIL_BRAND_RED};">
               <div style="font-size:22px;font-weight:800;letter-spacing:0.3px;color:#ffffff;">${OFFICIAL_BRAND_NAME}</div>
-              <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${EMAIL_BRAND_RED};margin-top:4px;">Nouvelle demande de devis Pro</div>
+              <div style="font-size:11px;letter-spacing:3px;text-transform:uppercase;color:${EMAIL_BRAND_TEXT_ON_DARK};margin-top:4px;">Nouvelle demande de devis Pro</div>
             </td>
           </tr>
           <tr>

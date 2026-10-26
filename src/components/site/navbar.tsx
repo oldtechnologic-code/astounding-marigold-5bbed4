@@ -398,8 +398,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
                   aria-hidden="true"
                 >
                   <span className="flex h-full w-full">
-                    <span className="h-full flex-1 bg-ink" />
-                    <span className="h-full w-1/3 bg-gold/80" />
+                    <span className="h-full flex-1 bg-brand-fill" />
+                    <span className="h-full w-1/3 bg-brand-text-on-dark/65" />
                   </span>
                 </span>
               </Link>

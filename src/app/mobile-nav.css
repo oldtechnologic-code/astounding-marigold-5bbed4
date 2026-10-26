@@ -24,7 +24,6 @@
     --mnav-bg: hsl(var(--scrim-ink));
     --mnav-bg-compact: hsl(var(--scrim-ink));
     --mnav-bg-fallback: hsl(var(--scrim-ink));
-    --mnav-gold: var(--btn-gold-from);
     --mnav-wa: hsl(var(--green-35));
     --mnav-zellige: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='1'%3E%3Crect x='8' y='8' width='16' height='16'/%3E%3Crect x='8' y='8' width='16' height='16' transform='rotate(45 16 16)'/%3E%3Cpath d='M16 0L32 16L16 32L0 16Z'/%3E%3C/g%3E%3C/svg%3E");
     --mnav-inset: 16px;
@@ -502,43 +501,25 @@
     min-block-size: 52px;
     border: 0;
     border-radius: 14px;
-    background-color: var(--btn-gold-to);
-    background-image: linear-gradient(180deg, var(--btn-gold-from) 0%, var(--btn-gold-to) 100%);
-    color: var(--btn-gold-text);
+    background-color: var(--brand-fill);
+    background-image: none;
+    color: var(--brand-on-fill);
     font-size: 16px;
     font-weight: 600;
     line-height: 1;
     text-decoration: none;
-    transition: background-color 180ms var(--mnav-ease), background-image 180ms var(--mnav-ease);
+    transition: background-color 180ms var(--mnav-ease);
   }
   .arc-menu__cta:active {
-    background-color: color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text));
-    background-color: hsl(from var(--btn-gold-to) h s calc(l - 6));
-    background-image: linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--btn-gold-from) 88%, var(--btn-gold-text)) 0%,
-      color-mix(in srgb, var(--btn-gold-to) 87%, var(--btn-gold-text)) 100%
-    );
-    background-image: linear-gradient(
-      180deg,
-      hsl(from var(--btn-gold-from) h s calc(l - 6)) 0%,
-      hsl(from var(--btn-gold-to) h s calc(l - 6)) 100%
-    );
+    background-color: var(--brand-fill-active);
+    background-image: none;
+    color: var(--brand-on-fill);
   }
   @media (hover: hover) {
     .arc-menu__cta:hover {
-      background-color: color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100)));
-      background-color: hsl(from var(--btn-gold-to) h s calc(l + 6));
-      background-image: linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--btn-gold-from) 85%, hsl(var(--neutral-100))) 0%,
-        color-mix(in srgb, var(--btn-gold-to) 88%, hsl(var(--neutral-100))) 100%
-      );
-      background-image: linear-gradient(
-        180deg,
-        hsl(from var(--btn-gold-from) h s calc(l + 6)) 0%,
-        hsl(from var(--btn-gold-to) h s calc(l + 6)) 100%
-      );
+      background-color: var(--brand-fill-hover);
+      background-image: none;
+      color: var(--brand-on-fill);
     }
   }
   .arc-menu__icon {

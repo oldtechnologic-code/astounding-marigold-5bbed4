@@ -290,7 +290,7 @@ export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
               >
                 <span className="trust-row__stars" aria-hidden="true">
                   {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="h-3.5 w-3.5 fill-gold text-gold" />
+                    <Star key={index} className="h-3.5 w-3.5 fill-brand-text-on-light text-brand-text-on-light" />
                   ))}
                 </span>
                 <span className="trust-row__rating-value tnum">4,8/5</span>
@@ -482,7 +482,7 @@ function ChronoGlyph({ delay = 380 }: { delay?: number }) {
       <path d="M12 2v2.5" />
       <circle cx="12" cy="14" r="8" />
       {/* L'aiguille — le seul élément animé du chrono (balayage unique). */}
-      <g className="promo-hand stroke-gold" style={promoDelay(delay)}>
+      <g className="promo-hand stroke-brand-text-on-dark" style={promoDelay(delay)}>
         <path d="M12 14l3.4-2.9" />
       </g>
     </svg>
@@ -491,9 +491,6 @@ function ChronoGlyph({ delay = 380 }: { delay?: number }) {
 
 /**
  * CARTE BARRÉE — « sans carte de crédit ».
- * Les conventions lucide (trait 2, bouts ronds) avec la barre oblique
- * de l'interdiction universelle. Seul picto en rouge : il porte le
- * « non » — le rouge marque, il ne décore pas.
  */
 function CardSlashGlyph({ className, strokeWidth = 2 }: { className?: string; strokeWidth?: number }) {
   return (
@@ -510,7 +507,7 @@ function CardSlashGlyph({ className, strokeWidth = 2 }: { className?: string; st
       <rect x="2" y="5" width="20" height="14" rx="2.5" />
       <path d="M2 10h20" />
       <path d="M6 15h4" />
-      <path d="M4.2 19.8 19.8 4.2" className="stroke-gold" />
+      <path d="M4.2 19.8 19.8 4.2" className="stroke-brand-text-on-dark" />
     </svg>
   );
 }
@@ -641,7 +638,7 @@ function PromoBadges({ labels, mobile = false }: { labels: string[]; mobile?: bo
               className={cn(
                 "shrink-0",
                 mobile ? "h-[17px] w-[17px]" : "h-5 w-5",
-                i === 1 ? "text-gold" : "text-white/90",
+                i === 1 ? "text-brand-text-on-dark" : "text-white/90",
               )}
               strokeWidth={2}
             />
@@ -744,8 +741,8 @@ export function PromoBanner() {
                   aria-hidden="true"
                   className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
                 >
-                  <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-gold/85" />
-                  <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-gold/55" />
+                  <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-brand-text-on-dark/85" />
+                  <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-brand-text-on-dark/55" />
                   <ChronoGlyph />
                 </span>
               </span>
@@ -831,8 +828,8 @@ export function PromoBanner() {
                     aria-hidden="true"
                     className="ms-[0.16em] inline-flex items-center gap-[0.13em] rtl-flip"
                   >
-                    <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-gold/85" />
-                    <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-gold/55" />
+                    <span className="inline-block h-[2px] w-[0.4em] rounded-full bg-brand-text-on-dark/85" />
+                    <span className="inline-block h-[2px] w-[0.24em] rounded-full bg-brand-text-on-dark/55" />
                     <ChronoGlyph />
                   </span>
                 </span>
@@ -954,7 +951,7 @@ export function AdvantagesSection() {
             const Icon = advantages[idx]?.icon;
             return (
               <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
-                <article className="adv-card group relative flex h-full min-h-[8.75rem] gap-3.5 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-gold/40 hover:shadow-[var(--shadow-card-hover)] sm:gap-4 sm:p-5">
+                <article className="adv-card group relative flex h-full min-h-[8.75rem] gap-3.5 overflow-hidden rounded-2xl border border-border bg-surface p-4 shadow-[var(--shadow-card)] transition-all duration-500 ease-out hover:-translate-y-0.5 hover:border-brand-fill/40 hover:shadow-[var(--shadow-card-hover)] sm:gap-4 sm:p-5">
                   <div className="shrink-0 pt-0.5">
                     <AdvantagePictogram Icon={Icon} index={idx} />
                   </div>
@@ -967,7 +964,7 @@ export function AdvantagesSection() {
                   </div>
 
                   <span
-                    className="rule-gold absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+                    className="rule-brand absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
                     aria-hidden="true"
                   />
                 </article>
@@ -1930,7 +1927,7 @@ const ATOUTS_WHATSAPP_FALLBACK = "+212661412759";
  * `value` reste "50+" jusqu'à confirmation du chiffre réel.
  *
  * Rendu (CSS `.atouts-proof`, globals.css) : chiffre en Barlow Condensed 600,
- * or du CTA (--btn-gold-from), 56 px mobile / 72 px desktop ; libellé Inter
+ * accent de marque (--brand-text-on-dark), 56 px mobile / 72 px desktop ; libellé Inter
  * 14 px blanc 70 % juste dessous ; les deux centrés.
  */
 const SOCIAL_PROOF = { value: "50+", label: "" } as const;

@@ -61,13 +61,13 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             {t.contact.coordinates}
           </h2>
           <span className="mt-2.5 flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
-            <span className="h-full flex-1 bg-ink" />
-            <span className="h-full w-1/3 bg-gold/80" />
+            <span className="h-full flex-1 bg-brand-fill" />
+            <span className="h-full w-1/3 bg-brand-text-on-light/45" />
           </span>
 
           <dl className="mt-4 border-t border-border">
             {rows.map((r) => (
-              <div key={r.key} className="group flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-gold/45">
+              <div key={r.key} className="group flex items-start gap-3.5 border-b border-border py-3 transition-colors duration-300 hover:border-brand-fill/45">
                 <r.icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-300 group-hover:text-ink" strokeWidth={1.8} aria-hidden="true" />
                 <dt className={`w-[4.75rem] shrink-0 pt-0.5 sm:w-[5.5rem] ${labelCls}`}>{r.label}</dt>
                 <dd className="min-w-0 flex-1 text-end text-[13.5px] font-medium leading-6 text-foreground">
@@ -117,7 +117,7 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
               {t.contact.zones.map((l) => (
                 <span
                   key={l}
-                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-soft transition-all duration-300 hover:-translate-y-px hover:border-gold/50 hover:text-foreground"
+                  className="rounded-full border border-border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-soft transition-all duration-300 hover:-translate-y-px hover:border-brand-fill/50 hover:text-foreground"
                 >
                   {l}
                 </span>
@@ -162,8 +162,8 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             {t.contact.sectionTitle}
           </h2>
           <span className="mt-2.5 flex h-[2px] w-10 overflow-hidden rounded-full" aria-hidden="true">
-            <span className="h-full flex-1 bg-ink" />
-            <span className="h-full w-1/3 bg-gold/80" />
+            <span className="h-full flex-1 bg-brand-fill" />
+            <span className="h-full w-1/3 bg-brand-text-on-light/45" />
           </span>
           <p className="mb-4 mt-2.5 max-w-md text-[13.5px] leading-6 text-foreground-soft">{t.contact.message}</p>
           <div className="panel p-5 sm:p-6 lg:p-7">

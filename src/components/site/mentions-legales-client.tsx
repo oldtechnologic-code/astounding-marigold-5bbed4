@@ -284,7 +284,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                       href={c.href}
                       dir={c.ltr ? "ltr" : undefined}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border/80 bg-surface-muted/40 px-4 py-2.5 text-[13px] font-medium text-foreground transition-all duration-200 hover:border-gold/50 hover:bg-white hover:shadow-xs"
+                      className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border/80 bg-surface-muted/40 px-4 py-2.5 text-[13px] font-medium text-foreground transition-all duration-200 hover:border-brand-fill/50 hover:bg-white hover:shadow-xs"
                     >
                       <c.icon
                         className="h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-200 group-hover:text-ink"
