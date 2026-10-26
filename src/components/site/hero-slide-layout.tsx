@@ -34,6 +34,7 @@ export type HeroSlideObjectPosition =
   | string
   | {
       mobile: string;
+      tablet?: string;
       desktop: string;
     };
 
@@ -71,6 +72,9 @@ export interface HeroSlideBlurConfig {
 }
 
 export interface HeroSlideLayoutProps {
+  slideKey?: string;
+  chapterIndex?: number;
+  chapterTotal?: number;
   image: HeroSlideImage;
   imageAlt: string;
   /** Position CSS `object-position` (`--pos` / `--hero-obj-pos`, défaut `"50% 55%"`). */
@@ -218,6 +222,9 @@ function highlightPriceDigits(node: ReactNode): ReactNode {
 }
 
 export function HeroSlideLayout({
+  slideKey,
+  chapterIndex,
+  chapterTotal = 3,
   image,
   imageAlt,
   pos,
@@ -234,6 +241,8 @@ export function HeroSlideLayout({
   active = false,
   mounted = true,
   priority = false,
+  headingAs,
+  titleScale,
   desktopAlign,
   whatsappLabel,
   indicators,
@@ -241,7 +250,7 @@ export function HeroSlideLayout({
   visit = 0,
 }: HeroSlideLayoutProps) {
   // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
-  const HeadingTag = active ? "h1" : "p";
+  const HeadingTag = active ? (headingAs ?? "h1") : "p";
   const shouldRenderMedia = priority || mounted;
   const resolvedPosition = pos ?? objectPosition ?? "50% 55%";
   const resolvedDesktopAlign =
@@ -251,14 +260,22 @@ export function HeroSlideLayout({
   const editorialLine1 = formatEditorialSentence(titleLine1);
   const editorialLine2 = splitAccentWord(titleLine2);
 
+  const locationParts = locationLine
+    .split("·")
+    .map((part) => part.trim())
+    .filter(Boolean);
+
   const mediaVars: Record<string, string> =
     typeof resolvedPosition === "string"
       ? {
           "--pos": resolvedPosition,
+          "--pos-tablet": resolvedPosition,
+          "--pos-desktop": resolvedPosition,
           "--hero-obj-pos": resolvedPosition,
         }
       : {
           "--pos": resolvedPosition.mobile,
+          "--pos-tablet": resolvedPosition.tablet ?? resolvedPosition.mobile,
           "--pos-desktop": resolvedPosition.desktop,
           "--hero-obj-pos": resolvedPosition.mobile,
           "--hero-obj-pos-sm": resolvedPosition.desktop,
@@ -276,6 +293,19 @@ export function HeroSlideLayout({
   if (blur?.desktop?.clearStart) mediaVars["--blur-clear-start-lg"] = blur.desktop.clearStart;
   if (blur?.desktop?.clearEnd) mediaVars["--blur-clear-end-lg"] = blur.desktop.clearEnd;
   if (blur?.desktop?.bottomStart) mediaVars["--blur-bottom-start-lg"] = blur.desktop.bottomStart;
+
+  const titleVars: CSSProperties | undefined =
+    typeof titleScale === "number" && titleScale !== 1
+      ? ({ "--hero-slide-title-scale": String(titleScale) } as CSSProperties)
+      : undefined;
+
+  const formattedChapter =
+    typeof chapterIndex === "number"
+      ? {
+          current: String(chapterIndex).padStart(2, "0"),
+          total: String(chapterTotal).padStart(2, "0"),
+        }
+      : null;
 
   const isHashPrimary = primaryCta.href.startsWith("#");
 
@@ -351,6 +381,7 @@ export function HeroSlideLayout({
   return (
     <div
       className={`hero-slide hero-slide--progressive${reserveCarZone ? " hero-slide--ref" : ""}`}
+      data-slide-id={slideKey}
       data-active={active ? "true" : "false"}
       data-desktop-align={resolvedDesktopAlign}
       aria-hidden={active ? undefined : "true"}
@@ -375,12 +406,27 @@ export function HeroSlideLayout({
         data-active={active ? "true" : "false"}
       >
         <div className="hero-slide__upper">
+          {formattedChapter ? (
+            <div className="hero-slide__chapter" aria-hidden="true">
+              <span className="hero-slide__chapter-rule" />
+              <span className="hero-slide__chapter-num">
+                <strong>{formattedChapter.current}</strong>
+                <span>/</span>
+                <span>{formattedChapter.total}</span>
+              </span>
+              <span className="hero-slide__chapter-rule" />
+            </div>
+          ) : null}
+
           <HeadingTag
             dir="auto"
+            style={titleVars}
             className="hero-slider__title hero-slide__title font-display tracking-display"
           >
-            <span className="hero-slide__phrase">{editorialLine1}</span>{" "}
-            <span className="hero-slide__phrase">
+            <span className="hero-slide__phrase hero-slide__phrase--1">
+              {editorialLine1}
+            </span>{" "}
+            <span className="hero-slide__phrase hero-slide__phrase--2">
               {editorialLine2.prefix}
               <em className="hero-slide__accent">{editorialLine2.accent}</em>
             </span>
@@ -393,8 +439,27 @@ export function HeroSlideLayout({
           {indicators}
 
           <p className="hero-slide__location">
-            <MapPin size={14} aria-hidden="true" />
-            <span dir="auto">{locationLine}</span>
+            {locationParts.length >= 3 ? (
+              <>
+                <span className="hero-slide__loc-primary">
+                  <MapPin size={13} aria-hidden="true" />
+                  <span dir="auto">
+                    {locationParts.slice(0, -1).join(" · ")}
+                  </span>
+                </span>
+                <span className="hero-slide__loc-sep" aria-hidden="true">
+                  ·
+                </span>
+                <span className="hero-slide__loc-tag" dir="auto">
+                  {locationParts[locationParts.length - 1]}
+                </span>
+              </>
+            ) : (
+              <>
+                <MapPin size={13} aria-hidden="true" />
+                <span dir="auto">{locationLine}</span>
+              </>
+            )}
           </p>
 
           <div className="hero-slide__pills">

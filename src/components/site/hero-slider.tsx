@@ -59,50 +59,50 @@ const SLIDE_VISUAL_TUNING: Record<
   }
 > = {
   "suv-rouge": {
-    pos: "50% 55%",
-    brightness: 0.68,
+    pos: { mobile: "50% 55%", tablet: "50% 54%", desktop: "53% 54%" },
+    brightness: 0.76,
     blur: {
-      topEnd: "29%",
-      clearStart: "39%",
+      topEnd: "21%",
+      clearStart: "31%",
       clearEnd: "69%",
-      bottomStart: "80%",
+      bottomStart: "81%",
       desktop: {
-        topEnd: "22%",
-        clearStart: "30%",
+        topEnd: "19%",
+        clearStart: "27%",
         clearEnd: "72%",
         bottomStart: "84%",
       },
     },
   },
   aeroport: {
-    pos: { mobile: "50% 52%", desktop: "50% 40%" },
-    brightness: 0.64,
+    pos: { mobile: "50% 49%", tablet: "50% 47%", desktop: "50% 42%" },
+    brightness: 0.72,
     blur: {
-      topEnd: "26%",
-      clearStart: "34%",
-      clearEnd: "64%",
-      bottomStart: "78%",
+      topEnd: "21%",
+      clearStart: "31%",
+      clearEnd: "67%",
+      bottomStart: "80%",
       desktop: {
-        topEnd: "24%",
-        clearStart: "32%",
-        clearEnd: "62%",
-        bottomStart: "76%",
+        topEnd: "19%",
+        clearStart: "28%",
+        clearEnd: "69%",
+        bottomStart: "82%",
       },
     },
   },
   "coming-soon": {
-    pos: { mobile: "52% 50%", desktop: "52% 46%" },
-    brightness: 0.58,
+    pos: { mobile: "50% 51%", tablet: "50% 51%", desktop: "50% 49%" },
+    brightness: 0.72,
     blur: {
-      topEnd: "24%",
-      clearStart: "33%",
-      clearEnd: "66%",
-      bottomStart: "79%",
+      topEnd: "21%",
+      clearStart: "31%",
+      clearEnd: "68%",
+      bottomStart: "80%",
       desktop: {
-        topEnd: "22%",
-        clearStart: "31%",
-        clearEnd: "69%",
-        bottomStart: "82%",
+        topEnd: "19%",
+        clearStart: "27%",
+        clearEnd: "71%",
+        bottomStart: "83%",
       },
     },
   },
@@ -111,12 +111,14 @@ const SLIDE_VISUAL_TUNING: Record<
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
 
-/** Seuil de swipe : 15 % de la largeur du héros. */
-const SWIPE_THRESHOLD_RATIO = 0.15;
+/** Seuil de swipe : 12 % de la largeur du héros (réactivité tactile à une main). */
+const SWIPE_THRESHOLD_RATIO = 0.12;
 
 const HERO1_KEY = "suv-rouge";
-const HERO1_DESKTOP_MEDIA = "(min-width: 640px)";
-const HERO1_MOBILE_MEDIA = "not all and (min-width: 640px)";
+const HERO1_DESKTOP_MEDIA =
+  "(min-width: 960px), (min-width: 640px) and (orientation: landscape)";
+const HERO1_MOBILE_MEDIA =
+  "(max-width: 639px), (max-width: 959px) and (orientation: portrait)";
 const HERO1_MOBILE_SRC = "/images/hero-mobile-genesis.webp";
 const HERO1_SRCSET = [
   "/images/hero-1-640.webp 640w",
@@ -332,8 +334,10 @@ export function HeroSlider() {
       }
       if (!horizontal) return;
       if (e.cancelable) e.preventDefault();
-      const damped = Math.round(dx * 0.85 * 100) / 100;
-      section.style.setProperty("--hero-drag-x", `${damped}px`);
+      const contentShift = Math.round(Math.tanh(dx / 160) * 26 * 100) / 100;
+      const mediaShift = Math.round(Math.tanh(dx / 220) * 12 * 100) / 100;
+      section.style.setProperty("--hero-drag-x", `${contentShift}px`);
+      section.style.setProperty("--hero-drag-media-x", `${mediaShift}px`);
     };
     const onTouchEnd = (e: TouchEvent) => {
       if (!tracking) return;
@@ -341,12 +345,13 @@ export function HeroSlider() {
       horizontal = false;
       delete section.dataset.dragging;
       section.style.removeProperty("--hero-drag-x");
+      section.style.removeProperty("--hero-drag-media-x");
       setPaused(false);
       if (!decided) return;
       const endX = e.changedTouches[0]?.clientX ?? startX;
       const dx = endX - startX;
       const rtl = document.documentElement.dir === "rtl";
-      const threshold = section.offsetWidth * SWIPE_THRESHOLD_RATIO;
+      const threshold = Math.max(36, section.offsetWidth * SWIPE_THRESHOLD_RATIO);
       if (rtl ? dx > threshold : dx < -threshold) {
         select((index + 1) % SLIDE_COUNT);
       } else if (rtl ? dx < -threshold : dx > threshold) {
@@ -432,6 +437,9 @@ export function HeroSlider() {
 
       {/* Slide 1 — SUV rouge (H1 + priorité LCP) */}
       <HeroSlideLayout
+        slideKey="suv-rouge"
+        chapterIndex={1}
+        chapterTotal={SLIDE_COUNT}
         active={firstSlide}
         mounted={mounted.includes(0)}
         priority
@@ -457,7 +465,6 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING["suv-rouge"].blur}
         titleLine1={t.hero.rentalSlide.title1}
         titleLine2={t.hero.rentalSlide.title2}
-        titleScale={locale === "fr" ? 0.9 : 1}
         locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
@@ -476,6 +483,9 @@ export function HeroSlider() {
 
       {/* Slide 2 — Aéroport */}
       <HeroSlideLayout
+        slideKey="aeroport"
+        chapterIndex={2}
+        chapterTotal={SLIDE_COUNT}
         active={airportSlide}
         mounted={mounted.includes(1)}
         visit={visits[1]}
@@ -507,6 +517,9 @@ export function HeroSlider() {
 
       {/* Slide 3 — SUV noir désert */}
       <HeroSlideLayout
+        slideKey="coming-soon"
+        chapterIndex={3}
+        chapterTotal={SLIDE_COUNT}
         active={referenceSlide}
         mounted={mounted.includes(2)}
         reserveCarZone
