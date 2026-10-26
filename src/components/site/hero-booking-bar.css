@@ -1,0 +1,641 @@
+/* ============================================================
+   BARRE DE RÉSERVATION INTÉGRÉE AU HERO (MOBILE & ORDINATEUR)
+   ------------------------------------------------------------
+   - Mobile (< 1024 px) : barre compacte <= 3.5rem dans les slides
+     location + panneau inférieur réutilisant <BookingCard /> tel quel.
+   - Ordinateur (>= 1024 px) : barre horizontale posée à cheval sur le
+     bord inférieur du Hero (100svh) + popover « Restituer ailleurs »
+     et heures.
+   - Jetons CSS existants uniquement, propriétés logiques RTL,
+     animations transform + opacity 300 ms désactivées sous
+     prefers-reduced-motion: reduce.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. MOBILE (< 1024 px) — BARRE DE RECHERCHE COMPACTE DANS LE HERO
+   ------------------------------------------------------------ */
+
+.hbb-mobile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  inline-size: min(100%, 21rem);
+  block-size: var(--hero-action-h, 3.5rem);
+  max-block-size: 3.5rem;
+  min-block-size: 2.75rem;
+  padding-inline-start: 0.875rem;
+  padding-inline-end: 0.375rem;
+  padding-block: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.92);
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-9));
+  box-shadow:
+    0 0.75rem 1.875rem -0.5rem hsl(var(--neutral-0) / 0.5),
+    0 0.125rem 0.375rem hsl(var(--neutral-0) / 0.18);
+  cursor: pointer;
+  text-align: start;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[dir="rtl"] .hbb-mobile {
+  direction: rtl;
+}
+
+@media (min-width: 640px) {
+  .hbb-mobile {
+    inline-size: min(100%, 22.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hbb-mobile {
+    display: none;
+  }
+}
+
+.hbb-mobile:hover {
+  transform: translateY(-0.0625rem);
+}
+
+.hbb-mobile:active {
+  transform: translateY(0);
+}
+
+.hbb-mobile:focus-visible {
+  outline: 2px solid var(--brand-focus-ring);
+  outline-offset: 0.1875rem;
+}
+
+.hbb-mobile__pin {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-text-on-light);
+}
+
+.hbb-mobile__texts {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.0625rem;
+  text-align: start;
+}
+
+.hbb-mobile__location {
+  display: block;
+  font-size: var(--fs-13, 0.8125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: hsl(var(--neutral-9));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbb-mobile__dates {
+  display: block;
+  font-size: var(--fs-12, 0.75rem);
+  font-weight: 500;
+  line-height: 1.2;
+  color: hsl(var(--neutral-39));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbb-mobile__dates[data-filled="true"] {
+  color: var(--brand-text-on-light);
+  font-weight: 600;
+}
+
+.hbb-mobile__cta-disc {
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--brand-fill);
+  color: var(--brand-on-fill);
+  box-shadow: 0 0.25rem 0.625rem -0.125rem hsl(var(--brand-shadow-ch) / 0.45);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hbb-mobile:hover .hbb-mobile__cta-disc {
+  background-color: var(--brand-fill-hover);
+}
+
+/* ------------------------------------------------------------
+   2. PANNEAU INFÉRIEUR MOBILE (BOTTOM SHEET < 1024 px)
+      z-index: 120 (< .booking-location-layer à 140)
+   ------------------------------------------------------------ */
+
+.hbb-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .hbb-layer {
+    display: none;
+  }
+}
+
+.hbb-layer__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: hsl(var(--neutral-0) / 0.58);
+  opacity: 0;
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hbb-layer[data-open="true"] .hbb-layer__backdrop {
+  opacity: 1;
+}
+
+.hbb-sheet {
+  position: relative;
+  inset: auto;
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  max-block-size: min(92svh, 54rem);
+  display: flex;
+  flex-direction: column;
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-9));
+  border-start-start-radius: 1.5rem;
+  border-start-end-radius: 1.5rem;
+  box-shadow: 0 -1.25rem 3.25rem hsl(var(--neutral-0) / 0.36);
+  transform: translate3d(0, 100%, 0);
+  opacity: 0;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.hbb-layer[data-open="true"] .hbb-sheet {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+.hbb-sheet[data-dragging="true"] {
+  transition: none;
+}
+
+.hbb-sheet__head {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block-start: 0.625rem;
+  padding-block-end: 0.625rem;
+  padding-inline: 1rem;
+  border-block-end: 1px solid hsl(var(--neutral-90));
+  background-color: hsl(var(--neutral-100));
+  touch-action: none;
+  user-select: none;
+}
+
+.hbb-sheet__grabber {
+  inline-size: 2.5rem;
+  block-size: 0.25rem;
+  margin-inline: auto;
+  border-radius: 999px;
+  background-color: hsl(var(--neutral-89));
+}
+
+.hbb-sheet__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-block-size: 2.75rem;
+}
+
+.hbb-sheet__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-18, 1.125rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: hsl(var(--neutral-9));
+}
+
+.hbb-sheet__close {
+  flex: none;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-90));
+  background-color: hsl(var(--neutral-96));
+  color: hsl(var(--neutral-9));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.hbb-sheet__close:hover {
+  background-color: hsl(var(--neutral-90));
+}
+
+.hbb-sheet__close:focus-visible {
+  outline: 2px solid var(--brand-focus-ring);
+  outline-offset: 0.125rem;
+}
+
+.hbb-sheet__body {
+  flex: 1 1 auto;
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-inline: 1rem;
+  padding-block-start: 0.75rem;
+  padding-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0rem));
+}
+
+.hbb-sheet__body .hbb-sheet__card.reservation-widget.reservation-widget--light {
+  max-inline-size: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+/* ------------------------------------------------------------
+   3. ORDINATEUR (>= 1024 px) — BARRE HORIZONTALE À CHEVAL SUR
+      LE BORD INFÉRIEUR DU HERO (100svh)
+   ------------------------------------------------------------ */
+
+/* Mobile (< 1024 px) : aucune carte blanche sous le Hero. */
+.hbb-section {
+  position: relative;
+  z-index: 30;
+}
+
+@media (max-width: 1023px) {
+  .hbb-section {
+    block-size: 0;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hbb-desktop {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hbb-section {
+    margin-block-start: -3.5rem;
+    padding-block-end: 1.75rem;
+    padding-inline: 1.5rem;
+    background: linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 3.5rem,
+      var(--color-background) 3.5rem,
+      var(--color-background) 100%
+    );
+  }
+
+  .hbb-desktop.reservation-widget.reservation-widget--light {
+    max-inline-size: 74rem;
+    margin-inline: auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .hbb-desktop__shell {
+    position: relative;
+    padding-block: 0.5rem;
+    padding-inline: 0.625rem;
+    border-radius: 1.25rem;
+    border: 1px solid hsl(var(--bk-card-border) / var(--bk-card-border-alpha));
+    background-color: hsl(var(--bk-card-bg));
+    box-shadow:
+      0 1.5rem 3.5rem -1rem hsl(var(--neutral-0) / 0.34),
+      0 0.25rem 0.75rem hsl(var(--neutral-0) / 0.08);
+  }
+
+  .hbb-desktop__form {
+    display: grid;
+    grid-template-columns:
+      minmax(13.5rem, 1.55fr)
+      minmax(9.25rem, 1fr)
+      minmax(9.25rem, 1fr)
+      auto
+      auto;
+    align-items: stretch;
+    gap: 0.5rem;
+    min-block-size: 4rem;
+  }
+
+  .hbb-desktop__slot {
+    position: relative;
+    min-inline-size: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .hbb-desktop__slot > .booking-location,
+  .hbb-desktop__slot > .bk-datetime-cell {
+    flex: 1 1 auto;
+    inline-size: 100%;
+    min-block-size: 3.75rem;
+  }
+
+  /* Ouverture vers le haut depuis le bas du Hero pour rester 100 % visible
+     dans le viewport 100svh sans défilement préalable. */
+  .hbb-desktop__slot--location > .booking-location > .booking-location__popover {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 0.75rem);
+    min-inline-size: 24rem;
+    max-block-size: min(64svh, 26rem);
+  }
+
+  .hbb-desktop__oneway-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: 0.375rem;
+    padding-inline: 0.4375rem;
+    padding-block: 0.0625rem;
+    border-radius: 999px;
+    background-color: var(--brand-soft-bg);
+    color: var(--brand-text-on-light);
+    font-size: var(--fs-11, 0.6875rem);
+    font-weight: 600;
+    vertical-align: middle;
+  }
+
+  /* Bouton d'options (« Restituer ailleurs » + heures) */
+  .hbb-desktop__options-wrap {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+  }
+
+  .hbb-desktop__options-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 3.75rem;
+    min-inline-size: 2.75rem;
+    padding-inline: 0.875rem;
+    padding-block: 0.375rem;
+    border-radius: var(--bk-radius-field);
+    border: 1px solid hsl(var(--bk-field-border));
+    background-color: hsl(var(--bk-field-bg));
+    color: hsl(var(--bk-value-text));
+    cursor: pointer;
+    text-align: start;
+    transition:
+      border-color 160ms var(--bk-ease),
+      background-color 160ms var(--bk-ease);
+  }
+
+  .hbb-desktop__options-btn:hover,
+  .hbb-desktop__options-btn[aria-expanded="true"] {
+    background-color: hsl(var(--bk-field-focus-bg));
+    border-color: hsl(var(--bk-field-focus-border));
+  }
+
+  .hbb-desktop__options-btn:focus-visible {
+    outline: 2px solid var(--brand-focus-ring);
+    outline-offset: 0.125rem;
+  }
+
+  .hbb-desktop__options-icon {
+    flex: none;
+    color: hsl(var(--bk-icon-accent));
+  }
+
+  .hbb-desktop__options-texts {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.0625rem;
+    min-inline-size: 0;
+  }
+
+  .hbb-desktop__options-label {
+    font-size: var(--fs-11, 0.6875rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: hsl(var(--bk-label-text));
+    white-space: nowrap;
+  }
+
+  .hbb-desktop__options-value {
+    font-size: var(--fs-13, 0.8125rem);
+    font-weight: 600;
+    line-height: 1.2;
+    color: hsl(var(--bk-value-text));
+    white-space: nowrap;
+  }
+
+  .hbb-desktop__options-btn[data-customized="true"] .hbb-desktop__options-value {
+    color: var(--brand-text-on-light);
+  }
+
+  /* Popover « Restituer ailleurs » + heures */
+  .hbb-popover {
+    position: absolute;
+    inset-block-end: calc(100% + 0.75rem);
+    inset-inline-end: 0;
+    z-index: 80;
+    inline-size: 26rem;
+    max-inline-size: calc(100vw - 3rem);
+    padding: 1.125rem;
+    border-radius: var(--bk-radius-popover);
+    border: 1px solid hsl(var(--bk-card-border) / var(--bk-card-border-alpha));
+    background-color: hsl(var(--bk-card-bg));
+    color: hsl(var(--bk-value-text));
+    box-shadow:
+      0 1.5rem 3.5rem -0.875rem hsl(var(--neutral-0) / 0.3),
+      0 0.25rem 0.75rem hsl(var(--neutral-0) / 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    transform-origin: bottom end;
+    animation: hbb-popover-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hbb-popover-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 0.375rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .hbb-popover__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .hbb-popover__title {
+    margin: 0;
+    font-size: var(--fs-14, 0.875rem);
+    font-weight: 700;
+    color: hsl(var(--neutral-9));
+  }
+
+  .hbb-popover__close {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    margin-block: -0.375rem;
+    margin-inline-end: -0.375rem;
+    border-radius: 999px;
+    border: 0;
+    background: transparent;
+    color: hsl(var(--neutral-39));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hbb-popover__close:hover {
+    background-color: hsl(var(--neutral-96));
+    color: hsl(var(--neutral-9));
+  }
+
+  .hbb-popover__dropoff {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hbb-popover__dropoff-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .hbb-popover__dropoff-row > .booking-location {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .hbb-popover__dropoff .booking-location__popover {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 0.5rem);
+    max-block-size: min(46svh, 19rem);
+  }
+
+  .hbb-popover__swap {
+    flex: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: 999px;
+    border: 1px solid hsl(var(--bk-field-border));
+    background-color: hsl(var(--bk-field-bg));
+    color: hsl(var(--bk-value-text));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .hbb-popover__swap:hover {
+    border-color: hsl(var(--bk-field-focus-border));
+    background-color: hsl(var(--bk-field-focus-bg));
+  }
+
+  .hbb-popover__times {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+
+  /* Bouton principal rouge « Voir les voitures disponibles » */
+  .hbb-desktop__submit.btn-primary {
+    min-block-size: 3.75rem;
+    padding-inline: 1.375rem;
+    padding-block: 0.625rem;
+    border-radius: var(--bk-radius-field);
+    white-space: nowrap;
+    font-size: var(--fs-14, 0.875rem);
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .hbb-desktop__submit.btn-primary:disabled {
+    opacity: var(--bk-cta-disabled-opacity, 0.4);
+    cursor: not-allowed;
+  }
+
+  .hbb-desktop__feedback {
+    margin-block-start: 0.75rem;
+  }
+
+  .hbb-desktop__results {
+    margin-block-start: 1.25rem;
+    padding: 1.5rem;
+    border-radius: var(--bk-radius-card);
+    border: 1px solid hsl(var(--bk-card-border) / var(--bk-card-border-alpha));
+    background-color: hsl(var(--bk-card-bg));
+    box-shadow: var(--bk-card-shadow);
+  }
+}
+
+/* ------------------------------------------------------------
+   4. MOUVEMENT RÉDUIT — AUCUNE TRANSITION NI ANIMATION
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hbb-mobile,
+  .hbb-mobile__cta-disc,
+  .hbb-layer__backdrop,
+  .hbb-sheet,
+  .hbb-sheet__close {
+    transition: none !important;
+  }
+
+  .hbb-popover {
+    animation: none !important;
+  }
+}

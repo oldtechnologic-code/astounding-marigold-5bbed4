@@ -32,6 +32,39 @@ export function formatDateShortMonth(dateStr: string | null | undefined, locale:
   }).format(utc);
 }
 
+/**
+ * Format court pour la barre Hero : omet l'année si elle correspond à l'année
+ * courante (« 28 oct. », « 28 Oct », « 28 أكتوبر ») et l'affiche sinon
+ * (« 5 janv. 2027 »).
+ */
+export function formatCompactBarDate(
+  dateStr: string | null | undefined,
+  locale: DateLocale = "fr",
+  referenceYear: number = new Date().getUTCFullYear()
+): string {
+  if (!dateStr) return "—";
+  const [y, m, d] = dateStr.split("-").map(Number);
+  if (!y || !m || !d) return dateStr;
+  const utc = new Date(Date.UTC(y, m - 1, d));
+  const sameYear = y === referenceYear;
+  return new Intl.DateTimeFormat(
+    DATE_LOCALES[locale],
+    sameYear
+      ? { day: "numeric", month: "short", timeZone: "UTC" }
+      : { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }
+  ).format(utc);
+}
+
+export function formatCompactBarRange(
+  startStr: string,
+  endStr: string,
+  locale: DateLocale = "fr",
+  referenceYear?: number
+): string {
+  const arrow = locale === "ar" ? "←" : "→";
+  return `${formatCompactBarDate(startStr, locale, referenceYear)} ${arrow} ${formatCompactBarDate(endStr, locale, referenceYear)}`;
+}
+
 export function formatMAD(amount: number | null | undefined, locale: DateLocale = "fr"): string {
   if (amount === null || amount === undefined) return "—";
   const numberLocale = locale === "en" ? "en-GB" : locale === "ar" ? "ar-MA" : "fr-FR";

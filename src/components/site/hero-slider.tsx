@@ -48,6 +48,8 @@ import {
   type HeroSlideBlurConfig,
   type HeroSlideObjectPosition,
 } from "./hero-slide-layout";
+import { HeroMobileCompactBar } from "./hero-booking-bar";
+import { useBookingSearchOptional } from "./fleet-search";
 
 /** Réglages `--pos`, `--bright` et fenêtre de flou progressif par slide. */
 const SLIDE_VISUAL_TUNING: Record<
@@ -152,6 +154,7 @@ function buildWhatsAppHref(message: string): string {
 function useHeroSlideshow(
   count: number,
   sectionRef: React.RefObject<HTMLElement | null>,
+  externalPaused = false,
 ) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -203,7 +206,7 @@ function useHeroSlideshow(
     [sectionRef],
   );
 
-  const running = idle && !reduced && !paused && !tabHidden && count > 1;
+  const running = idle && !reduced && !paused && !externalPaused && !tabHidden && count > 1;
 
   useEffect(() => {
     if (!running) return;
@@ -257,8 +260,12 @@ export function HeroSlider() {
   const { locale, t } = useI18n();
   const airportT = airportTranslations[locale];
   const heroRef = useRef<HTMLElement>(null);
+  const bookingCtx = useBookingSearchOptional();
+  const overlayPaused = Boolean(
+    bookingCtx?.sheetOpen || bookingCtx?.desktopPopoverOpen,
+  );
   const { index, mounted, select, setPaused, paused, tabHidden } =
-    useHeroSlideshow(SLIDE_COUNT, heroRef);
+    useHeroSlideshow(SLIDE_COUNT, heroRef, overlayPaused);
 
   const firstSlide = index === 0;
   const airportSlide = index === 1;
@@ -425,7 +432,7 @@ export function HeroSlider() {
       aria-roledescription={t.a11y.carousel}
       aria-label={t.a11y.heroImages}
       data-active-slide={SLIDE_KEYS[index]}
-      data-paused={paused || tabHidden ? "true" : undefined}
+      data-paused={paused || overlayPaused || tabHidden ? "true" : undefined}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -472,6 +479,7 @@ export function HeroSlider() {
           href: "#reservation",
           onClick: scrollToBooking,
         }}
+        mobileBookingSlot={<HeroMobileCompactBar isActive={firstSlide} />}
         whatsappHref={rentalWaHref}
         whatsappLabel={mobile.whatsappLabel}
         secondaryLink={{
@@ -542,6 +550,7 @@ export function HeroSlider() {
           href: "#reservation",
           onClick: scrollToBooking,
         }}
+        mobileBookingSlot={<HeroMobileCompactBar isActive={referenceSlide} />}
         whatsappHref={rentalWaHref}
         whatsappLabel={mobile.whatsappLabel}
         secondaryLink={{
