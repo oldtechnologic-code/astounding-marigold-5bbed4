@@ -76,9 +76,11 @@ export function MobileBookingBar({
 
     const attach = () => {
       const target =
+        document.querySelector<HTMLElement>(".hero-slider") ??
         document.querySelector<HTMLElement>(
           '.hero-slider .hero-slide[data-active="true"] [data-hero-cta]',
-        ) ?? document.querySelector<HTMLElement>(".hero-slider [data-hero-cta]");
+        ) ??
+        document.querySelector<HTMLElement>(".hero-slider [data-hero-cta]");
       if (!target) {
         currentTarget = null;
         observer?.disconnect();
@@ -93,7 +95,7 @@ export function MobileBookingBar({
           const entry = entries[0];
           if (entry) setHeroCtaVisible(entry.isIntersecting);
         },
-        { threshold: 0.05 },
+        { threshold: 0.01 },
       );
       observer.observe(target);
     };
@@ -193,8 +195,13 @@ export function MobileBookingBar({
     const visible = new Set<Element>();
     const observed = new Set<Element>();
     const sync = () => {
-      const sheetOpen = Boolean(document.querySelector(".booking-location-layer"));
-      setBookingCtaVisible(sheetOpen || visible.size > 0);
+      const sheetOpen = Boolean(
+        document.querySelector(".booking-location-layer, .hbb-layer"),
+      );
+      const anyVisible = Array.from(visible).some(
+        (el) => el instanceof HTMLElement && el.offsetHeight > 0,
+      );
+      setBookingCtaVisible(sheetOpen || anyVisible);
     };
     const observer = new IntersectionObserver(
       (entries) => {
@@ -245,7 +252,7 @@ export function MobileBookingBar({
 
   const scrollToAnchor = (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => {
     const card = document.getElementById(id);
-    if (!card) return;
+    if (!card || card.offsetHeight === 0) return;
     event.preventDefault();
     const smooth = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     card.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" });

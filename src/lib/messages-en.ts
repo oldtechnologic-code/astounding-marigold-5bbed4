@@ -900,6 +900,8 @@ export const en: Dictionary = {
       date: "Date",
       time: "Time",
       datePlaceholder: "Select date",
+      chooseDates: "Choose your dates",
+      tripAndTimes: "Return location & times",
       search: "See available cars",
       freeCancellation: "Free cancellation up to 24 h",
       reassurance: ["Free cancellation up to 24 h · Assistance 7 days a week", "No hidden fees · No credit card required"],

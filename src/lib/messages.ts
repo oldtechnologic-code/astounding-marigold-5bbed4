@@ -830,6 +830,8 @@ export interface Dictionary {
       date: string;
       time: string;
       datePlaceholder: string;
+      chooseDates: string;
+      tripAndTimes: string;
       search: string;
       freeCancellation: string;
       reassurance: [string, string];
@@ -2055,6 +2057,8 @@ export const fr: Dictionary = {
       date: "Date",
       time: "Heure",
       datePlaceholder: "Choisir une date",
+      chooseDates: "Choisir vos dates",
+      tripAndTimes: "Lieu de retour et heures",
       search: "Voir les voitures disponibles",
       freeCancellation: "Annulation gratuite jusqu’à 24 h",
       reassurance: ["Annulation gratuite jusqu’à 24 h · Assistance 7j/7", "Aucun frais caché · Sans carte de crédit"],
@@ -3342,6 +3346,8 @@ export const ar: Dictionary = {
       date: "التاريخ",
       time: "الوقت",
       datePlaceholder: "اختر تاريخًا",
+      chooseDates: "اختر تواريخك",
+      tripAndTimes: "مكان الإرجاع والأوقات",
       search: "عرض السيارات المتاحة",
       freeCancellation: "إلغاء مجاني حتى 24 ساعة",
       reassurance: ["إلغاء مجاني حتى 24 ساعة · مساعدة طوال الأسبوع", "بدون رسوم خفية · بدون بطاقة ائتمان"],

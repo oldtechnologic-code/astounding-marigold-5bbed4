@@ -22,6 +22,7 @@ import { AirportHomeSection } from "@/components/site/airport-home-section";
 import { ShowroomWheel } from "@/components/site/showroom-wheel";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
 import { CarOfMonthSection } from "@/components/site/car-of-month";
+import { BookingSearchProvider } from "@/components/site/fleet-search";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
 // véhicules / prix apparaissent sans redéploiement). En production le site
@@ -42,9 +43,11 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <>
-      {/* 1. Hero + formulaire (#reservation) — son stepper est le seul de la page */}
-      <Hero />
-      <QuickBooking />
+      {/* 1. Hero + réservation intégrée (#reservation) partageant le même état */}
+      <BookingSearchProvider>
+        <Hero />
+        <QuickBooking />
+      </BookingSearchProvider>
       {/* 2. Bande de réassurance unique */}
       <ReassuranceStrip />
       {/* 3. Flotte (carrousel) — « Notre sélection » PASSE AVANT l'arrivée

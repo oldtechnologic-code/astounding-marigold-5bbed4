@@ -77,7 +77,7 @@ function ReassuranceMobilePanel({
       const shell = shellRef.current;
       const panel = panelRef.current;
       const booking = document.getElementById("reservation");
-      if (!shell || !panel || !booking) return;
+      if (!shell || !panel || !booking || booking.offsetHeight === 0) return;
 
       const cs = window.getComputedStyle(booking);
       const csBefore = window.getComputedStyle(booking, "::before");

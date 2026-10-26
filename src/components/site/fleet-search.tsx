@@ -1,7 +1,9 @@
 "use client";
 
 import {
+  createContext,
   useCallback,
+  useContext,
   useEffect,
   useId,
   useMemo,
@@ -51,7 +53,7 @@ import { BackButton } from "@/components/site/back-button";
 import { apiErrorMessage } from "@/lib/api-error";
 import { BookingLocationSelect } from "@/components/site/booking-location-select";
 import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
-import { formatDateShortMonth, formatPlural } from "@/lib/format";
+import { formatCompactBarDate, formatDateShortMonth, formatPlural } from "@/lib/format";
 import { specLabels } from "@/lib/vehicle-labels";
 import type { Dictionary, Locale } from "@/lib/messages";
 import type {
@@ -125,7 +127,7 @@ async function queryAvailableVehicles(
   return { ok: true, data: payload as AvailabilitySearchResponse };
 }
 
-type TripMode = "same" | "oneway";
+export type TripMode = "same" | "oneway";
 
 const addDays = addCalendarDays;
 
@@ -141,15 +143,14 @@ function pastPickupError(startDate: string, startTime: string): string | null {
     : null;
 }
 
-function formatPickerDate(isoDate: string, locale: Locale): string {
+export function formatPickerDate(isoDate: string, locale: Locale): string {
   if (!isoDate) return "";
   const [y, m, d] = isoDate.split("-").map(Number);
   if (!y || !m || !d) return isoDate;
-  const short = formatDateShortMonth(isoDate, locale);
-  return `${short} ${y}`;
+  return formatDateShortMonth(isoDate, locale);
 }
 
-function TripModeSwitch({
+export function TripModeSwitch({
   id,
   label,
   value,
@@ -221,7 +222,7 @@ function TripModeSwitch({
   );
 }
 
-function NativeDateCell({
+export function NativeDateCell({
   id,
   label,
   ariaLabel,
@@ -229,6 +230,8 @@ function NativeDateCell({
   value,
   min,
   locale,
+  compact = false,
+  className,
   invalid,
   describedBy,
   onChange,
@@ -241,19 +244,26 @@ function NativeDateCell({
   value: string;
   min?: string;
   locale: Locale;
+  compact?: boolean;
+  className?: string;
   invalid?: boolean;
   describedBy?: string;
   onChange: (value: string) => void;
   onBlur?: () => void;
 }) {
   const displayValue = useMemo(
-    () => (value ? formatPickerDate(value, locale) : ""),
-    [value, locale],
+    () =>
+      value
+        ? compact
+          ? formatCompactBarDate(value, locale)
+          : formatPickerDate(value, locale)
+        : "",
+    [compact, value, locale],
   );
 
   return (
     <div
-      className="bk-datetime-cell"
+      className={cn("bk-datetime-cell", className)}
       data-empty={!value ? "true" : undefined}
       data-invalid={invalid ? "true" : undefined}
     >
@@ -301,7 +311,7 @@ function NativeDateCell({
   );
 }
 
-function NativeTimeCell({
+export function NativeTimeCell({
   id,
   label,
   ariaLabel,
@@ -516,13 +526,13 @@ function FilterSelect({
   );
 }
 
-type SearchState =
+export type SearchState =
   | { kind: "idle" }
   | { kind: "loading" }
   | { kind: "error"; message: string }
   | { kind: "done"; data: AvailabilitySearchResponse };
 
-export function FleetSearchForm() {
+export function useFleetSearchController() {
   const { t, locale } = useI18n();
   const copy = t.booking.onboarding;
   const locations = t.booking.pickupLocations;
@@ -567,8 +577,6 @@ export function FleetSearchForm() {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [swapFlip, setSwapFlip] = useState(false);
 
-  const rootRef = useRef<HTMLDivElement>(null);
-  const resultsRef = useRef<HTMLDivElement | null>(null);
   const abortRef = useRef<AbortController | null>(null);
   const tokenRef = useRef(0);
 
@@ -611,41 +619,73 @@ export function FleetSearchForm() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  const setTripType = (nextMode: TripMode) => {
-    setTripMode(nextMode);
-    if (nextMode === "oneway" && oneWayDropoffIdx === pickupIdx) {
-      const candidates = [DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX];
-      const fallback =
-        candidates.find((index) => index !== pickupIdx) ??
-        locations.findIndex((_, index) => index !== pickupIdx);
-      if (fallback >= 0) setOneWayDropoffIdx(fallback);
-    }
-    setNotice(null);
-  };
+  const setTripType = useCallback(
+    (nextMode: TripMode) => {
+      setTripMode(nextMode);
+      if (nextMode === "oneway" && oneWayDropoffIdx === pickupIdx) {
+        const candidates = [DEFAULT_DROPOFF_INDEX, DEFAULT_PICKUP_INDEX];
+        const fallback =
+          candidates.find((index) => index !== pickupIdx) ??
+          locations.findIndex((_, index) => index !== pickupIdx);
+        if (fallback >= 0) setOneWayDropoffIdx(fallback);
+      }
+      setNotice(null);
+    },
+    [locations, oneWayDropoffIdx, pickupIdx],
+  );
 
-  const swapLocations = () => {
+  const swapLocations = useCallback(() => {
     if (sameLocation) return;
     const prevPickup = pickupIdx;
     setPickupIdx(oneWayDropoffIdx);
     setOneWayDropoffIdx(prevPickup);
     setTouched((prev) => ({ ...prev, pickup: true, dropoff: true }));
     setSwapFlip((flip) => !flip);
-  };
+  }, [oneWayDropoffIdx, pickupIdx, sameLocation]);
 
-  const handleStartDateChange = (nextDate: string) => {
-    setStartDate(nextDate);
-    if (nextDate && endDate && endDate <= nextDate) {
-      setEndDate(addDays(nextDate, 1));
-    }
-    setTouched((prev) => ({ ...prev, startDate: true }));
-    setNotice(null);
-  };
+  const handleStartDateChange = useCallback(
+    (nextDate: string) => {
+      setStartDate(nextDate);
+      if (nextDate && endDate && endDate <= nextDate) {
+        setEndDate(addDays(nextDate, 1));
+      }
+      setTouched((prev) => ({ ...prev, startDate: true }));
+      setNotice(null);
+    },
+    [endDate],
+  );
 
-  const handleEndDateChange = (nextDate: string) => {
+  const handleEndDateChange = useCallback((nextDate: string) => {
     setEndDate(nextDate);
     setTouched((prev) => ({ ...prev, endDate: true }));
     setNotice(null);
-  };
+  }, []);
+
+  const handleStartTimeChange = useCallback((nextTime: string) => {
+    setStartTime(nextTime);
+    setTouched((prev) => ({ ...prev, startTime: true }));
+    setNotice(null);
+  }, []);
+
+  const handleEndTimeChange = useCallback((nextTime: string) => {
+    setEndTime(nextTime);
+    setTouched((prev) => ({ ...prev, endTime: true }));
+    setNotice(null);
+  }, []);
+
+  const selectPickupIdx = useCallback((nextIdx: number) => {
+    setPickupIdx(nextIdx);
+    setTouched((prev) => ({ ...prev, pickup: true }));
+  }, []);
+
+  const selectOneWayDropoffIdx = useCallback((nextIdx: number) => {
+    setOneWayDropoffIdx(nextIdx);
+    setTouched((prev) => ({ ...prev, dropoff: true }));
+  }, []);
+
+  const markTouched = useCallback((field: string) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+  }, []);
 
   const errors = useMemo(() => {
     const e: Record<string, string> = {};
@@ -743,19 +783,344 @@ export function FleetSearchForm() {
         return;
       }
       setState({ kind: "done", data: outcome.data });
-      requestAnimationFrame(() => {
-        resultsRef.current?.scrollIntoView({
-          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-          block: "nearest",
-        });
-      });
     } catch {
       if (ctrl.signal.aborted || token !== tokenRef.current) return;
       setState({ kind: "error", message: t.booking.searchError });
     }
   }, [buildSearchCriteria, endDate, errors, locale, minEnd, startDate, startTime, t]);
+
+  const resetResults = useCallback(() => {
+    setState({ kind: "idle" });
+  }, []);
+
+  const periodHref = useCallback(
+    (vehicle: AvailabilityResult["vehicle"]) =>
+      `/reservation/${vehicleSlug(vehicle)}?${new URLSearchParams({
+        start: dateTimeToISO(startDate, startTime),
+        end: dateTimeToISO(endDate, endTime),
+        pickup,
+        dropoff,
+      }).toString()}`,
+    [dropoff, endDate, endTime, pickup, startDate, startTime],
+  );
+
+  return {
+    locationOptions,
+    tripMode,
+    sameLocation,
+    pickupIdx,
+    oneWayDropoffIdx,
+    effectiveDropoffIdx,
+    pickup,
+    dropoff,
+    locationsDiffer,
+    startDate,
+    endDate,
+    startTime,
+    endTime,
+    minStart,
+    minEnd,
+    state,
+    notice,
+    touched,
+    swapFlip,
+    errors,
+    missingDepartureOrReturn,
+    setTripType,
+    swapLocations,
+    selectPickupIdx,
+    selectOneWayDropoffIdx,
+    handleStartDateChange,
+    handleEndDateChange,
+    handleStartTimeChange,
+    handleEndTimeChange,
+    markTouched,
+    runSearch,
+    resetResults,
+    periodHref,
+  };
+}
+
+export type FleetSearchController = ReturnType<typeof useFleetSearchController>;
+
+export interface BookingSearchContextValue {
+  controller: FleetSearchController;
+  sheetOpen: boolean;
+  desktopPopoverOpen: boolean;
+  setDesktopPopoverOpen: (open: boolean) => void;
+  openSheet: (trigger?: HTMLElement | null) => void;
+  closeSheet: () => void;
+  registerDefaultTrigger: (el: HTMLElement | null) => void;
+  getRestoreFocusTarget: () => HTMLElement | null;
+}
+
+const BookingSearchContext = createContext<BookingSearchContextValue | null>(null);
+
+export function useBookingSearchOptional(): BookingSearchContextValue | null {
+  return useContext(BookingSearchContext);
+}
+
+export function useBookingSearch(): BookingSearchContextValue {
+  const ctx = useContext(BookingSearchContext);
+  if (!ctx) {
+    throw new Error("useBookingSearch must be used inside BookingSearchProvider");
+  }
+  return ctx;
+}
+
+const HERO_DESKTOP_BREAKPOINT = "(min-width: 1024px)";
+
+export function BookingSearchProvider({ children }: { children: ReactNode }) {
+  const controller = useFleetSearchController();
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [desktopPopoverOpen, setDesktopPopoverOpen] = useState(false);
+  const lastTriggerRef = useRef<HTMLElement | null>(null);
+  const defaultTriggerRef = useRef<HTMLElement | null>(null);
+
+  const registerDefaultTrigger = useCallback((el: HTMLElement | null) => {
+    defaultTriggerRef.current = el;
+  }, []);
+
+  const getRestoreFocusTarget = useCallback((): HTMLElement | null => {
+    if (lastTriggerRef.current && document.contains(lastTriggerRef.current)) {
+      return lastTriggerRef.current;
+    }
+    if (defaultTriggerRef.current && document.contains(defaultTriggerRef.current)) {
+      return defaultTriggerRef.current;
+    }
+    return document.querySelector<HTMLElement>("[data-hero-booking-bar]");
+  }, []);
+
+  const openSheet = useCallback((trigger?: HTMLElement | null) => {
+    if (trigger) {
+      lastTriggerRef.current = trigger;
+    }
+    setDesktopPopoverOpen(false);
+    setSheetOpen(true);
+  }, []);
+
+  const closeSheet = useCallback(() => {
+    setSheetOpen(false);
+    if (typeof window !== "undefined" && window.location.hash === "#reservation") {
+      window.history.replaceState(
+        null,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
+  }, []);
+
+  useEffect(() => {
+    const mq = window.matchMedia(HERO_DESKTOP_BREAKPOINT);
+    const onViewportChange = () => {
+      if (mq.matches) {
+        setSheetOpen(false);
+      } else {
+        setDesktopPopoverOpen(false);
+      }
+    };
+    mq.addEventListener("change", onViewportChange);
+    return () => mq.removeEventListener("change", onViewportChange);
+  }, []);
+
+  useEffect(() => {
+    const isDesktop = () => window.matchMedia(HERO_DESKTOP_BREAKPOINT).matches;
+
+    const handleHashIfMobile = () => {
+      if (window.location.hash === "#reservation" && !isDesktop()) {
+        setSheetOpen(true);
+      }
+    };
+    handleHashIfMobile();
+
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest<HTMLAnchorElement>("a[href]");
+      if (!anchor) return;
+      const rawHref = anchor.getAttribute("href") ?? "";
+      if (!rawHref.includes("#reservation")) return;
+      let parsed: URL;
+      try {
+        parsed = new URL(anchor.href, window.location.href);
+      } catch {
+        return;
+      }
+      if (parsed.origin !== window.location.origin || parsed.hash !== "#reservation") return;
+      if (parsed.pathname !== window.location.pathname) return;
+
+      if (!isDesktop()) {
+        event.preventDefault();
+        if (anchor instanceof HTMLElement) {
+          lastTriggerRef.current = anchor;
+        }
+        setSheetOpen(true);
+      } else {
+        const el = document.getElementById("reservation");
+        if (el) {
+          event.preventDefault();
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" });
+          const firstField = el.querySelector<HTMLElement>("button, input");
+          firstField?.focus({ preventScroll: true });
+        }
+      }
+    };
+
+    window.addEventListener("hashchange", handleHashIfMobile);
+    document.addEventListener("click", onClick, true);
+    return () => {
+      window.removeEventListener("hashchange", handleHashIfMobile);
+      document.removeEventListener("click", onClick, true);
+    };
+  }, []);
+
+  const value = useMemo<BookingSearchContextValue>(
+    () => ({
+      controller,
+      sheetOpen,
+      desktopPopoverOpen,
+      setDesktopPopoverOpen,
+      openSheet,
+      closeSheet,
+      registerDefaultTrigger,
+      getRestoreFocusTarget,
+    }),
+    [
+      closeSheet,
+      controller,
+      desktopPopoverOpen,
+      getRestoreFocusTarget,
+      openSheet,
+      registerDefaultTrigger,
+      sheetOpen,
+    ],
+  );
+
+  return (
+    <BookingSearchContext.Provider value={value}>
+      {children}
+    </BookingSearchContext.Provider>
+  );
+}
+
+export function BookingResultsRegion({
+  controller,
+  onEditForm,
+  className,
+}: {
+  controller: FleetSearchController;
+  onEditForm: () => void;
+  className?: string;
+}) {
+  const regionRef = useRef<HTMLDivElement | null>(null);
+  const { state, locationsDiffer, startDate, endDate, pickup, dropoff, periodHref } =
+    controller;
+
+  useEffect(() => {
+    if (state.kind !== "done") return;
+    const node = regionRef.current;
+    if (!node || node.offsetParent === null) return;
+    const raf = requestAnimationFrame(() => {
+      node.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "instant"
+          : "smooth",
+        block: "nearest",
+      });
+    });
+    return () => cancelAnimationFrame(raf);
+  }, [state]);
+
+  if (state.kind === "idle") return null;
+
+  return (
+    <div
+      ref={regionRef}
+      className={cn("booking-results", className)}
+      aria-live="polite"
+      aria-busy={state.kind === "loading"}
+    >
+      {state.kind === "loading" ? <ResultsSkeleton /> : null}
+      {state.kind === "error" ? (
+        <ResultsError message={state.message} onEditDatesLocations={onEditForm} />
+      ) : null}
+      {state.kind === "done" ? (
+        <ResultsList
+          data={state.data}
+          oneWay={locationsDiffer}
+          stale={
+            state.data.period.startDate !== startDate ||
+            state.data.period.endDate !== endDate ||
+            state.data.pickupLocation !== pickup ||
+            state.data.dropoffLocation !== dropoff
+          }
+          onEdit={onEditForm}
+          onEditDatesLocations={onEditForm}
+          periodHref={periodHref}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function StandaloneFleetSearchForm({ idPrefix }: { idPrefix: string }) {
+  const controller = useFleetSearchController();
+  return <FleetSearchFormView controller={controller} idPrefix={idPrefix} />;
+}
+
+export function FleetSearchForm({ idPrefix = "hero" }: { idPrefix?: string } = {}) {
+  const shared = useBookingSearchOptional();
+  if (shared) {
+    return <FleetSearchFormView controller={shared.controller} idPrefix={idPrefix} />;
+  }
+  return <StandaloneFleetSearchForm idPrefix={idPrefix} />;
+}
+
+function FleetSearchFormView({
+  controller,
+  idPrefix,
+}: {
+  controller: FleetSearchController;
+  idPrefix: string;
+}) {
+  const { t, locale } = useI18n();
+  const copy = t.booking.onboarding;
+
+  const {
+    locationOptions,
+    sameLocation,
+    pickupIdx,
+    oneWayDropoffIdx,
+    locationsDiffer,
+    startDate,
+    endDate,
+    startTime,
+    endTime,
+    minStart,
+    minEnd,
+    state,
+    notice,
+    touched,
+    swapFlip,
+    errors,
+    missingDepartureOrReturn,
+    setTripType,
+    swapLocations,
+    selectPickupIdx,
+    selectOneWayDropoffIdx,
+    handleStartDateChange,
+    handleEndDateChange,
+    handleStartTimeChange,
+    handleEndTimeChange,
+    markTouched,
+    runSearch,
+    resetResults,
+  } = controller;
+
+  const rootRef = useRef<HTMLDivElement>(null);
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault();
@@ -764,18 +1129,19 @@ export function FleetSearchForm() {
   };
 
   const focusForm = useCallback(() => {
-    setState({ kind: "idle" });
+    resetResults();
     const container =
-      rootRef.current?.closest<HTMLElement>("#reservation") ?? rootRef.current;
+      rootRef.current?.closest<HTMLElement>("[data-booking-card], #reservation") ??
+      rootRef.current;
     const reduced =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     container?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-  }, []);
+  }, [resetResults]);
 
   const fieldError = (field: string) =>
     touched[field] && errors[field] ? (
-      <p id={`hero-${field}-error`} role="alert" className="booking-onboarding__error">
+      <p id={`${idPrefix}-${field}-error`} role="alert" className="booking-onboarding__error">
         <AlertCircle size={15} aria-hidden="true" />
         <span>{errors[field]}</span>
       </p>
@@ -795,7 +1161,7 @@ export function FleetSearchForm() {
         aria-label={t.booking.title}
       >
         <TripModeSwitch
-          id="hero-trip-type"
+          id={`${idPrefix}-trip-type`}
           label={copy.tripSwitchLabel}
           value={sameLocation ? "same" : "oneway"}
           options={[
@@ -844,20 +1210,16 @@ export function FleetSearchForm() {
             <div className="bk-route__fields">
               <div className="bk-route__slot bk-route__slot--pickup">
                 <BookingLocationSelect
-                  id="hero-pickup"
+                  id={`${idPrefix}-pickup`}
                   label={t.booking.pickup}
                   value={String(pickupIdx)}
                   options={locationOptions}
                   takenValue={sameLocation ? undefined : String(oneWayDropoffIdx)}
                   hideLeadingIcon={!sameLocation}
-                  onChange={(value) => {
-                    const nextIdx = Number(value);
-                    setPickupIdx(nextIdx);
-                    setTouched((prev) => ({ ...prev, pickup: true }));
-                  }}
+                  onChange={(value) => selectPickupIdx(Number(value))}
                   invalid={Boolean(errors.pickup && touched.pickup)}
                   describedBy={
-                    errors.pickup && touched.pickup ? "hero-pickup-error" : undefined
+                    errors.pickup && touched.pickup ? `${idPrefix}-pickup-error` : undefined
                   }
                 />
                 {fieldError("pickup")}
@@ -872,20 +1234,17 @@ export function FleetSearchForm() {
                 <div className="bk-route__dropoff-inner">
                   <div className="bk-route__slot bk-route__slot--dropoff">
                     <BookingLocationSelect
-                      id="hero-dropoff"
+                      id={`${idPrefix}-dropoff`}
                       label={t.booking.dropoff}
                       value={String(oneWayDropoffIdx)}
                       options={locationOptions}
                       takenValue={String(pickupIdx)}
                       hideLeadingIcon
-                      onChange={(value) => {
-                        setOneWayDropoffIdx(Number(value));
-                        setTouched((prev) => ({ ...prev, dropoff: true }));
-                      }}
+                      onChange={(value) => selectOneWayDropoffIdx(Number(value))}
                       invalid={Boolean(!sameLocation && errors.dropoff && touched.dropoff)}
                       describedBy={
                         !sameLocation && errors.dropoff && touched.dropoff
-                          ? "hero-dropoff-error"
+                          ? `${idPrefix}-dropoff-error`
                           : undefined
                       }
                     />
@@ -921,11 +1280,7 @@ export function FleetSearchForm() {
                 date: startDate,
                 time: startTime,
                 onDateChange: handleStartDateChange,
-                onTimeChange: (v: string) => {
-                  setStartTime(v);
-                  setTouched((p) => ({ ...p, startTime: true }));
-                  setNotice(null);
-                },
+                onTimeChange: handleStartTimeChange,
                 min: minStart,
                 dateLabel: t.booking.startDate,
                 timeLabel: t.booking.startTime,
@@ -936,11 +1291,7 @@ export function FleetSearchForm() {
                 date: endDate,
                 time: endTime,
                 onDateChange: handleEndDateChange,
-                onTimeChange: (v: string) => {
-                  setEndTime(v);
-                  setTouched((p) => ({ ...p, endTime: true }));
-                  setNotice(null);
-                },
+                onTimeChange: handleEndTimeChange,
                 min: minEnd,
                 dateLabel: t.booking.endDate,
                 timeLabel: t.booking.endTime,
@@ -952,7 +1303,7 @@ export function FleetSearchForm() {
               <div className="booking-onboarding__date-row">
                 <div className="booking-onboarding__date-col">
                   <NativeDateCell
-                    id={`hero-${group.key}-date`}
+                    id={`${idPrefix}-${group.key}-date`}
                     label={copy.date}
                     ariaLabel={group.dateLabel}
                     placeholder={copy.datePlaceholder}
@@ -964,19 +1315,17 @@ export function FleetSearchForm() {
                     )}
                     describedBy={
                       errors[`${group.key}Date`] && touched[`${group.key}Date`]
-                        ? `hero-${group.key}Date-error`
+                        ? `${idPrefix}-${group.key}Date-error`
                         : undefined
                     }
                     onChange={group.onDateChange}
-                    onBlur={() =>
-                      setTouched((p) => ({ ...p, [`${group.key}Date`]: true }))
-                    }
+                    onBlur={() => markTouched(`${group.key}Date`)}
                   />
                   {fieldError(`${group.key}Date`)}
                 </div>
                 <div className="booking-onboarding__date-col">
                   <NativeTimeCell
-                    id={`hero-${group.key}-time`}
+                    id={`${idPrefix}-${group.key}-time`}
                     label={copy.time}
                     ariaLabel={group.timeLabel}
                     value={group.time}
@@ -985,13 +1334,11 @@ export function FleetSearchForm() {
                     )}
                     describedBy={
                       errors[`${group.key}Time`] && touched[`${group.key}Time`]
-                        ? `hero-${group.key}Time-error`
+                        ? `${idPrefix}-${group.key}Time-error`
                         : undefined
                     }
                     onChange={group.onTimeChange}
-                    onBlur={() =>
-                      setTouched((p) => ({ ...p, [`${group.key}Time`]: true }))
-                    }
+                    onBlur={() => markTouched(`${group.key}Time`)}
                   />
                   {fieldError(`${group.key}Time`)}
                 </div>
@@ -1000,7 +1347,7 @@ export function FleetSearchForm() {
           ))}
         </div>
 
-        {/* Action principale : bouton or uni pleine largeur + mention dessous */}
+        {/* Action principale : bouton rouge uni pleine largeur + mention dessous */}
         <div className="booking-onboarding__actions" data-booking-cta="">
           <button
             type="submit"
@@ -1035,41 +1382,7 @@ export function FleetSearchForm() {
         ) : null}
       </form>
 
-      {state.kind !== "idle" ? (
-        <div
-          ref={resultsRef}
-          className="booking-results"
-          aria-live="polite"
-          aria-busy={state.kind === "loading"}
-        >
-          {state.kind === "loading" ? <ResultsSkeleton /> : null}
-          {state.kind === "error" ? (
-            <ResultsError message={state.message} onEditDatesLocations={focusForm} />
-          ) : null}
-          {state.kind === "done" ? (
-            <ResultsList
-              data={state.data}
-              oneWay={locationsDiffer}
-              stale={
-                state.data.period.startDate !== startDate ||
-                state.data.period.endDate !== endDate ||
-                state.data.pickupLocation !== pickup ||
-                state.data.dropoffLocation !== dropoff
-              }
-              onEdit={focusForm}
-              onEditDatesLocations={focusForm}
-              periodHref={(vehicle) =>
-                `/reservation/${vehicleSlug(vehicle)}?${new URLSearchParams({
-                  start: dateTimeToISO(startDate, startTime),
-                  end: dateTimeToISO(endDate, endTime),
-                  pickup,
-                  dropoff,
-                }).toString()}`
-              }
-            />
-          ) : null}
-        </div>
-      ) : null}
+      <BookingResultsRegion controller={controller} onEditForm={focusForm} />
     </div>
   );
 }

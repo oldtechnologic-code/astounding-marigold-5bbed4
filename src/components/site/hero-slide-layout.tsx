@@ -90,6 +90,8 @@ export interface HeroSlideLayoutProps {
   locationLine: string;
   pills: readonly [ReactNode, ReactNode];
   primaryCta: HeroSlidePrimaryCta;
+  /** Barre de recherche compacte mobile (< 1024 px) sur les slides location. */
+  mobileBookingSlot?: ReactNode;
   whatsappHref: string;
   secondaryLink: HeroSlideSecondaryLink;
   active?: boolean;
@@ -236,6 +238,7 @@ export function HeroSlideLayout({
   locationLine,
   pills,
   primaryCta,
+  mobileBookingSlot,
   whatsappHref,
   secondaryLink,
   active = false,
@@ -472,7 +475,9 @@ export function HeroSlideLayout({
           </div>
 
           <div className="hero-slider__actions hero-slide__actions">
-            {isHashPrimary ? (
+            {mobileBookingSlot ? (
+              mobileBookingSlot
+            ) : isHashPrimary ? (
               <a
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}

@@ -81,7 +81,10 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { getBrandEmblem, type ResolvedBrandEmblem } from "@/components/site/brand-emblem";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { HeroSlider } from "@/components/site/hero-slider";
-import { BookingCard } from "@/components/site/booking-card";
+import {
+  HeroBookingSheet,
+  HeroDesktopBookingBar,
+} from "@/components/site/hero-booking-bar";
 import { PhotoCard } from "@/components/site/photo-card";
 import { Reveal, stagger } from "@/components/site/reveal";
 // Stepper horizontal interactif de la section « Réservez en 3 étapes ».
@@ -237,26 +240,17 @@ export function Hero() {
 // ============================================================
 export function QuickBooking() {
   return (
-    <section className="reservation-section relative [--overlap:1.5rem]" data-surface="light">
-      {/* Fond de page (var(--color-background)) à partir du pied du héros —
-          la bande au-dessus reste transparente pour laisser voir la photo. */}
-      <div
-        className="reservation-section__background absolute inset-x-0 bottom-0"
-        style={{ top: "var(--overlap)" }}
-        aria-hidden="true"
-      />
-
-      {/* La feuille claire de la section (coins arrondis, gris de la charte)
-          chevauche le bas du héros d'environ 24 px (--overlap). Marges
-          latérales de 16 px sur téléphone (gouttières partagées avec les
-          autres sections) : le contenu — en-tête, étapes, carte blanche,
-          réassurance — est porté par BookingCard. */}
-      <div className="relative z-10 mx-auto mt-[calc(var(--overlap)*-1)] max-w-7xl px-4 pb-2.5 sm:px-6 sm:pb-3.5 lg:px-8 lg:pb-4 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-        <Reveal variant="lead">
-          <BookingCard />
-        </Reveal>
-      </div>
-    </section>
+    <>
+      <section
+        id="reservation"
+        data-booking-card=""
+        className="hbb-section arc-scroll-anchor"
+        data-surface="light"
+      >
+        <HeroDesktopBookingBar />
+      </section>
+      <HeroBookingSheet />
+    </>
   );
 }
 
