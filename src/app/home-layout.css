@@ -1312,9 +1312,21 @@ section.showroom[data-surface="warm"] {
 /* ------------------------------------------------------------------
    11 · TÉMOIGNAGES (warm) — UNE GRANDE CITATION CENTRÉE, POINTS DESSOUS
    ------------------------------------------------------------------ */
-.testimonials-section { padding-block: clamp(4rem, 8vw, 6rem) clamp(4rem, 8vw, 6rem); }
+/* Un seul padding de section : le bas est porté par la FAQ voisine
+   (`section-y`). Deux paddings additionnés creusaient ~2× l'écart voulu
+   entre la citation et « Questions fréquentes ». */
+.testimonials-section {
+  padding-block-start: var(--section-y);
+  padding-block-end: 0;
+}
 .testimonials-section .testimonial-switcher { background: none; }
 .testimonials-section .testimonial-switcher__card {
+  /* Plus de cadre au ratio figé (4/3) ni de `overflow: hidden` : sur
+     mobile le contenu débordait et les points étaient rognés (88 px à
+     320 px) ; sur desktop le cadre laissait jusqu'à 590 px de vide. La
+     carte suit désormais la hauteur réelle de la citation. */
+  aspect-ratio: auto;
+  overflow: visible;
   border: 0;
   border-radius: 0;
   padding: 0;
@@ -1323,7 +1335,15 @@ section.showroom[data-surface="warm"] {
   /* Le geste horizontal est pris en charge par le composant. */
   touch-action: pan-y;
 }
-.testimonials-section .testimonial-switcher__quote-region { margin-inline: auto; max-inline-size: 46rem; }
+/* Toute la largeur disponible (et non `min(60 %, 19em)`, qui réduisait la
+   citation à 173 px sur 288 px et la cassait en 9 lignes), avec une
+   gouttière réservée aux guillemets : le texte ne passe jamais dessous. */
+.testimonials-section .testimonial-switcher__quote-region {
+  inline-size: 100%;
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.75rem, 6vw, 3rem);
+}
 .testimonials-section .testimonial-switcher__quote {
   font-family: var(--font-heading, inherit);
   font-size: clamp(1.375rem, 3.2vw, 2.25rem);
@@ -1335,7 +1355,18 @@ section.showroom[data-surface="warm"] {
 }
 .testimonials-section .testimonial-switcher__ornament {
   color: hsl(var(--neutral-4) / 0.14);
-  font-size: clamp(3rem, 8vw, 5rem);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
+/* Guillemets DANS la gouttière (et non à cheval sur le bord du bloc de
+   texte, où ils étaient rognés par l'ancien cadre) : ouverture alignée sur
+   le début de la citation, fermeture sur sa fin. */
+.testimonials-section .testimonial-switcher__ornament--open {
+  inset-inline-start: 0;
+  inset-block-start: -0.35em;
+}
+.testimonials-section .testimonial-switcher__ornament--close {
+  inset-inline-end: 0;
+  inset-block-end: -0.4em;
 }
 .testimonials-section .testimonial-switcher__role {
   text-align: center;
@@ -1351,7 +1382,9 @@ section.showroom[data-surface="warm"] {
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.6rem;
-  padding-block-end: 1.75rem;
+  /* Plus de réservation manuelle : le nom du témoin est un bloc en flux
+     juste dessous, il ne peut plus être rogné. */
+  padding-block-end: 0;
 }
 .testimonials-section .testimonial-switcher__avatar {
   position: relative;
@@ -1379,23 +1412,18 @@ section.showroom[data-surface="warm"] {
   background: hsl(var(--neutral-4) / 0.85);
 }
 .testimonials-section .testimonial-switcher__avatar-face { display: none; }
-.testimonials-section .testimonial-switcher__name {
-  position: absolute;
-  inset-block-start: calc(100% + 0.35rem);
-  inset-inline: 50% auto;
-  translate: -50% 0;
-  inline-size: max-content;
-  max-inline-size: 60vw;
+/* Le nom n'est plus centré sous le point actif (il se décalait à chaque
+   changement) : une seule copie centrée sous la rangée, en flux. */
+.testimonials-section .testimonial-switcher__name { display: none; }
+.testimonials-section .testimonial-switcher__name-region {
+  display: grid;
+  margin-block-start: 0.75rem;
+}
+.testimonials-section .testimonial-switcher__name-current {
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  white-space: nowrap;
   color: hsl(var(--neutral-4));
-}
-.testimonials-section .testimonial-switcher__avatar[aria-hidden="true"] .testimonial-switcher__name,
-.testimonials-section .testimonial-switcher__avatar .testimonial-switcher__name[aria-hidden="true"] {
-  opacity: 0;
-  pointer-events: none;
 }
 .testimonials-section .testimonial-switcher__avatar:focus-visible {
   outline: 2px solid hsl(var(--neutral-4));

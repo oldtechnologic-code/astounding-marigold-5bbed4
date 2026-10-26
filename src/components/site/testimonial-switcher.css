@@ -7,6 +7,12 @@
 .testimonial-switcher {
   --ts-q: var(--fs-16, 1rem);
   --ts-n: var(--fs-12, 0.75rem);
+  /* CYCLE DE TRANSITION SÉQUENTIEL — la sortie est jouée AVANT l'entrée :
+     deux citations ne peuvent donc jamais être lisibles en même temps.
+     Sortie 260 ms → vide de 80 ms → entrée 420 ms (720 ms au total). */
+  --ts-out: 260ms;
+  --ts-in: 420ms;
+  --ts-gap: 80ms;
   --ts-card: hsl(var(--neutral-9));
   --ts-ornament: hsl(var(--grey-18));
   --ts-pill-ink: hsl(var(--grey-18));
@@ -36,17 +42,18 @@
 
 .testimonial-switcher__quote-region {
   position: relative;
+  /* EMPILEMENT EN GRILLE : une cellule unique, toutes les citations dedans.
+     La hauteur du bloc est celle de la citation la plus longue — elle suit
+     donc naturellement les longueurs différentes, sans mesure JS, sans
+     hauteur fixe et sans saut de mise en page. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   inline-size: min(60%, 19em);
   margin-inline: auto;
-  transition: height 900ms ease-in-out;
 }
 
-.testimonial-switcher__quote,
-.testimonial-switcher__quote-measure {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline: 0;
-  inline-size: 100%;
+.testimonial-switcher__quote {
+  grid-area: 1 / 1 / 2 / 2;
   margin: 0;
   color: var(--text-strong-on-dark, hsl(var(--neutral-100)));
   font-family: var(--font-sans, inherit);
@@ -56,32 +63,28 @@
   letter-spacing: -0.005em;
   text-align: center;
   text-wrap: balance;
-  hyphens: auto;
   widows: 2;
   orphans: 2;
-}
-
-.testimonial-switcher__quote {
+  /* Inactive : sortie complète (fondu + flou) PUIS `visibility: hidden`
+     à 260 ms — jamais de texte résiduel sur la citation suivante. */
   opacity: 0;
-  filter: blur(8px);
-  transition: opacity 700ms ease, filter 700ms ease;
-  transition-delay: 200ms;
+  visibility: hidden;
+  filter: blur(6px);
+  transition:
+    opacity var(--ts-out) ease,
+    filter var(--ts-out) ease,
+    visibility 0s linear var(--ts-out);
 }
 
 .testimonial-switcher__quote[data-active="true"] {
   opacity: 1;
+  visibility: visible;
   filter: blur(0);
-}
-
-.testimonial-switcher__measures {
-  position: absolute;
-  inset: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.testimonial-switcher__quote-measure {
-  visibility: hidden;
+  /* Entrée différée : elle démarre APRÈS la sortie + un vide de sécurité. */
+  transition:
+    opacity var(--ts-in) ease calc(var(--ts-out) + var(--ts-gap)),
+    filter var(--ts-in) ease calc(var(--ts-out) + var(--ts-gap)),
+    visibility 0s;
 }
 
 .testimonial-switcher__ornament {
@@ -115,16 +118,17 @@
 }
 
 .testimonial-switcher__role-region {
-  position: relative;
+  /* Même empilement en grille : plus de hauteur figée (1.2em) ni de
+     `overflow: hidden` — un rôle long n'est plus rogné. */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   inline-size: 100%;
-  block-size: 1.2em;
-  overflow: hidden;
+  min-block-size: 1.2em;
   font-size: var(--ts-q);
 }
 
 .testimonial-switcher__role {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1 / 2 / 2;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -138,14 +142,22 @@
   text-align: center;
   text-transform: uppercase;
   opacity: 0;
-  filter: blur(8px);
-  transition: opacity 700ms ease, filter 700ms ease;
-  transition-delay: 200ms;
+  visibility: hidden;
+  filter: blur(6px);
+  transition:
+    opacity var(--ts-out) ease,
+    filter var(--ts-out) ease,
+    visibility 0s linear var(--ts-out);
 }
 
 .testimonial-switcher__role[data-active="true"] {
   opacity: 1;
+  visibility: visible;
   filter: blur(0);
+  transition:
+    opacity var(--ts-in) ease calc(var(--ts-out) + var(--ts-gap)),
+    filter var(--ts-in) ease calc(var(--ts-out) + var(--ts-gap)),
+    visibility 0s;
 }
 
 .testimonial-switcher__rail-wrap {
@@ -239,12 +251,48 @@
   opacity: 1;
 }
 
+/* ------------------------------------------------------------------
+   NOM DU TÉMOIN ACTIF — une copie en flux sous la rangée de points.
+   Masqué par défaut (variante « carte noire » : le nom vit dans la
+   pastille active) ; la section Avis de l'accueil l'active et le centre
+   sous la rangée, au lieu de le centrer sous le point actif (il sautait
+   latéralement à chaque changement).
+   ------------------------------------------------------------------ */
+.testimonial-switcher__name-region {
+  display: none;
+  grid-template-columns: minmax(0, 1fr);
+  font-size: var(--ts-n);
+}
+
+.testimonial-switcher__name-current {
+  grid-area: 1 / 1 / 2 / 2;
+  margin: 0;
+  color: var(--text-strong-on-dark, hsl(var(--neutral-100)));
+  font-family: var(--font-sans, inherit);
+  font-size: max(var(--fs-12, 0.75rem), 0.8125rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ts-out) ease, visibility 0s linear var(--ts-out);
+}
+
+.testimonial-switcher__name-current[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--ts-in) ease calc(var(--ts-out) + var(--ts-gap)),
+    visibility 0s;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .testimonial-switcher__quote-region,
   .testimonial-switcher__quote,
   .testimonial-switcher__role,
   .testimonial-switcher__avatar,
-  .testimonial-switcher__name {
+  .testimonial-switcher__name,
+  .testimonial-switcher__name-current {
     transition: none;
   }
 

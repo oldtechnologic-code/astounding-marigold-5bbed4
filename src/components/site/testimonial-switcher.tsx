@@ -1,10 +1,18 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./testimonial-switcher.css";
 
-/** The design's single timing source: one change every 1,500 ms. */
-export const INTERVAL = 1_500;
+/**
+ * The design's single timing source.
+ *
+ * 6 s (au lieu de 1,5 s) : une citation de 150 caractères se lit en 6 à 8
+ * secondes. À 1 500 ms, le texte changeait sous les yeux du lecteur et les
+ * transitions (700 ms) occupaient la moitié du cycle — d'où l'impression de
+ * deux avis superposés en permanence. Une seule constante à rebaisser si la
+ * cadence d'origine doit revenir.
+ */
+export const INTERVAL = 6_000;
 
 export type TestimonialSlide = {
   quote: string;
@@ -58,11 +66,6 @@ export function TestimonialSwitcher({
   const [activeIndex, setActiveIndex] = useState(0);
   const [timerReset, setTimerReset] = useState(0);
   const [motionAllowed, setMotionAllowed] = useState(true);
-  const [quoteHeight, setQuoteHeight] = useState<number>();
-  const stageRef = useRef<HTMLDivElement>(null);
-  const quoteRegionRef = useRef<HTMLDivElement>(null);
-  const activeIndexRef = useRef(activeIndex);
-  activeIndexRef.current = activeIndex;
 
   // Keep automatic rotation off when the visitor asks for reduced motion.
   useEffect(() => {
@@ -81,26 +84,6 @@ export function TestimonialSwitcher({
     }, INTERVAL);
     return () => window.clearInterval(timer);
   }, [items.length, motionAllowed, timerReset]);
-
-  // Measure the next balanced quote so its container can animate from its
-  // previous height; later entries remain absolutely overlaid for cross-fade.
-  useLayoutEffect(() => {
-    const stage = stageRef.current;
-    const quoteRegion = quoteRegionRef.current;
-    if (!stage || !quoteRegion) return;
-
-    const measureActive = () => {
-      const quote = quoteRegion.querySelector<HTMLElement>(`[data-quote-measure="${activeIndexRef.current}"]`);
-      if (!quote) return;
-      const nextHeight = quote.getBoundingClientRect().height;
-      setQuoteHeight((current) => (current === nextHeight ? current : nextHeight));
-    };
-
-    measureActive();
-    const observer = new ResizeObserver(measureActive);
-    observer.observe(stage);
-    return () => observer.disconnect();
-  }, [activeIndex, items]);
 
   if (items.length === 0) return null;
   const currentIndex = activeIndex % items.length;
@@ -153,12 +136,12 @@ export function TestimonialSwitcher({
           swipe.current = null;
         }}
       >
-        <div className="testimonial-switcher__stack" ref={stageRef}>
-          <div
-            className="testimonial-switcher__quote-region"
-            ref={quoteRegionRef}
-            style={quoteHeight === undefined ? undefined : { height: `${quoteHeight}px` }}
-          >
+        <div className="testimonial-switcher__stack">
+          {/* UNE SEULE CELLULE DE GRILLE : toutes les citations y vivent, la
+              plus haute donne la hauteur du bloc. Aucune mesure JS, aucun
+              empilement absolu — donc aucun décalage (CLS) et plus aucun
+              débordement de la citation sur le nom et les points. */}
+          <div className="testimonial-switcher__quote-region">
             <span className="testimonial-switcher__ornament testimonial-switcher__ornament--open" aria-hidden="true">“</span>
             {items.map((item, index) => (
               <blockquote
@@ -171,15 +154,6 @@ export function TestimonialSwitcher({
               </blockquote>
             ))}
             <span className="testimonial-switcher__ornament testimonial-switcher__ornament--close" aria-hidden="true">”</span>
-
-            {/* Off-screen layout copies are measured, never exposed to AT. */}
-            <div className="testimonial-switcher__measures" aria-hidden="true">
-              {items.map((item, index) => (
-                <p className="testimonial-switcher__quote-measure" data-quote-measure={index} key={`measure-${item.name}-${index}`}>
-                  {item.quote}
-                </p>
-              ))}
-            </div>
           </div>
 
           <div className="testimonial-switcher__meta" aria-live="off">
@@ -232,6 +206,23 @@ export function TestimonialSwitcher({
                     {item.name}
                   </span>
                 </button>
+              ))}
+            </div>
+
+            {/* Le nom du témoin actif : une copie EN FLUX, centrée sous la
+                rangée de points. Les boutons portent déjà le nom et le rôle
+                dans leur `aria-label` ; ce bloc est Purement visuel.
+                (Variante « carte noire » : masqué par défaut dans
+                testimonial-switcher.css, activé par home-layout.css.) */}
+            <div className="testimonial-switcher__name-region" aria-hidden="true">
+              {items.map((item, index) => (
+                <p
+                  className="testimonial-switcher__name-current"
+                  data-active={index === currentIndex}
+                  key={`current-name-${item.name}-${index}`}
+                >
+                  {item.name}
+                </p>
               ))}
             </div>
           </div>
