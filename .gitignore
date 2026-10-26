@@ -36,3 +36,7 @@ yarn-error.log*
 
 # Preuves visuelles locales (regenerables : python3 scripts/hero-proof.py)
 design-proofs/
+
+# Corbeille réversible de nettoyage (exclue de Git et du build)
+_trash/
+
