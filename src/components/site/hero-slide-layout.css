@@ -358,6 +358,20 @@ html[data-hero-font="modern"] {
   text-align: center;
 }
 
+/* MOBILE : le bloc titre (repère « 01 / 03 » + titre) descend vers le
+   centre — il était collé sous l'en-tête (21 à 31 px). Valeur responsive
+   (≈ 50 à 70 px, soit +44 à +59 px de décalage) et IDENTIQUE pour les
+   trois slides : la marge ne dépend que de la hauteur d'écran, jamais du
+   contenu de la slide, donc le titre ne saute pas d'une slide à l'autre.
+   Le décalage est absorbé par la zone voiture (`.hero-slide__car-zone`,
+   `flex: 1 1 auto`) : le bas du hero (points, ligne Rabat-Salé, pastilles,
+   CTA) ne bouge pas. */
+@media (max-width: 767px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+    margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
+  }
+}
+
 /* Signature éditoriale de chapitre (« 01 / 03 ») — discrète et horlogère. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
   display: inline-flex;
@@ -1117,7 +1131,7 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: 0.375rem;
+    margin-block-start: clamp(3rem, 7.5svh, 3.5rem);
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
@@ -1170,7 +1184,7 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: 0.3125rem;
+    margin-block-start: clamp(2.5rem, 8svh, 3.125rem);
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
@@ -1193,6 +1207,15 @@ html[data-hero-font="modern"] {
     block-size: var(--hero-action-h);
     min-block-size: var(--hero-action-h);
     max-block-size: var(--hero-action-h);
+  }
+}
+
+/* Écrans minuscules (≤ 512 px de haut) : la zone voiture est déjà à son
+   minimum, le titre reste à sa place compacte — le décalage pousserait le
+   bas du hero. */
+@media (max-width: 767px) and (max-height: 32rem) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+    margin-block-start: 0.3125rem;
   }
 }
 
