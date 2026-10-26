@@ -66,7 +66,8 @@ export function MobileBookingBar({
   // actif est visible (IntersectionObserver), avec apparition en fondu dès
   // qu'il sort du viewport. Rebranche l'observateur quand la slide active change.
   useEffect(() => {
-    if (!mounted || isAirport || typeof IntersectionObserver === "undefined") {
+    if (!mounted) return;
+    if (isAirport || typeof IntersectionObserver === "undefined") {
       setHeroCtaVisible(false);
       return;
     }

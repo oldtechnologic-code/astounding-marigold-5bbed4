@@ -49,6 +49,7 @@ import {
   type HeroSlideObjectPosition,
 } from "./hero-slide-layout";
 import { HeroMobileCompactBar } from "./hero-booking-bar";
+import { HeroScrollCue } from "./hero-scroll-cue";
 import { useBookingSearchOptional } from "./fleet-search";
 
 /** Réglages `--pos`, `--bright` et fenêtre de flou progressif par slide. */
@@ -559,6 +560,9 @@ export function HeroSlider() {
         }}
         indicators={indicators}
       />
+
+      {/* Indicateur de défilement indépendant des slides (zéro ré-animation au changement de slide) */}
+      <HeroScrollCue />
     </section>
   );
 }
