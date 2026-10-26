@@ -1,5 +1,27 @@
 "use client";
 
+/**
+ * Carrousel Hero d'accueil (3 slides) — effet de fond unifié.
+ *
+ * Réglage visuel par slide (`--bright` et `--pos`) :
+ * - `--bright` (prop `brightness`, défaut `0.68`) : ajuste la luminosité du
+ *   filtre statique appliqué directement sur chaque `<img>` :
+ *   `filter: brightness(var(--bright, 0.68)) saturate(0.92) contrast(1.05)`.
+ *   Diminuer `--bright` (ex. `0.56` à `0.64`) lorsque le haut ou le bas de la
+ *   photo est très clair afin de préserver le contraste WCAG AA sur le titre,
+ *   les pastilles de prix et les boutons ; l'augmenter (ex. `0.70` à `0.76`)
+ *   si la photo source est déjà sombre.
+ * - `--pos` (prop `pos`, défaut `"50% 55%"`) : règle `object-position` (`X% Y%`)
+ *   de l'image en `object-fit: cover` pour cadrer le véhicule dans la fenêtre
+ *   centrale dégagée (`42 % – 60 %`) du voile dégradé partagé
+ *   (`.hero-slider__veil`), aussi bien sur mobile (390 px) qu'au format 16:9
+ *   sur ordinateur. Si un visuel exige un cadrage distinct entre mobile et
+ *   16:9 desktop, passer `{ mobile: "X% Y%", desktop: "X% Y%" }` (qui alimente
+ *   `--pos` et `--pos-desktop`).
+ *
+ * Les valeurs des 3 slides se règlent dans `SLIDE_VISUAL_TUNING` ci-dessous.
+ */
+
 import { preload } from "react-dom";
 import {
   useCallback,
@@ -15,7 +37,26 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { localizedPath } from "@/lib/i18n-routing";
 import { airportTranslations } from "@/data/airports";
 import { HeroPills } from "./hero-pills";
-import { HeroSlideLayout } from "./hero-slide-layout";
+import {
+  HeroSlideLayout,
+  type HeroSlideObjectPosition,
+} from "./hero-slide-layout";
+
+/** Réglages `--pos` et `--bright` par slide (voir commentaire en tête de fichier). */
+const SLIDE_VISUAL_TUNING: Record<
+  "suv-rouge" | "aeroport" | "coming-soon",
+  { pos: string | HeroSlideObjectPosition; brightness: number }
+> = {
+  "suv-rouge": { pos: "50% 55%", brightness: 0.68 },
+  aeroport: {
+    pos: { mobile: "50% 52%", desktop: "50% 40%" },
+    brightness: 0.64,
+  },
+  "coming-soon": {
+    pos: { mobile: "52% 50%", desktop: "52% 46%" },
+    brightness: 0.58,
+  },
+};
 
 /** Temps d'affichage d'un visuel (ms). */
 const HERO_INTERVAL_MS = 5000;
@@ -324,7 +365,7 @@ export function HeroSlider() {
   return (
     <section
       ref={heroRef}
-      className="hero-slider relative isolate overflow-hidden bg-[hsl(var(--ink-photo))] text-white"
+      className="hero-slider relative isolate overflow-hidden bg-[hsl(var(--hero-bg))] text-white"
       role="region"
       aria-roledescription={t.a11y.carousel}
       aria-label={t.a11y.heroImages}
@@ -336,7 +377,10 @@ export function HeroSlider() {
       onBlur={() => setPaused(false)}
       onKeyDown={onKeyDown}
     >
-      {/* Slide SUV rouge (H1 + priorité LCP) */}
+      {/* Voile unique partagé : au-dessus des 3 images (z-index 1) et sous le texte (z-index 20) */}
+      <div className="hero-slider__veil" aria-hidden="true" />
+
+      {/* Slide 1 — SUV rouge (H1 + priorité LCP) */}
       <HeroSlideLayout
         active={firstSlide}
         mounted={mounted.includes(0)}
@@ -358,7 +402,8 @@ export function HeroSlider() {
           sizes: "100vw",
         }}
         imageAlt={t.hero.slide1Alt}
-        objectPosition={{ mobile: "52% 62%", desktop: "50% 50%" }}
+        pos={SLIDE_VISUAL_TUNING["suv-rouge"].pos}
+        brightness={SLIDE_VISUAL_TUNING["suv-rouge"].brightness}
         titleLine1={t.hero.rentalSlide.title1}
         titleLine2={t.hero.rentalSlide.title2}
         titleScale={locale === "fr" ? 0.9 : 1}
@@ -378,7 +423,7 @@ export function HeroSlider() {
         indicators={indicators}
       />
 
-      {/* Slide Aéroport */}
+      {/* Slide 2 — Aéroport */}
       <HeroSlideLayout
         active={airportSlide}
         mounted={mounted.includes(1)}
@@ -389,7 +434,8 @@ export function HeroSlider() {
           height: 1200,
         }}
         imageAlt={airportT.page.heroAlt}
-        objectPosition="50.5% 40%"
+        pos={SLIDE_VISUAL_TUNING.aeroport.pos}
+        brightness={SLIDE_VISUAL_TUNING.aeroport.brightness}
         titleLine1={t.hero.airportSlide.title1}
         titleLine2={t.hero.airportSlide.title2}
         locationLine={s3.location}
@@ -407,7 +453,7 @@ export function HeroSlider() {
         indicators={indicators}
       />
 
-      {/* Slide SUV noir désert (SLIDE DE RÉFÉRENCE — inchangée au pixel près) */}
+      {/* Slide 3 — SUV noir désert */}
       <HeroSlideLayout
         active={referenceSlide}
         mounted={mounted.includes(2)}
@@ -419,7 +465,8 @@ export function HeroSlider() {
           height: 1308,
         }}
         imageAlt={s3.alt}
-        objectPosition="52.5% 48%"
+        pos={SLIDE_VISUAL_TUNING["coming-soon"].pos}
+        brightness={SLIDE_VISUAL_TUNING["coming-soon"].brightness}
         titleLine1={s3.title1}
         titleLine2={s3.title2}
         locationLine={s3.location}

@@ -16,10 +16,8 @@
   --font-arabic:
     var(--font-readex-pro), "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
 
-  --hero-blur: 6px;
-  --hero-blur-brightness: 0.7;
-  --hero-blur-saturate: 1.1;
-  --hero-blur-scale: 1.05;
+  /* Fond sombre de section (0b0a09 exact : R=11, G=10, B=9) */
+  --hero-bg: 30 10% 3.92%;
 
   --hero-font-title-latin:
     var(--font-fraunces), Georgia, Cambria, "Times New Roman", Times, serif;
@@ -65,13 +63,6 @@ textarea {
   }
 }
 
-@media (min-width: 1024px) {
-  :root {
-    --hero-blur: 8px;
-    --hero-blur-scale: 1.06;
-  }
-}
-
 /* Variante de secours (`HERO_FONT_VARIANT = "modern"`) : Unbounded + Readex Pro. */
 html[data-hero-font="modern"] {
   --font-sans:
@@ -108,128 +99,88 @@ html[data-hero-font="modern"] {
 }
 
 /* ============================================================
-   COUCHES D'ARRIÈRE-PLAN (flou progressif statique + voiles AA)
+   COUCHES D'ARRIÈRE-PLAN (fond 0b0a09 + filtre statique + voile unique partagé)
    ============================================================ */
+.hero-slider {
+  background-color: hsl(var(--hero-bg));
+}
+
+@media (min-width: 1024px) {
+  .hero-slider {
+    min-block-size: clamp(40rem, 56.25vw, 92svh);
+  }
+}
+
+.hero-slider .hero-slide.hero-slide--progressive {
+  isolation: auto;
+  z-index: auto;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: auto;
+}
+
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media {
-  isolation: isolate;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  transform: scale(var(--hero-blur-scale));
-  transform-origin: 50% 48%;
-  transition: none;
-  animation: none;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__layer--sharp {
-  z-index: 0;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__layer--blur {
-  filter:
-    blur(var(--hero-blur))
-    brightness(var(--hero-blur-brightness))
-    saturate(var(--hero-blur-saturate));
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-visit] .hero-slide__img {
-  filter: none;
-  animation: none;
-  transition: none;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__blur-mask {
-  --hero-progressive-mask: linear-gradient(
-    180deg,
-    hsl(var(--neutral-0) / 1) 0%,
-    hsl(var(--neutral-0) / 1) 28%,
-    hsl(var(--neutral-0) / 0.45) 36%,
-    transparent 41%,
-    transparent 52%,
-    hsl(var(--neutral-0) / 0.5) 59%,
-    hsl(var(--neutral-0) / 1) 67%,
-    hsl(var(--neutral-0) / 1) 100%
-  );
   position: absolute;
   inset: 0;
   z-index: 1;
   overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: var(--hero-progressive-mask);
-  mask-image: var(--hero-progressive-mask);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  transition: none;
-  animation: none;
+  isolation: auto;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__tone {
-  z-index: 2;
-  background-color: hsl(var(--m3-tone-mult) / 0.08);
+.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__media,
+.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__content[data-active="true"] {
+  transition: none;
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::after {
-  z-index: 3;
+  content: none;
+  display: none;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::before {
-  background: linear-gradient(
-    to bottom,
-    hsl(var(--m3-scrim-top) / 0.84) 0%,
-    hsl(var(--m3-scrim-top) / 0.75) 24%,
-    hsl(var(--m3-scrim-top) / 0.6) 35%,
-    hsl(var(--m3-scrim-top) / 0.14) 46%,
-    transparent 54%
-  );
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-visit] .hero-slide__img {
+  object-fit: cover;
+  object-position: var(--pos, 50% 55%);
+  filter: brightness(var(--bright, 0.68)) saturate(0.92) contrast(1.05);
+  transform: none;
+  animation: none;
+  transition: none;
+  will-change: auto;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::after {
-  background: linear-gradient(
-    to top,
-    hsl(var(--m3-scrim-bot) / 0.9) 0%,
-    hsl(var(--m3-scrim-bot) / 0.82) 22%,
-    hsl(var(--m3-scrim-bot) / 0.68) 36%,
-    hsl(var(--m3-scrim-bot) / 0.24) 47%,
-    transparent 56%
-  );
-}
-
-/* Sur ordinateur, si l'image n'est pas centrée (`data-desktop-align="left"`),
-   le masque et le voile s'adaptent à l'alignement gauche (sans inversion RTL). */
 @media (min-width: 1024px) {
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__blur-mask {
-    --hero-progressive-mask: radial-gradient(
-      ellipse 42% 28% at 64% 52%,
-      transparent 0%,
-      transparent 36%,
-      hsl(var(--neutral-0) / 0.62) 68%,
-      hsl(var(--neutral-0) / 1) 100%
-    );
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-visit] .hero-slide__img {
+    object-position: var(--pos-desktop, var(--pos, 50% 55%));
   }
+}
 
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__media::before {
-    background:
-      linear-gradient(
-        to right,
-        hsl(var(--m3-scrim-top) / 0.78) 0%,
-        hsl(var(--m3-scrim-top) / 0.56) 34%,
-        hsl(var(--m3-scrim-top) / 0.16) 54%,
-        transparent 68%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--m3-scrim-top) / 0.82) 0%,
-        hsl(var(--m3-scrim-top) / 0.6) 30%,
-        transparent 50%
-      );
-  }
+/* Une seule couche de dégradés partagée au-dessus de toutes les slides (z-index 1)
+   et sous le texte (z-index 20) : dégradé vertical 180deg + léger vignettage radial. */
+.hero-slider > .hero-slider__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 85% 75% at 50% 50%,
+      transparent 52%,
+      hsl(var(--hero-bg) / 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      hsl(var(--hero-bg)) 0%,
+      hsl(var(--hero-bg) / 0.6) 18%,
+      hsl(var(--hero-bg) / 0.1) 42%,
+      hsl(var(--hero-bg) / 0.1) 60%,
+      hsl(var(--hero-bg) / 0.75) 82%,
+      hsl(var(--hero-bg)) 100%
+    );
 }
 
 /* ============================================================

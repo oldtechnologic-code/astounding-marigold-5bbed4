@@ -51,7 +51,12 @@ export interface HeroSlideSecondaryLink {
 export interface HeroSlideLayoutProps {
   image: HeroSlideImage;
   imageAlt: string;
-  objectPosition: HeroSlideObjectPosition;
+  /** Position CSS `object-position` (`--pos`, défaut `"50% 55%"`). */
+  pos?: HeroSlideObjectPosition;
+  /** Alias rétrocompatible de `pos`. */
+  objectPosition?: HeroSlideObjectPosition;
+  /** Luminosité statique du filtre photo (`--bright`, défaut `0.68`). */
+  brightness?: number;
   titleLine1: string;
   titleLine2: string;
   locationLine: string;
@@ -191,7 +196,9 @@ function highlightPriceDigits(node: ReactNode): ReactNode {
 export function HeroSlideLayout({
   image,
   imageAlt,
+  pos,
   objectPosition,
+  brightness,
   titleLine1,
   titleLine2,
   locationLine,
@@ -211,32 +218,36 @@ export function HeroSlideLayout({
   // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
   const HeadingTag = active ? "h1" : "p";
   const shouldRenderMedia = priority || mounted;
+  const resolvedPosition = pos ?? objectPosition ?? "50% 55%";
   const resolvedDesktopAlign =
-    desktopAlign ?? (isDesktopImageCentered(objectPosition) ? "center" : "left");
+    desktopAlign ??
+    (isDesktopImageCentered(resolvedPosition) ? "center" : "left");
 
   const editorialLine1 = formatEditorialSentence(titleLine1);
   const editorialLine2 = splitAccentWord(titleLine2);
 
-  const mediaVars: CSSProperties =
-    typeof objectPosition === "string"
-      ? ({ "--hero-obj-pos": objectPosition } as CSSProperties)
-      : ({
-          "--hero-obj-pos": objectPosition.mobile,
-          "--hero-obj-pos-sm": objectPosition.desktop,
-        } as CSSProperties);
+  const mediaVars: Record<string, string> =
+    typeof resolvedPosition === "string"
+      ? { "--pos": resolvedPosition }
+      : {
+          "--pos": resolvedPosition.mobile,
+          "--pos-desktop": resolvedPosition.desktop,
+        };
+  if (typeof brightness === "number") {
+    mediaVars["--bright"] = String(brightness);
+  }
 
   const isHashPrimary = primaryCta.href.startsWith("#");
 
-  const renderSlidePhoto = (isBlurLayer: boolean) => {
-    const alt = isBlurLayer ? "" : imageAlt;
-    const fetchPriority = !isBlurLayer && priority ? "high" : undefined;
+  const renderSlidePhoto = () => {
+    const fetchPriority = priority ? "high" : undefined;
 
     if (typeof image === "string") {
       return (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={image}
-          alt={alt}
+          alt={imageAlt}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={fetchPriority}
           decoding="async"
@@ -270,7 +281,7 @@ export function HeroSlideLayout({
           <img
             src={image.src}
             sizes={image.sizes ?? "100vw"}
-            alt={alt}
+            alt={imageAlt}
             width={image.width}
             height={image.height}
             loading={priority ? "eager" : "lazy"}
@@ -286,7 +297,7 @@ export function HeroSlideLayout({
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={image.src}
-        alt={alt}
+        alt={imageAlt}
         width={image.width}
         height={image.height}
         loading={priority ? "eager" : "lazy"}
@@ -310,18 +321,10 @@ export function HeroSlideLayout({
           className="hero-slider__slide hero-slide__media"
           data-active={active ? "true" : "false"}
           data-visit={visit || undefined}
-          style={mediaVars}
+          style={mediaVars as CSSProperties}
           aria-hidden="true"
         >
-          <div className="hero-slide__layer hero-slide__layer--sharp">
-            {renderSlidePhoto(false)}
-          </div>
-          <div className="hero-slide__blur-mask" aria-hidden="true">
-            <div className="hero-slide__layer hero-slide__layer--blur">
-              {renderSlidePhoto(true)}
-            </div>
-          </div>
-          <span className="hero-slide__tone" aria-hidden="true" />
+          {renderSlidePhoto()}
         </div>
       ) : null}
 
