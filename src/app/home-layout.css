@@ -1177,10 +1177,12 @@ section.frise-section {
    ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------
-   7 · SHOWROOM (gris clair --neutral-94) — visuel 3D, contrôles dessous
+   7 · SHOWROOM (fond blanc) — cartes photo, contrôles dessous
    ------------------------------------------------------------------ */
+/* Blanc : la section pose ses cartes sur la page, sans bande grise.
+   (Les jetons de la carte, eux, vivent dans showroom.css.) */
 section.showroom[data-surface="warm"] {
-  background-color: hsl(var(--neutral-94));
+  background-color: hsl(var(--neutral-100));
 }
 /* La scène garde sa hauteur calculée dans showroom.css (carte + ombre). */
 .showroom__carousel { margin-block-start: clamp(1.5rem, 4vw, 2.5rem); }
