@@ -100,55 +100,35 @@ export function ChauffeurSection({
 
   return (
     <>
-      <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
-        <defs>
-          <clipPath id="ch-arch-clip" clipPathUnits="objectBoundingBox">
-            <path d="M0,1 V0.4724 C0,0.2835 0.3067,0.1732 0.5,0 C0.6933,0.1732 1,0.2835 1,0.4724 V1 Z" />
-          </clipPath>
-        </defs>
-      </svg>
       <ChauffeurReveal
-      as="section"
-      className="ch-section"
-      id="chauffeur"
-      aria-labelledby="chauffeur-title"
-    >
-      {/* Arche marocaine (mobile uniquement) : la photo est NETTE,
-          découpée par la forme ; le contour doré se trace par-dessus. */}
-      <div className="ch-arch">
-        <div className="ch-arch__reveal">
-          <div className="ch-arch__photo">
-            {/* eslint-disable-next-line @next/next/no-img-element -- ratio
-                natif 736 × 589, réduit ici (jamais agrandi), chargement
-                différé et dimensions explicites. */}
-            <img
-              className="ch-arch__img"
-              src="/images/chauffeur-banner.webp"
-              alt=""
-              width={736}
-              height={589}
-              loading="lazy"
-              decoding="async"
-            />
-            <span className="ch-arch__fade" aria-hidden="true" />
-          </div>
-        </div>
-        <svg
-          className="ch-arch__frame"
-          viewBox="-14 -16 328 270"
-          fill="none"
-          aria-hidden="true"
-          focusable="false"
-        >
-          <path
-            pathLength={1}
-            d="M-12,254 V120 C-12,66 90,36 150,-14 C210,36 312,66 312,120 V254"
-            stroke="currentColor"
-            strokeWidth={1}
-            strokeLinecap="round"
-            vectorEffect="non-scaling-stroke"
+        as="section"
+        className="ch-section"
+        id="chauffeur"
+        aria-labelledby="chauffeur-title"
+      >
+      {/* Carte photo (mobile uniquement) : la photo reste NETTE, sans
+          masque ni fondu dans le fond ; le voile ne sert qu'à la
+          lisibilité de la pastille. */}
+      <div className="ch-card">
+        <div className="ch-card__frame">
+          {/* eslint-disable-next-line @next/next/no-img-element -- ratio
+              natif 736 × 589, réduit ici (jamais agrandi), chargement
+              différé et dimensions explicites. */}
+          <img
+            className="ch-card__img"
+            src="/images/chauffeur-banner.webp"
+            alt=""
+            width={736}
+            height={589}
+            loading="lazy"
+            decoding="async"
           />
-        </svg>
+          <span className="ch-card__veil" aria-hidden="true" />
+        </div>
+        <p className="ch-card__badge">
+          <MapPin className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={1.8} />
+          {copy.home.chip}
+        </p>
       </div>
 
       <div className="ch-shell">
