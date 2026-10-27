@@ -88,6 +88,8 @@ export type ChauffeurCopy = {
     ctaSub: string;
     whatsapp: string;
     micro: string;
+    /** Teaser (mobile) : « Devis sur demande · Sans engagement ». */
+    microTeaser: string;
     photoSlot: string;
   };
   page: {
@@ -199,6 +201,7 @@ const fr: ChauffeurCopy = {
     ctaSub: "Devis sur demande",
     whatsapp: "Écrire sur WhatsApp",
     micro: "Demande sans engagement.",
+    microTeaser: "Devis sur demande · Sans engagement",
     photoSlot: "Visuel à fournir — 2400 × 3000, 4:5",
   },
   page: {
@@ -366,6 +369,7 @@ const ar: ChauffeurCopy = {
     ctaSub: "عرض سعر عند الطلب",
     whatsapp: "راسلونا على واتساب",
     micro: "الطلب لا يلزمكم بشيء.",
+    microTeaser: "عرض سعر عند الطلب · دون أي التزام",
     photoSlot: "صورة مطلوبة — 2400 × 3000، 4:5",
   },
   page: {
@@ -519,6 +523,7 @@ const en: ChauffeurCopy = {
     ctaSub: "Quote on request",
     whatsapp: "Message us on WhatsApp",
     micro: "No obligation when enquiring.",
+    microTeaser: "Quote on request · No commitment",
     photoSlot: "Image to supply — 2400 × 3000, 4:5",
   },
   page: {
