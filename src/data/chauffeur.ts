@@ -74,6 +74,8 @@ export type ChauffeurCopy = {
   nav: string;
   home: {
     eyebrow: string;
+    /** Variante courte du sur-titre, sur une seule ligne (mobile). */
+    eyebrowShort: string;
     titleA: string;
     titleB: string;
     titleAccent: string;
@@ -178,6 +180,7 @@ const fr: ChauffeurCopy = {
   nav: "Chauffeur",
   home: {
     eyebrow: "LOCATION AVEC CHAUFFEUR · CIRCUITS TOURISTIQUES",
+    eyebrowShort: "LOCATION AVEC CHAUFFEUR",
     titleA: "Installez-vous.",
     titleB: "Nous conduisons.",
     titleAccent: "conduisons.",
@@ -344,6 +347,7 @@ const ar: ChauffeurCopy = {
   nav: "سائق خاص",
   home: {
     eyebrow: "كراء مع سائق · رحلات سياحية",
+    eyebrowShort: "كراء مع سائق",
     titleA: "استريحوا أنتم.",
     titleB: "ونحن نقود.",
     titleAccent: "ونحن نقود.",
@@ -496,6 +500,7 @@ const en: ChauffeurCopy = {
   nav: "With driver",
   home: {
     eyebrow: "CAR RENTAL WITH DRIVER · TOUR ITINERARIES",
+    eyebrowShort: "CAR RENTAL WITH DRIVER",
     titleA: "Take your seat.",
     titleB: "We drive.",
     titleAccent: "We drive.",
