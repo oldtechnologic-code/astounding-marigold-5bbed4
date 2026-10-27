@@ -109,13 +109,13 @@ export function ChauffeurSection({
       {/* Carte photo (mobile uniquement) : la photo reste NETTE, sans
           masque ni fondu dans le fond ; le voile ne sert qu'à la
           lisibilité de la pastille. */}
-      <div className="ch-card">
-        <div className="ch-card__frame">
+      <div className="ch-photo">
+        <div className="ch-photo__frame">
           {/* eslint-disable-next-line @next/next/no-img-element -- ratio
               natif 736 × 589, réduit ici (jamais agrandi), chargement
               différé et dimensions explicites. */}
           <img
-            className="ch-card__img"
+            className="ch-photo__img"
             src="/images/chauffeur-banner.webp"
             alt=""
             width={736}
@@ -123,9 +123,9 @@ export function ChauffeurSection({
             loading="lazy"
             decoding="async"
           />
-          <span className="ch-card__veil" aria-hidden="true" />
+          <span className="ch-photo__veil" aria-hidden="true" />
         </div>
-        <p className="ch-card__badge">
+        <p className="ch-photo__badge">
           <MapPin className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={1.8} />
           {copy.home.chip}
         </p>
