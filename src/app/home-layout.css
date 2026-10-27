@@ -1319,6 +1319,15 @@ section.showroom[data-surface="warm"] {
   padding-block-start: var(--section-y);
   padding-block-end: 0;
 }
+/* MOBILE : le gris chaud doit se prolonger jusqu'au bord arrondi du bloc
+   noir qui suit — sans bande de blanc du body entre les deux. On rend au
+   bas de section son rythme (56 px sous la signature) et le bloc noir
+   n'a plus de marge haute (chauffeur.css). Desktop : inchangé. */
+@media (max-width: 1023.98px) {
+  .testimonials-section {
+    padding-block-end: 3.5rem;
+  }
+}
 .testimonials-section .testimonial-switcher { background: none; }
 .testimonials-section .testimonial-switcher__card {
   /* Plus de cadre au ratio figé (4/3) ni de `overflow: hidden` : sur
