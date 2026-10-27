@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localizedPath, stripLocale } from "@/lib/i18n-routing";
 import { airportTranslations } from "@/data/airports";
+import { CHAUFFEUR_SLUGS, chauffeurCopy } from "@/data/chauffeur";
 import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -76,6 +77,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
       { href: "/vehicules", label: t.nav.fleet },
       { href: "/services", label: t.nav.services },
       { href: "/aeroport", label: airportTranslations[locale].nav },
+      { href: CHAUFFEUR_SLUGS[locale], label: chauffeurCopy[locale].nav },
       // Lien B2B : ancre de la section « Solutions Mobilité Pro » de la
       // page d'accueil. Depuis une autre page, Next y ramène ; depuis
       // l'accueil, le navigateur défile en douceur (scroll-behavior).
@@ -85,7 +87,10 @@ export function Navbar({ agency }: { agency?: Agency }) {
     ],
     [t, locale],
   );
-  const navHref = (href: string) => href === "/aeroport" ? localizedPath(href, locale) : href;
+  const navHref = (href: string) =>
+    href === "/aeroport" || href === CHAUFFEUR_SLUGS[locale]
+      ? localizedPath(href, locale)
+      : href;
 
   // Défilement : un seul écouteur passif, une seule lecture par frame
   // (requestAnimationFrame). Deux booléens seulement — pilule d'encre

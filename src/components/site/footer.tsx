@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useI18n } from "@/components/site/i18n-provider";
+import { CHAUFFEUR_SLUGS, chauffeurCopy } from "@/data/chauffeur";
+import { localizedPath } from "@/lib/i18n-routing";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
@@ -9,7 +11,7 @@ import type { Agency } from "@/lib/types";
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 export function Footer({ agency }: { agency?: Agency | null }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
 
   const phone = agency?.phone?.trim() || PHONE;
   const digits = phone.replace(/[^0-9]/g, "");
@@ -23,6 +25,10 @@ export function Footer({ agency }: { agency?: Agency | null }) {
       links: [
         { label: t.nav.fleet, href: "/vehicules" },
         { label: t.nav.services, href: "/services" },
+        {
+          label: chauffeurCopy[locale].nav,
+          href: localizedPath(CHAUFFEUR_SLUGS[locale], locale),
+        },
         { label: t.nav.pro, href: "/#pro" },
         { label: t.nav.about, href: "/a-propos" },
         { label: t.nav.contact, href: "/contact" },

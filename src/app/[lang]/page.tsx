@@ -22,6 +22,8 @@ import { AirportHomeSection } from "@/components/site/airport-home-section";
 import { ShowroomWheel } from "@/components/site/showroom-wheel";
 import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
 import { CarOfMonthSection } from "@/components/site/car-of-month";
+import { ChauffeurSection } from "@/components/site/chauffeur-section";
+import { CHAUFFEUR_MEDIA } from "@/data/chauffeur";
 import { BookingSearchProvider } from "@/components/site/fleet-search";
 
 // Revalider toutes les 60s pour rester cohérent avec la base (les nouveaux
@@ -80,6 +82,15 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <TravelAdvisorSection locale={locale} vehicles={vehicles} />
       {/* 6. Avis clients */}
       <TestimonialsSection />
+      {/* 6b. « Le Maroc, côté passager » — chapitre premium sur fond ink,
+          placé entre les avis et la FAQ. Mobile : sheet qui chevauche la
+          section précédente de 24 px (chauffeur.css). */}
+      <ChauffeurSection
+        locale={locale}
+        phone={agency.phone}
+        hasPhoto={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.portrait.slice(1)))}
+        hasInterior={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.interior.slice(1)))}
+      />
       {/* 7. FAQ */}
       <FaqSection />
       {/* 8. Espace Pro (#pro) */}
