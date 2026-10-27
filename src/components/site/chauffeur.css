@@ -286,34 +286,6 @@
 }
 
 /* Emplacement d'image en attente du visuel définitif : aucun CLS. */
-.ch-slot {
-  display: grid;
-  place-items: center;
-  block-size: 100%;
-  background-image:
-    radial-gradient(120% 80% at 70% 10%, hsl(var(--ink-warm-2) / 0.9), transparent 70%),
-    linear-gradient(160deg, hsl(var(--ink-soft)), hsl(var(--ink-deep)));
-  color: hsl(var(--neutral-100) / 0.45);
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 24px;
-}
-
-.ch-slot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: 0.05;
-  background-image: repeating-linear-gradient(
-    45deg,
-    hsl(var(--neutral-100)) 0 1px,
-    transparent 1px 3px
-  );
-  pointer-events: none;
-}
-
 /* ---------- 5. Itinéraire : rail pointillé + nœuds + lignes ---------- */
 
 .ch-route {
@@ -1295,7 +1267,11 @@
    (neutres sur desktop : masqués par défaut, activés sous 1024 px)
    ============================================================ */
 
-.ch-banner {
+.ch-arch {
+  display: none;
+}
+
+.ch-micro-teaser {
   display: none;
 }
 
@@ -1317,65 +1293,35 @@
   .ch-section {
     /* Palette locale, scopée à la section : aucune modification des
        tokens globaux du site. */
-    --ch-bg: hsl(20 15.8% 3.7%);
-    --ch-bg-2: hsl(26 21% 6.5%);
+    --ch-bg: hsl(351 33% 4.1%);
     --ch-gold: hsl(41 67% 54.7%);
     --ch-gold-hi: hsl(41 75.5% 68%);
-    --ch-gold-lo: hsl(39 59% 45.3%);
+    --ch-gold-soft: hsl(42 72.6% 61.4%);
     --ch-text: hsl(40 40% 94.1%);
     --ch-muted: hsl(34 14% 70%);
-    --ch-line: hsl(41 67% 54.7% / 0.22);
+    --ch-line: hsl(41 67% 54.7% / 0.28);
     --ch-ink-btn: hsl(32 49% 6.9%);
     background-color: var(--ch-bg);
     color: var(--ch-muted);
-    /* Aucune marge : l'écart est porté par le bas de la section
-       Témoignages (home-layout.css), dont le gris se prolonge jusqu'ici. */
-    margin-block-start: 0;
-    /* Pas de réserve de barre sticky ici : elle est flottante et déjà
-       compensée par le pied de page (body.arc-has-mobile-bar). */
-    padding-block: 0 3rem;
+    padding-block: 44px 40px;
     padding-inline: 16px;
-    /* Section suivante claire (FAQ) : le bloc noir se lit comme un bloc
-       posé — mêmes coins arrondis en bas qu'en haut. */
+    /* Arrondis haut et bas conservés. */
     border-end-start-radius: 32px;
     border-end-end-radius: 32px;
   }
 
-  /* Halo bordeaux unique, derrière le bas de la bannière. */
+  /* Halo bordeaux unique, centré derrière l'arche. */
   .ch-section::before {
     content: "";
     position: absolute;
-    inset-block-start: 0;
-    inset-inline: 0;
-    block-size: 320px;
-    /* Derrière le bas-gauche de la photo : la bannière est liée à la
-       marque (bordeaux) au lieu de flotter sur du noir neutre. */
+    inset: 0;
     background-image: radial-gradient(
-      90% 60% at 28% 22%,
-      hsl(352 79% 30.4% / 0.38),
-      transparent 68%
+      90% 40% at 50% 28%,
+      hsl(352 79% 30.4% / 0.3),
+      transparent 70%
     );
     pointer-events: none;
     z-index: 0;
-  }
-
-  /* Filet doré de 1 px sur le bord haut du bloc : le bord devient un
-     choix de design, en écho à la bordure du panneau des services.
-     Décalé de 32 px pour épouser l'arrondi sans dépasser. */
-  .ch-section::after {
-    content: "";
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline: 32px;
-    block-size: 1px;
-    z-index: 3;
-    pointer-events: none;
-    background-image: linear-gradient(
-      90deg,
-      hsl(0 0% 0% / 0),
-      hsl(41 67% 54.7% / 0.4) 50%,
-      hsl(0 0% 0% / 0)
-    );
   }
 
   .ch-shell {
@@ -1383,174 +1329,16 @@
     z-index: 1;
   }
 
-  /* --- Bannière plein cadre --- */
-
-  .ch-banner {
-    position: relative;
-    display: block;
-    /* 240 px (au lieu de 220) : la zone qui s'estompe en haut et en bas
-       est compensée, le sujet reste à la même échelle. */
-    block-size: 240px;
-    inline-size: calc(100% + 32px);
-    margin-inline: -16px;
-    overflow: clip;
-    /* Deux masques linéaires en INTERSECTION (plus de radial, qui
-       laissait ~40 % d'opacité sur les bords) : l'opacité tombe
-       exactement à zéro en haut, en bas et sur les deux côtés. Aucune
-       ligne, aucune rampe visible. Le masque vit sur le conteneur, donc
-       le reflet doré, la lumière `soft-light` et la pastille se
-       dissolvent avec la photo. */
-    -webkit-mask-image:
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        hsl(0 0% 0% / 0.25) 9%,
-        hsl(0 0% 0% / 0.7) 20%,
-        hsl(0 0% 0%) 32%,
-        hsl(0 0% 0%) 50%,
-        hsl(0 0% 0% / 0.72) 64%,
-        hsl(0 0% 0% / 0.3) 82%,
-        transparent 100%
-      ),
-      linear-gradient(
-        to right,
-        transparent 0%,
-        hsl(0 0% 0%) 14%,
-        hsl(0 0% 0%) 86%,
-        transparent 100%
-      );
-    mask-image:
-      linear-gradient(
-        to bottom,
-        transparent 0%,
-        hsl(0 0% 0% / 0.25) 9%,
-        hsl(0 0% 0% / 0.7) 20%,
-        hsl(0 0% 0%) 32%,
-        hsl(0 0% 0%) 50%,
-        hsl(0 0% 0% / 0.72) 64%,
-        hsl(0 0% 0% / 0.3) 82%,
-        transparent 100%
-      ),
-      linear-gradient(
-        to right,
-        transparent 0%,
-        hsl(0 0% 0%) 14%,
-        hsl(0 0% 0%) 86%,
-        transparent 100%
-      );
-    -webkit-mask-composite: source-in;
-    mask-composite: intersect;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-  }
-
-  /* Lumière dorée : réchauffe la main, la portière et le reflet de la
-     carrosserie vers l'or, sans teinter toute la photo. */
-  .ch-banner::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    mix-blend-mode: soft-light;
-    background-image: radial-gradient(
-      70% 55% at 66% 34%,
-      hsl(41 75.5% 68% / 0.35),
-      transparent 70%
-    );
-  }
-
-  .ch-banner__img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    /* Étalonnage statique : lumière unifiée avec l'or de la section
-       (les beiges du fond repassent en brun doré sombre). */
-    filter: saturate(0.88) contrast(1.06) brightness(0.9);
-    /* Taille native 736 × 589 : jamais agrandie au-delà. */
-    max-inline-size: 736px;
-    object-fit: cover;
-    object-position: center 35%;
-    opacity: 0;
-    transform: scale(1.06);
-  }
-
-  [data-inview="true"] .ch-banner__img {
-    animation: ch-banner-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  }
-
-  /* Reflet doré unique qui traverse la voiture. */
-  .ch-banner__sheen {
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0;
-    background-image: linear-gradient(
-      105deg,
-      hsl(0 0% 100% / 0) 38%,
-      hsl(41 75.5% 68% / 0.16) 50%,
-      hsl(0 0% 100% / 0) 62%
-    );
-    transform: translateX(-120%);
-  }
-
-  [data-inview="true"] .ch-banner__sheen {
-    animation: ch-sheen 1400ms cubic-bezier(0.22, 1, 0.36, 1) 500ms 1 forwards;
-  }
-
-  /* Pastille « Rabat-Salé · Casablanca » */
-  .ch-pin {
-    position: absolute;
-    z-index: 3;
-    /* 28 px : la pastille repose sur la zone déjà estompée de la photo. */
-    inset-block-start: 28px;
-    inset-inline-start: 20px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding-block: 7px;
-    padding-inline: 12px;
-    border-radius: 999px;
-    background-color: hsl(20 15.8% 3.7% / 0.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    border: 1px solid hsl(41 75.5% 68% / 0.35);
-    color: var(--ch-text);
-    font-size: 13px;
-    line-height: 1;
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  [data-inview="true"] .ch-pin {
-    animation: ch-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 350ms forwards;
-  }
-
-  .ch-pin__icon {
-    inline-size: 14px;
-    block-size: 14px;
-    color: var(--ch-gold);
-  }
-
-  /* --- En-tête centré, qui chevauche le bas de la bannière --- */
-
-  .ch-col-text {
-    position: relative;
-    z-index: 2;
-    margin-block-start: -48px;
-    text-align: center;
-  }
+  /* --- a) Sur-titre --- */
 
   .ch-eyebrow {
     justify-content: center;
     gap: 10px;
     font-size: 11px;
-    letter-spacing: 0.22em;
-    color: var(--ch-gold-hi);
-    opacity: 0;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    color: var(--ch-gold);
+    opacity: 0.6;
     white-space: nowrap;
   }
 
@@ -1563,22 +1351,116 @@
   }
 
   [data-inview] .ch-eyebrow .ch-eyebrow__rule {
-    inline-size: 24px;
+    inline-size: 26px;
     block-size: 1px;
-    background-color: hsl(41 67% 54.7% / 0.55);
+    background-color: var(--ch-gold);
+    opacity: 0.6;
     animation: none;
     transform: none;
   }
 
   [data-inview="true"] .ch-eyebrow {
-    animation: ch-fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: ch-eyebrow-in 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* --- b) Arche marocaine --- */
+
+  .ch-arch {
+    display: block;
+    position: relative;
+    z-index: 1;
+    inline-size: min(78vw, 300px);
+    aspect-ratio: 300 / 254;
+    margin-block-start: 22px;
+    margin-inline: auto;
+  }
+
+  /* Révélation de la photo (clip animé), l'arche restant la forme. */
+  .ch-arch__reveal {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+
+  [data-inview="true"] .ch-arch__reveal {
+    animation: ch-arch-reveal 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  }
+
+  .ch-arch__photo {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    /* Arche brisée : coordonnées normalisées du tracé 300 × 254. */
+    clip-path: url(#ch-arch-clip);
+    background-color: var(--ch-bg);
+  }
+
+  .ch-arch__img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    /* 736 × 589 natif → réduit ici, jamais agrandi. */
+    max-inline-size: 736px;
+    object-fit: cover;
+    object-position: 58% 40%;
+    filter: saturate(0.9) contrast(1.05) brightness(0.95);
+    transform: scale(1.04);
+  }
+
+  [data-inview="true"] .ch-arch__img {
+    animation: ch-arch-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  }
+
+  /* Ancrage du bas de la photo dans le fond, sans ligne nette. */
+  .ch-arch__fade {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      to top,
+      var(--ch-bg) 0%,
+      hsl(351 33% 4.1% / 0.55) 28%,
+      transparent 55%
+    );
+  }
+
+  /* Contour doré décalé de 12 px, ouvert en bas comme un portail. */
+  .ch-arch__frame {
+    position: absolute;
+    inset-block-start: -8px;
+    inset-inline-start: -8px;
+    inline-size: calc(100% + 16px);
+    block-size: calc(100% + 16px);
+    overflow: visible;
+    color: var(--ch-gold);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .ch-arch__frame path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  [data-inview="true"] .ch-arch__frame path {
+    animation: ch-trace 1200ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* --- c) Titre --- */
+
+  .ch-col-text {
+    position: relative;
+    z-index: 2;
+    margin-block-start: -30px;
+    text-align: center;
   }
 
   .ch-title {
-    margin-block-start: 12px;
-    font-size: clamp(30px, 8vw, 36px);
-    line-height: 1.08;
-    letter-spacing: -0.01em;
+    margin-block-start: 0;
+    font-size: clamp(30px, 8.7vw, 34px);
+    font-weight: 600;
+    line-height: 1.06;
+    letter-spacing: -0.02em;
     text-wrap: balance;
     color: var(--ch-text);
   }
@@ -1603,162 +1485,114 @@
     animation-delay: 90ms;
   }
 
+  /* Couleur PLATE (aucun dégradé doré). */
   .ch-accent {
-    color: var(--ch-gold);
+    color: var(--ch-gold-soft);
+    font-style: italic;
   }
 
-  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-    .ch-accent {
-      background-image: linear-gradient(100deg, hsl(41 75.5% 68%), hsl(39 59% 45.3%));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-    }
+  [dir="rtl"] .ch-accent {
+    font-style: normal;
   }
 
-  /* Le paragraphe d'introduction répète les trois lignes : masqué en mobile. */
+  [data-inview="true"] .ch-accent {
+    animation: ch-accent 900ms cubic-bezier(0.22, 1, 0.36, 1) 620ms both;
+  }
+
   .ch-intro {
     display: none;
   }
 
-  /* --- Panneau des services : un seul conteneur, 3 lignes --- */
+  /* --- d) Menu des 3 services : filets seuls, sans panneau --- */
 
   .ch-route {
     position: relative;
-    margin-block-start: 20px;
-    padding-block: 4px;
-    padding-inline: 16px;
-    border-radius: 22px;
-    background-image: linear-gradient(
-      180deg,
-      hsl(0 0% 100% / 0.035),
-      hsl(0 0% 100% / 0.015)
-    );
+    margin-block-start: 26px;
+    padding: 0;
+    border-radius: 0;
+    background-image: none;
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
 
-  /* Bordure 1 px en dégradé or → transparent (technique mask, sans ombre). */
+  .ch-route::before,
   .ch-route::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: 22px;
-    padding: 1px;
-    background-image: linear-gradient(
-      180deg,
-      hsl(41 75.5% 68% / 0.5),
-      hsl(41 67% 54.7% / 0.08) 45%,
-      hsl(0 0% 0% / 0)
-    );
-    -webkit-mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),
-      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));
-    -webkit-mask-clip: content-box, border-box;
-    mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),
-      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));
-    mask-clip: content-box, border-box;
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
-  }
-
-  .ch-route::before {
-    display: none;
+    content: none;
   }
 
   [data-inview="true"] .ch-route {
-    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 300ms forwards;
   }
 
   .ch-step {
     position: relative;
     display: grid;
-    /* Colonnes fixes : les trois flèches (et les trois colonnes de texte)
-       sont strictement alignées, quelle que soit la longueur du texte. */
-    grid-template-columns: 24px minmax(0, 1fr) 24px;
-    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    gap: 10px;
     align-items: center;
-    min-block-size: 72px;
-    padding-block: 8px;
-    padding-inline: 0;
-    border-block-end: 0;
+    min-block-size: 60px;
+    padding-block: 0;
+    padding-inline: 4px;
     text-align: start;
     opacity: 0;
     transform: translateY(10px);
     transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Filet entre les lignes, jamais après la dernière. */
-  .ch-step + .ch-step::before {
+  /* Filet au-dessus de chaque ligne (étirable). */
+  .ch-step::before {
     content: "";
     position: absolute;
-    inset-block-start: 0;
     inset-inline: 0;
+    inset-block-start: 0;
     block-size: 1px;
-    background-image: linear-gradient(
-      90deg,
-      hsl(0 0% 0% / 0),
-      var(--ch-line),
-      hsl(0 0% 0% / 0)
-    );
+    background-color: var(--ch-line);
+    transform: scaleX(0);
+    transform-origin: left center;
   }
 
+  [dir="rtl"] .ch-step::before {
+    transform-origin: right center;
+  }
+
+  /* Filet sous la dernière ligne. */
+  .ch-step:last-of-type::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: 1px;
+    background-color: var(--ch-line);
+  }
+
+  [data-inview="true"] .ch-step::before {
+    animation: ch-rule-x 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .ch-step__icon,
+  .ch-step__desc,
   .ch-step__node,
   .ch-step__index {
     display: none;
   }
 
-  .ch-step__icon {
-    display: block;
-    inline-size: 24px;
-    block-size: 24px;
-    justify-self: center;
-    align-self: center;
-    color: var(--ch-gold);
-    /* Poids visuel identique pour les trois icônes. */
-    stroke-width: 1.5;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .ch-step__body {
-    display: block;
-    min-inline-size: 0;
-  }
-
   .ch-step__title {
-    display: block;
-    font-size: clamp(15.5px, 4.3vw, 16.5px);
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 500;
     line-height: 1.25;
     color: var(--ch-text);
   }
 
-  .ch-step__desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    margin-block-start: 4px;
-    font-size: 14px;
-    line-height: 1.4;
-    color: var(--ch-muted);
-  }
-
   .ch-step .ch-step__arrow {
-    inline-size: 18px;
-    block-size: 18px;
-    color: var(--ch-gold-hi);
-    /* Centrée dans sa colonne de 24 px : alignement identique sur les
-       trois lignes (même en RTL, la colonne est la dernière). */
+    inline-size: 20px;
+    block-size: 20px;
+    color: var(--ch-gold);
     justify-self: center;
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .ch-step:active {
-    background-color: hsl(41 67% 54.7% / 0.07);
+    background-color: hsl(41 67% 54.7% / 0.06);
   }
 
   .ch-step:active .ch-step__arrow {
@@ -1774,89 +1608,47 @@
   }
 
   [data-inview="true"] .ch-step:nth-of-type(1) {
-    animation-delay: 320ms;
-  }
-
-  [data-inview="true"] .ch-step:nth-of-type(2) {
     animation-delay: 400ms;
   }
 
+  [data-inview="true"] .ch-step:nth-of-type(2) {
+    animation-delay: 470ms;
+  }
+
   [data-inview="true"] .ch-step:nth-of-type(3) {
-    animation-delay: 480ms;
+    animation-delay: 540ms;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    /* Icônes : tracé progressif, puis léger remplissage. */
-    [data-inview="true"] .ch-step__icon > * {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      animation: ch-trace 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    [data-inview="true"] .ch-step:nth-of-type(1) .ch-step__icon > * {
-      animation-delay: 300ms;
-    }
-
-    [data-inview="true"] .ch-step:nth-of-type(2) .ch-step__icon > * {
-      animation-delay: 380ms;
-    }
-
-    [data-inview="true"] .ch-step:nth-of-type(3) .ch-step__icon > * {
-      animation-delay: 460ms;
-    }
-  }
-
-  /* --- Action : un seul bouton or, pleine largeur --- */
+  /* --- e) Rangée d'action --- */
 
   .ch-actions {
-    margin-block-start: 18px;
-    gap: 14px;
+    margin-block-start: 26px;
+    flex-direction: row;
     align-items: center;
+    gap: 10px;
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(12px);
   }
 
   [data-inview="true"] .ch-actions {
-    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards;
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 700ms forwards;
   }
 
+  /* Bouton or PLAT : ni dégradé, ni ombre, ni halo. */
   .ch-cta {
-    position: relative;
-    inline-size: 100%;
-    min-block-size: 56px;
+    flex: 1 1 auto;
+    block-size: 54px;
+    min-block-size: 54px;
+    padding-inline: 8px;
     border-radius: 999px;
-    padding-block: 4px;
-    padding-inline: 6px;
-    background-image: linear-gradient(
-      135deg,
-      hsl(41 75.5% 68%),
-      hsl(41 67% 54.7%) 55%,
-      hsl(39 59% 45.3%)
-    );
+    background-image: none;
     background-color: var(--ch-gold);
+    box-shadow: none;
     color: var(--ch-ink-btn);
-    box-shadow: 0 10px 28px hsl(41 67% 54.7% / 0.22);
   }
 
-  /* Reflet unique, traversé une seule fois. */
   .ch-cta::after {
-    content: "";
-    position: absolute;
-    inset-block: 0;
-    inline-size: 38%;
-    opacity: 0;
-    pointer-events: none;
-    background-image: linear-gradient(
-      105deg,
-      hsl(0 0% 100% / 0) 0%,
-      hsl(0 0% 100% / 0.45) 50%,
-      hsl(0 0% 100% / 0) 100%
-    );
-    transform: translateX(-150%);
-  }
-
-  [data-inview="true"] .ch-cta::after {
-    animation: ch-sheen 1200ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms 1 forwards;
+    content: none;
   }
 
   .ch-cta__fill {
@@ -1865,7 +1657,7 @@
 
   .ch-cta__label {
     flex: 1 1 auto;
-    padding-inline-start: 16px;
+    padding-inline-start: 12px;
     text-align: start;
   }
 
@@ -1876,56 +1668,66 @@
   }
 
   .ch-cta__label span {
-    font-size: 12px;
-    /* Brun profond (équivalent assombri du brun demandé, en hsl()) :
-       sur les deux extrémités du dégradé or. */
-    color: hsl(38 70% 10.5%);
+    display: none;
   }
 
   .ch-cta__circle {
-    inline-size: 40px;
-    block-size: 40px;
-    flex: 0 0 40px;
+    inline-size: 38px;
+    block-size: 38px;
+    flex: 0 0 38px;
     background-color: var(--ch-ink-btn);
     color: var(--ch-gold);
   }
 
+  /* WhatsApp : rond, trait fin, à côté du bouton principal. */
   .ch-whatsapp {
-    align-self: center;
-    min-block-size: 44px;
-    gap: 8px;
-    font-size: 14px;
+    flex: 0 0 54px;
+    inline-size: 54px;
+    block-size: 54px;
+    min-block-size: 54px;
+    padding: 0;
+    gap: 0;
+    justify-content: center;
+    border-radius: 999px;
+    border: 1px solid hsl(41 67% 54.7% / 0.55);
+    background-color: transparent;
     color: var(--ch-gold-hi);
+    /* Le libellé reste accessible aux lecteurs d'écran, seul son rendu
+       disparaît au profit de la bulle. */
+    font-size: 0;
   }
 
   .ch-whatsapp__circle {
     inline-size: 22px;
     block-size: 22px;
     border: 0;
-    color: var(--ch-gold-hi);
+    background: none;
+    color: currentColor;
   }
 
   .ch-whatsapp svg {
-    inline-size: 18px;
-    block-size: 18px;
+    inline-size: 22px;
+    block-size: 22px;
   }
+
+  /* --- f) Micro-texte --- */
 
   .ch-micro {
-    text-align: center;
-    font-size: 13px;
-    color: var(--ch-muted);
-    white-space: nowrap;
-  }
-
-  /* La grande photo Mercedes reste sur la page du formulaire uniquement. */
-  .ch-col-media {
     display: none;
   }
 
-  /* 48 px (bas du bloc noir) + 24 px = 72 px jusqu'au sur-titre de la FAQ.
-     Uniquement le padding haut de la section suivante, en mobile. */
-  .ch-section + .section-y {
-    padding-block-start: 1.5rem;
+  .ch-micro-teaser {
+    display: block;
+    margin-block-start: 16px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ch-muted);
+  }
+
+  /* --- g) Éléments retirés en mobile --- */
+
+  .ch-col-media {
+    display: none;
   }
 
   /* Focus visible : or, décalé de 3 px. */
@@ -1938,17 +1740,6 @@
 }
 
 /* ---------- 12. Animations de la composition mobile ---------- */
-
-@keyframes ch-banner-in {
-  from {
-    opacity: 0;
-    transform: scale(1.06);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
 
 @keyframes ch-fade-up {
   from {
@@ -2007,6 +1798,44 @@
   }
 }
 
+@keyframes ch-eyebrow-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 0.6;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ch-arch-reveal {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ch-arch-settle {
+  from {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes ch-rule-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 @keyframes ch-trace {
   from {
     stroke-dashoffset: 1;
@@ -2019,25 +1848,27 @@
 /* Mouvement réduit : tout est visible immédiatement, sans transform,
    sans reflet ni tracé — le contenu ne dépend jamais d'une animation. */
 @media (prefers-reduced-motion: reduce) {
-  .ch-banner__img,
-  .ch-pin,
-  .ch-banner__sheen,
+  .ch-arch__reveal,
+  .ch-arch__img,
+  .ch-arch__frame path,
   .ch-eyebrow,
   .ch-line__inner,
+  .ch-accent,
   .ch-route,
   .ch-step,
-  .ch-step__icon > *,
+  .ch-step::before,
   .ch-actions,
-  .ch-cta::after {
+  .ch-micro-teaser {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
+    clip-path: none !important;
     stroke-dasharray: none !important;
     stroke-dashoffset: 0 !important;
   }
 
-  .ch-step__icon > * {
-    stroke-dasharray: none !important;
+  .ch-micro-teaser {
+    display: block;
   }
 }
