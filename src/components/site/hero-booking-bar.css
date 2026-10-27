@@ -15,125 +15,26 @@
    1. MOBILE (< 1024 px) — BARRE DE RECHERCHE COMPACTE DANS LE HERO
    ------------------------------------------------------------ */
 
+/* La pilule d'action principale du hero (dimensions, couleurs, états) est
+   définie une seule fois, dans `hero-slide-layout.css`, via les classes
+   partagées `hero-slide__cta*` que porte ce bouton. Il ne reste ici que
+   ce qui lui appartient en propre : le curseur, le sens de lecture et
+   l'absence de transition parasite. */
 .hbb-mobile {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-  inline-size: min(100%, 21rem);
-  block-size: var(--hero-action-h, 3.5rem);
-  max-block-size: 3.5rem;
-  min-block-size: 2.75rem;
-  padding-inline-start: 0.875rem;
-  padding-inline-end: 0.375rem;
-  padding-block: 0.25rem;
-  border-radius: 999px;
-  border: 1px solid hsl(var(--neutral-100) / 0.92);
-  background-color: hsl(var(--neutral-100));
-  color: hsl(var(--neutral-9));
-  box-shadow:
-    0 0.75rem 1.875rem -0.5rem hsl(var(--neutral-0) / 0.5),
-    0 0.125rem 0.375rem hsl(var(--neutral-0) / 0.18);
   cursor: pointer;
   text-align: start;
   -webkit-tap-highlight-color: transparent;
-  transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [dir="rtl"] .hbb-mobile {
   direction: rtl;
 }
 
-@media (min-width: 640px) {
-  .hbb-mobile {
-    inline-size: min(100%, 22.5rem);
-  }
-}
-
-@media (min-width: 1024px) {
-  .hbb-mobile {
-    display: none;
-  }
-}
-
-.hbb-mobile:hover {
-  transform: translateY(-0.0625rem);
-}
-
-.hbb-mobile:active {
-  transform: translateY(0);
-}
-
-.hbb-mobile:focus-visible {
-  outline: 2px solid var(--brand-focus-ring);
-  outline-offset: 0.1875rem;
-}
-
-.hbb-mobile__pin {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--brand-text-on-light);
-}
-
-.hbb-mobile__texts {
-  flex: 1 1 auto;
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.0625rem;
-  text-align: start;
-}
-
-.hbb-mobile__location {
-  display: block;
-  font-size: var(--fs-13, 0.8125rem);
-  font-weight: 700;
-  line-height: 1.2;
-  color: hsl(var(--neutral-9));
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hbb-mobile__dates {
-  display: block;
-  font-size: var(--fs-12, 0.75rem);
-  font-weight: 500;
-  line-height: 1.2;
-  color: hsl(var(--neutral-39));
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
+/* Les dates remplies gardent la même encre 62 % : aucune couleur
+   d'accent sur la ligne 2, l'or reste réservé à la pastille. */
 .hbb-mobile__dates[data-filled="true"] {
-  color: var(--brand-text-on-light);
-  font-weight: 600;
-}
-
-.hbb-mobile__cta-disc {
-  flex: none;
-  inline-size: 2.5rem;
-  block-size: 2.5rem;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--brand-fill);
-  color: var(--brand-on-fill);
-  box-shadow: 0 0.25rem 0.625rem -0.125rem hsl(var(--brand-shadow-ch) / 0.45);
-  transition:
-    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hbb-mobile:hover .hbb-mobile__cta-disc {
-  background-color: var(--brand-fill-hover);
+  font-weight: 500;
 }
 
 /* ------------------------------------------------------------

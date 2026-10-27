@@ -358,35 +358,7 @@
 }
 
 /* ------------------------------------------------------------
-   4 · COMPTEUR « 0N / 03 »
-   ------------------------------------------------------------ */
-
-/* Le masque du chiffre : il roule depuis le bas, jamais lettre par
-   lettre (l'arabe reste ainsi parfaitement joint). */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-num {
-  overflow: hidden;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-num strong {
-  animation: hm-up var(--hm-num) var(--hm-ease-out) var(--hm-num-delay) both;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule {
-  animation: hm-draw var(--hm-rule) var(--hm-ease-out) var(--hm-rule-delay)
-    both;
-}
-
-/* Les deux filets s'ouvrent depuis le centre vers l'extérieur. */
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule:first-child {
-  transform-origin: right center;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule:last-child {
-  transform-origin: left center;
-}
-
-/* ------------------------------------------------------------
-   5 · TITRE — deux lignes masquées + mot accentué
+   4 · TITRE — deux lignes masquées + mot accentué
    ------------------------------------------------------------ */
 
 /* Masque de ligne : le rembourrage compense exactement la marge
@@ -562,9 +534,7 @@
    l'en-tête ont déjà leur propre entrée)
    ------------------------------------------------------------ */
 
-.hero-slider[data-hero-intro="true"] .hero-pills,
-.hero-slider[data-hero-intro="true"] .hero-slide__location,
-.hero-slider[data-hero-intro="true"] .hero-slide__pills {
+.hero-slider[data-hero-intro="true"] .hero-pills {
   animation: hm-rise var(--hm-intro) var(--hm-ease-out) var(--hm-intro-delay)
     both;
 }
@@ -648,14 +618,10 @@ body:has(.hero-slider) .arc-header {
   .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] .hero-slide__actions,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__phrase-inner,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__accent,
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-num strong,
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hbb-mobile,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__secondary-actions,
-  .hero-slider[data-hero-intro="true"] .hero-pills,
-  .hero-slider[data-hero-intro="true"] .hero-slide__location,
-  .hero-slider[data-hero-intro="true"] .hero-slide__pills {
+  .hero-slider[data-hero-intro="true"] .hero-pills {
     animation: hm-fade 240ms linear both !important;
     transform: none !important;
     filter: none !important;
