@@ -1324,16 +1324,28 @@
     z-index: 0;
   }
 
-  .ch-shell {
-    position: relative;
-    z-index: 1;
+  /* Ordre du flux en mobile : sur-titre -> arche -> titre. Les
+     conteneurs intermédiaires n'engendrent pas de boîte, ce qui permet
+     de remonter le sur-titre au-dessus de l'arche sans toucher au
+     balisage ni à la mise en page du desktop. */
+  .ch-section {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
   }
 
-  /* --- a) Sur-titre --- */
+  .ch-shell,
+  .ch-grid {
+    display: contents;
+  }
+
+  /* --- a) Sur-titre (au-dessus de l'arche) --- */
 
   .ch-eyebrow {
+    order: 1;
     justify-content: center;
     gap: 10px;
+    margin-block: 0;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: 0.26em;
@@ -1366,13 +1378,16 @@
   /* --- b) Arche marocaine --- */
 
   .ch-arch {
+    order: 2;
     display: block;
     position: relative;
     z-index: 1;
     inline-size: min(78vw, 300px);
     aspect-ratio: 300 / 254;
+    /* 22 px sous le sur-titre, aucun espace supplémentaire. */
     margin-block-start: 22px;
     margin-inline: auto;
+    align-self: center;
   }
 
   /* Révélation de la photo (clip animé), l'arche restant la forme. */
@@ -1416,11 +1431,14 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
+    /* Bas assombri pour garantir le contraste du titre (aucune ligne
+       nette). */
     background-image: linear-gradient(
       to top,
       var(--ch-bg) 0%,
-      hsl(351 33% 4.1% / 0.55) 28%,
-      transparent 55%
+      hsl(351 33% 4.1% / 0.85) 20%,
+      hsl(351 33% 4.1% / 0.5) 42%,
+      transparent 70%
     );
   }
 
@@ -1449,14 +1467,15 @@
   /* --- c) Titre --- */
 
   .ch-col-text {
+    display: contents;
+  }
+
+  /* Titre : chevauche le bas de l'arche de 30 px, sous le sur-titre. */
+  .ch-title {
+    order: 3;
     position: relative;
     z-index: 2;
     margin-block-start: -30px;
-    text-align: center;
-  }
-
-  .ch-title {
-    margin-block-start: 0;
     font-size: clamp(30px, 8.7vw, 34px);
     font-weight: 600;
     line-height: 1.06;
@@ -1506,6 +1525,7 @@
   /* --- d) Menu des 3 services : filets seuls, sans panneau --- */
 
   .ch-route {
+    order: 4;
     position: relative;
     margin-block-start: 26px;
     padding: 0;
@@ -1622,6 +1642,9 @@
   /* --- e) Rangée d'action --- */
 
   .ch-actions {
+    order: 5;
+    display: flex;
+    flex-wrap: nowrap;
     margin-block-start: 26px;
     flex-direction: row;
     align-items: center;
@@ -1637,6 +1660,9 @@
   /* Bouton or PLAT : ni dégradé, ni ombre, ni halo. */
   .ch-cta {
     flex: 1 1 auto;
+    /* Le bouton s'étire sans jamais déborder : le libellé reste sur une
+       seule ligne (nowrap) et c'est lui qui se comprime. */
+    min-inline-size: 0;
     block-size: 54px;
     min-block-size: 54px;
     padding-inline: 8px;
@@ -1657,15 +1683,19 @@
 
   .ch-cta__label {
     flex: 1 1 auto;
+    min-inline-size: 0;
     padding-inline-start: 12px;
     text-align: start;
+    overflow: hidden;
   }
 
   .ch-cta__label strong {
     font-size: 16px;
     font-weight: 600;
     color: var(--ch-ink-btn);
+    white-space: nowrap;
   }
+
 
   .ch-cta__label span {
     display: none;
@@ -1674,13 +1704,14 @@
   .ch-cta__circle {
     inline-size: 38px;
     block-size: 38px;
-    flex: 0 0 38px;
+    flex: 0 0 auto;
     background-color: var(--ch-ink-btn);
     color: var(--ch-gold);
   }
 
   /* WhatsApp : rond, trait fin, à côté du bouton principal. */
   .ch-whatsapp {
+    order: 6;
     flex: 0 0 54px;
     inline-size: 54px;
     block-size: 54px;
@@ -1716,18 +1747,49 @@
     display: none;
   }
 
+  /* Micro-texte : bloc distinct, sous la rangée d'action. */
   .ch-micro-teaser {
+    order: 6;
     display: block;
     margin-block-start: 16px;
     text-align: center;
     font-size: 13px;
     color: var(--ch-muted);
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  [data-inview="true"] .ch-micro-teaser {
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
   }
 
   /* --- g) Éléments retirés en mobile --- */
 
   .ch-col-media {
     display: none;
+  }
+
+  /* Sous 360 px (zoom Android élevé) : on réduit le libellé et le rond
+     plutôt que de passer à la ligne. */
+  @media (max-width: 359.98px) {
+    .ch-cta {
+      gap: 6px;
+      padding-inline: 4px;
+    }
+
+    .ch-cta__label {
+      padding-inline-start: 4px;
+    }
+
+    .ch-cta__label strong {
+      font-size: 15px;
+    }
+
+    .ch-cta__circle {
+      inline-size: 36px;
+      block-size: 36px;
+      flex: 0 0 36px;
+    }
   }
 
   /* Focus visible : or, décalé de 3 px. */

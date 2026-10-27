@@ -230,9 +230,11 @@ export function ChauffeurSection({
               </a>
 
               <p className="ch-micro">{copy.home.micro}</p>
-              {/* Teaser mobile : « Devis sur demande · Sans engagement » */}
-              <p className="ch-micro-teaser">{copy.home.microTeaser}</p>
             </div>
+
+            {/* Teaser mobile : « Devis sur demande · Sans engagement ».
+                Bloc distinct, sous la rangée d'action (masqué en desktop). */}
+            <p className="ch-micro-teaser">{copy.home.microTeaser}</p>
           </div>
 
           {/* Colonne visuelle — desktop uniquement (masquée en mobile) */}
