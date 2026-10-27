@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Compass, KeyRound, MapPin, MessageCircle, Plane } from "lucide-react";
+import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
 import {
@@ -24,12 +24,54 @@ function whatsappHref(phone: string, message: string) {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
-/** Icône de ligne — trait doré nu, sans pastille (mobile uniquement). */
-const SERVICE_ICONS: Record<ChauffeurServiceId, typeof Plane> = {
-  transfert: Plane,
-  dispo: KeyRound,
-  circuit: Compass,
-};
+/**
+ * Icônes de ligne — trait doré nu, sans pastille (mobile uniquement).
+ *
+ * Tracés volontairement simples (lisibles à 24 px) et écrits à la main :
+ * chaque chemin porte `pathLength="1"`, ce qui permet à la CSS d'animer
+ * `stroke-dashoffset` de 1 à 0 — le tracé se termine donc toujours à
+ * 100 %, quelle que soit la longueur réelle du chemin. Sans JS ou avec
+ * `prefers-reduced-motion`, aucune dash n'est posée : l'icône est
+ * entièrement dessinée.
+ */
+function ServiceGlyph({ service }: { service: ChauffeurServiceId }) {
+  return (
+    <svg
+      className="ch-step__icon"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {service === "transfert" ? (
+        /* Avion (vue de dessus) */
+        <path
+          pathLength={1}
+          d="M12 2.2c.7 0 1.3.6 1.3 1.35v5.05l7.2 4.2c.4.25.65.7.65 1.2v1.2l-2.45-.75v3.2l1.8 1.35v1.2L12 19.1 3.5 20.25v-1.2l1.8-1.35v-3.2l-2.45.75v-1.2c0-.5.25-.95.65-1.2l7.2-4.2V3.55C10.7 2.8 11.3 2.2 12 2.2Z"
+        />
+      ) : null}
+      {service === "dispo" ? (
+        /* Clé — chauffeur à disposition */
+        <>
+          <circle pathLength={1} cx="8" cy="16" r="4.2" />
+          <path pathLength={1} d="M11.1 12.9 20.5 3.5" />
+          <path pathLength={1} d="M16.6 7.4l1.9 1.9M14.1 9.9l1.9 1.9" />
+        </>
+      ) : null}
+      {service === "circuit" ? (
+        /* Boussole — circuits touristiques */
+        <>
+          <circle pathLength={1} cx="12" cy="12" r="9" />
+          <path pathLength={1} d="M15.7 8.3 13 13l-4.7 2.7L11 11l4.7-2.7Z" />
+        </>
+      ) : null}
+    </svg>
+  );
+}
 
 /**
  * SECTION D'ACCUEIL — « Le Maroc, côté passager ».
@@ -115,11 +157,10 @@ export function ChauffeurSection({
             {/* Itinéraire : rail pointillé côté desktop, panneau unique en mobile */}
             <nav className="ch-route" aria-label={copy.home.routeLabel}>
               {CHAUFFEUR_SERVICES.map((service, i) => {
-                const Icon = SERVICE_ICONS[service];
                 return (
                   <Link key={service} className="ch-step" href={serviceHref(locale, service)}>
                     <span className="ch-step__node" aria-hidden="true" />
-                    <Icon className="ch-step__icon" aria-hidden="true" strokeWidth={1.5} />
+                    <ServiceGlyph service={service} />
                     <span className="ch-step__index" aria-hidden="true">
                       {String(i + 1).padStart(2, "0")}
                     </span>
