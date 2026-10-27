@@ -173,17 +173,6 @@
   }
 }
 
-@keyframes hm-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(1.55);
-    opacity: 0;
-  }
-}
-
 /* Entrée / sortie de slide. */
 @keyframes hm-in {
   from {
@@ -455,22 +444,16 @@
 }
 
 /* ------------------------------------------------------------
-   6 · ACTIONS — CTA, rangée de liens, boucles
+   6 · ACTIONS — CTA et boucles
    ------------------------------------------------------------ */
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
-  position: relative;
-}
 
 .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta,
 .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hbb-mobile {
   animation: hm-rise var(--hm-cta) var(--hm-ease-out) var(--hm-cta-delay) both;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__secondary-actions {
-  animation: hm-rise var(--hm-links) var(--hm-ease-out) var(--hm-links-delay)
-    both;
-}
+/* L'entrée de l'indicateur « Découvrir » est réglée dans
+   `hero-scroll-cue.css` (même keyframe `hm-rise`, variables `--hm-links-*`). */
 
 /* Pichenette de la flèche du CTA (boucle). */
 .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta svg,
@@ -504,21 +487,6 @@
     both;
 }
 
-/* Onde WhatsApp (boucle). */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border: 1px solid hsl(var(--hero-wa-ring-ch) / 0.7);
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__whatsapp::after {
-  animation: hm-ping var(--hm-ping) ease-out var(--hm-ping-delay) infinite;
-}
-
 /* ------------------------------------------------------------
    7 · SORTIE DE SLIDE (parties propres à la slide uniquement)
    ------------------------------------------------------------ */
@@ -530,7 +498,7 @@
 
 /* ------------------------------------------------------------
    8 · PERSISTANTS — montée au premier chargement seulement
-   (pastilles, localisation, puces ; l'indicateur de défilement et
+   (pastilles, localisation, puces ; l'indicateur « Découvrir » et
    l'en-tête ont déjà leur propre entrée)
    ------------------------------------------------------------ */
 
@@ -581,7 +549,7 @@ body:has(.hero-slider) .arc-header {
 .hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__dust i,
 .hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__cta svg,
 .hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc,
-.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-scroll-cue__circle {
   animation-play-state: paused;
 }
 
@@ -599,7 +567,8 @@ body:has(.hero-slider) .arc-header {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent::after,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta svg,
   .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue__circle {
     animation: none !important;
     transform: none !important;
     filter: none !important;
@@ -620,7 +589,6 @@ body:has(.hero-slider) .arc-header {
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__accent,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta,
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hbb-mobile,
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__secondary-actions,
   .hero-slider[data-hero-intro="true"] .hero-pills {
     animation: hm-fade 240ms linear both !important;
     transform: none !important;
@@ -629,27 +597,5 @@ body:has(.hero-slider) .arc-header {
 
   body:has(.hero-slider) .arc-header {
     animation: hm-fade 240ms linear both !important;
-  }
-}
-
-/* ============================================================
-   12 · MOBILE (≤ 767 px) — BOUTON WHATSAPP DU HERO STATIQUE
-   Aucune onde, pulsation, halo ni respiration : le bouton garde sa
-   forme, sa taille, son icône, sa couleur et sa bordure tels qu'ils
-   apparaissent à l'arrêt. Les @keyframes restent utilisés au-delà de
-   767 px (desktop) : c'est l'appel qui est neutralisé ici, sans code
-   mort. Le « tap » discret (scale .96) est conservé (layout CSS).
-   ============================================================ */
-@media (max-width: 767px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp > * {
-    animation: none !important;
-  }
-
-  /* L'anneau animé n'existe plus : il était invisible au repos
-     (opacity 0) et seule son animation le rendait visible. */
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
-    content: none;
   }
 }

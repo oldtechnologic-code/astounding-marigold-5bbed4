@@ -32,6 +32,16 @@
   --hero-title-accent-style: italic;
   --hero-title-tracking: -0.03em;
   --hero-title-variant-scale: 1;
+
+  /* ------------------------------------------------------------
+     ÉCHELLE TYPOGRAPHIQUE DES PETITS TEXTES DU HERO — 3 NIVEAUX
+     · Étiquette   : 12 px, 500, capitales, interlettrage 0.18em
+     · Secondaire  : 14 px, 400, ligne 1.4
+     · Principal   : 16 px → 17 px, 500 (clamp léger : 16 px à 360 px)
+     ------------------------------------------------------------ */
+  --hero-fs-label: 0.75rem; /* 12 px */
+  --hero-fs-secondary: 0.875rem; /* 14 px */
+  --hero-fs-primary: clamp(1rem, 0.9565rem + 0.1923vw, 1.0625rem);
 }
 
 [dir="rtl"],
@@ -324,7 +334,10 @@ html[data-hero-font="modern"] {
    ============================================================ */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
   padding-block-start: calc(var(--header-h) - 0.75rem);
-  padding-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  /* L'inset safe-area n'est plus compté ici : il est porté une seule
+     fois par l'indicateur « Découvrir », dernier élément du flux
+     (`padding-block-end: env(...)` dans hero-scroll-cue.css). */
+  padding-block-end: 5.25rem;
   padding-inline: 1rem;
   align-items: center;
   text-align: center;
@@ -338,7 +351,7 @@ html[data-hero-font="modern"] {
 @media (min-width: 390px) {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
     padding-inline: 1.25rem;
-    padding-block-end: calc(5.375rem + env(safe-area-inset-bottom, 0px));
+    padding-block-end: 5.375rem;
   }
 }
 
@@ -380,7 +393,7 @@ html[data-hero-font="modern"] {
   justify-content: center;
   inline-size: 100%;
   /* Les écarts sont portés par chaque bloc (points, pilule, ligne,
-     actions secondaires) : ils restent exacts à toute hauteur d'écran. */
+     indicateur « Découvrir ») : ils restent exacts à toute hauteur. */
   gap: 0;
   text-align: center;
 }
@@ -604,12 +617,13 @@ html[data-hero-font="modern"] {
    ZONE D'ACTION — UNE SEULE ACTION PRINCIPALE
    ------------------------------------------------------------
    Hiérarchie, de haut en bas :
-     1. les points du diaporama (seul indicateur conservé) ;
+     1. les points du diaporama ;
      2. la PILULE BLANCHE, action principale unique (72 px, pleine
         largeur de la grille, 480 px au maximum sur ordinateur) ;
      3. une ligne de réassurance, sans contour ni fond ;
-     4. WhatsApp (rond de 48 px, simple liseré) et « Voir la flotte ».
-   Espacements : pilule → ligne 16 px, ligne → actions secondaires 20 px.
+     4. l'indicateur « Découvrir » (cercle + flèche + étiquette, voir
+        `hero-scroll-cue.css`).
+   Espacements : pilule → ligne 16 px, ligne → indicateur 16 px.
    Aucun rouge : l'or des jetons `--btn-gold-*` porte l'accent, l'encre
    porte le texte.
    ============================================================ */
@@ -692,11 +706,12 @@ html[data-hero-font="modern"] {
   text-align: start;
 }
 
-/* Ligne 1 (500) puis ligne 2 en encre 62 %. */
+/* Ligne 1 — niveau Principal (16 → 17 px, 500) puis ligne 2 en encre 62 %
+   (niveau Secondaire, 14 px, 400). */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-line1,
 .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__location {
   display: block;
-  font-size: clamp(0.9375rem, 3.6vw, 1.0625rem);
+  font-size: var(--hero-fs-primary);
   font-weight: 500;
   line-height: 1.15;
   letter-spacing: 0;
@@ -709,9 +724,9 @@ html[data-hero-font="modern"] {
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-line2,
 .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__dates {
   display: block;
-  font-size: 0.8125rem;
+  font-size: var(--hero-fs-secondary);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.4;
   letter-spacing: 0;
   color: hsl(var(--neutral-4) / 0.62);
   white-space: nowrap;
@@ -761,9 +776,11 @@ html[data-hero-font="modern"] {
   /* Pilule → ligne de texte : 16 px. */
   margin-block-start: 1rem;
   font-family: var(--hero-font-body-latin);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1.35;
+  /* Niveau Secondaire : 14 px, 400, ligne 1.4 (le tarif garde son
+     emphase via <strong> et .hero-slide__price-digits). */
+  font-size: var(--hero-fs-secondary);
+  font-weight: 400;
+  line-height: 1.4;
   letter-spacing: 0.01em;
   text-align: center;
   color: hsl(var(--neutral-100) / 0.85);
@@ -783,8 +800,8 @@ html[data-hero-font="modern"] {
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact svg {
   flex: none;
-  inline-size: 0.8125rem;
-  block-size: 0.8125rem;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
   color: hsl(var(--neutral-100) / 0.85);
 }
 
@@ -801,65 +818,10 @@ html[data-hero-font="modern"] {
   color: var(--btn-gold-to);
 }
 
-/* --- 4 · Actions secondaires --------------------------------------- */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  /* Ligne de texte → WhatsApp & « Voir la flotte » : 20 px. */
-  margin-block-start: 1.25rem;
-}
-
-/* WhatsApp : rond de 48 px, liseré blanc 24 %, sans fond. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  inline-size: 3rem;
-  block-size: 3rem;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border: 1px solid hsl(var(--neutral-100) / 0.24);
-  border-radius: 50%;
-  background-color: transparent;
-  color: hsl(var(--neutral-100) / 0.92);
-  box-shadow: none;
-  transition:
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* « Voir la flotte » : texte blanc, flèche, soulignement blanc 40 %. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  min-block-size: 3rem;
-  padding-inline: 0.25rem;
-  color: hsl(var(--neutral-100));
-  font-family: var(--hero-font-body-latin);
-  font-size: clamp(0.875rem, 1.35vw, 0.96875rem);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 0.34em;
-  text-decoration-color: hsl(var(--neutral-100) / 0.4);
-  transition:
-    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    text-decoration-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
-  font-family: var(--hero-font-body-ar);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
-}
+/* --- 4 · Indicateur « Découvrir » ----------------------------------
+   Le bouton (cercle + flèche + étiquette) et ses états vivent dans
+   `hero-scroll-cue.css` ; il prend la place de l'ancienne rangée
+   WhatsApp / lien secondaire, dans le flux sous la ligne de prix. */
 
 /* --- États --------------------------------------------------------- */
 @media (hover: hover) {
@@ -867,20 +829,6 @@ html[data-hero-font="modern"] {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:hover .hero-slide__cta-disc svg,
   .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:hover .hbb-mobile__cta-disc svg {
     translate: 4px 0;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:hover {
-    border-color: hsl(var(--neutral-100) / 0.48);
-    color: hsl(var(--neutral-100));
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:hover {
-    color: hsl(var(--neutral-100));
-    text-decoration-color: hsl(var(--neutral-100) / 0.75);
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:hover svg {
-    transform: translateX(3px);
   }
 }
 
@@ -905,15 +853,9 @@ html[data-hero-font="modern"] {
   filter: brightness(0.94);
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:active {
-  border-color: hsl(var(--neutral-100) / 0.6);
-}
-
 /* Focus visible : anneau blanc de 2 px, décalé de 2 px (fond sombre). */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:focus-visible,
-.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:focus-visible,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:focus-visible,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:focus-visible {
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:focus-visible {
   outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 2px;
   border-radius: var(--radius-pill);
@@ -923,9 +865,7 @@ html[data-hero-font="modern"] {
    tout en isolant la directionnalité interne des libellés arabes. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta {
   direction: ltr;
 }
 
@@ -988,8 +928,9 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__facts,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__secondary-actions {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-scroll-cue {
     justify-content: flex-start;
+    align-self: flex-start;
   }
 
   .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__actions {
@@ -1014,7 +955,7 @@ html[data-hero-font="modern"] {
 
 @media (max-width: 1023px) and (max-height: 43.75rem) {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: calc(3.875rem + env(safe-area-inset-bottom, 0px));
+    padding-block-end: 3.875rem;
   }
 }
 
@@ -1040,7 +981,7 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: calc(3.875rem + env(safe-area-inset-bottom, 0px));
+    padding-block-end: 3.875rem;
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
@@ -1057,7 +998,7 @@ html[data-hero-font="modern"] {
     margin-block-start: 0.75rem;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue {
     margin-block-start: 0.875rem;
   }
 
@@ -1080,7 +1021,7 @@ html[data-hero-font="modern"] {
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
     padding-inline: 0.875rem;
-    padding-block-end: calc(3.625rem + env(safe-area-inset-bottom, 0px));
+    padding-block-end: 3.625rem;
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
@@ -1095,7 +1036,7 @@ html[data-hero-font="modern"] {
     margin-block-start: 0.5rem;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue {
     margin-block-start: 0.625rem;
   }
 
@@ -1121,10 +1062,7 @@ html[data-hero-font="modern"] {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta svg,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta svg {
     animation: none !important;
     transition: none !important;
     transform: none !important;
@@ -1188,7 +1126,7 @@ html[data-hero-font="modern"] {
   }
 
   /* Écrans courts (≤ 720 px) : le bloc inférieur (ligne de lieu,
-     pastilles, carte de réservation, WhatsApp, « Voir la flotte ») doit
+     pastilles, carte de réservation, indicateur « Découvrir ») doit
      rester entièrement visible. On reprend ~10 px sur la descente du
      titre et l'on resserre les écarts du bloc bas — aucune taille
      tactile (≥ 48 px) ni aucun texte n'est réduit. */
@@ -1200,7 +1138,7 @@ html[data-hero-font="modern"] {
       margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
     }
     .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-      padding-block-end: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+      padding-block-end: 4.25rem;
     }
     .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
       margin-block-start: 0.375rem;
