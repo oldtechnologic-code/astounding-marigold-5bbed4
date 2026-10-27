@@ -1296,15 +1296,14 @@
        tranche avec le gris chaud des Témoignages au-dessus. */
     --ch-ink: hsl(0 0% 6.7%);
     --ch-wine: hsl(352 79% 30.4%);
-    --ch-wine-eyebrow: hsl(353 67.2% 32.4%);
     --ch-muted: hsl(0 0% 33.3%);
-    --ch-line: hsl(0 0% 0% / 0.12);
     --ch-veil: hsl(20 23.1% 2.5% / 0.55);
     --ch-badge-bg: hsl(10 27.3% 4.3% / 0.55);
     --ch-badge-line: hsl(41 75.5% 68% / 0.4);
     --ch-badge-ink: hsl(40 40% 94.1%);
     background-color: hsl(var(--neutral-100));
     color: var(--ch-muted);
+    /* Mêmes paddings que les autres sections claires (`py-14 sm:py-20`). */
     padding-block: 56px;
     padding-inline: 16px;
     /* Section plate : aucun arrondi, aucun halo. */
@@ -1338,16 +1337,33 @@
 
   /* --- a) Sur-titre --- */
 
+  /* Mêmes réglages que `.arc-section-head__eyebrow` (sections
+     « Votre voyage commence ici » et « Témoignages ») : aucune valeur
+     de police propre à cette section. */
   .ch-eyebrow {
     order: 1;
     justify-content: center;
     gap: 12px;
-    margin-block: 0;
-    font-size: 11px;
+    width: fit-content;
+    margin: 0 auto 12px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-12);
     font-weight: 500;
-    letter-spacing: 0.26em;
-    color: var(--ch-wine-eyebrow);
-    opacity: 1;
+    line-height: 1.35;
+    /* 0.2em : valeur rendue par `.arc-section-head__eyebrow` (2,4 px à
+       12 px) — repris à l'identique. */
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-align: center;
+    color: var(--title-on-light);
+    white-space: nowrap;
+  }
+
+  [dir="rtl"] .ch-eyebrow {
+    font-family: var(--font-arabic);
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+    text-transform: none;
     white-space: nowrap;
   }
 
@@ -1368,7 +1384,7 @@
     background-color: transparent;
     background-image: linear-gradient(
       to right,
-      hsl(var(--brand-fill-ch)) 0 72%,
+      var(--color-brand) 0 72%,
       hsl(var(--brand-text-on-light-ch) / 0.45) 72% 100%
     );
     animation: none;
@@ -1390,16 +1406,23 @@
 
   /* --- b) Titre (aucun recouvrement avec la photo) --- */
 
+  /* Mêmes réglages que `.arc-section-title`. */
   .ch-title {
     order: 2;
-    margin-block-start: 16px;
+    margin: 0 auto;
     text-align: center;
-    font-size: clamp(30px, 8.7vw, 34px);
-    font-weight: 600;
-    line-height: 1.06;
-    letter-spacing: -0.02em;
+    font-family: var(--font-hero);
+    font-weight: var(--title-weight);
+    font-size: var(--h2-size);
+    line-height: var(--title-leading);
+    letter-spacing: var(--title-tracking);
     text-wrap: balance;
-    color: var(--ch-ink);
+    color: var(--title-on-light);
+  }
+
+  [dir="rtl"] .ch-title {
+    font-weight: 700;
+    line-height: 1.25;
   }
 
   .ch-line {
@@ -1423,7 +1446,11 @@
   }
 
   /* Couleur PLATE (aucun dégradé, aucun or). */
+  /* « conduisons. » : même graisse et même taille que le reste du
+     titre, seule la couleur change (bordeaux). */
   .ch-accent {
+    font-weight: inherit;
+    font-size: inherit;
     color: var(--ch-wine);
     font-style: italic;
     background-image: none;
@@ -1434,21 +1461,33 @@
     font-style: normal;
   }
 
+  /* Sous-titre : mêmes réglages que `.arc-section-head__desc` des
+     autres sections (gris de référence, centré, aucune coupure). */
   .ch-intro {
-    display: none;
+    display: block;
+    order: 3;
+    max-width: 36ch;
+    margin: 12px auto 0;
+    font-family: var(--font-sans);
+    font-size: var(--fs-16);
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--text-muted-on-light);
+    text-align: center;
+    text-wrap: balance;
   }
 
   /* --- c) Carte photo --- */
 
   .ch-card {
-    order: 3;
+    order: 4;
     display: block;
     position: relative;
-    margin-block-start: 22px;
+    margin-block-start: 24px;
     inline-size: 100%;
-    /* 268 px dépassait le budget de 790 px une fois tous les écarts
-       demandés appliqués : la carte est ramenée à 240 px. */
-    block-size: 240px;
+    /* 232 px : valeur de repli prévue quand la section dépasse 880 px. */
+    block-size: 232px;
     border-radius: 26px;
     overflow: hidden;
     background-color: hsl(0 0% 93%);
@@ -1517,9 +1556,9 @@
   /* --- d) Menu des 3 services : filets seuls, sans panneau --- */
 
   .ch-route {
-    order: 4;
+    order: 5;
     position: relative;
-    margin-block-start: 22px;
+    margin-block-start: 24px;
     padding: 0;
     border-radius: 0;
     background-image: none;
@@ -1530,15 +1569,18 @@
     content: none;
   }
 
+  /* Point rouge + libellé + flèche : même construction que les lignes
+     de « Votre voyage commence ici » (point 6 px, gap 12 px). */
   .ch-step {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 24px;
-    gap: 10px;
+    grid-template-columns: 6px minmax(0, 1fr) 24px;
+    gap: 12px;
     align-items: center;
-    min-block-size: 60px;
-    padding-block: 0;
-    padding-inline: 4px;
+    /* Hauteur reprise à l'identique de la section de référence
+       (`py-3.5` + libellé 19 px / 1.12) : ni plus, ni moins. */
+    padding-block: 14px;
+    padding-inline: 0;
     text-align: start;
     opacity: 0;
     transform: translateY(10px);
@@ -1552,7 +1594,7 @@
     inset-inline: 0;
     inset-block-start: 0;
     block-size: 1px;
-    background-color: var(--ch-line);
+    background-color: hsl(var(--neutral-4) / 0.1);
     transform: scaleX(0);
     transform-origin: left center;
   }
@@ -1568,7 +1610,7 @@
     inset-inline: 0;
     inset-block-end: 0;
     block-size: 1px;
-    background-color: var(--ch-line);
+    background-color: hsl(var(--neutral-4) / 0.1);
   }
 
   [data-inview="true"] .ch-step::before {
@@ -1577,16 +1619,45 @@
 
   .ch-step__icon,
   .ch-step__desc,
-  .ch-step__node,
   .ch-step__index {
     display: none;
   }
 
+  /* Le point rouge, dans le flux, aligné sur l'axe du libellé. */
+  .ch-step__node {
+    display: block;
+    position: static;
+    inset: auto;
+    transform: none;
+    inline-size: 6px;
+    block-size: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-brand-red);
+    animation: none;
+  }
+
+  /* Le libellé devient l'élément de la colonne centrale. */
+  .ch-step__body {
+    display: contents;
+  }
+
+  /* Mêmes réglages que les titres de ligne de « Votre voyage commence
+     ici » (`font-heading`, 19 px, 500, 1.12, encre). */
   .ch-step__title {
-    font-size: 18px;
+    font-family: var(--font-heading);
+    font-size: 1.1875rem;
     font-weight: 500;
-    line-height: 1.25;
-    color: var(--ch-ink);
+    line-height: 1.12;
+    color: var(--color-ink);
+  }
+
+  [dir="rtl"] .ch-step__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.90625rem;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: 0;
   }
 
   .ch-step .ch-step__arrow {
@@ -1628,7 +1699,7 @@
   /* --- e) Rangée d'action --- */
 
   .ch-actions {
-    order: 5;
+    order: 6;
     display: flex;
     flex-wrap: nowrap;
     margin-block-start: 24px;
@@ -1749,7 +1820,7 @@
   /* --- f) Micro-texte (hors de la rangée d'action) --- */
 
   .ch-micro-teaser {
-    order: 6;
+    order: 7;
     display: block;
     margin-block-start: 16px;
     text-align: center;
@@ -1761,6 +1832,14 @@
 
   [data-inview="true"] .ch-micro-teaser {
     animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
+  }
+
+  /* Dès 640 px, les sections claires du site passent à `py-20` : même
+     rythme ici. */
+  @media (min-width: 640px) {
+    .ch-section {
+      padding-block: 80px;
+    }
   }
 
   /* Environ 72 px entre le bas du bloc et le sur-titre de la FAQ
