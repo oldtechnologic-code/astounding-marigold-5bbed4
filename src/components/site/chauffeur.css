@@ -1388,28 +1388,62 @@
   .ch-banner {
     position: relative;
     display: block;
-    block-size: 220px;
+    /* 240 px (au lieu de 220) : la zone qui s'estompe en haut et en bas
+       est compensée, le sujet reste à la même échelle. */
+    block-size: 240px;
     inline-size: calc(100% + 32px);
     margin-inline: -16px;
     overflow: clip;
-    /* La photo émerge du noir sur ses QUATRE bords (aucun rectangle
-       visible) : ellipse centrée sur la main et la portière. Le masque
-       vit sur le conteneur, donc le reflet doré et les voiles se
+    /* Deux masques linéaires en INTERSECTION (plus de radial, qui
+       laissait ~40 % d'opacité sur les bords) : l'opacité tombe
+       exactement à zéro en haut, en bas et sur les deux côtés. Aucune
+       ligne, aucune rampe visible. Le masque vit sur le conteneur, donc
+       le reflet doré, la lumière `soft-light` et la pastille se
        dissolvent avec la photo. */
-    -webkit-mask-image: radial-gradient(
-      ellipse 92% 82% at 62% 38%,
-      hsl(0 0% 0%) 38%,
-      hsl(0 0% 0% / 0.72) 60%,
-      hsl(0 0% 0% / 0.28) 80%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 92% 82% at 62% 38%,
-      hsl(0 0% 0%) 38%,
-      hsl(0 0% 0% / 0.72) 60%,
-      hsl(0 0% 0% / 0.28) 80%,
-      transparent 100%
-    );
+    -webkit-mask-image:
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        hsl(0 0% 0% / 0.25) 9%,
+        hsl(0 0% 0% / 0.7) 20%,
+        hsl(0 0% 0%) 32%,
+        hsl(0 0% 0%) 50%,
+        hsl(0 0% 0% / 0.72) 64%,
+        hsl(0 0% 0% / 0.3) 82%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        transparent 0%,
+        hsl(0 0% 0%) 14%,
+        hsl(0 0% 0%) 86%,
+        transparent 100%
+      );
+    mask-image:
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        hsl(0 0% 0% / 0.25) 9%,
+        hsl(0 0% 0% / 0.7) 20%,
+        hsl(0 0% 0%) 32%,
+        hsl(0 0% 0%) 50%,
+        hsl(0 0% 0% / 0.72) 64%,
+        hsl(0 0% 0% / 0.3) 82%,
+        transparent 100%
+      ),
+      linear-gradient(
+        to right,
+        transparent 0%,
+        hsl(0 0% 0%) 14%,
+        hsl(0 0% 0%) 86%,
+        transparent 100%
+      );
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
   }
 
   /* Lumière dorée : réchauffe la main, la portière et le reflet de la
@@ -1471,7 +1505,8 @@
   .ch-pin {
     position: absolute;
     z-index: 3;
-    inset-block-start: 20px;
+    /* 28 px : la pastille repose sur la zone déjà estompée de la photo. */
+    inset-block-start: 28px;
     inset-inline-start: 20px;
     display: inline-flex;
     align-items: center;
