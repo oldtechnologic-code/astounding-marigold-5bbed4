@@ -70,26 +70,45 @@
   --brand-fill-hover-ch: 356.88 71.96% 41.96%;
   --brand-fill-active-ch: 356.84 72.68% 35.88%;
   --brand-on-fill-ch: 0 0% 100%;
+  /* Accent clair GLOBAL du site (corail historique) : volontairement
+     inchangé. L'unification de teinte reste confinée au hero via les
+     jetons --accent-* ci-dessous ; ce jeton continue de servir les
+     composants hors hero (surligneurs, avis, e-mails, etc.). */
   --brand-text-on-dark-ch: 1.79 100% 67.06%;
   --brand-text-on-light-ch: 355.95 72.44% 44.12%;
   --brand-deep-ch: 356.84 72.68% 35.88%;
   --primary: var(--brand-fill-ch);
   --primary-strong: var(--brand-deep-ch);
 
-  /* Mouvement du hero : rouge et corail de la lame (valeurs du prototype),
-     plus les deux teintes chaudes des effets photo. Mêmes canaux nus que
-     le reste de la palette, donc `hsl(var(--jeton-ch) / alpha)` partout. */
+  /* ------------------------------------------------------------
+     ACCENT UNIQUE DU HERO — UNE SEULE TEINTE, DEUX VALEURS
+     · --accent-solid : rouge de marque (remplissages : pastille du
+       CTA, barre de pagination active, éléments pleins).
+     · --accent-text : teinte claire de la MÊME teinte 357.29
+       (mots italiques, « 300 » du tarif, accents sur fond sombre).
+     Canaux nus d'une part (`*-ch`, combinables en `hsl(var(--x)/a)`)
+     et couleurs prêtes à l'emploi d'autre part.
+     ------------------------------------------------------------ */
+  --accent-solid-ch: 357.29 69.96% 49.61%;
+  --accent-text-ch: 357.29 92% 66%;
+  --accent-solid: hsl(var(--accent-solid-ch));
+  --accent-text: hsl(var(--accent-text-ch));
+
+  /* Mouvement du hero : le corail global reste à sa valeur d'origine
+     (utilisé hors hero, ex. page chauffeur). Seules les anciennes teintes
+     ambrées des effets photo (flare/dust) basculent sur le rouge d'accent :
+     il ne reste aucune teinte orange dans le hero. */
   --brand-red-ch: 357 72% 50%;
   --brand-coral-ch: 3 82% 64%;
-  --hero-flare-ch: 30 100% 62%;
-  --hero-dust-ch: 34 85% 66%;
-  /* Or des actions principales : UN seul couple de teintes, déjà au
-     catalogue (canal « flare » du hero et canal « dust »), exposé sous
-     trois jetons nommés pour que le CTA et ses états parlent la même
-     langue. Aucune couleur nouvelle : mêmes canaux, mêmes valeurs. */
-  --btn-gold-from: hsl(var(--hero-dust-ch));
-  --btn-gold-to: hsl(var(--hero-flare-ch));
-  --btn-gold-text: hsl(var(--neutral-4));
+  --hero-flare-ch: var(--accent-solid-ch);
+  --hero-dust-ch: var(--accent-solid-ch);
+  /* Actions principales : le couple « or » historique pointe sur le
+     rouge d'accent (remplissage) avec une flèche blanche. Les noms de
+     jetons sont conservés pour éviter de toucher aux feuilles de style
+     qui les référencent ; leur valeur, elle, est désormais rouge. */
+  --btn-gold-from: var(--accent-solid);
+  --btn-gold-to: var(--accent-solid);
+  --btn-gold-text: hsl(var(--brand-on-fill-ch));
 
   --brand-fill: hsl(var(--brand-fill-ch));
   --brand-fill-hover: hsl(var(--brand-fill-hover-ch));
@@ -7191,7 +7210,11 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   block-size: 100%;
   inline-size: 100%;
   border-radius: inherit;
-  background: hsl(var(--neutral-100) / 0.92);
+  /* Remplissage d'accent (rouge de marque) ; l'anneau clair intérieur
+     définit le contour de la pastille sur les fonds les plus sombres
+     (slide désert), sans toucher à sa géométrie. */
+  background: var(--accent-solid);
+  box-shadow: inset 0 0 0 1px hsl(var(--neutral-100) / 0.45);
   transform: scaleX(var(--hero-pill-progress, 0));
   transform-origin: left center;
   opacity: 0;

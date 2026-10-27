@@ -513,7 +513,10 @@ html[data-hero-font="modern"] {
   font-size: inherit;
   font-style: var(--hero-title-accent-style);
   font-weight: var(--hero-title-accent-weight);
-  color: var(--brand-text-on-dark);
+  /* Accent titre unifié : teinte claire du rouge de marque (même teinte
+     que le logo), confinée au hero. Le jeton global --brand-text-on-dark
+     garde sa valeur corail d'origine pour le reste du site. */
+  color: var(--accent-text);
   text-shadow: 0 2px 14px hsl(var(--neutral-0) / 0.68);
 }
 
@@ -546,7 +549,7 @@ html[data-hero-font="modern"] {
   font-size: inherit;
   font-style: normal;
   font-weight: 700;
-  color: var(--brand-text-on-dark);
+  color: var(--accent-text);
   text-shadow: 0 2px 14px hsl(var(--neutral-0) / 0.68);
 }
 
@@ -624,8 +627,9 @@ html[data-hero-font="modern"] {
      4. l'indicateur « Découvrir » (cercle + flèche + étiquette, voir
         `hero-scroll-cue.css`).
    Espacements : pilule → ligne 16 px, ligne → indicateur 16 px.
-   Aucun rouge : l'or des jetons `--btn-gold-*` porte l'accent, l'encre
-   porte le texte.
+   Accent unique : le rouge `--accent-solid` porte la pastille ronde et
+   la pagination, `--accent-text` porte les chiffres et mots d'accent ;
+   la pilule blanche garde son fond clair et son texte encre.
    ============================================================ */
 
 /* --- 1 · Indicateurs (points) ------------------------------------- */
@@ -734,7 +738,7 @@ html[data-hero-font="modern"] {
   text-overflow: ellipsis;
 }
 
-/* Pastille ronde de 52 px : dégradé or, flèche encre. */
+/* Pastille ronde de 52 px : rouge d'accent uni, flèche blanche. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-disc,
 .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc {
   flex: none;
@@ -744,13 +748,9 @@ html[data-hero-font="modern"] {
   inline-size: 3.25rem;
   block-size: 3.25rem;
   border-radius: 50%;
-  background-color: var(--btn-gold-to);
-  background-image: linear-gradient(
-    135deg,
-    var(--btn-gold-from) 0%,
-    var(--btn-gold-to) 100%
-  );
-  color: var(--btn-gold-text);
+  background-color: var(--accent-solid);
+  background-image: none;
+  color: var(--brand-on-fill);
   box-shadow: none;
   transition: filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -809,13 +809,14 @@ html[data-hero-font="modern"] {
   color: hsl(var(--neutral-100) / 0.85);
 }
 
-/* Le « 300 » garde l'or du CTA, à l'échelle de la ligne de texte. */
+/* Le « 300 » adopte la teinte claire d'accent (même teinte que le
+   rouge de marque), à l'échelle de la ligne de texte. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__price-digits {
   font-size: 1em;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0;
-  color: var(--btn-gold-to);
+  color: var(--accent-text);
 }
 
 /* --- 4 · Indicateur « Découvrir » ----------------------------------
@@ -1125,6 +1126,45 @@ html[data-hero-font="modern"] {
     );
   }
 
+  /* Slide « arrivée imminente » (désert clair) uniquement : seconde
+     couche sombre, très légère, qui s'ajoute au voile décoratif
+     ::before (même noir chaud). Sans elle, le mot italique en accent
+     texte (`--accent-text`) passe sous 4.5:1 sur le sable ; avec ce
+     pic d'opacité 0.28, le pire cas mesuré remonte à ~4.65:1. La teinte
+     du texte n'est pas modifiée — c'est le fond qui s'assombrit. Aucun
+     effet sur les autres slides, ni sur la géométrie ou les animations. */
+  .hero-slider .hero-slide.hero-slide--coming-soon .hero-slide__upper::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-block-start: -1.5rem;
+    inset-block-end: -3.5rem;
+    inset-inline-start: 50%;
+    inline-size: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background-image: linear-gradient(
+      to bottom,
+      hsl(20 23% 2.5% / 0),
+      hsl(20 23% 2.5% / 0.16) 60%,
+      hsl(20 23% 2.5% / 0.28) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      hsl(0 0% 0% / 0),
+      hsl(0 0% 0%) 12%,
+      hsl(0 0% 0%) 88%,
+      hsl(0 0% 0% / 0)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      hsl(0 0% 0% / 0),
+      hsl(0 0% 0%) 12%,
+      hsl(0 0% 0%) 88%,
+      hsl(0 0% 0% / 0)
+    );
+  }
+
   /* Écrans courts (≤ 720 px) : le bloc inférieur (ligne de lieu,
      pastilles, carte de réservation, indicateur « Découvrir ») doit
      rester entièrement visible. On reprend ~10 px sur la descente du
@@ -1157,5 +1197,62 @@ html[data-hero-font="modern"] {
     text-wrap: balance;
     color: hsl(40 40% 94.1%);
     text-shadow: 0 2px 18px hsl(var(--neutral-0) / 0.4);
+  }
+}
+
+/* DESKTOP (≥ 768 px) — slide « arrivée imminente » seule (désert clair).
+   Voile dégradé sombre derrière le titre : sans lui, le mot italique en
+   `--accent-text` descend sous 4.5:1 sur le sable. Noir chaud identique
+   au voile mobile, pic d'opacité 0.60 avec fondus haut/bas ; pire cas
+   mesuré ≈ 4.6:1. C'est bien le fond qui s'assombrit, jamais la teinte
+   du texte. La position relative (sans décalage) et le z-index du contenu
+   ne changent aucune géométrie ; le reste du hero et les autres slides ne
+   sont pas affectés. */
+@media (min-width: 768px) {
+  .hero-slider .hero-slide.hero-slide--coming-soon .hero-slide__upper {
+    position: relative;
+  }
+
+  .hero-slider
+    .hero-slide.hero-slide--coming-soon
+    .hero-slide__upper
+    > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-slider
+    .hero-slide.hero-slide--coming-soon
+    .hero-slide__upper::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    inset-block-start: -2rem;
+    inset-block-end: -2rem;
+    inset-inline-start: 50%;
+    inline-size: 100vw;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background-image: linear-gradient(
+      to bottom,
+      hsl(20 23% 2.5% / 0),
+      hsl(20 23% 2.5% / 0.32) 45%,
+      hsl(20 23% 2.5% / 0.6) 78%,
+      hsl(20 23% 2.5% / 0.6) 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      hsl(0 0% 0% / 0),
+      hsl(0 0% 0%) 10%,
+      hsl(0 0% 0%) 90%,
+      hsl(0 0% 0% / 0)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      hsl(0 0% 0% / 0),
+      hsl(0 0% 0%) 10%,
+      hsl(0 0% 0%) 90%,
+      hsl(0 0% 0% / 0)
+    );
   }
 }

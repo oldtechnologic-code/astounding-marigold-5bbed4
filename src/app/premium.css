@@ -290,16 +290,14 @@ p {
   from { box-shadow: 0 0 0 0 hsl(var(--lime-soft) / 0.6); }
   to { box-shadow: 0 0 0 6px transparent; }
 }
-/* --- Réserver : tout l'espace restant, en PILULE BLANCHE --------------
-   Plus de découpe diagonale, plus de dégradé : une pilule blanche pleine
-   (texte encre 16 px / 500) posée dans la pilule sombre, avec 6 px de
-   retrait vertical pour que les deux formes se lisent séparément.
+/* --- Réserver : tout l'espace restant, en PILULE ROUGE D'ACCENT -------
+   Rouge de marque uni (`--accent-solid`) avec texte et flèche blancs,
+   posé dans la pilule sombre, avec 6 px de retrait vertical pour que les
+   deux formes se lisent séparément.
    Hauteur du bouton ≈ 50 px, donc au-dessus du plancher tactile 44 px. */
 .mbp__cta {
   position: relative;
   z-index: 1;
-  /* Or de la marque (dégradé des deux teintes chaudes du catalogue),
-     texte encre : contraste mesuré > 9:1. Plus de rouge ici. */
   flex: 1 1 auto;
   min-inline-size: 0;
   min-block-size: 44px;
@@ -314,39 +312,25 @@ p {
   padding-inline: 18px 14px;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
-  background-color: hsl(var(--hero-flare-ch));
-  background-image: linear-gradient(
-    135deg,
-    hsl(var(--hero-dust-ch)) 0%,
-    hsl(var(--hero-flare-ch)) 100%
-  );
+  background-color: var(--accent-solid);
+  background-image: none;
   box-shadow: none;
-  color: hsl(var(--neutral-4));
+  color: var(--brand-on-fill);
   text-decoration: none;
   transition: background-color 0.2s ease, background-image 0.2s ease;
 }
-/* Or de la marque : les deux teintes chaudes déjà au catalogue
-   (`--hero-dust-ch` → `--hero-flare-ch`), en dégradé, texte encre.
-   Aucune couleur nouvelle : seuls des canaux existants sont combinés. */
+/* Enfoncé : rouge plus soutenu (jeton d'état actif de la marque). */
 .mbp__cta:active {
-  background-color: hsl(var(--hero-flare-ch));
-  background-image: linear-gradient(
-    135deg,
-    hsl(var(--hero-dust-ch)) 0%,
-    hsl(var(--hero-flare-ch)) 100%
-  );
-  color: hsl(var(--neutral-4));
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
   box-shadow: none;
 }
 @media (hover: hover) and (pointer: fine) {
   .mbp__cta:hover {
-    background-color: hsl(var(--hero-dust-ch));
-    background-image: linear-gradient(
-      135deg,
-      hsl(var(--hero-dust-ch)) 0%,
-      hsl(var(--hero-flare-ch)) 100%
-    );
-    color: hsl(var(--neutral-4));
+    background-color: var(--brand-fill-hover);
+    background-image: none;
+    color: var(--brand-on-fill);
     box-shadow: none;
   }
 }

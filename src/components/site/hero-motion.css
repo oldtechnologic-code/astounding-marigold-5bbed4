@@ -530,7 +530,9 @@ body:has(.hero-slider) .arc-header {
     calc(90deg * var(--hm-dir)),
     transparent,
     hsl(var(--brand-red-ch) / 0.85) 55%,
-    hsl(var(--brand-coral-ch) / 0.9) 70%,
+    /* Reflet hero unifié sur la teinte claire du rouge de marque ;
+       le jeton corail global reste inchangé pour les autres pages. */
+    hsl(var(--accent-text-ch) / 0.9) 70%,
     transparent
   );
   animation: hm-blade var(--hm-blade) var(--hm-ease-io) both;
