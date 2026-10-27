@@ -1347,14 +1347,35 @@
     position: absolute;
     inset-block-start: 0;
     inset-inline: 0;
-    block-size: 300px;
+    block-size: 320px;
+    /* Derrière le bas-gauche de la photo : la bannière est liée à la
+       marque (bordeaux) au lieu de flotter sur du noir neutre. */
     background-image: radial-gradient(
-      120% 55% at 50% 0%,
-      hsl(352 79% 30.4% / 0.32),
-      transparent 62%
+      90% 60% at 28% 22%,
+      hsl(352 79% 30.4% / 0.38),
+      transparent 68%
     );
     pointer-events: none;
     z-index: 0;
+  }
+
+  /* Filet doré de 1 px sur le bord haut du bloc : le bord devient un
+     choix de design, en écho à la bordure du panneau des services.
+     Décalé de 32 px pour épouser l'arrondi sans dépasser. */
+  .ch-section::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 32px;
+    block-size: 1px;
+    z-index: 3;
+    pointer-events: none;
+    background-image: linear-gradient(
+      90deg,
+      hsl(0 0% 0% / 0),
+      hsl(41 67% 54.7% / 0.4) 50%,
+      hsl(0 0% 0% / 0)
+    );
   }
 
   .ch-shell {
@@ -1371,19 +1392,49 @@
     inline-size: calc(100% + 32px);
     margin-inline: -16px;
     overflow: clip;
-    /* La voiture s'enfonce dans le noir, sans cassure. */
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0%) 55%,
-      hsl(0 0% 0% / 0) 100%
+    /* La photo émerge du noir sur ses QUATRE bords (aucun rectangle
+       visible) : ellipse centrée sur la main et la portière. Le masque
+       vit sur le conteneur, donc le reflet doré et les voiles se
+       dissolvent avec la photo. */
+    -webkit-mask-image: radial-gradient(
+      ellipse 92% 82% at 62% 38%,
+      hsl(0 0% 0%) 38%,
+      hsl(0 0% 0% / 0.72) 60%,
+      hsl(0 0% 0% / 0.28) 80%,
+      transparent 100%
     );
-    mask-image: linear-gradient(to bottom, hsl(0 0% 0%) 55%, hsl(0 0% 0% / 0) 100%);
+    mask-image: radial-gradient(
+      ellipse 92% 82% at 62% 38%,
+      hsl(0 0% 0%) 38%,
+      hsl(0 0% 0% / 0.72) 60%,
+      hsl(0 0% 0% / 0.28) 80%,
+      transparent 100%
+    );
+  }
+
+  /* Lumière dorée : réchauffe la main, la portière et le reflet de la
+     carrosserie vers l'or, sans teinter toute la photo. */
+  .ch-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    mix-blend-mode: soft-light;
+    background-image: radial-gradient(
+      70% 55% at 66% 34%,
+      hsl(41 75.5% 68% / 0.35),
+      transparent 70%
+    );
   }
 
   .ch-banner__img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
+    /* Étalonnage statique : lumière unifiée avec l'or de la section
+       (les beiges du fond repassent en brun doré sombre). */
+    filter: saturate(0.88) contrast(1.06) brightness(0.9);
     /* Taille native 736 × 589 : jamais agrandie au-delà. */
     max-inline-size: 736px;
     object-fit: cover;
@@ -1400,6 +1451,7 @@
   .ch-banner__sheen {
     position: absolute;
     inset: 0;
+    z-index: 2;
     pointer-events: none;
     opacity: 0;
     background-image: linear-gradient(
@@ -1418,8 +1470,9 @@
   /* Pastille « Rabat-Salé · Casablanca » */
   .ch-pin {
     position: absolute;
-    inset-block-start: 16px;
-    inset-inline-start: 16px;
+    z-index: 3;
+    inset-block-start: 20px;
+    inset-inline-start: 20px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
