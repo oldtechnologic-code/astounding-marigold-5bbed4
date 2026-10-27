@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, Compass, KeyRound, MapPin, MessageCircle, Plane } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
 import {
   CHAUFFEUR_MEDIA,
   CHAUFFEUR_SERVICES,
   CHAUFFEUR_SLUGS,
+  type ChauffeurServiceId,
   chauffeurCopy,
 } from "@/data/chauffeur";
 import { ChauffeurReveal } from "./chauffeur-reveal";
@@ -23,14 +24,23 @@ function whatsappHref(phone: string, message: string) {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+/** Icône de ligne — trait doré nu, sans pastille (mobile uniquement). */
+const SERVICE_ICONS: Record<ChauffeurServiceId, typeof Plane> = {
+  transfert: Plane,
+  dispo: KeyRound,
+  circuit: Compass,
+};
+
 /**
  * SECTION D'ACCUEIL — « Le Maroc, côté passager ».
  *
  * Server Component : seul le reveal (attribut `data-inview`) est client.
  * Aucune information inventée : ni tarif, ni délai, ni avis, ni garantie.
  *
- * @param hasPhoto     visuel 4:5 présent dans /public (sinon `ImageSlot`).
- * @param hasInterior  détail intérieur présent (incrustation desktop).
+ * MOBILE (< 1024 px) : composition « conciergerie d'hôtel de prestige »
+ * (bannière plein cadre, en-tête centré, panneau de 3 lignes, une seule
+ * action) — voir le bloc `@media (max-width: 1023.98px)` de chauffeur.css.
+ * DESKTOP (≥ 1024 px) : mise en page d'origine, strictement inchangée.
  */
 export function ChauffeurSection({
   locale,
@@ -53,13 +63,37 @@ export function ChauffeurSection({
       id="chauffeur"
       aria-labelledby="chauffeur-title"
     >
+      {/* Bannière mobile : chauffeur tenant la portière devant l'hôtel.
+          Fichier natif 736 × 589, chargé sans redimensionnement ni agrandissement. */}
+      <div className="ch-banner">
+        {/* eslint-disable-next-line @next/next/no-img-element -- image au ratio
+            natif, chargée uniquement en mobile : width/height explicites,
+            loading différé et décodage asynchrone. */}
+        <img
+          className="ch-banner__img"
+          src="/images/chauffeur-banner.webp"
+          alt={copy.home.photoAlt}
+          width={736}
+          height={589}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="ch-banner__sheen" aria-hidden="true" />
+        <p className="ch-pin">
+          <MapPin className="ch-pin__icon" aria-hidden="true" strokeWidth={1.7} />
+          {copy.home.chip}
+        </p>
+      </div>
+
       <div className="ch-shell">
         <div className="ch-grid">
           {/* Colonne éditoriale : eyebrow → titre → intro → itinéraire → CTA */}
           <div className="ch-col-text">
             <p className="ch-eyebrow">
               <span className="ch-eyebrow__rule" aria-hidden="true" />
-              {copy.home.eyebrow}
+              <span className="ch-eyebrow__long">{copy.home.eyebrow}</span>
+              {/* Sur-titre court, sur une seule ligne : mobile uniquement. */}
+              <span className="ch-eyebrow__short">{copy.home.eyebrowShort}</span>
               <span className="ch-eyebrow__rule" aria-hidden="true" />
             </p>
 
@@ -75,29 +109,34 @@ export function ChauffeurSection({
               </span>
             </h2>
 
+            {/* Intro : masquée en mobile (elle répète les trois lignes). */}
             <p className="ch-intro">{copy.home.intro}</p>
 
-            {/* Itinéraire : rail pointillé, 3 lignes-liens vers la page */}
+            {/* Itinéraire : rail pointillé côté desktop, panneau unique en mobile */}
             <nav className="ch-route" aria-label={copy.home.routeLabel}>
-              {CHAUFFEUR_SERVICES.map((service, i) => (
-                <Link key={service} className="ch-step" href={serviceHref(locale, service)}>
-                  <span className="ch-step__node" aria-hidden="true" />
-                  <span className="ch-step__index" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="ch-step__body">
-                    <span className="ch-step__title">
-                      {copy.page.services[service].title}
+              {CHAUFFEUR_SERVICES.map((service, i) => {
+                const Icon = SERVICE_ICONS[service];
+                return (
+                  <Link key={service} className="ch-step" href={serviceHref(locale, service)}>
+                    <span className="ch-step__node" aria-hidden="true" />
+                    <Icon className="ch-step__icon" aria-hidden="true" strokeWidth={1.5} />
+                    <span className="ch-step__index" aria-hidden="true">
+                      {String(i + 1).padStart(2, "0")}
                     </span>
-                    <span className="ch-step__desc">{copy.home.lines[i]}</span>
-                  </span>
-                  <ArrowRight
-                    className="ch-step__arrow h-5 w-5 rtl:-scale-x-100"
-                    aria-hidden="true"
-                    strokeWidth={1.6}
-                  />
-                </Link>
-              ))}
+                    <span className="ch-step__body">
+                      <span className="ch-step__title">
+                        {copy.page.services[service].title}
+                      </span>
+                      <span className="ch-step__desc">{copy.home.lines[i]}</span>
+                    </span>
+                    <ArrowRight
+                      className="ch-step__arrow h-5 w-5 rtl:-scale-x-100"
+                      aria-hidden="true"
+                      strokeWidth={1.6}
+                    />
+                  </Link>
+                );
+              })}
             </nav>
 
             {/* Actions */}
@@ -129,7 +168,7 @@ export function ChauffeurSection({
             </div>
           </div>
 
-          {/* Colonne visuelle */}
+          {/* Colonne visuelle — desktop uniquement (masquée en mobile) */}
           <div className="ch-col-media">
             <div className="ch-media">
               <div className="ch-media__frame">
@@ -179,9 +218,3 @@ export function ChauffeurSection({
     </ChauffeurReveal>
   );
 }
-
-/**
- * Repli : tant que `/public/images/chauffeur/chauffeur-portrait.jpg` est
- * absent, on affiche la meilleure photo de flotte existante (aucune image
- * distante, aucun CLS). TODO(owner) : déposer le visuel définitif.
- */
