@@ -198,10 +198,13 @@ const nextConfig = {
     // carrousel « Notre flotte » à focus central (slide ≈ 240-300 px au
     // téléphone en 2×, 380 px au bureau en 2×) : le navigateur y trouve
     // exactement le fichier qu'il affiche, sans palier intermédiaire.
+    // Le Showroom, lui, annonce `sizes="(max-width: 768px) 82vw, 560px"` :
+    // 640 px au téléphone en 1×, 1080 px en 3×, 1200 px sur un bureau
+    // Retina — jamais de palier inférieur à la carte affichée.
     deviceSizes: [360, 414, 480, 640, 750, 800, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 208, 256, 384],
     // Qualités utilisées dans le site — requis dès Next.js 16
-    qualities: [20, 70, 72, 74, 75, 82, 85],
+    qualities: [20, 70, 72, 74, 75, 78, 82, 85],
     // Plancher de cache de l'optimiseur. Il n'existe PAS d'invalidation :
     // une URL stable est resservie au moins pendant ce délai, même si le
     // fichier d'origine a changé. 30 jours figeait la photo d'un véhicule
