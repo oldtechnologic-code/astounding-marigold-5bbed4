@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
 import {
@@ -34,6 +34,37 @@ export function ChauffeurPageClient({
   const formRef = useRef<HTMLDivElement | null>(null);
   const [stickyHidden, setStickyHidden] = useState(true);
   const [afterHero, setAfterHero] = useState(false);
+  /* Service sélectionné : celui de l'URL à l'arrivée (boutons « Choisir »,
+     ligne de la page d'accueil), sinon la première formule. */
+  const [service, setService] = useState<ChauffeurServiceId>(
+    initialService ?? CHAUFFEUR_SERVICES[0],
+  );
+
+  /* Apparitions légères (une seule fois, seuil .1). L'attribut
+     `data-anim` n'est posé QUE si l'animation peut jouer : sans
+     JavaScript ou en mouvement réduit, tout reste visible. */
+  useEffect(() => {
+    const page = document.querySelector<HTMLElement>(".ch-page");
+    if (!page || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = page.querySelectorAll<HTMLElement>(
+      ".ch-eyebrow, .ch-block__title, .ch-pill-item, .ch-stepcard",
+    );
+    page.dataset.anim = "on";
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            (entry.target as HTMLElement).dataset.inview = "true";
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -10% 0px" },
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   // Barre collante : visible après le hero, masquée quand le formulaire
   // est à l'écran (IntersectionObserver, aucun écouteur de scroll).
@@ -76,9 +107,12 @@ export function ChauffeurPageClient({
   };
 
   return (
-    <>
+    /* `data-theme="dark"` : les composants du thème clair du site
+       (sur-titres, sous-titres, champs) résolvent leurs tokens sur le
+       fond sombre de la page, au lieu d'être corrigés un par un. */
+    <div className="ch-page" data-theme="dark">
       {/* 1. Hero de page (sombre, 88svh, Ken Burns) */}
-      <header className="ch-hero">
+      <header className="ch-hero" data-ch-block="hero">
         {hasHeroPhoto ? (
           <div className="ch-hero__media">
             <Image
@@ -150,8 +184,19 @@ export function ChauffeurPageClient({
         <span id="ch-hero-end" aria-hidden="true" />
       </header>
 
+      {/* 1b. Réassurance en pastilles — mobile uniquement (remplace la
+          section « Ce que nous pouvons affirmer »). */}
+      <ul className="ch-pills" data-ch-block="pills" aria-label={copy.page.trustEyebrow}>
+        {copy.page.trustShort.map((item) => (
+          <li className="ch-pill-item" key={item}>
+            <Check className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={2.2} />
+            {item}
+          </li>
+        ))}
+      </ul>
+
       {/* 2. Trois façons de voyager */}
-      <section className="ch-block ch-block--ink" aria-labelledby="ch-ways">
+      <section className="ch-block ch-block--ink" data-ch-block="ways" aria-labelledby="ch-ways">
         <div className="ch-block__inner">
           <p className="ch-eyebrow">
             <span className="ch-eyebrow__rule" aria-hidden="true" />
@@ -189,7 +234,7 @@ export function ChauffeurPageClient({
       </section>
 
       {/* 3. Comment ça marche */}
-      <section className="ch-block ch-block--light" aria-labelledby="ch-steps">
+      <section className="ch-block ch-block--light" data-ch-block="steps" aria-labelledby="ch-steps">
         <div className="ch-block__inner">
           <p className="ch-eyebrow" style={{ color: "hsl(var(--neutral-39))" }}>
             <span
@@ -215,11 +260,13 @@ export function ChauffeurPageClient({
               </li>
             ))}
           </ol>
+          {/* Mobile : une seule ligne de réassurance sous les 3 étapes. */}
+          <p className="ch-steps__note">{copy.page.noPayment}</p>
         </div>
       </section>
 
       {/* 4. Réassurance + 5. Formulaire */}
-      <section className="ch-block ch-block--ink" aria-labelledby="ch-demande">
+      <section className="ch-block ch-block--ink" data-ch-block="demande" aria-labelledby="ch-demande">
         <div className="ch-block__inner">
           <p className="ch-eyebrow">
             <span className="ch-eyebrow__rule" aria-hidden="true" />
@@ -245,15 +292,87 @@ export function ChauffeurPageClient({
               {copy.page.formTitle}
             </h2>
             <p className="ch-intro">{copy.page.formIntro}</p>
-            <div style={{ marginBlockStart: 40 }}>
-              <ChauffeurForm locale={locale} phone={phone} initialService={initialService} />
+
+            {/* Sélecteur de service : accordéon (mobile), une seule ligne
+                ouverte ; alimente le champ « service » du formulaire. */}
+            <div className="ch-acc">
+              {CHAUFFEUR_SERVICES.map((id) => {
+                const item = copy.page.services[id];
+                const open = service === id;
+                return (
+                  <div className="ch-acc__item" key={id} data-open={open ? "true" : "false"}>
+                    <h3 className="ch-acc__heading">
+                      <button
+                        type="button"
+                        className="ch-acc__head"
+                        id={`ch-acc-head-${id}`}
+                        aria-expanded={open}
+                        aria-controls={`ch-acc-panel-${id}`}
+                        onClick={() => setService(id)}
+                      >
+                        <span className="ch-acc__dot" aria-hidden="true" />
+                        <span className="ch-acc__title">{item.title}</span>
+                        <ChevronDown
+                          className="ch-acc__chev h-5 w-5"
+                          aria-hidden="true"
+                          strokeWidth={1.8}
+                        />
+                      </button>
+                    </h3>
+                    <div
+                      className="ch-acc__panel"
+                      id={`ch-acc-panel-${id}`}
+                      role="region"
+                      aria-labelledby={`ch-acc-head-${id}`}
+                      inert={!open}
+                    >
+                      <div className="ch-acc__panelInner">
+                        <p className="ch-acc__desc">{item.description}</p>
+                        <p className="ch-acc__idealLabel">{copy.page.idealFor}</p>
+                        <ul className="ch-acc__ideal">
+                          {item.ideal.map((bullet) => (
+                            <li key={bullet}>{bullet}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
+
+            <div style={{ marginBlockStart: 40 }}>
+              <ChauffeurForm
+                locale={locale}
+                phone={phone}
+                initialService={initialService}
+                service={service}
+                onServiceChange={setService}
+              />
+            </div>
+
+            {/* « Une question ? » : le lien WhatsApp passe sous le
+                formulaire au lieu d'une section séparée. */}
+            <a
+              className="ch-wa-link"
+              href={wa(copy.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {copy.home.whatsapp}
+            </a>
           </div>
         </div>
       </section>
 
       {/* 6. Bandeau final */}
-      <section className="ch-block ch-block--ink" aria-labelledby="ch-band" style={{ paddingBlockStart: 0 }}>
+      <section
+        className="ch-block ch-block--ink"
+        data-ch-block="band"
+        aria-labelledby="ch-band"
+        style={{ paddingBlockStart: 0 }}
+      >
         <div className="ch-block__inner">
           <div className="ch-band">
             <div>
@@ -303,6 +422,6 @@ export function ChauffeurPageClient({
           <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
         </a>
       </div>
-    </>
+    </div>
   );
 }

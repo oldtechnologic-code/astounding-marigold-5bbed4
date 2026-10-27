@@ -1267,7 +1267,7 @@
    (neutres sur desktop : masqués par défaut, activés sous 1024 px)
    ============================================================ */
 
-.ch-card {
+.ch-photo {
   display: none;
 }
 
@@ -1329,13 +1329,14 @@
     pointer-events: none;
   }
 
-  .ch-shell,
-  .ch-grid,
-  .ch-col-text {
+  :where(.ch-section) .ch-shell,
+  :where(.ch-section) .ch-grid,
+  :where(.ch-section) .ch-col-text {
     display: contents;
   }
 
   /* --- a) Sur-titre --- */
+  :where(.ch-section)
 
   /* Mêmes réglages que `.arc-section-head__eyebrow` (sections
      « Votre voyage commence ici » et « Témoignages ») : aucune valeur
@@ -1359,7 +1360,7 @@
     white-space: nowrap;
   }
 
-  [dir="rtl"] .ch-eyebrow {
+  :where(.ch-section) [dir="rtl"] .ch-eyebrow {
     font-family: var(--font-arabic);
     font-size: 0.8125rem;
     letter-spacing: 0;
@@ -1367,16 +1368,17 @@
     white-space: nowrap;
   }
 
-  .ch-eyebrow__long {
+  :where(.ch-section) .ch-eyebrow__long {
     display: none;
   }
 
-  .ch-eyebrow__short {
+  :where(.ch-section) .ch-eyebrow__short {
     display: inline;
   }
 
   /* Les deux petits traits bordeaux/or des autres sections du site
      (même construction que `.arc-section-head__rule`). */
+  :where(.ch-section)
   [data-inview] .ch-eyebrow .ch-eyebrow__rule {
     inline-size: 24px;
     block-size: 2px;
@@ -1392,7 +1394,7 @@
     opacity: 1;
   }
 
-  [dir="rtl"] [data-inview] .ch-eyebrow .ch-eyebrow__rule {
+  :where(.ch-section) [dir="rtl"] [data-inview] .ch-eyebrow .ch-eyebrow__rule {
     background-image: linear-gradient(
       to left,
       hsl(var(--brand-fill-ch)) 0 72%,
@@ -1400,11 +1402,12 @@
     );
   }
 
-  [data-inview="true"] .ch-eyebrow {
+  :where(.ch-section) [data-inview="true"] .ch-eyebrow {
     animation: ch-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   /* --- b) Titre (aucun recouvrement avec la photo) --- */
+  :where(.ch-section)
 
   /* Mêmes réglages que `.arc-section-title`. */
   .ch-title {
@@ -1420,32 +1423,33 @@
     color: var(--title-on-light);
   }
 
-  [dir="rtl"] .ch-title {
+  :where(.ch-section) [dir="rtl"] .ch-title {
     font-weight: 700;
     line-height: 1.25;
   }
 
-  .ch-line {
+  :where(.ch-section) .ch-line {
     display: block;
     overflow: hidden;
     margin-block-end: 0;
     padding-block: 0;
   }
 
-  .ch-line__inner {
+  :where(.ch-section) .ch-line__inner {
     transform: translateY(100%);
     animation: none;
   }
 
-  [data-inview="true"] .ch-line__inner {
+  :where(.ch-section) [data-inview="true"] .ch-line__inner {
     animation: ch-mask 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  [data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
+  :where(.ch-section) [data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
     animation-delay: 90ms;
   }
 
   /* Couleur PLATE (aucun dégradé, aucun or). */
+  :where(.ch-section)
   /* « conduisons. » : même graisse et même taille que le reste du
      titre, seule la couleur change (bordeaux). */
   .ch-accent {
@@ -1457,12 +1461,13 @@
     -webkit-text-fill-color: currentColor;
   }
 
-  [dir="rtl"] .ch-accent {
+  :where(.ch-section) [dir="rtl"] .ch-accent {
     font-style: normal;
   }
 
   /* Sous-titre : mêmes réglages que `.arc-section-head__desc` des
      autres sections (gris de référence, centré, aucune coupure). */
+  :where(.ch-section)
   .ch-intro {
     display: block;
     order: 3;
@@ -1479,6 +1484,7 @@
   }
 
   /* --- c) Carte photo --- */
+  :where(.ch-section)
 
   .ch-card {
     order: 4;
@@ -1495,17 +1501,17 @@
     transform: translateY(16px);
   }
 
-  [data-inview="true"] .ch-card {
+  :where(.ch-section) [data-inview="true"] .ch-card {
     animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
   }
 
-  .ch-card__frame {
+  :where(.ch-section) .ch-photo__frame {
     position: absolute;
     inset: 0;
     overflow: hidden;
   }
 
-  .ch-card__img {
+  :where(.ch-section) .ch-photo__img {
     display: block;
     inline-size: 100%;
     block-size: 100%;
@@ -1516,12 +1522,13 @@
     transform: scale(1.05);
   }
 
-  [data-inview="true"] .ch-card__img {
+  :where(.ch-section) [data-inview="true"] .ch-card__img {
     animation: ch-card-settle 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
   }
 
   /* Voile limité à la carte, uniquement pour la lisibilité de la
      pastille : aucun fondu de la photo dans le fond. */
+  :where(.ch-section)
   .ch-card__veil {
     position: absolute;
     inset: 0;
@@ -1529,7 +1536,7 @@
     background-image: linear-gradient(to top, var(--ch-veil), transparent 45%);
   }
 
-  .ch-card__badge {
+  :where(.ch-section) .ch-photo__badge {
     position: absolute;
     inset-block-end: 14px;
     inset-inline-start: 14px;
@@ -1547,13 +1554,14 @@
     line-height: 1;
   }
 
-  .ch-card__badge svg {
+  :where(.ch-section) .ch-photo__badge svg {
     inline-size: 14px;
     block-size: 14px;
     color: hsl(41 67% 54.7%);
   }
 
   /* --- d) Menu des 3 services : filets seuls, sans panneau --- */
+  :where(.ch-section)
 
   .ch-route {
     order: 5;
@@ -1564,13 +1572,14 @@
     background-image: none;
   }
 
-  .ch-route::before,
-  .ch-route::after {
+  :where(.ch-section) .ch-route::before,
+  :where(.ch-section) .ch-route::after {
     content: none;
   }
 
   /* Point rouge + libellé + flèche : même construction que les lignes
      de « Votre voyage commence ici » (point 6 px, gap 12 px). */
+  :where(.ch-section)
   .ch-step {
     position: relative;
     display: grid;
@@ -1588,6 +1597,7 @@
   }
 
   /* Filet au-dessus de chaque ligne (étirable). */
+  :where(.ch-section)
   .ch-step::before {
     content: "";
     position: absolute;
@@ -1599,11 +1609,12 @@
     transform-origin: left center;
   }
 
-  [dir="rtl"] .ch-step::before {
+  :where(.ch-section) [dir="rtl"] .ch-step::before {
     transform-origin: right center;
   }
 
   /* Filet sous la dernière ligne. */
+  :where(.ch-section)
   .ch-step:last-of-type::after {
     content: "";
     position: absolute;
@@ -1613,17 +1624,18 @@
     background-color: hsl(var(--neutral-4) / 0.1);
   }
 
-  [data-inview="true"] .ch-step::before {
+  :where(.ch-section) [data-inview="true"] .ch-step::before {
     animation: ch-rule-x 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  .ch-step__icon,
-  .ch-step__desc,
-  .ch-step__index {
+  :where(.ch-section) .ch-step__icon,
+  :where(.ch-section) .ch-step__desc,
+  :where(.ch-section) .ch-step__index {
     display: none;
   }
 
   /* Le point rouge, dans le flux, aligné sur l'axe du libellé. */
+  :where(.ch-section)
   .ch-step__node {
     display: block;
     position: static;
@@ -1638,12 +1650,14 @@
   }
 
   /* Le libellé devient l'élément de la colonne centrale. */
+  :where(.ch-section)
   .ch-step__body {
     display: contents;
   }
 
   /* Mêmes réglages que les titres de ligne de « Votre voyage commence
      ici » (`font-heading`, 19 px, 500, 1.12, encre). */
+  :where(.ch-section)
   .ch-step__title {
     font-family: var(--font-heading);
     font-size: 1.1875rem;
@@ -1652,7 +1666,7 @@
     color: var(--color-ink);
   }
 
-  [dir="rtl"] .ch-step__title {
+  :where(.ch-section) [dir="rtl"] .ch-step__title {
     font-family: var(--font-sans), sans-serif;
     font-size: 0.90625rem;
     font-weight: 600;
@@ -1660,7 +1674,7 @@
     letter-spacing: 0;
   }
 
-  .ch-step .ch-step__arrow {
+  :where(.ch-section) .ch-step .ch-step__arrow {
     inline-size: 20px;
     block-size: 20px;
     color: var(--ch-wine);
@@ -1668,35 +1682,36 @@
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .ch-step:active {
+  :where(.ch-section) .ch-step:active {
     background-color: hsl(352 79% 30.4% / 0.04);
   }
 
-  .ch-step:active .ch-step__arrow {
+  :where(.ch-section) .ch-step:active .ch-step__arrow {
     transform: translateX(3px);
   }
 
-  [dir="rtl"] .ch-step:active .ch-step__arrow {
+  :where(.ch-section) [dir="rtl"] .ch-step:active .ch-step__arrow {
     transform: translateX(-3px);
   }
 
-  [data-inview="true"] .ch-step {
+  :where(.ch-section) [data-inview="true"] .ch-step {
     animation: ch-row 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  [data-inview="true"] .ch-step:nth-of-type(1) {
+  :where(.ch-section) [data-inview="true"] .ch-step:nth-of-type(1) {
     animation-delay: 400ms;
   }
 
-  [data-inview="true"] .ch-step:nth-of-type(2) {
+  :where(.ch-section) [data-inview="true"] .ch-step:nth-of-type(2) {
     animation-delay: 470ms;
   }
 
-  [data-inview="true"] .ch-step:nth-of-type(3) {
+  :where(.ch-section) [data-inview="true"] .ch-step:nth-of-type(3) {
     animation-delay: 540ms;
   }
 
   /* --- e) Rangée d'action --- */
+  :where(.ch-section)
 
   .ch-actions {
     order: 6;
@@ -1710,11 +1725,12 @@
     transform: translateY(12px);
   }
 
-  [data-inview="true"] .ch-actions {
+  :where(.ch-section) [data-inview="true"] .ch-actions {
     animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 700ms forwards;
   }
 
   /* Bouton noir PLAT : ni dégradé, ni halo, ni ombre. */
+  :where(.ch-section)
   .ch-cta {
     flex: 1 1 auto;
     min-inline-size: 0;
@@ -1727,15 +1743,15 @@
     box-shadow: none;
   }
 
-  .ch-cta::after {
+  :where(.ch-section) .ch-cta::after {
     content: none;
   }
 
-  .ch-cta__fill {
+  :where(.ch-section) .ch-cta__fill {
     display: none;
   }
 
-  .ch-cta__label {
+  :where(.ch-section) .ch-cta__label {
     flex: 1 1 auto;
     min-inline-size: 0;
     padding-inline-start: 12px;
@@ -1743,18 +1759,18 @@
     overflow: hidden;
   }
 
-  .ch-cta__label strong {
+  :where(.ch-section) .ch-cta__label strong {
     font-size: 16px;
     font-weight: 600;
     color: hsl(var(--neutral-100));
     white-space: nowrap;
   }
 
-  .ch-cta__label span {
+  :where(.ch-section) .ch-cta__label span {
     display: none;
   }
 
-  .ch-cta__circle {
+  :where(.ch-section) .ch-cta__circle {
     inline-size: 38px;
     block-size: 38px;
     flex: 0 0 auto;
@@ -1763,6 +1779,7 @@
   }
 
   /* WhatsApp : rond, trait fin, à côté du bouton principal. */
+  :where(.ch-section)
   .ch-whatsapp {
     order: 6;
     flex: 0 0 54px;
@@ -1781,7 +1798,7 @@
     font-size: 0;
   }
 
-  .ch-whatsapp__circle {
+  :where(.ch-section) .ch-whatsapp__circle {
     inline-size: 22px;
     block-size: 22px;
     border: 0;
@@ -1789,13 +1806,14 @@
     color: currentColor;
   }
 
-  .ch-whatsapp svg {
+  :where(.ch-section) .ch-whatsapp svg {
     inline-size: 22px;
     block-size: 22px;
   }
 
   /* Sous 360 px (zoom Android élevé) : on réduit le libellé et le rond
      plutôt que de passer à la ligne. */
+  :where(.ch-section)
   @media (max-width: 359.98px) {
     .ch-cta {
       gap: 6px;
@@ -1818,6 +1836,7 @@
   }
 
   /* --- f) Micro-texte (hors de la rangée d'action) --- */
+  :where(.ch-section)
 
   .ch-micro-teaser {
     order: 7;
@@ -1830,12 +1849,13 @@
     transform: translateY(12px);
   }
 
-  [data-inview="true"] .ch-micro-teaser {
+  :where(.ch-section) [data-inview="true"] .ch-micro-teaser {
     animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 820ms forwards;
   }
 
   /* Dès 640 px, les sections claires du site passent à `py-20` : même
      rythme ici. */
+  :where(.ch-section)
   @media (min-width: 640px) {
     .ch-section {
       padding-block: 80px;
@@ -1849,16 +1869,18 @@
   }
 
   /* --- g) Éléments retirés en mobile --- */
+  :where(.ch-section)
 
   .ch-micro,
-  .ch-col-media {
+  :where(.ch-section) .ch-col-media {
     display: none;
   }
 
   /* Focus visible : bordeaux, décalé de 3 px. */
+  :where(.ch-section)
   .ch-step:focus-visible,
-  .ch-cta:focus-visible,
-  .ch-whatsapp:focus-visible {
+  :where(.ch-section) .ch-cta:focus-visible,
+  :where(.ch-section) .ch-whatsapp:focus-visible {
     outline: 2px solid var(--ch-wine);
     outline-offset: 3px;
   }
@@ -1965,5 +1987,612 @@
 
   .ch-micro-teaser {
     display: block;
+  }
+}
+
+/* ============================================================
+   13. PAGE « Location avec chauffeur » — MOBILE UNIQUEMENT
+   ------------------------------------------------------------
+   La page partage ses classes avec la section d'accueil : ses
+   règles sont donc explicitement scopées (`data-theme="dark"` sur
+   l'enveloppe, variables dédiées) pour que les composants du thème
+   clair résolvent leurs tokens sur le fond sombre de la page, sans
+   retouche élément par élément. Rien de tout ceci ne s'applique
+   au-dessus de 1024 px.
+   ============================================================ */
+
+/* Éléments propres à la composition mobile : invisibles en desktop,
+   la page garde exactement sa structure d'origine. */
+.ch-pills,
+.ch-acc,
+.ch-steps__note,
+.ch-wa-link {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  /* --- Palette de la page sombre (variables dédiées) --- */
+  .ch-page {
+    --ch-p-bg: hsl(0 0% 7.1%);
+    --ch-p-text: hsl(40 40% 94.1%);
+    --ch-p-muted: hsl(34 14% 70%);
+    --ch-p-faint: hsl(34 10.4% 60.6%);
+    --ch-p-line: hsl(0 0% 100% / 0.12);
+    --ch-p-field: hsl(0 0% 100% / 0.06);
+    --ch-p-border: hsl(0 0% 100% / 0.18);
+    --ch-p-label: hsl(37 19.1% 81.6%);
+    --ch-p-error: hsl(4 90% 78%);
+    --ch-p-accent: hsl(41 67% 54.7%);
+    --ch-p-veil: hsl(20 23.1% 2.5%);
+    display: flex;
+    flex-direction: column;
+    background-color: var(--ch-p-bg);
+    /* Réserve basse : la barre collante ne recouvre jamais la fin. */
+    padding-block-end: 88px;
+  }
+
+  /* --- Ordre des blocs : hero → pastilles → demande → étapes --- */
+  .ch-page > [data-ch-block="hero"] {
+    order: 1;
+  }
+
+  .ch-page > [data-ch-block="pills"] {
+    order: 2;
+  }
+
+  .ch-page > [data-ch-block="demande"] {
+    order: 3;
+  }
+
+  .ch-page > [data-ch-block="steps"] {
+    order: 4;
+  }
+
+  /* Supprimées en mobile : reprises par l'accordéon et les pastilles. */
+  .ch-page > [data-ch-block="ways"],
+  .ch-page > [data-ch-block="band"] {
+    display: none;
+  }
+
+  /* --- 2.1 Hero compact --- */
+  .ch-hero {
+    min-block-size: min(70svh, 560px);
+    padding-block-end: 32px;
+    padding-inline: 16px;
+    background-color: var(--ch-p-bg);
+    color: var(--ch-p-muted);
+  }
+
+  /* Voile de lisibilité sur la zone du texte uniquement. */
+  /* Le bloc de texte occupe la moitié basse : le voile doit y être franc
+     pour garantir 4.5:1 mesuré, puis il s'efface vers le haut pour
+     laisser la photo lisible. */
+  .ch-hero__scrim {
+    background-image: linear-gradient(
+      to top,
+      hsl(20 23.1% 2.5% / 0.95) 0%,
+      hsl(20 23.1% 2.5% / 0.94) 42%,
+      hsl(20 23.1% 2.5% / 0.91) 60%,
+      hsl(20 23.1% 2.5% / 0.8) 72%,
+      hsl(20 23.1% 2.5% / 0.42) 88%,
+      hsl(20 23.1% 2.5% / 0.14) 100%
+    );
+  }
+
+  .ch-hero .ch-eyebrow {
+    color: var(--ch-p-faint);
+  }
+
+  .ch-hero .ch-title {
+    color: var(--ch-p-text);
+  }
+
+  .ch-hero .ch-eyebrow__rule {
+    background-color: var(--ch-p-accent);
+  }
+
+  .ch-hero .ch-accent {
+    color: var(--ch-p-accent);
+  }
+
+  .ch-hero .ch-intro {
+    color: var(--ch-p-muted);
+  }
+
+  .ch-hero__actions {
+    margin-block-start: 24px;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+
+  /* Bouton principal pleine largeur + WhatsApp rond 54 px. */
+  /* Le bouton principal du thème (le même que « Réserver ») :
+     fond de marque plein, texte blanc, aucune ombre ni dégradé. */
+  .ch-hero .ch-cta {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    block-size: 54px;
+    min-block-size: 54px;
+    background-color: var(--color-brand);
+    background-image: none;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    color: var(--brand-on-fill);
+    box-shadow: none;
+  }
+
+  .ch-hero .ch-cta__label strong {
+    color: var(--brand-on-fill);
+  }
+
+  .ch-hero .ch-cta__circle {
+    background-color: var(--brand-on-fill);
+    color: hsl(var(--neutral-4));
+  }
+
+  .ch-hero .ch-cta__fill {
+    display: none;
+  }
+
+  .ch-hero .ch-whatsapp {
+    flex: 0 0 54px;
+    inline-size: 54px;
+    block-size: 54px;
+    min-block-size: 54px;
+    justify-content: center;
+    padding: 0;
+    gap: 0;
+    border: 1px solid hsl(0 0% 100% / 0.25);
+    border-radius: 999px;
+    /* Le libellé reste lu par les lecteurs d'écran. */
+    font-size: 0;
+  }
+
+  .ch-hero .ch-whatsapp__circle {
+    inline-size: 22px;
+    block-size: 22px;
+    border: 0;
+    background: none;
+    color: var(--ch-p-text);
+  }
+
+  /* Indicateur « DÉCOUVRIR » : supprimé. */
+  .ch-repere {
+    display: none;
+  }
+
+  /* « Ce que nous pouvons affirmer » : remplacé par les pastilles
+     (reprises à l'identique), donc masqué en mobile. */
+  .ch-trust {
+    display: none;
+  }
+
+  /* --- 2.2 Pastilles de réassurance --- */
+  .ch-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 20px 16px 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .ch-pill-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-block-size: 36px;
+    padding-inline: 12px;
+    border: 1px solid hsl(0 0% 100% / 0.14);
+    border-radius: 999px;
+    background-color: var(--ch-p-field);
+    color: var(--ch-p-text);
+    font-size: 13px;
+    line-height: 1.2;
+  }
+
+  .ch-pill-item svg {
+    inline-size: 14px;
+    block-size: 14px;
+    color: var(--ch-p-accent);
+  }
+
+  /* --- 2.5 Rythme des blocs --- */
+  .ch-block {
+    padding-block: 48px;
+    padding-inline: 16px;
+  }
+
+  .ch-block--ink,
+  .ch-block--light {
+    background-color: var(--ch-p-bg);
+    color: var(--ch-p-muted);
+  }
+
+  .ch-block__title {
+    color: var(--ch-p-text);
+  }
+
+  .ch-block .ch-eyebrow {
+    color: var(--ch-p-faint);
+  }
+
+  .ch-block .ch-eyebrow__rule {
+    background-color: var(--ch-p-accent);
+  }
+
+  .ch-block .ch-intro {
+    color: var(--ch-p-muted);
+  }
+
+  /* --- 2.3 Accordéon des services --- */
+  .ch-acc {
+    display: block;
+    margin-block-start: 28px;
+    border-block-start: 1px solid var(--ch-p-line);
+  }
+
+  .ch-acc__item {
+    border-block-end: 1px solid var(--ch-p-line);
+  }
+
+  .ch-acc__heading {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+  }
+
+  .ch-acc__head {
+    display: grid;
+    grid-template-columns: 6px minmax(0, 1fr) 24px;
+    gap: 12px;
+    align-items: center;
+    inline-size: 100%;
+    min-block-size: 60px;
+    padding-block: 14px;
+    padding-inline: 0;
+    border: 0;
+    background: none;
+    color: var(--ch-p-text);
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .ch-acc__dot {
+    inline-size: 6px;
+    block-size: 6px;
+    border-radius: 999px;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.35);
+  }
+
+  .ch-acc__item[data-open="true"] .ch-acc__dot {
+    background-color: var(--color-brand-red);
+    box-shadow: none;
+  }
+
+  .ch-acc__title {
+    font-family: var(--font-heading);
+    font-size: 1.1875rem;
+    font-weight: 500;
+    line-height: 1.12;
+  }
+
+  [dir="rtl"] .ch-acc__title {
+    font-family: var(--font-sans), sans-serif;
+    font-size: 0.90625rem;
+    font-weight: 600;
+    line-height: 1.24;
+    letter-spacing: 0;
+  }
+
+  .ch-acc__chev {
+    color: var(--ch-p-accent);
+    justify-self: end;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ch-acc__item[data-open="true"] .ch-acc__chev {
+    transform: rotate(180deg);
+  }
+
+  /* Déploiement : hauteur + opacité, 240 ms. */
+  .ch-acc__panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 240ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ch-acc__item[data-open="true"] .ch-acc__panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .ch-acc__panelInner {
+    overflow: hidden;
+  }
+
+  .ch-acc__desc {
+    margin-block: 0 16px;
+    color: var(--ch-p-muted);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .ch-acc__idealLabel {
+    margin-block: 0 8px;
+    color: var(--ch-p-faint);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .ch-acc__ideal {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    color: var(--ch-p-muted);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .ch-acc__ideal li {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .ch-acc__ideal li::before {
+    content: "";
+    flex: none;
+    inline-size: 4px;
+    block-size: 4px;
+    margin-block-start: 8px;
+    border-radius: 999px;
+    background-color: var(--ch-p-accent);
+  }
+
+  /* --- 2.4 Trois étapes compactes --- */
+  .ch-steps {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-block-start: 28px;
+    padding-inline-start: 0;
+    list-style: none;
+    counter-reset: chstep;
+  }
+
+  /* Plus de rail pointillé. */
+  .ch-steps::before {
+    content: none;
+  }
+
+  .ch-stepcard {
+    counter-increment: chstep;
+    padding: 0;
+    /* Plus de timeline pointillée. */
+    border: 0;
+    background: none;
+  }
+
+  .ch-stepcard__node {
+    position: static;
+    inset: auto;
+    display: block;
+    inline-size: auto;
+    block-size: auto;
+    border: 0;
+    background: none;
+    margin-block-end: 8px;
+    color: var(--ch-p-faint);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+  }
+
+  .ch-stepcard__node::before {
+    content: "0" counter(chstep);
+  }
+
+  .ch-stepcard__title {
+    color: var(--ch-p-text);
+    font-size: 15px;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .ch-stepcard__desc {
+    display: none;
+  }
+
+  .ch-steps__note {
+    display: block;
+    margin-block: 16px 0;
+    text-align: center;
+    color: var(--ch-p-muted);
+    font-size: 13px;
+  }
+
+  /* --- 1.4 Formulaire sur fond sombre --- */
+  .ch-card {
+    border-radius: 20px;
+    background-color: transparent;
+    color: var(--ch-p-text);
+    padding: 0;
+  }
+
+  .ch-label {
+    color: var(--ch-p-label);
+  }
+
+  .ch-input,
+  .ch-select,
+  .ch-textarea {
+    background-color: var(--ch-p-field);
+    border: 1px solid var(--ch-p-border);
+    color: var(--ch-p-text);
+  }
+
+  .ch-input::placeholder,
+  .ch-textarea::placeholder {
+    color: var(--ch-p-faint);
+  }
+
+  .ch-input:focus-visible,
+  .ch-select:focus-visible,
+  .ch-textarea:focus-visible {
+    outline: 2px solid var(--ch-p-accent);
+    outline-offset: 2px;
+  }
+
+  .ch-error {
+    color: var(--ch-p-error);
+  }
+
+  .ch-seg {
+    background-color: var(--ch-p-field);
+    border: 1px solid var(--ch-p-border);
+  }
+
+  .ch-seg__btn {
+    color: var(--ch-p-muted);
+  }
+
+  .ch-seg__btn[aria-pressed="true"] {
+    background-color: hsl(0 0% 100% / 0.12);
+    color: var(--ch-p-text);
+  }
+
+  .ch-chipbtn {
+    border: 1px solid var(--ch-p-border);
+    background-color: var(--ch-p-field);
+    color: var(--ch-p-text);
+  }
+
+  .ch-btn {
+    border-color: var(--ch-p-border);
+    color: var(--ch-p-text);
+  }
+
+  .ch-btn--solid {
+    background-color: var(--ch-p-accent);
+    border-color: var(--ch-p-accent);
+    color: hsl(32 49% 6.9%);
+  }
+
+  .ch-summary {
+    border-color: var(--ch-p-error);
+    background-color: hsl(4 90% 78% / 0.12);
+    color: var(--ch-p-error);
+  }
+
+  .ch-summary h3 {
+    color: var(--ch-p-error);
+  }
+
+  /* Le service est choisi dans l'accordéon : pas de doublon. */
+  [data-ch-service-field="true"] {
+    display: none;
+  }
+
+  /* Rythme plus serré : le formulaire reste entier, ses étapes et sa
+     logique aussi. */
+  .ch-field {
+    margin-block-start: 12px;
+  }
+
+  .ch-textarea {
+    min-block-size: 96px;
+  }
+
+  .ch-input,
+  .ch-select {
+    min-block-size: 52px;
+  }
+
+  .ch-chips {
+    gap: 6px;
+  }
+
+  .ch-form__pills {
+    margin-block-end: 0;
+  }
+
+  .ch-acc__desc {
+    margin-block: 0 12px;
+  }
+
+  .ch-acc__ideal {
+    margin-block-end: 14px;
+  }
+
+  .ch-steps {
+    margin-block-start: 20px;
+  }
+
+  /* Lien WhatsApp sous le formulaire. */
+  .ch-wa-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-block-start: 16px;
+    color: var(--ch-p-text);
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  /* --- 3. Apparitions (posées par le JS, jamais indispensables) --- */
+  .ch-page[data-anim="on"] .ch-eyebrow,
+  .ch-page[data-anim="on"] .ch-block__title,
+  .ch-page[data-anim="on"] .ch-pill-item,
+  .ch-page[data-anim="on"] .ch-stepcard {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  .ch-page[data-anim="on"] .ch-eyebrow[data-inview="true"],
+  .ch-page[data-anim="on"] .ch-block__title[data-inview="true"],
+  .ch-page[data-anim="on"] .ch-pill-item[data-inview="true"],
+  .ch-page[data-anim="on"] .ch-stepcard[data-inview="true"] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ch-page[data-anim="on"] .ch-pill-item:nth-child(2) {
+    transition-delay: 60ms;
+  }
+
+  .ch-page[data-anim="on"] .ch-pill-item:nth-child(3) {
+    transition-delay: 120ms;
+  }
+
+  .ch-page[data-anim="on"] .ch-stepcard:nth-child(2) {
+    transition-delay: 70ms;
+  }
+
+  .ch-page[data-anim="on"] .ch-stepcard:nth-child(3) {
+    transition-delay: 140ms;
+  }
+}
+
+/* Mouvement réduit : tout est visible, sans transformation. */
+@media (prefers-reduced-motion: reduce) {
+  .ch-page .ch-eyebrow,
+  .ch-page .ch-block__title,
+  .ch-page .ch-pill-item,
+  .ch-page .ch-stepcard,
+  .ch-acc__panel,
+  .ch-acc__chev {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

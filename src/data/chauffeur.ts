@@ -119,6 +119,10 @@ export type ChauffeurCopy = {
     trustEyebrow: string;
     trustTitle: string;
     trust: [string, string, string];
+    /** Pastilles de réassurance (mobile) : partie avant le tiret. */
+    trustShort: [string, string, string];
+    /** Ligne de réassurance sous les 3 étapes (mobile). */
+    noPayment: string;
     formEyebrow: string;
     formTitle: string;
     formIntro: string;
@@ -276,7 +280,14 @@ const fr: ChauffeurCopy = {
       "Trajets sur mesure — itinéraire et horaires définis avec vous.",
       "Échange simple par WhatsApp — une conversation, pas un formulaire.",
     ],
+    trustShort: [
+      "Chauffeur professionnel",
+      "Trajets sur mesure",
+      "Échange simple par WhatsApp",
+    ],
+    noPayment: "Aucun paiement n'est demandé à cette étape.",
     formEyebrow: "VOTRE DEMANDE",
+  
     formTitle: "Demander un chauffeur",
     formIntro:
       "Décrivez votre trajet en deux étapes. Nous vous répondons par téléphone ou WhatsApp.",
@@ -431,6 +442,9 @@ const ar: ChauffeurCopy = {
       "مسارات على المقاس — المسار والتوقيت بالاتفاق معكم.",
       "تواصل بسيط عبر واتساب — محادثة واحدة، لا نماذج معقدة.",
     ],
+    trustShort: ["سائق مهني", "مسارات على المقاس", "تواصل بسيط عبر واتساب"],
+    noPayment: "لا يُطلب أي أداء في هذه المرحلة.",
+
     formEyebrow: "طلبكم",
     formTitle: "اطلبوا سائقاً",
     formIntro:
@@ -585,6 +599,13 @@ const en: ChauffeurCopy = {
       "Tailor-made journeys — route and timings agreed with you.",
       "Straightforward WhatsApp exchange — one conversation, no forms.",
     ],
+    trustShort: [
+      "Professional chauffeur",
+      "Tailor-made journeys",
+      "Straightforward WhatsApp exchange",
+    ],
+    noPayment: "No payment is required at this stage.",
+
     formEyebrow: "YOUR REQUEST",
     formTitle: "Request a chauffeur",
     formIntro: "Describe your journey in two steps. We reply by phone or WhatsApp.",

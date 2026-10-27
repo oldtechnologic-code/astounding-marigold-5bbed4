@@ -53,10 +53,19 @@ export function ChauffeurForm({
   locale,
   phone,
   initialService = null,
+  service: serviceProp = null,
+  onServiceChange,
 }: {
   locale: Locale;
   phone: string;
   initialService?: ChauffeurServiceId | null;
+  /**
+   * Service piloté depuis l'extérieur (accordéon de la page, en mobile) :
+   * source unique de vérité quand il est fourni. La logique d'envoi, les
+   * étapes et la validation restent identiques.
+   */
+  service?: ChauffeurServiceId | null;
+  onServiceChange?: (service: ChauffeurServiceId) => void;
 }) {
   const t = chauffeurCopy[locale].form;
   const [step, setStep] = useState(0);
@@ -78,6 +87,8 @@ export function ChauffeurForm({
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
+  /* Service effectif : voir plus bas, après `set`. */
+  const activeService = serviceProp ?? values.service;
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [failure, setFailure] = useState("");
@@ -91,7 +102,20 @@ export function ChauffeurForm({
     setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
   }, []);
 
-  const needsDuration = values.service !== "transfert";
+  /* Service piloté par l'accordéon de la page quand la props est
+     fournie ; l'état interne reste la source sinon. */
+  const selectService = useCallback(
+    (next: ChauffeurServiceId) => {
+      if (onServiceChange) {
+        onServiceChange(next);
+        return;
+      }
+      set("service", next);
+    },
+    [onServiceChange, set],
+  );
+
+  const needsDuration = activeService !== "transfert";
 
   const validate = useCallback(
     (which: 0 | 1): Errors => {
@@ -166,7 +190,7 @@ export function ChauffeurForm({
     const c = chauffeurCopy[locale];
     const lines = [
       c.whatsappMessage,
-      `${t.service} : ${t.services[values.service]}`,
+      `${t.service} : ${t.services[activeService]}`,
       `${t.date} : ${values.date} ${values.time}`,
       `${t.pickup} : ${values.pickup}`,
       `${t.destination} : ${values.destination}`,
@@ -197,7 +221,7 @@ export function ChauffeurForm({
         <dl className="ch-recap" style={{ textAlign: "start" }}>
           <div>
             <dt>{t.service}</dt>
-            <dd>{t.services[values.service]}</dd>
+            <dd>{t.services[activeService]}</dd>
           </div>
           <div>
             <dt>{t.date}</dt>
@@ -296,7 +320,7 @@ export function ChauffeurForm({
           <fieldset>
             <legend className="sr-only">{t.step1Title}</legend>
 
-            <div className="ch-field">
+            <div className="ch-field" data-ch-service-field="true">
               <span className="ch-label" id="ch-service-label">
                 {t.service}
               </span>
@@ -306,8 +330,8 @@ export function ChauffeurForm({
                     key={s}
                     type="button"
                     className="ch-seg__btn"
-                    aria-pressed={values.service === s}
-                    onClick={() => set("service", s)}
+                    aria-pressed={activeService === s}
+                    onClick={() => selectService(s)}
                   >
                     {t.services[s]}
                   </button>
