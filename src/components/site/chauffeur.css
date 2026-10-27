@@ -1328,12 +1328,12 @@
     --ch-ink-btn: hsl(32 49% 6.9%);
     background-color: var(--ch-bg);
     color: var(--ch-muted);
-    /* Écart de 56 px entre la pagination des Témoignages et le bord haut
-       arrondi du bloc sombre (aucun chevauchement). */
-    margin-block-start: 3.5rem;
+    /* Aucune marge : l'écart est porté par le bas de la section
+       Témoignages (home-layout.css), dont le gris se prolonge jusqu'ici. */
+    margin-block-start: 0;
     /* Pas de réserve de barre sticky ici : elle est flottante et déjà
        compensée par le pied de page (body.arc-has-mobile-bar). */
-    padding-block: 0 3.5rem;
+    padding-block: 0 3rem;
     padding-inline: 16px;
     /* Section suivante claire (FAQ) : le bloc noir se lit comme un bloc
        posé — mêmes coins arrondis en bas qu'en haut. */
@@ -1586,6 +1586,8 @@
   .ch-step {
     position: relative;
     display: grid;
+    /* Colonnes fixes : les trois flèches (et les trois colonnes de texte)
+       sont strictement alignées, quelle que soit la longueur du texte. */
     grid-template-columns: 24px minmax(0, 1fr) 24px;
     gap: 14px;
     align-items: center;
@@ -1623,7 +1625,14 @@
     display: block;
     inline-size: 24px;
     block-size: 24px;
+    justify-self: center;
+    align-self: center;
     color: var(--ch-gold);
+    /* Poids visuel identique pour les trois icônes. */
+    stroke-width: 1.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .ch-step__body {
@@ -1654,7 +1663,9 @@
     inline-size: 18px;
     block-size: 18px;
     color: var(--ch-gold-hi);
-    justify-self: end;
+    /* Centrée dans sa colonne de 24 px : alignement identique sur les
+       trois lignes (même en RTL, la colonne est la dernière). */
+    justify-self: center;
     transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
@@ -1778,7 +1789,9 @@
 
   .ch-cta__label span {
     font-size: 12px;
-    color: hsl(32 49% 6.9% / 0.72);
+    /* Brun profond (équivalent assombri du brun demandé, en hsl()) :
+       sur les deux extrémités du dégradé or. */
+    color: hsl(38 70% 10.5%);
   }
 
   .ch-cta__circle {
@@ -1819,6 +1832,12 @@
   /* La grande photo Mercedes reste sur la page du formulaire uniquement. */
   .ch-col-media {
     display: none;
+  }
+
+  /* 48 px (bas du bloc noir) + 24 px = 72 px jusqu'au sur-titre de la FAQ.
+     Uniquement le padding haut de la section suivante, en mobile. */
+  .ch-section + .section-y {
+    padding-block-start: 1.5rem;
   }
 
   /* Focus visible : or, décalé de 3 px. */

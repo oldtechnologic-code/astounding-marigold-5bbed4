@@ -48,10 +48,10 @@ function ServiceGlyph({ service }: { service: ChauffeurServiceId }) {
       focusable="false"
     >
       {service === "transfert" ? (
-        /* Avion (vue de dessus) */
+        /* Avion incliné en diagonale — icône « Plane » de lucide. */
         <path
           pathLength={1}
-          d="M12 2.2c.7 0 1.3.6 1.3 1.35v5.05l7.2 4.2c.4.25.65.7.65 1.2v1.2l-2.45-.75v3.2l1.8 1.35v1.2L12 19.1 3.5 20.25v-1.2l1.8-1.35v-3.2l-2.45.75v-1.2c0-.5.25-.95.65-1.2l7.2-4.2V3.55C10.7 2.8 11.3 2.2 12 2.2Z"
+          d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"
         />
       ) : null}
       {service === "dispo" ? (
