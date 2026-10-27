@@ -10,7 +10,6 @@ import {
 } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import {
   HERO_MOTION,
   heroMotionBlobVars,
@@ -49,11 +48,6 @@ export interface HeroSlidePrimaryCta {
   label: string;
   href: string;
   onClick?: (event: MouseEvent<HTMLAnchorElement>) => void;
-}
-
-export interface HeroSlideSecondaryLink {
-  label: string;
-  href: string;
 }
 
 export interface HeroSlideBlurConfig {
@@ -96,8 +90,8 @@ export interface HeroSlideLayoutProps {
   primaryCta: HeroSlidePrimaryCta;
   /** Barre de recherche compacte mobile (< 1024 px) sur les slides location. */
   mobileBookingSlot?: ReactNode;
-  whatsappHref: string;
-  secondaryLink: HeroSlideSecondaryLink;
+  /** Indicateur « Découvrir » (flèche bas + étiquette), persistent entre les slides. */
+  scrollCue?: ReactNode;
   active?: boolean;
   mounted?: boolean;
   /** État de la chorégraphie : `idle` (masquée), `active`, `leaving`. */
@@ -108,7 +102,6 @@ export interface HeroSlideLayoutProps {
   headingAs?: "h1" | "p";
   titleScale?: number;
   desktopAlign?: "center" | "left";
-  whatsappLabel: string;
   indicators: ReactNode;
   reserveCarZone?: boolean;
 }
@@ -246,8 +239,7 @@ export function HeroSlideLayout({
   pills,
   primaryCta,
   mobileBookingSlot,
-  whatsappHref,
-  secondaryLink,
+  scrollCue,
   active = false,
   mounted = true,
   state = "idle",
@@ -256,7 +248,6 @@ export function HeroSlideLayout({
   headingAs,
   titleScale,
   desktopAlign,
-  whatsappLabel,
   indicators,
   reserveCarZone = false,
 }: HeroSlideLayoutProps) {
@@ -511,29 +502,10 @@ export function HeroSlideLayout({
             </span>
           </p>
 
-          <div className="hero-slide__secondary-actions">
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-slide__whatsapp"
-              aria-label={whatsappLabel}
-            >
-              <WhatsAppGlyph className="h-5 w-5" />
-            </a>
-
-            <Link
-              href={secondaryLink.href}
-              className="hero-slider__link hero-slide__link"
-            >
-              <span dir="auto">{secondaryLink.label}</span>
-              <ArrowRight
-                className="h-3.5 w-3.5"
-                strokeWidth={2.2}
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
+          {/* Indicateur « Découvrir » : bouton discret menant à la
+              section suivante, à la place de l'ancienne rangée WhatsApp /
+              lien secondaire. */}
+          {scrollCue}
         </div>
       </div>
     </div>

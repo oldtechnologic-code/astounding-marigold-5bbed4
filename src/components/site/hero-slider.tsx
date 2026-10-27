@@ -52,6 +52,7 @@ import {
 } from "./hero-slide-layout";
 import { HERO_MOTION, heroMotionVars } from "./hero-motion";
 import { HeroMobileCompactBar } from "./hero-booking-bar";
+import { HeroScrollCue } from "./hero-scroll-cue";
 import { useBookingSearchOptional } from "./fleet-search";
 
 /** Réglages `--pos`, `--bright` et fenêtre de flou progressif par slide. */
@@ -135,17 +136,8 @@ const AIRPORT_IMAGE_SRC = "/travel-airport-rabat-sale.jpg";
 const HERO3_MOBILE_SRC = "/hero/slide-3-mobile-736.webp";
 const HERO3_MOBILE_SRCSET = "/hero/slide-3-mobile-736.webp 736w";
 
-/** Même numéro WhatsApp que le bouton flottant du site. */
-const WHATSAPP_NUMBER = (
-  process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759"
-).replace(/[^0-9]/g, "");
-
 const SLIDE_KEYS = [HERO1_KEY, "aeroport", "coming-soon"] as const;
 const SLIDE_COUNT = SLIDE_KEYS.length;
-
-function buildWhatsAppHref(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
 
 /**
  * Diaporama du héros : un hook, une horloge requestAnimationFrame, aucune
@@ -372,17 +364,11 @@ export function HeroSlider() {
   const s3 = t.hero.slide3Mobile;
   const mobile = t.hero.mobileFirst;
 
-  const rentalWaHref = useMemo(
-    () => buildWhatsAppHref(t.common.whatsappMsg),
-    [t.common.whatsappMsg],
-  );
-  const airportWaHref = useMemo(
-    () => buildWhatsAppHref(airportT.form.messageIntro),
-    [airportT.form.messageIntro],
-  );
-
-  const fleetPath = useMemo(() => localizedPath("/vehicules", locale), [locale]);
   const airportPath = useMemo(() => localizedPath("/aeroport", locale), [locale]);
+
+  /** Indicateur « Découvrir » : même élément rendu dans chaque slide
+      (les slides inactives sont `inert` + masquées). */
+  const scrollCue = <HeroScrollCue />;
 
   useEffect(() => {
     if (!airportSlide) return;
@@ -465,6 +451,28 @@ export function HeroSlider() {
       section.removeEventListener("touchcancel", onTouchEnd);
     };
   }, [swap, setPaused, index]);
+
+  /** L'indicateur « Découvrir » disparaît en douceur dès le premier
+      défilement, puis revient si l'utilisateur remonte tout en haut. */
+  useEffect(() => {
+    const section = heroRef.current;
+    if (!section || typeof window === "undefined") return;
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      section.dataset.scrolled = window.scrollY > 8 ? "true" : undefined;
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(sync);
+    };
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, []);
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLElement>) => {
     const rtl = document.documentElement.dir === "rtl";
@@ -578,12 +586,7 @@ export function HeroSlider() {
           onClick: scrollToBooking,
         }}
         mobileBookingSlot={<HeroMobileCompactBar isActive={firstSlide} run={runs[0]} />}
-        whatsappHref={rentalWaHref}
-        whatsappLabel={mobile.whatsappLabel}
-        secondaryLink={{
-          label: t.hero.ctaSecondary,
-          href: fleetPath,
-        }}
+        scrollCue={scrollCue}
         indicators={indicators}
       />
 
@@ -610,12 +613,7 @@ export function HeroSlider() {
           label: airportT.form.title,
           href: `${airportPath}#arrivee`,
         }}
-        whatsappHref={airportWaHref}
-        whatsappLabel={mobile.whatsappLabel}
-        secondaryLink={{
-          label: airportT.page.seeSteps,
-          href: `${airportPath}#parcours`,
-        }}
+        scrollCue={scrollCue}
         indicators={indicators}
       />
 
@@ -645,12 +643,7 @@ export function HeroSlider() {
           onClick: scrollToBooking,
         }}
         mobileBookingSlot={<HeroMobileCompactBar isActive={referenceSlide} run={runs[2]} />}
-        whatsappHref={rentalWaHref}
-        whatsappLabel={mobile.whatsappLabel}
-        secondaryLink={{
-          label: t.hero.ctaSecondary,
-          href: fleetPath,
-        }}
+        scrollCue={scrollCue}
         indicators={indicators}
       />
 

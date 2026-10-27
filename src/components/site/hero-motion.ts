@@ -123,7 +123,6 @@ export interface HeroMotionConfig {
   /** Boucles lancées après l'entrée. */
   loops: {
     nudge: { duration: number; delay: number };
-    ping: { duration: number; delay: number };
     shine: { duration: number; delay: number };
   };
   /** Éléments persistants (premier chargement uniquement). */
@@ -172,7 +171,6 @@ export const HERO_MOTION: HeroMotionConfig = {
   },
   loops: {
     nudge: { duration: 2400, delay: 2600 },
-    ping: { duration: 2800, delay: 2000 },
     shine: { duration: 1300, delay: 1900 },
   },
   intro: { duration: 900, delay: 700 },
@@ -247,8 +245,6 @@ export function heroMotionVars(): Record<string, string> {
     "--hm-links-delay": `${actions.links.delay}ms`,
     "--hm-nudge": `${loops.nudge.duration}ms`,
     "--hm-nudge-delay": `${loops.nudge.delay}ms`,
-    "--hm-ping": `${loops.ping.duration}ms`,
-    "--hm-ping-delay": `${loops.ping.delay}ms`,
     "--hm-shine": `${loops.shine.duration}ms`,
     "--hm-shine-delay": `${loops.shine.delay}ms`,
     "--hm-intro": `${intro.duration}ms`,

@@ -348,13 +348,6 @@ footer a:hover { color: var(--color-ink); }
    système (outline blanc + halo encre, pour rester visible sur la photo). */
 .hero-slider__cta.btn-primary--on-dark { box-shadow: none; }
 .hero-slider__cta.btn-primary--on-dark:focus-visible { box-shadow: 0 0 0 2px var(--color-ink); }
-.hero-slider__link {
-  display: inline-flex; align-items: center; gap: 6px; min-block-size: 44px;
-  font-size: 14px; font-weight: 600; color: hsl(var(--neutral-100) / 0.92);
-  text-decoration: underline; text-underline-offset: 5px; text-decoration-color: hsl(var(--neutral-100) / 0.45);
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-.hero-slider__link:hover { color: hsl(var(--neutral-100)); text-decoration-color: hsl(var(--neutral-100)); }
 /* Téléphone : la taille vient de --text-display-hero ; Barlow Condensed 600
    reste assez étroite pour que le H1 tienne sur trois lignes maximum. */
 
@@ -495,7 +488,7 @@ footer a:hover { color: var(--color-ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-s1__shade { transition: none !important; }
-  .hero-slider__slide, .hero-slider__dot::before, .hero-slider__link { transition: none !important; }
+  .hero-slider__slide, .hero-slider__dot::before { transition: none !important; }
   .hero-slider__overlay, .hero-slider__layer, .hero-cs__cta { transition: none !important; }
 }
 
