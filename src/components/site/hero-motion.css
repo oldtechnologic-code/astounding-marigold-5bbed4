@@ -665,3 +665,25 @@ body:has(.hero-slider) .arc-header {
     animation: hm-fade 240ms linear both !important;
   }
 }
+
+/* ============================================================
+   12 · MOBILE (≤ 767 px) — BOUTON WHATSAPP DU HERO STATIQUE
+   Aucune onde, pulsation, halo ni respiration : le bouton garde sa
+   forme, sa taille, son icône, sa couleur et sa bordure tels qu'ils
+   apparaissent à l'arrêt. Les @keyframes restent utilisés au-delà de
+   767 px (desktop) : c'est l'appel qui est neutralisé ici, sans code
+   mort. Le « tap » discret (scale .96) est conservé (layout CSS).
+   ============================================================ */
+@media (max-width: 767px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp > * {
+    animation: none !important;
+  }
+
+  /* L'anneau animé n'existe plus : il était invisible au repos
+     (opacity 0) et seule son animation le rendait visible. */
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
+    content: none;
+  }
+}
