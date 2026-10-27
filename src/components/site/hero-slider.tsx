@@ -52,7 +52,6 @@ import {
 } from "./hero-slide-layout";
 import { HERO_MOTION, heroMotionVars } from "./hero-motion";
 import { HeroMobileCompactBar } from "./hero-booking-bar";
-import { HeroScrollCue } from "./hero-scroll-cue";
 import { useBookingSearchOptional } from "./fleet-search";
 
 /** Réglages `--pos`, `--bright` et fenêtre de flou progressif par slide. */
@@ -546,8 +545,6 @@ export function HeroSlider() {
       {/* Slide 1 — SUV rouge (H1 + priorité LCP) */}
       <HeroSlideLayout
         slideKey="suv-rouge"
-        chapterIndex={1}
-        chapterTotal={SLIDE_COUNT}
         active={firstSlide}
         mounted={mounted.includes(0)}
         priority
@@ -574,7 +571,6 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING["suv-rouge"].blur}
         titleLine1={t.hero.rentalSlide.title1}
         titleLine2={t.hero.rentalSlide.title2}
-        locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
           label: t.hero.ctaPrimary,
@@ -594,8 +590,6 @@ export function HeroSlider() {
       {/* Slide 2 — Aéroport */}
       <HeroSlideLayout
         slideKey="aeroport"
-        chapterIndex={2}
-        chapterTotal={SLIDE_COUNT}
         active={airportSlide}
         mounted={mounted.includes(1)}
         state={stateOf(1)}
@@ -611,7 +605,6 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING.aeroport.blur}
         titleLine1={t.hero.airportSlide.title1}
         titleLine2={t.hero.airportSlide.title2}
-        locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
           label: airportT.form.title,
@@ -629,8 +622,6 @@ export function HeroSlider() {
       {/* Slide 3 — SUV noir désert */}
       <HeroSlideLayout
         slideKey="coming-soon"
-        chapterIndex={3}
-        chapterTotal={SLIDE_COUNT}
         active={referenceSlide}
         mounted={mounted.includes(2)}
         reserveCarZone
@@ -647,7 +638,6 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING["coming-soon"].blur}
         titleLine1={s3.title1}
         titleLine2={s3.title2}
-        locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
           label: t.hero.ctaPrimary,
@@ -664,8 +654,6 @@ export function HeroSlider() {
         indicators={indicators}
       />
 
-      {/* Indicateur de défilement indépendant des slides (zéro ré-animation au changement de slide) */}
-      <HeroScrollCue />
     </section>
   );
 }

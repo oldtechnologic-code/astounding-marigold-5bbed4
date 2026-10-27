@@ -91,7 +91,7 @@ export function HeroMobileCompactBar({
       type="button"
       data-hero-cta=""
       data-hero-booking-bar=""
-      className="hbb-mobile"
+      className="hbb-mobile hero-slide__cta"
       aria-haspopup="dialog"
       aria-expanded={Boolean(ctx?.sheetOpen)}
       aria-controls="hero-booking-sheet"
@@ -100,19 +100,24 @@ export function HeroMobileCompactBar({
         ctx?.openSheet(event.currentTarget);
       }}
     >
-      <span className="hbb-mobile__pin" aria-hidden="true">
-        <MapPin size={18} strokeWidth={2.15} />
+      <span className="hbb-mobile__pin hero-slide__cta-pin" aria-hidden="true">
+        <MapPin size={20} strokeWidth={2.15} />
       </span>
-      <span className="hbb-mobile__texts">
-        <span className="hbb-mobile__location">{locationLine}</span>
+      <span className="hbb-mobile__texts hero-slide__cta-texts">
+        <span className="hbb-mobile__location hero-slide__cta-line1">
+          {locationLine}
+        </span>
         <span
-          className="hbb-mobile__dates tnum"
+          className="hbb-mobile__dates hero-slide__cta-line2 tnum"
           data-filled={hasDates ? "true" : undefined}
         >
           {datesLine}
         </span>
       </span>
-      <span className="hbb-mobile__cta-disc" aria-hidden="true">
+      <span
+        className="hbb-mobile__cta-disc hero-slide__cta-disc"
+        aria-hidden="true"
+      >
         <ArrowRight className="rtl-flip" size={18} strokeWidth={2.3} />
       </span>
     </button>

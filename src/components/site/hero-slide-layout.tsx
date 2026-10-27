@@ -80,8 +80,6 @@ export interface HeroSlideBlurConfig {
 
 export interface HeroSlideLayoutProps {
   slideKey?: string;
-  chapterIndex?: number;
-  chapterTotal?: number;
   image: HeroSlideImage;
   imageAlt: string;
   /** Position CSS `object-position` (`--pos` / `--hero-obj-pos`, défaut `"50% 55%"`). */
@@ -94,7 +92,6 @@ export interface HeroSlideLayoutProps {
   blur?: HeroSlideBlurConfig;
   titleLine1: string;
   titleLine2: string;
-  locationLine: string;
   pills: readonly [ReactNode, ReactNode];
   primaryCta: HeroSlidePrimaryCta;
   /** Barre de recherche compacte mobile (< 1024 px) sur les slides location. */
@@ -238,8 +235,6 @@ function highlightPriceDigits(node: ReactNode): ReactNode {
 
 export function HeroSlideLayout({
   slideKey,
-  chapterIndex,
-  chapterTotal = 3,
   image,
   imageAlt,
   pos,
@@ -248,7 +243,6 @@ export function HeroSlideLayout({
   blur,
   titleLine1,
   titleLine2,
-  locationLine,
   pills,
   primaryCta,
   mobileBookingSlot,
@@ -281,11 +275,6 @@ export function HeroSlideLayout({
 
   const editorialLine1 = formatEditorialSentence(titleLine1);
   const editorialLine2 = splitAccentWord(titleLine2);
-
-  const locationParts = locationLine
-    .split("·")
-    .map((part) => part.trim())
-    .filter(Boolean);
 
   const mediaVars: Record<string, string> =
     typeof resolvedPosition === "string"
@@ -321,15 +310,25 @@ export function HeroSlideLayout({
       ? ({ "--hero-slide-title-scale": String(titleScale) } as CSSProperties)
       : undefined;
 
-  const formattedChapter =
-    typeof chapterIndex === "number"
-      ? {
-          current: String(chapterIndex).padStart(2, "0"),
-          total: String(chapterTotal).padStart(2, "0"),
-        }
-      : null;
-
   const isHashPrimary = primaryCta.href.startsWith("#");
+
+  /* Contenu de la pilule d'action principale : même structure pour les
+     trois visuels, seul le déclencheur change (lien ou bouton). */
+  const primaryPill = (
+    <>
+      <span className="hero-slide__cta-pin" aria-hidden="true">
+        <MapPin size={20} strokeWidth={2.15} />
+      </span>
+      <span className="hero-slide__cta-texts">
+        <span className="hero-slide__cta-line1" dir="auto">
+          {primaryCta.label}
+        </span>
+      </span>
+      <span className="hero-slide__cta-disc" aria-hidden="true">
+        <ArrowRight className="rtl-flip" size={20} strokeWidth={2.3} />
+      </span>
+    </>
+  );
 
   const renderSlidePhoto = () => {
     const fetchPriority = priority ? "high" : undefined;
@@ -444,18 +443,6 @@ export function HeroSlideLayout({
         data-state={state}
       >
         <div className="hero-slide__upper" key={`upper-${run}`}>
-          {formattedChapter ? (
-            <div className="hero-slide__chapter" aria-hidden="true">
-              <span className="hero-slide__chapter-rule" />
-              <span className="hero-slide__chapter-num">
-                <strong>{formattedChapter.current}</strong>
-                <span>/</span>
-                <span>{formattedChapter.total}</span>
-              </span>
-              <span className="hero-slide__chapter-rule" />
-            </div>
-          ) : null}
-
           <HeadingTag
             dir="auto"
             style={titleVars}
@@ -482,39 +469,8 @@ export function HeroSlideLayout({
         <div className="hero-slider__lower hero-slide__lower">
           {indicators}
 
-          <p className="hero-slide__location">
-            {locationParts.length >= 3 ? (
-              <>
-                <span className="hero-slide__loc-primary">
-                  <MapPin size={13} aria-hidden="true" />
-                  <span dir="auto">
-                    {locationParts.slice(0, -1).join(" · ")}
-                  </span>
-                </span>
-                <span className="hero-slide__loc-sep" aria-hidden="true">
-                  ·
-                </span>
-                <span className="hero-slide__loc-tag" dir="auto">
-                  {locationParts[locationParts.length - 1]}
-                </span>
-              </>
-            ) : (
-              <>
-                <MapPin size={13} aria-hidden="true" />
-                <span dir="auto">{locationLine}</span>
-              </>
-            )}
-          </p>
-
-          <div className="hero-slide__pills">
-            <span className="hero-slide__pill hero-slide__pill--price" dir="auto">
-              {highlightPriceDigits(pills[0])}
-            </span>
-            <span className="hero-slide__pill hero-slide__pill--secondary">
-              {pills[1]}
-            </span>
-          </div>
-
+          {/* Action principale unique : la pilule blanche (toute la pilule
+              est le lien, ou le déclencheur du panneau de réservation). */}
           <div
             className="hero-slider__actions hero-slide__actions"
             key={`actions-${run}`}
@@ -526,54 +482,57 @@ export function HeroSlideLayout({
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}
                 data-hero-cta=""
-                className="btn-primary hero-slider__cta hero-slide__cta"
+                className="hero-slider__cta hero-slide__cta"
               >
-                <span dir="auto">{primaryCta.label}</span>
-                <ArrowRight
-                  className="h-4 w-4"
-                  strokeWidth={2.4}
-                  aria-hidden="true"
-                />
+                {primaryPill}
               </a>
             ) : (
               <Link
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}
                 data-hero-cta=""
-                className="btn-primary hero-slider__cta hero-slide__cta"
+                className="hero-slider__cta hero-slide__cta"
               >
-                <span dir="auto">{primaryCta.label}</span>
-                <ArrowRight
-                  className="h-4 w-4"
-                  strokeWidth={2.4}
-                  aria-hidden="true"
-                />
+                {primaryPill}
               </Link>
             )}
+          </div>
 
-            <div className="hero-slide__secondary-actions">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-slide__whatsapp"
-                aria-label={whatsappLabel}
-              >
-                <WhatsAppGlyph className="h-5 w-5" />
-              </a>
+          {/* Une seule ligne de réassurance : ni contour, ni fond. */}
+          <p className="hero-slide__facts">
+            <span className="hero-slide__fact" dir="auto">
+              {highlightPriceDigits(pills[0])}
+            </span>
+            <span className="hero-slide__fact-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="hero-slide__fact" dir="auto">
+              {pills[1]}
+            </span>
+          </p>
 
-              <Link
-                href={secondaryLink.href}
-                className="hero-slider__link hero-slide__link"
-              >
-                <span dir="auto">{secondaryLink.label}</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
+          <div className="hero-slide__secondary-actions">
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hero-slide__whatsapp"
+              aria-label={whatsappLabel}
+            >
+              <WhatsAppGlyph className="h-5 w-5" />
+            </a>
+
+            <Link
+              href={secondaryLink.href}
+              className="hero-slider__link hero-slide__link"
+            >
+              <span dir="auto">{secondaryLink.label}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </Link>
           </div>
         </div>
       </div>

@@ -373,60 +373,15 @@ html[data-hero-font="modern"] {
 }
 
 /* Signature éditoriale de chapitre (« 01 / 03 ») — discrète et horlogère. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5625rem;
-  margin-block-end: 0.5rem;
-  direction: ltr;
-  user-select: none;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-rule {
-  display: block;
-  inline-size: 1.375rem;
-  block-size: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    hsl(var(--brand-text-on-dark-ch) / 0.5) 100%
-  );
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-rule:last-child {
-  background: linear-gradient(
-    90deg,
-    hsl(var(--brand-text-on-dark-ch) / 0.5) 0%,
-    transparent 100%
-  );
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-num {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.25rem;
-  font-family: var(--hero-font-body-latin);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.2em;
-  font-variant-numeric: tabular-nums;
-  color: hsl(var(--neutral-100) / 0.46);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-num strong {
-  font-weight: 600;
-  color: var(--brand-text-on-dark);
-}
-
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   inline-size: 100%;
-  gap: clamp(0.4375rem, 1.05svh, 0.6875rem);
+  /* Les écarts sont portés par chaque bloc (points, pilule, ligne,
+     actions secondaires) : ils restent exacts à toute hauteur d'écran. */
+  gap: 0;
   text-align: center;
 }
 
@@ -646,312 +601,282 @@ html[data-hero-font="modern"] {
    ------------------------------------------------------------ */
 
 /* ============================================================
-   DESTINATIONS, PUCES TARIFAIRES & ACTIONS (tactile + contrastes AA)
+   ZONE D'ACTION — UNE SEULE ACTION PRINCIPALE
+   ------------------------------------------------------------
+   Hiérarchie, de haut en bas :
+     1. les points du diaporama (seul indicateur conservé) ;
+     2. la PILULE BLANCHE, action principale unique (72 px, pleine
+        largeur de la grille, 480 px au maximum sur ordinateur) ;
+     3. une ligne de réassurance, sans contour ni fond ;
+     4. WhatsApp (rond de 48 px, simple liseré) et « Voir la flotte ».
+   Espacements : pilule → ligne 16 px, ligne → actions secondaires 20 px.
+   Aucun rouge : l'or des jetons `--btn-gold-*` porte l'accent, l'encre
+   porte le texte.
    ============================================================ */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slider__sub {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
+
+/* --- 1 · Indicateurs (points) ------------------------------------- */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
   justify-content: center;
-  gap: 0.1875rem 0.4375rem;
-  font-family: var(--hero-font-body-latin);
-  font-weight: 500;
-  font-size: clamp(0.75rem, 3.25vw, 0.9375rem);
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  text-transform: none;
-  text-align: center;
-  color: hsl(var(--neutral-100) / 0.86);
-  text-shadow: 0 1px 8px hsl(var(--neutral-0) / 0.55);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__loc-primary {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3125rem;
-  white-space: nowrap;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__loc-sep {
-  color: hsl(var(--brand-text-on-dark-ch) / 0.72);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__loc-tag {
-  white-space: nowrap;
-  color: hsl(var(--neutral-100) / 0.78);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location svg {
-  flex: none;
-  color: var(--brand-text-on-dark);
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slider__sub {
-  font-family: var(--hero-font-body-ar);
-  letter-spacing: 0;
-}
-
-/* Sur très petits écrans (< 356 px, ex. 320 px), passage propre sur 2 lignes centrées sans point médian orphelin. */
-@media (max-width: 22.1875rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__location {
-    flex-direction: column;
-    gap: 0.125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__loc-sep {
-    display: none;
-  }
-}
-
-/* Rangée de puces centrée : côte à côte sur 1 seule ligne dès 360 px, hauteurs strictement alignées. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  inline-size: 100%;
+  margin-inline: auto;
+  margin-block: 0;
   gap: 0.375rem;
+  direction: ltr;
 }
 
-@media (min-width: 390px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills {
-    gap: 0.5rem;
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-block-size: 2rem;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  font-family: var(--hero-font-body-latin);
-}
-
-@media (min-width: 390px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill {
-    min-block-size: 2.1875rem;
-  }
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill {
-  font-family: var(--hero-font-body-ar);
-}
-
-/* Puce tarifaire « Dès 300 MAD / jour » : Manrope, tabular-nums, liseré de marque. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
-  padding-block: 0.25rem;
-  padding-inline: 0.625rem;
-  border: 1px solid hsl(var(--brand-text-on-dark-ch) / 0.52);
-  background-color: hsl(var(--m3-pill-ink) / 0.88);
-  color: hsl(var(--neutral-96) / 0.92);
-  font-size: 0.78125rem;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  text-transform: none;
-  box-shadow: 0 4px 16px -4px hsl(var(--neutral-0) / 0.55);
-}
-
-@media (min-width: 390px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
-    padding-inline: 0.75rem;
-    font-size: 0.8125rem;
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price strong {
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--brand-text-on-dark);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__price-digits {
-  font-size: clamp(0.9375rem, 3.3vw, 1.125rem);
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--brand-text-on-dark);
-}
-
-/* Puce de réassurance « Sans carte de crédit » : hauteur jumelle et liseré satiné. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary {
-  gap: 0.25rem;
-  padding-block: 0.25rem;
-  padding-inline: 0.625rem;
-  border: 1px solid hsl(var(--neutral-100) / 0.18);
-  background-color: hsl(var(--m3-pill-ink) / 0.74);
-  color: hsl(var(--neutral-100) / 0.9);
-  font-size: 0.78125rem;
-  font-weight: 500;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-@media (min-width: 390px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary {
-    padding-inline: 0.75rem;
-    font-size: 0.8125rem;
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary svg {
-  flex: none;
-  color: var(--brand-text-on-dark);
-}
-
-/* Groupe d'actions : CTA primaire pleine présence + WhatsApp & lien secondaire équilibrés. */
+/* --- 2 · Pilule d'action principale -------------------------------- */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   inline-size: 100%;
-  gap: clamp(0.375rem, 0.9svh, 0.5625rem);
+  /* Points → pilule. */
+  margin-block-start: 0.75rem;
 }
 
-@media (min-width: 390px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    gap: clamp(0.4375rem, 1svh, 0.625rem);
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-  display: inline-flex;
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  inline-size: min(100%, 21rem);
-  block-size: var(--hero-action-h);
-  min-block-size: var(--hero-action-h);
-  max-block-size: var(--hero-action-h);
-  padding-inline: 1.5rem;
-  border: 1px solid hsl(var(--neutral-100) / 0.2);
-  background-color: var(--brand-fill);
+  gap: 0.75rem;
+  inline-size: 100%;
+  max-inline-size: 30rem; /* 480 px — plafond sur ordinateur */
+  block-size: 4.5rem; /* 72 px */
+  min-block-size: 4.5rem;
+  padding-inline-start: 1.125rem;
+  padding-inline-end: 0.375rem;
+  padding-block: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: hsl(var(--neutral-100));
   background-image: none;
-  color: var(--brand-on-fill);
+  color: var(--ink);
   font-family: var(--hero-font-body-latin);
-  font-size: clamp(0.9375rem, 1.4vw, 1rem);
-  font-weight: 600;
-  letter-spacing: 0.005em;
-  text-transform: none;
-  box-shadow: 0 8px 24px -6px hsl(var(--neutral-0) / 0.68);
-  transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: start;
+  text-decoration: none;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary svg {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (min-width: 640px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-    inline-size: min(100%, 22.5rem);
-  }
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile {
   font-family: var(--hero-font-body-ar);
 }
 
-@media (hover: hover) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:hover {
-    background-color: var(--brand-fill-hover);
-    border-color: hsl(var(--neutral-100) / 0.32);
-    color: var(--brand-on-fill);
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px -6px hsl(var(--neutral-0) / 0.72);
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:hover svg {
-    transform: translateX(3px);
-  }
+/* Icône de lieu : encre, plus jamais de rouge. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-pin,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__pin {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  color: var(--ink);
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:active {
-  background-color: var(--brand-fill-active);
-  color: var(--brand-on-fill);
-  transform: translateY(0) scale(0.99);
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-pin svg,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__pin svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:focus-visible {
-  outline: 2px solid var(--brand-ring);
-  outline-offset: 3px;
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-texts,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__texts {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.125rem;
+  text-align: start;
 }
 
+/* Ligne 1 (500) puis ligne 2 en encre 62 %. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-line1,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__location {
+  display: block;
+  font-size: clamp(0.9375rem, 3.6vw, 1.0625rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-line2,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__dates {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: hsl(var(--neutral-4) / 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Pastille ronde de 52 px : dégradé or, flèche encre. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-disc,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.25rem;
+  block-size: 3.25rem;
+  border-radius: 50%;
+  background-color: var(--btn-gold-to);
+  background-image: linear-gradient(
+    135deg,
+    var(--btn-gold-from) 0%,
+    var(--btn-gold-to) 100%
+  );
+  color: var(--btn-gold-text);
+  box-shadow: none;
+  transition: filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-disc svg,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  /* `translate` (et non `transform`) : le miroir RTL `.rtl-flip` reste
+     intact et le survol ajoute simplement un décalage. */
+  transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- 3 · Ligne de réassurance (ni contour, ni fond) ---------------- */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  margin: 0;
+  inline-size: 100%;
+  /* Pilule → ligne de texte : 16 px. */
+  margin-block-start: 1rem;
+  font-family: var(--hero-font-body-latin);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: hsl(var(--neutral-100) / 0.85);
+  text-shadow: 0 1px 8px hsl(var(--neutral-0) / 0.55);
+}
+
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
+  font-family: var(--hero-font-body-ar);
+  letter-spacing: 0;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact svg {
+  flex: none;
+  inline-size: 0.8125rem;
+  block-size: 0.8125rem;
+  color: hsl(var(--neutral-100) / 0.85);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact-sep {
+  color: hsl(var(--neutral-100) / 0.85);
+}
+
+/* Le « 300 » garde l'or du CTA, à l'échelle de la ligne de texte. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__price-digits {
+  font-size: 1em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  color: var(--btn-gold-to);
+}
+
+/* --- 4 · Actions secondaires --------------------------------------- */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.875rem;
+  gap: 1.25rem;
+  /* Ligne de texte → WhatsApp & « Voir la flotte » : 20 px. */
+  margin-block-start: 1.25rem;
 }
 
+/* WhatsApp : rond de 48 px, liseré blanc 24 %, sans fond. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-color: hsl(var(--neutral-100) / 0.24);
-  background-color: hsl(var(--m3-pill-ink) / 0.78);
+  border: 1px solid hsl(var(--neutral-100) / 0.24);
+  border-radius: 50%;
+  background-color: transparent;
   color: hsl(var(--neutral-100) / 0.92);
-  box-shadow: 0 4px 14px -4px hsl(var(--neutral-0) / 0.5);
+  box-shadow: none;
   transition:
-    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
     border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    color 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (hover: hover) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:hover {
-    border-color: hsl(var(--brand-text-on-dark-ch) / 0.58);
-    background-color: hsl(var(--m3-pill-ink) / 0.92);
-    color: hsl(var(--neutral-100));
-    transform: translateY(-1px);
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:active {
-  transform: translateY(0) scale(0.96);
-}
-
+/* « Voir la flotte » : texte blanc, flèche, soulignement blanc 40 %. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
-  min-block-size: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 3rem;
   padding-inline: 0.25rem;
-  color: hsl(var(--neutral-100) / 0.9);
+  color: hsl(var(--neutral-100));
   font-family: var(--hero-font-body-latin);
   font-size: clamp(0.875rem, 1.35vw, 0.96875rem);
   font-weight: 600;
   letter-spacing: 0.005em;
-  text-transform: none;
+  text-decoration-line: underline;
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.34em;
-  text-decoration-color: hsl(var(--brand-text-on-dark-ch) / 0.75);
+  text-decoration-color: hsl(var(--neutral-100) / 0.4);
   transition:
     color 200ms cubic-bezier(0.22, 1, 0.36, 1),
     text-decoration-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
   font-family: var(--hero-font-body-ar);
 }
 
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+}
+
+/* --- États --------------------------------------------------------- */
 @media (hover: hover) {
+  /* Survol : la flèche avance de 4 px (vers la lecture). */
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:hover .hero-slide__cta-disc svg,
+  .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:hover .hbb-mobile__cta-disc svg {
+    translate: 4px 0;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:hover {
+    border-color: hsl(var(--neutral-100) / 0.48);
+    color: hsl(var(--neutral-100));
+  }
+
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:hover {
     color: hsl(var(--neutral-100));
-    text-decoration-color: var(--brand-text-on-dark);
+    text-decoration-color: hsl(var(--neutral-100) / 0.75);
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:hover svg {
@@ -959,25 +884,52 @@ html[data-hero-font="modern"] {
   }
 }
 
+[dir="rtl"]
+  .hero-slider
+  .hero-slide.hero-slide--progressive
+  .hero-slide__cta:hover
+  .hero-slide__cta-disc
+  svg,
+[dir="rtl"]
+  .hero-slider
+  .hero-slide.hero-slide--progressive
+  .hbb-mobile:hover
+  .hbb-mobile__cta-disc
+  svg {
+  translate: -4px 0;
+}
+
+/* Actif : la pastille perd 6 % de clarté. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:active .hero-slide__cta-disc,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:active .hbb-mobile__cta-disc {
+  filter: brightness(0.94);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:active {
+  border-color: hsl(var(--neutral-100) / 0.6);
+}
+
+/* Focus visible : anneau blanc de 2 px, décalé de 2 px (fond sombre). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:focus-visible,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:focus-visible,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:focus-visible,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:focus-visible {
-  outline: 2px solid var(--brand-ring);
-  outline-offset: 3px;
-  border-radius: var(--radius-sm);
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
 }
 
 /* En arabe (RTL), rendu visuel identique sans inversion des rangées ni des icônes,
    tout en isolant la directionnalité interne des libellés arabes. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
   direction: ltr;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary > span {
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact > span {
   unicode-bidi: plaintext;
 }
 
@@ -1026,9 +978,7 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location {
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title {
     text-align: left;
   }
 
@@ -1037,8 +987,7 @@ html[data-hero-font="modern"] {
     margin-inline: 0;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__pills,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__facts,
   .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__secondary-actions {
     justify-content: flex-start;
   }
@@ -1098,33 +1047,20 @@ html[data-hero-font="modern"] {
     margin-block-start: clamp(3rem, 7.5svh, 3.5rem);
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
-    margin-block-end: 0.25rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
-    gap: 0.4375rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
-    margin-block-end: -0.1875rem;
-  }
-
+  /* Écran court : les écarts de la zone d'action se resserrent ; la
+     pilule garde ses 72 px (cible tactile), seule l'air autour bouge. */
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    gap: 0.375rem;
+    margin-block-start: 0.375rem;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-    block-size: var(--hero-action-h);
-    min-block-size: var(--hero-action-h);
-    max-block-size: var(--hero-action-h);
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
+    margin-block-start: 0.75rem;
   }
-}
 
-@media (max-width: 767px) and (max-height: 39.5rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
-    display: none;
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
+    margin-block-start: 0.875rem;
   }
+
 }
 
 @media (max-width: 21.5rem) {
@@ -1151,27 +1087,18 @@ html[data-hero-font="modern"] {
     margin-block-start: clamp(2.5rem, 8svh, 3.125rem);
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
-    gap: 0.3125rem;
+    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
+    margin-block-start: 0.25rem;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
-    margin-block-end: -0.125rem;
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
+    margin-block-start: 0.5rem;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills {
-    gap: 0.25rem 0.375rem;
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
+    margin-block-start: 0.625rem;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    gap: 0.3125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-    block-size: var(--hero-action-h);
-    min-block-size: var(--hero-action-h);
-    max-block-size: var(--hero-action-h);
-  }
 }
 
 /* Écrans minuscules (≤ 512 px de haut) : la zone voiture est déjà à son
@@ -1190,13 +1117,11 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary svg,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta svg,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link,
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
@@ -1277,8 +1202,8 @@ html[data-hero-font="modern"] {
     .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
       padding-block-end: calc(4.25rem + env(safe-area-inset-bottom, 0px));
     }
-    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
-      gap: 0.375rem;
+    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
+      margin-block-start: 0.375rem;
     }
   }
 
