@@ -62,9 +62,16 @@
   }
 }
 
+/* Entrée de l'en-tête : UN DÉPLACEMENT, SANS FONDU.
+   L'ancienne version partait de `opacity: 0` avec un `fill-mode: both` :
+   la barre était donc invisible pendant 900 ms puis réapparaissait d'un
+   coup — exactement le « clignotement » signalé (le fond opaque de la
+   pilule revenait à la fin de l'animation, pas au défilement).
+   En ne jouant que `transform`, le logo, les drapeaux et le burger sont
+   présents dès la première peinture : la barre est transparente du
+   premier affichage jusqu'à la fin de l'entrée. */
 @keyframes hm-hdr {
   from {
-    opacity: 0;
     transform: translateY(-16px);
   }
 }

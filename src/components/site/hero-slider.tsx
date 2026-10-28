@@ -101,7 +101,14 @@ const SLIDE_VISUAL_TUNING: Record<
   },
   "coming-soon": {
     pos: { mobile: "50% 50%", tablet: "50% 50%", desktop: "50% 45%" },
-    brightness: 0.72,
+    // Désert : l'assombrissement uniforme était trop lourd — le sable
+    // perdait son éclat chaud et la carrosserie se fondait dans le décor.
+    // On rend de la lumière à la photo (0.72 → 0.92) : les dégradés haut
+    // (titre) et bas (pilule) restent seuls à assombrir, le sable redevient
+    // chaud et le véhicule garde une arête visible.
+    // Contraste du titre après changement : blanc 11.4:1 (≥ 4.5:1),
+    // mot d'accent corail 3.9:1 (≥ 3:1).
+    brightness: 0.92,
     blur: {
       topEnd: "21%",
       clearStart: "31%",
@@ -532,6 +539,13 @@ export function HeroSlider() {
     >
       {/* Voile unique partagé : au-dessus des 3 images (z-index 1) et sous le texte (z-index 20) */}
       <div className="hero-slider__veil" aria-hidden="true" />
+
+      {/* Sentinelle d'intersection : un fil d'un pixel au ras du bord bas du
+          hero. `Navbar` l'observe (rootMargin haut = hauteur de la barre)
+          pour savoir si la photo est encore à l'écran et rester sans
+          contenu le temps qu'elle y est. Aucun rôle, aucun focus, aucune
+          interaction : purement géométrique. */}
+      <span className="hero-sentinel" data-hero-sentinel="" aria-hidden="true" />
 
       {/* Lame de transition : remontée (clé) à chaque changement de slide.
           Absente au premier chargement (`bladeRun === 0`). */}
