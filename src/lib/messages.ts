@@ -1214,7 +1214,7 @@ export const fr: Dictionary = {
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
-    slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
+    slide1Alt: "Range Rover Sport champagne sur une route de montagne au crépuscule",
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     reviews: {
       label: "Avis clients",
@@ -1236,7 +1236,7 @@ export const fr: Dictionary = {
       title1: "DÉCOUVREZ LE MAROC.",
       title2: "PRENEZ LA ROUTE.",
       location: "Rabat-Salé · Casablanca · Livraison aéroport",
-      alt: "SUV noir traversant les dunes dorées du Maroc dans un nuage de sable",
+      alt: "Range Rover noir vu du ciel, filant dans les dunes du désert marocain dans un nuage de sable",
     },
     airportSlide: {
       title1: "ATTERRISSEZ.",
@@ -2528,7 +2528,7 @@ export const ar: Dictionary = {
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
-    slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",
+    slide1Alt: "سيارة رينج روفر سبورت بلون شمبانيا على طريق جبلي عند الغسق",
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     reviews: {
       label: "تقييمات العملاء",
@@ -2550,7 +2550,7 @@ export const ar: Dictionary = {
       title1: "اكتشفوا المغرب.",
       title2: "انطلقوا في الطريق.",
       location: "الرباط-سلا · الدار البيضاء · توصيل إلى المطار",
-      alt: "سيارة دفع رباعي سوداء وسط الكثبان الرملية الذهبية في المغرب",
+      alt: "سيارة رينج روفر سوداء بمنظر علوي تنطلق وسط الكثبان الرملية في الصحراء المغربية وسط سحابة من الرمال",
     },
     airportSlide: {
       title1: "اهبط.",

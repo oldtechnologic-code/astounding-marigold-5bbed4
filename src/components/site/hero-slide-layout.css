@@ -211,10 +211,34 @@ html[data-hero-font="modern"] {
   filter: brightness(var(--bright, 0.74)) saturate(0.95) contrast(1.06);
   transition: none;
   will-change: auto;
+  /* Remontée verticale optionnelle par slide (ex. route de montagne),
+     sans toucher à la mise en page : translation pure, 0 par défaut. */
+  transform: translateY(var(--hero-img-shift-y, 0px));
 }
 
 .hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__img {
-  transform: scale(1.035);
+  transform: translateY(var(--hero-img-shift-y, 0px)) scale(1.035);
+}
+
+/* Slide 1 (mobile) : la voiture est basse dans le cadre, exactement à
+   l'emplacement de la pilule de recherche. On remonte la photo pour
+   dégager le bas du véhicule ; la bande révélée en bas est du bitume
+   quasi noir qui fusionne dans `--hero-bg` (voile dégradé compris).
+   Écrans hauts : -9 %, écrans courts (≤ 688 px de haut) : -14 %. */
+@media (max-width: 767px) {
+  .hero-slider
+    .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"]
+    .hero-slide__img {
+    --hero-img-shift-y: -9%;
+  }
+}
+
+@media (max-width: 767px) and (max-height: 43rem) {
+  .hero-slider
+    .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"]
+    .hero-slide__img {
+    --hero-img-shift-y: -14%;
+  }
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -327,6 +351,52 @@ html[data-hero-font="modern"] {
       hsl(var(--hero-bg) / 0.96) 91%,
       hsl(var(--hero-bg)) 100%
     );
+}
+
+/* ------------------------------------------------------------
+   VOILE DE TITRE RÉGLABLE PAR SLIDE (`.hero-slide__title-scrim`)
+   Couche plein média, ancrée en haut et fondue vers transparent
+   (~48 %). La force (alpha au pic) vient de la variable
+   `--hero-title-scrim` : 0 par défaut (ciel déjà sombre), 0.6 sur
+   la slide désert dont le sable clair occupe le haut. La teinte du
+   texte n'est jamais modifiée — c'est le fond qui s'assombrit.
+   Les pentes relatives sont fixes ; seule la variable change.
+   ------------------------------------------------------------ */
+.hero-slider .hero-slide.hero-slide--progressive {
+  --hero-title-scrim: 0;
+}
+
+/* Route de montagne : ciel déjà sombre — simple gradient de sécurité
+   très léger (pic 0.3), surtout utile pour la marge de contraste du mot
+   d'accent en rouge sur grand écran. */
+.hero-slider
+  .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"] {
+  --hero-title-scrim: 0.3;
+}
+
+/* Désert : le sable clair occupe le haut du cadre — voile plus marqué
+   (pic 0.6) pour garder le titre blanc et le mot d'accent lisibles,
+   sans jamais modifier la teinte du texte. */
+.hero-slider
+  .hero-slide.hero-slide--progressive[data-slide-id="coming-soon"] {
+  --hero-title-scrim: 0.6;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    hsl(20 23% 2.5% / var(--hero-title-scrim, 0)) 0%,
+    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.967)) 15%,
+    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.833)) 30%,
+    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.5)) 38%,
+    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.133)) 45%,
+    hsl(20 23% 2.5% / 0) 48%,
+    transparent 100%
+  );
 }
 
 /* ============================================================
@@ -1126,44 +1196,11 @@ html[data-hero-font="modern"] {
     );
   }
 
-  /* Slide « arrivée imminente » (désert clair) uniquement : seconde
-     couche sombre, très légère, qui s'ajoute au voile décoratif
-     ::before (même noir chaud). Sans elle, le mot italique en accent
-     texte (`--accent-text`) passe sous 4.5:1 sur le sable ; avec ce
-     pic d'opacité 0.28, le pire cas mesuré remonte à ~4.65:1. La teinte
-     du texte n'est pas modifiée — c'est le fond qui s'assombrit. Aucun
-     effet sur les autres slides, ni sur la géométrie ou les animations. */
-  .hero-slider .hero-slide.hero-slide--coming-soon .hero-slide__upper::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset-block-start: -1.5rem;
-    inset-block-end: -3.5rem;
-    inset-inline-start: 50%;
-    inline-size: 100vw;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background-image: linear-gradient(
-      to bottom,
-      hsl(20 23% 2.5% / 0),
-      hsl(20 23% 2.5% / 0.16) 60%,
-      hsl(20 23% 2.5% / 0.28) 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0% / 0),
-      hsl(0 0% 0%) 12%,
-      hsl(0 0% 0%) 88%,
-      hsl(0 0% 0% / 0)
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0% / 0),
-      hsl(0 0% 0%) 12%,
-      hsl(0 0% 0%) 88%,
-      hsl(0 0% 0% / 0)
-    );
-  }
+  /* La protection de titre de la slide désert est désormais assurée de
+     façon plein média et réglable par `.hero-slide__title-scrim`
+     (variable `--hero-title-scrim`), pour mobile ET ordinateur. L'ancien
+     voile descendant `::after`, inadapté au sable clair situé en haut,
+     est supprimé. */
 
   /* Écrans courts (≤ 720 px) : le bloc inférieur (ligne de lieu,
      pastilles, carte de réservation, indicateur « Découvrir ») doit
@@ -1197,62 +1234,5 @@ html[data-hero-font="modern"] {
     text-wrap: balance;
     color: hsl(40 40% 94.1%);
     text-shadow: 0 2px 18px hsl(var(--neutral-0) / 0.4);
-  }
-}
-
-/* DESKTOP (≥ 768 px) — slide « arrivée imminente » seule (désert clair).
-   Voile dégradé sombre derrière le titre : sans lui, le mot italique en
-   `--accent-text` descend sous 4.5:1 sur le sable. Noir chaud identique
-   au voile mobile, pic d'opacité 0.60 avec fondus haut/bas ; pire cas
-   mesuré ≈ 4.6:1. C'est bien le fond qui s'assombrit, jamais la teinte
-   du texte. La position relative (sans décalage) et le z-index du contenu
-   ne changent aucune géométrie ; le reste du hero et les autres slides ne
-   sont pas affectés. */
-@media (min-width: 768px) {
-  .hero-slider .hero-slide.hero-slide--coming-soon .hero-slide__upper {
-    position: relative;
-  }
-
-  .hero-slider
-    .hero-slide.hero-slide--coming-soon
-    .hero-slide__upper
-    > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  .hero-slider
-    .hero-slide.hero-slide--coming-soon
-    .hero-slide__upper::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset-block-start: -2rem;
-    inset-block-end: -2rem;
-    inset-inline-start: 50%;
-    inline-size: 100vw;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background-image: linear-gradient(
-      to bottom,
-      hsl(20 23% 2.5% / 0),
-      hsl(20 23% 2.5% / 0.32) 45%,
-      hsl(20 23% 2.5% / 0.6) 78%,
-      hsl(20 23% 2.5% / 0.6) 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0% / 0),
-      hsl(0 0% 0%) 10%,
-      hsl(0 0% 0%) 90%,
-      hsl(0 0% 0% / 0)
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0% / 0),
-      hsl(0 0% 0%) 10%,
-      hsl(0 0% 0%) 90%,
-      hsl(0 0% 0% / 0)
-    );
   }
 }

@@ -64,7 +64,7 @@ export const en: Dictionary = {
       noCard: "No credit card", whatsappLabel: "Write on WhatsApp",
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
-    slide1Alt: "Red Genesis SUV on a desert mountain road",
+    slide1Alt: "Champagne Range Rover Sport on a mountain road at dusk",
     slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
     reviews: {
       label: "Customer reviews",
@@ -86,7 +86,7 @@ export const en: Dictionary = {
       title1: "DISCOVER MOROCCO.",
       title2: "HIT THE ROAD.",
       location: "Rabat-Salé · Casablanca · Airport delivery",
-      alt: "Black SUV driving through golden Moroccan sand dunes",
+      alt: "Black Range Rover in an aerial view, speeding through Moroccan desert dunes in a cloud of sand",
     },
     airportSlide: {
       title1: "LAND.",
