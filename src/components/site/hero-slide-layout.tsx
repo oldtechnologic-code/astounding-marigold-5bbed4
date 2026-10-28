@@ -424,6 +424,7 @@ export function HeroSlideLayout({
               : null}
           </span>
           <span className="hero-slide__blur" aria-hidden="true" />
+          <span className="hero-slide__title-scrim" aria-hidden="true" />
           <span className="hero-slide__tone" aria-hidden="true" />
         </div>
       ) : null}

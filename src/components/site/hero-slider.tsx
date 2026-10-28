@@ -65,7 +65,10 @@ const SLIDE_VISUAL_TUNING: Record<
   }
 > = {
   "suv-rouge": {
-    pos: { mobile: "50% 55%", tablet: "50% 54%", desktop: "53% 54%" },
+    // La voiture est centrée dans le cadre ; en mobile la remontée verticale
+    // est portée par `--hero-img-shift-y` (transform), pas par object-position
+    // (le cover affiche toute la hauteur, donc l'axe Y n'a pas de marge).
+    pos: { mobile: "50% 50%", tablet: "50% 50%", desktop: "50% 60%" },
     brightness: 0.76,
     blur: {
       topEnd: "21%",
@@ -97,7 +100,7 @@ const SLIDE_VISUAL_TUNING: Record<
     },
   },
   "coming-soon": {
-    pos: { mobile: "50% 51%", tablet: "50% 51%", desktop: "50% 49%" },
+    pos: { mobile: "50% 50%", tablet: "50% 50%", desktop: "50% 45%" },
     brightness: 0.72,
     blur: {
       topEnd: "21%",
@@ -118,23 +121,17 @@ const SLIDE_VISUAL_TUNING: Record<
 const SWIPE_THRESHOLD_RATIO = 0.12;
 
 const HERO1_KEY = "suv-rouge";
-const HERO1_DESKTOP_MEDIA =
-  "(min-width: 960px), (min-width: 640px) and (orientation: landscape)";
 const HERO1_MOBILE_MEDIA =
   "(max-width: 639px), (max-width: 959px) and (orientation: portrait)";
-const HERO1_MOBILE_SRC = "/images/hero-mobile-genesis.webp";
-const HERO1_SRCSET = [
-  "/images/hero-1-640.webp 640w",
-  "/images/hero-1-828.webp 828w",
-  "/images/hero-1-1080.webp 1080w",
-  "/images/hero-1-1440.webp 1440w",
-  "/images/hero-1-1920.webp 1920w",
-  "/images/hero-1-2560.webp 2560w",
-].join(", ");
+// Slide 1 — Range Rover Sport champagne sur route de montagne (736×1226, WebP).
+const HERO1_MOBILE_SRC = "/hero/hero-range-rover-road.webp";
+const HERO1_WIDTH = 736;
+const HERO1_HEIGHT = 1226;
 
 const AIRPORT_IMAGE_SRC = "/travel-airport-rabat-sale.jpg";
-const HERO3_MOBILE_SRC = "/hero/slide-3-mobile-736.webp";
-const HERO3_MOBILE_SRCSET = "/hero/slide-3-mobile-736.webp 736w";
+// Slide 3 — Range Rover noir vu du ciel dans le désert (736×1308, WebP).
+const HERO3_MOBILE_SRC = "/hero/hero-range-rover-desert.webp";
+const HERO3_MOBILE_SRCSET = "/hero/hero-range-rover-desert.webp 736w";
 
 const SLIDE_KEYS = [HERO1_KEY, "aeroport", "coming-soon"] as const;
 const SLIDE_COUNT = SLIDE_KEYS.length;
@@ -319,16 +316,12 @@ function useHeroChoreography(
 }
 
 function useHero1Preload() {
+  // LCP de la page d'accueil : la photo de la slide 1 est prioritaire.
+  // Un seul fichier WebP couvre mobile et ordinateur (cadrage cover,
+  // dimensions explicites sur l'<img>, donc sans décalage de mise en page).
   preload(HERO1_MOBILE_SRC, {
     as: "image",
-    media: HERO1_MOBILE_MEDIA,
-    fetchPriority: "high",
-  });
-  preload("/images/hero-1-1080.webp", {
-    as: "image",
-    imageSrcSet: HERO1_SRCSET,
     imageSizes: "100vw",
-    media: HERO1_DESKTOP_MEDIA,
     fetchPriority: "high",
   });
 }
@@ -550,7 +543,7 @@ export function HeroSlider() {
         />
       ) : null}
 
-      {/* Slide 1 — SUV rouge (H1 + priorité LCP) */}
+      {/* Slide 1 — Range Rover Sport sur route de montagne (H1 + priorité LCP) */}
       <HeroSlideLayout
         slideKey="suv-rouge"
         active={firstSlide}
@@ -561,16 +554,8 @@ export function HeroSlider() {
         run={runs[0]}
         image={{
           src: HERO1_MOBILE_SRC,
-          width: 720,
-          height: 1280,
-          mobileSrcSet: HERO1_MOBILE_SRC,
-          mobileMedia: HERO1_MOBILE_MEDIA,
-          mobileWidth: 720,
-          mobileHeight: 1280,
-          desktopSrcSet: HERO1_SRCSET,
-          desktopMedia: HERO1_DESKTOP_MEDIA,
-          desktopWidth: 1360,
-          desktopHeight: 768,
+          width: HERO1_WIDTH,
+          height: HERO1_HEIGHT,
           sizes: "100vw",
         }}
         imageAlt={t.hero.slide1Alt}
@@ -617,7 +602,7 @@ export function HeroSlider() {
         indicators={indicators}
       />
 
-      {/* Slide 3 — SUV noir désert */}
+      {/* Slide 3 — Range Rover noir vu du ciel dans le désert */}
       <HeroSlideLayout
         slideKey="coming-soon"
         active={referenceSlide}
