@@ -524,7 +524,83 @@
 }
 
 /* ------------------------------------------------------------
-   4. MOUVEMENT RÉDUIT — AUCUNE TRANSITION NI ANIMATION
+   4. FLÈCHE DIAGONALE DU BOUTON DE RECHERCHE
+   ------------------------------------------------------------
+   Deux copies de la même flèche dans une fenêtre de 24 px :
+   au repos la première est en place, la seconde attend en bas à
+   gauche ; à l'appui / au survol / au focus, la première sort vers le
+   haut à droite pendant que la seconde glisse en place (300 ms,
+   ease-out). En RTL le bloc est miroiré (`scaleX(-1)`) : la flèche
+   pointe en haut à gauche et les deux trajectoires s'inversent
+   d'elles-mêmes, sans règle supplémentaire.
+   ------------------------------------------------------------ */
+
+.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow {
+  position: relative;
+  display: block;
+  inline-size: 24px;
+  block-size: 24px;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transition:
+    translate 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Copie au repos — sort par le haut à droite. */
+.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy--in {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* Copie de remplacement — entre par le bas à gauche. */
+.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy--out {
+  translate: -105% 105%;
+  opacity: 0;
+}
+
+.hbb-mobile:hover .hbb-mobile__cta-disc .hbb-arrow__copy--in,
+.hbb-mobile:focus-visible .hbb-mobile__cta-disc .hbb-arrow__copy--in,
+.hbb-mobile:active .hbb-mobile__cta-disc .hbb-arrow__copy--in {
+  translate: 105% -105%;
+  opacity: 0;
+}
+
+.hbb-mobile:hover .hbb-mobile__cta-disc .hbb-arrow__copy--out,
+.hbb-mobile:focus-visible .hbb-mobile__cta-disc .hbb-arrow__copy--out,
+.hbb-mobile:active .hbb-mobile__cta-disc .hbb-arrow__copy--out {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* Taille et épaisseur de la référence : 24 px dans un disque de 52 px,
+   trait de 2 px dans un `viewBox` de 24 (soit 2 px rendus).
+   `--hbb-arrow-stroke` permet d'ajuster au pixel sans toucher au TSX. */
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__svg {
+  inline-size: 24px;
+  block-size: 24px;
+  stroke-width: var(--hbb-arrow-stroke, 2);
+}
+
+/* RTL : miroir horizontal — la flèche pointe en haut à GAUCHE, comme le
+   sens de lecture. Le miroir porte sur le conteneur : les glissements
+   sont donc inversés aussi (sortie haut gauche, entrée bas droite). */
+[dir="rtl"] .hbb-mobile .hbb-mobile__cta-disc .hbb-arrow {
+  transform: scaleX(-1);
+}
+
+/* Le disque garde son propre anneau de focus (blanc 2 px, décalé de 2 px) :
+   voir `.hbb-mobile:focus-visible` dans hero-slide-layout.css. */
+
+/* ------------------------------------------------------------
+   5. MOUVEMENT RÉDUIT — AUCUNE TRANSITION NI ANIMATION
    ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -534,6 +610,12 @@
   .hbb-sheet,
   .hbb-sheet__close {
     transition: none !important;
+  }
+
+  /* Flèche diagonale : le glissement est supprimé, l'échange est
+     instantané (aucun déplacement, aucune apparition progressive). */
+  .hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy {
+    transition: none;
   }
 
   .hbb-popover {

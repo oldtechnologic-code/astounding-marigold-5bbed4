@@ -11,7 +11,6 @@ import {
 import { createPortal } from "react-dom";
 import {
   AlertCircle,
-  ArrowRight,
   ArrowUpDown,
   Info,
   MapPin,
@@ -42,6 +41,64 @@ function prefersReducedMotion(): boolean {
   return (
     typeof window !== "undefined" &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
+}
+
+/**
+ * FLÈCHE DIAGONALE — référence « Learn more » de la maquette.
+ *
+ * Une hampe fine (7,17 → 17,7) et une tête à angle DROIT en haut à
+ * droite : le second segment (8,7 → 17,7 → 17,16) referme l'équerre.
+ * `stroke-linecap: butt` et `stroke-linejoin: miter` : la pointe reste
+ * sèche, sans arrondi — c'est ce qui distingue cette flèche de
+ * `ArrowRight`.
+ *
+ * `aria-hidden` : le sens de l'action est porté par le libellé traduit du
+ * bouton, l'icône est purement décorative.
+ *
+ * Réglages (taille, épaisseur de trait) : voir `.hbb-arrow__svg` dans
+ * `hero-booking-bar.css` (`--hbb-arrow-stroke`).
+ */
+function DiagonalArrow() {
+  return (
+    <svg
+      className="hbb-arrow__svg"
+      viewBox="0 0 24 24"
+      width="24"
+      height="24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="butt"
+      strokeLinejoin="miter"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Hampe diagonale + tête en équerre (haut droite). */}
+      <path d="M7 17L17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
+/**
+ * Deux copies de la flèche dans une fenêtre de 24 px : au repos, la
+ * première est en place ; à l'appui / au survol / au focus, elle sort
+ * vers le haut à droite (300 ms, ease-out) pendant que la seconde entre
+ * par le bas à gauche. Mouvement neutralisé sous
+ * `prefers-reduced-motion` (échange instantané, voir la feuille de style).
+ * En RTL, le bloc est miroiré (`scaleX(-1)`) : la flèche pointe en haut à
+ * gauche et le glissement s'inverse.
+ */
+function DiagonalArrowSwap() {
+  return (
+    <span className="hbb-arrow" aria-hidden="true">
+      <span className="hbb-arrow__copy hbb-arrow__copy--in">
+        <DiagonalArrow />
+      </span>
+      <span className="hbb-arrow__copy hbb-arrow__copy--out">
+        <DiagonalArrow />
+      </span>
+    </span>
   );
 }
 
@@ -118,7 +175,7 @@ export function HeroMobileCompactBar({
         className="hbb-mobile__cta-disc hero-slide__cta-disc"
         aria-hidden="true"
       >
-        <ArrowRight className="rtl-flip" size={18} strokeWidth={2.3} />
+        <DiagonalArrowSwap />
       </span>
     </button>
   );

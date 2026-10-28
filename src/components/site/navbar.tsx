@@ -13,7 +13,7 @@ import { LangSwitcher } from "@/components/site/lang-switcher";
 import { fill } from "@/lib/messages";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
-import { useHeaderBottom } from "@/components/site/use-header-bottom";
+import { useHeaderBottom, HEADER_BOTTOM_EVENT } from "@/components/site/use-header-bottom";
 import type { Agency } from "@/lib/types";
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
@@ -55,6 +55,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [compact, setCompact] = useState(false);
+  /**
+   * « Le hero est encore à l'écran » — SEUL interrupteur du contenu de la
+   * barre (fond, liseré, flou). Valeur rendue côté serveur : `true` sur
+   * l'accueil, `false` ailleurs. Aucune pilule opaque au premier affichage,
+   * donc aucun clignotement à l'hydratation.
+   */
+  const [heroInView, setHeroInView] = useState(pathname === "/");
   /** Origine du déploiement circulaire (centre du burger, en coordonnées de fenêtre). */
   const [menuOrigin, setMenuOrigin] = useState({ x: 0, y: 0 });
   /** Le reflet de carrosserie n'est joué qu'une fois par visite. */
@@ -122,6 +129,83 @@ export function Navbar({ agency }: { agency?: Agency }) {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
+
+  // ÉTAT « AU-DESSUS DU HERO » — un IntersectionObserver sur la sentinelle
+  // posée en bas du hero (`[data-hero-sentinel]`, voir `hero-slider.tsx`),
+  // jamais un seuil de défilement : tant que la photo est à l'écran, la
+  // barre n'a aucun contenu ; elle ne reprend sa pilule de verre qu'au
+  // moment où le bord bas du hero passe sous la barre.
+  //
+  // La marge haute du observateur vaut la hauteur occupée par la barre
+  // (`--header-bottom` / `getBoundingClientRect().bottom`) : la sentinelle
+  // « sort » donc exactement quand le hero quitte la barre, pas quand il
+  // quitte le haut de la fenêtre.
+  useEffect(() => {
+    if (pathname !== "/") {
+      setHeroInView(false);
+      return;
+    }
+    if (typeof IntersectionObserver === "undefined") {
+      setHeroInView(false);
+      return;
+    }
+
+    let observer: IntersectionObserver | null = null;
+    let frame = 0;
+    let tries = 0;
+    let cancelled = false;
+
+    const teardown = () => {
+      observer?.disconnect();
+      observer = null;
+    };
+
+    const connect = () => {
+      if (cancelled) return;
+      frame = 0;
+      const sentinel = document.querySelector<HTMLElement>("[data-hero-sentinel]");
+      // Le hero n'est pas encore monté (navigation client) : on repasse à
+      // la frame suivante, avec une garde anti-boucle.
+      if (!sentinel) {
+        if (tries++ > 30) {
+          setHeroInView(false);
+          return;
+        }
+        frame = window.requestAnimationFrame(connect);
+        return;
+      }
+      teardown();
+      tries = 0;
+      const margin = Math.max(
+        0,
+        Math.round(headerRef.current?.getBoundingClientRect().bottom ?? 0),
+      );
+      observer = new IntersectionObserver(
+        ([entry]) => setHeroInView(entry?.isIntersecting === true),
+        { rootMargin: `-${margin}px 0px 0px 0px`, threshold: 0 },
+      );
+      observer.observe(sentinel);
+    };
+
+    const reconnect = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        connect();
+      });
+    };
+
+    connect();
+    window.addEventListener("resize", reconnect);
+    window.addEventListener(HEADER_BOTTOM_EVENT, reconnect);
+    return () => {
+      cancelled = true;
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("resize", reconnect);
+      window.removeEventListener(HEADER_BOTTOM_EVENT, reconnect);
+      teardown();
+    };
+  }, [pathname]);
 
   // Le reflet de carrosserie part une seule fois : au chargement si la
   // page s'ouvre déjà défilée, sinon à la première apparition de la
@@ -324,18 +408,20 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const forceSolid =
     pathname.startsWith("/reservation/confirme") || pathname.startsWith("/signature");
 
-  const solid = scrolled || open || forceSolid;
-
-  // Seul l'accueil pose l'en-tête sur une photo plein écran. Ailleurs, la
-  // barre mobile est sombre d'emblée (aucune icône blanche sur fond clair).
-  const overHero = pathname === "/";
+  // Seul l'accueil pose l'en-tête sur une photo plein écran, et seulement
+  // tant que cette photo est à l'écran. Ailleurs (ou une fois le hero
+  // dépassé), la barre mobile est sombre d'emblée (aucune icône blanche
+  // sur fond clair). Le menu ouvert garde lui aussi sa pilule : le
+  // panneau plein écran a son propre fond, la barre reste lisible par-dessus.
+  const overHero = pathname === "/" && heroInView;
+  const solid = !overHero || open || forceSolid;
 
   return (
     <>
     <header
       ref={headerRef}
       className={cn("arc-header fixed inset-x-0 top-0 z-50 pt-safe", scrolled && "is-scrolled")}
-      data-bar={solid || !overHero ? "dark" : "clear"}
+      data-bar={solid ? "dark" : "clear"}
       data-menu-visible={menuVisible ? "true" : undefined}
       data-shine={shine ? "true" : undefined}
       /* Au premier écran, la barre offre au logo toute sa place. Dès que
