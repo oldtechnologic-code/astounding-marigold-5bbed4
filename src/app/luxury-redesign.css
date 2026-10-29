@@ -1,0 +1,434 @@
+/*
+ * Ahmed Red Cars — presentation layer
+ *
+ * Editorial typography, quieter surfaces and considered interaction states.
+ * This sheet deliberately does not alter the data, controls or flow of any
+ * journey. Existing components remain the source of truth for their content.
+ */
+:root {
+  --arc-editorial: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  --arc-editorial-ar: var(--font-amiri), "Times New Roman", serif;
+  --arc-ink: #111213;
+  --arc-paper: #f7f6f3;
+  --arc-line: #deddd9;
+  --arc-motion: 220ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* A warmer neutral, while retaining the existing surface and contrast system. */
+:root,
+[data-warm="neutral"] {
+  --surface-warm: 40 17% 96%;
+  --surface-warm-border: 40 8% 88%;
+}
+
+/* The existing demo warning must remain visible, not behind the fixed header. */
+[role="alert"][aria-label="Mode démonstration"] {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  min-block-size: 36px;
+  flex: none;
+}
+[role="alert"][aria-label="Mode démonstration"] > p { padding-block: 0; }
+body:has([role="alert"][aria-label="Mode démonstration"]) .arc-header {
+  inset-block-start: 36px;
+}
+
+/* The desktop lockup must reserve its real width; links never sit on the logo. */
+@media (min-width: 1024px) {
+  .arc-header__bar {
+    max-width: 100%;
+    padding-inline: clamp(24px, 2.8vw, 56px);
+    gap: clamp(8px, 1vw, 20px);
+  }
+  .arc-header__bar > .arc-lockup { flex: 0 0 auto; }
+  .arc-header__bar > nav {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    justify-content: center;
+    gap: 0;
+  }
+  .arc-header__bar > nav a {
+    padding-inline: clamp(5px, .6vw, 10px);
+    font-size: clamp(11.5px, .9vw, 13px);
+    white-space: nowrap;
+  }
+  .arc-header__bar > div.hidden { flex: 0 0 auto; gap: 8px; }
+  .arc-header__bar .lang-flags { gap: 0; }
+  .arc-header[data-bar="dark"] .arc-header__shell {
+    background-color: rgba(12, 13, 14, .96);
+    border-color: rgba(255, 255, 255, .1);
+  }
+}
+
+/* Shared display type: existing wording and hierarchy, with an editorial voice. */
+.arc-section-head__title,
+.page-band__inner h1,
+.airport-hero .airport-hero__title,
+.ch-hero .ch-title {
+  font-family: var(--arc-editorial);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.arc-section-head__title {
+  font-size: clamp(2.25rem, 4.3vw, 4.25rem);
+  line-height: 1.06;
+}
+.page-band__inner h1 {
+  font-size: clamp(2.55rem, 4.6vw, 4.5rem);
+  line-height: 1.04;
+}
+[dir="rtl"] .arc-section-head__title,
+[dir="rtl"] .page-band__inner h1,
+[dir="rtl"] .airport-hero .airport-hero__title,
+[dir="rtl"] .ch-hero .ch-title {
+  font-family: var(--arc-editorial-ar);
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.page-band__inner { padding-block-end: clamp(2rem, 4vw, 3.75rem); }
+@media (max-width: 639px) {
+  .page-band__inner h1 { font-size: clamp(2.15rem, 8vw, 2.55rem); }
+}
+@media (max-width: 767px) {
+  /* Let the airport hero grow with translated copy instead of clipping its
+     eyebrow and title beneath the fixed mobile navigation on short screens. */
+  .airport-page .airport-hero:not(.airport-hero--slide) {
+    aspect-ratio: auto;
+    min-block-size: max(32rem, 70svh);
+  }
+}
+@media (min-width: 1024px) {
+  .page-band__inner { padding-block-start: calc(var(--header-h) + 2.75rem); }
+  .page-band--compact .page-band__inner {
+    padding-block-start: calc(var(--header-h) + 2.5rem);
+    padding-block-end: 3rem;
+  }
+}
+
+/* Keep one readable set of controls during a slide change. The original
+   carousel still manages timing and navigation; only its visual choreography
+   is pared back to the existing photo crossfade. */
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"][data-active="false"] .hero-slide__content {
+  visibility: hidden;
+  opacity: 0;
+  transition: none;
+}
+/* The outgoing photograph needs an opaque starting point for the existing
+   fade-out; the shared inactive-media rule otherwise starts it at zero. */
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"][data-active="false"] .hero-slide__media {
+  opacity: 1;
+}
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__phrase-inner, .hero-slide__accent, .hero-slide__cta, .hbb-mobile) {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__kb,
+.hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue__circle,
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__cta svg, .hbb-mobile__cta-disc),
+.hero-slider:not([data-scrolled="true"]) .hero-slide.hero-slide--progressive[data-state="active"] .hero-scroll-cue {
+  animation: none !important;
+}
+.hero-slider .hero-slide.hero-slide--progressive[data-state][data-active] :is(.hero-slide__glint, .hero-slide__flare, .hero-slide__dust),
+.hero-slider__blade,
+.hero-slider .hero-slide.hero-slide--progressive[data-state] .hero-slide__accent::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-state] .hero-slide__content,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state] .hero-slide__media {
+    transition: none !important;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media {
+    visibility: visible;
+    opacity: 1;
+    animation: none !important;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"][data-active="false"] .hero-slide__media {
+    visibility: hidden;
+    opacity: 0;
+    animation: none !important;
+  }
+}
+
+/* Hero: one composed scene on desktop, with the original photograph, copy,
+   carousel controls and booking actions intact. The vehicle has its own
+   generous visual field rather than being cropped across the full viewport. */
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__media {
+    inset-inline-start: 38%;
+  }
+  .hero-slider > .hero-slider__veil[aria-hidden="true"],
+  .hero-slider[data-active-slide] > .hero-slider__veil[aria-hidden="true"] {
+    background:
+      linear-gradient(90deg, #0b0c0d 0%, #0b0c0d 27%, rgba(11,12,13,.78) 39%, rgba(11,12,13,.06) 68%),
+      linear-gradient(0deg, rgba(11,12,13,.7), transparent 30%, rgba(11,12,13,.18) 80%, rgba(11,12,13,.55));
+  }
+  [dir="rtl"] .hero-slider > .hero-slider__veil[aria-hidden="true"],
+  [dir="rtl"] .hero-slider[data-active-slide] > .hero-slider__veil[aria-hidden="true"] {
+    background:
+      linear-gradient(270deg, #0b0c0d 0%, #0b0c0d 27%, rgba(11,12,13,.78) 39%, rgba(11,12,13,.06) 68%),
+      linear-gradient(0deg, rgba(11,12,13,.7), transparent 30%, rgba(11,12,13,.18) 80%, rgba(11,12,13,.55));
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__content,
+  .hero-slider:has(+ .hbb-section) .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__content {
+    align-items: flex-start;
+    justify-content: center;
+    padding-block: calc(var(--header-h) + 2rem) 8rem;
+    text-align: start;
+  }
+  html[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__content {
+    direction: rtl;
+    align-items: flex-start;
+    text-align: start;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__content > .hero-slide__upper,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__content > .hero-slide__lower {
+    align-items: flex-start;
+    inline-size: min(100%, 34rem);
+    max-inline-size: min(100%, 34rem);
+    margin-inline: 0;
+    text-align: start;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__upper { margin-block-start: 0; }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__upper::before {
+    content: "";
+    display: block;
+    inline-size: 2.5rem;
+    block-size: 2px;
+    margin-block-end: 1.3rem;
+    background: var(--brand-fill);
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"] .hero-slide__img {
+    filter: brightness(.92) contrast(1.02) saturate(1);
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__title,
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__title {
+    max-inline-size: 34rem;
+    font-size: calc(clamp(3.1rem, 4.1vw, 4.2rem) * var(--hero-slide-title-scale, 1));
+    line-height: 1.04;
+    text-align: start;
+  }
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__title {
+    max-inline-size: 14ch;
+    line-height: 1.2;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__car-zone { display: none; }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__lower {
+    margin-block-start: 2rem;
+    justify-content: flex-start;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__actions {
+    order: 1;
+    align-items: flex-start;
+    inline-size: min(100%, 24rem);
+    max-inline-size: 24rem;
+    margin: 0;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__facts {
+    order: 2;
+    align-self: flex-start;
+    justify-content: flex-start;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    text-align: start;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__lower > .hero-pills {
+    order: 3;
+    align-self: flex-start;
+    justify-content: flex-start;
+    margin: 1.75rem 0 0;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-scroll-cue {
+    order: 4;
+    align-self: flex-start;
+    flex-direction: row;
+    gap: .65rem;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__cta,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hbb-mobile {
+    max-inline-size: 24rem;
+    margin-inline: 0;
+    border-radius: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+    margin-block-start: clamp(3.25rem, 9svh, 5rem);
+  }
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+    font-size: calc(clamp(1.9rem, 9vw, 2.45rem) * var(--hero-compact-title-scale, 1) * var(--hero-slide-title-scale, 1));
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__cta,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hbb-mobile { border-radius: 14px; }
+}
+@media (max-width: 767px) and (max-height: 45rem) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+    margin-block-start: clamp(2rem, 6svh, 3rem);
+  }
+}
+@media (max-width: 359px) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hbb-mobile__location {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    font-size: .875rem;
+    line-height: 1.1;
+  }
+}
+
+/* The fleet is a collection of photographs and real vehicle data, not a
+   decorative mockup. Keep the existing image frame and carousel geometry. */
+:is(.fleet-section, .airport-home) .arc-section-head {
+  align-items: flex-start;
+  text-align: start;
+}
+:is(.fleet-section, .airport-home) .arc-section-head__eyebrow { justify-content: flex-start; }
+:is(.fleet-section, .airport-home) .arc-section-head__eyebrow-text { text-align: start; }
+:is(.fleet-section, .airport-home) .arc-section-head__eyebrow .arc-section-head__rule:last-child { display: none; }
+:is(.fleet-section, .airport-home) .arc-section-head__title,
+:is(.fleet-section, .airport-home) .arc-section-head__desc {
+  margin-inline: 0;
+  text-align: start;
+}
+.fleet-rail-wrap { margin-block-start: 2.25rem; }
+.fleet-tile {
+  display: flex;
+  border: 1px solid var(--arc-line);
+  border-radius: 12px;
+  background: white;
+}
+.fleet-tile__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  aspect-ratio: auto;
+  background: white;
+  color: var(--arc-ink);
+}
+.fleet-tile__media {
+  position: relative;
+  inset: auto;
+  flex: none;
+  inline-size: 100%;
+}
+.fleet-tile__shade { display: none; }
+.fleet-tile__body {
+  position: relative;
+  inset: auto;
+  flex: 1;
+  justify-content: flex-start;
+  min-block-size: 12.5rem;
+  gap: 6px;
+  background: white;
+  color: var(--arc-ink);
+}
+.fleet-tile__cat { color: #686967; letter-spacing: .12em; }
+.fleet-tile__name {
+  color: var(--arc-ink);
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  line-height: 1.08;
+}
+.fleet-focus .fleet-tile__specs {
+  color: #5b5d5d;
+  white-space: normal;
+  overflow: visible;
+}
+.fleet-tile__foot { margin-block-start: auto; padding-block-start: 8px; }
+@media (max-width: 359px) {
+  .fleet-tile__foot { gap: 8px; }
+  .fleet-tile__price.fleet-price-tag .fleet-price-tag__amount { font-size: 1.25rem; }
+  .fleet-tile__price.fleet-price-tag .fleet-price-tag__per { font-size: .8125rem; }
+}
+.fleet-tile__price.fleet-card__price,
+.fleet-tile__price .fleet-card__amount,
+.fleet-tile__price.fleet-price-tag .fleet-price-tag__amount { color: var(--arc-ink); }
+.fleet-tile__price .fleet-card__per,
+.fleet-tile__price.fleet-price-tag .fleet-price-tag__per { color: #5b5d5d; }
+.fleet-tile__round {
+  border: 1px solid #d9d9d6;
+  background: white;
+  color: var(--arc-ink);
+}
+.fleet-focus .fleet-tile__link:focus-visible {
+  outline: 3px solid var(--brand-fill);
+  outline-offset: -4px;
+}
+.fleet-tile__img { transition: transform 400ms cubic-bezier(.22, 1, .36, 1); }
+@media (hover: hover) and (pointer: fine) {
+  .fleet-tile__link:hover { transform: none; }
+  .fleet-tile__link:hover .fleet-tile__img { transform: scale(1.015); }
+  .fleet-tile__link:hover .fleet-tile__round { background: var(--arc-ink); color: white; }
+}
+
+/* Use the wide-screen space for an editorial introduction alongside the
+   existing airport carousel. Mobile retains its single-column reading order. */
+@media (min-width: 1024px) {
+  .airport-home__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(3rem, 7vw, 7rem);
+  }
+  .home-airport .arc-section-head { margin-block-end: 0; }
+  .airport-home .arc-section-head__title { max-inline-size: 12ch; }
+  .airport-home__body { min-inline-size: 0; }
+}
+.airport-home .airport-card { border-radius: 14px; }
+
+/* Consistent light surfaces for fleet, details, booking and content pages. */
+.panel,
+.arc-step-panel,
+.fleet-card {
+  border-color: var(--arc-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.fleet-card__body { padding: 18px; }
+.fleet-card__media { background: #eeedea; }
+.fleet-card__status { background: rgba(255,255,255,.94); backdrop-filter: none; }
+.fleet-card__name { line-height: 1.15; }
+.fleet-card__foot { padding-block-start: 10px; border-block-start: 1px solid #ecebe8; }
+.fleet-tools__control,
+.fleet-view { border-color: var(--arc-line); }
+.arc-step-panel { background: #fff; }
+.panel :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(:disabled):not([aria-invalid="true"]):not(.border-danger) {
+  border-color: #d7d7d3;
+  border-radius: 9px;
+}
+.panel :is(input, textarea, select):focus-visible {
+  outline: 2px solid var(--brand-fill);
+  outline-offset: 2px;
+}
+
+/* Keep FAQ numbering, the contact action and photo-fallback text readable
+   against their surfaces, including dimmed decorative showroom panels. */
+.faq-q .faq-num,
+.faq-split .faq-num { color: #686967; }
+a[href^="https://wa.me/"].h-11 { background-color: #126d32; }
+.showroom__panel[aria-hidden="true"]:has(.showroom__media .bg-graphite) {
+  opacity: min(1, calc(var(--sr-op, 1) * 1.25));
+}
+.showroom__panel[aria-hidden="true"] .showroom__media .bg-graphite { background-color: #000; }
+.showroom__panel[aria-hidden="true"] .showroom__media .bg-graphite > .relative > span:not([aria-hidden="true"]) {
+  color: #fff;
+}
+
+/* Quieter footer and precise, lightweight feedback. */
+.arcf { background: #111213; border-block-start: 1px solid rgba(255,255,255,.12); }
+.arcf__title { color: rgba(255,255,255,.62); }
+.arcf__link { transition: color var(--arc-motion), opacity var(--arc-motion); }
+.arcf__link:hover { color: #fff; }
+@media (min-width: 1024px) { .arcf { padding-block-start: 72px; } }
+:where(a, button, summary):focus-visible { outline: 2px solid var(--brand-fill); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  .fleet-tile__img,
+  .arcf__link { transition: none; }
+  .fleet-tile__link:hover .fleet-tile__img { transform: none; }
+}

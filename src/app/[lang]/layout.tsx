@@ -58,6 +58,8 @@ import "../home-layout.css";
 // Typographie globale hors titres (Manrope + inherit formulaires/boutons)
 // et mise en page éditoriale centrée du Hero — chargé en dernier.
 import "@/components/site/hero-slide-layout.css";
+// Presentation-only refinements shared by the public experience.
+import "../luxury-redesign.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";

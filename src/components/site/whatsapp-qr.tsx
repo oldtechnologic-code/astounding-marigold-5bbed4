@@ -33,7 +33,7 @@ export function WhatsAppQr({
         className="inline-block rounded-xl bg-white p-2.5 shadow-soft ring-1 ring-black/5 transition-shadow duration-200 hover:shadow-lift"
         aria-label={t.contact.whatsappQr}
       >
-        <QRCodeSVG value={href} size={size} bgColor="hsl(var(--neutral-100))" fgColor="hsl(var(--neutral-9))" level="M" />
+        <QRCodeSVG value={href} size={size} bgColor="hsl(var(--neutral-100))" fgColor="hsl(var(--neutral-9))" level="M" aria-hidden="true" />
       </a>
       {showHint && (
         <p className="mt-2.5 max-w-[180px] text-xs leading-5 opacity-60">{t.contact.whatsappScan}</p>
