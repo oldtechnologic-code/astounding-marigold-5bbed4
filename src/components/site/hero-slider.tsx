@@ -65,10 +65,9 @@ const SLIDE_VISUAL_TUNING: Record<
   }
 > = {
   "suv-rouge": {
-    // La voiture est centrée dans le cadre ; en mobile la remontée verticale
-    // est portée par `--hero-img-shift-y` (transform), pas par object-position
-    // (le cover affiche toute la hauteur, donc l'axe Y n'a pas de marge).
-    pos: { mobile: "50% 50%", tablet: "50% 50%", desktop: "50% 60%" },
+    // Recadrage distinct du portrait mobile/tablette pour garder le capot,
+    // la calandre et les roues dans la fenêtre photo sans translation forcée.
+    pos: { mobile: "50% 70%", tablet: "50% 68%", desktop: "50% 60%" },
     brightness: 0.76,
     blur: {
       topEnd: "21%",
