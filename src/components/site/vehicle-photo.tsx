@@ -3,6 +3,7 @@
 import { useCallback, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
 import { VehicleImage } from "@/components/site/vehicle-card";
+import { useVehicleImageFallback } from "@/components/site/use-vehicle-image-fallback";
 import {
   buildFleetTileSizes,
   buildShowroomPanelSizes,
@@ -31,7 +32,6 @@ export function VehiclePhoto({
   variant = "tile",
   objectPosition,
 }: VehiclePhotoProps) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [measured, setMeasured] = useState<{
     src: string;
     dims: ImageDimensions;
@@ -39,12 +39,13 @@ export function VehiclePhoto({
 
   const isPanel = variant === "panel";
   const imageUrl = vehicle.imageUrl;
+  const { useOriginal, failed, onError: handleImageError } = useVehicleImageFallback(imageUrl);
   const hasValidUrl =
     !!imageUrl &&
     (imageUrl.startsWith("http") ||
       imageUrl.startsWith("/") ||
       imageUrl.startsWith("data:"));
-  const hasPhoto = hasValidUrl && failedSrc !== imageUrl;
+  const hasPhoto = hasValidUrl && !failed;
   const measuredDims =
     isPanel && measured && measured.src === imageUrl ? measured.dims : null;
   const photoMeta = resolveVehiclePhotoMeta(vehicle, measuredDims);
@@ -69,15 +70,12 @@ export function VehiclePhoto({
     [imageUrl, isPanel, photoMeta.height, photoMeta.width],
   );
 
-  const handleImageError = useCallback(() => {
-    if (imageUrl) setFailedSrc(imageUrl);
-  }, [imageUrl]);
-
   if (!isPanel) {
     return (
       <div className="fleet-tile__media">
         {hasPhoto ? (
           <Image
+            key={`${imageUrl}:${useOriginal ? "original" : "optimized"}`}
             src={photoSrc}
             alt={alt}
             fill
@@ -86,7 +84,7 @@ export function VehiclePhoto({
             priority={priority}
             loading={priority ? undefined : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            unoptimized={isDataUrl}
+            unoptimized={isDataUrl || useOriginal}
             className="fleet-tile__img"
             style={objectPosition ? { objectPosition } : undefined}
             onError={handleImageError}
@@ -113,6 +111,7 @@ export function VehiclePhoto({
     <div className="showroom__media">
       {hasPhoto ? (
         <Image
+          key={`${imageUrl}:${useOriginal ? "original" : "optimized"}`}
           src={photoSrc}
           alt={alt}
           fill
@@ -122,7 +121,7 @@ export function VehiclePhoto({
           loading={priority ? undefined : "lazy"}
           fetchPriority={priority ? "high" : undefined}
           draggable={false}
-          unoptimized={isDataUrl}
+          unoptimized={isDataUrl || useOriginal}
           className="showroom__img"
           onLoad={handleImageLoad}
           onError={handleImageError}
