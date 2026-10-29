@@ -1,0 +1,294 @@
+/*
+ * LIGNES DE FUITE — motion as a journey, not a loading screen.
+ * The existing copy, images and controls remain the source of truth. These
+ * tokens are also read by motion-sequences.ts and use-fleet-grid-motion.ts.
+ */
+:root {
+  --arc-motion-quick: 0.18s;
+  --arc-motion-interface: 0.42s;
+  --arc-motion-reveal: 0.72s;
+  --arc-motion-cinematic: 1.15s;
+  --arc-motion-stagger: 0.08s;
+  --arc-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --arc-motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --arc-motion-direction: 1;
+}
+[dir="rtl"] { --arc-motion-direction: -1; }
+
+/* Content starts visible, including when the animation chunk or hydration
+   never arrives. Only an observed, already-present element gets an entrance. */
+.reveal.reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
+/* The older chauffeur chapter had hidden-by-default text, links and imagery.
+   Give it the same fail-open baseline; its observer may still play the scene. */
+.ch-section[data-inview] :is(.ch-line__inner, .ch-step, .ch-step__node, .ch-actions, .ch-card, .ch-micro-teaser) {
+  opacity: 1;
+  transform: none;
+}
+.ch-section[data-inview] .ch-media__frame { clip-path: inset(0); }
+.ch-section[data-inview] .ch-media__img { transform: none; }
+.ch-section[data-inview] .ch-route::before { transform: scaleY(1); }
+
+/* An ink-red route through each numbered step; GSAP only changes this
+   decorative custom property, never the step's text or layout. */
+.frise__step::before {
+  background: var(--brand-fill);
+  opacity: 0.42;
+  transform: scaleY(var(--arc-route-progress, 1));
+  transform-origin: top center;
+}
+
+/* Responsive editorial scale, without splitting text into inaccessible
+   character spans or changing the translated words. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  letter-spacing: -0.035em;
+  font-optical-sizing: auto;
+}
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title { letter-spacing: 0; }
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__title {
+    font-size: calc(clamp(3.2rem, 4.3vw, 4.5rem) * var(--hero-slide-title-scale, 1));
+  }
+}
+/* The shared light-card price style must not turn the existing mobile
+   photo-overlay price dark against its image. No price value is changed. */
+.vdm-section .vdm-overlay__price.fleet-price-tag .fleet-price-tag__amount { color: #fff; }
+.vdm-section .vdm-overlay__price.fleet-price-tag .fleet-price-tag__per { color: rgba(255, 255, 255, 0.92); }
+
+/* A quieter, nonblocking continuation between public pages. */
+.route-progress {
+  background: var(--brand-fill);
+  transform-origin: left center;
+  animation: arc-motion-route-progress 0.7s var(--arc-motion-ease-in-out) both;
+}
+[dir="rtl"] .route-progress { transform-origin: right center; }
+.route-enter { animation: arc-motion-route-enter 0.38s var(--arc-motion-ease) both; }
+@keyframes arc-motion-route-progress {
+  0% { opacity: 1; transform: scaleX(0.03); }
+  75% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+@keyframes arc-motion-route-enter {
+  from { opacity: 0.94; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The controls retain their existing hit areas, handlers and focus rings. */
+:is(.btn-primary, .btn-secondary, .fleet-all-pill, .arc-option, .fleet-nav__arrow, .showroom__btn, .arc-menu__cta) {
+  transition-property: transform, color, background-color, border-color, box-shadow;
+  transition-duration: var(--arc-motion-quick);
+  transition-timing-function: var(--arc-motion-ease);
+}
+:is(.btn-primary, .btn-secondary, .fleet-all-pill, .arc-option, .fleet-nav__arrow, .showroom__btn, .arc-menu__cta):active:not(:disabled) {
+  transform: scale(0.98);
+}
+:where(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-fill);
+  outline-offset: 3px;
+}
+:is(input, select, textarea) {
+  transition: border-color var(--arc-motion-quick) ease, box-shadow var(--arc-motion-quick) ease;
+}
+.faq-q { transition: color var(--arc-motion-quick) ease; }
+.faq-q > span:last-child { transition: border-color var(--arc-motion-interface) var(--arc-motion-ease), background-color var(--arc-motion-interface) var(--arc-motion-ease); }
+.arc-acc__panel { transition-timing-function: var(--arc-motion-ease); }
+
+/* Real vehicle cards: the surface, photo and small directional cue answer as
+   one gesture. The image remains clipped by its existing media frame. */
+.fleet-tile__link,
+.fleet-card {
+  transition: transform var(--arc-motion-interface) var(--arc-motion-ease),
+    border-color var(--arc-motion-interface) ease,
+    box-shadow var(--arc-motion-interface) var(--arc-motion-ease);
+}
+.fleet-tile__img,
+.fleet-card__img {
+  transition: transform 0.8s var(--arc-motion-ease);
+}
+.fleet-tile__name,
+.fleet-card__name,
+.fleet-tile__round,
+.fleet-tile__round svg {
+  transition: transform var(--arc-motion-interface) var(--arc-motion-ease),
+    background-color var(--arc-motion-interface) ease,
+    color var(--arc-motion-interface) ease,
+    border-color var(--arc-motion-interface) ease;
+}
+.fleet-tile__link:focus-visible .fleet-tile__img,
+.fleet-card:focus-within .fleet-card__img { transform: scale(1.045); }
+.fleet-tile__link:focus-visible .fleet-tile__name,
+.fleet-card:focus-within .fleet-card__name { transform: translateX(calc(3px * var(--arc-motion-direction))); }
+.fleet-tile__link:focus-visible .fleet-tile__round {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+  color: white;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-tile__link:hover { transform: translateY(-3px); box-shadow: 0 12px 28px -22px rgba(0, 0, 0, 0.42); }
+  .fleet-tile__link:hover .fleet-tile__img,
+  .fleet-card:hover .fleet-card__img { transform: scale(1.045); }
+  .fleet-tile__link:hover .fleet-tile__name,
+  .fleet-card:hover .fleet-card__name { transform: translateX(calc(3px * var(--arc-motion-direction))); }
+  .fleet-tile__link:hover .fleet-tile__round {
+    background: var(--brand-fill);
+    border-color: var(--brand-fill);
+    color: white;
+  }
+  .fleet-tile__link:hover .fleet-tile__round svg { transform: translateX(calc(3px * var(--arc-motion-direction))); }
+  :is(.btn-primary, .btn-secondary, .fleet-all-pill):hover:not(:disabled) { transform: translateY(-2px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* One bounded entrance per observed element; the floor stays readable and
+     filter results never wait for a long stagger. */
+  .reveal.reveal[data-visible="true"] {
+    animation: arc-motion-arrive var(--arc-motion-reveal) var(--arc-motion-ease) min(var(--d, 0ms), 300ms) both;
+  }
+  .reveal.reveal--card[data-visible="true"] { animation-name: arc-motion-card; }
+  .reveal.reveal--line[data-visible="true"] { animation-name: arc-motion-line; }
+  .reveal:focus-within { animation: none !important; }
+
+  /* HERO: the photograph opens like a travelling frame, the existing two
+     phrases rise through their own masks, then the action and facts settle.
+     The carousel's existing keyed slides replay it without changing state. */
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media {
+    animation: arc-motion-hero-frame var(--arc-motion-cinematic) var(--arc-motion-ease) both;
+  }
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media {
+    animation-name: arc-motion-hero-frame-rtl;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__kb {
+    animation: arc-motion-hero-optic 1.45s var(--arc-motion-ease) both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__phrase-inner {
+    animation: arc-motion-hero-line 0.9s var(--arc-motion-ease) 0.22s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
+    animation-delay: 0.08s;
+  }
+  /* The airport slide had a more specific historic drop animation. */
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"][data-slide-id="aeroport"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
+    animation: arc-motion-hero-line 0.9s var(--arc-motion-ease) 0.08s both;
+  }
+  /* Neutralise the old per-slide drop/jingle and nested CTA entrance: the
+     parent action is the single entrance and stays operable throughout. */
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__accent, .hero-slide__cta, .hbb-mobile) {
+    animation: none;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__actions {
+    animation: arc-motion-action 0.72s var(--arc-motion-ease) 0.32s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__facts {
+    animation: arc-motion-action 0.72s var(--arc-motion-ease) 0.43s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__upper::before {
+    transform-origin: left center;
+    animation: arc-motion-rule 0.8s var(--arc-motion-ease) 0.1s both;
+  }
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__upper::before { transform-origin: right center; }
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions:focus-within { animation: none; }
+
+  /* The chauffeur chapter keeps its masked title/photo, but the image is
+     never a blank panel and links enter from a readable state. */
+  .ch-section[data-inview="true"] .ch-line__inner {
+    animation: arc-motion-hero-line 0.85s var(--arc-motion-ease) both;
+  }
+  .ch-section[data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner { animation-delay: 0.12s; }
+  .ch-section[data-inview="true"] .ch-accent { animation: none; opacity: 1; transform: none; filter: none; }
+  .ch-section[data-inview="true"] .ch-media__frame {
+    animation: arc-motion-chapter-curtain var(--arc-motion-cinematic) var(--arc-motion-ease) both;
+  }
+  .ch-section[data-inview="true"] .ch-step {
+    animation: arc-motion-line var(--arc-motion-reveal) var(--arc-motion-ease) both;
+  }
+  .ch-section[data-inview="true"] .ch-step:nth-of-type(1) { animation-delay: 0.12s; }
+  .ch-section[data-inview="true"] .ch-step:nth-of-type(2) { animation-delay: 0.2s; }
+  .ch-section[data-inview="true"] .ch-step:nth-of-type(3) { animation-delay: 0.28s; }
+  .ch-section[data-inview="true"] .ch-actions { animation: arc-motion-action var(--arc-motion-reveal) var(--arc-motion-ease) 0.24s both; }
+  .ch-section :is(.ch-step, .ch-actions):focus-within { animation: none !important; }
+
+  /* Same visual vocabulary for the existing mobile menu and feedback. */
+  .arc-menu.is-open .arc-menu__link {
+    animation: arc-motion-menu 0.38s var(--arc-motion-ease) var(--d, 0ms) both;
+  }
+  :is([role="alert"], [role="status"]):not(.sr-only) { animation: arc-motion-feedback 0.32s var(--arc-motion-ease) both; }
+}
+
+@keyframes arc-motion-hero-frame {
+  from { clip-path: polygon(0 0, 72% 0, 83% 100%, 0 100%); opacity: 0.5; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes arc-motion-hero-frame-rtl {
+  from { clip-path: polygon(28% 0, 100% 0, 100% 100%, 17% 100%); opacity: 0.5; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes arc-motion-chapter-curtain {
+  from { clip-path: inset(0 0 28% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes arc-motion-hero-optic {
+  from { transform: scale(1.085); }
+  to { transform: scale(1); }
+}
+@keyframes arc-motion-hero-line {
+  from { transform: translateY(105%); }
+  to { transform: translateY(0); }
+}
+@keyframes arc-motion-rule {
+  from { transform: scaleX(0.1); }
+  to { transform: scaleX(1); }
+}
+@keyframes arc-motion-action {
+  from { opacity: 0.82; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes arc-motion-arrive {
+  from { opacity: 0.88; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes arc-motion-card {
+  from { opacity: 0.86; transform: translateY(22px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes arc-motion-line {
+  from { opacity: 0.88; transform: translateX(calc(-14px * var(--arc-motion-direction))); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes arc-motion-menu {
+  from { opacity: 0.78; transform: translateX(calc(12px * var(--arc-motion-direction))); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes arc-motion-feedback {
+  from { opacity: 0.88; transform: translateY(5px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* No choreography, parallax, moving card, or delayed controls when requested.
+   Styles are explicit in addition to the site's existing global safeguard. */
+@media (prefers-reduced-motion: reduce) {
+  .route-progress, .route-enter,
+  .reveal.reveal[data-visible],
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__media, .hero-slide__kb, .hero-slide__phrase-inner, .hero-slide__accent, .hero-slide__actions, .hero-slide__cta, .hbb-mobile, .hero-slide__facts),
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__upper::before,
+  .ch-section[data-inview] :is(.ch-line__inner, .ch-accent, .ch-step, .ch-step__node, .ch-actions, .ch-card, .ch-micro-teaser, .ch-media__frame, .ch-media__img),
+  .arc-menu.is-open .arc-menu__link,
+  :is([role="alert"], [role="status"]) { animation: none !important; }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media,
+  .ch-section[data-inview] .ch-media__frame { clip-path: none; }
+  .reveal.reveal[data-visible],
+  .ch-section[data-inview] :is(.ch-line__inner, .ch-accent, .ch-step, .ch-step__node, .ch-actions, .ch-card, .ch-micro-teaser, .ch-media__img) { opacity: 1; transform: none; filter: none; }
+  .fleet-tile__link:hover, .fleet-card:hover,
+  .fleet-tile__link:hover .fleet-tile__img, .fleet-tile__link:focus-visible .fleet-tile__img,
+  .fleet-card:hover .fleet-card__img, .fleet-card:focus-within .fleet-card__img,
+  .fleet-tile__link:hover .fleet-tile__name, .fleet-tile__link:focus-visible .fleet-tile__name,
+  .fleet-card:hover .fleet-card__name, .fleet-card:focus-within .fleet-card__name,
+  .fleet-tile__link:hover .fleet-tile__round svg,
+  :is(.btn-primary, .btn-secondary, .fleet-all-pill):hover:not(:disabled),
+  :is(.btn-primary, .btn-secondary, .fleet-all-pill, .arc-option, .fleet-nav__arrow, .showroom__btn, .arc-menu__cta):active:not(:disabled) { transform: none; }
+  :is(.fleet-tile__link, .fleet-tile__img, .fleet-tile__name, .fleet-tile__round, .fleet-tile__round svg, .fleet-card, .fleet-card__img, .fleet-card__name) { transition: none; }
+}
