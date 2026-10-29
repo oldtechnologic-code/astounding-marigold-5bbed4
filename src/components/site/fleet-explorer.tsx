@@ -27,6 +27,7 @@ import { Input } from "@/components/ui/input";
 import { StickyPill } from "@/components/ui/sticky-pill";
 import { cn } from "@/lib/utils";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
+import { useFleetGridMotion } from "@/components/site/use-fleet-grid-motion";
 
 /* Valeurs BRUTES envoyées à la base — jamais retouchées ici : ce sont
    celles que compare la flotte (`v.transmission === "manuelle"`, etc.). */
@@ -194,6 +195,9 @@ export function FleetExplorer({
     else if (sort === "year_asc") list.sort((a, b) => a.year - b.year);
     return list;
   }, [liveVehicles, category, transmission, fuel, seats, maxPrice, sort]);
+
+  // Presentation only: surviving cards settle into their new positions.
+  const gridMotionRef = useFleetGridMotion(filtered, view);
 
   const reset = () => {
     setCategory("");
@@ -413,7 +417,7 @@ export function FleetExplorer({
           <div className="arc-fleet__sep" aria-hidden="true" />
           {/* Liste compacte (défaut) ou grille 2 colonnes : `data-view`
               pilote les colonnes et la variante des cartes. */}
-          <div className="fleet-grid" data-view={view}>
+          <div ref={gridMotionRef} className="fleet-grid" data-view={view}>
             {/* Apparition en cascade : chaque carte se pose 55 ms après
                 la précédente (plafonné à 6 crans, pour ne jamais faire
                 attendre la fin de la grille). */}

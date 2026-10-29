@@ -4,29 +4,11 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 import { cn } from "@/lib/utils";
 
 /**
- * Reveal — apparition contrôlée au défilement.
- *
- * UN SEUL GESTE POUR TOUT LE SITE : fondu + translation verticale
- * courte (9 à 16 px selon la variante). Jamais d'échelle, jamais de
- * translation latérale, jamais de flou — ce sont eux qui donnent
- * l'impression d'une page qui « bouge » au lieu d'une page qui
- * apparaît.
- *
- * Jouée UNE seule fois (l'observateur se déconnecte dès la première
- * intersection), jamais de mouvement permanent. Sous
- * `prefers-reduced-motion`, la règle globale de `globals.css`
- * neutralise la transition : le contenu est simplement présent —
- * l'information ne dépend jamais de l'animation.
- *
- * QUATRE VARIANTES, une seule intention : la course est proportionnée
- * à ce qu'elle révèle. Une carte glisse de 16 px, une ligne éditoriale
- * de 9 px (listes à filets), un chapeau de titre de 14 px, et le
- * réglage par défaut sert au reste.
- *
- * `delay` alimente `--d` : c'est ce qui produit les révélations
- * EN CASCADE (`staggered`) des grilles. La cascade est TOUJOURS bornée
- * (voir `stagger`) : sans plafond, la dernière carte d'une grille
- * arrive après que l'utilisateur a déjà commencé à lire.
+ * Reveal — observation unique, présentation progressive et contenu visible
+ * par défaut. `cinematic-motion.css` orchestre les variantes sans dépendance
+ * au JavaScript : si l'observateur ou son bundle échoue, rien n'est masqué.
+ * En mouvement réduit, aucun geste n'est joué. `--d` est plafonné côté CSS
+ * pour que les derniers éléments d'une grille restent immédiatement lisibles.
  */
 export type RevealVariant = "default" | "card" | "line" | "lead" | "none";
 

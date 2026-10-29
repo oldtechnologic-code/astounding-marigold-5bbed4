@@ -60,10 +60,12 @@ import "../home-layout.css";
 import "@/components/site/hero-slide-layout.css";
 // Presentation-only refinements shared by the public experience.
 import "../luxury-redesign.css";
+import "../cinematic-motion.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
+import { MotionDirector } from "@/components/site/motion-director";
 import { DemoBanner } from "@/components/site/demo-banner";
 import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
 import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
@@ -283,6 +285,7 @@ export default async function RootLayout({ children, params }: { children: React
           <div className="flex min-h-screen flex-col">
             {demoMode ? <DemoBanner /> : null}
             <RouteTransition />
+            <MotionDirector />
             <Navbar agency={agency} />
             <main className="flex-1">{children}</main>
             <Footer agency={agency} />

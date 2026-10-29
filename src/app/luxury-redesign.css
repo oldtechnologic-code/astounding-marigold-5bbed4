@@ -109,9 +109,8 @@ body:has([role="alert"][aria-label="Mode démonstration"]) .arc-header {
   }
 }
 
-/* Keep one readable set of controls during a slide change. The original
-   carousel still manages timing and navigation; only its visual choreography
-   is pared back to the existing photo crossfade. */
+/* Keep one readable set of controls during a slide change. The carousel
+   still owns timing and navigation; the motion layer choreographs presentation. */
 .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"][data-active="false"] .hero-slide__content {
   visibility: hidden;
   opacity: 0;
@@ -122,13 +121,14 @@ body:has([role="alert"][aria-label="Mode démonstration"]) .arc-header {
 .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"][data-active="false"] .hero-slide__media {
   opacity: 1;
 }
-.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__phrase-inner, .hero-slide__accent, .hero-slide__cta, .hbb-mobile) {
-  animation: none !important;
+/* The old accent blur/jingle and decorative loops stay retired. Headline,
+   photo and action entrances are composed together in cinematic-motion.css. */
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__accent {
+  animation: none;
   opacity: 1;
   transform: none;
   filter: none;
 }
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__kb,
 .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue__circle,
 .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__cta svg, .hbb-mobile__cta-disc),
 .hero-slider:not([data-scrolled="true"]) .hero-slide.hero-slide--progressive[data-state="active"] .hero-scroll-cue {
