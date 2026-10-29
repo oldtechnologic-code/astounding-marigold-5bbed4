@@ -67,6 +67,8 @@ import "../cinematic-motion.css";
 import "../campaign-experience.css";
 // Homepage full-bleed automotive hero; scoped to HeroSlider's cinematic art direction.
 import "../cinematic-hero.css";
+// Couche de finition « Atelier » — toujours en dernier (présentation seule).
+import "../atelier.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";

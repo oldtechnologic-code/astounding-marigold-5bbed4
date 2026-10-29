@@ -1,0 +1,265 @@
+/* ============================================================
+   ATELIER — couche de finition « luxe automobile »
+   ------------------------------------------------------------
+   Dernière feuille importée (src/app/[lang]/layout.tsx).
+   PRÉSENTATION UNIQUEMENT : aucune règle ne masque un champ,
+   un bouton, un état ou un message ; aucun sélecteur ne touche
+   un comportement. Elle corrige les incohérences visuelles
+   relevées à l'audit du 29/10/2026 :
+
+   1. Titres de section : une seule voix display (Fraunces),
+      y compris Showroom, Chauffeur et Espace Pro qui étaient
+      restés en Manrope.
+   2. « Réservez en 3 étapes » : la frise verticale laissait la
+      moitié droite vide sur desktop → trois colonnes alignées
+      sur un filet, numéros éditoriaux.
+   3. « Atouts » : cartes sombres à fort vide intérieur → hauteur
+      maîtrisée, contenu calé en bas, CTA aligné.
+   4. Espace Pro : colonne étroite isolée → composition deux
+      colonnes (arguments / formulaire) sur desktop, carte
+      formulaire. Le formulaire et ses champs sont inchangés.
+   5. Filtres de flotte : l'état sélectionné utilisait un liseré
+      rouge latéral → remplissage encre net, rouge réservé au
+      signal de coche.
+   6. Socle : sélection de texte, focus clavier, rendu des
+      chiffres, respect de prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --atelier-ink: #0b0c0e;
+  --atelier-ink-2: #16181b;
+  --atelier-ivory: #f6f3ee;
+  --atelier-line: rgba(11, 12, 14, 0.1);
+  --atelier-line-dark: rgba(255, 255, 255, 0.12);
+  --atelier-red: var(--brand-red, #c8102e);
+  --atelier-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --atelier-radius: 14px;
+  --atelier-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- 6. Socle ---------- */
+::selection {
+  background: color-mix(in srgb, var(--atelier-red) 22%, transparent);
+  color: inherit;
+}
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--atelier-red);
+  outline-offset: 3px;
+}
+:where(.price-tag, .fleet-card, .fleet-tile, [class*="price"]) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ---------- 1. Une seule voix display ---------- */
+html:not([dir="rtl"]) :is(
+  #showroom .arc-section-title,
+  .showroom .arc-section-title,
+  .ch-title,
+  #pro-title
+) {
+  font-family: var(--atelier-display);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+}
+html:not([dir="rtl"]) .ch-title em,
+html:not([dir="rtl"]) .ch-title i {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ---------- 2. Réservez en 3 étapes ---------- */
+@media (min-width: 900px) {
+  #comment-ca-marche .frise {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(1.5rem, 3vw, 3rem);
+    border-block-start: 1px solid var(--atelier-line);
+    max-inline-size: 64rem;
+    margin-inline: auto;
+  }
+  #comment-ca-marche .frise__step {
+    grid-template-columns: 1fr;
+    row-gap: 1.25rem;
+    padding-block: 2.25rem 0;
+    position: relative;
+  }
+  /* Le filet vertical devient un repère rouge court sur le filet horizontal. */
+  #comment-ca-marche .frise__step::before {
+    content: "";
+    inset-block: -1px auto;
+    inset-inline-start: 0;
+    inline-size: 2.5rem;
+    block-size: 2px;
+    background: var(--atelier-red);
+  }
+  #comment-ca-marche .frise__step[data-last="true"]::before {
+    content: "";
+  }
+  #comment-ca-marche .frise__num {
+    text-align: start;
+    padding: 0;
+    font-family: var(--atelier-display);
+    font-weight: 300;
+    font-size: clamp(3.5rem, 5vw, 4.75rem);
+    letter-spacing: -0.04em;
+    color: var(--atelier-ink);
+  }
+  #comment-ca-marche .frise__title {
+    font-size: 1.375rem;
+    letter-spacing: -0.01em;
+  }
+  #comment-ca-marche .frise__desc {
+    font-size: 0.9375rem;
+    max-inline-size: 32ch;
+  }
+}
+
+/* ---------- 3. Atouts ---------- */
+@media (min-width: 768px) {
+  .atouts-section .atouts-card--booking,
+  .atouts-section .atouts-card--whatsapp {
+    min-block-size: 11.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.75rem 1.75rem 1.5rem;
+    border-radius: var(--atelier-radius);
+    box-shadow: none;
+  }
+  .atouts-section .atouts-card--booking .atouts-card__cta,
+  .atouts-section .atouts-card--whatsapp .atouts-card__cta {
+    position: static;
+    align-self: flex-end;
+  }
+  .atouts-section .atouts-card__title {
+    font-family: var(--atelier-display);
+    font-weight: 400;
+    font-size: 1.625rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .atouts-section .atouts-card__text {
+    display: block;
+    margin-block-start: 0.5rem;
+    max-inline-size: 38ch;
+    opacity: 0.78;
+  }
+  .atouts-section .atouts-card--photo {
+    border-radius: var(--atelier-radius);
+  }
+}
+
+/* ---------- 4. Espace Pro ---------- */
+html:not([dir="rtl"]) #pro-title {
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  line-height: 1.02;
+}
+@media (min-width: 1024px) {
+  #pro > div:first-child {
+    min-block-size: 15rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  #pro > div:first-child > div:last-child {
+    inline-size: 100%;
+    max-inline-size: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+    padding-block: 3rem 2.5rem;
+  }
+  #pro > div.max-w-2xl {
+    max-inline-size: 72rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
+    grid-template-areas:
+      "intro form"
+      "list  form";
+    column-gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+    padding-block-start: 3.5rem;
+  }
+  #pro > div.max-w-2xl > :nth-child(1) { grid-area: intro; }
+  #pro > div.max-w-2xl > :nth-child(2) { grid-area: list; }
+  #pro > div.max-w-2xl > :nth-child(3) {
+    grid-area: form;
+    margin-block-start: 0;
+  }
+  #pro #pro-quote-form {
+    background: #fff;
+    border: 1px solid var(--atelier-line);
+    border-radius: var(--atelier-radius);
+    padding: 2rem;
+    box-shadow: 0 24px 60px -32px rgba(11, 12, 14, 0.28);
+  }
+  #pro > div.max-w-2xl > :nth-child(1) > p:first-child {
+    font-family: var(--atelier-display);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+}
+
+/* ---------- 5. Filtres de flotte ---------- */
+.arc-option.is-selected {
+  box-shadow: none;
+  background-color: var(--atelier-ink);
+  border-color: var(--atelier-ink);
+}
+.arc-option.is-selected .arc-option__check {
+  color: #fff;
+}
+.arc-option {
+  border-radius: 999px;
+}
+
+/* ---------- Cartes véhicule : finition ---------- */
+.fleet-card {
+  border-radius: var(--atelier-radius);
+  overflow: hidden;
+  border-color: var(--atelier-line);
+}
+.fleet-card__media img {
+  transition: transform 700ms var(--atelier-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-card:hover {
+    border-color: rgba(11, 12, 14, 0.22);
+    box-shadow: 0 28px 50px -36px rgba(11, 12, 14, 0.45);
+  }
+  .fleet-card:hover .fleet-card__media img {
+    transform: scale(1.03);
+  }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fleet-card__media img,
+  .fleet-card,
+  .arc-option {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- Chauffeur : titre et description sur deux lignes ----------
+   Les deux <span> étaient en ligne : « Transferts aéroportPrise en
+   charge… » se collaient sur desktop. */
+.ch-step__title,
+.ch-step__desc {
+  display: block;
+}
+
+/* ---------- Frise : alignement des trois colonnes ---------- */
+@media (min-width: 900px) {
+  #comment-ca-marche .frise__step {
+    align-content: start;
+  }
+  #comment-ca-marche .frise__body {
+    padding-block-start: 0;
+  }
+  #comment-ca-marche .frise__num {
+    line-height: 1;
+    block-size: 1em;
+  }
+}
