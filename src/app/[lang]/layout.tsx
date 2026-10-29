@@ -65,6 +65,8 @@ import "../cinematic-motion.css";
 // Final presentation layer: campaign typography, live hero reveals, shared
 // public-page treatment and interaction states (no data or flow changes).
 import "../campaign-experience.css";
+// Homepage full-bleed automotive hero; scoped to HeroSlider's cinematic art direction.
+import "../cinematic-hero.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";

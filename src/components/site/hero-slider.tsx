@@ -65,10 +65,9 @@ const SLIDE_VISUAL_TUNING: Record<
   }
 > = {
   "suv-rouge": {
-    // Recadrage distinct du portrait mobile/tablette pour garder le capot,
-    // la calandre et les roues dans la fenêtre photo sans translation forcée.
-    pos: { mobile: "50% 70%", tablet: "50% 68%", desktop: "50% 60%" },
-    brightness: 0.76,
+    // La composition paysage garde le SUV à droite, dans le dégagement du titre.
+    pos: { mobile: "50% 70%", tablet: "50% 68%", desktop: "60% 50%" },
+    brightness: 0.88,
     blur: {
       topEnd: "21%",
       clearStart: "31%",
@@ -128,11 +127,14 @@ const SWIPE_THRESHOLD_RATIO = 0.12;
 
 const HERO1_KEY = "suv-rouge";
 const HERO1_MOBILE_MEDIA =
-  "(max-width: 639px), (max-width: 959px) and (orientation: portrait)";
-// Slide 1 — Range Rover Sport champagne sur route de montagne (736×1226, WebP).
-const HERO1_MOBILE_SRC = "/hero/hero-range-rover-road.webp";
-const HERO1_WIDTH = 736;
-const HERO1_HEIGHT = 1226;
+  "(max-width: 767px), (min-width: 768px) and (max-width: 1023px) and (orientation: portrait)";
+// Slide 1 — SUV sur la corniche de Rabat, avec un cadrage paysage/portrait dédié.
+const HERO1_MOBILE_SRC = "/hero-bg-01-mobile.webp";
+const HERO1_DESKTOP_SRC = "/hero-bg-01-wide.webp";
+const HERO1_MOBILE_WIDTH = 896;
+const HERO1_MOBILE_HEIGHT = 1200;
+const HERO1_DESKTOP_WIDTH = 1920;
+const HERO1_DESKTOP_HEIGHT = 1080;
 
 const AIRPORT_IMAGE_SRC = "/travel-airport-rabat-sale.jpg";
 // Slide 3 — Range Rover noir vu du ciel dans le désert (736×1308, WebP).
@@ -322,12 +324,17 @@ function useHeroChoreography(
 }
 
 function useHero1Preload() {
-  // LCP de la page d'accueil : la photo de la slide 1 est prioritaire.
-  // Un seul fichier WebP couvre mobile et ordinateur (cadrage cover,
-  // dimensions explicites sur l'<img>, donc sans décalage de mise en page).
+  // LCP de la page d'accueil : chaque cadrage reçoit une précharge responsive.
   preload(HERO1_MOBILE_SRC, {
     as: "image",
     imageSizes: "100vw",
+    media: HERO1_MOBILE_MEDIA,
+    fetchPriority: "high",
+  });
+  preload(HERO1_DESKTOP_SRC, {
+    as: "image",
+    imageSizes: "100vw",
+    media: "(min-width: 1024px), (min-width: 768px) and (orientation: landscape)",
     fetchPriority: "high",
   });
 }
@@ -523,7 +530,7 @@ export function HeroSlider() {
     <section
       ref={heroRef}
       className="hero-slider relative isolate overflow-hidden bg-[hsl(var(--hero-bg))] text-white"
-      data-art-direction="red-route"
+      data-art-direction="cinematic"
       role="region"
       aria-roledescription={t.a11y.carousel}
       aria-label={t.a11y.heroImages}
@@ -557,7 +564,7 @@ export function HeroSlider() {
         />
       ) : null}
 
-      {/* Slide 1 — Range Rover Sport sur route de montagne (H1 + priorité LCP) */}
+      {/* Slide 1 — SUV sur la corniche de Rabat (H1 + priorité LCP) */}
       <HeroSlideLayout
         slideKey="suv-rouge"
         active={firstSlide}
@@ -567,14 +574,22 @@ export function HeroSlider() {
         state={stateOf(0)}
         run={runs[0]}
         image={{
-          src: HERO1_MOBILE_SRC,
-          width: HERO1_WIDTH,
-          height: HERO1_HEIGHT,
+          src: HERO1_DESKTOP_SRC,
+          width: HERO1_DESKTOP_WIDTH,
+          height: HERO1_DESKTOP_HEIGHT,
+          mobileSrcSet: `${HERO1_MOBILE_SRC} ${HERO1_MOBILE_WIDTH}w`,
+          mobileMedia: HERO1_MOBILE_MEDIA,
+          mobileWidth: HERO1_MOBILE_WIDTH,
+          mobileHeight: HERO1_MOBILE_HEIGHT,
+          desktopSrcSet: `${HERO1_DESKTOP_SRC} ${HERO1_DESKTOP_WIDTH}w`,
+          desktopMedia: "(min-width: 768px)",
+          desktopWidth: HERO1_DESKTOP_WIDTH,
+          desktopHeight: HERO1_DESKTOP_HEIGHT,
           sizes: "100vw",
         }}
         imageAlt={t.hero.slide1Alt}
         eyebrow={t.hero.eyebrow}
-        supportingCopy={t.hero.subtitle}
+        supportingCopy={t.hero.sliderSub}
         location={t.hero.geo}
         frameIndex={1}
         frameCount={SLIDE_COUNT}
@@ -608,7 +623,7 @@ export function HeroSlider() {
         }}
         imageAlt={airportT.page.heroAlt}
         eyebrow={t.hero.eyebrow}
-        supportingCopy={t.hero.subtitle}
+        supportingCopy={t.hero.sliderSub}
         location={t.hero.geo}
         frameIndex={2}
         frameCount={SLIDE_COUNT}
@@ -641,7 +656,7 @@ export function HeroSlider() {
         }}
         imageAlt={s3.alt}
         eyebrow={t.hero.eyebrow}
-        supportingCopy={t.hero.subtitle}
+        supportingCopy={t.hero.sliderSub}
         location={t.hero.geo}
         frameIndex={3}
         frameCount={SLIDE_COUNT}

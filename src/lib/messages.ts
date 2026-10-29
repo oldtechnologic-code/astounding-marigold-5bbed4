@@ -71,7 +71,7 @@ export interface Dictionary {
     /** Sous-titre court du diaporama du héros. */
     sliderSub: string;
     /** Visuel 03 du diaporama : « Coming soon » (nouvel arrivage). */
-    /** Texte alternatif de la photo du visuel 01 du héros (SUV rouge). */
+    /** Texte alternatif de la photographie du visuel 01 du héros. */
     mobileFirst: {
       location: string;
       from: string;
@@ -1214,7 +1214,7 @@ export const fr: Dictionary = {
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
-    slide1Alt: "Range Rover Sport champagne sur une route de montagne au crépuscule",
+    slide1Alt: "SUV gris sur la corniche de Rabat au coucher du soleil",
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     reviews: {
       label: "Avis clients",
@@ -2528,7 +2528,7 @@ export const ar: Dictionary = {
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
-    slide1Alt: "سيارة رينج روفر سبورت بلون شمبانيا على طريق جبلي عند الغسق",
+    slide1Alt: "سيارة SUV رمادية على كورنيش الرباط وقت الغروب",
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     reviews: {
       label: "تقييمات العملاء",

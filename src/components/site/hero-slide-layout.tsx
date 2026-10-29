@@ -497,7 +497,19 @@ export function HeroSlideLayout({
             key={`actions-${run}`}
           >
             {mobileBookingSlot ? (
-              mobileBookingSlot
+              <>
+                {mobileBookingSlot}
+                {isHashPrimary ? (
+                  <a
+                    href={primaryCta.href}
+                    onClick={primaryCta.onClick}
+                    data-hero-cta=""
+                    className="hero-slider__cta hero-slide__cta hero-slide__cta--desktop"
+                  >
+                    {primaryPill}
+                  </a>
+                ) : null}
+              </>
             ) : isHashPrimary ? (
               <a
                 href={primaryCta.href}
