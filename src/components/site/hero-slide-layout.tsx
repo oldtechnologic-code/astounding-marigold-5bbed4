@@ -86,6 +86,11 @@ export interface HeroSlideLayoutProps {
   blur?: HeroSlideBlurConfig;
   titleLine1: string;
   titleLine2: string;
+  eyebrow?: string;
+  supportingCopy?: string;
+  location?: string;
+  frameIndex?: number;
+  frameCount?: number;
   pills: readonly [ReactNode, ReactNode];
   primaryCta: HeroSlidePrimaryCta;
   /** Barre de recherche compacte mobile (< 1024 px) sur les slides location. */
@@ -236,6 +241,11 @@ export function HeroSlideLayout({
   blur,
   titleLine1,
   titleLine2,
+  eyebrow,
+  supportingCopy,
+  location,
+  frameIndex = 1,
+  frameCount = 3,
   pills,
   primaryCta,
   mobileBookingSlot,
@@ -266,6 +276,7 @@ export function HeroSlideLayout({
 
   const editorialLine1 = formatEditorialSentence(titleLine1);
   const editorialLine2 = splitAccentWord(titleLine2);
+  const sceneNumber = `${String(frameIndex).padStart(2, "0")} / ${String(frameCount).padStart(2, "0")}`;
 
   const mediaVars: Record<string, string> =
     typeof resolvedPosition === "string"
@@ -426,6 +437,13 @@ export function HeroSlideLayout({
           <span className="hero-slide__blur" aria-hidden="true" />
           <span className="hero-slide__title-scrim" aria-hidden="true" />
           <span className="hero-slide__tone" aria-hidden="true" />
+          {location ? (
+            <span className="hero-slide__caption" aria-hidden="true">
+              <span className="hero-slide__caption-index">{sceneNumber}</span>
+              <span className="hero-slide__caption-rule" />
+              <span className="hero-slide__caption-location" dir="auto">{location}</span>
+            </span>
+          ) : null}
         </div>
       ) : null}
 
@@ -435,6 +453,12 @@ export function HeroSlideLayout({
         data-state={state}
       >
         <div className="hero-slide__upper" key={`upper-${run}`}>
+          {eyebrow ? (
+            <p className="hero-slide__eyebrow" dir="auto">
+              <span className="hero-slide__eyebrow-mark" aria-hidden="true" />
+              {eyebrow}
+            </p>
+          ) : null}
           <HeadingTag
             dir="auto"
             style={titleVars}
@@ -454,6 +478,11 @@ export function HeroSlideLayout({
               </span>
             </span>
           </HeadingTag>
+          {supportingCopy ? (
+            <p className="hero-slide__supporting-copy" dir="auto">
+              {supportingCopy}
+            </p>
+          ) : null}
         </div>
 
         <div className="hero-slide__car-zone" aria-hidden="true" />
