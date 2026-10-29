@@ -21,7 +21,6 @@ import { specLabels, vehicleAlt } from "@/components/site/vehicle-card";
 import { VehiclePhoto } from "@/components/site/vehicle-photo";
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
-import { formatMAD } from "@/lib/format";
 import { PriceTag } from "@/components/site/price-tag";
 import type { PublicVehicle } from "@/lib/types";
 
@@ -300,11 +299,6 @@ const FleetTile = memo(function FleetTile({
         href={href}
         className="fleet-tile__link"
         tabIndex={clone ? -1 : undefined}
-        aria-label={`${name} — ${
-          typeof price === "number" && Number.isFinite(price) && price > 0
-            ? `${formatMAD(price, locale)} ${t.home.fleetCardPerDay}`
-            : labels.category(vehicle.category.name)
-        }`}
       >
         <VehiclePhoto
           vehicle={vehicle}
