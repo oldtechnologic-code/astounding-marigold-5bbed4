@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { localizedPath, stripLocale } from "@/lib/i18n-routing";
 import { airportTranslations } from "@/data/airports";
 import { CHAUFFEUR_SLUGS, chauffeurCopy } from "@/data/chauffeur";
-import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -228,8 +228,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
     if (openingFrameRef.current !== null) {
       window.cancelAnimationFrame(openingFrameRef.current);
     }
-    // Origine du cercle : le centre du burger, en coordonnées de fenêtre
-    // (le panneau est `position: fixed` — les repères coïncident).
+    // Origine du cercle : centre du burger en coordonnées de fenêtre ;
+    // convertie ensuite en coordonnées locales du panneau pour clip-path.
     const rect = toggleRef.current?.getBoundingClientRect();
     if (rect) setMenuOrigin({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
     wasOpenRef.current = true;
@@ -268,6 +268,30 @@ export function Navbar({ agency }: { agency?: Agency }) {
       });
     }, fadeMs);
   }, []);
+
+  // The circular drawer expands from the burger's centre. `menuOrigin` is
+  // stored in viewport coordinates; clip-path geometry is panel-local, so
+  // translate it after the panel has entered the DOM and before the opening
+  // animation's next animation frame.
+  useLayoutEffect(() => {
+    if (!menuVisible) return;
+    const panel = menuRef.current;
+    if (!panel) return;
+
+    const applyOrigin = () => {
+      const panelRect = panel.getBoundingClientRect();
+      const triggerRect = toggleRef.current?.getBoundingClientRect();
+      const viewportOrigin = triggerRect
+        ? { x: triggerRect.left + triggerRect.width / 2, y: triggerRect.top + triggerRect.height / 2 }
+        : menuOrigin;
+      panel.style.setProperty("--menu-origin-x", `${viewportOrigin.x - panelRect.left}px`);
+      panel.style.setProperty("--menu-origin-y", `${viewportOrigin.y - panelRect.top}px`);
+    };
+
+    applyOrigin();
+    window.addEventListener("resize", applyOrigin, { passive: true });
+    return () => window.removeEventListener("resize", applyOrigin);
+  }, [menuVisible, menuOrigin]);
 
   useEffect(() => {
     if (wasOpenRef.current) closeMenu();

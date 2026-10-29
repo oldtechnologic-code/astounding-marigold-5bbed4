@@ -573,6 +573,11 @@ export function HeroSlider() {
           sizes: "100vw",
         }}
         imageAlt={t.hero.slide1Alt}
+        eyebrow={t.hero.eyebrow}
+        supportingCopy={t.hero.subtitle}
+        location={t.hero.geo}
+        frameIndex={1}
+        frameCount={SLIDE_COUNT}
         pos={SLIDE_VISUAL_TUNING["suv-rouge"].pos}
         brightness={SLIDE_VISUAL_TUNING["suv-rouge"].brightness}
         blur={SLIDE_VISUAL_TUNING["suv-rouge"].blur}
@@ -602,6 +607,11 @@ export function HeroSlider() {
           height: 1200,
         }}
         imageAlt={airportT.page.heroAlt}
+        eyebrow={t.hero.eyebrow}
+        supportingCopy={t.hero.subtitle}
+        location={t.hero.geo}
+        frameIndex={2}
+        frameCount={SLIDE_COUNT}
         pos={SLIDE_VISUAL_TUNING.aeroport.pos}
         brightness={SLIDE_VISUAL_TUNING.aeroport.brightness}
         blur={SLIDE_VISUAL_TUNING.aeroport.blur}
@@ -630,6 +640,11 @@ export function HeroSlider() {
           height: 1308,
         }}
         imageAlt={s3.alt}
+        eyebrow={t.hero.eyebrow}
+        supportingCopy={t.hero.subtitle}
+        location={t.hero.geo}
+        frameIndex={3}
+        frameCount={SLIDE_COUNT}
         pos={SLIDE_VISUAL_TUNING["coming-soon"].pos}
         brightness={SLIDE_VISUAL_TUNING["coming-soon"].brightness}
         blur={SLIDE_VISUAL_TUNING["coming-soon"].blur}

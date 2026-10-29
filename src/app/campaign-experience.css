@@ -1,0 +1,564 @@
+/*
+ * Ahmed Red Cars — active campaign layer.
+ * Loaded last by [lang]/layout.tsx so these rules intentionally land on the
+ * rendered public experience, rather than shadowed by the older theme stack.
+ * Presentation only: existing links, values, form handlers and route flows stay intact.
+ */
+:root {
+  --font-fraunces: "Fraunces Variable";
+  --font-manrope: "Manrope Variable";
+  --font-amiri: "Amiri";
+  --font-readex-pro: "Readex Pro Variable";
+  --font-readex-modern: var(--font-readex-pro);
+  --font-unbounded: var(--font-manrope);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  --font-display: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  --font-hero: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  --arc-editorial: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  --arc-campaign-ink: #090b0d;
+  --arc-campaign-paper: #f5f3ee;
+  --arc-campaign-line: #dedbd4;
+  --arc-campaign-red: #d72b3a;
+  --arc-campaign-ease: cubic-bezier(.22, 1, .36, 1);
+  --arc-campaign-cinematic: cubic-bezier(.18, .82, .2, 1);
+}
+
+[dir="rtl"] {
+  --font-sans: var(--font-readex-pro), "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  --font-heading: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
+  --font-display: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
+  --font-hero: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
+  --arc-editorial: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
+}
+
+:root,
+[data-warm="neutral"] {
+  --surface-warm: 40 17% 95.7%;
+  --surface-warm-border: 38 10% 87.5%;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+}
+
+/* Shared editorial system on the homepage and all public content pages. */
+:is(.arc-section-head__title, .page-band__inner h1, .vehicle-detail h1, .vehicle-detail h2) {
+  font-family: var(--arc-editorial);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+[dir="rtl"] :is(.arc-section-head__title, .page-band__inner h1, .vehicle-detail h1, .vehicle-detail h2) {
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+.arc-section-head__title {
+  font-size: clamp(2.25rem, 4.8vw, 4.65rem);
+  line-height: 1.04;
+}
+
+/* Interior-page masthead: deep ink, a restrained red horizon and a measured
+   editorial grid. PageBand remains the shared, live component on every route. */
+.band-dark:has(.page-band__inner) {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 88% 8%, rgba(167, 35, 47, .2), transparent 35%),
+    linear-gradient(112deg, #080a0b 0%, #101315 68%, #171011 100%);
+}
+.band-dark:has(.page-band__inner)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(47vw, 46rem);
+  pointer-events: none;
+  border-inline-start: 1px solid rgba(255, 255, 255, .08);
+  background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 48%);
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
+}
+.page-band__inner {
+  position: relative;
+  z-index: 1;
+  padding-block-end: clamp(2.5rem, 6vw, 5.5rem);
+}
+.page-band__inner h1 {
+  max-inline-size: 13ch;
+  font-size: clamp(2.7rem, 6.1vw, 5.8rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+}
+.page-band__inner h1::selection,
+.hero-slide__title::selection { background: var(--arc-campaign-red); color: white; }
+@media (max-width: 639px) {
+  .page-band__inner h1 { max-inline-size: 11ch; font-size: clamp(2.45rem, 11vw, 3.65rem); }
+  .band-dark:has(.page-band__inner)::before { inline-size: 62vw; opacity: .55; }
+}
+
+/* HOME HERO — the real carousel and its booking actions stay untouched. */
+.hero-slider {
+  --hero-bg: 225 16% 4%;
+  background-color: var(--arc-campaign-ink);
+}
+.hero-slider > .hero-slider__veil {
+  background:
+    linear-gradient(180deg, rgba(8,10,11,.5) 0%, transparent 23%, transparent 55%, rgba(8,10,11,.46) 76%, #090b0d 100%);
+}
+@media (min-width: 1024px) {
+  .hero-slider > .hero-slider__veil {
+    background:
+      linear-gradient(90deg, #090b0d 0%, rgba(9,11,13,.98) 24%, rgba(9,11,13,.86) 37%, rgba(9,11,13,.3) 58%, rgba(9,11,13,.02) 78%),
+      linear-gradient(0deg, rgba(9,11,13,.74), transparent 27%, rgba(9,11,13,.18) 76%, rgba(9,11,13,.52));
+  }
+  [dir="rtl"] .hero-slider > .hero-slider__veil {
+    background:
+      linear-gradient(270deg, #090b0d 0%, rgba(9,11,13,.98) 24%, rgba(9,11,13,.86) 37%, rgba(9,11,13,.3) 58%, rgba(9,11,13,.02) 78%),
+      linear-gradient(0deg, rgba(9,11,13,.74), transparent 27%, rgba(9,11,13,.18) 76%, rgba(9,11,13,.52));
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__media {
+    inset-inline-start: 35%;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__content {
+    padding-inline: clamp(3rem, 6.5vw, 7rem);
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__upper,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__lower {
+    inline-size: min(100%, 39rem);
+    max-inline-size: min(100%, 39rem);
+  }
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+  gap: 0;
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  margin: 0 0 clamp(.8rem, 1.4vw, 1.25rem);
+  color: rgba(255,255,255,.76);
+  font-family: var(--font-sans);
+  font-size: .68rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0,0,0,.45);
+}
+.hero-slide__eyebrow-mark {
+  inline-size: 2rem;
+  block-size: 1px;
+  flex: none;
+  background: linear-gradient(90deg, var(--arc-campaign-red), rgba(255,255,255,.75));
+}
+[dir="rtl"] .hero-slide__eyebrow-mark { background: linear-gradient(270deg, var(--arc-campaign-red), rgba(255,255,255,.75)); }
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__eyebrow {
+  letter-spacing: 0;
+  text-transform: none;
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  max-inline-size: 12ch;
+  font-family: var(--arc-editorial);
+  font-size: clamp(2.5rem, 7.4vw, 4.2rem);
+  font-weight: 400;
+  line-height: .99;
+  letter-spacing: -.045em;
+  text-transform: none;
+  text-wrap: balance;
+  text-shadow: 0 3px 24px rgba(0,0,0,.32);
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent {
+  color: #f05a62;
+  font-weight: 400;
+  font-style: italic;
+  text-shadow: 0 2px 18px rgba(0,0,0,.4);
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__supporting-copy {
+  max-inline-size: 35ch;
+  margin: 1rem 0 0;
+  color: rgba(255,255,255,.78);
+  font-family: var(--font-sans);
+  font-size: clamp(.875rem, 1.05vw, 1rem);
+  font-weight: 400;
+  line-height: 1.65;
+  text-wrap: pretty;
+  text-shadow: 0 1px 12px rgba(0,0,0,.38);
+}
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__eyebrow,
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__supporting-copy {
+    align-self: flex-start;
+    justify-content: flex-start;
+    text-align: start;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__title {
+    max-inline-size: 11ch;
+    font-size: clamp(3.25rem, 5.35vw, 5.55rem);
+    line-height: .98;
+    letter-spacing: -.045em;
+    text-align: start;
+  }
+  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align] .hero-slide__title {
+    max-inline-size: 13ch;
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+}
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title,
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent {
+  font-family: var(--font-amiri), "Geeza Pro", serif;
+  font-style: normal;
+  letter-spacing: 0;
+}
+.hero-slide__caption {
+  position: absolute;
+  z-index: 5;
+  inset-block-start: clamp(6.5rem, 13vh, 9.5rem);
+  inset-inline-end: clamp(1.5rem, 4vw, 4.5rem);
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  padding: .65rem .85rem;
+  border-inline-start: 1px solid rgba(255,255,255,.55);
+  color: rgba(255,255,255,.78);
+  font-family: var(--font-sans);
+  font-size: .64rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 12px rgba(0,0,0,.55);
+}
+.hero-slide__caption-index {
+  color: #fff;
+  font-family: var(--arc-editorial);
+  font-size: 1.2rem;
+  letter-spacing: .01em;
+}
+.hero-slide__caption-rule { inline-size: 1.5rem; block-size: 1px; background: var(--arc-campaign-red); }
+.hero-slide__caption-location { max-inline-size: 15rem; }
+[dir="rtl"] .hero-slide__caption { letter-spacing: 0; text-transform: none; }
+@media (max-width: 767px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__eyebrow {
+    gap: .55rem;
+    margin-block-end: .6rem;
+    font-size: .58rem;
+    letter-spacing: .12em;
+  }
+  .hero-slide__eyebrow-mark { inline-size: 1.4rem; }
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+    max-inline-size: 12ch;
+    font-size: clamp(2.2rem, 9.5vw, 3.45rem);
+    line-height: 1.02;
+    letter-spacing: -.04em;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__supporting-copy {
+    max-inline-size: 29ch;
+    margin-block-start: .65rem;
+    font-size: .82rem;
+    line-height: 1.45;
+  }
+  .hero-slide__caption { display: none; }
+}
+@media (max-width: 767px) and (max-height: 620px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__supporting-copy { display: none; }
+}
+
+/* Image-surface controls keep their hit area and handlers; only the material
+   and response change. The red side-disc remains the recognisable action. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile {
+  border: 1px solid rgba(255,255,255,.58);
+  box-shadow: 0 12px 34px -24px rgba(0,0,0,.82);
+  transition: transform 260ms var(--arc-campaign-ease), box-shadow 260ms var(--arc-campaign-ease), border-color 260ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:hover,
+  .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255,255,255,.9);
+    box-shadow: 0 18px 42px -24px rgba(0,0,0,.9);
+  }
+}
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:active,
+.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:active { transform: scale(.985); }
+
+/* Existing gallery caption is real localized content and the active slide's
+   media is the one being revealed. No animation gates content or booking. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media {
+    animation: arc-campaign-curtain 1.25s var(--arc-campaign-cinematic) both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__kb {
+    animation: arc-campaign-camera-in 1.45s var(--arc-campaign-cinematic) both,
+      arc-campaign-camera-drift 15s 1.45s ease-in-out infinite alternate;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__eyebrow {
+    animation: arc-campaign-rise .68s var(--arc-campaign-ease) .06s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
+    animation: arc-campaign-title .9s var(--arc-campaign-ease) .12s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__phrase--2 .hero-slide__phrase-inner {
+    animation: arc-campaign-title .9s var(--arc-campaign-ease) .23s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__supporting-copy {
+    animation: arc-campaign-rise .72s var(--arc-campaign-ease) .34s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__actions {
+    animation: arc-campaign-rise .72s var(--arc-campaign-ease) .42s both;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__facts {
+    animation: arc-campaign-rise .72s var(--arc-campaign-ease) .52s both;
+  }
+  .reveal--card[data-visible="true"] .fleet-card__media {
+    animation: arc-campaign-card-mask .9s var(--arc-campaign-ease) both;
+  }
+}
+@keyframes arc-campaign-curtain {
+  from { clip-path: polygon(0 0, 72% 0, 84% 100%, 0 100%); opacity: .68; }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; }
+}
+@keyframes arc-campaign-camera-in {
+  from { transform: scale(1.085) translate3d(0, 1.2%, 0); }
+  to { transform: scale(1) translate3d(0, 0, 0); }
+}
+@keyframes arc-campaign-camera-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to { transform: scale(1.022) translate3d(0, -.25%, 0); }
+}
+@keyframes arc-campaign-title {
+  from { opacity: .25; transform: translateY(105%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes arc-campaign-rise {
+  from { opacity: .4; transform: translateY(13px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes arc-campaign-card-mask {
+  from { clip-path: inset(8% 0 0); }
+  to { clip-path: inset(0); }
+}
+
+/* Section-to-section rhythm: the small hairline is the transition cue, not a
+   repeated boxed-card template. Selected photos travel at a different pace. */
+[data-surface="warm"] { background-color: hsl(var(--surface-warm)); }
+:is(.fleet-section, .airport-home, .vdm-section, .showroom, .frise-section, .testimonials-section, .contact-section) {
+  scroll-margin-block-start: calc(var(--header-h, 0px) + 1rem);
+}
+.fleet-section .fleet-rail-wrap { margin-block-start: clamp(1.6rem, 3.4vw, 3rem); }
+.fleet-tile {
+  border-radius: 8px;
+  border-color: color-mix(in srgb, var(--arc-campaign-ink) 12%, transparent);
+  box-shadow: none;
+  transition: border-color 420ms var(--arc-campaign-ease), background-color 420ms ease;
+}
+.fleet-tile__img {
+  filter: saturate(.94) contrast(1.02);
+  transition: transform 950ms var(--arc-campaign-ease), filter 950ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .fleet-tile__link:hover .fleet-tile__img {
+    transform: scale(1.055);
+    filter: saturate(1.04) contrast(1.02);
+  }
+}
+
+/* Vehicle catalogue: image-first, sharp editorial frame, fast readable data. */
+.fleet-tools-pill {
+  border-color: rgba(14,16,17,.12);
+  background: rgba(250,249,246,.94);
+  box-shadow: 0 8px 24px -20px rgba(0,0,0,.38);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+.fleet-tools__control,
+.fleet-view {
+  border-color: rgba(14,16,17,.12);
+  transition: transform 220ms var(--arc-campaign-ease), color 220ms ease, background-color 220ms ease, border-color 220ms ease;
+}
+.fleet-tools__control:focus-within,
+.fleet-view:focus-within { border-color: var(--arc-campaign-red); box-shadow: 0 0 0 3px rgba(215,43,58,.12); }
+.fleet-view__btn[aria-pressed="true"] { background: var(--arc-campaign-ink); color: #fff; box-shadow: none; }
+.arc-fleet__panel.block { animation: arc-campaign-rise .28s var(--arc-campaign-ease) both; }
+.arc-option {
+  border-radius: 4px;
+  transition: transform 200ms var(--arc-campaign-ease), border-color 200ms ease, background-color 200ms ease, color 200ms ease;
+}
+.arc-option.is-selected {
+  background-color: var(--arc-campaign-ink);
+  border-color: var(--arc-campaign-ink);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--arc-campaign-red);
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-option:hover { transform: translateY(-1px); }
+  .fleet-tools__control:hover { transform: translateY(-1px); }
+}
+.fleet-card {
+  border: 1px solid rgba(9,11,13,.12);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: none;
+  transition: transform 420ms var(--arc-campaign-ease), border-color 420ms ease, box-shadow 420ms var(--arc-campaign-ease);
+}
+.fleet-card__media {
+  aspect-ratio: 16 / 10;
+  background: #171a1c;
+}
+.fleet-card__img {
+  filter: saturate(.94) contrast(1.02);
+  transition: transform 850ms var(--arc-campaign-ease), filter 850ms ease;
+}
+.fleet-card__status {
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 3px;
+  background: rgba(9,11,13,.78);
+  color: #fff;
+  font-size: .64rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.fleet-card__top { align-items: center; gap: 1rem; }
+.fleet-card__name {
+  color: var(--arc-campaign-ink);
+  font-family: var(--arc-editorial);
+  font-size: clamp(1.35rem, 1.65vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+.fleet-card__cat {
+  border: 1px solid rgba(9,11,13,.14);
+  border-radius: 3px;
+  background: transparent;
+  color: #575a5b;
+  font-size: .62rem;
+  letter-spacing: .12em;
+}
+.fleet-card__specs {
+  padding-block-start: 12px;
+  border-block-start: 1px solid rgba(9,11,13,.1);
+  color: #626566;
+}
+.fleet-card__foot { padding-block-start: 10px; }
+.fleet-card__amount,
+.fleet-price-tag__amount {
+  color: var(--arc-campaign-ink);
+  font-family: var(--arc-editorial);
+  font-weight: 500;
+}
+.fleet-card__cta.btn-primary {
+  border-radius: 4px;
+  background-color: var(--arc-campaign-ink);
+  background-image: none;
+}
+.fleet-card__cta.btn-primary:hover:not(:disabled) { background-color: #292d2f; }
+.fleet-card--grid .fleet-card__media { aspect-ratio: 4 / 3; }
+@media (hover: hover) and (pointer: fine) {
+  .fleet-card:hover,
+  .fleet-card:focus-within {
+    transform: translateY(-4px);
+    border-color: rgba(9,11,13,.27);
+    box-shadow: 0 16px 34px -28px rgba(0,0,0,.44);
+  }
+  .fleet-card:hover .fleet-card__img,
+  .fleet-card:focus-within .fleet-card__img {
+    transform: scale(1.045);
+    filter: saturate(1.02) contrast(1.03);
+  }
+}
+
+/* Mobile navigation — uses the centre already measured by Navbar. The panel
+   now blooms from the actual menu button; its focus trap and route links stay as-is. */
+.arc-header__bar > nav a::after { display: none; }
+.arc-menu {
+  -webkit-clip-path: circle(0 at var(--menu-origin-x, 50%) var(--menu-origin-y, 0%));
+  clip-path: circle(0 at var(--menu-origin-x, 50%) var(--menu-origin-y, 0%));
+  transition:
+    clip-path 560ms var(--arc-campaign-cinematic),
+    -webkit-clip-path 560ms var(--arc-campaign-cinematic),
+    opacity 260ms var(--arc-campaign-ease),
+    transform 360ms var(--arc-campaign-ease);
+  background:
+    radial-gradient(ellipse at var(--menu-origin-x, 90%) var(--menu-origin-y, 0%), rgba(155,31,44,.18), transparent 44%),
+    hsl(var(--menu-panel));
+}
+.arc-menu.is-open {
+  -webkit-clip-path: circle(160vmax at var(--menu-origin-x, 50%) var(--menu-origin-y, 0%));
+  clip-path: circle(160vmax at var(--menu-origin-x, 50%) var(--menu-origin-y, 0%));
+}
+.arc-menu__link {
+  position: relative;
+  justify-content: space-between;
+  border-block-end: 1px solid rgba(255,255,255,.075);
+}
+.arc-menu__link::after {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--arc-campaign-red);
+  opacity: 0;
+  transform: scale(.45);
+  transition: opacity 220ms ease, transform 320ms var(--arc-campaign-ease);
+}
+.arc-menu__link.is-active::after { opacity: 1; transform: scale(1); }
+.arc-menu__cta { border-radius: 4px; }
+.arc-menu__icon { border-radius: 4px; }
+
+/* Route transition is a cue, never a screen that delays the new page. */
+.route-progress { background: linear-gradient(90deg, var(--arc-campaign-red), #f07867); }
+[dir="rtl"] .route-progress { background: linear-gradient(270deg, var(--arc-campaign-red), #f07867); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__media, .hero-slide__kb, .hero-slide__eyebrow, .hero-slide__phrase-inner, .hero-slide__supporting-copy, .hero-slide__actions, .hero-slide__facts),
+  .reveal--card[data-visible="true"] .fleet-card__media {
+    animation: none !important;
+  }
+  .hero-slider .hero-slide.hero-slide--progressive[data-active="true"] .hero-slide__media {
+    clip-path: none !important;
+  }
+  .hero-slide__kb { transform: none !important; }
+  .fleet-tile,
+  .fleet-tile__img,
+  .fleet-card,
+  .fleet-card__img,
+  .fleet-tools__control,
+  .fleet-view,
+  .arc-option,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
+  .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile,
+  .arc-menu,
+  .arc-menu__link::after {
+    transition-duration: .01ms !important;
+  }
+  .arc-fleet__panel.block { animation: none !important; }
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta:active,
+  .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile:active,
+  .arc-option:hover,
+  .fleet-tools__control:hover {
+    transform: none !important;
+  }
+  .arc-menu.is-open {
+    -webkit-clip-path: none;
+    clip-path: none;
+  }
+  .fleet-card:hover,
+  .fleet-card:focus-within,
+  .fleet-tile__link:hover .fleet-tile__img,
+  .fleet-card:hover .fleet-card__img,
+  .fleet-card:focus-within .fleet-card__img {
+    transform: none !important;
+  }
+}

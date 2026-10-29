@@ -29,7 +29,12 @@ export function MotionDirector() {
     };
 
     const start = () => {
-      if (preference.matches || !document.querySelector(".fleet-section, .airport-home, .frise-section, .ch-section")) return;
+      if (
+        preference.matches ||
+        !document.querySelector(
+          ".fleet-section, .airport-home, .vdm-section, .showroom, .arc-advisor, .atouts-section, .frise-section, .ch-section",
+        )
+      ) return;
       const current = ++generation;
       const load = () => {
         idleId = undefined;

@@ -33,7 +33,10 @@ export function createMotionSequences(): () => void {
   const targets = main.querySelectorAll<HTMLElement>([
     ".fleet-section .arc-section-head__title", ".fleet-section .arc-section-head__eyebrow", ".fleet-section .fleet-tile__media",
     ".airport-home .arc-section-head__title", ".airport-home .arc-section-head__desc", ".airport-card__visual",
-    ".vdm-section .arc-section-head__title", ".vdm-layer img", ".frise__step", ".frise__num", ".frise__body",
+    ".vdm-section .arc-section-head__title", ".vdm-layer img",
+    ".showroom .arc-section-head__title", ".showroom__stage", ".showroom__details-inner",
+    ".arc-intent__photo", ".atouts-section .atouts-card__media",
+    ".frise__step", ".frise__num", ".frise__body",
     ".ch-media__frame", ".ch-photo__frame",
   ].join(","));
   const originals = [...targets].map((element) => ({
@@ -118,7 +121,52 @@ export function createMotionSequences(): () => void {
         if (photos.length) timeline.from(photos, { scale: 1.08, duration: cinematic, stagger }, 0.12);
       }
 
-      /* 04 / The booking steps: each number and its copy take their turn while
+      /* 04 / Showroom: the 3D wheel is revealed as a framed object; its live
+         details settle after the scene. Keyboard, swipe and autoplay controls
+         remain fully interactive throughout. */
+      const showroom = main.querySelector<HTMLElement>(".showroom");
+      if (showroom && stillAhead(showroom)) {
+        const title = showroom.querySelector(".arc-section-head__title");
+        const stage = showroom.querySelector<HTMLElement>(".showroom__stage");
+        const details = showroom.querySelector(".showroom__details-inner");
+        const timeline = gsap.timeline({
+          scrollTrigger: { trigger: showroom, start: "top 84%", once: true },
+          defaults: { ease, immediateRender: false },
+        });
+        if (title) timeline.from(title, { x: -22 * direction, opacity: 0.82, duration: reveal }, 0);
+        if (stage) timeline.from(stage, { clipPath: "inset(0% 0% 12% 0% round 14px)", duration: cinematic }, 0.12);
+        if (details) timeline.from(details, { y: 16, opacity: 0.82, duration: reveal }, 0.22);
+      }
+
+      /* 05 / Travel advisor: actual destination photography opens with a
+         directional mask, one image after another, without moving the form. */
+      const advisor = main.querySelector<HTMLElement>(".arc-advisor");
+      if (advisor && stillAhead(advisor)) {
+        const photos = advisor.querySelectorAll<HTMLElement>(".arc-intent__photo");
+        if (photos.length) {
+          gsap.from(photos, {
+            clipPath: direction === 1 ? "inset(0% 0% 0% 28%)" : "inset(0% 28% 0% 0%)",
+            duration: cinematic,
+            stagger: { each: stagger, amount: Math.min(0.36, Math.max(0, photos.length - 1) * stagger) },
+            immediateRender: false,
+            scrollTrigger: { trigger: advisor, start: "top 82%", once: true },
+          });
+        }
+      }
+
+      /* 06 / Atouts: the fleet photograph gets one short aperture reveal. */
+      const atouts = main.querySelector<HTMLElement>(".atouts-section");
+      const atoutsPhoto = atouts?.querySelector<HTMLElement>(".atouts-card__media");
+      if (atouts && atoutsPhoto && stillAhead(atouts)) {
+        gsap.from(atoutsPhoto, {
+          clipPath: "inset(0% 0% 18% 0%)",
+          duration: cinematic,
+          immediateRender: false,
+          scrollTrigger: { trigger: atouts, start: "top 84%", once: true },
+        });
+      }
+
+      /* 07 / The booking steps: each number and its copy take their turn while
          the connecting route draws with the visitor's scroll. */
       const process = main.querySelector<HTMLElement>(".frise-section");
       if (process && stillAhead(process)) {
@@ -142,7 +190,7 @@ export function createMotionSequences(): () => void {
         });
       }
 
-      /* 05 / Chauffeur: a restrained depth shift inside the existing crop. */
+      /* 08 / Chauffeur: a restrained depth shift inside the existing crop. */
       const chauffeur = main.querySelector<HTMLElement>(".ch-section");
       if (chauffeur) {
         const visual = [...chauffeur.querySelectorAll<HTMLElement>(".ch-media__frame, .ch-photo__frame")]
