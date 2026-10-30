@@ -526,8 +526,7 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
 }
 
 @media (min-width: 1024px) {
-  /* Le hero laisse la place au module de réservation : il entre en
-     entier dans le premier écran (il était coupé sous 900 px). */
+  /* Keep the full-bleed scene clear of the live desktop booking module below. */
   .hero-slider[data-art-direction="cinematic"] {
     block-size: clamp(34rem, calc(100svh - 4.5rem), 60rem) !important;
     min-block-size: clamp(34rem, calc(100svh - 4.5rem), 60rem) !important;
@@ -539,9 +538,7 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
     font-size: 1.0625rem;
     line-height: 1.6;
   }
-  /* « Réserver » du hero = ancre vers le module ci-dessous : bouton
-     secondaire fantôme, à sa taille naturelle (il ne double plus
-     visuellement le module de réservation). */
+  /* The existing desktop CTA remains a clear link to the live booking module. */
   .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__cta--desktop {
     align-self: flex-start;
     inline-size: auto !important;
@@ -580,16 +577,11 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
   }
 }
 
-/* Mobile : le texte remonte sous l'en-tête, la voiture redevient
-   visible en bas de l'écran ; la légende qui la chevauchait est
-   masquée (les puces indiquent déjà la diapositive). */
-@media (max-width: 767.98px) {
+/* The stacked small-screen layout keeps the panorama above the localized copy. */
+@media (max-width: 1023.98px) {
   .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__content {
-    justify-content: flex-start !important;
-    padding-block-start: calc(var(--header-h, 5rem) + 2.75rem) !important;
-  }
-  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__caption {
-    display: none !important;
+    justify-content: space-between !important;
+    padding-block-start: calc(var(--arc-hero-media-height) + 1.5rem) !important;
   }
 }
 

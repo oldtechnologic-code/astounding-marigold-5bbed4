@@ -131,7 +131,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
   }, []);
 
   // ÉTAT « AU-DESSUS DU HERO » — un IntersectionObserver sur la sentinelle
-  // posée en bas du hero (`[data-hero-sentinel]`, voir `hero-slider.tsx`),
+  // posée en bas du hero (`[data-hero-sentinel]`, voir `hero.tsx`),
   // jamais un seuil de défilement : tant que la photo est à l'écran, la
   // barre n'a aucun contenu ; elle ne reprend sa pilule de verre qu'au
   // moment où le bord bas du hero passe sous la barre.

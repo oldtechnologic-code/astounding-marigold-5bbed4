@@ -1,8 +1,8 @@
 /* ============================================================
    BARRE DE RÉSERVATION INTÉGRÉE AU HERO (MOBILE & ORDINATEUR)
    ------------------------------------------------------------
-   - Mobile (< 1024 px) : barre compacte <= 3.5rem dans les slides
-     location + panneau inférieur réutilisant <BookingCard /> tel quel.
+   - Mobile (< 1024 px) : barre compacte <= 3.5rem dans le Hero statique
+     + panneau inférieur réutilisant <BookingCard /> tel quel.
    - Ordinateur (>= 1024 px) : barre horizontale posée à cheval sur le
      bord inférieur du Hero (100svh) + popover « Restituer ailleurs »
      et heures.

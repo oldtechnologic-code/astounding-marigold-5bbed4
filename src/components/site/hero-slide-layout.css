@@ -1,12 +1,8 @@
 /* ============================================================
-   TYPOGRAPHIE GLOBALE HORS TITRES & HERO ÉDITORIAL CENTRÉ
+   TYPOGRAPHIE GLOBALE ET BASE DU HERO D'ACCUEIL
    ------------------------------------------------------------
-   1. `Manrope` (et `Readex Pro` en arabe) sur tout le texte hors titres :
-      corps de page, ligne de localisation, boutons, formulaires et carte
-      de réservation, avec `font-family: inherit` sur les contrôles natifs.
-   2. Hero centré mobile-first (390 px) et sur ordinateur lorsque l'image
-      est centrée (`data-desktop-align="center"`), sinon aligné à gauche
-      (`data-desktop-align="left"`), rendu identique sans inversion en RTL.
+   Manrope (Readex Pro en arabe) pour le texte courant, avec les polices
+   éditoriales du titre; le cadrage statique est défini dans cinematic-hero.css.
    ============================================================ */
 :root {
   /* Polices : --font-sans / --font-heading viennent de tokens.css (via
@@ -154,169 +150,9 @@ html[data-hero-font="modern"] {
   }
 }
 
-.hero-slider .hero-slide.hero-slide--progressive {
-  isolation: auto;
-  z-index: auto;
-}
+/* The static image framing and layout are defined in cinematic-hero.css. */
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-  transition: opacity 560ms var(--ds-ease-out);
-  will-change: auto;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  isolation: isolate;
-  contain: paint;
-  transition:
-    opacity 680ms var(--ds-ease-out),
-    visibility 0s linear 680ms;
-  will-change: auto;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-active="true"] {
-  transition:
-    opacity 680ms var(--ds-ease-out),
-    visibility 0s linear 0s;
-}
-
-.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__media {
-  transition: none;
-  transform: translateX(var(--hero-drag-media-x, 0px));
-}
-
-.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__content[data-active="true"] {
-  transition: none;
-  transform: translateX(var(--hero-drag-x, 0px));
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::after {
-  content: none;
-  display: none;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__img {
-  object-fit: cover;
-  object-position: var(--pos, var(--hero-obj-pos, 50% 55%));
-  filter: brightness(var(--bright, 0.74)) saturate(0.95) contrast(1.06);
-  transition: none;
-  will-change: auto;
-  /* Remontée verticale optionnelle par slide (ex. route de montagne),
-     sans toucher à la mise en page : translation pure, 0 par défaut.
-     `translate` (propriété dédiée) et non `transform` : le bloc
-     `prefers-reduced-motion` de cette feuille remet `transform: none`
-     sur `.hero-slide__img`, ce qui annulait le recadrage pour les
-     personnes ayant désactivé les animations. `translate` est appliqué
-     avant `transform`, donc `[data-dragging] .hero-slide__img` compose
-     toujours `translate()` puis `scale()` dans le même ordre. */
-  translate: 0 var(--hero-img-shift-y, 0px);
-}
-
-.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__img {
-  transform: scale(1.035);
-}
-
-/* ------------------------------------------------------------
-   REMONTÉE DU VÉHICULE (mobile ≤ 767 px)
-   ------------------------------------------------------------
-   Les points de pagination vivent à une distance FIXE du bord bas du
-   hero (bloc bas ancré en bas) alors que le véhicule, lui, est mis à
-   l'échelle avec la hauteur d'écran : la remontée nécessaire n'est donc
-   pas un pourcentage constant, c'est « hauteur réservée sous les points
-   − fraction de photo sous le véhicule ».
-
-     remontée = k × (hauteur du hero) − 301px   (valeur négative : vers le haut)
-
-   `301px` = la bande réservée sous les points (84 px de marge basse +
-   216 px de bloc bas + ~10 px de garde) ; `k` = la part de la photo
-   située sous le bas du véhicule (0.2357 sur la slide 1, 0.3081 sur la
-   slide 3). Le `clamp()` borne la valeur : jamais positive (on ne
-   descend jamais la photo), jamais au-delà de 24 % / 17 % de la hauteur
-   — garde-fou pour le paysage, où le cadrage ne suit pas cette loi.
-
-   Repli : si `svh` n'est pas supporté, la déclaration est invalide et
-   c'est le pourcentage qui s'applique.
-
-   Aucune couture visible : la bande révélée en bas affiche
-   `background-color: hsl(var(--hero-bg))`, la couleur EXACTE du voile
-   dégradé — le dégradé du bas reste donc parfaitement continu.
-   ------------------------------------------------------------ */
-
-/* Slide 1 (route de montagne) : le bas du véhicule (bouclier avant et
-   plaque) arrivait sous les points de pagination. On remonte la photo
-   jusqu'à dégager ~10 px au-dessus des points. */
-@media (max-width: 767px) {
-  .hero-slider
-    .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"]
-    .hero-slide__img {
-    --hero-img-shift-y: -13%;
-    --hero-img-shift-y: clamp(-24%, calc(23.57svh - 301px), 0px);
-  }
-}
-
-/* Slide 3 (désert) : même chevauchement — le véhicule vu du ciel
-   descendait jusqu'aux points. */
-@media (max-width: 767px) {
-  .hero-slider
-    .hero-slide.hero-slide--progressive[data-slide-id="coming-soon"]
-    .hero-slide__img {
-    --hero-img-shift-y: -6%;
-    --hero-img-shift-y: clamp(-17%, calc(30.81svh - 301px), 0px);
-  }
-}
-
-@media (min-width: 640px) and (max-width: 1023px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img {
-    object-position: var(--pos-tablet, var(--pos, var(--hero-obj-pos, 50% 55%)));
-  }
-}
-
-@media (min-width: 640px) and (max-width: 959px) and (orientation: landscape) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img {
-    object-position: var(
-      --pos-desktop,
-      var(--pos-tablet, var(--pos, var(--hero-obj-pos, 50% 55%)))
-    );
-  }
-}
-
-@media (min-width: 1024px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img {
-    object-position: var(
-      --pos-desktop,
-      var(--hero-obj-pos-sm, var(--pos, var(--hero-obj-pos, 50% 55%)))
-    );
-  }
-
-  /* Cadrage galerie sur grand écran pour le visuel vertical 9:16 des dunes (chapitre 03) :
-     évite le sur-zoom 2x, préserve le piqué optique et fond le nuage de sable à 360 degrés. */
-  .hero-slider .hero-slide.hero-slide--progressive[data-slide-id="coming-soon"] .hero-slide__media {
-    inset-inline: 0;
-    margin-inline: auto;
-    max-inline-size: min(100%, 62rem);
-    -webkit-mask-image: radial-gradient(
-      ellipse 52% 68% at 50% 53%,
-      hsl(var(--neutral-0) / 1) 42%,
-      hsl(var(--neutral-0) / 0.72) 66%,
-      hsl(var(--neutral-0) / 0.22) 86%,
-      transparent 100%
-    );
-    mask-image: radial-gradient(
-      ellipse 52% 68% at 50% 53%,
-      hsl(var(--neutral-0) / 1) 42%,
-      hsl(var(--neutral-0) / 0.72) 66%,
-      hsl(var(--neutral-0) / 0.22) 86%,
-      transparent 100%
-    );
-  }
-}
-
-/* Sentinelle d'intersection du hero (voir `hero-slider.tsx`) : un fil d'un
-   pixel au ras du bord bas, invisible et inerte. `Navbar` l'observe pour
-   savoir si la photo est encore à l'écran. */
+/* Intersection sentinel observed by the navigation while the homepage Hero is visible. */
 .hero-slider > .hero-sentinel {
   position: absolute;
   inset-inline: 0;
@@ -326,8 +162,7 @@ html[data-hero-font="modern"] {
   opacity: 0;
 }
 
-/* Couche de voile directionnel partagée au-dessus des 3 visuels (z-index 10)
-   et sous le texte (z-index 20) : protection franche haut/bas et fenêtre centrale limpide. */
+/* General contrast veil hook; the homepage provides a restrained static gradient in cinematic-hero.css. */
 .hero-slider > .hero-slider__veil {
   position: absolute;
   inset: 0;
@@ -352,108 +187,14 @@ html[data-hero-font="modern"] {
     );
 }
 
-.hero-slider[data-active-slide="aeroport"] > .hero-slider__veil {
-  background:
-    radial-gradient(
-      ellipse 94% 80% at 50% 48%,
-      transparent 56%,
-      hsl(var(--hero-bg) / 0.42) 100%
-    ),
-    linear-gradient(
-      180deg,
-      hsl(var(--hero-bg)) 0%,
-      hsl(var(--hero-bg) / 0.66) 17%,
-      hsl(var(--hero-bg) / 0.12) 31%,
-      hsl(var(--hero-bg) / 0.03) 45%,
-      hsl(var(--hero-bg) / 0.06) 62%,
-      hsl(var(--hero-bg) / 0.78) 80%,
-      hsl(var(--hero-bg) / 0.96) 91%,
-      hsl(var(--hero-bg)) 100%
-    );
-}
 
-/* Désert : la vignette uniforme était trop présente (0.54) — elle
-   éteignait le sable chaud autour du véhicule. Redescendue à 0.34 : la
-   photo garde sa lumière, les seuls voiles qui assombrissent vraiment
-   restent le dégradé haut (titre) et le dégradé bas (pilule). */
-.hero-slider[data-active-slide="coming-soon"] > .hero-slider__veil {
-  background:
-    radial-gradient(
-      ellipse 82% 76% at 50% 52%,
-      transparent 50%,
-      hsl(var(--hero-bg) / 0.34) 100%
-    ),
-    linear-gradient(
-      180deg,
-      hsl(var(--hero-bg)) 0%,
-      hsl(var(--hero-bg) / 0.68) 17%,
-      hsl(var(--hero-bg) / 0.14) 31%,
-      hsl(var(--hero-bg) / 0.04) 44%,
-      hsl(var(--hero-bg) / 0.05) 62%,
-      hsl(var(--hero-bg) / 0.78) 80%,
-      hsl(var(--hero-bg) / 0.96) 91%,
-      hsl(var(--hero-bg)) 100%
-    );
-}
-
-/* ------------------------------------------------------------
-   VOILE DE TITRE RÉGLABLE PAR SLIDE (`.hero-slide__title-scrim`)
-   Couche plein média, ancrée en haut et fondue vers transparent
-   (~48 %). La force (alpha au pic) vient de la variable
-   `--hero-title-scrim` : 0 par défaut (ciel déjà sombre), 0.6 sur
-   la slide désert dont le sable clair occupe le haut. La teinte du
-   texte n'est jamais modifiée — c'est le fond qui s'assombrit.
-   Les pentes relatives sont fixes ; seule la variable change.
-   ------------------------------------------------------------ */
-.hero-slider .hero-slide.hero-slide--progressive {
-  --hero-title-scrim: 0;
-}
-
-/* Route de montagne : ciel déjà sombre — simple gradient de sécurité
-   très léger (pic 0.3), surtout utile pour la marge de contraste du mot
-   d'accent en rouge sur grand écran. */
-.hero-slider
-  .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"] {
-  --hero-title-scrim: 0.3;
-}
-
-/* Désert : le sable clair occupe le haut du cadre — voile de titre
-   maintenu, mais ramené de 0.6 à 0.42 : la photo rendue plus lumineuse
-   (voir `--bright` dans `hero-slider.tsx`) et la vignette allégée
-   suffisent à garder le titre blanc à 11.4:1 et le mot d'accent corail à
-   3.9:1 — très au-dessus des seuils (4.5:1 / 3:1) — tout en laissant le
-   sable respirer. La teinte du texte n'est jamais modifiée : c'est le
-   fond qui s'assombrit. */
-.hero-slider
-  .hero-slide.hero-slide--progressive[data-slide-id="coming-soon"] {
-  --hero-title-scrim: 0.42;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    hsl(20 23% 2.5% / var(--hero-title-scrim, 0)) 0%,
-    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.967)) 15%,
-    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.833)) 30%,
-    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.5)) 38%,
-    hsl(20 23% 2.5% / calc(var(--hero-title-scrim, 0) * 0.133)) 45%,
-    hsl(20 23% 2.5% / 0) 48%,
-    transparent 100%
-  );
-}
 
 /* ============================================================
    CONTENEUR CENTRÉ, ESPACEMENT SOUS NAVBAR & PARITÉ RTL
    ============================================================ */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
   padding-block-start: calc(var(--header-h) - 0.75rem);
-  /* L'inset safe-area n'est plus compté ici : il est porté une seule
-     fois par l'indicateur « Découvrir », dernier élément du flux
-     (`padding-block-end: env(...)` dans hero-scroll-cue.css). */
+  /* Fallback spacing; the static responsive composition is set in cinematic-hero.css. */
   padding-block-end: 5.25rem;
   padding-inline: 1rem;
   align-items: center;
@@ -488,89 +229,20 @@ html[data-hero-font="modern"] {
   text-align: center;
 }
 
-/* MOBILE : le bloc titre (repère « 01 / 03 » + titre) descend vers le
-   centre — il était collé sous l'en-tête (21 à 31 px). Valeur responsive
-   (≈ 50 à 70 px, soit +44 à +59 px de décalage) et IDENTIQUE pour les
-   trois slides : la marge ne dépend que de la hauteur d'écran, jamais du
-   contenu de la slide, donc le titre ne saute pas d'une slide à l'autre.
-   Le décalage est absorbé par la zone voiture (`.hero-slide__car-zone`,
-   `flex: 1 1 auto`) : le bas du hero (points, ligne Rabat-Salé, pastilles,
-   CTA) ne bouge pas. */
-@media (max-width: 767px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
-  }
-}
-
-/* Signature éditoriale de chapitre (« 01 / 03 ») — discrète et horlogère. */
+/* Lower Hero region for the reservation action and scroll cue. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   inline-size: 100%;
-  /* Les écarts sont portés par chaque bloc (points, pilule, ligne,
-     indicateur « Découvrir ») : ils restent exacts à toute hauteur. */
+  /* The reservation action and scroll cue keep a stable localized rhythm. */
   gap: 0;
   text-align: center;
 }
 
 /* ============================================================
-   INDICATEURS DE PAGINATION (lisibilité, confort tactile, zéro rebond)
-   ============================================================ */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
-  justify-content: center;
-  margin-inline: auto;
-  margin-block-start: 0;
-  margin-block-end: -0.125rem;
-  gap: 0.375rem;
-  direction: ltr;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-pill {
-  inline-size: 2.75rem;
-  block-size: 2rem;
-  margin-block: -0.25rem;
-  border-radius: var(--radius-pill);
-  transition: transform 180ms var(--ds-ease-out);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-pill__track {
-  inline-size: 0.4375rem;
-  block-size: 0.3125rem;
-  background: hsl(var(--neutral-100) / 0.48);
-  box-shadow: 0 1px 4px hsl(var(--neutral-0) / 0.55);
-  /* 600 ms : la pastille s'étire au rythme de la chorégraphie
-     (`HERO_MOTION`), pas à celui de l'ancien carrousel. */
-  transition:
-    inline-size 600ms var(--hm-ease-out, var(--ds-ease-expo)),
-    background-color 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-pill[data-active="true"] .hero-pill__track {
-  inline-size: 2.25rem;
-  background: hsl(var(--neutral-100) / 0.24);
-  box-shadow: 0 1px 6px hsl(var(--neutral-0) / 0.45);
-}
-
-@media (hover: hover) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-pill[data-active="false"]:hover .hero-pill__track {
-    inline-size: 0.875rem;
-    background: hsl(var(--neutral-100) / 0.82);
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-pill:active {
-  transform: scale(0.94);
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-pill__fill {
-  transform-origin: left center;
-}
-
-/* ============================================================
-   TYPOGRAPHIE ÉDITORIALE DU HERO (cadence en 2 mouvements)
+   TYPOGRAPHIE ÉDITORIALE DU HERO
    ============================================================ */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
   margin: 0;
@@ -670,101 +342,13 @@ html[data-hero-font="modern"] {
   text-shadow: 0 2px 14px hsl(var(--neutral-0) / 0.68);
 }
 
-/* ============================================================
-   CHORÉGRAPHIE DE MOUVEMENT (sobre, rapide, ancrée, reduced-motion)
-   ============================================================ */
-@keyframes hero-editorial-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-editorial-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-editorial-settle {
-  from {
-    opacity: 0;
-    transform: translateY(0.375rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-camera-settle-a {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes hero-camera-settle-b {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* ------------------------------------------------------------
-   CHORÉGRAPHIE — confiée à `hero-motion.css`
-   ------------------------------------------------------------
-   Les animations d'entrée/sortie des slides (visuel, compteur,
-   titre, actions) et le zoom optique ont été remplacés par la
-   chorégraphie complète de `hero-motion.css`, réglée depuis
-   `hero-motion.ts`. Ce bloc est donc volontairement vide : les
-   keyframes `hero-camera-settle-*` et `hero-editorial-*` ne sont
-   plus utilisées.
-   ------------------------------------------------------------ */
-
-/* ============================================================
-   ZONE D'ACTION — UNE SEULE ACTION PRINCIPALE
-   ------------------------------------------------------------
-   Hiérarchie, de haut en bas :
-     1. les points du diaporama ;
-     2. la PILULE BLANCHE, action principale unique (72 px, pleine
-        largeur de la grille, 480 px au maximum sur ordinateur) ;
-     3. une ligne de réassurance, sans contour ni fond ;
-     4. l'indicateur « Découvrir » (cercle + flèche + étiquette, voir
-        `hero-scroll-cue.css`).
-   Espacements : pilule → ligne 16 px, ligne → indicateur 16 px.
-   Accent unique : le rouge `--accent-solid` porte la pastille ronde et
-   la pagination, `--accent-text` porte les chiffres et mots d'accent ;
-   la pilule blanche garde son fond clair et son texte encre.
-   ============================================================ */
-
-/* --- 1 · Indicateurs (points) ------------------------------------- */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
-  justify-content: center;
-  margin-inline: auto;
-  margin-block: 0;
-  gap: 0.375rem;
-  direction: ltr;
-}
-
-/* --- 2 · Pilule d'action principale -------------------------------- */
+/* Primary reservation action; its existing functionality is unchanged. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
   display: flex;
   flex-direction: column;
   align-items: center;
   inline-size: 100%;
-  /* Points → pilule. */
+  /* Keep separation between the Hero copy and the booking action. */
   margin-block-start: 0.75rem;
 }
 
@@ -881,65 +465,7 @@ html[data-hero-font="modern"] {
   transition: translate 220ms var(--ds-ease-out);
 }
 
-/* --- 3 · Ligne de réassurance (ni contour, ni fond) ---------------- */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  margin: 0;
-  inline-size: 100%;
-  /* Pilule → ligne de texte : 16 px. */
-  margin-block-start: 1rem;
-  font-family: var(--hero-font-body-latin);
-  /* Niveau Secondaire : 14 px, 400, ligne 1.4 (le tarif garde son
-     emphase via <strong> et .hero-slide__price-digits). */
-  font-size: var(--hero-fs-secondary);
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: 0.01em;
-  text-align: center;
-  color: hsl(var(--neutral-100) / 0.85);
-  text-shadow: 0 1px 8px hsl(var(--neutral-0) / 0.55);
-}
-
-[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
-  font-family: var(--hero-font-body-ar);
-  letter-spacing: 0;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact svg {
-  flex: none;
-  inline-size: 0.875rem;
-  block-size: 0.875rem;
-  color: hsl(var(--neutral-100) / 0.85);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact-sep {
-  color: hsl(var(--neutral-100) / 0.85);
-}
-
-/* Le « 300 » adopte la teinte claire d'accent (même teinte que le
-   rouge de marque), à l'échelle de la ligne de texte. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__price-digits {
-  font-size: 1em;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-  color: var(--accent-text);
-}
-
-/* --- 4 · Indicateur « Découvrir » ----------------------------------
-   Le bouton (cercle + flèche + étiquette) et ses états vivent dans
-   `hero-scroll-cue.css` ; il prend la place de l'ancienne rangée
-   WhatsApp / lien secondaire, dans le flux sous la ligne de prix. */
+/* The localized Discover control remains a real booking-section action. */
 
 /* --- États --------------------------------------------------------- */
 @media (hover: hover) {
@@ -987,305 +513,15 @@ html[data-hero-font="modern"] {
 
 /* En arabe (RTL), rendu visuel identique sans inversion des rangées ni des icônes,
    tout en isolant la directionnalité interne des libellés arabes. */
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta {
   direction: ltr;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__fact > span {
-  unicode-bidi: plaintext;
-}
-
-/* Ordinateur : centré si l'image est centrée, sinon aligné à gauche (identique en RTL). */
-@media (min-width: 1024px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-start: calc(var(--header-h) - 0.5rem);
-    padding-block-end: 5.5rem;
-    padding-inline: 2.5rem;
-  }
-
-  .hero-slider:has(+ .hbb-section) .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 9.125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: 0.25rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content {
-    align-items: center;
-    text-align: center;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content > * {
-    max-inline-size: min(100%, 52rem);
-    margin-inline: auto;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content > * {
-    max-inline-size: min(100%, 46vw);
-    margin-inline: 0 auto;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__upper,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__lower {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title {
-    text-align: left;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__lower > .hero-pills {
-    justify-content: flex-start;
-    margin-inline: 0;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__facts,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-scroll-cue {
-    justify-content: flex-start;
-    align-self: flex-start;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__actions {
-    align-items: flex-start;
-  }
-}
-
-/* ============================================================
-   PETITS ÉCRANS (360×640 et 320×568) — RÉDUCTION ORDONNÉE
-   ------------------------------------------------------------
-   1. Zone voiture ramenée jusqu'à son plancher (`5.5rem` à `6rem`).
-   2. Espacements resserrés et signature de chapitre masquée sous `39.5rem`
-      de hauteur pour préserver toute l'ouverture sur le véhicule.
-   3. Échelle du titre réduite de 8 % maximum sur les écrans les plus courts.
-   ============================================================ */
+/* Keep the following reservation section clear of the homepage Hero on small screens. */
 @media (max-width: 767px) {
   .hero-slider + .reservation-section {
     --overlap: 0px;
     padding-block-start: 1rem;
-  }
-}
-
-@media (max-width: 1023px) and (max-height: 43.75rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 3.875rem;
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 43.75rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 4rem;
-  }
-
-  .hero-slider:has(+ .hbb-section) .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 7.375rem;
-  }
-}
-
-@media (max-width: 767px) and (max-height: 43rem) {
-  .hero-slider .hero-slide__car-zone {
-    min-block-size: 5.5rem;
-  }
-}
-
-@media (max-width: 767px) and (max-height: 41rem) {
-  .hero-slider {
-    --hero-action-h: 3.125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 3.875rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: clamp(3rem, 7.5svh, 3.5rem);
-  }
-
-  /* Écran court : les écarts de la zone d'action se resserrent ; la
-     pilule garde ses 72 px (cible tactile), seule l'air autour bouge. */
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    margin-block-start: 0.375rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
-    margin-block-start: 0.75rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue {
-    margin-block-start: 0.875rem;
-  }
-
-}
-
-@media (max-width: 21.5rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-inline: 0.875rem;
-  }
-}
-
-@media (max-width: 767px) and (max-height: 37.5rem) {
-  :root {
-    --hero-compact-title-scale: 0.92;
-  }
-
-  .hero-slider {
-    --hero-action-h: 3rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-inline: 0.875rem;
-    padding-block-end: 3.625rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: clamp(2.5rem, 8svh, 3.125rem);
-  }
-
-    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    margin-block-start: 0.25rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts {
-    margin-block-start: 0.5rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue {
-    margin-block-start: 0.625rem;
-  }
-
-}
-
-/* Écrans minuscules (≤ 512 px de haut) : la zone voiture est déjà à son
-   minimum, le titre reste à sa place compacte — le décalage pousserait le
-   bas du hero. */
-@media (max-width: 767px) and (max-height: 32rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: 0.3125rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    transition: opacity 280ms ease !important;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__facts,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta svg {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-  }
-}
-
-/* ============================================================
-   MOBILE (≤ 767 px) — TITRE AGRANDI, DESCENDU, ET VOILE DE
-   LISIBILITÉ (aucun flou : la photo reste intacte et nette).
-   Le desktop (≥ 768 px) n'est pas concerné.
-   ============================================================ */
-@media (max-width: 767px) {
-  /* Le bloc « 01 / 03 » + titre descend de ~24 à 40 px dans l'espace
-     libre sous l'en-tête (valeur responsive : ~+30 px à 640 px de haut,
-     ~+38 px à 844 px). L'écart absorbé par la zone voiture
-     (`.hero-slide__car-zone`, flex) : le bas du hero ne bouge pas. */
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    position: relative;
-    margin-block-start: clamp(5rem, 12.5svh, 6.75rem);
-  }
-
-  /* Le texte passe au-dessus du voile. */
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Voile décoratif : démarre 24 px au-dessus du bloc, le dépasse de
-     56 px en bas, toute la largeur d'écran. Aucun flou, aucun bord
-     visible (mask identique au dégradé). */
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset-block-start: -1.5rem;
-    inset-block-end: -3.5rem;
-    inset-inline-start: 50%;
-    inline-size: 100vw;
-    transform: translateX(-50%);
-    pointer-events: none;
-    background-image: linear-gradient(
-      to bottom,
-      hsl(20 23% 2.5% / 0),
-      hsl(20 23% 2.5% / 0.34) 45%,
-      hsl(20 23% 2.5% / 0)
-    );
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0% / 0),
-      hsl(0 0% 0%) 12%,
-      hsl(0 0% 0%) 88%,
-      hsl(0 0% 0% / 0)
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      hsl(0 0% 0% / 0),
-      hsl(0 0% 0%) 12%,
-      hsl(0 0% 0%) 88%,
-      hsl(0 0% 0% / 0)
-    );
-  }
-
-  /* La protection de titre de la slide désert est désormais assurée de
-     façon plein média et réglable par `.hero-slide__title-scrim`
-     (variable `--hero-title-scrim`), pour mobile ET ordinateur. L'ancien
-     voile descendant `::after`, inadapté au sable clair situé en haut,
-     est supprimé. */
-
-  /* Écrans courts (≤ 720 px) : le bloc inférieur (ligne de lieu,
-     pastilles, carte de réservation, indicateur « Découvrir ») doit
-     rester entièrement visible. On reprend ~10 px sur la descente du
-     titre et l'on resserre les écarts du bloc bas — aucune taille
-     tactile (≥ 48 px) ni aucun texte n'est réduit. */
-  @media (max-height: 45rem) {
-    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-      /* Hauteur d'écran réduite : on conserve la position d'origine du
-         bloc titre (le gain de place profite au bloc inférieur), le
-         titre reste agrandi. */
-      margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
-    }
-    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-      padding-block-end: 4.25rem;
-    }
-    .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-      margin-block-start: 0.375rem;
-    }
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
-    /* ~25 % plus grand, jamais au-dessous de 30 px même si une slide
-       dépasse trois lignes (le repli reste dans le clamp). */
-    font-size: calc(
-      clamp(1.875rem, 9.6vw, 2.625rem) * var(--hero-title-variant-scale, 1) *
-        var(--hero-compact-title-scale, 1) * var(--hero-slide-title-scale, 1)
-    );
-    line-height: 1.04;
-    max-inline-size: min(92vw, 26ch);
-    text-wrap: balance;
-    color: hsl(40 40% 94.1%);
-    text-shadow: 0 2px 18px hsl(var(--neutral-0) / 0.4);
   }
 }

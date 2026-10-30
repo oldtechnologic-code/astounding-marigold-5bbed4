@@ -80,7 +80,7 @@ import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { getBrandEmblem, type ResolvedBrandEmblem } from "@/components/site/brand-emblem";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { HeroSlider } from "@/components/site/hero-slider";
+import { HomepageHero } from "@/components/site/hero";
 import {
   HeroBookingSheet,
   HeroDesktopBookingBar,
@@ -224,10 +224,10 @@ function BrandSignature({
    remonter de rendu quand le fond change. */
 
 /**
- * HÉROS — diaporama de trois visuels, titre fixe (voir hero-slider.tsx).
+ * HÉROS d'accueil — scène BMW unique et statique (voir hero.tsx).
  */
 export function Hero() {
-  return <HeroSlider />;
+  return <HomepageHero />;
 }
 
 // ============================================================

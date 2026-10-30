@@ -35,15 +35,6 @@
     visibility 0s linear 0s;
 }
 
-/* Entrée discrète calée sur l'horloge de la chorégraphie du hero
-   (mêmes variables --hm-* que l'ancienne rangée d'actions secondaires). */
-.hero-slider
-  .hero-slide.hero-slide--progressive[data-state="active"]
-  .hero-scroll-cue {
-  animation: hm-rise var(--hm-links, 900ms) var(--hm-ease-out)
-    var(--hm-links-delay, 1100ms) both;
-}
-
 .hero-slider .hero-slide.hero-slide--progressive .hero-scroll-cue__circle {
   display: inline-flex;
   align-items: center;

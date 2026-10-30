@@ -52,7 +52,7 @@ import "../cinematic-motion.css";
 // Final presentation layer: campaign typography, live hero reveals, shared
 // public-page treatment and interaction states (no data or flow changes).
 import "../campaign-experience.css";
-// Homepage full-bleed automotive hero; scoped to HeroSlider's cinematic art direction.
+// Homepage's static full-bleed automotive Hero composition.
 import "../cinematic-hero.css";
 // Couche de finition « Atelier » — toujours en dernier (présentation seule).
 import "../atelier.css";

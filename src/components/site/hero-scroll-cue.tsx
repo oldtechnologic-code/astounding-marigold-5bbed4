@@ -8,16 +8,14 @@ import "./hero-scroll-cue.css";
  * Indicateur « Découvrir » du hero.
  *
  * Petit bouton discret (cercle + flèche descendante + étiquette) placé dans
- * le flux, sous la ligne de prix de chaque slide. Les slides inactives sont
- * `inert` + `visibility: hidden`, donc un seul exemplaire est visible et
- * interactif à la fois.
+ * le flux, dans l'unique scène du Hero d'accueil.
  *
  * - Vrai `<button>` avec `aria-label` traduit (`t.hero.scrollCue`).
  * - Au clic/tap : défilement fluide vers `#reservation`, la section qui
  *   suit immédiatement le hero (barre de recherche desktop, puis contenu
  *   principal : réassurance et flotte sur mobile).
  * - Le fondu de disparition au scroll est piloté par `data-scrolled` sur
- *   la section `.hero-slider` (voir `hero-slider.tsx`).
+ *   la section `.hero-slider` (voir `hero.tsx`).
  * - Mouvement réduit : aucune animation (voir `hero-scroll-cue.css`).
  */
 export function HeroScrollCue() {
