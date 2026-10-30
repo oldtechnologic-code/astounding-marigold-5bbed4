@@ -22,11 +22,13 @@ import {
   carOfMonthAvailable,
   carOfMonthPrice,
   carOfMonthSpecs,
+  carOfMonthVehicle,
 } from "@/lib/car-of-month";
 import { specLabels } from "@/lib/vehicle-labels";
 import { fill, type Locale } from "@/lib/messages";
 import { formatDateShortMonth, formatNumber } from "@/lib/format";
 import { readBookingDates } from "@/lib/booking-dates";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import { cn } from "@/lib/utils";
 import type { PublicVehicle } from "@/lib/types";
 
@@ -45,7 +47,6 @@ const P_MIN = 8;
 const P_MAX = 92;
 const P_START = 50;
 const KEY_STEP = 6;
-const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
 const clamp = (v: number) => Math.max(P_MIN, Math.min(P_MAX, v));
 const ease = (k: number) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
@@ -82,13 +83,37 @@ export function CarOfMonthSection({
   vehicles: PublicVehicle[];
   phone?: string;
 }) {
+  const liveVehicles = useLiveVehicles(vehicles);
+  const vehicle = carOfMonthVehicle(liveVehicles);
+  const price = carOfMonthPrice(liveVehicles);
+  if (!vehicle || price === null) return null;
+
+  return (
+    <CarOfMonthContent
+      vehicles={liveVehicles}
+      vehicle={vehicle}
+      price={price}
+      phone={phone}
+    />
+  );
+}
+
+function CarOfMonthContent({
+  vehicles,
+  vehicle,
+  price,
+  phone,
+}: {
+  vehicles: PublicVehicle[];
+  vehicle: PublicVehicle;
+  price: number;
+  phone?: string;
+}) {
   const { t, locale, dir } = useI18n();
   const c = t.carOfMonth;
   const labels = specLabels(locale);
-  const liveVehicles = useLiveVehicles(vehicles);
-  const price = useMemo(() => carOfMonthPrice(liveVehicles), [liveVehicles]);
-  const specs = useMemo(() => carOfMonthSpecs(liveVehicles), [liveVehicles]);
-  const available = useMemo(() => carOfMonthAvailable(liveVehicles), [liveVehicles]);
+  const specs = useMemo(() => carOfMonthSpecs(vehicles), [vehicles]);
+  const available = useMemo(() => carOfMonthAvailable(vehicles), [vehicles]);
 
   const stageRef = useRef<HTMLDivElement>(null);
   const handleRef = useRef<HTMLDivElement>(null);
@@ -217,12 +242,14 @@ export function CarOfMonthSection({
     set(next);
   };
 
-  const digits = (phone || FALLBACK_PHONE).replace(/[^0-9]/g, "");
+  const digits = configuredWhatsAppDigits(phone);
+  const vehicleTitle = `${vehicle.brand} ${vehicle.model}`.trim();
 
   const whatsappHref = useCallback(
-    (dates: { from: string; to: string } | null) => {
+    (dates: { from: string; to: string } | null): string | null => {
+      if (!digits) return null;
       const message = [
-        fill(c.whatsappMsg, { car: carOfMonth.name }),
+        fill(c.whatsappMsg, { car: vehicleTitle }),
         dates
           ? fill(c.whatsappDates, {
               from: formatDateShortMonth(dates.from, locale),
@@ -234,16 +261,19 @@ export function CarOfMonthSection({
         .join(" ");
       return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
     },
-    [c.whatsappMsg, c.whatsappDates, digits, locale],
+    [c.whatsappMsg, c.whatsappDates, digits, locale, vehicleTitle],
   );
+  const initialWhatsAppHref = whatsappHref(null);
 
   const onReserve = (event: ReactMouseEvent<HTMLAnchorElement>) => {
     const chosen = readBookingDates();
     if (!chosen) return;
-    event.currentTarget.href = whatsappHref({ from: chosen.start, to: chosen.end });
+    const href = whatsappHref({ from: chosen.start, to: chosen.end });
+    if (href) event.currentTarget.href = href;
   };
 
-  const [brand = "", model = ""] = carOfMonth.name.split(" ");
+  const brand = vehicle.brand;
+  const model = vehicle.model;
 
   const switchSide = (p: number) => {
     markUsed();
@@ -395,17 +425,6 @@ export function CarOfMonthSection({
               </svg>
             </div>
 
-            {/* Badge « La plus demandée » discret en haut à gauche */}
-            <p
-              dir={dir}
-              className="vdm-badge pointer-events-none absolute top-3.5 left-3.5 m-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[11px] leading-tight font-medium tracking-[0.06em] uppercase backdrop-blur-md md:top-4 md:left-4"
-            >
-              <span className="vdm-badge__star" aria-hidden="true">
-                ★
-              </span>
-              <span>{c.mostRequested}</span>
-            </p>
-
             {/* Infos sur l'image (mobile uniquement < 768 px, modèle « Notre sélection ») */}
             <div dir={dir} className="vdm-overlay md:hidden">
               <p dir="ltr" className="vdm-overlay__cat">
@@ -421,17 +440,19 @@ export function CarOfMonthSection({
               ) : null}
               <div className="vdm-overlay__foot">
                 <PriceTag amount={price} className="fleet-tile__price vdm-overlay__price" />
-                <a
-                  href={whatsappHref(null)}
-                  onClick={onReserve}
-                  onPointerDown={(e) => e.stopPropagation()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${t.common.reserve} — ${carOfMonth.name}`}
-                  className="vdm-overlay__cta"
-                >
-                  <ArrowRight className="rtl-flip" size={18} strokeWidth={1.6} aria-hidden="true" />
-                </a>
+                {initialWhatsAppHref ? (
+                  <a
+                    href={initialWhatsAppHref}
+                    onClick={onReserve}
+                    onPointerDown={(e) => e.stopPropagation()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${t.common.reserve} — ${vehicleTitle}`}
+                    className="vdm-overlay__cta"
+                  >
+                    <ArrowRight className="rtl-flip" size={18} strokeWidth={1.6} aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </div>
           </div>
@@ -536,15 +557,17 @@ export function CarOfMonthSection({
               </p>
             </div>
 
-            <a
-              href={whatsappHref(null)}
-              onClick={onReserve}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary vdm-cta shrink-0"
-            >
-              {t.common.reserve}
-            </a>
+            {initialWhatsAppHref ? (
+              <a
+                href={initialWhatsAppHref}
+                onClick={onReserve}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-primary vdm-cta shrink-0"
+              >
+                {t.common.reserve}
+              </a>
+            ) : null}
           </div>
 
           {/* Ligne 4 : pastille « Disponible dès aujourd'hui » + réassurance en petit muted */}
@@ -558,9 +581,6 @@ export function CarOfMonthSection({
                 <span>{c.availableNow}</span>
               </p>
             )}
-            <p className="vdm-reassure m-0 text-xs leading-snug">
-              {t.home.fleetReassurance}
-            </p>
           </div>
         </div>
       </div>

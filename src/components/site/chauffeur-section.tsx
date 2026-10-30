@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import {
   CHAUFFEUR_MEDIA,
   CHAUFFEUR_SERVICES,
@@ -19,9 +20,9 @@ function serviceHref(locale: Locale, service: string) {
   return `${base}?service=${service}#demande`;
 }
 
-function whatsappHref(phone: string, message: string) {
-  const digits = phone.replace(/[^0-9]/g, "");
-  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+function whatsappHref(phone: string, message: string): string | null {
+  const digits = configuredWhatsAppDigits(phone);
+  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
 }
 
 /**
@@ -97,6 +98,7 @@ export function ChauffeurSection({
 }) {
   const copy = chauffeurCopy[locale];
   const pageHref = localizedPath(CHAUFFEUR_SLUGS[locale], locale);
+  const whatsappLink = whatsappHref(phone, copy.whatsappMessage);
 
   return (
     <>
@@ -197,17 +199,19 @@ export function ChauffeurSection({
                 </span>
               </Link>
 
-              <a
-                className="ch-whatsapp"
-                href={whatsappHref(phone, copy.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="ch-whatsapp__circle" aria-hidden="true">
-                  <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
-                </span>
-                {copy.home.whatsapp}
-              </a>
+              {whatsappLink ? (
+                <a
+                  className="ch-whatsapp"
+                  href={whatsappLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span className="ch-whatsapp__circle" aria-hidden="true">
+                    <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
+                  </span>
+                  {copy.home.whatsapp}
+                </a>
+              ) : null}
 
               <p className="ch-micro">{copy.home.micro}</p>
             </div>

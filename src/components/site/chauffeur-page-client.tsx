@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import {
   CHAUFFEUR_MEDIA,
   CHAUFFEUR_SERVICES,
@@ -28,8 +29,11 @@ export function ChauffeurPageClient({
   hasHeroPhoto: boolean;
 }) {
   const copy = chauffeurCopy[locale];
-  const wa = (text: string) =>
-    `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(text)}`;
+  const whatsappDigits = configuredWhatsAppDigits(phone);
+  const wa = (text: string) => whatsappDigits
+    ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(text)}`
+    : null;
+  const whatsappHref = wa(copy.whatsappMessage);
 
   const formRef = useRef<HTMLDivElement | null>(null);
   const [stickyHidden, setStickyHidden] = useState(true);
@@ -164,17 +168,19 @@ export function ChauffeurPageClient({
                 <ArrowRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={2} />
               </span>
             </a>
-            <a
-              className="ch-whatsapp"
-              href={wa(copy.whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="ch-whatsapp__circle" aria-hidden="true">
-                <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
-              </span>
-              {copy.home.whatsapp}
-            </a>
+            {whatsappHref ? (
+              <a
+                className="ch-whatsapp"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="ch-whatsapp__circle" aria-hidden="true">
+                  <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
+                </span>
+                {copy.home.whatsapp}
+              </a>
+            ) : null}
           </div>
           <p className="ch-repere" style={{ marginBlockStart: 40 }}>
             <span className="ch-repere__rule" aria-hidden="true" />
@@ -353,15 +359,17 @@ export function ChauffeurPageClient({
 
             {/* « Une question ? » : le lien WhatsApp passe sous le
                 formulaire au lieu d'une section séparée. */}
-            <a
-              className="ch-wa-link"
-              href={wa(copy.whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {copy.home.whatsapp}
-            </a>
+            {whatsappHref ? (
+              <a
+                className="ch-wa-link"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {copy.home.whatsapp}
+              </a>
+            ) : null}
           </div>
         </div>
       </section>
@@ -383,15 +391,17 @@ export function ChauffeurPageClient({
                 {copy.page.bandText}
               </p>
             </div>
-            <a
-              className="ch-btn"
-              href={wa(copy.whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {copy.home.whatsapp}
-            </a>
+            {whatsappHref ? (
+              <a
+                className="ch-btn"
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                {copy.home.whatsapp}
+              </a>
+            ) : null}
           </div>
           <p className="ch-micro">
             <Link href={localizedPath("/", locale)} style={{ textDecoration: "underline", textUnderlineOffset: 3 }}>
@@ -412,15 +422,17 @@ export function ChauffeurPageClient({
             <ArrowRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={2} />
           </span>
         </a>
-        <a
-          className="ch-whatsapp__circle"
-          href={wa(copy.whatsappMessage)}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={copy.home.whatsapp}
-        >
-          <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
-        </a>
+        {whatsappHref ? (
+          <a
+            className="ch-whatsapp__circle"
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={copy.home.whatsapp}
+          >
+            <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
+          </a>
+        ) : null}
       </div>
     </div>
   );

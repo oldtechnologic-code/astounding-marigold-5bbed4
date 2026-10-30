@@ -28,16 +28,10 @@ export type ReviewProfile = {
 export type ReviewSource = "google" | "trustpilot";
 
 export const REVIEW_PROFILES: Record<ReviewSource, ReviewProfile | null> = {
-  google: {
-    rating: 4.9,
-    count: null,
-    url: null,
-  },
-  trustpilot: {
-    rating: 4.7,
-    count: null,
-    url: null,
-  },
+  // Re-enable a profile only after its published rating and public source URL
+  // have been verified by the agency. No verified profile is configured today.
+  google: null,
+  trustpilot: null,
 };
 
 /**

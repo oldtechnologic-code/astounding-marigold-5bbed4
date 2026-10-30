@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { localizedPath, stripLocale } from "@/lib/i18n-routing";
+import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
 import { airportTranslations } from "@/data/airports";
 import { CHAUFFEUR_SLUGS, chauffeurCopy } from "@/data/chauffeur";
 import { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
@@ -15,8 +16,6 @@ import { BrandLockup } from "@/components/ui/brand-lockup";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useHeaderBottom, HEADER_BOTTOM_EVENT } from "@/components/site/use-header-bottom";
 import type { Agency } from "@/lib/types";
-
-const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
 /** Seuil de défilement de l'en-tête mobile : transparent au-dessus, barre flottante au-delà. */
 const SCROLL_THRESHOLD = 40;
@@ -47,8 +46,14 @@ const MOBILE_MAX = 1023;
  * espacements desktop sont resserrés pour lui faire place.
  */
 export function Navbar({ agency }: { agency?: Agency }) {
-  const { t, locale, setLocale } = useI18n();
-  const phone = agency?.phone || PHONE;
+  const { t, locale } = useI18n();
+  const phone = agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
+  const telNumber = configuredTelNumber(phone);
+  const phoneHref = telNumber ? `tel:${telNumber}` : null;
+  const waDigits = configuredWhatsAppDigits(process.env.NEXT_PUBLIC_WHATSAPP?.trim() || phone);
+  const whatsappHref = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t.common.whatsappMsg)}`
+    : null;
   // Chemin sans préfixe de langue (/en/vehicules → /vehicules).
   const pathname = stripLocale(usePathname());
   const [open, setOpen] = useState(false);
@@ -524,14 +529,16 @@ export function Navbar({ agency }: { agency?: Agency }) {
           {/* Actions desktop */}
           <div className="hidden items-center gap-3 lg:flex xl:gap-4">
             <LangSwitcher tone="dark" />
-            <a
-              href={`tel:${phone}`}
-              dir="ltr"
-              className="hidden items-center gap-1.5 whitespace-nowrap text-[13px] font-medium tabular-nums text-on-night-soft transition-colors hover:text-ivory xl:inline-flex"
-            >
-              <Phone className="h-3.5 w-3.5" strokeWidth={2} />
-              {phone}
-            </a>
+            {phoneHref ? (
+              <a
+                href={phoneHref}
+                dir="ltr"
+                className="hidden items-center gap-1.5 whitespace-nowrap text-[13px] font-medium tabular-nums text-on-night-soft transition-colors hover:text-ivory xl:inline-flex"
+              >
+                <Phone className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                {phone}
+              </a>
+            ) : null}
             <Link href="/vehicules" className="btn-primary btn-primary--on-dark h-10 px-5 text-[13px]">
               <CalendarCheck className="h-4 w-4" strokeWidth={2.2} />
               {t.nav.book}
@@ -610,33 +617,33 @@ export function Navbar({ agency }: { agency?: Agency }) {
           </nav>
 
           <div className="arc-menu__foot">
-            <p className="arc-menu__price">{t.home.stickyPrice}</p>
-
             <div className="arc-menu__row">
               <Link href="/vehicules" onClick={closeMenu} className="arc-menu__cta">
                 <CalendarCheck className="h-[18px] w-[18px]" strokeWidth={2.2} aria-hidden="true" />
                 {t.nav.book}
               </Link>
 
-              <a
-                href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                  t.common.whatsappMsg,
-                )}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="WhatsApp"
-                className="arc-menu__icon arc-menu__icon--wa"
-              >
-                <WhatsAppGlyph className="h-[22px] w-[22px]" />
-              </a>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  className="arc-menu__icon arc-menu__icon--wa"
+                >
+                  <WhatsAppGlyph className="h-[22px] w-[22px]" />
+                </a>
+              ) : null}
 
-              <a
-                href={`tel:${phone}`}
-                aria-label={fill(t.a11y.callNumber, { phone })}
-                className="arc-menu__icon"
-              >
-                <Phone className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden="true" />
-              </a>
+              {phoneHref ? (
+                <a
+                  href={phoneHref}
+                  aria-label={fill(t.a11y.callNumber, { phone })}
+                  className="arc-menu__icon"
+                >
+                  <Phone className="h-[22px] w-[22px]" strokeWidth={2} aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
         </div>

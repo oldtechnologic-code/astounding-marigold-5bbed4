@@ -3,19 +3,24 @@
 import Link from "next/link";
 import { useI18n } from "@/components/site/i18n-provider";
 import { CHAUFFEUR_SLUGS, chauffeurCopy } from "@/data/chauffeur";
+import { airportTranslations } from "@/data/airports";
 import { localizedPath } from "@/lib/i18n-routing";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
 
-const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
-
 export function Footer({ agency }: { agency?: Agency | null }) {
   const { t, locale } = useI18n();
 
-  const phone = agency?.phone?.trim() || PHONE;
-  const digits = phone.replace(/[^0-9]/g, "");
-  const waHref = `https://wa.me/${digits}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+  const phone = agency?.phone?.trim()
+    || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim()
+    || process.env.NEXT_PUBLIC_WHATSAPP?.trim()
+    || "";
+  const digits = configuredWhatsAppDigits(process.env.NEXT_PUBLIC_WHATSAPP?.trim() || phone);
+  const waHref = digits
+    ? `https://wa.me/${digits}?text=${encodeURIComponent(t.common.whatsappMsg)}`
+    : null;
   const year = new Date().getFullYear();
 
   const groups = [
@@ -38,18 +43,17 @@ export function Footer({ agency }: { agency?: Agency | null }) {
       key: "services",
       title: t.footer.servicesTitle,
       links: [
-        { label: t.footer.serviceAirport, href: "/services" },
-        { label: t.footer.serviceAssistance, href: "/services" },
-        { label: t.footer.serviceConcierge, href: waHref, external: true },
+        { label: airportTranslations[locale].nav, href: localizedPath("/aeroport", locale) },
+        { label: chauffeurCopy[locale].nav, href: localizedPath(CHAUFFEUR_SLUGS[locale], locale) },
+        { label: t.nav.pro, href: "/#pro" },
       ],
     },
     {
-      key: "cities",
-      title: t.footer.citiesTitle,
+      key: "information",
+      title: t.footer.informationTitle,
       links: [
-        { label: "Casablanca", href: "/#reservation" },
-        { label: "Rabat", href: "/#reservation" },
-        { label: t.footer.cityAirports, href: "/#reservation" },
+        { label: t.faq.eyebrow, href: "/faq" },
+        { label: t.nav.contact, href: "/contact" },
       ],
     },
     {
@@ -106,14 +110,16 @@ export function Footer({ agency }: { agency?: Agency | null }) {
           <Link href="/#reservation" className="arcf__pill arcf__pill--solid">
             {t.footer.bookCta}
           </Link>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="arcf__pill arcf__pill--outline"
-          >
-            {t.footer.whatsappCta}
-          </a>
+          {waHref ? (
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="arcf__pill arcf__pill--outline"
+            >
+              {t.footer.whatsappCta}
+            </a>
+          ) : null}
         </div>
 
         <p className="arcf__copy">

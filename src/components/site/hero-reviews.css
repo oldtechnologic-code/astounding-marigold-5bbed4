@@ -48,11 +48,10 @@
   padding: 6px 10px;
   border: 1px solid hsl(var(--foreground-on-dark) / 0.15);
   border-radius: 1rem; /* rounded-2xl */
-  /* Teinte demandée : `hsl(var(--surface-dark) / .55)`. Un second voile de
-     la MÊME couleur (+ .35) la porte à ~71 % d'opacité : sans lui, la bande
-     claire de la photo du héros (route au soleil) laissait le texte sous
-     3,9:1. Mesuré sur les deux photos du visuel 01 : ≥ 6,5:1 partout. */
-  background-color: hsl(var(--surface-dark) / 0.55);
+  /* Voile sombre translucide : les deux couches de la même surface
+     donnent ~77 % d'opacité sur les zones claires de la photo, afin que
+     les libellés secondaires restent lisibles sans masquer le visuel. */
+  background-color: hsl(var(--surface-dark) / 0.65);
   background-image: linear-gradient(
     hsl(var(--surface-dark) / 0.35),
     hsl(var(--surface-dark) / 0.35)
