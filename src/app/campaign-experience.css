@@ -45,8 +45,8 @@
 
 :root,
 [data-warm="neutral"] {
-  --surface-warm: 36 25% 93%;
-  --surface-warm-border: 33 15% 85%;
+  --surface-warm: var(--ds-color-surface-warm-campaign-ch);
+  --surface-warm-border: var(--ds-color-surface-warm-border-campaign-ch);
 }
 
 body,
@@ -81,7 +81,7 @@ textarea {
   isolation: isolate;
   background:
     radial-gradient(ellipse at 88% 8%, color-mix(in srgb, var(--arc-campaign-red) 20%, transparent), transparent 35%),
-    linear-gradient(112deg, var(--arc-campaign-ink) 0%, #1b2021 68%, #24191b 100%);
+    linear-gradient(112deg, var(--arc-campaign-ink) 0%, var(--ds-color-campaign-ink-raised) 68%, var(--ds-color-campaign-ink-warm) 100%);
 }
 .band-dark:has(.page-band__inner)::before {
   content: "";
@@ -91,8 +91,8 @@ textarea {
   inset-inline-end: 0;
   inline-size: min(47vw, 46rem);
   pointer-events: none;
-  border-inline-start: 1px solid rgba(255, 255, 255, .08);
-  background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 48%);
+  border-inline-start: 1px solid hsl(var(--neutral-100) / .08);
+  background: linear-gradient(145deg, hsl(var(--neutral-100) / .035), transparent 48%);
   clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%);
 }
 .page-band__inner {
@@ -107,7 +107,7 @@ textarea {
   letter-spacing: -.045em;
 }
 .page-band__inner h1::selection,
-.hero-slide__title::selection { background: var(--arc-campaign-red); color: white; }
+.hero-slide__title::selection { background: var(--arc-campaign-red); color: hsl(var(--neutral-100)); }
 @media (max-width: 639px) {
   .page-band__inner h1 { max-inline-size: 11ch; font-size: clamp(2.45rem, 11vw, 3.65rem); }
   .band-dark:has(.page-band__inner)::before { inline-size: 62vw; opacity: .55; }
@@ -117,7 +117,7 @@ textarea {
    The live carousel becomes a warm editorial diptych: real journey photography
    on one side, a quiet type-and-booking panel on the other. */
 .hero-slider[data-art-direction="red-route"] {
-  --hero-bg: 36 25% 93%;
+  --hero-bg: var(--ds-color-surface-warm-campaign-ch);
   --arc-hero-split: 50%;
   --arc-hero-image-h: 42%;
   background-color: var(--arc-campaign-paper);
@@ -141,9 +141,9 @@ textarea {
    only a tiny compositor transform; it never blurs or reshapes the vehicle. */
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__media {
   background:
-    radial-gradient(ellipse 76% 48% at 84% 64%, rgba(117, 33, 42, .22), transparent 72%),
-    radial-gradient(ellipse 75% 52% at 16% 18%, rgba(225, 191, 148, .12), transparent 74%),
-    linear-gradient(145deg, #1a2021 0%, var(--ds-color-ink-night) 68%, #24191b 100%);
+    radial-gradient(ellipse 76% 48% at 84% 64%, color-mix(in srgb, var(--ds-color-campaign-red-glow) 22%, transparent), transparent 72%),
+    radial-gradient(ellipse 75% 52% at 16% 18%, color-mix(in srgb, var(--ds-color-campaign-warm-glow) 12%, transparent), transparent 74%),
+    linear-gradient(145deg, var(--ds-color-campaign-ink-mid) 0%, var(--ds-color-ink-night) 68%, var(--ds-color-campaign-ink-warm) 100%);
 }
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__media::before {
   content: "";
@@ -155,8 +155,8 @@ textarea {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   background:
-    radial-gradient(ellipse 56% 38% at 82% 66%, rgba(161, 42, 53, .16), transparent 74%),
-    radial-gradient(ellipse 60% 48% at 20% 22%, rgba(236, 207, 166, .13), transparent 76%);
+    radial-gradient(ellipse 56% 38% at 82% 66%, color-mix(in srgb, var(--ds-color-campaign-red-glow-soft) 16%, transparent), transparent 74%),
+    radial-gradient(ellipse 60% 48% at 20% 22%, color-mix(in srgb, var(--ds-color-campaign-warm-glow-soft) 13%, transparent), transparent 76%);
   mix-blend-mode: soft-light;
   opacity: .88;
   transform: translate3d(0, 0, 0) scale(1.02);
@@ -169,8 +169,8 @@ textarea {
   display: block;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(12, 15, 16, .25) 0%, transparent 23%, transparent 70%, rgba(12, 15, 16, .2) 100%),
-    radial-gradient(ellipse 90% 88% at 50% 50%, transparent 48%, rgba(8, 11, 12, .2) 100%);
+    linear-gradient(180deg, color-mix(in srgb, var(--ds-color-campaign-ink-veil) 25%, transparent) 0%, transparent 23%, transparent 70%, color-mix(in srgb, var(--ds-color-campaign-ink-veil) 20%, transparent) 100%),
+    radial-gradient(ellipse 90% 88% at 50% 50%, transparent 48%, color-mix(in srgb, var(--ds-color-cinematic-overlay) 20%, transparent) 100%);
   opacity: .88;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -181,8 +181,8 @@ textarea {
 
 /* The registered header stays on its own dark glass rail above either half. */
 body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="clear"] .arc-header__shell {
-  border-color: rgba(255,255,255,.12);
-  background-color: rgba(17,21,22,.88);
+  border-color: hsl(var(--neutral-100) / .12);
+  background-color: color-mix(in srgb, var(--ds-color-ink-night) 88%, transparent);
   -webkit-backdrop-filter: blur(16px) saturate(125%);
   backdrop-filter: blur(16px) saturate(125%);
 }
@@ -199,10 +199,10 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   .hero-slider[data-art-direction="red-route"][data-active-slide] > .hero-slider__veil {
     background: linear-gradient(
       180deg,
-      rgba(17,21,22,.24) 0%,
+      color-mix(in srgb, var(--ds-color-ink-night) 24%, transparent) 0%,
       transparent 22%,
       transparent 78%,
-      rgba(17,21,22,.18) 100%
+      color-mix(in srgb, var(--ds-color-ink-night) 18%, transparent) 100%
     );
     clip-path: inset(0 0 0 50%);
   }
@@ -218,18 +218,18 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     padding-block: calc(var(--header-h) + clamp(1.25rem, 4vh, 3.25rem)) clamp(3rem, 6vh, 5rem);
     padding-inline: var(--arc-campaign-gutter);
     background:
-      radial-gradient(98% 72% at 8% 2%, rgba(255, 255, 255, .78), transparent 68%) left top / var(--arc-hero-split) 100% no-repeat,
-      radial-gradient(88% 70% at 100% 100%, rgba(217, 198, 171, .22), transparent 72%) left top / var(--arc-hero-split) 100% no-repeat,
-      linear-gradient(90deg, #f8f4ec 0, var(--arc-campaign-paper) var(--arc-hero-split), transparent var(--arc-hero-split) 100%);
+      radial-gradient(98% 72% at 8% 2%, hsl(var(--neutral-100) / .78), transparent 68%) left top / var(--arc-hero-split) 100% no-repeat,
+      radial-gradient(88% 70% at 100% 100%, color-mix(in srgb, var(--ds-color-campaign-sand-glow) 22%, transparent), transparent 72%) left top / var(--arc-hero-split) 100% no-repeat,
+      linear-gradient(90deg, var(--ds-color-campaign-paper-highlight) 0, var(--arc-campaign-paper) var(--arc-hero-split), transparent var(--arc-hero-split) 100%);
     color: var(--arc-campaign-ink);
     direction: inherit;
     text-align: start;
   }
   [dir="rtl"] .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__content {
     background:
-      radial-gradient(98% 72% at 8% 2%, rgba(255, 255, 255, .78), transparent 68%) right top / var(--arc-hero-split) 100% no-repeat,
-      radial-gradient(88% 70% at 100% 100%, rgba(217, 198, 171, .22), transparent 72%) right top / var(--arc-hero-split) 100% no-repeat,
-      linear-gradient(270deg, #f8f4ec 0, var(--arc-campaign-paper) var(--arc-hero-split), transparent var(--arc-hero-split) 100%);
+      radial-gradient(98% 72% at 8% 2%, hsl(var(--neutral-100) / .78), transparent 68%) right top / var(--arc-hero-split) 100% no-repeat,
+      radial-gradient(88% 70% at 100% 100%, color-mix(in srgb, var(--ds-color-campaign-sand-glow) 22%, transparent), transparent 72%) right top / var(--arc-hero-split) 100% no-repeat,
+      linear-gradient(270deg, var(--ds-color-campaign-paper-highlight) 0, var(--arc-campaign-paper) var(--arc-hero-split), transparent var(--arc-hero-split) 100%);
     direction: rtl;
   }
 
@@ -422,13 +422,13 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     gap: .8rem;
     padding: .7rem .9rem;
     border-inline-start: 2px solid var(--arc-campaign-red);
-    background: rgba(17,21,22,.4);
-    color: rgba(255,255,255,.86);
+    background: color-mix(in srgb, var(--ds-color-ink-night) 40%, transparent);
+    color: hsl(var(--neutral-100) / .86);
     -webkit-backdrop-filter: blur(12px) saturate(120%);
     backdrop-filter: blur(12px) saturate(120%);
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__caption-index {
-    color: white;
+    color: hsl(var(--neutral-100));
     font-size: 1.35rem;
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__caption-rule {
@@ -444,7 +444,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   border-radius: 3px;
   background-color: var(--arc-campaign-red);
   background-image: none;
-  color: #fff;
+  color: hsl(var(--neutral-100));
   box-shadow: none;
   text-shadow: none;
   transition:
@@ -457,17 +457,17 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-line1,
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__pin,
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__location {
-  color: #fff;
+  color: hsl(var(--neutral-100));
 }
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-disc,
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc {
   border-radius: 2px;
-  background-color: rgba(17,21,22,.2);
-  color: #fff;
+  background-color: color-mix(in srgb, var(--ds-color-ink-night) 20%, transparent);
+  color: hsl(var(--neutral-100));
 }
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-line2,
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__dates {
-  color: rgba(255,255,255,.82);
+  color: hsl(var(--neutral-100) / .82);
 }
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta:focus-visible,
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile:focus-visible {
@@ -480,7 +480,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     transform: translateY(-2px);
     background-color: var(--brand-fill-hover);
     border-color: var(--brand-fill-hover);
-    box-shadow: 0 12px 28px -18px rgba(17,21,22,.44);
+    box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--ds-color-ink-night) 44%, transparent);
   }
 }
 
@@ -516,9 +516,9 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     block-size: var(--arc-hero-image-h);
     border: 0;
     background:
-      radial-gradient(ellipse 76% 48% at 84% 64%, rgba(117, 33, 42, .24), transparent 72%),
-      radial-gradient(ellipse 75% 52% at 16% 18%, rgba(225, 191, 148, .14), transparent 74%),
-      linear-gradient(145deg, #1a2021 0%, var(--ds-color-ink-night) 68%, #24191b 100%);
+      radial-gradient(ellipse 76% 48% at 84% 64%, color-mix(in srgb, var(--ds-color-campaign-red-glow) 24%, transparent), transparent 72%),
+      radial-gradient(ellipse 75% 52% at 16% 18%, color-mix(in srgb, var(--ds-color-campaign-warm-glow) 14%, transparent), transparent 74%),
+      linear-gradient(145deg, var(--ds-color-campaign-ink-mid) 0%, var(--ds-color-ink-night) 68%, var(--ds-color-campaign-ink-warm) 100%);
   }
 
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__img {
@@ -527,7 +527,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   }
 
   .hero-slider[data-art-direction="red-route"][data-active-slide] > .hero-slider__veil {
-    background: linear-gradient(180deg, rgba(17, 21, 22, .28) 0%, rgba(17, 21, 22, .04) 36%, transparent 70%, rgba(17, 21, 22, .12) 100%);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--ds-color-ink-night) 28%, transparent) 0%, color-mix(in srgb, var(--ds-color-ink-night) 4%, transparent) 36%, transparent 70%, color-mix(in srgb, var(--ds-color-ink-night) 12%, transparent) 100%);
     clip-path: inset(0 0 calc(100% - var(--arc-hero-image-h)) 0);
   }
 
@@ -549,14 +549,14 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     padding-block: 1rem calc(1.1rem + env(safe-area-inset-bottom, 0px));
     padding-inline: clamp(1.25rem, 6vw, 1.75rem);
     border: 0;
-    border-block-start: 1px solid rgba(255, 255, 255, .78);
+    border-block-start: 1px solid hsl(var(--neutral-100) / .78);
     border-start-start-radius: 1.25rem;
     border-start-end-radius: 1.25rem;
     background:
-      radial-gradient(112% 72% at 8% 0%, rgba(255, 255, 255, .82), transparent 66%),
-      radial-gradient(78% 58% at 100% 100%, rgba(217, 198, 171, .28), transparent 72%),
-      linear-gradient(135deg, #f8f4ec 0%, var(--arc-campaign-paper) 58%, #eee7dc 100%);
-    box-shadow: 0 -14px 34px -28px rgba(17, 21, 22, .34);
+      radial-gradient(112% 72% at 8% 0%, hsl(var(--neutral-100) / .82), transparent 66%),
+      radial-gradient(78% 58% at 100% 100%, color-mix(in srgb, var(--ds-color-campaign-sand-glow) 28%, transparent), transparent 72%),
+      linear-gradient(135deg, var(--ds-color-campaign-paper-highlight) 0%, var(--arc-campaign-paper) 58%, var(--ds-color-campaign-paper-shadow) 100%);
+    box-shadow: 0 -14px 34px -28px color-mix(in srgb, var(--ds-color-ink-night) 34%, transparent);
     color: var(--arc-campaign-ink);
     direction: inherit;
     text-align: start;
@@ -691,22 +691,22 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     max-inline-size: none;
     min-block-size: 3.5rem;
     block-size: 3.5rem;
-    border: 1px solid rgba(255, 255, 255, .08);
+    border: 1px solid hsl(var(--neutral-100) / .08);
     border-radius: 4px;
     background: var(--arc-campaign-ink);
-    color: #fff;
-    box-shadow: 0 10px 26px -20px rgba(17, 21, 22, .65);
+    color: hsl(var(--neutral-100));
+    box-shadow: 0 10px 26px -20px color-mix(in srgb, var(--ds-color-ink-night) 65%, transparent);
     transition: transform 180ms var(--arc-campaign-ease), background-color 180ms ease, box-shadow 180ms ease;
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-pin,
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-line1,
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__pin,
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__location {
-    color: #fff;
+    color: hsl(var(--neutral-100));
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-line2,
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__dates {
-    color: rgba(255, 255, 255, .76);
+    color: hsl(var(--neutral-100) / .76);
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta-disc,
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc {
@@ -714,7 +714,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     block-size: 3rem;
     border-radius: 50%;
     background: var(--arc-campaign-red);
-    color: #fff;
+    color: hsl(var(--neutral-100));
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta:focus-visible,
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile:focus-visible {
@@ -725,9 +725,9 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta:hover,
     .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hbb-mobile:hover {
       transform: translateY(-1px);
-      background: #1b2021;
-      border-color: rgba(17, 21, 22, .22);
-      box-shadow: 0 12px 28px -18px rgba(17, 21, 22, .5);
+      background: var(--ds-color-campaign-ink-raised);
+      border-color: color-mix(in srgb, var(--ds-color-ink-night) 22%, transparent);
+      box-shadow: 0 12px 28px -18px color-mix(in srgb, var(--ds-color-ink-night) 50%, transparent);
     }
   }
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__cta:active,
@@ -875,7 +875,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   .hero-slider[data-art-direction="red-route"] + .hbb-section .hbb-desktop__shell {
     border-color: var(--arc-campaign-line);
     border-radius: 4px;
-    box-shadow: 0 1.25rem 3rem -1.5rem rgba(17,21,22,.28);
+    box-shadow: 0 1.25rem 3rem -1.5rem color-mix(in srgb, var(--ds-color-ink-night) 28%, transparent);
   }
 }
 
@@ -992,20 +992,20 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
 
 /* Vehicle catalogue: image-first, sharp editorial frame, fast readable data. */
 .fleet-tools-pill {
-  border-color: rgba(14,16,17,.12);
-  background: rgba(250,249,246,.94);
-  box-shadow: 0 8px 24px -20px rgba(0,0,0,.38);
+  border-color: color-mix(in srgb, var(--ds-color-campaign-border-ink) 12%, transparent);
+  background: color-mix(in srgb, var(--ds-color-cinematic-panel) 94%, transparent);
+  box-shadow: 0 8px 24px -20px hsl(var(--neutral-0) / .38);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   backdrop-filter: blur(16px) saturate(135%);
 }
 .fleet-tools__control,
 .fleet-view {
-  border-color: rgba(14,16,17,.12);
+  border-color: color-mix(in srgb, var(--ds-color-campaign-border-ink) 12%, transparent);
   transition: transform 220ms var(--arc-campaign-ease), color 220ms ease, background-color 220ms ease, border-color 220ms ease;
 }
 .fleet-tools__control:focus-within,
-.fleet-view:focus-within { border-color: var(--arc-campaign-red); box-shadow: 0 0 0 3px rgba(215,43,58,.12); }
-.fleet-view__btn[aria-pressed="true"] { background: var(--arc-campaign-ink); color: #fff; box-shadow: none; }
+.fleet-view:focus-within { border-color: var(--arc-campaign-red); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ds-color-campaign-red-focus) 12%, transparent); }
+.fleet-view__btn[aria-pressed="true"] { background: var(--arc-campaign-ink); color: hsl(var(--neutral-100)); box-shadow: none; }
 .arc-fleet__panel.block { animation: arc-campaign-rise .28s var(--arc-campaign-ease) both; }
 .arc-option {
   border-radius: 4px;
@@ -1014,7 +1014,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
 .arc-option.is-selected {
   background-color: var(--arc-campaign-ink);
   border-color: var(--arc-campaign-ink);
-  color: #fff;
+  color: hsl(var(--neutral-100));
   box-shadow: inset 3px 0 0 var(--arc-campaign-red);
 }
 @media (hover: hover) and (pointer: fine) {
@@ -1022,25 +1022,25 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   .fleet-tools__control:hover { transform: translateY(-1px); }
 }
 .fleet-card {
-  border: 1px solid rgba(9,11,13,.12);
+  border: 1px solid color-mix(in srgb, var(--ds-color-campaign-panel-ink) 12%, transparent);
   border-radius: 8px;
-  background: #fff;
+  background: hsl(var(--neutral-100));
   box-shadow: none;
   transition: transform 420ms var(--arc-campaign-ease), border-color 420ms ease, box-shadow 420ms var(--arc-campaign-ease);
 }
 .fleet-card__media {
   aspect-ratio: 16 / 10;
-  background: #171a1c;
+  background: var(--ds-color-campaign-ink-soft);
 }
 .fleet-card__img {
   filter: saturate(.94) contrast(1.02);
   transition: transform 850ms var(--arc-campaign-ease), filter 850ms ease;
 }
 .fleet-card__status {
-  border: 1px solid rgba(255,255,255,.2);
+  border: 1px solid hsl(var(--neutral-100) / .2);
   border-radius: 3px;
-  background: rgba(9,11,13,.78);
-  color: #fff;
+  background: color-mix(in srgb, var(--ds-color-campaign-panel-ink) 78%, transparent);
+  color: hsl(var(--neutral-100));
   font-size: .64rem;
   font-weight: 600;
   letter-spacing: .08em;
@@ -1058,17 +1058,17 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   line-height: 1.1;
 }
 .fleet-card__cat {
-  border: 1px solid rgba(9,11,13,.14);
+  border: 1px solid color-mix(in srgb, var(--ds-color-campaign-panel-ink) 14%, transparent);
   border-radius: 3px;
   background: transparent;
-  color: #575a5b;
+  color: var(--ds-color-campaign-muted-fleet);
   font-size: .62rem;
   letter-spacing: .12em;
 }
 .fleet-card__specs {
   padding-block-start: 12px;
-  border-block-start: 1px solid rgba(9,11,13,.1);
-  color: #626566;
+  border-block-start: 1px solid color-mix(in srgb, var(--ds-color-campaign-panel-ink) 10%, transparent);
+  color: var(--ds-color-campaign-muted-specs);
 }
 .fleet-card__foot { padding-block-start: 10px; }
 .fleet-card__amount,
@@ -1082,14 +1082,14 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
   background-color: var(--arc-campaign-ink);
   background-image: none;
 }
-.fleet-card__cta.btn-primary:hover:not(:disabled) { background-color: #292d2f; }
+.fleet-card__cta.btn-primary:hover:not(:disabled) { background-color: var(--ds-color-campaign-ink-hover); }
 .fleet-card--grid .fleet-card__media { aspect-ratio: 4 / 3; }
 @media (hover: hover) and (pointer: fine) {
   .fleet-card:hover,
   .fleet-card:focus-within {
     transform: translateY(-4px);
-    border-color: rgba(9,11,13,.27);
-    box-shadow: 0 16px 34px -28px rgba(0,0,0,.44);
+    border-color: color-mix(in srgb, var(--ds-color-campaign-panel-ink) 27%, transparent);
+    box-shadow: 0 16px 34px -28px hsl(var(--neutral-0) / .44);
   }
   .fleet-card:hover .fleet-card__img,
   .fleet-card:focus-within .fleet-card__img {
@@ -1110,7 +1110,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     opacity 260ms var(--arc-campaign-ease),
     transform 360ms var(--arc-campaign-ease);
   background:
-    radial-gradient(ellipse at var(--menu-origin-x, 90%) var(--menu-origin-y, 0%), rgba(155,31,44,.18), transparent 44%),
+    radial-gradient(ellipse at var(--menu-origin-x, 90%) var(--menu-origin-y, 0%), color-mix(in srgb, var(--ds-color-campaign-red-glow-menu) 18%, transparent), transparent 44%),
     hsl(var(--menu-panel));
 }
 .arc-menu.is-open {
@@ -1120,7 +1120,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
 .arc-menu__link {
   position: relative;
   justify-content: space-between;
-  border-block-end: 1px solid rgba(255,255,255,.075);
+  border-block-end: 1px solid hsl(var(--neutral-100) / .075);
 }
 .arc-menu__link::after {
   content: "";
@@ -1138,8 +1138,8 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
 .arc-menu__icon { border-radius: 4px; }
 
 /* Route transition is a cue, never a screen that delays the new page. */
-.route-progress { background: linear-gradient(90deg, var(--arc-campaign-red), #f07867); }
-[dir="rtl"] .route-progress { background: linear-gradient(270deg, var(--arc-campaign-red), #f07867); }
+.route-progress { background: linear-gradient(90deg, var(--arc-campaign-red), var(--ds-color-campaign-route-end)); }
+[dir="rtl"] .route-progress { background: linear-gradient(270deg, var(--arc-campaign-red), var(--ds-color-campaign-route-end)); }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__media, .hero-slide__kb, .hero-slide__eyebrow, .hero-slide__phrase-inner, .hero-slide__supporting-copy, .hero-slide__actions, .hero-slide__facts),

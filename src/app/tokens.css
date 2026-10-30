@@ -33,7 +33,8 @@
 
   /* ---------- Couleur : encres et surfaces ---------- */
   --ds-color-ink: var(--color-ink);                    /* texte principal sur clair (hsl 0 0% 4%) */
-  --ds-color-ink-deep: #0b0c0e;                        /* surfaces premium (en-tête solide, cartes encre) */
+  --ds-color-ink-deep-ch: 220 12% 4.9019608%;         /* canaux communs des surfaces deep */
+  --ds-color-ink-deep: hsl(var(--ds-color-ink-deep-ch)); /* surfaces premium (en-tête solide, cartes encre) */
   --ds-color-ink-night: #111516;                       /* encre éditoriale des sections « campagne » */
   --ds-color-ink-raised: #16181b;
   --ds-color-paper: #f3efe7;                           /* papier chaud des sections éditoriales */
@@ -42,8 +43,58 @@
   --ds-color-surface: var(--color-background);         /* blanc pur */
   --ds-color-muted: #666b69;                           /* texte secondaire éditorial */
   --ds-color-line: #d8d1c7;                            /* filets sur papier */
-  --ds-color-line-ink: rgba(11, 12, 14, 0.1);          /* filets sur blanc */
+  --ds-color-line-ink: hsl(var(--ds-color-ink-deep-ch) / 0.1); /* filets sur blanc */
   --ds-color-line-night: rgba(255, 255, 255, 0.12);    /* filets sur nuit */
+
+  /* ---------- Couleurs migrées des couches historiques (valeurs inchangées) ---------- */
+  --ds-color-cinematic-accent: #ca0215; /* rouge du hero conservé, distinct de la marque */
+  --ds-color-ink-header-glass: #0c0d0e;
+  --ds-color-cinematic-veil: #070a0b;
+  --ds-color-cinematic-vignette: #050708;
+  --ds-color-cinematic-reflection-red: #b3202e;
+  --ds-color-cinematic-reflection-warm: #f3c591;
+  --ds-color-cinematic-highlight: #ff5b67;
+  --ds-color-cinematic-burgundy: #ae1927;
+  --ds-color-cinematic-shadow-red: #980012;
+  --ds-color-cinematic-panel: #faf9f6;
+  --ds-color-cinematic-panel-border: #0f1314;
+  --ds-color-cinematic-paper: #f5f3ef;
+  --ds-color-cinematic-overlay: #080b0c;
+
+  /* Teintes éditoriales conservées à l'identique pendant leur migration. */
+  --ds-color-paper-luxury: #f7f6f3;
+  --ds-color-line-luxury: #deddd9;
+  --ds-color-muted-luxury: #686967;
+  --ds-color-muted-luxury-strong: #5b5d5d;
+  --ds-color-line-luxury-soft: #d9d9d6;
+  --ds-color-surface-luxury-media: #eeedea;
+  --ds-color-line-luxury-media: #ecebe8;
+  --ds-color-line-luxury-field: #d7d7d3;
+  --ds-color-whatsapp-action: #126d32;
+  --ds-color-campaign-ink-mid: #1a2021;
+  --ds-color-campaign-ink-raised: #1b2021;
+  --ds-color-campaign-ink-warm: #24191b;
+  --ds-color-campaign-ink-soft: #171a1c;
+  --ds-color-campaign-ink-hover: #292d2f;
+  --ds-color-campaign-red-glow: #75212a;
+  --ds-color-campaign-red-glow-soft: #a12a35;
+  --ds-color-campaign-red-glow-menu: #9b1f2c;
+  --ds-color-campaign-warm-glow: #e1bf94;
+  --ds-color-campaign-warm-glow-soft: #eccfa6;
+  --ds-color-campaign-sand-glow: #d9c6ab;
+  --ds-color-campaign-paper-highlight: #f8f4ec;
+  --ds-color-campaign-paper-shadow: #eee7dc;
+  --ds-color-campaign-ink-veil: #0c0f10;
+  --ds-color-campaign-panel-ink: #090b0d;
+  --ds-color-campaign-border-ink: #0e1011;
+  --ds-color-campaign-red-focus: #d72b3a;
+  --ds-color-campaign-muted-fleet: #575a5b;
+  --ds-color-campaign-muted-specs: #626566;
+  --ds-color-campaign-route-end: #f07867;
+  --ds-color-surface-warm-luxury-ch: 40 17% 96%;
+  --ds-color-surface-warm-border-luxury-ch: 40 8% 88%;
+  --ds-color-surface-warm-campaign-ch: 36 25% 93%;
+  --ds-color-surface-warm-border-campaign-ch: 33 15% 85%;
 
   /* ---------- Typographie ---------- */
   --ds-font-latin-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -99,7 +150,7 @@
   --ds-shadow-card: var(--shadow-card);
   --ds-shadow-lift: var(--shadow-lift);
   --ds-shadow-float: 0 1.4rem 3.2rem -1.7rem rgba(10, 13, 14, 0.42), 0 0.25rem 0.7rem rgba(10, 13, 14, 0.08);
-  --ds-shadow-bar: 0 -18px 40px -28px rgba(11, 12, 14, 0.35);
+  --ds-shadow-bar: 0 -18px 40px -28px hsl(var(--ds-color-ink-deep-ch) / 0.35);
 
   /* ---------- Mouvement ---------- */
   --ds-ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* courbe maison : entrée douce */
