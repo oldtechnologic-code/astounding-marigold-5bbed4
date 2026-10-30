@@ -263,3 +263,81 @@ html:not([dir="rtl"]) #pro-title {
     block-size: 1em;
   }
 }
+
+/* ============================================================
+   PASSE 2 — fiche véhicule, réservation, pages secondaires
+   ============================================================ */
+
+/* ---------- Barre d'action de réservation réellement fixe ----------
+   `main.route-enter` garde une animation de transform en
+   fill-mode `both` : tant qu'elle s'applique, <main> devient le
+   bloc conteneur des éléments `position: fixed`. La barre
+   « Retour / Suivant » de /reservation défilait donc avec la page
+   au lieu de rester en bas de l'écran (sur mobile, « Suivant »
+   était sous la ligne de flottaison à l'arrivée). `backwards`
+   conserve l'état initial de l'animation et rend la main au
+   navigateur à la fin : même effet visuel, barre fixe restaurée. */
+.route-enter {
+  animation-fill-mode: backwards;
+}
+
+/* ---------- Fiche véhicule : bloc tarif ----------
+   La colonne de gauche s'écrasait à ~120 px : « TARIF / JOURNALIER /
+   TTC » sur trois lignes et « /j » orphelin sous le prix. */
+.vd-aside .panel div:has(> div > p.tnum) > div:first-child {
+  flex: 0 0 auto;
+}
+.vd-aside .panel p.tnum {
+  white-space: nowrap;
+  font-family: var(--atelier-display);
+  font-weight: 400;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+}
+.vd-aside .panel p.tnum > span {
+  font-family: var(--font-sans, inherit);
+  letter-spacing: 0;
+  margin-inline-start: 0.15em;
+}
+.vd-aside .panel div:has(> div > p.tnum) > p {
+  max-inline-size: 24ch;
+  line-height: 1.45;
+}
+.vd-aside .panel h2 {
+  font-family: var(--atelier-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.vd-main section h2 {
+  font-family: var(--atelier-display);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- Fiche véhicule : ordre mobile/tablette ----------
+   Sous 1024 px le tarif et « Réserver ce véhicule » arrivaient après
+   la description et les équipements (≈ 1 300 px de défilement).
+   Ordre visuel : photo → tarif & réservation → caractéristiques →
+   texte. Ordre DOM et lecteurs d'écran inchangés pour le contenu
+   principal ; seul l'ordre d'affichage change. */
+@media (max-width: 1023.98px) {
+  .vd-layout > .vd-main {
+    display: contents;
+  }
+  .vd-layout > .vd-main > :first-child { order: 1; }
+  .vd-layout > .vd-aside { order: 2; }
+  .vd-layout > .vd-main > :nth-child(n + 2) {
+    order: 3;
+    margin-block-start: 0;
+  }
+}
+
+/* ---------- Réservation : étapes et cartes ---------- */
+.arc-res-bottom-bar {
+  box-shadow: 0 -18px 40px -28px rgba(11, 12, 14, 0.35);
+}
+main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio"])):focus-visible {
+  outline: 2px solid var(--atelier-red);
+  outline-offset: 1px;
+  border-color: transparent;
+}
