@@ -38,9 +38,9 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
   return (
     <div className="bg-background">
-      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+      <div className="vd-layout mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* ————— Colonne principale ————— */}
-        <div className="min-w-0">
+        <div className="vd-main min-w-0">
           {/* Galerie — ratio 16/10 corrigé : bande grise vide supprimée */}
           <div className="overflow-hidden rounded-2xl border border-border shadow-soft bg-surface-muted">
             <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -85,7 +85,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
         </div>
 
         {/* ————— Panneau d'action collant ————— */}
-        <div>
+        <div className="vd-aside">
           <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
             <div className="panel overflow-hidden">
               <div className="flex items-start justify-between gap-3 px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
