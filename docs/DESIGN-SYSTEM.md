@@ -1,6 +1,6 @@
 # Ahmed Red Cars — Design system
 
-_Dernière mise à jour : 30/10/2026, branche `redesign/atelier`._
+_Dernière mise à jour : 30/10/2026, branche `redesign/css-consolidation`._
 
 ## 1. Source unique : `src/app/tokens.css`
 
@@ -43,32 +43,42 @@ Remplacements mécaniques dans toutes les feuilles (hors `tokens.css`) :
 Contrôle : captures pleine page avant/après, comparées pixel par pixel
 (13 pages × 390 et 1440 px, FR + AR) — voir le rapport de commit.
 
-## 3. Ordre de la cascade (inchangé)
+## 3. Ordre de la cascade
 
-`tokens.css` → `globals.css` → couches historiques (`refonte`, `premium`, `premium-v2`,
-`buttons`, `fleet`, …) → `campaign-experience.css` → `cinematic-hero.css` → `atelier.css`.
+`tokens.css` → `globals.css` → `legacy-layers.css` (ex-`refonte` + `premium` +
+`premium-v2`) → `buttons` → `fleet` → `fleet-focus` → `showroom` → `car-of-month` →
+`booking-onboarding` → `mobile-nav` → `footer` → `surfaces.css` (ex-`virtuo` +
+`action-buttons` + `white-surface-system` + `surfaces`) → `home-layout` →
+`hero-slide-layout` → `luxury-redesign` → `cinematic-motion` → `campaign-experience` →
+`cinematic-hero` → `atelier.css`.
 `atelier.css` reste la dernière couche : elle corrige, elle ne redéfinit pas de valeurs
 de base.
 
-## 4. Ce qui reste à faire (honnêtement)
+## 4. Consolidation — état au 30/10/2026
 
-Le CSS public compte ~28 600 lignes réparties en 36 feuilles. Cette étape ne les a
-**pas fusionnées** : fusionner des feuilles qui se surchargent mutuellement change
-l'ordre de la cascade, donc le rendu, et ne peut se faire sans revue visuelle page par
-page. Plan recommandé, une PR par ligne :
+Fait (branche `redesign/css-consolidation`, aucun changement visuel mesuré) :
 
-1. Supprimer les définitions mortes de `globals.css` (`@theme` : Inter, Barlow
-   Condensed, Tajawal — toutes surchargées par `campaign-experience.css`), après
-   vérification que Tailwind ne génère plus d'utilitaire qui en dépend.
-2. Ramener les trois encres (`--color-ink` 4 %, `--ds-color-ink-deep` #0b0c0e,
-   `--ds-color-ink-night` #111516) à deux, avec validation visuelle des sections
-   concernées.
-3. Migrer feuille par feuille les valeurs littérales restantes vers `--ds-*`, en
-   commençant par les couches les plus récentes (`luxury-redesign`, `cinematic-hero`,
-   `campaign-experience`, qui contiennent encore des couleurs hexadécimales).
-4. Fusionner ensuite les couches devenues redondantes (`premium` / `premium-v2` /
-   `refonte` / `virtuo` / `white-surface-system` / `surfaces`) en vérifiant chaque
-   page par comparaison de captures.
+- **Règles mortes retirées** : 3 059 lignes. Seules les règles dont chaque sélecteur
+  exige une classe absente de tout le code (classes dynamiques et classes de
+  bibliothèques exclues) ont été supprimées.
+- **Feuilles regroupées** sans changer l'ordre : 36 → 31 feuilles
+  (`refonte`/`premium`/`premium-v2` → `legacy-layers.css` ;
+  `virtuo`/`action-buttons`/`white-surface-system` → `surfaces.css` ;
+  `pro-mobile.css`, vide, supprimé).
+- Contrôle : 39 captures pleine page (13 pages FR/AR × 390/768/1440 px) comparées
+  au pixel avant/après chaque étape.
+
+Reste à faire, une PR par ligne, chacune avec revue visuelle :
+
+1. Retirer de `globals.css` les familles `@theme` surchargées (Inter, Barlow
+   Condensed, Tajawal) — exige de vérifier que Tailwind ne génère plus
+   d'utilitaire `font-*` qui en dépend.
+2. Ramener les encres quasi identiques (`#0b0c0d`, `#0b0c0e`, `#111213`, `#111516`,
+   `#0d1113`) à deux tokens — changement visuel minime mais réel, à valider à l'œil.
+3. Migrer les couleurs littérales restantes de `luxury-redesign`, `cinematic-hero`
+   et `campaign-experience` vers `--ds-*`.
+4. Dédoublonner, à l'intérieur de `legacy-layers.css`, les règles qui se surchargent
+   entre elles (ex-`refonte` puis `premium-v2` sur les mêmes sélecteurs).
 
 ## 5. Règles
 

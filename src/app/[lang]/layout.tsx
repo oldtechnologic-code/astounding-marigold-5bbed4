@@ -13,9 +13,8 @@ import "@fontsource/amiri/arabic-700.css";
 // Design tokens `--ds-*` : source unique des valeurs visuelles.
 import "../tokens.css";
 import "../globals.css";
-import "../refonte.css";
-import "../premium.css";
-import "../premium-v2.css";
+// Couches historiques refonte → premium → premium-v2 (une seule feuille, même ordre).
+import "../legacy-layers.css";
 // Système de boutons (deux variantes, une seule géométrie) — chargé en
 // DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
 import "../buttons.css";
@@ -29,7 +28,6 @@ import "../showroom.css";
 // Section « Voiture du mois » — styles propres, préfixés `vdm`.
 import "../car-of-month.css";
 import "../booking-onboarding.css";
-import "../pro-mobile.css";
 // En-tête mobile (≤ 1023 px) et menu burger — chargé EN DERNIER : c'est la
 // source de vérité de la pilule mobile et du panneau plein écran. Le
 // desktop (≥ 1024 px) n'y est pas touché.
@@ -38,22 +36,9 @@ import "../mobile-nav.css";
 // ses règles priment sur les habillages historiques de `footer` encore
 // présents dans refonte.css / premium.css / premium-v2.css.
 import "../footer.css";
-// Principes Virtuo (accueil) — chargé EN DERNIER : cartons nets (contour
-// 1 px noir 10 %, aucune ombre), pilules secondaires d'encre et titres en
-// casse normale. Aucune couleur, police ni animation ajoutée.
-import "../virtuo.css";
-// Boutons d'action pleine largeur (« Organiser mon arrivée »,
-// « Découvrir nos véhicules ») — chargé APRÈS virtuo.css, qui fige la
-// pilule à 48 px : mobile 56 px pleine largeur, desktop largeur auto.
-// Aucune couleur, police ni rayon ajoutés ; seule la flèche bouge.
-import "../action-buttons.css";
-// Hiérarchie de surfaces claires : tokens et états des cartes/formulaires.
-import "../white-surface-system.css";
-// SYSTÈME DE SURFACES (sections `data-surface="light|warm|dark"`) —
-// chargé EN DERNIER : il peint le fond de chaque section et, sur les
-// surfaces d'encre, réécrit localement les jetons de texte et de filet
-// (contraste AA). Les deux variantes de warm (neutral / crème) sont dans
-// globals.css ; le choix se fait sur <html data-warm="…"> ci-dessous.
+// Surfaces et cartons d'accueil — virtuo, boutons d'action pleine largeur,
+// surfaces claires et système data-surface (light|warm|dark), réunis dans
+// leur ordre d'origine. Chargé après footer.css, avant home-layout.css.
 import "../surfaces.css";
 // Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
 // système de surfaces, qui reste la seule source des fonds.
