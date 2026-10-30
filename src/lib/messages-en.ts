@@ -152,6 +152,7 @@ export const en: Dictionary = {
     stickyPrice: "",
     categoriesEyebrow: "The fleet",
     categoriesTitle: "Browse by category",
+    categoriesMediaHint: "Photo coming soon",
     categoriesDesc: "Categories shown are the ones represented in the agency’s published fleet.",
     vehiclesEyebrow: "Our vehicles",
     vehiclesSectionEyebrow: "Your peace of mind",

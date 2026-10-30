@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ArrowRight, CarFront, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight } from "lucide-react";
+import { CategoryCards } from "@/components/site/category-cards";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { dictionaries, type Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
@@ -10,10 +11,16 @@ interface HomeCategoriesSectionProps {
   locale: Locale;
 }
 
+/** Une catégorie réellement présente dans la flotte publique. */
+export interface CategoryListItem {
+  id: string;
+  name: string;
+}
+
 /** Category links come only from categories attached to the current fleet. */
 export function HomeCategoriesSection({ vehicles, locale }: HomeCategoriesSectionProps) {
   const t = dictionaries[locale];
-  const categories = new Map<string, { id: string; name: string }>();
+  const categories = new Map<string, CategoryListItem>();
 
   for (const vehicle of vehicles) {
     const category = vehicle.category;
@@ -43,22 +50,9 @@ export function HomeCategoriesSection({ vehicles, locale }: HomeCategoriesSectio
           description={t.home.categoriesDesc}
         />
 
-        <nav className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:mt-9 lg:grid-cols-4" aria-label={t.home.categoriesTitle}>
-          {items.map((category) => (
-            <Link
-              key={category.id}
-              href={localizedPath(`/vehicules?categorie=${encodeURIComponent(category.name)}`, locale)}
-              className="group flex min-h-[4.25rem] items-center gap-3 rounded-2xl border border-ink/10 bg-white px-4 py-3.5 shadow-[0_10px_32px_-28px_rgba(23,25,27,0.4)] transition-[transform,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:hover:border-brand-champagne/50 motion-safe:hover:shadow-[0_15px_34px_-25px_rgba(23,25,27,0.45)] motion-reduce:transform-none motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              dir="auto"
-            >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-ink/[0.045] text-ink transition-colors group-hover:bg-brand-red/10 group-hover:text-brand-red" aria-hidden="true">
-                <CarFront size={19} strokeWidth={1.7} />
-              </span>
-              <span className="min-w-0 flex-1 text-sm font-semibold leading-snug text-ink">{category.name}</span>
-              <ArrowRight className="shrink-0 text-muted-on-light transition-transform duration-200 group-hover:translate-x-0.5 rtl-flip motion-reduce:transition-none" size={18} aria-hidden="true" />
-            </Link>
-          ))}
-        </nav>
+        <div className="mt-7 lg:mt-9">
+          <CategoryCards categories={items} locale={locale} />
+        </div>
       </div>
     </section>
   );
