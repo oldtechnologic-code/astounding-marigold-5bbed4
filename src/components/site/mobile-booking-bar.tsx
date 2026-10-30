@@ -84,11 +84,11 @@ export function MobileBookingBar({
 
     const attach = () => {
       const target =
-        document.querySelector<HTMLElement>(".hero-slider") ??
+        document.querySelector<HTMLElement>("[data-hero-root]") ??
         document.querySelector<HTMLElement>(
-          '.hero-slider .hero-slide[data-active="true"] [data-hero-cta]',
+          '[data-hero-root] [data-active="true"] [data-hero-cta]',
         ) ??
-        document.querySelector<HTMLElement>(".hero-slider [data-hero-cta]");
+        document.querySelector<HTMLElement>("[data-hero-root] [data-hero-cta]");
       if (!target) {
         currentTarget = null;
         observer?.disconnect();
@@ -109,7 +109,7 @@ export function MobileBookingBar({
     };
 
     attach();
-    const heroRoot = document.querySelector(".hero-slider") ?? document.body;
+    const heroRoot = document.querySelector("[data-hero-root]") ?? document.body;
     const mutations = new MutationObserver(attach);
     mutations.observe(heroRoot, {
       childList: true,
