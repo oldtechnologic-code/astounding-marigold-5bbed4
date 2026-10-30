@@ -18,6 +18,80 @@ export const en: Dictionary = {
     book: "Book now",
     tagline: "Premium car rental · Morocco",
   },
+  chrome: {
+    menu: "Menu",
+    close: "Close",
+    navLabel: "Main navigation",
+    language: "Language",
+    languageNames: { fr: "Français", ar: "العربية", en: "English" },
+    call: "Call",
+    whatsapp: "WhatsApp",
+    book: "Book now",
+    contactUs: "Reach us",
+    brandFallback: "Ahmed Red Cars",
+    nav: {
+      fleet: "Fleet",
+      pricing: "Rates",
+      services: "Services",
+      agency: "Agency",
+      contact: "Contact",
+      chauffeur: "Chauffeur service",
+      airport: "Airport",
+      pro: "Business",
+    },
+    footer: {
+      explore: "Explore",
+      agency: "Agency",
+      legal: "Legal",
+      tagline:
+        "Car rental in Rabat and Salé. City cars, SUVs and premium vehicles, delivered to the airport, the station or your hotel.",
+      ice: "ICE",
+    },
+  },
+  pricing: {
+    eyebrow: "Rates",
+    title: "Rates and conditions",
+    intro:
+      "The price you see is the price you pay: VAT included, no hidden fees. The total is calculated on your dates before confirmation.",
+    tableTitle: "Daily rate by category",
+    colCategory: "Category",
+    colDay: "Daily rate, VAT included",
+    colWeek: "From 7 days",
+    perDay: "per day",
+    discount: "−10%",
+    taxNote: "VAT 20% included",
+    conditionsTitle: "Rental conditions",
+    conditions: [
+      {
+        title: "Documents",
+        text: "Moroccan residents: valid national ID and driving licence. Visitors: passport and an international driving permit, or a valid foreign licence.",
+      },
+      {
+        title: "Minimum age",
+        text: "21 years old, with at least one year of driving experience. Two years for SUVs.",
+      },
+      {
+        title: "Deposit",
+        text: "Requested according to the vehicle category and paid on handover, in cash or by transfer. No credit card is required to book.",
+      },
+      {
+        title: "Mileage",
+        text: "Unlimited on most vehicles. Exceptions are stated on the vehicle page.",
+      },
+      {
+        title: "Cancellation",
+        text: "Free of charge up to 24 hours before pick-up. After that, fees may apply.",
+      },
+      {
+        title: "Delivery",
+        text: "Rabat-Salé airport, train stations, hotel or home address in Rabat and Salé. Casablanca on request.",
+      },
+    ],
+    note:
+      "Non-contractual photographs: images show the vehicle category, not necessarily the exact model provided.",
+    cta: "Book a vehicle",
+    ctaWhatsapp: "Ask a question on WhatsApp",
+  },
   vehicleStatus: { available: "Available", rented: "On rental", maintenance: "Under maintenance", reserved: "Reserved", out: "Out of service" },
   common: {
     discoverFleet: "Discover the fleet",

@@ -1182,6 +1182,51 @@ export interface Dictionary {
     confirmation: { title: string; description: string };
     signature: { title: string; description: string };
   };
+  /**
+   * En-tête, menu plein écran et pied de page — le « chrome » du site.
+   * Regroupé ici pour que les trois langues soient ajoutées d'un seul geste.
+   */
+  chrome: {
+    menu: string;
+    close: string;
+    navLabel: string;
+    language: string;
+    languageNames: Record<Locale, string>;
+    call: string;
+    whatsapp: string;
+    book: string;
+    contactUs: string;
+    brandFallback: string;
+    nav: {
+      fleet: string;
+      pricing: string;
+      services: string;
+      agency: string;
+      contact: string;
+      chauffeur: string;
+      airport: string;
+      pro: string;
+    };
+    footer: { explore: string; agency: string; legal: string; tagline: string; ice: string };
+  };
+  /** Page « Tarifs et conditions » — ne cite que des règles réellement appliquées. */
+  pricing: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    tableTitle: string;
+    colCategory: string;
+    colDay: string;
+    colWeek: string;
+    perDay: string;
+    discount: string;
+    taxNote: string;
+    conditionsTitle: string;
+    conditions: { title: string; text: string }[];
+    note: string;
+    cta: string;
+    ctaWhatsapp: string;
+  };
 }
 
 export const fr: Dictionary = {
@@ -1194,6 +1239,80 @@ export const fr: Dictionary = {
     contact: "Contact",
     book: "Réserver",
     tagline: "Location de voiture premium · Maroc",
+  },
+  chrome: {
+    menu: "Menu",
+    close: "Fermer",
+    navLabel: "Navigation principale",
+    language: "Langue",
+    languageNames: { fr: "Français", ar: "العربية", en: "English" },
+    call: "Appeler",
+    whatsapp: "WhatsApp",
+    book: "Réserver",
+    contactUs: "Nous joindre",
+    brandFallback: "Ahmed Red Cars",
+    nav: {
+      fleet: "Flotte",
+      pricing: "Tarifs",
+      services: "Services",
+      agency: "Agence",
+      contact: "Contact",
+      chauffeur: "Location avec chauffeur",
+      airport: "Aéroport",
+      pro: "Entreprises",
+    },
+    footer: {
+      explore: "Explorer",
+      agency: "Agence",
+      legal: "Informations légales",
+      tagline:
+        "Location de voitures à Rabat et Salé. Citadines, SUV et véhicules premium, livrés à l’aéroport, à la gare ou à votre hôtel.",
+      ice: "ICE",
+    },
+  },
+  pricing: {
+    eyebrow: "Tarifs",
+    title: "Tarifs et conditions",
+    intro:
+      "Le prix affiché est le prix payé : TTC, TVA 20 % incluse, sans frais cachés. Le total est calculé sur vos dates avant la confirmation.",
+    tableTitle: "Tarif journalier par catégorie",
+    colCategory: "Catégorie",
+    colDay: "Tarif journalier TTC",
+    colWeek: "Dès 7 jours",
+    perDay: "par jour",
+    discount: "−10 %",
+    taxNote: "TVA 20 % incluse",
+    conditionsTitle: "Conditions de location",
+    conditions: [
+      {
+        title: "Documents demandés",
+        text: "Marocains : CIN et permis de conduire valides. Étrangers : passeport et permis international, ou permis étranger valide.",
+      },
+      {
+        title: "Âge minimum",
+        text: "21 ans, avec au moins un an de permis. Deux ans de permis pour les SUV.",
+      },
+      {
+        title: "Caution",
+        text: "Demandée selon la catégorie du véhicule et réglée à la remise des clés, en espèces ou par virement. Aucune carte de crédit n’est exigée pour réserver.",
+      },
+      {
+        title: "Kilométrage",
+        text: "Illimité sur la plupart des véhicules. Les exceptions sont indiquées sur la fiche du véhicule.",
+      },
+      {
+        title: "Annulation",
+        text: "Gratuite jusqu’à 24 heures avant la prise en charge. Au-delà, des frais peuvent s’appliquer.",
+      },
+      {
+        title: "Livraison",
+        text: "Aéroport Rabat-Salé, gares, hôtel ou domicile à Rabat et Salé. Casablanca sur demande.",
+      },
+    ],
+    note:
+      "Photos non contractuelles : les visuels présentent la catégorie de véhicule, pas nécessairement le modèle exact mis à disposition.",
+    cta: "Réserver un véhicule",
+    ctaWhatsapp: "Poser une question sur WhatsApp",
   },
   vehicleStatus: { available: "Disponible", rented: "En location", maintenance: "En maintenance", reserved: "Réservé", out: "Hors service" },
   common: {
@@ -2518,6 +2637,80 @@ export const fr: Dictionary = {
 
 export const ar: Dictionary = {
   nav: { home: "الرئيسية", fleet: "أسطولنا", services: "خدماتنا", pro: "للشركات والمهنيين", about: "من نحن", contact: "اتصل بنا", book: "احجز", tagline: "تأجير فاخر · المغرب" },
+  chrome: {
+    menu: "القائمة",
+    close: "إغلاق",
+    navLabel: "التنقل الرئيسي",
+    language: "اللغة",
+    languageNames: { fr: "Français", ar: "العربية", en: "English" },
+    call: "اتصال",
+    whatsapp: "واتساب",
+    book: "احجز",
+    contactUs: "تواصلوا معنا",
+    brandFallback: "أحمد ريد كارز",
+    nav: {
+      fleet: "الأسطول",
+      pricing: "الأسعار",
+      services: "الخدمات",
+      agency: "الوكالة",
+      contact: "اتصل بنا",
+      chauffeur: "التأجير مع سائق",
+      airport: "المطار",
+      pro: "الشركات",
+    },
+    footer: {
+      explore: "استكشفوا",
+      agency: "الوكالة",
+      legal: "معلومات قانونية",
+      tagline:
+        "تأجير سيارات في الرباط وسلا. سيارات المدينة والدفع الرباعي والسيارات الفاخرة، تُسلَّم في المطار أو المحطة أو فندقكم.",
+      ice: "السجل التجاري",
+    },
+  },
+  pricing: {
+    eyebrow: "الأسعار",
+    title: "الأسعار والشروط",
+    intro:
+      "السعر المعروض هو السعر المدفوع: شاملًا جميع الرسوم والضريبة على القيمة المضافة بنسبة 20٪، دون أي مصاريف خفية. يُحسب المجموع على أساس تواريخكم قبل التأكيد.",
+    tableTitle: "السعر اليومي حسب الفئة",
+    colCategory: "الفئة",
+    colDay: "السعر اليومي شاملًا الرسوم",
+    colWeek: "ابتداءً من 7 أيام",
+    perDay: "في اليوم",
+    discount: "‏−10٪",
+    taxNote: "الضريبة 20٪ مشمولة",
+    conditionsTitle: "شروط التأجير",
+    conditions: [
+      {
+        title: "الوثائق المطلوبة",
+        text: "للمغاربة: البطاقة الوطنية ورخصة السياقة ساريتان. للأجانب: جواز السفر ورخصة سياقة دولية أو رخصة أجنبية سارية.",
+      },
+      {
+        title: "السن الأدنى",
+        text: "21 سنة، مع سنة واحدة على الأقل من رخصة السياقة. سنتان للسيارات الرياضية متعددة الاستعمالات.",
+      },
+      {
+        title: "الضمانة",
+        text: "تُطلب حسب فئة السيارة وتُدفع عند تسليم المفاتيح، نقدًا أو بالتحويل. لا حاجة إلى بطاقة بنكية للحجز.",
+      },
+      {
+        title: "المسافة المقطوعة",
+        text: "غير محدودة في معظم السيارات. الاستثناءات مذكورة في بطاقة السيارة.",
+      },
+      {
+        title: "الإلغاء",
+        text: "مجاني حتى 24 ساعة قبل الاستلام. بعد ذلك قد تُطبَّق مصاريف.",
+      },
+      {
+        title: "التوصيل",
+        text: "مطار الرباط–سلا، المحطات، الفنادق أو المنازل في الرباط وسلا. الدار البيضاء عند الطلب.",
+      },
+    ],
+    note:
+      "الصور غير تعاقدية: تعرض الصور فئة السيارة وليس بالضرورة الطراز نفسه الذي سيُسلَّم.",
+    cta: "احجز سيارة",
+    ctaWhatsapp: "اسألوا على واتساب",
+  },
   vehicleStatus: { available: "متاحة", rented: "قيد التأجير", maintenance: "قيد الصيانة", reserved: "محجوزة", out: "خارج الخدمة" },
   common: {
     discoverFleet: "اكتشف الأسطول",

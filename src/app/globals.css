@@ -25,7 +25,7 @@
 :root {
   /* --- NEUTRES --- */
   --neutral-0: 0 0% 0%;
-  --neutral-4: 210 8% 9.8%;
+  --neutral-4: 220 13.04% 4.51%;   /* #0A0B0D — encre chaude noire (identité 2026) */
   --neutral-9: 0 0% 9%;
   --neutral-15: 0 0% 15%;
   --neutral-25: 0 0% 25%;
@@ -34,7 +34,7 @@
   --neutral-54: 0 0% 54%;
   --neutral-59: 0 0% 59%;
   --neutral-89: 0 0% 88.6%;
-  --neutral-90: 0 0% 89.8%;
+  --neutral-90: 60 3.57% 89.02%;   /* #E4E4E2 — séparateur fin */
   --neutral-93: 0 0% 92.5%;
   --neutral-94: 0 0% 94%;
   --neutral-96: 0 0% 96%;
@@ -64,15 +64,26 @@
   --scrim-red: 0 41.2% 6.7%;
   --scrim-red-deep: 348 33% 6%;
   --scrim-navy: 218.2 52.4% 8.2%;
+  /* --- SURFACES NEUTRES (identité 2026) ---
+     Aucune teinte crème : un gris chaud de 60° de teinte, saturé à 6 %.
+     `--paper` = fond de page · `--panel` = cartes et champs ·
+     `--hairline` = séparateurs · `--on-ink` = texte sur fond sombre ·
+     `--muted-ink` = texte secondaire sur fond clair (5,9:1). */
+  --paper: 60 5.88% 96.67%;        /* #F7F7F6 */
+  --panel: 60 11.11% 98.24%;       /* #FBFBFA */
+  --hairline: 60 3.57% 89.02%;     /* #E4E4E2 */
+  --on-ink: 60 7.14% 94.51%;       /* #F2F2F0 */
+  --muted-ink: 220 3.19% 36.86%;   /* #5B5D61 */
+
   /* --- MARQUE : rouge Ahmed, champagne et gris secondaire --- */
-  --brand-fill-ch: 355.05 72.22% 49.41%;          /* #D92332 — rouge signature */
-  --brand-fill-hover-ch: 355.05 72.22% 42.5%;    /* #BB1E2B */
-  --brand-fill-active-ch: 355.05 72.22% 35%;     /* #9A1923 */
+  --brand-fill-ch: 355 73.77% 47.84%;            /* #D4202F — rouge signature (actions principales) */
+  --brand-fill-hover-ch: 355.06 74.53% 41.57%;   /* #B91B28 */
+  --brand-fill-active-ch: 355.15 75.56% 35.29%;  /* #9E1621 */
   --brand-on-fill-ch: 0 0% 100%;
-  --brand-champagne-ch: 37.24 28.71% 60.39%;     /* #B7A17D */
+  --brand-champagne-ch: 38.1 31.03% 60.2%;       /* #B9A27A — doré sourd (accent seulement) */
   --brand-secondary-gray-ch: 0 0% 46.67%;         /* #777777 — repères secondaires */
   --brand-text-on-dark-ch: var(--brand-champagne-ch);
-  --brand-text-on-light-ch: 355.05 72.22% 40%;    /* #B01C28 — contraste AA sur blanc */
+  --brand-text-on-light-ch: 355.15 75.56% 35.29%; /* #9E1621 — rouge lisible sur papier */
   --brand-deep-ch: var(--brand-fill-active-ch);
   --primary: var(--brand-fill-ch);
   --primary-strong: var(--brand-deep-ch);
@@ -215,9 +226,9 @@
    ============================================================ */
 :root,
 [data-warm="neutral"] {
-  /* --- VARIANTE A — GRIS NEUTRE (ACTIVE PAR DÉFAUT) --- */
-  --surface-warm: 0 0% 96%;
-  --surface-warm-border: 0 0% 90%;
+  /* --- VARIANTE A — PAPIER NEUTRE (ACTIVE PAR DÉFAUT) --- */
+  --surface-warm: var(--paper);
+  --surface-warm-border: var(--hairline);
 
   /* --- VARIANTE B — CRÈME — prête à être échangée avec A : ---
   --surface-warm: 40 20% 96%;
@@ -227,8 +238,10 @@
 
 /* --- VARIANTE B — CRÈME (activée par <html data-warm="cream">) --- */
 [data-warm="cream"] {
-  --surface-warm: 40 20% 96%;
-  --surface-warm-border: 40 15% 89%;
+  /* Neutralisé : l'identité 2026 n'a plus de teinte crème. Conservé pour
+     que l'attribut historique reste sans effet plutôt que de casser. */
+  --surface-warm: var(--paper);
+  --surface-warm-border: var(--hairline);
 }
 
 
@@ -268,6 +281,13 @@
    ============================================================ */
 
 @theme {
+  /* --- Blancs ---
+     Aucun blanc pur dans l'identité : `white` (utilitaires `bg-white`,
+     `text-white`) pointe sur le panneau #FBFBFA. Sur l'encre #0A0B0D,
+     l'écart de contraste avec #FFFFFF est imperceptible (18,4:1 contre
+     19,2:1) et le site ne contient plus une seule surface à 100 % de blanc. */
+  --color-white: hsl(var(--panel));
+
   /* --- Typographie ---
      Alias des tokens (src/app/tokens.css). Les anciennes valeurs (Inter,
      Barlow Condensed via next/font) n'étaient plus chargées et toujours
@@ -361,15 +381,15 @@
   --color-warm-white: hsl(var(--neutral-98));   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
-  --color-background: hsl(var(--neutral-100));      /* blanc pur — fond de page et surfaces */
-  --color-surface: hsl(var(--neutral-100));         /* cartes */
+  --color-background: hsl(var(--paper));            /* #F7F7F6 — jamais de blanc pur */
+  --color-surface: hsl(var(--panel));               /* cartes et champs #FBFBFA */
   --color-surface-muted: hsl(var(--neutral-96));   /* zones secondaires : filtres, groupes de contrôles, panneaux (avec parcimonie) */
   --color-surface-warm: hsl(var(--surface-warm));
   --color-surface-warm-border: hsl(var(--surface-warm-border));
   --color-foreground: hsl(var(--neutral-9));
   --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — contraste AA sur les surfaces claires */
   --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul registre */
-  --color-border: hsl(var(--neutral-90));          /* séparateurs */
+  --color-border: hsl(var(--hairline));             /* séparateurs fins #E4E4E2 */
   --color-border-strong: hsl(var(--border-cool));   /* bordures des champs et cartes */
   --color-input: hsl(var(--border-cool));
   --color-ring: var(--brand-ring);
@@ -401,9 +421,9 @@
   --color-muted-foreground: var(--text-muted-on-light);
   --color-secondary: hsl(var(--neutral-96));
   --color-secondary-foreground: hsl(var(--neutral-9));
-  --color-card: hsl(var(--neutral-100));
+  --color-card: hsl(var(--panel));
   --color-card-foreground: hsl(var(--neutral-9));
-  --color-popover: hsl(var(--neutral-100));
+  --color-popover: hsl(var(--panel));
   --color-popover-foreground: hsl(var(--neutral-9));
   --color-destructive: hsl(var(--danger));
 
@@ -439,7 +459,7 @@
      n'ajoute donc aucun bloc opaque, seulement de l'air.
      Tablette et desktop conservent EXACTEMENT leurs valeurs d'origine
      (60 px / 72 px) — voir les media queries plus bas. */
-  --header-h: 5rem; /* 80px — mobile : la marque doit être lisible */
+  --header-h: 3.75rem; /* 60px — en-tête fin (identité 2026) */
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
      Trois paliers respirants pour retrouver une lecture premium :
@@ -616,9 +636,9 @@
 :root {
   /* --- Tokens centralisés des titres et sous-titres (accueil & site) --- */
   --title-on-light: hsl(var(--neutral-4));
-  --text-muted-on-light: hsl(var(--neutral-4) / 0.62);
+  --text-muted-on-light: hsl(var(--muted-ink));      /* #5B5D61 — 5,9:1 sur papier */
   --title-on-dark: hsl(var(--neutral-100));
-  --text-muted-on-dark: hsl(var(--neutral-100) / 0.70);
+  --text-muted-on-dark: hsl(var(--on-ink) / 0.72);   /* texte secondaire sur encre */
   /* --- Pastilles de caractéristiques (identiques partout) ---
      Repos : gris --neutral-94, texte encre 70 % (rendu --grey-31, 7,1:1 → AA).
      Active : encre pleine, texte blanc (19,1:1). Aucune ombre. */
@@ -675,14 +695,14 @@
     /* Tablette : hauteur d'en-tête d'origine, inchangée. L'agrandissement
        du logo est une optimisation TÉLÉPHONE — au-delà de 640 px, la
        barre et le lockup restent tels qu'ils étaient. */
-    --header-h: 3.75rem; /* 60px */
+    --header-h: 3.75rem; /* 60px — identique au mobile */
     --section-y: 5rem; /* 80px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
+    --header-h: 4rem; /* 64px — en-tête fin desktop */
     --section-y: 6rem; /* 96px — desktop : respiration premium */
     /* H2 de section — même jeton, palier desktop :
        clamp(2.75rem, 1.5rem + 3vw, 4rem) → 54,7 px à 1024, 64 px max. */
