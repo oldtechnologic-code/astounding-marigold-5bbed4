@@ -190,6 +190,11 @@ export interface Dictionary {
     categoriesEyebrow: string;
     categoriesTitle: string;
     categoriesDesc: string;
+    /**
+     * Carte de catégorie sans photographie : mention discrète sous le nom
+     * (la catégorie existe, son visuel arrivera).
+     */
+    categoriesMediaHint: string;
     /** Surtitre du chapitre famille (au-dessus de « Votre voyage, notre passion. »). */
     vehiclesEyebrow: string;
     /** Section photo famille en route : eyebrow (au-dessus du titre). */
@@ -1331,6 +1336,7 @@ export const fr: Dictionary = {
     categoriesEyebrow: "La flotte",
     categoriesTitle: "Parcourir par catégorie",
     categoriesDesc: "Les catégories affichées sont celles représentées dans la flotte de l’agence.",
+    categoriesMediaHint: "Visuel à venir",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
     familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
@@ -2643,6 +2649,7 @@ export const ar: Dictionary = {
     stickyPrice: "",
     categoriesEyebrow: "الأسطول",
     categoriesTitle: "تصفح حسب الفئة",
+    categoriesMediaHint: "الصورة قريبًا",
     categoriesDesc: "تعرض الفئات الموجودة ضمن سيارات الوكالة المنشورة.",
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",
