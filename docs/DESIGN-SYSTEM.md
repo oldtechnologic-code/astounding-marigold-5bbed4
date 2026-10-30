@@ -1,6 +1,6 @@
 # Ahmed Red Cars — Design system
 
-_Dernière mise à jour : 30/10/2026, branche `redesign/css-consolidation`._
+_Dernière mise à jour : 30/10/2026 (suivi de la consolidation des couleurs)._
 
 ## 1. Source unique : `src/app/tokens.css`
 
@@ -10,7 +10,7 @@ dans `src/app/tokens.css` (première feuille importée par `src/app/[lang]/layou
 | Famille | Tokens | Notes |
 |---|---|---|
 | Marque | `--ds-color-brand`, `-hover`, `-active`, `--ds-color-on-brand`, `--ds-color-brand-text-on-light/-dark`, `--ds-color-brand-highlight-on-dark`, `--ds-color-brand-soft` | Référencent les primitives `--brand-*` de `globals.css` |
-| Encres / surfaces | `--ds-color-ink`, `-ink-deep`, `-ink-night`, `-ink-raised`, `--ds-color-paper`, `-ivory`, `-ivory-accent`, `-surface`, `-muted`, `-line`, `-line-ink`, `-line-night` | Trois encres coexistent (voir §4) |
+| Encres / surfaces | `--ds-color-ink`, `-ink-deep`, `-ink-night`, `-ink-raised`, `--ds-color-paper`, `-ivory`, `-ivory-accent`, `-surface`, `-muted`, `-line`, `-line-ink`, `-line-night` | Les cinq noirs historiques sont ramenés à `ink-deep` et `ink-night`; `ink-raised` reste distinct (voir §4) |
 | Typographie | `--ds-font-latin-sans` (Manrope), `--ds-font-latin-display` (Fraunces), `--ds-font-arabic-sans` (Readex Pro), `--ds-font-arabic-display` (Amiri), rôles `--ds-font-body` / `--ds-font-display` (basculent en `[dir="rtl"]`), échelle `--ds-text-*`, `--ds-tracking-*`, `--ds-leading-*` | |
 | Espacement | `--ds-space-1 … -24` (base 4 px), `--ds-gutter`, `--ds-section-y`, `--ds-container`, `--ds-container-wide` | |
 | Rayons | `--ds-radius-xs/sm/md/field/lg/xl/card/pill` | |
@@ -18,7 +18,7 @@ dans `src/app/tokens.css` (première feuille importée par `src/app/[lang]/layou
 | Mouvement | `--ds-ease-out`, `--ds-ease-expo`, `--ds-ease-cinematic`, `--ds-ease-standard`, `--ds-dur-fast/base/slow` | Durées ramenées à 0,01 ms sous `prefers-reduced-motion` |
 | Focus | `--ds-focus-ring`, `--ds-focus-offset` | |
 
-## 2. Ce qui a été consolidé (sans changement visuel)
+## 2. Alias et couleurs consolidés
 
 Les variables suivantes, dispersées dans plusieurs feuilles, sont devenues des
 **alias** des tokens (même valeur calculée) :
@@ -26,12 +26,29 @@ Les variables suivantes, dispersées dans plusieurs feuilles, sont devenues des
 - `campaign-experience.css` : `--font-sans/heading/display/hero`, `--arc-editorial(-ar)`
   (latin et arabe), `--arc-campaign-ink/paper/line/muted/red/ease/cinematic/gutter/section-space`
 - `atelier.css` : tout le bloc `--atelier-*`
-- `cinematic-hero.css` : `--arc-cinematic-highlight`
+- `cinematic-hero.css` : `--arc-cinematic-ink/red/highlight`
 - `cinematic-motion.css` : `--arc-motion-ease`
 - `booking-onboarding.css` : `--bk-ease`, `--bk-radius-card`, `--bk-radius-field`
 - `refonte.css` : `--refonte-radius-control`
 - `hero-motion.css` : `--hm-ease-out`
 - `mobile-nav.css` : `--mnav-ease`
+
+Couleurs historiques centralisées :
+
+- Les cinq encres `#0b0c0d`, `#0b0c0e`, `#111213`, `#111516` et `#0d1113`
+  n'aboutissent plus qu'à `--ds-color-ink-deep` (`#0b0c0e`) et
+  `--ds-color-ink-night` (`#111516`). Les variantes alpha du filet et de l'ombre
+  de barre réutilisent aussi les canaux HSL de deep. Son fond HSL sert au hero;
+  cela crée le léger assombrissement/refroidissement prévu.
+- Les couleurs littérales de `luxury-redesign.css`, `cinematic-hero.css` et
+  `campaign-experience.css` référencent maintenant les tokens `--ds-color-*` ou les
+  primitives neutres `--neutral-*`; valeurs et transparences restent identiques.
+  Le rouge cinématique `#ca0215` reste distinct
+  du rouge de marque.
+- Dans `legacy-layers.css`, 27 déclarations déjà écrasées par la cascade ont été
+  retirées : mêmes sélecteurs/portées ou règles ultérieures couvrant explicitement
+  les mêmes contrôles. Les fallbacks `color-mix()` pour les navigateurs sans couleurs
+  relatives sont préservés.
 
 Remplacements mécaniques dans toutes les feuilles (hors `tokens.css`) :
 
@@ -68,17 +85,21 @@ Fait (branche `redesign/css-consolidation`, aucun changement visuel mesuré) :
 - Contrôle : 39 captures pleine page (13 pages FR/AR × 390/768/1440 px) comparées
   au pixel avant/après chaque étape.
 
-Reste à faire, une PR par ligne, chacune avec revue visuelle :
+Suivi couleurs actuel — terminé; captures avant/après du hero et du footer, sur
+ordinateur et mobile, préparées pour revue :
+
+2. **Terminé.** Les cinq encres historiques aboutissent à `ink-deep` et `ink-night`;
+   le hero est légèrement plus sombre/moins bleu et le footer légèrement plus froid.
+3. **Terminé.** Les couleurs des trois feuilles citées sont tokenisées sans changer
+   leurs valeurs affichées; `#ca0215` est conservé.
+4. **Terminé.** 27 déclarations de `legacy-layers.css` déjà écrasées ont été
+   supprimées; les fallbacks de couleurs relatives restent en place.
+
+Reste à faire (hors de ce suivi) :
 
 1. Retirer de `globals.css` les familles `@theme` surchargées (Inter, Barlow
    Condensed, Tajawal) — exige de vérifier que Tailwind ne génère plus
    d'utilitaire `font-*` qui en dépend.
-2. Ramener les encres quasi identiques (`#0b0c0d`, `#0b0c0e`, `#111213`, `#111516`,
-   `#0d1113`) à deux tokens — changement visuel minime mais réel, à valider à l'œil.
-3. Migrer les couleurs littérales restantes de `luxury-redesign`, `cinematic-hero`
-   et `campaign-experience` vers `--ds-*`.
-4. Dédoublonner, à l'intérieur de `legacy-layers.css`, les règles qui se surchargent
-   entre elles (ex-`refonte` puis `premium-v2` sur les mêmes sélecteurs).
 
 ## 5. Règles
 

@@ -74,10 +74,8 @@ a:focus-visible {
 
 /* ---------- Cartes véhicule : surface nette, élévation au survol ---------- */
 .card-vehicle {
-  border-radius: var(--radius-card);
   border: 1px solid hsl(var(--scrim-ink-0) / 0.06) !important;
   box-shadow: var(--refonte-shadow-soft) !important;
-  overflow: hidden;
 }
 .card-vehicle__media {
   border-radius: 0;
@@ -85,7 +83,6 @@ a:focus-visible {
 @media (hover: hover) and (pointer: fine) {
   .card-vehicle:hover {
     box-shadow: var(--refonte-shadow-lift) !important;
-    transform: translateY(-4px);
   }
 }
 .vcard__price {
@@ -351,15 +348,8 @@ p {
 }
 
 /* ---------- Cartes véhicule : cadre image fixe (zéro saut de mise en page) ---------- */
-.card-vehicle {
-  transition:
-    transform 0.35s var(--premium-ease),
-    box-shadow 0.35s var(--premium-ease);
-  background: hsl(var(--neutral-100));
-}
 .card-vehicle__media {
   aspect-ratio: 4 / 3;
-  background: var(--color-surface-muted);
   contain: layout paint;
 }
 .card-vehicle__media img {
@@ -407,28 +397,12 @@ p {
 }
 .trust-row__value {
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
 }
 .trust-row__label {
   letter-spacing: 0.04em;
 }
 
 /* ---------- Console de réservation : surface premium ---------- */
-.booking-card {
-  border-radius: var(--radius-card);
-  box-shadow: var(--premium-shadow-2);
-  border: 1px solid hsl(var(--scrim-ink-0) / 0.06);
-}
-.booking-card :where(input, select) {
-  border-radius: var(--radius-field);
-  transition:
-    border-color 0.2s var(--premium-ease),
-    box-shadow 0.2s var(--premium-ease);
-}
-.booking-card :where(input, select):focus {
-  border-color: var(--color-ink);
-  box-shadow: 0 0 0 4px hsl(var(--neutral-4) / 0.1);
-}
 
 /* Rythme vertical des sections : UNE SEULE définition, `.section-y`
    dans globals.css, assise sur `--section-y` (64 / 80 / 96 px).
@@ -742,9 +716,7 @@ p {
 /* ---------- Cartes véhicules / flotte : relief et survol ---------- */
 .card-vehicle {
   border-radius: var(--radius-card);
-  border: 1px solid hsl(var(--scrim-ink-0) / 0.07);
   background: hsl(var(--neutral-100));
-  box-shadow: var(--premium-shadow-1);
   overflow: hidden;
   transition: transform 0.3s var(--v2-ease), box-shadow 0.3s var(--v2-ease), border-color 0.3s var(--v2-ease);
 }
@@ -754,27 +726,18 @@ p {
   .card-vehicle:hover {
     transform: translateY(-6px);
     border-color: hsl(var(--neutral-4) / 0.2);
-    box-shadow: var(--v2-lift);
   }
   .card-vehicle:hover .card-vehicle__media img { transform: scale(1.045); }
 }
 
 /* ---------- Réservation : habillage visuel seulement ---------- */
-.booking-card {
-  border-radius: var(--radius-card);
-  border: 1px solid var(--color-border);
-  background: var(--color-background);
-  box-shadow: 0 2px 6px hsl(var(--neutral-4) / 0.05), 0 30px 60px -36px hsl(var(--neutral-4) / 0.35);
-}
 .booking-card label {
   font-weight: 500;
   letter-spacing: 0.1em;
-  color: var(--color-ink);
 }
 .booking-card :where(input, select, textarea) {
   min-block-size: 52px;
   border-radius: 14px;
-  border: 1.5px solid var(--color-border-strong);
   background: hsl(var(--neutral-100));
   transition: border-color 0.2s var(--v2-ease), box-shadow 0.2s var(--v2-ease);
 }
@@ -1049,10 +1012,6 @@ footer a:hover { color: var(--color-ink); }
    CARTE DE RÉSERVATION (booking-card.tsx)
    ============================================================ */
 .booking-card {
-  background: hsl(var(--neutral-100) / 0.94);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
-  border: 1px solid hsl(var(--neutral-100) / 0.4);
   border-radius: var(--radius-card);
   box-shadow: 0 20px 50px hsl(var(--neutral-0) / 0.25);
   overflow: hidden;
