@@ -14,12 +14,7 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { PageHeader } from "@/components/site/page-header";
 import { normalizeBrandName } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
-
-/* Mêmes replis que le pied de page (footer.tsx) : la page légale
-   n'affiche jamais une coordonnée différente de celle du reste du site. */
-const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
-const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ahmed-red-cars.ma";
-const ADDRESS = "12 Bd Mohammed V, Casablanca";
+import { configuredTelNumber } from "@/lib/contact-links";
 
 /** Une ligne d'information légale. `value: null` → marqueur « [À compléter] » :
  *  AUCUNE donnée juridique n'est inventée, tout se renseigne dans
@@ -121,11 +116,13 @@ const proseCls =
 export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
 
-  const phone = agency?.phone?.trim() || PHONE;
-  const email = agency?.email?.trim() || EMAIL;
-  const address = agency?.address?.trim()
-    ? `${agency.address}${agency.city ? `, ${agency.city}` : ""}`
-    : ADDRESS;
+  const phone = agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
+  const telNumber = configuredTelNumber(phone);
+  const phoneHref = telNumber ? `tel:${telNumber}` : undefined;
+  const email = agency?.email?.trim() || process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+  const configuredAddress = agency?.address?.trim() || process.env.NEXT_PUBLIC_ADDRESS?.trim() || "";
+  const city = agency?.city?.trim() || process.env.NEXT_PUBLIC_LOCATION?.trim() || "";
+  const address = configuredAddress ? [configuredAddress, city].filter(Boolean).join(", ") : "";
   const brandName = normalizeBrandName(agency?.name);
 
   const editorRows: LegalField[] = [
@@ -135,8 +132,8 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
     { label: t.legal.fAdresseSiege, value: null },
     { label: t.legal.fVille, value: null },
     { label: t.legal.fPays, value: t.legal.country },
-    { label: t.legal.fTelephone, value: phone, href: `tel:${phone}`, ltr: true },
-    { label: t.legal.fEmail, value: email, href: `mailto:${email}` },
+    { label: t.legal.fTelephone, value: phone || null, href: phoneHref, ltr: true },
+    { label: t.legal.fEmail, value: email || null, href: email ? `mailto:${email}` : undefined, ltr: true },
     { label: t.legal.fIf, value: null },
     { label: t.legal.fIce, value: null },
     { label: t.legal.fRc, value: null },
@@ -157,15 +154,15 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
     ltr?: boolean;
     external?: boolean;
   }[] = [
-    { key: "phone", icon: Phone, label: phone, href: `tel:${phone}`, ltr: true },
-    { key: "email", icon: Mail, label: email, href: `mailto:${email}` },
-    {
+    ...(phoneHref ? [{ key: "phone", icon: Phone, label: phone, href: phoneHref, ltr: true }] : []),
+    ...(email ? [{ key: "email", icon: Mail, label: email, href: `mailto:${email}`, ltr: true }] : []),
+    ...(address ? [{
       key: "address",
       icon: MapPin,
       label: address,
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
       external: true,
-    },
+    }] : []),
   ];
 
   return (

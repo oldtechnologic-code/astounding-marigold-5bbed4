@@ -164,6 +164,10 @@ export interface Dictionary {
     available: string;
     /** Barre fixe mobile (accueil) : prix d'appel affiché à côté du bouton. */
     stickyPrice: string;
+    /** Intro to fleet-derived category links on the homepage. */
+    categoriesEyebrow: string;
+    categoriesTitle: string;
+    categoriesDesc: string;
     /** Surtitre du chapitre famille (au-dessus de « Votre voyage, notre passion. »). */
     vehiclesEyebrow: string;
     /** Section photo famille en route : eyebrow (au-dessus du titre). */
@@ -477,12 +481,11 @@ export interface Dictionary {
     eyebrow: string;
     /** Sous-titre de la section (même en-tête que « Notre flotte »). */
     subtitle: string;
-    /** Phrase d'accroche, sous le sous-titre. */
+    /** Instruction describing the exterior/interior image comparison. */
     tagline: string;
     hint: string;
     exterior: string;
     interior: string;
-    mostRequested: string;
     /** Libellé accessible du curseur extérieur / intérieur (role="slider"). */
     sliderLabel: string;
     exteriorAlt: string;
@@ -819,7 +822,6 @@ export interface Dictionary {
     day: string;
     days: string;
     estimatedDeposit: string;
-    returned: string;
     discountBadge: string;
     discountMissingDays: string;
     discountLine: string;
@@ -837,7 +839,7 @@ export interface Dictionary {
       chooseDates: string;
       tripAndTimes: string;
       search: string;
-      freeCancellation: string;
+      searchNote: string;
       reassurance: [string, string];
       confirmed: string;
       errors: Record<string, string>;
@@ -865,8 +867,6 @@ export interface Dictionary {
   vehicleDetail: {
     vehicleOf: string;
     about: string;
-    equip: string;
-    equipList: string[];
     terms: string;
     termsList: string[];
     bookThis: string;
@@ -899,7 +899,6 @@ export interface Dictionary {
     /** Nouveau parcours — confirmation après envoi */
     whatsappContact?: string;
     totalToPayOnSite?: string;
-    depositInfo?: string;
     backToFleet?: string;
   };
   signature: {
@@ -988,6 +987,7 @@ export interface Dictionary {
     navAria: string;
     navTitle: string;
     servicesTitle: string;
+    informationTitle: string;
     citiesTitle: string;
     legalTitle: string;
     serviceAirport: string;
@@ -1198,7 +1198,7 @@ export const fr: Dictionary = {
     noVehicle: "Aucun véhicule disponible pour le moment.",
   },
   hero: {
-    eyebrow: "Location de voiture · Rabat-Salé",
+    eyebrow: "Ahmed Red Cars · Location de voitures",
     title1: "Prenez le volant.",
     title2: "Nous nous occupons du reste.",
     subtitle: "Louez simplement. Conduisez sereinement.",
@@ -1206,9 +1206,9 @@ export const fr: Dictionary = {
     ctaSecondary: "Voir la flotte",
     tagline: "La route, c'est nous.",
     brandName: "Ahmed Red Cars",
-    geo: "Rabat-Salé · Maroc",
-    live: "Disponibilité en temps réel",
-    sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
+    geo: "",
+    live: "Disponibilité vérifiée pour les dates sélectionnées",
+    sliderSub: "Consultez la flotte et les tarifs calculés selon vos dates.",
     mobileFirst: {
       location: "Rabat-Salé · Livraison aéroport", from: "Dès", perDay: "/ jour",
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
@@ -1294,7 +1294,10 @@ export const fr: Dictionary = {
   },
   home: {
     available: "Disponibles",
-    stickyPrice: "À partir de 300 MAD / jour",
+    stickyPrice: "",
+    categoriesEyebrow: "La flotte",
+    categoriesTitle: "Parcourir par catégorie",
+    categoriesDesc: "Les catégories affichées sont celles représentées dans la flotte de l’agence.",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
     familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
@@ -1350,37 +1353,37 @@ export const fr: Dictionary = {
     support: "Assistance client",
   },
   advantages: {
-    eyebrow: "Pourquoi nous choisir",
-    title: "Une location simple et transparente",
-    desc: "",
+    eyebrow: "Fonctionnalités",
+    title: "Des repères concrets avant votre demande",
+    desc: "Parcourez la flotte, recherchez selon vos dates et transmettez une demande en ligne.",
     items: [
-      { title: "Prix clairs", desc: "Le total TTC est affiché avant la confirmation. Options et caution indiquées à l'avance." },
-      { title: "Voitures récentes", desc: "Contrôlées et nettoyées avant chaque location." },
-      { title: "Sans carte de crédit", desc: "Réservez en ligne sans carte de crédit. La caution est réglée à la remise du véhicule (espèces ou virement, selon la catégorie)." },
-      { title: "Toujours joignables", desc: "Une équipe disponible sur WhatsApp avant, pendant et après votre location." },
+      { title: "Flotte publiée par l’agence", desc: "Les fiches affichent les véhicules et les caractéristiques renseignés dans le système de l’agence." },
+      { title: "Tarif calculé pour la période", desc: "Le montant est calculé selon le véhicule choisi et la durée de location." },
+      { title: "Disponibilité contrôlée", desc: "Le système vérifie le véhicule et les dates demandées avant d’enregistrer une réservation." },
+      { title: "Demande en ligne", desc: "Le formulaire transmet les informations saisies au système de réservation." },
     ],
   },
   services: {
-    eyebrow: "Nos services",
-    title: "Des services complets pour votre mobilité",
-    desc: "Pour les particuliers et les professionnels, partout au Maroc.",
+    eyebrow: "Services et demandes",
+    title: "Parcourir, rechercher et envoyer une demande",
+    desc: "Les fonctionnalités disponibles sur le site, sans engagement sur les conditions de location non affichées.",
     items: [
-      { title: "Location à la journée", desc: "Louez à la durée souhaitée, avec remise automatique de 10 % dès 7 jours." },
-      { title: "Longue durée", desc: "Formules avantageuses dès 7 jours, idéales pour les professionnels." },
-      { title: "Livraison aéroport et hôtel", desc: "Votre véhicule vous attend à l'aéroport ou à votre hôtel. Prise en charge simplifiée." },
-      { title: "Véhicules récents et entretenus", desc: "Flotte moderne, contrôlée et entretenue pour votre sécurité et votre confort." },
-      { title: "Options et accessoires", desc: "Siège bébé, GPS, conducteur additionnel, coffre de toit : les options utiles à votre trajet." },
-      { title: "Assistance routière", desc: "Assistance réactive et aide routière tout au long de votre location." },
+      { title: "Consulter la flotte", desc: "Parcourez les véhicules et leurs caractéristiques publiés par l’agence." },
+      { title: "Rechercher selon les dates", desc: "Choisissez une période pour rechercher les véhicules correspondant aux critères saisis." },
+      { title: "Vérifier la disponibilité", desc: "La disponibilité est contrôlée pour le véhicule et la période sélectionnés." },
+      { title: "Calculer le tarif", desc: "Le calcul applique une réduction de 10 % aux locations de sept jours ou plus." },
+      { title: "Envoyer une demande de réservation", desc: "Le système vérifie les dates, la disponibilité et le montant avant l’enregistrement." },
+      { title: "Demander un devis professionnel", desc: "Le formulaire professionnel transmet une demande de devis à l’agence." },
     ],
   },
   pro: {
-    eyebrow: "ESPACE PRO",
-    photoAlt: "Intérieur cuir noir d'une berline premium",
-    cta: "Demander un devis Pro",
-    titlePre: "Solutions Mobilité",
-    titleAccent: "Pro",
-    titlePost: "à Rabat",
-    lede: "Optimisez les déplacements de vos collaborateurs.",
+    eyebrow: "ESPACE PROFESSIONNEL",
+    photoAlt: "Intérieur de véhicule",
+    cta: "Envoyer une demande",
+    titlePre: "Une demande",
+    titleAccent: "professionnelle",
+    titlePost: "de location",
+    lede: "Décrivez le besoin de votre entreprise via le formulaire de demande.",
     // ⚠️ PREUVE SOCIALE — `companiesValue` est un PLACEHOLDER :
     // remplacer par le nombre réel d'entreprises clientes de l'agence.
     // Le nombre de véhicules, lui, est calculé en direct depuis la base.
@@ -1401,8 +1404,8 @@ export const fr: Dictionary = {
       { title: "Service VIP & Livraison", desc: "Livraison sur site / aéroport & assistance 7j/7." },
     ],
     reassurance: ["Réponse sous 2 h ouvrées", "Devis gratuit & sans engagement", "TVA 20 % incluse dans le prix affiché"],
-    formTitle: "Votre devis en 1 minute",
-    formDesc: "Un conseiller dédié vous répond sous 2 h ouvrées.",
+    formTitle: "Parlez-nous de votre besoin",
+    formDesc: "Votre demande sera transmise à l'agence.",
     form: {
       company: "Nom de l'entreprise *",
       companyPh: "Raison sociale…",
@@ -1434,7 +1437,7 @@ export const fr: Dictionary = {
       submit: "Envoyer ma demande",
       sending: "Envoi en cours…",
       sent: "Demande envoyée",
-      sentDesc: "Merci {company}. Notre équipe Pro revient vers vous sous 2 h ouvrées.",
+      sentDesc: "Merci {company}. Votre demande a été transmise à l'agence.",
       error: "Erreur lors de l'envoi. Réessayez ou contactez-nous directement.",
       orWhatsapp: "Ou écrivez-nous sur WhatsApp",
       whatsappMsg: "Bonjour Ahmed Red Cars, je souhaite un devis professionnel pour mon entreprise.",
@@ -1468,7 +1471,7 @@ export const fr: Dictionary = {
       phoneLabel: "Téléphone",
       addDetail: "+ Ajouter un détail",
       needLabel: "Besoin",
-      needPh: "Ex. : 2 véhicules pour 1 mois, livraison sur site ou aéroport…",
+      needPh: "Ex. : type de véhicule et durée souhaités…",
     },
   },
   promo: {
@@ -1666,12 +1669,11 @@ export const fr: Dictionary = {
   },
   carOfMonth: {
     eyebrow: "Voiture du mois",
-    subtitle: "Notre sélection du moment.",
-    tagline: "Citadine moderne, idéale pour la ville comme pour la route.",
+    subtitle: "Découvrez un véhicule présent dans la flotte.",
+    tagline: "Faites glisser le curseur pour comparer les deux vues.",
     hint: "Glissez pour voir l'intérieur",
     exterior: "Extérieur",
     interior: "Intérieur",
-    mostRequested: "La plus demandée",
     sliderLabel: "Comparer l'extérieur et l'intérieur",
     exteriorAlt: "Peugeot 208 grise, vue de face",
     interiorAlt: "Intérieur de la Peugeot 208 : volant GT et écran tactile",
@@ -1681,18 +1683,18 @@ export const fr: Dictionary = {
       fuel: "Carburant",
       luggage: "Bagages",
     },
-    availableNow: "Disponible dès aujourd'hui",
-    whatsappMsg: "Bonjour Ahmed Red Cars, je souhaite réserver la {car}, voiture du mois.",
+    availableNow: "Disponible actuellement",
+    whatsappMsg: "Bonjour, je souhaite vérifier la disponibilité du véhicule {car}.",
     whatsappDates: "Dates souhaitées : du {from} au {to}.",
   },
   process: {
-    eyebrow: "Comment ça marche",
-    title: "Réservez en 3 étapes",
-    desc: "Réservez en quelques minutes, directement en ligne.",
+    eyebrow: "Parcours de réservation",
+    title: "Une demande en 3 étapes",
+    desc: "Choisissez vos critères, consultez les véhicules proposés et transmettez votre demande en ligne.",
     steps: [
-      { title: "Choisissez le lieu et les dates", desc: "Aéroport, gare, centre-ville ou hôtel." },
-      { title: "Choisissez votre voiture", desc: "Le prix total TTC s'affiche immédiatement." },
-      { title: "Confirmez et partez", desc: "Envoyez votre CIN ou passeport et votre permis. Nous confirmons par WhatsApp." },
+      { title: "Choisissez les lieux et les dates", desc: "Saisissez les lieux proposés et la période de location souhaitée." },
+      { title: "Consultez les véhicules", desc: "La recherche affiche les véhicules correspondants et le tarif calculé pour la période." },
+      { title: "Envoyez votre demande", desc: "Complétez les informations requises. Le système vérifie de nouveau la disponibilité et le montant." },
     ],
     stepper: {
       previous: "Précédent",
@@ -1800,28 +1802,27 @@ export const fr: Dictionary = {
   faq: {
     eyebrow: "FAQ",
     title: "Questions fréquentes",
-    desc: "Les réponses aux questions les plus courantes.",
+    desc: "Informations sur la recherche de véhicules et l’envoi d’une demande.",
     items: [
-      { q: "Quels documents faut-il ?", a: "Marocains : CIN et permis de conduire valides. Étrangers : passeport et permis international (ou permis étranger valide). Une caution est demandée selon la catégorie du véhicule." },
-      { q: "Quel âge minimum ?", a: "21 ans, avec au moins 1 an de permis. 2 ans de permis pour les SUV." },
-      { q: "Les prix incluent-ils la TVA ?", a: "Oui, les prix affichés sont TTC, avec la TVA 20 % incluse." },
-      { q: "Puis-je annuler ?", a: "Oui, gratuitement jusqu'à 24 h avant la prise en charge. Au-delà, des frais peuvent s'appliquer." },
-      { q: "Le kilométrage est-il limité ?", a: "Kilométrage illimité sur la plupart des véhicules. Les exceptions sont indiquées sur la fiche du véhicule." },
-      { q: "Livrez-vous le véhicule ?", a: "Oui, à l'aéroport Rabat-Salé, dans les gares, à l'hôtel ou à domicile à Rabat et Salé. Casablanca sur demande." },
+      { q: "Comment rechercher un véhicule ?", a: "Choisissez les lieux et les dates dans le formulaire de réservation. La recherche tient compte des critères saisis et de la disponibilité pour la période demandée." },
+      { q: "Où consulter le tarif ?", a: "Le tarif est calculé pour le véhicule et la durée choisis. Le montant est vérifié de nouveau lors de l’envoi de la demande." },
+      { q: "La disponibilité est-elle vérifiée ?", a: "Oui. Le système contrôle le véhicule et les dates demandées avant d’enregistrer une réservation." },
+      { q: "Comment faire une demande pour une entreprise ?", a: "Utilisez le formulaire professionnel et indiquez le nom de l’entreprise et un numéro de téléphone. Vous pouvez ajouter des précisions." },
+      { q: "Quelles langues sont disponibles ?", a: "Le site est disponible en français, anglais et arabe. L’affichage s’adapte au sens de lecture de l’arabe." },
     ],
   },
   finalCta: {
-    eyebrow: "Prêt à prendre la route ?",
-    title: "Réservez votre véhicule",
-    desc: "Choisissez parmi notre flotte récente. Prix TTC affichés, TVA 20 % incluse.",
+    eyebrow: "Prêt à commencer ?",
+    title: "Recherchez votre véhicule",
+    desc: "Parcourez la flotte et lancez une recherche pour vos dates.",
     cta: "Voir la flotte et réserver",
   },
   contact: {
     eyebrow: "Contact",
     title: "Contactez-nous",
-    desc: "Une question, une demande particulière ou un suivi de réservation ? Notre équipe vous répond rapidement.",
-    sectionTitle: "Envoyez-nous un message",
-    message: "Réponse sous quelques heures pendant nos horaires d'ouverture.",
+    desc: "Retrouvez les moyens de contact configurés pour l’agence ou utilisez le formulaire.",
+    sectionTitle: "Envoyez un message à l’agence",
+    message: "Utilisez ce formulaire pour transmettre votre message à l’agence.",
     coordinates: "Coordonnées",
     address: "Adresse",
     phone: "Téléphone",
@@ -1844,7 +1845,7 @@ export const fr: Dictionary = {
       send: "Envoyer le message",
       sending: "Envoi en cours…",
       sent: "Message envoyé",
-      sentDesc: "Merci {name}. Nous vous répondrons rapidement.",
+      sentDesc: "Merci {name}. Votre message a été envoyé à l’agence.",
       error: "Erreur lors de l'envoi. Veuillez réessayer.",
       namePh: "Votre nom",
       emailPh: "vous@exemple.com",
@@ -1855,30 +1856,30 @@ export const fr: Dictionary = {
   },
   about: {
     eyebrow: "À propos",
-    title: "Votre partenaire mobilité au Maroc",
-    desc: "Ahmed Red Cars vous accompagne avec une flotte récente et un service soigné, à Rabat et Salé. Casablanca sur demande.",
-    sectionEyebrow: "Qui sommes-nous",
-    sectionTitle: "Une agence exigeante sur la qualité",
-    sectionDesc: "Une agence de location construite autour de valeurs simples : transparence, qualité et attention portée au client.",
+    title: "Ahmed Red Cars",
+    desc: "Découvrez la flotte publiée et les outils de recherche et de réservation disponibles sur ce site.",
+    sectionEyebrow: "Fonctionnement du site",
+    sectionTitle: "De la recherche à la demande",
+    sectionDesc: "La plateforme présente les véhicules, permet une recherche selon vos critères et transmet les demandes saisies.",
     values: [
-      { title: "Notre mission", desc: "Offrir une location simple, transparente et haut de gamme, pour les particuliers comme pour les professionnels." },
-      { title: "Notre vision", desc: "Devenir une référence de la location de voiture au Maroc, par la qualité de service et une flotte moderne." },
-      { title: "Notre engagement", desc: "Tarifs clairs, véhicules contrôlés et entretenus, assistance réactive." },
+      { title: "La flotte", desc: "Consultez les fiches de véhicules et les caractéristiques publiées par l’agence." },
+      { title: "La recherche", desc: "Choisissez des critères et une période pour rechercher des véhicules correspondants." },
+      { title: "La demande", desc: "Le formulaire en ligne transmet les informations saisies au système de réservation." },
     ],
-    stepsEyebrow: "Nos engagements",
-    stepsTitle: "Pourquoi nous choisir",
+    stepsEyebrow: "Parcours en ligne",
+    stepsTitle: "Trois actions pour préparer une demande",
     steps: [
-      { title: "Le client d'abord", desc: "Une équipe à l'écoute, attentive à la satisfaction de chaque client." },
-      { title: "Une flotte moderne", desc: "Véhicules récents, révisés et préparés pour votre sécurité et votre confort." },
-      { title: "Fiabilité et transparence", desc: "Contrats clairs, gestion rigoureuse et conformité fiscale (TVA 20 %)." },
+      { title: "Parcourir les véhicules", desc: "Consultez les fiches et caractéristiques disponibles dans le catalogue." },
+      { title: "Choisir les dates", desc: "Recherchez les véhicules correspondant à la période sélectionnée et consultez le tarif calculé." },
+      { title: "Envoyer une demande", desc: "Complétez le formulaire pour transmettre une demande de réservation." },
     ],
   },
   servicesPage: {
-    eyebrow: "Services",
-    title: "Des services pensés pour vous",
-    desc: "Courte ou longue durée, avec livraison à l'aéroport ou à l'hôtel : la location s'adapte à vos besoins.",
-    processEyebrow: "Processus",
-    processTitle: "Comment réserver",
+    eyebrow: "Services et demandes",
+    title: "Les outils du site pour préparer votre demande",
+    desc: "Consultez la flotte, recherchez selon vos dates et transmettez une demande de réservation ou de devis professionnel.",
+    processEyebrow: "Parcours en ligne",
+    processTitle: "Les étapes de votre demande",
   },
   faqPage: {
     eyebrow: "FAQ",
@@ -2000,7 +2001,7 @@ export const fr: Dictionary = {
     staleNotice: "Vos critères ont changé — relancez la recherche pour actualiser la disponibilité.",
     priceForPeriod: "Total pour la période",
     exclOptions: "hors options",
-    oneWayNote: "Restitution dans un autre lieu : modalités confirmées avec votre réservation.",
+      oneWayNote: "Vous pouvez indiquer une autre adresse de restitution; les modalités restent à confirmer.",
     vehicle: "Véhicule",
     depart: "Départ",
     retour: "Retour",
@@ -2051,7 +2052,6 @@ export const fr: Dictionary = {
     day: "jour",
     days: "jours",
     estimatedDeposit: "Caution estimée",
-    returned: "(restituée à la restitution)",
     discountBadge: "-10 % appliqué",
     discountMissingDays: "Plus que {n} jour(s) pour profiter de -10 %",
     discountLine: "Remise 10 % (dès 7 jours)",
@@ -2068,7 +2068,7 @@ export const fr: Dictionary = {
       chooseDates: "Choisir vos dates",
       tripAndTimes: "Lieu de retour et heures",
       search: "Voir les voitures disponibles",
-      freeCancellation: "Annulation gratuite jusqu’à 24 h",
+      searchNote: "La disponibilité est recherchée pour la période sélectionnée.",
       reassurance: ["Annulation gratuite jusqu’à 24 h · Assistance 7j/7", "Aucun frais caché · Sans carte de crédit"],
       confirmed: "Période confirmée",
       errors: {
@@ -2103,15 +2103,12 @@ export const fr: Dictionary = {
   vehicleDetail: {
     vehicleOf: "Fiche véhicule",
     about: "À propos du véhicule",
-    equip: "Équipements et confort",
-    equipList: ["Climatisation", "Airbags", "ABS", "Bluetooth", "Régulateur de vitesse", "Direction assistée"],
-    terms: "Conditions de location",
+    terms: "Informations sur la demande",
     termsList: [
-      "CIN ou passeport et permis de conduire valide",
-      "Âge minimum 21 ans, permis depuis au moins 1 an",
-      "Caution estimée, restituée à la restitution",
-      "Kilométrage selon formule, souvent illimité",
-      "TVA 20 % incluse dans le prix affiché",
+      "Les caractéristiques affichées proviennent des informations publiées dans la fiche véhicule.",
+      "Le tarif est calculé selon le véhicule et la période sélectionnés.",
+      "La disponibilité est vérifiée pour les dates demandées.",
+      "Le formulaire transmet une demande au système de réservation.",
     ],
     bookThis: "Réserver ce véhicule",
     tarif: "Tarif",
@@ -2125,8 +2122,8 @@ export const fr: Dictionary = {
     mileage: "Kilométrage",
   },
   confirmation: {
-    title: "Réservation enregistrée",
-    lead: "Votre demande a été transmise. Notre équipe vous contactera rapidement pour confirmation. Conservez cette référence :",
+    title: "Demande enregistrée",
+    lead: "Votre demande a été enregistrée. Conservez cette référence pour toute correspondance.",
     reference: "Référence",
     summary: "Récapitulatif",
     depart: "Prise en charge",
@@ -2142,7 +2139,6 @@ export const fr: Dictionary = {
     backHome: "Retour à l'accueil",
     whatsappContact: "Contacter sur WhatsApp",
     totalToPayOnSite: "Total TTC à régler sur place",
-    depositInfo: "Caution 600 MAD à régler sur place, remboursée au retour",
     backToFleet: "Retour à la flotte",
   },
   signature: {
@@ -2238,6 +2234,7 @@ export const fr: Dictionary = {
     navAria: "Liens de pied de page",
     navTitle: "Navigation",
     servicesTitle: "Services",
+    informationTitle: "Informations",
     citiesTitle: "Villes",
     legalTitle: "Légal",
     serviceAirport: "Livraison aéroport & hôtel",
@@ -2347,7 +2344,7 @@ export const fr: Dictionary = {
     miniSummaryDuration: "{n} jours",
     miniSummaryPrice: "{price} TTC",
     totalPayOnPickup: "Total TTC à régler à la prise en charge",
-    depositDetailed: "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule",
+    depositDetailed: "Caution indiquée : {price}",
     noOnlinePayment: "Aucun paiement en ligne · Réglez à la prise en charge · TVA 20 % incluse · Aucun frais caché",
     discountProgressSingular: "Plus que {n} jour pour profiter de -10 %",
     discountProgressPlural: "Plus que {n} jours pour profiter de -10 %",
@@ -2357,8 +2354,8 @@ export const fr: Dictionary = {
     durationLabel: "{n} jours",
     economyLabel: "Économie {price}",
     whatsappContact: "Contacter sur WhatsApp",
-    reservationRecorded: "Votre réservation est enregistrée",
-    reservationRecordedLead: "Votre demande a été enregistrée sous la référence {reference}. Notre équipe vous contactera rapidement pour confirmer. Total à régler sur place : {total}.",
+    reservationRecorded: "Demande de réservation enregistrée",
+    reservationRecordedLead: "Votre demande a été enregistrée sous la référence {reference}. Montant indiqué : {total}.",
     customerErrors: {
       firstNameRequired: "Le prénom est obligatoire.",
       lastNameRequired: "Le nom est obligatoire.",
@@ -2454,28 +2451,28 @@ export const fr: Dictionary = {
     },
   },
   seo: {
-    siteTitleSuffix: "Location de voitures au Maroc",
-    siteDescription: "Ahmed Red Cars, agence de location de voitures premium au Maroc. Réservez en ligne votre véhicule : citadine, berline, SUV, utilitaire, premium. Prix TTC (TVA 20 % incluse).",
-    ogDescription: "Réservez en ligne votre véhicule premium auprès d'Ahmed Red Cars : citadine, berline, SUV, utilitaire. Tarifs transparents et service haut de gamme au Maroc.",
-    keywords: ["location voiture Maroc", "location voiture Casablanca", "location voiture Rabat", "agence location voiture", "rent a car maroc", "location voiture économique", "location SUV maroc", "location voiture premium maroc", "Ahmed Red Cars"],
-    about: { title: "À propos de notre agence", description: "Ahmed Red Cars, agence de location de voitures au Maroc. Une flotte récente, un service premium et des tarifs transparents à Casablanca, Rabat et au-delà." },
-    contact: { title: "Contact", description: "Contactez Ahmed Red Cars : réservation, informations, livraison. Téléphone, WhatsApp, email et adresse au Maroc." },
-    faq: { title: "FAQ — Questions fréquentes", description: "Réponses aux questions fréquentes sur la location de voiture chez Ahmed Red Cars : documents, âge minimum, TVA, annulation, kilométrage, livraison." },
+    siteTitleSuffix: "Location de voiture — demande en ligne",
+    siteDescription: "Consultez les véhicules publiés, recherchez selon vos dates et transmettez une demande de réservation sur le site Ahmed Red Cars.",
+    ogDescription: "Parcourez les fiches de véhicules, consultez les informations publiées et recherchez selon la période choisie.",
+    keywords: ["Ahmed Red Cars", "location de voiture", "fiches véhicules", "recherche selon les dates", "demande de réservation"],
+    about: { title: "À propos", description: "Découvrez le fonctionnement du site : consulter les fiches, rechercher selon les dates et transmettre une demande." },
+    contact: { title: "Contact", description: "Retrouvez les coordonnées configurées pour l’agence ou transmettez un message via le formulaire." },
+    faq: { title: "FAQ — Questions fréquentes", description: "Réponses sur la consultation des véhicules, la recherche selon les dates et l’envoi d’une demande." },
     legal: { title: "Mentions légales", description: "Mentions légales du site Ahmed Red Cars : éditeur, activité, directeur de publication, hébergement, propriété intellectuelle, données personnelles, cookies et contact." },
-    services: { title: "Nos services de location", description: "Découvrez les services Ahmed Red Cars : location à la journée ou longue durée, livraison aéroport, options (siège bébé, GPS), assistance et support." },
-    fleet: { title: "Nos véhicules à louer", description: "Découvrez la flotte Ahmed Red Cars : citadines, berlines, SUV, utilitaires et véhicules premium. Filtrez par catégorie, carburant, transmission et prix." },
+    services: { title: "Services et demandes", description: "Consultez les services et formulaires disponibles sur le site Ahmed Red Cars." },
+    fleet: { title: "Véhicules", description: "Consultez les fiches et les caractéristiques de véhicules publiées par l’agence." },
     vehicle: {
-      title: "{name} — Location {year}",
-      description: "Louez la {name} ({year}) chez Ahmed Red Cars. {category} · {fuel} · {transmission} · {seats} places. À partir de {price}/jour.",
+      title: "{name} — informations du véhicule ({year})",
+      description: "Fiche de {name} ({year}) : {category} · {fuel} · {transmission} · {seats} places. Tarif affiché : {price}/jour.",
       fallbackTitle: "Véhicule",
       jsonLdDescription: "{category} {year}",
     },
     reservation: {
-      title: "Réserver {name}",
-      description: "Réservez en ligne votre {name} ({year}) chez Ahmed Red Cars. {price}/jour TTC.",
-      fallbackTitle: "Réserver",
+      title: "Demande pour {name}",
+      description: "Consultez les informations de {name} ({year}) et transmettez une demande. Tarif affiché : {price}/jour TTC.",
+      fallbackTitle: "Demande de réservation",
     },
-    confirmation: { title: "Réservation {reference}", description: "Votre demande de réservation a été enregistrée. Merci !" },
+    confirmation: { title: "Demande {reference}", description: "Votre demande de réservation a été enregistrée. Merci !" },
     signature: { title: "Signature du contrat de location", description: "Signez électroniquement votre contrat de location de voiture." },
   },
 };
@@ -2512,7 +2509,7 @@ export const ar: Dictionary = {
     noVehicle: "لا توجد سيارة متاحة حاليًا.",
   },
   hero: {
-    eyebrow: "تأجير السيارات · الرباط سلا",
+    eyebrow: "Ahmed Red Cars · تأجير السيارات",
     title1: "تولَّ القيادة.",
     title2: "ونتولّى نحن الباقي.",
     subtitle: "استأجر بسهولة، وقُد براحة بال.",
@@ -2520,9 +2517,9 @@ export const ar: Dictionary = {
     ctaSecondary: "استكشف الأسطول",
     tagline: "الطريق هو نحن.",
     brandName: "Ahmed Red Cars",
-    geo: "الرباط سلا · المغرب",
-    live: "التوفّر في الوقت الحقيقي",
-    sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
+    geo: "",
+    live: "تم التحقق من التوفر للتواريخ المحددة",
+    sliderSub: "تصفحوا الأسطول واطلعوا على الأسعار المحسوبة حسب تواريخكم.",
     mobileFirst: {
       location: "الرباط-سلا · توصيل إلى المطار", from: "ابتداءً من", perDay: "/ يوم",
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
@@ -2599,7 +2596,10 @@ export const ar: Dictionary = {
   },
   home: {
     available: "متوفرة الآن",
-    stickyPrice: "ابتداءً من 300 درهم / يوم",
+    stickyPrice: "",
+    categoriesEyebrow: "الأسطول",
+    categoriesTitle: "تصفح حسب الفئة",
+    categoriesDesc: "تعرض الفئات الموجودة ضمن سيارات الوكالة المنشورة.",
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",
     familyPhotoAlt: "عائلة مع طفلين داخل سيارة على طريق جبلي",
@@ -2646,37 +2646,37 @@ export const ar: Dictionary = {
   },
   stats: { vehicles: "سيارات حديثة", categories: "فئات السيارات", tva: "الضريبة مشمولة", support: "دعم العملاء" },
   advantages: {
-    eyebrow: "لماذا تختارنا",
-    title: "تأجير بسيط وشفاف",
-    desc: "",
+    eyebrow: "إمكانيات الموقع",
+    title: "معلومات واضحة قبل إرسال الطلب",
+    desc: "تصفحوا الأسطول وابحثوا حسب التواريخ وأرسلوا طلبًا عبر الإنترنت.",
     items: [
-      { title: "أسعار واضحة", desc: "يظهر المجموع شامل الضريبة قبل التأكيد. الخيارات والضمان موضّحان مسبقًا." },
-      { title: "سيارات حديثة", desc: "مفحوصة ومنظّفة قبل كل تأجير." },
-      { title: "بدون بطاقة ائتمان", desc: "احجز عبر الإنترنت بدون بطاقة ائتمان. يتم دفع الضمان عند تسليم السيارة (نقدًا أو عبر تحويل بنكي، حسب الفئة)." },
-      { title: "متاحون دائمًا", desc: "فريق متاح عبر WhatsApp قبل وأثناء وبعد تأجيرك." },
+      { title: "بيانات أسطول الوكالة", desc: "تعرض بطاقات السيارات المركبات والخصائص المنشورة في نظام الوكالة." },
+      { title: "السعر حسب التواريخ", desc: "يُحسب المبلغ وفق السيارة المختارة ومدة الإيجار." },
+      { title: "التحقق من التوفر", desc: "يتحقق النظام من السيارة والتواريخ المطلوبة قبل تسجيل الحجز." },
+      { title: "طلب عبر الإنترنت", desc: "ينقل النموذج المعلومات التي تدخلونها إلى نظام الحجز." },
     ],
   },
   services: {
-    eyebrow: "خدماتنا",
-    title: "كل شيء لتنقلك",
-    desc: "خدمات مصممة للأفراد والمهنيين في جميع أنحاء المغرب.",
+    eyebrow: "الخدمات والطلبات",
+    title: "تصفحوا وابحثوا وأرسلوا طلبًا",
+    desc: "اكتشفوا أدوات الموقع لتصفح الأسطول والبحث حسب التاريخ وإرسال الطلبات عبر الإنترنت.",
     items: [
-      { title: "تأجير يومي", desc: "استأجر للمدة التي تحتاجها مع أسعار تنازلية ابتداءً من 3 أيام." },
-      { title: "مدة طويلة", desc: "عروض مزايا للتأجير لـ 7 أيام أو أكثر، مثالية للمهنيين." },
-      { title: "التوصيل إلى المطار والفندق", desc: "سيارتك في انتظارك في المطار أو الفندق. استلام بدون توتر." },
-      { title: "سيارات حديثة ومُصانة", desc: "أسطول عصري، مفحوص ومُصان لأجل سلامتك وراحتك." },
-      { title: "خيارات وإكسسوارات", desc: "مقعد أطفال، GPS، سائق إضافي، صندوق سقف وخيارات أخرى." },
-      { title: "مساعدة ودعم", desc: "دعم سريع ومساعدة على الطريق لمرافقتك طوال فترة التأجير." },
+      { title: "تصفح الأسطول", desc: "اطلعوا على السيارات والبيانات المنشورة من الوكالة." },
+      { title: "البحث حسب التواريخ", desc: "اختاروا فترة للبحث عن سيارات تطابق المعايير المحددة." },
+      { title: "التحقق من التوفر", desc: "يُتحقق من التوفر للسيارة والفترة المختارتين." },
+      { title: "حساب السعر", desc: "يطبق حساب الأسعار خصمًا بنسبة 10% على الإيجارات التي تبلغ سبعة أيام أو أكثر." },
+      { title: "إرسال طلب حجز", desc: "يعيد النظام التحقق من التواريخ والتوفر والسعر قبل تسجيل الطلب." },
+      { title: "طلب عرض سعر للشركات", desc: "يرسل نموذج الشركات طلب عرض سعر إلى الوكالة." },
     ],
   },
   pro: {
-    eyebrow: "فضاء الشركات والمهنيين",
-    photoAlt: "مقصورة جلدية سوداء لسيارة سيدان فاخرة",
-    cta: "اطلبوا تسعيرة للمهنيين",
-    titlePre: "حلول التنقل",
-    titleAccent: "للمهنيين",
-    titlePost: "بالرباط",
-    lede: "حسّنوا تنقلات موظفيكم.",
+    eyebrow: "طلبات الشركات",
+    photoAlt: "مقصورة سيارة",
+    cta: "إرسال طلب",
+    titlePre: "طلبات تأجير",
+    titleAccent: "للشركات",
+    titlePost: "",
+    lede: "اذكروا احتياجات شركتكم عبر نموذج الطلب.",
     // ⚠️ PREUVE SOCIALE — `companiesValue` est un PLACEHOLDER :
     // remplacer par le nombre réel d'entreprises clientes de l'agence.
     stats: {
@@ -2694,8 +2694,8 @@ export const ar: Dictionary = {
       { title: "خدمة VIP والتوصيل", desc: "توصيل إلى مقر الشركة أو المطار ودعم 7 أيام/7." },
     ],
     reassurance: ["رد خلال ساعتين في أوقات العمل", "تسعيرة مجانية ودون التزام", "ضريبة 20% مشمولة في السعر المعروض"],
-    formTitle: "تسعيرتكم في دقيقة",
-    formDesc: "مستشار مخصص يجيبكم خلال ساعتين في أوقات العمل.",
+    formTitle: "أخبرونا بما تحتاجونه",
+    formDesc: "سيُرسل طلبكم إلى الوكالة.",
     form: {
       company: "اسم الشركة *",
       companyPh: "الاسم التجاري…",
@@ -2727,7 +2727,7 @@ export const ar: Dictionary = {
       submit: "أرسل طلبي",
       sending: "جارٍ الإرسال…",
       sent: "تم إرسال الطلب",
-      sentDesc: "شكرًا {company}. سيتواصل معكم فريق المهنيين خلال ساعتين في أوقات العمل.",
+      sentDesc: "شكرًا {company}. تم إرسال طلبكم إلى الوكالة.",
       error: "خطأ أثناء الإرسال. أعد المحاولة أو تواصلوا معنا مباشرة.",
       orWhatsapp: "أو راسلونا عبر واتساب",
       whatsappMsg: "مرحبا Ahmed Red Cars، أود الحصول على تسعيرة مهنية لشركتي.",
@@ -2761,7 +2761,7 @@ export const ar: Dictionary = {
       phoneLabel: "الهاتف",
       addDetail: "+ إضافة تفصيل",
       needLabel: "الحاجة",
-      needPh: "مثال: مركبتان لمدة شهر، توصيل إلى مقر الشركة أو المطار…",
+      needPh: "مثال: نوع السيارة ومدة الإيجار المطلوبة…",
     },
   },
   promo: {
@@ -2959,12 +2959,11 @@ export const ar: Dictionary = {
   },
   carOfMonth: {
     eyebrow: "سيارة الشهر",
-    subtitle: "اختيارنا لهذا الشهر.",
-    tagline: "سيارة مدينة عصرية، مثالية داخل المدينة وعلى الطريق.",
+    subtitle: "تعرّفوا على سيارة واردة في الأسطول.",
+    tagline: "اسحبوا المؤشر للمقارنة بين الصورتين.",
     hint: "اسحب لرؤية المقصورة",
     exterior: "الخارج",
     interior: "الداخل",
-    mostRequested: "الأكثر طلبًا",
     sliderLabel: "قارن بين الخارج والداخل",
     exteriorAlt: "بيجو 208 رمادية، منظر أمامي",
     interiorAlt: "مقصورة بيجو 208: مقود GT وشاشة لمس",
@@ -2974,18 +2973,18 @@ export const ar: Dictionary = {
       fuel: "الوقود",
       luggage: "الأمتعة",
     },
-    availableNow: "متاح ابتداءً من اليوم",
-    whatsappMsg: "مرحبًا Ahmed Red Cars، أرغب في حجز {car}، سيارة الشهر.",
+    availableNow: "متاحة حالياً",
+    whatsappMsg: "مرحباً، أود الاستفسار عن توفر السيارة {car}.",
     whatsappDates: "التواريخ المطلوبة: من {from} إلى {to}.",
   },
   process: {
-    eyebrow: "كيف تعمل الخدمة",
-    title: "احجز في 3 خطوات",
-    desc: "احجز سيارتك في دقائق، مباشرة عبر الإنترنت.",
+    eyebrow: "مسار الحجز",
+    title: "إرسال الطلب في ثلاث خطوات",
+    desc: "حددوا المعايير، واطلعوا على السيارات المطابقة، ثم أرسلوا الطلب عبر الإنترنت.",
     steps: [
-      { title: "حدد المكان والتواريخ", desc: "المطار، محطة القطار، وسط المدينة أو الفندق." },
-      { title: "اختر سيارتك", desc: "يظهر السعر الإجمالي شامل الضريبة فوراً." },
-      { title: "أكّد وانطلق", desc: "أرسل بطاقة التعريف الوطنية أو جواز السفر ورخصة السياقة. نؤكد الحجز عبر واتساب." },
+      { title: "اختاروا الأماكن والتواريخ", desc: "أدخلوا الأماكن المتاحة وفترة الإيجار المطلوبة." },
+      { title: "راجعوا السيارات المطابقة", desc: "تعرض نتائج البحث السيارات المطابقة والسعر المحسوب للفترة." },
+      { title: "أرسلوا الطلب", desc: "أكملوا البيانات المطلوبة؛ ويتحقق النظام مجددًا من التوفر والسعر." },
     ],
     stepper: {
       previous: "السابق",
@@ -3093,28 +3092,27 @@ export const ar: Dictionary = {
   faq: {
     eyebrow: "الأسئلة الشائعة",
     title: "أسئلة متكررة",
-    desc: "إجابات على الأسئلة الأكثر شيوعًا.",
+    desc: "معلومات حول البحث عن السيارات وإرسال الطلبات.",
     items: [
-      { q: "ما الوثائق المطلوبة؟", a: "للمغاربة: بطاقة التعريف الوطنية ورخصة سياقة صالحتان. للأجانب: جواز السفر ورخصة دولية (أو رخصة أجنبية صالحة). يُطلب ضمان حسب فئة السيارة." },
-      { q: "ما السن الأدنى؟", a: "21 سنة، مع رخصة منذ سنة واحدة على الأقل. سنتان من الرخصة لسيارات SUV." },
-      { q: "هل الأسعار تشمل الضريبة؟", a: "نعم، الأسعار المعروضة شاملة للضريبة (TVA 20% مشمولة)." },
-      { q: "هل يمكنني الإلغاء؟", a: "نعم، مجانًا حتى 24 ساعة قبل الاستلام. بعد ذلك قد تُطبّق رسوم." },
-      { q: "هل الكيلومترات محدودة؟", a: "الكيلومترات غير محدودة في معظم السيارات. تظهر الاستثناءات في صفحة السيارة." },
-      { q: "هل توصلون السيارة؟", a: "نعم، إلى مطار الرباط-سلا، ومحطات القطار، والفندق أو المنزل في الرباط وسلا. الدار البيضاء عند الطلب." },
+      { q: "كيف أبحث عن سيارة؟", a: "اختروا أماكن وتواريخ الاستلام والتسليم في نموذج الحجز. تأخذ نتائج البحث في الاعتبار المعايير المدخلة والتوفر خلال الفترة المطلوبة." },
+      { q: "أين أرى السعر؟", a: "يُحسب السعر وفق السيارة والمدة المختارتين، ويُعاد التحقق منه عند إرسال الطلب." },
+      { q: "هل يتم التحقق من التوفر؟", a: "نعم. يتحقق النظام من السيارة والتواريخ المطلوبة قبل تسجيل الحجز." },
+      { q: "كيف أرسل طلبًا لشركة؟", a: "استخدموا نموذج الطلبات المهنية وأدخلوا اسم الشركة ورقم هاتف. يمكنكم إضافة تفاصيل أخرى." },
+      { q: "ما اللغات المتاحة؟", a: "الموقع متاح بالفرنسية والإنجليزية والعربية، ويتوافق العرض مع اتجاه القراءة من اليمين إلى اليسار في العربية." },
     ],
   },
   finalCta: {
-    eyebrow: "مستعد للانطلاق؟",
-    title: "احجز الآن سيارتك المثالية",
-    desc: "اختر من أسطولنا الحديث واستفد من سعر شفاف مع ضريبة 20% مشمولة.",
+    eyebrow: "هل أنتم مستعدون للبدء؟",
+    title: "ابحثوا عن السيارة المناسبة",
+    desc: "تصفحوا الأسطول وابدؤوا البحث حسب تواريخ الإيجار.",
     cta: "عرض الأسطول والحجز",
   },
   contact: {
     eyebrow: "اتصل بنا",
-    title: "لنتحدث عن تأجيرك",
-    desc: "سؤال، طلب خاص أو حجز جارٍ؟ فريقنا يرد عليك بسرعة.",
-    sectionTitle: "أرسل لنا رسالة",
-    message: "نرد عادةً خلال ساعات قليلة في أوقات العمل.",
+    title: "اتصلوا بالوكالة",
+    desc: "استخدموا معلومات الاتصال المهيأة للوكالة أو أرسلوا رسالة عبر النموذج.",
+    sectionTitle: "أرسلوا رسالة إلى الوكالة",
+    message: "استخدموا هذا النموذج لإرسال رسالتكم إلى الوكالة.",
     coordinates: "معلومات الاتصال",
     address: "العنوان",
     phone: "الهاتف",
@@ -3137,7 +3135,7 @@ export const ar: Dictionary = {
       send: "إرسال الرسالة",
       sending: "جارٍ الإرسال…",
       sent: "تم إرسال الرسالة!",
-      sentDesc: "شكرًا {name}. سنرد عليك قريبًا.",
+      sentDesc: "شكرًا {name}. أُرسلت رسالتكم إلى الوكالة.",
       error: "خطأ أثناء الإرسال. أعد المحاولة.",
       namePh: "اسمك",
       emailPh: "you@email.com",
@@ -3148,30 +3146,30 @@ export const ar: Dictionary = {
   },
   about: {
     eyebrow: "من نحن",
-    title: "شريكك في التنقل بالمغرب",
-    desc: "ترافقكم Ahmed Red Cars بأسطول حديث وخدمة راقية في الرباط وسلا. الدار البيضاء عند الطلب.",
-    sectionEyebrow: "من نحن",
-    sectionTitle: "وكالة تهدف إلى التميّز",
-    sectionDesc: "بنينا وكالة كراء السيارات على قيم بسيطة: الشفافية، الجودة، والاهتمام بالعميل.",
+    title: "Ahmed Red Cars",
+    desc: "اكتشفوا الأسطول المنشور وأدوات البحث والحجز المتاحة على هذا الموقع.",
+    sectionEyebrow: "طريقة عمل الموقع",
+    sectionTitle: "من البحث إلى إرسال الطلب",
+    sectionDesc: "يعرض الموقع السيارات، ويدعم البحث وفق المعايير المختارة، ويرسل الطلبات المقدمة عبر النماذج.",
     values: [
-      { title: "مهمتنا", desc: "تقديم تجربة كراء بسيطة وشفافة وراقية لكل عميل، أفرادًا ومهنيين." },
-      { title: "رؤيتنا", desc: "أن نصبح وكالة كراء السيارات المرجعية في المغرب، بجودة الخدمة ومركبات حديثة." },
-      { title: "التزامنا", desc: "شفافية الأسعار، مركبات مفحوصة وصيانتها، ودعم عملاء سريع الاستجابة." },
+      { title: "الأسطول", desc: "تصفحوا صفحات السيارات والبيانات المنشورة من الوكالة." },
+      { title: "البحث", desc: "اختاروا المعايير والفترة للبحث عن السيارات المطابقة." },
+      { title: "الطلب", desc: "يرسل النموذج الإلكتروني المعلومات المدخلة إلى نظام الحجز." },
     ],
-    stepsEyebrow: "التزاماتنا",
-    stepsTitle: "لماذا تختارنا",
+    stepsEyebrow: "المسار الإلكتروني",
+    stepsTitle: "ثلاث خطوات لإعداد الطلب",
     steps: [
-      { title: "العملاء أولًا", desc: "فريق يستمع ويهتم برضا كل عميل." },
-      { title: "أسطول حديث", desc: "مركبات حديثة ومفحوصة وجاهزة لأمانكم وراحتكم." },
-      { title: "الموثوقية والثقة", desc: "عقود واضحة، إدارة صارمة، والتزام ضريبي (ضريبة 20%)." },
+      { title: "تصفحوا السيارات", desc: "راجعوا صفحات السيارات والبيانات المعروضة في القائمة." },
+      { title: "اختاروا التواريخ", desc: "ابحثوا عن السيارات المطابقة للفترة المختارة واطلعوا على السعر المحسوب." },
+      { title: "أرسلوا الطلب", desc: "أكملوا النموذج لإرسال طلب حجز." },
     ],
   },
   servicesPage: {
-    eyebrow: "الخدمات",
-    title: "خدمات مصمّمة من أجلك",
-    desc: "بالنسبة اليومية أو الطويلة، مع التوصيل إلى المطار أو الفندق، نكيّف الكراء مع احتياجاتك.",
-    processEyebrow: "المراحل",
-    processTitle: "كيف تحجز",
+    eyebrow: "الخدمات والطلبات",
+    title: "أدوات الموقع لإعداد طلبكم",
+    desc: "تصفحوا الأسطول وابحثوا حسب التواريخ وأرسلوا طلب حجز أو عرض سعر للشركات.",
+    processEyebrow: "المسار الإلكتروني",
+    processTitle: "خطوات الطلب",
   },
   faqPage: {
     eyebrow: "الأسئلة الشائعة",
@@ -3293,7 +3291,7 @@ export const ar: Dictionary = {
     staleNotice: "تغيّرت معاييرك — أعد البحث للحصول على توفر محدّث.",
     priceForPeriod: "إجمالي الفترة",
     exclOptions: "بدون خيارات",
-    oneWayNote: "الإعادة في مكان مختلف: يتم تأكيد التفاصيل مع حجزك.",
+    oneWayNote: "يمكنكم إدخال عنوان مختلف لإعادة السيارة؛ وتبقى التفاصيل بحاجة إلى تأكيد.",
     vehicle: "المركبة",
     depart: "الانطلاق",
     retour: "العودة",
@@ -3344,7 +3342,6 @@ export const ar: Dictionary = {
     day: "يوم",
     days: "أيام",
     estimatedDeposit: "الضمان التقديري",
-    returned: "(يُعاد عند الإرجاع)",
     discountBadge: "تم تطبيق خصم 10%",
     discountMissingDays: "بقي {n} يوم (أيام) فقط للاستفادة من خصم 10%",
     discountLine: "خصم 10% (ابتداءً من 7 أيام)",
@@ -3361,7 +3358,7 @@ export const ar: Dictionary = {
       chooseDates: "اختر تواريخك",
       tripAndTimes: "مكان الإرجاع والأوقات",
       search: "عرض السيارات المتاحة",
-      freeCancellation: "إلغاء مجاني حتى 24 ساعة",
+      searchNote: "يُبحث عن التوفر للفترة المحددة.",
       reassurance: ["إلغاء مجاني حتى 24 ساعة · مساعدة طوال الأسبوع", "بدون رسوم خفية · بدون بطاقة ائتمان"],
       confirmed: "الفترة مؤكدة",
       errors: {
@@ -3396,15 +3393,12 @@ export const ar: Dictionary = {
   vehicleDetail: {
     vehicleOf: "تفاصيل السيارة",
     about: "عن هذه السيارة",
-    equip: "التجهيزات والراحة",
-    equipList: ["تكييف", "وسائد هوائية", "نظام ABS", "بلوتوث", "مثبت سرعة", "مقود مساعد"],
-    terms: "شروط التأجير",
+    terms: "معلومات حول الطلب",
     termsList: [
-      "بطاقة وطنية أو جواز سفر + رخصة سياقة صالحة",
-      "الحد الأدنى 21 سنة ورخصة منذ سنة",
-      "ضمان تقديري (يُعاد عند الإرجاع)",
-      "أميال حسب الصيغة (غالبًا غير محدودة)",
-      "ضريبة 20% مشمولة في السعر المعروض",
+      "المعلومات المعروضة عن السيارة مأخوذة من سجلها المنشور.",
+      "يُحتسب السعر حسب السيارة والفترة المحددتين.",
+      "يتم التحقق من التوفر للتواريخ المطلوبة.",
+      "يرسل النموذج الطلب إلى نظام الحجز.",
     ],
     bookThis: "احجز هذه السيارة",
     tarif: "السعر ابتداءً من",
@@ -3418,8 +3412,8 @@ export const ar: Dictionary = {
     mileage: "الأميال",
   },
   confirmation: {
-    title: "تم تسجيل طلبك!",
-    lead: "تم إرسال طلب الحجز إلى فريقنا. سنتواصل معك قريبًا لتأكيده. احتفظ بهذا المرجع:",
+    title: "تم تسجيل الطلب",
+    lead: "تم تسجيل طلبك. احتفظ بهذا المرجع للرجوع إليه.",
     reference: "المرجع",
     summary: "الملخص",
     depart: "الانطلاق",
@@ -3435,7 +3429,6 @@ export const ar: Dictionary = {
     backHome: "العودة إلى الرئيسية",
     whatsappContact: "تواصلوا معنا عبر واتساب",
     totalToPayOnSite: "المجموع المستحق عند الاستلام",
-    depositInfo: "الضمان يؤدى عند الاستلام ويُعاد عند إعادة السيارة",
     backToFleet: "العودة إلى الأسطول",
   },
   signature: {
@@ -3531,6 +3524,7 @@ export const ar: Dictionary = {
     navAria: "روابط أسفل الصفحة",
     navTitle: "التنقل",
     servicesTitle: "الخدمات",
+    informationTitle: "معلومات",
     citiesTitle: "المدن",
     legalTitle: "قانوني",
     serviceAirport: "التوصيل إلى المطار والفندق",
@@ -3628,7 +3622,7 @@ export const ar: Dictionary = {
     deposit: "الضمان",
     noHiddenFees: "بدون رسوم خفية",
     totalPayOnPickup: "المجموع شامل الضريبة المستحق عند الاستلام",
-    depositDetailed: "الضمان {price}، يؤدى عند الاستلام ويُعاد عند إرجاع السيارة",
+    depositDetailed: "الضمان المحدد: {price}",
     noOnlinePayment: "لا يوجد دفع عبر الإنترنت · الأداء عند الاستلام · ضريبة 20% مشمولة",
     discountProgressSingular: "بقي {n} يوم للاستفادة من خصم 10%",
     discountProgressPlural: "بقي {n} أيام للاستفادة من خصم 10%",
@@ -3651,7 +3645,7 @@ export const ar: Dictionary = {
     economyLabel: "التوفير {price}",
     whatsappContact: "تواصلوا معنا عبر واتساب",
     reservationRecorded: "تم تسجيل طلب الحجز",
-    reservationRecordedLead: "تم تسجيل طلبكم تحت المرجع {reference}. سنتواصل معكم قريبًا. المبلغ عند الاستلام: {total}.",
+    reservationRecordedLead: "تم تسجيل طلبكم تحت المرجع {reference}. المبلغ الموضح: {total}.",
     customerErrors: {
       firstNameRequired: "الاسم الشخصي مطلوب.",
       lastNameRequired: "الاسم العائلي مطلوب.",
@@ -3747,28 +3741,28 @@ export const ar: Dictionary = {
     },
   },
   seo: {
-    siteTitleSuffix: "كراء السيارات في المغرب",
-    siteDescription: "Ahmed Red Cars، وكالة لكراء السيارات الفاخرة في المغرب. احجزوا سيارتكم عبر الإنترنت: سيارة مدينة، سيدان، SUV، نفعية، فاخرة. الأسعار شاملة الضريبة (20%).",
-    ogDescription: "احجزوا سيارتكم الفاخرة عبر الإنترنت لدى Ahmed Red Cars: سيارة مدينة، سيدان، SUV، نفعية. أسعار شفافة وخدمة راقية في المغرب.",
-    keywords: ["كراء سيارة المغرب", "كراء سيارة الدار البيضاء", "كراء سيارة الرباط", "وكالة كراء السيارات", "rent a car maroc", "كراء سيارة اقتصادية", "كراء SUV المغرب", "كراء سيارة فاخرة المغرب", "Ahmed Red Cars"],
-    about: { title: "من نحن", description: "Ahmed Red Cars، وكالة لكراء السيارات في المغرب. أسطول حديث وخدمة راقية وأسعار شفافة في الدار البيضاء والرباط وغيرهما." },
-    contact: { title: "اتصل بنا", description: "تواصلوا مع Ahmed Red Cars: الحجز، المعلومات، التوصيل. الهاتف وواتساب والبريد الإلكتروني والعنوان في المغرب." },
-    faq: { title: "الأسئلة الشائعة", description: "أجوبة عن الأسئلة الشائعة حول كراء سيارة لدى Ahmed Red Cars: الوثائق، السن الأدنى، الضريبة، الإلغاء، المسافة المقطوعة، التوصيل." },
+    siteTitleSuffix: "طلب كراء سيارة",
+    siteDescription: "تصفّحوا السيارات المنشورة، وابحثوا حسب التواريخ، وأرسلوا طلب حجز عبر موقع Ahmed Red Cars.",
+    ogDescription: "اطّلعوا على سجلات السيارات والمعلومات المنشورة، ثم ابحثوا حسب الفترة التي تختارونها.",
+    keywords: ["Ahmed Red Cars", "كراء السيارات", "معلومات السيارات", "البحث حسب التواريخ", "طلب حجز"],
+    about: { title: "حول الموقع", description: "تعرفوا على طريقة استخدام الموقع لعرض السيارات والبحث حسب التواريخ وإرسال الطلبات." },
+    contact: { title: "اتصلوا بنا", description: "اطّلعوا على بيانات التواصل المضبوطة للوكالة أو أرسلوا رسالة عبر النموذج." },
+    faq: { title: "الأسئلة الشائعة", description: "إجابات حول عرض السيارات والبحث حسب التواريخ وإرسال الطلبات." },
     legal: { title: "الإشعارات القانونية", description: "الإشعارات القانونية لموقع Ahmed Red Cars: الناشر، النشاط، مدير النشر، الاستضافة، الملكية الفكرية، المعطيات الشخصية، ملفات تعريف الارتباط والتواصل." },
-    services: { title: "خدمات الكراء لدينا", description: "اكتشفوا خدمات Ahmed Red Cars: الكراء باليوم أو لمدة طويلة، التوصيل إلى المطار، الخيارات (مقعد أطفال، GPS)، المساعدة والدعم." },
-    fleet: { title: "سياراتنا للكراء", description: "اكتشفوا أسطول Ahmed Red Cars: سيارات المدينة، سيدان، SUV، نفعية وسيارات فاخرة. صفّوا حسب الفئة والوقود وناقل الحركة والسعر." },
+    services: { title: "الخدمات والطلبات", description: "اطّلعوا على الخدمات ونماذج الطلب المتاحة على موقع Ahmed Red Cars." },
+    fleet: { title: "السيارات", description: "اطّلعوا على سجلات السيارات والمعلومات المنشورة من الوكالة." },
     vehicle: {
-      title: "{name} — كراء {year}",
-      description: "استأجروا {name} ({year}) لدى Ahmed Red Cars. {category} · {fuel} · {transmission} · {seats} مقاعد. ابتداءً من {price} / يوم.",
+      title: "معلومات {name} ({year})",
+      description: "سجل السيارة {name} ({year}): {category} · {fuel} · {transmission} · {seats} مقاعد. السعر المعروض: {price} في اليوم.",
       fallbackTitle: "سيارة",
       jsonLdDescription: "{category} {year}",
     },
     reservation: {
-      title: "احجز {name}",
-      description: "احجزوا {name} ({year}) عبر الإنترنت لدى Ahmed Red Cars. {price} / يوم شامل الضريبة.",
-      fallbackTitle: "احجز",
+      title: "طلب بخصوص {name}",
+      description: "اطّلعوا على معلومات {name} ({year}) وأرسلوا طلبًا. السعر المعروض: {price} في اليوم شامل الضريبة.",
+      fallbackTitle: "طلب حجز",
     },
-    confirmation: { title: "الحجز {reference}", description: "تم تسجيل طلب الحجز الخاص بكم. شكرًا!" },
+    confirmation: { title: "الطلب {reference}", description: "تم تسجيل طلب الحجز الخاص بكم. شكرًا!" },
     signature: { title: "توقيع عقد الكراء", description: "وقّعوا عقد كراء السيارة إلكترونيًا." },
   },
 };

@@ -70,18 +70,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
             </section>
           )}
 
-          {/* Équipements */}
-          <section className="mt-6">
-            <h2 className="font-heading text-[22px] font-medium tracking-heading text-foreground">{t.vehicleDetail.equip}</h2>
-            <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
-            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-3 text-sm text-foreground-soft sm:grid-cols-3">
-              {t.vehicleDetail.equipList.map((f) => (
-                <li key={f} className="flex items-center gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-ok" strokeWidth={2.4} /> {f}
-                </li>
-              ))}
-            </ul>
-          </section>
+
         </div>
 
         {/* ————— Panneau d'action collant ————— */}
@@ -120,9 +109,9 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
 
               <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
                 {bookable ? (
-                                <Link href={`/reservation/${s}`} className="btn-primary w-full">
-                {t.vehicleDetail.bookThis}
-              </Link>
+                  <Link href={`/reservation/${s}`} className="btn-primary w-full">
+                    {t.vehicleDetail.bookThis}
+                  </Link>
                 ) : (
                   <Button variant="secondary" disabled className="w-full">
                     {t.booking.unavailable}
@@ -141,7 +130,7 @@ export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
               </div>
             </div>
 
-            {/* Conditions */}
+            {/* Factual booking information sourced from the active flow. */}
             <div className="panel mt-5 p-5 sm:p-6">
               <h3 className="flex items-center gap-2.5 font-heading text-[17px] font-medium tracking-heading text-foreground">
                 <ShieldCheck className="h-[18px] w-[18px] text-ok" strokeWidth={2} /> {t.vehicleDetail.terms}

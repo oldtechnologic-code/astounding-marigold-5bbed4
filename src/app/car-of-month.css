@@ -198,19 +198,6 @@
   animation: vdm-hint 1.6s ease-out 1;
 }
 
-/* Badge « La plus demandée » en haut à gauche : discret, fond --surface-dark / 0.7, texte clair */
-.vdm-section .vdm-badge {
-  z-index: 3;
-  background-color: hsl(var(--surface-dark) / 0.7);
-  border: 1px solid hsl(var(--neutral-100) / 0.16);
-  color: hsl(var(--neutral-100));
-}
-.vdm-section .vdm-badge__star {
-  color: var(--brand-text-on-dark);
-  font-size: 0.7rem;
-  line-height: 1;
-}
-
 /* ---------- Infos dans l'image (mobile < 768 px, modèle « Notre sélection ») ----------
    Polices et tailles identiques à `.fleet-tile__*` (`fleet-focus.css`).
    `pointer-events: none` partout sauf sur le bouton flèche `.vdm-overlay__cta`.
@@ -358,8 +345,7 @@
 .vdm-section .vdm-spec__icon,
 .vdm-section .vdm-spec__label,
 .vdm-section .vdm-price__from,
-.vdm-section .vdm-price__unit,
-.vdm-section .vdm-reassure {
+.vdm-section .vdm-price__unit {
   color: var(--text-muted-on-light);
 }
 .vdm-section .vdm-spec__value,
@@ -386,7 +372,6 @@
 }
 
 /* ---------- Support RTL / Arabe ---------- */
-[dir="rtl"] .vdm-section .vdm-badge,
 [dir="rtl"] .vdm-section .vdm-seg__btn,
 [dir="rtl"] .vdm-section .vdm-spec__label,
 [dir="rtl"] .vdm-section .vdm-price__from {

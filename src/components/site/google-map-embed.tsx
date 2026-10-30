@@ -1,9 +1,9 @@
 "use client";
 
-const DEFAULT_QUERY = "12 Bd Mohammed V, Casablanca, Maroc";
+export function GoogleMapEmbed({ query, className, height = 300 }: { query: string; className?: string; height?: number }) {
+  const address = query.trim();
+  if (!address) return null;
 
-export function GoogleMapEmbed({ query, className, height = 300 }: { query?: string; className?: string; height?: number }) {
-  const address = query || process.env.NEXT_PUBLIC_ADDRESS || DEFAULT_QUERY;
   const embedUrl = `https://www.google.com/maps?q=${encodeURIComponent(address)}&output=embed`;
 
   return (

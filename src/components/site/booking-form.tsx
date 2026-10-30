@@ -1135,8 +1135,7 @@ export function BookingForm({
                 <div className="rounded-lg bg-surface px-3 py-2">
                   <p className="text-xs leading-5 text-foreground-soft">
                     {fill(
-                      t.bookingForm.depositDetailed ||
-                        "Caution {price}, à régler à la prise en charge et remboursée au retour du véhicule",
+                      t.bookingForm.depositDetailed || "Caution indiquée : {price}",
                       { price: formatMAD(effectiveDepositAmount, locale) },
                     )}
                   </p>

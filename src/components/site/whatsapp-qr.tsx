@@ -2,8 +2,7 @@
 
 import { QRCodeSVG } from "qrcode.react";
 import { useI18n } from "@/components/site/i18n-provider";
-
-const PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
 
 /**
  * QR WhatsApp — même numéro que le bouton flottant et le bandeau contact
@@ -21,7 +20,8 @@ export function WhatsAppQr({
   showHint?: boolean;
 }) {
   const { t } = useI18n();
-  const number = (phone || PHONE).replace(/[^0-9]/g, "");
+  const number = configuredWhatsAppDigits(phone || process.env.NEXT_PUBLIC_WHATSAPP);
+  if (!number) return null;
   const href = `https://wa.me/${number}`;
 
   return (

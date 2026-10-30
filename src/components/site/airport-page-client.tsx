@@ -13,6 +13,7 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { Button } from "@/components/ui/button";
 import { FieldLabel, Input, Select } from "@/components/ui/input";
 import { localizedPath } from "@/lib/i18n-routing";
+import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
 import "./airport-arrival.css";
 
 type VehicleOption = { id: string; brand: string; model: string };
@@ -52,8 +53,9 @@ export function AirportPageClient({
   });
   const tabRefs = useRef<Record<AirportId, HTMLButtonElement | null>>({ "rabat-sale": null, casablanca: null });
   const airport = AIRPORTS.find((item) => item.id === selected) ?? AIRPORTS[0];
-  const waDigits = whatsappNumber.replace(/\D/g, "");
-  const telHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
+  const waDigits = configuredWhatsAppDigits(whatsappNumber);
+  const telNumber = configuredTelNumber(phone);
+  const telHref = telNumber ? `tel:${telNumber}` : null;
 
   // Le retour navigateur et les changements de langue conservent ?airport=.
   useEffect(() => {
@@ -107,11 +109,14 @@ export function AirportPageClient({
   const meetingText = copy.meetingMessage
     .replace("{airport}", copy.names[selected].full)
     .replace("{flight}", flight.trim() || copy.form.unknownFlight);
-  const meetingHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(meetingText)}`;
+  const meetingHref = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(meetingText)}`
+    : null;
   const onlineHref = `${localizedPath("/", locale)}?pickup=${airport.bookingIndex}#reservation`;
 
   const sendOnWhatsApp = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!waDigits) return;
     const invalid = FIELDS.find((field) => errors[field]);
     if (invalid) {
       setTouched({ airport: true, flight: true, arrival: true, name: true, phone: true, car: true });
@@ -193,14 +198,18 @@ export function AirportPageClient({
               </div>
               <p className="airport-meeting__text">{copy.meeting}</p>
               <div className="airport-meeting__actions">
-                <Button asChild variant="secondary" size="card">
-                  <a href={telHref}><Phone size={17} aria-hidden="true" />{copy.page.call}</a>
-                </Button>
-                <Button asChild variant="primary" size="card">
-                  <a href={meetingHref} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppGlyph className="airport-meeting__wa-icon" />{copy.page.whatsapp}
-                  </a>
-                </Button>
+                {telHref ? (
+                  <Button asChild variant="secondary" size="card">
+                    <a href={telHref}><Phone size={17} aria-hidden="true" />{copy.page.call}</a>
+                  </Button>
+                ) : null}
+                {meetingHref ? (
+                  <Button asChild variant="primary" size="card">
+                    <a href={meetingHref} target="_blank" rel="noopener noreferrer">
+                      <WhatsAppGlyph className="airport-meeting__wa-icon" />{copy.page.whatsapp}
+                    </a>
+                  </Button>
+                ) : null}
               </div>
             </section>
 
@@ -289,9 +298,15 @@ export function AirportPageClient({
                   <span>{copy.form.babySeat}</span>
                 </label>
                 <div className="airport-form__actions" data-airport-cta>
-                  <Button type="submit" variant="primary" className="airport-form__submit">
-                    <WhatsAppGlyph className="airport-form__wa-icon" />{copy.form.send}
-                  </Button>
+                  {waDigits ? (
+                    <Button type="submit" variant="primary" className="airport-form__submit">
+                      <WhatsAppGlyph className="airport-form__wa-icon" />{copy.form.send}
+                    </Button>
+                  ) : (
+                    <p className="text-sm leading-relaxed text-muted-on-light" role="note">
+                      {copy.form.whatsappUnavailable}
+                    </p>
+                  )}
                   <Link className="airport-form__online" href={onlineHref}>
                     {copy.form.online}<ArrowUpRight size={17} className="rtl-flip" aria-hidden="true" />
                   </Link>
@@ -314,7 +329,7 @@ export function AirportPageClient({
       <MobileBookingBar
         phone={phone}
         whatsappNumber={whatsappNumber}
-        arrival={{ label: copy.form.title, whatsappHref: meetingHref }}
+        arrival={meetingHref ? { label: copy.form.title, whatsappHref: meetingHref } : undefined}
       />
     </div>
   );

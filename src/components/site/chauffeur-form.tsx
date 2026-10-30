@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, MessageCircle, TriangleAlert } from "lucide-react";
 import type { Locale } from "@/lib/messages";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import {
   CHAUFFEUR_DESTINATIONS,
   CHAUFFEUR_PICKUPS,
@@ -68,6 +69,7 @@ export function ChauffeurForm({
   onServiceChange?: (service: ChauffeurServiceId) => void;
 }) {
   const t = chauffeurCopy[locale].form;
+  const whatsappDigits = configuredWhatsAppDigits(phone);
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>({
     service: initialService ?? "transfert",
@@ -245,15 +247,17 @@ export function ChauffeurForm({
           </div>
         </dl>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <a
-            className="ch-btn ch-btn--solid"
-            href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(recapMessage)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            {t.successWhatsapp}
-          </a>
+          {whatsappDigits ? (
+            <a
+              className="ch-btn ch-btn--solid"
+              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(recapMessage)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              {t.successWhatsapp}
+            </a>
+          ) : null}
           <button
             type="button"
             className="ch-btn"
@@ -425,26 +429,30 @@ export function ChauffeurForm({
                 </span>
               ) : null}
             </label>
-            <p className="ch-label" style={{ marginBlockStart: 12 }}>
-              {t.destinationsHint}
-            </p>
-            <div className="ch-chips">
-              {CHAUFFEUR_DESTINATIONS.map((d) => (
-                <button
-                  key={d}
-                  type="button"
-                  className="ch-chipbtn"
-                  onClick={() =>
-                    set(
-                      "destination",
-                      values.destination ? `${values.destination} · ${d}` : d,
-                    )
-                  }
-                >
-                  {d}
-                </button>
-              ))}
-            </div>
+            {CHAUFFEUR_DESTINATIONS.length > 0 ? (
+              <>
+                <p className="ch-label" style={{ marginBlockStart: 12 }}>
+                  {t.destinationsHint}
+                </p>
+                <div className="ch-chips">
+                  {CHAUFFEUR_DESTINATIONS.map((d) => (
+                    <button
+                      key={d}
+                      type="button"
+                      className="ch-chipbtn"
+                      onClick={() =>
+                        set(
+                          "destination",
+                          values.destination ? `${values.destination} · ${d}` : d,
+                        )
+                      }
+                    >
+                      {d}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : null}
 
             {needsDuration ? (
               <label className="ch-field" htmlFor="ch-duration">

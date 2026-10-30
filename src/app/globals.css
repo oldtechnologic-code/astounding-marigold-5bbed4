@@ -16,17 +16,16 @@
    donc `bg-primary/50` fonctionne.
 
    Les noms portent leur rôle, pas leur apparence : renommer une
-   teinte ne demande qu'une ligne, ici. Les valeurs sont les valeurs
-   EXACTES du site d'avant la migration : chaque canal a été arrondi
-   au nombre de décimales qui REDONNE l'octet d'origine (un aller-retour
-   HSL → RGB est vérifié pour les 116 canaux). Le suffixe numérique des
-   noms (`neutral-90`, `green-39`…) est la clarté ARRONDIE, d'où les
-   décimales quand l'arrondi changerait la couleur d'un cran.
+   teinte ne demande qu'une ligne, ici. La palette de marque est
+   centralisée en HSL : encre profonde #17191B, rouge signature #D92332,
+   champagne #B7A17D et gris secondaire #777777. Les autres canaux
+   conservent leurs rôles historiques afin de limiter les effets de bord.
+   Les décimales HSL préservent les valeurs exactes des couleurs choisies.
    ============================================================ */
 :root {
   /* --- NEUTRES --- */
   --neutral-0: 0 0% 0%;
-  --neutral-4: 0 0% 4%;
+  --neutral-4: 210 8% 9.8%;
   --neutral-9: 0 0% 9%;
   --neutral-15: 0 0% 15%;
   --neutral-25: 0 0% 25%;
@@ -42,13 +41,13 @@
   --neutral-98: 0 0% 98%;
   --neutral-100: 0 0% 100%;
   /* --- SURFACES D'ENCRE --- */
-  --surface-graphite: 240 11% 7%;
-  --surface-charcoal: 240 9% 11%;
-  --surface-smoke: 240 7% 16%;
-  --ink-deep: 0 0% 8%;
-  --ink-soft: 0 0% 10%;
-  --ink-warm: 20 15.8% 3.7%;
-  --ink-warm-2: 38.2 31.4% 13.7%;
+  --surface-graphite: 210 8% 9.8%;
+  --surface-charcoal: 210 8% 13%;
+  --surface-smoke: 210 7% 17%;
+  --ink-deep: 210 8% 9.8%;
+  --ink-soft: 210 8% 12%;
+  --ink-warm: 210 8% 9.8%;
+  --ink-warm-2: 210 8% 18%;
   --ink-photo: 340 13% 9%;
   --ink-photo-2: 340 7.5% 15.7%;
   --ink-photo-3: 345 14.3% 5.5%;
@@ -65,55 +64,45 @@
   --scrim-red: 0 41.2% 6.7%;
   --scrim-red-deep: 348 33% 6%;
   --scrim-navy: 218.2 52.4% 8.2%;
-  /* --- MARQUE — ROUGE (SOURCE UNIQUE DE VÉRITÉ) --- */
-  --brand-fill-ch: 357.29 69.96% 49.61%;
-  --brand-fill-hover-ch: 356.88 71.96% 41.96%;
-  --brand-fill-active-ch: 356.84 72.68% 35.88%;
+  /* --- MARQUE : rouge Ahmed, champagne et gris secondaire --- */
+  --brand-fill-ch: 355.05 72.22% 49.41%;          /* #D92332 — rouge signature */
+  --brand-fill-hover-ch: 355.05 72.22% 42.5%;    /* #BB1E2B */
+  --brand-fill-active-ch: 355.05 72.22% 35%;     /* #9A1923 */
   --brand-on-fill-ch: 0 0% 100%;
-  /* Accent clair GLOBAL du site (corail historique) : volontairement
-     inchangé. L'unification de teinte reste confinée au hero via les
-     jetons --accent-* ci-dessous ; ce jeton continue de servir les
-     composants hors hero (surligneurs, avis, e-mails, etc.). */
-  --brand-text-on-dark-ch: 1.79 100% 67.06%;
-  --brand-text-on-light-ch: 355.95 72.44% 44.12%;
-  --brand-deep-ch: 356.84 72.68% 35.88%;
+  --brand-champagne-ch: 37.24 28.71% 60.39%;     /* #B7A17D */
+  --brand-secondary-gray-ch: 0 0% 46.67%;         /* #777777 — repères secondaires */
+  --brand-text-on-dark-ch: var(--brand-champagne-ch);
+  --brand-text-on-light-ch: 355.05 72.22% 40%;    /* #B01C28 — contraste AA sur blanc */
+  --brand-deep-ch: var(--brand-fill-active-ch);
   --primary: var(--brand-fill-ch);
   --primary-strong: var(--brand-deep-ch);
 
   /* ------------------------------------------------------------
-     ACCENT UNIQUE DU HERO — UNE SEULE TEINTE, DEUX VALEURS
-     · --accent-solid : rouge de marque (remplissages : pastille du
-       CTA, barre de pagination active, éléments pleins).
-     · --accent-text : teinte claire de la MÊME teinte 357.29
-       (mots italiques, « 300 » du tarif, accents sur fond sombre).
-     Canaux nus d'une part (`*-ch`, combinables en `hsl(var(--x)/a)`)
-     et couleurs prêtes à l'emploi d'autre part.
+     ACCENT DU HERO — rouge pour les actions, champagne pour les accents
+     éditoriaux. Les noms historiques restent compatibles avec les
+     composants existants ; les nouvelles références passent par --ds-*.
      ------------------------------------------------------------ */
-  --accent-solid-ch: 357.29 69.96% 49.61%;
-  --accent-text-ch: 357.29 92% 66%;
+  --accent-solid-ch: var(--brand-fill-ch);
+  --accent-text-ch: var(--brand-champagne-ch);
   --accent-solid: hsl(var(--accent-solid-ch));
   --accent-text: hsl(var(--accent-text-ch));
 
-  /* Mouvement du hero : le corail global reste à sa valeur d'origine
-     (utilisé hors hero, ex. page chauffeur). Seules les anciennes teintes
-     ambrées des effets photo (flare/dust) basculent sur le rouge d'accent :
-     il ne reste aucune teinte orange dans le hero. */
-  --brand-red-ch: 357 72% 50%;
-  --brand-coral-ch: 3 82% 64%;
+  /* L'ensemble des accents du site reprend maintenant les primitives
+     de marque : rouge pour les actions, champagne sur les surfaces sombres. */
+  --brand-red-ch: var(--brand-fill-ch);
+  --brand-coral-ch: var(--brand-champagne-ch);
   --hero-flare-ch: var(--accent-solid-ch);
   --hero-dust-ch: var(--accent-solid-ch);
-  /* Actions principales : le couple « or » historique pointe sur le
-     rouge d'accent (remplissage) avec une flèche blanche. Les noms de
-     jetons sont conservés pour éviter de toucher aux feuilles de style
-     qui les référencent ; leur valeur, elle, est désormais rouge. */
-  --btn-gold-from: var(--accent-solid);
-  --btn-gold-to: var(--accent-solid);
-  --btn-gold-text: hsl(var(--brand-on-fill-ch));
+  --btn-gold-from: hsl(var(--brand-champagne-ch));
+  --btn-gold-to: hsl(var(--brand-champagne-ch));
+  --btn-gold-text: hsl(var(--neutral-4));
 
   --brand-fill: hsl(var(--brand-fill-ch));
   --brand-fill-hover: hsl(var(--brand-fill-hover-ch));
   --brand-fill-active: hsl(var(--brand-fill-active-ch));
   --brand-on-fill: hsl(var(--brand-on-fill-ch));
+  --brand-champagne: hsl(var(--brand-champagne-ch));
+  --brand-secondary-gray: hsl(var(--brand-secondary-gray-ch));
   --brand-text-on-dark: hsl(var(--brand-text-on-dark-ch));
   --brand-text-on-light: hsl(var(--brand-text-on-light-ch));
   --brand-deep: hsl(var(--brand-deep-ch));
@@ -189,7 +178,7 @@
   --grey-73: 240 4% 73%;
   --grey-83: 0 6% 83%;
   --grey-85: 0 0% 85%;
-  --menu-panel: 240 15% 5%;
+  --menu-panel: 210 8% 9.8%;
   --scrim-ink-0: 240 11.1% 3.5%;
   --scrim-ink-3: 240 13% 6%;
   --scrim-void: 240 20% 3%;
@@ -219,8 +208,9 @@
    décommenter celles de B — le bloc `[data-warm="cream"]` plus bas
    porte les mêmes valeurs et doit rester aligné.
 
-   CONTRASTE : `--text-muted-on-light` (le gris des textes secondaires)
-   composé sur les deux fonds donne 5,51:1 — AA confortable (>= 4,5:1).
+   CONTRASTE : `--text-muted-on-light` (encre profonde à 62 %)
+   composé sur les deux fonds reste ≥4,5:1 — AA. Le gris de marque
+   #777777 est réservé aux repères non textuels pour garder ce contraste.
    Vérifié par `node scripts/check-contrast.mjs`.
    ============================================================ */
 :root,
@@ -265,12 +255,13 @@
    (noir profond → graphite → charbon) est réservée à l'en-tête et
    aux bannières. Plus d'alternance noir / beige / blanc.
 
-   TEXTES SECONDAIRES — DEUX GRIS DE RÉFÉRENCE.
-   `--text-muted-on-light` --neutral-39 sur fonds clairs, `--text-muted-on-dark`
-   --neutral-59 sur fonds d'encre (définis dans `:root`, repris par les jetons
-   foreground-soft/faint, muted-foreground, on-night-soft/faint et
-   --vcard-muted). Vérifiés AA par `node scripts/check-contrast.mjs`.
-   Placeholders et états désactivés gardent leurs gris historiques.
+   TEXTES SECONDAIRES — REGISTRE CLAIR ET SOMBRE.
+   `--text-muted-on-light` est l'encre profonde à 62 % sur fond clair ;
+   `--text-muted-on-dark` est le blanc à 70 % sur encre (définis dans
+   `:root`, repris par foreground-soft/faint, muted-foreground,
+   on-night-soft/faint et --vcard-muted). Vérifiés AA par
+   `node scripts/check-contrast.mjs`. Le #777777 de marque sert aux
+   détails non textuels ; les placeholders gardent leurs gris historiques.
 
    TYPOGRAPHIE : les familles réelles sont définies dans tokens.css
    (--ds-font-*) : Manrope / Fraunces (latin), Readex Pro / Amiri (arabe).
@@ -331,6 +322,8 @@
   --color-brand-red: var(--brand-fill);
   --color-brand-red-soft: var(--brand-soft);
   --color-brand-red-strong: var(--brand-text-on-light);
+  --color-brand-champagne: var(--brand-champagne);
+  --color-brand-secondary-gray: var(--brand-secondary-gray);
 
   --color-red: var(--brand-fill);
   --color-red-deep: var(--brand-text-on-light);
@@ -357,7 +350,7 @@
   --nv-red-deep: var(--brand-deep);
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
-  --color-ink: hsl(var(--neutral-4));          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
+  --color-ink: hsl(var(--neutral-4));          /* Encre profonde #17191B — titres, prix, icônes, en-tête */
   --color-ink-hover: hsl(var(--neutral-15));    /* Survol des boutons d'encre — blanc dessus : 15,13:1 */
   --color-graphite: hsl(var(--surface-graphite));     /* Graphite — surfaces d'encre */
   --color-charcoal: hsl(var(--surface-charcoal));     /* Charcoal — cartes sur encre */
@@ -374,8 +367,8 @@
   --color-surface-warm: hsl(var(--surface-warm));
   --color-surface-warm-border: hsl(var(--surface-warm-border));
   --color-foreground: hsl(var(--neutral-9));
-  --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — gris de référence clair (5,93:1 sur blanc) */
-  --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul gris par registre */
+  --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — contraste AA sur les surfaces claires */
+  --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul registre */
   --color-border: hsl(var(--neutral-90));          /* séparateurs */
   --color-border-strong: hsl(var(--border-cool));   /* bordures des champs et cartes */
   --color-input: hsl(var(--border-cool));
@@ -2313,7 +2306,7 @@
     transition: color 250ms var(--ease-soft);
   }
   .arc-step-label--active {
-    /* L'encre du site (--neutral-4), en gras : 19,80:1 sur le blanc du
+    /* L'encre du site (--neutral-4), en gras : 17,63:1 sur le blanc du
        bandeau. Le libellé actif se lit donc même sans regarder la
        pastille — la couleur n'est jamais le seul indice. */
     color: var(--step-active-label);

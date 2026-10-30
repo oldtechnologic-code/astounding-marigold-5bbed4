@@ -13,8 +13,10 @@ import { errorMessage, logEvent } from "@/lib/log";
 import { stripHeaderValue } from "@/lib/security";
 import { SITE_URL } from "@/lib/site-url";
 import type { PublicReservation } from "@/lib/types";
+import { configuredTelNumber } from "@/lib/contact-links";
 
 const SITE_NAME = OFFICIAL_BRAND_NAME;
+const CONTACT_PHONE = configuredTelNumber(process.env.NEXT_PUBLIC_CONTACT_PHONE);
 const FROM =
   process.env.RESEND_FROM ||
   `${OFFICIAL_BRAND_NAME} <no-reply@ahmed-red-cars.ma>`;
@@ -165,7 +167,7 @@ function reservationText(res: PublicReservation): string {
     ...(res.discountPercent === 10 ? [`Remise 10 % (dès 7 jours) : -${formatMAD(res.discountAmount)}`] : []),
     `Total TTC à régler à la prise en charge : ${formatMAD(res.total)}`,
     `TVA 20 % incluse`,
-    `Caution ${formatMAD(res.depositAmount)}, à régler à la prise en charge et remboursée au retour du véhicule`,
+    `Caution : ${formatMAD(res.depositAmount)}`,
     "",
     name ? `Client : ${name}` : "",
     `Téléphone : ${client?.phone ?? "—"}`,
@@ -209,7 +211,7 @@ function layout(title: string, body: string): string {
             <td style="padding:24px 32px;text-align:center;font-size:12px;color:#9a9aa2;border-top:1px solid ${emailBrandRedAlpha(0.15)};">
               <a href="${safeSiteUrl}" style="color:${EMAIL_BRAND_TEXT_ON_DARK};text-decoration:none;">${safeSiteUrl}</a>
               <br /><br />
-              ${safeSiteName} · Casablanca, Rabat &amp; Maroc · <span dir="ltr">+212 661 412759</span>
+              ${safeSiteName}${CONTACT_PHONE ? ` · <span dir="ltr">${escapeHtml(CONTACT_PHONE)}</span>` : ""}
             </td>
           </tr>
         </table>
@@ -233,11 +235,11 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
   const vehicleLabel = v ? `${v.brand} ${v.model}` : "Votre véhicule";
   const name = client ? `${client.firstName} ${client.lastName}` : "Client";
 
-  const subject = stripHeaderValue(`Confirmation ${res.reference} — ${SITE_NAME}`);
+  const subject = stripHeaderValue(`Demande ${res.reference} — ${SITE_NAME}`);
   const text = [
     `Bonjour ${name},`,
     ``,
-    `Votre demande de réservation ${res.reference} a bien été enregistrée. Nous vous contactons rapidement pour la confirmer.`,
+    `Votre demande de réservation ${res.reference} a bien été enregistrée. Conservez cette référence pour toute correspondance.`,
     ``,
     reservationText(res),
   ].join("\n");
@@ -246,7 +248,7 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
     <h1 style="margin:0 0 18px;font-size:22px;color:#ffffff;">Bonjour ${escapeHtml(name)}, 👋</h1>
     <p style="margin:0 0 24px;color:#c8c8cf;line-height:1.6;">
       Votre demande de réservation <strong style="color:${EMAIL_BRAND_TEXT_ON_DARK};">${escapeHtml(res.reference)}</strong> a bien été enregistrée.
-      Nous vous contactons très vite pour la confirmer.
+      Conservez cette référence pour toute correspondance.
     </p>
 
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#15151b;border:1px solid ${emailBrandRedAlpha(0.2)};border-radius:12px;padding:0;">
@@ -262,13 +264,12 @@ export async function sendReservationConfirmation(res: PublicReservation): Promi
       ${res.discountPercent === 10 ? row("Remise 10 % (dès 7 jours)", `-${formatMAD(res.discountAmount)}`) : ""}
       ${stripe()}
       ${row("Total TTC à régler à la prise en charge", `<strong style="color:${EMAIL_BRAND_TEXT_ON_DARK};font-size:16px;">${escapeHtml(formatMAD(res.total))}</strong>`, true)}
-      ${row("Caution à régler sur place", formatMAD(res.depositAmount))}
+      ${row("Caution", formatMAD(res.depositAmount))}
     </table>
     <p style="margin:8px 0 0;color:#9a9aa2;font-size:11px;">TVA 20 % incluse</p>
 
     <p style="margin:28px 0 0;color:#c8c8cf;line-height:1.6;">
-      Une question ? Répondez à cet email ou contactez-nous au
-      <span dir="ltr"><strong style="color:${EMAIL_BRAND_TEXT_ON_DARK};">+212 661 412759</strong></span>.
+      Une question ? Répondez à cet email${CONTACT_PHONE ? ` ou contactez-nous au <span dir="ltr"><strong style="color:${EMAIL_BRAND_TEXT_ON_DARK};">${escapeHtml(CONTACT_PHONE)}</strong></span>` : ""}.
     </p>
     <p style="margin:16px 0 0;font-size:13px;color:#9a9aa2;">
       Retrouvez le détail de votre réservation sur ${escapeHtml(SITE_URL)}.
@@ -322,8 +323,7 @@ export async function sendReservationReminder(res: PublicReservation): Promise<b
       ${res.pickupLocation ? row("Prise en charge", res.pickupLocation) : ""}
     </table>
     <p style="margin:28px 0 0;color:#c8c8cf;line-height:1.6;">
-      Prenez le temps de vérifier les documents requis (permis, pièce d'identité) avant votre venue.
-      Une question ? <span dir="ltr"><strong style="color:${EMAIL_BRAND_TEXT_ON_DARK};">+212 661 412759</strong></span>.
+      Une question ? Répondez à cet email${CONTACT_PHONE ? ` ou contactez-nous au <span dir="ltr"><strong style="color:${EMAIL_BRAND_TEXT_ON_DARK};">${escapeHtml(CONTACT_PHONE)}</strong></span>` : ""}.
     </p>
   `);
 

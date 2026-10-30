@@ -12,24 +12,16 @@
 //      `carOfMonth.interiorAlt` dans lib/messages.ts (FR, AR) et
 //      lib/messages-en.ts (EN).
 //
-// PRIX : lu dans la flotte (même source que le carrousel « Notre
-// flotte » : `category.basePriceDay`) pour le premier véhicule qui
-// correspond à `fleetMatch`. `fallbackPricePerDay` ne sert que si
-// aucun véhicule de la flotte ne correspond (base indisponible…).
+// PRIX et caractéristiques proviennent uniquement d'un véhicule
+// correspondant dans la flotte et réellement réservable. Sans fiche
+// correspondante, sans tarif valide ou sans disponibilité, la section
+// n'est pas affichée : aucun prix ou véhicule de secours n'est inventé.
+// Les caractéristiques de secours restent null tant que l'agence ne les
+// renseigne pas; les champs absents ne sont pas montrés. Le nombre de
+// bagages n'existe pas dans la base et demeure masqué s'il n'est pas saisi.
 //
-// CARACTÉRISTIQUES (sous le slider) : places, boîte, carburant sont
-// lus sur le véhicule de la flotte rapproché par `fleetMatch` (mêmes
-// règles que le prix — `year` est un filtre : le retirer rapproche
-// n'importe quelle année du modèle). Les valeurs de `specs` ne sont
-// que des SECOURS, à renseigner par l'agence : `null` = non renseigné,
-// la ligne affiche alors « — ». Aucune valeur n'est inventée ici.
-// `luggage` n'existe pas dans la base : il se renseigne toujours ici.
-//
-// DISPONIBILITÉ : `availableFrom` (date ISO « YYYY-MM-DD ») est
-// facultatif. S'il est renseigné, il tranche (pastille « Disponible
-// dès aujourd'hui » seulement si la date est passée ou du jour) ;
-// sinon l'état réel du véhicule dans la flotte fait foi
-// (`status === "available"`). Rien de renseigné = aucune pastille.
+// DISPONIBILITÉ : toute pastille est dérivée de l'état actuel de la flotte.
+// Aucune date de disponibilité statique n'est publiée.
 // ============================================================
 
 import type { PublicVehicle } from "@/lib/types";
@@ -59,114 +51,85 @@ export interface CarOfMonthSpecs {
 }
 
 export interface CarOfMonth {
-  /** Nom affiché (titre de la carte, message WhatsApp). */
-  name: string;
   /** Critères de rapprochement avec la flotte (insensibles à la casse). */
   fleetMatch: { brand: string; model: string; year?: number };
-  /** Prix par jour (MAD) utilisé seulement si la flotte ne fournit rien. */
-  fallbackPricePerDay: number;
   exterior: CarOfMonthPhoto;
   interior: CarOfMonthPhoto;
-  /** Valeurs de secours des 4 caractéristiques (voir l'en-tête du fichier). */
+  /** Agence-supplied optional attributes; null values remain hidden. */
   specs: CarOfMonthSpecs;
-  /** Date ISO « YYYY-MM-DD » de disponibilité, ou `null` si non renseignée. */
-  availableFrom: string | null;
 }
 
 export const carOfMonth: CarOfMonth = {
-  name: "Peugeot 208 2026",
   fleetMatch: { brand: "Peugeot", model: "208", year: 2026 },
-  fallbackPricePerDay: 300,
   exterior: { src: "/images/voiture-du-mois/peugeot-208-exterieur.webp", width: 900, height: 1188 },
   interior: { src: "/images/voiture-du-mois/peugeot-208-interieur.webp", width: 736, height: 736 },
-  /* À RENSEIGNER par l'agence. Les trois premières valeurs sont lues
-     dans la flotte dès qu'un véhicule correspond à `fleetMatch` ; elles
-     ne servent qu'en secours. `luggage` (bagages) est toujours à saisir. */
   specs: {
     seats: null,
     gearbox: null,
     fuel: null,
     luggage: null,
   },
-  /* À RENSEIGNER si la disponibilité ne doit pas être déduite de la
-     flotte — exemple : "2026-10-23". `null` = l'état du véhicule dans
-     la flotte décide (`status === "available"`). */
-  availableFrom: null,
 };
 
-const norm = (s: string) => s.trim().toLowerCase();
+const norm = (value: string) => value.trim().toLowerCase();
 
-/** Véhicules de la flotte qui correspondent à la voiture du mois. */
-function matchingVehicles(vehicles: PublicVehicle[], car: CarOfMonth): PublicVehicle[] {
+function matchingBookableVehicles(vehicles: PublicVehicle[], car: CarOfMonth): PublicVehicle[] {
   const { brand, model, year } = car.fleetMatch;
   return vehicles.filter(
-    (v) =>
-      norm(v.brand) === norm(brand) &&
-      norm(v.model) === norm(model) &&
-      (year === undefined || v.year === year),
+    (vehicle) =>
+      isVehicleBookable(vehicle.status) &&
+      norm(vehicle.brand) === norm(brand) &&
+      norm(vehicle.model) === norm(model) &&
+      (year === undefined || vehicle.year === year),
   );
 }
 
-/** Prix par jour de la voiture du mois, lu dans la flotte (même source que « Notre flotte »). */
-export function carOfMonthPrice(vehicles: PublicVehicle[], car: CarOfMonth = carOfMonth): number {
-  const matches = matchingVehicles(vehicles, car).filter(
-    (v) => typeof v.category?.basePriceDay === "number",
-  );
-  if (matches.length === 0) return car.fallbackPricePerDay;
-  return Math.min(...matches.map((v) => v.category.basePriceDay));
+/** The section is shown only for a matching, currently bookable fleet record. */
+export function carOfMonthVehicle(
+  vehicles: PublicVehicle[],
+  car: CarOfMonth = carOfMonth,
+): PublicVehicle | null {
+  return matchingBookableVehicles(vehicles, car)[0] ?? null;
 }
 
-/** Caractéristiques résolues : flotte d'abord, valeurs de secours ensuite. */
+/** Use the minimum published daily rate from the matching bookable fleet records. */
+export function carOfMonthPrice(
+  vehicles: PublicVehicle[],
+  car: CarOfMonth = carOfMonth,
+): number | null {
+  const prices = matchingBookableVehicles(vehicles, car)
+    .map((vehicle) => vehicle.category?.basePriceDay)
+    .filter((price): price is number => Number.isFinite(price) && price > 0);
+  return prices.length ? Math.min(...prices) : null;
+}
+
+/** Fleet facts first; only agency-supplied, non-null values may fill gaps. */
 export function carOfMonthSpecs(
   vehicles: PublicVehicle[],
   car: CarOfMonth = carOfMonth,
 ): CarOfMonthSpecs {
-  const matches = matchingVehicles(vehicles, car);
+  const matches = matchingBookableVehicles(vehicles, car);
   const fromFleetSeats = matches
-    .map((v) => v.seats)
+    .map((vehicle) => vehicle.seats)
     .find((seats) => typeof seats === "number" && Number.isFinite(seats) && seats > 0);
   const fromFleetGearbox = matches
-    .map((v) => (typeof v.transmission === "string" ? v.transmission.trim() : ""))
+    .map((vehicle) => (typeof vehicle.transmission === "string" ? vehicle.transmission.trim() : ""))
     .find(Boolean);
   const fromFleetFuel = matches
-    .map((v) => (typeof v.fuelType === "string" ? v.fuelType.trim() : ""))
+    .map((vehicle) => (typeof vehicle.fuelType === "string" ? vehicle.fuelType.trim() : ""))
     .find(Boolean);
 
   return {
     seats: fromFleetSeats ?? car.specs.seats,
     gearbox: fromFleetGearbox ?? car.specs.gearbox,
     fuel: fromFleetFuel ?? car.specs.fuel,
-    // Jamais fourni par la base : uniquement la valeur saisie dans ce fichier.
     luggage: car.specs.luggage,
   };
 }
 
-/** Date ISO « YYYY-MM-DD » → minuit local, ou `null` si la date est invalide. */
-function parseIsoDay(iso: string): Date | null {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());
-  if (!match) return null;
-  const [, y, m, d] = match.map(Number);
-  const date = new Date(y, m - 1, d);
-  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
-  return date;
-}
-
-/**
- * Vrai si la voiture du mois est disponible aujourd'hui.
- *   1. `availableFrom` renseigné tranche (date passée ou du jour) ;
- *   2. sinon l'état réel du véhicule de la flotte (`status === "available"`) ;
- *   3. aucune donnée = pas de pastille.
- */
 export function carOfMonthAvailable(
   vehicles: PublicVehicle[],
   car: CarOfMonth = carOfMonth,
-  today: Date = new Date(),
 ): boolean {
-  if (car.availableFrom) {
-    const from = parseIsoDay(car.availableFrom);
-    if (!from) return false;
-    const now = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    return from.getTime() <= now.getTime();
-  }
-  return matchingVehicles(vehicles, car).some((v) => isVehicleBookable(v.status));
+  return carOfMonthVehicle(vehicles, car) !== null;
 }

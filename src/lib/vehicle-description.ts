@@ -1,124 +1,109 @@
 /**
- * Génère une description de véhicule à partir de ses données réelles.
- * Utilisée quand la base ne fournit pas de champ `description`.
- * (Le contenu dérive des attributs réels : marque, modèle, année, carburant, boîte, places.)
+ * Builds a neutral vehicle summary only from fields present in the public
+ * vehicle record. It is used when the agency has not supplied a description.
  */
-
-const FUEL: Record<string, string> = {
+const FUEL_FR: Record<string, string> = {
   essence: "essence",
   diesel: "diesel",
   hybride: "hybride",
   électrique: "électrique",
   electric: "électrique",
 };
-const TRANS: Record<string, string> = {
+const TRANS_FR: Record<string, string> = {
   manuelle: "manuelle",
   automatique: "automatique",
 };
 
-export function buildVehicleDescription(v: {
-  brand: string;
-  model: string;
-  year: number;
-  categoryName: string;
-  fuelType: string;
-  transmission: string;
-  seats: number;
-  mileage: number;
-}): string {
-  const fuel = FUEL[v.fuelType] || v.fuelType;
-  const trans = TRANS[v.transmission] || v.transmission;
-  return [
-    `Louez la ${v.brand} ${v.model} (${v.year}), un véhicule ${resultCategory(v.categoryName)} idéal pour vos trajets au Maroc.`,
-    `Proposée en motorisation ${fuel} avec boîte ${trans}, elle offre ${v.seats} places pour un confort optimal.`,
-    `Entretien régulier, kilométrage contrôlé (${v.mileage.toLocaleString("fr-FR")} km) et prête pour la route.`,
-    `Réservez-la en ligne chez Ahmed Red Cars à un tarif transparent, TVA 20 % incluse.`,
-  ].join(" ");
-}
-
-function resultCategory(cat: string): string {
-  const map: Record<string, string> = {
-    Économique: "économique et fiable",
-    Citadine: "agile et pratique en ville",
-    Berline: "spacieux et élégant",
-    SUV: "robuste et polyvalent",
-    Premium: "premium alliant confort et prestige",
-    Utilitaire: "utilitaire polyvalent",
-  };
-  return map[cat] || cat.toLowerCase();
-}
-
-// ------------------------------------------------------------
-// Versions anglaise et arabe de la description générée.
-// La base ne contient qu'une description (en français) : quand elle a été
-// générée par `buildVehicleDescription` (« Louez la … »), on la régénère
-// dans la langue du visiteur à partir des mêmes données réelles. Un texte
-// rédigé à la main par l'agence reste affiché tel quel (repli français).
-// ------------------------------------------------------------
-type DescriptionInput = {
-  brand: string;
-  model: string;
-  year: number;
-  categoryName: string;
-  fuelType: string;
-  transmission: string;
-  seats: number;
-  mileage: number;
+const FUEL_EN: Record<string, string> = {
+  essence: "petrol",
+  diesel: "diesel",
+  hybride: "hybrid",
+  électrique: "electric",
+  electric: "electric",
 };
-
-const clean = (s: string) => s.replace(/\s+/g, " ").trim();
-
-const FUEL_EN: Record<string, string> = { essence: "petrol", diesel: "diesel", hybride: "hybrid", électrique: "electric", electric: "electric" };
-const TRANS_EN: Record<string, string> = { manuelle: "manual", automatique: "automatic" };
+const TRANS_EN: Record<string, string> = {
+  manuelle: "manual",
+  automatique: "automatic",
+};
 const CATEGORY_EN: Record<string, string> = {
-  Économique: "an economical, reliable vehicle",
-  Citadine: "a nimble vehicle that is practical in town",
-  Berline: "a spacious, elegant vehicle",
-  SUV: "a robust, versatile vehicle",
-  Premium: "a premium vehicle combining comfort and prestige",
-  Utilitaire: "a versatile utility vehicle",
+  Économique: "Economy",
+  Citadine: "City car",
+  Berline: "Sedan",
+  SUV: "SUV",
+  Premium: "Premium",
+  Utilitaire: "Utility",
 };
 
-export function buildVehicleDescriptionEn(v: DescriptionInput): string {
-  const fuel = FUEL_EN[v.fuelType] || v.fuelType;
-  const trans = TRANS_EN[v.transmission] || v.transmission;
-  return [
-    `Rent the ${clean(v.brand)} ${clean(v.model)} (${v.year}), ${CATEGORY_EN[clean(v.categoryName)] || "a vehicle"} ideal for your journeys in Morocco.`,
-    `With its ${fuel} engine and ${trans} gearbox, it offers ${v.seats} seats for optimal comfort.`,
-    `Regularly serviced, with checked mileage (${v.mileage.toLocaleString("en-GB")} km), it is ready for the road.`,
-    `Book it online with Ahmed Red Cars at a transparent rate, with 20% VAT included in the displayed price.`,
-  ].join(" ");
-}
-
-const FUEL_AR: Record<string, string> = { essence: "بنزين", diesel: "ديزل", hybride: "هجين", électrique: "كهربائي", electric: "كهربائي" };
-const TRANS_AR: Record<string, string> = { manuelle: "يدوي", automatique: "أوتوماتيكي" };
+const FUEL_AR: Record<string, string> = {
+  essence: "بنزين",
+  diesel: "ديزل",
+  hybride: "هجين",
+  électrique: "كهربائي",
+  electric: "كهربائي",
+};
+const TRANS_AR: Record<string, string> = {
+  manuelle: "يدوي",
+  automatique: "أوتوماتيكي",
+};
 const CATEGORY_AR: Record<string, string> = {
-  Économique: "سيارة اقتصادية وموثوقة",
-  Citadine: "سيارة رشيقة وعملية داخل المدينة",
-  Berline: "سيارة فسيحة وأنيقة",
-  SUV: "سيارة قوية ومتعددة الاستعمالات",
-  Premium: "سيارة فاخرة تجمع بين الراحة والأناقة",
-  Utilitaire: "سيارة نفعية متعددة الاستعمالات",
+  Économique: "اقتصادية",
+  Citadine: "سيارة مدينة",
+  Berline: "سيدان",
+  SUV: "SUV",
+  Premium: "فاخرة",
+  Utilitaire: "نفعية",
 };
 
-export function buildVehicleDescriptionAr(v: DescriptionInput): string {
-  const fuel = FUEL_AR[v.fuelType] || v.fuelType;
-  const trans = TRANS_AR[v.transmission] || v.transmission;
-  return [
-    `استأجروا ${clean(v.brand)} ${clean(v.model)} (${v.year})، ${CATEGORY_AR[clean(v.categoryName)] || "سيارة"} مثالية لتنقلاتكم في المغرب.`,
-    `بمحرك ${fuel} وناقل حركة ${trans}، توفر ${v.seats} مقاعد لراحة مثالية.`,
-    `صيانة منتظمة وعدّاد مسافات مراقَب (${v.mileage.toLocaleString("en-GB")} كلم)، وهي جاهزة للطريق.`,
-    `احجزوها عبر الإنترنت لدى Ahmed Red Cars بسعر شفاف شامل ضريبة القيمة المضافة 20%.`,
-  ].join(" ");
+const clean = (value: string) => value.replace(/\s+/g, " ").trim();
+
+export type VehicleDescriptionInput = {
+  brand: string;
+  model: string;
+  year: number;
+  categoryName: string;
+  fuelType: string;
+  transmission: string;
+  seats: number;
+  mileage: number;
+};
+
+const GENERATED_PREFIX = "Fiche basée sur les informations publiées :";
+const LEGACY_GENERATED_PREFIX = "Louez la ";
+
+export function buildVehicleDescription(v: VehicleDescriptionInput): string {
+  const fuel = FUEL_FR[v.fuelType] || clean(v.fuelType);
+  const transmission = TRANS_FR[v.transmission] || clean(v.transmission);
+  return `${GENERATED_PREFIX} ${clean(v.brand)} ${clean(v.model)} (${v.year}) · catégorie ${clean(v.categoryName)} · carburant ${fuel} · boîte ${transmission} · ${v.seats} places · ${v.mileage.toLocaleString("fr-FR")} km au compteur.`;
 }
 
-/** Description à afficher dans la langue active (repli : texte d'origine). */
+export function buildVehicleDescriptionEn(v: VehicleDescriptionInput): string {
+  const fuel = FUEL_EN[v.fuelType] || clean(v.fuelType);
+  const transmission = TRANS_EN[v.transmission] || clean(v.transmission);
+  const category = CATEGORY_EN[clean(v.categoryName)] || clean(v.categoryName);
+  return `Published vehicle details: ${clean(v.brand)} ${clean(v.model)} (${v.year}); category ${category}; fuel ${fuel}; ${transmission} transmission; ${v.seats} seats; displayed mileage ${v.mileage.toLocaleString("en-GB")} km.`;
+}
+
+export function buildVehicleDescriptionAr(v: VehicleDescriptionInput): string {
+  const fuel = FUEL_AR[v.fuelType] || clean(v.fuelType);
+  const transmission = TRANS_AR[v.transmission] || clean(v.transmission);
+  const category = CATEGORY_AR[clean(v.categoryName)] || clean(v.categoryName);
+  return `بيانات السيارة المنشورة: ${clean(v.brand)} ${clean(v.model)} (${v.year})؛ الفئة ${category}؛ الوقود ${fuel}؛ ناقل الحركة ${transmission}؛ عدد المقاعد ${v.seats}؛ عداد المسافة ${v.mileage.toLocaleString("en-GB")} كم.`;
+}
+
+/** Localize generated summaries while leaving agency-written descriptions intact. */
 export function localizedVehicleDescription(
-  v: Omit<DescriptionInput, "categoryName"> & { description: string | null; category: { name: string } },
+  v: Omit<VehicleDescriptionInput, "categoryName"> & {
+    category: { name: string };
+    description: string | null;
+  },
   locale: "fr" | "ar" | "en",
 ): string | null {
   const text = v.description;
-  if (!text || locale === "fr" || !text.startsWith("Louez la ")) return text;
-  const input = { ...v, categoryName: v.category.name };
+  if (!text) return text;
+  const wasGenerated = text.startsWith(GENERATED_PREFIX) || text.startsWith(LEGACY_GENERATED_PREFIX);
+  if (!wasGenerated) return text;
+
+  const input: VehicleDescriptionInput = { ...v, categoryName: v.category.name };
+  if (locale === "fr") return buildVehicleDescription(input);
   return locale === "en" ? buildVehicleDescriptionEn(input) : buildVehicleDescriptionAr(input);
 }

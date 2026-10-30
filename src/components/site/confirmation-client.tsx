@@ -6,17 +6,22 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { specLabels } from "@/components/site/vehicle-card";
 import type { Locale } from "@/lib/messages";
 import { formatMAD, formatDateShort, formatDateTime } from "@/lib/format";
-import { Button } from "@/components/ui/button";
-const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
-
+import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
 import type { ConfirmationReservationDto } from "@/lib/public-reservation";
 
 export function ConfirmationClient({ reservation, reference }: { reservation: ConfirmationReservationDto | null; reference: string }) {
   const { t, locale } = useI18n();
-
-  const whatsappHref = `https://wa.me/${PHONE.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    `Bonjour Ahmed Red Cars, je vous contacte au sujet de ma réservation ${reference}.`
-  )}`;
+  const rawPhone = process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
+  const telNumber = configuredTelNumber(rawPhone);
+  const telHref = telNumber ? `tel:${telNumber}` : null;
+  const waDigits = configuredWhatsAppDigits(
+    process.env.NEXT_PUBLIC_WHATSAPP?.trim() || rawPhone,
+  );
+  const whatsappHref = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
+        `Bonjour Ahmed Red Cars, je vous contacte au sujet de ma réservation ${reference}.`,
+      )}`
+    : null;
 
   return (
     <section className="bg-background pt-[calc(var(--header-h)+2rem)] pb-16 sm:pt-[calc(var(--header-h)+2.5rem)] lg:pb-20">
@@ -82,35 +87,39 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
               </p>
               <PricingDetail reservation={reservation} t={t} locale={locale} />
               <p className="mt-4 rounded-lg bg-surface-muted px-3 py-2 text-xs leading-5 text-foreground-soft">
-                Caution {formatMAD(reservation.depositAmount, locale)}, à régler à la prise en charge et remboursée au retour du véhicule
+                {t.bookingForm.deposit}: {formatMAD(reservation.depositAmount, locale)}
               </p>
             </div>
 
             {/* WhatsApp + accueil — spec G */}
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
-              >
-                <MessageCircle className="h-4 w-4" />
-                {t.confirmation.whatsappContact || "Contacter sur WhatsApp"}
-              </a>
+              {whatsappHref ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary inline-flex w-full items-center justify-center gap-2 sm:w-auto"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  {t.confirmation.whatsappContact || "Contacter sur WhatsApp"}
+                </a>
+              ) : null}
               <Link href="/" className="btn-secondary inline-flex w-full items-center justify-center gap-2 sm:w-auto">
                 {t.confirmation.backHome}
               </Link>
             </div>
 
-            <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-center sm:flex-row sm:text-left">
-              <p className="flex items-center gap-2.5 text-[13.5px] text-foreground-soft">
-                <Phone className="h-4 w-4 shrink-0 text-foreground-faint" />
-                {t.confirmation.question}
-              </p>
-              <a href={`tel:${PHONE}`} dir="ltr" className="text-sm font-medium tabular-nums text-foreground transition-colors hover:text-ink">
-                {PHONE}
-              </a>
-            </div>
+            {telHref ? (
+              <div className="mt-4 flex flex-col items-center justify-between gap-3 rounded-2xl border border-border bg-surface px-5 py-4 text-center sm:flex-row sm:text-left">
+                <p className="flex items-center gap-2.5 text-[13.5px] text-foreground-soft">
+                  <Phone className="h-4 w-4 shrink-0 text-foreground-faint" />
+                  {t.confirmation.question}
+                </p>
+                <a href={telHref} dir="ltr" className="text-sm font-medium tabular-nums text-foreground transition-colors hover:text-ink">
+                  {rawPhone}
+                </a>
+              </div>
+            ) : null}
 
             <p className="mt-6 text-center text-xs leading-5 text-foreground-faint">
               Aucun paiement en ligne · {t.bookingForm.vatIncluded || "TVA 20 % incluse"}
@@ -120,9 +129,11 @@ export function ConfirmationClient({ reservation, reference }: { reservation: Co
           <div className="panel mt-10 border-dashed px-6 py-14 text-center">
             <p className="text-sm leading-6 text-foreground-soft">{t.confirmation.detailsUnavailable}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary w-full sm:w-auto">
-                {t.confirmation.whatsappContact || "Contacter sur WhatsApp"}
-              </a>
+              {whatsappHref ? (
+                <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="btn-primary w-full sm:w-auto">
+                  {t.confirmation.whatsappContact || "Contacter sur WhatsApp"}
+                </a>
+              ) : null}
               <Link href="/" className="btn-secondary w-full sm:w-auto">{t.confirmation.backHome}</Link>
             </div>
           </div>
