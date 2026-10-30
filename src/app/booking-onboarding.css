@@ -54,10 +54,6 @@
   --bk-error-text: var(--danger);
 }
 
-.reservation-section__background {
-  background: var(--color-background);
-}
-
 /* Préserve l'ombre douce propre au panneau d'avis mobile (< 640 px)
    afin qu'il n'hérite pas de l'ombre plus soutenue du chevauchement Hero. */
 @media (max-width: 639px) {

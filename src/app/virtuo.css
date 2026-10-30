@@ -81,7 +81,6 @@
    sont pas touchés. Le H1 du hero n'est pas concerné.
    ------------------------------------------------------------------ */
 .arc-section-title,
-.arc-section-head__title,
-.arc-title-jumbo {
+.arc-section-head__title {
   text-transform: none !important;
 }

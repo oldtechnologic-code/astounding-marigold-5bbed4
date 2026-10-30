@@ -62,9 +62,7 @@ p {
 }
 
 /* ---------- Boutons : un principal (or), un secondaire (noir / blanc 24 %) ---------- */
-.btn-satin,
-.btn-luxe,
-.btn-pro {
+.btn-satin {
   min-block-size: 48px;
   font-weight: 600;
   transition:
@@ -73,9 +71,7 @@ p {
     border-color 0.2s var(--premium-ease),
     color 0.2s var(--premium-ease);
 }
-.btn-satin:active,
-.btn-luxe:active,
-.btn-pro:active {
+.btn-satin:active {
   transform: none;
 }
 
@@ -375,9 +371,7 @@ p {
 @media (prefers-reduced-motion: reduce) {
   .card-vehicle,
   .card-vehicle__media img,
-  .btn-satin,
-  .btn-luxe,
-  .btn-pro {
+  .btn-satin {
     transition: none !important;
   }
   .card-vehicle:hover,

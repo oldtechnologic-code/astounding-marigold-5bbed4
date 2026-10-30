@@ -15,15 +15,12 @@
 }
 
 /* Surfaces de formulaire : champs, pastilles inactives et replis d'image. */
-.booking-onboarding :is(input, select, textarea, .booking-onboarding__date-box),
-.booking-onboarding__chip:not([aria-checked="true"]),
-.booking-onboarding__swap-btn {
+.booking-onboarding :is(input, select, textarea, .booking-onboarding__date-box), .booking-onboarding__chip:not([aria-checked="true"]) {
   background-color: var(--ink-3);
   border-color: transparent;
   box-shadow: none;
 }
-.booking-onboarding :is(input, select, textarea):focus-visible,
-.booking-onboarding__date-box:focus-within {
+.booking-onboarding :is(input, select, textarea):focus-visible {
   border-color: var(--line-3);
   box-shadow: var(--shadow-hover);
 }
@@ -79,5 +76,3 @@
 
 /* La scène showroom est une section claire ; les panneaux photographiques eux-mêmes sont préservés. */
 .showroom { background-color: hsl(var(--neutral-100)); }
-.showroom__intro :is(p, small) { color: var(--text-2); }
-.showroom__intro :is(h1, h2, h3) { color: var(--text-1); }

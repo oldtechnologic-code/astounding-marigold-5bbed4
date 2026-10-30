@@ -294,14 +294,6 @@
   padding-inline-start: 28px;
 }
 
-.ch-route__label {
-  position: absolute;
-  inline-size: 1px;
-  block-size: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-}
-
 /* Rail : 1 px, motif 12/10, blanc 25 %. */
 .ch-route::before {
   content: "";
@@ -1522,19 +1514,8 @@
     transform: scale(1.05);
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-card__img {
-    animation: ch-card-settle 900ms var(--ds-ease-out) 200ms forwards;
-  }
-
   /* Voile limité à la carte, uniquement pour la lisibilité de la
      pastille : aucun fondu de la photo dans le fond. */
-  :where(.ch-section)
-  .ch-card__veil {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background-image: linear-gradient(to top, var(--ch-veil), transparent 45%);
-  }
 
   :where(.ch-section) .ch-photo__badge {
     position: absolute;
@@ -1967,7 +1948,6 @@
    sans reflet ni tracé — le contenu ne dépend jamais d'une animation. */
 @media (prefers-reduced-motion: reduce) {
   .ch-card,
-  .ch-card__img,
   .ch-eyebrow,
   .ch-line__inner,
   .ch-accent,
