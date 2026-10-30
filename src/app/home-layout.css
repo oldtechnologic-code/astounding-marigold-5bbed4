@@ -35,7 +35,6 @@
 
 /* Espacement vertical généreux : 64 px sur mobile, 96 px au desktop. */
 .family-journeys.home-passion,
-section.back-soon,
 section.frise-section {
   padding-block: clamp(4rem, 8vw, 6rem);
 }
@@ -47,7 +46,6 @@ section.frise-section {
    l'espace sous l'en-tête. */
 .home-airport .arc-section-head,
 .home-passion .arc-section-head,
-.back-soon .arc-section-head,
 .frise-section .arc-section-head {
   margin-block-end: clamp(1.75rem, 4vw, 2.75rem);
 }
@@ -55,76 +53,9 @@ section.frise-section {
 /* ------------------------------------------------------------------
    1 · ARRIVÉE AÉROPORT — UN SEUL GRAND VISUEL (light)
    ------------------------------------------------------------------ */
-.airport-shot {
-  display: grid;
-  gap: 1rem;
-}
-
-.airport-shot__stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-radius: 28px;
-  background-color: hsl(var(--surface-graphite));
-  /* Le visuel occupe la largeur du contenu ; le format s'aplatit au
-     desktop (cinéma) pour rester un bandeau, pas une affiche. */
-  aspect-ratio: 4 / 5;
-}
-@media (min-width: 640px) {
-  .airport-shot__stage { aspect-ratio: 4 / 3; }
-}
-@media (min-width: 1024px) {
-  .airport-shot__stage { aspect-ratio: 21 / 9; }
-}
-
-.airport-shot__media {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  isolation: isolate;
-  pointer-events: none;
-}
-
-.airport-shot__photo-layer {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0;
-}
-
-.airport-shot__photo-layer[data-photo-state="active"],
-.airport-shot__photo-layer[data-photo-state="enter-cmn"],
-.airport-shot__photo-layer[data-photo-state="enter-rba"] {
-  z-index: 2;
-  opacity: 1;
-}
-
-.airport-shot__img {
-  object-fit: cover;
-  object-position: center 55%;
-}
 
 /* Voile : bas de l'image assombri pour le texte, haut légèrement
    assombri pour le segmented control. */
-.airport-shot__scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to top,
-      hsl(var(--surface-dark) / 0.78) 0%,
-      hsl(var(--surface-dark) / 0.55) 22%,
-      hsl(var(--surface-dark) / 0.12) 52%,
-      transparent 70%
-    ),
-    linear-gradient(
-      to bottom,
-      hsl(var(--surface-dark) / 0.35) 0%,
-      transparent 32%
-    );
-}
 
 /* Segmented control — DEUX SEGMENTS DE LARGEUR ÉGALE.
    Hauteur fixe : la piste fait 48 px, la pastille active les remplit
@@ -132,188 +63,18 @@ section.frise-section {
    Le contenu de chaque segment est centré verticalement ET
    horizontalement ; les libellés ne débordent jamais : ils sont bornés
    (`nowrap` + ellipse) et le code RBA/CMN disparaît sous 520 px. */
-.airport-seg {
-  position: absolute;
-  inset-block-start: 0.75rem;
-  inset-inline: 0;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-inline: auto;
-  inline-size: min(22rem, calc(100% - 1.5rem));
-  block-size: 48px;
-  overflow: hidden;
-  border-radius: var(--radius-pill);
-  border: 1px solid hsl(var(--neutral-100) / 0.22);
-  background: hsl(var(--surface-dark) / 0.5);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  backdrop-filter: blur(14px) saturate(120%);
-}
-@media (min-width: 768px) {
-  .airport-seg { inset-block-start: 1rem; }
-}
-.airport-seg__btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  block-size: 100%;
-  min-inline-size: 0;
-  padding-inline: 0.625rem;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: hsl(var(--neutral-100) / 0.82);
-  font-family: var(--font-sans, inherit);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background-color 180ms ease, color 180ms ease;
-  -webkit-tap-highlight-color: transparent;
-}
-.airport-seg__code {
-  flex: none;
-  font-family: var(--font-heading, inherit);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: var(--label-tracking, 0.08em);
-  opacity: 0.72;
-}
-.airport-seg__name {
-  min-inline-size: 0;
-  overflow: hidden;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 /* Sous 520 px : le code s'efface, le nom garde toute la largeur du segment. */
-@media (max-width: 519px) {
-  .airport-seg__code { display: none; }
-}
-.airport-seg__btn[aria-pressed="true"] {
-  background: hsl(var(--neutral-100));
-  color: hsl(var(--neutral-4));
-}
-.airport-seg__btn[aria-pressed="true"] .airport-seg__code { opacity: 0.6; }
-.airport-seg__btn:focus-visible {
-  outline: 2px solid hsl(var(--neutral-100));
-  outline-offset: -3px;
-}
-@media (hover: hover) and (pointer: fine) {
-  .airport-seg__btn[aria-pressed="false"]:hover {
-    background: hsl(var(--neutral-100) / 0.16);
-    color: hsl(var(--neutral-100));
-  }
-}
 
 /* Légende : la phrase d'accueil seulement — le nom et le code vivent
    dans le contrôle segmenté, jamais deux fois sur la photo. */
-.airport-shot__caption {
-  position: absolute;
-  inset-inline-start: 1.25rem;
-  inset-block-end: 1.25rem;
-  z-index: 2;
-  max-inline-size: min(34rem, calc(100% - 6rem));
-  color: hsl(var(--neutral-100));
-}
-@media (min-width: 768px) {
-  .airport-shot__caption {
-    inset-inline-start: 2rem;
-    inset-block-end: 2rem;
-  }
-}
-.airport-shot__meeting {
-  margin: 0;
-  max-inline-size: 42ch;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: hsl(var(--neutral-100) / 0.88);
-}
 
 /* Lien de la tuile : pastille ronde, en bas à droite. */
-.airport-shot__link {
-  position: absolute;
-  inset-block-end: 1.25rem;
-  inset-inline-end: 1.25rem;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  inline-size: 52px;
-  block-size: 52px;
-  border-radius: var(--radius-pill);
-  background: hsl(var(--neutral-100));
-  color: hsl(var(--neutral-4));
-  transition: transform 180ms var(--ease-soft);
-  -webkit-tap-highlight-color: transparent;
-}
-@media (min-width: 768px) {
-  .airport-shot__link {
-    inset-block-end: 2rem;
-    inset-inline-end: 2rem;
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .airport-shot__link:hover { transform: scale(1.06); }
-}
-.airport-shot__link:active { transform: scale(0.98); }
-.airport-shot__link:focus-visible,
 .airport-home__button:focus-visible {
   outline: 3px solid hsl(var(--neutral-100));
   outline-offset: 3px;
 }
-.airport-shot__link:focus-visible {
-  outline-color: hsl(var(--neutral-4));
-}
 
 /* Étapes 01 / 02 / 03 — puces horizontales défilables. */
-.airport-steps {
-  display: flex;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0.25rem 0 0.5rem;
-  list-style: none;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  touch-action: pan-x pan-y;
-}
-.airport-steps::-webkit-scrollbar { display: none; }
-.airport-steps__item {
-  flex: 0 0 auto;
-  inline-size: min(82vw, 22rem);
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.95rem 1.15rem;
-  border-radius: var(--radius-card);
-  border: 1px solid var(--line-2, hsl(var(--neutral-4) / 0.1));
-  background: hsl(var(--neutral-100));
-  scroll-snap-align: start;
-}
-@media (min-width: 1024px) {
-  .airport-steps__item { flex: 1 1 0; inline-size: auto; }
-}
-.airport-steps__num {
-  font-family: var(--font-heading, inherit);
-  font-size: 1.5rem;
-  font-weight: 500;
-  line-height: 1;
-  color: var(--title-on-light, hsl(var(--neutral-4)));
-  font-variant-numeric: tabular-nums;
-}
-.airport-steps__text {
-  font-size: 0.9375rem;
-  line-height: 1.45;
-  color: var(--text-muted-on-light, hsl(var(--neutral-4) / 0.62));
-}
 
 :root {
   --airport-cta-bg: 160 52% 19%;
@@ -378,13 +139,6 @@ section.frise-section {
    Desktop (≥ 768 px) conserve le visuel, le segmented control, la
    légende fixe et la frise horizontale d'étapes.
    ------------------------------------------------------------------ */
-@media (min-width: 768px) {
-  .airport-seg__thumb,
-  .airport-shot__center,
-  .airport-rotator {
-    display: none;
-  }
-}
 
 @keyframes airport-rotator-out {
   from {
@@ -450,356 +204,33 @@ section.frise-section {
 
 @media (max-width: 767.98px) {
   /* Supprime la rangée horizontale d'étapes sous la photo. */
-  .home-airport .airport-steps {
-    display: none;
-  }
 
   /* Carte portrait Sixt (3 / 4) et coins ~20 % plus nets (28 px → 22 px).
      Flex colonne afin que le bloc central serve aussi de garde-fou de
      hauteur sous zoom d'affichage Android élevé (aucun texte coupé). */
-  .airport-shot__stage {
-    display: flex;
-    flex-direction: column;
-    aspect-ratio: 3 / 4;
-    border-radius: 1.375rem;
-  }
 
   /* 2. Photos empilées : débord latéral de 24 px pour absorber le
      glissement sans jamais découvrir le bord, fondu enchaîné 600 ms. */
-  .airport-shot__photo-layer {
-    inset-block: 0;
-    inset-inline: -1.5rem;
-    will-change: transform, opacity;
-  }
-
-  .airport-shot__photo-layer[data-photo-state="leaving"] {
-    z-index: 1;
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  .airport-shot__photo-layer[data-photo-state="active"] {
-    z-index: 2;
-    opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-
-  .airport-shot__photo-layer[data-photo-state="enter-cmn"] {
-    z-index: 2;
-    animation: airport-photo-in-left 600ms var(--ds-ease-out) both;
-  }
-
-  .airport-shot__photo-layer[data-photo-state="enter-rba"] {
-    z-index: 2;
-    animation: airport-photo-in-right 600ms var(--ds-ease-out) both;
-  }
 
   /* Dégradé noir en bas (~85 % → transparent vers 55 % de la hauteur,
      façon Sixt) + léger voile haut pour les onglets. */
-  .airport-shot__scrim {
-    background:
-      linear-gradient(
-        to top,
-        hsl(var(--neutral-0) / 0.85) 0%,
-        hsl(var(--neutral-0) / 0.48) 26%,
-        transparent 55%
-      ),
-      linear-gradient(
-        to bottom,
-        hsl(var(--neutral-0) / 0.28) 0%,
-        transparent 24%
-      );
-  }
 
   /* 3. Contrôle segmenté en verre (48 px, blur 14 px, padding visuel 4 px)
      avec pastille blanche glissante en 350 ms. */
-  .airport-seg {
-    inline-size: min(23rem, calc(100% - 1.5rem));
-    block-size: 48px;
-    padding: 0;
-    overflow: visible;
-    border-radius: var(--radius-pill);
-    border: 1px solid hsl(var(--neutral-100) / 0.18);
-    background: hsl(var(--neutral-4) / 0.45);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-
-  .airport-seg__thumb {
-    position: absolute;
-    inset-block: 0.25rem;
-    inset-inline-start: 0.25rem;
-    z-index: 0;
-    inline-size: calc(50% - 0.25rem);
-    border-radius: var(--radius-pill);
-    background-color: hsl(var(--neutral-100));
-    box-shadow:
-      0 2px 8px hsl(var(--neutral-4) / 0.22),
-      0 1px 2px hsl(var(--neutral-4) / 0.12);
-    pointer-events: none;
-    transform: translate3d(0, 0, 0);
-    transition: transform 350ms var(--ds-ease-out);
-  }
-
-  .airport-seg[data-active-index="1"] .airport-seg__thumb {
-    transform: translate3d(100%, 0, 0);
-  }
-
-  [dir="rtl"] .airport-seg[data-active-index="1"] .airport-seg__thumb {
-    transform: translate3d(-100%, 0, 0);
-  }
-
-  .airport-seg__btn {
-    position: relative;
-    z-index: 1;
-    min-block-size: 48px;
-    block-size: 48px;
-    margin-block: -0.0625rem;
-    padding-inline: 0.5rem;
-    gap: 0.375rem;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    color: hsl(var(--neutral-100) / 0.85);
-    transition: color 250ms ease;
-  }
-
-  .airport-seg__btn[aria-pressed="true"] {
-    background: transparent;
-    color: hsl(var(--neutral-4));
-  }
-
-  .airport-seg__name {
-    order: 1;
-    font-family: var(--font-sans, inherit);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1;
-  }
-
-  [dir="rtl"] .airport-seg__name {
-    font-family: var(--font-arabic, inherit);
-  }
-
-  .airport-seg__code {
-    order: 2;
-    display: inline-block;
-    font-family: var(--font-heading, inherit);
-    font-size: 0.6875rem;
-    font-weight: 600;
-    line-height: 1;
-    letter-spacing: 0.1em;
-    opacity: 1;
-    color: hsl(var(--neutral-100) / 0.72);
-    transition: color 250ms ease;
-  }
-
-  .airport-seg__btn[aria-pressed="true"] .airport-seg__code {
-    opacity: 1;
-    color: var(--brand-text-on-light);
-  }
 
   /* Texte principal sans numéro : centré horizontalement et verticalement
      au milieu de la photo (padding horizontal 32 px), avec garde symétrique
      en haut et en bas pour ne jamais chevaucher ni les onglets ni les étapes. */
-  .airport-shot__center {
-    position: relative;
-    z-index: 2;
-    flex: 1 1 auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding-inline: 2rem;
-    padding-block: 6.875rem;
-    pointer-events: none;
-  }
 
   /* Halo radial doux lié au texte central : garantit la lisibilité sur le
      marbre clair de Rabat-Salé comme sur le contre-jour de Casablanca, puis
      s'efface avec le texte lors du passage aux étapes 01 → 02 → 03. */
-  .airport-shot__center::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      ellipse 92% 48% at 50% 50%,
-      hsl(var(--neutral-0) / 0.38) 0%,
-      hsl(var(--neutral-0) / 0.18) 62%,
-      transparent 100%
-    );
-    opacity: 0;
-    transition: opacity 450ms ease-out;
-  }
-
-  .airport-shot__center[data-active="true"]::before {
-    opacity: 1;
-  }
-
-  .airport-shot__meeting--desktop {
-    display: none;
-  }
 
   /* Bloc des étapes (numéro doré + titre) ancré en bas à gauche (~28 px) ;
      bouton rond blanc à flèche ancré en bas à droite (~28 px). */
-  .airport-shot__caption {
-    inset-inline-start: 1.75rem;
-    inset-inline-end: 5.75rem;
-    inset-block-end: 1.75rem;
-    max-inline-size: none;
-  }
-
-  .airport-shot__link {
-    inset-block-end: 1.75rem;
-    inset-inline-end: 1.75rem;
-  }
-
-  .airport-rotator {
-    --rotator-fs: clamp(1.0625rem, 4.7vw, 1.25rem);
-    --rotator-lh: 1.28;
-    display: grid;
-    gap: 0.375rem;
-    min-inline-size: 0;
-  }
-
-  .airport-rotator__bars {
-    position: relative;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    justify-self: start;
-    margin-inline-start: -0.1875rem;
-  }
-
-  .airport-rotator__bar {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    block-size: 24px;
-    padding-block: 0;
-    padding-inline: 0.1875rem;
-    border: 0;
-    border-radius: var(--radius-pill);
-    background: transparent;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .airport-rotator__bar:focus-visible {
-    outline: 2px solid var(--brand-text-on-dark);
-    outline-offset: 2px;
-  }
-
-  .airport-rotator__bar-line {
-    display: block;
-    inline-size: 1.5rem;
-    block-size: 3px;
-    border-radius: var(--radius-pill);
-    background-color: hsl(var(--neutral-100) / 0.36);
-    transition: background-color 200ms ease;
-  }
-
-  .airport-rotator__bar[aria-pressed="true"] .airport-rotator__bar-line {
-    background-color: var(--brand-fill);
-  }
 
   /* Réserve au moins 2 lignes pour les étapes 01 → 02 → 03, tout en
      s'adaptant sans coupure sous zoom d'affichage Android élevé. */
-  .airport-rotator__viewport {
-    position: relative;
-    display: grid;
-    grid-template-areas: "slot";
-    align-items: end;
-    min-block-size: calc(var(--rotator-fs) * var(--rotator-lh) * 2);
-    min-inline-size: 0;
-  }
-
-  .airport-rotator__slide {
-    grid-area: slot;
-    min-inline-size: 0;
-  }
-
-  .airport-rotator__meeting {
-    margin: 0;
-    max-inline-size: 22ch;
-    font-family: var(--font-sans, inherit);
-    font-size: clamp(1.75rem, 7.2vw, 2rem);
-    font-weight: 600;
-    line-height: 1.18;
-    letter-spacing: -0.02em;
-    color: hsl(var(--neutral-100));
-    text-align: center;
-    text-wrap: balance;
-    text-shadow:
-      0 2px 16px hsl(var(--neutral-0) / 0.5),
-      0 1px 3px hsl(var(--neutral-0) / 0.35);
-  }
-
-  .airport-rotator__meeting--idle {
-    opacity: 1;
-  }
-
-  .airport-rotator__meeting--enter {
-    animation: airport-short-fade-in 450ms ease-out 0ms both;
-  }
-
-  .airport-rotator__meeting--exit {
-    animation: airport-short-fade-out 450ms ease-out forwards;
-  }
-
-  .airport-rotator__meeting--hidden {
-    opacity: 0;
-    visibility: hidden;
-  }
-
-  .airport-rotator__step {
-    margin: 0;
-    display: flex;
-    align-items: baseline;
-    gap: 0.625rem;
-    min-inline-size: 0;
-  }
-
-  .airport-rotator__num {
-    flex: none;
-    font-family: var(--font-heading, inherit);
-    font-size: clamp(2.125rem, 8.5vw, 2.375rem);
-    font-weight: 600;
-    line-height: 0.95;
-    letter-spacing: 0.02em;
-    color: var(--brand-text-on-dark);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .airport-rotator__step-text {
-    min-inline-size: 0;
-    font-family: var(--font-sans, inherit);
-    font-size: var(--rotator-fs);
-    font-weight: 500;
-    line-height: var(--rotator-lh);
-    letter-spacing: -0.01em;
-    color: hsl(var(--neutral-100));
-  }
-
-  [dir="rtl"] .airport-rotator__meeting,
-  [dir="rtl"] .airport-rotator__step-text {
-    font-family: var(--font-arabic, inherit);
-    letter-spacing: normal;
-  }
-
-  .airport-rotator__slide--exit {
-    pointer-events: none;
-    animation: airport-rotator-out 450ms ease-out forwards;
-  }
-
-  .airport-rotator__slide--enter .airport-rotator__num {
-    animation: airport-rotator-in 450ms ease-out 0ms both;
-  }
-
-  .airport-rotator__slide--enter .airport-rotator__step-text {
-    animation: airport-rotator-in 450ms ease-out 100ms both;
-  }
 
   /* Bouton « Organiser mon arrivée ↗ » : pleine largeur sur mobile,
      couleurs vert Porsche partagées avec le desktop. */
@@ -830,56 +261,8 @@ section.frise-section {
   }
 }
 
-@media (max-width: 767.98px) and (hover: hover) and (pointer: fine) {
-  .airport-seg__btn[aria-pressed="false"]:hover {
-    background: transparent;
-    color: hsl(var(--neutral-100));
-  }
-}
-
 /* Avec prefers-reduced-motion : pas de glissement ni de zoom,
    seulement un fondu court. */
-@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
-  .airport-shot__photo-layer[data-photo-state="enter-cmn"],
-  .airport-shot__photo-layer[data-photo-state="enter-rba"] {
-    transform: none;
-    animation: airport-short-fade-in 200ms ease both;
-  }
-
-  .airport-seg__thumb {
-    transition: none;
-  }
-
-  .airport-seg__btn,
-  .airport-seg__code {
-    transition: color 180ms ease;
-  }
-
-  .airport-rotator__bar-line {
-    transition: background-color 180ms ease;
-  }
-
-  .airport-rotator__slide--exit {
-    transform: none;
-    animation: airport-short-fade-out 180ms ease forwards;
-  }
-
-  .airport-shot__center::before {
-    transition: opacity 180ms ease;
-  }
-
-  .airport-rotator__meeting--exit {
-    transform: none;
-    animation: airport-short-fade-out 180ms ease forwards;
-  }
-
-  .airport-rotator__meeting--enter,
-  .airport-rotator__slide--enter .airport-rotator__num,
-  .airport-rotator__slide--enter .airport-rotator__step-text {
-    transform: none;
-    animation: airport-short-fade-in 180ms ease 0ms both;
-  }
-}
 
 /* ------------------------------------------------------------------
    2 · VOTRE VOYAGE, NOTRE PASSION — MOSAÏQUE (light)
@@ -1023,120 +406,8 @@ section.frise-section {
 /* ------------------------------------------------------------------
    3 · BIENTÔT DE RETOUR — LISTE EN LIGNES COMPACTES (warm)
    ------------------------------------------------------------------ */
-.bs-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-block-start: 1px solid var(--line-2, hsl(var(--neutral-4) / 0.1));
-}
-.bs-row {
-  border-block-end: 1px solid var(--line-2, hsl(var(--neutral-4) / 0.1));
-}
-.bs-row__link {
-  display: grid;
-  grid-template-columns: 72px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  padding-block: 0.85rem;
-  color: inherit;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-@media (min-width: 768px) {
-  .bs-row__link {
-    grid-template-columns: 88px minmax(0, 1fr) auto;
-    gap: 1.5rem;
-    padding-block: 1rem;
-  }
-}
-.bs-row__thumb {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 16px;
-  background: var(--color-surface-muted, hsl(var(--neutral-96)));
-  inline-size: 72px;
-  block-size: 72px;
-}
-@media (min-width: 768px) {
-  .bs-row__thumb { inline-size: 88px; block-size: 88px; }
-}
-.bs-row__thumb img { object-fit: cover; }
-.bs-row__body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  min-inline-size: 0;
-}
-.bs-row__name {
-  font-family: var(--font-heading, inherit);
-  font-size: clamp(1.1rem, 3vw, 1.4rem);
-  font-weight: var(--title-weight, 500);
-  line-height: 1.1;
-  letter-spacing: var(--title-tracking, 0);
-  color: var(--title-on-light, hsl(var(--neutral-4)));
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.bs-row__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 500;
-  line-height: 1.2;
-  /* Texte gris de référence : AA sur le warm (5,49:1). */
-  color: var(--text-muted-on-light, hsl(var(--neutral-4) / 0.62));
-}
-.bs-row__dot {
-  inline-size: 7px;
-  block-size: 7px;
-  border-radius: var(--ds-radius-pill);
-  background: hsl(var(--slate-46));
-}
-.bs-row__status[data-status="rented"] .bs-row__dot { background: hsl(var(--amber-deep)); }
-.bs-row__status[data-status="maintenance"] .bs-row__dot { background: hsl(var(--slate-46)); }
-.bs-row__status[data-status="reserved"] .bs-row__dot { background: hsl(var(--violet)); }
-.bs-row__status[data-status="available"] .bs-row__dot { background: hsl(var(--ok)); }
-.bs-row__return {
-  font-size: 0.75rem;
-  line-height: 1.3;
-  color: var(--text-muted-on-light, hsl(var(--neutral-4) / 0.62));
-}
-.bs-row__arrow {
-  display: grid;
-  place-items: center;
-  inline-size: 40px;
-  block-size: 40px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--line-2, hsl(var(--neutral-4) / 0.1));
-  color: var(--title-on-light, hsl(var(--neutral-4)));
-  transition: background-color 180ms ease, transform 180ms var(--ease-soft);
-}
-@media (hover: hover) and (pointer: fine) {
-  .bs-row__link:hover .bs-row__arrow {
-    background: hsl(var(--neutral-100));
-    transform: translateX(2px);
-  }
-  [dir="rtl"] .bs-row__link:hover .bs-row__arrow { transform: translateX(-2px); }
-}
-.bs-row__link:focus-visible {
-  outline: 2px solid var(--btn-dark-bg);
-  outline-offset: 4px;
-  border-radius: 12px;
-}
 
 /* Pied de la liste : pastille promo + lien secondaire. */
-.back-soon .family-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-block-start: 1.75rem;
-}
 
 /* ------------------------------------------------------------------
    4 · COMMENT ÇA MARCHE — conteneur de la frise (light)
@@ -1152,18 +423,13 @@ section.frise-section {
 @media (prefers-reduced-motion: reduce) {
   .fj-tile,
   .fj-tile__img,
-  .fj-tile__arrow,
-  .bs-row__arrow,
-  .airport-shot__link,
-  .airport-seg__btn {
+  .fj-tile__arrow {
     transition: none !important;
   }
   .fj-tile:hover,
   .fj-tile:active,
   .fj-tile:hover .fj-tile__img,
-  .fj-tile:hover .fj-tile__arrow,
-  .bs-row__link:hover .bs-row__arrow,
-  .airport-shot__link:hover {
+  .fj-tile:hover .fj-tile__arrow {
     transform: none !important;
   }
 }
@@ -1475,36 +741,11 @@ section.showroom[data-surface="warm"] {
 /* ------------------------------------------------------------------
    13 · ESPACE PRO (dark) — 3 CHIFFRES SUR UNE LIGNE, FORMULAIRE EN CARTE
    ------------------------------------------------------------------ */
-.pro-section__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.pro-section__stat {
-  padding-block: clamp(1.25rem, 3vw, 2rem);
-  text-align: start;
-}
-.pro-section__stat-value {
-  font-family: var(--font-heading, inherit);
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1;
-  color: hsl(var(--neutral-100));
-}
-.pro-section__stat dt {
-  font-size: 0.75rem;
-  line-height: 1.35;
-  color: hsl(var(--neutral-100) / 0.72);
-}
 /* Le panneau de devis reçoit un cadre de carte (fond + filet + radius). */
-.pro-section__formwrap {
-  border: 1px solid hsl(var(--neutral-100) / 0.16);
-  border-radius: var(--radius-card);
-  background: hsl(var(--neutral-0) / 0.55);
-  padding: clamp(1.25rem, 3vw, 2rem);
-}
-.pro-section__body { align-items: start; }
 
 /* ------------------------------------------------------------------
    14 · CONTACT (warm) — INFOS ET CARTE CÔTE À CÔTE (desktop)
    ------------------------------------------------------------------ */
-.contact-section .contact-map,
 .contact-section iframe {
   border-radius: var(--radius-card);
   overflow: hidden;
@@ -1648,7 +889,6 @@ section.showroom[data-surface="warm"] {
 }
 
 /* Cartes d'intention : le titre reste lisible sur la photo. */
-.arc-advisor .arc-intent__title { color: hsl(var(--neutral-100)); }
 .arc-advisor :is(a, button):focus-visible {
   outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 3px;

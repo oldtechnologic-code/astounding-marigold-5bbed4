@@ -58,13 +58,8 @@ textarea {
   font-family: inherit;
 }
 
-.reservation-widget,
-.reservation-widget__title {
+.reservation-widget {
   font-family: var(--font-sans);
-}
-
-[dir="rtl"] .reservation-widget__title {
-  font-family: var(--font-arabic);
 }
 
 @media (min-width: 768px) {

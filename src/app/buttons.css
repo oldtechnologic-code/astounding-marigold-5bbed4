@@ -40,11 +40,7 @@
    ------------------------------------------------------------------ */
 .btn-primary,
 .btn-secondary,
-.btn-pro,
-.btn-main,
-.btn-satin,
-.btn-ink,
-.btn-luxe {
+.btn-satin {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -79,11 +75,7 @@
    1 · PRIMAIRE — remplissage rouge de marque, texte et icônes blancs.
    ------------------------------------------------------------------ */
 .btn-primary,
-.btn-pro,
-.btn-main,
-.btn-satin,
-.btn-ink,
-.btn-luxe {
+.btn-satin {
   background-color: var(--brand-fill);
   background-image: none;
   border-color: transparent;
@@ -97,7 +89,6 @@
    Hover : noir +8 % clarté. Remplace les boutons contour gris faibles.
    ------------------------------------------------------------------ */
 .btn-secondary,
-.btn-outline,
 .btn-ghost {
   background-color: var(--btn-dark-bg);
   background-image: none;
@@ -108,11 +99,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover,
-  .btn-pro:hover,
-  .btn-main:hover,
-  .btn-satin:hover,
-  .btn-ink:hover,
-  .btn-luxe:hover {
+  .btn-satin:hover {
     background-color: var(--brand-fill-hover);
     background-image: none;
     border-color: transparent;
@@ -122,7 +109,6 @@
   }
 
   .btn-secondary:hover,
-  .btn-outline:hover,
   .btn-ghost:hover {
     background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
     background-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
@@ -134,11 +120,7 @@
 }
 
 .btn-primary:active,
-.btn-pro:active,
-.btn-main:active,
-.btn-satin:active,
-.btn-ink:active,
-.btn-luxe:active {
+.btn-satin:active {
   background-color: var(--brand-fill-active);
   background-image: none;
   border-color: transparent;
@@ -148,7 +130,6 @@
 }
 
 .btn-secondary:active,
-.btn-outline:active,
 .btn-ghost:active {
   background-color: var(--btn-dark-bg);
   border-color: var(--btn-dark-bg);
@@ -192,12 +173,7 @@
    ------------------------------------------------------------------ */
 .btn-primary:focus-visible,
 .btn-secondary:focus-visible,
-.btn-pro:focus-visible,
-.btn-main:focus-visible,
 .btn-satin:focus-visible,
-.btn-ink:focus-visible,
-.btn-luxe:focus-visible,
-.btn-outline:focus-visible,
 .btn-ghost:focus-visible {
   outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
@@ -221,21 +197,11 @@
    ------------------------------------------------------------------ */
 .btn-primary:disabled,
 .btn-secondary:disabled,
-.btn-pro:disabled,
-.btn-main:disabled,
 .btn-satin:disabled,
-.btn-ink:disabled,
-.btn-luxe:disabled,
-.btn-outline:disabled,
 .btn-ghost:disabled,
 .btn-primary[aria-disabled="true"],
 .btn-secondary[aria-disabled="true"],
-.btn-pro[aria-disabled="true"],
-.btn-main[aria-disabled="true"],
 .btn-satin[aria-disabled="true"],
-.btn-ink[aria-disabled="true"],
-.btn-luxe[aria-disabled="true"],
-.btn-outline[aria-disabled="true"],
 .btn-ghost[aria-disabled="true"],
 .btn-primary[data-loading="true"],
 .btn-secondary[data-loading="true"],
@@ -298,13 +264,6 @@
   color: var(--btn-disabled-text);
   opacity: 1;
   cursor: not-allowed;
-}
-.btn-link--on-dark {
-  color: var(--btn-dark-text);
-}
-.btn-link--on-dark:focus-visible {
-  outline: 2px solid var(--brand-ring);
-  outline-offset: 2px;
 }
 
 /* ------------------------------------------------------------------
@@ -387,13 +346,8 @@
 @media (prefers-reduced-motion: reduce) {
   .btn-primary,
   .btn-secondary,
-  .btn-main,
   .btn-satin,
-  .btn-ink,
-  .btn-luxe,
-  .btn-outline,
-  .btn-ghost,
-  .btn-pro {
+  .btn-ghost {
     transition: none !important;
   }
 }

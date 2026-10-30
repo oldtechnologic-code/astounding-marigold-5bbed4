@@ -1,4 +1,666 @@
 /* ============================================================
+   COUCHES HISTORIQUES (refonte → premium → premium-v2)
+   ------------------------------------------------------------
+   Regroupement de trois feuilles autrefois importées à la suite
+   dans src/app/[lang]/layout.tsx. Leur contenu est concaténé dans
+   le même ordre : la cascade est strictement identique.
+   Nouvelles règles : ne pas en ajouter ici (voir docs/DESIGN-SYSTEM.md).
+   ============================================================ */
+
+/* ############################################################
+   Ex-refonte.css — contenu repris tel quel, dans l'ordre de cascade.
+   ############################################################ */
+
+/* ============================================================
+   Ahmed Red Cars — Refonte visuelle moderne (2026)
+   ------------------------------------------------------------
+   Couche de style AU-DESSUS de globals.css. Elle ne touche ni à la
+   logique, ni aux données, ni aux parcours de réservation : elle
+   redéfinit uniquement la matière, les rayons, les ombres, la
+   typographie des titres et les états de survol / focus.
+
+   Principes (ui-ux-pro-max : hiérarchie, contraste, mouvement
+   réduit, cibles tactiles) :
+     · identité inchangée : rouge de marque var(--brand-red) pour l'action, encre
+       pour les bandeaux, or champagne en filet uniquement ;
+     · rayons plus doux : 12 px pour les contrôles, 20 px pour les
+       cartes (au lieu de pilules partout) ;
+     · ombres diffuses et teintées, élévation au survol ;
+     · titres plus serrés et plus lourds (Manrope 800) ;
+     · mouvements courts et désactivés sous prefers-reduced-motion.
+   ============================================================ */
+
+:root {
+  --refonte-radius-control: var(--ds-radius-md);
+  /* Rayon des cartes : la famille du site, une seule valeur (24 px).
+     `--refonte-radius-control` reste propre à cette couche (carrés
+     arrondis des flèches du carrousel — hors famille, volontairement). */
+  --refonte-radius-card: var(--radius-card);
+  --refonte-shadow-soft: 0 1px 2px hsl(var(--scrim-ink-0) / 0.04), 0 8px 24px -12px hsl(var(--scrim-ink-0) / 0.14);
+  --refonte-shadow-lift: 0 2px 4px hsl(var(--scrim-ink-0) / 0.05), 0 24px 48px -20px hsl(var(--scrim-ink-0) / 0.28);
+}
+
+/* ---------- Titres ----------
+   Hiérarchie de graisses ramenée à deux valeurs, les seules chargées :
+   600 pour le H1 (toutes pages), 500 partout ailleurs via
+   `--title-weight` (globals.css). Plus de 700 ni de 800 : la synthèse
+   est désactivée, donc demander une graisse absente ne produirait
+   qu'un rendu aléatoire selon le navigateur.
+   Les H2 de section portent le style unique `.arc-section-title`
+   (globals.css) ; les H3 de section sont plafonnés par leurs règles
+   propres. Aucun forçage de crénage / interlignage ici : les jetons
+   `--title-leading` et `--title-tracking` font foi. */
+h1 {
+  font-weight: var(--title-weight-hero, 600);
+}
+
+/* ---------- Boutons ----------
+   Le RAYON DES BOUTONS DU SYSTÈME vient de buttons.css (`--btn-radius`,
+   pilule) : la règle `border-radius: var(--refonte-radius-control)
+   !important` qui écrasait la pilule est retirée pour `.btn-pro`.
+   Les ALIAS HISTORIQUES (`.btn-satin`, `.btn-luxe` — en-tête flottant,
+   menu mobile, barre d'actions) gardent leur rendu d'origine, volontai-
+   rement hors famille : leur rayon reste local à cette couche. */
+.btn-satin {
+  letter-spacing: -0.005em;
+}
+.btn-satin {
+  border-radius: var(--refonte-radius-control) !important;
+}
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 3px;
+}
+
+/* ---------- Cartes véhicule : surface nette, élévation au survol ---------- */
+.card-vehicle {
+  border-radius: var(--radius-card);
+  border: 1px solid hsl(var(--scrim-ink-0) / 0.06) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+  overflow: hidden;
+}
+.card-vehicle__media {
+  border-radius: 0;
+}
+@media (hover: hover) and (pointer: fine) {
+  .card-vehicle:hover {
+    box-shadow: var(--refonte-shadow-lift) !important;
+    transform: translateY(-4px);
+  }
+}
+.vcard__price {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Mouvement réduit : rien ne flotte, rien ne tourne ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-vehicle:hover,
+  .btn-satin:hover {
+    transform: none !important;
+  }
+}
+
+/* ============================================================
+   HERO — titre plus affirmé, eyebrow en pastille, CTA homogènes.
+   La mécanique (animations, diaporama, parallaxe) n'est pas touchée.
+   ============================================================ */
+
+/* Eyebrow : une pastille verre dépoli au lieu d'une ligne d'ornement. */
+
+/* Titre : plus grand et plus serré sur ordinateur, lecture plus nette. */
+.arc-hero-title {
+  letter-spacing: var(--tracking-display);
+}
+@media (min-width: 1024px) {
+  .arc-hero-title {
+    font-size: var(--text-page-title);
+    line-height: var(--text-page-title--line-height);
+    max-width: 17ch;
+  }
+}
+
+/* ============================================================
+   BARRE DE NAVIGATION — survol doux, état actif lisible, ombre
+   quand la barre devient opaque au défilement.
+   ============================================================ */
+.arc-header nav[aria-label="Navigation principale"] a {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+.arc-header nav[aria-label="Navigation principale"] a:hover {
+  background-color: hsl(var(--neutral-100) / 0.06);
+}
+.arc-header nav[aria-label="Navigation principale"] a[aria-current="page"] {
+  background-color: hsl(var(--neutral-100) / 0.08);
+}
+.arc-header [class*="backdrop-blur-xl"] {
+  box-shadow: 0 12px 32px -20px hsl(var(--neutral-0) / 0.7);
+}
+.arc-header a:focus-visible,
+.arc-header button:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
+}
+
+/* ============================================================
+   SECTIONS D'ACCUEIL — flotte, avantages, processus.
+   ============================================================ */
+
+/* Flotte : flèches du carrousel en carrés arrondis, plus nettes. */
+.fleet-section h2 {
+  letter-spacing: var(--tracking-display);
+}
+
+/* Avantages : grille de tuiles, icône mise en avant, survol élevé. */
+.adv-card {
+  border-radius: var(--refonte-radius-card) !important;
+  border-color: hsl(var(--scrim-ink-0) / 0.07) !important;
+  box-shadow: var(--refonte-shadow-soft) !important;
+  padding: 22px !important;
+}
+@media (min-width: 1024px) {
+  .adv-grid {
+    gap: 20px !important;
+  }
+  .adv-card {
+    min-height: 11rem !important;
+  }
+}
+/* Quatre atouts : une seule rangée sur grand écran, jamais une case
+   orpheline (3 + 1). */
+@media (min-width: 1280px) {
+  .adv-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .adv-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--refonte-shadow-lift) !important;
+  }
+}
+
+/* ============================================================
+   TÉMOIGNAGES, FAQ, CONTACT — finitions de la page d'accueil.
+   ============================================================ */
+
+/* Témoignages : cartes à élévation douce, citation plus aérée. */
+
+/* FAQ : un élément ouvert devient une surface nette, sans bordure dure. */
+details.group {
+  transition: background-color 300ms ease;
+  border-radius: 14px;
+}
+details.group[open] {
+  background-color: var(--color-surface-muted);
+}
+details.group summary {
+  padding-inline: 14px;
+  transition: padding 300ms ease, background-color 300ms ease;
+}
+details.group summary:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+details.group[open] > summary span[class*="rounded-full"] {
+  background-color: var(--color-surface-muted);
+}
+details.group > div {
+  padding-inline: 14px;
+}
+
+/* Bloc contact (fond encre) : cartes et boutons alignés sur le système. */
+.band-dark [class*="rounded-xl"][class*="border-hairline"] {
+  border-radius: var(--radius-card) !important;
+}
+.band-dark [class*="bg-[hsl(var(--green-39))]"] {
+  /* bouton WhatsApp = bouton -> pilule (famille des CTA) */
+  border-radius: var(--radius-pill) !important;
+}
+.band-dark [class*="rounded-xl"][class*="border-hairline-brand"] {
+  box-shadow: 0 24px 48px -28px hsl(var(--neutral-0) / 0.8);
+}
+
+/* ============================================================
+   PIED DE PAGE — même langage que le reste : rayons, filets,
+   liens avec cible tactile et survol clair.
+   ============================================================ */
+footer ul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  border-radius: 8px;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+footer ul a:hover {
+  color: var(--color-ink);
+}
+footer ul a:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+footer h3 {
+  letter-spacing: 0.14em;
+}
+
+/* ============================================================
+   FLOTTE — présentation mobile uniquement.
+   Le carrousel, les destinations des cartes et leurs données restent
+   inchangés : seule la hiérarchie visuelle passe en format compact.
+   ============================================================ */
+
+@media (max-width: 639px) {
+  .fleet-section {
+    background-color: hsl(var(--neutral-100));
+    /* Les 28px !important mobiles sont retirés : le rythme de la flotte
+       passe par `.section-y` (globals.css), resserré localement par
+       fleet-focus.css sous 768px. */
+  }
+
+  .fleet-section h2.arc-section-title {
+    /* Typographie : style H2 unique (.arc-section-title
+       dans globals.css) — plus de forçage local. */
+    margin-top: 0 !important;
+  }
+
+  /* Le bouton de la carte (48 px, plein si le véhicule est disponible,
+     contour sinon) vient de `.vcard__mobile-showroom-cta` + la variante
+     partagée (buttons.css) : ici, la mise en page seulement. */
+}
+
+
+/* ############################################################
+   Ex-premium.css — contenu repris tel quel, dans l'ordre de cascade.
+   ############################################################ */
+
+/* ============================================================
+   Ahmed Red Cars — Couche « Premium » (présentation uniquement)
+   ------------------------------------------------------------
+   Chargée APRÈS globals.css et refonte.css. Elle ne contient que des
+   règles de style : aucune logique, aucune donnée, aucun parcours.
+   Identité conservée : rouge de marque var(--brand-red) (action), encre (bandeaux),
+   or champagne (filets). Compatible FR (LTR) et AR (RTL) : uniquement
+   des propriétés logiques (inline / block) pour les espacements.
+   ============================================================ */
+
+:root {
+  /* DÉGAGEMENT DE LA BARRE FIXE DU BAS (`.mbp`) — une seule définition,
+     réutilisée par le pied de page (footer.css) et par la marge de
+     défilement ci-dessous. Hauteur de la pilule + son retrait + l'inset
+     de sécurité du mobile (encoche / barre gestes). */
+  --mbp-h: 62px;
+  --mbp-offset: 14px;
+  --mbp-clearance: calc(var(--mbp-h) + var(--mbp-offset) + env(safe-area-inset-bottom, 0px));
+  --premium-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --premium-ring: 0 0 0 1px hsl(var(--scrim-ink-0) / 0.06);
+  --premium-shadow-1: 0 1px 2px hsl(var(--scrim-ink-0) / 0.05), 0 10px 28px -16px hsl(var(--scrim-ink-0) / 0.18);
+  --premium-shadow-2: 0 2px 4px hsl(var(--scrim-ink-0) / 0.06), 0 28px 56px -24px hsl(var(--scrim-ink-0) / 0.32);
+  --premium-divider-line: var(--color-border);
+}
+
+/* ---------- Base : rendu typographique plus fin ---------- */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "kern", "liga";
+}
+h1 {
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+/* L'arabe n'a pas de crénage négatif : on neutralise l'espacement serré. */
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3 {
+  letter-spacing: 0;
+}
+::selection {
+  background: hsl(var(--neutral-4) / 0.14);
+}
+
+/* ---------- Focus clavier : visible et homogène ---------- */
+:where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+  /* Aucun rayon imposé : le focus suit la forme du composant. */
+}
+
+/* ---------- Boutons : un principal (or), un secondaire (noir / blanc 24 %) ---------- */
+.btn-satin {
+  min-block-size: 48px;
+  font-weight: 600;
+  transition:
+    background-color 0.2s var(--premium-ease),
+    background-image 0.2s var(--premium-ease),
+    border-color 0.2s var(--premium-ease),
+    color 0.2s var(--premium-ease);
+}
+.btn-satin:active {
+  transform: none;
+}
+
+/* ---------- Cartes véhicule : cadre image fixe (zéro saut de mise en page) ---------- */
+.card-vehicle {
+  transition:
+    transform 0.35s var(--premium-ease),
+    box-shadow 0.35s var(--premium-ease);
+  background: hsl(var(--neutral-100));
+}
+.card-vehicle__media {
+  aspect-ratio: 4 / 3;
+  background: var(--color-surface-muted);
+  contain: layout paint;
+}
+.card-vehicle__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.vcard__name {
+  /* Crénage 0 : les titres n'en portent plus (jeton --title-tracking). */
+  letter-spacing: var(--title-tracking, 0);
+}
+/* Le prix « à partir de » devient le point focal de la carte. */
+.vcard__price {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--color-ink);
+}
+.vcard__from {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: var(--fs-12);
+  color: var(--vcard-muted, var(--text-muted-on-light));
+}
+.vcard__per {
+  color: var(--vcard-muted, var(--text-muted-on-light));
+}
+/* Filet champagne discret sous la zone prix. */
+.vcard__row {
+  position: relative;
+}
+.vcard__row::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: -10px;
+  block-size: 1px;
+  background: var(--premium-divider-line);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Bloc de confiance : lecture plus nette ---------- */
+.trust-row {
+  border-block: 1px solid hsl(var(--scrim-ink-0) / 0.06);
+}
+.trust-row__value {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.trust-row__label {
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Console de réservation : surface premium ---------- */
+.booking-card {
+  border-radius: var(--radius-card);
+  box-shadow: var(--premium-shadow-2);
+  border: 1px solid hsl(var(--scrim-ink-0) / 0.06);
+}
+.booking-card :where(input, select) {
+  border-radius: var(--radius-field);
+  transition:
+    border-color 0.2s var(--premium-ease),
+    box-shadow 0.2s var(--premium-ease);
+}
+.booking-card :where(input, select):focus {
+  border-color: var(--color-ink);
+  box-shadow: 0 0 0 4px hsl(var(--neutral-4) / 0.1);
+}
+
+/* Rythme vertical des sections : UNE SEULE définition, `.section-y`
+   dans globals.css, assise sur `--section-y` (64 / 80 / 96 px).
+   La règle redondante de cette couche (clamp 56-104 px) est retirée. */
+
+/* ---------- Mobile : lisibilité et confort tactile ---------- */
+@media (max-width: 639px) {
+  body {
+    font-size: 16px; /* évite le zoom automatique iOS dans les champs */
+  }
+  :where(input, select, textarea) {
+    font-size: 16px;
+  }
+  /* Le rayon des cartes véhicule n'est plus surchargé ici : la famille
+     du site (--radius-card) vaut à tous les paliers. */
+  /* Dégagement de la pilule flottante : il est désormais porté par
+     footer.css (`body.arc-has-mobile-bar .arcf`), uniquement sur les
+     pages qui affichent la barre. */
+
+  /* Marge de défilement : une ancre (#reservation, #arrivee, #pro…)
+     visitée depuis la pilule ne s'arrête plus SOUS la barre — le
+     navigateur réserve sa hauteur + 1rem en bas de fenêtre. */
+  html:has(body.arc-has-mobile-bar) {
+    scroll-padding-block-end: calc(var(--mbp-clearance) + 1rem);
+  }
+}
+
+/* ---------- Desktop : respiration et hiérarchie ---------- */
+@media (min-width: 1024px) {
+  .card-vehicle:hover {
+    transform: translateY(-6px);
+  }
+  .card-vehicle:hover .card-vehicle__media img {
+    transform: scale(1.035);
+  }
+  .card-vehicle__media img {
+    transition: transform 0.7s var(--premium-ease);
+  }
+}
+
+/* ============================================================
+   BARRE D'ACTIONS MOBILE — PILULE FLOTTANTE, ACCUEIL UNIQUEMENT
+   Appeler · WhatsApp · Réserver (préfixe `mbp`).
+   Même langage visuel que la pilule de la navbar (mobile-nav.css) :
+   tokens `--mnav-*` (fond opaque, tuile zellige, inset 16 px),
+   même liseré dégradé (technique mask-composite, même dégradé) et
+   même ombre que la navbar en état sombre. Vivit SOUS le menu
+   mobile (z-index 40 < voile 44 / carte 45) : le menu ouvert ne
+   passe jamais dessous.
+   ============================================================ */
+.mbp {
+  inset-inline: var(--mnav-inset, 16px);
+  inset-block-end: calc(14px + env(safe-area-inset-bottom, 0px));
+  /* Le pied de page visible chasse la barre : fondu + glissement de
+     250 ms, puis retour symétrique quand il sort de l'écran. */
+  transition: opacity 250ms ease, transform 250ms ease;
+}
+.mbp.mbp--is-hidden {
+  opacity: 0;
+  transform: translateY(calc(100% + 20px));
+  pointer-events: none;
+}
+.mbp__pill {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: stretch;
+  block-size: 62px;
+  border-radius: var(--ds-radius-pill);
+  overflow: hidden;
+  background-color: var(--mnav-bg, hsl(var(--scrim-ink)));
+  box-shadow: 0 12px 32px hsl(var(--neutral-0) / 0.45);
+}
+/* Motif zellige : la classe de la NAVBAR (même tuile `--mnav-zellige`,
+   même masquage) — seule l'opacité est posée ici (la navbar impose la
+   sienne, dans son propre contexte). */
+.mbp__pill .arc-nav__zellige { opacity: 0.05; }
+/* Plus de liseré dégradé rouge ni de halo : la pilule est un aplat
+   sombre franc, détaché par son ombre seule. */
+/* --- Segments Appeler / WhatsApp : icône + libellé, colonne centrée --- */
+.mbp__seg {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  inline-size: 68px;
+  /* Cible tactile : toute la hauteur de la pilule (62 px ≥ 44 px). */
+  min-block-size: 44px;
+  text-decoration: none;
+}
+.mbp__seg--wa { inline-size: 80px; }
+.mbp__seg:active { opacity: 0.75; }
+.mbp__seg-icon { flex: none; color: hsl(var(--neutral-100)); }
+.mbp__seg-label {
+  /* 12 px minimum, jamais en dessous. */
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.1;
+  color: hsl(var(--neutral-100) / 0.9);
+  white-space: nowrap;
+}
+/* Filet vertical entre les deux gestes. */
+.mbp__sep {
+  flex: none;
+  align-self: center;
+  inline-size: 1px;
+  block-size: 30px;
+  background: hsl(var(--neutral-100) / 0.14);
+}
+/* WhatsApp : glyphe officiel (composant existant, jamais redessiné)
+   teinté vert clair + point « en ligne » de 8 px en haut à droite
+   de l'icône (pulsation douce, 2,2 s). */
+.mbp__wa-ico { position: relative; display: grid; place-items: center; }
+.mbp__wa-glyph { inline-size: 22px; block-size: 22px; color: hsl(var(--lime-soft)); }
+.mbp__dot {
+  position: absolute;
+  top: -3px;
+  inset-inline-end: -3px;
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: hsl(var(--lime-soft));
+  animation: mbp-pulse 2.2s ease-out infinite;
+}
+@keyframes mbp-pulse {
+  from { box-shadow: 0 0 0 0 hsl(var(--lime-soft) / 0.6); }
+  to { box-shadow: 0 0 0 6px transparent; }
+}
+/* --- Réserver : tout l'espace restant, en PILULE ROUGE D'ACCENT -------
+   Rouge de marque uni (`--accent-solid`) avec texte et flèche blancs,
+   posé dans la pilule sombre, avec 6 px de retrait vertical pour que les
+   deux formes se lisent séparément.
+   Hauteur du bouton ≈ 50 px, donc au-dessus du plancher tactile 44 px. */
+.mbp__cta {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block: 6px;
+  margin-inline-start: 4px;
+  margin-inline-end: 6px;
+  padding-block: 0;
+  padding-inline: 18px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-solid);
+  background-image: none;
+  box-shadow: none;
+  color: var(--brand-on-fill);
+  text-decoration: none;
+  transition: background-color 0.2s ease, background-image 0.2s ease;
+}
+/* Enfoncé : rouge plus soutenu (jeton d'état actif de la marque). */
+.mbp__cta:active {
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
+  box-shadow: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mbp__cta:hover {
+    background-color: var(--brand-fill-hover);
+    background-image: none;
+    color: var(--brand-on-fill);
+    box-shadow: none;
+  }
+}
+.mbp__cta-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.mbp__cta-price {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--brand-on-fill);
+  max-inline-size: 100%;
+}
+.mbp__cta-label {
+  font-size: var(--fs-16);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.15;
+  color: var(--brand-on-fill);
+}
+.mbp__cta-arrow { flex: none; color: var(--brand-on-fill); }
+/* Focus visible : anneau blanc 2 px sur la coque noire de la barre flottante. */
+.mbp a:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: -2px;
+}
+.mbp .mbp__cta:focus-visible {
+  outline: 2px solid var(--btn-dark-text);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mbp { transition: none; }
+  .mbp__dot { animation: none; }
+}
+
+/* ---------- Mouvement réduit ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-vehicle,
+  .card-vehicle__media img,
+  .btn-satin {
+    transition: none !important;
+  }
+  .card-vehicle:hover,
+  .card-vehicle:hover .card-vehicle__media img {
+    transform: none !important;
+  }
+}
+
+
+/* ############################################################
+   Ex-premium-v2.css — contenu repris tel quel, dans l'ordre de cascade.
+   ############################################################ */
+
+/* ============================================================
    Ahmed Red Cars — Couche « Premium v2 » (présentation uniquement)
    Chargée APRÈS premium.css. Aucune logique, aucune donnée, aucun
    champ modifié. Rouge de marque var(--brand-red) comme couleur principale.
@@ -96,10 +758,6 @@
   }
   .card-vehicle:hover .card-vehicle__media img { transform: scale(1.045); }
 }
-.fleet-showroom-card {
-  border-radius: var(--radius-card);
-  box-shadow: 0 30px 60px -28px hsl(var(--scrim-ink-0) / 0.55);
-}
 
 /* ---------- Réservation : habillage visuel seulement ---------- */
 .booking-card {
@@ -108,13 +766,6 @@
   background: var(--color-background);
   box-shadow: 0 2px 6px hsl(var(--neutral-4) / 0.05), 0 30px 60px -36px hsl(var(--neutral-4) / 0.35);
 }
-.booking-card__header {
-  background: var(--color-ink) !important;
-  color: hsl(var(--neutral-100));
-  border-block-end: 0 !important;
-}
-.booking-card__header * { color: hsl(var(--neutral-100)) !important; }
-.booking-card__header [class*="bg-"][class*="rounded-full"] { background: hsl(var(--green-69)) !important; }
 .booking-card label {
   font-weight: 500;
   letter-spacing: 0.1em;
@@ -174,36 +825,17 @@ footer a:hover { color: var(--color-ink); }
 
 /* ---------- Mouvement réduit ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .card-vehicle, .card-vehicle__media img, .btn-satin, .btn-pro, .btn-luxe,
-  .arc-header__bar nav a::after, .trust-row__item { transition: none !important; }
-  .card-vehicle:hover, .btn-satin:hover, .btn-pro:hover, .btn-luxe:hover { transform: none !important; }
+  .card-vehicle, .card-vehicle__media img, .btn-satin, .arc-header__bar nav a::after, .trust-row__item { transition: none !important; }
+  .card-vehicle:hover, .btn-satin:hover { transform: none !important; }
 }
 
 /* ---------- Hero scène 02 « famille » : voile de lisibilité léger, sans flou ---------- */
-.hero-scrim[data-plate="02"] {
-  opacity: 1 !important;
-  background-image:
-    linear-gradient(180deg, hsl(var(--scrim-navy) / 0.5) 0%, hsl(var(--scrim-navy) / 0.34) 38%, hsl(var(--scrim-navy) / 0.12) 62%, hsl(var(--scrim-navy) / 0.36) 100%) !important;
-}
-@media (min-width: 1024px) {
-  .hero-scrim[data-plate="02"] {
-    background-image:
-      linear-gradient(90deg, hsl(var(--scrim-navy) / 0.66) 0%, hsl(var(--scrim-navy) / 0.46) 34%, hsl(var(--scrim-navy) / 0.12) 58%, transparent 74%),
-      linear-gradient(180deg, hsl(var(--scrim-navy) / 0.34) 0%, transparent 30%, hsl(var(--scrim-navy) / 0.28) 100%) !important;
-  }
-  [dir="rtl"] .hero-scrim[data-plate="02"] {
-    background-image:
-      linear-gradient(270deg, hsl(var(--scrim-navy) / 0.66) 0%, hsl(var(--scrim-navy) / 0.46) 34%, hsl(var(--scrim-navy) / 0.12) 58%, transparent 74%),
-      linear-gradient(180deg, hsl(var(--scrim-navy) / 0.34) 0%, transparent 30%, hsl(var(--scrim-navy) / 0.28) 100%) !important;
-  }
-}
 
 /* ---------- Flotte : en-tête centré (composant `SectionHeading`) ---------- */
 .fleet-section { background: hsl(var(--neutral-100)); }
 /* L'en-tête de piste est rendu par `SectionHeading` (eyebrow encadré de deux
    filets, titre et sous-titre empilés et centrés) : plus aucun alignement
    local ici. Seule l'étiquette garde son affichage en ligne. */
-.fleet-section .fleet-section__eyebrow { display: inline-flex !important; margin: 0; }
 /* « Voir toute la flotte » : sous la progression du carrousel, pleine
    largeur du conteneur. Cette classe ne pose QUE la mise en page — elle est
    partagée avec le CTA homonyme de la section « Vos trajets en famille »
@@ -305,13 +937,8 @@ footer a:hover { color: var(--color-ink); }
    Fondu d'opacité seul (1 s), titre fixe, voile 35 % → 60 %, aucun flou.
    ============================================================ */
 .hero-slider { min-block-size: 70svh; display: flex; flex-direction: column; }
-.hero-slider__media { position: absolute; inset: 0; z-index: 0; }
 .hero-slider__slide { position: absolute; inset: 0; opacity: 0; transition: opacity 1000ms ease; }
 .hero-slider__slide[data-active="true"] { opacity: 1; }
-.hero-slider__overlay {
-  position: absolute; inset: 0; z-index: 10; pointer-events: none;
-  background: linear-gradient(180deg, hsl(var(--neutral-0) / 0.35) 0%, hsl(var(--neutral-0) / 0.6) 100%);
-}
 .hero-slider__content {
   flex: 1;
   padding-block-start: calc(var(--header-h) + 18px);
@@ -328,10 +955,6 @@ footer a:hover { color: var(--color-ink); }
   text-shadow: 0 2px 22px hsl(var(--neutral-0) / 0.5), 0 1px 2px hsl(var(--neutral-0) / 0.35);
 }
 .hero-slider__lower { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
-.hero-slider__sub {
-  margin: 0; max-inline-size: 34ch; font-size: 15px; font-weight: 500; line-height: 1.45;
-  color: hsl(var(--neutral-100) / 0.92); text-shadow: 0 1px 12px hsl(var(--neutral-0) / 0.5);
-}
 .hero-slider__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; }
 .hero-slider__cta {
   /* Variante PRINCIPALE : 48 px, pilule, 16 px / 500, tracking 0,
@@ -362,98 +985,29 @@ footer a:hover { color: var(--color-ink); }
   .hero-slider__title { max-inline-size: 18ch; }
 }
 /* Slide 3 uses its own layered scrims; keep the shared hero overlay off. */
-.hero-slider__overlay { transition: opacity 1000ms ease; }
-.hero-slider[data-coming-soon="true"] .hero-slider__overlay { opacity: 0; }
 .hero-slider__layer { transition: opacity 600ms ease; }
 .hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
 /* Slide 3 only: match the established red-and-ink treatment — texte de
    l'eyebrow en blanc (comme les autres eyebrows sur photo), seul le petit
    trait garde le rouge de signature (traitement standard des Eyebrow). */
-.hero-slider[data-coming-soon="true"] .hero-cs__kicker { color: var(--title-on-dark); }
-.hero-slide--3::before,
-.hero-slide--3::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-}
-.hero-slide--3::before {
-  z-index: 1; mix-blend-mode: screen;
-  background: radial-gradient(70% 45% at 10% 80%, color-mix(in srgb, var(--brand-red) 28%, transparent), transparent 70%);
-}
-.hero-slide--3::after {
-  z-index: 2;
-  background:
-    linear-gradient(180deg, hsl(var(--scrim-ink-0) / 0.7) 0%, transparent 35%),
-    linear-gradient(0deg, hsl(var(--scrim-ink-0) / 0.95) 0%, hsl(var(--scrim-ink-0) / 0.65) 28%, transparent 52%);
-}
-.hero-slide--3 img {
-  object-position: 50% 70%;
-  filter: saturate(0.85) contrast(1.08);
-  opacity: 1;
-}
-.hero-cs__title { margin-block-start: 12px; max-inline-size: none; white-space: normal; }
-.hero-cs__title > span { display: block; }
-.hero-cs__accent { color: var(--title-on-dark); }
 /* Desktop : la bande des voitures (37–57 % de la photo) occupe le centre
    du héros → kicker + titre remontés sous l'en-tête, texte + boutons
    descendus juste au-dessus de la carte de réservation (--overlap 68 px). */
-@media (min-width: 1024px) {
-  .hero-slider__content.hero-cs {
-    padding-block-start: calc(var(--header-h) + 4px);
-    padding-block-end: calc(4.25rem + 16px);
-  }
-}
-.hero-cs__cta {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-block-size: 48px; padding-inline: 24px;
-  border: 1px solid transparent; border-radius: var(--btn-radius, 999px);
-  background-color: var(--brand-fill);
-  background-image: none;
-  color: var(--brand-on-fill);
-  font-size: 14.5px; font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none;
-  transition: background-color 0.2s ease;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-cs__cta:hover {
-    background-color: var(--brand-fill-hover);
-    background-image: none;
-    color: var(--brand-on-fill);
-  }
-}
-.hero-cs__cta:active {
-  background-color: var(--brand-fill-active);
-  background-image: none;
-  color: var(--brand-on-fill);
-}
-.hero-cs__cta:focus-visible { outline: 2px solid var(--brand-ring); outline-offset: 2px; }
 /* Visuel 01 — SUV rouge en studio. Le voile commun (35 → 60 %) est retiré ;
    seul un dégradé léger, hors voiture, porte le texte. Image jamais
    retournée en RTL (la plaque resterait lisible) : seul le dégradé s'inverse.
    Pas de zoom lent : le héros n'en a pas. Aucun filtre, opacité 100 %. */
 /* Mobile : à 56 % 50 % la calandre et le phare droit sortent du cadre
    (photo paysage dans un héros portrait) ; 70 % 50 % les garde entiers. */
-.hero-s1__img { object-position: 70% 50%; opacity: 1; }
 /* < 640 px : variante portrait dédiée (Genesis 9:16 : la voiture occupe
    la bande 43–66 % de la photo ; 55 % la garde hors du titre et du
    bloc prix + boutons, sur petit comme grand téléphone). */
-@media not all and (min-width: 640px) {
-  .hero-s1__img { object-position: 50% 55%; }
-}
-.hero-slider[data-first-slide="true"] .hero-slider__overlay { opacity: 0; }
-.hero-s1__shade {
-  position: absolute; inset: 0; z-index: 10; pointer-events: none; opacity: 0;
-  transition: opacity 1000ms ease;
-  background: linear-gradient(to top, hsl(var(--scrim-ink) / 0.6) 0%, transparent 45%);
-}
-.hero-slider[data-first-slide="true"] .hero-s1__shade { opacity: 1; }
 .hero-slider[data-first-slide="true"] .hero-slider__title { text-shadow: 0 2px 14px hsl(var(--neutral-0) / 0.45); }
 @media (min-width: 1024px) {
-  .hero-s1__img { object-position: 50% 50%; }
-  .hero-s1__shade { background: linear-gradient(to right, hsl(var(--scrim-ink) / 0.55) 0%, transparent 55%); }
-  [dir="rtl"] .hero-s1__shade { background: linear-gradient(to left, hsl(var(--scrim-ink) / 0.55) 0%, transparent 55%); }
   /* Colonne de texte ≈ 46 % de la largeur (titre, sous-titre, boutons). */
   .hero-slider__content:not(.hero-cs) > * { max-inline-size: min(100%, 46vw); }
 }
 /* Le visuel 02 porte déjà le dégradé du hero partagé avec /aeroport. */
-.hero-slider[data-airport-slide="true"] .hero-slider__overlay { opacity: 0; }
 
 .hero-slider__cta.btn-primary,
 .hero-slider__cta.btn-primary--on-dark {
@@ -487,9 +1041,8 @@ footer a:hover { color: var(--color-ink); }
   box-shadow: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-s1__shade { transition: none !important; }
-  .hero-slider__slide, .hero-slider__dot::before { transition: none !important; }
-  .hero-slider__overlay, .hero-slider__layer, .hero-cs__cta { transition: none !important; }
+  .hero-slider__slide { transition: none !important; }
+  .hero-slider__layer { transition: none !important; }
 }
 
 /* ============================================================
@@ -507,22 +1060,9 @@ footer a:hover { color: var(--color-ink); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .booking-card { background: hsl(var(--neutral-100)); }
 }
-.booking-card__header {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
-  padding: 14px 18px;
-  background: var(--color-ink) !important;
-}
-.booking-card__title { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
-.booking-card__live {
-  display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 5px 11px;
-  border-radius: var(--ds-radius-pill); font-size: var(--fs-12); font-weight: 500; line-height: 1;
-  background: hsl(var(--green) / 0.2); border: 1px solid hsl(var(--green-73) / 0.55);
-}
-.booking-card__live-dot { inline-size: 7px; block-size: 7px; border-radius: var(--ds-radius-pill); background: hsl(var(--green-58)); box-shadow: 0 0 0 3px hsl(var(--green-58) / 0.25); }
 .booking-card :where(input, select, textarea) {
   background-color: hsl(var(--neutral-100)) !important; border: 1px solid hsl(var(--grey-83));
 }
-@media (min-width: 640px) { .booking-card__header { padding: 16px 24px; } .booking-card__title { font-size: 16px; } }
 
 /* ------------------------------------------------------------------
    ZELLIGE ROUGE — carte de réservation.
@@ -567,60 +1107,6 @@ footer a:hover { color: var(--color-ink); }
   border: 1px solid var(--bk-frame-inner);
   border-radius: calc(var(--radius-card) - 6px);
   pointer-events: none;
-}
-.booking-card > .booking-card__header {
-  position: relative;
-  isolation: isolate;
-  background: hsl(var(--neutral-4)) !important;
-}
-.booking-card__header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  /* Aplat de couleur : c'est le masque (la tuile) qui dessine l'étoile. */
-  background-color: var(--zl-line);
-  /* La tuile porte 45 % d'opacité : le rapport rend --zl-opacity lisible
-     comme l'opacité FINALE du trait (.45 par défaut → facteur 1). */
-  opacity: calc(var(--zl-opacity) / 0.45);
-  -webkit-mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), hsl(var(--neutral-0)) 90%);
-  mask-image: var(--zl-tile), linear-gradient(90deg, transparent var(--zl-fade-start), hsl(var(--neutral-0)) 90%);
-  -webkit-mask-size: 80px 80px, 100% 100%;
-  mask-size: 80px 80px, 100% 100%;
-  /* Ancre le pavage sur le bord opposé au titre : l'étoile la plus proche
-     de ce bord est toujours entière (jamais rognée par le coin arrondi). */
-  -webkit-mask-position: 100% 50%, 0 0;
-  mask-position: 100% 50%, 0 0;
-  -webkit-mask-repeat: repeat, no-repeat;
-  mask-repeat: repeat, no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-  pointer-events: none;
-}
-.booking-card__title,
-.booking-card__live {
-  /* Jamais de motif derrière du texte : les deux prennent un fond uni. */
-  position: relative;
-  z-index: 1;
-  background-color: hsl(var(--neutral-4));
-}
-.booking-card__live {
-  /* Pastille verte sur aplat d'encre : fond uni, aucun motif dessous. */
-  background: hsl(var(--neutral-4));
-}
-[dir="rtl"] .booking-card__header::before {
-  /* Même géométrie, vue en miroir : fondu vers la droite, pavage ancré à
-     gauche, donc la symétrie est exacte. */
-  -webkit-mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), hsl(var(--neutral-0)) 90%);
-  mask-image: var(--zl-tile), linear-gradient(270deg, transparent var(--zl-fade-start), hsl(var(--neutral-0)) 90%);
-  -webkit-mask-position: 0 50%, 0 0;
-  mask-position: 0 50%, 0 0;
-}
-.booking-card__band {
-  box-sizing: border-box;
-  block-size: 6px;
-  border-block: 1px solid color-mix(in srgb, var(--brand-red) 60%, transparent);
-  background: hsl(var(--neutral-4));
 }
 .booking-card form { background: hsl(var(--neutral-100)); }
 .booking-card label { color: var(--bk-label); }
@@ -708,11 +1194,5 @@ footer a:hover { color: var(--color-ink); }
 .arc-config__groups .arc-option:focus-visible {
   /* Pastille de caractéristique, sur blanc : encre. */
   outline: 2px solid var(--color-ink);
-  outline-offset: 2px;
-}
-
-.sig-cta__btn:focus-visible {
-  /* Bouton posé sur l'affiche photo : blanc, comme sur l'encre. */
-  outline: 2px solid var(--btn-dark-text);
   outline-offset: 2px;
 }

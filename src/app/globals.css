@@ -781,13 +781,10 @@
   [dir="rtl"] textarea,
   [dir="rtl"] label,
   [dir="rtl"] summary,
-  [dir="rtl"] .arc-hero-tracked,
   [dir="rtl"] .arc-eyebrow,
-  [dir="rtl"] .arc-kicker,
   [dir="rtl"] .font-display,
   [dir="rtl"] .font-heading,
   [dir="rtl"] .font-sans,
-  [dir="rtl"] .font-hero,
   [dir="rtl"] [class*="tracking-"] {
     letter-spacing: 0 !important;
   }
@@ -906,15 +903,8 @@
      uniquement les jetons d'encre existants (charcoal → graphite) et le
      bordeaux de la charte en halo. Le dégradé vertical donne à l'anthracite
      sa matière ; les halos rappellent la signature de marque. */
-  .band-pro {
-    background-color: var(--color-graphite);
-    background-image: none;
-  }
 
   /* Filet rouge — signature de marque (une ligne, jamais plus) */
-  .rule-red {
-    background-color: var(--brand-fill);
-  }
 
   /* Filet de marque — bas de l'en-tête UNIQUEMENT. Toujours posé sur
      l'encre (voile du héros ou lame pleine au défilement) : c'est donc
@@ -1130,69 +1120,6 @@
     }
   }
 
-  .icon-medal--night {
-    border-color: color-mix(in srgb, var(--brand-text-on-dark) 30%, transparent);
-    background: var(--color-ink);
-    color: var(--brand-text-on-dark);
-    box-shadow:
-      inset 0 1px 0 hsl(var(--neutral-100) / 0.09),
-      0 3px 10px -4px hsl(var(--neutral-0) / 0.55);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .group:hover .icon-medal--night {
-      border-color: color-mix(in srgb, var(--brand-text-on-dark) 55%, transparent);
-      box-shadow:
-        inset 0 1px 0 hsl(var(--neutral-100) / 0.11),
-        0 8px 18px -8px color-mix(in srgb, var(--brand-text-on-dark) 28%, transparent);
-    }
-  }
-
-  .fleet-cats {
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-  }
-  .fleet-cats::-webkit-scrollbar {
-    display: none;
-  }
-  .fleet-cat__icon {
-    background: var(--color-ink);
-  }
-  .fleet-cat__icon::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: var(--ds-radius-pill);
-    border: 1px solid color-mix(in srgb, var(--brand-fill) 55%, transparent);
-    opacity: 0;
-    animation: arc-pulse-ring 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-  }
-  .fleet-cat:nth-child(2) .fleet-cat__icon::after,
-  li:nth-child(2) .fleet-cat__icon::after {
-    animation-delay: 0.4s;
-  }
-  .fleet-cat:nth-child(3) .fleet-cat__icon::after,
-  li:nth-child(3) .fleet-cat__icon::after {
-    animation-delay: 0.8s;
-  }
-  .fleet-cat:nth-child(4) .fleet-cat__icon::after,
-  li:nth-child(4) .fleet-cat__icon::after {
-    animation-delay: 1.2s;
-  }
-  .fleet-cat:nth-child(5) .fleet-cat__icon::after,
-  li:nth-child(5) .fleet-cat__icon::after {
-    animation-delay: 1.6s;
-  }
-  .fleet-cat:nth-child(6) .fleet-cat__icon::after,
-  li:nth-child(6) .fleet-cat__icon::after {
-    animation-delay: 2s;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .fleet-cat:hover .fleet-cat__icon {
-      background: var(--color-ink);
-      color: hsl(var(--neutral-100));
-    }
-  }
-
   /* ------------------------------------------------------------
      CARTE VÉHICULE — le cœur du site.
      Profondeur douce au repos, élévation franche au survol, et un
@@ -1262,13 +1189,6 @@
   .vehicle-photo {
     transition: opacity 0.5s ease;
   }
-  .card-vehicle--night .card-vehicle__media {
-    background-color: var(--color-graphite);
-  }
-  .card-vehicle--night {
-    border-color: hsl(var(--neutral-100) / 0.08);
-    box-shadow: var(--shadow-card-night);
-  }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover {
       transform: translateY(-7px);
@@ -1276,12 +1196,6 @@
       box-shadow:
         var(--shadow-card-hover),
         0 30px 60px -38px color-mix(in srgb, var(--brand-fill) 22%, transparent);
-    }
-    .card-vehicle--night:hover {
-      border-color: color-mix(in srgb, var(--brand-text-on-dark) 30%, transparent);
-      box-shadow:
-        var(--shadow-card-night-hover),
-        0 30px 60px -38px color-mix(in srgb, var(--brand-fill) 18%, transparent);
     }
   }
   /* Le mouvement de la photo est porté par l'image elle-même : un zoom
@@ -1321,20 +1235,6 @@
   }
   /* Seconde couche d'information : n'occupe l'espace que là où un
      survol existe, et se révèle alors sans provoquer de décalage. */
-  .card-vehicle__reveal {
-    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .card-vehicle__reveal {
-      opacity: 0;
-      transform: translateY(3px);
-    }
-    .card-vehicle:hover .card-vehicle__reveal,
-    .card-vehicle:focus-visible .card-vehicle__reveal {
-      opacity: 1;
-      transform: none;
-    }
-  }
 
   /* ------------------------------------------------------------
      CARTE VÉHICULE « la flotte » — habillage (`.vcard`).
@@ -1505,71 +1405,6 @@
      (élévation d'un pixel, retour tactile) que `btn-satin` : seule
      la matière change. Réservé au CTA « Demander un Devis Pro ».
      ------------------------------------------------------------ */
-  .btn-pro {
-    border: 1px solid transparent;
-    background-image: none;
-    background-color: var(--brand-fill);
-    color: var(--brand-on-fill);
-    box-shadow: none;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn-pro:hover {
-      background-color: var(--brand-fill-hover);
-      background-image: none;
-      border-color: transparent;
-      color: var(--brand-on-fill);
-      box-shadow: none;
-      transform: none;
-    }
-  }
-  .btn-pro:active {
-    background-color: var(--brand-fill-active);
-    background-image: none;
-    color: var(--brand-on-fill);
-    transform: none;
-  }
-
-  .btn-luxe {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    background-image: none;
-    background-color: var(--brand-fill);
-    color: var(--brand-on-fill);
-    box-shadow: none;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
-  }
-  .btn-luxe__sheen {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    display: none;
-    opacity: 0;
-    transform: translateX(-130%);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .btn-luxe:hover {
-      background-color: var(--brand-fill-hover);
-      background-image: none;
-      color: var(--brand-on-fill);
-      box-shadow: none;
-      transform: none;
-    }
-  }
-  .btn-luxe:active {
-    background-color: var(--brand-fill-active);
-    background-image: none;
-    color: var(--brand-on-fill);
-    transform: none;
-  }
 
   /* ------------------------------------------------------------
      SIGNATURE DE MARQUE — « Ahmed Red Cars — La route, c'est nous. »
@@ -1724,101 +1559,13 @@
      globale fige tout sur l'état de repos (ivoire, sans or, sans halo).
      ------------------------------------------------------------ */
   /* Titre blanc uni sur photographie (aucun or ni rouge en texte de titre). */
-  .sig-title {
-    /* Lockup de signature : il garde son crénage propre (--sig-track),
-       ce n'est pas un titre de section. Graisse et interlignage suivent
-       toutefois les jetons de titres. */
-    --sig-track: -0.026em;
-    max-width: 40ch;
-    font-family: var(--font-heading);
-    font-weight: var(--title-weight, 500);
-    font-size: 1.4rem;
-    line-height: var(--title-leading, 1.04);
-    letter-spacing: var(--sig-track);
-    color: var(--title-on-dark);
-    text-shadow: 0 2px 28px hsl(var(--neutral-0) / 0.55);
-    text-wrap: balance;
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  @media (min-width: 640px) {
-    .sig-title {
-      font-size: 1.7rem;
-    }
-  }
-  @media (min-width: 1024px) {
-    .sig-title {
-      font-size: 1.95rem;
-    }
-  }
   /* Arabe : l'interlettre casse les lettres liées. */
-  [dir="rtl"] .sig-title {
-    --sig-track: 0em;
-    letter-spacing: 0 !important;
-  }
-  .sig-title[data-visible="true"] {
-    animation: sig-title-rise 0.9s var(--ds-ease-expo) both;
-  }
-
-  .sig-cta {
-    position: relative;
-    display: inline-flex;
-    border-radius: var(--ds-radius-pill);
-  }
   /* Halo d'or : éteint au repos, il s'allume sous le curseur. */
-  .sig-cta::before {
-    content: "";
-    position: absolute;
-    inset: -14px;
-    border-radius: inherit;
-    pointer-events: none;
-    opacity: 0;
-    background: none;
-    transition: opacity 0.4s ease;
-  }
   /* Anneau d'appel : il naît sur le contour du bouton, s'élargit et
      s'éteint — la respiration du point d'état, à l'échelle d'un CTA. */
-  .sig-cta::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    border: 1px solid color-mix(in srgb, var(--brand-text-on-dark) 85%, transparent);
-    pointer-events: none;
-    opacity: 0;
-    animation: sig-cta-ring 5.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-  }
-  .sig-cta__btn {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-  }
-  .sig-cta__sheen {
-    position: absolute;
-    inset: 0;
-    /* Sous le texte, au-dessus du satin bordeaux du bouton. */
-    z-index: -1;
-    pointer-events: none;
-    display: none;
-    transform: translateX(-130%);
-    animation: sig-cta-sheen 6.4s cubic-bezier(0.35, 0, 0.15, 1) 2.4s infinite;
-  }
-  [dir="rtl"] .sig-cta__sheen {
-    animation-direction: reverse;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .sig-cta:hover::before {
-      opacity: 1;
-    }
-  }
   /* Le clavier n'a pas de survol : le focus prend l'or, seul cerclage
      assez contrasté sur l'encre de l'affiche (le rouge de la règle
      globale s'y perdrait). */
-  .sig-cta__btn:focus-visible {
-    /* Bouton posé sur l'affiche (surface sombre) : anneau blanc 2 px / 2 px. */
-    outline: 2px solid var(--btn-dark-text);
-    outline-offset: 2px;
-  }
 
   /* ------------------------------------------------------------
      EN-TÊTE — hauteur de LAME (visuelle) ≠ hauteur de RÉSERVE
@@ -1917,83 +1664,14 @@
          (gauche en LTR, droite en RTL — la photo y est miroitée), plus
          un dégradé vertical léger pour l'en-tête et l'assise basse.
      Le véhicule et la kasbah gardent leur lumière dorée. */
-  .hero-scrim {
-    /* Le voile suit le visuel actif, au même rythme que le fondu : le
-       visuel 02 est déjà très sombre, il n'a pas besoin d'être voilé. */
-    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
-  }
   /* Scène 02 (studio noir) : le voile se retire presque entièrement —
      la photographie est DÉJÀ sombre, la voiler deux fois la salirait.
      Sur téléphone, le cadrage portrait fait passer le texte sur l'aile
      rouge (la seule zone claire du visuel) : on garde donc assez de
      voile pour que le blanc reste lisible. Sur grand écran, la colonne
      de lecture tombe sur le noir pur du studio : presque rien. */
-  .hero-scrim[data-plate="02"] {
-    opacity: 0.8;
-  }
-  @media (min-width: 1024px) {
-    .hero-scrim[data-plate="02"] {
-      opacity: 0.45;
-    }
-  }
-  .hero-scrim {
-    background-image: linear-gradient(
-      180deg,
-      hsl(var(--scrim-warm) / 0.58) 0%,
-      hsl(var(--scrim-warm) / 0.44) 30%,
-      hsl(var(--scrim-warm) / 0.34) 54%,
-      hsl(var(--scrim-warm) / 0.22) 76%,
-      hsl(var(--scrim-warm) / 0.42) 100%
-    );
-  }
-  @media (min-width: 1024px) {
-    .hero-scrim {
-      background-image:
-        linear-gradient(
-          90deg,
-          hsl(var(--scrim-warm) / 0.68) 0%,
-          hsl(var(--scrim-warm) / 0.5) 32%,
-          hsl(var(--scrim-warm) / 0.16) 56%,
-          transparent 72%
-        ),
-        linear-gradient(
-          180deg,
-          hsl(var(--scrim-warm) / 0.42) 0%,
-          hsl(var(--scrim-warm) / 0.08) 32%,
-          transparent 58%,
-          hsl(var(--scrim-warm) / 0.26) 100%
-        );
-    }
-    /* RTL : la photographie est miroitée (véhicule à gauche), la colonne
-       de lecture passe à droite — le voile latéral suit. */
-    [dir="rtl"] .hero-scrim {
-      background-image:
-        linear-gradient(
-          270deg,
-          hsl(var(--scrim-warm) / 0.68) 0%,
-          hsl(var(--scrim-warm) / 0.5) 32%,
-          hsl(var(--scrim-warm) / 0.16) 56%,
-          transparent 72%
-        ),
-        linear-gradient(
-          180deg,
-          hsl(var(--scrim-warm) / 0.42) 0%,
-          hsl(var(--scrim-warm) / 0.08) 32%,
-          transparent 58%,
-          hsl(var(--scrim-warm) / 0.26) 100%
-        );
-    }
-  }
   /* Vignette : elle ferme les coins, jamais le centre — et surtout pas la
      bande basse où vit le véhicule (0,28 seulement dans l'angle). */
-  .hero-vignette {
-    background-image: radial-gradient(
-      122% 96% at 50% 42%,
-      transparent 42%,
-      hsl(var(--scrim-ink-0) / 0.1) 68%,
-      hsl(var(--scrim-ink-0) / 0.3) 100%
-    );
-  }
   /* L'ancien contre-jour radial (`.hero-backlight`) a été retiré : le
      voile directionnel assume seul le contraste du bloc de lecture, la
      photographie respire au centre. */
@@ -2053,10 +1731,6 @@
   /* En-tête de carte : légèrement plus sombre que le corps, mais
      jamais un bloc noir ou contrasté — juste une nuance, dans la
      même famille chaude que le fond de la carte. */
-  .booking-card__header {
-    background: hsl(var(--beige-95) / 0.72);
-    border-bottom: 1px solid hsl(var(--beige-87) / 0.7);
-  }
   /* ------------------------------------------------------------
      ACCORDÉON (FAQ) — la réponse se DÉPLOIE au lieu de sauter.
      `grid-template-rows: 0fr → 1fr` anime une hauteur intrinsèque
@@ -2090,50 +1764,6 @@
      Le survol ne change pas la teinte de l'insigne : il le soulève
      d'un pixel et ravive l'or.
      ------------------------------------------------------------ */
-  .arc-badge-status {
-    background: hsl(var(--neutral-4) / 0.58);
-    border: 1px solid hsl(var(--neutral-100) / 0.12);
-    box-shadow:
-      inset 0 1px 0 hsl(var(--neutral-100) / 0.16),
-      inset 0 0 0 1px color-mix(in srgb, var(--brand-text-on-dark) 10%, transparent),
-      0 1px 2px hsl(var(--neutral-0) / 0.28),
-      0 8px 20px -12px hsl(var(--neutral-0) / 0.62);
-    backdrop-filter: blur(12px) saturate(1.05);
-    -webkit-backdrop-filter: blur(12px) saturate(1.05);
-    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-  .arc-badge-status--accent {
-    background: hsl(var(--neutral-4) / 0.72);
-    border-color: color-mix(in srgb, var(--brand-text-on-dark) 36%, transparent);
-    box-shadow:
-      inset 0 1px 0 hsl(var(--neutral-100) / 0.2),
-      0 1px 2px hsl(var(--neutral-0) / 0.3),
-      0 8px 20px -12px hsl(var(--neutral-0) / 0.6);
-    color: var(--brand-text-on-dark);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .card-vehicle:hover .arc-badge-status {
-      border-color: color-mix(in srgb, var(--brand-text-on-dark) 48%, transparent);
-      box-shadow:
-        inset 0 1px 0 hsl(var(--neutral-100) / 0.18),
-        inset 0 0 0 1px color-mix(in srgb, var(--brand-fill) 22%, transparent),
-        0 2px 4px hsl(var(--neutral-0) / 0.3),
-        0 12px 26px -12px hsl(var(--neutral-0) / 0.7);
-      transform: translateY(-1px);
-    }
-  }
-  .arc-badge-status__dot {
-    position: relative;
-  }
-  .arc-badge-status__dot::after {
-    content: "";
-    position: absolute;
-    inset: -3px;
-    border-radius: var(--ds-radius-pill);
-    border: 1px solid currentColor;
-    opacity: 0;
-    animation: arc-pulse-ring 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
-  }
 
   /* ------------------------------------------------------------
      ÉCHELLE TYPOGRAPHIQUE DES SECTIONS
@@ -2180,20 +1810,6 @@
      2,2 rem, parce que ces deux titres ne vivent qu'en dessous de
      640 px (`sm:hidden`) où ils occupent seuls leur écran. Fond
      blanc, encre franche : le titre EST la décoration. */
-  .arc-title-jumbo {
-    font-family: var(--font-heading);
-    font-weight: var(--title-weight);
-    font-size: 2.45rem; /* 39,2 px — mobile */
-    line-height: var(--title-leading);
-    letter-spacing: var(--title-tracking);
-    text-wrap: balance;
-    color: var(--color-foreground);
-  }
-  @media (min-width: 480px) {
-    .arc-title-jumbo {
-      font-size: 2.85rem;
-    }
-  }
   /* Titre à l'intérieur d'un bloc (carte, ligne de service) : un cran
      plus bas encore, sans capitale forcée. Le demi-pixel d'interlettre
      négative supplémentaire suffit à faire « tenir » le mot. */
@@ -2210,16 +1826,6 @@
   }
   /* Chapeau de section : la phrase qui suit un titre et empêche la zone
      de paraître vide. Interlettre neutre, mesure bornée à 36ch centrée. */
-  .arc-lede {
-    font-size: var(--fs-16);
-    line-height: 1.5;
-    letter-spacing: -0.005em;
-    color: var(--color-foreground-soft);
-    max-width: 36ch;
-    margin-inline: auto;
-    text-align: center;
-    text-wrap: balance;
-  }
 
   /* En-tête de section unifié (composant unique `SectionHeading`) :
      eyebrow encadré de deux filets rouge-or (écart 12 px), titre condensé
@@ -2375,38 +1981,6 @@
   }
 
   /* Lien clair sur fond d'encre */
-  .link-night {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    font-weight: 500;
-    color: var(--color-on-night);
-    transition: color 0.25s ease;
-  }
-  .link-night::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -3px;
-    height: 1.5px;
-    width: 100%;
-    background-color: var(--brand-text-on-dark);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 0.32s var(--ease-soft);
-  }
-  [dir="rtl"] .link-night::after {
-    transform-origin: right center;
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .link-night:hover {
-      color: var(--brand-text-on-dark);
-    }
-  }
-  .link-night:hover::after {
-    transform: scaleX(1);
-  }
 
   /* Skeleton de chargement */
   .skeleton {
@@ -2422,17 +1996,8 @@
     transform: translateX(-100%);
     animation: arc-shimmer 1.4s ease-in-out infinite;
   }
-  .skeleton-night {
-    background-color: hsl(var(--neutral-100) / 0.06);
-  }
-  .skeleton-night::after {
-    background: linear-gradient(90deg, transparent, hsl(var(--neutral-100) / 0.08), transparent);
-  }
 
   /* Apparition douce (menus mobiles, panneaux) */
-  .fade-up {
-    animation: arc-fade-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
 
   /* ------------------------------------------------------------
      APPARITIONS AU DÉFILEMENT — jouées une seule fois, jamais
@@ -2616,18 +2181,10 @@
      HERO — révélations discrètes, jouées une seule fois au
      chargement. Le décalage est porté par --d (inline).
      ------------------------------------------------------------ */
-  .hero-rise {
-    animation: arc-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    animation-delay: var(--d, 0ms);
-  }
 
   /* Le CTA entre en DERNIER, et d'un geste à lui : le même fondu
      montant, plus quatre pour cent d'échelle qui se referment. Aucun
      rebond, aucun dépassement — un bouton qui se pose, pas qui saute. */
-  .hero-rise--cta {
-    animation-name: hero-cta-rise;
-    animation-duration: 0.9s;
-  }
 
   /* Titre cinématographique : l'apparition ne se contente pas d'un
      déplacement — la lettre se POSE (l'interlettre se resserre sur sa
@@ -2675,15 +2232,6 @@
      se marchent jamais dessus.
      Le fond opaque reste peint ici : jamais de trou blanc sous la photo.
      ------------------------------------------------------------ */
-  .hero-media {
-    position: absolute;
-    inset: 0;
-    transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
-      scale(1.1);
-    transform-origin: center 55%;
-    will-change: transform;
-    background-color: hsl(var(--ink-warm-2));
-  }
 
   /* ------------------------------------------------------------
      DOUBLE FOND — deux plaques superposées, une seule visible.
@@ -2696,46 +2244,15 @@
      fond reste une photo — jamais un aplat brun. WebP d'abord, JPEG
      en repli pour les moteurs qui ne connaissent pas `image-set()`.
      ------------------------------------------------------------ */
-  .hero-plate {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    background-size: cover;
-    background-position: center 78%;
-    background-repeat: no-repeat;
-    /* La DURÉE DU FONDU vient du JS (`HERO_FADE_MS`, hero-slides.tsx),
-       posée sur le héros en variable CSS : une seule valeur pour la
-       photographie, le voile et le texte — ils ne peuvent pas se
-       désaccorder. Le repli 1400 ms couvre le rendu serveur. */
-    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: opacity;
-  }
-  .hero-plate[data-active="true"] {
-    opacity: 1;
-  }
   /* ENTRÉE — étape 1 de la séquence d'ouverture : la photographie se
      révèle (0,85 s) pendant que le cadre se dépose. Elle démarre à 0,45
      d'opacité, jamais à zéro : le premier écran n'est jamais vide, et
      la mesure du LCP n'est pas repoussée. */
-  .hero-plate--01[data-active="true"] {
-    animation: hero-plate-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  }
   /* La seconde plaque n'a de photographie QUE lorsqu'elle est montée
      (après le chargement de la page) : elle ne dispute jamais la bande
      passante au premier écran. */
-  .hero-plate--01[data-mounted="true"] {
-    background-image: url("/hero-bg-01-mobile.jpg");
-    background-image: image-set(url("/hero-bg-01-mobile.webp") type("image/webp"), url("/hero-bg-01-mobile.jpg") type("image/jpeg"));
-  }
   /* Le visuel 02 est composé pour être vu entier : pas d'ancrage bas,
      son cadrage est déjà fait dans le fichier. */
-  .hero-plate--02 {
-    background-position: center center;
-  }
-  .hero-plate--02[data-mounted="true"] {
-    background-image: url("/hero-bg-02-mobile.jpg");
-    background-image: image-set(url("/hero-bg-02-mobile.webp") type("image/webp"), url("/hero-bg-02-mobile.jpg") type("image/jpeg"));
-  }
 
   /* ------------------------------------------------------------
      CADRAGE TÉLÉPHONE — composé, jamais « centré par défaut ».
@@ -2750,57 +2267,17 @@
        · le véhicule et la côte tiennent la bande basse,
        · rien n'est étiré : seul le point de fuite du recadrage change.
      ------------------------------------------------------------ */
-  @media (max-width: 639px) {
-    .hero-media {
-      transform-origin: center 78%;
-    }
-  }
-  @media (min-width: 1024px) {
-    .hero-plate {
-      background-position: center 72%;
-    }
-    .hero-plate--01[data-mounted="true"] {
-      background-image: url("/hero-bg-01-wide.jpg");
-      background-image: image-set(url("/hero-bg-01-wide.webp") type("image/webp"), url("/hero-bg-01-wide.jpg") type("image/jpeg"));
-    }
-    .hero-plate--02 {
-      background-position: center center;
-    }
-    .hero-plate--02[data-mounted="true"] {
-      background-image: url("/hero-bg-02-wide.jpg");
-      background-image: image-set(url("/hero-bg-02-wide.webp") type("image/webp"), url("/hero-bg-02-wide.jpg") type("image/jpeg"));
-    }
-    /* RTL : miroir horizontal de la photographie — le véhicule passe à
-       gauche, la réserve de ciel à droite, sous la colonne de lecture
-       arabe. Même translation de parallaxe, même échelle : seul
-       `scaleX(-1)` s'ajoute, la photo ne contient aucun texte. */
-    [dir="rtl"] .hero-media {
-      transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
-        scale(1.1) scaleX(-1);
-    }
-  }
   /* Pose initiale de la photographie : elle se « dépose » très
      légèrement à l'ouverture, puis une respiration de 32 s prend le
      relais — c'est elle qui empêche le premier écran d'être une image
      fixe posée là (Ken Burns : 3 % d'échelle, jamais plus). Le
      défilement reste prioritaire : il s'applique au conteneur, la
      respiration au cadre, les deux ne se rencontrent jamais. */
-  .hero-media__frame {
-    animation:
-      arc-settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-      arc-breathe 60s ease-in-out 2.4s infinite alternate;
-  }
   /* La seconde plaque n'a pas de pose d'ouverture : elle arrive déjà
      posée, en fondu — un « settle » rejoué serait un mouvement de
      transition, exactement ce qu'on refuse. */
-  .hero-plate--02 .hero-media__frame {
-    animation: arc-breathe 60s ease-in-out infinite alternate;
-  }
   /* On n'anime jamais dans le vide : onglet masqué ou hero sorti de
      l'écran, la respiration se met en pause (et reprend où elle était). */
-  .hero-media[data-paused] .hero-media__frame {
-    animation-play-state: paused;
-  }
 
   /* ------------------------------------------------------------
      CONTENU DU HERO — il ne subit QUE deux micro-gestes, et ils sont
@@ -2812,14 +2289,6 @@
          retient 10 px — la lecture n'est jamais gênée, et le raccord
          avec la carte de réservation reste net.
      ------------------------------------------------------------ */
-  .hero-content {
-    transform: translate3d(
-      calc(var(--hero-mx, 0px) * -0.3),
-      calc(var(--hero-my, 0px) * -0.3 - var(--hero-progress, 0) * 10px),
-      0
-    );
-    opacity: calc(1 - var(--hero-progress, 0) * 0.3);
-  }
 
   /* ------------------------------------------------------------
      TEXTE DES SCÈNES — chaque photographie a SES informations, et
@@ -2839,44 +2308,10 @@
      l'arbre d'accessibilité : un lecteur d'écran n'entend jamais les
      deux textes à la fois.
      ------------------------------------------------------------ */
-  .hero-copy {
-    display: grid;
-    /* Une seule cellule : toutes les scènes s'y superposent. */
-    grid-template-areas: "scene";
-  }
-  .hero-copy__layer {
-    grid-area: scene;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    opacity: 0;
-    visibility: hidden;
-    transform: translate3d(0, 12px, 0);
-    transition:
-      opacity 520ms cubic-bezier(0.4, 0, 0.2, 1),
-      transform 760ms var(--ds-ease-expo),
-      visibility 0s linear 520ms;
-    will-change: opacity, transform;
-  }
-  .hero-copy__layer[data-active="true"] {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition-delay: var(--enter, 380ms), var(--enter, 380ms), 0s;
-  }
-  @media (min-width: 1024px) {
-    .hero-copy__layer {
-      align-items: flex-start;
-    }
-  }
   /* La scène qui n'est pas au premier écran arrive DÉJÀ POSÉE : elle
      ne rejoue pas l'ouverture du héros (montée du titre, interlettre
      qui se resserre), sinon le changement de scène redeviendrait une
      animation d'entrée. Seul le fondu la porte. */
-  .hero-copy__layer[data-entrance="false"] .hero-rise,
-  .hero-copy__layer[data-entrance="false"] .arc-title-rise {
-    animation: none;
-  }
 
   /* ------------------------------------------------------------
      INDICATEUR DE VISUEL — deux repères, pas un carrousel.
@@ -2884,75 +2319,8 @@
      charte n'y tient qu'un filet de 2 px qui progresse pendant la
      durée d'affichage : c'est le seul rouge animé du premier écran.
      ------------------------------------------------------------ */
-  .hero-dots__count {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    color: hsl(var(--neutral-100) / 0.6);
-    text-shadow: 0 1px 10px hsl(var(--neutral-0) / 0.45);
-  }
-  .hero-dots__sep {
-    padding-inline: 2px;
-    color: hsl(var(--neutral-100) / 0.35);
-  }
-  .hero-dot {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    /* Cible tactile confortable : 28 px de zone pour 2 px de trait. */
-    height: 28px;
-    padding: 0;
-    border: 0;
-    background: none;
-    cursor: pointer;
-  }
-  .hero-dot__track {
-    position: relative;
-    display: block;
-    width: 14px;
-    height: 2px;
-    overflow: hidden;
-    border-radius: var(--ds-radius-pill);
-    background: hsl(var(--neutral-100) / 0.3);
-    box-shadow: 0 1px 6px hsl(var(--neutral-0) / 0.3);
-    transition:
-      width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
-      background-color 320ms ease;
-  }
-  .hero-dot[data-active="true"] .hero-dot__track {
-    width: 34px;
-    background: hsl(var(--neutral-100) / 0.22);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .hero-dot:hover .hero-dot__track {
-      background: hsl(var(--neutral-100) / 0.55);
-    }
-  }
-  .hero-dot:focus-visible {
-    outline: 2px solid hsl(var(--neutral-100) / 0.85);
-    outline-offset: 3px;
-    border-radius: var(--ds-radius-pill);
-  }
   /* Le filet rouge : il avance pendant la durée d'affichage, et il se
      met en pause avec la rotation (onglet masqué, hero hors écran). */
-  .hero-dot__fill {
-    position: absolute;
-    inset: 0;
-    transform: scaleX(0);
-    transform-origin: left center;
-    border-radius: var(--ds-radius-pill);
-    background: var(--brand-fill);
-  }
-  [dir="rtl"] .hero-dot__fill {
-    transform-origin: right center;
-  }
-  .hero-dot__fill[data-running="true"] {
-    animation: hero-dot-fill linear forwards;
-  }
-  .hero-media[data-paused] ~ .hero-dots .hero-dot__fill,
-  .hero-dot__fill[data-running="false"] {
-    animation-play-state: paused;
-  }
 
   /* ------------------------------------------------------------
      TRANSITIONS D'ÉTAPE (formulaire de réservation) — le contenu de
@@ -3218,9 +2586,6 @@
       font-size: 3.9rem;
       line-height: 1.18;
     }
-    [dir="rtl"] .arc-hero-frame {
-      transform: scaleX(-1);
-    }
   }
   @media (min-width: 1280px) {
     [dir="rtl"] .arc-hero-title {
@@ -3236,19 +2601,6 @@
   }
 
   /* 2. Titres H2 de section */
-  [dir="rtl"] .arc-title-jumbo {
-    font-family: var(--font-arabic);
-    font-weight: 500;
-    font-size: 2.35rem;
-    line-height: 1.28;
-    letter-spacing: 0 !important;
-    text-wrap: balance;
-  }
-  @media (min-width: 480px) {
-    [dir="rtl"] .arc-title-jumbo {
-      font-size: 2.7rem;
-    }
-  }
   /* 2 bis. Titres H2 de section en RTL (Tajawal via --font-hero). */
   [dir="rtl"] .arc-section-title {
     font-weight: 700;
@@ -3265,18 +2617,9 @@
   }
 
   /* 4. Chapeaux et textes d'introduction de section */
-  [dir="rtl"] .arc-lede {
-    font-size: var(--fs-16);
-    line-height: 1.5;
-    font-weight: 400;
-    letter-spacing: 0 !important;
-    max-width: 58ch;
-  }
 
   /* 5. Eyebrows, kickers et petits repères */
-  [dir="rtl"] .arc-eyebrow,
-  [dir="rtl"] .arc-kicker,
-  [dir="rtl"] .arc-hero-tracked {
+  [dir="rtl"] .arc-eyebrow {
     font-family: var(--font-arabic);
     font-size: 0.8125rem; /* 13px */
     font-weight: 500;
@@ -3286,26 +2629,6 @@
   }
 
   /* 6. Affiche Signature */
-  [dir="rtl"] .sig-title {
-    --sig-track: 0em;
-    font-family: var(--font-arabic);
-    font-weight: 500;
-    font-size: 1.55rem;
-    line-height: 1.35;
-    letter-spacing: 0 !important;
-  }
-  @media (min-width: 640px) {
-    [dir="rtl"] .sig-title {
-      font-size: 1.85rem;
-      line-height: 1.32;
-    }
-  }
-  @media (min-width: 1024px) {
-    [dir="rtl"] .sig-title {
-      font-size: 2.15rem;
-      line-height: 1.3;
-    }
-  }
 
   /* 7. Cartes de véhicules (.vcard) */
   [dir="rtl"] .vcard__name {
@@ -3341,7 +2664,6 @@
 
   /* 8. Boutons & Actions interactives */
   [dir="rtl"] .btn-satin,
-  [dir="rtl"] .btn-luxe,
   [dir="rtl"] button {
     font-family: var(--font-arabic);
     letter-spacing: 0 !important;
@@ -3397,10 +2719,6 @@
     line-height: 1.35;
     font-weight: 500;
     letter-spacing: 0 !important;
-  }
-  [dir="rtl"] .arc-config__lede {
-    font-size: 14px;
-    line-height: 1.7;
   }
   [dir="rtl"] .arc-group__label {
     font-size: 12px;
@@ -3458,13 +2776,6 @@
   }
 
   /* 12. Badges, Pastilles, Accordéons, Steppers, Footer */
-  [dir="rtl"] .arc-badge-status {
-    font-size: var(--fs-12);
-    line-height: 1.35;
-    font-weight: 500;
-    letter-spacing: 0 !important;
-    text-transform: none;
-  }
   [dir="rtl"] details summary {
     font-family: var(--font-arabic);
     line-height: 1.45;
@@ -3480,38 +2791,15 @@
     line-height: 1.75;
   }
 
-  .hide-scrollbar::-webkit-scrollbar {
-    display: none;
-  }
-  .hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
-  }
-
   /* Rail horizontal « showroom » (mobile) — défilement par
      aimantation, débord préservé pour aligner le premier cadre
      sur la gouttière de la page. */
-  .snap-rail {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-behavior: smooth;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-x: contain;
-  }
-  .snap-rail > * {
-    scroll-snap-align: start;
-  }
 
   /* Miroir des icônes directionnelles en RTL — UNIQUEMENT en RTL :
      sans ce garde-fou, toutes les flèches « suivant » (ArrowRight)
      s'affichaient inversées (←) dans les parcours français LTR. */
   [dir="rtl"] .rtl-flip {
     transform: scaleX(-1);
-  }
-
-  .pb-safe {
-    padding-bottom: calc(var(--spacing) * 4 + var(--safe-b));
   }
   .pt-safe {
     padding-top: env(safe-area-inset-top, 0px);
@@ -3547,9 +2835,6 @@
   .section-y--top {
     padding-top: var(--section-y);
   }
-  .section-y--bottom {
-    padding-bottom: var(--section-y);
-  }
   /* Écart entre le chapeau d'une section et son contenu. */
   .section-gap {
     margin-top: var(--block-gap);
@@ -3561,18 +2846,6 @@
   }
 
   /* Filet supérieur rouge — signature de marque, une seule ligne. */
-  .rule-top {
-    position: relative;
-  }
-  .rule-top::before {
-    content: "";
-    position: absolute;
-    inset-inline: 0;
-    top: 0;
-    height: 2px;
-    background-color: var(--color-ink);
-    opacity: 0.9;
-  }
 
   .text-balance {
     text-wrap: balance;
@@ -3858,8 +3131,7 @@
    le texte reste intégralement lisible. */
 @media (scripting: none) {
   .reveal,
-  .reveal--card,
-  .sig-title {
+  .reveal--card {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -3875,54 +3147,23 @@
     scroll-behavior: auto !important;
   }
   .reveal,
-  .reveal--card,
-  .sig-title {
+  .reveal--card {
     opacity: 1 !important;
     transform: none !important;
   }
   /* Le liseré champagne reste : c'est une information de survol, pas
      un mouvement. Seule la parade d'onde du point est arrêtée. */
-  .arc-badge-status__dot::after {
-    animation: none !important;
-  }
   /* L'anneau d'appel et le balayage du bouton s'arrêtent sur leur état
      de repos — invisibles, jamais figés au milieu d'une onde. */
-  .sig-cta::after,
-  .sig-cta__sheen {
-    animation: none !important;
-  }
   /* HERO — mouvement réduit : la photographie ne respire plus (aucun
      Ken Burns), le fond ne se déplace plus, le contenu reste posé et
      parfaitement lisible. La rotation automatique, elle, n'est même
      pas démarrée (hero-backdrop.tsx). Le visuel reste changeable à la
      main par l'indicateur : la fonctionnalité est préservée, seul le
      mouvement disparaît. */
-  .hero-media__frame,
-  .hero-plate--01[data-active="true"],
-  .hero-dot__fill {
-    animation: none !important;
-  }
-  .hero-media,
-  [dir="rtl"] .hero-media {
-    transform: scale(1.1) !important;
-  }
-  [dir="rtl"] .hero-media {
-    transform: scale(1.1) scaleX(-1) !important;
-  }
-  .hero-content {
-    transform: none !important;
-    opacity: 1 !important;
-  }
   /* Les scènes de texte se croisent quand même (l'indicateur reste
      utilisable à la main), mais sans glissement et en un fondu court :
      l'information change, le mouvement disparaît. */
-  .hero-copy__layer {
-    transform: none !important;
-    transition: opacity 240ms linear, visibility 0s linear 240ms;
-  }
-  .hero-copy__layer[data-active="true"] {
-    transition: opacity 240ms linear, visibility 0s linear 0s;
-  }
 }
 
 @layer components {
@@ -3955,18 +3196,6 @@
 /* --- 1 · LE CHAPITRE ---------------------------------------
    Le titre ouvre le récit ; il reste volontairement PLUS BAS que le
    titre du configurateur, qui est le vrai sujet de la section. */
-.arc-advisor__head {
-  display: grid;
-  gap: 0.85rem;
-}
-.arc-advisor__intro-block,
-.arc-advisor__aside {
-  min-width: 0;
-}
-.arc-advisor__head {
-  display: block;
-  text-align: center;
-}
 .arc-advisor__title-accent {
   color: var(--title-on-light);
 }
@@ -4248,33 +3477,6 @@
    Même matière que les badges de la page flotte (`.fleet-card__status`) :
    pilule blanche à 85 % légèrement floutée, point coloré, libellé
    traduit (« En location » orange, « En maintenance » gris sobre). */
-.arc-intent__status {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 9px;
-  border-radius: var(--ds-radius-pill);
-  background: hsl(var(--neutral-100) / 0.85);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  color: hsl(var(--grey-warm-11));
-  font-size: 0.6875rem; /* 11 px — comme les badges de la flotte */
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.01em;
-}
-.arc-intent__status-dot {
-  flex: none;
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: var(--ds-radius-pill);
-}
-.arc-intent__status[data-status="rented"] .arc-intent__status-dot {
-  background: hsl(var(--amber-deep)); /* orange — « En location » */
-}
-.arc-intent__status[data-status="maintenance"] .arc-intent__status-dot {
-  background: hsl(var(--slate-46)); /* gris sobre — « En maintenance » */
-}
 
 /* Mouvement réduit : ni élévation de carte ni zoom de photo au survol. */
 @media (prefers-reduced-motion: reduce) {
@@ -5241,20 +4443,7 @@
     line-height: 1.45;
   }
 
-  .arc-lede {
-    max-width: 36ch;
-    font-size: clamp(18px, 1.3vw, 20px);
-    line-height: 1.65;
-  }
-
-  [dir="rtl"] .arc-lede {
-    max-width: 36ch;
-    font-size: clamp(18px, 1.3vw, 20px);
-    line-height: 1.75;
-  }
-
-  .arc-eyebrow,
-  .arc-kicker {
+  .arc-eyebrow {
     font-size: 12px;
     line-height: 1.45;
   }
@@ -5409,24 +4598,14 @@
      sont masqués dans sections.tsx (classes `max-sm:hidden`) ; l'eyebrow
      est masqué ICI car sa pastille (refonte.css) impose son propre
      `display`, qui l'emporterait sur une utilitaire. */
-  .hero .hero-eyebrow {
-    display: none;
-  }
 
   /* 1 ter · HAUTEUR D'ÉCRAN COURTE — on resserre le haut du bloc pour que
      le titre, la phrase et le bouton tiennent dans 60 % de l'écran sans
      être rognés (le héros est `overflow: hidden`). */
   @media (max-height: 700px) {
-    .hero-content {
-      padding-top: calc(var(--header-h) + 4px);
-      padding-bottom: 44px;
-    }
     .hero .arc-hero-title {
       max-width: 18ch;
       margin-top: 10px;
-    }
-    .hero .hero-rise--cta {
-      margin-top: 16px;
     }
   }
 
@@ -5436,18 +4615,12 @@
      basse devenait un vide au-dessus de la carte. Le bloc descend
      jusqu'au bas du héros ; l'air restant passe au-dessus du titre,
      dans le ciel de la photographie. */
-  .hero-copy-stack {
-    justify-content: flex-end;
-  }
 
   /* 3 · RÉSERVE BASSE = LA CARTE (40 px) + 8 px D'AIR.
      `--overlap` vaut 40 px sur téléphone (sections.tsx) : la carte
      remonte de 40 px dans le héros. Une réserve de 48 px laisse donc
      8 px entre le bas des boutons et le haut de la carte. La valeur
      d'origine (76 px) laissait, elle, un vide de près de 60 px. */
-  .hero-content {
-    padding-bottom: 48px;
-  }
 
   /* 4 · LE NOM DE MARQUE SOUS LE TITRE S'EFFACE.
      Le timbre « Ahmed Red Cars » (rouge, interlettré) quitte le premier
@@ -5466,23 +4639,6 @@
      portent, et il ne participe à aucun fondu. Posé après le voile et
      la vignette, avant le contenu (z-20) : il passe donc SOUS le texte
      et SOUS la carte, et ne capture aucun clic. */
-  .hero-bottom-shade {
-    position: absolute;
-    inset-inline: 0;
-    bottom: 0;
-    height: 100%;
-    pointer-events: none;
-    /* Voile sombre dégradé sur TOUT le héros : léger en haut (le logo
-       et les boutons de l'en-tête restent lisibles), plus dense au pied
-       où vivent le titre, la phrase et le bouton. */
-    background-image: linear-gradient(
-      180deg,
-      hsl(var(--neutral-0) / 0.42) 0%,
-      hsl(var(--neutral-0) / 0.3) 30%,
-      hsl(var(--neutral-0) / 0.58) 65%,
-      hsl(var(--neutral-0) / 0.8) 100%
-    );
-  }
 
   /* 6 · CARTE DE RÉSERVATION — fond blanc, ombre demandée.
      La carte était un ivoire translucide (250/250/248 à 97,5 %) posé
@@ -5510,310 +4666,9 @@
    ESPACE PRO — « Solutions Mobilité Pro » (#pro)
    Rendu exclusif, sobre et premium.
    ============================================================ */
-.pro-section.band-pro {
-  background-color: var(--color-ink);
-  background-image: none;
-}
-
-.pro-section__photo-wrap {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 0 !important;
-  overflow: hidden;
-  border-bottom: 2px solid var(--brand-fill);
-}
-
-.pro-section__photo {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: 0 !important;
-  object-fit: cover;
-  object-position: 40% 55%;
-  filter: none !important;
-  opacity: 1 !important;
-}
-
-.pro-section__header {
-  padding: 28px 24px 0;
-  text-align: center;
-}
-.pro-section__stats-wrap {
-  margin-top: 28px;
-}
 
 /* Mobile : photo intérieur plus haute, en-tête centré posé en bas de l'image ;
    le fondu vers l'encre remplace le filet or. */
-@media (max-width: 768px) {
-  .pro-section__photo-wrap {
-    aspect-ratio: auto;
-    height: clamp(420px, 56svh, 520px);
-    border-bottom: 0;
-  }
-  .pro-section__photo {
-    aspect-ratio: auto;
-    object-position: 45% 40%;
-  }
-  .pro-section__photo-wrap::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(180deg, hsl(var(--menu-panel) / 0.15) 0%, hsl(var(--menu-panel) / 0.4) 45%, var(--color-ink) 100%);
-  }
-  .pro-section__header {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    min-height: clamp(420px, 56svh, 520px);
-    margin-top: calc(-1 * clamp(420px, 56svh, 520px));
-    padding: 24px 20px 0;
-    text-align: center;
-  }
-}
-
-.pro-section__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0;
-  font-family: var(--font-sans);
-  font-size: var(--fs-12);
-  font-weight: 500;
-  line-height: 1.35;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--title-on-dark);
-}
-
-.pro-section__eyebrow-rule {
-  display: inline-flex;
-  align-items: center;
-  width: 28px;
-  height: 2px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.pro-section__eyebrow-brand {
-  width: 28px;
-  height: 2px;
-  background-color: var(--brand-fill);
-}
-
-.pro-section__title {
-  margin: 12px 0 0;
-  font-family: var(--font-hero);
-  font-size: var(--fs-h2);
-  font-weight: var(--title-weight, 500);
-  line-height: var(--title-leading, 1.04);
-  letter-spacing: var(--title-tracking, 0);
-  color: var(--title-on-dark);
-}
-
-.pro-section__lede {
-  margin: 8px 0 0;
-  /* Sous-titre sur fond noir : 70 % blanc via --text-muted-on-dark. */
-  font-size: var(--fs-16);
-  line-height: 1.5;
-  color: var(--text-muted-on-dark);
-}
-
-.pro-section__stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid hsl(var(--grey-16));
-  border-bottom: 1px solid hsl(var(--grey-16));
-}
-
-.pro-section__stat {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-width: 0;
-  padding-block: 20px;
-  padding-inline-end: 16px;
-}
-
-.pro-section__stat--divider {
-  border-inline-start: 1px solid hsl(var(--grey-16));
-  padding-inline-start: 16px;
-  padding-inline-end: 0;
-}
-
-.pro-section__stat-value {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: 36px;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: var(--tracking-heading);
-  color: hsl(var(--neutral-100));
-}
-
-.pro-section__stat-label {
-  margin: 0;
-  font-size: var(--fs-14);
-  font-weight: 500;
-  line-height: 1.4;
-  color: var(--text-muted-on-dark);
-}
-
-.pro-section__benefits {
-  display: flex;
-  flex-direction: column;
-}
-
-.pro-section__benefit {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding-block: 20px;
-  border: 0;
-  border-bottom: 1px solid hsl(var(--grey-16));
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
-
-.pro-section__benefit-icon {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  color: var(--brand-text-on-dark);
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-.pro-section__benefit-title {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 500;
-  color: hsl(var(--neutral-100));
-}
-
-.pro-section__benefit-desc {
-  margin: 4px 0 0;
-  font-size: var(--fs-14);
-  line-height: 1.55;
-  color: var(--text-muted-on-dark);
-}
-
-.pro-section__actions {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.pro-btn-primary {
-  box-sizing: border-box;
-  display: inline-flex;
-  width: 100%;
-  height: 52px;
-  min-height: 52px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding-inline: 24px;
-  background-color: var(--brand-fill) !important;
-  background-image: none !important;
-  color: var(--brand-on-fill) !important;
-  border: 1px solid transparent !important;
-  border-radius: var(--radius-pill) !important;
-  font-family: var(--font-sans);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.pro-btn-primary:hover {
-  background-color: var(--brand-fill-hover) !important;
-  background-image: none !important;
-  border-color: transparent !important;
-  color: var(--brand-on-fill) !important;
-}
-
-.pro-btn-primary:active {
-  background-color: var(--brand-fill-active) !important;
-  background-image: none !important;
-  color: var(--brand-on-fill) !important;
-}
-
-.pro-btn-primary:focus-visible {
-  outline: 2px solid var(--brand-ring) !important;
-  outline-offset: 2px !important;
-}
-
-.pro-btn-primary:disabled {
-  background-color: var(--btn-disabled-bg) !important;
-  background-image: none !important;
-  border-color: var(--btn-disabled-bg) !important;
-  color: var(--btn-disabled-text) !important;
-  opacity: 1 !important;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-.pro-btn-whatsapp {
-  box-sizing: border-box;
-  display: inline-flex;
-  width: 100%;
-  height: 52px;
-  min-height: 52px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding-inline: 24px;
-  background-color: transparent !important;
-  background-image: none !important;
-  color: var(--btn-dark-text) !important;
-  border: 1px solid color-mix(in srgb, var(--btn-dark-text) 24%, transparent) !important;
-  border-radius: var(--radius-pill) !important;
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.pro-btn-whatsapp:hover {
-  background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent) !important;
-  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent) !important;
-  color: var(--btn-dark-text) !important;
-}
-
-.pro-btn-whatsapp:focus-visible {
-  outline: 2px solid var(--btn-dark-text) !important;
-  outline-offset: 2px !important;
-}
-
-.pro-form-container {
-  background-color: hsl(var(--surface-graphite)) !important;
-  padding: 24px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-@media (max-width: 768px) {
-  .pro-form-container {
-    padding-bottom: 56px !important;
-  }
-}
 
 .pro-field {
   height: 52px;
@@ -5842,27 +4697,6 @@ textarea.pro-field {
   border-color: var(--brand-ring) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-ring) 24%, transparent) !important;
   outline: none !important;
-}
-
-.pro-field-label {
-  display: block;
-  margin-bottom: 6px;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  line-height: 1.4;
-  color: hsl(var(--neutral-90)) !important;
-}
-
-.pro-field-asterisk {
-  color: var(--color-brand) !important;
-}
-
-.pro-form-container svg.lucide-chevron-down {
-  color: hsl(var(--neutral-54));
-}
-
-[dir="rtl"] .pro-section__eyebrow {
-  letter-spacing: 0;
 }
 
 
@@ -5922,63 +4756,6 @@ textarea.pro-field {
 
 /* Bandeau « Marques disponibles » — dernier élément de la lame, sans fond
    propre. 48 px après les cartes en mobile, 64 px à partir de 768 px. */
-.atouts-brands {
-  margin-top: 48px;
-  text-align: center;
-}
-@media (min-width: 768px) {
-  .atouts-brands {
-    margin-top: 64px;
-  }
-}
-.atouts-brands__label {
-  font-size: var(--fs-12);
-  font-weight: 500;
-  line-height: 1.4;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--text-muted-on-dark);
-}
-.atouts-brands__list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px 28px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.atouts-brands__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1;
-  color: hsl(var(--neutral-100));
-}
-.atouts-brands__logo {
-  width: 20px;
-  height: 20px;
-  flex-shrink: 0;
-  opacity: 0.9;
-}
-.atouts-brands__note {
-  margin: 18px auto 0;
-  max-width: 520px;
-  font-size: var(--fs-14);
-  line-height: 1.5;
-  color: var(--text-muted-on-dark);
-}
-
-.atouts-subtitle {
-  margin: 10px auto 0;
-  max-width: 520px;
-  font-size: var(--fs-16); /* texte de lecture : --fs-16, interlignage 1,5 */
-  line-height: 1.5;
-  color: var(--text-muted-on-dark);
-  text-align: center;
-}
 
 /* Grille : une colonne sur mobile ; 1.6fr 1fr 1fr à partir de
    900 px. `direction: rtl` inverse automatiquement l'ordre des
@@ -7129,26 +5906,6 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   }
 }
 
-.hero-slider .hero-slide__mask {
-  display: block;
-  overflow: hidden;
-  padding-block: 0.09em;
-  margin-block: -0.09em;
-}
-
-.hero-slider .hero-slide__mask + .hero-slide__mask {
-  margin-block-start: 0.04em;
-}
-
-.hero-slider .hero-slide__line {
-  display: block;
-  white-space: nowrap;
-}
-
-.hero-slider .hero-slide__line--accent {
-  color: var(--brand-text-on-dark);
-}
-
 .hero-slider .hero-slide__car-zone {
   flex: 1 1 auto;
   min-block-size: clamp(6rem, var(--hero-car-ideal-h, 24svh), 14rem);
@@ -7233,53 +5990,6 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   outline: 2px solid hsl(var(--neutral-100));
   outline-offset: 2px;
   border-radius: var(--radius-pill);
-}
-
-.hero-slider .hero-slide__location {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: min(0.8125rem, 3.6vw);
-  font-weight: 500;
-  line-height: 1.3;
-  color: hsl(var(--neutral-100));
-  text-shadow: 0 1px 8px hsl(var(--neutral-0) / 0.45);
-}
-
-.hero-slider .hero-slide__location svg {
-  flex: none;
-  color: var(--brand-text-on-dark);
-}
-
-.hero-slider .hero-slide__pills {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.hero-slider .hero-slide__pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3125rem;
-  padding-block: 0.3125rem;
-  padding-inline: 0.6875rem;
-  border: 1px solid hsl(var(--neutral-100) / 0.16);
-  border-radius: var(--radius-pill);
-  background-color: hsl(var(--m3-pill-ink) / 0.58);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  color: hsl(var(--neutral-100));
-  font-size: min(0.75rem, 3.25vw);
-  font-weight: 500;
-  line-height: 1.25;
-  white-space: nowrap;
-}
-
-.hero-slider .hero-slide__pill strong {
-  font-weight: 700;
-  color: hsl(var(--neutral-100));
 }
 
 .hero-slider .hero-slide__actions {

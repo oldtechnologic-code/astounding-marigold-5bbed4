@@ -1,4 +1,348 @@
 /* ============================================================
+   SURFACES ET CARTONS D'ACCUEIL
+   ------------------------------------------------------------
+   Regroupe, dans leur ordre d'import d'origine : virtuo.css
+   (cartons nets), action-buttons.css (boutons pleine largeur),
+   white-surface-system.css (hiérarchie des surfaces claires),
+   puis le système de surfaces data-surface="light|warm|dark".
+   Cascade strictement identique à l'ancien découpage.
+   ============================================================ */
+
+/* ############################################################
+   Ex-virtuo.css — contenu repris tel quel, dans l'ordre de cascade.
+   ############################################################ */
+
+/* ============================================================
+   PRINCIPES VIRTUO — accueil
+   ------------------------------------------------------------
+   Quatre principes de mise en page, appliqués SANS toucher à
+   l'identité (encre / or / condensée), aux textes, aux liens, aux
+   boutons primaires or ni au hero :
+
+     1. CARTES SUR BLANC — contour 1 px noir 10 %, rayon existant,
+        AUCUNE ombre (ni au repos, ni au survol) ;
+     2. BOUTONS SECONDAIRES SUR BLANC — pilule encre --neutral-4, texte
+        blanc, hauteur ≥ 48 px (« Voir toute la flotte »,
+        « Découvrir nos véhicules ») ;
+     3. ÉTIQUETTES DE DURÉE des étapes — pastille gris clair, texte
+        noir 70 % (styles dans process-stepper.css, valeurs TODO dans
+        process-stepper.tsx) ;
+     4. TITRES EN CASSE NORMALE — jamais de majuscules géantes ; les
+        eyebrows conservent leurs capitales espacées.
+
+   Feuille chargée EN DERNIER (layout.tsx) : elle ne pose que des
+   surcharges de matière (contour, ombre, casse), jamais de géométrie,
+   de couleur nouvelle, d'animation ni de police.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1 · CARTES SUR FOND BLANC — contour 1 px noir 10 %, aucune ombre.
+   Le rayon reste celui de chaque composant (`--radius-card`) : on ne
+   touche ni aux rayons, ni aux espacements, ni aux photos.
+   `border-width` / `border-color` seuls (jamais le raccourci
+   `border`) : un filet pointillé posé par une utilitaire reste
+   pointillé. Les variantes d'encre (`--night`) sont exclues : elles
+   ne sont pas posées sur le blanc.
+   ------------------------------------------------------------------ */
+.fleet-slide,
+.fleet-card,
+.card-vehicle:not(.card-vehicle--night),
+.vcard:not(.vcard--night),
+.arc-intent,
+.arc-config,
+.panel:not(.panel-night) {
+  border-width: 1px !important;
+  border-color: hsl(var(--neutral-4) / 0.1) !important;
+  box-shadow: none !important;
+}
+
+/* Aucune ombre au survol non plus : la carte reste un carton net.
+   (Les translations de survol et le zoom de photo sont conservés :
+   ce sont des mouvements, pas des ombres.) */
+@media (hover: hover) and (pointer: fine) {
+  .fleet-slide:hover,
+  .fleet-card:hover,
+  .card-vehicle:not(.card-vehicle--night):hover,
+  .card-vehicle.vcard:not(.vcard--night):hover,
+  .arc-intent:hover,
+  .panel:not(.panel-night):hover,
+  .panel-interactive:not(.panel-night):hover {
+    box-shadow: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   2 · BOUTONS SECONDAIRES SUR BLANC — pilule encre pleine, texte
+   blanc, hauteur ≥ 48 px.
+   · « Découvrir nos véhicules » (`.fleet-all-pill`) : déjà en pilule
+     encre 48 px — rappel des trois valeurs pour qu'aucune couche
+     antérieure ne puisse les affaiblir ;
+   · « Voir toute la flotte » de la section famille (`.family-link`) :
+     le lien texte devient la MÊME pilule (voir family-journeys.css).
+   ------------------------------------------------------------------ */
+.fleet-all-pill {
+  background-color: var(--btn-dark-bg) !important;
+  color: var(--btn-dark-text) !important;
+  block-size: 48px !important;
+  min-block-size: 48px !important;
+}
+
+/* ------------------------------------------------------------------
+   4 · TITRES EN CASSE NORMALE.
+   Aucun titre de section ne s'écrit en capitales : la casse du texte
+   source est respectée telle quelle. Les eyebrows (`.arc-eyebrow`,
+   `.arc-section-head__eyebrow`) gardent leurs capitales espacées et ne
+   sont pas touchés. Le H1 du hero n'est pas concerné.
+   ------------------------------------------------------------------ */
+.arc-section-title,
+.arc-section-head__title {
+  text-transform: none !important;
+}
+
+
+/* ############################################################
+   Ex-action-buttons.css — contenu repris tel quel, dans l'ordre de cascade.
+   ############################################################ */
+
+/* ============================================================
+   BOUTONS D'ACTION PLEINE LARGEUR — accueil
+   ------------------------------------------------------------
+   Deux CTA seulement, harmonisés (aucun autre bouton du site) :
+
+     · « Organiser mon arrivée »  → `.airport-home__button`
+       (section aéroport, variante primaire OR) ;
+     · « Découvrir nos véhicules » → `.fleet-all-pill`
+       (sous le carrousel, pilule ENCRE).
+
+   Rien d'autre ne bouge : les textes, les liens, le rayon pilule
+   (999 px), les couleurs (or / encre) et la barre flottante du bas
+   restent intacts. Une seule animation : la flèche avance de 4 px
+   au survol.
+
+   GÉOMÉTRIE
+     · mobile  (< 768 px) : largeur de la grille, 56 px de haut,
+       libellé à gauche (padding 24 px), flèche à droite ;
+     · desktop (≥ 768 px) : largeur auto, libellé et flèche côte à
+       côte, centrés — la disposition d'origine.
+
+   Feuille chargée EN DERNIER (layout.tsx) : elle peut donc
+   surcharger virtuo.css, qui fige la pilule à 48 px.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1 · LIBELLÉ — Inter 500, 15 px, interlettre 0,02em, casse normale.
+   Les deux CTA partagent exactement la même écriture.
+   ------------------------------------------------------------------ */
+.airport-home .airport-home__button,
+.fleet-all-pill {
+  font-family: var(--font-sans, inherit);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------------
+   2 · FLÈCHE — seule pièce animée (translation de 4 px au survol).
+   La transition porte uniquement sur `transform`.
+   ------------------------------------------------------------------ */
+.airport-home__button-arrow,
+.fleet-all-pill__arrow {
+  flex: none;
+  transition: transform 150ms ease;
+}
+
+/* ------------------------------------------------------------------
+   3 · MOBILE (< 768 px) — pleine largeur, 56 px, libellé à gauche,
+   flèche à droite. `space-between` suffit : le texte est le premier
+   élément, la flèche le dernier, dans les deux sens d'écriture.
+   ------------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+  .airport-home__inner .airport-home__action .airport-home__button,
+  .fleet-all-pill {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 56px !important;
+    min-block-size: 56px !important;
+    margin-inline: 0;
+    padding-block: 0;
+    padding-inline: 24px;
+    justify-content: space-between;
+    text-align: start;
+    gap: 16px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   4 · DESKTOP (≥ 768 px) — largeur auto, texte + flèche côte à côte,
+   centrés comme auparavant. La hauteur d'origine de chaque bouton est
+   rendue telle quelle (52 px pour l'or, 48 px pour la pilule encre).
+   ------------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .airport-home__inner .airport-home__action .airport-home__button {
+    inline-size: auto;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    padding-inline: 24px;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  /* La pilule encre est un enfant de bloc : `display: flex` +
+     `fit-content` la ramène à la largeur de son contenu, et les marges
+     automatiques la centrent dans la colonne. */
+  .fleet-all-pill {
+    display: flex;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    padding-inline: 20px;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .fleet-section__all-cta {
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   5 · SURVOL — la flèche avance de 4 px (et seulement elle).
+   En RTL, le miroir (`.rtl-flip`) est conservé dans la même
+   transformation, sinon la flèche repartirait dans le mauvais sens.
+   ------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .airport-home__button:hover .airport-home__button-arrow,
+  .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: translateX(4px);
+  }
+  [dir="rtl"] .airport-home__button:hover .airport-home__button-arrow,
+  [dir="rtl"] .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: scaleX(-1) translateX(4px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   6 · FOCUS-VISIBLE — anneau encre de 2 px, décalé de 2 px.
+   Visible sur le fond blanc de l'accueil, quel que soit le bouton.
+   ------------------------------------------------------------------ */
+.airport-home__button:focus-visible,
+.fleet-all-pill:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Mouvement réduit : la flèche reste immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .airport-home__button-arrow,
+  .fleet-all-pill__arrow {
+    transition: none !important;
+  }
+  .airport-home__button:hover .airport-home__button-arrow,
+  .fleet-all-pill:hover .fleet-all-pill__arrow,
+  [dir="rtl"] .airport-home__button:hover .airport-home__button-arrow,
+  [dir="rtl"] .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: none;
+  }
+  [dir="rtl"] .airport-home__button-arrow,
+  [dir="rtl"] .fleet-all-pill__arrow {
+    transform: scaleX(-1);
+  }
+}
+
+
+/* ############################################################
+   Ex-white-surface-system.css — contenu repris tel quel, dans l'ordre de cascade.
+   ############################################################ */
+
+/* Niveaux et transparences des surfaces claires uniquement.
+   Chargé après les styles de pages pour neutraliser les habillages historiques,
+   sans toucher aux surfaces d'encre, à la navigation ou aux photos. */
+:root {
+  --ink: hsl(var(--neutral-4));
+  --ink-3: hsl(var(--neutral-4) / .03);
+  --line-1: hsl(var(--neutral-4) / .08);
+  --line-2: hsl(var(--neutral-4) / .10);
+  --line-3: hsl(var(--neutral-4) / .16);
+  --text-1: hsl(var(--neutral-4));
+  --text-2: hsl(var(--neutral-4) / .62);
+  --shadow-hover: 0 1px 2px hsl(var(--neutral-4) / .06);
+  --brand-tint: var(--brand-soft);
+  --brand-line: hsl(var(--brand-fill-ch) / .50);
+}
+
+/* Surfaces de formulaire : champs, pastilles inactives et replis d'image. */
+.booking-onboarding :is(input, select, textarea, .booking-onboarding__date-box), .booking-onboarding__chip:not([aria-checked="true"]) {
+  background-color: var(--ink-3);
+  border-color: transparent;
+  box-shadow: none;
+}
+.booking-onboarding :is(input, select, textarea):focus-visible {
+  border-color: var(--line-3);
+  box-shadow: var(--shadow-hover);
+}
+.booking-onboarding__chip[aria-checked="true"],
+.booking-onboarding [aria-current="step"] {
+  background-color: var(--brand-tint);
+  border-color: var(--brand-line);
+  color: var(--text-1);
+}
+.booking-onboarding :is(.booking-onboarding__label, label, legend, .booking-onboarding__note) {
+  color: var(--text-2);
+}
+.booking-onboarding :is(h1, h2, h3, strong) { color: var(--text-1); }
+
+/* Contrôle et cartes de flotte (les médias restent inchangés). */
+.fleet-tools :is(button, [role="button"]),
+.fleet-view__btn:not([aria-pressed="true"]) {
+  background-color: var(--ink-3);
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--text-2);
+}
+.fleet-tools :is(button, [role="button"]):is(:hover, :focus-visible),
+.fleet-view__btn:focus-visible {
+  border-color: var(--line-3);
+  box-shadow: var(--shadow-hover);
+}
+.fleet-view__btn[aria-pressed="true"] {
+  background-color: var(--brand-tint);
+  border-color: var(--brand-line);
+  color: var(--text-1);
+  box-shadow: none;
+}
+:is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card) {
+  background-color: hsl(var(--neutral-100));
+  border: 1px solid var(--line-2);
+  box-shadow: none;
+}
+:is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card):is(:hover, :focus-within) {
+  border-color: var(--line-3);
+  box-shadow: var(--shadow-hover);
+}
+:is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card) :is(h1, h2, h3, h4, strong) {
+  color: var(--text-1);
+}
+:is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .showroom__card) :is(p, small, .muted, .subtitle) {
+  color: var(--text-2);
+}
+
+/* Separateurs sur les surfaces claires ; aucun sélecteur global sur sections noires. */
+.booking-onboarding :is(hr, .booking-onboarding__date-group + .booking-onboarding__date-group),
+.fleet-tools hr { border-color: var(--line-1); }
+
+/* La scène showroom est une section claire ; les panneaux photographiques eux-mêmes sont préservés. */
+.showroom { background-color: hsl(var(--neutral-100)); }
+
+
+/* ############################################################
+   Système de surfaces (ex-surfaces.css)
+   ############################################################ */
+
+/* ============================================================
    SYSTÈME DE SURFACES — light / warm / dark
    ------------------------------------------------------------
    Chaque section de la page porte UN attribut :
