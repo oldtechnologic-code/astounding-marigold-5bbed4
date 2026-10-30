@@ -22,7 +22,11 @@ export type CtaPlacement =
   | "selection"
   | "steps"
   | "footer"
-  | "agency";
+  | "agency"
+  /** Page flotte — tuiles véhicule. */
+  | "fleet"
+  /** Fiche véhicule — réservation et WhatsApp. */
+  | "vehicle";
 
 export function trackCta(action: string, placement: CtaPlacement, extra?: number | string) {
   try {

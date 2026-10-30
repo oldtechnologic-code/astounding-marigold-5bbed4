@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
+import type { PublicVehicle } from "@/lib/types";
 import { notFound } from "next/navigation";
-import { getVehicleBySlug, getVehicles, isRepositoryUnavailableError, resolveFleetSlugs } from "@/lib/repo";
+import {
+  getAgency,
+  getVehicleBySlug,
+  getVehicles,
+  isRepositoryUnavailableError,
+  resolveFleetSlugs,
+} from "@/lib/repo";
+import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import { buildMetadata } from "@/lib/seo";
 import { dictionaries, fill } from "@/lib/messages";
 import { toRouteLocale } from "@/lib/i18n-routing";
 import { specLabels } from "@/lib/vehicle-labels";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
+import { isVehicleBookable } from "@/lib/vehicle-status";
 import { SITE_URL } from "@/lib/site-url";
-import { ClientPageHeader } from "@/components/site/client-page-header";
 import { VehicleDetailClient } from "@/components/site/vehicle-detail-client";
 
 type Params = Promise<{ slug: string; lang: string }>;
@@ -81,11 +89,40 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   });
 }
 
+/**
+ * VÉHICULES SIMILAIRES — même catégorie d'abord, puis le tarif le plus
+ * proche. Aucune liste écrite à la main : seulement des véhicules déjà
+ * publiés dans la flotte, jamais le véhicule courant.
+ */
+function pickSimilar(vehicle: PublicVehicle, all: PublicVehicle[]): PublicVehicle[] {
+  const others = all.filter((v) => v.id !== vehicle.id);
+  // Les véhicules réservables passent devant : proposer une fiche
+  // indisponible ne rend service à personne.
+  const rank = (v: PublicVehicle) => (isVehicleBookable(v.status) ? 0 : 1);
+  const sameCategory = others
+    .filter((v) => v.category.name === vehicle.category.name)
+    .sort((a, b) => rank(a) - rank(b));
+  const rest = others
+    .filter((v) => v.category.name !== vehicle.category.name)
+    .sort(
+      (a, b) =>
+        rank(a) - rank(b) ||
+        Math.abs(a.category.basePriceDay - vehicle.category.basePriceDay) -
+          Math.abs(b.category.basePriceDay - vehicle.category.basePriceDay),
+    );
+  return [...sameCategory, ...rest].slice(0, 3);
+}
+
 export default async function VehicleDetailPage({ params }: { params: Params }) {
   const { slug, lang } = await params;
   const locale = toRouteLocale(lang);
   const vehicle = await getVehicleForDetail(slug);
   if (!vehicle) notFound();
+  const [fleet, agency] = await Promise.all([
+    getVehicles({ includeUnavailable: true }).catch(() => []),
+    getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "vehicle:agency")),
+  ]);
+  const similar = pickSimilar(vehicle, fleet);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -106,13 +143,8 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
 
   return (
     <>
-      <ClientPageHeader
-        page="detail"
-        title={`${vehicle.brand} ${vehicle.model}`}
-        vehicle={{ categoryName: vehicle.category.name, year: vehicle.year, transmission: vehicle.transmission }}
-      />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <VehicleDetailClient vehicle={vehicle} />
+      <VehicleDetailClient vehicle={vehicle} similar={similar} whatsappNumber={agency.phone} />
     </>
   );
 }

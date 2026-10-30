@@ -1,150 +1,413 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo } from "react";
-import { Fuel, Settings2, Users, DoorOpen, Calendar, Gauge, ShieldCheck, Check } from "lucide-react";
+import Image from "next/image";
+import { useEffect, useMemo, useState } from "react";
+import { Check, ChevronRight, Fuel, Settings2, Users, DoorOpen, Calendar, Gauge } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { vehicleSlug } from "@/lib/utils";
 import { formatMAD, formatNumber } from "@/lib/format";
 import { fill } from "@/lib/messages";
-import { VehicleImage, VehicleStatusBadge, specLabels } from "@/components/site/vehicle-card";
+import { specLabels } from "@/lib/vehicle-labels";
 import { localizedVehicleDescription } from "@/lib/vehicle-description";
-import { Button } from "@/components/ui/button";
-import type { PublicVehicle } from "@/lib/types";
+import { FleetTile } from "@/components/site/fleet-tile";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { TrackedAnchor, TrackedLink } from "@/components/site/tracked-link";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { isVehicleBookable } from "@/lib/vehicle-status";
+import { modelPhoto } from "@/lib/model-photo";
+import { computeBookingPrice } from "@/lib/booking-pricing";
+import { readBookingDates, rememberBookingDates } from "@/lib/booking-dates";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
+import { localizedPath } from "@/lib/i18n-routing";
+import { moroccoDate } from "@/lib/morocco-time";
+import type { PublicVehicle } from "@/lib/types";
+import "@/app/fleet-2026.css";
+
+/** Nombre de jours entre deux `YYYY-MM-DD` (0 si la paire n'a pas de sens). */
+function dayCount(start: string, end: string): number {
+  if (!start || !end) return 0;
+  const a = Date.parse(`${start}T00:00:00Z`);
+  const b = Date.parse(`${end}T00:00:00Z`);
+  if (!Number.isFinite(a) || !Number.isFinite(b) || b <= a) return 0;
+  return Math.round((b - a) / 86_400_000);
+}
+
+function addDays(iso: string, days: number): string {
+  const base = Date.parse(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(base)) return iso;
+  return new Date(base + days * 86_400_000).toISOString().slice(0, 10);
+}
 
 /**
- * Fiche véhicule — composition éditoriale : galerie, spécifications en
- * tableau à filets, tarifs en bandeau, panneau d'action collant.
+ * FICHE VÉHICULE
+ * ------------------------------------------------------------
+ * La photo prend la page, le bandeau de caractéristiques ne répète que
+ * des données de la fiche (places, boîte, carburant, portes), et le prix
+ * se lit avec les dates : le total affiché est celui du moteur de tarif
+ * (`computeBookingPrice`), pas une estimation écrite à la main.
+ *
+ * Sur téléphone, l'action reste à portée de pouce : une barre fixe
+ * « Réserver · WhatsApp » qui n'existe pas sur grand écran, où le
+ * panneau latéral est déjà visible.
  */
-export function VehicleDetailClient({ vehicle }: { vehicle: PublicVehicle }) {
+export function VehicleDetailClient({
+  vehicle,
+  similar = [],
+  whatsappNumber,
+}: {
+  vehicle: PublicVehicle;
+  similar?: PublicVehicle[];
+  /** Numéro publié par l'agence : WhatsApp n'est proposé que s'il est joignable. */
+  whatsappNumber?: string | null;
+}) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
   const initialVehicles = useMemo(() => [vehicle], [vehicle]);
   const liveVehicle = useLiveVehicles(initialVehicles)[0] ?? vehicle;
-  const s = vehicleSlug(liveVehicle);
+  const slug = vehicleSlug(liveVehicle);
   const bookable = isVehicleBookable(liveVehicle.status);
   const description = localizedVehicleDescription(liveVehicle, locale);
+  const photo = modelPhoto(liveVehicle);
+  const remote = liveVehicle.imageUrl?.trim() ? liveVehicle.imageUrl.trim() : null;
+  const name = `${liveVehicle.brand} ${liveVehicle.model}`;
+
+  /* Dates : celles déjà choisies dans le widget de réservation si la
+     personne vient de là, sinon une période de trois jours à partir de
+     demain. Calculées au montage uniquement — le serveur et le client
+     rendent donc le même HTML. */
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  const [today, setToday] = useState("");
+  /* La barre fixe s'efface quand le pied de page arrive : elle ne doit
+     jamais recouvrir les liens de bas de page. */
+  const [barHidden, setBarHidden] = useState(false);
+
+  useEffect(() => {
+    const isoToday = moroccoDate();
+    setToday(isoToday);
+    const chosen = readBookingDates();
+    if (chosen) {
+      setStart(chosen.start);
+      setEnd(chosen.end);
+    } else {
+      setStart(addDays(isoToday, 1));
+      setEnd(addDays(isoToday, 4));
+    }
+  }, []);
+
+  useEffect(() => {
+    if (start && end && dayCount(start, end) > 0) rememberBookingDates(start, end);
+  }, [start, end]);
+
+  useEffect(() => {
+    const footer = document.querySelector<HTMLElement>(".aft");
+    if (!footer || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) setBarHidden(entry.isIntersecting);
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
+
+  const days = dayCount(start, end);
+  const price = days > 0 ? computeBookingPrice(liveVehicle.category.basePriceDay, days) : null;
+
+  const waDigits = configuredWhatsAppDigits(
+    process.env.NEXT_PUBLIC_WHATSAPP?.trim() ||
+      whatsappNumber?.trim() ||
+      process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ||
+      "",
+  );
+  const waText = [
+    fill(t.carOfMonth.whatsappMsg, { car: name }),
+    start && end && days > 0
+      ? fill(t.carOfMonth.whatsappDates, {
+          from: new Intl.DateTimeFormat(locale === "ar" ? "ar-MA" : locale === "en" ? "en-GB" : "fr-FR", {
+            day: "numeric",
+            month: "short",
+            timeZone: "UTC",
+          }).format(new Date(`${start}T00:00:00Z`)),
+          to: new Intl.DateTimeFormat(locale === "ar" ? "ar-MA" : locale === "en" ? "en-GB" : "fr-FR", {
+            day: "numeric",
+            month: "short",
+            timeZone: "UTC",
+          }).format(new Date(`${end}T00:00:00Z`)),
+        })
+      : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const waHref = waDigits ? `https://wa.me/${waDigits}?text=${encodeURIComponent(waText)}` : null;
+
+  const reserveHref = localizedPath(
+    `/reservation/${slug}${start && end && days > 0 ? `?start=${start}&end=${end}` : ""}`,
+    locale,
+  );
 
   const specs = [
-    { label: t.vehicleDetail.fuel, value: labels.fuel(liveVehicle.fuelType) || liveVehicle.fuelType, icon: Fuel },
-    { label: t.vehicleDetail.transmission, value: labels.trans(liveVehicle.transmission) || liveVehicle.transmission, icon: Settings2 },
-    { label: t.vehicleDetail.seats, value: `${liveVehicle.seats}`, icon: Users },
-    { label: t.vehicleDetail.doors, value: `${liveVehicle.doors}`, icon: DoorOpen },
-    { label: t.vehicleDetail.year, value: `${liveVehicle.year}`, icon: Calendar },
-    { label: t.vehicleDetail.mileage, value: `${formatNumber(liveVehicle.mileage, locale)} km`, icon: Gauge },
+    { label: t.vehicleDetail.seats, value: labels.seats(liveVehicle.seats), icon: Users },
+    {
+      label: t.vehicleDetail.transmission,
+      value: labels.trans(liveVehicle.transmission) || liveVehicle.transmission,
+      icon: Settings2,
+    },
+    {
+      label: t.vehicleDetail.fuel,
+      value: labels.fuel(liveVehicle.fuelType) || liveVehicle.fuelType,
+      icon: Fuel,
+    },
+    { label: t.vehicleDetail.doors, value: String(liveVehicle.doors), icon: DoorOpen },
+  ];
+
+  const facts = [
+    { label: t.vehicleDetail.year, value: String(liveVehicle.year), icon: Calendar },
+    {
+      label: t.vehicleDetail.mileage,
+      value: `${formatNumber(liveVehicle.mileage, locale)} km`,
+      icon: Gauge,
+    },
   ];
 
   return (
-    <div className="bg-background">
-      <div className="vd-layout mx-auto grid max-w-7xl grid-cols-1 gap-7 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-9 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
-        {/* ————— Colonne principale ————— */}
-        <div className="vd-main min-w-0">
-          {/* Galerie — ratio 16/10 corrigé : bande grise vide supprimée */}
-          <div className="overflow-hidden rounded-2xl border border-border shadow-soft bg-surface-muted">
-            <div className="relative aspect-[16/10] w-full overflow-hidden">
-              <VehicleImage vehicle={liveVehicle} priority className="absolute inset-0 h-full w-full" sizes="(max-width: 1024px) 100vw, 900px" />
-            </div>
+    <div className="vdp">
+      <div className="vdp__inner">
+        <nav className="vdp__crumbs" aria-label={t.vehicleDetail.vehicleOf}>
+          <Link href={localizedPath("/", locale)}>{t.common.home}</Link>
+          <ChevronRight className="rtl-flip" size={12} aria-hidden="true" />
+          <Link href={localizedPath("/vehicules", locale)}>{t.fleet.title}</Link>
+          <ChevronRight className="rtl-flip" size={12} aria-hidden="true" />
+          <span aria-current="page">{name}</span>
+        </nav>
+
+        {/* ---------- Galerie ---------- */}
+        <div className="vdp__gallery">
+          <div className={`vdp__shot vdp__shot--main${remote || photo ? "" : " vdp__plate"}`}>
+            {remote ? (
+              <Image
+                src={remote}
+                alt={`${name} — ${labels.category(liveVehicle.category.name)}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 90rem, 100vw"
+                quality={82}
+              />
+            ) : photo ? (
+              <Image
+                src={photo}
+                alt={`${name} — ${labels.category(liveVehicle.category.name)}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 90rem, 100vw"
+                placeholder="blur"
+              />
+            ) : (
+              <p className="vdp__plate-text">{t.vehicleDetail.photoPending}</p>
+            )}
           </div>
-
-          {/* Caractéristiques — tableau à filets, pas de carte */}
-          <dl className="mt-7 grid grid-cols-2 gap-x-5 border-t border-border sm:grid-cols-3 sm:gap-x-6">
-            {specs.map((sp) => (
-              <div key={sp.label} className="flex items-center gap-3 border-b border-border py-4">
-                <sp.icon className="h-[18px] w-[18px] shrink-0 text-foreground-faint" strokeWidth={1.9} />
-                <div className="min-w-0">
-                  <dt className="text-xs font-medium uppercase tracking-[0.1em] text-foreground-faint">{sp.label}</dt>
-                  <dd className="mt-0.5 truncate text-[14px] font-medium text-foreground">{sp.value}</dd>
-                </div>
-              </div>
-            ))}
-          </dl>
-
-          {/* Description — bloc éditorial ouvert */}
-          {description && (
-            <section className="mt-6">
-              <h2 className="font-heading text-[22px] font-medium tracking-heading text-foreground">{t.vehicleDetail.about}</h2>
-              <div className="mt-3 h-0.5 w-10 rule-duo" aria-hidden="true" />
-              <p className="mt-4 max-w-2xl text-[15px] leading-7 text-foreground-soft">{description}</p>
-            </section>
-          )}
-
-
         </div>
+        <p className="mt-2 text-xs text-[hsl(var(--muted-ink))]">{t.fleet.photoNote}</p>
 
-        {/* ————— Panneau d'action collant ————— */}
-        <div className="vd-aside">
-          <div className="lg:sticky lg:top-[calc(var(--header-h)+1.5rem)]">
-            <div className="panel overflow-hidden">
-              <div className="flex items-start justify-between gap-3 px-5 pb-5 pt-5 sm:px-6 sm:pt-6">
-                <div className="min-w-0">
-                  <h2 className="font-heading text-vehicle font-medium leading-tight tracking-heading text-foreground">
-                    {liveVehicle.brand} {liveVehicle.model}
-                  </h2>
-                  <p className="mt-1 text-xs tabular-nums text-foreground-faint">
-                    {liveVehicle.year} · {labels.color(liveVehicle.color) || "—"} · <span dir="ltr">{liveVehicle.plate}</span>
-                  </p>
-                </div>
-                <VehicleStatusBadge status={liveVehicle.status} />
-              </div>
+        {/* ---------- Titre ---------- */}
+        <header>
+          <h1 className="vdp__title">{name}</h1>
+          <p className="vdp__subtitle">
+            {[labels.category(liveVehicle.category.name), liveVehicle.year, labels.color(liveVehicle.color)]
+              .filter(Boolean)
+              .join(" · ")}
+          </p>
+        </header>
 
-              {/* Tarifs TTC fournis par le serveur */}
-              <div className="border-t border-border bg-surface-muted/60 px-5 py-5 sm:px-6">
-                <div className="flex flex-col gap-4 min-[400px]:flex-row min-[400px]:items-end min-[400px]:justify-between">
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-[0.14em] text-foreground-faint">{t.bookingForm.dailyRateTTC}</p>
-                    <p className="mt-1 font-sans text-[30px] font-medium leading-none tracking-[-0.03em] text-foreground tnum">
-                      {formatMAD(liveVehicle.category.basePriceDay, locale)} <span className="text-sm font-normal">{t.common.jul}</span>
-                    </p>
-                    <p className="mt-1.5 text-xs text-foreground-faint">{t.vehicleDetail.vatIncluded}</p>
-                  </div>
-                  {liveVehicle.category.discountedDailyRate != null && (
-                    <p className="text-start text-[13px] font-medium tabular-nums text-foreground min-[400px]:text-end">
-                      {fill(t.vehicleDetail.discountFrom7, { price: formatMAD(liveVehicle.category.discountedDailyRate, locale) })}
-                    </p>
-                  )}
-                </div>
-              </div>
-
-              <div className="px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
-                {bookable ? (
-                  <Link href={`/reservation/${s}`} className="btn-primary w-full">
-                    {t.vehicleDetail.bookThis}
-                  </Link>
-                ) : (
-                  <Button variant="secondary" disabled className="w-full">
-                    {t.booking.unavailable}
-                  </Button>
-                )}
-                {bookable ? (
-                  <div aria-live="polite" className="mt-3 space-y-1 text-center text-xs text-foreground-faint">
-                    <p>{t.vehicleDetail.vatIncluded}</p>
-                    {liveVehicle.category.discountedDailyRate != null && (
-                      <p>{fill(t.vehicleDetail.discountFrom7, { price: formatMAD(liveVehicle.category.discountedDailyRate, locale) })}</p>
-                    )}
-                  </div>
-                ) : (
-                  <p aria-live="polite" className="mt-3 text-center text-xs text-foreground-faint">{t.booking.unavailableMsg}</p>
-                )}
-              </div>
+        {/* ---------- Bandeau de caractéristiques ---------- */}
+        <dl className="vdp__band">
+          {specs.map((spec) => (
+            <div key={spec.label} className="vdp__spec">
+              <dt className="vdp__spec-key">
+                <spec.icon size={13} strokeWidth={1.9} aria-hidden="true" className="inline-block align-[-2px] me-1" />
+                {spec.label}
+              </dt>
+              <dd className="vdp__spec-val">{spec.value}</dd>
             </div>
+          ))}
+        </dl>
 
-            {/* Factual booking information sourced from the active flow. */}
-            <div className="panel mt-5 p-5 sm:p-6">
-              <h3 className="flex items-center gap-2.5 font-heading text-[17px] font-medium tracking-heading text-foreground">
-                <ShieldCheck className="h-[18px] w-[18px] text-ok" strokeWidth={2} /> {t.vehicleDetail.terms}
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-[13px] text-foreground-soft">
-                {t.vehicleDetail.termsList.map((item, idx) => (
-                  <li key={idx} className="flex gap-2.5">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-ok" strokeWidth={2.4} /> {item}
+        <div className="vdp__body">
+          {/* ---------- Colonne éditoriale ---------- */}
+          <div>
+            {description ? (
+              <section>
+                <h2 className="vdp__section-title">{t.vehicleDetail.about}</h2>
+                <p className="vdp__text">{description}</p>
+              </section>
+            ) : null}
+
+            <section className={description ? "mt-8" : ""}>
+              <h2 className="vdp__section-title">{t.vehicleDetail.terms}</h2>
+              <ul className="vdp__list">
+                {t.vehicleDetail.termsList.map((item) => (
+                  <li key={item}>
+                    <Check size={15} strokeWidth={2.4} aria-hidden="true" className="mt-0.5 shrink-0" />
+                    {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </section>
+
+            <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 border-t border-[hsl(var(--hairline))] pt-5 text-sm">
+              {facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.13em] text-[hsl(var(--muted-ink))]">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-0.5 font-medium">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+
+          {/* ---------- Panneau prix + dates ---------- */}
+          <aside className="vdp__panel" aria-label={t.booking.title}>
+            <p className="vdp__price">
+              <strong>{formatMAD(liveVehicle.category.basePriceDay, locale)}</strong>
+              <span>{t.common.perDay}</span>
+            </p>
+            <p className="vdp__tax">{t.vehicleDetail.vatIncluded}</p>
+            {liveVehicle.category.discountedDailyRate != null ? (
+              <p className="vdp__tax">
+                {fill(t.vehicleDetail.discountFrom7, {
+                  price: formatMAD(liveVehicle.category.discountedDailyRate, locale),
+                })}
+              </p>
+            ) : null}
+
+            <div className="vdp__dates">
+              <label className="vdp__date">
+                <span className="fg__field-label">{t.booking.startDate}</span>
+                <input
+                  type="date"
+                  value={start}
+                  min={today || undefined}
+                  onChange={(e) => {
+                    const value = e.target.value;
+                    setStart(value);
+                    if (dayCount(value, end) === 0) setEnd(addDays(value, 3));
+                  }}
+                />
+              </label>
+              <label className="vdp__date">
+                <span className="fg__field-label">{t.booking.endDate}</span>
+                <input
+                  type="date"
+                  value={end}
+                  min={start || today || undefined}
+                  onChange={(e) => setEnd(e.target.value)}
+                />
+              </label>
+            </div>
+
+            <p className="vdp__total" aria-live="polite">
+              <span>
+                {t.vehicleDetail.total}
+                {days > 0 ? ` · ${fill(t.vehicleDetail.forDays, { n: days })}` : ""}
+              </span>
+              <strong>{price ? formatMAD(price.total, locale) : "—"}</strong>
+            </p>
+            <p className="vdp__tax">{t.vehicleDetail.totalHint}</p>
+            {price && price.discountPercent > 0 ? (
+              <p className="vdp__tax">{t.booking.discountLine}</p>
+            ) : null}
+
+            {bookable ? (
+              <TrackedLink
+                href={reserveHref}
+                action="book"
+                placement="vehicle"
+                extra={liveVehicle.category.basePriceDay}
+                className="vdp__cta"
+              >
+                {t.vehicleDetail.bookThis}
+              </TrackedLink>
+            ) : (
+              <p className="vdp__cta" aria-disabled="true">
+                {t.booking.unavailable}
+              </p>
+            )}
+
+            {waHref ? (
+              <TrackedAnchor
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                action="whatsapp"
+                placement="vehicle"
+                extra={name}
+                className="vdp__cta-2"
+              >
+                <WhatsAppGlyph className="size-4" />
+                {t.vehicleDetail.whatsapp}
+              </TrackedAnchor>
+            ) : null}
+          </aside>
         </div>
+
+        {/* ---------- Barre d'action fixe (téléphone) ---------- */}
+        <div
+          className="vdp__bar"
+          role="group"
+          aria-label={t.booking.title}
+          data-hidden={barHidden ? "true" : "false"}
+        >
+          <span className="vdp__bar-price">
+            <strong>{price ? formatMAD(price.total, locale) : formatMAD(liveVehicle.category.basePriceDay, locale)}</strong>
+            <span>{price ? fill(t.vehicleDetail.forDays, { n: days }) : t.common.perDay}</span>
+          </span>
+          {bookable ? (
+            <TrackedLink
+              href={reserveHref}
+              action="book"
+              placement="vehicle"
+              extra={liveVehicle.category.basePriceDay}
+              className="vdp__cta"
+            >
+              {t.common.reserve}
+            </TrackedLink>
+          ) : (
+            <span className="vdp__cta" aria-disabled="true">
+              {t.booking.unavailable}
+            </span>
+          )}
+          {waHref ? (
+            <TrackedAnchor
+              href={waHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              action="whatsapp"
+              placement="vehicle"
+              extra={name}
+              className="vdp__bar-wa"
+              aria-label={t.vehicleDetail.whatsapp}
+            >
+              <WhatsAppGlyph className="size-5" />
+            </TrackedAnchor>
+          ) : null}
+        </div>
+
+        {/* ---------- Véhicules similaires ---------- */}
+        {similar.length > 0 ? (
+          <section className="vdp__similar" aria-labelledby="vdp-similar-title">
+            <h2 id="vdp-similar-title" className="vdp__section-title">
+              {t.vehicleDetail.similar}
+            </h2>
+            <div className="vdp__similar-grid">
+              {similar.map((other) => (
+                <FleetTile key={other.id} vehicle={other} placement="vehicle" />
+              ))}
+            </div>
+          </section>
+        ) : null}
       </div>
     </div>
   );

@@ -747,6 +747,13 @@ export interface Dictionary {
       newest: string;
     };
     results: string;
+    /** Compteur de la page flotte — « {n} véhicules » / « {n} véhicule ». */
+    countMany: string;
+    countOne: string;
+    /** Action de la tuile véhicule (aria-label). */
+    seeVehicle: string;
+    /** Note sous la grille : photos de modèle, jamais le parc réel. */
+    photoNote: string;
     /** Interrupteur d'affichage : liste compacte ou grille 2 colonnes. */
     viewMode: string;
     viewList: string;
@@ -910,6 +917,17 @@ export interface Dictionary {
     doors: string;
     year: string;
     mileage: string;
+    /** Aucune photo enregistrée pour ce véhicule. */
+    photoPending: string;
+    /** Panneau de dates : intitulé du bloc. */
+    yourDates: string;
+    /** « {n} jours » */
+    forDays: string;
+    total: string;
+    /** Ligne sous le prix unitaire : le total dépend des dates choisies. */
+    totalHint: string;
+    similar: string;
+    whatsapp: string;
   };
   confirmation: {
     title: string;
@@ -2196,6 +2214,11 @@ export const fr: Dictionary = {
       newest: "Nouveaux",
     },
     results: "véhicule(s)",
+    countMany: "{n} véhicules",
+    countOne: "{n} véhicule",
+    seeVehicle: "Voir ce véhicule",
+    photoNote:
+      "Photos non contractuelles : elles présentent le modèle, pas nécessairement le véhicule mis à disposition.",
     viewMode: "Affichage",
     viewList: "Liste",
     viewGrid: "Grille",
@@ -2395,6 +2418,13 @@ export const fr: Dictionary = {
     doors: "Portes",
     year: "Année",
     mileage: "Kilométrage",
+    photoPending: "Photo à venir",
+    yourDates: "Vos dates",
+    forDays: "{n} jours",
+    total: "Total",
+    totalHint: "Le total se calcule à partir des dates choisies.",
+    similar: "Véhicules similaires",
+    whatsapp: "WhatsApp",
   },
   confirmation: {
     title: "Demande enregistrée",
@@ -3639,6 +3669,10 @@ export const ar: Dictionary = {
       newest: "الأحدث",
     },
     results: "سيارة",
+    countMany: "{n} سيارات",
+    countOne: "سيارة واحدة",
+    seeVehicle: "عرض هذه السيارة",
+    photoNote: "الصور غير تعاقدية: تعرض الطراز وليس بالضرورة السيارة المسلَّمة.",
     viewMode: "طريقة العرض",
     viewList: "قائمة",
     viewGrid: "شبكة",
@@ -3838,6 +3872,13 @@ export const ar: Dictionary = {
     doors: "الأبواب",
     year: "السنة",
     mileage: "الأميال",
+    photoPending: "الصورة قريبًا",
+    yourDates: "تواريخك",
+    forDays: "{n} أيام",
+    total: "المجموع",
+    totalHint: "يُحتسب المجموع انطلاقًا من التواريخ المختارة.",
+    similar: "سيارات مشابهة",
+    whatsapp: "واتساب",
   },
   confirmation: {
     title: "تم تسجيل الطلب",
