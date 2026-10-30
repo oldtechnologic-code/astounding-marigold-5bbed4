@@ -6,7 +6,7 @@
 :root {
   --arc-cinematic-ink: #0d1113;
   --arc-cinematic-red: #ca0215;
-  --arc-cinematic-highlight: #ff858b;
+  --arc-cinematic-highlight: var(--ds-color-brand-highlight-on-dark);
 }
 
 .hero-slider[data-art-direction="cinematic"] {
@@ -225,7 +225,7 @@ body:has(.hero-slider[data-art-direction="cinematic"]) .arc-header[data-bar="cle
 .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__eyebrow-mark {
   inline-size: 2rem;
   block-size: 2px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--arc-cinematic-highlight);
   box-shadow: 0 0 18px rgba(255, 91, 103, .38);
 }
@@ -386,14 +386,14 @@ body:has(.hero-slider[data-art-direction="cinematic"]) .arc-header[data-bar="cle
   padding-block: 0;
   padding-inline: 1rem .5rem;
   border: 1px solid rgba(255, 255, 255, .72);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: rgba(250, 249, 246, .97);
   color: var(--arc-cinematic-ink);
   font-family: var(--font-sans);
   text-align: start;
   text-decoration: none;
   box-shadow: 0 14px 36px -22px rgba(0, 0, 0, .78);
-  transition: transform 200ms cubic-bezier(.22, 1, .36, 1), box-shadow 200ms ease, background-color 200ms ease;
+  transition: transform 200ms var(--ds-ease-out), box-shadow 200ms ease, background-color 200ms ease;
 }
 
 .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__cta-pin,

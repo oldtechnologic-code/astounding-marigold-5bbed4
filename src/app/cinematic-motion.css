@@ -9,7 +9,7 @@
   --arc-motion-reveal: 0.72s;
   --arc-motion-cinematic: 1.15s;
   --arc-motion-stagger: 0.08s;
-  --arc-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --arc-motion-ease: var(--ds-ease-out);
   --arc-motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --arc-motion-direction: 1;
 }

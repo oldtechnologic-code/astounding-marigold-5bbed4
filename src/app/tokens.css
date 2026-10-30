@@ -1,0 +1,129 @@
+/* ============================================================
+   AHMED RED CARS — DESIGN TOKENS (source unique)
+   ------------------------------------------------------------
+   Première feuille importée par src/app/[lang]/layout.tsx.
+
+   Rôle : nommer UNE fois chaque décision visuelle (couleur,
+   typographie, espacement, rayon, ombre, mouvement) sous le
+   préfixe `--ds-*`. Les anciennes variables dispersées dans les
+   feuilles historiques (--atelier-*, --arc-campaign-*, --bk-ease,
+   --arc-motion-ease, --hm-ease-out, polices de campaign-experience…)
+   sont désormais des ALIAS de ces tokens : même valeur calculée,
+   donc aucun changement visuel, mais une seule ligne à modifier.
+
+   Les primitives de marque restent dans globals.css (--brand-*-ch,
+   --neutral-*) : les tokens ci-dessous les référencent au lieu de
+   les recopier.
+
+   Règle pour la suite : toute nouvelle règle CSS consomme un
+   `--ds-*`. Voir docs/DESIGN-SYSTEM.md pour la carte complète et
+   le plan de migration des feuilles restantes.
+   ============================================================ */
+
+:root {
+  /* ---------- Couleur : marque ---------- */
+  --ds-color-brand: var(--brand-fill);                 /* rouge Ahmed Red Cars — CTA, sélection, repères */
+  --ds-color-brand-hover: var(--brand-fill-hover);
+  --ds-color-brand-active: var(--brand-fill-active);
+  --ds-color-on-brand: var(--brand-on-fill);
+  --ds-color-brand-text-on-light: var(--brand-text-on-light);
+  --ds-color-brand-text-on-dark: var(--brand-text-on-dark);
+  --ds-color-brand-highlight-on-dark: #ff858b;         /* filet/repère rouge clair sur photo sombre */
+  --ds-color-brand-soft: var(--brand-soft);
+
+  /* ---------- Couleur : encres et surfaces ---------- */
+  --ds-color-ink: var(--color-ink);                    /* texte principal sur clair (hsl 0 0% 4%) */
+  --ds-color-ink-deep: #0b0c0e;                        /* surfaces premium (en-tête solide, cartes encre) */
+  --ds-color-ink-night: #111516;                       /* encre éditoriale des sections « campagne » */
+  --ds-color-ink-raised: #16181b;
+  --ds-color-paper: #f3efe7;                           /* papier chaud des sections éditoriales */
+  --ds-color-ivory: #f6f3ee;                           /* blanc cassé (texte sur nuit, fonds doux) */
+  --ds-color-ivory-accent: #f3ece2;                    /* accent italique du hero */
+  --ds-color-surface: var(--color-background);         /* blanc pur */
+  --ds-color-muted: #666b69;                           /* texte secondaire éditorial */
+  --ds-color-line: #d8d1c7;                            /* filets sur papier */
+  --ds-color-line-ink: rgba(11, 12, 14, 0.1);          /* filets sur blanc */
+  --ds-color-line-night: rgba(255, 255, 255, 0.12);    /* filets sur nuit */
+
+  /* ---------- Typographie ---------- */
+  --ds-font-latin-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ds-font-latin-display: "Fraunces Variable", Georgia, Cambria, "Times New Roman", serif;
+  --ds-font-arabic-sans: "Readex Pro Variable", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+  --ds-font-arabic-display: "Amiri", "Geeza Pro", "Traditional Arabic", serif;
+  /* Rôles (basculés en arabe par [dir="rtl"] ci-dessous) */
+  --ds-font-body: var(--ds-font-latin-sans);
+  --ds-font-display: var(--ds-font-latin-display);
+
+  --ds-text-xs: 0.75rem;     /* 12 — mentions, sur-titres */
+  --ds-text-sm: 0.875rem;    /* 14 — secondaire, nav */
+  --ds-text-md: 1rem;        /* 16 — courant, champs, boutons */
+  --ds-text-lg: 1.125rem;    /* 18 */
+  --ds-text-xl: 1.5rem;      /* 24 — titres de carte */
+  --ds-text-display-sm: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --ds-text-display-md: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+  --ds-text-display-lg: clamp(2.6rem, 1.5rem + 4.6vw, 5.25rem);
+  --ds-tracking-display: -0.03em;
+  --ds-tracking-eyebrow: 0.14em;
+  --ds-leading-tight: 1.05;
+  --ds-leading-body: 1.6;
+
+  /* ---------- Espacement (base 4 px) ---------- */
+  --ds-space-1: 0.25rem;
+  --ds-space-2: 0.5rem;
+  --ds-space-3: 0.75rem;
+  --ds-space-4: 1rem;
+  --ds-space-5: 1.25rem;
+  --ds-space-6: 1.5rem;
+  --ds-space-8: 2rem;
+  --ds-space-10: 2.5rem;
+  --ds-space-12: 3rem;
+  --ds-space-16: 4rem;
+  --ds-space-24: 6rem;
+  --ds-gutter: clamp(1.25rem, 6.8vw, 7.5rem);
+  --ds-section-y: clamp(4rem, calc(1rem + 8.333vw), 6rem);
+  --ds-container: 80rem;      /* = max-w-7xl */
+  --ds-container-wide: 90rem; /* = 2xl:max-w-[90rem] */
+
+  /* ---------- Rayons ---------- */
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 0.5rem;
+  --ds-radius-md: 0.75rem;
+  --ds-radius-field: 14px;
+  --ds-radius-lg: 1rem;
+  --ds-radius-xl: 1.375rem;
+  --ds-radius-card: 24px;
+  --ds-radius-pill: 999px;
+
+  /* ---------- Ombres ---------- */
+  --ds-shadow-soft: var(--shadow-soft);
+  --ds-shadow-card: var(--shadow-card);
+  --ds-shadow-lift: var(--shadow-lift);
+  --ds-shadow-float: 0 1.4rem 3.2rem -1.7rem rgba(10, 13, 14, 0.42), 0 0.25rem 0.7rem rgba(10, 13, 14, 0.08);
+  --ds-shadow-bar: 0 -18px 40px -28px rgba(11, 12, 14, 0.35);
+
+  /* ---------- Mouvement ---------- */
+  --ds-ease-out: cubic-bezier(0.22, 1, 0.36, 1);       /* courbe maison : entrée douce */
+  --ds-ease-expo: cubic-bezier(0.16, 1, 0.3, 1);       /* révélations du hero */
+  --ds-ease-cinematic: cubic-bezier(0.18, 0.82, 0.2, 1);
+  --ds-ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ds-dur-fast: 160ms;
+  --ds-dur-base: 240ms;
+  --ds-dur-slow: 350ms;
+
+  /* ---------- Focus ---------- */
+  --ds-focus-ring: 2px solid var(--ds-color-brand);
+  --ds-focus-offset: 2px;
+}
+
+[dir="rtl"] {
+  --ds-font-body: var(--ds-font-arabic-sans);
+  --ds-font-display: var(--ds-font-arabic-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ds-dur-fast: 0.01ms;
+    --ds-dur-base: 0.01ms;
+    --ds-dur-slow: 0.01ms;
+  }
+}

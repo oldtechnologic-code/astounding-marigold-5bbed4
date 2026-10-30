@@ -18,7 +18,7 @@
    ============================================================ */
 
 :root {
-  --refonte-radius-control: 12px;
+  --refonte-radius-control: var(--ds-radius-md);
   /* Rayon des cartes : la famille du site, une seule valeur (24 px).
      `--refonte-radius-control` reste propre à cette couche (carrés
      arrondis des flèches du carrousel — hors famille, volontairement). */
@@ -101,7 +101,7 @@ a:focus-visible {
   align-items: center;
   gap: 10px;
   padding: 7px 14px 7px 12px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: hsl(var(--scrim-ink-0) / 0.32);
   border: 1px solid hsl(var(--neutral-100) / 0.16);
   backdrop-filter: blur(8px);

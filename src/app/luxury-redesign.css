@@ -11,7 +11,7 @@
   --arc-ink: #111213;
   --arc-paper: #f7f6f3;
   --arc-line: #deddd9;
-  --arc-motion: 220ms cubic-bezier(.22, 1, .36, 1);
+  --arc-motion: 220ms var(--ds-ease-out);
 }
 
 /* A warmer neutral, while retaining the existing surface and contrast system. */
@@ -360,7 +360,7 @@ body:has([role="alert"][aria-label="Mode démonstration"]) .arc-header {
   outline: 3px solid var(--brand-fill);
   outline-offset: -4px;
 }
-.fleet-tile__img { transition: transform 400ms cubic-bezier(.22, 1, .36, 1); }
+.fleet-tile__img { transition: transform 400ms var(--ds-ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .fleet-tile__link:hover { transform: none; }
   .fleet-tile__link:hover .fleet-tile__img { transform: scale(1.015); }

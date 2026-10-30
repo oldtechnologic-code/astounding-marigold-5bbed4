@@ -131,7 +131,7 @@
   left: 12px;
   z-index: 2;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--title-on-light);
   color: var(--title-on-dark);
   font-family: var(--font-heading);
@@ -173,7 +173,7 @@
   inline-size: 28px;
   block-size: 28px;
   place-items: center;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: hsl(var(--neutral-100));
   color: var(--color-ink);
 }

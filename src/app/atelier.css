@@ -26,15 +26,16 @@
    ============================================================ */
 
 :root {
-  --atelier-ink: #0b0c0e;
-  --atelier-ink-2: #16181b;
-  --atelier-ivory: #f6f3ee;
-  --atelier-line: rgba(11, 12, 14, 0.1);
-  --atelier-line-dark: rgba(255, 255, 255, 0.12);
-  --atelier-red: var(--brand-red, #c8102e);
-  --atelier-display: "Fraunces Variable", "Fraunces", Georgia, serif;
-  --atelier-radius: 14px;
-  --atelier-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Alias des tokens (src/app/tokens.css). */
+  --atelier-ink: var(--ds-color-ink-deep);
+  --atelier-ink-2: var(--ds-color-ink-raised);
+  --atelier-ivory: var(--ds-color-ivory);
+  --atelier-line: var(--ds-color-line-ink);
+  --atelier-line-dark: var(--ds-color-line-night);
+  --atelier-red: var(--ds-color-brand);
+  --atelier-display: var(--ds-font-latin-display);
+  --atelier-radius: var(--ds-radius-field);
+  --atelier-ease: var(--ds-ease-out);
 }
 
 /* ---------- 6. Socle ---------- */
@@ -210,7 +211,7 @@ html:not([dir="rtl"]) #pro-title {
   color: #fff;
 }
 .arc-option {
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
 }
 
 /* ---------- Cartes véhicule : finition ---------- */
@@ -334,7 +335,7 @@ html:not([dir="rtl"]) #pro-title {
 
 /* ---------- Réservation : étapes et cartes ---------- */
 .arc-res-bottom-bar {
-  box-shadow: 0 -18px 40px -28px rgba(11, 12, 14, 0.35);
+  box-shadow: var(--ds-shadow-bar);
 }
 main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio"])):focus-visible {
   outline: 2px solid var(--atelier-red);
@@ -362,7 +363,7 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
   gap: 0;
   padding: 3px;
   border: 1px solid rgba(255, 255, 255, 0.14) !important;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: rgba(255, 255, 255, 0.04) !important;
 }
 .arc-header .lang-flags .lang-flag {
@@ -372,7 +373,7 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
   min-block-size: 1.9rem !important;
   padding: 0 0.55rem !important;
   border: 0 !important;
-  border-radius: 999px !important;
+  border-radius: var(--ds-radius-pill) !important;
   background: transparent !important;
   box-shadow: none !important;
   transition: background-color 180ms var(--atelier-ease), color 180ms var(--atelier-ease);
@@ -515,8 +516,8 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
 /* Accent du titre : ivoire italique au lieu du rose délavé — le
    rouge reste réservé aux appels à l'action et aux repères. */
 .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__accent {
-  color: #f3ece2 !important;
-  -webkit-text-fill-color: #f3ece2;
+  color: var(--ds-color-ivory-accent) !important;
+  -webkit-text-fill-color: var(--ds-color-ivory-accent);
   background: none !important;
 }
 .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__supporting-copy {

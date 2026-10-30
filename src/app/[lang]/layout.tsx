@@ -10,6 +10,8 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/readex-pro/wght.css";
 import "@fontsource/amiri/arabic-400.css";
 import "@fontsource/amiri/arabic-700.css";
+// Design tokens `--ds-*` : source unique des valeurs visuelles.
+import "../tokens.css";
 import "../globals.css";
 import "../refonte.css";
 import "../premium.css";

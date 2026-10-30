@@ -11,34 +11,36 @@
   --font-readex-pro: "Readex Pro Variable";
   --font-readex-modern: var(--font-readex-pro);
   --font-unbounded: var(--font-manrope);
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
-  --font-display: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
-  --font-hero: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
-  --arc-editorial: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  /* Polices : alias des tokens (src/app/tokens.css). */
+  --font-sans: var(--ds-font-latin-sans);
+  --font-heading: var(--ds-font-latin-display);
+  --font-display: var(--ds-font-latin-display);
+  --font-hero: var(--ds-font-latin-display);
+  --arc-editorial: var(--ds-font-latin-display);
   --arc-editorial-ar: var(--font-amiri), "Times New Roman", serif;
 
   /* RED ROUTE / RABAT GRAND-TOURING JOURNAL — tokens used by the active UI. */
-  --arc-campaign-ink: #111516;
-  --arc-campaign-paper: #f3efe7;
-  --arc-campaign-line: #d8d1c7;
-  --arc-campaign-muted: #666b69;
-  --arc-campaign-red: var(--brand-fill);
-  --arc-campaign-ease: cubic-bezier(.22, 1, .36, 1);
-  --arc-campaign-cinematic: cubic-bezier(.18, .82, .2, 1);
-  --arc-campaign-gutter: clamp(1.25rem, 6.8vw, 7.5rem);
-  --arc-campaign-section-space: clamp(4rem, calc(1rem + 8.333vw), 6rem);
+  /* Alias des tokens (src/app/tokens.css) — valeurs identiques. */
+  --arc-campaign-ink: var(--ds-color-ink-night);
+  --arc-campaign-paper: var(--ds-color-paper);
+  --arc-campaign-line: var(--ds-color-line);
+  --arc-campaign-muted: var(--ds-color-muted);
+  --arc-campaign-red: var(--ds-color-brand);
+  --arc-campaign-ease: var(--ds-ease-out);
+  --arc-campaign-cinematic: var(--ds-ease-cinematic);
+  --arc-campaign-gutter: var(--ds-gutter);
+  --arc-campaign-section-space: var(--ds-section-y);
   --section-y: var(--arc-campaign-section-space);
   --section-y-tight: calc(var(--section-y) * .5);
 }
 
 [dir="rtl"] {
-  --font-sans: var(--font-readex-pro), "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
-  --font-heading: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
-  --font-display: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
-  --font-hero: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
-  --arc-editorial: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
-  --arc-editorial-ar: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
+  --font-sans: var(--ds-font-arabic-sans);
+  --font-heading: var(--ds-font-arabic-display);
+  --font-display: var(--ds-font-arabic-display);
+  --font-hero: var(--ds-font-arabic-display);
+  --arc-editorial: var(--ds-font-arabic-display);
+  --arc-editorial-ar: var(--ds-font-arabic-display);
 }
 
 :root,
@@ -141,7 +143,7 @@ textarea {
   background:
     radial-gradient(ellipse 76% 48% at 84% 64%, rgba(117, 33, 42, .22), transparent 72%),
     radial-gradient(ellipse 75% 52% at 16% 18%, rgba(225, 191, 148, .12), transparent 74%),
-    linear-gradient(145deg, #1a2021 0%, #111516 68%, #24191b 100%);
+    linear-gradient(145deg, #1a2021 0%, var(--ds-color-ink-night) 68%, #24191b 100%);
 }
 .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__media::before {
   content: "";
@@ -516,7 +518,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     background:
       radial-gradient(ellipse 76% 48% at 84% 64%, rgba(117, 33, 42, .24), transparent 72%),
       radial-gradient(ellipse 75% 52% at 16% 18%, rgba(225, 191, 148, .14), transparent 74%),
-      linear-gradient(145deg, #1a2021 0%, #111516 68%, #24191b 100%);
+      linear-gradient(145deg, #1a2021 0%, var(--ds-color-ink-night) 68%, #24191b 100%);
   }
 
   .hero-slider[data-art-direction="red-route"] .hero-slide.hero-slide--progressive .hero-slide__img {
@@ -579,7 +581,7 @@ body:has(.hero-slider[data-art-direction="red-route"]) .arc-header[data-bar="cle
     inset-inline-end: auto;
     inline-size: 2.25rem;
     block-size: 2px;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     background: var(--arc-campaign-red);
   }
 

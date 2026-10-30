@@ -226,7 +226,7 @@ p {
   display: flex;
   align-items: stretch;
   block-size: 62px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   overflow: hidden;
   background-color: var(--mnav-bg, hsl(var(--scrim-ink)));
   box-shadow: 0 12px 32px hsl(var(--neutral-0) / 0.45);
