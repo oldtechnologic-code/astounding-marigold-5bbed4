@@ -342,7 +342,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   };
 
   return (
-    <section className="fleet-section section-y" data-surface="warm">
+    <section id="flotte" className="fleet-section section-y" data-surface="warm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {shown.length > 0 ? (
           <div className="fleet-section__carousel">

@@ -43,8 +43,7 @@ import "../surfaces.css";
 // Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
 // système de surfaces, qui reste la seule source des fonds.
 import "../home-layout.css";
-// Typographie globale hors titres (Manrope + inherit formulaires/boutons)
-// et mise en page éditoriale centrée du Hero — chargé en dernier.
+// Typographie globale hors titres (Manrope + inherit formulaires/boutons).
 import "@/components/site/hero-slide-layout.css";
 // Presentation-only refinements shared by the public experience.
 import "../luxury-redesign.css";
@@ -52,10 +51,12 @@ import "../cinematic-motion.css";
 // Final presentation layer: campaign typography, live hero reveals, shared
 // public-page treatment and interaction states (no data or flow changes).
 import "../campaign-experience.css";
-// Homepage's static full-bleed automotive Hero composition.
-import "../cinematic-hero.css";
-// Couche de finition « Atelier » — toujours en dernier (présentation seule).
+// Couche de finition « Atelier » (présentation seule).
 import "../atelier.css";
+// HERO CINÉMATIQUE DE L'ACCUEIL — chargé EN TOUT DERNIER : c'est l'unique
+// source de vérité du hero (espace de noms `arc-hero`). Aucune couche
+// historique ne le vise plus.
+import "../hero-cinema.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
@@ -71,6 +72,7 @@ import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/sta
 import { dictionaries, type Locale } from "@/lib/messages";
 import { LOCALES, isLocale } from "@/lib/i18n-routing";
 import { languageAlternates, OG_LOCALES } from "@/lib/seo";
+import { heroPreloads, type PreloadSource } from "@/lib/hero-preload";
 
 // ============================================================
 // TYPOGRAPHIE DU HERO — fichiers locaux, sans requête de build à Google Fonts.
@@ -179,6 +181,23 @@ export default async function RootLayout({ children, params }: { children: React
       data-warm={DEFAULT_WARM_VARIANT}
       suppressHydrationWarning
     >
+      <head>
+        {/* LCP + TYPOGRAPHIE DU HERO — voir `heroPreloads()` : une seule
+            variante d'image par tranche d'écran, et seulement les polices
+            de la langue servie. */}
+        {heroPreloads(locale).map((source: PreloadSource) => (
+          <link
+            key={source.href}
+            rel="preload"
+            as={source.as}
+            type={source.type}
+            href={source.href}
+            media={source.media}
+            crossOrigin={source.crossOrigin ? "anonymous" : undefined}
+            fetchPriority="high"
+          />
+        ))}
+      </head>
       <body className="bg-background font-sans text-foreground antialiased">
         {/* APERÇU DE LA SURFACE « WARM » — développement et previews Vercel
             uniquement (`?warm=neutral` / `?warm=cream`). Le script tourne

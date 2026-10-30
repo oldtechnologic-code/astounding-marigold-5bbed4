@@ -125,6 +125,28 @@ export interface Dictionary {
       title1: string;
       title2: string;
     };
+    /**
+     * HERO CINÉMATIQUE DE L'ACCUEIL — textes propres à la scène BMW.
+     * Ton : luxe éditorial, sobre, deux phrases courtes au titre.
+     */
+    cinema: {
+      /** Première ligne du titre (ivoire, romain). */
+      title1: string;
+      /** Seconde ligne (or sourd, italique en latin). */
+      title2: string;
+      /** Sous-titre : une phrase, jamais plus. */
+      subtitle: string;
+      /** Bouton principal — mène à la flotte (`#flotte`). */
+      cta: string;
+      /** Étiquette « lieu » de la barre de réservation. */
+      barLocation: string;
+      /** Étiquette « dates » de la barre de réservation. */
+      barDates: string;
+      /** Valeur de dates quand rien n'est encore choisi. */
+      chooseDates: string;
+      /** Début du nom accessible de la barre (suivi du lieu et des dates). */
+      barAria: string;
+    };
     scrollCue: {
       label: string;
       ariaLabel: string;
@@ -1246,9 +1268,20 @@ export const fr: Dictionary = {
       title1: "LOUEZ SIMPLEMENT.",
       title2: "CONDUISEZ SEREINEMENT.",
     },
+    cinema: {
+      title1: "L’élégance de choisir.",
+      title2: "Le plaisir de conduire.",
+      subtitle:
+        "Citadines, SUV et véhicules premium\u00a0: trouvez la voiture qui correspond à votre trajet.",
+      cta: "Découvrir nos véhicules",
+      barLocation: "Prise en charge",
+      barDates: "Dates",
+      chooseDates: "Choisir vos dates",
+      barAria: "Ouvrir la réservation",
+    },
     scrollCue: {
-      label: "Découvrir",
-      ariaLabel: "Découvrir — défiler vers la section suivante",
+      label: "Défiler",
+      ariaLabel: "Défiler vers la section suivante",
     },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
@@ -2557,9 +2590,20 @@ export const ar: Dictionary = {
       title1: "استأجر بسهولة.",
       title2: "قُد براحة بال.",
     },
+    cinema: {
+      title1: "أناقةُ الاختيار.",
+      title2: "متعةُ القيادة.",
+      subtitle:
+        "سيارات المدينة، سيارات الدفع الرباعي والسيارات الفاخرة: اعثروا على السيارة التي تناسب رحلتكم.",
+      cta: "اكتشفوا سياراتنا",
+      barLocation: "مكان الاستلام",
+      barDates: "التواريخ",
+      chooseDates: "اختاروا تواريخكم",
+      barAria: "افتحوا الحجز",
+    },
     scrollCue: {
-      label: "اكتشف",
-      ariaLabel: "اكتشف — التمرير إلى القسم التالي",
+      label: "مرّر",
+      ariaLabel: "التمرير إلى القسم التالي",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — رحلة عائلية على الساحل بسيارة حمراء.

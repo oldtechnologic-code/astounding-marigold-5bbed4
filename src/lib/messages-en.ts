@@ -96,9 +96,20 @@ export const en: Dictionary = {
       title1: "RENT WITH EASE.",
       title2: "DRIVE WORRY-FREE.",
     },
+    cinema: {
+      title1: "The elegance of choosing.",
+      title2: "The pleasure of driving.",
+      subtitle:
+        "City cars, SUVs and premium vehicles: find the car that matches your journey.",
+      cta: "Discover our vehicles",
+      barLocation: "Pick-up",
+      barDates: "Dates",
+      chooseDates: "Choose your dates",
+      barAria: "Open the booking",
+    },
     scrollCue: {
-      label: "Discover",
-      ariaLabel: "Discover — scroll to next section",
+      label: "Scroll",
+      ariaLabel: "Scroll to the next section",
     },
     slides: [
       {
