@@ -246,7 +246,7 @@ footer a:hover { color: var(--color-ink); }
   padding-block: 0;
   padding-inline: 20px;
   border: 1px solid var(--btn-dark-bg);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--btn-dark-bg);
   box-shadow: none;
   color: var(--btn-dark-text);
@@ -291,7 +291,7 @@ footer a:hover { color: var(--color-ink); }
   }
 }
 .fleet-all-pill:focus-visible {
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
 }
@@ -515,10 +515,10 @@ footer a:hover { color: var(--color-ink); }
 .booking-card__title { margin: 0; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; line-height: 1.2; }
 .booking-card__live {
   display: inline-flex; align-items: center; gap: 7px; margin: 0; padding: 5px 11px;
-  border-radius: 999px; font-size: var(--fs-12); font-weight: 500; line-height: 1;
+  border-radius: var(--ds-radius-pill); font-size: var(--fs-12); font-weight: 500; line-height: 1;
   background: hsl(var(--green) / 0.2); border: 1px solid hsl(var(--green-73) / 0.55);
 }
-.booking-card__live-dot { inline-size: 7px; block-size: 7px; border-radius: 999px; background: hsl(var(--green-58)); box-shadow: 0 0 0 3px hsl(var(--green-58) / 0.25); }
+.booking-card__live-dot { inline-size: 7px; block-size: 7px; border-radius: var(--ds-radius-pill); background: hsl(var(--green-58)); box-shadow: 0 0 0 3px hsl(var(--green-58) / 0.25); }
 .booking-card :where(input, select, textarea) {
   background-color: hsl(var(--neutral-100)) !important; border: 1px solid hsl(var(--grey-83));
 }

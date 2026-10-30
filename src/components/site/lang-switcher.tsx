@@ -175,6 +175,8 @@ export function LangSwitcher({
           className="lang-flag"
         >
           <Flag src={o.src} />
+          {/* Code langue — présentation seule (atelier.css). */}
+          <span className="lang-flag__code" aria-hidden="true">{o.short}</span>
         </button>
       ))}
     </div>

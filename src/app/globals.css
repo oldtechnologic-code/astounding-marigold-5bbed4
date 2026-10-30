@@ -669,7 +669,7 @@
   --brand-red: var(--brand-fill);
   --brand-red-soft: var(--brand-soft);
   --brand-red-strong: var(--brand-text-on-light);
-  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: var(--ds-ease-out);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
      temps d'arrêt. La carte et sa photo partagent EXACTEMENT la même
@@ -831,7 +831,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background-color: hsl(var(--grey-cool-84));
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     border: 2px solid transparent;
     background-clip: padding-box;
   }
@@ -1161,7 +1161,7 @@
     content: "";
     position: absolute;
     inset: -3px;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     border: 1px solid color-mix(in srgb, var(--brand-fill) 55%, transparent);
     opacity: 0;
     animation: arc-pulse-ring 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
@@ -1757,13 +1757,13 @@
     letter-spacing: 0 !important;
   }
   .sig-title[data-visible="true"] {
-    animation: sig-title-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: sig-title-rise 0.9s var(--ds-ease-expo) both;
   }
 
   .sig-cta {
     position: relative;
     display: inline-flex;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
   }
   /* Halo d'or : éteint au repos, il s'allume sous le curseur. */
   .sig-cta::before {
@@ -2129,7 +2129,7 @@
     content: "";
     position: absolute;
     inset: -3px;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     border: 1px solid currentColor;
     opacity: 0;
     animation: arc-pulse-ring 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
@@ -2279,7 +2279,7 @@
     inline-size: 24px;
     block-size: 2px;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
   }
   .arc-section-head__title {
     margin: 0 auto;
@@ -2642,7 +2642,7 @@
   .arc-title-rise {
     --title-track: 0.012em;
     letter-spacing: var(--title-track);
-    animation: arc-title-rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: arc-title-rise 1.35s var(--ds-ease-expo) both;
     animation-delay: var(--d, 0ms);
   }
   @media (min-width: 640px) {
@@ -2854,7 +2854,7 @@
     transform: translate3d(0, 12px, 0);
     transition:
       opacity 520ms cubic-bezier(0.4, 0, 0.2, 1),
-      transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 760ms var(--ds-ease-expo),
       visibility 0s linear 520ms;
     will-change: opacity, transform;
   }
@@ -2912,7 +2912,7 @@
     width: 14px;
     height: 2px;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     background: hsl(var(--neutral-100) / 0.3);
     box-shadow: 0 1px 6px hsl(var(--neutral-0) / 0.3);
     transition:
@@ -2931,7 +2931,7 @@
   .hero-dot:focus-visible {
     outline: 2px solid hsl(var(--neutral-100) / 0.85);
     outline-offset: 3px;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
   }
   /* Le filet rouge : il avance pendant la durée d'affichage, et il se
      met en pause avec la rotation (onglet masqué, hero hors écran). */
@@ -2940,7 +2940,7 @@
     inset: 0;
     transform: scaleX(0);
     transform-origin: left center;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     background: var(--brand-fill);
   }
   [dir="rtl"] .hero-dot__fill {
@@ -2963,7 +2963,7 @@
      se SENTIR comme un retour, pas comme une avance.
      ------------------------------------------------------------ */
   .arc-step-enter {
-    animation: arc-step-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: arc-step-enter 0.5s var(--ds-ease-expo) both;
   }
   .arc-step-enter--back {
     animation-name: arc-step-enter-back;
@@ -3997,7 +3997,7 @@
   place-items: center;
   width: 19px;
   height: 19px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   border: 1px solid hsl(var(--ink-photo-2) / 0.16);
   color: var(--color-foreground-faint);
   font: 500 var(--fs-12)/1 var(--font-sans, inherit);
@@ -4181,7 +4181,7 @@
   width: 27px;
   height: 27px;
   padding: 0;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   border: 1px solid hsl(var(--neutral-100) / 0.42);
   background: hsl(var(--neutral-4) / 0.18);
   backdrop-filter: blur(6px);
@@ -4253,7 +4253,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: hsl(var(--neutral-100) / 0.85);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
@@ -4267,7 +4267,7 @@
   flex: none;
   inline-size: 6px;
   block-size: 6px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
 }
 .arc-intent__status[data-status="rented"] .arc-intent__status-dot {
   background: hsl(var(--amber-deep)); /* orange — « En location » */
@@ -4323,7 +4323,7 @@
   top: -1px;
   inset-inline: clamp(1rem, 3.4vw, 1.9rem);
   height: 2px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--color-ink);
 }
 [dir="rtl"] .arc-config::before {
@@ -4690,7 +4690,7 @@
   min-width: 0;
   padding: 4px 8px;
   border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: hsl(var(--neutral-100));
   color: inherit;
   font: inherit;
@@ -4827,7 +4827,7 @@
   gap: 6px;
   margin-bottom: 10px;
   padding: 6px 11px 6px 9px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   border: 1px solid color-mix(in srgb, var(--brand-text-on-dark) 50%, transparent);
   background: hsl(var(--scrim-ink) / 0.84);
   -webkit-backdrop-filter: blur(10px) saturate(1.15);
@@ -5035,7 +5035,7 @@
   top: -1px;
   inset-inline: 0.9rem;
   height: 2px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--color-ink);
 }
 [dir="rtl"] .arc-fleet__panel::before {
@@ -5129,7 +5129,7 @@
   width: 18px;
   height: 18px;
   flex: none;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: hsl(var(--neutral-100) / 0.18);
   transition: background-color 0.18s ease;
 }
@@ -6411,7 +6411,7 @@ textarea.pro-field {
 
 .arc-collapse__chevron {
   flex: none;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 260ms var(--ds-ease-out);
 }
 .arc-collapse__chevron.is-open {
   transform: rotate(180deg);
@@ -6555,7 +6555,7 @@ textarea.pro-field {
 }
 
 .airport-card[data-nudge="true"] {
-  animation: airport-card-nudge-ltr 600ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  animation: airport-card-nudge-ltr 600ms var(--ds-ease-out) 1;
 }
 
 [dir="rtl"] .airport-card[data-nudge="true"] {
@@ -6611,7 +6611,7 @@ textarea.pro-field {
 
 .airport-tabs__thumb {
   transform: translate3d(0, 0, 0);
-  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 350ms var(--ds-ease-out);
 }
 
 .airport-tabs[data-active-index="1"] .airport-tabs__thumb {
@@ -6623,11 +6623,11 @@ textarea.pro-field {
 }
 
 .airport-card__step[data-anim="a"] {
-  animation: airport-step-in-a 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: airport-step-in-a 350ms var(--ds-ease-out) both;
 }
 
 .airport-card__step[data-anim="b"] {
-  animation: airport-step-in-b 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: airport-step-in-b 350ms var(--ds-ease-out) both;
 }
 
 .airport-card__desc {
@@ -6899,7 +6899,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
 
 .hero-slider .hero-slide__media,
 .hero-slider .hero-slide__content {
-  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 600ms var(--ds-ease-out);
   will-change: auto;
 }
 
@@ -6913,7 +6913,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   opacity: 0;
   visibility: hidden;
   transition:
-    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 600ms var(--ds-ease-out),
     visibility 0s linear 600ms;
 }
 
@@ -6921,7 +6921,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   opacity: 1;
   visibility: visible;
   transition:
-    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 600ms var(--ds-ease-out),
     visibility 0s linear 0s;
 }
 
@@ -7194,7 +7194,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   overflow: hidden;
   background: hsl(var(--neutral-100) / 0.4);
   transition:
-    inline-size 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    inline-size 300ms var(--ds-ease-out),
     background-color 300ms ease,
     box-shadow 300ms ease;
 }
@@ -7371,7 +7371,7 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
 @media (prefers-reduced-motion: reduce) {
   .hero-slider .hero-slide__media,
   .hero-slider .hero-slide__content {
-    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: opacity 400ms var(--ds-ease-out) !important;
   }
 
   .hero-pill__track,

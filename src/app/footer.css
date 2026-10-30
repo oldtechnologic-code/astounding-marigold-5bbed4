@@ -17,7 +17,7 @@
   --arcf-link-strong: hsl(var(--neutral-100));
   --arcf-muted: hsl(var(--neutral-100) / 0.55);
   --arcf-accent: var(--brand-text-on-dark);
-  --arcf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --arcf-ease: var(--ds-ease-out);
 
   position: relative;
   border: 0;
@@ -187,7 +187,7 @@
   flex: none;
   inline-size: 20px;
   block-size: 2px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--arcf-accent);
   opacity: 0.85;
 }

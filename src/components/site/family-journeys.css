@@ -340,7 +340,7 @@
   margin: 0;
   padding: 7px 12px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: var(--brand-red-soft);
   color: var(--brand-red-strong);
   font-size: 0.8125rem; /* 13 px — contraste 5,98:1 sur --brand-red-soft (>= 4,5:1) */
@@ -360,7 +360,7 @@
   block-size: 48px;
   padding-inline: 24px;
   border: 1px solid var(--btn-dark-bg);
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background-color: var(--btn-dark-bg);
   color: var(--btn-dark-text);
   font-size: var(--fs-14);
@@ -391,7 +391,7 @@
 .family-link:focus-visible {
   outline: 2px solid var(--btn-dark-bg);
   outline-offset: 2px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
 }
 
 /* Arabe : ni capitales ni interlettrage sur les libellés latins/arabes. */
@@ -584,8 +584,8 @@
     opacity: 0;
     transform: translateY(1.25rem);
     transition:
-      opacity 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
-      transform 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
+      opacity 700ms var(--ease-soft, var(--ds-ease-out)),
+      transform 700ms var(--ease-soft, var(--ds-ease-out));
   }
 
   .family-journeys.home-passion .arc-section-head__eyebrow { transition-delay: 0ms; }
@@ -607,8 +607,8 @@
     opacity: 0;
     transform: translateY(1.5rem);
     transition:
-      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms),
-      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);
+      opacity 700ms var(--ds-ease-out) var(--passion-cell-d, 0ms),
+      transform 700ms var(--ds-ease-out) var(--passion-cell-d, 0ms);
   }
 
   .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
@@ -619,7 +619,7 @@
   .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
     transform: scale(1.06);
     transform-origin: center center;
-    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);
+    transition: transform 700ms var(--ds-ease-out) var(--passion-cell-d, 0ms);
   }
 
   .family-journeys.home-passion .fj-mosaic__cell.is-revealed .fj-tile__img--mobile {

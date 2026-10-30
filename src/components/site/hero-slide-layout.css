@@ -92,8 +92,8 @@ html[data-hero-font="modern"] {
 /* Apparition en fondu de la barre fixe du bas lorsque le CTA Hero sort de l'écran. */
 .mbp {
   transition:
-    opacity 280ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 280ms var(--ds-ease-out),
+    transform 280ms var(--ds-ease-out);
 }
 
 .mbp.mbp--is-hidden {
@@ -167,7 +167,7 @@ html[data-hero-font="modern"] {
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 560ms var(--ds-ease-out);
   will-change: auto;
 }
 
@@ -179,14 +179,14 @@ html[data-hero-font="modern"] {
   isolation: isolate;
   contain: paint;
   transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 680ms var(--ds-ease-out),
     visibility 0s linear 680ms;
   will-change: auto;
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-active="true"] {
   transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 680ms var(--ds-ease-out),
     visibility 0s linear 0s;
 }
 
@@ -539,7 +539,7 @@ html[data-hero-font="modern"] {
   block-size: 2rem;
   margin-block: -0.25rem;
   border-radius: var(--radius-pill);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 180ms var(--ds-ease-out);
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-pill__track {
@@ -550,7 +550,7 @@ html[data-hero-font="modern"] {
   /* 600 ms : la pastille s'étire au rythme de la chorégraphie
      (`HERO_MOTION`), pas à celui de l'ancien carrousel. */
   transition:
-    inline-size 600ms var(--hm-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
+    inline-size 600ms var(--hm-ease-out, var(--ds-ease-expo)),
     background-color 220ms ease,
     box-shadow 220ms ease;
 }
@@ -876,7 +876,7 @@ html[data-hero-font="modern"] {
   background-image: none;
   color: var(--brand-on-fill);
   box-shadow: none;
-  transition: filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: filter 180ms var(--ds-ease-out);
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta-disc svg,
@@ -885,7 +885,7 @@ html[data-hero-font="modern"] {
   block-size: 1.25rem;
   /* `translate` (et non `transform`) : le miroir RTL `.rtl-flip` reste
      intact et le survol ajoute simplement un décalage. */
-  transition: translate 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: translate 220ms var(--ds-ease-out);
 }
 
 /* --- 3 · Ligne de réassurance (ni contour, ni fond) ---------------- */

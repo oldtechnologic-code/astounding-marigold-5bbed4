@@ -63,7 +63,7 @@
   inset: 0;
   background-color: hsl(var(--neutral-0) / 0.58);
   opacity: 0;
-  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 300ms var(--ds-ease-out);
 }
 
 .hbb-layer[data-open="true"] .hbb-layer__backdrop {
@@ -90,8 +90,8 @@
   transform: translate3d(0, 100%, 0);
   opacity: 0;
   transition:
-    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform 300ms var(--ds-ease-out),
+    opacity 300ms var(--ds-ease-out);
   overflow: hidden;
 }
 
@@ -123,7 +123,7 @@
   inline-size: 2.5rem;
   block-size: 0.25rem;
   margin-inline: auto;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background-color: hsl(var(--neutral-89));
 }
 
@@ -149,7 +149,7 @@
   flex: none;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   border: 1px solid hsl(var(--neutral-90));
   background-color: hsl(var(--neutral-96));
   color: hsl(var(--neutral-9));
@@ -294,7 +294,7 @@
     margin-inline-start: 0.375rem;
     padding-inline: 0.4375rem;
     padding-block: 0.0625rem;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     background-color: var(--brand-soft-bg);
     color: var(--brand-text-on-light);
     font-size: var(--fs-11, 0.6875rem);
@@ -392,7 +392,7 @@
     flex-direction: column;
     gap: 0.875rem;
     transform-origin: bottom end;
-    animation: hbb-popover-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: hbb-popover-in 180ms var(--ds-ease-out) both;
   }
 
   @keyframes hbb-popover-in {
@@ -425,7 +425,7 @@
     block-size: 2.75rem;
     margin-block: -0.375rem;
     margin-inline-end: -0.375rem;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     border: 0;
     background: transparent;
     color: hsl(var(--neutral-39));
@@ -468,7 +468,7 @@
     flex: none;
     inline-size: 2.75rem;
     block-size: 2.75rem;
-    border-radius: 999px;
+    border-radius: var(--ds-radius-pill);
     border: 1px solid hsl(var(--bk-field-border));
     background-color: hsl(var(--bk-field-bg));
     color: hsl(var(--bk-value-text));
@@ -550,8 +550,8 @@
   display: grid;
   place-items: center;
   transition:
-    translate 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    translate 300ms var(--ds-ease-expo),
+    opacity 300ms var(--ds-ease-expo);
 }
 
 /* Copie au repos — sort par le haut à droite. */

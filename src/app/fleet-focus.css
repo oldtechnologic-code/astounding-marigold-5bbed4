@@ -366,7 +366,7 @@
   flex: 1 1 auto;
   min-inline-size: 0;
   block-size: 2px;
-  border-radius: 999px;
+  border-radius: var(--ds-radius-pill);
   background: hsl(var(--neutral-90));
   overflow: hidden;
 }
