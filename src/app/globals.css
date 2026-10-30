@@ -272,21 +272,17 @@
    --vcard-muted). Vérifiés AA par `node scripts/check-contrast.mjs`.
    Placeholders et états désactivés gardent leurs gris historiques.
 
-   TYPOGRAPHIE : une seule famille, Inter (latin), + Tajawal (arabe).
+   TYPOGRAPHIE : les familles réelles sont définies dans tokens.css
+   (--ds-font-*) : Manrope / Fraunces (latin), Readex Pro / Amiri (arabe).
    ============================================================ */
 
 @theme {
-  /* --- Typographie --- */
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Système typographique automobile — DEUX familles :
-     · heading (Barlow Condensed) : TOUS les titres — H1, H2, titres de page,
-       noms de véhicules, chiffres mis en avant, labels compacts. Deux
-       graisses seulement sont chargées : 500 (titres) et 600 (H1) ;
-     · sans (Inter) : texte, navigation, formulaires, prix, boutons, statuts.
-     `display` et `hero` pointent désormais sur Barlow Condensed : une seule
-     famille de titrage, aucun troisième registre. Auto-hébergée par
-     next/font (layout.tsx), avec police de repli à métriques ajustées. */
-  --font-heading: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  /* --- Typographie ---
+     Alias des tokens (src/app/tokens.css). Les anciennes valeurs (Inter,
+     Barlow Condensed via next/font) n'étaient plus chargées et toujours
+     surchargées par campaign-experience.css : supprimées. */
+  --font-sans: var(--ds-font-latin-sans);
+  --font-heading: var(--ds-font-latin-display);
   --font-display: var(--font-heading);
   --font-hero: var(--font-heading);
   /* Titres : une seule graisse, un seul interlignage, aucun crénage.
@@ -319,7 +315,7 @@
   --text-vehicle--line-height: var(--title-leading);           /* 1.04 — idem */
   --tracking-display: 0;
   --tracking-heading: 0;
-  --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--ds-font-arabic-sans);
 
   /* --- Marque : un seul système rouge de référence --- */
   --color-brand-fill: var(--brand-fill);
