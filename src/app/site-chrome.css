@@ -642,7 +642,8 @@
 .aft__link {
   display: inline-flex;
   align-items: center;
-  min-block-size: 40px;
+  /* Cible tactile : 48 px au doigt, 40 px à la souris. */
+  min-block-size: 48px;
   color: rgb(242 242 240 / 76%);
   font-size: 0.875rem;
   text-decoration: none;
@@ -652,6 +653,12 @@
 .aft__link:hover,
 .aft__link:focus-visible {
   color: var(--chrome-on-ink);
+}
+
+@media (min-width: 900px) {
+  .aft__link {
+    min-block-size: 40px;
+  }
 }
 
 .aft__bottom {

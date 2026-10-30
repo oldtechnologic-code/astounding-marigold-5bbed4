@@ -195,6 +195,10 @@ export interface Dictionary {
      * (la catégorie existe, son visuel arrivera).
      */
     categoriesMediaHint: string;
+    /** Nombre de véhicules d'une catégorie : {n} = effectif réel. */
+    categoriesCount: string;
+    /** Variante au singulier (le français et l'anglais distinguent 1 et 2). */
+    categoriesCountOne: string;
     /** Surtitre du chapitre famille (au-dessus de « Votre voyage, notre passion. »). */
     vehiclesEyebrow: string;
     /** Section photo famille en route : eyebrow (au-dessus du titre). */
@@ -1208,6 +1212,52 @@ export interface Dictionary {
       pro: string;
     };
     footer: { explore: string; agency: string; legal: string; tagline: string; ice: string };
+    /** Rangée d'outils sous le hero : quatre actions utiles. */
+    tools: {
+      label: string;
+      book: string;
+      bookMeta: string;
+      whatsapp: string;
+      whatsappMeta: string;
+      call: string;
+      callMeta: string;
+      agency: string;
+      agencyMeta: string;
+    };
+    /** Sélection éditoriale des véhicules. */
+    selection: {
+      label: string;
+      title: string;
+      desc: string;
+      cta: string;
+      note: string;
+      moreLabel: string;
+      moreCount: string;
+      moreCta: string;
+    };
+    /** Pourquoi nous : une photo, trois faits vérifiables. */
+    why: {
+      label: string;
+      title: string;
+      photoAlt: string;
+      photoCaption: string;
+      facts: { title: string; desc: string }[];
+    };
+    /** Parcours de réservation (réutilise `process.steps`). */
+    steps: { label: string; title: string; desc: string; cta: string; ctaFrom: string };
+    reviews: { label: string; title: string };
+    /** Agence : coordonnées réelles et carte. */
+    agency: {
+      label: string;
+      title: string;
+      desc: string;
+      address: string;
+      phone: string;
+      email: string;
+      delivery: string;
+      contactCta: string;
+      openMap: string;
+    };
   };
   /** Page « Tarifs et conditions » — ne cite que des règles réellement appliquées. */
   pricing: {
@@ -1268,6 +1318,71 @@ export const fr: Dictionary = {
       tagline:
         "Location de voitures à Rabat et Salé. Citadines, SUV et véhicules premium, livrés à l’aéroport, à la gare ou à votre hôtel.",
       ice: "ICE",
+    },
+    tools: {
+      label: "Actions rapides",
+      book: "Réserver",
+      bookMeta: "Choisir un véhicule",
+      whatsapp: "WhatsApp",
+      whatsappMeta: "Une question, une réponse",
+      call: "Appeler",
+      callMeta: "Du lundi au dimanche",
+      agency: "Notre agence",
+      agencyMeta: "Rabat · Salé",
+    },
+    selection: {
+      label: "La sélection",
+      title: "Quelques voitures, choisies.",
+      desc:
+        "Une voiture par catégorie, celle que nous conseillons le plus souvent. Le tarif affiché est le tarif journalier TTC.",
+      cta: "Voir toute la flotte",
+      note:
+        "Photos non contractuelles : elles présentent le modèle, pas nécessairement le véhicule mis à disposition.",
+      moreLabel: "Le reste de la flotte",
+      moreCount: "{n} autres véhicules",
+      moreCta: "Voir toute la flotte",
+    },
+    why: {
+      label: "Pourquoi nous",
+      title: "Ce qui compte, une fois sur la route.",
+      photoAlt: "Quatre voitures de la flotte alignées au coucher du soleil, au-dessus de Rabat",
+      photoCaption: "Une partie de la flotte, à Rabat.",
+      facts: [
+        {
+          title: "Prix TTC annoncé",
+          desc: "Le total est calculé sur vos dates, TVA 20 % incluse, avant la confirmation. Aucun frais ajouté au comptoir.",
+        },
+        {
+          title: "Sans carte de crédit",
+          desc: "La réservation se fait en ligne sans carte bancaire. La caution est réglée à la remise des clés.",
+        },
+        {
+          title: "Livré où vous êtes",
+          desc: "Aéroport Rabat-Salé, gares, hôtel ou domicile à Rabat et Salé. Casablanca sur demande.",
+        },
+      ],
+    },
+    steps: {
+      label: "Réserver",
+      title: "Trois étapes, aucune surprise.",
+      desc: "Les lieux et les dates, le véhicule et son tarif, puis vos informations. Le total reste visible jusqu’à la confirmation.",
+      cta: "Voir les véhicules",
+      ctaFrom: "Dès {price} par jour — voir les véhicules",
+    },
+    reviews: {
+      label: "Avis",
+      title: "Ce qu’en disent les clients.",
+    },
+    agency: {
+      label: "Agence",
+      title: "Rabat, à votre écoute.",
+      desc: "Nous répondons sur WhatsApp et au téléphone, avant comme pendant la location.",
+      address: "Adresse",
+      phone: "Téléphone",
+      email: "E-mail",
+      delivery: "Livraison",
+      contactCta: "Nous contacter",
+      openMap: "Ouvrir dans Google Maps",
     },
   },
   pricing: {
@@ -1456,6 +1571,8 @@ export const fr: Dictionary = {
     categoriesTitle: "Parcourir par catégorie",
     categoriesDesc: "Les catégories affichées sont celles représentées dans la flotte de l’agence.",
     categoriesMediaHint: "Visuel à venir",
+    categoriesCount: "{n} véhicules",
+    categoriesCountOne: "{n} véhicule",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
     familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
@@ -2666,6 +2783,71 @@ export const ar: Dictionary = {
         "تأجير سيارات في الرباط وسلا. سيارات المدينة والدفع الرباعي والسيارات الفاخرة، تُسلَّم في المطار أو المحطة أو فندقكم.",
       ice: "السجل التجاري",
     },
+    tools: {
+      label: "إجراءات سريعة",
+      book: "احجز",
+      bookMeta: "اختر سيارة",
+      whatsapp: "واتساب",
+      whatsappMeta: "سؤال وجواب",
+      call: "اتصال",
+      callMeta: "كل أيام الأسبوع",
+      agency: "وكالتنا",
+      agencyMeta: "الرباط · سلا",
+    },
+    selection: {
+      label: "المختارة",
+      title: "سيارات قليلة، مُنتقاة.",
+      desc:
+        "سيارة واحدة من كل فئة، تلك التي ننصح بها أكثر من غيرها. السعر المعروض هو السعر اليومي شاملًا الرسوم.",
+      cta: "شاهدوا كل الأسطول",
+      note:
+        "الصور غير تعاقدية: تعرض الطراز، وليس بالضرورة السيارة التي ستُسلَّم.",
+      moreLabel: "بقية الأسطول",
+      moreCount: "{n} سيارات أخرى",
+      moreCta: "شاهدوا كل الأسطول",
+    },
+    why: {
+      label: "لماذا نحن",
+      title: "ما يهمّ فعلاً، بعد الانطلاق.",
+      photoAlt: "أربع سيارات من الأسطول مصطفّة عند غروب الشمس فوق الرباط",
+      photoCaption: "جزء من الأسطول، في الرباط.",
+      facts: [
+        {
+          title: "سعر شامل معلن",
+          desc: "يُحسب المجموع على أساس تواريخكم، مع الضريبة 20٪، قبل التأكيد. لا مصاريف تُضاف عند التسليم.",
+        },
+        {
+          title: "بدون بطاقة بنكية",
+          desc: "الحجز يتم عبر الإنترنت دون بطاقة. تُدفع الضمانة عند تسليم المفاتيح.",
+        },
+        {
+          title: "تسليم حيث أنتم",
+          desc: "مطار الرباط–سلا، المحطات، الفنادق أو المنازل في الرباط وسلا. الدار البيضاء عند الطلب.",
+        },
+      ],
+    },
+    steps: {
+      label: "الحجز",
+      title: "ثلاث خطوات، دون مفاجآت.",
+      desc: "المكان والتواريخ، ثم السيارة وسعرها، ثم معلوماتكم. يبقى المجموع ظاهرًا حتى التأكيد.",
+      cta: "شاهدوا السيارات",
+      ctaFrom: "ابتداءً من {price} في اليوم — شاهدوا السيارات",
+    },
+    reviews: {
+      label: "آراء",
+      title: "ما يقوله العملاء.",
+    },
+    agency: {
+      label: "الوكالة",
+      title: "في الرباط، في خدمتكم.",
+      desc: "نجيب على واتساب وعبر الهاتف، قبل التأجير وأثناءه.",
+      address: "العنوان",
+      phone: "الهاتف",
+      email: "البريد الإلكتروني",
+      delivery: "التوصيل",
+      contactCta: "اتصلوا بنا",
+      openMap: "افتحوا في خرائط Google",
+    },
   },
   pricing: {
     eyebrow: "الأسعار",
@@ -2843,6 +3025,8 @@ export const ar: Dictionary = {
     categoriesEyebrow: "الأسطول",
     categoriesTitle: "تصفح حسب الفئة",
     categoriesMediaHint: "الصورة قريبًا",
+    categoriesCount: "{n} سيارات",
+    categoriesCountOne: "{n} سيارة",
     categoriesDesc: "تعرض الفئات الموجودة ضمن سيارات الوكالة المنشورة.",
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",

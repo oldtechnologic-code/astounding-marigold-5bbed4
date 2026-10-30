@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CarFront } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { categoryMedia } from "@/lib/category-media";
 import { localizedPath } from "@/lib/i18n-routing";
-import { dictionaries, type Locale } from "@/lib/messages";
+import { dictionaries, fill, type Locale } from "@/lib/messages";
 import type { CategoryListItem } from "@/components/site/home-narrative-sections";
 import "./category-cards.css";
 
@@ -33,6 +33,8 @@ export function CategoryCards({
   locale: Locale;
 }) {
   const t = dictionaries[locale];
+  const countLabel = (count: number) =>
+    fill(count === 1 ? t.home.categoriesCountOne : t.home.categoriesCount, { n: count });
 
   return (
     <nav className="hc-cards" aria-label={t.home.categoriesTitle}>
@@ -49,19 +51,15 @@ export function CategoryCards({
               key={category.id}
               href={href}
               className="hc-card hc-card--empty"
-              aria-label={`${category.name} — ${t.home.categoriesMediaHint}`}
+              aria-label={`${category.name} — ${countLabel(category.count)}`}
             >
-              <CarFront
-                className="hc-card__ghost"
-                size={46}
-                strokeWidth={1.1}
-                aria-hidden="true"
-              />
               <span className="hc-card__body">
-                <span className="hc-card__name" dir="auto">
-                  {category.name}
+                <span className="hc-card__text">
+                  <span className="hc-card__name" dir="auto">
+                    {category.name}
+                  </span>
+                  <span className="hc-card__count">{countLabel(category.count)}</span>
                 </span>
-                <span className="hc-card__hint">{t.home.categoriesMediaHint}</span>
               </span>
             </Link>
           );
@@ -81,8 +79,11 @@ export function CategoryCards({
             </span>
             <span className="hc-card__veil" aria-hidden="true" />
             <span className="hc-card__body">
-              <span className="hc-card__name" dir="auto">
-                {category.name}
+              <span className="hc-card__text">
+                <span className="hc-card__name" dir="auto">
+                  {category.name}
+                </span>
+                <span className="hc-card__count">{countLabel(category.count)}</span>
               </span>
               <ArrowRight
                 className="hc-card__arrow"

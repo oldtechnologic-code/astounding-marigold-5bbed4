@@ -1,0 +1,735 @@
+/* ============================================================
+   ACCUEIL — COMPOSITION 2026
+   ------------------------------------------------------------
+   Espace de noms `hm-` (home). Une section = un format, jamais la
+   répétition du même en-tête centré :
+     · outils    — quatre liens, une ligne, séparés par des filets ;
+     · sélection — grille éditoriale aux formats alternés ;
+     · pourquoi  — une grande photo + trois faits, asymétrique ;
+     · parcours  — trois étapes numérotées typographiquement ;
+     · agence    — carte + coordonnées réelles.
+
+   Aucune ombre décorative, aucun dégradé gratuit. Seules les photos
+   portent un voile fonctionnel (contraste du texte).
+   ============================================================ */
+
+.hm {
+  background-color: hsl(var(--paper));
+  color: hsl(var(--neutral-4));
+}
+
+/* En-tête de section : filet court, surtitre, titre serif, une ligne. */
+.hm-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  max-inline-size: 42rem;
+}
+
+.hm-head__label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: hsl(var(--muted-ink));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hm-head__label::before {
+  content: "";
+  inline-size: 1.75rem;
+  block-size: 1px;
+  background-color: currentcolor;
+  opacity: 0.6;
+}
+
+[dir="rtl"] .hm-head__label {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+.hm-head__title {
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-size: clamp(1.75rem, 4.6vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.hm-head__desc {
+  margin: 0;
+  max-inline-size: 34rem;
+  color: hsl(var(--muted-ink));
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+/* Lien texte + flèche : l'action secondaire, sans pastille. */
+.hm-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  color: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-block-end: 1px solid transparent;
+  transition: border-color 180ms var(--ds-ease-out, ease), color 180ms linear;
+}
+
+.hm-link:hover,
+.hm-link:focus-visible {
+  border-block-end-color: currentcolor;
+}
+
+/* ------------------------------------------------------------
+   1. Rangée d'outils
+   ------------------------------------------------------------ */
+.hm-tools {
+  border-block-end: 1px solid hsl(var(--hairline));
+  background-color: hsl(var(--paper));
+}
+
+.hm-tools__inner {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-inline-size: var(--ds-container-wide, 90rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+@media (min-width: 768px) {
+  .hm-tools__inner {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.hm-tools__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-block-size: 76px;
+  padding-block: 1rem;
+  padding-inline: 0 1rem;
+  color: inherit;
+  text-decoration: none;
+  border-block-start: 1px solid hsl(var(--hairline));
+  transition: color 180ms linear;
+}
+
+@media (min-width: 768px) {
+  .hm-tools__item {
+    padding-inline: 1.5rem;
+    border-inline-start: 1px solid hsl(var(--hairline));
+  }
+
+  .hm-tools__item:first-child {
+    border-inline-start: 0;
+    padding-inline-start: 0;
+  }
+}
+
+.hm-tools__item:hover .hm-tools__chevron {
+  transform: translateX(3px);
+}
+
+[dir="rtl"] .hm-tools__item:hover .hm-tools__chevron {
+  transform: translateX(-3px);
+}
+
+.hm-tools__icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border: 1px solid hsl(var(--hairline));
+  border-radius: 50%;
+  color: hsl(var(--neutral-4));
+  transition: border-color 180ms linear, color 180ms linear;
+}
+
+.hm-tools__item:hover .hm-tools__icon {
+  border-color: hsl(var(--neutral-4) / 0.42);
+}
+
+.hm-tools__item--primary .hm-tools__icon {
+  border-color: var(--brand-fill);
+  background-color: var(--brand-fill);
+  color: #fff;
+}
+
+.hm-tools__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.hm-tools__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.hm-tools__meta {
+  color: hsl(var(--muted-ink));
+  font-size: 0.75rem;
+  line-height: 1.3;
+}
+
+.hm-tools__chevron {
+  margin-inline-start: auto;
+  flex: none;
+  color: hsl(var(--muted-ink));
+  transition: transform 200ms var(--ds-ease-out, ease);
+}
+
+/* ------------------------------------------------------------
+   2. Sélection éditoriale — formats alternés
+   ------------------------------------------------------------ */
+.hm-selection {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.hm-selection__inner,
+.hm-why__inner,
+.hm-steps__inner,
+.hm-agency__inner {
+  max-inline-size: var(--ds-container-wide, 90rem);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.hm-selection__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.hm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-block-start: 2rem;
+}
+
+@media (min-width: 640px) {
+  .hm-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hm-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: auto;
+  }
+
+  /* Formats alternés : grand portrait, large, carré — jamais deux fois
+     la même forme à côté. */
+  .hm-grid > :nth-child(1) {
+    grid-column: span 4;
+    aspect-ratio: 16 / 11;
+  }
+
+  .hm-grid > :nth-child(2) {
+    grid-column: span 2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hm-grid > :nth-child(3) {
+    grid-column: span 2;
+    aspect-ratio: 3 / 4;
+  }
+
+  .hm-grid > :nth-child(4) {
+    grid-column: span 4;
+    aspect-ratio: 16 / 11;
+  }
+}
+
+/* Tuile véhicule */
+.hm-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background-color: #0a0b0d;
+  color: #f2f2f0;
+  text-decoration: none;
+  isolation: isolate;
+  aspect-ratio: 4 / 3;
+}
+
+.hm-tile__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hm-tile__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.001);
+  transition: transform 620ms var(--ds-ease-out, ease);
+}
+
+.hm-tile__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Le nom, le prix et la catégorie occupent le tiers bas de la tuile :
+     le voile est dense jusque-là, puis s'éteint pour laisser la photo. */
+  background-image: linear-gradient(
+    0deg,
+    rgb(10 11 13 / 94%) 0%,
+    rgb(10 11 13 / 88%) 26%,
+    rgb(10 11 13 / 58%) 40%,
+    rgb(10 11 13 / 16%) 58%,
+    rgb(10 11 13 / 0%) 74%
+  );
+}
+
+/* Sans photo : une tuile typographique assumée, pas un faux visuel. */
+.hm-tile--text {
+  background-color: #0e0f12;
+  background-image: linear-gradient(158deg, #17181c 0%, #0a0b0d 58%, #08090b 100%);
+}
+
+.hm-tile--more .hm-tile__name {
+  font-size: clamp(1.375rem, 3vw, 1.875rem);
+}
+
+.hm-tile--more .hm-tile__price {
+  color: rgb(242 242 240 / 72%);
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hm-tile--text::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 2rem;
+  block-size: 2px;
+  background-color: var(--brand-fill);
+  z-index: 2;
+}
+
+.hm-tile__body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+
+.hm-tile__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-inline-size: 0;
+}
+
+.hm-tile__meta {
+  display: block;
+  margin: 0;
+  color: rgb(242 242 240 / 78%);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .hm-tile__meta {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+.hm-tile__name {
+  display: block;
+  margin: 0;
+  font-family: var(--ds-font-display);
+  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+[dir="rtl"] .hm-tile__name {
+  font-family: var(--ds-font-arabic-display);
+  letter-spacing: 0;
+}
+
+.hm-tile__price {
+  display: block;
+  margin: 0.375rem 0 0;
+  color: rgb(242 242 240 / 82%);
+  font-size: 0.75rem;
+}
+
+.hm-tile__price strong {
+  color: #f2f2f0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-tile__go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 38px;
+  block-size: 38px;
+  border: 1px solid rgb(242 242 240 / 32%);
+  border-radius: 50%;
+  color: #f2f2f0;
+  transition: background-color 200ms linear, border-color 200ms linear;
+}
+
+.hm-tile:hover .hm-tile__go {
+  background-color: rgb(242 242 240 / 14%);
+  border-color: rgb(242 242 240 / 62%);
+}
+
+[dir="rtl"] .hm-tile__go svg {
+  transform: scaleX(-1);
+}
+
+@media (hover: hover) {
+  .hm-tile:hover .hm-tile__img {
+    transform: scale(1.04);
+  }
+}
+
+.hm-tile:focus-visible {
+  outline: 2px solid hsl(var(--neutral-4));
+  outline-offset: 3px;
+}
+
+/* Note éditoriale sous la grille */
+.hm-footnote {
+  margin: 1.25rem 0 0;
+  color: hsl(var(--muted-ink));
+  font-size: 0.75rem;
+}
+
+/* ------------------------------------------------------------
+   3. Pourquoi nous — une photo, trois faits
+   ------------------------------------------------------------ */
+.hm-why {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background-color: hsl(var(--paper));
+  border-block-start: 1px solid hsl(var(--hairline));
+}
+
+.hm-why__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-block-start: 2rem;
+}
+
+@media (min-width: 900px) {
+  .hm-why__grid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+}
+
+.hm-why__figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 1rem;
+  aspect-ratio: 4 / 3;
+  background-color: #0e0f12;
+}
+
+@media (min-width: 900px) {
+  .hm-why__figure {
+    aspect-ratio: 3 / 2;
+  }
+}
+
+.hm-why__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.hm-why__caption {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  padding: 2.5rem 1.25rem 1.125rem;
+  color: #f2f2f0;
+  font-size: 0.75rem;
+  background-image: linear-gradient(0deg, rgb(10 11 13 / 82%) 0%, rgb(10 11 13 / 0%) 100%);
+}
+
+.hm-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+}
+
+.hm-facts__item {
+  padding-block: 1.125rem;
+  border-block-start: 1px solid hsl(var(--hairline));
+}
+
+.hm-facts__item:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.hm-facts__term {
+  margin: 0 0 0.375rem;
+  font-family: var(--ds-font-display);
+  font-size: 1.125rem;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+[dir="rtl"] .hm-facts__term {
+  font-family: var(--ds-font-arabic-display);
+}
+
+.hm-facts__desc {
+  margin: 0;
+  color: hsl(var(--muted-ink));
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+/* ------------------------------------------------------------
+   4. Parcours de réservation — trois étapes
+   ------------------------------------------------------------ */
+.hm-steps {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+  background-color: hsl(var(--neutral-4));
+  color: #f2f2f0;
+}
+
+.hm-steps .hm-head__title {
+  color: #f2f2f0;
+}
+
+.hm-steps .hm-head__desc,
+.hm-steps .hm-head__label {
+  color: rgb(242 242 240 / 62%);
+}
+
+.hm-steps__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 900px) {
+  .hm-steps__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
+.hm-steps__item {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.5rem;
+  border-block-start: 1px solid rgb(242 242 240 / 16%);
+}
+
+@media (min-width: 900px) {
+  .hm-steps__item {
+    padding-block: 1.5rem 0;
+  }
+}
+
+.hm-steps__numeral {
+  font-family: var(--ds-font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 400;
+  line-height: 0.9;
+  color: var(--ds-color-accent-gold, #b9a27a);
+  font-variant-numeric: lining-nums;
+}
+
+.hm-steps__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.hm-steps__desc {
+  margin: 0.5rem 0 0;
+  color: rgb(242 242 240 / 66%);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.hm-steps__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 48px;
+  margin-block-start: 2.5rem;
+  padding-inline: 1.375rem;
+  border-radius: 8px;
+  background-color: var(--brand-fill);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms linear;
+}
+
+.hm-steps__cta:hover {
+  background-color: var(--brand-fill-hover);
+}
+
+/* ------------------------------------------------------------
+   5. Agence — carte + coordonnées
+   ------------------------------------------------------------ */
+.hm-agency {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.hm-agency__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  margin-block-start: 2rem;
+}
+
+@media (min-width: 900px) {
+  .hm-agency__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 3.5rem;
+    align-items: stretch;
+  }
+}
+
+.hm-agency__rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+.hm-agency__row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-block-start: 1px solid hsl(var(--hairline));
+}
+
+.hm-agency__row:first-child {
+  border-block-start: 0;
+  padding-block-start: 0;
+}
+
+.hm-agency__key {
+  color: hsl(var(--muted-ink));
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .hm-agency__key {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+
+.hm-agency__val {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hm-agency__val a {
+  color: inherit;
+  text-decoration: none;
+  border-block-end: 1px solid hsl(var(--hairline));
+  transition: border-color 160ms linear;
+}
+
+.hm-agency__val a:hover {
+  border-block-end-color: currentcolor;
+}
+
+.hm-agency__map {
+  overflow: hidden;
+  border: 1px solid hsl(var(--hairline));
+  border-radius: 1rem;
+  min-block-size: 280px;
+}
+
+.hm-agency__map iframe {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 280px;
+  border: 0;
+  filter: grayscale(0.25) contrast(1.02);
+}
+
+/* ------------------------------------------------------------
+   6. Avis — masqués par défaut (voir reviews.ts)
+   ------------------------------------------------------------ */
+.hm-reviews {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  border-block-start: 1px solid hsl(var(--hairline));
+}
+
+/* ------------------------------------------------------------
+   7. Réduction du mouvement
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .hm-tile__img,
+  .hm-tile__go,
+  .hm-tools__chevron,
+  .hm-link {
+    transition: none !important;
+  }
+
+  .hm-tile:hover .hm-tile__img,
+  .hm-tools__item:hover .hm-tools__chevron {
+    transform: none;
+  }
+}

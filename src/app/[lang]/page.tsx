@@ -1,35 +1,21 @@
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { getVehicles, getAgency } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import { isLocale } from "@/lib/i18n-routing";
 import type { Locale } from "@/lib/messages";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import {
-  Hero,
-  QuickBooking,
-  FleetShowroom,
-  SignatureSection,
-  ProcessSection,
-  AtoutsSection,
-  FaqSection,
-  ContactSection,
-} from "@/components/site/sections";
-import { TravelAdvisorSection } from "@/components/site/travel-advisor-section";
-import { ProSection } from "@/components/site/pro-section";
-import { ReassuranceStrip } from "@/components/site/reassurance-strip";
-import { AirportHomeSection } from "@/components/site/airport-home-section";
-import { ShowroomWheel } from "@/components/site/showroom-wheel";
-import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
-import { CarOfMonthSection } from "@/components/site/car-of-month";
-import { ChauffeurSection } from "@/components/site/chauffeur-section";
-import { CHAUFFEUR_MEDIA } from "@/data/chauffeur";
+import { Hero } from "@/components/site/sections";
+import { HeroBookingSheet } from "@/components/site/hero-booking-bar";
 import { BookingSearchProvider } from "@/components/site/fleet-search";
+import { MobileBookingBar } from "@/components/site/mobile-booking-bar";
+import { HomeCategoriesSection } from "@/components/site/home-narrative-sections";
 import {
-  HomeAboutSection,
-  HomeCategoriesSection,
-  HomeFinalCtaSection,
-} from "@/components/site/home-narrative-sections";
+  HomeAgency,
+  HomeReviews,
+  HomeSelection,
+  HomeSteps,
+  HomeWhySection,
+  ToolsRow,
+} from "@/components/site/home/home-sections";
 
 // Keep the public fleet fresh without substituting demo data in production.
 export const revalidate = 60;
@@ -42,7 +28,22 @@ function minimumAvailableDailyRate(vehicles: Awaited<ReturnType<typeof getVehicl
   return prices.length > 0 ? Math.min(...prices) : null;
 }
 
-/** Homepage: search first, verified fleet next, then service and story chapters. */
+/**
+ * ACCUEIL — HUIT SECTIONS, UN SEUL OBJECTIF
+ * ------------------------------------------------------------
+ * 1. Hero plein écran (photo BMW, barre de réservation, un seul CTA rouge)
+ * 2. Rangée d'outils : Réserver · WhatsApp · Appeler · Notre agence
+ * 3. Catégories photo 2,4:1 (trois visuels client, utilitaire en attente)
+ * 4. Sélection éditoriale aux formats alternés
+ * 5. Pourquoi nous : une photo, trois faits vérifiables
+ * 6. Le parcours de réservation réel, en trois étapes
+ * 7. Avis — masqués tant qu'aucun profil vérifié n'est configuré
+ * 8. Agence : coordonnées réelles et carte
+ *
+ * Les expériences de service (aéroport, chauffeur, entreprises) ne
+ * disparaissent pas : elles vivent sur /services, /aeroport et
+ * /location-avec-chauffeur, et sont liées depuis le menu et le pied de page.
+ */
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
   const locale: Locale = isLocale(lang) ? lang : "fr";
@@ -54,55 +55,36 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
 
   return (
     <>
-      {/* 1–2. Supplied static BMW Hero and the existing live search/booking flow. */}
+      {/* 1 · Hero : le texte et la barre sont rendus côté serveur. */}
       <BookingSearchProvider>
         <Hero />
-        <QuickBooking />
+        {/* La feuille de réservation mobile (portail) ; la barre de bureau
+            vit déjà dans le hero, aucune barre en double. */}
+        <HeroBookingSheet />
       </BookingSearchProvider>
 
-      {/* 3–4. Categories are derived from real fleet records; the fleet carousel
-          keeps its original availability, pricing and booking destinations. */}
+      {/* 2 · Outils */}
+      <ToolsRow agency={agency} locale={locale} />
+
+      {/* 3 · Catégories */}
       <HomeCategoriesSection vehicles={vehicles} locale={locale} />
-      <FleetShowroom vehicles={vehicles} />
-      <CarOfMonthSection vehicles={vehicles} phone={agency.phone} />
-      <ShowroomWheel vehicles={vehicles} />
 
-      {/* 5–6. Existing brand advantages and editorial driving experience. */}
-      <AtoutsSection />
-      <SignatureSection vehicles={vehicles} />
+      {/* 4 · Sélection */}
+      <HomeSelection vehicles={vehicles} locale={locale} />
 
-      {/* 7. Existing, working service experiences and quote request. */}
-      <TravelAdvisorSection locale={locale} vehicles={vehicles} />
-      <ChauffeurSection
-        locale={locale}
-        phone={agency.phone}
-        hasPhoto={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.portrait.slice(1)))}
-        hasInterior={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.interior.slice(1)))}
-      />
-      <ProSection locale={locale} agency={agency} />
+      {/* 5 · Pourquoi nous */}
+      <HomeWhySection locale={locale} />
 
-      {/* Existing reservation steps, then the airport zones already present in
-          the public service data. */}
-      <ProcessSection />
-      <AirportHomeSection
-        locale={locale}
-        hasPhoto={existsSync(join(process.cwd(), "public", "images", "arrivee-aeroport.jpg"))}
-        tilePhotos={{
-          "rabat-sale": existsSync(join(process.cwd(), "public", "images", "aeroports", "rabat-sale.webp")),
-          casablanca: existsSync(join(process.cwd(), "public", "images", "aeroports", "casablanca-mohammed-v.webp")),
-        }}
-      />
-      <ContactSection agency={agency} />
+      {/* 6 · Réserver */}
+      <HomeSteps locale={locale} startingPrice={startingPrice} />
 
-      {/* Only verified review profiles render; none are configured, so no
-          testimonial or rating is fabricated. */}
-      <ReassuranceStrip />
-      <HomeAboutSection locale={locale} />
-      <FaqSection />
-      <HomeFinalCtaSection locale={locale} />
+      {/* 7 · Avis (masqués sans profil vérifié) */}
+      <HomeReviews locale={locale} />
 
-      {/* Mobile shortcut stays connected to booking and shows only a real,
-          currently available database rate (otherwise no price is shown). */}
+      {/* 8 · Agence */}
+      <HomeAgency agency={agency} locale={locale} />
+
+      {/* Raccourci mobile : réservation + tarif réel, ou rien. */}
       <MobileBookingBar phone={agency.phone} startingPrice={startingPrice} />
     </>
   );
