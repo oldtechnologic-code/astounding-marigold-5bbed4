@@ -103,28 +103,18 @@ function DiagonalArrowSwap() {
 }
 
 /**
- * Barre de recherche compacte (< 1024 px) affichée sur les slides location
- * (slides 1 et 3) à l'emplacement exact de l'ancien bouton « Réserver ».
+ * Compact live booking trigger displayed inside the static homepage Hero
+ * on viewports below 1024 px.
  */
-export function HeroMobileCompactBar({
-  isActive = false,
-  run = 0,
-}: {
-  isActive?: boolean;
-  /**
-   * Compteur d'activations de la slide : le bouton est remonté à chaque
-   * rejeu, il faut donc réenregistrer le déclencheur du panneau.
-   */
-  run?: number;
-}) {
+export function HeroMobileCompactBar() {
   const { t, locale } = useI18n();
   const ctx = useBookingSearchOptional();
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (!ctx || !isActive) return;
+    if (!ctx) return;
     ctx.registerDefaultTrigger(btnRef.current);
-  }, [ctx, isActive, run]);
+  }, [ctx]);
 
   const defaultPickup = locationAt(t.booking.pickupLocations, DEFAULT_PICKUP_INDEX);
   const controller = ctx?.controller;

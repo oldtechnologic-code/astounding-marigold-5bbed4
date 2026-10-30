@@ -191,20 +191,6 @@
   .hero-review__name { font-size: 11.5px; }
 }
 
-/* Téléphone : la rangée compacte remplace l'espace perdu autour d'elle
-   (le héros ne grandit pas de la hauteur du bloc). */
-@media (max-width: 639px) {
-  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__lower {
-    gap: 10px;
-  }
-  /* La rangée prend la place du bas de colonne : le héros ne grandit
-     pas de ses 56 px (l'espacement voisin diminue d'autant). */
-  .hero-slider[data-first-slide="true"] .rental-hero--slide1.hero-slider__content:has(.hero-reviews) {
-    gap: 14px;
-    padding-block-end: 3.25rem; /* 52 px au lieu de 68 px */
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-review { transition: none; }
 }

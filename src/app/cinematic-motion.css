@@ -153,46 +153,6 @@
   .reveal.reveal--line[data-visible="true"] { animation-name: arc-motion-line; }
   .reveal:focus-within { animation: none !important; }
 
-  /* HERO: the photograph opens like a travelling frame, the existing two
-     phrases rise through their own masks, then the action and facts settle.
-     The carousel's existing keyed slides replay it without changing state. */
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media {
-    animation: arc-motion-hero-frame var(--arc-motion-cinematic) var(--arc-motion-ease) both;
-  }
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media {
-    animation-name: arc-motion-hero-frame-rtl;
-  }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__kb {
-    animation: arc-motion-hero-optic 1.45s var(--arc-motion-ease) both;
-  }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__phrase-inner {
-    animation: arc-motion-hero-line 0.9s var(--arc-motion-ease) 0.22s both;
-  }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
-    animation-delay: 0.08s;
-  }
-  /* The airport slide had a more specific historic drop animation. */
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"][data-slide-id="aeroport"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
-    animation: arc-motion-hero-line 0.9s var(--arc-motion-ease) 0.08s both;
-  }
-  /* Neutralise the old per-slide drop/jingle and nested CTA entrance: the
-     parent action is the single entrance and stays operable throughout. */
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__accent, .hero-slide__cta, .hbb-mobile) {
-    animation: none;
-  }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__actions {
-    animation: arc-motion-action 0.72s var(--arc-motion-ease) 0.32s both;
-  }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__facts {
-    animation: arc-motion-action 0.72s var(--arc-motion-ease) 0.43s both;
-  }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__upper::before {
-    transform-origin: left center;
-    animation: arc-motion-rule 0.8s var(--arc-motion-ease) 0.1s both;
-  }
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__upper::before { transform-origin: right center; }
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions:focus-within { animation: none; }
-
   /* The chauffeur chapter keeps its masked title/photo, but the image is
      never a blank panel and links enter from a readable state. */
   .ch-section[data-inview="true"] .ch-line__inner {
@@ -273,12 +233,9 @@
 @media (prefers-reduced-motion: reduce) {
   .route-progress, .route-enter,
   .reveal.reveal[data-visible],
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] :is(.hero-slide__media, .hero-slide__kb, .hero-slide__phrase-inner, .hero-slide__accent, .hero-slide__actions, .hero-slide__cta, .hbb-mobile, .hero-slide__facts),
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__upper::before,
   .ch-section[data-inview] :is(.ch-line__inner, .ch-accent, .ch-step, .ch-step__node, .ch-actions, .ch-card, .ch-micro-teaser, .ch-media__frame, .ch-media__img),
   .arc-menu.is-open .arc-menu__link,
   :is([role="alert"], [role="status"]) { animation: none !important; }
-  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-active="true"] .hero-slide__media,
   .ch-section[data-inview] .ch-media__frame { clip-path: none; }
   .reveal.reveal[data-visible],
   .ch-section[data-inview] :is(.ch-line__inner, .ch-accent, .ch-step, .ch-step__node, .ch-actions, .ch-card, .ch-micro-teaser, .ch-media__img) { opacity: 1; transform: none; filter: none; }

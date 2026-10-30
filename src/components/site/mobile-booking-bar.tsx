@@ -62,9 +62,8 @@ export function MobileBookingBar({
     return () => document.body.classList.remove("arc-has-mobile-bar");
   }, [mounted, isReservationPage]);
 
-  // Masque la barre fixe du bas tant que le bouton « Réserver » du Hero
-  // actif est visible (IntersectionObserver), avec apparition en fondu dès
-  // qu'il sort du viewport. Rebranche l'observateur quand la slide active change.
+  // Masque la barre fixe du bas tant que le CTA de réservation du Hero
+  // est visible, puis la révèle dès qu'il sort du viewport.
   useEffect(() => {
     if (!mounted) return;
     if (isAirport || typeof IntersectionObserver === "undefined") {
