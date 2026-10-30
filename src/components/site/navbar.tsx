@@ -602,6 +602,8 @@ export function Navbar({ agency }: { agency?: Agency }) {
                 style={{ "--d": `${i * 40}ms` } as CSSProperties}
                 aria-current={isActive(l.href) ? (l.href.includes("#") ? "location" : "page") : undefined}
               >
+                {/* Index éditorial — décoratif, masqué aux lecteurs d'écran. */}
+                <span className="arc-menu__num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
                 <span className="arc-menu__label">{l.label}</span>
               </Link>
             ))}

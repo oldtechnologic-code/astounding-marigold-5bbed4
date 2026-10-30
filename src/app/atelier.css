@@ -341,3 +341,284 @@ main :is(input, select, textarea):where(:not([type="checkbox"]):not([type="radio
   outline-offset: 1px;
   border-color: transparent;
 }
+
+/* ============================================================
+   PASSE 3 — En-tête, navigation, hero, menu mobile
+   ------------------------------------------------------------
+   Présentation seule. Liens, destinations, gestionnaires,
+   aria-*, focus trap du menu et sélecteur de langue inchangés.
+   Deux ajouts de markup purement décoratifs (aria-hidden) :
+   `.lang-flag__code` (lang-switcher.tsx) et `.arc-menu__num`
+   (navbar.tsx).
+   ============================================================ */
+
+/* ---------- Sélecteur de langue : codes typographiques ----------
+   Trois drapeaux de 26–32 px pesaient plus lourd que la navigation.
+   Dans l'en-tête, ils deviennent un contrôle segmenté FR · AR · EN ;
+   les drapeaux restent dans le DOM (alt vide) et partout ailleurs. */
+.lang-flag__code { display: none; }
+
+.arc-header .lang-flags {
+  gap: 0;
+  padding: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+.arc-header .lang-flags .lang-flag {
+  inline-size: auto !important;
+  min-inline-size: 2.35rem !important;
+  block-size: 1.9rem !important;
+  min-block-size: 1.9rem !important;
+  padding: 0 0.55rem !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transition: background-color 180ms var(--atelier-ease), color 180ms var(--atelier-ease);
+}
+.arc-header .lang-flags .lang-flag__img { display: none !important; }
+.arc-header .lang-flags .lang-flag__code {
+  display: inline;
+  font-family: var(--font-sans, inherit);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.62);
+}
+.arc-header .lang-flags .lang-flag[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.94) !important;
+}
+.arc-header .lang-flags .lang-flag[aria-pressed="true"] .lang-flag__code {
+  color: var(--atelier-ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .arc-header .lang-flags .lang-flag:not([aria-pressed="true"]):hover .lang-flag__code {
+    color: #fff;
+  }
+}
+.arc-header .lang-flags .lang-flag:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* ---------- En-tête desktop ---------- */
+@media (min-width: 1024px) {
+  /* Barre posée sur une hauteur fixe, état « solide » encre profonde. */
+  .arc-header .arc-header__bar {
+    min-block-size: 4.75rem;
+  }
+  .arc-header[data-bar="dark"] .arc-header__shell {
+    background-color: rgba(11, 12, 14, 0.88) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+
+  /* Navigation : un cran plus lisible, interlettrage ouvert. */
+  .arc-header__bar > nav {
+    gap: clamp(0rem, 0.6vw, 0.75rem);
+  }
+  .arc-header__bar > nav > a {
+    padding-inline: clamp(0.35rem, 0.55vw, 0.75rem) !important;
+    padding-block: 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  /* Filet actif/survol : un trait rouge court et centré, au lieu du
+     dégradé bordeaux/or pleine largeur. */
+  .arc-header__bar > nav > a > span[aria-hidden="true"] {
+    inset-inline: 50% auto !important;
+    inline-size: 1.25rem;
+    margin-inline-start: -0.625rem;
+    bottom: 0.2rem !important;
+    block-size: 2px !important;
+  }
+  .arc-header__bar > nav > a > span[aria-hidden="true"] > span > span:first-child {
+    background: var(--atelier-red) !important;
+  }
+  .arc-header__bar > nav > a > span[aria-hidden="true"] > span > span:last-child {
+    display: none;
+  }
+
+  /* CTA « Réserver » : proportionné à la barre (il dominait la nav). */
+  .arc-header .btn-primary.btn-primary--on-dark {
+    block-size: 2.75rem !important;
+    min-block-size: 2.75rem !important;
+    padding-inline: 1.25rem !important;
+    font-size: 0.875rem !important;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    gap: 0.5rem;
+  }
+}
+
+/* ---------- En-tête mobile : codes de langue dans la pilule ---------- */
+@media (max-width: 1023.98px) {
+  .arc-mnav .lang-flags {
+    block-size: auto !important;
+    margin-inline-end: 0.5rem;
+  }
+  .arc-mnav .lang-flags .lang-flag {
+    min-inline-size: 2.1rem !important;
+    block-size: 2rem !important;
+    min-block-size: 2rem !important;
+    padding: 0 0.45rem !important;
+  }
+}
+
+/* ---------- Menu mobile : index éditorial ---------- */
+.arc-menu__num { display: none; }
+@media (max-width: 1023.98px) {
+  .arc-menu__link {
+    gap: 1rem;
+    block-size: 56px !important;
+    min-block-size: 56px !important;
+    border-radius: 0 !important;
+  }
+  .arc-menu__link { justify-content: flex-start !important; }
+  .arc-menu__link::after { margin-inline-start: auto; }
+  .arc-menu__num {
+    display: inline-block;
+    min-inline-size: 1.5rem;
+    font-family: var(--font-sans, inherit);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    font-variant-numeric: tabular-nums;
+    color: rgba(255, 255, 255, 0.38);
+  }
+  html:not([dir="rtl"]) .arc-menu__label {
+    font-family: var(--atelier-display) !important;
+    font-size: 1.625rem !important;
+    font-weight: 400 !important;
+    letter-spacing: -0.02em !important;
+  }
+  .arc-menu__link.is-active .arc-menu__num {
+    color: var(--atelier-red);
+  }
+  .arc-menu__link.is-active,
+  .arc-menu__link.is-active .arc-menu__label {
+    color: #fff !important;
+  }
+  .arc-menu__link.is-active .arc-menu__label {
+    font-style: italic;
+  }
+  .arc-menu__price {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+  }
+}
+
+/* ---------- Hero ---------- */
+/* Accent du titre : ivoire italique au lieu du rose délavé — le
+   rouge reste réservé aux appels à l'action et aux repères. */
+.hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__accent {
+  color: #f3ece2 !important;
+  -webkit-text-fill-color: #f3ece2;
+  background: none !important;
+}
+.hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__supporting-copy {
+  max-inline-size: 38ch;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+@media (min-width: 1024px) {
+  /* Le hero laisse la place au module de réservation : il entre en
+     entier dans le premier écran (il était coupé sous 900 px). */
+  .hero-slider[data-art-direction="cinematic"] {
+    block-size: clamp(34rem, calc(100svh - 4.5rem), 60rem) !important;
+    min-block-size: clamp(34rem, calc(100svh - 4.5rem), 60rem) !important;
+  }
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__content {
+    padding-block-end: 6.5rem;
+  }
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__supporting-copy {
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  /* « Réserver » du hero = ancre vers le module ci-dessous : bouton
+     secondaire fantôme, à sa taille naturelle (il ne double plus
+     visuellement le module de réservation). */
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__cta--desktop {
+    align-self: flex-start;
+    inline-size: auto !important;
+    min-inline-size: 0 !important;
+    gap: 0.85rem;
+    padding-inline: 1.35rem 0.4rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    background: rgba(11, 12, 14, 0.22) !important;
+    color: #fff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__cta--desktop * {
+    color: inherit;
+  }
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__cta--desktop .hero-slide__cta-pin {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__cta--desktop:hover {
+      background: rgba(255, 255, 255, 0.12) !important;
+      border-color: #fff !important;
+    }
+  }
+  /* Le repère « Découvrir » flottait au milieu de la voiture. Sur
+     desktop le module de réservation est désormais visible dans le
+     premier écran : le repère est masqué (mobile/tablette inchangés). */
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-scroll-cue {
+    display: none;
+  }
+  /* Légende « 01 / 03 » : remontée au-dessus du module de réservation
+     qu'elle chevauchait. */
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__caption {
+    inset-block-end: 6.5rem;
+  }
+}
+
+/* Mobile : le texte remonte sous l'en-tête, la voiture redevient
+   visible en bas de l'écran ; la légende qui la chevauchait est
+   masquée (les puces indiquent déjà la diapositive). */
+@media (max-width: 767.98px) {
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__content {
+    justify-content: flex-start !important;
+    padding-block-start: calc(var(--header-h, 5rem) + 2.75rem) !important;
+  }
+  .hero-slider[data-art-direction="cinematic"] .hero-slide.hero-slide--progressive .hero-slide__caption {
+    display: none !important;
+  }
+}
+
+/* Portables étroits (1024–1279 px) : la nav, le sélecteur et le CTA
+   tiennent sur une ligne sans toucher le logo. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .arc-header__bar > nav { gap: 0; }
+  .arc-header__bar > nav > a {
+    padding-inline: 0.4rem !important;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+  .arc-header .lang-flags .lang-flag {
+    min-inline-size: 2rem !important;
+    padding-inline: 0.35rem !important;
+  }
+  .arc-header .btn-primary.btn-primary--on-dark {
+    padding-inline: 1rem !important;
+  }
+}
+/* Le bouton « Voir les voitures disponibles » débordait de 40 px de
+   son emplacement (et du module) entre 1024 et 1279 px. */
+@media (min-width: 1024px) and (max-width: 1279.98px) {
+  .hbb-desktop__slot[data-booking-cta] { min-inline-size: 0; }
+  .hbb-desktop__submit {
+    inline-size: 100% !important;
+    max-inline-size: 100%;
+    min-inline-size: 0 !important;
+    padding-inline: 0.85rem !important;
+    font-size: 0.8125rem !important;
+    gap: 0.4rem;
+  }
+}
