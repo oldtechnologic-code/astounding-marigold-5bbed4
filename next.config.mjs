@@ -188,6 +188,28 @@ const nextConfig = {
     },
   },
   images: {
+    /**
+     * INCIDENT 31/10/2026 — toutes les photos du site public étaient cassées.
+     *
+     * Diagnostic (vérifié en production) : chaque URL `/_next/image?url=…`
+     * répondait `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED` — le compte
+     * Vercel hébergeur a refusé le service d'optimisation d'images
+     * (facturation / quota du plan). Les fichiers d'origine, eux, étaient
+     * bien servis : `/hero/cinema/bmw-sunset-640.avif` → 200 image, et
+     * `/api/public/vehicles/<id>/image/<ts>` → 200 image. Seul l'optimiseur
+     * échouait, donc toutes les images passées par `next/image` (hero mis à
+     * part, en `<picture>`) tombaient en icône cassée.
+     *
+     * Correctif : on ne dépend plus du service payant. `unoptimized` sert
+     * directement les fichiers de `public/` (déjà déclinés en plusieurs
+     * largeurs pour le hero) et l'endpoint photo des véhicules, dont l'URL
+     * est versionnée et mise en cache un an par le navigateur.
+     *
+     * À REVENIR EN ARRIÈRE une fois la facturation Vercel régularisée :
+     * supprimer `unoptimized` ci-dessous (le reste de la configuration —
+     * formats, tailles, qualités — est conservé tel quel pour ce retour).
+     */
+    unoptimized: true,
     // Formats modernes servis automatiquement par l'optimiseur Next.js,
     // avec repli transparent vers le JPG/PNG d'origine pour les vieux
     // navigateurs (négociation par en-tête Accept, aucun script manuel).
