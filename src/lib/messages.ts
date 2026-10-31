@@ -1283,6 +1283,8 @@ export interface Dictionary {
       delivery: string;
       contactCta: string;
       openMap: string;
+      /** Intitulé de la ligne d'horaires (contact). */
+      hoursLabel: string;
     };
   };
   /** Page « Tarifs et conditions » — ne cite que des règles réellement appliquées. */
@@ -1409,6 +1411,7 @@ export const fr: Dictionary = {
       delivery: "Livraison",
       contactCta: "Nous contacter",
       openMap: "Ouvrir dans Google Maps",
+      hoursLabel: "Horaires",
     },
   },
   pricing: {
@@ -2890,6 +2893,7 @@ export const ar: Dictionary = {
       email: "البريد الإلكتروني",
       delivery: "التوصيل",
       contactCta: "اتصلوا بنا",
+      hoursLabel: "ساعات العمل",
       openMap: "افتحوا في خرائط Google",
     },
   },

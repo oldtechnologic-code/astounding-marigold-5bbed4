@@ -40,15 +40,19 @@ import { Button } from "@/components/ui/button";
 import { Select, FieldLabel } from "@/components/ui/input";
 import { DateField, TimeField } from "@/components/ui/date-time-field";
 import { Stepper } from "@/components/ui/stepper";
-import { StickyPill } from "@/components/ui/sticky-pill";
 import { BackButton } from "@/components/site/back-button";
 import { BookingStepUrlSync, useStepUrlNavigation } from "@/components/site/use-step-url";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { formatVehicleDisplayName } from "@/components/site/fleet-vehicle-card";
-import { VehicleImage, specLabels } from "@/components/site/vehicle-card";
+import { specLabels } from "@/components/site/vehicle-card";
+import Image from "next/image";
+import { primaryPhoto } from "@/lib/vehicle-photos";
 import { apiErrorMessage } from "@/lib/api-error";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { fill } from "@/lib/messages";
+import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
+import { configuredWhatsAppDigits } from "@/lib/contact-links";
+import "@/app/booking-2026.css";
 
 const buildISO = moroccoDateTimeToISO;
 const addDays = addCalendarDays;
@@ -75,16 +79,25 @@ function CompactVehicleCard({
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
   const displayName = formatVehicleDisplayName(vehicle.brand, vehicle.model);
+  const photo = primaryPhoto(vehicle);
 
   return (
     <div className="flex items-start gap-3.5 rounded-2xl border border-border bg-surface p-3.5 shadow-soft sm:items-center sm:p-4">
-      <div className="relative aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-xl bg-surface-muted sm:w-28">
-        <VehicleImage
-          vehicle={vehicle}
-          className="absolute inset-0 h-full w-full"
-          sizes="(max-width: 639px) 96px, 112px"
-          imgClassName="object-cover"
-        />
+      <div className="relative aspect-[3/2] w-24 shrink-0 overflow-hidden rounded-xl bg-[#0e0f12] sm:w-28">
+        {photo ? (
+          <Image
+            src={photo.url}
+            alt=""
+            fill
+            sizes="(max-width: 639px) 96px, 112px"
+            quality={72}
+            className="object-cover"
+          />
+        ) : (
+          <span className="absolute inset-0 grid place-items-center text-center font-heading text-[11px] leading-tight text-[rgb(242_242_240_/_62%)]">
+            {vehicle.brand} {vehicle.model}
+          </span>
+        )}
       </div>
       <div className="min-w-0 flex-1">
         <p className="flex items-start gap-2 font-heading text-[18px] font-medium leading-tight tracking-heading text-ink sm:text-[19px]">
@@ -105,7 +118,7 @@ function CompactVehicleCard({
         <div className="mt-2">
           <Link
             href="/vehicules"
-            className="inline-flex min-h-[34px] items-center rounded-full border border-border bg-surface-muted/60 px-3 py-1 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+            className="inline-flex min-h-[44px] items-center rounded-full border border-border bg-surface-muted/60 px-3.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           >
             {t.bookingForm.changeVehicle || "Changer de véhicule"}
           </Link>
@@ -133,9 +146,12 @@ function getDiscountMessage(
 export function BookingForm({
   vehicle,
   preset,
+  whatsappNumber,
 }: {
   vehicle: PublicVehicle;
   preset?: { start?: string; end?: string; pickup?: string; dropoff?: string };
+  /** Numéro publié par l'agence : sert au repli WhatsApp, jamais inventé. */
+  whatsappNumber?: string | null;
 }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
@@ -707,6 +723,18 @@ export function BookingForm({
     t,
   );
 
+  const waDigits = configuredWhatsAppDigits(
+    process.env.NEXT_PUBLIC_WHATSAPP?.trim() ||
+      whatsappNumber?.trim() ||
+      process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() ||
+      "",
+  );
+  const waHref = waDigits
+    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
+        fill(t.carOfMonth.whatsappMsg, { car: displayName }),
+      )}`
+    : null;
+
   const stepStepTitles = [t.bookingForm.stepLocations, t.bookingForm.stepDates, t.booking.yourInfo];
   const backAriaLabel =
     step > 0
@@ -714,27 +742,37 @@ export function BookingForm({
       : `${t.common.back} — ${displayName}`;
 
   return (
-    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="space-y-4">
+    <form noValidate onSubmit={handleSubmit} data-arc-console="" className="bk bk--form">
       <Suspense fallback={null}>
         <BookingStepUrlSync totalSteps={WIZARD_STEPS.length} onUrlStep={handleUrlStep} />
       </Suspense>
 
-      {/* SEULE couche sticky de la page de réservation : la barre d'étapes (`StickyPill`) */}
-      <StickyPill className="arc-booking-stepper-pill">
-        <Stepper
-          steps={WIZARD_STEPS}
-          current={step}
-          maxVisited={maxVisited}
-          onSelect={goTo}
-          word={t.booking.wizard.step}
-          className="gap-x-1"
-        />
+      <div className="bk__inner">
+        {/* Barre d'étapes : trois numéros, un filet de progression. */}
+        <nav className="bk-steps" aria-label={t.booking.wizard.step}>
+          {WIZARD_STEPS.map((wizardStep, index) => (
+            <button
+              key={wizardStep.label}
+              type="button"
+              className="bk-step"
+              data-state={index === step ? "current" : index < step ? "done" : "todo"}
+              onClick={() => goTo(index)}
+              disabled={index > maxVisited || submitting}
+              aria-current={index === step ? "step" : undefined}
+            >
+              <span className="bk-step__num" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <span className="bk-step__label">{wizardStep.label}</span>
+            </button>
+          ))}
+        </nav>
         <p className="sr-only" aria-live="polite">
           {`${t.booking.wizard.step} ${step + 1} ${t.booking.wizard.of} ${WIZARD_STEPS.length} — ${WIZARD_STEPS[step].label}`}
         </p>
-      </StickyPill>
 
-      <div className="mx-auto max-w-3xl space-y-4">
+        <div className="bk__grid">
+          <div className="bk__main space-y-4">
         {/* Carte véhicule compacte : nom non tronqué + tarif journalier TTC sur une ligne + « Changer de véhicule » dessous */}
         <CompactVehicleCard vehicle={vehicle} dailyRate={effectiveDailyRate} />
 
@@ -1149,47 +1187,109 @@ export function BookingForm({
           </div>
         )}
 
-        {error && (
-          <div
-            role="alert"
-            className="flex items-start gap-3 rounded-xl border border-danger-border bg-danger-bg p-3.5 text-[13.5px] font-medium text-danger"
-          >
-            <TriangleAlert className="mt-0.5 h-4.5 w-4.5 shrink-0" />
-            {error}
+          {error && (
+            <div
+              role="alert"
+              className="flex items-start gap-3 rounded-xl border border-danger-border bg-danger-bg p-3.5 text-[13.5px] font-medium text-danger"
+            >
+              <TriangleAlert className="mt-0.5 h-4.5 w-4.5 shrink-0" />
+              {error}
+            </div>
+          )}
           </div>
-        )}
+
+          {/* Récapitulatif collant : ce qui a été choisi, ce que ça coûte. */}
+          <aside className="bk-summary" aria-label={t.bookingForm.finalConfirmation}>
+            <dl className="bk-summary__rows">
+              <div className="bk-summary__row">
+                <dt>{t.booking.pickup}</dt>
+                <dd>
+                  {formatDateDisplay(startDate)} · {startTime}
+                  <br />
+                  <span className="font-normal text-[hsl(var(--muted-ink))]">{pickup}</span>
+                </dd>
+              </div>
+              <div className="bk-summary__row">
+                <dt>{t.booking.dropoff}</dt>
+                <dd>
+                  {formatDateDisplay(endDate)} · {endTime}
+                  <br />
+                  <span className="font-normal text-[hsl(var(--muted-ink))]">{dropoff}</span>
+                </dd>
+              </div>
+              <div className="bk-summary__row">
+                <dt>{t.booking.duration}</dt>
+                <dd>{`${effectiveDays} ${effectiveDays > 1 ? t.booking.days : t.booking.day}`}</dd>
+              </div>
+              {effectiveDiscountPercent === 10 ? (
+                <div className="bk-summary__row">
+                  <dt>{t.booking.discountLine}</dt>
+                  <dd>-{formatMAD(effectiveDiscountAmount, locale)}</dd>
+                </div>
+              ) : null}
+            </dl>
+
+            <dl className="bk-summary__total">
+              <dt>{t.booking.totalTTC}</dt>
+              <dd>{formatMAD(effectiveTotal, locale)}</dd>
+            </dl>
+            <p className="bk-summary__note">
+              {t.bookingForm.vatIncluded || "TVA 20 % incluse"} · {fill(
+                t.bookingForm.depositDetailed || "Caution indiquée : {price}",
+                { price: formatMAD(effectiveDepositAmount, locale) },
+              )}
+            </p>
+
+            {isLastStep ? (
+              <button
+                type="submit"
+                className="bk-summary__cta"
+                disabled={submitting || available === false}
+                aria-busy={submitting || checking}
+              >
+                {submitting ? t.booking.sending : available === false ? t.booking.unavailable : t.booking.confirm}
+              </button>
+            ) : (
+              <button type="button" className="bk-summary__cta" onClick={goNext}>
+                {t.booking.wizard.next}
+              </button>
+            )}
+
+            {waHref ? (
+              <a
+                href={waHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bk-summary__wa"
+              >
+                <WhatsAppGlyph className="size-4" />
+                {t.vehicleDetail.whatsapp}
+              </a>
+            ) : null}
+          </aside>
+        </div>
       </div>
 
       {/* Barre d'action fixe en bas de la page de réservation (remplace la barre globale mobile) */}
       <div
         data-reservation-bottom-bar=""
-        className="arc-res-bottom-bar"
+        className="bk-bar"
         role="region"
         aria-label={t.bookingForm.formNav}
       >
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="flex items-center gap-3 w-full">
           <p
-            className="mb-2 flex items-baseline justify-between gap-2 whitespace-nowrap text-[13px] text-foreground-soft sm:justify-start"
+            className="bk-bar__price"
             aria-live="polite"
             aria-label={`${t.bookingForm.totalPayOnPickup || t.booking.totalTTC} : ${formatMAD(effectiveTotal, locale)} — ${t.bookingForm.vatIncluded || "TVA 20 % incluse"}`}
           >
-            <span className="truncate">
-              <span className="font-medium text-foreground">{t.booking.totalTTC}</span>{" "}
-              <strong className="font-semibold tabular-nums text-ink">{formatMAD(effectiveTotal, locale)}</strong>
-              <span className="mx-1.5 text-foreground-faint" aria-hidden="true">
-                ·
-              </span>
-              <span>{t.bookingForm.vatIncluded || "TVA 20 % incluse"}</span>
+            <strong>{formatMAD(effectiveTotal, locale)}</strong>
+            <span>
+              {`${effectiveDays} ${effectiveDays > 1 ? t.booking.days : t.booking.day}`} · {t.bookingForm.vatIncluded || "TVA 20 %"}
             </span>
-            {checking ? (
-              <span
-                className="h-3 w-3 shrink-0 animate-spin rounded-full border-[1.5px] border-ink/50 border-t-transparent"
-                aria-hidden="true"
-              />
-            ) : null}
           </p>
 
-          <nav aria-label={t.bookingForm.formNav} className="arc-res-bottom-bar__actions">
+          <nav aria-label={t.bookingForm.formNav} className="flex flex-1 items-center gap-2">
             <BackButton
               variant="bottom"
               theme="light"

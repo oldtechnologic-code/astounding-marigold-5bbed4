@@ -110,6 +110,7 @@ export const en: Dictionary = {
       email: "Email",
       delivery: "Delivery",
       contactCta: "Contact us",
+      hoursLabel: "Opening hours",
       openMap: "Open in Google Maps",
     },
   },
