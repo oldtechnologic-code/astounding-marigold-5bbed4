@@ -14,7 +14,6 @@ import { FieldLabel, Input, Select } from "@/components/ui/input";
 import { localizedPath } from "@/lib/i18n-routing";
 import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
 import "./airport-arrival.css";
-import "@/app/pages-2026.css";
 
 type VehicleOption = { id: string; brand: string; model: string };
 type Field = "airport" | "flight" | "arrival" | "name" | "phone" | "car";

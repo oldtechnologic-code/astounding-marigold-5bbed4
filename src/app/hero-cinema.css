@@ -32,68 +32,15 @@
    ============================================================ */
 
 /* ============================================================
-   0. POLICES DU HERO — déclarées ICI, en dernier
+   0. POLICES DU HERO — celles du site, aucune copie
    ------------------------------------------------------------
-   Fraunces (affichage) et Manrope (texte) sont déjà déclarées par les
-   feuilles @fontsource importées en tête de la mise en page. Ces deux
-   déclarations-ci, plus tardives, l'emportent pour la même famille et
-   apportent ce que font les sites soignés :
-
-   · `font-display: optional` — la police est utilisée si elle est prête
-     dans les 100 ms, sinon le repli est retenu pour la visite. Résultat :
-     aucun échange de police visible, donc AUCUN décalage de mise en page
-     (le titre ne passe pas de 3 lignes à 2 sous les yeux du visiteur) ;
-   · fichiers sous-ensemblés (latin, arabe de base) et préchargés depuis
-     le <head> (voir `hero-preload.ts`) : la police est presque toujours
-     là avant la première peinture, même en 4G.
-
-   Les familles sont NOMMÉES POUR LE HERO (« Fraunces Hero », etc.) : les
-   feuilles @fontsource gardent la main partout ailleurs sur le site, et
-   aucune page ne dépend de ces fichiers sous-ensemblés.
+   Le hero utilisait ses propres fichiers sous-ensemblés (« Fraunces
+   Hero », « Manrope Hero », « Amiri Hero », « Readex Pro Hero ») alors que
+   les mêmes familles étaient déjà chargées par les feuilles @fontsource de
+   la mise en page : 163 ko et trois requêtes de plus pour une typographie
+   identique. Il emploie désormais les familles du site, et c'est la mise
+   en page qui décide de leur `font-display`.
    ============================================================ */
-@font-face {
-  font-family: "Fraunces Hero";
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: optional;
-  src: url("/fonts/fraunces-hero-roman.woff2") format("woff2-variations");
-}
-
-@font-face {
-  font-family: "Fraunces Hero";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: optional;
-  src: url("/fonts/fraunces-hero-italic.woff2") format("woff2-variations");
-}
-
-@font-face {
-  font-family: "Manrope Hero";
-  font-style: normal;
-  font-weight: 200 800;
-  font-display: optional;
-  src: url("/fonts/manrope-hero.woff2") format("woff2-variations");
-}
-
-@font-face {
-  font-family: "Amiri Hero";
-  font-style: normal;
-  font-weight: 400;
-  /* L'arabe du hero n'utilise qu'un seul poids : la hiérarchie passe par
-     la couleur (ivoire / or) et non par la graisse — un seul fichier
-     préchargé au lieu de deux. */
-  font-display: optional;
-  src: url("/fonts/amiri-hero-400.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Readex Pro Hero";
-  font-style: normal;
-  font-weight: 160 700;
-  font-display: optional;
-  src: url("/fonts/readex-ar-hero.woff2") format("woff2-variations");
-}
-
 .arc-hero {
   /* Palette locale — aucune valeur n'est partagée avec le reste du site. */
   --arc-hero-ink: #0a0b0d;
@@ -111,14 +58,11 @@
   --arc-hero-glass: rgb(18 19 22 / 34%);
   --arc-hero-glass-edge: rgb(244 239 230 / 22%);
 
-  --arc-hero-font-display:
-    "Fraunces Hero", "Fraunces Variable", Georgia, Cambria, "Times New Roman", serif;
+  --arc-hero-font-display: "Fraunces Variable", Georgia, Cambria, "Times New Roman", serif;
   --arc-hero-font-body:
-    "Manrope Hero", "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --arc-hero-font-display-ar:
-    "Amiri Hero", "Amiri", "Geeza Pro", "Traditional Arabic", serif;
-  --arc-hero-font-body-ar:
-    "Readex Pro Hero", "Readex Pro Variable", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
+    "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --arc-hero-font-display-ar: "Amiri", "Geeza Pro", "Traditional Arabic", serif;
+  --arc-hero-font-body-ar: "Readex Pro Variable", "Geeza Pro", "Segoe UI", Tahoma, sans-serif;
 
   --arc-hero-pad-inline: clamp(1.25rem, 5.4vw, 2rem);
   --arc-hero-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -211,9 +155,10 @@
   object-fit: cover;
   object-position: 68% 50%;
   transform-origin: 62% 46%;
-  /* Étalonnage cinématique appliqué au rendu (le fichier source reste
-     intact) : contraste doux, ombres réchauffées, hautes lumières tenues. */
-  filter: saturate(1.02) contrast(1.04) brightness(1.02) sepia(0.04);
+  /* Aucun `filter` ici : un filtre sur la photo du LCP force le compositeur à
+     rastériser la couche hors écran (≈1780 × 890 px) avant la première
+     peinture, pour un gain d'étalonnage invisible. Le fichier source reste
+     intact ; les voiles et la vignette font déjà le travail. */
 }
 
 @supports (object-view-box: inset(0)) {
@@ -232,8 +177,6 @@
     object-fit: cover;
     object-position: 50% 50%;
     object-view-box: inset(0);
-    /* Une seule passe de rastérisation, à la taille du cadre. */
-    will-change: transform;
   }
 }
 
@@ -1277,25 +1220,14 @@
 }
 
 /* ------------------------------------------------------------
-   7. INTRO — état armé avant que GSAP ne prenne la main
+   7. INTRO — supprimée, et pas remplacée
    ------------------------------------------------------------
-   `data-intro="armed"` est posé par le composant avant la première
-   peinture (useLayoutEffect). GSAP écrit ensuite ses propres styles en
-   ligne, qui priment sur ces règles. Si le module de mouvement ne charge
-   pas, le composant repose `data-intro="off"` : rien ne reste caché.
-   Sans JavaScript, l'attribut n'existe jamais → contenu visible. */
-.arc-hero[data-intro="armed"] [data-arc-reveal] {
-  opacity: 0;
-}
-
-.arc-hero[data-intro="armed"] .arc-hero__media {
-  -webkit-clip-path: inset(0 0 100% 0);
-  clip-path: inset(0 0 100% 0);
-}
-
-.arc-hero[data-intro="armed"] .arc-hero__img {
-  transform: scale(1.12);
-}
+   Le hero est peint complet par le serveur et ne bouge pas à l'arrivée :
+   un texte masqué (même en opacité seule) ou une photo clippée puis
+   révélée en attente de JavaScript repeint le plus grand élément de la
+   page et repousse le LCP de plusieurs secondes sur mobile. Le mouvement
+   commence au défilement, fourni par le module GSAP chargé à la demande —
+   aucun état « armé » à porter en CSS. */
 
 /* ------------------------------------------------------------
    8. MOUVEMENT RÉDUIT — tout est déjà à sa place
@@ -1317,10 +1249,6 @@
     opacity: 1 !important;
     -webkit-clip-path: none !important;
     clip-path: none !important;
-  }
-
-  .arc-hero[data-intro="armed"] [data-arc-reveal] {
-    opacity: 1;
   }
 }
 

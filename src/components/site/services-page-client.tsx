@@ -6,7 +6,6 @@ import { useI18n } from "@/components/site/i18n-provider";
 import { PageIntro } from "@/components/site/page-intro";
 import { services } from "@/lib/content";
 import { localizedPath } from "@/lib/i18n-routing";
-import "@/app/pages-2026.css";
 
 export function ServicesPageClient() {
   const { t, locale } = useI18n();

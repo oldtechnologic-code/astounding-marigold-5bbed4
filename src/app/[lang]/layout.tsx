@@ -2,57 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-// Locally bundled fonts keep the production build deterministic when Google
-// Fonts is unreachable, while preserving the existing Latin/Arabic families.
-import "@fontsource-variable/fraunces/opsz.css";
-import "@fontsource-variable/fraunces/opsz-italic.css";
-import "@fontsource-variable/manrope";
-import "@fontsource-variable/readex-pro/wght.css";
-import "@fontsource/amiri/arabic-400.css";
-import "@fontsource/amiri/arabic-700.css";
-// Design tokens `--ds-*` : source unique des valeurs visuelles.
-import "../tokens.css";
-import "../globals.css";
-// Couches historiques refonte → premium → premium-v2 (une seule feuille, même ordre).
-import "../legacy-layers.css";
-// Système de boutons (deux variantes, une seule géométrie) — chargé en
-// DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
-import "../buttons.css";
-import "../fleet.css";
-// Carrousel « Notre flotte » à focus central — chargé après tout le reste :
-// ses règles (états de slide, flèches, pastilles) priment sur les habillages
-// historiques de la section (refonte.css, premium-v2.css).
-import "../fleet-focus.css";
-// Section « Showroom » (roue de panneaux 3D) — styles propres, préfixés `showroom`.
-import "../showroom.css";
-// Section « Voiture du mois » — styles propres, préfixés `vdm`.
-import "../car-of-month.css";
-import "../booking-onboarding.css";
-// En-tête mobile (≤ 1023 px) et menu burger — chargé EN DERNIER : c'est la
-// source de vérité de la pilule mobile et du panneau plein écran. Le
-// desktop (≥ 1024 px) n'y est pas touché.
-import "../mobile-nav.css";
-// Surfaces et cartons d'accueil — virtuo, boutons d'action pleine largeur,
-// surfaces claires et système data-surface (light|warm|dark), réunis dans
-// leur ordre d'origine. Chargé après footer.css, avant home-layout.css.
-import "../surfaces.css";
-// Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
-// système de surfaces, qui reste la seule source des fonds.
-import "../home-layout.css";
-// Typographie globale hors titres (Manrope + inherit formulaires/boutons).
-import "@/components/site/hero-slide-layout.css";
-// Presentation-only refinements shared by the public experience.
-import "../luxury-redesign.css";
-import "../cinematic-motion.css";
-// Final presentation layer: campaign typography, live hero reveals, shared
-// public-page treatment and interaction states (no data or flow changes).
-import "../campaign-experience.css";
-// Couche de finition « Atelier » (présentation seule).
-import "../atelier.css";
-// HERO CINÉMATIQUE DE L'ACCUEIL — chargé EN TOUT DERNIER : c'est l'unique
-// source de vérité du hero (espace de noms `arc-hero`). Aucune couche
-// historique ne le vise plus.
-import "../hero-cinema.css";
+// FEUILLE UNIQUE — `site.css` agrège polices, jetons, couches historiques et
+// finitions dans un ordre de cascade unique (une requête bloquante au lieu
+// de treize). Toute nouvelle feuille s'ajoute LÀ, jamais ici.
+import "../site.css";
 import { SiteHeader } from "@/components/site/site-header";
 import { SiteFooter } from "@/components/site/site-footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
@@ -178,9 +131,8 @@ export default async function RootLayout({ children, params }: { children: React
       suppressHydrationWarning
     >
       <head>
-        {/* LCP + TYPOGRAPHIE DU HERO — voir `heroPreloads()` : une seule
-            variante d'image par tranche d'écran, et seulement les polices
-            de la langue servie. */}
+        {/* LCP — voir `heroPreloads()` : une image, avec le même
+            `imagesrcset` que le `<picture>`. Aucune police préchargée. */}
         {heroPreloads(locale).map((source: PreloadSource) => (
           <link
             key={source.href}
@@ -189,8 +141,10 @@ export default async function RootLayout({ children, params }: { children: React
             type={source.type}
             href={source.href}
             media={source.media}
+            imageSrcSet={source.imageSrcSet}
+            imageSizes={source.imageSizes}
             crossOrigin={source.crossOrigin ? "anonymous" : undefined}
-            fetchPriority="high"
+            fetchPriority={source.priority ?? "auto"}
           />
         ))}
       </head>

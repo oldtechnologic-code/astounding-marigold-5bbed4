@@ -15,7 +15,6 @@ import { PageIntro } from "@/components/site/page-intro";
 import { normalizeBrandName } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
 import { configuredTelNumber } from "@/lib/contact-links";
-import "@/app/pages-2026.css";
 
 /** Une ligne d'information légale. `value: null` → marqueur « [À compléter] » :
  *  AUCUNE donnée juridique n'est inventée, tout se renseigne dans

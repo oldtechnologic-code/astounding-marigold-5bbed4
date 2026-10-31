@@ -346,7 +346,7 @@ export function BookingForm({
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (el) {
         el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
-        const title = el.querySelector<HTMLElement>("h3");
+        const title = el.querySelector<HTMLElement>("h2, h3");
         title?.focus({ preventScroll: true });
       }
     });
@@ -783,13 +783,13 @@ export function BookingForm({
             aria-labelledby="step-lieux"
             className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}
           >
-            <h3
+            <h2
               id="step-lieux"
               tabIndex={-1}
               className="mb-4 font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]"
             >
               {t.bookingForm.stepLocations}
-            </h3>
+            </h2>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
               <div id="field-pickup" className="arc-scroll-anchor space-y-1.5">
@@ -891,13 +891,13 @@ export function BookingForm({
             />
 
             <div className="mb-4 flex items-center justify-between gap-2">
-              <h3
+              <h2
                 id="step-dates"
                 tabIndex={-1}
                 className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]"
               >
                 {t.bookingForm.stepDates}
-              </h3>
+              </h2>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-fill/25 bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-deep">
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-fill" />
                 {t.bookingForm.liveAvailability}
@@ -1064,13 +1064,13 @@ export function BookingForm({
               />
 
               <div className="mb-5 flex items-center justify-between gap-2">
-                <h3
+                <h2
                   id="step-infos"
                   tabIndex={-1}
                   className="font-heading text-[17px] font-medium tracking-heading text-foreground outline-none lg:text-[18px]"
                 >
                   {t.booking.yourInfo}
-                </h3>
+                </h2>
                 <span className="text-xs font-medium text-foreground-faint">
                   <RedAsterisks text={t.bookingForm.requiredFields} />
                 </span>
@@ -1097,13 +1097,13 @@ export function BookingForm({
               aria-labelledby="step-confirm"
               className={stepClass("arc-step-panel rounded-2xl border border-border bg-surface p-4 sm:p-5 lg:p-6")}
             >
-              <h3
+              <h2
                 id="step-confirm"
                 tabIndex={-1}
                 className="font-heading text-[18px] font-medium tracking-heading text-foreground outline-none"
               >
                 {t.bookingForm.finalConfirmation}
-              </h3>
+              </h2>
               <p className="mt-1.5 text-[13px] leading-5 text-foreground-soft">{t.bookingForm.finalCheck}</p>
 
               <div className="mt-4 grid grid-cols-1 gap-3 rounded-xl bg-surface-muted/60 p-3.5 ring-1 ring-border">

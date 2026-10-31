@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { PageIntro } from "@/components/site/page-intro";
 import { localizedPath } from "@/lib/i18n-routing";
-import "@/app/pages-2026.css";
 
 /**
  * À PROPOS — ce que le site fait, et rien de plus.

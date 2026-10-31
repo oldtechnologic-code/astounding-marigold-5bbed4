@@ -51,7 +51,6 @@ export function CategoryCards({
               key={category.id}
               href={href}
               className="hc-card hc-card--empty"
-              aria-label={`${category.name} — ${countLabel(category.count)}`}
             >
               <span className="hc-card__body">
                 <span className="hc-card__text">
@@ -74,6 +73,8 @@ export function CategoryCards({
                 width={media.width}
                 height={media.height}
                 sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"
+                loading="lazy"
+                fetchPriority="low"
                 className="hc-card__img"
               />
             </span>

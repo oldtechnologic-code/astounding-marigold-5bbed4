@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { localizedPath } from "@/lib/i18n-routing";
-import "@/app/pages-2026.css";
 
 /**
  * 404 — même grammaire que les pages secondaires : papier, un sur-titre,

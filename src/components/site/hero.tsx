@@ -5,6 +5,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { HeroMobileCompactBar } from "@/components/site/hero-booking-bar";
 import { HeroGlassBar } from "@/components/site/hero-glass-bar";
+import { HERO_BASE, HERO_SIZES, heroSrcSet } from "@/lib/hero-image";
 
 /**
  * VARIANTES DE LA PHOTOGRAPHIE
@@ -17,12 +18,6 @@ import { HeroGlassBar } from "@/components/site/hero-glass-bar";
  * Trois encodages par palier : AVIF, WebP, JPEG. Le même cadrage dans les
  * trois — c'est la même photographie, simplement recompressée.
  */
-const HERO_WIDTHS = [640, 960, 1280, 1774] as const;
-const HERO_BASE = "/hero/cinema/bmw-sunset";
-const HERO_SIZES = "(min-width: 1024px) 100vw, (min-width: 768px) 200vw, 400vw";
-const heroSrcSet = (ext: "avif" | "webp" | "jpg") =>
-  HERO_WIDTHS.map((w) => `${HERO_BASE}-${w}.${ext} ${w}w`).join(", ");
-
 /**
  * Indice flou de la photographie (24 px, 464 octets, base64) : la photo a
  * sa couleur avant ses pixels, donc aucun bloc de chargement visible sous
@@ -52,9 +47,9 @@ function smoothScrollTo(id: string, hash = true) {
  *
  * · Le texte et la barre sont dans le DOM dès le serveur : rien n'est
  *   fabriqué côté client, le premier rendu est complet (SEO, CLS = 0).
- * · L'intro GSAP est optionnelle : `data-intro="armed"` n'est posé que
- *   pour les visiteurs qui n'ont pas demandé à réduire les animations, et
- *   un repli CSS révèle tout après 2,8 s si le module ne charge pas.
+ * · Aucune intro : la scène est complète à la première peinture. Le
+ *   module GSAP (parallaxe, fondu au défilement) n'est chargé qu'au
+ *   premier signe d'engagement ; aucun pixel n'en dépend.
  * · `prefers-reduced-motion` : aucune animation, le contenu est déjà là.
  */
 export function HomepageHero() {
@@ -68,39 +63,54 @@ export function HomepageHero() {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let disposed = false;
     let cleanup: (() => void) | undefined;
-    let failsafe: number | undefined;
+    let idleId: number | undefined;
+    let armed = false;
 
-    const disarm = () => {
-      if (failsafe !== undefined) {
-        window.clearTimeout(failsafe);
-        failsafe = undefined;
-      }
-      root.dataset.intro = "done";
-    };
-
-    const start = () => {
-      if (preference.matches) {
-        disarm();
-        return;
-      }
-      root.dataset.intro = "armed";
-      failsafe = window.setTimeout(disarm, 3000);
+    /* Le module de mouvement n'est plus chargé au démarrage : le hero est
+       statique à l'arrivée (LCP), et GSAP + ScrollTrigger (~100 Ko à
+       analyser et évaluer) n'arrivent qu'au premier signe d'engagement —
+       défilement, survol, toucher ou clavier. Aucun pixel n'en dépend. */
+    const loadMotion = () => {
+      if (armed || disposed) return;
+      armed = true;
+      window.removeEventListener("scroll", loadMotion);
+      window.removeEventListener("pointermove", loadMotion);
+      window.removeEventListener("touchstart", loadMotion);
+      window.removeEventListener("keydown", loadMotion);
 
       void import("./hero-intro-motion")
         .then(({ createHeroMotion }) => {
-          if (disposed || preference.matches) {
-            disarm();
-            return;
-          }
-          cleanup = createHeroMotion(root, { onIntroComplete: disarm });
+          if (disposed || preference.matches) return;
+          cleanup = createHeroMotion(root);
         })
         .catch((error: unknown) => {
           // Décor, jamais un prérequis : le contenu reste lisible.
-          disarm();
           if (process.env.NODE_ENV !== "production") {
-            console.warn("Hero intro unavailable", error);
+            console.warn("Hero motion unavailable", error);
           }
         });
+    };
+
+    const arm = () => {
+      const options: AddEventListenerOptions = { passive: true, once: true };
+      window.addEventListener("scroll", loadMotion, options);
+      window.addEventListener("pointermove", loadMotion, options);
+      window.addEventListener("touchstart", loadMotion, options);
+      window.addEventListener("keydown", loadMotion, options);
+    };
+
+    const start = () => {
+      if (preference.matches) return;
+      arm();
+      /* Filet de sécurité : une page consultée sans interaction charge la
+         parallaxe une fois qu'elle est stabilisée. */
+      const idleRunner = window as Window & {
+        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+        cancelIdleCallback?: (id: number) => void;
+      };
+      idleId = idleRunner.requestIdleCallback
+        ? idleRunner.requestIdleCallback(loadMotion, { timeout: 6000 })
+        : window.setTimeout(loadMotion, 4000);
     };
 
     start();
@@ -108,10 +118,6 @@ export function HomepageHero() {
     const onPreferenceChange = () => {
       cleanup?.();
       cleanup = undefined;
-      if (failsafe !== undefined) {
-        window.clearTimeout(failsafe);
-        failsafe = undefined;
-      }
       start();
     };
 
@@ -119,8 +125,16 @@ export function HomepageHero() {
 
     return () => {
       disposed = true;
+      window.removeEventListener("scroll", loadMotion);
+      window.removeEventListener("pointermove", loadMotion);
+      window.removeEventListener("touchstart", loadMotion);
+      window.removeEventListener("keydown", loadMotion);
+      if (idleId !== undefined) {
+        const idleRunner = window as Window & { cancelIdleCallback?: (id: number) => void };
+        if (idleRunner.cancelIdleCallback) idleRunner.cancelIdleCallback(idleId);
+        else window.clearTimeout(idleId);
+      }
       preference.removeEventListener("change", onPreferenceChange);
-      if (failsafe !== undefined) window.clearTimeout(failsafe);
       cleanup?.();
     };
   }, []);
@@ -140,7 +154,6 @@ export function HomepageHero() {
       className="arc-hero"
       data-art-direction="cinema"
       data-hero-root=""
-      data-intro="armed"
       role="region"
       aria-labelledby="home-hero-title"
     >
@@ -242,11 +255,6 @@ export function HomepageHero() {
           </div>
         </div>
       </div>
-
-      {/* Sans JavaScript, aucun état « armé » ne doit masquer quoi que ce soit. */}
-      <noscript>
-        <style>{`.arc-hero[data-intro="armed"] [data-arc-reveal]{opacity:1!important}`}</style>
-      </noscript>
 
       {/* Sentinelle observée par la navigation : le hero est-il encore à l'écran ? */}
       <span className="hero-sentinel" data-hero-sentinel="" aria-hidden="true" />
