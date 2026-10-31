@@ -919,6 +919,8 @@ export interface Dictionary {
     mileage: string;
     /** Aucune photo enregistrée pour ce véhicule. */
     photoPending: string;
+    /** Alt de repli d'une photo : « Peugeot 208, vue 2 ». */
+    photoAlt: string;
     /** Panneau de dates : intitulé du bloc. */
     yourDates: string;
     /** « {n} jours » */
@@ -2425,6 +2427,7 @@ export const fr: Dictionary = {
     year: "Année",
     mileage: "Kilométrage",
     photoPending: "Photo à venir",
+    photoAlt: "{name}, vue {n}",
     yourDates: "Vos dates",
     forDays: "{n} jours",
     total: "Total",
@@ -3884,6 +3887,7 @@ export const ar: Dictionary = {
     year: "السنة",
     mileage: "الأميال",
     photoPending: "الصورة قريبًا",
+    photoAlt: "{name}، صورة {n}",
     yourDates: "تواريخك",
     forDays: "{n} أيام",
     total: "المجموع",

@@ -183,12 +183,7 @@ export function VehicleDetailClient({
         </nav>
 
         {/* ---------- Galerie ---------- */}
-        <VehicleGallery
-          photos={photos}
-          vehicleName={name}
-          categoryName={labels.category(liveVehicle.category.name)}
-          priority
-        />
+        <VehicleGallery photos={photos} vehicleName={name} priority />
         <p className="mt-2 text-xs text-[hsl(var(--muted-ink))]">{t.fleet.photoNote}</p>
 
         {/* ---------- Titre ---------- */}

@@ -24,12 +24,11 @@ import "@/app/vehicle-gallery.css";
 export function VehicleGallery({
   photos,
   vehicleName,
-  categoryName,
   priority = false,
 }: {
   photos: GalleryPhoto[];
+  /** « Marque Modèle » — sert aux textes alternatifs de repli. */
   vehicleName: string;
-  categoryName: string;
   priority?: boolean;
 }) {
   const { t } = useI18n();
@@ -42,14 +41,18 @@ export function VehicleGallery({
   const total = photos.length;
   const multiple = total > 1;
 
+  /**
+   * Texte alternatif : celui fourni avec la photo s'il existe, sinon
+   * « Marque Modèle, vue N » (traduit). Jamais un alt vide.
+   */
   const altOf = useCallback(
     (index: number) => {
       const photo = photos[index];
-      if (photo?.alt?.trim()) return photo.alt.trim();
-      const base = `${vehicleName} — ${categoryName}`;
-      return multiple ? `${base} (${index + 1}/${total})` : base;
+      const provided = photo?.alt?.trim();
+      if (provided) return provided;
+      return fill(t.vehicleDetail.photoAlt, { name: vehicleName, n: index + 1 });
     },
-    [categoryName, multiple, photos, total, vehicleName],
+    [photos, t.vehicleDetail.photoAlt, vehicleName],
   );
 
   /* Mobile : la position de défilement EST l'état. On lit l'index après

@@ -1118,6 +1118,7 @@ export const en: Dictionary = {
     year: "Year",
     mileage: "Mileage",
     photoPending: "Photo coming soon",
+    photoAlt: "{name}, view {n}",
     yourDates: "Your dates",
     forDays: "{n} days",
     total: "Total",
