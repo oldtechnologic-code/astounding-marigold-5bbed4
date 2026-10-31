@@ -74,14 +74,15 @@ Poids de l'accueil : **1004 ko / 64 requêtes → 824 ko / 54 requêtes**.
 
 | Page | Perf | LCP simulé | LCP observé | TBT | CLS | A11y | BP | SEO |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `/` | 75 | 5,2 s | 0,28 s | 0,31 s | 0,005 | 100 | 96 | 69 |
-| `/vehicules` | 95 | 1,5 s | 0,25 s | 0,25 s | 0,001 | 100 | 96 | 69 |
-| `/vehicules/peugeot-208-hicle6` | 74 | 5,2 s | 0,92 s | 0,31 s | 0,001 | 100 | 96 | 69 |
-| `/reservation/peugeot-208-hicle6` | 84 | 4,2 s | 0,33 s | 0,16 s | 0,001 | 100 | 96 | 69 |
-| `/contact` | 98 | 1,5 s | 0,17 s | 0,13 s | 0 | 100 | 96 | 69 |
-| `/services` | 99 | 1,2 s | 0,21 s | 0,12 s | 0,03 | 100 | 96 | 69 |
+| `/` | 75 | 5,0 s | 0,28 s | 0,29 s | 0,005 | 100 | 96 | 69 |
+| `/vehicules` | 87 | 1,5 s | 0,19 s | 0,50 s | 0,001 | 100 | 96 | 69 |
+| `/vehicules/peugeot-208-hicle6` | 74 | 5,1 s | 0,88 s | 0,32 s | 0,001 | 100 | 96 | 69 |
+| `/reservation/peugeot-208-hicle6` | 85 | 4,0 s | 0,33 s | 0,15 s | 0,004 | 100 | 96 | 69 |
+| `/contact` | 98 | 1,5 s | 0,21 s | 0,14 s | 0 | 100 | 96 | 69 |
+| `/services` | 97 | 1,2 s | 0,16 s | 0,20 s | 0,03 | 100 | 96 | 69 |
 | `/tarifs` | 100 | 1,2 s | 0,16 s | 0,07 s | 0,003 | 100 | 96 | 69 |
-| `/ar` | 77 | 5,2 s | 0,32 s | 0,18 s | 0,001 | 100 | 96 | 69 |
+| `/faq` | 99 | 1,2 s | 0,18 s | 0,12 s | 0,022 | 100 | 96 | 69 |
+| `/ar` | 73 | 5,2 s | 1,31 s | 0,28 s | 0,001 | 100 | 96 | 69 |
 
 Contre-épreuve avec **throttling réel** (`--throttling-method=devtools`,
 réseau et CPU réellement bridés, pas de simulation a posteriori) sur
@@ -92,8 +93,8 @@ CLS 0,005.
 
 - Toutes les pages dont le LCP est **du texte** atteignent **95 à 100**.
 - Les pages dont le LCP est une **grande photo** (accueil, fiche véhicule,
-  récapitulatif de réservation, accueil arabe) plafonnent à **74–84** alors
-  que le LCP *observé* est de 280 à 330 ms. L'écart vient du modèle de
+  récapitulatif de réservation, accueil arabe) plafonnent à **73–87** alors
+  que le LCP *observé* est de 0,28 à 1,3 s. L'écart vient du modèle de
   simulation de Lighthouse (Lantern) : il estime cette photo terminée à
   ~5 s sur son graphe réseau simulé, alors qu'elle pèse 38 ko, est
   préchargée en `fetchpriority=high` et demandée à 37 ms. La même page, avec
@@ -108,6 +109,17 @@ CLS 0,005.
   la bannière « données fictives ». En production (sans `DEMO_MODE`), les
   mêmes pages n'ont ni l'un ni l'autre.
 
+### Ce qui a été essayé et écarté (mesuré, pas supposé)
+
+| Essai | Résultat | Décision |
+| --- | --- | --- |
+| Page statique de contrôle : la même photo AVIF seule, préchargée, servie à côté | **100 / LCP 0,9 s** | La photo n'est pas le problème : c'est la concurrence des 54 requêtes de la page |
+| CSS critique inliné dans le HTML (`experimental.inlineCss`) | 0 feuille bloquante, mais HTML +356 ko, **LCP 4,4–4,7 s (inchangé)**, poids total 1180 ko | écarté |
+| `<img src>` simple, sans `<picture>` ni `srcset` | **LCP 4,9–5,1 s (inchangé)** | `<picture>` est restauré (AVIF/WebP/JPEG) |
+| Suppression totale du préchargement de la photo | LCP inchangé | préchargement conservé (il aide en réel) |
+| `cssChunking: "loose"` | sans effet (les feuilles restaient séparées) | écarté, agrégation manuelle retenue |
+
+
 ---
 
 ## 4. Accessibilité
@@ -119,6 +131,10 @@ CLS 0,005.
 - Le sélecteur de langue du pied de page annonçait « Français » pour un
   bouton qui affiche « FR » : le nom accessible contient maintenant les deux
   (« FR — Français »).
+- Trois `aria-label` de l'accueil (cartes de catégorie, tuiles de sélection,
+  tuile « le reste de la flotte ») ne reprenaient pas le texte visible —
+  Lighthouse le signale comme `label-content-name-mismatch`. Ils sont
+  supprimés : le nom accessible est désormais exactement le texte lu.
 - Contrastes : minimum mesuré **5,19:1** (phase 5), aucun échec AA.
 - Navigation clavier vérifiée sur le tunnel de réservation : barre de
   progression, puis `Entrée` sur « Suivant » — le focus reste visible sur
@@ -132,15 +148,17 @@ Contrôles automatisés passés sur le build de production (démonstration) :
 
 | Contrôle | Résultat |
 | --- | --- |
-| Liens internes (toutes les pages, 57 liens) | aucun 4xx/5xx |
-| Réservation 3 étapes → confirmation | OK (champs client, récapitulatif, total MAD) |
+| Liens internes (toutes les pages, 48 liens uniques) | aucun 4xx/5xx |
+| Réservation 3 étapes → confirmation | OK, arrive sur `/reservation/confirme/DEMO-RES-2026-0101` |
 | Formulaire de contact | OK (`202`) |
 | Formulaire chauffeur | OK (confirmation affichée) |
 | Formulaire aéroport | OK (confirmation affichée) |
 | API disponibilité | `200` |
 | Bascule FR → AR sur une page secondaire | OK (`lang="ar"`, texte arabe) |
 | 404 (FR et AR) | `404`, page localisée |
-| Navigation clavier du tunnel | OK, focus visible |
+| Focus visible au clavier (accueil + tunnel) | OK sur les six premiers arrêts de tabulation |
+
+**9 contrôles sur 9 passés.**
 
 Captures de cet état : `docs/refonte/phase-6/apres/` — **52 fichiers WebP**,
 13 routes × FR/AR × 390/1440, page entière, bandeau démo et barres fixes
@@ -174,7 +192,8 @@ qu'aucune correction de performance n'a déplacé la mise en page :
 | `src/app/hero-cinema.css` | polices dédoublonnées, intro et `filter` retirés, état « armé » supprimé |
 | `src/components/site/hero.tsx` | intro supprimée, GSAP chargé à la demande |
 | `src/components/site/hero-intro-motion.ts` | plus d'intro, parallaxe/fondu/magnétisme conservés |
-| `src/components/site/category-cards.tsx` | visuels de catégorie en `loading=lazy` + `fetchpriority=low` |
+| `src/components/site/category-cards.tsx` | visuels de catégorie en `loading=lazy` + `fetchpriority=low`, `aria-label` redondant retiré |
+| `src/components/site/home/home-sections.tsx` | `aria-label` des tuiles retirés (le texte visible porte déjà le nom) |
 | `src/components/site/booking-form.tsx` | titres d'étape en `<h2>`, focus qui suit les deux niveaux |
 | `src/components/site/site-footer.tsx` | nom accessible du sélecteur de langue |
 | 9 composants `*-client.tsx` | imports CSS locaux retirés (la feuille unique s'en charge) |

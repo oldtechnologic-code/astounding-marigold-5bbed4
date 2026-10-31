@@ -51,7 +51,6 @@ export function CategoryCards({
               key={category.id}
               href={href}
               className="hc-card hc-card--empty"
-              aria-label={`${category.name} — ${countLabel(category.count)}`}
             >
               <span className="hc-card__body">
                 <span className="hc-card__text">

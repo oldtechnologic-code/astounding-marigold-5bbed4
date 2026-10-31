@@ -277,7 +277,6 @@ export function HomeSelection({
                 placement="selection"
                 extra={vehicle.category.basePriceDay}
                 className={`hm-tile${photo ? "" : " hm-tile--text"}`}
-                aria-label={`${name} — ${t.common.seeDetails}`}
               >
                 {body}
               </TrackedLink>
@@ -290,7 +289,6 @@ export function HomeSelection({
               action="fleet_all"
               placement="selection"
               className="hm-tile hm-tile--text hm-tile--more"
-              aria-label={t.chrome.selection.moreCta}
             >
               <span className="hm-tile__body">
                 <span className="hm-tile__text">
