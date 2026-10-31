@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Check, ChevronRight, Fuel, Settings2, Users, DoorOpen, Calendar, Gauge } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -15,7 +14,8 @@ import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { TrackedAnchor, TrackedLink } from "@/components/site/tracked-link";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import { modelPhoto } from "@/lib/model-photo";
+import { vehiclePhotos } from "@/lib/vehicle-photos";
+import { VehicleGallery } from "@/components/site/vehicle-gallery";
 import { computeBookingPrice } from "@/lib/booking-pricing";
 import { readBookingDates, rememberBookingDates } from "@/lib/booking-dates";
 import { configuredWhatsAppDigits } from "@/lib/contact-links";
@@ -68,8 +68,7 @@ export function VehicleDetailClient({
   const slug = vehicleSlug(liveVehicle);
   const bookable = isVehicleBookable(liveVehicle.status);
   const description = localizedVehicleDescription(liveVehicle, locale);
-  const photo = modelPhoto(liveVehicle);
-  const remote = liveVehicle.imageUrl?.trim() ? liveVehicle.imageUrl.trim() : null;
+  const photos = vehiclePhotos(liveVehicle);
   const name = `${liveVehicle.brand} ${liveVehicle.model}`;
 
   /* Dates : celles déjà choisies dans le widget de réservation si la
@@ -184,31 +183,12 @@ export function VehicleDetailClient({
         </nav>
 
         {/* ---------- Galerie ---------- */}
-        <div className="vdp__gallery">
-          <div className={`vdp__shot vdp__shot--main${remote || photo ? "" : " vdp__plate"}`}>
-            {remote ? (
-              <Image
-                src={remote}
-                alt={`${name} — ${labels.category(liveVehicle.category.name)}`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 90rem, 100vw"
-                quality={82}
-              />
-            ) : photo ? (
-              <Image
-                src={photo}
-                alt={`${name} — ${labels.category(liveVehicle.category.name)}`}
-                fill
-                priority
-                sizes="(min-width: 1024px) 90rem, 100vw"
-                placeholder="blur"
-              />
-            ) : (
-              <p className="vdp__plate-text">{t.vehicleDetail.photoPending}</p>
-            )}
-          </div>
-        </div>
+        <VehicleGallery
+          photos={photos}
+          vehicleName={name}
+          categoryName={labels.category(liveVehicle.category.name)}
+          priority
+        />
         <p className="mt-2 text-xs text-[hsl(var(--muted-ink))]">{t.fleet.photoNote}</p>
 
         {/* ---------- Titre ---------- */}

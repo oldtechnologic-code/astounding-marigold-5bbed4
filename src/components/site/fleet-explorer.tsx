@@ -23,6 +23,37 @@ const SORTS = [
   { value: "year_desc", labelKey: "newest" as const },
 ] as const;
 
+/**
+ * RYTHME DE LA GRILLE — plan de largeurs calculé sur le nombre réel de
+ * véhicules.
+ *
+ * Six colonnes, un cycle de six tuiles : 4+2 / 3+3 / 2+4. Deux rangées
+ * pleines par cycle, aucune tuile deux fois de suite au même format
+ * (le 3+3 du cycle et le 4|4 de la jonction sont les seules répétitions,
+ * jamais plus de deux).
+ *
+ * La DERNIÈRE rangée est calculée à part : quel que soit le nombre de
+ * véhicules, elle est pleine — jamais de trou à droite, jamais une tuile
+ * orpheline.
+ */
+const CYCLE = [4, 2, 3, 3, 2, 4];
+const TAILS: Record<number, number[]> = {
+  0: [],
+  1: [6],
+  2: [3, 3],
+  3: [2, 4],
+  4: [3, 3, 6],
+  5: [2, 4, 2, 4, 6],
+};
+
+export function gridSpans(count: number): number[] {
+  if (count <= 0) return [];
+  const spans: number[] = [];
+  const full = count - (count % CYCLE.length);
+  for (let i = 0; i < full; i++) spans.push(CYCLE[i % CYCLE.length]);
+  return [...spans, ...(TAILS[count % CYCLE.length] ?? [])];
+}
+
 /** Comparaison de libellé tolérante : accents, casse, marque du pluriel. */
 function normalize(v: string): string {
   return v
@@ -126,6 +157,8 @@ export function FleetExplorer({
   ].filter(Boolean) as { key: string; label: string; clear: () => void }[];
 
   const hasFilters = activeChips.length > 0;
+  const spans = useMemo(() => gridSpans(filtered.length), [filtered.length]);
+
   const countLabel = (filtered.length === 1 ? t.fleet.countOne : t.fleet.countMany).replace(
     "{n}",
     String(filtered.length),
@@ -280,7 +313,12 @@ export function FleetExplorer({
           <>
             <div className="fg__grid">
               {filtered.map((vehicle, index) => (
-                <Reveal key={vehicle.id} variant="card" delay={stagger(index)}>
+                <Reveal
+                  key={vehicle.id}
+                  variant="card"
+                  delay={stagger(index)}
+                  className={`fg-span-${spans[index] ?? 3}`}
+                >
                   <FleetTile vehicle={vehicle} placement="fleet" priority={index < 2} />
                 </Reveal>
               ))}

@@ -1071,6 +1071,12 @@ export interface Dictionary {
     logoAlt: string;
     reservationHeroAlt: string;
     datePlaceholder: string;
+    /** Galerie de la fiche véhicule. */
+    gallery: string;
+    galleryOpen: string;
+    galleryClose: string;
+    galleryPrev: string;
+    galleryNext: string;
   };
   /** Carrousel d'avis. */
   testimonialsUi: {
@@ -2570,6 +2576,11 @@ export const fr: Dictionary = {
     logoAlt: "Ahmed Red Cars — logo voiture rouge",
     reservationHeroAlt: "Supercar au crépuscule sur une route mouillée — flotte premium Ahmed Red Cars",
     datePlaceholder: "JJ/MM/AAAA",
+    gallery: "Galerie photos du véhicule",
+    galleryOpen: "Agrandir la photo",
+    galleryClose: "Fermer l'agrandissement",
+    galleryPrev: "Photo précédente",
+    galleryNext: "Photo suivante",
   },
   testimonialsUi: {
     region: "Témoignages clients",
@@ -4024,6 +4035,11 @@ export const ar: Dictionary = {
     logoAlt: "Ahmed Red Cars — شعار سيارة حمراء",
     reservationHeroAlt: "سيارة رياضية فاخرة عند الغسق على طريق مبلل — أسطول Ahmed Red Cars الفاخر",
     datePlaceholder: "يوم/شهر/سنة",
+    gallery: "معرض صور السيارة",
+    galleryOpen: "تكبير الصورة",
+    galleryClose: "إغلاق التكبير",
+    galleryPrev: "الصورة السابقة",
+    galleryNext: "الصورة التالية",
   },
   testimonialsUi: {
     region: "آراء العملاء",

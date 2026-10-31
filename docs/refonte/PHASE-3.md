@@ -2,6 +2,11 @@
 
 Captures : `docs/refonte/phase-3/` (390 et 1440, FR et AR). Avant : `docs/refonte/avant/`.
 
+> **Correctif appliqué avant la phase 4** — galerie 1 à N photos, rythme de
+> grille garanti sans orphelin, similaires en défilement horizontal sur
+> mobile : voir `docs/refonte/PHASE-3B.md`. Les captures de ce dossier ont été
+> refaites après ce correctif.
+
 ---
 
 ## 1. Résultat en une ligne

@@ -7,6 +7,21 @@ export interface VehicleCategory {
   discountedDailyRate?: number;
 }
 
+/**
+ * PHOTO DE VÉHICULE — 1 à N par véhicule.
+ *
+ * `url` est soit un chemin servi par l'application (photo gérée en base,
+ * `/api/public/vehicles/.../photos/...`), soit un fichier du dépôt
+ * (`/fleet-real/...`). `alt` reste facultatif : à défaut, l'interface
+ * compose un texte à partir du nom, de la catégorie et du rang.
+ */
+export interface VehiclePhoto {
+  url: string;
+  alt?: string | null;
+  width?: number | null;
+  height?: number | null;
+}
+
 export interface PublicVehicle {
   id: string;
   plate: string;
@@ -20,7 +35,16 @@ export interface PublicVehicle {
   doors: number;
   mileage: number;
   status: string;
+  /**
+   * Photo historique — sert de PREMIÈRE photo tant que la liste n'existe
+   * pas, et reste la source de vérité pour les cartes compactes.
+   */
   imageUrl: string | null;
+  /**
+   * Liste ordonnée des photos (1 à N). Absente tant que la base ne
+   * fournit pas de liste : l'interface retombe alors sur `imageUrl`.
+   */
+  photos?: VehiclePhoto[];
   /** Dimensions natives de la photo (orientation EXIF appliquée), pour le ratio largeur/hauteur sans upscaling. */
   imageWidth?: number | null;
   imageHeight?: number | null;

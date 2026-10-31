@@ -315,8 +315,9 @@
 }
 
 @media (min-width: 1024px) {
-  /* Six colonnes, un cycle de six tuiles : 4+2, 3+3, 2+4. Deux rangées
-     pleines par cycle, sans trou, et trois largeurs qui alternent. */
+  /* Six colonnes. La largeur de chaque tuile vient d'un plan calculé sur
+     le nombre réel de véhicules (gridSpans, fleet-explorer.tsx) : cycle
+     4+2 / 3+3 / 2+4, puis une dernière rangée toujours pleine. */
   .fg__grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: clamp(13rem, 21vw, 18rem);
@@ -327,24 +328,31 @@
     block-size: 100%;
   }
 
-  .fg__grid > :nth-child(6n + 1),
-  .fg__grid > :nth-child(6n + 6) {
-    grid-column: span 4;
-  }
-
-  .fg__grid > :nth-child(6n + 2),
-  .fg__grid > :nth-child(6n + 5) {
+  .fg-span-2 {
     grid-column: span 2;
   }
 
-  .fg__grid > :nth-child(6n + 3),
-  .fg__grid > :nth-child(6n + 4) {
+  .fg-span-3 {
     grid-column: span 3;
+  }
+
+  .fg-span-4 {
+    grid-column: span 4;
+  }
+
+  .fg-span-6 {
+    grid-column: span 6;
   }
 
   .fg__grid .fg-tile {
     block-size: 100%;
     aspect-ratio: auto;
+  }
+
+  /* Cartes étroites : la voiture entière reste visible (letterbox sur
+     plaque encre), on ne rogne pas la carrosserie. */
+  .fg-span-2 .fg-tile__img {
+    object-fit: contain;
   }
 }
 
@@ -358,9 +366,23 @@
   background-color: #0e0f12;
   color: #f2f2f0;
   isolation: isolate;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 3 / 2;
   text-decoration: none;
   transition: transform 240ms var(--ds-ease-out, ease);
+}
+
+/* Mobile : colonne unique, formats alternés — large (3:2) puis carré
+   (1:1). Deux formats ne se suivent jamais, la page respire. */
+@media (max-width: 1023px) {
+  .fg__grid > :nth-child(even) .fg-tile {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* Dans le carré, la photo est cadrée en entier : aucune carrosserie
+     coupée, le fond de la tuile fait le cadre. */
+  .fg__grid > :nth-child(even) .fg-tile__img {
+    object-fit: contain;
+  }
 }
 
 
@@ -671,47 +693,6 @@
 }
 
 /* --- Galerie --- */
-.vdp__gallery {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.5rem;
-}
-
-.vdp__shot {
-  position: relative;
-  overflow: hidden;
-  border-radius: 1rem;
-  background-color: #0e0f12;
-  aspect-ratio: 16 / 10;
-}
-
-.vdp__shot--main {
-  aspect-ratio: 16 / 10;
-}
-
-@media (min-width: 768px) {
-  .vdp__shot--main {
-    aspect-ratio: 16 / 9;
-  }
-}
-
-.vdp__shot img {
-  object-fit: cover;
-}
-
-/* Sans photo : plaque */
-.vdp__plate {
-  display: flex;
-  align-items: flex-end;
-  padding: 1.25rem;
-  background-image: linear-gradient(158deg, #17181c 0%, #0a0b0d 60%, #08090b 100%);
-}
-
-.vdp__plate-text {
-  color: rgb(242 242 240 / 62%);
-  font-size: 0.75rem;
-}
-
 /* --- Titre et bandeau de caractéristiques --- */
 .vdp__title {
   margin: 1.5rem 0 0;
@@ -1069,26 +1050,57 @@
   border-block-start: 1px solid hsl(var(--hairline));
 }
 
+/* Mobile : une rangée qui se fait glisser (snap), deux tuiles en aperçu.
+   Le véhicule courant n'est jamais dans la liste. */
 .vdp__similar-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: clamp(12rem, 26vw, 15rem);
+  display: flex;
   gap: 0.75rem;
   margin-block-start: 1.25rem;
+  margin-inline: calc(clamp(1rem, 4vw, 2.5rem) * -1);
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+  padding-block-end: 0.25rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(1rem, 4vw, 2.5rem);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.vdp__similar-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.vdp__similar-grid > * {
+  flex: 0 0 78%;
+  scroll-snap-align: start;
 }
 
 @media (min-width: 640px) {
   .vdp__similar-grid {
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: clamp(12rem, 26vw, 15rem);
     gap: 1rem;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
+  .vdp__similar-grid > * {
+    flex: none;
+  }
+
+  /* Les tuiles partagent la hauteur de rangée : aucune ne dépasse sa
+     voisine selon le format de sa photo. */
+  .vdp__similar-grid .fg-tile {
+    block-size: 100%;
+    aspect-ratio: auto;
   }
 }
 
-/* Les trois tuiles partagent la même hauteur de rangée : aucune ne
-   dépasse sa voisine selon le format de sa photo. */
 .vdp__similar-grid .fg-tile {
-  block-size: 100%;
-  aspect-ratio: auto;
+  aspect-ratio: 4 / 3;
 }
 
 /* --- Réduction du mouvement --- */

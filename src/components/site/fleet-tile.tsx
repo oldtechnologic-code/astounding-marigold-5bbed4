@@ -9,7 +9,7 @@ import { BrandEmblem } from "@/components/site/brand-emblem";
 import { formatMAD } from "@/lib/format";
 import { specLabels } from "@/lib/vehicle-labels";
 import { isVehicleBookable } from "@/lib/vehicle-status";
-import { modelPhoto } from "@/lib/model-photo";
+import { vehiclePhotos } from "@/lib/vehicle-photos";
 import { localizedPath } from "@/lib/i18n-routing";
 import { vehicleSlug } from "@/lib/utils";
 import type { PublicVehicle } from "@/lib/types";
@@ -41,8 +41,7 @@ export function FleetTile({
   const labels = specLabels(locale);
   const name = formatVehicleDisplayName(vehicle.brand, vehicle.model);
   const bookable = isVehicleBookable(vehicle.status);
-  const photo = modelPhoto(vehicle);
-  const remote = vehicle.imageUrl?.trim() ? vehicle.imageUrl.trim() : null;
+  const photo = vehiclePhotos(vehicle)[0] ?? null;
 
   const meta = [labels.category(vehicle.category.name), String(vehicle.year)]
     .filter(Boolean)
@@ -56,35 +55,22 @@ export function FleetTile({
       action="vehicle"
       placement={placement}
       extra={vehicle.category.basePriceDay}
-      className={`fg-tile${photo || remote ? "" : " fg-tile--plate"} ${className}`.trim()}
+      className={`fg-tile${photo ? "" : " fg-tile--plate"} ${className}`.trim()}
       data-unavailable={bookable ? "false" : "true"}
       aria-label={`${name} — ${t.fleet.seeVehicle}`}
     >
-      {remote || photo ? (
+      {photo ? (
         <span className="fg-tile__media" aria-hidden="true">
-          {remote ? (
-            <Image
-              src={remote}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 42vw, (min-width: 640px) 46vw, 92vw"
-              className="fg-tile__img"
-              priority={priority}
-              loading={priority ? "eager" : "lazy"}
-              quality={72}
-            />
-          ) : (
-            <Image
-              src={photo!}
-              alt=""
-              fill
-              sizes="(min-width: 1024px) 42vw, (min-width: 640px) 46vw, 92vw"
-              className="fg-tile__img"
-              placeholder="blur"
-              priority={priority}
-              loading={priority ? "eager" : "lazy"}
-            />
-          )}
+          <Image
+            src={photo.url}
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 42vw, (min-width: 640px) 46vw, 92vw"
+            className="fg-tile__img"
+            priority={priority}
+            loading={priority ? "eager" : "lazy"}
+            quality={72}
+          />
           <span className="fg-tile__veil" />
         </span>
       ) : (

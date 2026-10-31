@@ -1269,6 +1269,11 @@ export const en: Dictionary = {
     logoAlt: "Ahmed Red Cars — red car logo",
     reservationHeroAlt: "Supercar at dusk on a wet road — Ahmed Red Cars premium fleet",
     datePlaceholder: "DD/MM/YYYY",
+    gallery: "Vehicle photo gallery",
+    galleryOpen: "Enlarge photo",
+    galleryClose: "Close enlarged photo",
+    galleryPrev: "Previous photo",
+    galleryNext: "Next photo",
   },
   testimonialsUi: {
     region: "Customer testimonials",
