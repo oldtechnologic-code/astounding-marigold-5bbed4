@@ -1,5 +1,12 @@
 # Repli des photos de véhicules
 
+> **Suite du 31 octobre 2026 :** l'optimiseur Vercel est tombé pour l'ensemble
+> du site (`402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED`). Les images ne
+> passent plus par `/_next/image` ; voir
+> [`incidents/2026-10-31-images-402.md`](./incidents/2026-10-31-images-402.md).
+> Le repli décrit ci-dessous reste en place et sert d'ultime filet pour les
+> photos de véhicules.
+
 ## Constat
 
 Le 29 octobre 2026, sur le déploiement Vercel public référencé dans le dépôt, des photos originales de véhicules testées étaient accessibles, mais plusieurs variantes optimisées ne l'étaient pas. Pour certaines images optimisées, Vercel renvoyait `402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED`. La facturation ou le quota d'optimisation reste à vérifier dans le compte Vercel : ce correctif ne règle pas cette cause.
