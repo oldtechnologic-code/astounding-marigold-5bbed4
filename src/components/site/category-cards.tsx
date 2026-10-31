@@ -74,6 +74,8 @@ export function CategoryCards({
                 width={media.width}
                 height={media.height}
                 sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 92vw"
+                loading="lazy"
+                fetchPriority="low"
                 className="hc-card__img"
               />
             </span>

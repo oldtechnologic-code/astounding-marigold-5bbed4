@@ -142,7 +142,7 @@ export function SiteFooter({ agency }: { agency?: Agency | null }) {
                 type="button"
                 className="aft__lang-btn"
                 aria-current={code === locale}
-                aria-label={t.chrome.languageNames[code]}
+                aria-label={`${LOCALE_LABEL[code]} — ${t.chrome.languageNames[code]}`}
                 onClick={() => code !== locale && setLocale(code)}
               >
                 {LOCALE_LABEL[code]}

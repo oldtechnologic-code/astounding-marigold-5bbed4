@@ -9,7 +9,6 @@ import { GoogleMapEmbed } from "@/components/site/google-map-embed";
 import { TrackedAnchor } from "@/components/site/tracked-link";
 import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
 import type { Agency } from "@/lib/types";
-import "@/app/booking-2026.css";
 
 /**
  * CONTACT

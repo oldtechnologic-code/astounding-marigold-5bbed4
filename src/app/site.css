@@ -1,0 +1,51 @@
+/* ============================================================
+   FEUILLE UNIQUE DU SITE — agrégat d'imports, dans l'ordre exact
+   ------------------------------------------------------------
+   Pourquoi un agrégat : chaque `import "./x.css"` dans la mise en page
+   produit sa PROPRE requête bloquante. L'accueil en demandait treize,
+   toutes en `VeryHigh` sur le même aller-retour, et le navigateur ne
+   peignait l'image du hero qu'une fois la dernière arrivée. Regroupées,
+   les mêmes règles ne coûtent plus qu'un fichier : une requête, une
+   feuille, la même cascade.
+
+   L'ORDRE EST LA CASCADE : on n'insère jamais une ligne au milieu, on
+   ajoute à la fin (ou à l'endroit thématique en respectant ce qui doit
+   primer sur quoi). Les polices viennent en premier, les couches
+   historiques avant la couche de finition, le hero en dernier.
+   ============================================================ */
+
+/* 1. Typographie locale — déjà sous-ensemblée par @fontsource. */
+@import "../../node_modules/@fontsource-variable/fraunces/opsz.css";
+@import "../../node_modules/@fontsource-variable/fraunces/opsz-italic.css";
+@import "../../node_modules/@fontsource-variable/manrope/index.css";
+@import "../../node_modules/@fontsource-variable/readex-pro/wght.css";
+@import "../../node_modules/@fontsource/amiri/arabic-400.css";
+@import "../../node_modules/@fontsource/amiri/arabic-700.css";
+
+/* 2. Jetons et base. */
+@import "./tokens.css";
+@import "./globals.css";
+
+/* 3. Couches historiques, dans leur ordre d'origine. */
+@import "./legacy-layers.css";
+@import "./buttons.css";
+@import "./fleet.css";
+@import "./fleet-focus.css";
+@import "./showroom.css";
+@import "./car-of-month.css";
+@import "./booking-onboarding.css";
+@import "./mobile-nav.css";
+@import "./surfaces.css";
+@import "./home-layout.css";
+@import "../components/site/hero-slide-layout.css";
+
+/* 4. Finitions partagées. */
+@import "./luxury-redesign.css";
+@import "./cinematic-motion.css";
+@import "./campaign-experience.css";
+@import "./atelier.css";
+@import "./pages-2026.css";
+@import "./booking-2026.css";
+
+/* 5. Hero de l'accueil — source unique de l'espace `arc-hero`. */
+@import "./hero-cinema.css";

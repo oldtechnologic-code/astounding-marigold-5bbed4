@@ -13,7 +13,6 @@ import {
 import { PageIntro } from "@/components/site/page-intro";
 import { ChauffeurForm } from "./chauffeur-form";
 import "./chauffeur.css";
-import "@/app/pages-2026.css";
 
 /**
  * LOCATION AVEC CHAUFFEUR — demande de trajet.
