@@ -195,6 +195,10 @@ export interface Dictionary {
      * (la catégorie existe, son visuel arrivera).
      */
     categoriesMediaHint: string;
+    /** Nombre de véhicules d'une catégorie : {n} = effectif réel. */
+    categoriesCount: string;
+    /** Variante au singulier (le français et l'anglais distinguent 1 et 2). */
+    categoriesCountOne: string;
     /** Surtitre du chapitre famille (au-dessus de « Votre voyage, notre passion. »). */
     vehiclesEyebrow: string;
     /** Section photo famille en route : eyebrow (au-dessus du titre). */
@@ -743,6 +747,13 @@ export interface Dictionary {
       newest: string;
     };
     results: string;
+    /** Compteur de la page flotte — « {n} véhicules » / « {n} véhicule ». */
+    countMany: string;
+    countOne: string;
+    /** Action de la tuile véhicule (aria-label). */
+    seeVehicle: string;
+    /** Note sous la grille : photos de modèle, jamais le parc réel. */
+    photoNote: string;
     /** Interrupteur d'affichage : liste compacte ou grille 2 colonnes. */
     viewMode: string;
     viewList: string;
@@ -906,6 +917,19 @@ export interface Dictionary {
     doors: string;
     year: string;
     mileage: string;
+    /** Aucune photo enregistrée pour ce véhicule. */
+    photoPending: string;
+    /** Alt de repli d'une photo : « Peugeot 208, vue 2 ». */
+    photoAlt: string;
+    /** Panneau de dates : intitulé du bloc. */
+    yourDates: string;
+    /** « {n} jours » */
+    forDays: string;
+    total: string;
+    /** Ligne sous le prix unitaire : le total dépend des dates choisies. */
+    totalHint: string;
+    similar: string;
+    whatsapp: string;
   };
   confirmation: {
     title: string;
@@ -1049,6 +1073,12 @@ export interface Dictionary {
     logoAlt: string;
     reservationHeroAlt: string;
     datePlaceholder: string;
+    /** Galerie de la fiche véhicule. */
+    gallery: string;
+    galleryOpen: string;
+    galleryClose: string;
+    galleryPrev: string;
+    galleryNext: string;
   };
   /** Carrousel d'avis. */
   testimonialsUi: {
@@ -1182,6 +1212,99 @@ export interface Dictionary {
     confirmation: { title: string; description: string };
     signature: { title: string; description: string };
   };
+  /**
+   * En-tête, menu plein écran et pied de page — le « chrome » du site.
+   * Regroupé ici pour que les trois langues soient ajoutées d'un seul geste.
+   */
+  chrome: {
+    menu: string;
+    close: string;
+    navLabel: string;
+    language: string;
+    languageNames: Record<Locale, string>;
+    call: string;
+    whatsapp: string;
+    book: string;
+    contactUs: string;
+    brandFallback: string;
+    nav: {
+      fleet: string;
+      pricing: string;
+      services: string;
+      agency: string;
+      contact: string;
+      chauffeur: string;
+      airport: string;
+      pro: string;
+    };
+    footer: { explore: string; agency: string; legal: string; tagline: string; ice: string };
+    /** Rangée d'outils sous le hero : quatre actions utiles. */
+    tools: {
+      label: string;
+      book: string;
+      bookMeta: string;
+      whatsapp: string;
+      whatsappMeta: string;
+      call: string;
+      callMeta: string;
+      agency: string;
+      agencyMeta: string;
+    };
+    /** Sélection éditoriale des véhicules. */
+    selection: {
+      label: string;
+      title: string;
+      desc: string;
+      cta: string;
+      note: string;
+      moreLabel: string;
+      moreCount: string;
+      moreCta: string;
+    };
+    /** Pourquoi nous : une photo, trois faits vérifiables. */
+    why: {
+      label: string;
+      title: string;
+      photoAlt: string;
+      photoCaption: string;
+      facts: { title: string; desc: string }[];
+    };
+    /** Parcours de réservation (réutilise `process.steps`). */
+    steps: { label: string; title: string; desc: string; cta: string; ctaFrom: string };
+    reviews: { label: string; title: string };
+    /** Agence : coordonnées réelles et carte. */
+    agency: {
+      label: string;
+      title: string;
+      desc: string;
+      address: string;
+      phone: string;
+      email: string;
+      delivery: string;
+      contactCta: string;
+      openMap: string;
+      /** Intitulé de la ligne d'horaires (contact). */
+      hoursLabel: string;
+    };
+  };
+  /** Page « Tarifs et conditions » — ne cite que des règles réellement appliquées. */
+  pricing: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    tableTitle: string;
+    colCategory: string;
+    colDay: string;
+    colWeek: string;
+    perDay: string;
+    discount: string;
+    taxNote: string;
+    conditionsTitle: string;
+    conditions: { title: string; text: string }[];
+    note: string;
+    cta: string;
+    ctaWhatsapp: string;
+  };
 }
 
 export const fr: Dictionary = {
@@ -1194,6 +1317,146 @@ export const fr: Dictionary = {
     contact: "Contact",
     book: "Réserver",
     tagline: "Location de voiture premium · Maroc",
+  },
+  chrome: {
+    menu: "Menu",
+    close: "Fermer",
+    navLabel: "Navigation principale",
+    language: "Langue",
+    languageNames: { fr: "Français", ar: "العربية", en: "English" },
+    call: "Appeler",
+    whatsapp: "WhatsApp",
+    book: "Réserver",
+    contactUs: "Nous joindre",
+    brandFallback: "Ahmed Red Cars",
+    nav: {
+      fleet: "Flotte",
+      pricing: "Tarifs",
+      services: "Services",
+      agency: "Agence",
+      contact: "Contact",
+      chauffeur: "Location avec chauffeur",
+      airport: "Aéroport",
+      pro: "Entreprises",
+    },
+    footer: {
+      explore: "Explorer",
+      agency: "Agence",
+      legal: "Informations légales",
+      tagline:
+        "Location de voitures à Rabat et Salé. Citadines, SUV et véhicules premium, livrés à l’aéroport, à la gare ou à votre hôtel.",
+      ice: "ICE",
+    },
+    tools: {
+      label: "Actions rapides",
+      book: "Réserver",
+      bookMeta: "Choisir un véhicule",
+      whatsapp: "WhatsApp",
+      whatsappMeta: "Une question, une réponse",
+      call: "Appeler",
+      callMeta: "Du lundi au dimanche",
+      agency: "Notre agence",
+      agencyMeta: "Rabat · Salé",
+    },
+    selection: {
+      label: "La sélection",
+      title: "Quelques voitures, choisies.",
+      desc:
+        "Une voiture par catégorie, celle que nous conseillons le plus souvent. Le tarif affiché est le tarif journalier TTC.",
+      cta: "Voir toute la flotte",
+      note:
+        "Photos non contractuelles : elles présentent le modèle, pas nécessairement le véhicule mis à disposition.",
+      moreLabel: "Le reste de la flotte",
+      moreCount: "{n} autres véhicules",
+      moreCta: "Voir toute la flotte",
+    },
+    why: {
+      label: "Pourquoi nous",
+      title: "Ce qui compte, une fois sur la route.",
+      photoAlt: "Quatre voitures de la flotte alignées au coucher du soleil, au-dessus de Rabat",
+      photoCaption: "Une partie de la flotte, à Rabat.",
+      facts: [
+        {
+          title: "Prix TTC annoncé",
+          desc: "Le total est calculé sur vos dates, TVA 20 % incluse, avant la confirmation. Aucun frais ajouté au comptoir.",
+        },
+        {
+          title: "Sans carte de crédit",
+          desc: "La réservation se fait en ligne sans carte bancaire. La caution est réglée à la remise des clés.",
+        },
+        {
+          title: "Livré où vous êtes",
+          desc: "Aéroport Rabat-Salé, gares, hôtel ou domicile à Rabat et Salé. Casablanca sur demande.",
+        },
+      ],
+    },
+    steps: {
+      label: "Réserver",
+      title: "Trois étapes, aucune surprise.",
+      desc: "Les lieux et les dates, le véhicule et son tarif, puis vos informations. Le total reste visible jusqu’à la confirmation.",
+      cta: "Voir les véhicules",
+      ctaFrom: "Dès {price} par jour — voir les véhicules",
+    },
+    reviews: {
+      label: "Avis",
+      title: "Ce qu’en disent les clients.",
+    },
+    agency: {
+      label: "Agence",
+      title: "Rabat, à votre écoute.",
+      desc: "Nous répondons sur WhatsApp et au téléphone, avant comme pendant la location.",
+      address: "Adresse",
+      phone: "Téléphone",
+      email: "E-mail",
+      delivery: "Livraison",
+      contactCta: "Nous contacter",
+      openMap: "Ouvrir dans Google Maps",
+      hoursLabel: "Horaires",
+    },
+  },
+  pricing: {
+    eyebrow: "Tarifs",
+    title: "Tarifs et conditions",
+    intro:
+      "Le prix affiché est le prix payé : TTC, TVA 20 % incluse, sans frais cachés. Le total est calculé sur vos dates avant la confirmation.",
+    tableTitle: "Tarif journalier par catégorie",
+    colCategory: "Catégorie",
+    colDay: "Tarif journalier TTC",
+    colWeek: "Dès 7 jours",
+    perDay: "par jour",
+    discount: "−10 %",
+    taxNote: "TVA 20 % incluse",
+    conditionsTitle: "Conditions de location",
+    conditions: [
+      {
+        title: "Documents demandés",
+        text: "Marocains : CIN et permis de conduire valides. Étrangers : passeport et permis international, ou permis étranger valide.",
+      },
+      {
+        title: "Âge minimum",
+        text: "21 ans, avec au moins un an de permis. Deux ans de permis pour les SUV.",
+      },
+      {
+        title: "Caution",
+        text: "Demandée selon la catégorie du véhicule et réglée à la remise des clés, en espèces ou par virement. Aucune carte de crédit n’est exigée pour réserver.",
+      },
+      {
+        title: "Kilométrage",
+        text: "Illimité sur la plupart des véhicules. Les exceptions sont indiquées sur la fiche du véhicule.",
+      },
+      {
+        title: "Annulation",
+        text: "Gratuite jusqu’à 24 heures avant la prise en charge. Au-delà, des frais peuvent s’appliquer.",
+      },
+      {
+        title: "Livraison",
+        text: "Aéroport Rabat-Salé, gares, hôtel ou domicile à Rabat et Salé. Casablanca sur demande.",
+      },
+    ],
+    note:
+      "Photos non contractuelles : les visuels présentent la catégorie de véhicule, pas nécessairement le modèle exact mis à disposition.",
+    cta: "Réserver un véhicule",
+    ctaWhatsapp: "Poser une question sur WhatsApp",
   },
   vehicleStatus: { available: "Disponible", rented: "En location", maintenance: "En maintenance", reserved: "Réservé", out: "Hors service" },
   common: {
@@ -1337,6 +1600,8 @@ export const fr: Dictionary = {
     categoriesTitle: "Parcourir par catégorie",
     categoriesDesc: "Les catégories affichées sont celles représentées dans la flotte de l’agence.",
     categoriesMediaHint: "Visuel à venir",
+    categoriesCount: "{n} véhicules",
+    categoriesCountOne: "{n} véhicule",
     vehiclesEyebrow: "Nos véhicules",
     vehiclesSectionEyebrow: "Votre tranquillité",
     familyPhotoAlt: "Une famille avec deux enfants en voiture sur une route de montagne",
@@ -1960,6 +2225,11 @@ export const fr: Dictionary = {
       newest: "Nouveaux",
     },
     results: "véhicule(s)",
+    countMany: "{n} véhicules",
+    countOne: "{n} véhicule",
+    seeVehicle: "Voir ce véhicule",
+    photoNote:
+      "Photos non contractuelles : elles présentent le modèle, pas nécessairement le véhicule mis à disposition.",
     viewMode: "Affichage",
     viewList: "Liste",
     viewGrid: "Grille",
@@ -2159,6 +2429,14 @@ export const fr: Dictionary = {
     doors: "Portes",
     year: "Année",
     mileage: "Kilométrage",
+    photoPending: "Photo à venir",
+    photoAlt: "{name}, vue {n}",
+    yourDates: "Vos dates",
+    forDays: "{n} jours",
+    total: "Total",
+    totalHint: "Le total se calcule à partir des dates choisies.",
+    similar: "Véhicules similaires",
+    whatsapp: "WhatsApp",
   },
   confirmation: {
     title: "Demande enregistrée",
@@ -2304,6 +2582,11 @@ export const fr: Dictionary = {
     logoAlt: "Ahmed Red Cars — logo voiture rouge",
     reservationHeroAlt: "Supercar au crépuscule sur une route mouillée — flotte premium Ahmed Red Cars",
     datePlaceholder: "JJ/MM/AAAA",
+    gallery: "Galerie photos du véhicule",
+    galleryOpen: "Agrandir la photo",
+    galleryClose: "Fermer l'agrandissement",
+    galleryPrev: "Photo précédente",
+    galleryNext: "Photo suivante",
   },
   testimonialsUi: {
     region: "Témoignages clients",
@@ -2518,6 +2801,146 @@ export const fr: Dictionary = {
 
 export const ar: Dictionary = {
   nav: { home: "الرئيسية", fleet: "أسطولنا", services: "خدماتنا", pro: "للشركات والمهنيين", about: "من نحن", contact: "اتصل بنا", book: "احجز", tagline: "تأجير فاخر · المغرب" },
+  chrome: {
+    menu: "القائمة",
+    close: "إغلاق",
+    navLabel: "التنقل الرئيسي",
+    language: "اللغة",
+    languageNames: { fr: "Français", ar: "العربية", en: "English" },
+    call: "اتصال",
+    whatsapp: "واتساب",
+    book: "احجز",
+    contactUs: "تواصلوا معنا",
+    brandFallback: "أحمد ريد كارز",
+    nav: {
+      fleet: "الأسطول",
+      pricing: "الأسعار",
+      services: "الخدمات",
+      agency: "الوكالة",
+      contact: "اتصل بنا",
+      chauffeur: "التأجير مع سائق",
+      airport: "المطار",
+      pro: "الشركات",
+    },
+    footer: {
+      explore: "استكشفوا",
+      agency: "الوكالة",
+      legal: "معلومات قانونية",
+      tagline:
+        "تأجير سيارات في الرباط وسلا. سيارات المدينة والدفع الرباعي والسيارات الفاخرة، تُسلَّم في المطار أو المحطة أو فندقكم.",
+      ice: "السجل التجاري",
+    },
+    tools: {
+      label: "إجراءات سريعة",
+      book: "احجز",
+      bookMeta: "اختر سيارة",
+      whatsapp: "واتساب",
+      whatsappMeta: "سؤال وجواب",
+      call: "اتصال",
+      callMeta: "كل أيام الأسبوع",
+      agency: "وكالتنا",
+      agencyMeta: "الرباط · سلا",
+    },
+    selection: {
+      label: "المختارة",
+      title: "سيارات قليلة، مُنتقاة.",
+      desc:
+        "سيارة واحدة من كل فئة، تلك التي ننصح بها أكثر من غيرها. السعر المعروض هو السعر اليومي شاملًا الرسوم.",
+      cta: "شاهدوا كل الأسطول",
+      note:
+        "الصور غير تعاقدية: تعرض الطراز، وليس بالضرورة السيارة التي ستُسلَّم.",
+      moreLabel: "بقية الأسطول",
+      moreCount: "{n} سيارات أخرى",
+      moreCta: "شاهدوا كل الأسطول",
+    },
+    why: {
+      label: "لماذا نحن",
+      title: "ما يهمّ فعلاً، بعد الانطلاق.",
+      photoAlt: "أربع سيارات من الأسطول مصطفّة عند غروب الشمس فوق الرباط",
+      photoCaption: "جزء من الأسطول، في الرباط.",
+      facts: [
+        {
+          title: "سعر شامل معلن",
+          desc: "يُحسب المجموع على أساس تواريخكم، مع الضريبة 20٪، قبل التأكيد. لا مصاريف تُضاف عند التسليم.",
+        },
+        {
+          title: "بدون بطاقة بنكية",
+          desc: "الحجز يتم عبر الإنترنت دون بطاقة. تُدفع الضمانة عند تسليم المفاتيح.",
+        },
+        {
+          title: "تسليم حيث أنتم",
+          desc: "مطار الرباط–سلا، المحطات، الفنادق أو المنازل في الرباط وسلا. الدار البيضاء عند الطلب.",
+        },
+      ],
+    },
+    steps: {
+      label: "الحجز",
+      title: "ثلاث خطوات، دون مفاجآت.",
+      desc: "المكان والتواريخ، ثم السيارة وسعرها، ثم معلوماتكم. يبقى المجموع ظاهرًا حتى التأكيد.",
+      cta: "شاهدوا السيارات",
+      ctaFrom: "ابتداءً من {price} في اليوم — شاهدوا السيارات",
+    },
+    reviews: {
+      label: "آراء",
+      title: "ما يقوله العملاء.",
+    },
+    agency: {
+      label: "الوكالة",
+      title: "في الرباط، في خدمتكم.",
+      desc: "نجيب على واتساب وعبر الهاتف، قبل التأجير وأثناءه.",
+      address: "العنوان",
+      phone: "الهاتف",
+      email: "البريد الإلكتروني",
+      delivery: "التوصيل",
+      contactCta: "اتصلوا بنا",
+      hoursLabel: "ساعات العمل",
+      openMap: "افتحوا في خرائط Google",
+    },
+  },
+  pricing: {
+    eyebrow: "الأسعار",
+    title: "الأسعار والشروط",
+    intro:
+      "السعر المعروض هو السعر المدفوع: شاملًا جميع الرسوم والضريبة على القيمة المضافة بنسبة 20٪، دون أي مصاريف خفية. يُحسب المجموع على أساس تواريخكم قبل التأكيد.",
+    tableTitle: "السعر اليومي حسب الفئة",
+    colCategory: "الفئة",
+    colDay: "السعر اليومي شاملًا الرسوم",
+    colWeek: "ابتداءً من 7 أيام",
+    perDay: "في اليوم",
+    discount: "‏−10٪",
+    taxNote: "الضريبة 20٪ مشمولة",
+    conditionsTitle: "شروط التأجير",
+    conditions: [
+      {
+        title: "الوثائق المطلوبة",
+        text: "للمغاربة: البطاقة الوطنية ورخصة السياقة ساريتان. للأجانب: جواز السفر ورخصة سياقة دولية أو رخصة أجنبية سارية.",
+      },
+      {
+        title: "السن الأدنى",
+        text: "21 سنة، مع سنة واحدة على الأقل من رخصة السياقة. سنتان للسيارات الرياضية متعددة الاستعمالات.",
+      },
+      {
+        title: "الضمانة",
+        text: "تُطلب حسب فئة السيارة وتُدفع عند تسليم المفاتيح، نقدًا أو بالتحويل. لا حاجة إلى بطاقة بنكية للحجز.",
+      },
+      {
+        title: "المسافة المقطوعة",
+        text: "غير محدودة في معظم السيارات. الاستثناءات مذكورة في بطاقة السيارة.",
+      },
+      {
+        title: "الإلغاء",
+        text: "مجاني حتى 24 ساعة قبل الاستلام. بعد ذلك قد تُطبَّق مصاريف.",
+      },
+      {
+        title: "التوصيل",
+        text: "مطار الرباط–سلا، المحطات، الفنادق أو المنازل في الرباط وسلا. الدار البيضاء عند الطلب.",
+      },
+    ],
+    note:
+      "الصور غير تعاقدية: تعرض الصور فئة السيارة وليس بالضرورة الطراز نفسه الذي سيُسلَّم.",
+    cta: "احجز سيارة",
+    ctaWhatsapp: "اسألوا على واتساب",
+  },
   vehicleStatus: { available: "متاحة", rented: "قيد التأجير", maintenance: "قيد الصيانة", reserved: "محجوزة", out: "خارج الخدمة" },
   common: {
     discoverFleet: "اكتشف الأسطول",
@@ -2650,6 +3073,8 @@ export const ar: Dictionary = {
     categoriesEyebrow: "الأسطول",
     categoriesTitle: "تصفح حسب الفئة",
     categoriesMediaHint: "الصورة قريبًا",
+    categoriesCount: "{n} سيارات",
+    categoriesCountOne: "{n} سيارة",
     categoriesDesc: "تعرض الفئات الموجودة ضمن سيارات الوكالة المنشورة.",
     vehiclesEyebrow: "سياراتنا",
     vehiclesSectionEyebrow: "راحة بالك",
@@ -3262,6 +3687,10 @@ export const ar: Dictionary = {
       newest: "الأحدث",
     },
     results: "سيارة",
+    countMany: "{n} سيارات",
+    countOne: "سيارة واحدة",
+    seeVehicle: "عرض هذه السيارة",
+    photoNote: "الصور غير تعاقدية: تعرض الطراز وليس بالضرورة السيارة المسلَّمة.",
     viewMode: "طريقة العرض",
     viewList: "قائمة",
     viewGrid: "شبكة",
@@ -3461,6 +3890,14 @@ export const ar: Dictionary = {
     doors: "الأبواب",
     year: "السنة",
     mileage: "الأميال",
+    photoPending: "الصورة قريبًا",
+    photoAlt: "{name}، صورة {n}",
+    yourDates: "تواريخك",
+    forDays: "{n} أيام",
+    total: "المجموع",
+    totalHint: "يُحتسب المجموع انطلاقًا من التواريخ المختارة.",
+    similar: "سيارات مشابهة",
+    whatsapp: "واتساب",
   },
   confirmation: {
     title: "تم تسجيل الطلب",
@@ -3606,6 +4043,11 @@ export const ar: Dictionary = {
     logoAlt: "Ahmed Red Cars — شعار سيارة حمراء",
     reservationHeroAlt: "سيارة رياضية فاخرة عند الغسق على طريق مبلل — أسطول Ahmed Red Cars الفاخر",
     datePlaceholder: "يوم/شهر/سنة",
+    gallery: "معرض صور السيارة",
+    galleryOpen: "تكبير الصورة",
+    galleryClose: "إغلاق التكبير",
+    galleryPrev: "الصورة السابقة",
+    galleryNext: "الصورة التالية",
   },
   testimonialsUi: {
     region: "آراء العملاء",

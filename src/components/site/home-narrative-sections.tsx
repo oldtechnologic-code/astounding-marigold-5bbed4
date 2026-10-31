@@ -15,6 +15,8 @@ interface HomeCategoriesSectionProps {
 export interface CategoryListItem {
   id: string;
   name: string;
+  /** Nombre de véhicules réellement présents dans cette catégorie. */
+  count: number;
 }
 
 /** Category links come only from categories attached to the current fleet. */
@@ -27,7 +29,12 @@ export function HomeCategoriesSection({ vehicles, locale }: HomeCategoriesSectio
     const name = category?.name?.trim();
     if (!name || name === "—") continue;
     const id = category.id?.trim() || name;
-    if (!categories.has(id)) categories.set(id, { id, name });
+    const current = categories.get(id);
+    if (current) {
+      current.count += 1;
+    } else {
+      categories.set(id, { id, name, count: 1 });
+    }
   }
 
   const items = [...categories.values()].sort((a, b) =>
@@ -37,20 +44,17 @@ export function HomeCategoriesSection({ vehicles, locale }: HomeCategoriesSectio
   if (items.length === 0) return null;
 
   return (
-    <section
-      className="bg-surface-warm py-12 text-ink sm:py-16 lg:py-20"
-      data-surface="warm"
-      aria-labelledby="home-categories-title"
-    >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          id="home-categories-title"
-          eyebrow={t.home.categoriesEyebrow}
-          title={t.home.categoriesTitle}
-          description={t.home.categoriesDesc}
-        />
+    <section className="hm-selection hm-categories" aria-labelledby="home-categories-title">
+      <div className="hm-selection__inner">
+        <div className="hm-head">
+          <p className="hm-head__label">{t.home.categoriesEyebrow}</p>
+          <h2 id="home-categories-title" className="hm-head__title">
+            {t.home.categoriesTitle}
+          </h2>
+          <p className="hm-head__desc">{t.home.categoriesDesc}</p>
+        </div>
 
-        <div className="mt-7 lg:mt-9">
+        <div className="mt-8">
           <CategoryCards categories={items} locale={locale} />
         </div>
       </div>

@@ -960,16 +960,19 @@
 
 /* ---------- 8. Formulaire ---------- */
 
+/* Carte du formulaire : panneau du site (#FBFBFA), filet d'un pixel,
+   rayon aligné sur les autres cartes 2026. Plus aucun blanc pur. */
 .ch-card {
-  border-radius: 28px;
-  background-color: hsl(var(--neutral-100));
+  border: 1px solid hsl(var(--hairline));
+  border-radius: 0.875rem;
+  background-color: hsl(var(--panel));
   color: hsl(var(--neutral-15));
   padding: 24px;
 }
 
 @media (min-width: 768px) {
   .ch-card {
-    padding: 48px;
+    padding: 32px;
   }
 }
 
@@ -1031,7 +1034,7 @@
   min-block-size: 56px;
   border-radius: 14px;
   border: 1px solid hsl(var(--neutral-15) / 0.16);
-  background-color: hsl(var(--neutral-100));
+  background-color: hsl(var(--panel));
   color: hsl(var(--neutral-15));
   padding-block: 8px;
   padding-inline: 16px;

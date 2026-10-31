@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ClientPageHeader } from "@/components/site/client-page-header";
 import { ContactPageClient } from "@/components/site/contact-page-client";
 import { getAgency } from "@/lib/repo";
 import { buildMetadata } from "@/lib/seo";
@@ -19,10 +18,6 @@ export const revalidate = 60;
 
 export default async function ContactPage() {
   const agency = await getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "contact"));
-  return (
-    <>
-      <ClientPageHeader page="contact" />
-      <ContactPageClient agency={agency} />
-    </>
-  );
+  // L'en-tête vit dans le composant client : une seule composition.
+  return <ContactPageClient agency={agency} />;
 }

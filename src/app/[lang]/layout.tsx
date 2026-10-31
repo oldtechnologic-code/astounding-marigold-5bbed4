@@ -32,10 +32,6 @@ import "../booking-onboarding.css";
 // source de vérité de la pilule mobile et du panneau plein écran. Le
 // desktop (≥ 1024 px) n'y est pas touché.
 import "../mobile-nav.css";
-// Pied de page (fond --ink-deep, colonnes, nom géant) — chargé EN DERNIER :
-// ses règles priment sur les habillages historiques de `footer` encore
-// présents dans refonte.css / premium.css / premium-v2.css.
-import "../footer.css";
 // Surfaces et cartons d'accueil — virtuo, boutons d'action pleine largeur,
 // surfaces claires et système data-surface (light|warm|dark), réunis dans
 // leur ordre d'origine. Chargé après footer.css, avant home-layout.css.
@@ -57,8 +53,8 @@ import "../atelier.css";
 // source de vérité du hero (espace de noms `arc-hero`). Aucune couche
 // historique ne le vise plus.
 import "../hero-cinema.css";
-import { Navbar } from "@/components/site/navbar";
-import { Footer } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
 import { MotionDirector } from "@/components/site/motion-director";
@@ -214,9 +210,9 @@ export default async function RootLayout({ children, params }: { children: React
             {demoMode ? <DemoBanner /> : null}
             <RouteTransition />
             <MotionDirector />
-            <Navbar agency={agency} />
+            <SiteHeader agency={agency} />
             <main className="flex-1">{children}</main>
-            <Footer agency={agency} />
+            <SiteFooter agency={agency} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{

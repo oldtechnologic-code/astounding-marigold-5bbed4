@@ -12,9 +12,14 @@
    restent dans globals.css (--brand-*-ch, --neutral-*) ; les tokens
    ci-dessous les référencent au lieu de les recopier.
 
-   Palette active : encre #17191B, rouge #D92332, champagne #B7A17D,
-   gris secondaire #777777, blanc. Les valeurs historiques non liées à
-   l'identité restent inchangées pour préserver les pages existantes.
+   Palette active (identité 2026) :
+     · encre     #0A0B0D  (fonds sombres, texte sur fond clair)
+     · papier    #F7F7F6  (fonds clairs — jamais de blanc pur, jamais de crème)
+     · panneau   #FBFBFA  (cartes, champs)
+     · filet     #E4E4E2  (séparateurs)
+     · sur encre #F2F2F0  · secondaire #5B5D61
+     · rouge     #D4202F  (actions principales uniquement)
+     · doré      #B9A27A  (accent uniquement)
 
    Règle pour la suite : toute nouvelle règle CSS consomme un
    `--ds-*`. Voir docs/DESIGN-SYSTEM.md pour la carte complète et
@@ -40,12 +45,18 @@
   --ds-color-ink-deep: hsl(var(--ds-color-ink-deep-ch)); /* surfaces premium (en-tête solide, cartes encre) */
   --ds-color-ink-night: var(--ds-color-ink-deep);       /* encre éditoriale */
   --ds-color-ink-raised: #222629;
-  --ds-color-paper: #f7f6f3;                           /* papier presque blanc des sections éditoriales */
-  --ds-color-ivory: #f6f3ee;                           /* blanc cassé (texte sur nuit, fonds doux) */
+  --ds-color-paper: #f7f7f6;                           /* papier neutre — fonds clairs */
+  --ds-color-paper-raised: #fbfbfa;                    /* cartes, champs */
+  --ds-color-hairline: #e4e4e2;                        /* séparateur fin */
+  --ds-color-on-ink: #f2f2f0;                          /* texte sur fond sombre */
+  --ds-color-ink-muted: #5b5d61;                       /* texte secondaire sur papier (5,9:1) */
+  --ds-color-accent-gold: #b9a27a;                     /* doré sourd — accent seulement */
+  --ds-color-action: #d4202f;                          /* rouge — action principale seulement */
+  --ds-color-ivory: #f2f2f0;                           /* texte sur nuit, fonds doux */
   --ds-color-ivory-accent: var(--brand-champagne);     /* accent éditorial du hero */
-  --ds-color-surface: var(--color-background);         /* blanc pur */
-  --ds-color-muted: #666b69;                           /* gris texte accessible */
-  --ds-color-line: #dedede;                            /* filets neutres */
+  --ds-color-surface: var(--color-background);         /* papier #F7F7F6 */
+  --ds-color-muted: #5b5d61;                           /* gris texte accessible */
+  --ds-color-line: #e4e4e2;                            /* filets neutres */
   --ds-color-line-ink: hsl(var(--ds-color-ink-deep-ch) / 0.1); /* filets sur blanc */
   --ds-color-line-night: rgba(255, 255, 255, 0.12);    /* filets sur nuit */
 
@@ -59,21 +70,21 @@
   --ds-color-cinematic-highlight: var(--brand-champagne);
   --ds-color-cinematic-burgundy: var(--brand-deep);
   --ds-color-cinematic-shadow-red: var(--brand-deep);
-  --ds-color-cinematic-panel: #faf9f6;
+  --ds-color-cinematic-panel: #fbfbfa;
   --ds-color-cinematic-panel-border: #0f1314;
-  --ds-color-cinematic-paper: #f5f3ef;
+  --ds-color-cinematic-paper: #f7f7f6;
   --ds-color-cinematic-overlay: #080b0c;
 
   /* Teintes éditoriales conservées à l'identique pendant leur migration. */
-  --ds-color-paper-luxury: #f7f6f3;
-  --ds-color-line-luxury: #deddd9;
-  --ds-color-muted-luxury: #686967;
-  --ds-color-muted-luxury-strong: #5b5d5d;
-  --ds-color-line-luxury-soft: #d9d9d6;
-  --ds-color-surface-luxury-media: #eeedea;
-  --ds-color-line-luxury-media: #ecebe8;
-  --ds-color-line-luxury-field: #d7d7d3;
-  --ds-color-whatsapp-action: #126d32;
+  --ds-color-paper-luxury: #f7f7f6;
+  --ds-color-line-luxury: #e4e4e2;
+  --ds-color-muted-luxury: #5b5d61;
+  --ds-color-muted-luxury-strong: #4e5054;
+  --ds-color-line-luxury-soft: #e4e4e2;
+  --ds-color-surface-luxury-media: #ededeb;
+  --ds-color-line-luxury-media: #e4e4e2;
+  --ds-color-line-luxury-field: #d9d9d6;
+  --ds-color-whatsapp-action: #126d32;                 /* action secondaire WhatsApp */
   --ds-color-campaign-ink-mid: #1a2021;
   --ds-color-campaign-ink-raised: #1b2021;
   --ds-color-campaign-ink-warm: #24191b;
@@ -94,10 +105,10 @@
   --ds-color-campaign-muted-fleet: #575a5b;
   --ds-color-campaign-muted-specs: #626566;
   --ds-color-campaign-route-end: #f07867;
-  --ds-color-surface-warm-luxury-ch: 40 17% 96%;
-  --ds-color-surface-warm-border-luxury-ch: 40 8% 88%;
-  --ds-color-surface-warm-campaign-ch: 36 25% 93%;
-  --ds-color-surface-warm-border-campaign-ch: 33 15% 85%;
+  --ds-color-surface-warm-luxury-ch: var(--paper);
+  --ds-color-surface-warm-border-luxury-ch: var(--hairline);
+  --ds-color-surface-warm-campaign-ch: var(--paper);
+  --ds-color-surface-warm-border-campaign-ch: var(--hairline);
 
   /* ---------- Typographie ---------- */
   --ds-font-latin-sans: "Manrope Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

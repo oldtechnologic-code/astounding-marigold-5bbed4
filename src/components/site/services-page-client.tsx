@@ -1,84 +1,89 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { PageHeader } from "@/components/site/page-header";
-import { SectionHeading } from "@/components/ui/section-heading";
-import { Reveal, stagger } from "@/components/site/reveal";
-import { services, bookingProcess } from "@/lib/content";
+import { PageIntro } from "@/components/site/page-intro";
+import { services } from "@/lib/content";
+import { localizedPath } from "@/lib/i18n-routing";
+import "@/app/pages-2026.css";
 
 export function ServicesPageClient() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
-    <>
-      <PageHeader eyebrow={t.servicesPage.eyebrow} title={t.servicesPage.title} description={t.servicesPage.desc} />
+    <div className="pg">
+      <div className="pg__inner">
+        <PageIntro
+          eyebrow={t.servicesPage.eyebrow}
+          title={t.servicesPage.title}
+          lead={t.servicesPage.desc}
+        />
 
-      {/* Services — liste éditoriale à filets (pas de mosaïque de cartes).
-          Rythme resserré (py-3.5) : la liste se lit d'un bloc. Chaque
-          ligne reçoit la médaille champagne partagée et son rang en or.
-          `section-y--tight` : la respiration AVANT et APRÈS la liste est
-          divisée par deux — la liste commence juste sous le bandeau et
-          se termine juste avant le processus, sans trou de chaque côté. */}
-      <section className="section-y section-y--tight bg-background">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <ul className="border-t border-border">
-            {t.services.items.map((s, idx) => {
-              const Icon = services[idx]?.icon;
+        {/* Les outils du site — une liste à filets, numérotée, sans cartes. */}
+        <section className="pg-sect pg-sect--line">
+          <ul className="pg-list">
+            {t.services.items.map((item, index) => {
+              const Icon = services[index]?.icon;
               return (
-                <li
-                  key={idx}
-                  className="group relative border-b border-border transition-colors duration-300 last:border-b-0 hover:bg-surface-muted/40"
-                >
-                  <Reveal variant="line" delay={stagger(idx)}>
-                    <div className="grid grid-cols-[auto_1fr] items-start gap-x-4 gap-y-2 py-3.5 sm:grid-cols-[auto_1fr_auto] sm:gap-x-5 sm:px-3">
-                      <span className="icon-medal h-10 w-10 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
-                        {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.9} />}
-                      </span>
-                      <div className="min-w-0">
-                        <h3 className="arc-block-title text-[15.5px] text-foreground transition-colors duration-300 group-hover:text-ink sm:text-[16px]">{s.title}</h3>
-                        <p className="mt-1 max-w-xl text-[13px] leading-[1.55] text-foreground-soft">{s.desc}</p>
-                      </div>
-                      <span className="tnum hidden pt-1 text-xs font-medium uppercase tracking-[0.16em] text-ink/70 transition-colors duration-300 group-hover:text-ink sm:block">
-                        {String(idx + 1).padStart(2, "0")} / 06
-                      </span>
-                    </div>
-                  </Reveal>
-                  <span className="rule-brand absolute inset-x-0 bottom-[-1px] h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100" aria-hidden="true" />
+                <li className="pg-list__item" key={item.title}>
+                  <span className="pg-list__num" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="pg-list__title">{item.title}</h2>
+                    <p className="pg-list__desc">{item.desc}</p>
+                  </div>
+                  {Icon ? (
+                    <span className="pg-list__icon" aria-hidden="true">
+                      <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
+                    </span>
+                  ) : null}
                 </li>
               );
             })}
           </ul>
-        </div>
-      </section>
+        </section>
 
-      {/* Process — trois temps. Même registre serré que la liste :
-          les deux blocs de la page se suivent sans bande vide. */}
-      <section className="band-dark section-y section-y--tight text-ivory">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <SectionHeading eyebrow={t.servicesPage.processEyebrow} title={t.servicesPage.processTitle} tone="dark" />
-          <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 md:grid-cols-3">
-            {t.process.steps.map((p, idx) => (
-              <Reveal key={idx} variant="card" delay={stagger(idx)} className="min-w-0">
-                <div className="group relative h-full bg-graphite/95 p-4 transition-colors duration-300 hover:bg-charcoal sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <span className="font-sans text-[13px] font-medium tracking-[0.08em] text-brand-text-on-dark tnum">
-                      {bookingProcess[idx]?.step ?? String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-brand-text-on-dark/65 transition-transform duration-500 ease-out group-hover:scale-150" aria-hidden="true" />
-                  </div>
-                  <h3 className="arc-block-title mt-3 text-white">
-                    {p.title}
-                  </h3>
-                  <p className="mt-1.5 text-[13px] leading-6 text-on-night-soft">{p.desc}</p>
-                  <span
-                    className="rule-brand rule-brand--night absolute inset-x-4 bottom-0 h-px opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Reveal>
-            ))}
+        {/* Parcours en ligne — trois temps sur encre, à plat. */}
+        <section className="pg-sect pg-sect--ink" aria-labelledby="services-process">
+          <div className="pg-sect__head">
+            <p className="pg-eyebrow">{t.servicesPage.processEyebrow}</p>
+            <h2 className="pg-h2" id="services-process">
+              {t.servicesPage.processTitle}
+            </h2>
           </div>
+          <ol className="pg-steps" style={{ borderBlockStartColor: "hsl(var(--on-ink) / 0.16)" }}>
+            {t.process.steps.map((step, index) => (
+              <li
+                className="pg-step"
+                key={step.title}
+                style={{ borderColor: "hsl(var(--on-ink) / 0.16)" }}
+              >
+                <span className="pg-step__num" style={{ color: "hsl(var(--brand-champagne-ch))" }}>
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="pg-step__title" style={{ color: "hsl(var(--on-ink))" }}>
+                  {step.title}
+                </h3>
+                <p className="pg-step__desc" style={{ color: "hsl(var(--on-ink) / 0.72)" }}>
+                  {step.desc}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <div className="pg-cta">
+          <div>
+            <h2 className="pg-cta__title">{t.chrome.agency.title}</h2>
+            <p className="pg-cta__text">{t.chrome.agency.desc}</p>
+          </div>
+          <Link href={localizedPath("/contact", locale)} className="btn-primary">
+            {t.chrome.agency.contactCta}
+            <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+          </Link>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }
