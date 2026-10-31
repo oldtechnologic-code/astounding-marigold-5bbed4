@@ -43,11 +43,12 @@ function smoothScrollTo(id: string, hash = true) {
 }
 
 /**
- * HERO D'ACCUEIL — « L'élégance de choisir. »
+ * HERO D'ACCUEIL — « L'élégance de choisir. » · refonte « Signature rouge »
  *
  * Une seule scène : la BMW rouge au coucher du soleil, plein cadre
- * (100svh), un titre éditorial en deux lignes dont la seconde est dorée,
- * la barre de réservation en verre dépoli et un seul bouton rouge.
+ * (100svh), un titre éditorial en deux lignes dont la seconde porte le
+ * dégradé or → rouge de marque, la barre de réservation en verre dépoli,
+ * une lueur rouge sur la carrosserie et le bouton rouge verni.
  *
  * · Le texte et la barre sont dans le DOM dès le serveur : rien n'est
  *   fabriqué côté client, le premier rendu est complet (SEO, CLS = 0).
