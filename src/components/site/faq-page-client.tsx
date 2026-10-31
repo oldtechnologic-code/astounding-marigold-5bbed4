@@ -3,25 +3,35 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { PageHeader } from "@/components/site/page-header";
+import { PageIntro } from "@/components/site/page-intro";
 import { FaqAccordion } from "@/components/site/faq-accordion";
+import { localizedPath } from "@/lib/i18n-routing";
+import "@/app/pages-2026.css";
 
 export function FaqPageClient() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   return (
-    <>
-      <PageHeader eyebrow={t.faqPage.eyebrow} title={t.faqPage.title} description={t.faqPage.desc} />
-      <section className="section-y bg-background">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <FaqAccordion items={t.faq.items} />
-          <div className="mt-6 text-center">
-            <Link href="/contact" className="link-accent text-sm text-ink">
-              {t.contact.send}
-              <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />
-            </Link>
+    <div className="pg">
+      <div className="pg__inner">
+        <PageIntro eyebrow={t.faqPage.eyebrow} title={t.faqPage.title} lead={t.faqPage.desc} />
+
+        <section className="pg-sect pg-sect--line" aria-label={t.faqPage.title}>
+          <div style={{ maxInlineSize: "52rem" }}>
+            <FaqAccordion items={t.faq.items} />
           </div>
+        </section>
+
+        <div className="pg-cta">
+          <div>
+            <h2 className="pg-cta__title">{t.chrome.agency.title}</h2>
+            <p className="pg-cta__text">{t.chrome.agency.desc}</p>
+          </div>
+          <Link href={localizedPath("/contact", locale)} className="btn-primary">
+            {t.chrome.agency.contactCta}
+            <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
+          </Link>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }
