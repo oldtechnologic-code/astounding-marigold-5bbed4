@@ -75,13 +75,20 @@ const norm = (value: string) => value.trim().toLowerCase();
 
 function matchingBookableVehicles(vehicles: PublicVehicle[], car: CarOfMonth): PublicVehicle[] {
   const { brand, model, year } = car.fleetMatch;
-  return vehicles.filter(
+  const sameModel = vehicles.filter(
     (vehicle) =>
       isVehicleBookable(vehicle.status) &&
       norm(vehicle.brand) === norm(brand) &&
-      norm(vehicle.model) === norm(model) &&
-      (year === undefined || vehicle.year === year),
+      norm(vehicle.model) === norm(model),
   );
+  if (year === undefined) return sameModel;
+  /* L'année est une PRÉFÉRENCE, pas un filtre : le parc change, et une
+     voiture du mois qui disparaît parce que le millésime a bougé serait
+     une section perdue pour rien. Même marque + même modèle = même
+     voiture ; le prix et les caractéristiques restent ceux de la fiche
+     réellement réservable. */
+  const exact = sameModel.filter((vehicle) => vehicle.year === year);
+  return exact.length > 0 ? exact : sameModel;
 }
 
 /** The section is shown only for a matching, currently bookable fleet record. */

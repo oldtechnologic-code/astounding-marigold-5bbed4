@@ -1253,3 +1253,136 @@
 }
 
 /* Les animations n'animent que transform et opacity (aucun coût de layout). */
+
+/* ------------------------------------------------------------
+   9. TÉLÉPHONE ET TABLETTE EN PORTRAIT — LE TEXTE NE MASQUE JAMAIS LA VOITURE
+   ------------------------------------------------------------
+   Constat (390 × 844) : le heroine était une photo plein cadre, cadrée sur
+   la calandre, et le bloc de texte — sur-titre, titre, sous-titre, barre,
+   bouton — venait s'asseoir dessus. Le sur-titre tombait pile sur les
+   optiques et la grille de la BMW, ce qui abîme à la fois la photo et la
+   lecture.
+
+   Composition retenue, portrait ≤ 1023 px :
+     · la photographie occupe une BANDE en haut (52 svh) et garde son
+       cadrage horizontal (la voiture entière, de face) ;
+     · le bloc de texte vit SOUS la photo, sur l'encre pleine — aucun
+       chevauchement, aucun voile supplémentaire à poser ;
+     · la jonction photo → encre est un dégradé court : la route de la
+       photo se fond dans le fond de la page.
+
+   Aucune image n'est retouchée, recadrée ni remplacée : c'est la mise en
+   page qui change. Les règles de bureau (≥ 1024 px) restent intactes.
+   ------------------------------------------------------------ */
+@media (max-width: 1023px) and (orientation: portrait) {
+  .arc-hero {
+    display: flex;
+    flex-direction: column;
+    block-size: auto;
+    min-block-size: 100svh;
+    overflow: clip;
+  }
+
+  /* 1. La photo : une bande, plus un fond plein cadre. */
+  .arc-hero__media {
+    position: relative;
+    inset: auto;
+    order: 0;
+    flex: 0 0 auto;
+    inline-size: 100%;
+    block-size: 52svh;
+    min-block-size: 19rem;
+  }
+
+  .arc-hero__media::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: 2;
+    block-size: 22%;
+    pointer-events: none;
+    background-image: linear-gradient(
+      0deg,
+      var(--arc-hero-ink) 0%,
+      rgb(10 11 13 / 72%) 38%,
+      rgb(10 11 13 / 0%) 100%
+    );
+  }
+
+  /* Cadrage : le cadre ne dépasse plus la bande, `object-fit` fait le
+     reste avec une position qui garde le véhicule entier. */
+  .arc-hero__media .arc-hero__frame {
+    position: absolute;
+    inset: 0;
+    transform: none;
+    transform-origin: 50% 50%;
+  }
+
+  .arc-hero__img {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: 68% 52%;
+  }
+
+  @supports (object-view-box: inset(0)) {
+    .arc-hero__img {
+      inset: 0;
+      top: 0;
+      left: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-view-box: inset(0);
+      object-position: 68% 52%;
+    }
+  }
+
+  /* 2. Voiles : plus utiles ici — la photo ne porte plus de texte. On ne
+     garde qu'une assise très courte sous l'en-tête, pour son contraste. */
+  .arc-hero__scrim {
+    inset: 0 0 auto;
+    block-size: 52svh;
+    min-block-size: 19rem;
+    background-image: linear-gradient(
+      180deg,
+      rgb(10 11 13 / 78%) 0%,
+      rgb(10 11 13 / 34%) 12%,
+      rgb(10 11 13 / 0%) 30%
+    );
+  }
+
+  .arc-hero__vignette,
+  .arc-hero__grain,
+  .arc-hero__hairline {
+    display: none;
+  }
+
+  /* 3. Le contenu : dans le flux, sous la photo, sur l'encre. */
+  .arc-hero__inner {
+    position: relative;
+    order: 1;
+    z-index: 3;
+    flex: 1 1 auto;
+    justify-content: flex-start;
+    block-size: auto;
+    min-block-size: 0;
+    padding-block-start: 1.35rem;
+    padding-block-end: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .arc-hero__copy,
+  .arc-hero__foot {
+    max-inline-size: 100%;
+  }
+
+  /* Sur-titre : plus de filet rouge posé sur les optiques — le filet
+     reste, mais il vit maintenant sur l'encre. */
+  .arc-hero__eyebrow {
+    margin-block-end: 0.75rem;
+  }
+}
