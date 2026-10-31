@@ -369,7 +369,12 @@ export function HomeSteps({
   const t = dictionaries[locale];
 
   return (
-    <section className="hm-steps" aria-labelledby="home-steps-title" data-surface="dark">
+    <section
+      id="reservation"
+      className="hm-steps"
+      aria-labelledby="home-steps-title"
+      data-surface="dark"
+    >
       <div className="hm-steps__inner">
         <div className="hm-head">
           <p className="hm-head__label">{t.chrome.steps.label}</p>

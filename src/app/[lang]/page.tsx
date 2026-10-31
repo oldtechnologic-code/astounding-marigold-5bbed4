@@ -11,11 +11,14 @@ import { HomeCategoriesSection } from "@/components/site/home-narrative-sections
 import {
   HomeAgency,
   HomeReviews,
-  HomeSelection,
   HomeSteps,
   HomeWhySection,
   ToolsRow,
 } from "@/components/site/home/home-sections";
+import { HomeCarOfMonth } from "@/components/site/home/home-car-of-month";
+import { HomeShowcase } from "@/components/site/home/home-showcase";
+import { HomeUsages } from "@/components/site/home/home-usages";
+import { HomeAirport } from "@/components/site/home/home-airport";
 
 // Keep the public fleet fresh without substituting demo data in production.
 export const revalidate = 60;
@@ -29,20 +32,23 @@ function minimumAvailableDailyRate(vehicles: Awaited<ReturnType<typeof getVehicl
 }
 
 /**
- * ACCUEIL — HUIT SECTIONS, UN SEUL OBJECTIF
+ * ACCUEIL — ONZE SECTIONS, UN ORDRE
  * ------------------------------------------------------------
- * 1. Hero plein écran (photo BMW, barre de réservation, un seul CTA rouge)
- * 2. Rangée d'outils : Réserver · WhatsApp · Appeler · Notre agence
- * 3. Catégories photo 2,4:1 (trois visuels client, utilitaire en attente)
- * 4. Sélection éditoriale aux formats alternés
- * 5. Pourquoi nous : une photo, trois faits vérifiables
- * 6. Le parcours de réservation réel, en trois étapes
- * 7. Avis — masqués tant qu'aucun profil vérifié n'est configuré
- * 8. Agence : coordonnées réelles et carte
+ * 1.  Hero plein écran (photo BMW, barre de réservation, un CTA rouge)
+ * 2.  Rangée d'outils : Réserver · WhatsApp · Appeler · Notre agence
+ * 3.  Catégories photo 2,4:1 (trois visuels client, utilitaire typographique)
+ * 4.  Voiture du mois : curseur extérieur / intérieur
+ * 5.  Showroom + Notre sélection : un seul carrousel de la flotte
+ * 6.  Nos véhicules par usage : famille · affaires · plaisir
+ * 7.  Pourquoi nous : une photo, trois faits vérifiables
+ * 8.  Arrivée aéroport : choix de l'aéroport, 4 étapes, message WhatsApp
+ * 9.  Réserver en trois étapes (ancre #reservation)
+ * 10. Avis — masqués tant qu'aucun profil vérifié n'est configuré
+ * 11. Agence : coordonnées réelles et carte
  *
- * Les expériences de service (aéroport, chauffeur, entreprises) ne
- * disparaissent pas : elles vivent sur /services, /aeroport et
- * /location-avec-chauffeur, et sont liées depuis le menu et le pied de page.
+ * Règle tenue ici : aucune section de l'accueil d'origine ne disparaît.
+ * Si les données d'une section sont vides (avis non vérifiés), elle ne
+ * rend rien — et c'est documenté dans docs/refonte/PHASE-ACCUEIL.md.
  */
 export default async function HomePage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
@@ -52,6 +58,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "home:agency")),
   ]);
   const startingPrice = minimumAvailableDailyRate(vehicles);
+  const now = new Date().toISOString();
 
   return (
     <>
@@ -69,23 +76,40 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* 3 · Catégories */}
       <HomeCategoriesSection vehicles={vehicles} locale={locale} />
 
-      {/* 4 · Sélection */}
-      <HomeSelection vehicles={vehicles} locale={locale} />
+      {/* 4 · Voiture du mois */}
+      <HomeCarOfMonth vehicles={vehicles} phone={agency?.phone} updatedAt={now} />
 
-      {/* 5 · Pourquoi nous */}
+      {/* 5 · Showroom + sélection */}
+      <HomeShowcase vehicles={vehicles} />
+
+      {/* 6 · Par usage */}
+      <HomeUsages vehicles={vehicles} locale={locale} />
+
+      {/* 7 · Pourquoi nous */}
       <HomeWhySection locale={locale} />
 
-      {/* 6 · Réserver */}
+      {/* 8 · Arrivée aéroport */}
+      <HomeAirport
+        phone={agency?.phone}
+        whatsappNumber={process.env.NEXT_PUBLIC_WHATSAPP}
+        vehicles={vehicles.map((vehicle) => ({
+          id: vehicle.id,
+          brand: vehicle.brand,
+          model: vehicle.model,
+        }))}
+      />
+
+      {/* 9 · Réserver */}
       <HomeSteps locale={locale} startingPrice={startingPrice} />
 
-      {/* 7 · Avis (masqués sans profil vérifié) */}
+      {/* 10 · Avis (masqués sans profil vérifié) */}
       <HomeReviews locale={locale} />
 
-      {/* 8 · Agence */}
+      {/* 11 · Agence */}
       <HomeAgency agency={agency} locale={locale} />
 
       {/* Raccourci mobile : réservation + tarif réel, ou rien. */}
-      <MobileBookingBar phone={agency.phone} startingPrice={startingPrice} />
+      <MobileBookingBar phone={agency?.phone} startingPrice={startingPrice} />
     </>
   );
 }
