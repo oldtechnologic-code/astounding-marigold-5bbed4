@@ -29,7 +29,6 @@ import type {
   Agency,
   VehicleCategory,
   PublicVehicle,
-  VehiclePhoto,
   PublicClient,
   PublicReservation,
   BookingInput,
@@ -105,11 +104,6 @@ interface VehicleRow {
    */
   hasImage: boolean;
   description: string | null;
-  /**
-   * Liste de photos (1 à N) si la base en fournit une. Colonne additive :
-   * absente, la fiche reste sur `imageUrl` (comportement historique).
-   */
-  photos?: unknown;
   categoryId: string;
   cat_id: string;
   cat_name: string;
@@ -187,38 +181,6 @@ async function hydrateVehicleImageDimensions(rows: VehicleRow[]): Promise<void> 
   }
 }
 
-/**
- * La colonne `photos` peut arriver en jsonb déjà désérialisé (driver pg)
- * ou en texte (selon le client SQL). On accepte les deux, et on ignore
- * silencieusement tout ce qui n'est pas une liste d'URL exploitables.
- */
-function parsePhotoList(raw: unknown): VehiclePhoto[] | undefined {
-  if (raw == null) return undefined;
-  let value: unknown = raw;
-  if (typeof value === "string") {
-    try {
-      value = JSON.parse(value);
-    } catch {
-      return undefined;
-    }
-  }
-  if (!Array.isArray(value)) return undefined;
-  const out: VehiclePhoto[] = [];
-  for (const entry of value) {
-    if (!entry || typeof entry !== "object") continue;
-    const item = entry as Record<string, unknown>;
-    const url = typeof item.url === "string" ? item.url.trim() : "";
-    if (!url) continue;
-    out.push({
-      url,
-      alt: typeof item.alt === "string" ? item.alt : null,
-      width: typeof item.width === "number" ? item.width : null,
-      height: typeof item.height === "number" ? item.height : null,
-    });
-  }
-  return out.length > 0 ? out : undefined;
-}
-
 function rowToVehicle(r: VehicleRow): PublicVehicle {
   // `imageUrl` n'est PLUS lu depuis la base : la colonne contient une data
   // URL base64 d'environ 557 Ko par véhicule, et la moindre liste la
@@ -267,7 +229,6 @@ function rowToVehicle(r: VehicleRow): PublicVehicle {
     mileage: r.mileage,
     status: r.status,
     imageUrl,
-    photos: parsePhotoList(r.photos),
     imageWidth: dims?.width ?? null,
     imageHeight: dims?.height ?? null,
     description,
@@ -276,31 +237,6 @@ function rowToVehicle(r: VehicleRow): PublicVehicle {
 }
 
 // --- Détection de la colonne `description` (additive) : si absente, générée ---
-/**
- * PHOTOS 1..N — colonne additive détectée, jamais supposée.
- *
- * `Vehicle.photos` (jsonb) porte la liste ordonnée des photos quand
- * l'agence en dépose plusieurs : `[{ "url": "…", "alt": "…" }]`.
- * Tant que la colonne n'existe pas (base actuelle), la sélection renvoie
- * `NULL` et le site retombe sur `imageUrl` — aucune migration n'est donc
- * nécessaire pour déployer ce code, et en ajouter une ne demandera aucun
- * changement supplémentaire ici.
- */
-let photosColCache: boolean | undefined;
-async function photosColumnExists(): Promise<boolean> {
-  if (photosColCache === undefined) {
-    try {
-      const r = await qOne<any>(
-        `SELECT 1 AS ok FROM information_schema.columns WHERE table_name='Vehicle' AND column_name='photos' LIMIT 1`
-      );
-      photosColCache = !!r;
-    } catch {
-      photosColCache = false;
-    }
-  }
-  return photosColCache;
-}
-
 let descColCache: boolean | undefined;
 async function descriptionColumnExists(): Promise<boolean> {
   if (descColCache === undefined) {
@@ -317,14 +253,11 @@ async function descriptionColumnExists(): Promise<boolean> {
 }
 
 async function vehicleSelect(): Promise<string> {
-  const [hasDesc, hasPhotos] = await Promise.all([descriptionColumnExists(), photosColumnExists()]);
+  const hasDesc = await descriptionColumnExists();
   const desc = hasDesc ? `v."description" AS description,` : `NULL::text AS description,`;
-  // Aucune lecture de blob : la liste ne contient que des URL (et un alt).
-  const photos = hasPhotos ? `v."photos" AS photos,` : `NULL::jsonb AS photos,`;
   return `
   SELECT v.id, v.plate, v.brand, v.model, v."year", v.color,
          ${desc}
-         ${photos}
          v."fuelType", v."transmission", v.seats, v.doors, v.mileage,
          v.status,
          /* PHOTO — aucune lecture du blob, jamais.
