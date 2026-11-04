@@ -336,7 +336,7 @@ export function AirportCarousel({
         }}
       >
         {/* 4 étapes × 2 aéroports empilés dans le DOM (alternance A, B, A, B) : zéro requête réseau au changement */}
-        <div className="airport-card__visual pointer-events-none absolute inset-0 z-0">
+        <div className="pointer-events-none absolute inset-0 z-0">
           {airports.map((airportOption) =>
             steps.map((_, stepIndex) => {
               const id = slideId(airportOption.key, stepIndex);

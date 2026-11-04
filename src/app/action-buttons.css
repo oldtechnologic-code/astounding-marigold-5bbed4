@@ -1,0 +1,148 @@
+/* ============================================================
+   BOUTONS D'ACTION PLEINE LARGEUR — accueil
+   ------------------------------------------------------------
+   Deux CTA seulement, harmonisés (aucun autre bouton du site) :
+
+     · « Organiser mon arrivée »  → `.airport-home__button`
+       (section aéroport, variante primaire OR) ;
+     · « Découvrir nos véhicules » → `.fleet-all-pill`
+       (sous le carrousel, pilule ENCRE).
+
+   Rien d'autre ne bouge : les textes, les liens, le rayon pilule
+   (999 px), les couleurs (or / encre) et la barre flottante du bas
+   restent intacts. Une seule animation : la flèche avance de 4 px
+   au survol.
+
+   GÉOMÉTRIE
+     · mobile  (< 768 px) : largeur de la grille, 56 px de haut,
+       libellé à gauche (padding 24 px), flèche à droite ;
+     · desktop (≥ 768 px) : largeur auto, libellé et flèche côte à
+       côte, centrés — la disposition d'origine.
+
+   Feuille chargée EN DERNIER (layout.tsx) : elle peut donc
+   surcharger virtuo.css, qui fige la pilule à 48 px.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1 · LIBELLÉ — Inter 500, 15 px, interlettre 0,02em, casse normale.
+   Les deux CTA partagent exactement la même écriture.
+   ------------------------------------------------------------------ */
+.airport-home .airport-home__button,
+.fleet-all-pill {
+  font-family: var(--font-sans, inherit);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+/* ------------------------------------------------------------------
+   2 · FLÈCHE — seule pièce animée (translation de 4 px au survol).
+   La transition porte uniquement sur `transform`.
+   ------------------------------------------------------------------ */
+.airport-home__button-arrow,
+.fleet-all-pill__arrow {
+  flex: none;
+  transition: transform 150ms ease;
+}
+
+/* ------------------------------------------------------------------
+   3 · MOBILE (< 768 px) — pleine largeur, 56 px, libellé à gauche,
+   flèche à droite. `space-between` suffit : le texte est le premier
+   élément, la flèche le dernier, dans les deux sens d'écriture.
+   ------------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+  .airport-home__inner .airport-home__action .airport-home__button,
+  .fleet-all-pill {
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: 56px !important;
+    min-block-size: 56px !important;
+    margin-inline: 0;
+    padding-block: 0;
+    padding-inline: 24px;
+    justify-content: space-between;
+    text-align: start;
+    gap: 16px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   4 · DESKTOP (≥ 768 px) — largeur auto, texte + flèche côte à côte,
+   centrés comme auparavant. La hauteur d'origine de chaque bouton est
+   rendue telle quelle (52 px pour l'or, 48 px pour la pilule encre).
+   ------------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .airport-home__inner .airport-home__action .airport-home__button {
+    inline-size: auto;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    padding-inline: 24px;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+  /* La pilule encre est un enfant de bloc : `display: flex` +
+     `fit-content` la ramène à la largeur de son contenu, et les marges
+     automatiques la centrent dans la colonne. */
+  .fleet-all-pill {
+    display: flex;
+    inline-size: fit-content;
+    max-inline-size: 100%;
+    margin-inline: auto;
+    padding-inline: 20px;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .fleet-section__all-cta {
+    inline-size: fit-content;
+    margin-inline: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   5 · SURVOL — la flèche avance de 4 px (et seulement elle).
+   En RTL, le miroir (`.rtl-flip`) est conservé dans la même
+   transformation, sinon la flèche repartirait dans le mauvais sens.
+   ------------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  .airport-home__button:hover .airport-home__button-arrow,
+  .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: translateX(4px);
+  }
+  [dir="rtl"] .airport-home__button:hover .airport-home__button-arrow,
+  [dir="rtl"] .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: scaleX(-1) translateX(4px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   6 · FOCUS-VISIBLE — anneau encre de 2 px, décalé de 2 px.
+   Visible sur le fond blanc de l'accueil, quel que soit le bouton.
+   ------------------------------------------------------------------ */
+.airport-home__button:focus-visible,
+.fleet-all-pill:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* Mouvement réduit : la flèche reste immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .airport-home__button-arrow,
+  .fleet-all-pill__arrow {
+    transition: none !important;
+  }
+  .airport-home__button:hover .airport-home__button-arrow,
+  .fleet-all-pill:hover .fleet-all-pill__arrow,
+  [dir="rtl"] .airport-home__button:hover .airport-home__button-arrow,
+  [dir="rtl"] .fleet-all-pill:hover .fleet-all-pill__arrow {
+    transform: none;
+  }
+  [dir="rtl"] .airport-home__button-arrow,
+  [dir="rtl"] .fleet-all-pill__arrow {
+    transform: scaleX(-1);
+  }
+}

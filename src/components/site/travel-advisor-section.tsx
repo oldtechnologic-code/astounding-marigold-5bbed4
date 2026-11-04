@@ -10,10 +10,20 @@ import { formatMAD } from "@/lib/format";
 import { localizedPath } from "@/lib/i18n-routing";
 import { dictionaries, type Locale } from "@/lib/messages";
 import type { PublicVehicle } from "@/lib/types";
-import { isVehicleBookable } from "@/lib/vehicle-status";
 import { cn, vehicleSlug } from "@/lib/utils";
 
 type IntentId = AdvisorAccordionItem["id"];
+
+const MARQUEE_BRANDS = [
+  "Peugeot",
+  "Volkswagen",
+  "BMW",
+  "Hyundai",
+  "Kia",
+  "Mercedes-Benz",
+  "Opel",
+  "SEAT",
+] as const;
 
 function normalizeCategory(name: string): string {
   return name
@@ -58,7 +68,8 @@ function pickRecommendedVehicles(
   locale: Locale,
 ): Record<IntentId, AdvisorRecommendedVehicle | null> {
   const t = dictionaries[locale];
-  const pool = vehicles.filter((vehicle) => isVehicleBookable(vehicle.status));
+  const available = vehicles.filter((v) => v.status === "available");
+  const pool = available.length > 0 ? available : vehicles;
   const usedIds = new Set<string>();
   const intentOrder: IntentId[] = ["arrival", "discover", "escapade", "roadtrip"];
   const result = {} as Record<IntentId, AdvisorRecommendedVehicle | null>;
@@ -108,7 +119,6 @@ export function TravelAdvisorSection({
   vehicles?: PublicVehicle[];
 }) {
   const t = dictionaries[locale];
-  if (!vehicles.some((vehicle) => isVehicleBookable(vehicle.status))) return null;
   const recommended = pickRecommendedVehicles(vehicles, locale);
   const [titleLine1, ...restTitleLines] = t.travelAdvisor.titleMain
     .split(/(?<=\.)\s+/)
@@ -122,8 +132,6 @@ export function TravelAdvisorSection({
     criteria: row.criteria,
     vehicle: recommended[row.id],
   }));
-  const fleetBrands = [...new Set(vehicles.map((vehicle) => vehicle.brand.trim()).filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, locale, { sensitivity: "base" }));
 
   return (
     <section
@@ -171,55 +179,57 @@ export function TravelAdvisorSection({
           </Link>
         </div>
 
-        {/* Brand names are sourced from the same live fleet as the recommendations. */}
-        {fleetBrands.length > 0 ? (
-          <div className="mt-8 border-t border-ink/10 pt-5 text-start motion-safe:transition-[opacity,transform] motion-safe:delay-200 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-            <div className="voyage-marquee overflow-hidden">
-              <div className="voyage-marquee__track flex w-max motion-safe:animate-marquee motion-reduce:w-full">
-                {[0, 1].map((copy) => (
-                  <ul
-                    key={copy}
-                    aria-label={copy === 0 ? t.atouts.brands.label : undefined}
-                    aria-hidden={copy === 1 ? "true" : undefined}
-                    className={cn(
-                      "m-0 flex list-none items-center gap-x-4 gap-y-2.5 p-0 motion-safe:pe-4",
-                      copy === 0 ? "motion-reduce:flex-wrap" : "motion-reduce:hidden",
-                    )}
-                  >
-                    {fleetBrands.map((brand, index) => {
-                      const resolved = getBrandEmblem(brand);
-                      const Emblem = resolved?.Emblem;
-                      const label = resolved?.label ?? brand;
-                      const isLast = index === fleetBrands.length - 1;
+        {/* 5. Bandeau marques défilant continu (CSS pur) + mention courte */}
+        <div className="mt-8 border-t border-ink/10 pt-5 text-start motion-safe:transition-[opacity,transform] motion-safe:delay-200 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
+          <div className="voyage-marquee overflow-hidden">
+            <div className="voyage-marquee__track flex w-max motion-safe:animate-marquee motion-reduce:w-full">
+              {[0, 1].map((copy) => (
+                <ul
+                  key={copy}
+                  aria-label={copy === 0 ? t.atouts.brands.label : undefined}
+                  aria-hidden={copy === 1 ? "true" : undefined}
+                  className={cn(
+                    "m-0 flex list-none items-center gap-x-4 gap-y-2.5 p-0 motion-safe:pe-4",
+                    copy === 0 ? "motion-reduce:flex-wrap" : "motion-reduce:hidden",
+                  )}
+                >
+                  {MARQUEE_BRANDS.map((brand, index) => {
+                    const resolved = getBrandEmblem(brand);
+                    const Emblem = resolved?.Emblem;
+                    const label = resolved?.label ?? brand;
+                    const isLast = index === MARQUEE_BRANDS.length - 1;
 
-                      return (
-                        <li
-                          key={`${copy}-${brand}`}
-                          className="inline-flex shrink-0 items-center gap-x-4"
-                        >
-                          <span className="inline-flex items-center gap-2 whitespace-nowrap">
-                            {Emblem ? (
-                              <Emblem className="size-[1.125rem] shrink-0 text-ink/70" />
-                            ) : null}
-                            <span className="font-heading text-base font-medium leading-none text-ink">
-                              {label}
-                            </span>
+                    return (
+                      <li
+                        key={`${copy}-${brand}`}
+                        className="inline-flex shrink-0 items-center gap-x-4"
+                      >
+                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                          {Emblem ? (
+                            <Emblem className="size-[1.125rem] shrink-0 text-ink/70" />
+                          ) : null}
+                          <span className="font-heading text-base font-medium leading-none text-ink">
+                            {label}
                           </span>
-                          {isLast ? null : (
-                            <span className="size-1.5 shrink-0 rounded-full bg-brand-red" aria-hidden="true" />
+                        </span>
+                        <span
+                          className={cn(
+                            "size-1.5 shrink-0 rounded-full bg-brand-red",
+                            isLast && "motion-reduce:hidden",
                           )}
-                        </li>
-                      );
-                    })}
-                  </ul>
-                ))}
-              </div>
+                          aria-hidden="true"
+                        />
+                      </li>
+                    );
+                  })}
+                </ul>
+              ))}
             </div>
-            <p className="mt-2 truncate whitespace-nowrap text-[0.6875rem] leading-tight text-muted-on-light">
-              {t.travelAdvisor.brandsShortNote}
-            </p>
           </div>
-        ) : null}
+          <p className="mt-2 truncate whitespace-nowrap text-[0.6875rem] leading-tight text-muted-on-light">
+            {t.travelAdvisor.brandsShortNote}
+          </p>
+        </div>
       </div>
     </section>
   );

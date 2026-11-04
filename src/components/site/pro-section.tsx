@@ -2,36 +2,34 @@ import Image from "next/image";
 import { ProQuoteClient } from "@/components/site/pro-quote-client";
 import { ProReveal } from "@/components/site/pro-reveal";
 import { dictionaries, type Locale } from "@/lib/messages";
-import type { Agency } from "@/lib/types";
-import { configuredWhatsAppDigits } from "@/lib/contact-links";
+import type { Agency, PublicVehicle } from "@/lib/types";
 
-/**
- * Business enquiry section. Keeps the existing email/WhatsApp quote flow,
- * while omitting unsupported social-proof, response-time and tax-deduction claims.
- */
 export function ProSection({
   locale = "fr",
+  vehicles = [],
   agency,
 }: {
   locale?: Locale;
+  vehicles?: PublicVehicle[];
   agency?: Agency | null;
 }) {
   const t = dictionaries[locale];
+  const fleetCount = vehicles.length > 0 ? String(vehicles.length) : "11";
   const rawPhone =
-    agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || process.env.NEXT_PUBLIC_WHATSAPP?.trim() || "";
-  const waDigits = configuredWhatsAppDigits(rawPhone);
-  const waHref = waDigits
-    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t.pro.form.whatsappMsg)}`
-    : undefined;
+    agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
+  const waHref = `https://wa.me/${rawPhone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+    t.pro.form.whatsappMsg,
+  )}`;
 
   return (
     <section
       id="pro"
       aria-labelledby="pro-title"
       data-surface="warm"
-      className="scroll-mt-[calc(var(--header-h)+1rem)] bg-surface-warm pb-[calc(5rem+env(safe-area-inset-bottom))] text-ink sm:pb-20"
+      className="scroll-mt-[calc(var(--header-h)+1rem)] bg-surface-warm pb-[calc(6rem+env(safe-area-inset-bottom))] text-ink sm:pb-20"
     >
-      <div className="relative isolate min-h-[14rem] overflow-hidden bg-ink text-white sm:min-h-[17rem]">
+      {/* 1. Hero compact sombre avec sa photo et un simple petit filet rouge */}
+      <div className="relative isolate overflow-hidden bg-ink text-white">
         <Image
           src="/images/espace-pro-interieur.jpg"
           alt={t.pro.photoAlt}
@@ -45,7 +43,7 @@ export function ProSection({
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/55 to-black/30"
         />
-        <ProReveal className="relative mx-auto flex min-h-[14rem] max-w-6xl flex-col justify-end px-4 py-7 sm:min-h-[17rem] sm:px-6 sm:py-10 lg:px-8">
+        <ProReveal className="relative mx-auto max-w-2xl px-4 py-7 text-start sm:px-6 sm:py-10">
           <div className="flex items-center gap-2.5">
             <span className="h-0.5 w-5 shrink-0 bg-brand-red" aria-hidden="true" />
             <p className="text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white/85 rtl:normal-case rtl:tracking-normal">
@@ -54,18 +52,56 @@ export function ProSection({
           </div>
           <h2
             id="pro-title"
-            className="mt-2 max-w-3xl font-heading text-[clamp(1.875rem,8vw,3.25rem)] font-semibold leading-[1.04] text-balance text-white"
+            className="mt-2 font-heading text-[clamp(1.875rem,8vw,2.625rem)] font-semibold leading-[1.04] text-balance text-white"
           >
             {t.pro.titlePre} {t.pro.titleAccent} {t.pro.titlePost}
           </h2>
-          <p className="mt-2 max-w-[48ch] text-sm leading-relaxed text-white/80 sm:text-base">
+          <p className="mt-1.5 max-w-[38ch] text-sm leading-snug text-white/80">
             {t.pro.lede}
           </p>
         </ProReveal>
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 sm:pt-9 lg:px-8">
-        <ProReveal delayMs={60} className="max-w-2xl">
+      {/* Corps sur surface claire (même registre que « Bientôt de retour ») */}
+      <div className="mx-auto max-w-2xl px-4 pt-6 sm:px-6 sm:pt-9">
+        {/* 2. Chiffre héros en noir + ligne secondaire discrète */}
+        <ProReveal delayMs={40} className="text-start">
+          <p className="font-heading text-[clamp(2.25rem,10vw,3.125rem)] font-semibold leading-[1.02] text-ink">
+            {t.pro.heroFigure.value}
+          </p>
+          <p className="mt-1 text-sm font-medium leading-snug text-ink">
+            {t.pro.heroFigure.sub}
+          </p>
+          <p className="mt-1 text-xs leading-relaxed text-muted-on-light">
+            {t.pro.heroFigure.metaResponse} ·{" "}
+            {t.pro.heroFigure.metaFleet.replace("{count}", fleetCount)}
+          </p>
+        </ProReveal>
+
+        {/* 3. Liste de 4 lignes séparées par des filets fins gris + point rouge 6 px */}
+        <ProReveal delayMs={80} className="mt-5">
+          <ul className="divide-y divide-ink/10 border-y border-ink/10">
+            {t.pro.roadmap.map((item) => (
+              <li key={item.title} className="flex items-baseline gap-3 py-3 text-start">
+                <span
+                  className="size-1.5 shrink-0 -translate-y-0.5 rounded-full bg-brand-red"
+                  aria-hidden="true"
+                />
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-heading text-[1.125rem] font-medium leading-[1.12] text-ink sm:text-xl">
+                    {item.title}
+                  </h3>
+                  <p className="mt-0.5 text-[0.8125rem] leading-snug text-muted-on-light">
+                    {item.desc}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </ProReveal>
+
+        {/* 4. Devis direct sans carte */}
+        <ProReveal delayMs={120} className="mt-6">
           <ProQuoteClient waHref={waHref} />
         </ProReveal>
       </div>

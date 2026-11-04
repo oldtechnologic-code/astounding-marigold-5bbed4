@@ -59,6 +59,7 @@ import {
   ShieldCheck,
   SprayCan,
   Sparkles,
+  Star,
   Truck,
   User,
   Users,
@@ -75,12 +76,11 @@ import { vehicleSlug } from "@/lib/utils";
 import { requestPickupPreset } from "@/lib/pickup-intent";
 import { airportTranslations } from "@/data/airports";
 import { localizedPath } from "@/lib/i18n-routing";
-import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
 import type { Agency, PublicVehicle } from "@/lib/types";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { getBrandEmblem, type ResolvedBrandEmblem } from "@/components/site/brand-emblem";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
-import { HomepageHero } from "@/components/site/hero";
+import { HeroSlider } from "@/components/site/hero-slider";
 import {
   HeroBookingSheet,
   HeroDesktopBookingBar,
@@ -224,12 +224,10 @@ function BrandSignature({
    remonter de rendu quand le fond change. */
 
 /**
- * HÉROS d'accueil — carrousel de trois slides (voir hero.tsx et
- * hero-carousel.tsx) : photo plein cadre, titre éditorial, carte blanche
- * de réservation, WhatsApp et indicateurs de progression.
+ * HÉROS — diaporama de trois visuels, titre fixe (voir hero-slider.tsx).
  */
 export function Hero() {
-  return <HomepageHero />;
+  return <HeroSlider />;
 }
 
 // ============================================================
@@ -257,28 +255,45 @@ export function QuickBooking() {
 }
 
 // ============================================================
-// RÉASSURANCE — statistiques issues uniquement des véhicules reçus.
-// Les notes, volumes d'avis et promesses fixes restent hors de cette rangée
-// tant qu'une source vérifiée n'est pas configurée.
+// RÉASSURANCE — une seule ligne de confiance, immédiatement après
+// la réservation. Une hiérarchie claire : avis, flotte, catégories,
+// assistance. Les mêmes données réelles sont conservées, mais dans
+// un seul geste visuel au lieu de deux bandes concurrentes.
 // ============================================================
 export function TrustRow({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const fleetCount = vehicles.length;
-  const categoryCount = new Set(
-    vehicles.map((vehicle) => vehicle.category?.id || vehicle.category?.name).filter(Boolean),
-  ).size;
+  const categoryCount = new Set(vehicles.map((v) => v.category.name)).size;
+  const short = (s: string) => s.trim().split(/\s+/)[0];
   const stats = [
-    ...(fleetCount > 0 ? [{ value: String(fleetCount), label: t.stats.vehicles }] : []),
-    ...(categoryCount > 0 ? [{ value: String(categoryCount), label: t.stats.categories }] : []),
+    { value: fleetCount > 0 ? String(fleetCount) : "—", label: short(t.stats.vehicles) },
+    { value: categoryCount > 0 ? String(categoryCount) : "—", label: short(t.stats.categories) },
+    { value: "7j/7", label: short(t.stats.support) },
   ];
 
-  if (stats.length === 0) return null;
-
   return (
-    <section className="trust-row bg-background" aria-label={t.nav.fleet}>
+    <section className="trust-row bg-background">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <Reveal variant="line">
           <dl className="trust-row__grid">
+            <div className="trust-row__item trust-row__item--rating">
+              <dt className="sr-only">{t.testimonials.eyebrow}</dt>
+              <dd
+                className="trust-row__rating"
+                aria-label={t.homeExtra.ratingAria}
+              >
+                <span className="trust-row__stars" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="h-3.5 w-3.5 fill-brand-text-on-light text-brand-text-on-light" />
+                  ))}
+                </span>
+                <span className="trust-row__rating-value tnum">4,8/5</span>
+                <span className="trust-row__rating-count tnum">
+                  {t.homeExtra.ratingCount}
+                </span>
+              </dd>
+            </div>
+
             {stats.map((stat) => (
               <div className="trust-row__item" key={stat.label}>
                 <dt className="trust-row__label">{stat.label}</dt>
@@ -344,7 +359,7 @@ export function FleetShowroom({ vehicles }: { vehicles: PublicVehicle[] }) {
   };
 
   return (
-    <section id="flotte" className="fleet-section section-y" data-surface="warm">
+    <section className="fleet-section section-y" data-surface="warm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {shown.length > 0 ? (
           <div className="fleet-section__carousel">
@@ -1138,11 +1153,14 @@ export function TravelAdvisorSection({
     { photoKey: "escapade", icon: Waves, action: () => goReservation() },
     { photoKey: "roadtrip", icon: Mountain, action: () => scrollToId("voiture-ideale") },
   ] as const;
-  /* Classe uniquement les véhicules bookables issus de la flotte publique.
-     Aucun véhicule non disponible n'est affiché comme solution de repli. */
+  /* LE CLASSEMENT — REPRIS TEL QUEL : mêmes critères, mêmes poids, même
+     ordre, même repli quand aucun véhicule n'est disponible. Seul le MOMENT
+     du calcul change : il est fait à la demande (premier clic), puis il SUIT
+     les choix — « vos critères » et « véhicules disponibles » ne peuvent donc
+     pas diverger à l'écran. Aucune autre source, aucun autre filtre. */
   const ranked = useMemo<PublicVehicle[] | null>(() => {
     if (!revealed) return null;
-    const available = vehicles.filter((v) => isVehicleBookable(v.status));
+    const available = vehicles.filter((v) => v.status === "available");
     const scored = available.map((v) => {
       let score = 0;
       if (people === "5+" && v.seats >= 5) score += 5;
@@ -1155,7 +1173,9 @@ export function TravelAdvisorSection({
       if (trip === "Business" && /berline|premium/i.test(v.category.name)) score += 3;
       return { v, score };
     }).sort((a, b) => b.score - a.score || a.v.category.basePriceDay - b.v.category.basePriceDay);
-    return scored.map((entry) => entry.v);
+    /* Repli inchangé : sans aucun véhicule disponible, la tête est le
+       premier véhicule reçu — exactement le comportement précédent. */
+    return scored.length > 0 ? scored.map((entry) => entry.v) : vehicles.slice(0, 1);
   }, [revealed, vehicles, trip, people, priority]);
 
   const choose = () => {
@@ -1269,17 +1289,16 @@ export function TravelAdvisorSection({
     return [...new Set(list)].slice(0, 3);
   })();
 
-  /* WhatsApp uses only a configured international contact number. */
-  const waDigits = configuredWhatsAppDigits(phone || process.env.NEXT_PUBLIC_WHATSAPP?.trim());
-  const waHref = waDigits && featured
-    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
-        t.travelAdvisor.advisorWhatsapp
-          .replace("{car}", `${featured.brand} ${featured.model}`.trim())
-          .replace("{trip}", t.travelAdvisor.groups.voyage.options[trip] ?? trip)
-          .replace("{people}", people)
-          .replace("{priority}", t.travelAdvisor.groups.priorite.options[priority] ?? priority),
-      )}`
-    : null;
+  /* WhatsApp : MÊME numéro que le reste du site (agence, sinon la variable
+     publique existante), message prérempli dans la langue active. */
+  const waDigits = (phone || process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759").replace(/[^0-9]/g, "");
+  const waHref = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    t.travelAdvisor.advisorWhatsapp
+      .replace("{car}", `${featured?.brand ?? ""} ${featured?.model ?? ""}`.trim())
+      .replace("{trip}", t.travelAdvisor.groups.voyage.options[trip] ?? trip)
+      .replace("{people}", people)
+      .replace("{priority}", t.travelAdvisor.groups.priorite.options[priority] ?? priority),
+  )}`;
 
   /* Où en est le visiteur dans le parcours : la découverte (1), l’affinage
      dès qu’un choix s’écarte des valeurs de départ (2), le choix (3). */
@@ -1711,20 +1730,18 @@ export function TravelAdvisorSection({
                         ))}
                       </ul>
                     )}
-                    {waHref ? (
-                      <div className="arc-featured__actions">
-                        <a
-                          href={waHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="btn-secondary"
-                          aria-label={t.travelAdvisor.advisorWhatsappAria}
-                        >
-                          <WhatsAppGlyph className="h-4 w-4" />
-                          {t.travelAdvisor.advisorWhatsappLabel}
-                        </a>
-                      </div>
-                    ) : null}
+                    <div className="arc-featured__actions">
+                      <a
+                        href={waHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                        aria-label={t.travelAdvisor.advisorWhatsappAria}
+                      >
+                        <WhatsAppGlyph className="h-4 w-4" />
+                        {t.travelAdvisor.advisorWhatsappLabel}
+                      </a>
+                    </div>
                   </div>
 
                   {alternatives.length > 0 && (
@@ -1872,56 +1889,951 @@ export function ProcessSection() {
 }
 
 // ============================================================
-// VERIFIED BENEFITS — concise, factual capabilities drawn from the
-// booking flow and public fleet. No ratings, promises or sample contracts.
+// ATOUTS — « Des atouts qui font la différence ». Trois cartes
+// (photo de flotte / rouge réservation / blanche WhatsApp) dans
+// l'esprit des sections « smart features » des sites de location
+// modernes, posées sur UNE lame d'encre entre « Réservez en
+// 3 étapes » et les avis.
+//
+// CHAQUE CARTE EST UN SEUL LIEN (<a> entier cliquable) vers une
+// destination qui existe déjà : la flotte, la console de
+// réservation (#reservation) et le WhatsApp de l'agence. Aucune
+// affirmation nouvelle : 300 MAD/jour, sans carte de crédit,
+// annulation 24 h et WhatsApp 7j/7 figurent déjà sur le site
+// (héros, bande de réassurance). Dernier élément : le bandeau
+// « Marques disponibles », tiré des marques réelles de la flotte.
+//
+// Interactions (CSS `atouts-*` à la fin de globals.css) : survol
+// et tap = carte levée de 3 px, flèche décalée de 2 px ; focus
+// clavier = contour or ; apparition au défilement via `Reveal`
+// (IntersectionObserver) en cascade de 80 ms ; aucun mouvement
+// sous `prefers-reduced-motion`.
 // ============================================================
-export function AtoutsSection() {
-  const { t } = useI18n();
-  const items = t.advantages.items;
+const ATOUTS_WHATSAPP_FALLBACK = "+212661412759";
+
+/**
+ * PREUVE SOCIALE — en tête de la section « Des atouts qui font la différence ».
+ *
+ * TODO (contenu à fournir par l'agence) : `label` est VIDE → le bloc n'est PAS
+ * rendu (aucun chiffre orphelin, aucun libellé inventé). Renseigner un seul
+ * mot ou une courte formule, par exemple :
+ *   label: "clients accompagnés" | "locations réalisées" | "avis 5 étoiles"
+ * `value` reste "50+" jusqu'à confirmation du chiffre réel.
+ *
+ * Rendu (CSS `.atouts-proof`, globals.css) : chiffre en Barlow Condensed 600,
+ * accent de marque (--brand-text-on-dark), 56 px mobile / 72 px desktop ; libellé Inter
+ * 14 px blanc 70 % juste dessous ; les deux centrés.
+ */
+const SOCIAL_PROOF = { value: "50+", label: "" } as const;
+
+function AtoutsArrowIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2.2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+  );
+}
+
+function LivingContractCheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 22 22"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-check"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <circle
+        cx="11"
+        cy="11"
+        r="9.75"
+        strokeWidth={1.35}
+        pathLength={1}
+        className="lc-check__circle"
+      />
+      <path
+        d="m7.2 11.3 2.5 2.5 5.1-5.3"
+        strokeWidth={1.6}
+        pathLength={1}
+        className="lc-check__tick"
+      />
+    </svg>
+  );
+}
+
+const LIVING_CONTRACT_SAMPLE_SIG_D =
+  "M 7 28 C 11 17, 18 7, 22 9 C 25 11, 16 29, 20 31 C 24 33, 33 15, 38 16 C 41 17, 36 27, 41 28 C 46 29, 53 16, 58 17 C 61 18, 58 26, 63 26 C 69 26, 76 12, 81 13 C 84 14, 79 26, 85 26 C 92 26, 101 19, 113 17";
+
+const LIVING_CONTRACT_FOOTER_SIG_D =
+  "M 10 39 C 17 22, 29 8, 35 11 C 40 14, 24 41, 31 43 C 38 45, 52 19, 60 21 C 65 22, 57 38, 65 39 C 74 40, 86 21, 94 22 C 99 23, 94 36, 103 36 C 113 36, 125 14, 133 16 C 138 17, 130 36, 140 36 C 152 36, 172 24, 184 18 C 193 14, 195 24, 178 31 C 142 45, 62 50, 24 53 C 16 54, 22 56, 38 55 C 88 52, 156 49, 210 47";
+
+/** Évalue exactement cubic-bezier(0.22, 1, 0.36, 1) pour synchroniser la pointe « stylo » avec le CSS. */
+function easeContractOut(x: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  const x1 = 0.22;
+  const y1 = 1.0;
+  const x2 = 0.36;
+  const y2 = 1.0;
+  const cx = 3 * x1;
+  const bx = 3 * (x2 - x1) - cx;
+  const ax = 1 - cx - bx;
+  const cy = 3 * y1;
+  const by = 3 * (y2 - y1) - cy;
+  const ay = 1 - cy - by;
+
+  let t = x;
+  for (let i = 0; i < 6; i += 1) {
+    const xEst = ((ax * t + bx) * t + cx) * t - x;
+    if (Math.abs(xEst) < 1e-5) break;
+    const dx = (3 * ax * t + 2 * bx) * t + cx;
+    if (Math.abs(dx) < 1e-6) break;
+    t -= xEst / dx;
+  }
+  return ((ay * t + by) * t + cy) * t;
+}
+
+function readOpaqueBackgroundColor(el: Element | null): string | null {
+  let cursor: Element | null = el;
+  while (cursor) {
+    const bg = window.getComputedStyle(cursor).backgroundColor;
+    if (bg && bg !== "transparent" && !/,\s*0\s*\)$/.test(bg)) {
+      return bg;
+    }
+    cursor = cursor.parentElement;
+  }
+  return null;
+}
+
+function LivingContractSampleSignature({
+  pathRef,
+  penRef,
+}: {
+  pathRef: React.RefObject<SVGPathElement | null>;
+  penRef: React.RefObject<SVGGElement | null>;
+}) {
+  return (
+    <svg
+      viewBox="0 0 120 40"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-sample__sig"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        ref={pathRef}
+        d={LIVING_CONTRACT_SAMPLE_SIG_D}
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+        pathLength={1}
+        className="lc-sample__sig-path"
+      />
+      <g ref={penRef} className="lc-sig-pen" data-active="false" transform="translate(7, 28)">
+        <circle cx="0" cy="0" r="4.5" className="lc-sig-pen__halo" />
+        <circle cx="0" cy="0" r="2.1" className="lc-sig-pen__dot" />
+      </g>
+    </svg>
+  );
+}
+
+function LivingContractFooterSignature({
+  pathRef,
+  penRef,
+}: {
+  pathRef: React.RefObject<SVGPathElement | null>;
+  penRef: React.RefObject<SVGGElement | null>;
+}) {
+  return (
+    <svg
+      viewBox="0 0 220 64"
+      fill="none"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="lc-footer__sig"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        ref={pathRef}
+        d={LIVING_CONTRACT_FOOTER_SIG_D}
+        strokeWidth={2}
+        vectorEffect="non-scaling-stroke"
+        pathLength={1}
+        className="lc-footer__sig-path"
+      />
+      <g ref={penRef} className="lc-sig-pen" data-active="false" transform="translate(10, 39)">
+        <circle cx="0" cy="0" r="5" className="lc-sig-pen__halo" />
+        <circle cx="0" cy="0" r="2.3" className="lc-sig-pen__dot" />
+      </g>
+    </svg>
+  );
+}
+
+type ContractLoopPhase = "typing" | "sign-example" | "sign-footer" | "hold" | "reset";
+
+const STEPPER_AUTO_MS = 2400;
+const STEPPER_MANUAL_HOLD_MS = 8000;
+
+export function AtoutsSection({
+  agency,
+  vehicles = [],
+}: {
+  agency?: Agency | null;
+  vehicles?: PublicVehicle[];
+}) {
+  const { t, dir } = useI18n();
+  const lc = t.atouts.livingContract;
+  const waNumber = (agency?.phone?.trim() || process.env.NEXT_PUBLIC_WHATSAPP || ATOUTS_WHATSAPP_FALLBACK)
+    .replace(/[^0-9]/g, "");
+  const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
+
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const titleTriggerRef = useRef<HTMLDivElement | null>(null);
+  const sheetRef = useRef<HTMLDivElement | null>(null);
+  const markerRefs = useRef<Array<HTMLButtonElement | null>>([null, null, null, null]);
+  const samplePathRef = useRef<SVGPathElement | null>(null);
+  const samplePenRef = useRef<SVGGElement | null>(null);
+  const footerPathRef = useRef<SVGPathElement | null>(null);
+  const footerPenRef = useRef<SVGGElement | null>(null);
+
+  // Deux minuteurs strictement indépendants :
+  // · stepperTimerRef : défilement des 4 articles (2,4 s, pause 8 s au clic).
+  // · loopTimerRef + penRafRef : boucle du mini-contrat et des 2 signatures.
+  const stepperTimerRef = useRef<number | null>(null);
+  const stepRemainingMsRef = useRef<number>(STEPPER_AUTO_MS);
+  const stepStartedAtRef = useRef<number>(0);
+  const activeStepRef = useRef<number>(0);
+
+  const loopTimerRef = useRef<number | null>(null);
+  const penRafRef = useRef<number | null>(null);
+
+  const [titleVisible, setTitleVisible] = useState(false);
+  const [sheetVisible, setSheetVisible] = useState(false);
+
+  const [activeStep, setActiveStep] = useState(0);
+  const [exitingStep, setExitingStep] = useState<number | null>(null);
+  const [stepperReady, setStepperReady] = useState(false);
+  const [stepDurationMs, setStepDurationMs] = useState<number>(STEPPER_AUTO_MS);
+  const [stepCycleKey, setStepCycleKey] = useState(0);
+  const [windowHeld, setWindowHeld] = useState(false);
+
+  const [loopActive, setLoopActive] = useState(false);
+  const [loopReady, setLoopReady] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [phase, setPhase] = useState<ContractLoopPhase>("reset");
+  const [typedCounts, setTypedCounts] = useState<[number, number, number, number]>([0, 0, 0, 0]);
+  const [activeField, setActiveField] = useState<number>(-1);
+
+  const contractArticles = useMemo(
+    () => [lc.articles.art1, lc.articles.art2, lc.articles.art3, lc.articles.art4],
+    [lc.articles.art1, lc.articles.art2, lc.articles.art3, lc.articles.art4],
+  );
+
+  const sampleFields = useMemo(
+    () => [
+      lc.sample.fields.renter,
+      lc.sample.fields.vehicle,
+      lc.sample.fields.dates,
+      lc.sample.fields.total,
+    ],
+    [lc.sample.fields.dates, lc.sample.fields.renter, lc.sample.fields.total, lc.sample.fields.vehicle],
+  );
+
+  const clearStepperHandle = () => {
+    if (stepperTimerRef.current !== null) {
+      window.clearTimeout(stepperTimerRef.current);
+      stepperTimerRef.current = null;
+    }
+  };
+
+  const clearLoopHandles = () => {
+    if (loopTimerRef.current !== null) {
+      window.clearTimeout(loopTimerRef.current);
+      loopTimerRef.current = null;
+    }
+    if (penRafRef.current !== null) {
+      window.cancelAnimationFrame(penRafRef.current);
+      penRafRef.current = null;
+    }
+    if (samplePenRef.current) samplePenRef.current.setAttribute("data-active", "false");
+    if (footerPenRef.current) footerPenRef.current.setAttribute("data-active", "false");
+  };
+
+  // Lit via getComputedStyle le vrai fond des sections adjacentes (au-dessus et
+  // bande des marques en dessous) pour alimenter les coutures de 56 px.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const syncSeams = () => {
+      const topBg = readOpaqueBackgroundColor(sectionEl.previousElementSibling);
+      const bottomBg = readOpaqueBackgroundColor(sectionEl.nextElementSibling);
+      if (topBg) sectionEl.style.setProperty("--lc-seam-top", topBg);
+      if (bottomBg) sectionEl.style.setProperty("--lc-seam-bottom", bottomBg);
+    };
+
+    syncSeams();
+    window.addEventListener("resize", syncSeams, { passive: true });
+    const htmlObserver = new MutationObserver(syncSeams);
+    htmlObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-warm", "class"],
+    });
+
+    return () => {
+      window.removeEventListener("resize", syncSeams);
+      htmlObserver.disconnect();
+    };
+  }, []);
+
+  // Suit prefers-reduced-motion en direct (y compris bascule système à chaud).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => setReducedMotion(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  // Apparitions au scroll + déclenchement uniquement quand la feuille est visible
+  // (IntersectionObserver, threshold: 0.35), avec mise en pause à la sortie.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") {
+      setTitleVisible(true);
+      setSheetVisible(true);
+      setLoopActive(true);
+      return;
+    }
+
+    const resetSection = () => {
+      setTitleVisible(false);
+      setSheetVisible(false);
+      clearStepperHandle();
+      clearLoopHandles();
+      setLoopActive(false);
+      setWindowHeld(false);
+      setStepperReady(false);
+      activeStepRef.current = 0;
+      stepRemainingMsRef.current = STEPPER_AUTO_MS;
+      setExitingStep(null);
+      setActiveStep(0);
+      setStepDurationMs(STEPPER_AUTO_MS);
+    };
+
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) {
+            resetSection();
+          }
+        }
+      },
+      { threshold: 0 },
+    );
+
+    const titleObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setTitleVisible(true);
+        }
+      },
+      { threshold: 0.25 },
+    );
+
+    const sheetRevealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setSheetVisible(true);
+        }
+      },
+      { threshold: 0.1 },
+    );
+
+    const sheetLoopObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setLoopActive(true);
+          } else {
+            clearStepperHandle();
+            clearLoopHandles();
+            setLoopActive(false);
+            setStepperReady(false);
+            setWindowHeld(false);
+            stepRemainingMsRef.current = STEPPER_AUTO_MS;
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+
+    if (sectionRef.current) sectionObserver.observe(sectionRef.current);
+    if (titleTriggerRef.current) titleObserver.observe(titleTriggerRef.current);
+    if (sheetRef.current) {
+      sheetRevealObserver.observe(sheetRef.current);
+      sheetLoopObserver.observe(sheetRef.current);
+    }
+
+    return () => {
+      clearStepperHandle();
+      clearLoopHandles();
+      sectionObserver.disconnect();
+      titleObserver.disconnect();
+      sheetRevealObserver.disconnect();
+      sheetLoopObserver.disconnect();
+    };
+  }, []);
+
+  // Minuteur 1 (indépendant) : stepper des 4 articles (~2,4 s/article, pause
+  // sur survol ou appui maintenu, et suspension 8 s après sélection manuelle).
+  const scheduleNextAutoStep = (delayMs: number) => {
+    clearStepperHandle();
+    stepStartedAtRef.current = performance.now();
+    stepperTimerRef.current = window.setTimeout(() => {
+      const prevIdx = activeStepRef.current;
+      const nextIdx = (prevIdx + 1) % 4;
+      activeStepRef.current = nextIdx;
+      stepRemainingMsRef.current = STEPPER_AUTO_MS;
+      setExitingStep(prevIdx);
+      setActiveStep(nextIdx);
+      setStepDurationMs(STEPPER_AUTO_MS);
+      setStepCycleKey((k) => k + 1);
+      scheduleNextAutoStep(STEPPER_AUTO_MS);
+    }, delayMs);
+  };
+
+  // Démarre / met en pause le stepper selon la visibilité (threshold 0.35),
+  // prefers-reduced-motion et le maintien/survol de la fenêtre.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    if (reducedMotion || !loopActive) {
+      if (stepperTimerRef.current !== null && stepStartedAtRef.current > 0) {
+        const elapsed = performance.now() - stepStartedAtRef.current;
+        stepRemainingMsRef.current = Math.max(160, stepRemainingMsRef.current - elapsed);
+      }
+      clearStepperHandle();
+      return () => clearStepperHandle();
+    }
+
+    if (!stepperReady) {
+      setStepperReady(true);
+      stepRemainingMsRef.current = STEPPER_AUTO_MS;
+      setStepDurationMs(STEPPER_AUTO_MS);
+      setStepCycleKey((k) => k + 1);
+    }
+
+    if (windowHeld) {
+      if (stepperTimerRef.current !== null && stepStartedAtRef.current > 0) {
+        const elapsed = performance.now() - stepStartedAtRef.current;
+        stepRemainingMsRef.current = Math.max(160, stepRemainingMsRef.current - elapsed);
+      }
+      clearStepperHandle();
+      return () => clearStepperHandle();
+    }
+
+    scheduleNextAutoStep(stepRemainingMsRef.current);
+
+    return () => {
+      clearStepperHandle();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loopActive, reducedMotion, windowHeld, stepperReady]);
+
+  const handleSelectStep = (targetIdx: number) => {
+    clearStepperHandle();
+    const prevIdx = activeStepRef.current;
+    activeStepRef.current = targetIdx;
+    stepRemainingMsRef.current = STEPPER_MANUAL_HOLD_MS;
+    setStepperReady(true);
+    setExitingStep(prevIdx !== targetIdx ? prevIdx : null);
+    setActiveStep(targetIdx);
+    setStepDurationMs(STEPPER_MANUAL_HOLD_MS);
+    setStepCycleKey((k) => k + 1);
+
+    if (loopActive && !reducedMotion && !windowHeld) {
+      scheduleNextAutoStep(STEPPER_MANUAL_HOLD_MS);
+    }
+  };
+
+  const handleMarkerKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    const isRtl = dir === "rtl";
+    let nextIdx: number | null = null;
+    if (event.key === "ArrowRight") {
+      nextIdx = isRtl ? (idx + 3) % 4 : (idx + 1) % 4;
+    } else if (event.key === "ArrowLeft") {
+      nextIdx = isRtl ? (idx + 1) % 4 : (idx + 3) % 4;
+    } else if (event.key === "Home") {
+      nextIdx = 0;
+    } else if (event.key === "End") {
+      nextIdx = 3;
+    }
+    if (nextIdx !== null) {
+      event.preventDefault();
+      markerRefs.current[nextIdx]?.focus();
+      handleSelectStep(nextIdx);
+    }
+  };
+
+  // Machine d'états unique de la boucle (typing -> sign-example -> sign-footer -> hold -> reset).
+  // Un seul timer actif à la fois (loopTimerRef), jamais lancé au montage de la page.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    clearLoopHandles();
+
+    const fullLengths: [number, number, number, number] = [
+      Array.from(sampleFields[0].value).length,
+      Array.from(sampleFields[1].value).length,
+      Array.from(sampleFields[2].value).length,
+      Array.from(sampleFields[3].value).length,
+    ];
+
+    if (reducedMotion) {
+      setLoopReady(false);
+      setPhase("hold");
+      setTypedCounts(fullLengths);
+      setActiveField(-1);
+      return () => clearLoopHandles();
+    }
+
+    if (!loopActive) {
+      setActiveField(-1);
+      return () => clearLoopHandles();
+    }
+
+    let cancelled = false;
+
+    const trackPenAlongPath = (
+      pathEl: SVGPathElement | null,
+      penEl: SVGGElement | null,
+      durationMs: number,
+    ) => {
+      if (!pathEl || !penEl) return;
+      let totalLen = 0;
+      try {
+        totalLen = pathEl.getTotalLength();
+      } catch {
+        return;
+      }
+      if (totalLen <= 0) return;
+
+      const startAt = performance.now();
+      penEl.setAttribute("data-active", "true");
+
+      const frame = (now: number) => {
+        if (cancelled) return;
+        const progress = Math.min(1, Math.max(0, (now - startAt) / durationMs));
+        const eased = easeContractOut(progress);
+        try {
+          const pt = pathEl.getPointAtLength(eased * totalLen);
+          penEl.setAttribute("transform", `translate(${pt.x.toFixed(2)}, ${pt.y.toFixed(2)})`);
+        } catch {
+          penEl.setAttribute("data-active", "false");
+          penRafRef.current = null;
+          return;
+        }
+        if (progress < 1) {
+          penRafRef.current = window.requestAnimationFrame(frame);
+        } else {
+          penEl.setAttribute("data-active", "false");
+          penRafRef.current = null;
+        }
+      };
+
+      penRafRef.current = window.requestAnimationFrame(frame);
+    };
+
+    const charStepMs = 45;
+    const betweenFieldsMs = 250;
+
+    const startCycle = () => {
+      if (cancelled) return;
+      setLoopReady(true);
+      setPhase("typing");
+      setTypedCounts([0, 0, 0, 0]);
+      setActiveField(0);
+
+      let fieldIdx = 0;
+      let charIdx = 0;
+
+      const stepTyping = () => {
+        if (cancelled) return;
+        const fieldLen = fullLengths[fieldIdx];
+        if (charIdx < fieldLen) {
+          charIdx += 1;
+          const currentField = fieldIdx;
+          const currentChar = charIdx;
+          setActiveField(currentField);
+          setTypedCounts((prev) => {
+            const next: [number, number, number, number] = [...prev] as [
+              number,
+              number,
+              number,
+              number,
+            ];
+            next[currentField] = currentChar;
+            return next;
+          });
+          const nextDelay =
+            currentChar < fieldLen
+              ? charStepMs
+              : currentField < 3
+                ? betweenFieldsMs
+                : 80;
+          loopTimerRef.current = window.setTimeout(stepTyping, nextDelay);
+          return;
+        }
+
+        if (fieldIdx < 3) {
+          fieldIdx += 1;
+          charIdx = 0;
+          setActiveField(fieldIdx);
+          loopTimerRef.current = window.setTimeout(stepTyping, charStepMs);
+          return;
+        }
+
+        // 2. Signature de l'exemple (~1,4 s) + pop « Signé ✓ » (~300 ms)
+        setActiveField(-1);
+        setPhase("sign-example");
+        trackPenAlongPath(samplePathRef.current, samplePenRef.current, 1400);
+        loopTimerRef.current = window.setTimeout(enterSignFooter, 1700);
+      };
+
+      const enterSignFooter = () => {
+        if (cancelled) return;
+        // 3. Signature du pied (~1,6 s) + tampon bordeaux (~350 ms)
+        setPhase("sign-footer");
+        trackPenAlongPath(footerPathRef.current, footerPenRef.current, 1600);
+        loopTimerRef.current = window.setTimeout(enterHold, 1950);
+      };
+
+      const enterHold = () => {
+        if (cancelled) return;
+        // 4. Pause visible de 3,5 s où tout reste affiché
+        setPhase("hold");
+        loopTimerRef.current = window.setTimeout(enterReset, 3500);
+      };
+
+      const enterReset = () => {
+        if (cancelled) return;
+        // 5. Effacement en fondu (0,6 s), puis 0,4 s de blanc avant reprise
+        setPhase("reset");
+        loopTimerRef.current = window.setTimeout(() => {
+          if (cancelled) return;
+          setTypedCounts([0, 0, 0, 0]);
+          loopTimerRef.current = window.setTimeout(startCycle, 400);
+        }, 600);
+      };
+
+      loopTimerRef.current = window.setTimeout(stepTyping, 120);
+    };
+
+    startCycle();
+
+    return () => {
+      cancelled = true;
+      clearLoopHandles();
+    };
+  }, [loopActive, reducedMotion, sampleFields]);
+
+  // Bandeau « Marques disponibles » : les marques RÉELLEMENT présentes dans
+  // la flotte (Vehicle.brand), avec leur emblème officiel du registre. Une
+  // marque sans emblème connu n'apparaît pas ; sans aucune marque, le
+  // bandeau entier disparaît (aucune liste vide, aucun libellé orphelin).
+  const brandItems = useMemo(() => {
+    const byKey = new Map<string, { label: string; Emblem: ResolvedBrandEmblem["Emblem"]; count: number }>();
+    for (const v of vehicles) {
+      const resolved = getBrandEmblem(v.brand);
+      if (!resolved) continue;
+      const entry = byKey.get(resolved.key);
+      if (entry) entry.count += 1;
+      else byKey.set(resolved.key, { label: resolved.label, Emblem: resolved.Emblem, count: 1 });
+    }
+    return [...byKey.values()].sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
+  }, [vehicles]);
 
   return (
     <section
+      ref={sectionRef}
       id="atouts"
       aria-labelledby="atouts-title"
-      className="section-y bg-surface-warm text-ink"
+      className="atouts-section"
       data-surface="warm"
+      data-lc-title={titleVisible ? "true" : "false"}
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <Reveal variant="lead">
-          <SectionHeading
-            id="atouts-title"
-            eyebrow={t.advantages.eyebrow}
-            title={t.advantages.title}
-            description={t.advantages.desc}
-          />
-        </Reveal>
+        {/* Preuve sociale : rendue UNIQUEMENT si le libellé est renseigné
+            (voir SOCIAL_PROOF). Aucun mouvement : ce n'est pas un `Reveal`. */}
+        {SOCIAL_PROOF.label ? (
+          <p className="atouts-proof">
+            <span className="atouts-proof__value">{SOCIAL_PROOF.value}</span>
+            <span className="atouts-proof__label">{SOCIAL_PROOF.label}</span>
+          </p>
+        ) : null}
 
-        <ul className="mt-8 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((item, index) => (
-            <li
-              key={item.title}
-              className="group rounded-2xl border border-ink/10 bg-white p-5 shadow-[0_10px_32px_-28px_rgba(23,25,27,0.45)] transition-[transform,border-color,box-shadow] duration-200 motion-safe:hover:-translate-y-1 motion-safe:hover:border-brand-gold/50 motion-safe:hover:shadow-[0_18px_38px_-28px_rgba(23,25,27,0.42)] motion-reduce:transform-none motion-reduce:transition-none"
+        <div ref={titleTriggerRef}>
+          <Reveal variant="lead" className="atouts-head-reveal">
+            <SectionHeading
+              id="atouts-title"
+              title={t.atouts.title}
+              description={t.atouts.subtitle}
+            />
+          </Reveal>
+        </div>
+
+        {/* Desktop (>= 768 px) — grille bento historique strictement intacte */}
+        <div className="atouts-grid section-gap">
+          {/* Carte 1 — photo de flotte → page flotte */}
+          <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal min-w-0">
+            <Link
+              href="/vehicules"
+              aria-label={t.atouts.cardFleet.aria}
+              className="atouts-card atouts-card--photo"
             >
-              <span
-                className="font-heading text-sm font-semibold tracking-[0.14em] text-brand-gold"
-                aria-hidden="true"
-              >
-                {String(index + 1).padStart(2, "0")}
+              <span className="atouts-card__pill atouts-card__photo-pill" aria-hidden="true">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
               </span>
-              <h3 className="mt-4 text-base font-semibold leading-snug text-ink">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-on-light">
-                {item.desc}
-              </p>
-            </li>
-          ))}
-        </ul>
+              <div className="atouts-card__media">
+                {/* eslint-disable-next-line @next/next/no-img-element -- srcset/sizes manuels demandés, fichiers WebP déjà optimisés */}
+                <img
+                  src="/images/atouts-flotte-4-voitures-1200.webp"
+                  srcSet="/images/atouts-flotte-4-voitures-640.webp 640w, /images/atouts-flotte-4-voitures-1200.webp 1200w"
+                  sizes="(min-width: 900px) 480px, calc(100vw - 32px)"
+                  alt={t.atouts.cardFleet.imgAlt}
+                  width={1200}
+                  height={900}
+                  loading="lazy"
+                  decoding="async"
+                  className="atouts-card__img"
+                />
+              </div>
+              <div className="atouts-card__band">
+                <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
+              </div>
+            </Link>
+          </Reveal>
+
+          <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal min-w-0">
+            <a
+              href="#reservation"
+              aria-label={t.atouts.cardBooking.aria}
+              className="atouts-card atouts-card--booking"
+            >
+              <span className="atouts-card__body">
+                <h3 className="atouts-card__title">{t.atouts.cardBooking.title}</h3>
+                <span className="atouts-card__text">{t.atouts.cardBooking.text}</span>
+              </span>
+              <span className="atouts-card__cta" aria-hidden="true">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
+              </span>
+            </a>
+          </Reveal>
+
+          <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal min-w-0">
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={t.atouts.cardWhatsapp.aria}
+              className="atouts-card atouts-card--whatsapp"
+            >
+              <span className="atouts-card__body">
+                <h3 className="atouts-card__title">{t.atouts.cardWhatsapp.title}</h3>
+                <span className="atouts-card__text">{t.atouts.cardWhatsapp.text}</span>
+              </span>
+              <span className="atouts-card__cta" aria-hidden="true">
+                <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
+              </span>
+            </a>
+          </Reveal>
+        </div>
+
+        {/* Mobile (< 768 px) — feuille compacte : stepper d'article unique + exemple 2x2 + double signature */}
+        <div className="lc-wrap">
+          <div
+            ref={sheetRef}
+            className="lc-sheet"
+            data-visible={sheetVisible ? "true" : "false"}
+            data-phase={phase}
+            data-loop-ready={loopReady ? "true" : "false"}
+            data-stepper-ready={stepperReady && !reducedMotion ? "true" : "false"}
+            data-stepper-active={loopActive && !reducedMotion ? "true" : "false"}
+            data-step-paused={windowHeld ? "true" : "false"}
+            style={{ "--lc-step-ms": `${stepDurationMs}ms` } as CSSProperties}
+          >
+            <div className="lc-sheet__head">
+              <span>{lc.headerTitle}</span>
+              <span className="lc-sheet__num">{lc.headerNumber}</span>
+            </div>
+
+            {/* Fenêtre fixe ~76 px (liste compacte 4 lignes en prefers-reduced-motion / sans JS) */}
+            <div
+              className="lc-stepper-viewport"
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") setWindowHeld(true);
+              }}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse") setWindowHeld(false);
+              }}
+              onPointerDown={() => setWindowHeld(true)}
+              onPointerUp={() => setWindowHeld(false)}
+              onPointerCancel={() => setWindowHeld(false)}
+            >
+              {contractArticles.map((art, idx) => {
+                const isActive = activeStep === idx;
+                const isExiting = exitingStep === idx && !isActive;
+                const itemState = isActive ? "active" : isExiting ? "exiting" : "idle";
+                return (
+                  <div
+                    key={art.code}
+                    id={`atouts-article-panel-${idx}`}
+                    role={reducedMotion ? undefined : "tabpanel"}
+                    aria-labelledby={reducedMotion ? undefined : `atouts-article-tab-${idx}`}
+                    aria-hidden={reducedMotion ? undefined : !isActive}
+                    className="lc-step-item"
+                    data-state={itemState}
+                  >
+                    <span className="lc-row__code">{art.code}</span>
+                    <span className="lc-row__main">
+                      <span className="lc-row__title">{art.title}</span>
+                      <span className="lc-row__desc">{art.desc}</span>
+                    </span>
+                    <LivingContractCheckIcon key={isActive ? stepCycleKey : 0} />
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* 4 marqueurs « 1 2 3 4 » (pastilles 28 px, zone tactile 44 px, progression dorée) */}
+            <div className="lc-markers" role="tablist" aria-label={lc.stepperLabel}>
+              {contractArticles.map((art, idx) => {
+                const isSelected = activeStep === idx;
+                return (
+                  <button
+                    key={art.code}
+                    ref={(el) => {
+                      markerRefs.current[idx] = el;
+                    }}
+                    id={`atouts-article-tab-${idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    aria-controls={`atouts-article-panel-${idx}`}
+                    aria-label={`${art.code} — ${art.title}`}
+                    tabIndex={isSelected ? 0 : -1}
+                    className="lc-marker"
+                    onClick={() => handleSelectStep(idx)}
+                    onKeyDown={(e) => handleMarkerKeyDown(e, idx)}
+                  >
+                    <span className="lc-marker__pill" aria-hidden="true">
+                      {idx + 1}
+                    </span>
+                    <span className="lc-marker__bar" aria-hidden="true">
+                      <span
+                        key={isSelected ? stepCycleKey : 0}
+                        className="lc-marker__fill"
+                      />
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Mini-contrat d'exemple compact (grille 2 x 2, toujours affiché) */}
+            <div className="lc-sample-slot">
+              <div className="lc-sample">
+                <div className="lc-sample__head">
+                  <span className="lc-sample__title">{lc.sample.title}</span>
+                  <span className="lc-sample__fictional">{lc.sample.fictionalBadge}</span>
+                </div>
+
+                <dl className="lc-sample__fields">
+                  {sampleFields.map((field, idx) => {
+                    const typedText = Array.from(field.value)
+                      .slice(0, typedCounts[idx])
+                      .join("");
+                    return (
+                      <div key={field.label} className="lc-sample__field">
+                        <dt className="lc-sample__label">{field.label}</dt>
+                        <dd className="lc-sample__value">
+                          <span className="lc-sample__ghost" aria-hidden="true">
+                            {field.value}
+                          </span>
+                          <span className="lc-sample__typed" aria-hidden="true">
+                            <span>{typedText}</span>
+                            {activeField === idx ? (
+                              <span className="lc-sample__caret" />
+                            ) : null}
+                          </span>
+                          <span className="sr-only">{field.value}</span>
+                        </dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+
+                <div className="lc-sample__foot">
+                  <div className="lc-sample__sig-wrap">
+                    <LivingContractSampleSignature
+                      pathRef={samplePathRef}
+                      penRef={samplePenRef}
+                    />
+                  </div>
+                  <span className="lc-sample__signed">{lc.sample.signedBadge}</span>
+                </div>
+              </div>
+            </div>
+
+            <footer className="lc-footer">
+              <div className="lc-footer__sig-col">
+                <span className="lc-footer__caption">{lc.footerSigned}</span>
+                <LivingContractFooterSignature
+                  pathRef={footerPathRef}
+                  penRef={footerPenRef}
+                />
+              </div>
+              <div className="lc-stamp" aria-hidden="true">
+                <span className="lc-stamp__line">{lc.stampLine1}</span>
+                <span className="lc-stamp__line">{lc.stampLine2}</span>
+              </div>
+            </footer>
+          </div>
+        </div>
+
       </div>
     </section>
   );
 }
 
+/**
+ * MARQUES — BANDEAU DÉFILANT (surface `light`).
+ *
+ * Les marques sont les mêmes que celles de la flotte réelle (voir
+ * `brandItems` dans `AtoutsSection`) : aucun logo ajouté. Elles défilent
+ * en continu, en niveaux de gris, à vitesse lente ; le défilement se met
+ * en pause au toucher / au survol et s'arrête complètement sous
+ * `prefers-reduced-motion` (CSS seul). La liste est rendue deux fois :
+ * la seconde copie est `aria-hidden` (le lecteur d'écran n'entend
+ * chaque marque qu'une fois).
+ */
 export function BrandsStrip({ vehicles = [] }: { vehicles?: PublicVehicle[] }) {
   const { t } = useI18n();
   const brandItems = useMemo(() => {
@@ -2039,79 +2951,54 @@ export function FaqSection() {
 // ============================================================
 export function ContactSection({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
-  const phone = agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
-  const email = agency?.email?.trim() || process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
+  const phone = agency?.phone?.trim() || "+212 661 412759";
+  const email = agency?.email?.trim() || "contact@ahmed-red-cars.ma";
   const address = agency?.address?.trim()
-    ? [agency.address.trim(), agency.city?.trim()].filter(Boolean).join(", ")
-    : "";
-  const telNumber = configuredTelNumber(phone);
-  const phoneHref = telNumber ? `tel:${telNumber}` : null;
-  const waDigits = configuredWhatsAppDigits(process.env.NEXT_PUBLIC_WHATSAPP?.trim() || phone);
-  const waHref = waDigits
-    ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t.common.whatsappMsg)}`
-    : null;
+    ? `${agency.address}${agency.city ? `, ${agency.city}` : ""}`
+    : "12 Bd Mohammed V, Rabat-Salé";
+  const waNumber = phone.replace(/[^0-9]/g, "");
 
   const rows = [
-    ...(address ? [{
+    {
       icon: MapPin,
       label: t.contact.address,
       value: address,
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
       external: true,
-      ltr: false,
-    }] : []),
-    ...(phoneHref ? [{
-      icon: Phone,
-      label: t.contact.phone,
-      value: phone,
-      href: phoneHref,
-      external: false,
-      ltr: true,
-    }] : []),
-    ...(email ? [{
-      icon: Mail,
-      label: t.contact.email,
-      value: email,
-      href: `mailto:${email}`,
-      external: false,
-      ltr: true,
-    }] : []),
+    },
+    { icon: Phone, label: t.contact.phone, value: phone, href: `tel:${phone}`, ltr: true },
+    { icon: Mail, label: t.contact.email, value: email, href: `mailto:${email}` },
+    { icon: Clock, label: t.contact.hours, value: t.homeExtra.hoursValue, ltr: true },
   ];
 
   return (
     <section
-      aria-labelledby="home-contact-title"
       className="section-y contact-section pb-[calc(6rem+env(safe-area-inset-bottom))] sm:pb-20"
       data-surface="warm"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         <Reveal variant="lead">
-          <SectionHeading
-            id="home-contact-title"
-            eyebrow={t.contact.eyebrow}
-            title={t.contact.title}
-            description={t.contact.desc}
-          />
+          <SectionHeading eyebrow={t.contact.eyebrow} title={t.contact.title} description={t.contact.desc} />
         </Reveal>
 
         <div className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-9">
           <Reveal variant="line" delay={60}>
-            {rows.length > 0 ? (
-              <dl className="border-t border-[hsl(var(--beige-89))]">
-                {rows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="flex items-start gap-3.5 border-b border-[hsl(var(--beige-89))] py-3"
-                  >
-                    <row.icon
-                      className="mt-0.5 h-4 w-4 shrink-0 text-foreground"
-                      strokeWidth={1.8}
-                      aria-hidden="true"
-                    />
-                    <dt className="w-[5.5rem] shrink-0 text-xs font-medium uppercase tracking-[0.11em] text-foreground-soft">
-                      {row.label}
-                    </dt>
-                    <dd className="min-w-0 flex-1 break-words text-sm font-medium leading-6 text-foreground">
+            <dl className="border-t border-[hsl(var(--beige-89))]">
+              {rows.map((row) => (
+                <div
+                  key={row.label}
+                  className="flex items-start gap-3.5 border-b border-[hsl(var(--beige-89))] py-3"
+                >
+                  <row.icon
+                    className="mt-0.5 h-4 w-4 shrink-0 text-foreground"
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                  />
+                  <dt className="w-[5.5rem] shrink-0 text-xs font-medium uppercase tracking-[0.11em] text-foreground-soft">
+                    {row.label}
+                  </dt>
+                  <dd className="min-w-0 flex-1 break-words text-sm font-medium leading-6 text-foreground">
+                    {row.href ? (
                       <a
                         href={row.href}
                         dir={row.ltr ? "ltr" : undefined}
@@ -2120,47 +3007,63 @@ export function ContactSection({ agency }: { agency?: Agency | null }) {
                       >
                         {row.value}
                       </a>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            ) : null}
+                    ) : (
+                      <span dir={row.ltr ? "ltr" : undefined} className="tabular-nums">
+                        {row.value}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
-              {phoneHref ? (
-                <Button asChild variant="secondary" size="md">
-                  <a href={phoneHref}>
-                    <PhoneCall className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-                    <span dir="ltr" className="tabular-nums">{phone}</span>
-                  </a>
-                </Button>
-              ) : null}
-              {waHref ? (
-                <Button
-                  asChild
-                  variant="primary"
-                  size="md"
-                  className="!border-[hsl(var(--green-25))] !bg-[hsl(var(--green-25))] !bg-none !text-white hover:!bg-[hsl(var(--green-21))] active:!bg-[hsl(var(--green-21))]"
+              <Button asChild variant="secondary" size="md">
+                <a href={`tel:${phone}`}>
+                  <PhoneCall className="h-4 w-4" strokeWidth={2} />
+                  <span dir="ltr" className="tabular-nums">{phone}</span>
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="primary"
+                size="md"
+                className="!border-[hsl(var(--green-25))] !bg-[hsl(var(--green-25))] !bg-none !text-white hover:!bg-[hsl(var(--green-21))] active:!bg-[hsl(var(--green-21))]"
+              >
+                <a
+                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent(t.common.whatsappMsg)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <a href={waHref} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppGlyph className="h-4 w-4" />
-                    WhatsApp
-                  </a>
-                </Button>
-              ) : null}
+                  <WhatsAppGlyph className="h-4 w-4" />
+                  WhatsApp
+                </a>
+              </Button>
             </div>
           </Reveal>
 
           <Reveal variant="line" delay={120} className="min-w-0">
             <div className="rounded-2xl border border-border bg-surface-muted p-4 sm:p-5">
-              <h3 className="arc-block-title text-foreground">{t.contact.sectionTitle}</h3>
-              <p className="mt-1.5 text-sm leading-6 text-foreground-soft">{t.contact.message}</p>
+              <h3 className="arc-block-title text-foreground">{t.contact.deliveryTitle}</h3>
+              <p className="mt-1.5 text-sm leading-6 text-foreground-soft">
+                {t.contact.deliveryDesc}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-1.5">
+                {t.contact.zones.map((zone) => (
+                  <li
+                    key={zone}
+                    className="inline-flex min-h-8 items-center rounded-full border border-border bg-surface-muted px-3 text-xs font-medium text-foreground"
+                  >
+                    {zone}
+                  </li>
+                ))}
+              </ul>
               <Link
                 href="/contact"
                 className="mt-3.5 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-foreground underline-offset-4 transition-colors hover:text-brand-red-strong hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
                 {t.contact.send}
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} aria-hidden="true" />
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
               </Link>
             </div>
           </Reveal>

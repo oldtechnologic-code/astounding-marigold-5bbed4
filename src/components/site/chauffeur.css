@@ -81,7 +81,7 @@
 }
 
 [data-inview="true"] .ch-eyebrow__rule {
-  animation: ch-rule 800ms var(--ds-ease-expo) forwards;
+  animation: ch-rule 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ch-rule {
@@ -118,7 +118,7 @@
 }
 
 [data-inview="true"] .ch-line__inner {
-  animation: ch-rise 1000ms var(--ds-ease-expo) forwards;
+  animation: ch-rise 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 [data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
@@ -146,7 +146,7 @@
 }
 
 [data-inview="true"] .ch-accent {
-  animation: ch-accent 900ms var(--ds-ease-expo) 620ms both;
+  animation: ch-accent 900ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;
 }
 
 @keyframes ch-accent {
@@ -221,7 +221,7 @@
 }
 
 [data-inview="true"] .ch-media__img {
-  animation: ch-settle 1400ms var(--ds-ease-expo) forwards;
+  animation: ch-settle 1400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ch-settle {
@@ -257,7 +257,7 @@
   gap: 8px;
   padding-block: 8px;
   padding-inline: 14px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-100) / 0.18);
   background-color: hsl(var(--neutral-0) / 0.35);
   backdrop-filter: blur(8px);
@@ -286,12 +286,48 @@
 }
 
 /* Emplacement d'image en attente du visuel définitif : aucun CLS. */
+.ch-slot {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  background-image:
+    radial-gradient(120% 80% at 70% 10%, hsl(var(--ink-warm-2) / 0.9), transparent 70%),
+    linear-gradient(160deg, hsl(var(--ink-soft)), hsl(var(--ink-deep)));
+  color: hsl(var(--neutral-100) / 0.45);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 24px;
+}
+
+.ch-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(
+    45deg,
+    hsl(var(--neutral-100)) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+
 /* ---------- 5. Itinéraire : rail pointillé + nœuds + lignes ---------- */
 
 .ch-route {
   position: relative;
   margin-block-start: 48px;
   padding-inline-start: 28px;
+}
+
+.ch-route__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* Rail : 1 px, motif 12/10, blanc 25 %. */
@@ -337,7 +373,7 @@
 }
 
 [data-inview="true"] .ch-step {
-  animation: ch-step 800ms var(--ds-ease-expo) forwards;
+  animation: ch-step 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 [data-inview="true"] .ch-step:nth-of-type(1) {
@@ -368,14 +404,14 @@
   inset-block-start: 28px;
   inline-size: 10px;
   block-size: 10px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-100) / 0.45);
   background-color: hsl(var(--ink-deep));
   transform: scale(0);
 }
 
 [data-inview="true"] .ch-step__node {
-  animation: ch-node 400ms var(--ds-ease-expo) forwards;
+  animation: ch-node 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 [data-inview="true"] .ch-step:nth-of-type(1) .ch-step__node {
@@ -428,7 +464,7 @@
   flex: 0 0 auto;
   align-self: center;
   color: hsl(var(--neutral-100) / 0.7);
-  transition: transform 300ms var(--ds-ease-expo);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-step:hover .ch-step__arrow,
@@ -453,7 +489,7 @@
 }
 
 [data-inview="true"] .ch-actions {
-  animation: ch-step 800ms var(--ds-ease-expo) 700ms forwards;
+  animation: ch-step 800ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
 }
 
 /* Pill blanche 51 px + cercle rouge 42 px qui s'étend au hover. */
@@ -466,12 +502,12 @@
   min-block-size: 51px;
   padding-block: 4px;
   padding-inline: 6px 6px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background-color: hsl(var(--neutral-100));
   color: hsl(var(--ink-deep));
   text-decoration: none;
   overflow: hidden;
-  transition: transform 200ms var(--ds-ease-expo);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-cta:active {
@@ -482,14 +518,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background-color: hsl(var(--brand-red-ch));
   transform: scale(0.2);
   opacity: 0;
   transform-origin: start center;
   transition:
-    transform 500ms var(--ds-ease-expo),
-    opacity 500ms var(--ds-ease-expo);
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-cta:hover .ch-cta__fill,
@@ -528,7 +564,7 @@
   inline-size: 42px;
   block-size: 42px;
   flex: 0 0 42px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background-color: hsl(var(--brand-red-ch));
   color: hsl(var(--neutral-100));
   margin-inline-start: auto;
@@ -548,7 +584,7 @@
   place-items: center;
   inline-size: 42px;
   block-size: 42px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-100) / 0.2);
   color: hsl(var(--neutral-100));
 }
@@ -592,7 +628,7 @@
   object-fit: cover;
   /* Ken Burns : même langage que le hero (zoom puis dérive). */
   transform-origin: 60% 50%;
-  animation: ch-kenburns 14s var(--ds-ease-expo) forwards;
+  animation: ch-kenburns 14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes ch-kenburns {
@@ -759,15 +795,15 @@
   gap: 10px;
   min-block-size: 48px;
   padding-inline: 22px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-100) / 0.22);
   background-color: transparent;
   color: hsl(var(--neutral-100));
   font-size: 14px;
   cursor: pointer;
   transition:
-    background-color 300ms var(--ds-ease-expo),
-    border-color 300ms var(--ds-ease-expo);
+    background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-btn:hover,
@@ -849,7 +885,7 @@
   inset-inline-start: -28px;
   inline-size: 10px;
   block-size: 10px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-15) / 0.4);
   background-color: hsl(var(--neutral-100));
 }
@@ -941,7 +977,7 @@
   backdrop-filter: blur(12px);
   border-block-start: 1px solid hsl(var(--neutral-100) / 0.12);
   transform: translateY(0);
-  transition: transform 300ms var(--ds-ease-expo);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @media (min-width: 768px) {
@@ -960,19 +996,16 @@
 
 /* ---------- 8. Formulaire ---------- */
 
-/* Carte du formulaire : panneau du site (#FBFBFA), filet d'un pixel,
-   rayon aligné sur les autres cartes 2026. Plus aucun blanc pur. */
 .ch-card {
-  border: 1px solid hsl(var(--hairline));
-  border-radius: 0.875rem;
-  background-color: hsl(var(--panel));
+  border-radius: 28px;
+  background-color: hsl(var(--neutral-100));
   color: hsl(var(--neutral-15));
   padding: 24px;
 }
 
 @media (min-width: 768px) {
   .ch-card {
-    padding: 32px;
+    padding: 48px;
   }
 }
 
@@ -985,12 +1018,12 @@
 .ch-pill {
   inline-size: 47px;
   block-size: 20px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 0;
   padding: 0;
   background-color: hsl(var(--neutral-15) / 0.08);
   cursor: pointer;
-  transition: inline-size 600ms var(--ds-ease-expo);
+  transition: inline-size 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-pill[data-active="true"] {
@@ -1002,11 +1035,11 @@
   display: block;
   block-size: 100%;
   inline-size: 100%;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background-color: hsl(var(--brand-red-ch));
   transform: scaleX(0);
   transform-origin: start center;
-  transition: transform 600ms var(--ds-ease-expo);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-pill[data-active="true"] .ch-pill__fill,
@@ -1034,12 +1067,12 @@
   min-block-size: 56px;
   border-radius: 14px;
   border: 1px solid hsl(var(--neutral-15) / 0.16);
-  background-color: hsl(var(--panel));
+  background-color: hsl(var(--neutral-100));
   color: hsl(var(--neutral-15));
   padding-block: 8px;
   padding-inline: 16px;
   font-size: 16px;
-  transition: border-color 200ms var(--ds-ease-expo), box-shadow 200ms var(--ds-ease-expo);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-textarea {
@@ -1093,8 +1126,8 @@
   font-size: 14px;
   cursor: pointer;
   transition:
-    background-color 300ms var(--ds-ease-expo),
-    color 300ms var(--ds-ease-expo);
+    background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 300ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-seg__btn[aria-pressed="true"] {
@@ -1114,13 +1147,13 @@
 .ch-chipbtn {
   min-block-size: 36px;
   padding-inline: 14px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-15) / 0.16);
   background-color: transparent;
   color: hsl(var(--neutral-39));
   font-size: 13px;
   cursor: pointer;
-  transition: border-color 200ms var(--ds-ease-expo);
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .ch-chipbtn:hover {
@@ -1141,7 +1174,7 @@
 .ch-stepper button {
   inline-size: 40px;
   block-size: 40px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-15) / 0.16);
   background-color: transparent;
   color: hsl(var(--neutral-15));
@@ -1218,7 +1251,7 @@
   inline-size: 56px;
   block-size: 56px;
   margin-inline: auto;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background-color: hsl(var(--brand-red-ch) / 0.1);
   color: hsl(var(--brand-red-ch));
 }
@@ -1262,11 +1295,7 @@
    (neutres sur desktop : masqués par défaut, activés sous 1024 px)
    ============================================================ */
 
-.ch-photo {
-  display: none;
-}
-
-.ch-micro-teaser {
+.ch-banner {
   display: none;
 }
 
@@ -1287,590 +1316,532 @@
 @media (max-width: 1023.98px) {
   .ch-section {
     /* Palette locale, scopée à la section : aucune modification des
-       tokens globaux du site. Section plate et CLAIRE (blanc), qui
-       tranche avec le gris chaud des Témoignages au-dessus. */
-    --ch-ink: hsl(0 0% 6.7%);
-    --ch-wine: hsl(352 79% 30.4%);
-    --ch-muted: hsl(0 0% 33.3%);
-    --ch-veil: hsl(20 23.1% 2.5% / 0.55);
-    --ch-badge-bg: hsl(10 27.3% 4.3% / 0.55);
-    --ch-badge-line: hsl(41 75.5% 68% / 0.4);
-    --ch-badge-ink: hsl(40 40% 94.1%);
-    background-color: hsl(var(--neutral-100));
+       tokens globaux du site. */
+    --ch-bg: hsl(20 15.8% 3.7%);
+    --ch-bg-2: hsl(26 21% 6.5%);
+    --ch-gold: hsl(41 67% 54.7%);
+    --ch-gold-hi: hsl(41 75.5% 68%);
+    --ch-gold-lo: hsl(39 59% 45.3%);
+    --ch-text: hsl(40 40% 94.1%);
+    --ch-muted: hsl(34 14% 70%);
+    --ch-line: hsl(41 67% 54.7% / 0.22);
+    --ch-ink-btn: hsl(32 49% 6.9%);
+    background-color: var(--ch-bg);
     color: var(--ch-muted);
-    /* Mêmes paddings que les autres sections claires (`py-14 sm:py-20`). */
-    padding-block: 56px;
+    /* Écart de 56 px entre la pagination des Témoignages et le bord haut
+       arrondi du bloc sombre (aucun chevauchement). */
+    margin-block-start: 3.5rem;
+    /* Pas de réserve de barre sticky ici : elle est flottante et déjà
+       compensée par le pied de page (body.arc-has-mobile-bar). */
+    padding-block: 0 3.5rem;
     padding-inline: 16px;
-    /* Section plate : aucun arrondi, aucun halo. */
-    border-radius: 0;
-    /* Ordre du flux : sur-titre -> titre -> carte -> menu -> actions. */
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
+    /* Section suivante claire (FAQ) : le bloc noir se lit comme un bloc
+       posé — mêmes coins arrondis en bas qu'en haut. */
+    border-end-start-radius: 32px;
+    border-end-end-radius: 32px;
   }
 
-  /* Plus de halo : seul un filet de 1 px sépare la section de la FAQ. */
+  /* Halo bordeaux unique, derrière le bas de la bannière. */
   .ch-section::before {
-    content: none;
-  }
-
-  .ch-section::after {
     content: "";
     position: absolute;
+    inset-block-start: 0;
     inset-inline: 0;
-    inset-block-end: 0;
-    block-size: 1px;
-    background-color: hsl(0 0% 0% / 0.08);
+    block-size: 300px;
+    background-image: radial-gradient(
+      120% 55% at 50% 0%,
+      hsl(352 79% 30.4% / 0.32),
+      transparent 62%
+    );
     pointer-events: none;
+    z-index: 0;
   }
 
-  :where(.ch-section) .ch-shell,
-  :where(.ch-section) .ch-grid,
-  :where(.ch-section) .ch-col-text {
-    display: contents;
+  .ch-shell {
+    position: relative;
+    z-index: 1;
   }
 
-  /* --- a) Sur-titre --- */
-  :where(.ch-section)
+  /* --- Bannière plein cadre --- */
 
-  /* Mêmes réglages que `.arc-section-head__eyebrow` (sections
-     « Votre voyage commence ici » et « Témoignages ») : aucune valeur
-     de police propre à cette section. */
-  .ch-eyebrow {
-    order: 1;
-    justify-content: center;
-    gap: 12px;
-    width: fit-content;
-    margin: 0 auto 12px;
-    font-family: var(--font-sans);
-    font-size: var(--fs-12);
-    font-weight: 500;
-    line-height: 1.35;
-    /* 0.2em : valeur rendue par `.arc-section-head__eyebrow` (2,4 px à
-       12 px) — repris à l'identique. */
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+  .ch-banner {
+    position: relative;
+    display: block;
+    block-size: 220px;
+    inline-size: calc(100% + 32px);
+    margin-inline: -16px;
+    overflow: clip;
+    /* La voiture s'enfonce dans le noir, sans cassure. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      hsl(0 0% 0%) 55%,
+      hsl(0 0% 0% / 0) 100%
+    );
+    mask-image: linear-gradient(to bottom, hsl(0 0% 0%) 55%, hsl(0 0% 0% / 0) 100%);
+  }
+
+  .ch-banner__img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    /* Taille native 736 × 589 : jamais agrandie au-delà. */
+    max-inline-size: 736px;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  [data-inview="true"] .ch-banner__img {
+    animation: ch-banner-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Reflet doré unique qui traverse la voiture. */
+  .ch-banner__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-image: linear-gradient(
+      105deg,
+      hsl(0 0% 100% / 0) 38%,
+      hsl(41 75.5% 68% / 0.16) 50%,
+      hsl(0 0% 100% / 0) 62%
+    );
+    transform: translateX(-120%);
+  }
+
+  [data-inview="true"] .ch-banner__sheen {
+    animation: ch-sheen 1400ms cubic-bezier(0.22, 1, 0.36, 1) 500ms 1 forwards;
+  }
+
+  /* Pastille « Rabat-Salé · Casablanca » */
+  .ch-pin {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-start: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 7px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    background-color: hsl(20 15.8% 3.7% / 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(41 75.5% 68% / 0.35);
+    color: var(--ch-text);
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  [data-inview="true"] .ch-pin {
+    animation: ch-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 350ms forwards;
+  }
+
+  .ch-pin__icon {
+    inline-size: 14px;
+    block-size: 14px;
+    color: var(--ch-gold);
+  }
+
+  /* --- En-tête centré, qui chevauche le bas de la bannière --- */
+
+  .ch-col-text {
+    position: relative;
+    z-index: 2;
+    margin-block-start: -48px;
     text-align: center;
-    color: var(--title-on-light);
+  }
+
+  .ch-eyebrow {
+    justify-content: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ch-gold-hi);
+    opacity: 0;
     white-space: nowrap;
   }
 
-  :where(.ch-section) [dir="rtl"] .ch-eyebrow {
-    font-family: var(--font-arabic);
-    font-size: 0.8125rem;
-    letter-spacing: 0;
-    text-transform: none;
-    white-space: nowrap;
-  }
-
-  :where(.ch-section) .ch-eyebrow__long {
+  .ch-eyebrow__long {
     display: none;
   }
 
-  :where(.ch-section) .ch-eyebrow__short {
+  .ch-eyebrow__short {
     display: inline;
   }
 
-  /* Les deux petits traits bordeaux/or des autres sections du site
-     (même construction que `.arc-section-head__rule`). */
-  :where(.ch-section)
   [data-inview] .ch-eyebrow .ch-eyebrow__rule {
     inline-size: 24px;
-    block-size: 2px;
-    border-radius: var(--ds-radius-pill);
-    background-color: transparent;
-    background-image: linear-gradient(
-      to right,
-      var(--color-brand) 0 72%,
-      hsl(var(--brand-text-on-light-ch) / 0.45) 72% 100%
-    );
+    block-size: 1px;
+    background-color: hsl(41 67% 54.7% / 0.55);
     animation: none;
     transform: none;
-    opacity: 1;
   }
 
-  :where(.ch-section) [dir="rtl"] [data-inview] .ch-eyebrow .ch-eyebrow__rule {
-    background-image: linear-gradient(
-      to left,
-      hsl(var(--brand-fill-ch)) 0 72%,
-      hsl(var(--brand-text-on-light-ch) / 0.45) 72% 100%
-    );
+  [data-inview="true"] .ch-eyebrow {
+    animation: ch-fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-eyebrow {
-    animation: ch-fade-up 600ms var(--ds-ease-out) forwards;
-  }
-
-  /* --- b) Titre (aucun recouvrement avec la photo) --- */
-  :where(.ch-section)
-
-  /* Mêmes réglages que `.arc-section-title`. */
   .ch-title {
-    order: 2;
-    margin: 0 auto;
-    text-align: center;
-    font-family: var(--font-hero);
-    font-weight: var(--title-weight);
-    font-size: var(--h2-size);
-    line-height: var(--title-leading);
-    letter-spacing: var(--title-tracking);
+    margin-block-start: 12px;
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
     text-wrap: balance;
-    color: var(--title-on-light);
+    color: var(--ch-text);
   }
 
-  :where(.ch-section) [dir="rtl"] .ch-title {
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  :where(.ch-section) .ch-line {
+  .ch-line {
     display: block;
     overflow: hidden;
-    margin-block-end: 0;
     padding-block: 0;
+    margin-block-end: 0;
   }
 
-  :where(.ch-section) .ch-line__inner {
+  .ch-line__inner {
     transform: translateY(100%);
     animation: none;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-line__inner {
-    animation: ch-mask 600ms var(--ds-ease-out) forwards;
+  [data-inview="true"] .ch-line__inner {
+    animation: ch-mask 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
+  [data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
     animation-delay: 90ms;
   }
 
-  /* Couleur PLATE (aucun dégradé, aucun or). */
-  :where(.ch-section)
-  /* « conduisons. » : même graisse et même taille que le reste du
-     titre, seule la couleur change (bordeaux). */
   .ch-accent {
-    font-weight: inherit;
-    font-size: inherit;
-    color: var(--ch-wine);
-    font-style: italic;
-    background-image: none;
-    -webkit-text-fill-color: currentColor;
+    color: var(--ch-gold);
   }
 
-  :where(.ch-section) [dir="rtl"] .ch-accent {
-    font-style: normal;
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ch-accent {
+      background-image: linear-gradient(100deg, hsl(41 75.5% 68%), hsl(39 59% 45.3%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
-  /* Sous-titre : mêmes réglages que `.arc-section-head__desc` des
-     autres sections (gris de référence, centré, aucune coupure). */
-  :where(.ch-section)
+  /* Le paragraphe d'introduction répète les trois lignes : masqué en mobile. */
   .ch-intro {
-    display: block;
-    order: 3;
-    max-width: 36ch;
-    margin: 12px auto 0;
-    font-family: var(--font-sans);
-    font-size: var(--fs-16);
-    font-weight: 400;
-    line-height: 1.5;
-    letter-spacing: -0.005em;
-    color: var(--text-muted-on-light);
-    text-align: center;
-    text-wrap: balance;
+    display: none;
   }
 
-  /* --- c) Carte photo --- */
-  :where(.ch-section)
-
-  .ch-card {
-    order: 4;
-    display: block;
-    position: relative;
-    margin-block-start: 24px;
-    inline-size: 100%;
-    /* 232 px : valeur de repli prévue quand la section dépasse 880 px. */
-    block-size: 232px;
-    border-radius: 26px;
-    overflow: hidden;
-    background-color: hsl(0 0% 93%);
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  :where(.ch-section) [data-inview="true"] .ch-card {
-    animation: ch-fade-up 700ms var(--ds-ease-out) 200ms forwards;
-  }
-
-  :where(.ch-section) .ch-photo__frame {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-  }
-
-  :where(.ch-section) .ch-photo__img {
-    display: block;
-    inline-size: 100%;
-    block-size: 100%;
-    /* 736 × 589 natif → réduit ici, jamais agrandi. */
-    max-inline-size: 736px;
-    object-fit: cover;
-    object-position: 60% 40%;
-    transform: scale(1.05);
-  }
-
-  /* Voile limité à la carte, uniquement pour la lisibilité de la
-     pastille : aucun fondu de la photo dans le fond. */
-
-  :where(.ch-section) .ch-photo__badge {
-    position: absolute;
-    inset-block-end: 14px;
-    inset-inline-start: 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-block: 0;
-    padding-block: 7px;
-    padding-inline: 11px;
-    border: 1px solid var(--ch-badge-line);
-    border-radius: var(--ds-radius-pill);
-    background-color: var(--ch-badge-bg);
-    color: var(--ch-badge-ink);
-    font-size: 13px;
-    line-height: 1;
-  }
-
-  :where(.ch-section) .ch-photo__badge svg {
-    inline-size: 14px;
-    block-size: 14px;
-    color: hsl(41 67% 54.7%);
-  }
-
-  /* --- d) Menu des 3 services : filets seuls, sans panneau --- */
-  :where(.ch-section)
+  /* --- Panneau des services : un seul conteneur, 3 lignes --- */
 
   .ch-route {
-    order: 5;
     position: relative;
-    margin-block-start: 24px;
-    padding: 0;
-    border-radius: 0;
-    background-image: none;
+    margin-block-start: 20px;
+    padding-block: 4px;
+    padding-inline: 16px;
+    border-radius: 22px;
+    background-image: linear-gradient(
+      180deg,
+      hsl(0 0% 100% / 0.035),
+      hsl(0 0% 100% / 0.015)
+    );
+    opacity: 0;
+    transform: translateY(14px);
   }
 
-  :where(.ch-section) .ch-route::before,
-  :where(.ch-section) .ch-route::after {
-    content: none;
+  /* Bordure 1 px en dégradé or → transparent (technique mask, sans ombre). */
+  .ch-route::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 1px;
+    background-image: linear-gradient(
+      180deg,
+      hsl(41 75.5% 68% / 0.5),
+      hsl(41 67% 54.7% / 0.08) 45%,
+      hsl(0 0% 0% / 0)
+    );
+    -webkit-mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),
+      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));
+    -webkit-mask-clip: content-box, border-box;
+    mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),
+      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));
+    mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
   }
 
-  /* Point rouge + libellé + flèche : même construction que les lignes
-     de « Votre voyage commence ici » (point 6 px, gap 12 px). */
-  :where(.ch-section)
+  .ch-route::before {
+    display: none;
+  }
+
+  [data-inview="true"] .ch-route {
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  }
+
   .ch-step {
     position: relative;
     display: grid;
-    grid-template-columns: 6px minmax(0, 1fr) 24px;
-    gap: 12px;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    gap: 14px;
     align-items: center;
-    /* Hauteur reprise à l'identique de la section de référence
-       (`py-3.5` + libellé 19 px / 1.12) : ni plus, ni moins. */
-    padding-block: 14px;
+    min-block-size: 72px;
+    padding-block: 8px;
     padding-inline: 0;
+    border-block-end: 0;
     text-align: start;
     opacity: 0;
     transform: translateY(10px);
-    transition: background-color 160ms var(--ds-ease-out);
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  /* Filet au-dessus de chaque ligne (étirable). */
-  :where(.ch-section)
-  .ch-step::before {
+  /* Filet entre les lignes, jamais après la dernière. */
+  .ch-step + .ch-step::before {
     content: "";
     position: absolute;
-    inset-inline: 0;
     inset-block-start: 0;
-    block-size: 1px;
-    background-color: hsl(var(--neutral-4) / 0.1);
-    transform: scaleX(0);
-    transform-origin: left center;
-  }
-
-  :where(.ch-section) [dir="rtl"] .ch-step::before {
-    transform-origin: right center;
-  }
-
-  /* Filet sous la dernière ligne. */
-  :where(.ch-section)
-  .ch-step:last-of-type::after {
-    content: "";
-    position: absolute;
     inset-inline: 0;
-    inset-block-end: 0;
     block-size: 1px;
-    background-color: hsl(var(--neutral-4) / 0.1);
+    background-image: linear-gradient(
+      90deg,
+      hsl(0 0% 0% / 0),
+      var(--ch-line),
+      hsl(0 0% 0% / 0)
+    );
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-step::before {
-    animation: ch-rule-x 600ms var(--ds-ease-out) forwards;
-  }
-
-  :where(.ch-section) .ch-step__icon,
-  :where(.ch-section) .ch-step__desc,
-  :where(.ch-section) .ch-step__index {
+  .ch-step__node,
+  .ch-step__index {
     display: none;
   }
 
-  /* Le point rouge, dans le flux, aligné sur l'axe du libellé. */
-  :where(.ch-section)
-  .ch-step__node {
+  .ch-step__icon {
     display: block;
-    position: static;
-    inset: auto;
-    transform: none;
-    inline-size: 6px;
-    block-size: 6px;
-    border: 0;
-    border-radius: var(--ds-radius-pill);
-    background: var(--color-brand-red);
-    animation: none;
+    inline-size: 24px;
+    block-size: 24px;
+    color: var(--ch-gold);
   }
 
-  /* Le libellé devient l'élément de la colonne centrale. */
-  :where(.ch-section)
   .ch-step__body {
-    display: contents;
+    display: block;
+    min-inline-size: 0;
   }
 
-  /* Mêmes réglages que les titres de ligne de « Votre voyage commence
-     ici » (`font-heading`, 19 px, 500, 1.12, encre). */
-  :where(.ch-section)
   .ch-step__title {
-    font-family: var(--font-heading);
-    font-size: 1.1875rem;
-    font-weight: 500;
-    line-height: 1.12;
-    color: var(--color-ink);
-  }
-
-  :where(.ch-section) [dir="rtl"] .ch-step__title {
-    font-family: var(--font-sans), sans-serif;
-    font-size: 0.90625rem;
+    display: block;
+    font-size: clamp(15.5px, 4.3vw, 16.5px);
     font-weight: 600;
-    line-height: 1.24;
-    letter-spacing: 0;
+    line-height: 1.25;
+    color: var(--ch-text);
   }
 
-  :where(.ch-section) .ch-step .ch-step__arrow {
-    inline-size: 20px;
-    block-size: 20px;
-    color: var(--ch-wine);
-    justify-self: center;
-    transition: transform 160ms var(--ds-ease-out);
+  .ch-step__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-block-start: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ch-muted);
   }
 
-  :where(.ch-section) .ch-step:active {
-    background-color: hsl(352 79% 30.4% / 0.04);
+  .ch-step .ch-step__arrow {
+    inline-size: 18px;
+    block-size: 18px;
+    color: var(--ch-gold-hi);
+    justify-self: end;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  :where(.ch-section) .ch-step:active .ch-step__arrow {
+  .ch-step:active {
+    background-color: hsl(41 67% 54.7% / 0.07);
+  }
+
+  .ch-step:active .ch-step__arrow {
     transform: translateX(3px);
   }
 
-  :where(.ch-section) [dir="rtl"] .ch-step:active .ch-step__arrow {
+  [dir="rtl"] .ch-step:active .ch-step__arrow {
     transform: translateX(-3px);
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-step {
-    animation: ch-row 600ms var(--ds-ease-out) forwards;
+  [data-inview="true"] .ch-step {
+    animation: ch-row 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-step:nth-of-type(1) {
+  [data-inview="true"] .ch-step:nth-of-type(1) {
+    animation-delay: 320ms;
+  }
+
+  [data-inview="true"] .ch-step:nth-of-type(2) {
     animation-delay: 400ms;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-step:nth-of-type(2) {
-    animation-delay: 470ms;
+  [data-inview="true"] .ch-step:nth-of-type(3) {
+    animation-delay: 480ms;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-step:nth-of-type(3) {
-    animation-delay: 540ms;
+  @media (prefers-reduced-motion: no-preference) {
+    /* Icônes : tracé progressif, puis léger remplissage. */
+    [data-inview="true"] .ch-step__icon > * {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: ch-trace 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    [data-inview="true"] .ch-step:nth-of-type(1) .ch-step__icon > * {
+      animation-delay: 300ms;
+    }
+
+    [data-inview="true"] .ch-step:nth-of-type(2) .ch-step__icon > * {
+      animation-delay: 380ms;
+    }
+
+    [data-inview="true"] .ch-step:nth-of-type(3) .ch-step__icon > * {
+      animation-delay: 460ms;
+    }
   }
 
-  /* --- e) Rangée d'action --- */
-  :where(.ch-section)
+  /* --- Action : un seul bouton or, pleine largeur --- */
 
   .ch-actions {
-    order: 6;
-    display: flex;
-    flex-wrap: nowrap;
-    margin-block-start: 24px;
-    flex-direction: row;
+    margin-block-start: 18px;
+    gap: 14px;
     align-items: center;
-    gap: 10px;
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-actions {
-    animation: ch-fade-up 700ms var(--ds-ease-out) 700ms forwards;
+  [data-inview="true"] .ch-actions {
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards;
   }
 
-  /* Bouton noir PLAT : ni dégradé, ni halo, ni ombre. */
-  :where(.ch-section)
   .ch-cta {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-    block-size: 54px;
-    min-block-size: 54px;
-    padding-inline: 8px;
-    border-radius: var(--ds-radius-pill);
-    background-image: none;
-    background-color: var(--ch-ink);
-    box-shadow: none;
+    position: relative;
+    inline-size: 100%;
+    min-block-size: 56px;
+    border-radius: 999px;
+    padding-block: 4px;
+    padding-inline: 6px;
+    background-image: linear-gradient(
+      135deg,
+      hsl(41 75.5% 68%),
+      hsl(41 67% 54.7%) 55%,
+      hsl(39 59% 45.3%)
+    );
+    background-color: var(--ch-gold);
+    color: var(--ch-ink-btn);
+    box-shadow: 0 10px 28px hsl(41 67% 54.7% / 0.22);
   }
 
-  :where(.ch-section) .ch-cta::after {
-    content: none;
+  /* Reflet unique, traversé une seule fois. */
+  .ch-cta::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 38%;
+    opacity: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      105deg,
+      hsl(0 0% 100% / 0) 0%,
+      hsl(0 0% 100% / 0.45) 50%,
+      hsl(0 0% 100% / 0) 100%
+    );
+    transform: translateX(-150%);
   }
 
-  :where(.ch-section) .ch-cta__fill {
+  [data-inview="true"] .ch-cta::after {
+    animation: ch-sheen 1200ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms 1 forwards;
+  }
+
+  .ch-cta__fill {
     display: none;
   }
 
-  :where(.ch-section) .ch-cta__label {
+  .ch-cta__label {
     flex: 1 1 auto;
-    min-inline-size: 0;
-    padding-inline-start: 12px;
+    padding-inline-start: 16px;
     text-align: start;
-    overflow: hidden;
   }
 
-  :where(.ch-section) .ch-cta__label strong {
+  .ch-cta__label strong {
     font-size: 16px;
     font-weight: 600;
-    color: hsl(var(--neutral-100));
-    white-space: nowrap;
+    color: var(--ch-ink-btn);
   }
 
-  :where(.ch-section) .ch-cta__label span {
-    display: none;
+  .ch-cta__label span {
+    font-size: 12px;
+    color: hsl(32 49% 6.9% / 0.72);
   }
 
-  :where(.ch-section) .ch-cta__circle {
-    inline-size: 38px;
-    block-size: 38px;
-    flex: 0 0 auto;
-    background-color: hsl(var(--neutral-100));
-    color: var(--ch-ink);
+  .ch-cta__circle {
+    inline-size: 40px;
+    block-size: 40px;
+    flex: 0 0 40px;
+    background-color: var(--ch-ink-btn);
+    color: var(--ch-gold);
   }
 
-  /* WhatsApp : rond, trait fin, à côté du bouton principal. */
-  :where(.ch-section)
   .ch-whatsapp {
-    order: 6;
-    flex: 0 0 54px;
-    inline-size: 54px;
-    block-size: 54px;
-    min-block-size: 54px;
-    padding: 0;
-    gap: 0;
-    justify-content: center;
-    border-radius: var(--ds-radius-pill);
-    border: 1px solid hsl(0 0% 0% / 0.25);
-    background-color: transparent;
-    color: var(--ch-ink);
-    /* Le libellé reste accessible aux lecteurs d'écran, seul son rendu
-       disparaît au profit de la bulle. */
-    font-size: 0;
+    align-self: center;
+    min-block-size: 44px;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ch-gold-hi);
   }
 
-  :where(.ch-section) .ch-whatsapp__circle {
+  .ch-whatsapp__circle {
     inline-size: 22px;
     block-size: 22px;
     border: 0;
-    background: none;
-    color: currentColor;
+    color: var(--ch-gold-hi);
   }
 
-  :where(.ch-section) .ch-whatsapp svg {
-    inline-size: 22px;
-    block-size: 22px;
+  .ch-whatsapp svg {
+    inline-size: 18px;
+    block-size: 18px;
   }
 
-  /* Sous 360 px (zoom Android élevé) : on réduit le libellé et le rond
-     plutôt que de passer à la ligne. */
-  :where(.ch-section)
-  @media (max-width: 359.98px) {
-    .ch-cta {
-      gap: 6px;
-      padding-inline: 4px;
-    }
-
-    .ch-cta__label {
-      padding-inline-start: 4px;
-    }
-
-    .ch-cta__label strong {
-      font-size: 15px;
-    }
-
-    .ch-cta__circle {
-      inline-size: 36px;
-      block-size: 36px;
-      flex: 0 0 36px;
-    }
-  }
-
-  /* --- f) Micro-texte (hors de la rangée d'action) --- */
-  :where(.ch-section)
-
-  .ch-micro-teaser {
-    order: 7;
-    display: block;
-    margin-block-start: 16px;
+  .ch-micro {
     text-align: center;
     font-size: 13px;
     color: var(--ch-muted);
-    opacity: 0;
-    transform: translateY(12px);
+    white-space: nowrap;
   }
 
-  :where(.ch-section) [data-inview="true"] .ch-micro-teaser {
-    animation: ch-fade-up 700ms var(--ds-ease-out) 820ms forwards;
-  }
-
-  /* Dès 640 px, les sections claires du site passent à `py-20` : même
-     rythme ici. */
-  :where(.ch-section)
-  @media (min-width: 640px) {
-    .ch-section {
-      padding-block: 80px;
-    }
-  }
-
-  /* Environ 72 px entre le bas du bloc et le sur-titre de la FAQ
-     (espacement du voisin uniquement, en mobile). */
-  .ch-section + .section-y {
-    padding-block-start: 22px;
-  }
-
-  /* --- g) Éléments retirés en mobile --- */
-  :where(.ch-section)
-
-  .ch-micro,
-  :where(.ch-section) .ch-col-media {
+  /* La grande photo Mercedes reste sur la page du formulaire uniquement. */
+  .ch-col-media {
     display: none;
   }
 
-  /* Focus visible : bordeaux, décalé de 3 px. */
-  :where(.ch-section)
+  /* Focus visible : or, décalé de 3 px. */
   .ch-step:focus-visible,
-  :where(.ch-section) .ch-cta:focus-visible,
-  :where(.ch-section) .ch-whatsapp:focus-visible {
-    outline: 2px solid var(--ch-wine);
+  .ch-cta:focus-visible,
+  .ch-whatsapp:focus-visible {
+    outline: 2px solid var(--ch-gold-hi);
     outline-offset: 3px;
   }
 }
 
 /* ---------- 12. Animations de la composition mobile ---------- */
+
+@keyframes ch-banner-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 
 @keyframes ch-fade-up {
   from {
@@ -1889,15 +1860,6 @@
   }
   to {
     opacity: 1;
-  }
-}
-
-@keyframes ch-card-settle {
-  from {
-    transform: scale(1.05);
-  }
-  to {
-    transform: scale(1);
   }
 }
 
@@ -1938,644 +1900,37 @@
   }
 }
 
-@keyframes ch-rule-x {
+@keyframes ch-trace {
   from {
-    transform: scaleX(0);
+    stroke-dashoffset: 1;
   }
   to {
-    transform: scaleX(1);
+    stroke-dashoffset: 0;
   }
 }
 
 /* Mouvement réduit : tout est visible immédiatement, sans transform,
    sans reflet ni tracé — le contenu ne dépend jamais d'une animation. */
 @media (prefers-reduced-motion: reduce) {
-  .ch-card,
+  .ch-banner__img,
+  .ch-pin,
+  .ch-banner__sheen,
   .ch-eyebrow,
   .ch-line__inner,
-  .ch-accent,
   .ch-route,
   .ch-step,
-  .ch-step::before,
+  .ch-step__icon > *,
   .ch-actions,
-  .ch-micro-teaser {
+  .ch-cta::after {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
     filter: none !important;
-    clip-path: none !important;
     stroke-dasharray: none !important;
     stroke-dashoffset: 0 !important;
   }
 
-  .ch-micro-teaser {
-    display: block;
-  }
-}
-
-/* ============================================================
-   13. PAGE « Location avec chauffeur » — MOBILE UNIQUEMENT
-   ------------------------------------------------------------
-   La page partage ses classes avec la section d'accueil : ses
-   règles sont donc explicitement scopées (`data-theme="dark"` sur
-   l'enveloppe, variables dédiées) pour que les composants du thème
-   clair résolvent leurs tokens sur le fond sombre de la page, sans
-   retouche élément par élément. Rien de tout ceci ne s'applique
-   au-dessus de 1024 px.
-   ============================================================ */
-
-/* Éléments propres à la composition mobile : invisibles en desktop,
-   la page garde exactement sa structure d'origine. */
-.ch-pills,
-.ch-acc,
-.ch-steps__note,
-.ch-wa-link {
-  display: none;
-}
-
-@media (max-width: 1023.98px) {
-  /* --- Palette de la page sombre (variables dédiées) --- */
-  .ch-page {
-    --ch-p-bg: hsl(0 0% 7.1%);
-    --ch-p-text: hsl(40 40% 94.1%);
-    --ch-p-muted: hsl(34 14% 70%);
-    --ch-p-faint: hsl(34 10.4% 60.6%);
-    --ch-p-line: hsl(0 0% 100% / 0.12);
-    --ch-p-field: hsl(0 0% 100% / 0.06);
-    --ch-p-border: hsl(0 0% 100% / 0.18);
-    --ch-p-label: hsl(37 19.1% 81.6%);
-    --ch-p-error: hsl(4 90% 78%);
-    --ch-p-accent: hsl(41 67% 54.7%);
-    --ch-p-veil: hsl(20 23.1% 2.5%);
-    display: flex;
-    flex-direction: column;
-    background-color: var(--ch-p-bg);
-    /* Réserve basse : la barre collante ne recouvre jamais la fin. */
-    padding-block-end: 88px;
-  }
-
-  /* --- Ordre des blocs : hero → pastilles → demande → étapes --- */
-  .ch-page > [data-ch-block="hero"] {
-    order: 1;
-  }
-
-  .ch-page > [data-ch-block="pills"] {
-    order: 2;
-  }
-
-  .ch-page > [data-ch-block="demande"] {
-    order: 3;
-  }
-
-  .ch-page > [data-ch-block="steps"] {
-    order: 4;
-  }
-
-  /* Supprimées en mobile : reprises par l'accordéon et les pastilles. */
-  .ch-page > [data-ch-block="ways"],
-  .ch-page > [data-ch-block="band"] {
-    display: none;
-  }
-
-  /* --- 2.1 Hero compact --- */
-  .ch-hero {
-    min-block-size: min(70svh, 560px);
-    padding-block-end: 32px;
-    padding-inline: 16px;
-    background-color: var(--ch-p-bg);
-    color: var(--ch-p-muted);
-  }
-
-  /* Voile de lisibilité sur la zone du texte uniquement. */
-  /* Le bloc de texte occupe la moitié basse : le voile doit y être franc
-     pour garantir 4.5:1 mesuré, puis il s'efface vers le haut pour
-     laisser la photo lisible. */
-  .ch-hero__scrim {
-    background-image: linear-gradient(
-      to top,
-      hsl(20 23.1% 2.5% / 0.95) 0%,
-      hsl(20 23.1% 2.5% / 0.94) 42%,
-      hsl(20 23.1% 2.5% / 0.91) 60%,
-      hsl(20 23.1% 2.5% / 0.8) 72%,
-      hsl(20 23.1% 2.5% / 0.42) 88%,
-      hsl(20 23.1% 2.5% / 0.14) 100%
-    );
-  }
-
-  .ch-hero .ch-eyebrow {
-    color: var(--ch-p-faint);
-  }
-
-  .ch-hero .ch-title {
-    color: var(--ch-p-text);
-  }
-
-  .ch-hero .ch-eyebrow__rule {
-    background-color: var(--ch-p-accent);
-  }
-
-  .ch-hero .ch-accent {
-    color: var(--ch-p-accent);
-  }
-
-  .ch-hero .ch-intro {
-    color: var(--ch-p-muted);
-  }
-
-  .ch-hero__actions {
-    margin-block-start: 24px;
-    flex-wrap: nowrap;
-    gap: 10px;
-  }
-
-  /* Bouton principal pleine largeur + WhatsApp rond 54 px. */
-  /* Le bouton principal du thème (le même que « Réserver ») :
-     fond de marque plein, texte blanc, aucune ombre ni dégradé. */
-  .ch-hero .ch-cta {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-    block-size: 54px;
-    min-block-size: 54px;
-    background-color: var(--color-brand);
-    background-image: none;
-    border: 1px solid transparent;
-    border-radius: var(--radius-pill);
-    color: var(--brand-on-fill);
-    box-shadow: none;
-  }
-
-  .ch-hero .ch-cta__label strong {
-    color: var(--brand-on-fill);
-  }
-
-  .ch-hero .ch-cta__circle {
-    background-color: var(--brand-on-fill);
-    color: hsl(var(--neutral-4));
-  }
-
-  .ch-hero .ch-cta__fill {
-    display: none;
-  }
-
-  .ch-hero .ch-whatsapp {
-    flex: 0 0 54px;
-    inline-size: 54px;
-    block-size: 54px;
-    min-block-size: 54px;
-    justify-content: center;
-    padding: 0;
-    gap: 0;
-    border: 1px solid hsl(0 0% 100% / 0.25);
-    border-radius: var(--ds-radius-pill);
-    /* Le libellé reste lu par les lecteurs d'écran. */
-    font-size: 0;
-  }
-
-  .ch-hero .ch-whatsapp__circle {
-    inline-size: 22px;
-    block-size: 22px;
-    border: 0;
-    background: none;
-    color: var(--ch-p-text);
-  }
-
-  /* Indicateur « DÉCOUVRIR » : supprimé. */
-  .ch-repere {
-    display: none;
-  }
-
-  /* « Ce que nous pouvons affirmer » : remplacé par les pastilles
-     (reprises à l'identique), donc masqué en mobile. */
-  .ch-trust {
-    display: none;
-  }
-
-  /* --- 2.2 Pastilles de réassurance --- */
-  .ch-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin: 20px 16px 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .ch-pill-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-block-size: 36px;
-    padding-inline: 12px;
-    border: 1px solid hsl(0 0% 100% / 0.14);
-    border-radius: var(--ds-radius-pill);
-    background-color: var(--ch-p-field);
-    color: var(--ch-p-text);
-    font-size: 13px;
-    line-height: 1.2;
-  }
-
-  .ch-pill-item svg {
-    inline-size: 14px;
-    block-size: 14px;
-    color: var(--ch-p-accent);
-  }
-
-  /* --- 2.5 Rythme des blocs --- */
-  .ch-block {
-    padding-block: 48px;
-    padding-inline: 16px;
-  }
-
-  .ch-block--ink,
-  .ch-block--light {
-    background-color: var(--ch-p-bg);
-    color: var(--ch-p-muted);
-  }
-
-  .ch-block__title {
-    color: var(--ch-p-text);
-  }
-
-  .ch-block .ch-eyebrow {
-    color: var(--ch-p-faint);
-  }
-
-  .ch-block .ch-eyebrow__rule {
-    background-color: var(--ch-p-accent);
-  }
-
-  .ch-block .ch-intro {
-    color: var(--ch-p-muted);
-  }
-
-  /* --- 2.3 Accordéon des services --- */
-  .ch-acc {
-    display: block;
-    margin-block-start: 28px;
-    border-block-start: 1px solid var(--ch-p-line);
-  }
-
-  .ch-acc__item {
-    border-block-end: 1px solid var(--ch-p-line);
-  }
-
-  .ch-acc__heading {
-    margin: 0;
-    font-size: inherit;
-    font-weight: inherit;
-  }
-
-  .ch-acc__head {
-    display: grid;
-    grid-template-columns: 6px minmax(0, 1fr) 24px;
-    gap: 12px;
-    align-items: center;
-    inline-size: 100%;
-    min-block-size: 60px;
-    padding-block: 14px;
-    padding-inline: 0;
-    border: 0;
-    background: none;
-    color: var(--ch-p-text);
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .ch-acc__dot {
-    inline-size: 6px;
-    block-size: 6px;
-    border-radius: var(--ds-radius-pill);
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.35);
-  }
-
-  .ch-acc__item[data-open="true"] .ch-acc__dot {
-    background-color: var(--color-brand-red);
-    box-shadow: none;
-  }
-
-  .ch-acc__title {
-    font-family: var(--font-heading);
-    font-size: 1.1875rem;
-    font-weight: 500;
-    line-height: 1.12;
-  }
-
-  [dir="rtl"] .ch-acc__title {
-    font-family: var(--font-sans), sans-serif;
-    font-size: 0.90625rem;
-    font-weight: 600;
-    line-height: 1.24;
-    letter-spacing: 0;
-  }
-
-  .ch-acc__chev {
-    color: var(--ch-p-accent);
-    justify-self: end;
-    transition: transform 240ms var(--ds-ease-out);
-  }
-
-  .ch-acc__item[data-open="true"] .ch-acc__chev {
-    transform: rotate(180deg);
-  }
-
-  /* Déploiement : hauteur + opacité, 240 ms. */
-  .ch-acc__panel {
-    display: grid;
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition:
-      grid-template-rows 240ms var(--ds-ease-out),
-      opacity 240ms var(--ds-ease-out);
-  }
-
-  .ch-acc__item[data-open="true"] .ch-acc__panel {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-
-  .ch-acc__panelInner {
-    overflow: hidden;
-  }
-
-  .ch-acc__desc {
-    margin-block: 0 16px;
-    color: var(--ch-p-muted);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-
-  .ch-acc__idealLabel {
-    margin-block: 0 8px;
-    color: var(--ch-p-faint);
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-  }
-
-  .ch-acc__ideal {
-    margin: 0 0 20px;
-    padding: 0;
-    list-style: none;
-    color: var(--ch-p-muted);
-    font-size: 14px;
-    line-height: 1.45;
-  }
-
-  .ch-acc__ideal li {
-    display: flex;
-    gap: 8px;
-    align-items: baseline;
-  }
-
-  .ch-acc__ideal li::before {
-    content: "";
-    flex: none;
-    inline-size: 4px;
-    block-size: 4px;
-    margin-block-start: 8px;
-    border-radius: var(--ds-radius-pill);
-    background-color: var(--ch-p-accent);
-  }
-
-  /* --- 2.4 Trois étapes compactes --- */
-  .ch-steps {
-    position: static;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-block-start: 28px;
-    padding-inline-start: 0;
-    list-style: none;
-    counter-reset: chstep;
-  }
-
-  /* Plus de rail pointillé. */
-  .ch-steps::before {
-    content: none;
-  }
-
-  .ch-stepcard {
-    counter-increment: chstep;
-    padding: 0;
-    /* Plus de timeline pointillée. */
-    border: 0;
-    background: none;
-  }
-
-  .ch-stepcard__node {
-    position: static;
-    inset: auto;
-    display: block;
-    inline-size: auto;
-    block-size: auto;
-    border: 0;
-    background: none;
-    margin-block-end: 8px;
-    color: var(--ch-p-faint);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-  }
-
-  .ch-stepcard__node::before {
-    content: "0" counter(chstep);
-  }
-
-  .ch-stepcard__title {
-    color: var(--ch-p-text);
-    font-size: 15px;
-    line-height: 1.25;
-    text-wrap: balance;
-  }
-
-  .ch-stepcard__desc {
-    display: none;
-  }
-
-  .ch-steps__note {
-    display: block;
-    margin-block: 16px 0;
-    text-align: center;
-    color: var(--ch-p-muted);
-    font-size: 13px;
-  }
-
-  /* --- 1.4 Formulaire sur fond sombre --- */
-  .ch-card {
-    border-radius: 20px;
-    background-color: transparent;
-    color: var(--ch-p-text);
-    padding: 0;
-  }
-
-  .ch-label {
-    color: var(--ch-p-label);
-  }
-
-  .ch-input,
-  .ch-select,
-  .ch-textarea {
-    background-color: var(--ch-p-field);
-    border: 1px solid var(--ch-p-border);
-    color: var(--ch-p-text);
-  }
-
-  .ch-input::placeholder,
-  .ch-textarea::placeholder {
-    color: var(--ch-p-faint);
-  }
-
-  .ch-input:focus-visible,
-  .ch-select:focus-visible,
-  .ch-textarea:focus-visible {
-    outline: 2px solid var(--ch-p-accent);
-    outline-offset: 2px;
-  }
-
-  .ch-error {
-    color: var(--ch-p-error);
-  }
-
-  .ch-seg {
-    background-color: var(--ch-p-field);
-    border: 1px solid var(--ch-p-border);
-  }
-
-  .ch-seg__btn {
-    color: var(--ch-p-muted);
-  }
-
-  .ch-seg__btn[aria-pressed="true"] {
-    background-color: hsl(0 0% 100% / 0.12);
-    color: var(--ch-p-text);
-  }
-
-  .ch-chipbtn {
-    border: 1px solid var(--ch-p-border);
-    background-color: var(--ch-p-field);
-    color: var(--ch-p-text);
-  }
-
-  .ch-btn {
-    border-color: var(--ch-p-border);
-    color: var(--ch-p-text);
-  }
-
-  .ch-btn--solid {
-    background-color: var(--ch-p-accent);
-    border-color: var(--ch-p-accent);
-    color: hsl(32 49% 6.9%);
-  }
-
-  .ch-summary {
-    border-color: var(--ch-p-error);
-    background-color: hsl(4 90% 78% / 0.12);
-    color: var(--ch-p-error);
-  }
-
-  .ch-summary h3 {
-    color: var(--ch-p-error);
-  }
-
-  /* Le service est choisi dans l'accordéon : pas de doublon. */
-  [data-ch-service-field="true"] {
-    display: none;
-  }
-
-  /* Rythme plus serré : le formulaire reste entier, ses étapes et sa
-     logique aussi. */
-  .ch-field {
-    margin-block-start: 12px;
-  }
-
-  .ch-textarea {
-    min-block-size: 96px;
-  }
-
-  .ch-input,
-  .ch-select {
-    min-block-size: 52px;
-  }
-
-  .ch-chips {
-    gap: 6px;
-  }
-
-  .ch-form__pills {
-    margin-block-end: 0;
-  }
-
-  .ch-acc__desc {
-    margin-block: 0 12px;
-  }
-
-  .ch-acc__ideal {
-    margin-block-end: 14px;
-  }
-
-  .ch-steps {
-    margin-block-start: 20px;
-  }
-
-  /* Lien WhatsApp sous le formulaire. */
-  .ch-wa-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-block-start: 16px;
-    color: var(--ch-p-text);
-    font-size: 15px;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  /* --- 3. Apparitions (posées par le JS, jamais indispensables) --- */
-  .ch-page[data-anim="on"] .ch-eyebrow,
-  .ch-page[data-anim="on"] .ch-block__title,
-  .ch-page[data-anim="on"] .ch-pill-item,
-  .ch-page[data-anim="on"] .ch-stepcard {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-
-  .ch-page[data-anim="on"] .ch-eyebrow[data-inview="true"],
-  .ch-page[data-anim="on"] .ch-block__title[data-inview="true"],
-  .ch-page[data-anim="on"] .ch-pill-item[data-inview="true"],
-  .ch-page[data-anim="on"] .ch-stepcard[data-inview="true"] {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 500ms var(--ds-ease-out),
-      transform 500ms var(--ds-ease-out);
-  }
-
-  .ch-page[data-anim="on"] .ch-pill-item:nth-child(2) {
-    transition-delay: 60ms;
-  }
-
-  .ch-page[data-anim="on"] .ch-pill-item:nth-child(3) {
-    transition-delay: 120ms;
-  }
-
-  .ch-page[data-anim="on"] .ch-stepcard:nth-child(2) {
-    transition-delay: 70ms;
-  }
-
-  .ch-page[data-anim="on"] .ch-stepcard:nth-child(3) {
-    transition-delay: 140ms;
-  }
-}
-
-/* Mouvement réduit : tout est visible, sans transformation. */
-@media (prefers-reduced-motion: reduce) {
-  .ch-page .ch-eyebrow,
-  .ch-page .ch-block__title,
-  .ch-page .ch-pill-item,
-  .ch-page .ch-stepcard,
-  .ch-acc__panel,
-  .ch-acc__chev {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  .ch-step__icon > * {
+    stroke-dasharray: none !important;
   }
 }

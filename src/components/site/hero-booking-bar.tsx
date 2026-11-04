@@ -11,6 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import {
   AlertCircle,
+  ArrowRight,
   ArrowUpDown,
   Info,
   MapPin,
@@ -45,76 +46,28 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * FLÈCHE DIAGONALE — référence « Learn more » de la maquette.
- *
- * Une hampe fine (7,17 → 17,7) et une tête à angle DROIT en haut à
- * droite : le second segment (8,7 → 17,7 → 17,16) referme l'équerre.
- * `stroke-linecap: butt` et `stroke-linejoin: miter` : la pointe reste
- * sèche, sans arrondi — c'est ce qui distingue cette flèche de
- * `ArrowRight`.
- *
- * `aria-hidden` : le sens de l'action est porté par le libellé traduit du
- * bouton, l'icône est purement décorative.
- *
- * Réglages (taille, épaisseur de trait) : voir `.hbb-arrow__svg` dans
- * `hero-booking-bar.css` (`--hbb-arrow-stroke`).
+ * Barre de recherche compacte (< 1024 px) affichée sur les slides location
+ * (slides 1 et 3) à l'emplacement exact de l'ancien bouton « Réserver ».
  */
-function DiagonalArrow() {
-  return (
-    <svg
-      className="hbb-arrow__svg"
-      viewBox="0 0 24 24"
-      width="24"
-      height="24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="butt"
-      strokeLinejoin="miter"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {/* Hampe diagonale + tête en équerre (haut droite). */}
-      <path d="M7 17L17 7M8 7h9v9" />
-    </svg>
-  );
-}
-
-/**
- * Deux copies de la flèche dans une fenêtre de 24 px : au repos, la
- * première est en place ; à l'appui / au survol / au focus, elle sort
- * vers le haut à droite (300 ms, ease-out) pendant que la seconde entre
- * par le bas à gauche. Mouvement neutralisé sous
- * `prefers-reduced-motion` (échange instantané, voir la feuille de style).
- * En RTL, le bloc est miroiré (`scaleX(-1)`) : la flèche pointe en haut à
- * gauche et le glissement s'inverse.
- */
-function DiagonalArrowSwap() {
-  return (
-    <span className="hbb-arrow" aria-hidden="true">
-      <span className="hbb-arrow__copy hbb-arrow__copy--in">
-        <DiagonalArrow />
-      </span>
-      <span className="hbb-arrow__copy hbb-arrow__copy--out">
-        <DiagonalArrow />
-      </span>
-    </span>
-  );
-}
-
-/**
- * Compact live booking trigger displayed inside the static homepage Hero
- * on viewports below 1024 px.
- */
-export function HeroMobileCompactBar() {
+export function HeroMobileCompactBar({
+  isActive = false,
+  run = 0,
+}: {
+  isActive?: boolean;
+  /**
+   * Compteur d'activations de la slide : le bouton est remonté à chaque
+   * rejeu, il faut donc réenregistrer le déclencheur du panneau.
+   */
+  run?: number;
+}) {
   const { t, locale } = useI18n();
   const ctx = useBookingSearchOptional();
   const btnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
-    if (!ctx) return;
+    if (!ctx || !isActive) return;
     ctx.registerDefaultTrigger(btnRef.current);
-  }, [ctx]);
+  }, [ctx, isActive, run]);
 
   const defaultPickup = locationAt(t.booking.pickupLocations, DEFAULT_PICKUP_INDEX);
   const controller = ctx?.controller;
@@ -148,12 +101,10 @@ export function HeroMobileCompactBar() {
       }}
     >
       <span className="hbb-mobile__pin" aria-hidden="true">
-        <MapPin size={20} strokeWidth={2.15} />
+        <MapPin size={18} strokeWidth={2.15} />
       </span>
       <span className="hbb-mobile__texts">
-        <span className="hbb-mobile__location">
-          {locationLine}
-        </span>
+        <span className="hbb-mobile__location">{locationLine}</span>
         <span
           className="hbb-mobile__dates tnum"
           data-filled={hasDates ? "true" : undefined}
@@ -161,11 +112,8 @@ export function HeroMobileCompactBar() {
           {datesLine}
         </span>
       </span>
-      <span
-        className="hbb-mobile__cta-disc"
-        aria-hidden="true"
-      >
-        <DiagonalArrowSwap />
+      <span className="hbb-mobile__cta-disc" aria-hidden="true">
+        <ArrowRight className="rtl-flip" size={18} strokeWidth={2.3} />
       </span>
     </button>
   );

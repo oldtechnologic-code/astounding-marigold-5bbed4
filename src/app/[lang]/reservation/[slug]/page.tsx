@@ -5,13 +5,8 @@ import { buildMetadata } from "@/lib/seo";
 import { dictionaries, fill } from "@/lib/messages";
 import { toRouteLocale } from "@/lib/i18n-routing";
 import { BookingForm } from "@/components/site/booking-form";
-import { getAgency } from "@/lib/repo";
-import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
-import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { localizedPath } from "@/lib/i18n-routing";
+import { ReservationHero } from "@/components/site/reservation-hero";
 import { formatMAD } from "@/lib/format";
-import { specLabels } from "@/lib/vehicle-labels";
 
 type Params = Promise<{ slug: string; lang: string }>;
 
@@ -35,14 +30,10 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ReservationPage({ params, searchParams }: { params: Params; searchParams: Search }) {
-  const { slug, lang } = await params;
-  const locale = toRouteLocale(lang);
+  const { slug } = await params;
   const sp = await searchParams;
   const vehicle = await getVehicleBySlug(slug);
   if (!vehicle) notFound();
-  const agency = await getAgency().catch(
-    fallbackOnRepositoryUnavailable(publicAgencyFallback, "reservation:agency"),
-  );
 
   const preset = {
     start: sp.start,
@@ -53,24 +44,12 @@ export default async function ReservationPage({ params, searchParams }: { params
 
   return (
     <>
-      <div className="bk bk--header">
-        <div className="bk__inner">
-          <header className="bk__head">
-            <Link className="bk__back" href={localizedPath(`/vehicules/${slug}`, locale)}>
-              <ArrowLeft className="rtl-flip" size={14} aria-hidden="true" />
-              {dictionaries[locale].booking.eyebrow}
-            </Link>
-            <h1 className="bk__title">
-              {dictionaries[locale].booking.title}
-              <span>
-                {vehicle.brand} {vehicle.model} ·{" "}
-                {specLabels(locale).category(vehicle.category.name)} · {vehicle.year}
-              </span>
-            </h1>
-          </header>
+      <ReservationHero vehicle={vehicle} />
+      <div className="bg-background">
+        <div className="mx-auto max-w-7xl px-4 pt-6 pb-[calc(8.5rem+env(safe-area-inset-bottom,0px))] sm:px-6 sm:pt-7 lg:px-8 lg:pt-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+          <BookingForm vehicle={vehicle} preset={preset} />
         </div>
       </div>
-      <BookingForm vehicle={vehicle} preset={preset} whatsappNumber={agency.phone} />
     </>
   );
 }

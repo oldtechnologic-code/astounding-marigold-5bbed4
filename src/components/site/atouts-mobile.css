@@ -108,9 +108,9 @@
     transform: translate3d(0, 1rem, 0);
     filter: blur(6px);
     transition:
-      opacity 600ms var(--ds-ease-out),
-      transform 600ms var(--ds-ease-out),
-      filter 600ms var(--ds-ease-out);
+      opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 600ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity, filter;
   }
   .atouts-section[data-lc-title="true"] .arc-section-head__title {
@@ -138,8 +138,8 @@
     opacity: 0;
     transform: translate3d(0, 1.5rem, 0);
     transition:
-      opacity 620ms var(--ds-ease-out),
-      transform 620ms var(--ds-ease-out);
+      opacity 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity;
   }
   .atouts-section .lc-sheet[data-visible="true"] {
@@ -209,11 +209,11 @@
      simultanée du précédent vers le haut (0 -> -12 px, 350 ms). */
   .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="active"] {
     pointer-events: auto;
-    animation: lc-step-enter 350ms var(--ds-ease-out) 1 forwards;
+    animation: lc-step-enter 350ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
   .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="exiting"] {
     pointer-events: none;
-    animation: lc-step-exit 350ms var(--ds-ease-out) 1 forwards;
+    animation: lc-step-exit 350ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
 
   .atouts-section .lc-row__code {
@@ -287,10 +287,10 @@
     stroke-dashoffset: 0;
   }
   .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="active"] .lc-check__circle {
-    animation: lc-path-draw 280ms var(--ds-ease-out) 180ms 1 forwards;
+    animation: lc-path-draw 280ms cubic-bezier(0.22, 1, 0.36, 1) 180ms 1 forwards;
   }
   .atouts-section .lc-sheet[data-stepper-ready="true"] .lc-step-item[data-state="active"] .lc-check__tick {
-    animation: lc-path-draw 220ms var(--ds-ease-out) 430ms 1 forwards;
+    animation: lc-path-draw 220ms cubic-bezier(0.22, 1, 0.36, 1) 430ms 1 forwards;
   }
   .atouts-section .lc-step-item[data-state="exiting"] .lc-check__circle,
   .atouts-section .lc-step-item[data-state="exiting"] .lc-check__tick {
@@ -347,9 +347,9 @@
     font-variant-numeric: tabular-nums;
     color: hsl(var(--lc-muted));
     transition:
-      background-color 220ms var(--ds-ease-out),
-      border-color 220ms var(--ds-ease-out),
-      color 220ms var(--ds-ease-out);
+      background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .atouts-section .lc-marker[aria-selected="true"] .lc-marker__pill {
     background-color: var(--brand-fill);
@@ -632,7 +632,7 @@
   .atouts-section .lc-sig-pen {
     opacity: 0;
     pointer-events: none;
-    transition: opacity 140ms var(--ds-ease-out);
+    transition: opacity 140ms cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, opacity;
   }
   .atouts-section .lc-sig-pen[data-active="true"] {
@@ -687,10 +687,10 @@
      typing -> sign-example -> sign-footer -> hold (3,5 s) -> reset
      ---------------------------------------------------------- */
   .atouts-section .lc-sheet[data-phase="sign-example"] .lc-sample__sig-path {
-    animation: lc-path-draw 1400ms var(--ds-ease-out) 1 forwards;
+    animation: lc-path-draw 1400ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
   .atouts-section .lc-sheet[data-phase="sign-example"] .lc-sample__signed {
-    animation: lc-badge-pop 300ms var(--ds-ease-out) 1380ms 1 forwards;
+    animation: lc-badge-pop 300ms cubic-bezier(0.22, 1, 0.36, 1) 1380ms 1 forwards;
   }
 
   .atouts-section .lc-sheet[data-phase="sign-footer"] .lc-sample__sig-path,
@@ -705,10 +705,10 @@
   }
 
   .atouts-section .lc-sheet[data-phase="sign-footer"] .lc-footer__sig-path {
-    animation: lc-path-draw 1600ms var(--ds-ease-out) 1 forwards;
+    animation: lc-path-draw 1600ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
   }
   .atouts-section .lc-sheet[data-phase="sign-footer"] .lc-stamp {
-    animation: lc-stamp-press 350ms var(--ds-ease-out) 1560ms 1 forwards;
+    animation: lc-stamp-press 350ms cubic-bezier(0.22, 1, 0.36, 1) 1560ms 1 forwards;
   }
 
   .atouts-section .lc-sheet[data-phase="hold"] .lc-footer__sig-path {
@@ -722,23 +722,23 @@
 
   .atouts-section .lc-sheet[data-loop-ready="true"][data-phase="reset"] .lc-sample__typed {
     opacity: 0;
-    transition: opacity 600ms var(--ds-ease-out);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .atouts-section .lc-sheet[data-loop-ready="true"][data-phase="reset"] .lc-sample__sig-path,
   .atouts-section .lc-sheet[data-loop-ready="true"][data-phase="reset"] .lc-footer__sig-path {
     stroke-dashoffset: 0;
     opacity: 0;
-    transition: opacity 600ms var(--ds-ease-out);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .atouts-section .lc-sheet[data-loop-ready="true"][data-phase="reset"] .lc-sample__signed {
     opacity: 0;
     transform: scale(1);
-    transition: opacity 600ms var(--ds-ease-out);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .atouts-section .lc-sheet[data-loop-ready="true"][data-phase="reset"] .lc-stamp {
     opacity: 0;
     transform: scale(1) rotate(-8deg);
-    transition: opacity 600ms var(--ds-ease-out);
+    transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 }
 

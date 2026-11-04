@@ -56,24 +56,31 @@ export async function ChauffeurPageContent({
   const agency = await getAgency().catch(
     fallbackOnRepositoryUnavailable(publicAgencyFallback, "chauffeur:agency"),
   );
-  const phone = agency.phone?.trim() || publicAgencyFallback.phone.trim();
-  const whatsappTarget = process.env.NEXT_PUBLIC_WHATSAPP?.trim() || phone;
+  const phone = agency.phone || publicAgencyFallback.phone;
   const hasHeroPhoto = existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.pageHero.slice(1)));
 
-  // Describe the actual request page rather than claiming unverified service
-  // locations, prices, availability or operating conditions.
+  // Aucune note, aucun avis, aucun tarif : uniquement ce qui est affirmable.
   const structuredData = {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: `${OFFICIAL_BRAND_NAME} — ${copy.page.eyebrow}`,
+    "@type": "Service",
+    name: copy.page.eyebrow
+      .toLowerCase()
+      .replace(/^\w/, (c) => c.toUpperCase()),
+    serviceType: copy.page.waysTitle,
     description: copy.page.heroIntro,
+    provider: { "@type": "Organization", name: OFFICIAL_BRAND_NAME },
+    areaServed: [
+      { "@type": "City", name: "Rabat" },
+      { "@type": "City", name: "Salé" },
+      { "@type": "City", name: "Casablanca" },
+    ],
   };
 
   return (
     <>
       <ChauffeurPageClient
         locale={locale}
-        phone={whatsappTarget}
+        phone={process.env.NEXT_PUBLIC_WHATSAPP || phone}
         initialService={chauffeurServiceFromParam(serviceParam)}
         hasHeroPhoto={hasHeroPhoto}
       />

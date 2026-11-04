@@ -78,17 +78,20 @@ export function buildFleetTileSizes(_isLandscape: boolean, imageWidth: number | 
 }
 
 /**
- * Panneau « Showroom » : la carte mesure 82 % de la largeur d'écran sous
- * 768 px (280 px au téléphone) et plafonne à 560 px au bureau. `sizes`
- * annonce donc cette largeur RÉELLE d'affichage : le navigateur choisit
- * dans le srcset un palier toujours supérieur à la taille affichée (jamais
- * de sous-échantillonnage, donc plus de flou), y compris en 2×/3× où il
- * retire 640 → 1920 px.
- *
- * NB : les largeurs demandées ne sont plus plafonnées par les dimensions
- * natives de la photo (c'était la cause du flou : une photo de 1600 px
- * était demandée en 340 px puis étirée).
+ * `sizes` adapté au panneau 4:5 du Showroom (`min(78vw, 340px)`),
+ * plafonné à `imageWidth` lorsque la source est plus petite (aucun upscaling).
  */
-export function buildShowroomPanelSizes(): string {
-  return "(max-width: 768px) 82vw, 560px";
+export function buildShowroomPanelSizes(isLandscape: boolean, imageWidth: number | null): string {
+  if (isLandscape) {
+    if (imageWidth !== null && imageWidth > 0 && imageWidth < 340) {
+      const bp = Math.max(1, Math.round(imageWidth / 0.78));
+      return `(max-width: ${bp}px) 78vw, ${imageWidth}px`;
+    }
+    return "(max-width: 436px) 78vw, 340px";
+  }
+  if (imageWidth !== null && imageWidth > 0 && imageWidth < 488) {
+    const bp = Math.max(1, Math.round(imageWidth / 1.12));
+    return `(max-width: ${bp}px) 112vw, ${imageWidth}px`;
+  }
+  return "(max-width: 436px) 112vw, 488px";
 }

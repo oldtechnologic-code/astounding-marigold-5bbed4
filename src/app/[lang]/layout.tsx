@@ -2,15 +2,66 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-// FEUILLE UNIQUE — `site.css` agrège polices, jetons, couches historiques et
-// finitions dans un ordre de cascade unique (une requête bloquante au lieu
-// de treize). Toute nouvelle feuille s'ajoute LÀ, jamais ici.
-import "../site.css";
-import { SiteHeader } from "@/components/site/site-header";
-import { SiteFooter } from "@/components/site/site-footer";
+import {
+  Amiri,
+  Fraunces,
+  Manrope,
+  Readex_Pro,
+  Unbounded,
+} from "next/font/google";
+import "../globals.css";
+import "../refonte.css";
+import "../premium.css";
+import "../premium-v2.css";
+// Système de boutons (deux variantes, une seule géométrie) — chargé en
+// DERNIER : c'est la source de vérité de `.btn-primary` / `.btn-secondary`.
+import "../buttons.css";
+import "../fleet.css";
+// Carrousel « Notre flotte » à focus central — chargé après tout le reste :
+// ses règles (états de slide, flèches, pastilles) priment sur les habillages
+// historiques de la section (refonte.css, premium-v2.css).
+import "../fleet-focus.css";
+// Section « Showroom » (roue de panneaux 3D) — styles propres, préfixés `showroom`.
+import "../showroom.css";
+// Section « Voiture du mois » — styles propres, préfixés `vdm`.
+import "../car-of-month.css";
+import "../booking-onboarding.css";
+import "../pro-mobile.css";
+// En-tête mobile (≤ 1023 px) et menu burger — chargé EN DERNIER : c'est la
+// source de vérité de la pilule mobile et du panneau plein écran. Le
+// desktop (≥ 1024 px) n'y est pas touché.
+import "../mobile-nav.css";
+// Pied de page (fond --ink-deep, colonnes, nom géant) — chargé EN DERNIER :
+// ses règles priment sur les habillages historiques de `footer` encore
+// présents dans refonte.css / premium.css / premium-v2.css.
+import "../footer.css";
+// Principes Virtuo (accueil) — chargé EN DERNIER : cartons nets (contour
+// 1 px noir 10 %, aucune ombre), pilules secondaires d'encre et titres en
+// casse normale. Aucune couleur, police ni animation ajoutée.
+import "../virtuo.css";
+// Boutons d'action pleine largeur (« Organiser mon arrivée »,
+// « Découvrir nos véhicules ») — chargé APRÈS virtuo.css, qui fige la
+// pilule à 48 px : mobile 56 px pleine largeur, desktop largeur auto.
+// Aucune couleur, police ni rayon ajoutés ; seule la flèche bouge.
+import "../action-buttons.css";
+// Hiérarchie de surfaces claires : tokens et états des cartes/formulaires.
+import "../white-surface-system.css";
+// SYSTÈME DE SURFACES (sections `data-surface="light|warm|dark"`) —
+// chargé EN DERNIER : il peint le fond de chaque section et, sur les
+// surfaces d'encre, réécrit localement les jetons de texte et de filet
+// (contraste AA). Les deux variantes de warm (neutral / crème) sont dans
+// globals.css ; le choix se fait sur <html data-warm="…"> ci-dessous.
+import "../surfaces.css";
+// Mises en page propres à l'accueil (mosaïque, frise, bento…) — après le
+// système de surfaces, qui reste la seule source des fonds.
+import "../home-layout.css";
+// Typographie globale hors titres (Manrope + inherit formulaires/boutons)
+// et mise en page éditoriale centrée du Hero — chargé en dernier.
+import "@/components/site/hero-slide-layout.css";
+import { Navbar } from "@/components/site/navbar";
+import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
-import { MotionDirector } from "@/components/site/motion-director";
 import { DemoBanner } from "@/components/site/demo-banner";
 import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
 import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
@@ -21,13 +72,93 @@ import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/sta
 import { dictionaries, type Locale } from "@/lib/messages";
 import { LOCALES, isLocale } from "@/lib/i18n-routing";
 import { languageAlternates, OG_LOCALES } from "@/lib/seo";
-import { heroPreloads, type PreloadSource } from "@/lib/hero-preload";
 
 // ============================================================
-// TYPOGRAPHIE DU HERO — fichiers locaux, sans requête de build à Google Fonts.
-// Fraunces + Manrope en latin ; Amiri + Readex Pro en arabe.
+// TYPOGRAPHIE DU HERO — auto-hébergée via next/font/google (aucune autre police chargée).
+// Variante par défaut : "editorial" (Fraunces + Manrope en latin, Amiri + Readex Pro en arabe).
+// Variante de secours : passer `HERO_FONT_VARIANT` à "modern" (Unbounded + Readex Pro).
 // ============================================================
-const HERO_FONT_VARIANT = "editorial" as const;
+type HeroFontVariant = "editorial" | "modern";
+const HERO_FONT_VARIANT: HeroFontVariant = "editorial";
+
+const fraunces = Fraunces({
+  weight: "variable",
+  axes: ["opsz"],
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  display: "swap",
+  fallback: ["Georgia", "Cambria", "Times New Roman", "Times", "serif"],
+  variable: "--font-fraunces",
+});
+
+const manrope = Manrope({
+  weight: "variable",
+  subsets: ["latin"],
+  display: "swap",
+  fallback: [
+    "ui-sans-serif",
+    "system-ui",
+    "-apple-system",
+    "Segoe UI",
+    "Roboto",
+    "Helvetica Neue",
+    "Arial",
+    "sans-serif",
+  ],
+  variable: "--font-manrope",
+});
+
+const amiri = Amiri({
+  weight: ["400", "700"],
+  style: ["normal"],
+  subsets: ["arabic"],
+  preload: false,
+  display: "swap",
+  fallback: [
+    "Geeza Pro",
+    "Traditional Arabic",
+    "Simplified Arabic",
+    "Times New Roman",
+    "serif",
+  ],
+  variable: "--font-amiri",
+});
+
+const readexPro = Readex_Pro({
+  weight: "variable",
+  subsets: ["arabic"],
+  preload: false,
+  display: "swap",
+  fallback: ["Geeza Pro", "Segoe UI", "Tahoma", "Arial", "sans-serif"],
+  variable: "--font-readex-pro",
+});
+
+// Variante de secours (« modern » : Unbounded + Readex Pro latin/arabe),
+// preload: false pour n'émettre aucun préchargement tant que "editorial" est actif.
+const unbounded = Unbounded({
+  weight: "variable",
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
+  variable: "--font-unbounded",
+});
+
+const readexProModern = Readex_Pro({
+  weight: "variable",
+  subsets: ["latin", "arabic"],
+  preload: false,
+  display: "swap",
+  fallback: [
+    "ui-sans-serif",
+    "system-ui",
+    "Geeza Pro",
+    "Segoe UI",
+    "Tahoma",
+    "sans-serif",
+  ],
+  variable: "--font-readex-modern",
+});
 
 const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = SITE_URL;
@@ -121,33 +252,20 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLocale(lang)) notFound();
   const locale = layoutLocale(lang);
   const agency = await getAgencyForLayout();
+  const fontVariables =
+    HERO_FONT_VARIANT === "modern"
+      ? `${unbounded.variable} ${readexProModern.variable} ${amiri.variable} ${readexPro.variable}`
+      : `${fraunces.variable} ${manrope.variable} ${amiri.variable} ${readexPro.variable}`;
 
   return (
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
+      className={fontVariables}
       data-hero-font={HERO_FONT_VARIANT}
       data-warm={DEFAULT_WARM_VARIANT}
       suppressHydrationWarning
     >
-      <head>
-        {/* LCP — voir `heroPreloads()` : une image, avec le même
-            `imagesrcset` que le `<picture>`. Aucune police préchargée. */}
-        {heroPreloads(locale).map((source: PreloadSource) => (
-          <link
-            key={source.href}
-            rel="preload"
-            as={source.as}
-            type={source.type}
-            href={source.href}
-            media={source.media}
-            imageSrcSet={source.imageSrcSet}
-            imageSizes={source.imageSizes}
-            crossOrigin={source.crossOrigin ? "anonymous" : undefined}
-            fetchPriority={source.priority ?? "auto"}
-          />
-        ))}
-      </head>
       <body className="bg-background font-sans text-foreground antialiased">
         {/* APERÇU DE LA SURFACE « WARM » — développement et previews Vercel
             uniquement (`?warm=neutral` / `?warm=cream`). Le script tourne
@@ -163,10 +281,9 @@ export default async function RootLayout({ children, params }: { children: React
           <div className="flex min-h-screen flex-col">
             {demoMode ? <DemoBanner /> : null}
             <RouteTransition />
-            <MotionDirector />
-            <SiteHeader agency={agency} />
+            <Navbar agency={agency} />
             <main className="flex-1">{children}</main>
-            <SiteFooter agency={agency} />
+            <Footer agency={agency} />
             <script
               type="application/ld+json"
               dangerouslySetInnerHTML={{

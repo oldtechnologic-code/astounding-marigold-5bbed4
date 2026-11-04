@@ -4,8 +4,6 @@ import {
   memo,
   useCallback,
   useEffect,
-  useLayoutEffect,
-  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -21,6 +19,7 @@ import { specLabels, vehicleAlt } from "@/components/site/vehicle-card";
 import { VehiclePhoto } from "@/components/site/vehicle-photo";
 import { fill, type Dictionary } from "@/lib/messages";
 import { vehicleSlug } from "@/lib/utils";
+import { formatMAD } from "@/lib/format";
 import { PriceTag } from "@/components/site/price-tag";
 import type { PublicVehicle } from "@/lib/types";
 
@@ -51,20 +50,6 @@ import type { PublicVehicle } from "@/lib/types";
    · RTL : le sens du défilement, l'ordre des flèches, le sens de la
      flèche des liens et la course du segment s'inversent d'eux-mêmes
      (propriétés logiques + sens de lecture).
-
-   BOUCLE INFINIE : la piste est rendue avec 3 clones de chaque côté —
-   [fin de la flotte][flotte][début de la flotte]. Quand le défilement
-   s'arrête sur un clone (`scrollend`, ou un délai court après le dernier
-   `scroll`), un recentrage INSTANTANÉ ramène la carte réelle à l'amorce,
-   le snap étant coupé le temps du saut : le geste peut repartir dans le
-   même sens, sans fin et sans retour en arrière visible. Les clones sont
-   décoratifs : `aria-hidden`, inertes, hors tabulation, sans id, images
-   différées, et jamais comptés (le compteur lit le rang réel, 1 à 10).
-
-   DÉPART : le véhicule mis en avant (`FEATURED_START_VEHICLE`, repéré
-   par ses données) est posé à l'amorce AVANT le premier rendu visible
-   (`useLayoutEffect`), sans animation ; seul le conteneur du carrousel
-   est déplacé (`scrollLeft`) — jamais la page.
    ============================================================ */
 
 /* Cadrage par véhicule dans la zone photo 4:3 (`object-fit: cover`) de
@@ -93,97 +78,6 @@ export function objectPositionFor(vehicle: PublicVehicle): string {
   return OBJECT_POSITION[focalKey(vehicle.brand, vehicle.model)] ?? DEFAULT_OBJECT_POSITION;
 }
 
-/* ============================================================
-   VÉHICULE MIS EN AVANT AU CHARGEMENT
-   ------------------------------------------------------------
-   Repéré par ses DONNÉES (jamais par un index : l'ordre vient de
-   la base et peut changer). Un seul endroit à modifier.
-   Introuvable → première carte, sans erreur.
-   ============================================================ */
-export const FEATURED_START_VEHICLE = {
-  brand: "Hyundai",
-  model: "Tucson",
-  /** Slug public (`/vehicules/...`), sans le suffixe d'identifiant. */
-  slug: "hyundai-tucson",
-} as const;
-
-/** Nombre de clones rendus de chaque côté (≥ 3 : de quoi dépasser sans à-coup). */
-const CLONE_COUNT = 3;
-
-/** « marque modèle » normalisé (minuscules, sans accent ni espace double). */
-function normalizeName(value: string): string {
-  return (value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-/** Vrai si le véhicule est celui mis en avant (marque + modèle, ou slug). */
-export function isFeaturedVehicle(vehicle: PublicVehicle): boolean {
-  const brand = normalizeName(vehicle.brand);
-  const model = normalizeName(vehicle.model);
-  if (
-    brand === normalizeName(FEATURED_START_VEHICLE.brand) &&
-    model === normalizeName(FEATURED_START_VEHICLE.model)
-  ) {
-    return true;
-  }
-  const slug = vehicleSlug(vehicle);
-  return slug === FEATURED_START_VEHICLE.slug || slug.startsWith(`${FEATURED_START_VEHICLE.slug}-`);
-}
-
-/**
- * Rang du véhicule mis en avant dans la flotte affichée. `0` si la flotte
- * est vide ou si le véhicule n'y figure plus (jamais d'erreur).
- */
-export function featuredVehicleIndex(vehicles: PublicVehicle[]): number {
-  const index = vehicles.findIndex(isFeaturedVehicle);
-  return index >= 0 ? index : 0;
-}
-
-/* ============================================================
-   BOUCLE INFINIE — piste ÉTENDUE
-   ------------------------------------------------------------
-   [clones de fin][flotte réelle, ordre de la base][clones de début]
-   Le défilement ne s'arrête jamais : quand il atteint un clone, un
-   recentrage SILENCIEUX ramène la piste sur la carte réelle
-   correspondante (même photo, même position : rien ne bouge à l'œil).
-   ============================================================ */
-interface Slide {
-  vehicle: PublicVehicle;
-  /** Rang RÉEL du véhicule (0 → count-1) : celui du compteur. */
-  real: number;
-  /** Clone : décoratif, hors tabulation, hors compteur, hors analytique. */
-  clone: boolean;
-}
-
-/**
- * Écart, en pixels, entre la position d'amorce de la piste et celle de la
- * tuile `index` (mesuré sur les rectangles : juste en LTR comme en RTL, où
- * le bord suivi s'inverse avec la direction).
- *
- * La marge de défilement de la tuile (`scroll-margin-inline-start`) est
- * retirée : on vise ainsi la position d'aimantation exacte du navigateur
- * (`scroll-snap-align: start`), et non une position voisine qu'il corrigerait
- * d'un saut au rétablissement du snap.
- */
-function deltaToEdge(track: HTMLElement, index: number): number | null {
-  const tiles = track.querySelectorAll<HTMLElement>("[data-fleet-tile]");
-  const tile = tiles[index];
-  if (!tile) return null;
-  const style = getComputedStyle(track);
-  const isRtl = style.direction === "rtl";
-  const padStart = parseFloat(style.scrollPaddingInlineStart) || 0;
-  const marginStart = parseFloat(getComputedStyle(tile).scrollMarginInlineStart) || 0;
-  const trackRect = track.getBoundingClientRect();
-  const tileRect = tile.getBoundingClientRect();
-  return isRtl
-    ? tileRect.right - (trackRect.right - padStart) + marginStart
-    : tileRect.left - (trackRect.left + padStart) - marginStart;
-}
-
 /** Écart entre deux tuiles à l'apparition (60 ms, une seule fois). */
 const TILE_REVEAL_STEP = 60;
 
@@ -198,9 +92,6 @@ function prefersReducedMotion(): boolean {
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
   );
 }
-
-/** `useLayoutEffect` côté navigateur, `useEffect` au rendu serveur (aucun avertissement). */
-const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 /* Libellés ARIA programmatiques (« 2 sur 7 », « Véhicule 2 sur 7 ») :
    des nombres et des rôles, pas du contenu éditorial. */
@@ -255,17 +146,14 @@ const FleetTile = memo(function FleetTile({
   total,
   priority,
   revealed,
-  clone = false,
 }: {
   vehicle: PublicVehicle;
   index: number;
   total: number;
-  /** `priority` : tuile mise en avant seulement (LCP de la section). */
+  /** `priority` : première tuile seulement (LCP de la section). */
   priority: boolean;
   /** Apparition au défilement — posée par la piste, une seule fois. */
   revealed: boolean;
-  /** Clone de boucle : décoratif, hors tabulation, hors compteur. */
-  clone?: boolean;
 }) {
   const { t, locale } = useI18n();
   const labels = specLabels(locale);
@@ -279,10 +167,6 @@ const FleetTile = memo(function FleetTile({
     <article
       className="fleet-tile reveal reveal--card"
       data-fleet-tile=""
-      data-fleet-clone={clone ? "true" : undefined}
-      /* Rang RÉEL du véhicule : le compteur et l'analytique lisent celui-ci,
-         jamais la position du clone dans la piste. */
-      data-fleet-real={index}
       data-visible={revealed ? "true" : "false"}
       /* Cascade de 60 ms : posée en `--d`, le délai du système `reveal`
          du site (une seule animation, jouée une seule fois). */
@@ -290,15 +174,15 @@ const FleetTile = memo(function FleetTile({
       role="group"
       aria-roledescription={t.a11y.slide}
       aria-label={slideLabel(t, index, total)}
-      /* Un clone est purement décoratif : invisible pour les lecteurs
-         d'écran, inerte, hors tabulation. Aucun id n'est dupliqué (la
-         tuile n'en porte aucun). */
-      {...(clone ? { "aria-hidden": true, inert: true } : {})}
     >
       <Link
         href={href}
         className="fleet-tile__link"
-        tabIndex={clone ? -1 : undefined}
+        aria-label={`${name} — ${
+          typeof price === "number" && Number.isFinite(price) && price > 0
+            ? `${formatMAD(price, locale)} ${t.home.fleetCardPerDay}`
+            : labels.category(vehicle.category.name)
+        }`}
       >
         <VehiclePhoto
           vehicle={vehicle}
@@ -355,161 +239,43 @@ export function FleetFocusCarousel({
 }) {
   const { t, dir } = useI18n();
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const count = vehicles.length;
-  /** Rang du véhicule mis en avant (repéré par ses données). */
-  const featured = featuredVehicleIndex(vehicles);
-  /** Clones de chaque côté : 3, ou moins si la flotte est plus petite. */
-  const clones = count > 0 ? Math.min(CLONE_COUNT, count) : 0;
-  const [active, setActive] = useState(featured);
+  const [active, setActive] = useState(0);
+  /** Bords du rail, lus sur la POSITION de défilement (jamais sur
+   *  l'index actif : sur grand écran, la dernière tuile n'est jamais
+   *  celle de l'amorce). */
+  const [edges, setEdges] = useState({ start: true, end: false });
   /** Apparition des tuiles : UNE fois, quand la piste entre à l'écran. */
   const [revealed, setRevealed] = useState(false);
-  /** Boucle : la barre se replace sans balayage (fin → début). */
-  const [jumpBar, setJumpBar] = useState(false);
+  const count = vehicles.length;
   /** Sens de la course du segment d'indicateur (RTL : inversé). */
   const rtl = dir === "rtl";
-  /** Index réel courant, hors rendu React : deux appuis rapides sur
-   *  « suivant » avancent de deux tuiles (l'observer confirme ensuite). */
-  const activeRef = useRef(featured);
-  /** Rang courant dans la piste ÉTENDUE (clones compris). */
-  const extendedRef = useRef(clones + featured);
-  /** Vrai dès que la position de départ a été posée. */
-  const positioned = useRef(false);
-
-  /* Piste ÉTENDUE : [clones de fin][flotte réelle][clones de début].
-     L'ordre des cartes est strictement celui de la base ; les clones ne
-     font que doubler les cartes des deux bords. */
-  const slides = useMemo<Slide[]>(() => {
-    if (count === 0) return [];
-    const before = vehicles
-      .slice(count - clones)
-      .map((vehicle, i) => ({ vehicle, real: count - clones + i, clone: true }));
-    const body = vehicles.map((vehicle, i) => ({ vehicle, real: i, clone: false }));
-    const after = vehicles.slice(0, clones).map((vehicle, i) => ({ vehicle, real: i, clone: true }));
-    return [...before, ...body, ...after];
-  }, [vehicles, count, clones]);
-
-  /** Rang RÉEL d'une position de la piste étendue (bouclage). */
-  const realOf = useCallback(
-    (index: number) => (count > 0 ? (((index - clones) % count) + count) % count : 0),
-    [count, clones],
-  );
-
-  /** Position de piste la plus proche pour un rang réel donné. */
-  const nearestExtended = useCallback(
-    (real: number) => {
-      const track = trackRef.current;
-      let best = clones + real;
-      if (!track) return best;
-      let bestDist = Infinity;
-      slides.forEach((slide, index) => {
-        if (slide.real !== real) return;
-        const delta = deltaToEdge(track, index);
-        if (delta === null) return;
-        if (Math.abs(delta) < bestDist) {
-          bestDist = Math.abs(delta);
-          best = index;
-        }
-      });
-      return best;
-    },
-    [clones, slides],
-  );
+  /** Index courant hors rendu React : deux appuis rapides sur « suivant »
+   *  avancent de deux tuiles (l'observer confirme ensuite la position). */
+  const activeRef = useRef(0);
 
   /**
-   * Recentrage SILENCIEUX sur la tuile `target` de la piste étendue :
-   * défilement instantané, snap neutralisé le temps du saut (aucun
-   * à-coup), puis rétabli. Quand il s'agit d'un clone, on attend que la
-   * photo d'arrivée soit décodée : clone et original partagent la même
-   * URL, le saut passe donc inaperçu.
+   * Amène la tuile `index` à l'amorce de la piste — défilement STRICTEMENT
+   * HORIZONTAL, confiné au conteneur (`scrollBy` sur la piste seule : la
+   * page ne bouge jamais). Le décalage est mesuré sur les rectangles, donc
+   * juste en LTR comme en RTL (le bord suivi s'inverse avec la direction).
    */
-  const recentre = useCallback((target: number, awaitImage = true) => {
+  const bringToEdge = useCallback((index: number, behavior: ScrollBehavior = "smooth") => {
     const track = trackRef.current;
     if (!track) return;
-    const tile = track.querySelectorAll<HTMLElement>("[data-fleet-tile]")[target];
+    const tile = track.querySelectorAll<HTMLElement>("[data-fleet-tile]")[index];
     if (!tile) return;
-
-    const run = () => {
-      const delta = deltaToEdge(track, target);
-      if (delta === null || Math.abs(delta) < 0.5) return;
-      const prevBehavior = track.style.scrollBehavior;
-      const prevSnap = track.style.scrollSnapType;
-      /* `scroll-behavior: smooth` (CSS) et le snap sont coupés le temps du
-         saut : rien n'est animé, rien n'est ré-aimanté. */
-      track.style.scrollBehavior = "auto";
-      track.style.scrollSnapType = "none";
-      track.scrollLeft = track.scrollLeft + delta;
-      window.requestAnimationFrame(() => {
-        track.style.scrollBehavior = prevBehavior;
-        track.style.scrollSnapType = prevSnap;
-      });
-    };
-
-    const image = tile.querySelector("img");
-    if (awaitImage && image && !image.complete) {
-      let done = false;
-      const go = () => {
-        if (done) return;
-        done = true;
-        window.clearTimeout(timer);
-        image.removeEventListener("load", go);
-        image.removeEventListener("error", go);
-        run();
-      };
-      /* Filet de sécurité : on recentre même si la photo tarde. */
-      const timer = window.setTimeout(go, 250);
-      image.addEventListener("load", go);
-      image.addEventListener("error", go);
-      return;
-    }
-    run();
+    const motion: ScrollBehavior = prefersReducedMotion() ? "auto" : behavior;
+    const style = getComputedStyle(track);
+    const isRtl = style.direction === "rtl";
+    const padStart = parseFloat(style.scrollPaddingInlineStart) || 0;
+    const trackRect = track.getBoundingClientRect();
+    const tileRect = tile.getBoundingClientRect();
+    const delta = isRtl
+      ? tileRect.right - (trackRect.right - padStart)
+      : tileRect.left - (trackRect.left + padStart);
+    if (Math.abs(delta) < 0.5) return; /* déjà à l'amorce : rien à faire */
+    track.scrollBy({ left: delta, behavior: motion });
   }, []);
-
-  /** Amène la tuile `index` (piste étendue) à l'amorce de la piste. */
-  const bringToEdge = useCallback(
-    (index: number, behavior: ScrollBehavior = "smooth") => {
-      const track = trackRef.current;
-      if (!track) return;
-      const delta = deltaToEdge(track, index);
-      if (delta === null || Math.abs(delta) < 0.5) return;
-      const motion: ScrollBehavior = prefersReducedMotion() ? "auto" : behavior;
-      track.scrollBy({ left: delta, behavior: motion });
-    },
-    [],
-  );
-
-  /** Index réel courant (+ barre de progression sans balayage en cas de boucle). */
-  const commitActive = useCallback((next: number) => {
-    const prev = activeRef.current;
-    activeRef.current = next;
-    if (prev === next) return;
-    /* Dernier → premier, premier → dernier, Home / End : la barre se
-       replace d'un coup au lieu de traverser la piste. */
-    if (Math.abs(next - prev) > 1) setJumpBar(true);
-    setActive(next);
-  }, []);
-
-  useEffect(() => {
-    if (!jumpBar) return;
-    const frame = window.requestAnimationFrame(() => setJumpBar(false));
-    return () => window.cancelAnimationFrame(frame);
-  }, [jumpBar]);
-
-  /**
-   * POSITION DE DÉPART — posée AVANT le premier rendu visible
-   * (`useLayoutEffect`) : la tuile mise en avant est à l'amorce, sans
-   * animation et sans flash. Seul le conteneur du carrousel bouge
-   * (`scrollLeft`) : jamais `scrollIntoView`, qui déplacerait la page.
-   */
-  useIsoLayoutEffect(() => {
-    const track = trackRef.current;
-    if (!track || count === 0) return;
-    const target = clones + (positioned.current ? Math.min(activeRef.current, count - 1) : featured);
-    positioned.current = true;
-    extendedRef.current = target;
-    /* `awaitImage = false` : la photo de la tuile mise en avant est déjà
-       demandée en priorité, on ne diffère pas le positionnement. */
-    recentre(target, false);
-  }, [clones, count, featured, recentre]);
 
   /**
    * APPARITION — un seul observer sur la piste (pas sur chaque tuile) :
@@ -540,11 +306,11 @@ export function FleetFocusCarousel({
   }, []);
 
   /**
-   * TUILE ACTIVE — IntersectionObserver (racine = la piste). Aucun
-   * écouteur `scroll` pour le compteur : la piste fait foi, l'observer ne
-   * se réveille que quand la surface d'une tuile change. La tuile la plus
-   * découverte l'emporte ; à égalité, la plus à l'amorce. Un clone
-   * annonce le rang RÉEL de la carte qu'il double.
+   * TUILE ACTIVE + BORDS — IntersectionObserver (racine = la piste).
+   * Aucun écouteur `scroll` : la piste fait foi, l'observer ne se
+   * réveille que quand la surface d'une tuile change. La tuile la plus
+   * découverte l'emporte ; à égalité, la plus à l'amorce (index le plus
+   * petit) — stable en LTR comme en RTL.
    */
   useEffect(() => {
     const track = trackRef.current;
@@ -570,8 +336,16 @@ export function FleetFocusCarousel({
           best = index;
         }
       });
-      const real = Number(tiles[best]?.dataset.fleetReal);
-      commitActive(Number.isFinite(real) ? real : realOf(best));
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      const start = Math.abs(track.scrollLeft) <= 1;
+      const end = maxScroll <= 1 || Math.abs(track.scrollLeft) >= maxScroll - 1;
+      /* Au bout du rail, la dernière tuile fait foi : sur grand écran, les
+         trois dernières sont pleinement visibles et le compteur doit lire
+         « 07 / 07 », pas « 05 / 07 ». */
+      const next = end && maxScroll > 1 ? tiles.length - 1 : best;
+      activeRef.current = next;
+      setActive(next);
+      setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
     };
 
     const observer = new IntersectionObserver(
@@ -585,7 +359,8 @@ export function FleetFocusCarousel({
     tiles.forEach((tile) => observer.observe(tile));
 
     /* Rotation / redimensionnement : les ratios sont recalculés par
-       l'observer ; on redonne simplement un coup de mesure. */
+       l'observer, mais les bords (`scrollLeft`) doivent l'être aussi.
+       Écouteurs de fenêtre, jamais de `scroll`. */
     const resync = () => {
       if (frame) return;
       frame = window.requestAnimationFrame(commit);
@@ -599,102 +374,31 @@ export function FleetFocusCarousel({
       window.removeEventListener("orientationchange", resync);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [commitActive, count, realOf]);
+  }, [count]);
 
-  /**
-   * BOUCLE — quand le défilement s'arrête (`scrollend`, ou un délai court
-   * après le dernier évènement `scroll` sur les navigateurs sans
-   * `scrollend`), si la piste s'est posée sur un clone, on la ramène
-   * silencieusement sur la carte réelle : le geste peut repartir dans le
-   * même sens, sans fin.
-   */
-  const settle = useCallback(() => {
-    const track = trackRef.current;
-    if (!track || count === 0) return;
-    const tiles = track.querySelectorAll<HTMLElement>("[data-fleet-tile]");
-    let best = -1;
-    let bestDist = Infinity;
-    for (let i = 0; i < tiles.length; i += 1) {
-      const delta = deltaToEdge(track, i);
-      if (delta === null) continue;
-      if (Math.abs(delta) < bestDist) {
-        bestDist = Math.abs(delta);
-        best = i;
-      }
-    }
-    if (best < 0) return;
-    extendedRef.current = best;
-    if (best < clones || best >= clones + count) {
-      const target = clones + realOf(best);
-      extendedRef.current = target;
-      recentre(target);
-    }
-  }, [clones, count, realOf, recentre]);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    let timer = 0;
-    const clear = () => {
-      if (timer) {
-        window.clearTimeout(timer);
-        timer = 0;
-      }
-    };
-    /* Écouteur passif : aucune mesure pendant le geste, une seule au repos. */
-    const onScroll = () => {
-      clear();
-      timer = window.setTimeout(settle, 140);
-    };
-    const onScrollEnd = () => {
-      clear();
-      settle();
-    };
-    track.addEventListener("scroll", onScroll, { passive: true });
-    track.addEventListener("scrollend", onScrollEnd);
-    return () => {
-      clear();
-      track.removeEventListener("scroll", onScroll);
-      track.removeEventListener("scrollend", onScrollEnd);
-    };
-  }, [settle]);
-
-  /** Va à la carte réelle `real` (la copie la plus proche est retenue). */
-  const goToReal = useCallback(
-    (real: number) => {
-      if (count === 0) return;
-      const target = Math.min(Math.max(real, 0), count - 1);
-      const index = nearestExtended(target);
-      extendedRef.current = index;
-      commitActive(target);
-      bringToEdge(index);
-    },
-    [bringToEdge, commitActive, count, nearestExtended],
-  );
-
-  /**
-   * Une tuile à la fois, dans le sens demandé : on avance (ou recule)
-   * d'un rang dans la piste étendue — le bouclage est porté par les
-   * clones, le recentrage remet ensuite la carte réelle à l'amorce.
-   */
-  const step = useCallback(
-    (delta: number) => {
-      if (count === 0 || slides.length === 0) return;
-      const target = Math.min(Math.max(extendedRef.current + delta, 0), slides.length - 1);
-      extendedRef.current = target;
-      commitActive(realOf(target));
+  /** Va à la tuile `index` (bornée) et la pose à l'amorce de la piste. */
+  const goTo = useCallback(
+    (index: number) => {
+      const target = Math.min(Math.max(index, 0), Math.max(count - 1, 0));
+      activeRef.current = target;
       bringToEdge(target);
     },
-    [bringToEdge, commitActive, count, realOf, slides.length],
+    [bringToEdge, count],
+  );
+
+  /** Une tuile à la fois, dans le sens demandé. */
+  const step = useCallback(
+    (delta: number) => goTo(activeRef.current + delta),
+    [goTo],
   );
 
   /* Clavier : ← / → suivent le sens de lecture (inversé en RTL),
-     Home / End aux deux bouts de la flotte. */
+     Home / End aux deux bouts. */
   const onKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") step(rtl ? 1 : -1);
     else if (event.key === "ArrowRight") step(rtl ? -1 : 1);
-    else if (event.key === "Home") goToReal(0);
-    else if (event.key === "End") goToReal(count - 1);
+    else if (event.key === "Home") goTo(0);
+    else if (event.key === "End") goTo(count - 1);
     else return;
     event.preventDefault();
   };
@@ -715,17 +419,14 @@ export function FleetFocusCarousel({
           onKeyDown={onKeyDown}
         >
           <div className="fleet-rail" ref={trackRef}>
-            {slides.map((slide, index) => (
+            {vehicles.map((vehicle, index) => (
               <FleetTile
-                key={slide.clone ? `clone-${index}` : slide.vehicle.id}
-                vehicle={slide.vehicle}
-                /* Rang RÉEL : le compteur, la barre et la cascade
-                   d'apparition restent ceux de la flotte. */
-                index={slide.real}
+                key={vehicle.id}
+                vehicle={vehicle}
+                index={index}
                 total={count}
-                priority={!slide.clone && slide.real === featured}
+                priority={index === 0}
                 revealed={revealed}
-                clone={slide.clone}
               />
             ))}
           </div>
@@ -733,13 +434,13 @@ export function FleetFocusCarousel({
       </div>
 
       {/* UN SEUL repère : trait fin + segment (tuile active) + « 02 / 07 ».
-          Les flèches rondes l'entourent et n'apparaissent qu'au desktop.
-          Boucle infinie : aucune flèche n'est jamais désactivée. */}
+          Les flèches rondes l'entourent et n'apparaissent qu'au desktop. */}
       <div className="fleet-nav">
         <button
           type="button"
           className="fleet-nav__arrow fleet-nav__arrow--prev"
           aria-label={t.home.fleetPrev}
+          disabled={edges.start}
           onClick={() => step(-1)}
         >
           <ArrowLeft className="rtl-flip" size={18} strokeWidth={1.6} aria-hidden="true" />
@@ -752,8 +453,6 @@ export function FleetFocusCarousel({
               style={{
                 width: `${count > 0 ? 100 / count : 100}%`,
                 transform: `translateX(${(rtl ? -1 : 1) * active * 100}%)`,
-                /* Boucle : pas de transition, le segment se replace. */
-                ...(jumpBar ? { transition: "none" } : null),
               }}
             />
           </span>
@@ -775,6 +474,7 @@ export function FleetFocusCarousel({
           type="button"
           className="fleet-nav__arrow fleet-nav__arrow--next"
           aria-label={t.home.fleetNext}
+          disabled={edges.end}
           onClick={() => step(1)}
         >
           <ArrowRight className="rtl-flip" size={18} strokeWidth={1.6} aria-hidden="true" />

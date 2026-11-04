@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
-import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import {
   CHAUFFEUR_MEDIA,
   CHAUFFEUR_SERVICES,
@@ -20,9 +19,9 @@ function serviceHref(locale: Locale, service: string) {
   return `${base}?service=${service}#demande`;
 }
 
-function whatsappHref(phone: string, message: string): string | null {
-  const digits = configuredWhatsAppDigits(phone);
-  return digits ? `https://wa.me/${digits}?text=${encodeURIComponent(message)}` : null;
+function whatsappHref(phone: string, message: string) {
+  const digits = phone.replace(/[^0-9]/g, "");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
 /**
@@ -49,10 +48,10 @@ function ServiceGlyph({ service }: { service: ChauffeurServiceId }) {
       focusable="false"
     >
       {service === "transfert" ? (
-        /* Avion incliné en diagonale — icône « Plane » de lucide. */
+        /* Avion (vue de dessus) */
         <path
           pathLength={1}
-          d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"
+          d="M12 2.2c.7 0 1.3.6 1.3 1.35v5.05l7.2 4.2c.4.25.65.7.65 1.2v1.2l-2.45-.75v3.2l1.8 1.35v1.2L12 19.1 3.5 20.25v-1.2l1.8-1.35v-3.2l-2.45.75v-1.2c0-.5.25-.95.65-1.2l7.2-4.2V3.55C10.7 2.8 11.3 2.2 12 2.2Z"
         />
       ) : null}
       {service === "dispo" ? (
@@ -98,37 +97,32 @@ export function ChauffeurSection({
 }) {
   const copy = chauffeurCopy[locale];
   const pageHref = localizedPath(CHAUFFEUR_SLUGS[locale], locale);
-  const whatsappLink = whatsappHref(phone, copy.whatsappMessage);
 
   return (
-    <>
-      <ChauffeurReveal
-        as="section"
-        className="ch-section"
-        id="chauffeur"
-        aria-labelledby="chauffeur-title"
-      >
-      {/* Carte photo (mobile uniquement) : la photo reste NETTE, sans
-          masque ni fondu dans le fond ; le voile ne sert qu'à la
-          lisibilité de la pastille. */}
-      <div className="ch-photo">
-        <div className="ch-photo__frame">
-          {/* eslint-disable-next-line @next/next/no-img-element -- ratio
-              natif 736 × 589, réduit ici (jamais agrandi), chargement
-              différé et dimensions explicites. */}
-          <img
-            className="ch-photo__img"
-            src="/images/chauffeur-banner.webp"
-            alt=""
-            width={736}
-            height={589}
-            loading="lazy"
-            decoding="async"
-          />
-          <span className="ch-photo__veil" aria-hidden="true" />
-        </div>
-        <p className="ch-photo__badge">
-          <MapPin className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={1.8} />
+    <ChauffeurReveal
+      as="section"
+      className="ch-section"
+      id="chauffeur"
+      aria-labelledby="chauffeur-title"
+    >
+      {/* Bannière mobile : chauffeur tenant la portière devant l'hôtel.
+          Fichier natif 736 × 589, chargé sans redimensionnement ni agrandissement. */}
+      <div className="ch-banner">
+        {/* eslint-disable-next-line @next/next/no-img-element -- image au ratio
+            natif, chargée uniquement en mobile : width/height explicites,
+            loading différé et décodage asynchrone. */}
+        <img
+          className="ch-banner__img"
+          src="/images/chauffeur-banner.webp"
+          alt={copy.home.photoAlt}
+          width={736}
+          height={589}
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="ch-banner__sheen" aria-hidden="true" />
+        <p className="ch-pin">
+          <MapPin className="ch-pin__icon" aria-hidden="true" strokeWidth={1.7} />
           {copy.home.chip}
         </p>
       </div>
@@ -199,26 +193,20 @@ export function ChauffeurSection({
                 </span>
               </Link>
 
-              {whatsappLink ? (
-                <a
-                  className="ch-whatsapp"
-                  href={whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span className="ch-whatsapp__circle" aria-hidden="true">
-                    <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
-                  </span>
-                  {copy.home.whatsapp}
-                </a>
-              ) : null}
+              <a
+                className="ch-whatsapp"
+                href={whatsappHref(phone, copy.whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span className="ch-whatsapp__circle" aria-hidden="true">
+                  <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
+                </span>
+                {copy.home.whatsapp}
+              </a>
 
               <p className="ch-micro">{copy.home.micro}</p>
             </div>
-
-            {/* Teaser mobile : « Devis sur demande · Sans engagement ».
-                Bloc distinct, sous la rangée d'action (masqué en desktop). */}
-            <p className="ch-micro-teaser">{copy.home.microTeaser}</p>
           </div>
 
           {/* Colonne visuelle — desktop uniquement (masquée en mobile) */}
@@ -269,6 +257,5 @@ export function ChauffeurSection({
         </div>
       </div>
     </ChauffeurReveal>
-    </>
   );
 }

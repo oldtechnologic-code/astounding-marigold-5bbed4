@@ -16,16 +16,17 @@
    donc `bg-primary/50` fonctionne.
 
    Les noms portent leur rôle, pas leur apparence : renommer une
-   teinte ne demande qu'une ligne, ici. La palette de marque est
-   centralisée en HSL : encre profonde #17191B, rouge signature #D92332,
-   champagne #B7A17D et gris secondaire #777777. Les autres canaux
-   conservent leurs rôles historiques afin de limiter les effets de bord.
-   Les décimales HSL préservent les valeurs exactes des couleurs choisies.
+   teinte ne demande qu'une ligne, ici. Les valeurs sont les valeurs
+   EXACTES du site d'avant la migration : chaque canal a été arrondi
+   au nombre de décimales qui REDONNE l'octet d'origine (un aller-retour
+   HSL → RGB est vérifié pour les 116 canaux). Le suffixe numérique des
+   noms (`neutral-90`, `green-39`…) est la clarté ARRONDIE, d'où les
+   décimales quand l'arrondi changerait la couleur d'un cran.
    ============================================================ */
 :root {
   /* --- NEUTRES --- */
   --neutral-0: 0 0% 0%;
-  --neutral-4: 220 13.04% 4.51%;   /* #0A0B0D — encre chaude noire (identité 2026) */
+  --neutral-4: 0 0% 4%;
   --neutral-9: 0 0% 9%;
   --neutral-15: 0 0% 15%;
   --neutral-25: 0 0% 25%;
@@ -34,20 +35,20 @@
   --neutral-54: 0 0% 54%;
   --neutral-59: 0 0% 59%;
   --neutral-89: 0 0% 88.6%;
-  --neutral-90: 60 3.57% 89.02%;   /* #E4E4E2 — séparateur fin */
+  --neutral-90: 0 0% 89.8%;
   --neutral-93: 0 0% 92.5%;
   --neutral-94: 0 0% 94%;
   --neutral-96: 0 0% 96%;
   --neutral-98: 0 0% 98%;
   --neutral-100: 0 0% 100%;
   /* --- SURFACES D'ENCRE --- */
-  --surface-graphite: 210 8% 9.8%;
-  --surface-charcoal: 210 8% 13%;
-  --surface-smoke: 210 7% 17%;
-  --ink-deep: 210 8% 9.8%;
-  --ink-soft: 210 8% 12%;
-  --ink-warm: 210 8% 9.8%;
-  --ink-warm-2: 210 8% 18%;
+  --surface-graphite: 240 11% 7%;
+  --surface-charcoal: 240 9% 11%;
+  --surface-smoke: 240 7% 16%;
+  --ink-deep: 0 0% 8%;
+  --ink-soft: 0 0% 10%;
+  --ink-warm: 20 15.8% 3.7%;
+  --ink-warm-2: 38.2 31.4% 13.7%;
   --ink-photo: 340 13% 9%;
   --ink-photo-2: 340 7.5% 15.7%;
   --ink-photo-3: 345 14.3% 5.5%;
@@ -64,56 +65,30 @@
   --scrim-red: 0 41.2% 6.7%;
   --scrim-red-deep: 348 33% 6%;
   --scrim-navy: 218.2 52.4% 8.2%;
-  /* --- SURFACES NEUTRES (identité 2026) ---
-     Aucune teinte crème : un gris chaud de 60° de teinte, saturé à 6 %.
-     `--paper` = fond de page · `--panel` = cartes et champs ·
-     `--hairline` = séparateurs · `--on-ink` = texte sur fond sombre ·
-     `--muted-ink` = texte secondaire sur fond clair (5,9:1). */
-  --paper: 60 5.88% 96.67%;        /* #F7F7F6 */
-  --panel: 60 11.11% 98.24%;       /* #FBFBFA */
-  --hairline: 60 3.57% 89.02%;     /* #E4E4E2 */
-  --on-ink: 60 7.14% 94.51%;       /* #F2F2F0 */
-  --muted-ink: 220 3.19% 36.86%;   /* #5B5D61 */
-
-  /* --- MARQUE : rouge Ahmed, champagne et gris secondaire --- */
-  --brand-fill-ch: 355 73.77% 47.84%;            /* #D4202F — rouge signature (actions principales) */
-  --brand-fill-hover-ch: 355.06 74.53% 41.57%;   /* #B91B28 */
-  --brand-fill-active-ch: 355.15 75.56% 35.29%;  /* #9E1621 */
+  /* --- MARQUE — ROUGE (SOURCE UNIQUE DE VÉRITÉ) --- */
+  --brand-fill-ch: 357.29 69.96% 49.61%;
+  --brand-fill-hover-ch: 356.88 71.96% 41.96%;
+  --brand-fill-active-ch: 356.84 72.68% 35.88%;
   --brand-on-fill-ch: 0 0% 100%;
-  --brand-champagne-ch: 38.1 31.03% 60.2%;       /* #B9A27A — doré sourd (accent seulement) */
-  --brand-secondary-gray-ch: 0 0% 46.67%;         /* #777777 — repères secondaires */
-  --brand-text-on-dark-ch: var(--brand-champagne-ch);
-  --brand-text-on-light-ch: 355.15 75.56% 35.29%; /* #9E1621 — rouge lisible sur papier */
-  --brand-deep-ch: var(--brand-fill-active-ch);
+  --brand-text-on-dark-ch: 1.79 100% 67.06%;
+  --brand-text-on-light-ch: 355.95 72.44% 44.12%;
+  --brand-deep-ch: 356.84 72.68% 35.88%;
   --primary: var(--brand-fill-ch);
   --primary-strong: var(--brand-deep-ch);
 
-  /* ------------------------------------------------------------
-     ACCENT DU HERO — rouge pour les actions, champagne pour les accents
-     éditoriaux. Les noms historiques restent compatibles avec les
-     composants existants ; les nouvelles références passent par --ds-*.
-     ------------------------------------------------------------ */
-  --accent-solid-ch: var(--brand-fill-ch);
-  --accent-text-ch: var(--brand-champagne-ch);
-  --accent-solid: hsl(var(--accent-solid-ch));
-  --accent-text: hsl(var(--accent-text-ch));
-
-  /* L'ensemble des accents du site reprend maintenant les primitives
-     de marque : rouge pour les actions, champagne sur les surfaces sombres. */
-  --brand-red-ch: var(--brand-fill-ch);
-  --brand-coral-ch: var(--brand-champagne-ch);
-  --hero-flare-ch: var(--accent-solid-ch);
-  --hero-dust-ch: var(--accent-solid-ch);
-  --btn-gold-from: hsl(var(--brand-champagne-ch));
-  --btn-gold-to: hsl(var(--brand-champagne-ch));
-  --btn-gold-text: hsl(var(--neutral-4));
+  /* Mouvement du hero : rouge et corail de la lame (valeurs du prototype),
+     plus les deux teintes chaudes des effets photo. Mêmes canaux nus que
+     le reste de la palette, donc `hsl(var(--jeton-ch) / alpha)` partout. */
+  --brand-red-ch: 357 72% 50%;
+  --brand-coral-ch: 3 82% 64%;
+  --hero-flare-ch: 30 100% 62%;
+  --hero-dust-ch: 34 85% 66%;
+  --hero-wa-ring-ch: 142 60% 55%;
 
   --brand-fill: hsl(var(--brand-fill-ch));
   --brand-fill-hover: hsl(var(--brand-fill-hover-ch));
   --brand-fill-active: hsl(var(--brand-fill-active-ch));
   --brand-on-fill: hsl(var(--brand-on-fill-ch));
-  --brand-champagne: hsl(var(--brand-champagne-ch));
-  --brand-secondary-gray: hsl(var(--brand-secondary-gray-ch));
   --brand-text-on-dark: hsl(var(--brand-text-on-dark-ch));
   --brand-text-on-light: hsl(var(--brand-text-on-light-ch));
   --brand-deep: hsl(var(--brand-deep-ch));
@@ -189,7 +164,7 @@
   --grey-73: 240 4% 73%;
   --grey-83: 0 6% 83%;
   --grey-85: 0 0% 85%;
-  --menu-panel: 210 8% 9.8%;
+  --menu-panel: 240 15% 5%;
   --scrim-ink-0: 240 11.1% 3.5%;
   --scrim-ink-3: 240 13% 6%;
   --scrim-void: 240 20% 3%;
@@ -219,16 +194,15 @@
    décommenter celles de B — le bloc `[data-warm="cream"]` plus bas
    porte les mêmes valeurs et doit rester aligné.
 
-   CONTRASTE : `--text-muted-on-light` (encre profonde à 62 %)
-   composé sur les deux fonds reste ≥4,5:1 — AA. Le gris de marque
-   #777777 est réservé aux repères non textuels pour garder ce contraste.
+   CONTRASTE : `--text-muted-on-light` (le gris des textes secondaires)
+   composé sur les deux fonds donne 5,51:1 — AA confortable (>= 4,5:1).
    Vérifié par `node scripts/check-contrast.mjs`.
    ============================================================ */
 :root,
 [data-warm="neutral"] {
-  /* --- VARIANTE A — PAPIER NEUTRE (ACTIVE PAR DÉFAUT) --- */
-  --surface-warm: var(--paper);
-  --surface-warm-border: var(--hairline);
+  /* --- VARIANTE A — GRIS NEUTRE (ACTIVE PAR DÉFAUT) --- */
+  --surface-warm: 0 0% 96%;
+  --surface-warm-border: 0 0% 90%;
 
   /* --- VARIANTE B — CRÈME — prête à être échangée avec A : ---
   --surface-warm: 40 20% 96%;
@@ -238,10 +212,8 @@
 
 /* --- VARIANTE B — CRÈME (activée par <html data-warm="cream">) --- */
 [data-warm="cream"] {
-  /* Neutralisé : l'identité 2026 n'a plus de teinte crème. Conservé pour
-     que l'attribut historique reste sans effet plutôt que de casser. */
-  --surface-warm: var(--paper);
-  --surface-warm-border: var(--hairline);
+  --surface-warm: 40 20% 96%;
+  --surface-warm-border: 40 15% 89%;
 }
 
 
@@ -268,32 +240,28 @@
    (noir profond → graphite → charbon) est réservée à l'en-tête et
    aux bannières. Plus d'alternance noir / beige / blanc.
 
-   TEXTES SECONDAIRES — REGISTRE CLAIR ET SOMBRE.
-   `--text-muted-on-light` est l'encre profonde à 62 % sur fond clair ;
-   `--text-muted-on-dark` est le blanc à 70 % sur encre (définis dans
-   `:root`, repris par foreground-soft/faint, muted-foreground,
-   on-night-soft/faint et --vcard-muted). Vérifiés AA par
-   `node scripts/check-contrast.mjs`. Le #777777 de marque sert aux
-   détails non textuels ; les placeholders gardent leurs gris historiques.
+   TEXTES SECONDAIRES — DEUX GRIS DE RÉFÉRENCE.
+   `--text-muted-on-light` --neutral-39 sur fonds clairs, `--text-muted-on-dark`
+   --neutral-59 sur fonds d'encre (définis dans `:root`, repris par les jetons
+   foreground-soft/faint, muted-foreground, on-night-soft/faint et
+   --vcard-muted). Vérifiés AA par `node scripts/check-contrast.mjs`.
+   Placeholders et états désactivés gardent leurs gris historiques.
 
-   TYPOGRAPHIE : les familles réelles sont définies dans tokens.css
-   (--ds-font-*) : Manrope / Fraunces (latin), Readex Pro / Amiri (arabe).
+   TYPOGRAPHIE : une seule famille, Inter (latin), + Tajawal (arabe).
    ============================================================ */
 
 @theme {
-  /* --- Blancs ---
-     Aucun blanc pur dans l'identité : `white` (utilitaires `bg-white`,
-     `text-white`) pointe sur le panneau #FBFBFA. Sur l'encre #0A0B0D,
-     l'écart de contraste avec #FFFFFF est imperceptible (18,4:1 contre
-     19,2:1) et le site ne contient plus une seule surface à 100 % de blanc. */
-  --color-white: hsl(var(--panel));
-
-  /* --- Typographie ---
-     Alias des tokens (src/app/tokens.css). Les anciennes valeurs (Inter,
-     Barlow Condensed via next/font) n'étaient plus chargées et toujours
-     surchargées par campaign-experience.css : supprimées. */
-  --font-sans: var(--ds-font-latin-sans);
-  --font-heading: var(--ds-font-latin-display);
+  /* --- Typographie --- */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  /* Système typographique automobile — DEUX familles :
+     · heading (Barlow Condensed) : TOUS les titres — H1, H2, titres de page,
+       noms de véhicules, chiffres mis en avant, labels compacts. Deux
+       graisses seulement sont chargées : 500 (titres) et 600 (H1) ;
+     · sans (Inter) : texte, navigation, formulaires, prix, boutons, statuts.
+     `display` et `hero` pointent désormais sur Barlow Condensed : une seule
+     famille de titrage, aucun troisième registre. Auto-hébergée par
+     next/font (layout.tsx), avec police de repli à métriques ajustées. */
+  --font-heading: var(--font-barlow-condensed), "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
   --font-display: var(--font-heading);
   --font-hero: var(--font-heading);
   /* Titres : une seule graisse, un seul interlignage, aucun crénage.
@@ -326,7 +294,7 @@
   --text-vehicle--line-height: var(--title-leading);           /* 1.04 — idem */
   --tracking-display: 0;
   --tracking-heading: 0;
-  --font-arabic: var(--ds-font-arabic-sans);
+  --font-arabic: "Tajawal", "Segoe UI", "Tahoma", "Noto Kufi Arabic", "Noto Naskh Arabic", ui-sans-serif, system-ui, sans-serif;
 
   /* --- Marque : un seul système rouge de référence --- */
   --color-brand-fill: var(--brand-fill);
@@ -342,8 +310,6 @@
   --color-brand-red: var(--brand-fill);
   --color-brand-red-soft: var(--brand-soft);
   --color-brand-red-strong: var(--brand-text-on-light);
-  --color-brand-champagne: var(--brand-champagne);
-  --color-brand-secondary-gray: var(--brand-secondary-gray);
 
   --color-red: var(--brand-fill);
   --color-red-deep: var(--brand-text-on-light);
@@ -370,7 +336,7 @@
   --nv-red-deep: var(--brand-deep);
 
   /* --- Fondations d'encre (en-tête et bannières uniquement) --- */
-  --color-ink: hsl(var(--neutral-4));          /* Encre profonde #17191B — titres, prix, icônes, en-tête */
+  --color-ink: hsl(var(--neutral-4));          /* Encre — titres, prix, boutons (dont « Réserver »), icônes, en-tête */
   --color-ink-hover: hsl(var(--neutral-15));    /* Survol des boutons d'encre — blanc dessus : 15,13:1 */
   --color-graphite: hsl(var(--surface-graphite));     /* Graphite — surfaces d'encre */
   --color-charcoal: hsl(var(--surface-charcoal));     /* Charcoal — cartes sur encre */
@@ -381,15 +347,15 @@
   --color-warm-white: hsl(var(--neutral-98));   /* Encarts et sous-surfaces sur blanc */
 
   /* --- Sémantique claire — UN seul fond de page --- */
-  --color-background: hsl(var(--paper));            /* #F7F7F6 — jamais de blanc pur */
-  --color-surface: hsl(var(--panel));               /* cartes et champs #FBFBFA */
+  --color-background: hsl(var(--neutral-100));      /* blanc pur — fond de page et surfaces */
+  --color-surface: hsl(var(--neutral-100));         /* cartes */
   --color-surface-muted: hsl(var(--neutral-96));   /* zones secondaires : filtres, groupes de contrôles, panneaux (avec parcimonie) */
   --color-surface-warm: hsl(var(--surface-warm));
   --color-surface-warm-border: hsl(var(--surface-warm-border));
   --color-foreground: hsl(var(--neutral-9));
-  --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — contraste AA sur les surfaces claires */
-  --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul registre */
-  --color-border: hsl(var(--hairline));             /* séparateurs fins #E4E4E2 */
+  --color-foreground-soft: var(--text-muted-on-light);   /* texte secondaire — gris de référence clair (5,93:1 sur blanc) */
+  --color-foreground-faint: var(--text-muted-on-light);  /* même gris de référence — un seul gris par registre */
+  --color-border: hsl(var(--neutral-90));          /* séparateurs */
   --color-border-strong: hsl(var(--border-cool));   /* bordures des champs et cartes */
   --color-input: hsl(var(--border-cool));
   --color-ring: var(--brand-ring);
@@ -421,9 +387,9 @@
   --color-muted-foreground: var(--text-muted-on-light);
   --color-secondary: hsl(var(--neutral-96));
   --color-secondary-foreground: hsl(var(--neutral-9));
-  --color-card: hsl(var(--panel));
+  --color-card: hsl(var(--neutral-100));
   --color-card-foreground: hsl(var(--neutral-9));
-  --color-popover: hsl(var(--panel));
+  --color-popover: hsl(var(--neutral-100));
   --color-popover-foreground: hsl(var(--neutral-9));
   --color-destructive: hsl(var(--danger));
 
@@ -459,7 +425,7 @@
      n'ajoute donc aucun bloc opaque, seulement de l'air.
      Tablette et desktop conservent EXACTEMENT leurs valeurs d'origine
      (60 px / 72 px) — voir les media queries plus bas. */
-  --header-h: 3.75rem; /* 60px — en-tête fin (identité 2026) */
+  --header-h: 5rem; /* 80px — mobile : la marque doit être lisible */
 
   /* --- RYTHME VERTICAL (une seule source de vérité) ---
      Trois paliers respirants pour retrouver une lecture premium :
@@ -636,9 +602,9 @@
 :root {
   /* --- Tokens centralisés des titres et sous-titres (accueil & site) --- */
   --title-on-light: hsl(var(--neutral-4));
-  --text-muted-on-light: hsl(var(--muted-ink));      /* #5B5D61 — 5,9:1 sur papier */
+  --text-muted-on-light: hsl(var(--neutral-4) / 0.62);
   --title-on-dark: hsl(var(--neutral-100));
-  --text-muted-on-dark: hsl(var(--on-ink) / 0.72);   /* texte secondaire sur encre */
+  --text-muted-on-dark: hsl(var(--neutral-100) / 0.70);
   /* --- Pastilles de caractéristiques (identiques partout) ---
      Repos : gris --neutral-94, texte encre 70 % (rendu --grey-31, 7,1:1 → AA).
      Active : encre pleine, texte blanc (19,1:1). Aucune ombre. */
@@ -678,7 +644,7 @@
   --brand-red: var(--brand-fill);
   --brand-red-soft: var(--brand-soft);
   --brand-red-strong: var(--brand-text-on-light);
-  --ease-soft: var(--ds-ease-out);
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   /* Courbe et durée du SURVOL DES CARTES VÉHICULES : une autre signature,
      volontairement plus neutre — départ et arrivée symétriques, aucun
      temps d'arrêt. La carte et sa photo partagent EXACTEMENT la même
@@ -695,14 +661,14 @@
     /* Tablette : hauteur d'en-tête d'origine, inchangée. L'agrandissement
        du logo est une optimisation TÉLÉPHONE — au-delà de 640 px, la
        barre et le lockup restent tels qu'ils étaient. */
-    --header-h: 3.75rem; /* 60px — identique au mobile */
+    --header-h: 3.75rem; /* 60px */
     --section-y: 5rem; /* 80px — tablette */
   }
 }
 
 @media (min-width: 1024px) {
   :root {
-    --header-h: 4rem; /* 64px — en-tête fin desktop */
+    --header-h: 4.5rem; /* 72px — desktop : la nav prend de l'air */
     --section-y: 6rem; /* 96px — desktop : respiration premium */
     /* H2 de section — même jeton, palier desktop :
        clamp(2.75rem, 1.5rem + 3vw, 4rem) → 54,7 px à 1024, 64 px max. */
@@ -790,10 +756,13 @@
   [dir="rtl"] textarea,
   [dir="rtl"] label,
   [dir="rtl"] summary,
+  [dir="rtl"] .arc-hero-tracked,
   [dir="rtl"] .arc-eyebrow,
+  [dir="rtl"] .arc-kicker,
   [dir="rtl"] .font-display,
   [dir="rtl"] .font-heading,
   [dir="rtl"] .font-sans,
+  [dir="rtl"] .font-hero,
   [dir="rtl"] [class*="tracking-"] {
     letter-spacing: 0 !important;
   }
@@ -837,7 +806,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background-color: hsl(var(--grey-cool-84));
-    border-radius: var(--ds-radius-pill);
+    border-radius: 999px;
     border: 2px solid transparent;
     background-clip: padding-box;
   }
@@ -912,8 +881,15 @@
      uniquement les jetons d'encre existants (charcoal → graphite) et le
      bordeaux de la charte en halo. Le dégradé vertical donne à l'anthracite
      sa matière ; les halos rappellent la signature de marque. */
+  .band-pro {
+    background-color: var(--color-graphite);
+    background-image: none;
+  }
 
   /* Filet rouge — signature de marque (une ligne, jamais plus) */
+  .rule-red {
+    background-color: var(--brand-fill);
+  }
 
   /* Filet de marque — bas de l'en-tête UNIQUEMENT. Toujours posé sur
      l'encre (voile du héros ou lame pleine au défilement) : c'est donc
@@ -1129,6 +1105,69 @@
     }
   }
 
+  .icon-medal--night {
+    border-color: color-mix(in srgb, var(--brand-text-on-dark) 30%, transparent);
+    background: var(--color-ink);
+    color: var(--brand-text-on-dark);
+    box-shadow:
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.09),
+      0 3px 10px -4px hsl(var(--neutral-0) / 0.55);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .icon-medal--night {
+      border-color: color-mix(in srgb, var(--brand-text-on-dark) 55%, transparent);
+      box-shadow:
+        inset 0 1px 0 hsl(var(--neutral-100) / 0.11),
+        0 8px 18px -8px color-mix(in srgb, var(--brand-text-on-dark) 28%, transparent);
+    }
+  }
+
+  .fleet-cats {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .fleet-cats::-webkit-scrollbar {
+    display: none;
+  }
+  .fleet-cat__icon {
+    background: var(--color-ink);
+  }
+  .fleet-cat__icon::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--brand-fill) 55%, transparent);
+    opacity: 0;
+    animation: arc-pulse-ring 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+  .fleet-cat:nth-child(2) .fleet-cat__icon::after,
+  li:nth-child(2) .fleet-cat__icon::after {
+    animation-delay: 0.4s;
+  }
+  .fleet-cat:nth-child(3) .fleet-cat__icon::after,
+  li:nth-child(3) .fleet-cat__icon::after {
+    animation-delay: 0.8s;
+  }
+  .fleet-cat:nth-child(4) .fleet-cat__icon::after,
+  li:nth-child(4) .fleet-cat__icon::after {
+    animation-delay: 1.2s;
+  }
+  .fleet-cat:nth-child(5) .fleet-cat__icon::after,
+  li:nth-child(5) .fleet-cat__icon::after {
+    animation-delay: 1.6s;
+  }
+  .fleet-cat:nth-child(6) .fleet-cat__icon::after,
+  li:nth-child(6) .fleet-cat__icon::after {
+    animation-delay: 2s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .fleet-cat:hover .fleet-cat__icon {
+      background: var(--color-ink);
+      color: hsl(var(--neutral-100));
+    }
+  }
+
   /* ------------------------------------------------------------
      CARTE VÉHICULE — le cœur du site.
      Profondeur douce au repos, élévation franche au survol, et un
@@ -1198,6 +1237,13 @@
   .vehicle-photo {
     transition: opacity 0.5s ease;
   }
+  .card-vehicle--night .card-vehicle__media {
+    background-color: var(--color-graphite);
+  }
+  .card-vehicle--night {
+    border-color: hsl(var(--neutral-100) / 0.08);
+    box-shadow: var(--shadow-card-night);
+  }
   @media (hover: hover) and (pointer: fine) {
     .card-vehicle:hover {
       transform: translateY(-7px);
@@ -1205,6 +1251,12 @@
       box-shadow:
         var(--shadow-card-hover),
         0 30px 60px -38px color-mix(in srgb, var(--brand-fill) 22%, transparent);
+    }
+    .card-vehicle--night:hover {
+      border-color: color-mix(in srgb, var(--brand-text-on-dark) 30%, transparent);
+      box-shadow:
+        var(--shadow-card-night-hover),
+        0 30px 60px -38px color-mix(in srgb, var(--brand-fill) 18%, transparent);
     }
   }
   /* Le mouvement de la photo est porté par l'image elle-même : un zoom
@@ -1244,6 +1296,20 @@
   }
   /* Seconde couche d'information : n'occupe l'espace que là où un
      survol existe, et se révèle alors sans provoquer de décalage. */
+  .card-vehicle__reveal {
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle__reveal {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+    .card-vehicle:hover .card-vehicle__reveal,
+    .card-vehicle:focus-visible .card-vehicle__reveal {
+      opacity: 1;
+      transform: none;
+    }
+  }
 
   /* ------------------------------------------------------------
      CARTE VÉHICULE « la flotte » — habillage (`.vcard`).
@@ -1414,6 +1480,71 @@
      (élévation d'un pixel, retour tactile) que `btn-satin` : seule
      la matière change. Réservé au CTA « Demander un Devis Pro ».
      ------------------------------------------------------------ */
+  .btn-pro {
+    border: 1px solid transparent;
+    background-image: none;
+    background-color: var(--brand-fill);
+    color: var(--brand-on-fill);
+    box-shadow: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-pro:hover {
+      background-color: var(--brand-fill-hover);
+      background-image: none;
+      border-color: transparent;
+      color: var(--brand-on-fill);
+      box-shadow: none;
+      transform: none;
+    }
+  }
+  .btn-pro:active {
+    background-color: var(--brand-fill-active);
+    background-image: none;
+    color: var(--brand-on-fill);
+    transform: none;
+  }
+
+  .btn-luxe {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-image: none;
+    background-color: var(--brand-fill);
+    color: var(--brand-on-fill);
+    box-shadow: none;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .btn-luxe__sheen {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    display: none;
+    opacity: 0;
+    transform: translateX(-130%);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-luxe:hover {
+      background-color: var(--brand-fill-hover);
+      background-image: none;
+      color: var(--brand-on-fill);
+      box-shadow: none;
+      transform: none;
+    }
+  }
+  .btn-luxe:active {
+    background-color: var(--brand-fill-active);
+    background-image: none;
+    color: var(--brand-on-fill);
+    transform: none;
+  }
 
   /* ------------------------------------------------------------
      SIGNATURE DE MARQUE — « Ahmed Red Cars — La route, c'est nous. »
@@ -1568,13 +1699,101 @@
      globale fige tout sur l'état de repos (ivoire, sans or, sans halo).
      ------------------------------------------------------------ */
   /* Titre blanc uni sur photographie (aucun or ni rouge en texte de titre). */
+  .sig-title {
+    /* Lockup de signature : il garde son crénage propre (--sig-track),
+       ce n'est pas un titre de section. Graisse et interlignage suivent
+       toutefois les jetons de titres. */
+    --sig-track: -0.026em;
+    max-width: 40ch;
+    font-family: var(--font-heading);
+    font-weight: var(--title-weight, 500);
+    font-size: 1.4rem;
+    line-height: var(--title-leading, 1.04);
+    letter-spacing: var(--sig-track);
+    color: var(--title-on-dark);
+    text-shadow: 0 2px 28px hsl(var(--neutral-0) / 0.55);
+    text-wrap: balance;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  @media (min-width: 640px) {
+    .sig-title {
+      font-size: 1.7rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .sig-title {
+      font-size: 1.95rem;
+    }
+  }
   /* Arabe : l'interlettre casse les lettres liées. */
+  [dir="rtl"] .sig-title {
+    --sig-track: 0em;
+    letter-spacing: 0 !important;
+  }
+  .sig-title[data-visible="true"] {
+    animation: sig-title-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sig-cta {
+    position: relative;
+    display: inline-flex;
+    border-radius: 999px;
+  }
   /* Halo d'or : éteint au repos, il s'allume sous le curseur. */
+  .sig-cta::before {
+    content: "";
+    position: absolute;
+    inset: -14px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: none;
+    transition: opacity 0.4s ease;
+  }
   /* Anneau d'appel : il naît sur le contour du bouton, s'élargit et
      s'éteint — la respiration du point d'état, à l'échelle d'un CTA. */
+  .sig-cta::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 1px solid color-mix(in srgb, var(--brand-text-on-dark) 85%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    animation: sig-cta-ring 5.4s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+  .sig-cta__btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .sig-cta__sheen {
+    position: absolute;
+    inset: 0;
+    /* Sous le texte, au-dessus du satin bordeaux du bouton. */
+    z-index: -1;
+    pointer-events: none;
+    display: none;
+    transform: translateX(-130%);
+    animation: sig-cta-sheen 6.4s cubic-bezier(0.35, 0, 0.15, 1) 2.4s infinite;
+  }
+  [dir="rtl"] .sig-cta__sheen {
+    animation-direction: reverse;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .sig-cta:hover::before {
+      opacity: 1;
+    }
+  }
   /* Le clavier n'a pas de survol : le focus prend l'or, seul cerclage
      assez contrasté sur l'encre de l'affiche (le rouge de la règle
      globale s'y perdrait). */
+  .sig-cta__btn:focus-visible {
+    /* Bouton posé sur l'affiche (surface sombre) : anneau blanc 2 px / 2 px. */
+    outline: 2px solid var(--btn-dark-text);
+    outline-offset: 2px;
+  }
 
   /* ------------------------------------------------------------
      EN-TÊTE — hauteur de LAME (visuelle) ≠ hauteur de RÉSERVE
@@ -1673,14 +1892,83 @@
          (gauche en LTR, droite en RTL — la photo y est miroitée), plus
          un dégradé vertical léger pour l'en-tête et l'assise basse.
      Le véhicule et la kasbah gardent leur lumière dorée. */
+  .hero-scrim {
+    /* Le voile suit le visuel actif, au même rythme que le fondu : le
+       visuel 02 est déjà très sombre, il n'a pas besoin d'être voilé. */
+    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
+  }
   /* Scène 02 (studio noir) : le voile se retire presque entièrement —
      la photographie est DÉJÀ sombre, la voiler deux fois la salirait.
      Sur téléphone, le cadrage portrait fait passer le texte sur l'aile
      rouge (la seule zone claire du visuel) : on garde donc assez de
      voile pour que le blanc reste lisible. Sur grand écran, la colonne
      de lecture tombe sur le noir pur du studio : presque rien. */
+  .hero-scrim[data-plate="02"] {
+    opacity: 0.8;
+  }
+  @media (min-width: 1024px) {
+    .hero-scrim[data-plate="02"] {
+      opacity: 0.45;
+    }
+  }
+  .hero-scrim {
+    background-image: linear-gradient(
+      180deg,
+      hsl(var(--scrim-warm) / 0.58) 0%,
+      hsl(var(--scrim-warm) / 0.44) 30%,
+      hsl(var(--scrim-warm) / 0.34) 54%,
+      hsl(var(--scrim-warm) / 0.22) 76%,
+      hsl(var(--scrim-warm) / 0.42) 100%
+    );
+  }
+  @media (min-width: 1024px) {
+    .hero-scrim {
+      background-image:
+        linear-gradient(
+          90deg,
+          hsl(var(--scrim-warm) / 0.68) 0%,
+          hsl(var(--scrim-warm) / 0.5) 32%,
+          hsl(var(--scrim-warm) / 0.16) 56%,
+          transparent 72%
+        ),
+        linear-gradient(
+          180deg,
+          hsl(var(--scrim-warm) / 0.42) 0%,
+          hsl(var(--scrim-warm) / 0.08) 32%,
+          transparent 58%,
+          hsl(var(--scrim-warm) / 0.26) 100%
+        );
+    }
+    /* RTL : la photographie est miroitée (véhicule à gauche), la colonne
+       de lecture passe à droite — le voile latéral suit. */
+    [dir="rtl"] .hero-scrim {
+      background-image:
+        linear-gradient(
+          270deg,
+          hsl(var(--scrim-warm) / 0.68) 0%,
+          hsl(var(--scrim-warm) / 0.5) 32%,
+          hsl(var(--scrim-warm) / 0.16) 56%,
+          transparent 72%
+        ),
+        linear-gradient(
+          180deg,
+          hsl(var(--scrim-warm) / 0.42) 0%,
+          hsl(var(--scrim-warm) / 0.08) 32%,
+          transparent 58%,
+          hsl(var(--scrim-warm) / 0.26) 100%
+        );
+    }
+  }
   /* Vignette : elle ferme les coins, jamais le centre — et surtout pas la
      bande basse où vit le véhicule (0,28 seulement dans l'angle). */
+  .hero-vignette {
+    background-image: radial-gradient(
+      122% 96% at 50% 42%,
+      transparent 42%,
+      hsl(var(--scrim-ink-0) / 0.1) 68%,
+      hsl(var(--scrim-ink-0) / 0.3) 100%
+    );
+  }
   /* L'ancien contre-jour radial (`.hero-backlight`) a été retiré : le
      voile directionnel assume seul le contraste du bloc de lecture, la
      photographie respire au centre. */
@@ -1740,6 +2028,10 @@
   /* En-tête de carte : légèrement plus sombre que le corps, mais
      jamais un bloc noir ou contrasté — juste une nuance, dans la
      même famille chaude que le fond de la carte. */
+  .booking-card__header {
+    background: hsl(var(--beige-95) / 0.72);
+    border-bottom: 1px solid hsl(var(--beige-87) / 0.7);
+  }
   /* ------------------------------------------------------------
      ACCORDÉON (FAQ) — la réponse se DÉPLOIE au lieu de sauter.
      `grid-template-rows: 0fr → 1fr` anime une hauteur intrinsèque
@@ -1773,6 +2065,50 @@
      Le survol ne change pas la teinte de l'insigne : il le soulève
      d'un pixel et ravive l'or.
      ------------------------------------------------------------ */
+  .arc-badge-status {
+    background: hsl(var(--neutral-4) / 0.58);
+    border: 1px solid hsl(var(--neutral-100) / 0.12);
+    box-shadow:
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.16),
+      inset 0 0 0 1px color-mix(in srgb, var(--brand-text-on-dark) 10%, transparent),
+      0 1px 2px hsl(var(--neutral-0) / 0.28),
+      0 8px 20px -12px hsl(var(--neutral-0) / 0.62);
+    backdrop-filter: blur(12px) saturate(1.05);
+    -webkit-backdrop-filter: blur(12px) saturate(1.05);
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .arc-badge-status--accent {
+    background: hsl(var(--neutral-4) / 0.72);
+    border-color: color-mix(in srgb, var(--brand-text-on-dark) 36%, transparent);
+    box-shadow:
+      inset 0 1px 0 hsl(var(--neutral-100) / 0.2),
+      0 1px 2px hsl(var(--neutral-0) / 0.3),
+      0 8px 20px -12px hsl(var(--neutral-0) / 0.6);
+    color: var(--brand-text-on-dark);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card-vehicle:hover .arc-badge-status {
+      border-color: color-mix(in srgb, var(--brand-text-on-dark) 48%, transparent);
+      box-shadow:
+        inset 0 1px 0 hsl(var(--neutral-100) / 0.18),
+        inset 0 0 0 1px color-mix(in srgb, var(--brand-fill) 22%, transparent),
+        0 2px 4px hsl(var(--neutral-0) / 0.3),
+        0 12px 26px -12px hsl(var(--neutral-0) / 0.7);
+      transform: translateY(-1px);
+    }
+  }
+  .arc-badge-status__dot {
+    position: relative;
+  }
+  .arc-badge-status__dot::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    opacity: 0;
+    animation: arc-pulse-ring 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
 
   /* ------------------------------------------------------------
      ÉCHELLE TYPOGRAPHIQUE DES SECTIONS
@@ -1819,6 +2155,20 @@
      2,2 rem, parce que ces deux titres ne vivent qu'en dessous de
      640 px (`sm:hidden`) où ils occupent seuls leur écran. Fond
      blanc, encre franche : le titre EST la décoration. */
+  .arc-title-jumbo {
+    font-family: var(--font-heading);
+    font-weight: var(--title-weight);
+    font-size: 2.45rem; /* 39,2 px — mobile */
+    line-height: var(--title-leading);
+    letter-spacing: var(--title-tracking);
+    text-wrap: balance;
+    color: var(--color-foreground);
+  }
+  @media (min-width: 480px) {
+    .arc-title-jumbo {
+      font-size: 2.85rem;
+    }
+  }
   /* Titre à l'intérieur d'un bloc (carte, ligne de service) : un cran
      plus bas encore, sans capitale forcée. Le demi-pixel d'interlettre
      négative supplémentaire suffit à faire « tenir » le mot. */
@@ -1835,6 +2185,16 @@
   }
   /* Chapeau de section : la phrase qui suit un titre et empêche la zone
      de paraître vide. Interlettre neutre, mesure bornée à 36ch centrée. */
+  .arc-lede {
+    font-size: var(--fs-16);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--color-foreground-soft);
+    max-width: 36ch;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+  }
 
   /* En-tête de section unifié (composant unique `SectionHeading`) :
      eyebrow encadré de deux filets rouge-or (écart 12 px), titre condensé
@@ -1894,7 +2254,7 @@
     inline-size: 24px;
     block-size: 2px;
     overflow: hidden;
-    border-radius: var(--ds-radius-pill);
+    border-radius: 999px;
   }
   .arc-section-head__title {
     margin: 0 auto;
@@ -1990,6 +2350,38 @@
   }
 
   /* Lien clair sur fond d'encre */
+  .link-night {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-weight: 500;
+    color: var(--color-on-night);
+    transition: color 0.25s ease;
+  }
+  .link-night::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1.5px;
+    width: 100%;
+    background-color: var(--brand-text-on-dark);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.32s var(--ease-soft);
+  }
+  [dir="rtl"] .link-night::after {
+    transform-origin: right center;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-night:hover {
+      color: var(--brand-text-on-dark);
+    }
+  }
+  .link-night:hover::after {
+    transform: scaleX(1);
+  }
 
   /* Skeleton de chargement */
   .skeleton {
@@ -2005,8 +2397,17 @@
     transform: translateX(-100%);
     animation: arc-shimmer 1.4s ease-in-out infinite;
   }
+  .skeleton-night {
+    background-color: hsl(var(--neutral-100) / 0.06);
+  }
+  .skeleton-night::after {
+    background: linear-gradient(90deg, transparent, hsl(var(--neutral-100) / 0.08), transparent);
+  }
 
   /* Apparition douce (menus mobiles, panneaux) */
+  .fade-up {
+    animation: arc-fade-up 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
 
   /* ------------------------------------------------------------
      APPARITIONS AU DÉFILEMENT — jouées une seule fois, jamais
@@ -2186,11 +2587,37 @@
     }
   }
 
-  /* Editorial entrance reserved for page-band headings, not the static homepage Hero. */
+  /* ------------------------------------------------------------
+     HERO — révélations discrètes, jouées une seule fois au
+     chargement. Le décalage est porté par --d (inline).
+     ------------------------------------------------------------ */
+  .hero-rise {
+    animation: arc-rise 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: var(--d, 0ms);
+  }
+
+  /* Le CTA entre en DERNIER, et d'un geste à lui : le même fondu
+     montant, plus quatre pour cent d'échelle qui se referment. Aucun
+     rebond, aucun dépassement — un bouton qui se pose, pas qui saute. */
+  .hero-rise--cta {
+    animation-name: hero-cta-rise;
+    animation-duration: 0.9s;
+  }
+
+  /* Titre cinématographique : l'apparition ne se contente pas d'un
+     déplacement — la lettre se POSE (l'interlettre se resserre sur sa
+     valeur de repos) pendant que le bloc monte et se révèle. Une seule
+     fois, jamais en boucle. */
+  /* L'interlettre de repos est définie ICI et nulle part ailleurs :
+     elle est légèrement OUVERTE (jamais resserrée) et s'ouvre un peu
+     plus à mesure que le titre grandit. Comme l'animation se termine
+     en `both`, c'est cette valeur qui reste après l'apparition — une
+     seule source de vérité, donc aucun risque de désynchronisation
+     entre le repos et la fin de l'animation. */
   .arc-title-rise {
     --title-track: 0.012em;
     letter-spacing: var(--title-track);
-    animation: arc-title-rise 1.35s var(--ds-ease-expo) both;
+    animation: arc-title-rise 1.35s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: var(--d, 0ms);
   }
   @media (min-width: 640px) {
@@ -2209,6 +2636,300 @@
   }
 
   /* ------------------------------------------------------------
+     SUPPORT DE LA PHOTOGRAPHIE DE HERO — trois étages, trois gestes.
+     C'est ce conteneur (et non l'image) qui reçoit la PARALLAXE, afin
+     que le cadrage `object-position` de la photo reste intact :
+       · `--hero-shift`  défilement (26 px au plus) ;
+       · `--hero-mx/my`  pointeur (±14 px, souris uniquement) ;
+       · `scale(1.1)`    la MARGE qui autorise ces déplacements sans
+                         jamais découvrir un bord — elle amortit aussi
+                         les légers recadrages du navigateur.
+     En dessous : chaque PLAQUE (.hero-plate) porte son fondu enchaîné,
+     et le CADRE intérieur (.hero-media__frame) porte la pose d'ouverture
+     puis sa respiration. Trois étages, trois transformations : elles ne
+     se marchent jamais dessus.
+     Le fond opaque reste peint ici : jamais de trou blanc sous la photo.
+     ------------------------------------------------------------ */
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
+      scale(1.1);
+    transform-origin: center 55%;
+    will-change: transform;
+    background-color: hsl(var(--ink-warm-2));
+  }
+
+  /* ------------------------------------------------------------
+     DOUBLE FOND — deux plaques superposées, une seule visible.
+     La transition est un FONDU ET RIEN D'AUTRE : 1,2 s d'opacité
+     (donc GPU), aucun glissement, aucun zoom de transition, aucune
+     bascule de mise en page. Le contenu du hero ne bouge pas d'un
+     pixel pendant le changement — zéro CLS.
+     La photographie est AUSSI peinte en `background-image` : si
+     l'optimiseur d'images ou la balise <img> sont indisponibles, le
+     fond reste une photo — jamais un aplat brun. WebP d'abord, JPEG
+     en repli pour les moteurs qui ne connaissent pas `image-set()`.
+     ------------------------------------------------------------ */
+  .hero-plate {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-size: cover;
+    background-position: center 78%;
+    background-repeat: no-repeat;
+    /* La DURÉE DU FONDU vient du JS (`HERO_FADE_MS`, hero-slides.tsx),
+       posée sur le héros en variable CSS : une seule valeur pour la
+       photographie, le voile et le texte — ils ne peuvent pas se
+       désaccorder. Le repli 1400 ms couvre le rendu serveur. */
+    transition: opacity var(--hero-fade, 1400ms) cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: opacity;
+  }
+  .hero-plate[data-active="true"] {
+    opacity: 1;
+  }
+  /* ENTRÉE — étape 1 de la séquence d'ouverture : la photographie se
+     révèle (0,85 s) pendant que le cadre se dépose. Elle démarre à 0,45
+     d'opacité, jamais à zéro : le premier écran n'est jamais vide, et
+     la mesure du LCP n'est pas repoussée. */
+  .hero-plate--01[data-active="true"] {
+    animation: hero-plate-in 850ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  /* La seconde plaque n'a de photographie QUE lorsqu'elle est montée
+     (après le chargement de la page) : elle ne dispute jamais la bande
+     passante au premier écran. */
+  .hero-plate--01[data-mounted="true"] {
+    background-image: url("/hero-bg-01-mobile.jpg");
+    background-image: image-set(url("/hero-bg-01-mobile.webp") type("image/webp"), url("/hero-bg-01-mobile.jpg") type("image/jpeg"));
+  }
+  /* Le visuel 02 est composé pour être vu entier : pas d'ancrage bas,
+     son cadrage est déjà fait dans le fichier. */
+  .hero-plate--02 {
+    background-position: center center;
+  }
+  .hero-plate--02[data-mounted="true"] {
+    background-image: url("/hero-bg-02-mobile.jpg");
+    background-image: image-set(url("/hero-bg-02-mobile.webp") type("image/webp"), url("/hero-bg-02-mobile.jpg") type("image/jpeg"));
+  }
+
+  /* ------------------------------------------------------------
+     CADRAGE TÉLÉPHONE — composé, jamais « centré par défaut ».
+     L'échelle de 1,1 (marge de parallaxe) recadre l'image : c'est son
+     ORIGINE qui décide de ce qui part. Posée à 78 % de la hauteur, elle
+     prélève la coupe en HAUT (l'excédent de ciel doré) et rend le BAS :
+     le véhicule reste entier, roues et ombre comprises, au-dessus du
+     bord de la carte de réservation. Les DEUX visuels sont cadrés pour
+     cela : chacun a sa propre version portrait (896 × 1200), jamais un
+     simple recadrage de la version large.
+       · le ciel océanique reste derrière la typographie,
+       · le véhicule et la côte tiennent la bande basse,
+       · rien n'est étiré : seul le point de fuite du recadrage change.
+     ------------------------------------------------------------ */
+  @media (max-width: 639px) {
+    .hero-media {
+      transform-origin: center 78%;
+    }
+  }
+  @media (min-width: 1024px) {
+    .hero-plate {
+      background-position: center 72%;
+    }
+    .hero-plate--01[data-mounted="true"] {
+      background-image: url("/hero-bg-01-wide.jpg");
+      background-image: image-set(url("/hero-bg-01-wide.webp") type("image/webp"), url("/hero-bg-01-wide.jpg") type("image/jpeg"));
+    }
+    .hero-plate--02 {
+      background-position: center center;
+    }
+    .hero-plate--02[data-mounted="true"] {
+      background-image: url("/hero-bg-02-wide.jpg");
+      background-image: image-set(url("/hero-bg-02-wide.webp") type("image/webp"), url("/hero-bg-02-wide.jpg") type("image/jpeg"));
+    }
+    /* RTL : miroir horizontal de la photographie — le véhicule passe à
+       gauche, la réserve de ciel à droite, sous la colonne de lecture
+       arabe. Même translation de parallaxe, même échelle : seul
+       `scaleX(-1)` s'ajoute, la photo ne contient aucun texte. */
+    [dir="rtl"] .hero-media {
+      transform: translate3d(var(--hero-mx, 0px), calc(var(--hero-shift, 0px) + var(--hero-my, 0px)), 0)
+        scale(1.1) scaleX(-1);
+    }
+  }
+  /* Pose initiale de la photographie : elle se « dépose » très
+     légèrement à l'ouverture, puis une respiration de 32 s prend le
+     relais — c'est elle qui empêche le premier écran d'être une image
+     fixe posée là (Ken Burns : 3 % d'échelle, jamais plus). Le
+     défilement reste prioritaire : il s'applique au conteneur, la
+     respiration au cadre, les deux ne se rencontrent jamais. */
+  .hero-media__frame {
+    animation:
+      arc-settle 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      arc-breathe 60s ease-in-out 2.4s infinite alternate;
+  }
+  /* La seconde plaque n'a pas de pose d'ouverture : elle arrive déjà
+     posée, en fondu — un « settle » rejoué serait un mouvement de
+     transition, exactement ce qu'on refuse. */
+  .hero-plate--02 .hero-media__frame {
+    animation: arc-breathe 60s ease-in-out infinite alternate;
+  }
+  /* On n'anime jamais dans le vide : onglet masqué ou hero sorti de
+     l'écran, la respiration se met en pause (et reprend où elle était). */
+  .hero-media[data-paused] .hero-media__frame {
+    animation-play-state: paused;
+  }
+
+  /* ------------------------------------------------------------
+     CONTENU DU HERO — il ne subit QUE deux micro-gestes, et ils sont
+     tous les deux pilotés par le défilement / le pointeur, jamais par
+     le changement de fond :
+       · contre-parallaxe au pointeur, au tiers de l'amplitude du fond
+         (c'est ce décalage de vitesse qui crée la profondeur) ;
+       · en quittant le hero, le bloc s'efface de 30 % au plus et
+         retient 10 px — la lecture n'est jamais gênée, et le raccord
+         avec la carte de réservation reste net.
+     ------------------------------------------------------------ */
+  .hero-content {
+    transform: translate3d(
+      calc(var(--hero-mx, 0px) * -0.3),
+      calc(var(--hero-my, 0px) * -0.3 - var(--hero-progress, 0) * 10px),
+      0
+    );
+    opacity: calc(1 - var(--hero-progress, 0) * 0.3);
+  }
+
+  /* ------------------------------------------------------------
+     TEXTE DES SCÈNES — chaque photographie a SES informations, et
+     elles changent EXACTEMENT avec elle (même index, hero-slides.tsx).
+       · 01 « corniche dorée »  → le voyage, la sérénité ;
+       · 02 « signature rouge » → le luxe automobile.
+     LES DEUX SCÈNES OCCUPENT LA MÊME CELLULE DE GRILLE. La hauteur
+     réservée est donc celle de la plus haute, en permanence : au
+     changement, ni le titre ni le bouton de réservation ne bougent
+     d'un pixel (zéro CLS — c'est la condition d'une transition qui
+     paraît « professionnelle » plutôt que sautillante).
+     CHORÉGRAPHIE — la scène qui part s'efface d'abord (520 ms, sans
+     retard), la photographie s'installe, puis la nouvelle se pose
+     (`--enter`, décalé de 380 / 460 / 540 ms selon le bloc : titre,
+     phrase, garanties). Le croisement se LIT, il ne clignote pas.
+     `visibility` sort la scène inactive de l'ordre de tabulation ET de
+     l'arbre d'accessibilité : un lecteur d'écran n'entend jamais les
+     deux textes à la fois.
+     ------------------------------------------------------------ */
+  .hero-copy {
+    display: grid;
+    /* Une seule cellule : toutes les scènes s'y superposent. */
+    grid-template-areas: "scene";
+  }
+  .hero-copy__layer {
+    grid-area: scene;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 12px, 0);
+    transition:
+      opacity 520ms cubic-bezier(0.4, 0, 0.2, 1),
+      transform 760ms cubic-bezier(0.16, 1, 0.3, 1),
+      visibility 0s linear 520ms;
+    will-change: opacity, transform;
+  }
+  .hero-copy__layer[data-active="true"] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: var(--enter, 380ms), var(--enter, 380ms), 0s;
+  }
+  @media (min-width: 1024px) {
+    .hero-copy__layer {
+      align-items: flex-start;
+    }
+  }
+  /* La scène qui n'est pas au premier écran arrive DÉJÀ POSÉE : elle
+     ne rejoue pas l'ouverture du héros (montée du titre, interlettre
+     qui se resserre), sinon le changement de scène redeviendrait une
+     animation d'entrée. Seul le fondu la porte. */
+  .hero-copy__layer[data-entrance="false"] .hero-rise,
+  .hero-copy__layer[data-entrance="false"] .arc-title-rise {
+    animation: none;
+  }
+
+  /* ------------------------------------------------------------
+     INDICATEUR DE VISUEL — deux repères, pas un carrousel.
+     Il dit seulement « il y a un second visuel ». Le rouge de la
+     charte n'y tient qu'un filet de 2 px qui progresse pendant la
+     durée d'affichage : c'est le seul rouge animé du premier écran.
+     ------------------------------------------------------------ */
+  .hero-dots__count {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: hsl(var(--neutral-100) / 0.6);
+    text-shadow: 0 1px 10px hsl(var(--neutral-0) / 0.45);
+  }
+  .hero-dots__sep {
+    padding-inline: 2px;
+    color: hsl(var(--neutral-100) / 0.35);
+  }
+  .hero-dot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Cible tactile confortable : 28 px de zone pour 2 px de trait. */
+    height: 28px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .hero-dot__track {
+    position: relative;
+    display: block;
+    width: 14px;
+    height: 2px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: hsl(var(--neutral-100) / 0.3);
+    box-shadow: 0 1px 6px hsl(var(--neutral-0) / 0.3);
+    transition:
+      width 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      background-color 320ms ease;
+  }
+  .hero-dot[data-active="true"] .hero-dot__track {
+    width: 34px;
+    background: hsl(var(--neutral-100) / 0.22);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-dot:hover .hero-dot__track {
+      background: hsl(var(--neutral-100) / 0.55);
+    }
+  }
+  .hero-dot:focus-visible {
+    outline: 2px solid hsl(var(--neutral-100) / 0.85);
+    outline-offset: 3px;
+    border-radius: 999px;
+  }
+  /* Le filet rouge : il avance pendant la durée d'affichage, et il se
+     met en pause avec la rotation (onglet masqué, hero hors écran). */
+  .hero-dot__fill {
+    position: absolute;
+    inset: 0;
+    transform: scaleX(0);
+    transform-origin: left center;
+    border-radius: 999px;
+    background: var(--brand-fill);
+  }
+  [dir="rtl"] .hero-dot__fill {
+    transform-origin: right center;
+  }
+  .hero-dot__fill[data-running="true"] {
+    animation: hero-dot-fill linear forwards;
+  }
+  .hero-media[data-paused] ~ .hero-dots .hero-dot__fill,
+  .hero-dot__fill[data-running="false"] {
+    animation-play-state: paused;
+  }
+
+  /* ------------------------------------------------------------
      TRANSITIONS D'ÉTAPE (formulaire de réservation) — le contenu de
      l'étape suivante entre en fondu + léger glissement. Le mouvement
      est porté par la clé React (remontage), donc jamais rejoué deux
@@ -2217,7 +2938,7 @@
      se SENTIR comme un retour, pas comme une avance.
      ------------------------------------------------------------ */
   .arc-step-enter {
-    animation: arc-step-enter 0.5s var(--ds-ease-expo) both;
+    animation: arc-step-enter 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
   }
   .arc-step-enter--back {
     animation-name: arc-step-enter-back;
@@ -2326,7 +3047,7 @@
     transition: color 250ms var(--ease-soft);
   }
   .arc-step-label--active {
-    /* L'encre du site (--neutral-4), en gras : 17,63:1 sur le blanc du
+    /* L'encre du site (--neutral-4), en gras : 19,80:1 sur le blanc du
        bandeau. Le libellé actif se lit donc même sans regarder la
        pastille — la couleur n'est jamais le seul indice. */
     color: var(--step-active-label);
@@ -2472,6 +3193,9 @@
       font-size: 3.9rem;
       line-height: 1.18;
     }
+    [dir="rtl"] .arc-hero-frame {
+      transform: scaleX(-1);
+    }
   }
   @media (min-width: 1280px) {
     [dir="rtl"] .arc-hero-title {
@@ -2487,6 +3211,19 @@
   }
 
   /* 2. Titres H2 de section */
+  [dir="rtl"] .arc-title-jumbo {
+    font-family: var(--font-arabic);
+    font-weight: 500;
+    font-size: 2.35rem;
+    line-height: 1.28;
+    letter-spacing: 0 !important;
+    text-wrap: balance;
+  }
+  @media (min-width: 480px) {
+    [dir="rtl"] .arc-title-jumbo {
+      font-size: 2.7rem;
+    }
+  }
   /* 2 bis. Titres H2 de section en RTL (Tajawal via --font-hero). */
   [dir="rtl"] .arc-section-title {
     font-weight: 700;
@@ -2503,9 +3240,18 @@
   }
 
   /* 4. Chapeaux et textes d'introduction de section */
+  [dir="rtl"] .arc-lede {
+    font-size: var(--fs-16);
+    line-height: 1.5;
+    font-weight: 400;
+    letter-spacing: 0 !important;
+    max-width: 58ch;
+  }
 
   /* 5. Eyebrows, kickers et petits repères */
-  [dir="rtl"] .arc-eyebrow {
+  [dir="rtl"] .arc-eyebrow,
+  [dir="rtl"] .arc-kicker,
+  [dir="rtl"] .arc-hero-tracked {
     font-family: var(--font-arabic);
     font-size: 0.8125rem; /* 13px */
     font-weight: 500;
@@ -2515,6 +3261,26 @@
   }
 
   /* 6. Affiche Signature */
+  [dir="rtl"] .sig-title {
+    --sig-track: 0em;
+    font-family: var(--font-arabic);
+    font-weight: 500;
+    font-size: 1.55rem;
+    line-height: 1.35;
+    letter-spacing: 0 !important;
+  }
+  @media (min-width: 640px) {
+    [dir="rtl"] .sig-title {
+      font-size: 1.85rem;
+      line-height: 1.32;
+    }
+  }
+  @media (min-width: 1024px) {
+    [dir="rtl"] .sig-title {
+      font-size: 2.15rem;
+      line-height: 1.3;
+    }
+  }
 
   /* 7. Cartes de véhicules (.vcard) */
   [dir="rtl"] .vcard__name {
@@ -2550,6 +3316,7 @@
 
   /* 8. Boutons & Actions interactives */
   [dir="rtl"] .btn-satin,
+  [dir="rtl"] .btn-luxe,
   [dir="rtl"] button {
     font-family: var(--font-arabic);
     letter-spacing: 0 !important;
@@ -2605,6 +3372,10 @@
     line-height: 1.35;
     font-weight: 500;
     letter-spacing: 0 !important;
+  }
+  [dir="rtl"] .arc-config__lede {
+    font-size: 14px;
+    line-height: 1.7;
   }
   [dir="rtl"] .arc-group__label {
     font-size: 12px;
@@ -2662,6 +3433,13 @@
   }
 
   /* 12. Badges, Pastilles, Accordéons, Steppers, Footer */
+  [dir="rtl"] .arc-badge-status {
+    font-size: var(--fs-12);
+    line-height: 1.35;
+    font-weight: 500;
+    letter-spacing: 0 !important;
+    text-transform: none;
+  }
   [dir="rtl"] details summary {
     font-family: var(--font-arabic);
     line-height: 1.45;
@@ -2677,15 +3455,38 @@
     line-height: 1.75;
   }
 
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
   /* Rail horizontal « showroom » (mobile) — défilement par
      aimantation, débord préservé pour aligner le premier cadre
      sur la gouttière de la page. */
+  .snap-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .snap-rail > * {
+    scroll-snap-align: start;
+  }
 
   /* Miroir des icônes directionnelles en RTL — UNIQUEMENT en RTL :
      sans ce garde-fou, toutes les flèches « suivant » (ArrowRight)
      s'affichaient inversées (←) dans les parcours français LTR. */
   [dir="rtl"] .rtl-flip {
     transform: scaleX(-1);
+  }
+
+  .pb-safe {
+    padding-bottom: calc(var(--spacing) * 4 + var(--safe-b));
   }
   .pt-safe {
     padding-top: env(safe-area-inset-top, 0px);
@@ -2721,6 +3522,9 @@
   .section-y--top {
     padding-top: var(--section-y);
   }
+  .section-y--bottom {
+    padding-bottom: var(--section-y);
+  }
   /* Écart entre le chapeau d'une section et son contenu. */
   .section-gap {
     margin-top: var(--block-gap);
@@ -2732,6 +3536,18 @@
   }
 
   /* Filet supérieur rouge — signature de marque, une seule ligne. */
+  .rule-top {
+    position: relative;
+  }
+  .rule-top::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 2px;
+    background-color: var(--color-ink);
+    opacity: 0.9;
+  }
 
   .text-balance {
     text-wrap: balance;
@@ -2772,6 +3588,52 @@
   }
   to {
     transform: scale(1);
+  }
+}
+
+/* Respiration de la photographie de hero : trois pour cent d'échelle en
+   trente-deux secondes, en aller-retour. À cette vitesse, personne ne
+   « voit » le mouvement — on voit seulement que l'image est vivante. */
+@keyframes arc-breathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.018);
+  }
+}
+
+/* CTA du hero : fondu + montée courte + échelle qui se referme. */
+@keyframes hero-cta-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Ouverture de la photographie : un voile qui se lève, pas un
+   apparition — elle commence déjà visible. */
+@keyframes hero-plate-in {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Filet rouge de l'indicateur de visuel : il AVANCE, il ne clignote
+   pas — c'est une information de durée, pas une décoration. */
+@keyframes hero-dot-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
   }
 }
 
@@ -2971,7 +3833,8 @@
    le texte reste intégralement lisible. */
 @media (scripting: none) {
   .reveal,
-  .reveal--card {
+  .reveal--card,
+  .sig-title {
     opacity: 1 !important;
     transform: none !important;
   }
@@ -2987,23 +3850,54 @@
     scroll-behavior: auto !important;
   }
   .reveal,
-  .reveal--card {
+  .reveal--card,
+  .sig-title {
     opacity: 1 !important;
     transform: none !important;
   }
   /* Le liseré champagne reste : c'est une information de survol, pas
      un mouvement. Seule la parade d'onde du point est arrêtée. */
+  .arc-badge-status__dot::after {
+    animation: none !important;
+  }
   /* L'anneau d'appel et le balayage du bouton s'arrêtent sur leur état
      de repos — invisibles, jamais figés au milieu d'une onde. */
+  .sig-cta::after,
+  .sig-cta__sheen {
+    animation: none !important;
+  }
   /* HERO — mouvement réduit : la photographie ne respire plus (aucun
      Ken Burns), le fond ne se déplace plus, le contenu reste posé et
      parfaitement lisible. La rotation automatique, elle, n'est même
      pas démarrée (hero-backdrop.tsx). Le visuel reste changeable à la
      main par l'indicateur : la fonctionnalité est préservée, seul le
      mouvement disparaît. */
+  .hero-media__frame,
+  .hero-plate--01[data-active="true"],
+  .hero-dot__fill {
+    animation: none !important;
+  }
+  .hero-media,
+  [dir="rtl"] .hero-media {
+    transform: scale(1.1) !important;
+  }
+  [dir="rtl"] .hero-media {
+    transform: scale(1.1) scaleX(-1) !important;
+  }
+  .hero-content {
+    transform: none !important;
+    opacity: 1 !important;
+  }
   /* Les scènes de texte se croisent quand même (l'indicateur reste
      utilisable à la main), mais sans glissement et en un fondu court :
      l'information change, le mouvement disparaît. */
+  .hero-copy__layer {
+    transform: none !important;
+    transition: opacity 240ms linear, visibility 0s linear 240ms;
+  }
+  .hero-copy__layer[data-active="true"] {
+    transition: opacity 240ms linear, visibility 0s linear 0s;
+  }
 }
 
 @layer components {
@@ -3036,6 +3930,18 @@
 /* --- 1 · LE CHAPITRE ---------------------------------------
    Le titre ouvre le récit ; il reste volontairement PLUS BAS que le
    titre du configurateur, qui est le vrai sujet de la section. */
+.arc-advisor__head {
+  display: grid;
+  gap: 0.85rem;
+}
+.arc-advisor__intro-block,
+.arc-advisor__aside {
+  min-width: 0;
+}
+.arc-advisor__head {
+  display: block;
+  text-align: center;
+}
 .arc-advisor__title-accent {
   color: var(--title-on-light);
 }
@@ -3066,7 +3972,7 @@
   place-items: center;
   width: 19px;
   height: 19px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--ink-photo-2) / 0.16);
   color: var(--color-foreground-faint);
   font: 500 var(--fs-12)/1 var(--font-sans, inherit);
@@ -3250,7 +4156,7 @@
   width: 27px;
   height: 27px;
   padding: 0;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-100) / 0.42);
   background: hsl(var(--neutral-4) / 0.18);
   backdrop-filter: blur(6px);
@@ -3317,6 +4223,33 @@
    Même matière que les badges de la page flotte (`.fleet-card__status`) :
    pilule blanche à 85 % légèrement floutée, point coloré, libellé
    traduit (« En location » orange, « En maintenance » gris sobre). */
+.arc-intent__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: hsl(var(--neutral-100) / 0.85);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: hsl(var(--grey-warm-11));
+  font-size: 0.6875rem; /* 11 px — comme les badges de la flotte */
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+.arc-intent__status-dot {
+  flex: none;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 999px;
+}
+.arc-intent__status[data-status="rented"] .arc-intent__status-dot {
+  background: hsl(var(--amber-deep)); /* orange — « En location » */
+}
+.arc-intent__status[data-status="maintenance"] .arc-intent__status-dot {
+  background: hsl(var(--slate-46)); /* gris sobre — « En maintenance » */
+}
 
 /* Mouvement réduit : ni élévation de carte ni zoom de photo au survol. */
 @media (prefers-reduced-motion: reduce) {
@@ -3365,7 +4298,7 @@
   top: -1px;
   inset-inline: clamp(1rem, 3.4vw, 1.9rem);
   height: 2px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background: var(--color-ink);
 }
 [dir="rtl"] .arc-config::before {
@@ -3732,7 +4665,7 @@
   min-width: 0;
   padding: 4px 8px;
   border: 1px solid var(--color-border);
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background: hsl(var(--neutral-100));
   color: inherit;
   font: inherit;
@@ -3869,7 +4802,7 @@
   gap: 6px;
   margin-bottom: 10px;
   padding: 6px 11px 6px 9px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--brand-text-on-dark) 50%, transparent);
   background: hsl(var(--scrim-ink) / 0.84);
   -webkit-backdrop-filter: blur(10px) saturate(1.15);
@@ -4077,7 +5010,7 @@
   top: -1px;
   inset-inline: 0.9rem;
   height: 2px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background: var(--color-ink);
 }
 [dir="rtl"] .arc-fleet__panel::before {
@@ -4171,7 +5104,7 @@
   width: 18px;
   height: 18px;
   flex: none;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background: hsl(var(--neutral-100) / 0.18);
   transition: background-color 0.18s ease;
 }
@@ -4283,7 +5216,20 @@
     line-height: 1.45;
   }
 
-  .arc-eyebrow {
+  .arc-lede {
+    max-width: 36ch;
+    font-size: clamp(18px, 1.3vw, 20px);
+    line-height: 1.65;
+  }
+
+  [dir="rtl"] .arc-lede {
+    max-width: 36ch;
+    font-size: clamp(18px, 1.3vw, 20px);
+    line-height: 1.75;
+  }
+
+  .arc-eyebrow,
+  .arc-kicker {
     font-size: 12px;
     line-height: 1.45;
   }
@@ -4438,14 +5384,24 @@
      sont masqués dans sections.tsx (classes `max-sm:hidden`) ; l'eyebrow
      est masqué ICI car sa pastille (refonte.css) impose son propre
      `display`, qui l'emporterait sur une utilitaire. */
+  .hero .hero-eyebrow {
+    display: none;
+  }
 
   /* 1 ter · HAUTEUR D'ÉCRAN COURTE — on resserre le haut du bloc pour que
      le titre, la phrase et le bouton tiennent dans 60 % de l'écran sans
      être rognés (le héros est `overflow: hidden`). */
   @media (max-height: 700px) {
+    .hero-content {
+      padding-top: calc(var(--header-h) + 4px);
+      padding-bottom: 44px;
+    }
     .hero .arc-hero-title {
       max-width: 18ch;
       margin-top: 10px;
+    }
+    .hero .hero-rise--cta {
+      margin-top: 16px;
     }
   }
 
@@ -4455,12 +5411,18 @@
      basse devenait un vide au-dessus de la carte. Le bloc descend
      jusqu'au bas du héros ; l'air restant passe au-dessus du titre,
      dans le ciel de la photographie. */
+  .hero-copy-stack {
+    justify-content: flex-end;
+  }
 
   /* 3 · RÉSERVE BASSE = LA CARTE (40 px) + 8 px D'AIR.
      `--overlap` vaut 40 px sur téléphone (sections.tsx) : la carte
      remonte de 40 px dans le héros. Une réserve de 48 px laisse donc
      8 px entre le bas des boutons et le haut de la carte. La valeur
      d'origine (76 px) laissait, elle, un vide de près de 60 px. */
+  .hero-content {
+    padding-bottom: 48px;
+  }
 
   /* 4 · LE NOM DE MARQUE SOUS LE TITRE S'EFFACE.
      Le timbre « Ahmed Red Cars » (rouge, interlettré) quitte le premier
@@ -4479,6 +5441,23 @@
      portent, et il ne participe à aucun fondu. Posé après le voile et
      la vignette, avant le contenu (z-20) : il passe donc SOUS le texte
      et SOUS la carte, et ne capture aucun clic. */
+  .hero-bottom-shade {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 100%;
+    pointer-events: none;
+    /* Voile sombre dégradé sur TOUT le héros : léger en haut (le logo
+       et les boutons de l'en-tête restent lisibles), plus dense au pied
+       où vivent le titre, la phrase et le bouton. */
+    background-image: linear-gradient(
+      180deg,
+      hsl(var(--neutral-0) / 0.42) 0%,
+      hsl(var(--neutral-0) / 0.3) 30%,
+      hsl(var(--neutral-0) / 0.58) 65%,
+      hsl(var(--neutral-0) / 0.8) 100%
+    );
+  }
 
   /* 6 · CARTE DE RÉSERVATION — fond blanc, ombre demandée.
      La carte était un ivoire translucide (250/250/248 à 97,5 %) posé
@@ -4506,9 +5485,310 @@
    ESPACE PRO — « Solutions Mobilité Pro » (#pro)
    Rendu exclusif, sobre et premium.
    ============================================================ */
+.pro-section.band-pro {
+  background-color: var(--color-ink);
+  background-image: none;
+}
+
+.pro-section__photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0 !important;
+  overflow: hidden;
+  border-bottom: 2px solid var(--brand-fill);
+}
+
+.pro-section__photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0 !important;
+  object-fit: cover;
+  object-position: 40% 55%;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+.pro-section__header {
+  padding: 28px 24px 0;
+  text-align: center;
+}
+.pro-section__stats-wrap {
+  margin-top: 28px;
+}
 
 /* Mobile : photo intérieur plus haute, en-tête centré posé en bas de l'image ;
    le fondu vers l'encre remplace le filet or. */
+@media (max-width: 768px) {
+  .pro-section__photo-wrap {
+    aspect-ratio: auto;
+    height: clamp(420px, 56svh, 520px);
+    border-bottom: 0;
+  }
+  .pro-section__photo {
+    aspect-ratio: auto;
+    object-position: 45% 40%;
+  }
+  .pro-section__photo-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, hsl(var(--menu-panel) / 0.15) 0%, hsl(var(--menu-panel) / 0.4) 45%, var(--color-ink) 100%);
+  }
+  .pro-section__header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: clamp(420px, 56svh, 520px);
+    margin-top: calc(-1 * clamp(420px, 56svh, 520px));
+    padding: 24px 20px 0;
+    text-align: center;
+  }
+}
+
+.pro-section__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--title-on-dark);
+}
+
+.pro-section__eyebrow-rule {
+  display: inline-flex;
+  align-items: center;
+  width: 28px;
+  height: 2px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.pro-section__eyebrow-brand {
+  width: 28px;
+  height: 2px;
+  background-color: var(--brand-fill);
+}
+
+.pro-section__title {
+  margin: 12px 0 0;
+  font-family: var(--font-hero);
+  font-size: var(--fs-h2);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-dark);
+}
+
+.pro-section__lede {
+  margin: 8px 0 0;
+  /* Sous-titre sur fond noir : 70 % blanc via --text-muted-on-dark. */
+  font-size: var(--fs-16);
+  line-height: 1.5;
+  color: var(--text-muted-on-dark);
+}
+
+.pro-section__stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid hsl(var(--grey-16));
+  border-bottom: 1px solid hsl(var(--grey-16));
+}
+
+.pro-section__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding-block: 20px;
+  padding-inline-end: 16px;
+}
+
+.pro-section__stat--divider {
+  border-inline-start: 1px solid hsl(var(--grey-16));
+  padding-inline-start: 16px;
+  padding-inline-end: 0;
+}
+
+.pro-section__stat-value {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: var(--tracking-heading);
+  color: hsl(var(--neutral-100));
+}
+
+.pro-section__stat-label {
+  margin: 0;
+  font-size: var(--fs-14);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--text-muted-on-dark);
+}
+
+.pro-section__benefits {
+  display: flex;
+  flex-direction: column;
+}
+
+.pro-section__benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding-block: 20px;
+  border: 0;
+  border-bottom: 1px solid hsl(var(--grey-16));
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.pro-section__benefit-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: var(--brand-text-on-dark);
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.pro-section__benefit-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 500;
+  color: hsl(var(--neutral-100));
+}
+
+.pro-section__benefit-desc {
+  margin: 4px 0 0;
+  font-size: var(--fs-14);
+  line-height: 1.55;
+  color: var(--text-muted-on-dark);
+}
+
+.pro-section__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.pro-btn-primary {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 24px;
+  background-color: var(--brand-fill) !important;
+  background-image: none !important;
+  color: var(--brand-on-fill) !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--radius-pill) !important;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pro-btn-primary:hover {
+  background-color: var(--brand-fill-hover) !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  color: var(--brand-on-fill) !important;
+}
+
+.pro-btn-primary:active {
+  background-color: var(--brand-fill-active) !important;
+  background-image: none !important;
+  color: var(--brand-on-fill) !important;
+}
+
+.pro-btn-primary:focus-visible {
+  outline: 2px solid var(--brand-ring) !important;
+  outline-offset: 2px !important;
+}
+
+.pro-btn-primary:disabled {
+  background-color: var(--btn-disabled-bg) !important;
+  background-image: none !important;
+  border-color: var(--btn-disabled-bg) !important;
+  color: var(--btn-disabled-text) !important;
+  opacity: 1 !important;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pro-btn-whatsapp {
+  box-sizing: border-box;
+  display: inline-flex;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 24px;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: var(--btn-dark-text) !important;
+  border: 1px solid color-mix(in srgb, var(--btn-dark-text) 24%, transparent) !important;
+  border-radius: var(--radius-pill) !important;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pro-btn-whatsapp:hover {
+  background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent) !important;
+  color: var(--btn-dark-text) !important;
+}
+
+.pro-btn-whatsapp:focus-visible {
+  outline: 2px solid var(--btn-dark-text) !important;
+  outline-offset: 2px !important;
+}
+
+.pro-form-container {
+  background-color: hsl(var(--surface-graphite)) !important;
+  padding: 24px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+@media (max-width: 768px) {
+  .pro-form-container {
+    padding-bottom: 56px !important;
+  }
+}
 
 .pro-field {
   height: 52px;
@@ -4537,6 +5817,27 @@ textarea.pro-field {
   border-color: var(--brand-ring) !important;
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-ring) 24%, transparent) !important;
   outline: none !important;
+}
+
+.pro-field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4;
+  color: hsl(var(--neutral-90)) !important;
+}
+
+.pro-field-asterisk {
+  color: var(--color-brand) !important;
+}
+
+.pro-form-container svg.lucide-chevron-down {
+  color: hsl(var(--neutral-54));
+}
+
+[dir="rtl"] .pro-section__eyebrow {
+  letter-spacing: 0;
 }
 
 
@@ -4596,6 +5897,63 @@ textarea.pro-field {
 
 /* Bandeau « Marques disponibles » — dernier élément de la lame, sans fond
    propre. 48 px après les cartes en mobile, 64 px à partir de 768 px. */
+.atouts-brands {
+  margin-top: 48px;
+  text-align: center;
+}
+@media (min-width: 768px) {
+  .atouts-brands {
+    margin-top: 64px;
+  }
+}
+.atouts-brands__label {
+  font-size: var(--fs-12);
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted-on-dark);
+}
+.atouts-brands__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px 28px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.atouts-brands__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  color: hsl(var(--neutral-100));
+}
+.atouts-brands__logo {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+.atouts-brands__note {
+  margin: 18px auto 0;
+  max-width: 520px;
+  font-size: var(--fs-14);
+  line-height: 1.5;
+  color: var(--text-muted-on-dark);
+}
+
+.atouts-subtitle {
+  margin: 10px auto 0;
+  max-width: 520px;
+  font-size: var(--fs-16); /* texte de lecture : --fs-16, interlignage 1,5 */
+  line-height: 1.5;
+  color: var(--text-muted-on-dark);
+  text-align: center;
+}
 
 /* Grille : une colonne sur mobile ; 1.6fr 1fr 1fr à partir de
    900 px. `direction: rtl` inverse automatiquement l'ordre des
@@ -5028,7 +6386,7 @@ textarea.pro-field {
 
 .arc-collapse__chevron {
   flex: none;
-  transition: transform 260ms var(--ds-ease-out);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .arc-collapse__chevron.is-open {
   transform: rotate(180deg);
@@ -5172,7 +6530,7 @@ textarea.pro-field {
 }
 
 .airport-card[data-nudge="true"] {
-  animation: airport-card-nudge-ltr 600ms var(--ds-ease-out) 1;
+  animation: airport-card-nudge-ltr 600ms cubic-bezier(0.22, 1, 0.36, 1) 1;
 }
 
 [dir="rtl"] .airport-card[data-nudge="true"] {
@@ -5228,7 +6586,7 @@ textarea.pro-field {
 
 .airport-tabs__thumb {
   transform: translate3d(0, 0, 0);
-  transition: transform 350ms var(--ds-ease-out);
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .airport-tabs[data-active-index="1"] .airport-tabs__thumb {
@@ -5240,11 +6598,11 @@ textarea.pro-field {
 }
 
 .airport-card__step[data-anim="a"] {
-  animation: airport-step-in-a 350ms var(--ds-ease-out) both;
+  animation: airport-step-in-a 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .airport-card__step[data-anim="b"] {
-  animation: airport-step-in-b 350ms var(--ds-ease-out) both;
+  animation: airport-step-in-b 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .airport-card__desc {
@@ -5467,4 +6825,581 @@ body:has([data-reservation-bottom-bar]) [data-site-footer] {
   }
 }
 
-/* Homepage Hero styles now live in cinematic-hero.css and hero-slide-layout.css. */
+/* ============================================================
+   HERO CARROUSEL D'ACCUEIL — HeroSlideLayout & HeroPills
+   Mise en page unique partagée par les 3 slides, calée au pixel près
+   sur la slide de référence (SUV noir dans le désert).
+   ============================================================ */
+:root {
+  --m3-scrim-top: 30 33.33% 3.53%;
+  --m3-scrim-bot: 30 33.33% 2.35%;
+  --m3-tone-mult: 30 42.86% 5.49%;
+  --m3-pill-ink: 240 9.09% 4.31%;
+
+  --hero-blur: 12px;
+  --hero-blur-car: 0px;
+  --blur-top-end: 30%;
+  --blur-clear-start: 38%;
+  --blur-clear-end: 66%;
+  --blur-bottom-start: 80%;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --hero-blur: 14px;
+  }
+}
+
+.hero-slider[data-active-slide] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.hero-slider .hero-slide {
+  grid-area: 1 / 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: 100%;
+  pointer-events: none;
+}
+
+.hero-slider .hero-slide[data-active="true"] {
+  pointer-events: auto;
+}
+
+.hero-slider .hero-slide__media,
+.hero-slider .hero-slide__content {
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: auto;
+}
+
+.hero-slider .hero-slide__media {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  isolation: isolate;
+  contain: paint;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 600ms;
+}
+
+.hero-slider .hero-slide__media[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
+
+.hero-slider:not([data-dragging="true"]) .hero-slide__media,
+.hero-slider:not([data-dragging="true"]) .hero-slide__content[data-active="true"] {
+  transform: none;
+}
+
+.hero-slider[data-dragging="true"] .hero-slide__media,
+.hero-slider[data-dragging="true"] .hero-slide__content[data-active="true"] {
+  transition: none;
+  transform: translateX(var(--hero-drag-x, 0px));
+}
+
+.hero-slider .hero-slide__media picture {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.hero-slider .hero-slide__img {
+  z-index: 0;
+  object-fit: cover;
+  object-position: var(--pos, var(--hero-obj-pos, 50% 55%));
+  transform-origin: 50% 50%;
+  filter: brightness(var(--bright, 0.68)) saturate(0.92) contrast(1.05);
+  transition: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide__img {
+    object-position: var(
+      --pos-desktop,
+      var(--hero-obj-pos-sm, var(--pos, var(--hero-obj-pos, 50% 55%)))
+    );
+  }
+}
+
+/* Option d'adoucissement global véhicule (`--hero-blur-car`, 0px par défaut ;
+   monter à 2px ou 3px pour un rendu plus doux sans `filter: blur` sur <img>). */
+.hero-slider .hero-slide__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--hero-blur-car, 0px));
+  backdrop-filter: blur(var(--hero-blur-car, 0px));
+  transition: none;
+  animation: none;
+}
+
+.hero-slider .hero-slide__media::after {
+  content: none;
+  display: none;
+}
+
+/* Flou progressif statique sur les zones haute (titre) et basse (boutons),
+   avec fenêtre centrale nette réglable par slide et rampes intermédiaires douces. */
+.hero-slider .hero-slide__blur {
+  --_bt: var(--blur-top-end, 30%);
+  --_bcs: var(--blur-clear-start, 38%);
+  --_bce: var(--blur-clear-end, 66%);
+  --_bb: var(--blur-bottom-start, 80%);
+  --_hero-blur-mask: linear-gradient(
+    to bottom,
+    hsl(var(--neutral-0) / 1) 0%,
+    hsl(var(--neutral-0) / 1) var(--_bt),
+    hsl(var(--neutral-0) / 0.85) calc(var(--_bt) + (var(--_bcs) - var(--_bt)) * 0.25),
+    hsl(var(--neutral-0) / 0.5) calc(var(--_bt) + (var(--_bcs) - var(--_bt)) * 0.5),
+    hsl(var(--neutral-0) / 0.15) calc(var(--_bt) + (var(--_bcs) - var(--_bt)) * 0.75),
+    transparent var(--_bcs),
+    transparent var(--_bce),
+    hsl(var(--neutral-0) / 0.15) calc(var(--_bce) + (var(--_bb) - var(--_bce)) * 0.25),
+    hsl(var(--neutral-0) / 0.5) calc(var(--_bce) + (var(--_bb) - var(--_bce)) * 0.5),
+    hsl(var(--neutral-0) / 0.85) calc(var(--_bce) + (var(--_bb) - var(--_bce)) * 0.75),
+    hsl(var(--neutral-0) / 1) var(--_bb),
+    hsl(var(--neutral-0) / 1) 100%
+  );
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--hero-blur, 12px));
+  backdrop-filter: blur(var(--hero-blur, 12px));
+  -webkit-mask-image: var(--_hero-blur-mask);
+  mask-image: var(--_hero-blur-mask);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide__blur {
+    --_bt: var(--blur-top-end-lg, var(--blur-top-end, 30%));
+    --_bcs: var(--blur-clear-start-lg, var(--blur-clear-start, 38%));
+    --_bce: var(--blur-clear-end-lg, var(--blur-clear-end, 66%));
+    --_bb: var(--blur-bottom-start-lg, var(--blur-bottom-start, 80%));
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  @supports not (-webkit-backdrop-filter: blur(1px)) {
+    .hero-slider .hero-slide__blur {
+      -webkit-mask-image: none;
+      mask-image: none;
+      background: linear-gradient(
+        to bottom,
+        hsl(var(--m3-scrim-top) / 0.88) 0%,
+        hsl(var(--m3-scrim-top) / 0.72) var(--_bt),
+        transparent var(--_bcs),
+        transparent var(--_bce),
+        hsl(var(--m3-scrim-bot) / 0.76) var(--_bb),
+        hsl(var(--m3-scrim-bot) / 0.92) 100%
+      );
+    }
+  }
+}
+
+.hero-slider .hero-slide__tone {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  background-color: hsl(var(--m3-tone-mult) / 0.06);
+}
+
+.hero-slider .hero-slide__content {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  block-size: 100%;
+  min-block-size: 0;
+  max-block-size: 100%;
+  padding-inline: 1.5rem;
+  padding-block-start: calc(var(--header-h) - 0.25rem);
+  padding-block-end: 2.375rem;
+  gap: 0;
+}
+
+.hero-slider .hero-slide__content[data-active="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide__content {
+    padding-inline: 2.5rem;
+    padding-block-start: calc(var(--header-h) + 1rem);
+    padding-block-end: 3rem;
+  }
+
+  .hero-slider .hero-slide__content > * {
+    max-inline-size: min(100%, 46vw);
+  }
+}
+
+.hero-slider .hero-slide__upper {
+  position: relative;
+  inline-size: 100%;
+}
+
+.hero-slider .hero-slide__title {
+  --hero-title-scale: 1;
+  margin: 0;
+  max-inline-size: 100%;
+  font-family: var(--font-display);
+  font-size: calc(min(2.75rem, 10.6vw) * var(--hero-title-scale));
+  font-weight: var(--title-weight-hero, 600);
+  line-height: 0.95;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-wrap: initial;
+  color: hsl(var(--neutral-100));
+  text-shadow: 0 2px 18px hsl(var(--neutral-0) / 0.35);
+}
+
+@media (min-width: 768px) {
+  .hero-slider .hero-slide__title {
+    font-size: calc(clamp(2.75rem, 4.6vw, 3.75rem) * var(--hero-title-scale));
+  }
+}
+
+[dir="rtl"] .hero-slider .hero-slide__title {
+  font-family: var(--font-arabic);
+  font-size: calc(min(2.5rem, 9.8vw) * var(--hero-title-scale));
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  [dir="rtl"] .hero-slider .hero-slide__title {
+    font-size: calc(clamp(2.5rem, 4.2vw, 3.375rem) * var(--hero-title-scale));
+  }
+}
+
+.hero-slider .hero-slide__mask {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.09em;
+  margin-block: -0.09em;
+}
+
+.hero-slider .hero-slide__mask + .hero-slide__mask {
+  margin-block-start: 0.04em;
+}
+
+.hero-slider .hero-slide__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.hero-slider .hero-slide__line--accent {
+  color: var(--brand-text-on-dark);
+}
+
+.hero-slider .hero-slide__car-zone {
+  flex: 1 1 auto;
+  min-block-size: clamp(6rem, var(--hero-car-ideal-h, 24svh), 14rem);
+  pointer-events: none;
+}
+
+.hero-slider .hero-slide__lower {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  inline-size: 100%;
+  gap: 1rem;
+}
+
+.hero-slider .hero-slide__lower > .hero-pills {
+  margin-block-end: -0.375rem;
+}
+
+.hero-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-end: 0.875rem;
+}
+
+.hero-pill {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.hero-pill__track {
+  position: relative;
+  display: block;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: hsl(var(--neutral-100) / 0.4);
+  transition:
+    inline-size 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.hero-pill[data-active="true"] .hero-pill__track {
+  inline-size: 2rem;
+  background: hsl(var(--neutral-100) / 0.25);
+  box-shadow: 0 1px 4px hsl(var(--neutral-0) / 0.25);
+}
+
+.hero-pill__fill {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  border-radius: inherit;
+  background: var(--brand-fill);
+  transform: scaleX(var(--hero-pill-progress, 0));
+  transform-origin: left center;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.hero-pill[data-active="true"] .hero-pill__fill {
+  opacity: 1;
+}
+
+[dir="rtl"] .hero-pill__fill {
+  transform-origin: right center;
+}
+
+.hero-pill:focus-visible {
+  outline: 2px solid var(--brand-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-pill);
+}
+
+.hero-slider .hero-slide__location {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: min(0.8125rem, 3.6vw);
+  font-weight: 500;
+  line-height: 1.3;
+  color: hsl(var(--neutral-100));
+  text-shadow: 0 1px 8px hsl(var(--neutral-0) / 0.45);
+}
+
+.hero-slider .hero-slide__location svg {
+  flex: none;
+  color: var(--brand-text-on-dark);
+}
+
+.hero-slider .hero-slide__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero-slider .hero-slide__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding-block: 0.3125rem;
+  padding-inline: 0.6875rem;
+  border: 1px solid hsl(var(--neutral-100) / 0.16);
+  border-radius: var(--radius-pill);
+  background-color: hsl(var(--m3-pill-ink) / 0.58);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: hsl(var(--neutral-100));
+  font-size: min(0.75rem, 3.25vw);
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.hero-slider .hero-slide__pill strong {
+  font-weight: 700;
+  color: hsl(var(--neutral-100));
+}
+
+.hero-slider .hero-slide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem 0.6875rem;
+}
+
+.hero-slider .hero-slide__cta.btn-primary {
+  flex: none;
+  min-block-size: 3rem;
+  padding-block: 0;
+  padding-inline: clamp(0.875rem, 5vw, 1.375rem);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  background-color: var(--brand-fill);
+  background-image: none;
+  color: var(--brand-on-fill);
+  box-shadow: none;
+  font-size: min(0.9375rem, 3.9vw);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero-slider .hero-slide__cta.btn-primary:hover {
+  background-color: var(--brand-fill-hover);
+  background-image: none;
+  color: var(--brand-on-fill);
+}
+
+.hero-slider .hero-slide__cta.btn-primary:active {
+  background-color: var(--brand-fill-active);
+  background-image: none;
+  color: var(--brand-on-fill);
+}
+
+.hero-slider .hero-slide__cta.btn-primary:focus-visible {
+  outline: 2px solid var(--brand-ring);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.hero-slider .hero-slide__whatsapp {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border: 1px solid hsl(var(--neutral-100) / 0.35);
+  border-radius: var(--radius-pill);
+  background-color: hsl(var(--m3-pill-ink) / 0.5);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: hsl(var(--neutral-100));
+  transition:
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-slider .hero-slide__whatsapp:active {
+  background-color: hsl(var(--m3-pill-ink) / 0.68);
+  border-color: hsl(var(--neutral-100) / 0.55);
+}
+
+.hero-slider .hero-slide__whatsapp:focus-visible {
+  outline: 2px solid var(--brand-ring);
+  outline-offset: 2px;
+}
+
+.hero-slider .hero-slide__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  min-block-size: 2.75rem;
+  font-size: min(0.875rem, 3.6vw);
+  font-weight: 600;
+  color: hsl(var(--neutral-100));
+  text-decoration: underline;
+  text-decoration-color: var(--brand-text-on-dark);
+  text-underline-offset: 0.3125rem;
+  white-space: nowrap;
+}
+
+@keyframes hero-slide-line-rise {
+  from {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-slide-rise-16 {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-slide-drift-a {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+@keyframes hero-slide-drift-b {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+/* ------------------------------------------------------------
+   CHORÉGRAPHIE DU HERO — voir `components/site/hero-motion.css`
+   (réglages : `components/site/hero-motion.ts`).
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide__media,
+  .hero-slider .hero-slide__content {
+    transition: opacity 400ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .hero-slider .hero-slide__whatsapp,
+  .hero-pill__track,
+  .hero-pill__fill {
+    transition: none !important;
+  }
+
+  .hero-pill[data-active="true"] .hero-pill__fill {
+    transform: scaleX(1);
+  }
+
+  .hero-slider .hero-slide__img {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+

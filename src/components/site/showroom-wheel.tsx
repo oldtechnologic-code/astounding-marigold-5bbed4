@@ -43,20 +43,7 @@ const MIN_VEHICLES = 3;
 const AUTOPLAY_DELAY = 3_000;
 const INTERACTION_DELAY = 5_000;
 
-/**
- * État visuel d'un panneau, en « crans » de carte (1 cran = une carte).
- *   · cran 0      : carte centrale — pleine taille, opaque ;
- *   · cran ±1     : voisine — 92 %, décalée latéralement, 60 % d'opacité,
- *                   rotation de 3° (plafond de 4° demandé) ;
- *   · au-delà     : hors champ (opacité 0), maintenues à 2 crans pour que
- *                   l'entrée et la sortie se fassent en glissant.
- * Aucune dalle sombre, aucun flou : la voisine est la même photo, plus
- * petite et en retrait.
- */
-type Zone = { slot: number; scale: number; rot: number; opacity: number };
-const NEIGHBOUR_SCALE = 0.92;
-const NEIGHBOUR_OPACITY = 0.6;
-const NEIGHBOUR_ROT = 3; /* degrés — plafond : 4 */
+type Zone = { lean: number; veil: number; opacity: number };
 
 function normalize(angle: number): number {
   let a = ((angle % 360) + 360) % 360;
@@ -65,20 +52,11 @@ function normalize(angle: number): number {
 }
 
 function zoneFor(phiN: number, count: number): Zone {
-  const step = count > 0 ? 360 / count : 360;
-  const slot = phiN / step;
-  const clamped = Math.max(-2, Math.min(2, slot));
-  if (Math.abs(phiN) < 0.001) return { slot: 0, scale: 1, rot: 0, opacity: 1 };
-  if (Math.abs(slot) < 0.5) return { slot: clamped, scale: 1, rot: 0, opacity: 1 };
-  if (Math.abs(slot) < 1.5) {
-    return {
-      slot: clamped,
-      scale: NEIGHBOUR_SCALE,
-      rot: slot > 0 ? NEIGHBOUR_ROT : -NEIGHBOUR_ROT,
-      opacity: NEIGHBOUR_OPACITY,
-    };
-  }
-  return { slot: clamped, scale: NEIGHBOUR_SCALE, rot: slot > 0 ? NEIGHBOUR_ROT : -NEIGHBOUR_ROT, opacity: 0 };
+  if (Math.abs(phiN) < 0.001) return { lean: 0, veil: 0, opacity: 1 };
+  if (phiN < 0) return { lean: 0, veil: 0, opacity: 0 };
+  if (phiN < 90) return { lean: 24, veil: 0.18, opacity: 1 };
+  if (phiN < 150 && count >= 4) return { lean: -22, veil: 0.35, opacity: 1 };
+  return { lean: 14, veil: 0.45, opacity: 1 };
 }
 
 /** Libellés de la base : espaces parasites (« PEUGEOT  », « Tucson  ») retirés à l'affichage. */
@@ -279,18 +257,17 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
               resetTimer();
             }}
           >
+            <span className="showroom__shadow" aria-hidden="true" />
             <div className="showroom__wheel" ref={wheelRef}>
               {shown.map((vehicle, index) => {
                 const phi = (index - pos) * step;
                 const zone = zoneFor(normalize(phi), count);
                 const isActive = index === active;
                 const style = {
-                  /* Décalage en crans : le CSS le multiplie par --sr-offset. */
-                  "--sr-x": zone.slot * leanSign,
-                  "--sr-scale": zone.scale,
-                  "--sr-rot": `${zone.rot * leanSign}deg`,
+                  "--sr-phi": `${phi}deg`,
+                  "--sr-lean": `${zone.lean * leanSign}deg`,
+                  "--sr-veil": zone.veil,
                   "--sr-op": zone.opacity,
-                  "--sr-z": zone.opacity === 1 ? 2 : zone.opacity > 0 ? 1 : 0,
                 } as CSSProperties;
                 return (
                   <div
@@ -305,6 +282,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
                       priority={isActive}
                       variant="panel"
                     />
+                    <span className="showroom__veil" aria-hidden="true" />
                   </div>
                 );
               })}

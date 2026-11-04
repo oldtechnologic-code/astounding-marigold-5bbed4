@@ -11,10 +11,15 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { PageIntro } from "@/components/site/page-intro";
+import { PageHeader } from "@/components/site/page-header";
 import { normalizeBrandName } from "@/lib/brand";
 import type { Agency } from "@/lib/types";
-import { configuredTelNumber } from "@/lib/contact-links";
+
+/* Mêmes replis que le pied de page (footer.tsx) : la page légale
+   n'affiche jamais une coordonnée différente de celle du reste du site. */
+const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
+const EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contact@ahmed-red-cars.ma";
+const ADDRESS = "12 Bd Mohammed V, Casablanca";
 
 /** Une ligne d'information légale. `value: null` → marqueur « [À compléter] » :
  *  AUCUNE donnée juridique n'est inventée, tout se renseigne dans
@@ -30,7 +35,9 @@ interface LegalField {
  *  clairement identifiable, jamais confondue avec une valeur publiée. */
 function ToComplete({ label }: { label: string }) {
   return (
-    <span className="pg-todo">{label}</span>
+    <span className="inline-flex max-w-full items-center rounded-md border border-dashed border-ink/40 bg-surface-muted/70 px-2 py-[3px] text-[12px] font-medium leading-5 text-ink">
+      {label}
+    </span>
   );
 }
 
@@ -38,11 +45,16 @@ function ToComplete({ label }: { label: string }) {
  *  de la valeur sur téléphone, libellé en colonne à partir de la tablette. */
 function FieldList({ rows, placeholder }: { rows: LegalField[]; placeholder: string }) {
   return (
-    <dl className="pg-fields">
+    <dl className="panel mt-5 divide-y divide-border">
       {rows.map((row) => (
-        <div key={row.label} className="pg-fields__row">
-          <dt className="pg-fields__label">{row.label}</dt>
-          <dd className="pg-fields__value">
+        <div
+          key={row.label}
+          className="flex flex-col gap-1 px-4 py-3 sm:flex-row sm:items-baseline sm:gap-6 sm:px-5 sm:py-3.5"
+        >
+          <dt className="shrink-0 pt-0.5 text-xs font-medium uppercase tracking-[0.13em] text-foreground-faint sm:w-56 sm:pt-1">
+            {row.label}
+          </dt>
+          <dd className="min-w-0 flex-1 text-[13.5px] font-medium leading-6 text-foreground">
             {row.value === null ? (
               <ToComplete label={placeholder} />
             ) : row.href ? (
@@ -78,9 +90,19 @@ function LegalSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} aria-labelledby={`${id}-titre`} className="pg-doc__section">
-      <h2 id={`${id}-titre`} className="pg-doc__title">
-        <span className="pg-doc__num" aria-hidden="true">
+    <section id={id} aria-labelledby={`${id}-titre`} className="relative border-t border-border pt-5 sm:pt-6">
+      <span
+        className="rule-duo absolute -top-px start-0 h-[2px] w-12 rounded-full"
+        aria-hidden="true"
+      />
+      <h2
+        id={`${id}-titre`}
+        className="arc-block-title flex items-baseline gap-3 text-[17px] text-foreground sm:text-[18px]"
+      >
+        <span
+          className="font-sans text-[12.5px] font-medium tabular-nums text-ink"
+          aria-hidden="true"
+        >
           {number}
         </span>
         {title}
@@ -93,18 +115,17 @@ function LegalSection({
 /** Paragraphe courant : mesure bornée (~65 caractères), interligne
  *  aéré, encre adoucie — le confort de lecture d'un document, la
  *  typographie du site. */
-const proseCls = "pg-doc__prose";
+const proseCls =
+  "mt-4 max-w-[65ch] text-[13.5px] leading-7 text-foreground-soft sm:text-[14px]";
 
 export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
   const { t } = useI18n();
 
-  const phone = agency?.phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
-  const telNumber = configuredTelNumber(phone);
-  const phoneHref = telNumber ? `tel:${telNumber}` : undefined;
-  const email = agency?.email?.trim() || process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || "";
-  const configuredAddress = agency?.address?.trim() || process.env.NEXT_PUBLIC_ADDRESS?.trim() || "";
-  const city = agency?.city?.trim() || process.env.NEXT_PUBLIC_LOCATION?.trim() || "";
-  const address = configuredAddress ? [configuredAddress, city].filter(Boolean).join(", ") : "";
+  const phone = agency?.phone?.trim() || PHONE;
+  const email = agency?.email?.trim() || EMAIL;
+  const address = agency?.address?.trim()
+    ? `${agency.address}${agency.city ? `, ${agency.city}` : ""}`
+    : ADDRESS;
   const brandName = normalizeBrandName(agency?.name);
 
   const editorRows: LegalField[] = [
@@ -114,8 +135,8 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
     { label: t.legal.fAdresseSiege, value: null },
     { label: t.legal.fVille, value: null },
     { label: t.legal.fPays, value: t.legal.country },
-    { label: t.legal.fTelephone, value: phone || null, href: phoneHref, ltr: true },
-    { label: t.legal.fEmail, value: email || null, href: email ? `mailto:${email}` : undefined, ltr: true },
+    { label: t.legal.fTelephone, value: phone, href: `tel:${phone}`, ltr: true },
+    { label: t.legal.fEmail, value: email, href: `mailto:${email}` },
     { label: t.legal.fIf, value: null },
     { label: t.legal.fIce, value: null },
     { label: t.legal.fRc, value: null },
@@ -136,28 +157,29 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
     ltr?: boolean;
     external?: boolean;
   }[] = [
-    ...(phoneHref ? [{ key: "phone", icon: Phone, label: phone, href: phoneHref, ltr: true }] : []),
-    ...(email ? [{ key: "email", icon: Mail, label: email, href: `mailto:${email}`, ltr: true }] : []),
-    ...(address ? [{
+    { key: "phone", icon: Phone, label: phone, href: `tel:${phone}`, ltr: true },
+    { key: "email", icon: Mail, label: email, href: `mailto:${email}` },
+    {
       key: "address",
       icon: MapPin,
       label: address,
       href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`,
       external: true,
-    }] : []),
+    },
   ];
 
   return (
     <>
       {/* En-tête compact de page intérieure — le même bandeau d'encre que
           toutes les pages (flotte, contact, à propos, FAQ) : jamais un hero. */}
-      <div className="pg">
-        <div className="pg__inner">
-          <PageIntro eyebrow={t.legal.eyebrow} title={t.legal.title} lead={t.legal.desc} />
+      <PageHeader eyebrow={t.legal.eyebrow} title={t.legal.title} description={t.legal.desc} />
+
+      <section className="legal-wash section-y">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           {/* Fil d'Ariane discret — retour à l'accueil sans seconde navigation */}
           <nav
             aria-label={t.legal.breadcrumbA11y}
-            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] font-medium text-[hsl(var(--muted-ink))]"
+            className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] font-medium text-foreground-faint"
           >
             <Link href="/" className="transition-colors duration-200 hover:text-ink">
               {t.common.home}
@@ -167,12 +189,12 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
               strokeWidth={2}
               aria-hidden="true"
             />
-            <span className="font-medium text-[hsl(var(--neutral-4))]" aria-current="page">
+            <span className="font-medium text-foreground" aria-current="page">
               {t.legal.title}
             </span>
           </nav>
 
-          <div className="pg-doc">
+          <div className="mt-8 space-y-10 sm:mt-10 sm:space-y-12">
             {/* ——— 01 · ÉDITEUR DU SITE ——— */}
             <LegalSection id="editeur" number="01" title={t.legal.editorTitle}>
               <p className={proseCls}>{t.legal.editorDesc}</p>
@@ -187,7 +209,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
             {/* ——— 03 · DIRECTEUR DE PUBLICATION ——— */}
             <LegalSection id="directeur" number="03" title={t.legal.directorTitle}>
               <p className={proseCls}>
-                <strong className="font-medium text-[hsl(var(--neutral-4))]">{t.legal.directorNameLabel}</strong>{" "}
+                <strong className="font-medium text-foreground">{t.legal.directorNameLabel}</strong>{" "}
                 <ToComplete label={t.legal.placeholder} />
               </p>
             </LegalSection>
@@ -206,14 +228,14 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
             {/* ——— 06 · DONNÉES PERSONNELLES ——— */}
             <LegalSection id="donnees" number="06" title={t.legal.dataTitle}>
               <p className={proseCls}>{t.legal.dataText}</p>
-              <ul className="mt-4 grid list-none grid-cols-1 gap-x-6 gap-y-2 p-0 sm:grid-cols-2">
+              <ul className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {t.legal.dataPurposes.map((purpose) => (
                   <li
                     key={purpose}
-                    className="flex items-start gap-2.5 text-[13.5px] leading-7 text-[hsl(var(--neutral-25))]"
+                    className="flex items-start gap-2.5 rounded-xl border border-border/70 bg-surface-muted/30 px-3.5 py-2.5 text-[13px] font-medium leading-6 text-foreground-soft"
                   >
                     <CheckCircle2
-                      className="mt-1.5 h-4 w-4 shrink-0 text-[hsl(var(--brand-champagne-ch))]"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-ink"
                       strokeWidth={2}
                       aria-hidden="true"
                     />
@@ -226,10 +248,10 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                   jamais un lien mort, jamais une politique inventée. */}
               <p className={proseCls}>
                 {t.legal.dataOutro}{" "}
-                <span className="text-[hsl(var(--neutral-25))] underline decoration-[hsl(var(--hairline))] decoration-dashed underline-offset-4">
+                <span className="font-medium text-foreground-faint underline decoration-border-strong decoration-dashed underline-offset-4">
                   {t.legal.privacyLabel}
                 </span>{" "}
-                <span className="text-[hsl(var(--muted-ink))]">({t.legal.privacySoon})</span>.
+                <span className="text-foreground-faint">({t.legal.privacySoon})</span>.
               </p>
             </LegalSection>
 
@@ -246,11 +268,13 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
 
             {/* ——— 09 · CONTACT ——— */}
             <LegalSection id="contact" number="09" title={t.legal.contactTitle}>
-              <div className="pg-card" style={{ marginBlockStart: "1.25rem" }}>
-                <p className="text-[15.5px] font-medium leading-6 text-[hsl(var(--neutral-4))]">
+              <div className="panel mt-5 p-4 sm:p-6">
+                <p className="arc-block-title text-[16px] text-foreground sm:text-[16.5px]">
                   {t.legal.contactQuestion}
                 </p>
-                <p className="pg-doc__prose">{t.legal.contactText}</p>
+                <p className="mt-2 max-w-[60ch] text-[13.5px] leading-7 text-foreground-soft">
+                  {t.legal.contactText}
+                </p>
 
                 {/* Coordonnées réelles du site — mêmes sources que le pied de page */}
                 <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -260,10 +284,10 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
                       href={c.href}
                       dir={c.ltr ? "ltr" : undefined}
                       {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                      className="inline-flex min-h-11 items-center gap-2.5 rounded-lg border border-[hsl(var(--hairline))] px-4 py-2.5 text-[13px] font-medium text-[hsl(var(--neutral-4))] transition-colors duration-200 hover:border-[hsl(var(--neutral-39)/0.45)]"
+                      className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border/80 bg-surface-muted/40 px-4 py-2.5 text-[13px] font-medium text-foreground transition-all duration-200 hover:border-brand-fill/50 hover:bg-white hover:shadow-xs"
                     >
                       <c.icon
-                        className="h-4 w-4 shrink-0 text-[hsl(var(--muted-ink))]"
+                        className="h-4 w-4 shrink-0 text-foreground-faint transition-colors duration-200 group-hover:text-ink"
                         strokeWidth={1.9}
                         aria-hidden="true"
                       />
@@ -285,7 +309,7 @@ export function MentionsLegalesClient({ agency }: { agency?: Agency | null }) {
             </LegalSection>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }

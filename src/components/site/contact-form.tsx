@@ -70,25 +70,25 @@ export function ContactForm() {
       />
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-x-5 lg:gap-y-4">
         <div>
-          <FieldLabel htmlFor="contact-name">{t.contact.form.name}</FieldLabel>
-          <Input id="contact-name" value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} placeholder={t.contact.form.namePh} autoComplete="name" />
+          <FieldLabel>{t.contact.form.name}</FieldLabel>
+          <Input value={name} onChange={(e) => setName(e.target.value)} required maxLength={80} placeholder={t.contact.form.namePh} autoComplete="name" />
         </div>
         <div>
-          <FieldLabel htmlFor="contact-email">{t.contact.form.email}</FieldLabel>
-          <Input id="contact-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={254} placeholder={t.contact.form.emailPh} autoComplete="email" dir="ltr" />
+          <FieldLabel>{t.contact.form.email}</FieldLabel>
+          <Input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required maxLength={254} placeholder={t.contact.form.emailPh} autoComplete="email" dir="ltr" />
         </div>
         <div>
-          <FieldLabel htmlFor="contact-phone">{t.contact.form.phone}</FieldLabel>
-          <Input id="contact-phone" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} placeholder={t.contact.form.phonePh} autoComplete="tel" dir="ltr" />
+          <FieldLabel>{t.contact.form.phone}</FieldLabel>
+          <Input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} maxLength={20} placeholder={t.contact.form.phonePh} autoComplete="tel" dir="ltr" />
         </div>
         <div>
-          <FieldLabel htmlFor="contact-subject">{t.contact.form.subject}</FieldLabel>
-          <Input id="contact-subject" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={160} placeholder={t.contact.form.subjectPh} />
+          <FieldLabel>{t.contact.form.subject}</FieldLabel>
+          <Input value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={160} placeholder={t.contact.form.subjectPh} />
         </div>
       </div>
       <div>
-        <FieldLabel htmlFor="contact-message">{t.contact.form.message}</FieldLabel>
-        <Textarea id="contact-message" value={message} onChange={(e) => setMessage(e.target.value)} required maxLength={2000} placeholder={t.contact.form.messagePh} />
+        <FieldLabel>{t.contact.form.message}</FieldLabel>
+        <Textarea value={message} onChange={(e) => setMessage(e.target.value)} required maxLength={2000} placeholder={t.contact.form.messagePh} />
       </div>
 
       {error && (

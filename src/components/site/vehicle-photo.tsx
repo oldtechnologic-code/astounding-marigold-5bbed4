@@ -3,7 +3,6 @@
 import { useCallback, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
 import { VehicleImage } from "@/components/site/vehicle-card";
-import { useVehicleImageFallback } from "@/components/site/use-vehicle-image-fallback";
 import {
   buildFleetTileSizes,
   buildShowroomPanelSizes,
@@ -32,6 +31,7 @@ export function VehiclePhoto({
   variant = "tile",
   objectPosition,
 }: VehiclePhotoProps) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const [measured, setMeasured] = useState<{
     src: string;
     dims: ImageDimensions;
@@ -39,19 +39,18 @@ export function VehiclePhoto({
 
   const isPanel = variant === "panel";
   const imageUrl = vehicle.imageUrl;
-  const { useOriginal, failed, onError: handleImageError } = useVehicleImageFallback(imageUrl);
   const hasValidUrl =
     !!imageUrl &&
     (imageUrl.startsWith("http") ||
       imageUrl.startsWith("/") ||
       imageUrl.startsWith("data:"));
-  const hasPhoto = hasValidUrl && !failed;
+  const hasPhoto = hasValidUrl && failedSrc !== imageUrl;
   const measuredDims =
     isPanel && measured && measured.src === imageUrl ? measured.dims : null;
   const photoMeta = resolveVehiclePhotoMeta(vehicle, measuredDims);
   const photoSrc = photoMeta.staticImage ?? imageUrl ?? "";
   const mainSizes = isPanel
-    ? buildShowroomPanelSizes()
+    ? buildShowroomPanelSizes(photoMeta.isLandscape, photoMeta.width)
     : buildFleetTileSizes(photoMeta.isLandscape, photoMeta.width);
   const isDataUrl =
     typeof photoSrc === "string" && photoSrc.startsWith("data:");
@@ -70,12 +69,15 @@ export function VehiclePhoto({
     [imageUrl, isPanel, photoMeta.height, photoMeta.width],
   );
 
+  const handleImageError = useCallback(() => {
+    if (imageUrl) setFailedSrc(imageUrl);
+  }, [imageUrl]);
+
   if (!isPanel) {
     return (
       <div className="fleet-tile__media">
         {hasPhoto ? (
           <Image
-            key={`${imageUrl}:${useOriginal ? "original" : "optimized"}`}
             src={photoSrc}
             alt={alt}
             fill
@@ -84,7 +86,7 @@ export function VehiclePhoto({
             priority={priority}
             loading={priority ? undefined : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            unoptimized={isDataUrl || useOriginal}
+            unoptimized={isDataUrl}
             className="fleet-tile__img"
             style={objectPosition ? { objectPosition } : undefined}
             onError={handleImageError}
@@ -100,32 +102,74 @@ export function VehiclePhoto({
     );
   }
 
-  /* --- Panneau « Showroom » -------------------------------------------
-     La photo REMPLIT la carte : `object-fit: cover`, cadrage à 60 % de
-     hauteur (le CAPOT reste dans le cadre), aucun fond flou et aucune
-     bande de letterbox. `sizes` annonce la largeur réellement affichée
-     (82 % de l'écran sous 768 px, 560 px au-delà) : le navigateur retire
-     donc un palier de srcset déjà plus grand que la carte — la photo est
-     nette, jamais agrandie. Qualité 78 (jeton ajouté à `next.config`). */
+  const maxDimsStyle =
+    photoMeta.width && photoMeta.height
+      ? {
+          maxWidth: `${photoMeta.width}px`,
+          maxHeight: `${photoMeta.height}px`,
+        }
+      : undefined;
+
+  if (hasPhoto && photoMeta.isLandscape) {
+    return (
+      <>
+        <div className="showroom__backdrop" aria-hidden="true">
+          <Image
+            src={photoSrc}
+            alt=""
+            width={16}
+            height={16}
+            quality={20}
+            unoptimized={isDataUrl}
+            loading={priority ? "eager" : "lazy"}
+            decoding="async"
+            draggable={false}
+            className="showroom__backdrop-img"
+          />
+        </div>
+        <div className="showroom__media showroom__media--landscape">
+          <div className="showroom__photo-box" style={maxDimsStyle}>
+            <Image
+              src={photoSrc}
+              alt={alt}
+              fill
+              sizes={mainSizes}
+              quality={85}
+              priority={priority}
+              loading={priority ? undefined : "lazy"}
+              fetchPriority={priority ? "high" : undefined}
+              draggable={false}
+              unoptimized={isDataUrl}
+              className="showroom__img showroom__img--contain object-contain object-center"
+              onLoad={handleImageLoad}
+              onError={handleImageError}
+            />
+          </div>
+        </div>
+      </>
+    );
+  }
+
   return (
     <div className="showroom__media">
       {hasPhoto ? (
-        <Image
-          key={`${imageUrl}:${useOriginal ? "original" : "optimized"}`}
-          src={photoSrc}
-          alt={alt}
-          fill
-          sizes={mainSizes}
-          quality={78}
-          priority={priority}
-          loading={priority ? undefined : "lazy"}
-          fetchPriority={priority ? "high" : undefined}
-          draggable={false}
-          unoptimized={isDataUrl || useOriginal}
-          className="showroom__img"
-          onLoad={handleImageLoad}
-          onError={handleImageError}
-        />
+        <div className="showroom__photo-box" style={maxDimsStyle}>
+          <Image
+            src={photoSrc}
+            alt={alt}
+            fill
+            sizes={mainSizes}
+            quality={85}
+            priority={priority}
+            loading={priority ? undefined : "lazy"}
+            fetchPriority={priority ? "high" : undefined}
+            draggable={false}
+            unoptimized={isDataUrl}
+            className="showroom__img"
+            onLoad={handleImageLoad}
+            onError={handleImageError}
+          />
+        </div>
       ) : (
         <VehicleImage
           vehicle={{ ...vehicle, imageUrl: null }}

@@ -3,33 +3,44 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { localizedPath } from "@/lib/i18n-routing";
 
 /**
- * 404 — même grammaire que les pages secondaires : papier, un sur-titre,
- * un titre court, deux issues (revenir à l'accueil, voir la flotte).
+ * 404 — même monde que le reste du site : bandeau d'encre,
+ * une seule numérotation éditoriale, deux issues (revenir / repartir).
  */
 export default function NotFound() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   return (
-    <div className="pg">
-      <div className="pg__inner">
-        <header className="pg__head" style={{ paddingBlockEnd: "clamp(2.5rem, 6vw, 5rem)" }}>
-          <p className="pg-eyebrow">{t.notFound.kicker}</p>
-          <h1 className="pg-title">{t.notFound.title}</h1>
-          <p className="pg-lead">{t.notFound.text}</p>
-          <div className="pg-actions">
-            <Link href={localizedPath("/", locale)} className="btn-primary">
-              <ArrowLeft className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-              {t.notFound.home}
-            </Link>
-            <Link href={localizedPath("/vehicules", locale)} className="pg-btn-outline">
-              {t.notFound.fleet}
-              <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-            </Link>
-          </div>
-        </header>
+    <section className="band-dark relative flex min-h-[100svh] items-center justify-center overflow-hidden px-4 py-28 text-center text-ivory sm:px-6">
+      <div className="relative mx-auto max-w-md">
+        <p className="inline-flex items-center gap-2.5 text-xs font-medium uppercase tracking-[0.24em] text-[var(--title-on-dark)]">
+          <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
+          {t.notFound.kicker}
+          <span className="h-px w-7 bg-ink/60" aria-hidden="true" />
+        </p>
+        <p
+          className="mt-6 font-display text-[4.5rem] font-semibold leading-none tracking-display text-white/90 tnum sm:text-[5.5rem]"
+          aria-hidden="true"
+        >
+          404
+        </p>
+        <h1 className="mt-4 font-heading text-page-title font-semibold tracking-heading text-white">
+          {t.notFound.title}
+        </h1>
+        <p className="mt-3 text-[14.5px] leading-7 text-muted-on-dark">
+          {t.notFound.text}
+        </p>
+        <div className="mt-9 flex flex-col items-center justify-center gap-3 min-[420px]:flex-row">
+          <Link href="/" className="btn-primary btn-primary--on-dark [--btn-h:48px] [--btn-px:28px] !text-[15px] w-full min-[420px]:w-auto">
+            <ArrowLeft className="rtl-flip h-4 w-4" aria-hidden="true" />
+            {t.notFound.home}
+          </Link>
+          <Link href="/vehicules" className="btn-secondary btn-secondary--on-dark [--btn-h:48px] [--btn-px:28px] !text-[15px] w-full min-[420px]:w-auto">
+            {t.notFound.fleet}
+            <ArrowRight className="rtl-flip h-4 w-4" aria-hidden="true" />
+          </Link>
+        </div>
       </div>
-    </div>
+    </section>
   );
 }

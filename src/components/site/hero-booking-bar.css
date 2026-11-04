@@ -1,8 +1,8 @@
 /* ============================================================
    BARRE DE RÉSERVATION INTÉGRÉE AU HERO (MOBILE & ORDINATEUR)
    ------------------------------------------------------------
-   - Mobile (< 1024 px) : barre compacte <= 3.5rem dans le Hero statique
-     + panneau inférieur réutilisant <BookingCard /> tel quel.
+   - Mobile (< 1024 px) : barre compacte <= 3.5rem dans les slides
+     location + panneau inférieur réutilisant <BookingCard /> tel quel.
    - Ordinateur (>= 1024 px) : barre horizontale posée à cheval sur le
      bord inférieur du Hero (100svh) + popover « Restituer ailleurs »
      et heures.
@@ -15,26 +15,125 @@
    1. MOBILE (< 1024 px) — BARRE DE RECHERCHE COMPACTE DANS LE HERO
    ------------------------------------------------------------ */
 
-/* La pilule d'action principale du hero (dimensions, couleurs, états) est
-   définie une seule fois, dans `hero-slide-layout.css`, via les classes
-   partagées `hero-slide__cta*` que porte ce bouton. Il ne reste ici que
-   ce qui lui appartient en propre : le curseur, le sens de lecture et
-   l'absence de transition parasite. */
 .hbb-mobile {
   position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  inline-size: min(100%, 21rem);
+  block-size: var(--hero-action-h, 3.5rem);
+  max-block-size: 3.5rem;
+  min-block-size: 2.75rem;
+  padding-inline-start: 0.875rem;
+  padding-inline-end: 0.375rem;
+  padding-block: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.92);
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-9));
+  box-shadow:
+    0 0.75rem 1.875rem -0.5rem hsl(var(--neutral-0) / 0.5),
+    0 0.125rem 0.375rem hsl(var(--neutral-0) / 0.18);
   cursor: pointer;
   text-align: start;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [dir="rtl"] .hbb-mobile {
   direction: rtl;
 }
 
-/* Les dates remplies gardent la même encre 62 % : aucune couleur
-   d'accent sur la ligne 2, l'or reste réservé à la pastille. */
-.hbb-mobile__dates[data-filled="true"] {
+@media (min-width: 640px) {
+  .hbb-mobile {
+    inline-size: min(100%, 22.5rem);
+  }
+}
+
+@media (min-width: 1024px) {
+  .hbb-mobile {
+    display: none;
+  }
+}
+
+.hbb-mobile:hover {
+  transform: translateY(-0.0625rem);
+}
+
+.hbb-mobile:active {
+  transform: translateY(0);
+}
+
+.hbb-mobile:focus-visible {
+  outline: 2px solid var(--brand-focus-ring);
+  outline-offset: 0.1875rem;
+}
+
+.hbb-mobile__pin {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-text-on-light);
+}
+
+.hbb-mobile__texts {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.0625rem;
+  text-align: start;
+}
+
+.hbb-mobile__location {
+  display: block;
+  font-size: var(--fs-13, 0.8125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: hsl(var(--neutral-9));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbb-mobile__dates {
+  display: block;
+  font-size: var(--fs-12, 0.75rem);
   font-weight: 500;
+  line-height: 1.2;
+  color: hsl(var(--neutral-39));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hbb-mobile__dates[data-filled="true"] {
+  color: var(--brand-text-on-light);
+  font-weight: 600;
+}
+
+.hbb-mobile__cta-disc {
+  flex: none;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--brand-fill);
+  color: var(--brand-on-fill);
+  box-shadow: 0 0.25rem 0.625rem -0.125rem hsl(var(--brand-shadow-ch) / 0.45);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hbb-mobile:hover .hbb-mobile__cta-disc {
+  background-color: var(--brand-fill-hover);
 }
 
 /* ------------------------------------------------------------
@@ -63,7 +162,7 @@
   inset: 0;
   background-color: hsl(var(--neutral-0) / 0.58);
   opacity: 0;
-  transition: opacity 300ms var(--ds-ease-out);
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .hbb-layer[data-open="true"] .hbb-layer__backdrop {
@@ -90,8 +189,8 @@
   transform: translate3d(0, 100%, 0);
   opacity: 0;
   transition:
-    transform 300ms var(--ds-ease-out),
-    opacity 300ms var(--ds-ease-out);
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms cubic-bezier(0.22, 1, 0.36, 1);
   overflow: hidden;
 }
 
@@ -123,7 +222,7 @@
   inline-size: 2.5rem;
   block-size: 0.25rem;
   margin-inline: auto;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background-color: hsl(var(--neutral-89));
 }
 
@@ -149,7 +248,7 @@
   flex: none;
   inline-size: 2.75rem;
   block-size: 2.75rem;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   border: 1px solid hsl(var(--neutral-90));
   background-color: hsl(var(--neutral-96));
   color: hsl(var(--neutral-9));
@@ -287,6 +386,21 @@
     max-block-size: min(64svh, 26rem);
   }
 
+  .hbb-desktop__oneway-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline-start: 0.375rem;
+    padding-inline: 0.4375rem;
+    padding-block: 0.0625rem;
+    border-radius: 999px;
+    background-color: var(--brand-soft-bg);
+    color: var(--brand-text-on-light);
+    font-size: var(--fs-11, 0.6875rem);
+    font-weight: 600;
+    vertical-align: middle;
+  }
+
   /* Bouton d'options (« Restituer ailleurs » + heures) */
   .hbb-desktop__options-wrap {
     position: relative;
@@ -377,7 +491,7 @@
     flex-direction: column;
     gap: 0.875rem;
     transform-origin: bottom end;
-    animation: hbb-popover-in 180ms var(--ds-ease-out) both;
+    animation: hbb-popover-in 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 
   @keyframes hbb-popover-in {
@@ -410,7 +524,7 @@
     block-size: 2.75rem;
     margin-block: -0.375rem;
     margin-inline-end: -0.375rem;
-    border-radius: var(--ds-radius-pill);
+    border-radius: 999px;
     border: 0;
     background: transparent;
     color: hsl(var(--neutral-39));
@@ -453,7 +567,7 @@
     flex: none;
     inline-size: 2.75rem;
     block-size: 2.75rem;
-    border-radius: var(--ds-radius-pill);
+    border-radius: 999px;
     border: 1px solid hsl(var(--bk-field-border));
     background-color: hsl(var(--bk-field-bg));
     color: hsl(var(--bk-value-text));
@@ -509,83 +623,7 @@
 }
 
 /* ------------------------------------------------------------
-   4. FLÈCHE DIAGONALE DU BOUTON DE RECHERCHE
-   ------------------------------------------------------------
-   Deux copies de la même flèche dans une fenêtre de 24 px :
-   au repos la première est en place, la seconde attend en bas à
-   gauche ; à l'appui / au survol / au focus, la première sort vers le
-   haut à droite pendant que la seconde glisse en place (300 ms,
-   ease-out). En RTL le bloc est miroiré (`scaleX(-1)`) : la flèche
-   pointe en haut à gauche et les deux trajectoires s'inversent
-   d'elles-mêmes, sans règle supplémentaire.
-   ------------------------------------------------------------ */
-
-.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow {
-  position: relative;
-  display: block;
-  inline-size: 24px;
-  block-size: 24px;
-  overflow: hidden;
-  line-height: 0;
-}
-
-.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  transition:
-    translate 300ms var(--ds-ease-expo),
-    opacity 300ms var(--ds-ease-expo);
-}
-
-/* Copie au repos — sort par le haut à droite. */
-.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy--in {
-  translate: 0 0;
-  opacity: 1;
-}
-
-/* Copie de remplacement — entre par le bas à gauche. */
-.hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy--out {
-  translate: -105% 105%;
-  opacity: 0;
-}
-
-.hbb-mobile:hover .hbb-mobile__cta-disc .hbb-arrow__copy--in,
-.hbb-mobile:focus-visible .hbb-mobile__cta-disc .hbb-arrow__copy--in,
-.hbb-mobile:active .hbb-mobile__cta-disc .hbb-arrow__copy--in {
-  translate: 105% -105%;
-  opacity: 0;
-}
-
-.hbb-mobile:hover .hbb-mobile__cta-disc .hbb-arrow__copy--out,
-.hbb-mobile:focus-visible .hbb-mobile__cta-disc .hbb-arrow__copy--out,
-.hbb-mobile:active .hbb-mobile__cta-disc .hbb-arrow__copy--out {
-  translate: 0 0;
-  opacity: 1;
-}
-
-/* Taille et épaisseur de la référence : 24 px dans un disque de 52 px,
-   trait de 2 px dans un `viewBox` de 24 (soit 2 px rendus).
-   `--hbb-arrow-stroke` permet d'ajuster au pixel sans toucher au TSX. */
-.hero-slider .hero-slide.hero-slide--progressive .hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__svg {
-  inline-size: 24px;
-  block-size: 24px;
-  stroke-width: var(--hbb-arrow-stroke, 2);
-}
-
-/* RTL : miroir horizontal — la flèche pointe en haut à GAUCHE, comme le
-   sens de lecture. Le miroir porte sur le conteneur : les glissements
-   sont donc inversés aussi (sortie haut gauche, entrée bas droite). */
-[dir="rtl"] .hbb-mobile .hbb-mobile__cta-disc .hbb-arrow {
-  transform: scaleX(-1);
-}
-
-/* Le disque garde son propre anneau de focus (blanc 2 px, décalé de 2 px) :
-   voir `.hbb-mobile:focus-visible` dans hero-slide-layout.css. */
-
-/* ------------------------------------------------------------
-   5. MOUVEMENT RÉDUIT — AUCUNE TRANSITION NI ANIMATION
+   4. MOUVEMENT RÉDUIT — AUCUNE TRANSITION NI ANIMATION
    ------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -595,12 +633,6 @@
   .hbb-sheet,
   .hbb-sheet__close {
     transition: none !important;
-  }
-
-  /* Flèche diagonale : le glissement est supprimé, l'échange est
-     instantané (aucun déplacement, aucune apparition progressive). */
-  .hbb-mobile .hbb-mobile__cta-disc .hbb-arrow__copy {
-    transition: none;
   }
 
   .hbb-popover {
