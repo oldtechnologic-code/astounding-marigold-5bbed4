@@ -132,10 +132,11 @@
     ),
     linear-gradient(
       0deg,
-      rgb(8 6 5 / 90%) 0%,
-      rgb(8 6 5 / 68%) 22%,
-      rgb(8 6 5 / 30%) 42%,
-      rgb(8 6 5 / 0%) 62%
+      rgb(8 6 5 / 92%) 0%,
+      rgb(8 6 5 / 74%) 18%,
+      rgb(8 6 5 / 56%) 34%,
+      rgb(8 6 5 / 30%) 50%,
+      rgb(8 6 5 / 0%) 68%
     );
 }
 
@@ -307,6 +308,15 @@
   margin-block-start: 0.06em;
 }
 
+/* RTL — titre arabe : Amiri, interligne plus haut, aucune italique
+   synthétique sur le mot d'accent (le rouge souligné suffit). */
+[dir="rtl"] .hhc__title {
+  font-family: var(--font-amiri), "Geeza Pro", "Traditional Arabic", serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+
 .hhc__accent {
   color: var(--hhc-red);
   font-style: italic;
@@ -316,6 +326,11 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 0.16em;
   text-shadow: 0 2px 16px rgb(8 6 5 / 72%);
+}
+
+[dir="rtl"] .hhc__accent {
+  font-style: normal;
+  font-weight: 700;
 }
 
 /* --- Bloc bas : lieu, pastilles, réservation, actions -------- */

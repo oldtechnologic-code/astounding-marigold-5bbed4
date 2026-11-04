@@ -224,7 +224,9 @@ function BrandSignature({
    remonter de rendu quand le fond change. */
 
 /**
- * HÉROS d'accueil — scène BMW unique et statique (voir hero.tsx).
+ * HÉROS d'accueil — carrousel de trois slides (voir hero.tsx et
+ * hero-carousel.tsx) : photo plein cadre, titre éditorial, carte blanche
+ * de réservation, WhatsApp et indicateurs de progression.
  */
 export function Hero() {
   return <HomepageHero />;

@@ -226,6 +226,10 @@ export function HomeHeroCarousel() {
      2. CHANGEMENT DE SLIDE (decode() D'ABORD)
      --------------------------------------------- */
   const go = useCallback((target: number) => {
+    // Une bascule manuelle peut précéder le montage différé : on monte
+    // alors les visuels restants pour que `decode()` ait quelque chose à
+    // attendre.
+    setDeferredReady(true);
     const count = slides.length;
     const next = ((target % count) + count) % count;
     if (next === indexRef.current) return;
@@ -424,8 +428,12 @@ export function HomeHeroCarousel() {
       aria-roledescription={t.a11y.carousel}
       aria-labelledby="home-hero-title"
       style={{ "--hhc-progress": 0 } as CSSProperties}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") setPaused(true);
+      }}
+      onPointerLeave={(event) => {
+        if (event.pointerType === "mouse") setPaused(false);
+      }}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
       onKeyDown={onKeyDown}
