@@ -1504,7 +1504,7 @@ export const fr: Dictionary = {
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
-    slide1Alt: "Berline BMW rouge sur une route de montagne au coucher du soleil",
+    slide1Alt: "Genesis GV70 rouge devant une architecture contemporaine à Rabat",
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     reviews: {
       label: "Avis clients",
@@ -2987,7 +2987,7 @@ export const ar: Dictionary = {
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
-    slide1Alt: "سيارة BMW حمراء على طريق جبلي وقت الغروب",
+    slide1Alt: "جينيسيس GV70 حمراء أمام هندسة معمارية معاصرة في الرباط",
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     reviews: {
       label: "تقييمات العملاء",

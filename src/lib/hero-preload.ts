@@ -1,11 +1,10 @@
-import { HERO_BASE, HERO_SIZES, heroSrcSet } from "@/lib/hero-image";
+import { HERO_BASE } from "@/lib/hero-image";
 
 /**
  * PRÉCHARGEMENT DU LCP DE L'ACCUEIL.
  *
- * Une seule ressource : la photographie du hero, avec le MÊME
- * `imagesrcset` / `imagesizes` que le `<picture>` du document — donc la même
- * variante retenue des deux côtés, sans double téléchargement.
+ * Une seule ressource : la photographie fournie par le client,
+ * préchargée depuis la même URL que celle du document.
  *
  * Aucune police n'est préchargée : le hero utilise les familles uniques du
  * site (`@fontsource`, `font-display: swap`). Précharger leurs anciennes
@@ -28,12 +27,10 @@ export interface PreloadSource {
 
 export const HERO_IMAGE_PRELOADS: PreloadSource[] = [
   {
-    href: `${HERO_BASE}-1774.avif`,
-    type: "image/avif",
+    href: `${HERO_BASE}.jpg`,
+    type: "image/jpeg",
     as: "image",
     priority: "high",
-    imageSrcSet: heroSrcSet("avif"),
-    imageSizes: HERO_SIZES,
   },
 ];
 

@@ -5,7 +5,6 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { HeroMobileCompactBar } from "@/components/site/hero-booking-bar";
 import { HeroGlassBar } from "@/components/site/hero-glass-bar";
-import { HERO_BASE, HERO_SIZES, heroSrcSet } from "@/lib/hero-image";
 
 /**
  * VARIANTES DE LA PHOTOGRAPHIE
@@ -38,9 +37,9 @@ function smoothScrollTo(id: string, hash = true) {
 }
 
 /**
- * HERO D'ACCUEIL — « L'élégance de choisir. » · refonte « Signature rouge »
+ * HERO D'ACCUEIL — « L'élégance de choisir. » · Genesis GV70 « Signature rouge »
  *
- * Une seule scène : la BMW rouge au coucher du soleil, plein cadre
+ * Une seule scène : la Genesis GV70 rouge dans une architecture contemporaine, plein cadre
  * (100svh), un titre éditorial en deux lignes dont la seconde porte le
  * dégradé or → rouge de marque, la barre de réservation en verre dépoli,
  * une lueur rouge sur la carrosserie et le bouton rouge verni.
@@ -166,16 +165,12 @@ export function HomepageHero() {
               directement (préchargé depuis le <head>). L'image porte sa
               largeur et sa hauteur : aucun décalage de mise en page. */}
           <picture>
-            <source type="image/avif" srcSet={heroSrcSet("avif")} sizes={HERO_SIZES} />
-            <source type="image/webp" srcSet={heroSrcSet("webp")} sizes={HERO_SIZES} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`${HERO_BASE}-1774.jpg`}
-              srcSet={heroSrcSet("jpg")}
-              sizes={HERO_SIZES}
+              src="/hero/cinema/genesis-gv70-original.jpg"
               alt={t.hero.slide1Alt}
-              width={1774}
-              height={887}
+              width={5000}
+              height={3333}
               fetchPriority="high"
               decoding="async"
               style={{ backgroundImage: `url("${HERO_BLUR}")` }}
