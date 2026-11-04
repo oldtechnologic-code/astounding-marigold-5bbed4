@@ -204,7 +204,7 @@ export const en: Dictionary = {
       noCard: "No credit card", whatsappLabel: "Write on WhatsApp",
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
-    slide1Alt: "Red BMW sedan on a mountain road at sunset",
+    slide1Alt: "Red Genesis GV70 in front of contemporary architecture in Rabat",
     slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
     reviews: {
       label: "Customer reviews",
