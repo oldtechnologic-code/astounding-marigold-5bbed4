@@ -93,7 +93,7 @@
 }
 
 /* ------------------------------------------------------------
-   1. PHOTOGRAPHIE — la BMW au coucher du soleil, plein cadre
+   1. PHOTOGRAPHIE — image de campagne Genesis GV70, plein cadre
    ------------------------------------------------------------ */
 .arc-hero__media {
   position: absolute;
@@ -115,16 +115,9 @@
   transform-origin: 60% 50%;
 }
 
-/* Cadrage de la photographie.
-   ---------------------------------
-   La photo source fait 1774 × 887 (≈ 2:1) : dans un cadre portrait, un
-   simple `object-fit: cover` téléchargerait 3840 px de large pour n'en
-   montrer que 390. On pilote donc le cadrage à la main :
-   · le recadrage est calculé ici, en `calc()` sur la géométrie exacte ;
-   · la fenêtre ne dépasse jamais la largeur utile de l'image (voir
-     `picture.tsx` : 640/960/1280/1774) ;
-   · `object-view-box` (navigateurs récents) évite de faire redimensionner
-     une image de 1774 px : le cadre est peint à la bonne taille. */
+/* Cadrage photographique du GV70. The responsive `<picture>` chooses a
+   mobile or desktop derivative; these rules place the selected crop, not
+   the source pixels, so the original composition remains untouched. */
 .arc-hero {
   --hero-vh: 100vh;
   --hero-vw: 100vw;
@@ -1257,11 +1250,9 @@
 /* ------------------------------------------------------------
    9. TÉLÉPHONE ET TABLETTE EN PORTRAIT — LE TEXTE NE MASQUE JAMAIS LA VOITURE
    ------------------------------------------------------------
-   Constat (390 × 844) : le heroine était une photo plein cadre, cadrée sur
-   la calandre, et le bloc de texte — sur-titre, titre, sous-titre, barre,
-   bouton — venait s'asseoir dessus. Le sur-titre tombait pile sur les
-   optiques et la grille de la BMW, ce qui abîme à la fois la photo et la
-   lecture.
+   Portrait keeps the photo as its own visual panel and places the full
+   copy and booking actions beneath it, preserving an unobstructed view of
+   the Genesis while maintaining readable contrast.
 
    Composition retenue, portrait ≤ 1023 px :
      · la photographie occupe une BANDE en haut (52 svh) et garde son
@@ -1385,4 +1376,313 @@
   .arc-hero__eyebrow {
     margin-block-end: 0.75rem;
   }
+}
+
+/* ------------------------------------------------------------
+   10. PHASE 2 — AHMED RED CARS / GV70 CAMPAIGN COMPOSITION
+   The booking controls above retain their original components and states.
+   ------------------------------------------------------------ */
+.arc-hero {
+  --arc-hero-pad-inline: clamp(1.5rem, 7.2vw, 8rem);
+  --arc-hero-editorial-red: #d4202f;
+}
+
+.arc-hero__media {
+  transform: none;
+}
+
+.arc-hero__frame {
+  transform: none;
+  transform-origin: 50% 50%;
+}
+
+.arc-hero__img {
+  object-position: 61% 50%;
+}
+
+.arc-hero__scrim {
+  background-image:
+    linear-gradient(180deg, rgb(8 9 11 / 78%) 0%, rgb(8 9 11 / 20%) 17%, transparent 31%),
+    linear-gradient(90deg, rgb(8 9 11 / 94%) 0%, rgb(8 9 11 / 86%) 26%, rgb(8 9 11 / 60%) 43%, rgb(8 9 11 / 16%) 66%, transparent 79%),
+    linear-gradient(0deg, rgb(8 9 11 / 64%) 0%, transparent 30%);
+}
+
+.arc-hero__vignette {
+  background:
+    linear-gradient(90deg, rgb(8 9 11 / 24%) 0%, transparent 52%),
+    radial-gradient(100% 90% at 70% 48%, transparent 45%, rgb(8 9 11 / 28%) 100%);
+}
+
+.arc-hero__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-block-end: clamp(1.6rem, 4vh, 2.75rem);
+  color: var(--arc-hero-ivory);
+}
+
+.arc-hero__brand-emblem {
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid rgb(244 239 230 / 40%);
+  border-radius: 50%;
+  color: var(--arc-hero-ivory);
+  font-family: var(--arc-hero-font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.arc-hero__brand-lockup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.arc-hero__brand-name {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.arc-hero__brand-name span {
+  color: var(--arc-hero-editorial-red);
+}
+
+.arc-hero__brand-place {
+  color: var(--arc-hero-ivory-faint);
+  font-size: 0.53rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.arc-hero__eyebrow {
+  margin-block-end: 0.95rem;
+}
+
+.arc-hero__title {
+  max-inline-size: 13ch;
+  font-size: clamp(3.35rem, 6.1vw, 6.4rem);
+  font-weight: 350;
+  letter-spacing: -0.055em;
+  line-height: 0.94;
+}
+
+.arc-hero__line--gold .arc-hero__line-inner {
+  background: none;
+  color: var(--arc-hero-gold-soft);
+  -webkit-text-fill-color: currentColor;
+  font-style: italic;
+  filter: none;
+}
+
+.arc-hero__sub {
+  max-inline-size: 38ch;
+  margin-block-start: 1.25rem;
+  color: rgb(244 239 230 / 79%);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.arc-hero__foot {
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 0.8rem;
+  column-gap: 1rem;
+}
+
+.arc-hero__categories {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.35rem;
+  margin-block-start: 0.4rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid rgb(244 239 230 / 18%);
+}
+
+.arc-hero__categories-label {
+  margin-inline-end: 0.25rem;
+  color: var(--arc-hero-ivory-faint);
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.arc-hero__category-link {
+  display: inline-flex;
+  min-block-size: 2rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: rgb(244 239 230 / 78%);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.arc-hero__category-link svg {
+  opacity: 0.58;
+  transform: rotate(-45deg);
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+
+@media (hover: hover) {
+  .arc-hero__category-link:hover {
+    color: var(--arc-hero-ivory);
+  }
+  .arc-hero__category-link:hover svg {
+    opacity: 1;
+    transform: translate(2px, -2px) rotate(-45deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .arc-hero__inner {
+    padding-block-start: calc(var(--header-h, 5rem) + 2rem);
+    padding-block-end: calc(2.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .arc-hero__copy {
+    max-inline-size: 42rem;
+    transform: translateY(-1.5%);
+  }
+
+  .arc-hero__title {
+    max-inline-size: 12.5ch;
+    font-size: clamp(4.2rem, 6.1vw, 7.2rem);
+    line-height: 0.92;
+  }
+
+  .arc-hero__foot {
+    max-inline-size: 61rem;
+  }
+
+  .arc-hero__bar {
+    flex: 0 1 29rem;
+  }
+
+  .arc-hero__categories {
+    flex-basis: 100%;
+  }
+}
+
+@media (min-width: 1600px) {
+  .arc-hero__copy { max-inline-size: 47rem; }
+  .arc-hero__title { font-size: clamp(6.5rem, 5.8vw, 8rem); }
+  .arc-hero__foot { max-inline-size: 68rem; }
+}
+
+@media (max-width: 1023px) and (orientation: portrait) {
+  .arc-hero {
+    min-block-size: 100svh;
+    block-size: auto;
+  }
+
+  .arc-hero__media {
+    block-size: 44svh;
+    min-block-size: 18rem;
+    max-block-size: 27rem;
+  }
+
+  .arc-hero__media::after {
+    block-size: 17%;
+    background-image: linear-gradient(0deg, var(--arc-hero-ink) 0%, rgb(10 11 13 / 44%) 43%, transparent 100%);
+  }
+
+  .arc-hero__img {
+    object-position: 66% 54%;
+  }
+
+  .arc-hero__scrim {
+    block-size: clamp(18rem, 44svh, 27rem);
+    min-block-size: 18rem;
+    background-image: linear-gradient(180deg, rgb(8 9 11 / 60%) 0%, transparent 25%);
+  }
+
+  .arc-hero__brand {
+    margin-block-end: 1.05rem;
+  }
+
+  .arc-hero__brand-emblem {
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+  }
+
+  .arc-hero__brand-name { font-size: 0.64rem; }
+  .arc-hero__brand-place { font-size: 0.49rem; }
+
+  .arc-hero__inner {
+    padding-block-start: 1.35rem;
+    padding-block-end: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .arc-hero__eyebrow {
+    margin-block-end: 0.65rem;
+    font-size: 0.63rem;
+  }
+
+  .arc-hero__title {
+    max-inline-size: 15ch;
+    font-size: clamp(2.55rem, 10.3vw, 4rem);
+    line-height: 0.97;
+    letter-spacing: -0.05em;
+  }
+
+  .arc-hero__sub {
+    max-inline-size: 39ch;
+    margin-block-start: 0.85rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .arc-hero__foot {
+    gap: 0.6rem;
+    margin-block-start: 1rem;
+  }
+
+  .arc-hero .hbb-mobile {
+    min-block-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: 0.9rem;
+  }
+
+  .arc-hero__cta {
+    inline-size: 100%;
+    min-block-size: 3.5rem;
+    justify-content: space-between;
+    border-radius: 0.9rem;
+  }
+
+  .arc-hero__categories,
+  .arc-hero__cue {
+    display: none;
+  }
+}
+
+@media (max-width: 390px) and (orientation: portrait) {
+  .arc-hero__title { font-size: clamp(2.35rem, 9.7vw, 3rem); }
+  .arc-hero__sub { font-size: 0.84rem; }
+  .arc-hero__brand { margin-block-end: 0.8rem; }
+  .arc-hero__foot { margin-block-start: 0.8rem; }
+}
+
+@media (max-height: 44rem) and (max-width: 1023px) {
+  .arc-hero__media { block-size: 40svh; min-block-size: 16rem; }
+  .arc-hero__scrim { block-size: 40svh; min-block-size: 16rem; }
+  .arc-hero__brand { margin-block-end: 0.65rem; }
+  .arc-hero__sub { margin-block-start: 0.55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-hero__category-link,
+  .arc-hero__category-link svg { transition: none !important; }
 }
