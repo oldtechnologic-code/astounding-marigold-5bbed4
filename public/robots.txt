@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /api/health
-
-Sitemap: https://ahmed-red-cars.ma/sitemap.xml

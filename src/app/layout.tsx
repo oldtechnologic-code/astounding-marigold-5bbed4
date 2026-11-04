@@ -1,11 +1,40 @@
-/**
- * Mise en page racine « transparente ». La vraie mise en page (html, body,
- * langue, direction, en-tête, pied de page) est dans [lang]/layout.tsx :
- * une version par langue (/…, /ar/…, /en/… — voir src/middleware.ts).
- * Ce niveau ne sert qu'à porter la page 404 globale ci-dessous et à faire
- * de [lang]/not-found.tsx une page 404 imbriquée, rendue côté serveur
- * dans la langue de la page.
- */
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return children;
+import type { Metadata } from "next";
+import { getLocale } from "next-intl/server";
+import { agency } from "@/config/agency";
+import {
+  ibmPlexSansArabic,
+  dmMono,
+  hankenGrotesk,
+  newsreader,
+  notoNaskhArabic,
+} from "./fonts";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "Ahmed Red Cars",
+    template: "%s | Ahmed Red Cars",
+  },
+  description: "Location de voitures à Rabat et Salé.",
+  applicationName: agency.name,
+};
+
+export default async function RootLayout({
+  children,
+}: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLocale();
+  const direction = locale === "ar" ? "rtl" : "ltr";
+  const fontClasses = [
+    newsreader.variable,
+    hankenGrotesk.variable,
+    dmMono.variable,
+    notoNaskhArabic.variable,
+    ibmPlexSansArabic.variable,
+  ].join(" ");
+
+  return (
+    <html lang={locale} dir={direction} className={fontClasses}>
+      <body>{children}</body>
+    </html>
+  );
 }

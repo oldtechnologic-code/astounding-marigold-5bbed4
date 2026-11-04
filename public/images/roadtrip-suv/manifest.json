@@ -1,0 +1,31 @@
+{
+  "source": "assets/source/roadtrip-suv.jpg",
+  "sourceDimensions": {
+    "width": 736,
+    "height": 920
+  },
+  "variants": [
+    {
+      "width": 640,
+      "format": "avif",
+      "src": "/images/roadtrip-suv/roadtrip-suv-640.avif"
+    },
+    {
+      "width": 640,
+      "format": "webp",
+      "src": "/images/roadtrip-suv/roadtrip-suv-640.webp"
+    },
+    {
+      "width": 736,
+      "format": "avif",
+      "src": "/images/roadtrip-suv/roadtrip-suv-736.avif"
+    },
+    {
+      "width": 736,
+      "format": "webp",
+      "src": "/images/roadtrip-suv/roadtrip-suv-736.webp"
+    }
+  ],
+  "blurDataURL": "data:image/jpeg;base64,/9j/2wBDABgQEhUSDxgVExUaGRgcIzsmIyAgI0gzNis7VUtaWFRLUlFeaodzXmSAZVFSdqB3gIyQl5mXW3GmsqWTsIeUl5L/2wBDARkaGiMfI0UmJkWSYVJhkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpKSkpL/wAARCAAeABgDASIAAhEBAxEB/8QAGAAAAwEBAAAAAAAAAAAAAAAAAAMEAgX/xAAkEAACAgIABQUBAAAAAAAAAAABAgADBBEFEjFBYRMUIVGBsf/EABYBAQEBAAAAAAAAAAAAAAAAAAIAA//EABgRAQEBAQEAAAAAAAAAAAAAAAEAEQIS/9oADAMBAAIRAxEAPwBvt/EBjylcpAN2JodyJk8UxFflVLH8qmxEdbDzLWgg9ITFvErhaSAEXsutwltZc5tlWVs2rRGiNaiKaqsexXGYg115VPzLbLVRdsoP5Ibs2pwQaZkK2qBPvysV1PO/qN9jan+QnJsZGbaKQPJhGEdv/9k=",
+  "note": "Supplied general-use image; not identified as a fleet vehicle. No upscaled variants are generated."
+}
