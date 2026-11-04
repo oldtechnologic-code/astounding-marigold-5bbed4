@@ -1504,7 +1504,7 @@ export const fr: Dictionary = {
       noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
-    slide1Alt: "Genesis GV70 rouge devant une architecture contemporaine à Rabat",
+    slide1Alt: "SUV gris sur la corniche de Rabat au coucher du soleil",
     slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
     reviews: {
       label: "Avis clients",
@@ -1548,8 +1548,8 @@ export const fr: Dictionary = {
       barAria: "Ouvrir la réservation",
     },
     scrollCue: {
-      label: "Défiler",
-      ariaLabel: "Défiler vers la section suivante",
+      label: "Découvrir",
+      ariaLabel: "Découvrir — défiler vers la section suivante",
     },
     // ------------------------------------------------------------
     // SCÈNE 01 — « corniche dorée » : LE VOYAGE, LA SÉRÉNITÉ.
@@ -2987,7 +2987,7 @@ export const ar: Dictionary = {
       noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
-    slide1Alt: "جينيسيس GV70 حمراء أمام هندسة معمارية معاصرة في الرباط",
+    slide1Alt: "سيارة SUV رمادية على كورنيش الرباط وقت الغروب",
     slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
     reviews: {
       label: "تقييمات العملاء",
@@ -3031,8 +3031,8 @@ export const ar: Dictionary = {
       barAria: "افتحوا الحجز",
     },
     scrollCue: {
-      label: "مرّر",
-      ariaLabel: "التمرير إلى القسم التالي",
+      label: "اكتشف",
+      ariaLabel: "اكتشف — التمرير إلى القسم التالي",
     },
     // المشهد 01 — كورنيش الرباط عند الغروب: السفر والطمأنينة.
     // المشهد 02 — رحلة عائلية على الساحل بسيارة حمراء.

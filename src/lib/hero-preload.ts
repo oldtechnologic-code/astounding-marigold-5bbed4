@@ -1,15 +1,15 @@
-import { HERO_BASE } from "@/lib/hero-image";
+import { HERO_BASE, HERO_WIDE, HERO_SIZES } from "@/lib/hero-image";
 
 /**
  * PRÉCHARGEMENT DU LCP DE L'ACCUEIL.
  *
- * Une seule ressource : la photographie fournie par le client,
- * préchargée depuis la même URL que celle du document.
+ * Une seule photographie, deux cadrages : le portrait du premier visuel
+ * du carrousel (téléphone) et son cadrage panoramique (≥ 768 px). Ce sont
+ * exactement les URL du `<picture>` de `hero-carousel.tsx` — aucun
+ * doublon téléchargé.
  *
- * Aucune police n'est préchargée : le hero utilise les familles uniques du
- * site (`@fontsource`, `font-display: swap`). Précharger leurs anciennes
- * copies dédiées plaçait 160 ko de doublons devant la photo, sans rien
- * gagner à la première peinture.
+ * Aucune police n'est préchargée : le site utilise les familles uniques
+ * servies localement (`@fontsource`, `font-display: swap`).
  */
 
 export interface PreloadSource {
@@ -27,10 +27,20 @@ export interface PreloadSource {
 
 export const HERO_IMAGE_PRELOADS: PreloadSource[] = [
   {
-    href: `${HERO_BASE}.jpg`,
-    type: "image/jpeg",
+    href: `${HERO_BASE}.webp`,
+    type: "image/webp",
     as: "image",
+    media: "(max-width: 767px)",
     priority: "high",
+    imageSizes: HERO_SIZES,
+  },
+  {
+    href: `${HERO_WIDE}.webp`,
+    type: "image/webp",
+    as: "image",
+    media: "(min-width: 768px)",
+    priority: "high",
+    imageSizes: HERO_SIZES,
   },
 ];
 
