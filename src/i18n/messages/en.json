@@ -1,0 +1,28 @@
+{
+  "navigation": {
+    "main": "Main navigation",
+    "fleet": "Fleet",
+    "rates": "Rates",
+    "services": "Services",
+    "agency": "Agency",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skip": "Skip to content"
+  },
+  "footer": {
+    "address": "Address",
+    "contact": "Contact",
+    "coverage": "Rabat · Salé · Casablanca on request",
+    "serviceArea": "Service area",
+    "legal": "Legal notice",
+    "copyright": "Ahmed Red Cars"
+  },
+  "foundation": {
+    "label": "Website foundations"
+  },
+  "notFound": {
+    "title": "Page not found.",
+    "home": "Back to home"
+  }
+}
