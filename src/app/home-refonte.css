@@ -1186,6 +1186,33 @@
   );
 }
 
+/* Fond de repli anti-zone-vide : photo absente ou chargement échoué.
+   Dégradé sombre neutre aux proportions du conteneur, nom du véhicule
+   en filigrane discret (l'erreur est aussi journalisée en console). */
+.hm-safe-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-image:
+    radial-gradient(120% 90% at 15% 0%, rgb(35 39 42 / 85%) 0%, rgb(10 11 13 / 0%) 62%),
+    linear-gradient(165deg, #17191b 0%, #0a0b0d 72%);
+}
+
+.hm-safe-fallback__watermark {
+  padding-inline: 1.5rem;
+  font-family: var(--ds-font-display);
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 400;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: rgb(185 162 122 / 22%);
+  user-select: none;
+}
+
 .hm-show__slide--text {
   justify-content: center;
   background-image: linear-gradient(160deg, #15181b 0%, #0a0b0d 70%);

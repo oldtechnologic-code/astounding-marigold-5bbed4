@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { homeExtra } from "@/data/home-extra";
 import { TrackedLink } from "@/components/site/tracked-link";
+import { SafeFleetImage } from "@/components/site/home/safe-fleet-image";
 import { localizedPath } from "@/lib/i18n-routing";
-import { modelPhoto } from "@/lib/model-photo";
+import { primaryPhoto } from "@/lib/vehicle-photos";
 import { specLabels } from "@/lib/vehicle-labels";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import type { Locale } from "@/lib/messages";
@@ -38,11 +38,17 @@ export function HomeUsages({
         vehicle.category?.name?.trim().toLowerCase() === card.category.toLowerCase(),
     );
     const withPhoto = inCategory
-      .map((vehicle) => ({ vehicle, photo: modelPhoto(vehicle) }))
+      .map((vehicle) => ({ vehicle, photo: primaryPhoto(vehicle) }))
       .find((entry) => entry.photo);
     return {
       ...card,
-      photo: withPhoto?.photo ?? null,
+      photo: withPhoto?.photo
+        ? {
+            url: withPhoto.photo.url,
+            width: withPhoto.photo.width ?? null,
+            height: withPhoto.photo.height ?? null,
+          }
+        : null,
       name: withPhoto ? `${withPhoto.vehicle.brand} ${withPhoto.vehicle.model}` : null,
       count: inCategory.length,
       href: localizedPath(card.href, locale),
@@ -72,15 +78,28 @@ export function HomeUsages({
               >
                 {card.photo ? (
                   <span className="hm-usage__media">
-                    <Image
-                      src={card.photo}
+                    <SafeFleetImage
+                      src={card.photo.url}
+                      width={card.photo.width}
+                      height={card.photo.height}
                       alt=""
                       sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                      eager={index === 0}
                       className="hm-usage__img"
+                      watermark={card.name ?? card.title}
+                      context={`usage ${card.key}`}
                     />
                     <span className="hm-usage__veil" aria-hidden="true" />
                   </span>
-                ) : null}
+                ) : (
+                  <SafeFleetImage
+                    src={null}
+                    alt=""
+                    sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw"
+                    watermark={card.title}
+                    context={`usage ${card.key}`}
+                  />
+                )}
 
                 <span className="hm-usage__body">
                   <span className="hm-usage__index" aria-hidden="true">

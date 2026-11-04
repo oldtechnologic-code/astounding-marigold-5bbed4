@@ -1,14 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
-import type { StaticImageData } from "next/image";
 import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 import { homeExtra } from "@/data/home-extra";
 import { useI18n } from "@/components/site/i18n-provider";
 import { TrackedLink } from "@/components/site/tracked-link";
+import { SafeFleetImage } from "@/components/site/home/safe-fleet-image";
 import { formatMAD } from "@/lib/format";
-import { modelPhoto } from "@/lib/model-photo";
+import { primaryPhoto } from "@/lib/vehicle-photos";
 import { specLabels } from "@/lib/vehicle-labels";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { localizedPath } from "@/lib/i18n-routing";
@@ -41,7 +40,8 @@ const AUTOPLAY_DELAY = 6_000;
 
 type Slide = {
   vehicle: PublicVehicle;
-  photo: StaticImageData | null;
+  /** Photo résolue : dossier du véhicule, photo gérée par la base, ou modèle. */
+  photo: { url: string; width: number | null; height: number | null } | null;
 };
 
 /** Un représentant par catégorie : celui qui a une photo, sinon le premier. */
@@ -52,7 +52,11 @@ function pickSlides(vehicles: PublicVehicle[]): Slide[] {
   for (const vehicle of available) {
     const key = vehicle.category?.name?.trim() || "—";
     const list = byCategory.get(key) ?? [];
-    list.push({ vehicle, photo: modelPhoto(vehicle) });
+    const photo = primaryPhoto(vehicle);
+    list.push({
+      vehicle,
+      photo: photo ? { url: photo.url, width: photo.width ?? null, height: photo.height ?? null } : null,
+    });
     byCategory.set(key, list);
   }
 
@@ -77,6 +81,18 @@ export function HomeShowcase({ vehicles }: { vehicles: PublicVehicle[] }) {
 
   const slides = useMemo(() => pickSlides(vehicles), [vehicles]);
   const total = slides.length;
+
+  /* Journalise les véhicules sans aucune photo résoluble : le panneau
+     typographique s'affiche, mais l'absence ne doit plus passer inaperçue. */
+  useEffect(() => {
+    for (const slide of slides) {
+      if (!slide.photo) {
+        console.error(
+          `[showroom ${slide.vehicle.brand} ${slide.vehicle.model}] aucune photo résolue (ni dossier, ni base, ni modèle).`,
+        );
+      }
+    }
+  }, [slides]);
 
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -244,16 +260,24 @@ export function HomeShowcase({ vehicles }: { vehicles: PublicVehicle[] }) {
               >
                 {photo ? (
                   <span className="hm-show__media">
-                    <Image
-                      src={photo}
+                    <SafeFleetImage
+                      src={photo.url}
+                      width={photo.width}
+                      height={photo.height}
                       alt=""
                       sizes="(min-width: 1024px) 66vw, 92vw"
-                      loading={itemIndex === 0 ? "eager" : "lazy"}
+                      eager={itemIndex === 0}
                       className="hm-show__img"
+                      watermark={name}
+                      context={`showroom ${name}`}
                     />
                     <span className="hm-show__veil" aria-hidden="true" />
                   </span>
-                ) : null}
+                ) : (
+                  <span className="hm-safe-fallback" aria-hidden="true">
+                    <span className="hm-safe-fallback__watermark">{name}</span>
+                  </span>
+                )}
 
                 <div className="hm-show__body">
                   <p className="hm-show__meta">{meta}</p>
