@@ -237,11 +237,11 @@ export const en: Dictionary = {
       title2: "DRIVE WORRY-FREE.",
     },
     cinema: {
-      title1: "The open",
-      title2: "road awaits.",
+      title1: "The elegance of choosing.",
+      title2: "The pleasure of driving.",
       subtitle:
-        "From city cars to premium SUVs, choose your car and set off with confidence from Rabat-Salé.",
-      cta: "Explore the fleet",
+        "City cars, SUVs and premium vehicles: find the car that matches your journey.",
+      cta: "Discover our vehicles",
       barLocation: "Pick-up",
       barDates: "Dates",
       chooseDates: "Choose your dates",

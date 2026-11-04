@@ -34,7 +34,7 @@ function minimumAvailableDailyRate(vehicles: Awaited<ReturnType<typeof getVehicl
 /**
  * ACCUEIL — ONZE SECTIONS, UN ORDRE
  * ------------------------------------------------------------
- * 1.  Hero plein écran Genesis GV70 (signature de marque, réservation et accès flotte)
+ * 1.  Hero plein écran (photo BMW, barre de réservation, un CTA rouge)
  * 2.  Rangée d'outils : Réserver · WhatsApp · Appeler · Notre agence
  * 3.  Catégories photo 2,4:1 (trois visuels client, utilitaire typographique)
  * 4.  Voiture du mois : curseur extérieur / intérieur
@@ -58,20 +58,13 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
     getAgency().catch(fallbackOnRepositoryUnavailable(publicAgencyFallback, "home:agency")),
   ]);
   const startingPrice = minimumAvailableDailyRate(vehicles);
-  const homeCategories = [
-    ...new Set(
-      vehicles
-        .map((vehicle) => vehicle.category?.name?.trim())
-        .filter((name): name is string => Boolean(name && name !== "—")),
-    ),
-  ];
   const now = new Date().toISOString();
 
   return (
     <>
       {/* 1 · Hero : le texte et la barre sont rendus côté serveur. */}
       <BookingSearchProvider>
-        <Hero categories={homeCategories} />
+        <Hero />
         {/* La feuille de réservation mobile (portail) ; la barre de bureau
             vit déjà dans le hero, aucune barre en double. */}
         <HeroBookingSheet />

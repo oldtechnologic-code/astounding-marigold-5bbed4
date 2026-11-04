@@ -224,10 +224,10 @@ function BrandSignature({
    remonter de rendu quand le fond change. */
 
 /**
- * HÉROS d'accueil — campagne Genesis GV70 (voir hero.tsx).
+ * HÉROS d'accueil — scène BMW unique et statique (voir hero.tsx).
  */
-export function Hero({ categories = [] }: { categories?: string[] }) {
-  return <HomepageHero categories={categories} />;
+export function Hero() {
+  return <HomepageHero />;
 }
 
 // ============================================================

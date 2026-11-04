@@ -1537,11 +1537,11 @@ export const fr: Dictionary = {
       title2: "CONDUISEZ SEREINEMENT.",
     },
     cinema: {
-      title1: "L’appel de",
-      title2: "la route.",
+      title1: "L’élégance de choisir.",
+      title2: "Le plaisir de conduire.",
       subtitle:
-        "Des citadines aux SUV premium, choisissez votre voiture et partez l’esprit libre depuis Rabat-Salé.",
-      cta: "Explorer la flotte",
+        "Citadines, SUV et véhicules premium\u00a0: trouvez la voiture qui correspond à votre trajet.",
+      cta: "Découvrir nos véhicules",
       barLocation: "Prise en charge",
       barDates: "Dates",
       chooseDates: "Choisir vos dates",
@@ -3020,11 +3020,11 @@ export const ar: Dictionary = {
       title2: "قُد براحة بال.",
     },
     cinema: {
-      title1: "الطريقُ",
-      title2: "يناديكم.",
+      title1: "أناقةُ الاختيار.",
+      title2: "متعةُ القيادة.",
       subtitle:
-        "من سيارات المدينة إلى سيارات الدفع الرباعي الفاخرة، اختاروا سيارتكم وانطلقوا براحة بال من الرباط وسلا.",
-      cta: "اكتشفوا الأسطول",
+        "سيارات المدينة، سيارات الدفع الرباعي والسيارات الفاخرة: اعثروا على السيارة التي تناسب رحلتكم.",
+      cta: "اكتشفوا سياراتنا",
       barLocation: "مكان الاستلام",
       barDates: "التواريخ",
       chooseDates: "اختاروا تواريخكم",

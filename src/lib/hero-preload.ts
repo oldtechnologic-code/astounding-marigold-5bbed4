@@ -1,7 +1,16 @@
-import {
-  HERO_DESKTOP_SRCSET,
-  HERO_MOBILE_SRCSET,
-} from "@/lib/hero-image";
+import { HERO_BASE } from "@/lib/hero-image";
+
+/**
+ * PRÉCHARGEMENT DU LCP DE L'ACCUEIL.
+ *
+ * Une seule ressource : la photographie fournie par le client,
+ * préchargée depuis la même URL que celle du document.
+ *
+ * Aucune police n'est préchargée : le hero utilise les familles uniques du
+ * site (`@fontsource`, `font-display: swap`). Précharger leurs anciennes
+ * copies dédiées plaçait 160 ko de doublons devant la photo, sans rien
+ * gagner à la première peinture.
+ */
 
 export interface PreloadSource {
   href: string;
@@ -9,33 +18,24 @@ export interface PreloadSource {
   as: "image" | "font";
   media?: string;
   crossOrigin?: boolean;
+  /** `high` réservé à l'image du LCP ; les polices passent en priorité auto. */
   priority?: "high";
+  /** Mêmes `imagesrcset` / `imagesizes` que le `<picture>` du document. */
   imageSrcSet?: string;
   imageSizes?: string;
 }
 
-/** Mutually exclusive responsive preloads mirror the picture's source sets. */
 export const HERO_IMAGE_PRELOADS: PreloadSource[] = [
   {
-    href: "/hero/cinema/genesis-gv70-mobile.jpg",
+    href: `${HERO_BASE}.jpg`,
     type: "image/jpeg",
     as: "image",
-    media: "(max-width: 767px)",
     priority: "high",
-    imageSrcSet: HERO_MOBILE_SRCSET,
-    imageSizes: "100vw",
-  },
-  {
-    href: "/hero/cinema/genesis-gv70-desktop-1600.jpg",
-    type: "image/jpeg",
-    as: "image",
-    media: "(min-width: 768px)",
-    priority: "high",
-    imageSrcSet: HERO_DESKTOP_SRCSET,
-    imageSizes: "100vw",
   },
 ];
 
-export function heroPreloads(_locale: "fr" | "ar" | "en"): PreloadSource[] {
+/** Seule l'image du hero est préchargée. */
+export function heroPreloads(locale: "fr" | "ar" | "en"): PreloadSource[] {
+  void locale;
   return HERO_IMAGE_PRELOADS;
 }
