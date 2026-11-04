@@ -1,0 +1,869 @@
+/* ============================================================
+   HERO D'ACCUEIL — CARROUSEL TROIS SLIDES (`hhc`)
+   ------------------------------------------------------------
+   Restauration de l'espace `hero-slider` d'avant suppression, réécrit
+   en espace de noms autonome pour ne rien devoir aux couches retirées
+   et ne rien changer au reste du site.
+
+   Décisions conservées :
+     · aucune photo floutée, aucun `backdrop-filter` — uniquement des
+       dégradés et des voiles ;
+     · le titre : clamp(34px, 9.6vw, 42px), interligne 1,04,
+       `text-wrap: balance`, 3 lignes au plus, descendu de 24 à 40 px,
+       voile de lisibilité dégradé derrière lui (mask-image identique) ;
+     · le bouton WhatsApp est entièrement statique : ni pulsation, ni
+       anneau, ni halo, ni ripple ;
+     · les images ne dépassent jamais `scale(1.04)` ;
+     · `prefers-reduced-motion` : aucun autoplay animé, aucun zoom, un
+       fondu rapide de 160 ms.
+   ============================================================ */
+
+.hhc {
+  --hhc-ink: #0b0a09;
+  --hhc-ivory: #f6f1e8;
+  --hhc-ivory-muted: rgb(246 241 232 / 78%);
+  --hhc-ivory-faint: rgb(246 241 232 / 62%);
+  --hhc-gold: #d8b78a;
+  --hhc-gold-soft: rgb(216 183 138 / 72%);
+  --hhc-red: var(--brand-fill, #d4202f);
+  --hhc-red-deep: #8f1620;
+  --hhc-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hhc-progress: 0;
+  --hhc-drag: 0px;
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  overflow: hidden;
+  min-block-size: clamp(34rem, 88svh, 48rem);
+  background-color: var(--hhc-ink);
+  color: var(--hhc-ivory);
+}
+
+/* ------------------------------------------------------------
+   1 · PHOTOGRAPHIES — fondu enchaîné, zoom plafonné à 1.04
+   ------------------------------------------------------------ */
+.hhc > .hero-sentinel {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 1px;
+  block-size: 1px;
+  pointer-events: none;
+}
+
+.hhc__media-stack {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hhc__media {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 900ms var(--hhc-ease);
+  will-change: opacity;
+}
+
+.hhc__media[data-active="true"] {
+  opacity: 1;
+}
+
+.hhc__media picture {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.hhc__img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: var(--hhc-pos, 50% 50%);
+  transform: scale(1);
+  transform-origin: 50% 55%;
+  /* Aucun filtre de flou : la photo reste nette. */
+  filter: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (min-width: 768px) {
+  .hhc__img {
+    object-position: var(--hhc-pos-wide, var(--hhc-pos, 50% 50%));
+  }
+}
+
+/* Zoom lent et plafonné — 1 → 1.04, jamais au-delà. */
+.hhc__media[data-active="true"][data-zoom="on"] .hhc__img {
+  animation: hhc-zoom 9000ms linear forwards;
+}
+
+@keyframes hhc-zoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.04);
+  }
+}
+
+/* ------------------------------------------------------------
+   2 · VOILES — haut (en-tête), bas (actions), sans flou
+   ------------------------------------------------------------ */
+.hhc__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  /* Deux dégradés seulement : assez denses sous le titre et sous les
+     actions pour tenir 4,5:1 sur les trois photos (ciel de coucher de
+     soleil, tarmac clair, sable), sans assombrir le centre où vit le
+     véhicule. */
+  background:
+    linear-gradient(
+      180deg,
+      rgb(8 6 5 / 88%) 0%,
+      rgb(8 6 5 / 66%) 16%,
+      rgb(8 6 5 / 34%) 34%,
+      rgb(8 6 5 / 0%) 56%
+    ),
+    linear-gradient(
+      0deg,
+      rgb(8 6 5 / 90%) 0%,
+      rgb(8 6 5 / 68%) 22%,
+      rgb(8 6 5 / 30%) 42%,
+      rgb(8 6 5 / 0%) 62%
+    );
+}
+
+/* ------------------------------------------------------------
+   3 · MISE EN PAGE
+   ------------------------------------------------------------ */
+.hhc__inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  inline-size: 100%;
+  max-inline-size: 78rem;
+  margin-inline: auto;
+  padding-block: calc(var(--header-h, 3.75rem) + 0.5rem) 1.25rem;
+  padding-inline: clamp(1.25rem, 5vw, 2.5rem);
+}
+
+/* Pile de slides : une seule cellule, un seul exemplaire visible. */
+.hhc__stack {
+  display: grid;
+  flex: 1 1 auto;
+  grid-template-areas: "slide";
+  align-items: stretch;
+  min-block-size: 0;
+}
+
+.hhc__slide {
+  display: flex;
+  flex-direction: column;
+  grid-area: slide;
+  justify-content: space-between;
+  gap: clamp(1rem, 4vw, 2rem);
+  min-block-size: 100%;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 900ms var(--hhc-ease),
+    visibility 0s linear 900ms;
+}
+
+.hhc__slide[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 900ms var(--hhc-ease),
+    visibility 0s linear 0s;
+}
+
+/* Le bloc de texte glisse de 12 px seulement pendant le fondu. */
+.hhc__slide .hhc__copy,
+.hhc__slide .hhc__lower {
+  transform: translate3d(var(--hhc-drag), 0, 0);
+  transition: transform 260ms var(--hhc-ease);
+}
+
+.hhc__slide[data-active="false"] .hhc__copy,
+.hhc__slide[data-active="false"] .hhc__lower {
+  transform: translate3d(0, 8px, 0);
+}
+
+/* --- Bloc titre + compteur ---------------------------------- */
+.hhc__copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block-start: clamp(0.75rem, 3vw, 1.5rem);
+  text-align: center;
+}
+
+/* Voile de lisibilité derrière le titre : même dégradé, même masque. */
+.hhc__copy::before {
+  position: absolute;
+  z-index: -1;
+  inset: -24px -18px -56px;
+  background: linear-gradient(
+    180deg,
+    rgb(8 6 5 / 0%) 0%,
+    rgb(8 6 5 / 34%) 50%,
+    rgb(8 6 5 / 0%) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 22%,
+    #000 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    #000 22%,
+    #000 78%,
+    transparent 100%
+  );
+  pointer-events: none;
+  content: "";
+}
+
+.hhc__chapter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  margin: 0;
+  color: var(--hhc-ivory-faint);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1;
+}
+
+.hhc__chapter-rule {
+  inline-size: 1.375rem;
+  block-size: 1px;
+  background-color: var(--hhc-gold-soft);
+}
+
+.hhc__chapter-num {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.28em;
+  /* Les chiffres restent dans le sens de lecture latin, même en arabe :
+     « 01 / 03 » ne doit jamais devenir « 03 / 01 ». */
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+  unicode-bidi: isolate;
+}
+
+.hhc__chapter-num strong {
+  color: var(--hhc-ivory);
+  font-weight: 700;
+}
+
+.hhc__chapter-sep {
+  color: var(--hhc-gold-soft);
+}
+
+.hhc__title {
+  margin: 0;
+  max-inline-size: min(94%, 24ch);
+  padding-block-start: clamp(24px, 6vw, 40px);
+  color: var(--hhc-ivory);
+  font-family: var(--font-fraunces), Georgia, Cambria, "Times New Roman", serif;
+  font-size: clamp(34px, 9.6vw, 42px);
+  font-weight: 600;
+  letter-spacing: 0.002em;
+  line-height: 1.04;
+  text-align: center;
+  text-wrap: balance;
+  text-transform: none;
+  text-shadow: 0 2px 18px rgb(8 6 5 / 55%);
+}
+
+/* Une phrase par ligne : la phrase 2 porte l'accent éditorial. */
+.hhc__line {
+  display: block;
+}
+
+.hhc__line + .hhc__line {
+  margin-block-start: 0.06em;
+}
+
+.hhc__accent {
+  color: var(--hhc-red);
+  font-style: italic;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--hhc-red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+  text-shadow: 0 2px 16px rgb(8 6 5 / 72%);
+}
+
+/* --- Bloc bas : lieu, pastilles, réservation, actions -------- */
+.hhc__lower {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  inline-size: 100%;
+  max-inline-size: 34rem;
+  margin-inline: auto;
+}
+
+.hhc__location {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  margin: 0;
+  max-inline-size: 100%;
+  color: var(--hhc-ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 0.78125rem; /* 12,5 px */
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.35;
+  text-align: center;
+  text-shadow: 0 1px 10px rgb(8 6 5 / 65%);
+}
+
+.hhc__location svg {
+  flex: none;
+  color: var(--hhc-gold);
+}
+
+.hhc__pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.hhc__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  min-block-size: 1.75rem;
+  padding-inline: 0.6875rem;
+  border: 1px solid rgb(246 241 232 / 20%);
+  border-radius: 999px;
+  background-color: rgb(8 6 5 / 46%);
+  color: var(--hhc-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12 px */
+  font-weight: 500;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.hhc__pill--plain svg {
+  flex: none;
+  color: var(--hhc-gold);
+}
+
+.hhc__pill-price {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hhc__pill-unit {
+  color: var(--hhc-ivory-faint);
+}
+
+/* --- Carte blanche de réservation (composant existant) ------- */
+.hhc .hbb-mobile {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  inline-size: 100%;
+  max-inline-size: 21rem;
+  block-size: 3.25rem;
+  padding-inline: 0.875rem 0.375rem;
+  padding-block: 0.25rem;
+  border: 1px solid rgb(255 255 255 / 92%);
+  border-radius: 999px;
+  background-color: #fff;
+  background-image: none;
+  color: hsl(var(--neutral-9, 210 8% 11%));
+  font-family: var(--font-sans);
+  text-align: start;
+  box-shadow:
+    0 0.75rem 1.875rem -0.5rem rgb(8 6 5 / 52%),
+    0 0.125rem 0.375rem rgb(8 6 5 / 18%);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 200ms var(--hhc-ease);
+}
+
+[dir="rtl"] .hhc .hbb-mobile {
+  direction: rtl;
+  font-family: var(--font-arabic, var(--font-sans));
+}
+
+.hhc .hbb-mobile:hover {
+  transform: translateY(-1px);
+}
+
+.hhc .hbb-mobile:active {
+  transform: translateY(0);
+}
+
+.hhc .hbb-mobile:focus-visible {
+  outline: 2px solid var(--hhc-ivory);
+  outline-offset: 3px;
+}
+
+.hhc .hbb-mobile__pin {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  color: var(--brand-text-on-light, #b91b28);
+}
+
+.hhc .hbb-mobile__texts {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.0625rem;
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.hhc .hbb-mobile__location {
+  display: block;
+  overflow: hidden;
+  color: hsl(var(--neutral-9, 210 8% 11%));
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hhc .hbb-mobile__dates {
+  display: block;
+  overflow: hidden;
+  color: hsl(var(--neutral-39, 210 4% 39%));
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hhc .hbb-mobile__dates[data-filled="true"] {
+  color: var(--brand-text-on-light, #b91b28);
+  font-weight: 600;
+}
+
+/* Le rond rouge à flèche — la seule couleur d'action de la carte. */
+.hhc .hbb-mobile__cta-disc {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border-radius: 999px;
+  background-color: var(--hhc-red);
+  color: #fff;
+  box-shadow: 0 0.25rem 0.625rem -0.125rem rgb(143 22 32 / 45%);
+}
+
+.hhc .hbb-mobile__cta-disc svg {
+  inline-size: 1.0625rem;
+  block-size: 1.0625rem;
+}
+
+[dir="rtl"] .hhc .hbb-mobile__cta-disc {
+  transform: scaleX(-1);
+}
+
+/* --- WhatsApp (statique) + « Voir la flotte → » -------------- */
+.hhc__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-block-start: 0.125rem;
+}
+
+/* AUCUNE animation : ni pulsation, ni anneau, ni halo, ni ripple. */
+.hhc__whatsapp {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid rgb(246 241 232 / 26%);
+  border-radius: 999px;
+  background-color: rgb(8 6 5 / 62%);
+  color: rgb(246 241 232 / 92%);
+  box-shadow: 0 4px 14px -4px rgb(8 6 5 / 55%);
+  transition:
+    background-color 200ms var(--hhc-ease),
+    border-color 200ms var(--hhc-ease),
+    color 200ms var(--hhc-ease);
+}
+
+.hhc__whatsapp::before,
+.hhc__whatsapp::after {
+  content: none;
+}
+
+.hhc__whatsapp-glyph {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+
+@media (hover: hover) {
+  .hhc__whatsapp:hover {
+    border-color: rgb(246 241 232 / 52%);
+    background-color: rgb(8 6 5 / 78%);
+    color: #fff;
+  }
+}
+
+.hhc__whatsapp:focus-visible {
+  outline: 2px solid var(--hhc-ivory);
+  outline-offset: 3px;
+}
+
+.hhc__fleet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-block-size: 2.75rem;
+  padding-inline: 0.25rem;
+  color: rgb(246 241 232 / 90%);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  text-decoration: underline;
+  text-decoration-color: var(--hhc-gold-soft);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.34em;
+  transition:
+    color 200ms var(--hhc-ease),
+    text-decoration-color 200ms var(--hhc-ease);
+}
+
+@media (hover: hover) {
+  .hhc__fleet:hover {
+    color: #fff;
+    text-decoration-color: var(--hhc-gold);
+  }
+
+  .hhc__fleet:hover .hhc__fleet-arrow {
+    transform: translateX(3px);
+  }
+}
+
+[dir="rtl"] .hhc__fleet:hover .hhc__fleet-arrow {
+  transform: translateX(-3px);
+}
+
+.hhc__fleet-arrow {
+  flex: none;
+  transition: transform 200ms var(--hhc-ease);
+}
+
+.hhc__fleet:focus-visible {
+  outline: 2px solid var(--hhc-ivory);
+  outline-offset: 3px;
+  border-radius: 0.25rem;
+}
+
+/* ------------------------------------------------------------
+   4 · PIED DU HERO — points de progression + « Découvrir »
+   ------------------------------------------------------------ */
+.hhc__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: 100%;
+}
+
+.hhc__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+/* Zone tactile confortable (44 × 24 px) autour d'un point de 6 px. */
+.hhc__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  margin-block: -0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 180ms var(--hhc-ease);
+}
+
+.hhc__dot:active {
+  transform: scale(0.94);
+}
+
+.hhc__dot:focus-visible {
+  outline: 2px solid var(--hhc-ivory);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+.hhc__dot-track {
+  display: block;
+  overflow: hidden;
+  inline-size: 0.375rem;
+  block-size: 0.375rem;
+  border-radius: 999px;
+  background-color: rgb(246 241 232 / 46%);
+  box-shadow: 0 1px 4px rgb(8 6 5 / 55%);
+  transition:
+    inline-size 300ms var(--hhc-ease),
+    background-color 220ms var(--hhc-ease);
+}
+
+.hhc__dot[data-active="true"] .hhc__dot-track {
+  inline-size: 1.75rem;
+  background-color: rgb(246 241 232 / 26%);
+}
+
+.hhc__dot-fill {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border-radius: 999px;
+  background-color: var(--hhc-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Le remplissage suit la variable posée par la boucle rAF (0 → 1). */
+.hhc__dot[data-active="true"] .hhc__dot-fill {
+  transform: scaleX(var(--hhc-progress, 0));
+}
+
+[dir="rtl"] .hhc__dot-fill {
+  transform-origin: right center;
+}
+
+@media (hover: hover) {
+  .hhc__dot[data-active="false"]:hover .hhc__dot-track {
+    inline-size: 0.875rem;
+    background-color: rgb(246 241 232 / 85%);
+  }
+}
+
+/* --- « Découvrir » ------------------------------------------ */
+.hhc__cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-block-size: 2rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hhc-ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem; /* 11 px */
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms var(--hhc-ease), opacity 300ms var(--hhc-ease);
+}
+
+.hhc__cue-circle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.625rem;
+  block-size: 1.625rem;
+  border: 1px solid rgb(246 241 232 / 30%);
+  border-radius: 999px;
+}
+
+.hhc__cue:hover {
+  color: #fff;
+}
+
+.hhc__cue:focus-visible {
+  outline: 2px solid var(--hhc-ivory);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/* L'indicateur s'efface dès le premier défilement. */
+.hhc[data-scrolled="true"] .hhc__cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------
+   5 · ÉCRANS (≥ 768 px puis ≥ 1024 px)
+   ------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .hhc {
+    min-block-size: clamp(36rem, 82svh, 54rem);
+  }
+
+  .hhc__inner {
+    padding-block: calc(var(--header-h, 4rem) + 2rem) 2rem;
+  }
+
+  .hhc__title {
+    max-inline-size: min(88%, 26ch);
+    font-size: clamp(42px, 6vw, 62px);
+    line-height: 1.02;
+  }
+
+  .hhc__lower {
+    max-inline-size: 40rem;
+  }
+
+  .hhc .hbb-mobile {
+    max-inline-size: 22.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hhc {
+    min-block-size: clamp(38rem, 88svh, 58rem);
+  }
+
+  .hhc__inner {
+    padding-block: calc(var(--header-h, 4rem) + 3rem) 2.5rem;
+  }
+
+  .hhc__title {
+    font-size: clamp(46px, 3.6vw, 64px);
+  }
+
+  .hhc__copy {
+    margin-block-start: 0;
+  }
+
+  .hhc__lower {
+    gap: 0.875rem;
+  }
+
+  .hhc__pills {
+    gap: 0.625rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   6 · ÉCRANS COURTS (≤ 700 px de haut) — tout tient au premier écran
+   ------------------------------------------------------------ */
+@media (max-height: 720px) {
+  .hhc {
+    min-block-size: 100svh;
+  }
+
+  .hhc__inner {
+    gap: 0.875rem;
+    padding-block: calc(var(--header-h, 3.75rem) + 0.25rem) 0.875rem;
+  }
+
+  .hhc__title {
+    padding-block-start: 20px;
+    font-size: clamp(32px, 8.8vw, 38px);
+  }
+
+  .hhc__copy {
+    gap: 0.5rem;
+    margin-block-start: 0.25rem;
+  }
+
+  .hhc__lower {
+    gap: 0.5rem;
+  }
+
+  .hhc .hbb-mobile {
+    block-size: 3rem;
+  }
+}
+
+/* ------------------------------------------------------------
+   7 · MOUVEMENT RÉDUIT — pas d'autoplay animé, fondu rapide
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .hhc__media {
+    transition: opacity 160ms linear;
+  }
+
+  .hhc__slide {
+    transition:
+      opacity 160ms linear,
+      visibility 0s linear 160ms;
+  }
+
+  .hhc__slide[data-active="true"] {
+    transition:
+      opacity 160ms linear,
+      visibility 0s linear 0s;
+  }
+
+  .hhc__media[data-active="true"][data-zoom="on"] .hhc__img {
+    animation: none;
+    transform: scale(1);
+  }
+
+  .hhc__slide[data-active="false"] .hhc__copy,
+  .hhc__slide[data-active="false"] .hhc__lower {
+    transform: none;
+  }
+
+  .hhc__dot-track,
+  .hhc__dot,
+  .hhc__fleet-arrow,
+  .hhc__whatsapp,
+  .hhc .hbb-mobile {
+    transition: none;
+  }
+
+  .hhc__dot-fill {
+    transform: scaleX(0);
+  }
+}

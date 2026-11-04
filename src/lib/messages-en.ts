@@ -204,7 +204,7 @@ export const en: Dictionary = {
       noCard: "No credit card", whatsappLabel: "Write on WhatsApp",
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
-    slide1Alt: "Red Genesis GV70 in front of contemporary architecture in Rabat",
+    slide1Alt: "Grey SUV along Rabat's corniche at sunset",
     slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
     reviews: {
       label: "Customer reviews",
@@ -248,8 +248,8 @@ export const en: Dictionary = {
       barAria: "Open the booking",
     },
     scrollCue: {
-      label: "Scroll",
-      ariaLabel: "Scroll to the next section",
+      label: "Discover",
+      ariaLabel: "Discover — scroll to next section",
     },
     slides: [
       {
