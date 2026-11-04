@@ -262,19 +262,19 @@ html[data-hero-font="modern"] {
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse 88% 76% at 50% 52%,
-      transparent 54%,
-      hsl(var(--hero-bg) / 0.46) 100%
+      ellipse 90% 78% at 50% 52%,
+      transparent 56%,
+      hsl(var(--hero-bg) / 0.38) 100%
     ),
     linear-gradient(
       180deg,
       hsl(var(--hero-bg)) 0%,
-      hsl(var(--hero-bg) / 0.68) 17%,
-      hsl(var(--hero-bg) / 0.14) 31%,
-      hsl(var(--hero-bg) / 0.04) 44%,
-      hsl(var(--hero-bg) / 0.05) 62%,
-      hsl(var(--hero-bg) / 0.76) 80%,
-      hsl(var(--hero-bg) / 0.95) 91%,
+      hsl(var(--hero-bg) / 0.74) 16%,
+      hsl(var(--hero-bg) / 0.22) 33%,
+      hsl(var(--hero-bg) / 0.08) 46%,
+      hsl(var(--hero-bg) / 0.12) 64%,
+      hsl(var(--hero-bg) / 0.72) 82%,
+      hsl(var(--hero-bg) / 0.92) 92%,
       hsl(var(--hero-bg)) 100%
     );
 }
@@ -284,7 +284,7 @@ html[data-hero-font="modern"] {
     radial-gradient(
       ellipse 94% 80% at 50% 48%,
       transparent 56%,
-      hsl(var(--hero-bg) / 0.42) 100%
+      hsl(var(--hero-bg) / 0.38) 100%
     ),
     linear-gradient(
       180deg,
@@ -358,66 +358,14 @@ html[data-hero-font="modern"] {
   text-align: center;
 }
 
-/* MOBILE : le bloc titre (repère « 01 / 03 » + titre) descend vers le
-   centre — il était collé sous l'en-tête (21 à 31 px). Valeur responsive
-   (≈ 50 à 70 px, soit +44 à +59 px de décalage) et IDENTIQUE pour les
-   trois slides : la marge ne dépend que de la hauteur d'écran, jamais du
-   contenu de la slide, donc le titre ne saute pas d'une slide à l'autre.
-   Le décalage est absorbé par la zone voiture (`.hero-slide__car-zone`,
-   `flex: 1 1 auto`) : le bas du hero (points, ligne Rabat-Salé, pastilles,
-   CTA) ne bouge pas. */
-@media (max-width: 767px) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
-  }
-}
-
-/* Signature éditoriale de chapitre (« 01 / 03 ») — discrète et horlogère. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5625rem;
-  margin-block-end: 0.5rem;
+  margin-block-end: 0.75rem;
   direction: ltr;
   user-select: none;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-rule {
-  display: block;
-  inline-size: 1.375rem;
-  block-size: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    hsl(var(--brand-text-on-dark-ch) / 0.5) 100%
-  );
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-rule:last-child {
-  background: linear-gradient(
-    90deg,
-    hsl(var(--brand-text-on-dark-ch) / 0.5) 0%,
-    transparent 100%
-  );
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-num {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.25rem;
-  font-family: var(--hero-font-body-latin);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: 0.2em;
-  font-variant-numeric: tabular-nums;
-  color: hsl(var(--neutral-100) / 0.46);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-num strong {
-  font-weight: 600;
-  color: var(--brand-text-on-dark);
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
@@ -428,6 +376,63 @@ html[data-hero-font="modern"] {
   inline-size: 100%;
   gap: clamp(0.4375rem, 1.05svh, 0.6875rem);
   text-align: center;
+}
+
+/* Hero premium : respiration, contraste et présence visuelle plus forte. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  text-shadow:
+    0 2px 18px hsl(var(--neutral-0) / 0.5),
+    0 12px 36px hsl(var(--neutral-0) / 0.18);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slider__sub {
+  letter-spacing: 0.01em;
+  color: hsl(var(--neutral-100) / 0.9);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--m3-pill-ink) / 0.9),
+    hsl(var(--m3-pill-ink) / 0.76)
+  );
+  border-color: hsl(var(--brand-text-on-dark-ch) / 0.62);
+  box-shadow:
+    0 8px 22px -10px hsl(var(--neutral-0) / 0.6),
+    inset 0 1px 0 hsl(var(--neutral-100) / 0.12);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary {
+  background: linear-gradient(
+    180deg,
+    hsl(var(--m3-pill-ink) / 0.82),
+    hsl(var(--m3-pill-ink) / 0.65)
+  );
+  border-color: hsl(var(--neutral-100) / 0.18);
+  box-shadow: inset 0 1px 0 hsl(var(--neutral-100) / 0.08);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
+  box-shadow:
+    0 14px 26px -12px hsl(var(--neutral-0) / 0.72),
+    0 0 0 1px hsl(var(--neutral-100) / 0.12);
+  background-image: linear-gradient(
+    180deg,
+    hsl(var(--brand-fill) / 1),
+    hsl(var(--brand-fill-hover) / 1)
+  );
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 18px 30px -12px hsl(var(--neutral-0) / 0.8),
+    0 0 0 1px hsl(var(--neutral-100) / 0.14);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
+  gap: 0.9rem;
 }
 
 /* ============================================================
@@ -998,212 +1003,45 @@ html[data-hero-font="modern"] {
   }
 
   .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content {
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content {
     align-items: center;
     text-align: center;
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="center"] .hero-slide__content > * {
-    max-inline-size: min(100%, 52rem);
-    margin-inline: auto;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content > * {
-    max-inline-size: min(100%, 46vw);
-    margin-inline: 0 auto;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__upper,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__lower {
-    align-items: flex-start;
-    text-align: left;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__title,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location,
-  [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location {
-    text-align: left;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__lower > .hero-pills {
-    justify-content: flex-start;
-    margin-inline: 0;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__location,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__pills,
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__secondary-actions {
-    justify-content: flex-start;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__actions {
-    align-items: flex-start;
+  .hero-slider .hero-slide.hero-slide--progressive[data-desktop-align="left"] .hero-slide__content {
+    justify-content: center;
   }
 }
 
-/* ============================================================
-   PETITS ÉCRANS (360×640 et 320×568) — RÉDUCTION ORDONNÉE
-   ------------------------------------------------------------
-   1. Zone voiture ramenée jusqu'à son plancher (`5.5rem` à `6rem`).
-   2. Espacements resserrés et signature de chapitre masquée sous `39.5rem`
-      de hauteur pour préserver toute l'ouverture sur le véhicule.
-   3. Échelle du titre réduite de 8 % maximum sur les écrans les plus courts.
-   ============================================================ */
+/* ========== PÉRIMÈTRE VISUEL PREMIUM ========== */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+  gap: 0.15rem;
+}
+
+@media (min-width: 768px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
+    margin-block-start: clamp(0.25rem, 1.2vh, 0.75rem);
+  }
+}
+
 @media (max-width: 767px) {
-  .hero-slider + .reservation-section {
-    --overlap: 0px;
-    padding-block-start: 1rem;
-  }
-}
-
-@media (max-width: 1023px) and (max-height: 43.75rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: calc(3.875rem + env(safe-area-inset-bottom, 0px));
-  }
-}
-
-@media (min-width: 1024px) and (max-height: 43.75rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 4rem;
-  }
-
-  .hero-slider:has(+ .hbb-section) .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: 7.375rem;
-  }
-}
-
-@media (max-width: 767px) and (max-height: 43rem) {
-  .hero-slider .hero-slide__car-zone {
-    min-block-size: 5.5rem;
-  }
-}
-
-@media (max-width: 767px) and (max-height: 41rem) {
-  .hero-slider {
-    --hero-action-h: 3.125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-block-end: calc(3.875rem + env(safe-area-inset-bottom, 0px));
-  }
-
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: clamp(3rem, 7.5svh, 3.5rem);
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
-    margin-block-end: 0.25rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
-    gap: 0.4375rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
-    margin-block-end: -0.1875rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    gap: 0.375rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-    block-size: var(--hero-action-h);
-    min-block-size: var(--hero-action-h);
-    max-block-size: var(--hero-action-h);
+    margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
   }
 }
 
-@media (max-width: 767px) and (max-height: 39.5rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
-    display: none;
-  }
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
+  margin-block-start: 0.15rem;
 }
 
-@media (max-width: 21.5rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-inline: 0.875rem;
-  }
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location {
+  margin-block-start: 0.15rem;
 }
 
-@media (max-width: 767px) and (max-height: 37.5rem) {
-  :root {
-    --hero-compact-title-scale: 0.92;
-  }
-
-  .hero-slider {
-    --hero-action-h: 3rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    padding-inline: 0.875rem;
-    padding-block-end: calc(3.625rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: clamp(2.5rem, 8svh, 3.125rem);
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
-    gap: 0.3125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower > .hero-pills {
-    margin-block-end: -0.125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills {
-    gap: 0.25rem 0.375rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
-    gap: 0.3125rem;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-    block-size: var(--hero-action-h);
-    min-block-size: var(--hero-action-h);
-    max-block-size: var(--hero-action-h);
-  }
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills {
+  margin-block-start: 0.1rem;
 }
 
-/* Écrans minuscules (≤ 512 px de haut) : la zone voiture est déjà à son
-   minimum, le titre reste à sa place compacte — le décalage pousserait le
-   bas du hero. */
-@media (max-width: 767px) and (max-height: 32rem) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
-    margin-block-start: 0.3125rem;
-  }
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
+  margin-block-start: 0.25rem;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-    transition: opacity 280ms ease !important;
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__img,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__location,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pills,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary svg,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link,
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-  }
-}
-
-

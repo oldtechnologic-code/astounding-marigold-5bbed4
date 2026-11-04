@@ -4,14 +4,14 @@
    Source unique des jetons de boutons du site. Chaque jeton pointe
    vers la source unique de marque (globals.css) — aucune valeur littérale :
 
-     --brand-fill         → remplissage primaire rouge de marque
-     --brand-fill-hover   → survol primaire
-     --brand-fill-active  → état actif primaire
-     --brand-on-fill      → texte et icônes blancs sur rouge (4,99:1 → 8,03:1)
-     --btn-dark-bg        → --neutral-4       fond secondaire sur blanc (19,80:1)
-     --btn-dark-text      → --neutral-100     texte secondaire (blanc / noir)
-     --btn-disabled-bg    → --neutral-90      fond désactivé
-     --btn-disabled-text  → --neutral-54      texte désactivé
+      --brand-fill         → remplissage primaire rouge de marque
+      --brand-fill-hover   → survol primaire
+      --brand-fill-active  → état actif primaire
+      --brand-on-fill      → texte et icônes blancs sur rouge (4,99:1 → 8,03:1)
+      --btn-dark-bg        → --neutral-4       fond secondaire sur blanc (19,80:1)
+      --btn-dark-text      → --neutral-100     texte secondaire (blanc / noir)
+      --btn-disabled-bg    → --neutral-90      fond désactivé
+      --btn-disabled-text  → --neutral-54      texte désactivé
    ============================================================ */
 
 :root {
@@ -22,15 +22,15 @@
   --btn-disabled-text: hsl(var(--neutral-54));
 
   /* --- Mesures partagées — une seule géométrie --- */
-  --btn-h: 48px;
+  --btn-h: 52px;
   --btn-h-card: 48px;
-  --btn-px: 28px;
+  --btn-px: 30px;
   --btn-px-card: 20px;
   --btn-radius: var(--radius-pill);
   --btn-border: 1px;
   --btn-font-size: var(--fs-16);
   --btn-font-size-card: var(--fs-16);
-  --btn-weight: 500;
+  --btn-weight: 600;
   --btn-gap: 8px;
 }
 
@@ -61,7 +61,7 @@
   font-size: var(--btn-font-size);
   font-weight: var(--btn-weight);
   line-height: 1;
-  letter-spacing: 0;
+  letter-spacing: 0.01em;
   text-align: center;
   text-decoration: none;
   white-space: nowrap;
@@ -72,7 +72,9 @@
     background-color 0.2s ease,
     background-image 0.2s ease,
     border-color 0.2s ease,
-    color 0.2s ease;
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
 }
 
 /* ------------------------------------------------------------------
@@ -88,8 +90,10 @@
   background-image: none;
   border-color: transparent;
   color: var(--brand-on-fill);
-  font-weight: 600;
-  box-shadow: none;
+  font-weight: 700;
+  box-shadow:
+    0 18px 32px -18px hsl(var(--brand-fill-ch) / 0.8),
+    0 8px 20px -12px hsl(var(--neutral-0) / 0.7);
 }
 
 /* ------------------------------------------------------------------
@@ -117,8 +121,10 @@
     background-image: none;
     border-color: transparent;
     color: var(--brand-on-fill);
-    box-shadow: none;
-    transform: none;
+    box-shadow:
+      0 20px 36px -18px hsl(var(--brand-fill-ch) / 0.82),
+      0 10px 24px -14px hsl(var(--neutral-0) / 0.8);
+    transform: translateY(-1px);
   }
 
   .btn-secondary:hover,
@@ -129,7 +135,7 @@
     border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
     border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8));
     color: var(--btn-dark-text);
-    transform: none;
+    transform: translateY(-1px);
   }
 }
 
@@ -144,7 +150,7 @@
   border-color: transparent;
   color: var(--brand-on-fill);
   box-shadow: none;
-  transform: none;
+  transform: translateY(0);
 }
 
 .btn-secondary:active,
@@ -153,7 +159,7 @@
   background-color: var(--btn-dark-bg);
   border-color: var(--btn-dark-bg);
   color: var(--btn-dark-text);
-  transform: none;
+  transform: translateY(0);
 }
 
 /* ------------------------------------------------------------------
@@ -175,7 +181,7 @@
     background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
     border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
     color: var(--btn-dark-text);
-    transform: none;
+    transform: translateY(-1px);
   }
 }
 
@@ -184,7 +190,7 @@
   background-color: color-mix(in srgb, var(--btn-dark-text) 8%, transparent);
   border-color: color-mix(in srgb, var(--btn-dark-text) 24%, transparent);
   color: var(--btn-dark-text);
-  transform: none;
+  transform: translateY(0);
 }
 
 /* ------------------------------------------------------------------
@@ -210,7 +216,7 @@
 
 .btn-primary--on-dark:focus-visible,
 .btn-secondary--on-dark:focus-visible,
-:where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) :is(.btn-primary, .btn-secondary, .btn-pro, .btn-main, .btn-satin, .btn-ink, .btn-luxe):focus-visible {
+:where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band) :is(.btn-primary, .btn-secondary, .btn-pro, .btn-main, .btn-satin, .btn-ink, .btn-luxe, .btn-outline, .btn-ghost) {
   outline: 2px solid var(--brand-ring);
   outline-offset: 2px;
   box-shadow: none;
@@ -350,8 +356,10 @@
   background-image: none !important;
   border-color: transparent !important;
   color: var(--brand-on-fill) !important;
-  font-weight: 600 !important;
-  box-shadow: none !important;
+  font-weight: 700 !important;
+  box-shadow:
+    0 18px 32px -18px hsl(var(--brand-fill-ch) / 0.8),
+    0 8px 18px -12px hsl(var(--neutral-0) / 0.7) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -362,6 +370,7 @@
     border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text)) !important;
     border-color: hsl(from var(--btn-dark-bg) h s calc(l + 8)) !important;
     color: var(--btn-dark-text) !important;
+    transform: translateY(-1px);
   }
 
   .vcard__cta.btn-primary:hover,
@@ -370,7 +379,10 @@
     background-image: none !important;
     border-color: transparent !important;
     color: var(--brand-on-fill) !important;
-    box-shadow: none !important;
+    box-shadow:
+      0 20px 36px -18px hsl(var(--brand-fill-ch) / 0.82),
+      0 10px 24px -14px hsl(var(--neutral-0) / 0.8) !important;
+    transform: translateY(-1px);
   }
 }
 
