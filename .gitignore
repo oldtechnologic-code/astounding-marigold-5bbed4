@@ -34,11 +34,6 @@ yarn-error.log*
 # TypeScript incremental build
 *.tsbuildinfo
 
-# Test artifacts
-coverage/
-playwright-report/
-test-results/
-
 # Preuves visuelles locales (regenerables : python3 scripts/hero-proof.py)
 design-proofs/
 
