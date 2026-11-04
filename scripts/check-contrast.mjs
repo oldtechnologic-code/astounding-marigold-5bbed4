@@ -16,40 +16,40 @@
 
 const TOKENS = {
   // Marque — système de tokens unique (globals.css `:root`)
-  "brand-fill": "#D92332",
-  "brand-fill-hover": "#BB1E2B",
-  "brand-fill-active": "#9A1923",
+  "brand-fill": "#D7262E",
+  "brand-fill-hover": "#B81E26",
+  "brand-fill-active": "#9E1920",
   "brand-on-fill": "#FFFFFF",
-  "brand-text-on-dark": "#B7A17D",
-  "brand-text-on-light": "#B01C28",
-  "brand-deep": "#9A1923",
-  "brand-soft": "rgba(217,35,50,.14)",
-  "brand-ring-light": "#D92332",
-  "brand-ring-dark": "#B7A17D",
+  "brand-text-on-dark": "#FF5C57",
+  "brand-text-on-light": "#C21F2A",
+  "brand-deep": "#9E1920",
+  "brand-soft": "rgba(215,38,46,.14)",
+  "brand-ring-light": "#D7262E",
+  "brand-ring-dark": "#FF5C57",
 
   // Alias sémantiques alignés sur globals.css
-  red: "#D92332",
-  "red-deep": "#B01C28",
-  "red-lift": "#B7A17D",
-  "red-photo": "#D92332",
-  "red-true": "#D92332",
-  "red-soft": "rgba(217,35,50,.14)",
-  brand: "#D92332",
-  "brand-night": "#B7A17D",
-  "brand-red": "#D92332",
-  "brand-red-soft": "rgba(217,35,50,.14)",
-  "brand-red-strong": "#B01C28",
+  red: "#D7262E",
+  "red-deep": "#C21F2A",
+  "red-lift": "#FF5C57",
+  "red-photo": "#D7262E",
+  "red-true": "#D7262E",
+  "red-soft": "rgba(215,38,46,.14)",
+  brand: "#D7262E",
+  "brand-night": "#FF5C57",
+  "brand-red": "#D7262E",
+  "brand-red-soft": "rgba(215,38,46,.14)",
+  "brand-red-strong": "#C21F2A",
 
-  "white-60": "#9d9d9d", // blanc 60 % composé sur encre (#17191B)
+  "white-60": "#9d9d9d", // blanc 60 % composé sur encre (#0A0A0A)
   // Pastille « Disponible dès aujourd'hui » : vert hsl(142 70% 28%) sur
   // hsl(142 60% 40% / 0.12) composé sur la carte blanche (#FFFFFF).
   "vdm-ok-text": "#15793a",
   "vdm-ok-bg": "rgba(41,163,86,.12)",
-  // Badge d'avis du héros : --surface-dark (charcoal) composé à 77.25 %
-  // sur le pixel le plus clair possible de la photo (blanc pur) — pire cas.
-  "review-badge-worst": "#515456",
-  "review-muted": "rgba(255,255,255,.78)",
-  "review-scale": "rgba(255,255,255,.72)",
+  // Badge d'avis du héros : --surface-graphite composé à 71 % sur le pixel
+  // le plus clair possible de la photo (blanc pur) — pire cas mesuré.
+  "review-badge-worst": "#565659",
+  "review-muted": "#dadada",
+  "review-scale": "#d0d0d1",
   "dark-chip": "#1d1d1d",
   // Slide 1 Hero SUV rouge — voile haut sombre teinté par la carrosserie
   "hero-red-suv-scrim": "#1C080A",
@@ -72,24 +72,24 @@ const TOKENS = {
   stage: "#efefef", // fond showroom + widget de réservation (booking-onboarding.css)
 
   // Fonds d'encre — en-tête et bannière uniquement
-  ink: "#17191B",
+  ink: "#0A0A0A",
   "ink-hover": "#262626", // survol des boutons d'encre (globals.css)
   "white-hover": "#ececec", // survol de la variante blanche (hero, barre du bas)
-  graphite: "#17191B",
-  charcoal: "#1E2124",
+  graphite: "#101014",
+  charcoal: "#1a1a1f",
 
   // Texte — tokens centralisés des titres & sous-titres (globals.css `:root`) :
-  "title-on-light": "#17191B",
-  "text-muted-on-light": "rgba(23,25,27,.62)",
+  "title-on-light": "#0A0A0A",
+  "text-muted-on-light": "rgba(10,10,10,.62)",
   "title-on-dark": "#fff",
   "text-muted-on-dark": "rgba(255,255,255,.70)",
-  "text-strong": "#17191B",
+  "text-strong": "#0A0A0A",
   "text-body": "#404040",
   "text-strong-on-dark": "#fff",
   "text-body-on-dark": "#e5e5e5",
   foreground: "#171717",
-  "foreground-soft": "rgba(23,25,27,.62)",
-  "foreground-faint": "rgba(23,25,27,.62)",
+  "foreground-soft": "rgba(10,10,10,.62)",
+  "foreground-faint": "rgba(10,10,10,.62)",
   ivory: "#fafafa",
   "on-night-soft": "rgba(255,255,255,.70)",
   "on-night-faint": "rgba(255,255,255,.70)",
@@ -117,39 +117,39 @@ const TOKENS = {
   "step-idle-edge": "#cccccc",
 
   // Système de boutons unifié (buttons.css `:root`)
-  "btn-dark-bg": "#17191B",
-  "btn-dark-bg-hover": "#292C2F",
+  "btn-dark-bg": "#0A0A0A",
+  "btn-dark-bg-hover": "#1E1E1E",
   "btn-dark-text": "#ffffff",
   "step-duration-ink": "#505050",
   "chip-bg": "#F0F0F0",
   "chip-ink": "#4F4F4F",
-  "chip-active-bg": "#17191B",
+  "chip-active-bg": "#0A0A0A",
   "chip-active-ink": "#ffffff",
 };
 
 /** paires [texte, fond, seuil, usage] */
 const PAIRS = [
   // Jetons de marque --brand-* (theme-red)
-  ["brand-on-fill", "brand-fill", 4.5, "CTA primaire : texte/icône blanc (#FFFFFF) sur --brand-fill (#D92332)"],
-  ["brand-on-fill", "brand-fill-hover", 4.5, "CTA primaire survol : blanc (#FFFFFF) sur --brand-fill-hover (#BB1E2B)"],
-  ["brand-on-fill", "brand-fill-active", 4.5, "CTA primaire actif : blanc (#FFFFFF) sur --brand-fill-active (#9A1923)"],
-  ["brand-fill", "background", 3, "composant UI --brand-fill (#D92332) sur carte blanche (#FFFFFF)"],
-  ["brand-fill", "surface-muted", 3, "composant UI --brand-fill (#D92332) sur surface claire (#F5F5F5)"],
-  ["brand-fill", "ink", 3, "pilule / barre de progression --brand-fill (#D92332) sur encre (#17191B)"],
-  ["brand-fill", "charcoal", 3, "pilule / puce --brand-fill (#D92332) sur carte sombre (#1A1A1F)"],
-  ["brand-text-on-dark", "ink", 4.5, "texte/icône --brand-text-on-dark (#B7A17D) sur encre (#17191B)"],
-  ["brand-text-on-dark", "graphite", 4.5, "texte/icône --brand-text-on-dark (#B7A17D) sur graphite (#17191B)"],
-  ["brand-text-on-dark", "charcoal", 4.5, "texte/icône --brand-text-on-dark (#B7A17D) sur carte sombre (#1A1A1F)"],
-  ["brand-text-on-dark", "hero-pill-dark", 4.5, "prix « 300 » Hero (#B7A17D) sur pastille sombre (#0A0A0C)"],
-  ["brand-text-on-dark", "hero-red-suv-scrim", 4.5, "mot accentué Hero Slide 1 SUV rouge (#B7A17D) sur voile sombre (#1C080A)"],
-  ["brand-text-on-dark", "email-dark-bg", 4.5, "texte rouge email transactionnel (#B7A17D) sur fond sombre (#0D0D11)"],
-  ["brand-text-on-light", "background", 4.5, "liens / icônes / chiffres --brand-text-on-light (#B01C28) sur blanc (#FFFFFF)"],
-  ["brand-text-on-light", "surface-muted", 4.5, "petit texte --brand-text-on-light (#B01C28) sur gris clair (#F5F5F5)"],
-  ["brand-text-on-light", "surface-warm-neutral", 4.5, "texte --brand-text-on-light (#B01C28) sur warm neutre"],
-  ["brand-text-on-light", "surface-warm-cream", 4.5, "texte --brand-text-on-light (#B01C28) sur warm crème"],
-  ["brand-text-on-light", "brand-soft", 4.5, "texte --brand-text-on-light (#B01C28) sur fond teinté --brand-soft"],
-  ["brand-deep", "background", 4.5, "texte appuyé --brand-deep (#9A1923) sur blanc (#FFFFFF)"],
-  ["brand-deep", "brand-soft", 4.5, "badge accent : --brand-deep (#9A1923) sur --brand-soft"],
+  ["brand-on-fill", "brand-fill", 4.5, "CTA primaire : texte/icône blanc (#FFFFFF) sur --brand-fill (#D7262E)"],
+  ["brand-on-fill", "brand-fill-hover", 4.5, "CTA primaire survol : blanc (#FFFFFF) sur --brand-fill-hover (#B81E26)"],
+  ["brand-on-fill", "brand-fill-active", 4.5, "CTA primaire actif : blanc (#FFFFFF) sur --brand-fill-active (#9E1920)"],
+  ["brand-fill", "background", 3, "composant UI --brand-fill (#D7262E) sur carte blanche (#FFFFFF)"],
+  ["brand-fill", "surface-muted", 3, "composant UI --brand-fill (#D7262E) sur surface claire (#F5F5F5)"],
+  ["brand-fill", "ink", 3, "pilule / barre de progression --brand-fill (#D7262E) sur encre (#0A0A0A)"],
+  ["brand-fill", "charcoal", 3, "pilule / puce --brand-fill (#D7262E) sur carte sombre (#1A1A1F)"],
+  ["brand-text-on-dark", "ink", 4.5, "texte/icône --brand-text-on-dark (#FF5C57) sur encre (#0A0A0A)"],
+  ["brand-text-on-dark", "graphite", 4.5, "texte/icône --brand-text-on-dark (#FF5C57) sur graphite (#101014)"],
+  ["brand-text-on-dark", "charcoal", 4.5, "texte/icône --brand-text-on-dark (#FF5C57) sur carte sombre (#1A1A1F)"],
+  ["brand-text-on-dark", "hero-pill-dark", 4.5, "prix « 300 » Hero (#FF5C57) sur pastille sombre (#0A0A0C)"],
+  ["brand-text-on-dark", "hero-red-suv-scrim", 4.5, "mot accentué Hero Slide 1 SUV rouge (#FF5C57) sur voile sombre (#1C080A)"],
+  ["brand-text-on-dark", "email-dark-bg", 4.5, "texte rouge email transactionnel (#FF5C57) sur fond sombre (#0D0D11)"],
+  ["brand-text-on-light", "background", 4.5, "liens / icônes / chiffres --brand-text-on-light (#C21F2A) sur blanc (#FFFFFF)"],
+  ["brand-text-on-light", "surface-muted", 4.5, "petit texte --brand-text-on-light (#C21F2A) sur gris clair (#F5F5F5)"],
+  ["brand-text-on-light", "surface-warm-neutral", 4.5, "texte --brand-text-on-light (#C21F2A) sur warm neutre"],
+  ["brand-text-on-light", "surface-warm-cream", 4.5, "texte --brand-text-on-light (#C21F2A) sur warm crème"],
+  ["brand-text-on-light", "brand-soft", 4.5, "texte --brand-text-on-light (#C21F2A) sur fond teinté --brand-soft"],
+  ["brand-deep", "background", 4.5, "texte appuyé --brand-deep (#9E1920) sur blanc (#FFFFFF)"],
+  ["brand-deep", "brand-soft", 4.5, "badge accent : --brand-deep (#9E1920) sur --brand-soft"],
   ["brand-ring-light", "background", 3, "contour de focus --brand-ring sur fond clair"],
   ["brand-ring-dark", "ink", 3, "contour de focus --brand-ring sur fond sombre"],
 
@@ -217,7 +217,7 @@ const PAIRS = [
   ["on-night-soft", "ink", 4.5, "stepper (fond sombre) : numéro / libellé des étapes à venir sur encre"],
 
   // Boutons secondaires & tertiaires
-  ["btn-dark-text", "btn-dark-bg", 4.5, "bouton secondaire sur blanc & sur noir — #fff sur #17191B"],
+  ["btn-dark-text", "btn-dark-bg", 4.5, "bouton secondaire sur blanc & sur noir — #fff sur #0A0A0A"],
   ["btn-dark-text", "btn-dark-bg-hover", 4.5, "bouton secondaire hover — #fff sur #1E1E1E"],
   ["text-strong", "background", 4.5, "bouton secondaire / lien — texte encre sur blanc"],
   ["text-strong", "surface-muted", 4.5, "bouton secondaire au survol — encre sur #f5f5f5"],

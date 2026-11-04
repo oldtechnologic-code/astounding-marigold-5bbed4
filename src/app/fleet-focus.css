@@ -39,6 +39,10 @@
    Rendu par le composant partagé `SectionHeading` (eyebrow encadré de deux
    filets, titre et sous-titre empilés et centrés). Aucun alignement local.
    Étiquette en arabe : ni majuscules ni crénage. */
+.fleet-section .fleet-section__eyebrow.fleet-section__eyebrow--ar {
+  text-transform: none;
+  letter-spacing: 0;
+}
 .fleet-rail-wrap { margin-block-start: 28px; }
 
 /* ---------- Pleine largeur, sans déborder de la page ----------
@@ -362,7 +366,7 @@
   flex: 1 1 auto;
   min-inline-size: 0;
   block-size: 2px;
-  border-radius: var(--ds-radius-pill);
+  border-radius: 999px;
   background: hsl(var(--neutral-90));
   overflow: hidden;
 }
@@ -406,8 +410,32 @@
   gap: 12px;
   margin-block-start: 2px;
 }
+.fleet-slide__buy {
+  display: flex;
+  align-items: center; /* bouton centré face au prix */
+  justify-content: space-between;
+  gap: 12px;
+  inline-size: 100%;
+  /* 16 px sous les specs : 8 px de gap de colonne + 8 px de marge. */
+  margin-block-start: 8px;
+}
 /* « Réserver » : pilule dorée partagée (`.btn-primary`, buttons.css) en
    gabarit compact — 44 px de haut, 20 px de padding horizontal, 13 px. */
+.fleet-slide__cta {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  block-size: 44px;
+  min-block-size: 44px;
+  --btn-px: 20px;
+  font-size: 13px;
+}
+.fleet-slide__reassure {
+  margin: 0;
+  font-size: var(--fs-14);
+  color: var(--text-muted-on-light);
+  text-align: center;
+}
 
 /* ---------- Annonce du véhicule actif (lecteurs d'écran) ---------- */
 .fleet-rail-live {

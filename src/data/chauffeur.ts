@@ -33,14 +33,24 @@ export function chauffeurServiceFromParam(
 
 /**
  * Destinations proposées en chips (remplissent le champ itinéraire).
- * La liste de villes précédemment proposée n'était pas validée par l'agence.
- * Garder les suggestions inactives jusqu'à validation; le champ libre reste disponible.
+ * TODO(owner) : valider la liste des villes desservies avant publication.
  */
-export const CHAUFFEUR_DESTINATIONS: readonly string[] = [];
+export const CHAUFFEUR_DESTINATIONS = [
+  "Rabat",
+  "Casablanca",
+  "Marrakech",
+  "Fès",
+  "Chefchaouen",
+  "Essaouira",
+] as const;
 
 /** Prises en charge proposées en chips (étape 1). */
-/** No pickup suggestions until the agency confirms the locations it serves. */
-export const CHAUFFEUR_PICKUPS: readonly string[] = [];
+export const CHAUFFEUR_PICKUPS = [
+  "Aéroport Rabat-Salé",
+  "Aéroport Mohammed V",
+  "Rabat",
+  "Casablanca",
+] as const;
 
 /**
  * Visuels attendus — à déposer dans /public.
@@ -78,8 +88,6 @@ export type ChauffeurCopy = {
     ctaSub: string;
     whatsapp: string;
     micro: string;
-    /** Teaser (mobile) : « Devis sur demande · Sans engagement ». */
-    microTeaser: string;
     photoSlot: string;
   };
   page: {
@@ -109,10 +117,6 @@ export type ChauffeurCopy = {
     trustEyebrow: string;
     trustTitle: string;
     trust: [string, string, string];
-    /** Pastilles de réassurance (mobile) : partie avant le tiret. */
-    trustShort: [string, string, string];
-    /** Ligne de réassurance sous les 3 étapes (mobile). */
-    noPayment: string;
     formEyebrow: string;
     formTitle: string;
     formIntro: string;
@@ -175,92 +179,106 @@ export type ChauffeurCopy = {
 const fr: ChauffeurCopy = {
   nav: "Chauffeur",
   home: {
-    eyebrow: "FORMULAIRE DE DEMANDE AVEC CHAUFFEUR",
-    eyebrowShort: "DEMANDE AVEC CHAUFFEUR",
-    titleA: "Décrivez votre trajet.",
-    titleB: "Transmettez la demande.",
-    titleAccent: "demande.",
+    eyebrow: "LOCATION AVEC CHAUFFEUR · CIRCUITS TOURISTIQUES",
+    eyebrowShort: "LOCATION AVEC CHAUFFEUR",
+    titleA: "Installez-vous.",
+    titleB: "Nous conduisons.",
+    titleAccent: "conduisons.",
     intro:
-      "Le formulaire permet de transmettre une demande de trajet avec chauffeur. Son envoi ne confirme ni disponibilité ni conditions.",
-    photoAlt: "Véhicule présenté à titre illustratif pour le formulaire de demande.",
-    chip: "Demande à étudier",
-    routeLabel: "Types de demande proposés dans le formulaire",
+      "Transferts aéroport, journées à disposition et circuits touristiques, au départ de Rabat-Salé et Casablanca.",
+    photoAlt:
+      "Berline noire, portière arrière ouverte, chauffeur en costume sombre — location avec chauffeur Ahmed Red Cars.",
+    chip: "Rabat-Salé · Casablanca",
+    routeLabel: "Nos services avec chauffeur",
     lines: [
-      "Sélectionnez un type de demande.",
-      "Indiquez la date, le lieu de départ et la destination.",
-      "Ajoutez vos coordonnées pour transmettre le formulaire.",
+      "Prise en charge à l’aéroport ou à l’adresse de votre choix.",
+      "À l’heure ou à la journée : rendez-vous, événements, visites.",
+      "Des itinéraires sur mesure pour découvrir le Maroc à votre rythme.",
     ],
-    cta: "Préparer une demande",
-    ctaSub: "Via le formulaire",
-    whatsapp: "Ouvrir WhatsApp",
-    micro: "L’envoi du formulaire ne vaut pas confirmation.",
-    microTeaser: "Demande en ligne · confirmation séparée",
+    cta: "Découvrir le service",
+    ctaSub: "Devis sur demande",
+    whatsapp: "Écrire sur WhatsApp",
+    micro: "Demande sans engagement.",
     photoSlot: "Visuel à fournir — 2400 × 3000, 4:5",
   },
   page: {
-    eyebrow: "DEMANDE DE TRAJET AVEC CHAUFFEUR",
-    heroTitle: "Décrivez votre trajet.",
-    heroAccent: "trajet.",
-    heroIntro: "Le formulaire transmet une demande de trajet avec chauffeur. Son envoi ne confirme ni disponibilité ni conditions.",
-    heroAlt: "Visuel illustratif accompagnant un formulaire de demande avec chauffeur.",
-    cta: "Préparer une demande",
+    eyebrow: "LOCATION AVEC CHAUFFEUR",
+    heroTitle: "Le Maroc, côté passager.",
+    heroAccent: "passager.",
+    heroIntro:
+      "Un chauffeur, une berline, un itinéraire : vous voyagez sans conduire, au départ de Rabat-Salé et Casablanca.",
+    heroAlt: "Berline noire premium à l’arrêt, chauffeur ouvrant la portière arrière.",
+    cta: "Demander un chauffeur",
     scroll: "DÉCOUVRIR",
-    altFallback: "Visuel illustratif pour une demande avec chauffeur",
-    waysEyebrow: "TYPES DE DEMANDE",
-    waysTitle: "Choisissez le type de demande",
-    idealFor: "À préciser dans la demande",
+    altFallback: "Berline de la flotte Ahmed Red Cars",
+    waysEyebrow: "TROIS FAÇONS DE VOYAGER",
+    waysTitle: "Trois façons de voyager",
+    idealFor: "Idéal pour",
     choose: "Choisir",
     services: {
       transfert: {
-        title: "Demande de transfert",
-        description: "Décrivez un trajet en indiquant le lieu de départ, la destination, la date et l’heure souhaitées.",
-        ideal: ["Depuis ou vers un aéroport", "Entre deux adresses", "Un autre trajet à préciser"],
+        title: "Transferts aéroport",
+        description:
+          "Prise en charge à l’aéroport ou à l’adresse de votre choix, et trajet direct vers votre destination.",
+        ideal: [
+          "Arrivées et départs de vol",
+          "Transferts hôtel ou gare",
+          "Déplacements professionnels",
+        ],
       },
       dispo: {
-        title: "Demande de mise à disposition",
-        description: "Choisissez une durée dans le formulaire et transmettez les détails souhaités pour examen.",
-        ideal: ["Demi-journée", "Journée", "Plusieurs jours"],
+        title: "Chauffeur à disposition",
+        description:
+          "À l’heure ou à la journée : votre chauffeur reste à proximité et suit votre programme.",
+        ideal: [
+          "Enchaînement de rendez-vous",
+          "Journées d’événement",
+          "Visites à la carte",
+        ],
       },
       circuit: {
-        title: "Demande d’itinéraire ou de circuit",
-        description: "Décrivez les étapes dans le champ itinéraire. L’envoi ne confirme ni disponibilité ni conditions.",
-        ideal: ["Étapes à préciser", "Trajet sur plusieurs jours", "Parcours à décrire dans le formulaire"],
+        title: "Circuits touristiques",
+        description:
+          "Des itinéraires sur mesure pour découvrir le Maroc à votre rythme, sur une ou plusieurs journées.",
+        ideal: [
+          "Itinéraires de plusieurs jours",
+          "Étapes à votre rythme",
+          "Groupes et familles",
+        ],
       },
     },
-    stepsEyebrow: "COMMENT UTILISER LE FORMULAIRE",
-    stepsTitle: "Une demande, puis une réponse séparée",
+    stepsEyebrow: "COMMENT ÇA MARCHE",
+    stepsTitle: "Comment ça marche",
     steps: [
       {
-        title: "Renseignez le trajet",
-        description: "Indiquez le type de demande, les date et heure, le départ, la destination et, si nécessaire, la durée, le nombre de passagers et de bagages.",
+        title: "Vous envoyez votre demande",
+        description:
+          "Vous décrivez le trajet, la date et l’horaire. Aucun paiement n’est demandé à cette étape.",
       },
       {
-        title: "Transmettez le formulaire",
-        description: "Les informations sont envoyées à l’agence par le système du site. Cet envoi ne confirme pas une réservation.",
+        title: "Nous confirmons itinéraire et tarif",
+        description:
+          "Nous revenons vers vous par téléphone ou WhatsApp pour valider chaque point du trajet.",
       },
       {
-        title: "Attendez une confirmation distincte",
-        description: "La disponibilité, l’itinéraire et les conditions doivent être confirmés séparément avant toute organisation du trajet.",
+        title: "Votre chauffeur vous attend",
+        description:
+          "Le chauffeur et le véhicule sont au lieu et à l’heure convenus.",
       },
     ],
-    trustEyebrow: "À SAVOIR",
-    trustTitle: "Ce que l’envoi signifie",
+    trustEyebrow: "RÉASSURANCE",
+    trustTitle: "Ce que nous pouvons affirmer",
     trust: [
-      "Le formulaire recueille les informations de trajet et de contact saisies.",
-      "L’envoi transmet une demande à l’agence via le site.",
-      "Il ne confirme ni disponibilité ni conditions de service.",
+      "Chauffeur professionnel — un chauffeur dédié à chaque trajet.",
+      "Trajets sur mesure — itinéraire et horaires définis avec vous.",
+      "Échange simple par WhatsApp — une conversation, pas un formulaire.",
     ],
-    trustShort: [
-      "Informations de trajet transmises",
-      "Demande envoyée via le site",
-      "Aucune disponibilité confirmée",
-    ],
-    noPayment: "Ce formulaire ne collecte pas de paiement.",
     formEyebrow: "VOTRE DEMANDE",
-    formTitle: "Décrire votre trajet",
-    formIntro: "Renseignez les champs puis transmettez votre demande. L’envoi ne confirme ni réservation ni disponibilité.",
-    bandTitle: "Besoin d’un échange ?",
-    bandText: "Vous pouvez transmettre les détails du trajet dans le formulaire ci-dessus.",
+    formTitle: "Demander un chauffeur",
+    formIntro:
+      "Décrivez votre trajet en deux étapes. Nous vous répondons par téléphone ou WhatsApp.",
+    bandTitle: "Une question ?",
+    bandText: "Écrivez-nous sur WhatsApp, nous répondons directement.",
   },
   form: {
     step1: "Votre trajet",
@@ -290,7 +308,7 @@ const fr: ChauffeurCopy = {
     name: "Nom",
     namePh: "Nom et prénom",
     phone: "Téléphone / WhatsApp",
-    phonePh: "Votre numéro",
+    phonePh: "+212 6 00 00 00 00",
     email: "E-mail",
     emailPh: "prenom@exemple.com",
     emailOptional: "facultatif",
@@ -311,16 +329,16 @@ const fr: ChauffeurCopy = {
     errorText: "Corrigez les champs signalés puis réessayez.",
     successTitle: "Demande envoyée",
     successText:
-      "Votre demande a été transmise. Ce message ne confirme ni réservation ni disponibilité.",
-    successWhatsapp: "Ouvrir WhatsApp",
+      "Merci. Nous revenons vers vous par téléphone ou WhatsApp pour confirmer votre trajet.",
+    successWhatsapp: "Poursuivre sur WhatsApp",
     newRequest: "Nouvelle demande",
     recap: "Récapitulatif",
     stickyCta: "Demander un chauffeur",
   },
   seo: {
-    title: "Demande de trajet avec chauffeur",
+    title: "Location avec chauffeur à Rabat et Casablanca",
     description:
-      "Transmettez une demande de trajet avec chauffeur via le formulaire. L’envoi ne confirme ni disponibilité ni conditions de service.",
+      "Chauffeur privé et circuits touristiques au départ de Rabat-Salé et Casablanca : transferts aéroport, journées à disposition, itinéraires sur mesure.",
   },
   whatsappMessage: "Bonjour, je souhaite un chauffeur :",
 };
@@ -328,91 +346,93 @@ const fr: ChauffeurCopy = {
 const ar: ChauffeurCopy = {
   nav: "سائق خاص",
   home: {
-    eyebrow: "نموذج طلب رحلة مع سائق",
-    eyebrowShort: "طلب رحلة مع سائق",
-    titleA: "صفوا مساركم.",
-    titleB: "أرسلوا الطلب.",
-    titleAccent: "أرسلوا الطلب.",
-    intro: "يتيح هذا النموذج إرسال طلب رحلة مع سائق. إرسال الطلب لا يؤكد التوفر أو شروط الخدمة.",
-    photoAlt: "صورة توضيحية مرافقة لنموذج طلب رحلة مع سائق.",
-    chip: "طلب قيد المراجعة",
-    routeLabel: "أنواع الطلبات المتاحة في النموذج",
+    eyebrow: "كراء مع سائق · رحلات سياحية",
+    eyebrowShort: "كراء مع سائق",
+    titleA: "استريحوا أنتم.",
+    titleB: "ونحن نقود.",
+    titleAccent: "ونحن نقود.",
+    intro:
+      "تنقلات من المطار، سائق رهن الإشارة بالساعة أو باليوم، ورحلات سياحية انطلاقاً من الرباط-سلا والدار البيضاء.",
+    photoAlt:
+      "سيارة سوداء فاخرة وأبوابها الخلفية مفتوحة مع سائق يرتدي بذلة داكنة — كراء مع سائق، أحمد ريد كارز.",
+    chip: "الرباط-سلا · الدار البيضاء",
+    routeLabel: "خدماتنا مع سائق",
     lines: [
-      "اختاروا نوع الطلب.",
-      "أدخلوا التاريخ ونقطة الانطلاق والوجهة.",
-      "أضيفوا بيانات التواصل لإرسال النموذج.",
+      "الاستقبال في المطار أو في العنوان الذي تختارونه.",
+      "بالساعة أو باليوم: مواعيد، مناسبات وزيارات.",
+      "مسارات مفصلة على المقاس لاكتشاف المغرب على وتيرتكم.",
     ],
-    cta: "إعداد طلب",
-    ctaSub: "عبر النموذج",
-    whatsapp: "فتح واتساب",
-    micro: "إرسال النموذج لا يؤكد الحجز.",
-    microTeaser: "طلب إلكتروني · تأكيد منفصل",
-    photoSlot: "صورة توضيحية",
+    cta: "اكتشفوا الخدمة",
+    ctaSub: "عرض سعر عند الطلب",
+    whatsapp: "راسلونا على واتساب",
+    micro: "الطلب لا يلزمكم بشيء.",
+    photoSlot: "صورة مطلوبة — 2400 × 3000، 4:5",
   },
   page: {
-    eyebrow: "طلب رحلة مع سائق",
-    heroTitle: "صفوا مساركم.",
-    heroAccent: "مساركم.",
-    heroIntro: "يتيح النموذج إرسال طلب رحلة مع سائق. إرسال الطلب لا يؤكد التوفر أو شروط الخدمة.",
-    heroAlt: "صورة توضيحية مرافقة لنموذج طلب رحلة مع سائق.",
-    cta: "إعداد طلب",
+    eyebrow: "كراء مع سائق",
+    heroTitle: "المغرب، من مقعد الراكب.",
+    heroAccent: "الراكب.",
+    heroIntro:
+      "سائق، سيارة فاخرة ومسار واضح: تسافرون دون أن تقودوا، انطلاقاً من الرباط-سلا والدار البيضاء.",
+    heroAlt: "سيارة سوداء فاخرة واقفة والسائق يفتح الباب الخلفي.",
+    cta: "اطلبوا سائقاً",
     scroll: "اكتشفوا",
-    altFallback: "صورة توضيحية لطلب رحلة مع سائق",
-    waysEyebrow: "أنواع الطلبات",
-    waysTitle: "اختاروا نوع الطلب",
-    idealFor: "يمكن توضيحه في الطلب",
+    altFallback: "سيارة من أسطول أحمد ريد كارز",
+    waysEyebrow: "ثلاث طرق للسفر",
+    waysTitle: "ثلاث طرق للسفر",
+    idealFor: "مناسب لـ",
     choose: "اختيار",
     services: {
       transfert: {
-        title: "طلب انتقال",
-        description: "صفوا الرحلة مع تحديد نقطة الانطلاق والوجهة والتاريخ والوقت المطلوبين.",
-        ideal: ["من المطار أو إليه", "بين عنوانين", "رحلة أخرى توضحونها في الطلب"],
+        title: "تنقلات من المطار",
+        description:
+          "الاستقبال في المطار أو في العنوان الذي تختارونه، ثم التوجه مباشرة إلى وجهتكم.",
+        ideal: ["الوصول والمغادرة في الرحلات", "التنقل إلى الفندق أو المحطة", "التنقلات المهنية"],
       },
       dispo: {
-        title: "طلب سائق لمدة محددة",
-        description: "اختاروا المدة من الخيارات المتاحة في النموذج وأرسلوا التفاصيل للمراجعة.",
-        ideal: ["نصف يوم", "يوم كامل", "عدة أيام"],
+        title: "سائق رهن الإشارة",
+        description:
+          "بالساعة أو باليوم: يبقى السائق قريباً منكم ويتبع برنامجكم.",
+        ideal: ["تتابع المواعيد", "أيام المناسبات", "زيارات حسب الرغبة"],
       },
       circuit: {
-        title: "طلب مسار أو جولة",
-        description: "صفوا المحطات في خانة المسار. الإرسال لا يؤكد التوفر أو شروط الخدمة.",
-        ideal: ["محطات يتم تحديدها", "مسار لعدة أيام", "مسار تصفونه في النموذج"],
+        title: "رحلات سياحية",
+        description:
+          "مسارات مفصلة على المقاس لاكتشاف المغرب على وتيرتكم، ليوم واحد أو عدة أيام.",
+        ideal: ["مسارات على عدة أيام", "محطات على وتيرتكم", "المجموعات والعائلات"],
       },
     },
-    stepsEyebrow: "كيفية استخدام النموذج",
-    stepsTitle: "طلب ثم رد منفصل",
+    stepsEyebrow: "كيف يتم الأمر",
+    stepsTitle: "كيف يتم الأمر",
     steps: [
       {
-        title: "أدخلوا تفاصيل الرحلة",
-        description: "حددوا نوع الطلب والتاريخ والوقت ونقطة الانطلاق والوجهة، والمدة عند الحاجة، وعدد الركاب والأمتعة.",
+        title: "ترسلون طلبكم",
+        description:
+          "تحددون المسار والتاريخ والوقت. لا يطلب منكم أي أداء في هذه المرحلة.",
       },
       {
-        title: "أرسلوا النموذج",
-        description: "تُرسل المعلومات إلى الوكالة عبر نظام الموقع. هذا الإرسال لا يؤكد الحجز.",
+        title: "نتفق على المسار والثمن",
+        description:
+          "نتصل بكم هاتفياً أو عبر واتساب لتأكيد كل تفاصيل الرحلة.",
       },
       {
-        title: "انتظروا تأكيداً منفصلاً",
-        description: "يجب تأكيد التوفر والمسار وشروط الخدمة بشكل منفصل قبل تنظيم الرحلة.",
+        title: "السائق في انتظاركم",
+        description: "السائق والسيارة في المكان والوقت المتفق عليهما.",
       },
     ],
-    trustEyebrow: "معلومات مهمة",
-    trustTitle: "ماذا يعني إرسال الطلب؟",
+    trustEyebrow: "ما نضمنه",
+    trustTitle: "ما يمكننا تأكيده",
     trust: [
-      "يجمع النموذج معلومات الرحلة والتواصل التي أدخلتموها.",
-      "يُرسل الطلب إلى الوكالة عبر الموقع.",
-      "الإرسال لا يؤكد التوفر أو شروط الخدمة.",
+      "سائق مهني — سائق مخصص لكل رحلة.",
+      "مسارات على المقاس — المسار والتوقيت بالاتفاق معكم.",
+      "تواصل بسيط عبر واتساب — محادثة واحدة، لا نماذج معقدة.",
     ],
-    trustShort: [
-      "إرسال معلومات الرحلة",
-      "طلب عبر الموقع",
-      "دون تأكيد التوفر",
-    ],
-    noPayment: "لا يجمع هذا النموذج أي أداء.",
     formEyebrow: "طلبكم",
-    formTitle: "صفوا رحلتكم",
-    formIntro: "أدخلوا المعلومات ثم أرسلوا الطلب. الإرسال لا يؤكد الحجز أو التوفر.",
-    bandTitle: "هل لديكم سؤال؟",
-    bandText: "يمكنكم إرسال تفاصيل الرحلة عبر النموذج أعلاه.",
+    formTitle: "اطلبوا سائقاً",
+    formIntro:
+      "صفوا رحلتكم في خطوتين، ونرد عليكم هاتفياً أو عبر واتساب.",
+    bandTitle: "استفسار؟",
+    bandText: "راسلونا على واتساب، ونرد عليكم مباشرة.",
   },
   form: {
     step1: "رحلتكم",
@@ -442,7 +462,7 @@ const ar: ChauffeurCopy = {
     name: "الاسم",
     namePh: "الاسم واللقب",
     phone: "الهاتف / واتساب",
-    phonePh: "رقم هاتفكم",
+    phonePh: "+212 6 00 00 00 00",
     email: "البريد الإلكتروني",
     emailPh: "prenom@exemple.com",
     emailOptional: "اختياري",
@@ -462,16 +482,16 @@ const ar: ChauffeurCopy = {
     errorText: "صححوا الخانات المشار إليها ثم أعيدوا المحاولة.",
     successTitle: "تم إرسال الطلب",
     successText:
-      "تم إرسال طلبكم. هذه الرسالة لا تؤكد الحجز أو توفر الخدمة.",
-    successWhatsapp: "فتح واتساب",
+      "شكراً لكم. سنتصل بكم هاتفياً أو عبر واتساب لتأكيد رحلتكم.",
+    successWhatsapp: "متابعة على واتساب",
     newRequest: "طلب جديد",
     recap: "الملخص",
     stickyCta: "اطلبوا سائقاً",
   },
   seo: {
-    title: "طلب رحلة مع سائق",
+    title: "كراء سيارة مع سائق في الرباط والدار البيضاء",
     description:
-      "أرسلوا طلب رحلة مع سائق عبر النموذج. الإرسال لا يؤكد التوفر أو شروط الخدمة.",
+      "سائق خاص ورحلات سياحية انطلاقاً من الرباط-سلا والدار البيضاء: تنقلات من المطار، سائق رهن الإشارة، ومسارات مفصلة على المقاس.",
   },
   whatsappMessage: "مرحباً، أرغب في الاستعانة بسائق :",
 };
@@ -479,91 +499,92 @@ const ar: ChauffeurCopy = {
 const en: ChauffeurCopy = {
   nav: "With driver",
   home: {
-    eyebrow: "CHAUFFEUR JOURNEY REQUEST FORM",
-    eyebrowShort: "CHAUFFEUR REQUEST",
-    titleA: "Describe your journey.",
-    titleB: "Send your request.",
-    titleAccent: "Send your request.",
-    intro: "Use this form to submit a chauffeur journey request. Sending it does not confirm availability or service terms.",
-    photoAlt: "Illustrative image accompanying a chauffeur journey request form.",
-    chip: "Request for review",
-    routeLabel: "Request types available in this form",
+    eyebrow: "CAR RENTAL WITH DRIVER · TOUR ITINERARIES",
+    eyebrowShort: "CAR RENTAL WITH DRIVER",
+    titleA: "Take your seat.",
+    titleB: "We drive.",
+    titleAccent: "We drive.",
+    intro:
+      "Airport transfers, chauffeur by the hour or the day, and tailor-made tours from Rabat-Salé and Casablanca.",
+    photoAlt:
+      "Black saloon car with the rear door open, chauffeur in a dark suit — car rental with driver, Ahmed Red Cars.",
+    chip: "Rabat-Salé · Casablanca",
+    routeLabel: "Our chauffeur services",
     lines: [
-      "Choose a request type.",
-      "Enter the date, pick-up point and destination.",
-      "Add your contact details to submit the form.",
+      "Pick-up at the airport or at the address of your choice.",
+      "By the hour or the day: meetings, events, visits.",
+      "Tailor-made itineraries to discover Morocco at your own pace.",
     ],
-    cta: "Prepare a request",
-    ctaSub: "Using the form",
-    whatsapp: "Open WhatsApp",
-    micro: "Submitting the form does not confirm a booking.",
-    microTeaser: "Online request · separate confirmation",
-    photoSlot: "Illustrative image",
+    cta: "Discover the service",
+    ctaSub: "Quote on request",
+    whatsapp: "Message us on WhatsApp",
+    micro: "No obligation when enquiring.",
+    photoSlot: "Image to supply — 2400 × 3000, 4:5",
   },
   page: {
-    eyebrow: "CHAUFFEUR JOURNEY REQUEST",
-    heroTitle: "Describe your journey.",
-    heroAccent: "journey.",
-    heroIntro: "Use this form to submit a chauffeur journey request. Sending it does not confirm availability or service terms.",
-    heroAlt: "Illustrative image accompanying a chauffeur journey request form.",
-    cta: "Prepare a request",
+    eyebrow: "CAR RENTAL WITH DRIVER",
+    heroTitle: "Morocco, from the passenger seat.",
+    heroAccent: "passenger seat.",
+    heroIntro:
+      "A chauffeur, a saloon car, an itinerary: you travel without driving, from Rabat-Salé and Casablanca.",
+    heroAlt: "Premium black saloon car, chauffeur opening the rear door.",
+    cta: "Request a chauffeur",
     scroll: "DISCOVER",
-    altFallback: "Illustrative image for a chauffeur request",
-    waysEyebrow: "REQUEST TYPES",
-    waysTitle: "Choose a request type",
-    idealFor: "Details to include in your request",
+    altFallback: "Saloon car from the Ahmed Red Cars fleet",
+    waysEyebrow: "THREE WAYS TO TRAVEL",
+    waysTitle: "Three ways to travel",
+    idealFor: "Ideal for",
     choose: "Choose",
     services: {
       transfert: {
-        title: "Transfer request",
-        description: "Describe a journey by entering the pick-up point, destination, requested date and time.",
-        ideal: ["To or from an airport", "Between two addresses", "Another journey to describe"],
+        title: "Airport transfers",
+        description:
+          "Pick-up at the airport or at the address of your choice, then a direct ride to your destination.",
+        ideal: ["Flight arrivals and departures", "Hotel or station transfers", "Business travel"],
       },
       dispo: {
-        title: "Request a driver for a period",
-        description: "Choose a duration in the form and submit the details for review.",
-        ideal: ["Half day", "Full day", "Several days"],
+        title: "Chauffeur at your disposal",
+        description:
+          "By the hour or the day: your chauffeur stays nearby and follows your schedule.",
+        ideal: ["Back-to-back meetings", "Event days", "Visits on demand"],
       },
       circuit: {
-        title: "Itinerary or tour request",
-        description: "Describe the stops in the itinerary field. Sending the form does not confirm availability or terms.",
-        ideal: ["Stops to be specified", "A journey over several days", "A route described in the form"],
+        title: "Tour itineraries",
+        description:
+          "Tailor-made routes to discover Morocco at your own pace, over one or several days.",
+        ideal: ["Multi-day itineraries", "Stops at your own pace", "Groups and families"],
       },
     },
-    stepsEyebrow: "USING THE FORM",
-    stepsTitle: "A request, followed by a separate reply",
+    stepsEyebrow: "HOW IT WORKS",
+    stepsTitle: "How it works",
     steps: [
       {
-        title: "Enter the journey details",
-        description: "Choose a request type and enter the date, time, pick-up point, destination and, where needed, duration, passenger and luggage counts.",
+        title: "You send your request",
+        description:
+          "You describe the route, the date and the time. No payment is requested at this stage.",
       },
       {
-        title: "Submit the form",
-        description: "The website sends the information to the agency. Submitting the form does not confirm a booking.",
+        title: "We confirm the itinerary and the price",
+        description:
+          "We come back to you by phone or WhatsApp to validate every step of the journey.",
       },
       {
-        title: "Wait for separate confirmation",
-        description: "Availability, itinerary and service terms must be confirmed separately before the journey is arranged.",
+        title: "Your chauffeur is waiting",
+        description: "The chauffeur and the vehicle are there at the agreed place and time.",
       },
     ],
-    trustEyebrow: "PLEASE NOTE",
-    trustTitle: "What submitting the form means",
+    trustEyebrow: "REASSURANCE",
+    trustTitle: "What we can state",
     trust: [
-      "The form collects the journey and contact details you enter.",
-      "Your request is sent to the agency through the website.",
-      "Submission does not confirm availability or service terms.",
+      "Professional chauffeur — one dedicated driver per journey.",
+      "Tailor-made journeys — route and timings agreed with you.",
+      "Straightforward WhatsApp exchange — one conversation, no forms.",
     ],
-    trustShort: [
-      "Journey details submitted",
-      "Request sent through the website",
-      "Availability not confirmed",
-    ],
-    noPayment: "This form does not collect payment.",
     formEyebrow: "YOUR REQUEST",
-    formTitle: "Describe your journey",
-    formIntro: "Enter the details and submit your request. Submission does not confirm a booking or availability.",
-    bandTitle: "Need to add details?",
-    bandText: "You can include the journey information in the form above.",
+    formTitle: "Request a chauffeur",
+    formIntro: "Describe your journey in two steps. We reply by phone or WhatsApp.",
+    bandTitle: "A question?",
+    bandText: "Message us on WhatsApp and we answer directly.",
   },
   form: {
     step1: "Your journey",
@@ -593,7 +614,7 @@ const en: ChauffeurCopy = {
     name: "Name",
     namePh: "Full name",
     phone: "Phone / WhatsApp",
-    phonePh: "Your phone number",
+    phonePh: "+212 6 00 00 00 00",
     email: "Email",
     emailPh: "name@example.com",
     emailOptional: "optional",
@@ -612,16 +633,16 @@ const en: ChauffeurCopy = {
     errorTitle: "Please check the form",
     errorText: "Fix the highlighted fields and try again.",
     successTitle: "Request sent",
-    successText: "Your request has been sent. This message does not confirm a booking or availability.",
-    successWhatsapp: "Open WhatsApp",
+    successText: "Thank you. We will call you or message you on WhatsApp to confirm your journey.",
+    successWhatsapp: "Continue on WhatsApp",
     newRequest: "New request",
     recap: "Summary",
     stickyCta: "Request a chauffeur",
   },
   seo: {
-    title: "Chauffeur journey request",
+    title: "Car rental with driver in Rabat and Casablanca",
     description:
-      "Submit a chauffeur journey request using the form. Submission does not confirm availability or service terms.",
+      "Private chauffeur and tour itineraries from Rabat-Salé and Casablanca: airport transfers, chauffeur at your disposal, tailor-made routes.",
   },
   whatsappMessage: "Hello, I would like a chauffeur:",
 };

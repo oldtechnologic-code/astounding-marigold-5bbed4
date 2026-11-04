@@ -1,79 +1,68 @@
 "use client";
 
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { Target, Eye, Award, ShieldCheck, Users, Car } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
-import { PageIntro } from "@/components/site/page-intro";
-import { localizedPath } from "@/lib/i18n-routing";
+import { PageHeader } from "@/components/site/page-header";
+import { SectionHeading } from "@/components/ui/section-heading";
 
-/**
- * À PROPOS — ce que le site fait, et rien de plus.
- *
- * Trois valeurs (ce que le site publie), trois étapes (le parcours d'une
- * demande). Aucun chiffre, aucune ancienneté, aucun engagement qui ne
- * soit déjà écrit ailleurs sur le site.
- */
+const valueIcons = [Target, Eye, Award];
+const stepIcons = [Users, Car, ShieldCheck];
+
 export function AboutClient() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
   return (
-    <div className="pg">
-      <div className="pg__inner">
-        <PageIntro eyebrow={t.about.eyebrow} title={t.about.title} lead={t.about.desc} />
+    <>
+      <PageHeader eyebrow={t.about.eyebrow} title={t.about.title} description={t.about.desc} />
 
-        <section className="pg-sect pg-sect--line" aria-labelledby="about-values">
-          <div className="pg-sect__head">
-            <p className="pg-eyebrow">{t.about.sectionEyebrow}</p>
-            <h2 className="pg-h2" id="about-values">
-              {t.about.sectionTitle}
-            </h2>
-            <p className="pg-sect__lead">{t.about.sectionDesc}</p>
+      <section className="section-y bg-background">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+          <SectionHeading
+            eyebrow={t.about.sectionEyebrow}
+            title={t.about.sectionTitle}
+            description={t.about.sectionDesc}
+          />
+          <div className="section-gap grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
+            {t.about.values.map((v, idx) => {
+              const Icon = valueIcons[idx];
+              return (
+                <div key={idx} className="group relative bg-surface p-5 transition-colors duration-300 hover:bg-surface-muted/40 sm:p-6">
+                  <span className="icon-medal h-10 w-10 transition-transform duration-500 ease-out group-hover:-translate-y-0.5">
+                    {Icon && <Icon className="h-[19px] w-[19px]" strokeWidth={1.9} />}
+                  </span>
+                  <h3 className="arc-block-title mt-4 text-foreground">{v.title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-6 text-foreground-soft">{v.desc}</p>
+                </div>
+              );
+            })}
           </div>
-          <div className="pg-cols">
-            {t.about.values.map((value, index) => (
-              <article className="pg-col" key={value.title}>
-                <span className="pg-col__index">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="pg-col__title">{value.title}</h3>
-                <p className="pg-col__desc">{value.desc}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="pg-sect pg-sect--ink" aria-labelledby="about-steps">
-          <div className="pg-sect__head">
-            <p className="pg-eyebrow">{t.about.stepsEyebrow}</p>
-            <h2 className="pg-h2" id="about-steps">
-              {t.about.stepsTitle}
-            </h2>
-          </div>
-          <ol className="pg-steps" style={{ borderBlockStartColor: "hsl(var(--on-ink) / 0.16)" }}>
-            {t.about.steps.map((step, index) => (
-              <li className="pg-step" key={step.title} style={{ borderColor: "hsl(var(--on-ink) / 0.16)" }}>
-                <span className="pg-step__num" style={{ color: "hsl(var(--brand-champagne-ch))" }}>
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3 className="pg-step__title" style={{ color: "hsl(var(--on-ink))" }}>
-                  {step.title}
-                </h3>
-                <p className="pg-step__desc" style={{ color: "hsl(var(--on-ink) / 0.72)" }}>
-                  {step.desc}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <div className="pg-cta">
-          <div>
-            <h2 className="pg-cta__title">{t.chrome.selection.title}</h2>
-            <p className="pg-cta__text">{t.chrome.selection.desc}</p>
-          </div>
-          <Link href={localizedPath("/vehicules", locale)} className="btn-primary">
-            {t.chrome.selection.cta}
-            <ArrowRight className="rtl-flip h-4 w-4" strokeWidth={2.2} aria-hidden="true" />
-          </Link>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <section className="band-dark section-y text-ivory">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+          <SectionHeading eyebrow={t.about.stepsEyebrow} title={t.about.stepsTitle} tone="dark" />
+          <ol className="section-gap grid grid-cols-1 gap-7 sm:grid-cols-3 sm:gap-8">
+            {t.about.steps.map((s, idx) => {
+              const Icon = stepIcons[idx];
+              return (
+                <li key={idx} className="group relative border-t border-white/12 pt-6">
+                  <span className="rule-brand rule-brand--night absolute -top-px start-0 h-px w-14" aria-hidden="true" />
+                  <div className="flex items-center gap-3.5">
+                    <span className="font-sans text-[13px] font-medium text-brand-text-on-dark tnum">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.05]">
+                      {Icon && <Icon className="h-4.5 w-4.5 text-ivory/85" strokeWidth={1.9} />}
+                    </span>
+                  </div>
+                  <h3 className="arc-block-title mt-3.5 text-white">{s.title}</h3>
+                  <p className="mt-2 text-[13px] leading-6 text-on-night-soft">{s.desc}</p>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </section>
+    </>
   );
 }

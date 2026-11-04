@@ -1,0 +1,667 @@
+/* ============================================================
+   MOUVEMENT DU HERO (3 SLIDES)
+   ------------------------------------------------------------
+   Chorégraphie complète du carrousel d'accueil : visuel (fondu,
+   zoom, dérive, reflet / halo / sable), compteur, titre, actions,
+   lame de transition et éléments persistants.
+
+   RÈGLES MAISON
+   · Aucune durée en dur ici : tout vient de `HERO_MOTION`
+     (`hero-motion.ts`) via les variables `--hm-*`.
+   · Uniquement `transform` / `opacity` (le flou n'existe que sur
+     l'entrée du mot accentué) — donc zéro décalage de mise en page.
+   · Couleurs : uniquement les jetons HSL du système
+     (`hsl(var(--jeton) / alpha)`), jamais de valeur littérale.
+   · Une slide est pilotée par `data-state="idle | active | leaving"`
+     sur son enveloppe ; les animations sont branchées sur
+     `[data-state="active"]`. `idle` = `visibility: hidden`.
+   · Le rejeu d'une slide (appui sur la pastille courante) est obtenu
+     en remontant la sous-arborescence animée avec une clé `run`
+     (voir `hero-slider.tsx`), jamais par un reflow forcé.
+
+   MIROIR RTL : `--hm-dir` vaut 1 en LTR et -1 en RTL ; il inverse la
+   lame, le reflet, la dérive et le sens de la route (pointillés).
+   Le compteur et le texte restent, comme le reste du hero, rendus à
+   l'identique sans inversion (`direction: ltr` héritée).
+   ============================================================ */
+
+:root {
+  --hm-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --hm-ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+.hero-slider {
+  --hm-dir: 1;
+}
+
+[dir="rtl"] .hero-slider {
+  --hm-dir: -1;
+}
+
+/* ------------------------------------------------------------
+   KEYFRAMES
+   ------------------------------------------------------------ */
+
+/* Texte & UI : montées, descentes, apparitions. */
+@keyframes hm-up {
+  from {
+    transform: translateY(108%);
+  }
+}
+
+@keyframes hm-drop {
+  from {
+    transform: translateY(-115%);
+  }
+}
+
+@keyframes hm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes hm-hdr {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes hm-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hm-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hm-blur {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(40%);
+  }
+}
+
+/* Rotation « clé » du mot accentué de la slide aéroport (« clés. »). */
+@keyframes hm-jingle {
+  18% {
+    rotate: -9deg;
+  }
+  38% {
+    rotate: 6deg;
+  }
+  58% {
+    rotate: -3deg;
+  }
+  78% {
+    rotate: 1.5deg;
+  }
+}
+
+/* Visuel : zoom d'entrée puis dérive longue. */
+@keyframes hm-zin {
+  from {
+    transform: translate(
+        calc(var(--hm-sx, 0%) * var(--hm-dir)),
+        var(--hm-sy, 0%)
+      )
+      scale(var(--hm-ss, 1.16));
+  }
+}
+
+@keyframes hm-drift {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(calc(var(--hm-dx, 0%) * var(--hm-dir)), 0)
+      scale(var(--hm-de, 1.06));
+  }
+}
+
+/* Balayages (reflet, éclat du CTA, lame). */
+@keyframes hm-sweep {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes hm-breathe {
+  to {
+    opacity: var(--hm-flare-opacity, 0.85);
+  }
+}
+
+@keyframes hm-dust {
+  0% {
+    opacity: 0;
+    transform: translate3d(calc(25% * var(--hm-dir)), 0, 0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-190% * var(--hm-dir)), -14%, 0) scale(1.6);
+  }
+}
+
+/* Route qui défile sous le mot accentué (slide désert). */
+@keyframes hm-flow {
+  to {
+    background-position: calc(-22px * var(--hm-dir)) 0;
+  }
+}
+
+/* Boucles d'après-entrée. */
+@keyframes hm-nudge {
+  30% {
+    transform: translateX(4px);
+  }
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes hm-ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Entrée / sortie de slide. */
+@keyframes hm-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hm-out {
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes hm-blade {
+  0% {
+    opacity: 0;
+    transform: translateX(calc(-140% * var(--hm-dir)))
+      skewX(calc(-16deg * var(--hm-dir)));
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(calc(340% * var(--hm-dir)))
+      skewX(calc(-16deg * var(--hm-dir)));
+  }
+}
+
+/* ------------------------------------------------------------
+   1 · ÉTATS DE SLIDE
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="idle"] {
+  visibility: hidden;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"],
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] {
+  visibility: visible;
+}
+
+/* Pendant la sortie, le contenu reste affiché : seules les parties
+   propres à la slide (visuel, compteur + titre, actions) s'effacent.
+   Les pastilles, la localisation et les puces sont persistantes. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__content[data-state="leaving"] {
+  opacity: 1;
+}
+
+/* ------------------------------------------------------------
+   2 · VISUEL — fondu, zoom, dérive
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="idle"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="active"],
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="leaving"] {
+  visibility: visible;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__kb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="active"] {
+    animation: hm-in var(--hm-media-in) ease-out both;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="leaving"] {
+    animation: hm-out var(--hm-out) ease-in both;
+  }
+
+  /* Ken Burns : identique sur la slide entrante et sortante (la dérive
+     continue pendant le fondu croisé). `will-change` uniquement sur le
+     visuel de la slide active. */
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__kb,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] .hero-slide__kb {
+    animation: hm-zin var(--hm-zin) var(--hm-ease-out) both,
+      hm-drift var(--hm-drift) linear var(--hm-drift-delay) both;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__kb {
+    will-change: transform;
+  }
+}
+
+/* ------------------------------------------------------------
+   3 · EFFETS PHOTO PAR SLIDE — reflet (01), halo (02), sable (03)
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__glint,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__flare,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__dust {
+  display: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="suv-rouge"] .hero-slide__glint,
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="aeroport"] .hero-slide__flare,
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="coming-soon"] .hero-slide__dust {
+  display: block;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__glint,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__flare,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* 01 — reflet unique, une seule fois par activation. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__glint {
+  background: linear-gradient(
+    100deg,
+    transparent 38%,
+    hsl(var(--neutral-100) / 0.3) 50%,
+    transparent 62%
+  );
+  mix-blend-mode: soft-light;
+  transform: translateX(-110%);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__glint {
+  animation: hm-sweep var(--hm-glint) var(--hm-ease-io) var(--hm-glint-delay)
+    both;
+}
+
+/* 02 — halo de piste qui respire (fondu alterné). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__flare {
+  background: radial-gradient(
+    60% 50% at 28% 88%,
+    hsl(var(--hero-flare-ch) / 0.5),
+    transparent 70%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__flare {
+  animation: hm-breathe var(--hm-flare) ease-in-out var(--hm-flare-delay)
+    infinite alternate;
+}
+
+/* 03 — nuage de sable : 9 foyers figés, cycles décalés. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__dust i {
+  position: absolute;
+  inset-block-start: calc(var(--hm-y) * 1%);
+  inset-inline-start: calc(var(--hm-x) * 1%);
+  inline-size: calc(var(--hm-s) * 1px);
+  block-size: calc(var(--hm-s) * 1px);
+  margin: calc(var(--hm-s) * -0.5px);
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    hsl(var(--hero-dust-ch) / 0.55),
+    transparent
+  );
+  opacity: 0;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__dust i {
+  animation: hm-dust var(--hm-t) linear var(--hm-w) infinite both;
+}
+
+/* ------------------------------------------------------------
+   4 · COMPTEUR « 0N / 03 »
+   ------------------------------------------------------------ */
+
+/* Le masque du chiffre : il roule depuis le bas, jamais lettre par
+   lettre (l'arabe reste ainsi parfaitement joint). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter-num {
+  overflow: hidden;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-num strong {
+  animation: hm-up var(--hm-num) var(--hm-ease-out) var(--hm-num-delay) both;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule {
+  animation: hm-draw var(--hm-rule) var(--hm-ease-out) var(--hm-rule-delay)
+    both;
+}
+
+/* Les deux filets s'ouvrent depuis le centre vers l'extérieur. */
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule:first-child {
+  transform-origin: right center;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule:last-child {
+  transform-origin: left center;
+}
+
+/* ------------------------------------------------------------
+   5 · TITRE — deux lignes masquées + mot accentué
+   ------------------------------------------------------------ */
+
+/* Masque de ligne : le rembourrage compense exactement la marge
+   négative, donc aucun déplacement de mise en page. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase {
+  display: block;
+  overflow: hidden;
+  padding: 0.06em 0.12em 0.22em;
+  margin-block: -0.06em -0.22em;
+  margin-inline: -0.12em;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase + .hero-slide__phrase {
+  margin-block-start: -0.02em;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__phrase-inner {
+  display: block;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__phrase-inner {
+  animation: hm-up var(--hm-line) var(--hm-ease-out) var(--hm-line-2-delay)
+    both;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
+  animation-delay: var(--hm-line-1-delay);
+}
+
+/* Mot accentué : entrée floutée, puis soulignement. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.04em;
+  inset-block-end: 0.04em;
+  block-size: 2px;
+  border-radius: var(--radius-pill);
+  background-color: currentColor;
+  transform-origin: left center;
+}
+
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent::after {
+  transform-origin: right center;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__accent {
+  animation: hm-blur var(--hm-accent) var(--hm-ease-out) var(--hm-accent-delay)
+    both;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__accent::after {
+  animation: hm-draw var(--hm-underline) var(--hm-ease-io)
+    var(--hm-underline-delay) both;
+}
+
+/* 02 — pas de soulignement ; la 1re ligne descend, « clés. » pivote. */
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="aeroport"] .hero-slide__accent::after {
+  display: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-slide-id="aeroport"] .hero-slide__phrase--1 .hero-slide__phrase-inner {
+  animation: hm-drop var(--hm-line) cubic-bezier(0.34, 1.45, 0.64, 1)
+    var(--hm-line-1-delay) both;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-slide-id="aeroport"] .hero-slide__accent {
+  transform-origin: 50% 90%;
+  animation: hm-blur var(--hm-accent) var(--hm-ease-out) var(--hm-accent-delay)
+      both,
+    hm-jingle 1200ms var(--hm-ease-out) 1700ms both;
+}
+
+/* 03 — soulignement en pointillés de route, qui défile sans fin. */
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="coming-soon"] .hero-slide__accent::after {
+  background-color: transparent;
+  background-image: linear-gradient(
+    90deg,
+    currentColor 12px,
+    transparent 12px
+  );
+  background-size: 22px 100%;
+  background-repeat: repeat;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-slide-id="coming-soon"] .hero-slide__accent::after {
+  animation: hm-draw var(--hm-underline) var(--hm-ease-io)
+      var(--hm-underline-delay) both,
+    hm-flow 700ms linear var(--hm-underline-delay) infinite;
+}
+
+/* ------------------------------------------------------------
+   6 · ACTIONS — CTA, rangée de liens, boucles
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
+  position: relative;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta,
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hbb-mobile {
+  animation: hm-rise var(--hm-cta) var(--hm-ease-out) var(--hm-cta-delay) both;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__secondary-actions {
+  animation: hm-rise var(--hm-links) var(--hm-ease-out) var(--hm-links-delay)
+    both;
+}
+
+/* Pichenette de la flèche du CTA (boucle). */
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta svg,
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hbb-mobile__cta-disc {
+  animation: hm-nudge var(--hm-nudge) var(--hm-ease-io) var(--hm-nudge-delay)
+    infinite;
+}
+
+/* Éclat unique sur le CTA plein de la slide aéroport. */
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="aeroport"] .hero-slide__cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-slide-id="aeroport"] .hero-slide__cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    transparent 35%,
+    hsl(var(--neutral-100) / 0.35) 50%,
+    transparent 65%
+  );
+  transform: translateX(-110%);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"][data-slide-id="aeroport"] .hero-slide__cta::after {
+  animation: hm-sweep var(--hm-shine) var(--hm-ease-io) var(--hm-shine-delay)
+    both;
+}
+
+/* Onde WhatsApp (boucle). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border: 1px solid hsl(var(--hero-wa-ring-ch) / 0.7);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__whatsapp::after {
+  animation: hm-ping var(--hm-ping) ease-out var(--hm-ping-delay) infinite;
+}
+
+/* ------------------------------------------------------------
+   7 · SORTIE DE SLIDE (parties propres à la slide uniquement)
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] .hero-slide__upper,
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] .hero-slide__actions {
+  animation: hm-out var(--hm-out) ease-in both;
+}
+
+/* ------------------------------------------------------------
+   8 · PERSISTANTS — montée au premier chargement seulement
+   (pastilles, localisation, puces ; l'indicateur de défilement et
+   l'en-tête ont déjà leur propre entrée)
+   ------------------------------------------------------------ */
+
+.hero-slider[data-hero-intro="true"] .hero-pills,
+.hero-slider[data-hero-intro="true"] .hero-slide__location,
+.hero-slider[data-hero-intro="true"] .hero-slide__pills {
+  animation: hm-rise var(--hm-intro) var(--hm-ease-out) var(--hm-intro-delay)
+    both;
+}
+
+/* L'en-tête descend, une seule fois, sur les pages qui ont le hero. */
+body:has(.hero-slider) .arc-header {
+  animation: hm-hdr 900ms var(--hm-ease-out) both;
+}
+
+/* ------------------------------------------------------------
+   9 · LAME DE TRANSITION
+   ------------------------------------------------------------ */
+
+.hero-slider__blade {
+  position: absolute;
+  z-index: 30;
+  inset-block: -10%;
+  inset-inline-start: 0;
+  inline-size: 30%;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(calc(-140% * var(--hm-dir)))
+    skewX(calc(-16deg * var(--hm-dir)));
+  background: linear-gradient(
+    calc(90deg * var(--hm-dir)),
+    transparent,
+    hsl(var(--brand-red-ch) / 0.85) 55%,
+    hsl(var(--brand-coral-ch) / 0.9) 70%,
+    transparent
+  );
+  animation: hm-blade var(--hm-blade) var(--hm-ease-io) both;
+}
+
+/* ------------------------------------------------------------
+   10 · PAUSE (survol, focus, voile de réservation, onglet masqué)
+   ------------------------------------------------------------ */
+
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__kb {
+  animation-play-state: running, paused;
+}
+
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__glint,
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__flare,
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__dust i,
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__cta svg,
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc,
+.hero-slider[data-paused="true"] .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
+  animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------
+   11 · MOUVEMENT RÉDUIT
+   Ken Burns, reflet, halo, sable, lame et boucles sont coupés ;
+   les fondus et les montées sont conservés, sans délai.
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__kb,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__glint,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__flare,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__dust i,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent::after,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta svg,
+  .hero-slider .hero-slide.hero-slide--progressive .hbb-mobile__cta-disc,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp::after {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__glint,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__flare,
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__dust,
+  .hero-slider__blade {
+    display: none !important;
+  }
+
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="active"],
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-state="leaving"],
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] .hero-slide__upper,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] .hero-slide__actions,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__phrase-inner,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__accent,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-num strong,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__chapter-rule,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__cta,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hbb-mobile,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"] .hero-slide__secondary-actions,
+  .hero-slider[data-hero-intro="true"] .hero-pills,
+  .hero-slider[data-hero-intro="true"] .hero-slide__location,
+  .hero-slider[data-hero-intro="true"] .hero-slide__pills {
+    animation: hm-fade 240ms linear both !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  body:has(.hero-slider) .arc-header {
+    animation: hm-fade 240ms linear both !important;
+  }
+}

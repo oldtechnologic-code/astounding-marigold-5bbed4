@@ -7,9 +7,8 @@ import { ArrowRight, Phone } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { stripLocale } from "@/lib/i18n-routing";
-import { formatNumber } from "@/lib/format";
-import { configuredTelNumber, configuredWhatsAppDigits } from "@/lib/contact-links";
-import { fill } from "@/lib/messages";
+
+const FALLBACK_PHONE = process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759";
 
 /**
  * BARRE D'ACTIONS MOBILE — PILULE FLOTTANTE, TÉLÉPHONE UNIQUEMENT.
@@ -24,20 +23,13 @@ export function MobileBookingBar({
   phone,
   whatsappNumber,
   arrival,
-  startingPrice,
 }: {
   phone?: string;
   whatsappNumber?: string;
-  /** Variant /aeroport: same pill, with the arrival action and WhatsApp. */
+  /** Variante /aeroport : même pilule, avec l'action d'arrivée et WhatsApp. */
   arrival?: { label: string; whatsappHref: string };
-  /** Minimum daily rate from currently bookable vehicles; null means no price label. */
-  startingPrice?: number | null;
 }) {
-  const { t, locale } = useI18n();
-  const startingPriceLabel =
-    typeof startingPrice === "number" && Number.isFinite(startingPrice) && startingPrice > 0
-      ? fill(t.homeExtra.fromPricePerDay, { price: formatNumber(startingPrice, locale) })
-      : null;
+  const { t } = useI18n();
   const pathname = stripLocale(usePathname());
   const isReservationPage = pathname.startsWith("/reservation");
   const isAirport = Boolean(arrival);
@@ -70,8 +62,9 @@ export function MobileBookingBar({
     return () => document.body.classList.remove("arc-has-mobile-bar");
   }, [mounted, isReservationPage]);
 
-  // Masque la barre fixe du bas tant que le CTA de réservation du Hero
-  // est visible, puis la révèle dès qu'il sort du viewport.
+  // Masque la barre fixe du bas tant que le bouton « Réserver » du Hero
+  // actif est visible (IntersectionObserver), avec apparition en fondu dès
+  // qu'il sort du viewport. Rebranche l'observateur quand la slide active change.
   useEffect(() => {
     if (!mounted) return;
     if (isAirport || typeof IntersectionObserver === "undefined") {
@@ -84,11 +77,11 @@ export function MobileBookingBar({
 
     const attach = () => {
       const target =
-        document.querySelector<HTMLElement>("[data-hero-root]") ??
+        document.querySelector<HTMLElement>(".hero-slider") ??
         document.querySelector<HTMLElement>(
-          '[data-hero-root] [data-active="true"] [data-hero-cta]',
+          '.hero-slider .hero-slide[data-active="true"] [data-hero-cta]',
         ) ??
-        document.querySelector<HTMLElement>("[data-hero-root] [data-hero-cta]");
+        document.querySelector<HTMLElement>(".hero-slider [data-hero-cta]");
       if (!target) {
         currentTarget = null;
         observer?.disconnect();
@@ -109,7 +102,7 @@ export function MobileBookingBar({
     };
 
     attach();
-    const heroRoot = document.querySelector("[data-hero-root]") ?? document.body;
+    const heroRoot = document.querySelector(".hero-slider") ?? document.body;
     const mutations = new MutationObserver(attach);
     mutations.observe(heroRoot, {
       childList: true,
@@ -252,18 +245,11 @@ export function MobileBookingBar({
     };
   }, [mounted, isAirport]);
 
-  const raw = phone?.trim() || process.env.NEXT_PUBLIC_CONTACT_PHONE?.trim() || "";
-  const telNumber = configuredTelNumber(raw);
-  const telHref = telNumber ? `tel:${telNumber}` : null;
-  const waDigits = configuredWhatsAppDigits(
-    whatsappNumber?.trim() || process.env.NEXT_PUBLIC_WHATSAPP?.trim() || raw,
-  );
-  const arrivalWaDigits = arrival?.whatsappHref.match(/wa\.me\/([0-9]+)/)?.[1] || "";
-  const hasWhatsApp = arrival ? Boolean(configuredWhatsAppDigits(arrivalWaDigits)) : Boolean(waDigits);
-  const waHref = arrival?.whatsappHref
-    || (waDigits
-      ? `https://wa.me/${waDigits}?text=${encodeURIComponent(t.common.whatsappMsg)}`
-      : null);
+  const raw = phone || FALLBACK_PHONE;
+  const digits = raw.replace(/[^0-9]/g, "");
+  const telHref = `tel:+${digits.replace(/^\+/, "")}`;
+  const waDigits = (whatsappNumber || raw).replace(/[^0-9]/g, "");
+  const waHref = arrival?.whatsappHref || `https://wa.me/${waDigits}?text=${encodeURIComponent(t.common.whatsappMsg)}`;
 
   const scrollToAnchor = (event: ReactMouseEvent<HTMLAnchorElement>, id: string) => {
     const card = document.getElementById(id);
@@ -287,7 +273,7 @@ export function MobileBookingBar({
     bookingCtaVisible ||
     (!isAirport && (fleetCtaVisible || advisorCtaVisible));
 
-  const whatsappAction = hasWhatsApp && waHref ? (
+  const whatsappAction = (
     <a
       href={waHref}
       target="_blank"
@@ -301,7 +287,7 @@ export function MobileBookingBar({
       </span>
       <span className="mbp__seg-label">{t.common.whatsappLabel}</span>
     </a>
-  ) : null;
+  );
 
   return createPortal(
     <div
@@ -322,19 +308,15 @@ export function MobileBookingBar({
           </>
         ) : (
           <>
-            {telHref ? (
-              <a href={telHref} aria-label={callLabel} className="mbp__seg">
-                <Phone size={22} strokeWidth={1.8} className="mbp__seg-icon" aria-hidden="true" />
-                <span className="mbp__seg-label">{t.common.callLabel}</span>
-              </a>
-            ) : null}
-            {telHref && whatsappAction ? <span className="mbp__sep" aria-hidden="true" /> : null}
+            <a href={telHref} aria-label={callLabel} className="mbp__seg">
+              <Phone size={22} strokeWidth={1.8} className="mbp__seg-icon" aria-hidden="true" />
+              <span className="mbp__seg-label">{t.common.callLabel}</span>
+            </a>
+            <span className="mbp__sep" aria-hidden="true" />
             {whatsappAction}
             <a href="#reservation" onClick={(event) => scrollToAnchor(event, "reservation")} className="mbp__cta">
               <span className="mbp__cta-text">
-                {startingPriceLabel ? (
-                  <span className="mbp__cta-price" dir="auto">{startingPriceLabel}</span>
-                ) : null}
+                <span className="mbp__cta-price" dir="auto">{t.home.stickyPrice}</span>
                 <span className="mbp__cta-label">{t.common.reserve}</span>
               </span>
               <ArrowRight size={18} strokeWidth={1.5} className="mbp__cta-arrow rtl-flip" aria-hidden="true" />

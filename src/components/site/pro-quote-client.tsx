@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 type ProFieldErrorKey = "company" | "phone";
 
-export function ProQuoteClient({ waHref }: { waHref?: string }) {
+export function ProQuoteClient({ waHref }: { waHref: string }) {
   const { t } = useI18n();
   const f = t.pro.form;
   const uid = useId();
@@ -221,18 +221,16 @@ export function ProQuoteClient({ waHref }: { waHref?: string }) {
         </form>
       )}
 
-      {waHref ? (
-        <div className="mt-2.5 text-center">
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-9 items-center justify-center text-[0.8125rem] font-medium text-muted-on-light underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
-            {f.orWhatsapp}
-          </a>
-        </div>
-      ) : null}
+      <div className="mt-2.5 text-center">
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex min-h-9 items-center justify-center text-[0.8125rem] font-medium text-muted-on-light underline decoration-ink/25 underline-offset-4 transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        >
+          {f.orWhatsapp}
+        </a>
+      </div>
     </div>
   );
 }

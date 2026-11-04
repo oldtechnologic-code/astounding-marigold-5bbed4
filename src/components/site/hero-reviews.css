@@ -48,10 +48,11 @@
   padding: 6px 10px;
   border: 1px solid hsl(var(--foreground-on-dark) / 0.15);
   border-radius: 1rem; /* rounded-2xl */
-  /* Voile sombre translucide : les deux couches de la même surface
-     donnent ~77 % d'opacité sur les zones claires de la photo, afin que
-     les libellés secondaires restent lisibles sans masquer le visuel. */
-  background-color: hsl(var(--surface-dark) / 0.65);
+  /* Teinte demandée : `hsl(var(--surface-dark) / .55)`. Un second voile de
+     la MÊME couleur (+ .35) la porte à ~71 % d'opacité : sans lui, la bande
+     claire de la photo du héros (route au soleil) laissait le texte sous
+     3,9:1. Mesuré sur les deux photos du visuel 01 : ≥ 6,5:1 partout. */
+  background-color: hsl(var(--surface-dark) / 0.55);
   background-image: linear-gradient(
     hsl(var(--surface-dark) / 0.35),
     hsl(var(--surface-dark) / 0.35)
@@ -188,6 +189,20 @@
   .hero-review__rating { font-size: 11px; }
   .hero-review__count { font-size: 9.5px; }
   .hero-review__name { font-size: 11.5px; }
+}
+
+/* Téléphone : la rangée compacte remplace l'espace perdu autour d'elle
+   (le héros ne grandit pas de la hauteur du bloc). */
+@media (max-width: 639px) {
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1 .hero-slider__lower {
+    gap: 10px;
+  }
+  /* La rangée prend la place du bas de colonne : le héros ne grandit
+     pas de ses 56 px (l'espacement voisin diminue d'autant). */
+  .hero-slider[data-first-slide="true"] .rental-hero--slide1.hero-slider__content:has(.hero-reviews) {
+    gap: 14px;
+    padding-block-end: 3.25rem; /* 52 px au lieu de 68 px */
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1370,7 +1370,7 @@ function FleetSearchFormView({
 
           <p className="booking-onboarding__reassurance">
             <ShieldCheck size={14} strokeWidth={2} aria-hidden="true" />
-            <span>{copy.searchNote}</span>
+            <span>{copy.freeCancellation}</span>
           </p>
         </div>
 

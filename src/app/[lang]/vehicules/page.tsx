@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { getVehicles, getCategories } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { FleetExplorer } from "@/components/site/fleet-explorer";
+import { ClientPageHeader } from "@/components/site/client-page-header";
 import { buildMetadata } from "@/lib/seo";
+// Styles propres à la flotte : barre d'outils collante + cartes compactes.
+import "@/app/fleet.css";
 import { dictionaries } from "@/lib/messages";
 import { toRouteLocale } from "@/lib/i18n-routing";
 
@@ -23,7 +26,17 @@ export default async function FleetPage() {
     getCategories().catch(fallbackOnRepositoryUnavailable([], "fleet:categories")),
   ]);
 
-  // L'en-tête, la ligne d'outils et la grille vivent dans l'explorateur :
-  // une seule composition, aucun bandeau de page au-dessus.
-  return <FleetExplorer vehicles={vehicles} categories={categories} />;
+  return (
+    <>
+      <ClientPageHeader page="fleet" compact />
+      {/* Le bandeau porte déjà son resserrement : pas de section-y ici
+          (sa marge haute doublait le vide entre le sous-titre et la
+          barre d'outils). Un simple pt-4 donne l'écart visé de 32–40 px. */}
+      <div className="bg-background">
+        <div className="mx-auto max-w-7xl px-4 pb-[calc(4rem+env(safe-area-inset-bottom,0px))] pt-4 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24 xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+          <FleetExplorer vehicles={vehicles} categories={categories} />
+        </div>
+      </div>
+    </>
+  );
 }

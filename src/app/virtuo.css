@@ -1,0 +1,87 @@
+/* ============================================================
+   PRINCIPES VIRTUO — accueil
+   ------------------------------------------------------------
+   Quatre principes de mise en page, appliqués SANS toucher à
+   l'identité (encre / or / condensée), aux textes, aux liens, aux
+   boutons primaires or ni au hero :
+
+     1. CARTES SUR BLANC — contour 1 px noir 10 %, rayon existant,
+        AUCUNE ombre (ni au repos, ni au survol) ;
+     2. BOUTONS SECONDAIRES SUR BLANC — pilule encre --neutral-4, texte
+        blanc, hauteur ≥ 48 px (« Voir toute la flotte »,
+        « Découvrir nos véhicules ») ;
+     3. ÉTIQUETTES DE DURÉE des étapes — pastille gris clair, texte
+        noir 70 % (styles dans process-stepper.css, valeurs TODO dans
+        process-stepper.tsx) ;
+     4. TITRES EN CASSE NORMALE — jamais de majuscules géantes ; les
+        eyebrows conservent leurs capitales espacées.
+
+   Feuille chargée EN DERNIER (layout.tsx) : elle ne pose que des
+   surcharges de matière (contour, ombre, casse), jamais de géométrie,
+   de couleur nouvelle, d'animation ni de police.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1 · CARTES SUR FOND BLANC — contour 1 px noir 10 %, aucune ombre.
+   Le rayon reste celui de chaque composant (`--radius-card`) : on ne
+   touche ni aux rayons, ni aux espacements, ni aux photos.
+   `border-width` / `border-color` seuls (jamais le raccourci
+   `border`) : un filet pointillé posé par une utilitaire reste
+   pointillé. Les variantes d'encre (`--night`) sont exclues : elles
+   ne sont pas posées sur le blanc.
+   ------------------------------------------------------------------ */
+.fleet-slide,
+.fleet-card,
+.card-vehicle:not(.card-vehicle--night),
+.vcard:not(.vcard--night),
+.arc-intent,
+.arc-config,
+.panel:not(.panel-night) {
+  border-width: 1px !important;
+  border-color: hsl(var(--neutral-4) / 0.1) !important;
+  box-shadow: none !important;
+}
+
+/* Aucune ombre au survol non plus : la carte reste un carton net.
+   (Les translations de survol et le zoom de photo sont conservés :
+   ce sont des mouvements, pas des ombres.) */
+@media (hover: hover) and (pointer: fine) {
+  .fleet-slide:hover,
+  .fleet-card:hover,
+  .card-vehicle:not(.card-vehicle--night):hover,
+  .card-vehicle.vcard:not(.vcard--night):hover,
+  .arc-intent:hover,
+  .panel:not(.panel-night):hover,
+  .panel-interactive:not(.panel-night):hover {
+    box-shadow: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   2 · BOUTONS SECONDAIRES SUR BLANC — pilule encre pleine, texte
+   blanc, hauteur ≥ 48 px.
+   · « Découvrir nos véhicules » (`.fleet-all-pill`) : déjà en pilule
+     encre 48 px — rappel des trois valeurs pour qu'aucune couche
+     antérieure ne puisse les affaiblir ;
+   · « Voir toute la flotte » de la section famille (`.family-link`) :
+     le lien texte devient la MÊME pilule (voir family-journeys.css).
+   ------------------------------------------------------------------ */
+.fleet-all-pill {
+  background-color: var(--btn-dark-bg) !important;
+  color: var(--btn-dark-text) !important;
+  block-size: 48px !important;
+  min-block-size: 48px !important;
+}
+
+/* ------------------------------------------------------------------
+   4 · TITRES EN CASSE NORMALE.
+   Aucun titre de section ne s'écrit en capitales : la casse du texte
+   source est respectée telle quelle. Les eyebrows (`.arc-eyebrow`,
+   `.arc-section-head__eyebrow`) gardent leurs capitales espacées et ne
+   sont pas touchés. Le H1 du hero n'est pas concerné.
+   ------------------------------------------------------------------ */
+.arc-section-title,
+.arc-section-head__title,
+.arc-title-jumbo {
+  text-transform: none !important;
+}

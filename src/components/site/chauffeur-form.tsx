@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, MessageCircle, TriangleAlert } from "lucide-react";
 import type { Locale } from "@/lib/messages";
-import { configuredWhatsAppDigits } from "@/lib/contact-links";
 import {
   CHAUFFEUR_DESTINATIONS,
   CHAUFFEUR_PICKUPS,
@@ -54,22 +53,12 @@ export function ChauffeurForm({
   locale,
   phone,
   initialService = null,
-  service: serviceProp = null,
-  onServiceChange,
 }: {
   locale: Locale;
   phone: string;
   initialService?: ChauffeurServiceId | null;
-  /**
-   * Service piloté depuis l'extérieur (accordéon de la page, en mobile) :
-   * source unique de vérité quand il est fourni. La logique d'envoi, les
-   * étapes et la validation restent identiques.
-   */
-  service?: ChauffeurServiceId | null;
-  onServiceChange?: (service: ChauffeurServiceId) => void;
 }) {
   const t = chauffeurCopy[locale].form;
-  const whatsappDigits = configuredWhatsAppDigits(phone);
   const [step, setStep] = useState(0);
   const [values, setValues] = useState<Values>({
     service: initialService ?? "transfert",
@@ -89,8 +78,6 @@ export function ChauffeurForm({
     consent: false,
   });
   const [errors, setErrors] = useState<Errors>({});
-  /* Service effectif : voir plus bas, après `set`. */
-  const activeService = serviceProp ?? values.service;
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [failure, setFailure] = useState("");
@@ -104,20 +91,7 @@ export function ChauffeurForm({
     setErrors((e) => (e[key] ? { ...e, [key]: undefined } : e));
   }, []);
 
-  /* Service piloté par l'accordéon de la page quand la props est
-     fournie ; l'état interne reste la source sinon. */
-  const selectService = useCallback(
-    (next: ChauffeurServiceId) => {
-      if (onServiceChange) {
-        onServiceChange(next);
-        return;
-      }
-      set("service", next);
-    },
-    [onServiceChange, set],
-  );
-
-  const needsDuration = activeService !== "transfert";
+  const needsDuration = values.service !== "transfert";
 
   const validate = useCallback(
     (which: 0 | 1): Errors => {
@@ -192,7 +166,7 @@ export function ChauffeurForm({
     const c = chauffeurCopy[locale];
     const lines = [
       c.whatsappMessage,
-      `${t.service} : ${t.services[activeService]}`,
+      `${t.service} : ${t.services[values.service]}`,
       `${t.date} : ${values.date} ${values.time}`,
       `${t.pickup} : ${values.pickup}`,
       `${t.destination} : ${values.destination}`,
@@ -223,7 +197,7 @@ export function ChauffeurForm({
         <dl className="ch-recap" style={{ textAlign: "start" }}>
           <div>
             <dt>{t.service}</dt>
-            <dd>{t.services[activeService]}</dd>
+            <dd>{t.services[values.service]}</dd>
           </div>
           <div>
             <dt>{t.date}</dt>
@@ -247,17 +221,15 @@ export function ChauffeurForm({
           </div>
         </dl>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          {whatsappDigits ? (
-            <a
-              className="ch-btn ch-btn--solid"
-              href={`https://wa.me/${whatsappDigits}?text=${encodeURIComponent(recapMessage)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />
-              {t.successWhatsapp}
-            </a>
-          ) : null}
+          <a
+            className="ch-btn ch-btn--solid"
+            href={`https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(recapMessage)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <MessageCircle className="h-4 w-4" aria-hidden="true" />
+            {t.successWhatsapp}
+          </a>
           <button
             type="button"
             className="ch-btn"
@@ -324,7 +296,7 @@ export function ChauffeurForm({
           <fieldset>
             <legend className="sr-only">{t.step1Title}</legend>
 
-            <div className="ch-field" data-ch-service-field="true">
+            <div className="ch-field">
               <span className="ch-label" id="ch-service-label">
                 {t.service}
               </span>
@@ -334,8 +306,8 @@ export function ChauffeurForm({
                     key={s}
                     type="button"
                     className="ch-seg__btn"
-                    aria-pressed={activeService === s}
-                    onClick={() => selectService(s)}
+                    aria-pressed={values.service === s}
+                    onClick={() => set("service", s)}
                   >
                     {t.services[s]}
                   </button>
@@ -429,30 +401,26 @@ export function ChauffeurForm({
                 </span>
               ) : null}
             </label>
-            {CHAUFFEUR_DESTINATIONS.length > 0 ? (
-              <>
-                <p className="ch-label" style={{ marginBlockStart: 12 }}>
-                  {t.destinationsHint}
-                </p>
-                <div className="ch-chips">
-                  {CHAUFFEUR_DESTINATIONS.map((d) => (
-                    <button
-                      key={d}
-                      type="button"
-                      className="ch-chipbtn"
-                      onClick={() =>
-                        set(
-                          "destination",
-                          values.destination ? `${values.destination} · ${d}` : d,
-                        )
-                      }
-                    >
-                      {d}
-                    </button>
-                  ))}
-                </div>
-              </>
-            ) : null}
+            <p className="ch-label" style={{ marginBlockStart: 12 }}>
+              {t.destinationsHint}
+            </p>
+            <div className="ch-chips">
+              {CHAUFFEUR_DESTINATIONS.map((d) => (
+                <button
+                  key={d}
+                  type="button"
+                  className="ch-chipbtn"
+                  onClick={() =>
+                    set(
+                      "destination",
+                      values.destination ? `${values.destination} · ${d}` : d,
+                    )
+                  }
+                >
+                  {d}
+                </button>
+              ))}
+            </div>
 
             {needsDuration ? (
               <label className="ch-field" htmlFor="ch-duration">
