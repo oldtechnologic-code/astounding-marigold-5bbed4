@@ -4,6 +4,7 @@ import type { ComponentType, CSSProperties, KeyboardEvent as ReactKeyboardEvent,
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { FamilyJourneys } from "@/components/site/family-journeys";
+import "./atouts-desktop.css";
 import "./atouts-mobile.css";
 import Image from "next/image";
 // Bannière promotionnelle « Réservez en 3 étapes, en 2 minutes » — fichiers copies
