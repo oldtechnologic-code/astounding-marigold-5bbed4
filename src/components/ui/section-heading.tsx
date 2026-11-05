@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
  *      `text-wrap: balance` ; clamp(..., 44px) max sur PC (1920, 1440, 1366) ;
  *   3. Sous-titre centré (`max-width: 36ch`, `margin-inline: auto`, `text-wrap: balance`).
  */
+ */
 export function SectionHeading({
   eyebrow,
   eyebrowClassName,
