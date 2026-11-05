@@ -1,0 +1,268 @@
+/* ============================================================\n   VOITURE DU MOIS — refonte complète desktop (Règles) \n   ------------------------------------------------------------\n   - Conteneur 1200-1280 px (1200 px choisi) \n   - Espacement 80-96 px (80 px padding-block-start/end) \n   - Hiérarchie : Titres 12-13 px (balance) / clamp 44 px / 17-18 px (balance) \n   - 2-4 colonnes (4 colonnes pour les specs, 2 pour l'image/info) \n   - 70 vh max (image max-block-size 70vh) \n   - Menu sticky/opaque (déjà géré par navbar.tsx) \n   - Alternance fonds (data-surface=\"warm\" sur le section) \n   ============================================================ */
+
+.vdm-section {
+  /* Conteneur 1200-1280 px */
+  margin-inline: auto;
+  width: 100%;
+  max-width: clamp(1200px, 90vw, 1280px);
+  /* Espacement 80-96 px */
+  padding-block-start: 80px;
+  padding-block-end: 96px;
+  /* Alternance fond (data-surface="warm" gère le fond via globals/home-layout) */
+  background-color: var(--background, var(--color-surface-warm));
+  color: var(--text-strong-on-warm, var(--neutral-100));
+}
+@media (min-width: 768px) {
+  .vdm-section { padding-block-start: 96px; padding-block-end: 96px; }
+}
+
+/* 2. En-tête centré (SectionHeading) */
+.vdm-section .arc-section-head__eyebrow {
+  font-size: clamp(12px, 4.6vw, 13px);
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+}
+.vdm-section .arc-section-head__title {
+  margin-block-start: 16px;
+  font-family: var(--font-heading);
+  /* Titres 12-13 px (balance) / clamp 44 px / 17-18 px (balance) */
+  font-size: clamp(13px, 4.6vw, 44px);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  text-wrap: balance;
+  color: var(--title-on-warm, var(--neutral-100));
+}
+.vdm-section .arc-section-head__desc {
+  margin-block-start: 12px;
+  font-size: clamp(13px, 4.6vw, 18px);
+  line-height: 1.6;
+  color: var(--text-muted-on-warm, var(--neutral-60));
+}
+
+/* 3. Image pleine largeur mobile / 16:9 arrondie desktop (max 70 vh) */
+.vdm-stage {
+  /* 70 vh max (Règle) */
+  max-block-size: 70vh !important;
+  /* Colonnes 2-4 adaptatives : 1 colonne mobile, 2 colonnes desktop (image + info) */
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 768px) {
+  .vdm-stage {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+.vdm-layer {
+  block-size: 100%;
+  inline-size: 100%;
+}
+.vdm-layer--ext {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+}
+@media (min-width: 768px) {
+  .vdm-layer--ext {
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+}
+.vdm-layer--int {
+  aspect-ratio: 4 / 5;
+  border-radius: 0;
+  display: none;
+}
+@media (min-width: 768px) {
+  .vdm-layer--int {
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 24px;
+  }
+}
+
+.vdm-scrim {
+  background: linear-gradient(
+    to top,
+    hsl(var(--neutral-0) / 0.8) 0%,
+    hsl(var(--neutral-0) / 0.5) 50%,
+    transparent 100%
+  );
+}
+
+.vdm-line {
+  background: var(--line-3, hsl(var(--neutral-4) / 0.16));
+}
+
+.vdm-handle {
+  /* 44 px min-block-size (Règle) */
+  min-block-size: 44px;
+  block-size: 44px;
+  inline-size: 44px;
+  border-radius: 999px;
+  background: hsl(var(--neutral-100));
+  color: var(--color-ink);
+}
+
+.vdm-badge {
+  background: hsl(var(--brand-red-ch) / 0.9);
+  color: hsl(var(--neutral-100));
+}
+
+.vdm-overlay {
+  position: absolute;
+  inset-block-end: 16px;
+  inset-inline: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.vdm-overlay__cat {
+  font-size: clamp(12px, 4.6vw, 13px);
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+  color: var(--neutral-100);
+}
+.vdm-overlay__name {
+  font-family: var(--font-heading);
+  /* Titres 12-13 px (balance) / clamp 44 px / 17-18 px (balance) */
+  font-size: clamp(13px, 4.6vw, 44px);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--neutral-100);
+  text-wrap: balance;
+}
+.vdm-overlay__specs {
+  font-size: clamp(13px, 4.6vw, 18px);
+  color: var(--neutral-80);
+}
+.vdm-overlay__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 8px;
+}
+.vdm-overlay__price {
+  font-size: clamp(17px, 4.6vw, 44px);
+}
+.vdm-overlay__cta {
+  min-block-size: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  background: var(--brand-red-ch);
+  color: var(--neutral-100);
+  font-size: clamp(13px, 4.6vw, 18px);
+}
+
+/* 4. Sélecteur Extérieur / Intérieur (hors image, centré, -mt-6, 2 segments égaux, h 44 px) */
+.vdm-seg {
+  min-block-size: 44px;
+  block-size: 44px;
+  padding-inline: 16px;
+}
+.vdm-seg__btn {
+  min-block-size: 44px;
+  block-size: 44px;
+  font-size: clamp(13px, 4.6vw, 18px);
+}
+
+/* 5. Carte d'infos blanche sous le sélecteur (desktop uniquement ≥ 768 px) */
+.vdm-info-card {
+  /* 2-4 colonnes adaptatives : 4 colonnes pour les specs */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  padding-block: 80px; /* Espacement 80-96 px */
+  padding-block-end: 96px;
+  background: var(--background, var(--color-surface-warm));
+  border-radius: 24px;
+  border: 1px solid color-mix(in srgb, var(--color-ink) 8%, transparent);
+}
+@media (min-width: 768px) {
+  .vdm-info-card { padding-block: 96px; }
+}
+
+.vdm-brand {
+  font-size: clamp(12px, 4.6vw, 13px);
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+  color: var(--neutral-100);
+}
+.vdm-model {
+  font-family: var(--font-heading);
+  /* Titres 12-13 px (balance) / clamp 44 px / 17-18 px (balance) */
+  font-size: clamp(13px, 4.6vw, 44px);
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--neutral-100);
+  text-wrap: balance;
+}
+
+.vdm-specs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+.vdm-spec {
+  font-size: clamp(13px, 4.6vw, 18px);
+  color: var(--neutral-80);
+}
+.vdm-spec__value {
+  font-size: clamp(17px, 4.6vw, 44px);
+  font-weight: var(--title-weight, 500);
+}
+.vdm-spec__label {
+  font-size: clamp(12px, 4.6vw, 13px);
+  letter-spacing: var(--label-tracking, 0.08em);
+  text-transform: uppercase;
+}
+
+.vdm-price {
+  font-size: clamp(17px, 4.6vw, 44px);
+}
+.vdm-price__from {
+  font-size: clamp(12px, 4.6vw, 13px);
+}
+.vdm-price__amount {
+  font-size: clamp(17px, 4.6vw, 44px);
+}
+.vdm-price__unit {
+  font-size: clamp(13px, 4.6vw, 18px);
+}
+
+.vdm-cta {
+  min-block-size: 44px;
+  font-size: clamp(13px, 4.6vw, 18px);
+}
+
+.vdm-available {
+  font-size: clamp(12px, 4.6vw, 13px);
+}
+.vdm-reassure {
+  font-size: clamp(13px, 4.6vw, 18px);
+  color: var(--neutral-60);
+}
+
+/* --- 70 vh max (Règle) --- */
+.vdm-stage, .vdm-layer--ext, .vdm-layer--int {
+  max-block-size: 70vh !important;
+}
+
+@media (min-width: 1024px) {
+  .vdm-section { padding-inline: 32px; }
+}
+@media (min-width: 1280px) {
+  .vdm-section { padding-inline: 40px; }
+}
+
+/* Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  .vdm-stage, .vdm-layer--ext, .vdm-layer--int, .vdm-handle, .vdm-overlay, .vdm-overlay__cat, .vdm-overlay__name, .vdm-overlay__specs, .vdm-overlay__foot, .vdm-overlay__price, .vdm-overlay__cta, .vdm-seg, .vdm-seg__btn, .vdm-info-card, .vdm-brand, .vdm-model, .vdm-specs, .vdm-spec, .vdm-spec__value, .vdm-spec__label, .vdm-price, .vdm-price__from, .vdm-price__amount, .vdm-price__unit, .vdm-cta, .vdm-available, .vdm-reassure {
+    transition: none !important;
+    animation: none !important;
+  }
+}
