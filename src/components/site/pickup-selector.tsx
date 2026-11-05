@@ -167,11 +167,60 @@ export function PickupSelector() {
                 </span>
               </span>
               {/* Ligne secondaire — petit gris ; absente pour les deux
-                  centres-ville, dont le nom se suffit. */}\n              {s.sub ? (\n                <span className=\"w-full truncate text-xs leading-none text-foreground-faint\">\n                  {s.sub}\n                </span>\n              ) : null}\n            </button>\n          );\n        })}\n      </div>\n\n      {/* 4 — LE panneau crème. Un seul, SOUS les boutons, remplacé —\n          jamais quatre empilés. */}\n      <div\n        id=\"pickup-panel\"\n        role=\"tabpanel\"\n        aria-labelledby={`pickup-tab-${spot?.id}`}\n        className=\"mx-auto mt-3 sm:max-w-[34rem]\"\n      >\n        <div\n          /* Voile champagne en tête de carte, blanc en bas : la seule\n              matière du bloc, et elle ne coûte aucune image. */\n          className=\"relative overflow-hidden rounded-2xl border border-border bg-background p-3.5 shadow-[var(--shadow-soft)] sm:p-4\"\n        >\n          <span className=\"rule-brand absolute inset-x-0 top-0 h-px\" aria-hidden=\"true\" />\n          {/* `min-h` : les quatre textes n'ont pas la même longueur (un
+                  centres-ville, dont le nom se suffit. */}
+              {s.sub ? (
+                <span className="w-full truncate text-xs leading-none text-foreground-faint">
+                  {s.sub}
+                </span>
+              ) : null}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* 4 — LE panneau crème. Un seul, SOUS les boutons, remplacé —
+          jamais quatre empilés. */}
+      <div
+        id="pickup-panel"
+        role="tabpanel"
+        aria-labelledby={`pickup-tab-${spot?.id}`}
+        className="mx-auto mt-3 sm:max-w-[34rem]"
+      >
+        <div
+          /* Voile champagne en tête de carte, blanc en bas : la seule
+              matière du bloc, et elle ne coûte aucune image. */
+          className="relative overflow-hidden rounded-2xl border border-border bg-background p-3.5 shadow-[var(--shadow-soft)] sm:p-4"
+        >
+          <span className="rule-brand absolute inset-x-0 top-0 h-px" aria-hidden="true" />
+          {/* `min-h` : les quatre textes n'ont pas la même longueur (un
               titre tient sur une ligne à Rabat, deux à l'Aéroport) ; sans
               ce plancher, la section respire à chaque clic. Le CTA est
               poussé en bas par `mt-auto` : le reste se répartit en air,
-              jamais en décalage. */}\n          <div key={spot?.id} className=\"pickup-swap flex min-h-[252px] flex-col sm:min-h-[224px]\">\n            <p className=\"flex items-center gap-1.5 text-xs font-medium uppercase leading-none tracking-[0.18em] text-ink\">\n              {Icon && <Icon className=\"h-3.5 w-3.5 shrink-0\" strokeWidth={2} aria-hidden=\"true\" />}\n              {spot?.name}\n            </p>\n\n            <h3 className=\"mt-1.5 font-heading text-[18px] font-medium leading-[1.25] tracking-heading text-foreground text-balance sm:text-[19px]\">\n              {spot?.title}\n            </h3>\n            <p className=\"mt-1 text-[12.5px] leading-[1.5] text-foreground-soft\">\n              {spot?.desc}\n            </p>\n\n            <ul className=\"mt-2.5 flex flex-col gap-1.5\">\n              {spot?.benefits.map((b) => (\n                <li key={b} className=\"flex items-center gap-2 text-[12.5px] leading-[1.35] text-foreground\">\n                  <span\n                    className=\"flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-surface-muted ring-1 ring-ink/20\"\n                    aria-hidden=\"true\"\n                  >\n                    <Check className=\"h-2.5 w-2.5 text-ink\" strokeWidth={3.2} aria-hidden=\"true\" />\n                  </span>\n                  {b}\n                </li>\n              ))}\n            </ul>\n\n            {/* Action : PLEINE LARGEUR du panneau, dans le même satin
+              jamais en décalage. */}\n          <div key={spot?.id} className="pickup-swap flex min-h-[252px] flex-col sm:min-h-[224px]">
+            <p className="flex items-center gap-1.5 text-xs font-medium uppercase leading-none tracking-[0.18em] text-ink">
+              {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
+              {spot?.name}
+            </p>
+
+            <h3 className="mt-1.5 font-heading text-[18px] font-medium leading-[1.25] tracking-heading text-foreground text-balance sm:text-[19px]">
+              {spot?.title}
+            </h3>
+            <p className="mt-1 text-[12.5px] leading-[1.5] text-foreground-soft">
+              {spot?.desc}
+            </p>
+
+            <ul className="mt-2.5 flex flex-col gap-1.5">
+              {spot?.benefits.map((b) => (
+                <li key={b} className="flex items-center gap-2 text-[12.5px] leading-[1.35] text-foreground">
+                  <span
+                    className="flex h-[17px] w-[17px] shrink-0 items-center justify-center rounded-full bg-surface-muted ring-1 ring-ink/20"
+                    aria-hidden="true"
+                  >
+                    <Check className="h-2.5 w-2.5 text-ink" strokeWidth={3.2} aria-hidden="true" />
+                  </span>
+                  {b}
+                </li>
+              ))}\n            </ul>\n\n            {/* Action : PLEINE LARGEUR du panneau, dans le même satin
                 bordeaux qu'avant (`.btn-satin`, coins très arrondis,
                 44 px de haut). Elle conduit au module de réservation et
                 lui transmet le lieu choisi (sans rechargement) : c'est
