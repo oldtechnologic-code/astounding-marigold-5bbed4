@@ -40,13 +40,7 @@ export function ProcessStepper() {
   const labels = t.process.stepper;
 
   return (
-    <section
-      id="processus"
-      aria-labelledby="process-title"
-      data-surface="dark"
-      className="process-section-root group/process bg-background py-14 text-ink sm:py-20"
-    >
-      <ol className="frise" aria-label={labels.listLabel}>
+    <ol className="frise" aria-label={labels.listLabel}>
       {steps.map((step, index) => (
         <li key={index} className="frise__step" data-last={index === steps.length - 1 ? "true" : undefined}>
           <span className="frise__num" aria-hidden="true">
@@ -62,7 +56,6 @@ export function ProcessStepper() {
           </div>
         </li>
       ))}
-      </ol>
-    </section>
+    </ol>
   );
 }

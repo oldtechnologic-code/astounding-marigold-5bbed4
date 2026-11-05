@@ -51,13 +51,10 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
   const labelCls = "text-xs font-medium uppercase tracking-[0.11em] text-foreground-faint";
 
   return (
-    <section
-      id="contact"
-      aria-labelledby="contact-title"
-      data-surface="dark"
-      className="contact-section-root group/contact bg-background py-14 text-ink sm:py-20"
-    >
-      <div className="contact-page-container mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-5 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-7 xl:max-w-7xl xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
+    <div className="bg-background">
+      {/* Page compacte : les deux colonnes se répondent sans vide entre
+          elles ; chaque bloc s'enchaîne au suivant à intervalle constant. */}
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-5 sm:px-6 sm:py-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-10 lg:px-8 lg:py-7 xl:max-w-7xl xl:px-10 2xl:max-w-[90rem] 2xl:px-12">
         {/* Coordonnées */}
         <Reveal variant="line" delay={80} className="order-1 min-w-0 lg:order-2">
           <h2 className="arc-block-title text-[17px] text-foreground">
@@ -88,7 +85,11 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
                   )}
                 </dd>
               </div>
-            ))}\n          </dl>\n\n          {/* Actions directes — l'appel et WhatsApp d'abord, sur mobile. */}\n          <div className="mt-4 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
+            ))}
+          </dl>
+
+          {/* Actions directes — l'appel et WhatsApp d'abord, sur mobile. */}
+          <div className="mt-4 flex flex-col gap-3 min-[420px]:flex-row min-[420px]:items-center">
             <a
               href={`tel:${phone}`}
               className="btn-secondary [--btn-h:44px] [--btn-px:20px] !text-sm"
@@ -146,7 +147,8 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
             </div>
           </div>
 
-          {/* QR — utile au comptoir et sur documents ; discret ici. */}\n          <div className="mt-6 border-t border-border pt-5">
+          {/* QR — utile au comptoir et sur documents ; discret ici. */}
+          <div className="mt-6 border-t border-border pt-5">
             <p className="text-xs font-medium uppercase tracking-[0.11em] text-foreground-faint">
               {t.contact.whatsappQr}
             </p>
@@ -154,7 +156,8 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           </div>
         </Reveal>
 
-        {/* Formulaire */}\n        <Reveal variant="line" className="order-2 min-w-0 lg:order-1">
+        {/* Formulaire */}
+        <Reveal variant="line" className="order-2 min-w-0 lg:order-1">
           <h2 className="arc-block-title text-[17px] text-foreground">
             {t.contact.sectionTitle}
           </h2>
@@ -168,6 +171,6 @@ export function ContactPageClient({ agency }: { agency?: Agency | null }) {
           </div>
         </Reveal>
       </div>
-    </section>
+    </div>
   );
 }

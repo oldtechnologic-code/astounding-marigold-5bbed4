@@ -126,15 +126,7 @@ export function TestimonialSwitcher({
   };
 
   return (
-    <section
-      id="temoignages"
-      aria-labelledby="testimonial-title"
-      data-surface="dark"
-      className="testimonial-switcher group/testimonial bg-background py-14 text-ink sm:py-20"
-      lang={lang}
-      dir={dir}
-      aria-label={ariaLabel}
-    >
+    <section className="testimonial-switcher" lang={lang} dir={dir} aria-label={ariaLabel}>
       <div
         className="testimonial-switcher__card"
         onPointerDown={onPointerDown}
