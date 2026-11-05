@@ -79,7 +79,13 @@ export function PickupSelector() {
   const Icon = meta?.icon;
 
   return (
-    <div className="mx-auto w-full max-w-[46rem]">
+    <section
+      id="pickup"
+      aria-labelledby="pickup-title"
+      data-surface="dark"
+      className="pickup-section-root group/pickup bg-background py-14 text-ink sm:py-20"
+    >
+      <div className="pickup-selector-container mx-auto w-full max-w-[46rem]">
       {/* 0 — BARRE DE PROGRESSION : trois segments de 4 px, écart de
           8 px. Le premier porte le bordeaux de la charte (l'étape en
           cours), les deux suivants un gris clair (les étapes à venir).

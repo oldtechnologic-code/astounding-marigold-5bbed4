@@ -22,8 +22,14 @@ export function FaqAccordion({
   className?: string;
 }) {
   return (
-    <div className={cn("min-w-0 border-t border-border-strong/60", className)}>
-      {items.map((item, index) => (
+    <section
+      id="faq"
+      aria-labelledby="faq-title"
+      data-surface="dark"
+      className={cn("faq-section-root min-w-0 border-t border-border-strong/60", className)}
+    >
+      <div className="faq-accordion-container">
+        {items.map((item, index) => (
         <Reveal key={index} variant="line" delay={stagger(index)}>
           <details className="group border-b border-border-strong/60">
             <summary className="faq-q flex min-h-[64px] cursor-pointer list-none items-center justify-between gap-4 py-4 text-[15px] font-medium text-foreground transition-colors duration-300 hover:text-ink [&::-webkit-details-marker]:hidden sm:text-base">
@@ -51,6 +57,7 @@ export function FaqAccordion({
           </details>
         </Reveal>
       ))}
-    </div>
+      </div>
+    </section>
   );
 }
