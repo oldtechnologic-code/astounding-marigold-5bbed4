@@ -1,1 +1,1936 @@
-/* ============================================================\n   « Chauffeur privé & circuits touristiques » — section d'accueil\n   et page dédiée.\n\n   RÈGLES DE REFONTE DESKTOP (1200-1280 PX, ESPACEMENT 80-96 PX)\n   ------------------------------------------------------------\n   · Conteneur : 1200-1280 px (max-width, mx-auto). \n   · Espacement : 80-96 px (padding-block, gap). \n   · Hiérarchie : Titre (clamp 44 px, 12-13 px base, 17-18 px balance), \n     Accroche (12-13 px), Sous-titre (17-18 px balance). \n   · Colonnes : 2-4 (grille bento/itinéraire). \n   · Hauteur max : 70 vh (conteneur). \n   · Menu : Sticky/Opaque (hérité de globals.css / navbar.tsx). \n   · Alternance fonds : surface sombre (hsl(var(--ink-deep))). \n   ============================================================ */\n\n/* ---------- 1. Surface & structure (Desktop Refactor) ---------- */\n\n.ch-section {\n  position: relative;\n  isolation: isolate;\n  background-color: hsl(var(--ink-deep));\n  color: hsl(var(--neutral-100) / 0.7);\n  /* Conteneur Desktop : 1200-1280 px */\n  margin-inline: auto;\n  max-width: clamp(1200px, 90vw, 1280px);\n  /* Espacement vertical : 80-96 px */\n  padding-block: clamp(80px, 5vw, 96px);\n  padding-inline: 20px;\n  /* Hauteur max : 70 vh */\n  min-block-size: 70vh;\n  max-block-size: 70vh;\n  overflow: clip;\n  /* Alternance fonds : surface sombre */\n  border-start-start-radius: 32px;\n  border-start-end-radius: 32px;\n}\n\n@media (min-width: 1024px) {\n  .ch-section {\n    margin-block-start: clamp(80px, 5vw, 96px);\n    border-radius: 0;\n    padding-block: clamp(80px, 5vw, 96px);\n    padding-inline: 40px;\n  }\n}\n\n.ch-shell {\n  margin-inline: auto;\n  width: 100%;\n  /* Conteneur Desktop */\n  max-width: clamp(1200px, 90vw, 1280px);\n}\n\n@media (min-width: 1024px) {\n  /* Grille : 2-4 colonnes */\n  .ch-grid {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n    column-gap: clamp(80px, 5vw, 96px);\n    align-items: center;\n    /* Hauteur max : 70 vh */\n    min-block-size: 70vh;\n    max-block-size: 70vh;\n    overflow: hidden;\n  }\n  .ch-col-text {\n    grid-column: 1 / span 2;\n  }\n  .ch-col-media {\n    grid-column: 3 / -1;\n    margin-inline-end: 0;\n  }\n}\n\n/* ---------- 2. Hiérarchie (Titre, Accroche, Sous-titre) ---------- */\n\n.ch-eyebrow {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  /* Base : 12-13 px */\n  font-size: clamp(0.75rem, 0.8vw + 0.5rem, 0.8125rem); /* ~12-13 px */\n  line-height: 1;\n  letter-spacing: 0.22em;\n  text-transform: uppercase;\n  color: hsl(var(--neutral-100) / 0.6);\n}\n\n.ch-eyebrow__rule {\n  display: block;\n  block-size: 1px;\n  inline-size: 40px;\n  background-color: hsl(var(--neutral-100) / 0.35);\n  transform: scaleX(0);\n  transform-origin: center;\n}\n\n[data-inview=\"true\"] .ch-eyebrow__rule {\n  animation: ch-rule 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;\n}\n\n@keyframes ch-rule {\n  from {\n    transform: scaleX(0);\n  }\n  to {\n    transform: scaleX(1);\n  }\n}\n\n.ch-title {\n  margin-block-start: clamp(16px, 1vw, 20px); /* ~12-13 px base */\n  /* Titre : clamp 44 px */\n  font-family: var(--font-heading, var(--font-serif, serif));\n  font-size: clamp(2.75rem, 1.5vw + 1.5rem, 2.75rem); /* ~44 px */\n  line-height: 1.04;\n  letter-spacing: -0.01em;\n  color: hsl(var(--neutral-100));\n  text-wrap: balance;\n}\n\n.ch-line {\n  display: block;\n  overflow: hidden;\n  padding-block: 0.06em 0.22em;\n  margin-block-end: -0.22em;\n}\n\n.ch-line__inner {\n  display: block;\n  transform: translateY(108%);\n}\n\n[data-inview=\"true\"] .ch-line__inner {\n  animation: ch-rise 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;\n}\n\n[data-inview=\"true\"] .ch-line:nth-of-type(2) .ch-line__inner {\n  animation-delay: 150ms;\n}\n\n@keyframes ch-rise {\n  from {\n    transform: translateY(108%);\n  }\n  to {\n    transform: translateY(0);\n  }\n}\n\n.ch-accent {\n  display: inline-block;\n  color: hsl(var(--brand-coral-ch));\n  font-style: italic;\n}\n\n[dir=\"rtl\"] .ch-accent {\n  font-style: normal;\n}\n\n[data-inview=\"true\"] .ch-accent {\n  animation: ch-accent 900ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;\n}\n\n@keyframes ch-accent {\n  from {\n    opacity: 0;\n    filter: blur(8px);\n    transform: translateY(40%);\n  }\n  to {\n    opacity: 1;\n    filter: blur(0);\n    transform: translateY(0);\n  }\n}\n\n.ch-intro {\n  margin-block-start: clamp(16px, 1vw, 20px); /* ~12-13 px base */\n  max-width: 46ch;\n  /* Sous-titre : 17-18 px balance */\n  font-size: clamp(1.0625rem, 1.1vw + 0.5rem, 1.125rem); /* ~17-18 px */\n  line-height: 1.65;\n  color: hsl(var(--neutral-100) / 0.7);\n  text-wrap: balance;\n}\n\n/* ---------- 3. Colonnes & Grille (2-4 colonnes) ---------- */\n\n@media (min-width: 1024px) {\n  .ch-grid {\n    /* 2-4 colonnes adaptatives */\n    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n    column-gap: clamp(80px, 5vw, 96px);\n    align-items: center;\n    /* Hauteur max : 70 vh */\n    min-block-size: 70vh;\n    max-block-size: 70vh;\n    overflow: hidden;\n  }\n  .ch-col-text {\n    grid-column: 1 / span 2;\n  }\n  .ch-col-media {\n    grid-column: 3 / -1;\n    margin-inline-end: 0;\n  }\n}\n\n/* ---------- 4. Photo & Conteneur (70 vh max) ---------- */\n\n.ch-media {\n  position: relative;\n  margin-block-start: clamp(16px, 1vw, 20px);\n  border-radius: 28px;\n  border: 1px solid hsl(var(--neutral-100) / 0.12);\n  overflow: hidden;\n  aspect-ratio: 4 / 5;\n  background-color: hsl(var(--ink-soft));\n  /* Hauteur max : 70 vh */\n  max-block-size: 70vh;\n}\n\n@media (min-width: 1024px) {\n  .ch-media {\n    margin-block-start: 0;\n    border-start-start-radius: 40px;\n    border-end-start-radius: 40px;\n    border-start-end-radius: 0;\n    border-end-end-radius: 0;\n    aspect-ratio: 5 / 6;\n    max-block-size: 70vh;\n  }\n}\n\n.ch-media__frame {\n  position: absolute;\n  inset: 0;\n  clip-path: inset(100% 0 0 0);\n}\n\n[data-inview=\"true\"] .ch-media__frame {\n  animation: ch-curtain 1100ms cubic-bezier(0.76, 0, 0.24, 1) forwards;\n}\n\n@keyframes ch-curtain {\n  from {\n    clip-path: inset(100% 0 0 0);\n  }\n  to {\n    clip-path: inset(0 0 0 0);\n  }\n}\n\n.ch-media__img {\n  inline-size: 100%;\n  block-size: 100%;\n  object-fit: cover;\n  transform: scale(1.12);\n}\n\n[data-inview=\"true\"] .ch-media__img {\n  animation: ch-settle 1400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;\n}\n\n@keyframes ch-settle {\n  from {\n    transform: scale(1.12);\n  }\n  to {\n    transform: scale(1);\n  }\n}\n\n.ch-media__scrim {\n  position: absolute;\n  inset-block-end: 0;\n  inset-inline: 0;\n  block-size: 45%;\n  background-image: linear-gradient(\n    to top,\n    hsl(var(--ink-deep) / 0.85),\n    hsl(var(--ink-deep) / 0)\n  );\n  pointer-events: none;\n}\n\n.ch-chip {\n  position: absolute;\n  inset-block-end: 16px;\n  inset-inline-start: 16px;\n  display: inline-flex;\n  align-items: center;\n  gap: 8px;\n  padding-block: 8px;\n  padding-inline: 14px;\n  border-radius: 999px;\n  border: 1px solid hsl(var(--neutral-100) / 0.18);\n  background-color: hsl(var(--neutral-0) / 0.35);\n  backdrop-filter: blur(8px);\n  font-size: 12px;\n  letter-spacing: 0.04em;\n  color: hsl(var(--neutral-100) / 0.9);\n}\n\n.ch-media__inset {\n  position: absolute;\n  inset-block-end: 24px;\n  inset-inline-start: 24px;\n  inline-size: 38%;\n  border-radius: 20px;\n  border: 1px solid hsl(var(--neutral-100) / 0.14);\n  overflow: hidden;\n  aspect-ratio: 4 / 3;\n  display: none;\n}\n\n@media (min-width: 1024px) {\n  .ch-media__inset {\n    display: block;\n  }\n}\n\n.ch-slot {\n  display: grid;\n  place-items: center;\n  block-size: 100%;\n  background-image:\n    radial-gradient(120% 80% at 70% 10%, hsl(var(--ink-warm-2) / 0.9), transparent 70%),\n    linear-gradient(160deg, hsl(var(--ink-soft)), hsl(var(--ink-deep)));\n  color: hsl(var(--neutral-100) / 0.45);\n  font-size: 12px;\n  letter-spacing: 0.22em;\n  text-transform: uppercase;\n  text-align: center;\n  padding: 24px;\n}\n\n.ch-slot::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  opacity: 0.05;\n  background-image: repeating-linear-gradient(\n    45deg,\n    hsl(var(--neutral-100)) 0 1px,\n    transparent 1px 3px\n  );\n  pointer-events: none;\n}\n\n/* ---------- 5. Itinéraire (2-4 colonnes) ---------- */\n\n.ch-route {\n  position: relative;\n  margin-block-start: clamp(16px, 1vw, 20px);\n  padding-inline-start: 28px;\n}\n\n.ch-route__label {\n  position: absolute;\n  inline-size: 1px;\n  block-size: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}\n\n.ch-route::before {\n  content: \"\";\n  position: absolute;\n  inset-block: 6px;\n  inset-inline-start: 3px;\n  inline-size: 1px;\n  background-image: repeating-linear-gradient(\n    to bottom,\n    hsl(var(--neutral-100) / 0.25) 0 12px,\n    transparent 12px 22px\n  );\n  transform: scaleY(0);\n  transform-origin: top;\n}\n\n[data-inview=\"true\"] .ch-route::before {\n  animation: ch-rail 1200ms cubic-bezier(0.76, 0, 0.24, 1) forwards;\n}\n\n@keyframes ch-rail {\n  from {\n    transform: scaleY(0);\n  }\n  to {\n    transform: scaleY(1);\n  }\n}\n\n.ch-step {\n  position: relative;\n  display: flex;\n  align-items: baseline;\n  gap: 16px;\n  padding-block: 20px;\n  border-block-end: 1px solid hsl(var(--neutral-100) / 0.08);\n  text-decoration: none;\n  color: inherit;\n  opacity: 0;\n  transform: translateY(18px);\n}\n\n[data-inview=\"true\"] .ch-step {\n  animation: ch-step 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;\n}\n\n[data-inview=\"true\"] .ch-step:nth-of-type(1) {\n  animation-delay: 400ms;\n}\n[data-inview=\"true\"] .ch-step:nth-of-type(2) {\n  animation-delay: 490ms;\n}\n[data-inview=\"true\"] .ch-step:nth-of-type(3) {\n  animation-delay: 580ms;\n}\n\n@keyframes ch-step {\n  to {\n    opacity: 1;\n    transform: translateY(0);\n  }\n}\n\n.ch-step:last-of-type {\n  border-block-end: 0;\n}\n\n.ch-step__node {\n  position: absolute;\n  inset-inline-start: -28px;\n  inset-block-start: 28px;\n  inline-size: 10px;\n  block-size: 10px;\n  border-radius: 999px;\n  border: 1px solid hsl(var(--neutral-100) / 0.45);\n  background-color: hsl(var(--ink-deep));\n  transform: scale(0);\n}\n\n[data-inview=\"true\"] .ch-step__node {\n  animation: ch-node 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;\n}\n\n[data-inview=\"true\"] .ch-step:nth-of-type(1) .ch-step__node {\n  animation-delay: 300ms;\n}\n[data-inview=\"true\"] .ch-step:nth-of-type(2) .ch-step__node {\n  animation-delay: 700ms;\n}\n[data-inview=\"true\"] .ch-step:nth-of-type(3) .ch-step__node {\n  animation-delay: 1100ms;\n}\n\n.ch-step:first-of-type .ch-step__node {\n  background-color: hsl(var(--brand-red-ch));\n  border-color: hsl(var(--brand-red-ch));\n}\n\n@keyframes ch-node {\n  to {\n    transform: scale(1);\n  }\n}\n\n.ch-step__index {\n  flex: 0 0 auto;\n  font-size: 13px;\n  letter-spacing: 0.22em;\n  color: hsl(var(--neutral-100) / 0.5);\n}\n\n.ch-step__body {\n  flex: 1 1 auto;\n}\n\n.ch-step__title {\n  font-family: var(--font-heading, var(--font-serif, serif));\n  /* Titre ligne : 17-18 px balance */\n  font-size: clamp(1.0625rem, 1.1vw + 0.5rem, 1.125rem);\n  line-height: 1.2;\n  color: hsl(var(--neutral-100));\n}\n\n.ch-step__desc {\n  margin-block-start: 6px;\n  font-size: clamp(0.875rem, 1vw + 0.3rem, 1rem); /* ~14-16 px */\n  line-height: 1.55;\n  color: hsl(var(--neutral-100) / 0.6);\n}\n\n.ch-step__arrow {\n  flex: 0 0 auto;\n  align-self: center;\n  color: hsl(var(--neutral-100) / 0.7);\n  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.ch-step:hover .ch-step__arrow,\n.ch-step:focus-visible .ch-step__arrow {\n  transform: translateX(4px);\n}\n\n[dir=\"rtl\"] .ch-step:hover .ch-step__arrow,\n[dir=\"rtl\"] .ch-step:focus-visible .ch-step__arrow {\n  transform: translateX(-4px);\n}\n\n.ch-actions {\n  margin-block-start: clamp(16px, 1vw, 20px);\n  display: flex;\n  flex-direction: column;\n  gap: 20px;\n  opacity: 0;\n  transform: translateY(18px);\n}\n\n[data-inview=\"true\"] .ch-actions {\n  animation: ch-step 800ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;\n}\n\n.ch-cta {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  min-block-size: 51px;\n  padding-block: 4px;\n  padding-inline: 6px 6px;\n  border-radius: 999px;\n  background-color: hsl(var(--neutral-100));\n  color: hsl(var(--ink-deep));\n  text-decoration: none;\n  overflow: hidden;\n  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.ch-cta:active {\n  transform: scale(0.98);\n}\n\n.ch-cta__fill {\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: 999px;\n  background-color: hsl(var(--brand-red-ch));\n  transform: scale(0.2);\n  opacity: 0;\n  transform-origin: start center;\n  transition:\n    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),\n    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.ch-cta:hover .ch-cta__fill,\n.ch-cta:focus-visible .ch-cta__fill {\n  transform: scale(1);\n  opacity: 1;\n}\n\n.ch-cta:hover,\n.ch-cta:focus-visible {\n  color: hsl(var(--neutral-100));\n}\n\n.ch-cta__label {\n  padding-inline-start: 18px;\n  display: flex;\n  flex-direction: column;\n  gap: 2px;\n}\n\n.ch-cta__label strong {\n  font-size: 15px;\n  font-weight: 600;\n  line-height: 1.2;\n}\n\n.ch-cta__label span {\n  font-size: 12px;\n  line-height: 1.2;\n  opacity: 0.6;\n}\n\n.ch-cta__circle {\n  display: grid;\n  place-items: center;\n  inline-size: 42px;\n  block-size: 42px;\n  flex: 0 0 42px;\n  border-radius: 999px;\n  background-color: hsl(var(--brand-red-ch));\n  color: hsl(var(--neutral-100));\n  margin-inline-start: auto;\n}\n\n.ch-whatsapp {\n  display: inline-flex;\n  align-items: center;\n  gap: 12px;\n  font-size: 14px;\n  color: hsl(var(--neutral-100) / 0.8);\n  text-decoration: none;\n}\n\n.ch-whatsapp__circle {\n  display: grid;\n  place-items: center;\n  inline-size: 42px;\n  block-size: 42px;\n  border-radius: 999px;\n  border: 1px solid hsl(var(--neutral-100) / 0.2);\n  color: hsl(var(--neutral-100));\n}\n\n.ch-micro {\n  font-size: 12.5px;\n  color: hsl(var(--neutral-100) / 0.45);\n}\n\n/* ---------- 6. Menu Sticky / Opaque (Hérité) ---------- */\n/* Déjà défini dans globals.css / navbar.tsx. Z-index vérifié. */\n\n/* ============================================================\n   MOBILE (< 1024 PX) — INCHANGÉ (CONSERVE LA LOGIQUE EXISTANTE)\n   ============================================================ */\n\n@media (max-width: 1023.98px) {\n  .ch-section {\n    margin-block-start: 3.5rem;\n    padding-block: 0 3.5rem;\n    padding-inline: 16px;\n    border-end-start-radius: 32px;\n    border-end-end-radius: 32px;\n  }\n\n  .ch-banner {\n    display: block;\n    block-size: 220px;\n    inline-size: calc(100% + 32px);\n    margin-inline: -16px;\n    overflow: clip;\n  }\n\n  .ch-banner__img {\n    display: block;\n    inline-size: 100%;\n    block-size: 100%;\n    max-inline-size: 736px;\n    object-fit: cover;\n    object-position: center 35%;\n    opacity: 0;\n    transform: scale(1.06);\n  }\n\n  [data-inview=\"true\"] .ch-banner__img {\n    animation: ch-banner-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;\n  }\n\n  .ch-banner__sheen {\n    position: absolute;\n    inset: 0;\n    pointer-events: none;\n    opacity: 0;\n    background-image: linear-gradient(\n      105deg,\n      hsl(0 0% 100% / 0) 38%,\n      hsl(41 75.5% 68% / 0.16) 50%,\n      hsl(0 0% 100% / 0) 62%\n    );\n    transform: translateX(-120%);\n  }\n\n  [data-inview=\"true\"] .ch-banner__sheen {\n    animation: ch-sheen 1400ms cubic-bezier(0.22, 1, 0.36, 1) 500ms 1 forwards;\n  }\n\n  .ch-pin {\n    position: absolute;\n    inset-block-start: 16px;\n    inset-inline-start: 16px;\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    padding-block: 7px;\n    padding-inline: 12px;\n    border-radius: 999px;\n    background-color: hsl(20 15.8% 3.7% / 0.55);\n    -webkit-backdrop-filter: blur(8px);\n    backdrop-filter: blur(8px);\n    border: 1px solid hsl(41 75.5% 68% / 0.35);\n    color: var(--ch-text);\n    font-size: 13px;\n    line-height: 1;\n    opacity: 0;\n    transform: translateY(8px);\n  }\n\n  [data-inview=\"true\"] .ch-pin {\n    animation: ch-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 350ms forwards;\n  }\n\n  .ch-pin__icon {\n    inline-size: 14px;\n    block-size: 14px;\n    color: var(--ch-gold);\n  }\n\n  .ch-col-text {\n    position: relative;\n    z-index: 2;\n    margin-block-start: -48px;\n    text-align: center;\n  }\n\n  .ch-eyebrow {\n    justify-content: center;\n    gap: 10px;\n    font-size: 11px;\n    letter-spacing: 0.22em;\n    color: var(--ch-gold-hi);\n    opacity: 0;\n    white-space: nowrap;\n  }\n\n  .ch-eyebrow__long {\n    display: none;\n  }\n\n  .ch-eyebrow__short {\n    display: inline;\n  }\n\n  [data-inview] .ch-eyebrow .ch-eyebrow__rule {\n    inline-size: 24px;\n    block-size: 1px;\n    background-color: hsl(41 75.5% 68% / 0.55);\n    animation: none;\n    transform: none;\n  }\n\n  [data-inview=\"true\"] .ch-eyebrow {\n    animation: ch-fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;\n  }\n\n  .ch-title {\n    margin-block-start: 12px;\n    font-size: clamp(30px, 8vw, 36px);\n    line-height: 1.08;\n    letter-spacing: -0.01em;\n    text-wrap: balance;\n    color: var(--ch-text);\n  }\n\n  .ch-line {\n    display: block;\n    overflow: hidden;\n    padding-block: 0;\n    margin-block-end: 0;\n  }\n\n  .ch-line__inner {\n    transform: translateY(100%);\n    animation: none;\n  }\n\n  [data-inview=\"true\"] .ch-line__inner {\n    animation: ch-mask 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;\n  }\n\n  [data-inview=\"true\"] .ch-line:nth-of-type(2) .ch-line__inner {\n    animation-delay: 90ms;\n  }\n\n  .ch-accent {\n    color: var(--ch-gold);\n  }\n\n  @supports ((-webkit-background-clip: text) or (background-clip: text)) {\n    .ch-accent {\n      background-image: linear-gradient(100deg, hsl(41 75.5% 68%), hsl(39 59% 45.3%));\n      -webkit-background-clip: text;\n      background-clip: text;\n      color: transparent;\n      -webkit-text-fill-color: transparent;\n    }\n  }\n\n  .ch-intro {\n    display: none;\n  }\n\n  .ch-route {\n    position: relative;\n    margin-block-start: clamp(16px, 1vw, 20px);\n    padding-block: 4px;\n    padding-inline: 16px;\n    border-radius: 22px;\n    background-image: linear-gradient(\n      180deg,\n      hsl(0 0% 100% / 0.035),\n      hsl(0 0% 100% / 0.015)\n    );\n    opacity: 0;\n    transform: translateY(14px);\n  }\n\n  .ch-route::after {\n    content: \"\";\n    position: absolute;\n    inset: 0;\n    border-radius: 22px;\n    padding: 1px;\n    background-image: linear-gradient(\n      180deg,\n      hsl(41 75.5% 68% / 0.5),\n      hsl(41 67% 54.7% / 0.08) 45%,\n      hsl(0 0% 0% / 0)\n    );\n    -webkit-mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),\n      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));\n    -webkit-mask-clip: content-box, border-box;\n    mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),\n      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));\n    mask-clip: content-box, border-box;\n    -webkit-mask-composite: xor;\n    mask-composite: exclude;\n    pointer-events: none;\n  }\n\n  .ch-route::before {\n    display: none;\n  }\n\n  [data-inview=\"true\"] .ch-route {\n    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;\n  }\n\n  .ch-step {\n    position: relative;\n    display: grid;\n    grid-template-columns: 24px minmax(0, 1fr) 24px;\n    gap: 14px;\n    align-items: center;\n    min-block-size: 72px;\n    padding-block: 8px;\n    padding-inline: 0;\n    border-block-end: 0;\n    text-align: start;\n    opacity: 0;\n    transform: translateY(10px);\n    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);\n  }\n\n  .ch-step + .ch-step::before {\n    content: \"\";\n    position: absolute;\n    inset-block-start: 0;\n    inset-inline: 0;\n    block-size: 1px;\n    background-image: linear-gradient(\n      90deg,\n      hsl(0 0% 0% / 0),\n      var(--ch-line),\n      hsl(0 0% 0% / 0)\n    );\n  }\n\n  .ch-step__node,\n  .ch-step__index {\n    display: none;\n  }\n\n  .ch-step__icon {\n    display: block;\n    inline-size: 24px;\n    block-size: 24px;\n    color: var(--ch-gold);\n  }\n\n  .ch-step__body {\n    display: block;\n    min-inline-size: 0;\n  }\n\n  .ch-step__title {\n    display: block;\n    font-size: clamp(15.5px, 4.3vw, 16.5px);\n    font-weight: 600;\n    line-height: 1.25;\n    color: var(--ch-text);\n  }\n\n  .ch-step__desc {\n    display: -webkit-box;\n    -webkit-line-clamp: 2;\n    -webkit-box-orient: vertical;\n    overflow: hidden;\n    margin-block-start: 4px;\n    font-size: 14px;\n    line-height: 1.4;\n    color: var(--ch-muted);\n  }\n\n  .ch-step .ch-step__arrow {\n    inline-size: 18px;\n    block-size: 18px;\n    color: var(--ch-gold-hi);\n    justify-self: end;\n    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);\n  }\n\n  .ch-step:active {\n    background-color: hsl(41 67% 54.7% / 0.07);\n  }\n\n  .ch-step:active .ch-step__arrow {\n    transform: translateX(3px);\n  }\n\n  [dir=\"rtl\"] .ch-step:active .ch-step__arrow {\n    transform: translateX(-3px);\n  }\n\n  [data-inview=\"true\"] .ch-step {\n    animation: ch-row 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;\n  }\n\n  [data-inview=\"true\"] .ch-step:nth-of-type(1) {\n    animation-delay: 320ms;\n  }\n\n  [data-inview=\"true\"] .ch-step:nth-of-type(2) {\n    animation-delay: 400ms;\n  }\n\n  [data-inview=\"true\"] .ch-step:nth-of-type(3) {\n    animation-delay: 480ms;\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-inview=\"true\"] .ch-step__icon > * {\n      stroke-dasharray: 1;\n      stroke-dashoffset: 1;\n      animation: ch-trace 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;\n    }\n\n    [data-inview=\"true\"] .ch-step:nth-of-type(1) .ch-step__icon > * {\n      animation-delay: 300ms;\n    }\n\n    [data-inview=\"true\"] .ch-step:nth-of-type(2) .ch-step__icon > * {\n      animation-delay: 380ms;\n    }\n\n    [data-inview=\"true\"] .ch-step:nth-of-type(3) .ch-step__icon > * {\n      animation-delay: 460ms;\n    }\n  }\n\n  .ch-actions {\n    margin-block-start: 18px;\n    gap: 14px;\n    align-items: center;\n    opacity: 0;\n    transform: translateY(14px);\n  }\n\n  [data-inview=\"true\"] .ch-actions {\n    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards;\n  }\n\n  .ch-cta {\n    position: relative;\n    inline-size: 100%;\n    min-block-size: 56px;\n    border-radius: 999px;\n    padding-block: 4px;\n    padding-inline: 6px;\n    background-image: linear-gradient(\n      135deg,\n      hsl(41 75.5% 68%),\n      hsl(41 67% 54.7%) 55%,\n      hsl(39 59% 45.3%)\n    );\n    background-color: var(--ch-gold);\n    color: var(--ch-ink-btn);\n    box-shadow: 0 10px 28px hsl(41 67% 54.7% / 0.22);\n  }\n\n  .ch-cta::after {\n    content: \"\";\n    position: absolute;\n    inset-block: 0;\n    inline-size: 38%;\n    opacity: 0;\n    pointer-events: none;\n    background-image: linear-gradient(\n      105deg,\n      hsl(0 0% 100% / 0) 0%,\n      hsl(0 0% 100% / 0.45) 50%,\n      hsl(0 0% 100% / 0) 100%\n    );\n    transform: translateX(-150%);\n  }\n\n  [data-inview=\"true\"] .ch-cta::after {\n    animation: ch-sheen 1200ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms 1 forwards;\n  }\n\n  .ch-cta__fill {\n    display: none;\n  }\n\n  .ch-cta__label {\n    flex: 1 1 auto;\n    padding-inline-start: 16px;\n    text-align: start;\n  }\n\n  .ch-cta__label strong {\n    font-size: 16px;\n    font-weight: 600;\n    color: var(--ch-ink-btn);\n  }\n\n  .ch-cta__label span {\n    font-size: 12px;\n    color: hsl(32 49% 6.9% / 0.72);\n  }\n\n  .ch-cta__circle {\n    inline-size: 40px;\n    block-size: 40px;\n    flex: 0 0 40px;\n    border-radius: 999px;\n    background-color: var(--ch-ink-btn);\n    color: var(--ch-gold);\n  }\n\n  .ch-whatsapp {\n    align-self: center;\n    min-block-size: 44px;\n    gap: 8px;\n    font-size: 14px;\n    color: var(--ch-gold-hi);\n  }\n\n  .ch-whatsapp__circle {\n    inline-size: 22px;\n    block-size: 22px;\n    border: 0;\n    color: var(--ch-gold-hi);\n  }\n\n  .ch-whatsapp svg {\n    inline-size: 18px;\n    block-size: 18px;\n  }\n\n  .ch-micro {\n    text-align: center;\n    font-size: 13px;\n    color: var(--ch-muted);\n    white-space: nowrap;\n  }\n\n  .ch-col-media {\n    display: none;\n  }\n\n  .ch-step:focus-visible,\n  .ch-cta:focus-visible,\n  .ch-whatsapp:focus-visible {\n    outline: 2px solid var(--ch-gold-hi);\n    outline-offset: 3px;\n  }\n}\n\n/* ============================================================\n   ANIMATIONS (INCHANGÉES) \n   ============================================================ */\n\n@keyframes ch-rule {\n  from { transform: scaleX(0); }\n  to { transform: scaleX(1); }\n}\n\n@keyframes ch-rise {\n  from { transform: translateY(108%); }\n  to { transform: translateY(0); }\n}\n\n@keyframes ch-accent {\n  from { opacity: 0; filter: blur(8px); transform: translateY(40%); }\n  to { opacity: 1; filter: blur(0); transform: translateY(0); }\n}\n\n@keyframes ch-curtain {\n  from { clip-path: inset(100% 0 0 0); }\n  to { clip-path: inset(0 0 0 0); }\n}\n\n@keyframes ch-settle {\n  from { transform: scale(1.12); }\n  to { transform: scale(1); }\n}\n\n@keyframes ch-rail {\n  from { transform: scaleY(0); }\n  to { transform: scaleY(1); }\n}\n\n@keyframes ch-step {\n  to { opacity: 1; transform: translateY(0); }\n}\n\n@keyframes ch-node {\n  to { transform: scale(1); }\n}\n\n@keyframes ch-fade-up {\n  from { opacity: 0; transform: translateY(14px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n@keyframes ch-fade-in {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}\n\n@keyframes ch-mask {\n  from { transform: translateY(100%); }\n  to { transform: translateY(0); }\n}\n\n@keyframes ch-row {\n  from { opacity: 0; transform: translateY(10px); }\n  to { opacity: 1; transform: translateY(0); }\n}\n\n@keyframes ch-sheen {\n  from { opacity: 0; transform: translateX(-120%); }\n  15% { opacity: 1; }\n  85% { opacity: 1; }\n  to { opacity: 0; transform: translateX(120%); }\n}\n\n@keyframes ch-trace {\n  from { stroke-dashoffset: 1; }\n  to { stroke-dashoffset: 0; }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ch-media__frame,\n  .ch-media__img,\n  .ch-hero__media img,\n  .ch-eyebrow__rule,\n  .ch-line__inner,\n  .ch-accent,\n  .ch-route::before,\n  .ch-step,\n  .ch-step__node,\n  .ch-actions,\n  .ch-cta::after {\n    animation: none !important;\n    opacity: 1 !important;\n    transform: none !important;\n    filter: none !important;\n    stroke-dasharray: none !important;\n    stroke-dashoffset: 0 !important;\n  }\n\n  .ch-step__icon > * {\n    stroke-dasharray: none !important;\n  }\n}\n
+/* ============================================================
+   « Chauffeur privé & circuits touristiques » — section d'accueil
+   et page dédiée.
+
+   Surface sombre « ink » (même famille que le hero), filets 1 px
+   plutôt que cartes et ombres, rythme vertical en multiples de 8.
+   Couleurs : uniquement `hsl(var(--token) / alpha)`.
+   Mouvement : déclenché par `data-inview` (IntersectionObserver,
+   seuil .25, une seule fois) — voir chauffeur-reveal.tsx.
+   ============================================================ */
+
+/* ---------- 1. Surface & structure ---------- */
+
+.ch-section {
+  position: relative;
+  isolation: isolate;
+  background-color: hsl(var(--ink-deep));
+  color: hsl(var(--neutral-100) / 0.7);
+  /* Mobile : aucune marge — l'écart est porté par le bloc mobile
+     (voir la section 11). Le desktop garde sa valeur d'origine. */
+  margin-block-start: 0;
+  border-start-start-radius: 32px;
+  border-start-end-radius: 32px;
+  padding-block: 72px 80px;
+  padding-inline: 20px;
+  overflow: clip;
+}
+
+@media (min-width: 1024px) {
+  .ch-section {
+    margin-block-start: 0;
+    border-radius: 0;
+    padding-block: 128px;
+    padding-inline: 40px;
+  }
+}
+
+.ch-shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1360px;
+}
+
+@media (min-width: 1024px) {
+  .ch-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 32px;
+    align-items: center;
+  }
+  .ch-col-text {
+    grid-column: 1 / span 5;
+  }
+  .ch-col-media {
+    grid-column: 6 / -1;
+    /* Débord jusqu'au bord droit de l'écran. */
+    margin-inline-end: -40px;
+  }
+}
+
+/* ---------- 2. Eyebrow (filets scaleX depuis le centre) ---------- */
+
+.ch-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.6);
+}
+
+.ch-eyebrow__rule {
+  display: block;
+  block-size: 1px;
+  inline-size: 40px;
+  background-color: hsl(var(--neutral-100) / 0.35);
+  transform: scaleX(0);
+  transform-origin: center;
+}
+
+[data-inview="true"] .ch-eyebrow__rule {
+  animation: ch-rule 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ch-rule {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ---------- 3. Titre (masques + dernier mot accentué) ---------- */
+
+.ch-title {
+  margin-block-start: 24px;
+  font-family: var(--font-heading, var(--font-serif, serif));
+  font-size: clamp(2.25rem, 9vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: hsl(var(--neutral-100));
+}
+
+.ch-line {
+  display: block;
+  overflow: hidden;
+  /* Compensation du masque : le texte respire sans décaler la mise en page. */
+  padding-block: 0.06em 0.22em;
+  margin-block-end: -0.22em;
+}
+
+.ch-line__inner {
+  display: block;
+  transform: translateY(108%);
+}
+
+[data-inview="true"] .ch-line__inner {
+  animation: ch-rise 1000ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
+  animation-delay: 150ms;
+}
+
+@keyframes ch-rise {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ch-accent {
+  display: inline-block;
+  color: hsl(var(--brand-coral-ch));
+  font-style: italic;
+}
+
+/* Arabe : jamais d'italique — la couleur et le soulignement suffisent. */
+[dir="rtl"] .ch-accent {
+  font-style: normal;
+}
+
+[data-inview="true"] .ch-accent {
+  animation: ch-accent 900ms cubic-bezier(0.16, 1, 0.3, 1) 620ms both;
+}
+
+@keyframes ch-accent {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(40%);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.ch-intro {
+  margin-block-start: 24px;
+  max-width: 46ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: hsl(var(--neutral-100) / 0.7);
+}
+
+/* ---------- 4. Photo : rideau clip-path + échelle ---------- */
+
+.ch-media {
+  position: relative;
+  margin-block-start: 40px;
+  border-radius: 28px;
+  border: 1px solid hsl(var(--neutral-100) / 0.12);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background-color: hsl(var(--ink-soft));
+}
+
+@media (min-width: 1024px) {
+  .ch-media {
+    margin-block-start: 0;
+    border-start-start-radius: 40px;
+    border-end-start-radius: 40px;
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+    aspect-ratio: 5 / 6;
+    max-block-size: 720px;
+  }
+}
+
+.ch-media__frame {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(100% 0 0 0);
+}
+
+[data-inview="true"] .ch-media__frame {
+  animation: ch-curtain 1100ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes ch-curtain {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.ch-media__img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+}
+
+[data-inview="true"] .ch-media__img {
+  animation: ch-settle 1400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ch-settle {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* Dégradé bas pour la lisibilité du chip. */
+.ch-media__scrim {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: 0;
+  block-size: 45%;
+  background-image: linear-gradient(
+    to top,
+    hsl(var(--ink-deep) / 0.85),
+    hsl(var(--ink-deep) / 0)
+  );
+  pointer-events: none;
+}
+
+/* Chip « pin » — même recette que les chips du hero. */
+.ch-chip {
+  position: absolute;
+  inset-block-end: 16px;
+  inset-inline-start: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 8px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.18);
+  background-color: hsl(var(--neutral-0) / 0.35);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: hsl(var(--neutral-100) / 0.9);
+}
+
+/* Incrustation « détail intérieur » (desktop, si le fichier existe). */
+.ch-media__inset {
+  position: absolute;
+  inset-block-end: 24px;
+  inset-inline-start: 24px;
+  inline-size: 38%;
+  border-radius: 20px;
+  border: 1px solid hsl(var(--neutral-100) / 0.14);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ch-media__inset {
+    display: block;
+  }
+}
+
+/* Emplacement d'image en attente du visuel définitif : aucun CLS. */
+.ch-slot {
+  display: grid;
+  place-items: center;
+  block-size: 100%;
+  background-image:
+    radial-gradient(120% 80% at 70% 10%, hsl(var(--ink-warm-2) / 0.9), transparent 70%),
+    linear-gradient(160deg, hsl(var(--ink-soft)), hsl(var(--ink-deep)));
+  color: hsl(var(--neutral-100) / 0.45);
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 24px;
+}
+
+.ch-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  background-image: repeating-linear-gradient(
+    45deg,
+    hsl(var(--neutral-100)) 0 1px,
+    transparent 1px 3px
+  );
+  pointer-events: none;
+}
+
+/* ---------- 5. Itinéraire : rail pointillé + nœuds + lignes ---------- */
+
+.ch-route {
+  position: relative;
+  margin-block-start: 48px;
+  padding-inline-start: 28px;
+}
+
+.ch-route__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Rail : 1 px, motif 12/10, blanc 25 %. */
+.ch-route::before {
+  content: "";
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-start: 3px;
+  inline-size: 1px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    hsl(var(--neutral-100) / 0.25) 0 12px,
+    transparent 12px 22px
+  );
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+[data-inview="true"] .ch-route::before {
+  animation: ch-rail 1200ms cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+@keyframes ch-rail {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.ch-step {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-block: 20px;
+  border-block-end: 1px solid hsl(var(--neutral-100) / 0.08);
+  text-decoration: none;
+  color: inherit;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-inview="true"] .ch-step {
+  animation: ch-step 800ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-inview="true"] .ch-step:nth-of-type(1) {
+  animation-delay: 400ms;
+}
+[data-inview="true"] .ch-step:nth-of-type(2) {
+  animation-delay: 490ms;
+}
+[data-inview="true"] .ch-step:nth-of-type(3) {
+  animation-delay: 580ms;
+}
+
+@keyframes ch-step {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ch-step:last-of-type {
+  border-block-end: 0;
+}
+
+/* Nœud de 10 px ; le premier est plein rouge. */
+.ch-step__node {
+  position: absolute;
+  inset-inline-start: -28px;
+  inset-block-start: 28px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.45);
+  background-color: hsl(var(--ink-deep));
+  transform: scale(0);
+}
+
+[data-inview="true"] .ch-step__node {
+  animation: ch-node 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+[data-inview="true"] .ch-step:nth-of-type(1) .ch-step__node {
+  animation-delay: 300ms;
+}
+[data-inview="true"] .ch-step:nth-of-type(2) .ch-step__node {
+  animation-delay: 700ms;
+}
+[data-inview="true"] .ch-step:nth-of-type(3) .ch-step__node {
+  animation-delay: 1100ms;
+}
+
+.ch-step:first-of-type .ch-step__node {
+  background-color: hsl(var(--brand-red-ch));
+  border-color: hsl(var(--brand-red-ch));
+}
+
+@keyframes ch-node {
+  to {
+    transform: scale(1);
+  }
+}
+
+.ch-step__index {
+  flex: 0 0 auto;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  color: hsl(var(--neutral-100) / 0.5);
+}
+
+.ch-step__body {
+  flex: 1 1 auto;
+}
+
+.ch-step__title {
+  font-family: var(--font-heading, var(--font-serif, serif));
+  font-size: clamp(1.375rem, 3.4vw, 1.625rem);
+  line-height: 1.2;
+  color: hsl(var(--neutral-100));
+}
+
+.ch-step__desc {
+  margin-block-start: 6px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: hsl(var(--neutral-100) / 0.6);
+}
+
+.ch-step__arrow {
+  flex: 0 0 auto;
+  align-self: center;
+  color: hsl(var(--neutral-100) / 0.7);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-step:hover .ch-step__arrow,
+.ch-step:focus-visible .ch-step__arrow {
+  transform: translateX(4px);
+}
+
+[dir="rtl"] .ch-step:hover .ch-step__arrow,
+[dir="rtl"] .ch-step:focus-visible .ch-step__arrow {
+  transform: translateX(-4px);
+}
+
+/* ---------- 6. Actions ---------- */
+
+.ch-actions {
+  margin-block-start: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-inview="true"] .ch-actions {
+  animation: ch-step 800ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
+}
+
+/* Pill blanche 51 px + cercle rouge 42 px qui s'étend au hover. */
+.ch-cta {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 51px;
+  padding-block: 4px;
+  padding-inline: 6px 6px;
+  border-radius: 999px;
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--ink-deep));
+  text-decoration: none;
+  overflow: hidden;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-cta:active {
+  transform: scale(0.98);
+}
+
+.ch-cta__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 999px;
+  background-color: hsl(var(--brand-red-ch));
+  transform: scale(0.2);
+  opacity: 0;
+  transform-origin: start center;
+  transition:
+    transform 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-cta:hover .ch-cta__fill,
+.ch-cta:focus-visible .ch-cta__fill {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.ch-cta:hover,
+.ch-cta:focus-visible {
+  color: hsl(var(--neutral-100));
+}
+
+.ch-cta__label {
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ch-cta__label strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.ch-cta__label span {
+  font-size: 12px;
+  line-height: 1.2;
+  opacity: 0.6;
+}
+
+.ch-cta__circle {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  flex: 0 0 42px;
+  border-radius: 999px;
+  background-color: hsl(var(--brand-red-ch));
+  color: hsl(var(--neutral-100));
+  margin-inline-start: auto;
+}
+
+.ch-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: hsl(var(--neutral-100) / 0.8);
+  text-decoration: none;
+}
+
+.ch-whatsapp__circle {
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.2);
+  color: hsl(var(--neutral-100));
+}
+
+.ch-micro {
+  font-size: 12.5px;
+  color: hsl(var(--neutral-100) / 0.45);
+}
+
+/* ---------- 7. Page dédiée ---------- */
+
+.ch-hero {
+  position: relative;
+  isolation: isolate;
+  min-block-size: 88svh;
+  display: flex;
+  align-items: flex-end;
+  background-color: hsl(var(--ink-deep));
+  color: hsl(var(--neutral-100) / 0.7);
+  overflow: clip;
+  padding-block-end: 72px;
+  padding-inline: 20px;
+}
+
+@media (min-width: 1024px) {
+  .ch-hero {
+    padding-inline: 40px;
+    padding-block-end: 96px;
+  }
+}
+
+.ch-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.ch-hero__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  /* Ken Burns : même langage que le hero (zoom puis dérive). */
+  transform-origin: 60% 50%;
+  animation: ch-kenburns 14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes ch-kenburns {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  30% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.14) translate3d(-2.5%, -1.5%, 0);
+  }
+}
+
+.ch-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to top, hsl(var(--ink-deep) / 0.95) 10%, hsl(var(--ink-deep) / 0.35) 60%, hsl(var(--ink-deep) / 0.7)),
+    linear-gradient(to bottom, hsl(var(--ink-deep) / 0.75), transparent 40%);
+}
+
+.ch-hero__inner {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1360px;
+}
+
+.ch-hero .ch-title {
+  font-size: clamp(2.5rem, 10vw, 4.5rem);
+}
+
+.ch-hero__actions {
+  margin-block-start: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.ch-repere {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.5);
+}
+
+.ch-repere__rule {
+  display: block;
+  inline-size: 48px;
+  block-size: 1px;
+  background-color: hsl(var(--neutral-100) / 0.3);
+}
+
+/* Sections claires de la page. */
+.ch-block {
+  padding-block: 80px;
+  padding-inline: 20px;
+}
+
+@media (min-width: 1024px) {
+  .ch-block {
+    padding-block: 120px;
+    padding-inline: 40px;
+  }
+}
+
+.ch-block--ink {
+  background-color: hsl(var(--ink-deep));
+  color: hsl(var(--neutral-100) / 0.7);
+}
+
+.ch-block__inner {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.ch-block__title {
+  font-family: var(--font-heading, var(--font-serif, serif));
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  line-height: 1.1;
+  color: hsl(var(--neutral-100));
+}
+
+.ch-block--light .ch-block__title {
+  color: hsl(var(--neutral-15));
+}
+
+/* Formules : lignes éditoriales séparées par un filet 1 px. */
+.ch-ways {
+  margin-block-start: 40px;
+  border-block-start: 1px solid hsl(var(--neutral-100) / 0.12);
+}
+
+.ch-way {
+  display: grid;
+  gap: 16px;
+  padding-block: 32px;
+  border-block-end: 1px solid hsl(var(--neutral-100) / 0.12);
+}
+
+@media (min-width: 768px) {
+  .ch-way {
+    grid-template-columns: 1fr 1.2fr auto;
+    align-items: start;
+    column-gap: 32px;
+  }
+}
+
+.ch-way__title {
+  font-family: var(--font-heading, var(--font-serif, serif));
+  font-size: clamp(1.375rem, 3.2vw, 1.625rem);
+  line-height: 1.2;
+  color: hsl(var(--neutral-100));
+}
+
+.ch-way__desc {
+  font-size: 16px;
+  line-height: 1.65;
+  color: hsl(var(--neutral-100) / 0.7);
+}
+
+.ch-way__ideal {
+  margin-block-start: 16px;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.ch-way__ideal li {
+  position: relative;
+  padding-inline-start: 16px;
+  font-size: 14px;
+  color: hsl(var(--neutral-100) / 0.6);
+}
+
+.ch-way__ideal li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.55em;
+  inline-size: 6px;
+  block-size: 1px;
+  background-color: hsl(var(--brand-red-ch));
+}
+
+.ch-way__idealLabel {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.45);
+}
+
+.ch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 48px;
+  padding-inline: 22px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.22);
+  background-color: transparent;
+  color: hsl(var(--neutral-100));
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-btn:hover,
+.ch-btn:focus-visible {
+  background-color: hsl(var(--neutral-100) / 0.08);
+  border-color: hsl(var(--neutral-100) / 0.4);
+}
+
+.ch-btn--solid {
+  background-color: hsl(var(--brand-red-ch));
+  border-color: hsl(var(--brand-red-ch));
+  color: hsl(var(--neutral-100));
+}
+
+.ch-btn--solid:hover,
+.ch-btn--solid:focus-visible {
+  background-color: hsl(var(--brand-red-ch) / 0.88);
+}
+
+/* Comment ça marche : rail vertical mobile, horizontal desktop. */
+.ch-steps {
+  position: relative;
+  margin-block-start: 48px;
+  padding-inline-start: 28px;
+  display: grid;
+  gap: 8px;
+}
+
+@media (min-width: 768px) {
+  .ch-steps {
+    padding-inline-start: 0;
+    padding-block-start: 28px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+  }
+}
+
+.ch-steps::before {
+  content: "";
+  position: absolute;
+  inset-block: 10px;
+  inset-inline-start: 3px;
+  inline-size: 1px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    hsl(var(--neutral-15) / 0.25) 0 12px,
+    transparent 12px 22px
+  );
+}
+
+@media (min-width: 768px) {
+  .ch-steps::before {
+    inset-block: 3px;
+    inset-inline: 0 auto;
+    inline-size: auto;
+    block-size: 1px;
+    background-image: repeating-linear-gradient(
+      to right,
+      hsl(var(--neutral-15) / 0.25) 0 12px,
+      transparent 12px 22px
+    );
+  }
+}
+
+.ch-stepcard {
+  position: relative;
+  padding-block: 20px;
+}
+
+@media (min-width: 768px) {
+  .ch-stepcard {
+    padding-inline-end: 24px;
+  }
+}
+
+.ch-stepcard__node {
+  position: absolute;
+  inset-block-start: 26px;
+  inset-inline-start: -28px;
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-15) / 0.4);
+  background-color: hsl(var(--neutral-100));
+}
+
+@media (min-width: 768px) {
+  .ch-stepcard__node {
+    inset-block-start: -28px;
+    inset-inline-start: 0;
+  }
+}
+
+.ch-stepcard:first-child .ch-stepcard__node {
+  background-color: hsl(var(--brand-red-ch));
+  border-color: hsl(var(--brand-red-ch));
+}
+
+.ch-stepcard__title {
+  font-family: var(--font-heading, var(--font-serif, serif));
+  font-size: 22px;
+  line-height: 1.25;
+  color: hsl(var(--neutral-15));
+}
+
+.ch-stepcard__desc {
+  margin-block-start: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: hsl(var(--neutral-39));
+}
+
+/* Réassurance : 3 items, filets 1 px. */
+.ch-trust {
+  margin-block-start: 40px;
+  display: grid;
+  gap: 0;
+  border-block-start: 1px solid hsl(var(--neutral-100) / 0.12);
+}
+
+@media (min-width: 768px) {
+  .ch-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ch-trust__item {
+  padding-block: 28px;
+  padding-inline-end: 24px;
+  border-block-end: 1px solid hsl(var(--neutral-100) / 0.12);
+  font-size: 16px;
+  line-height: 1.6;
+  color: hsl(var(--neutral-100) / 0.7);
+}
+
+@media (min-width: 768px) {
+  .ch-trust__item + .ch-trust__item {
+    border-inline-start: 1px solid hsl(var(--neutral-100) / 0.12);
+    padding-inline-start: 24px;
+  }
+}
+
+/* Bandeau final. */
+.ch-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 56px;
+  border-block: 1px solid hsl(var(--neutral-100) / 0.12);
+}
+
+.ch-band__title {
+  font-family: var(--font-heading, var(--font-serif, serif));
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  color: hsl(var(--neutral-100));
+}
+
+/* Barre CTA collante (mobile). */
+.ch-sticky {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background-color: hsl(var(--ink-deep) / 0.96);
+  backdrop-filter: blur(12px);
+  border-block-start: 1px solid hsl(var(--neutral-100) / 0.12);
+  transform: translateY(0);
+  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (min-width: 768px) {
+  .ch-sticky {
+    display: none;
+  }
+}
+
+.ch-sticky[data-hidden="true"] {
+  transform: translateY(120%);
+}
+
+.ch-sticky__cta {
+  flex: 1 1 auto;
+}
+
+/* ---------- 8. Formulaire ---------- */
+
+.ch-card {
+  border-radius: 28px;
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-15));
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .ch-card {
+    padding: 48px;
+  }
+}
+
+.ch-form__pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ch-pill {
+  inline-size: 47px;
+  block-size: 20px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background-color: hsl(var(--neutral-15) / 0.08);
+  cursor: pointer;
+  transition: inline-size 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-pill[data-active="true"] {
+  inline-size: 96px;
+  background-color: hsl(var(--neutral-15) / 0.08);
+}
+
+.ch-pill__fill {
+  display: block;
+  block-size: 100%;
+  inline-size: 100%;
+  border-radius: 999px;
+  background-color: hsl(var(--brand-red-ch));
+  transform: scaleX(0);
+  transform-origin: start center;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-pill[data-active="true"] .ch-pill__fill,
+.ch-pill[data-done="true"] .ch-pill__fill {
+  transform: scaleX(1);
+}
+
+.ch-field {
+  display: block;
+  margin-block-start: 20px;
+}
+
+.ch-label {
+  display: block;
+  margin-block-end: 8px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: hsl(var(--neutral-39));
+}
+
+.ch-input,
+.ch-select,
+.ch-textarea {
+  inline-size: 100%;
+  min-block-size: 56px;
+  border-radius: 14px;
+  border: 1px solid hsl(var(--neutral-15) / 0.16);
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-15));
+  padding-block: 8px;
+  padding-inline: 16px;
+  font-size: 16px;
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-textarea {
+  min-block-size: 120px;
+  padding-block: 14px;
+  resize: vertical;
+}
+
+.ch-input:focus-visible,
+.ch-select:focus-visible,
+.ch-textarea:focus-visible,
+.ch-btn:focus-visible,
+.ch-cta:focus-visible,
+.ch-seg__btn:focus-visible,
+.ch-chipbtn:focus-visible,
+.ch-stepper button:focus-visible,
+.ch-sticky a:focus-visible,
+.ch-step:focus-visible {
+  outline: 2px solid hsl(var(--brand-coral-ch));
+  outline-offset: 2px;
+}
+
+.ch-input[aria-invalid="true"],
+.ch-textarea[aria-invalid="true"] {
+  border-color: hsl(var(--brand-red-ch));
+}
+
+.ch-error {
+  display: block;
+  margin-block-start: 6px;
+  font-size: 13px;
+  color: hsl(var(--brand-text-on-light-ch));
+}
+
+/* Contrôle segmenté (service). */
+.ch-seg {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background-color: hsl(var(--neutral-15) / 0.06);
+}
+
+.ch-seg__btn {
+  flex: 1 1 0;
+  min-block-size: 48px;
+  border: 0;
+  border-radius: 10px;
+  background-color: transparent;
+  color: hsl(var(--neutral-39));
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    background-color 300ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-seg__btn[aria-pressed="true"] {
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-15));
+  box-shadow: 0 1px 2px hsl(var(--neutral-15) / 0.1);
+}
+
+/* Chips de suggestions. */
+.ch-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+.ch-chipbtn {
+  min-block-size: 36px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-15) / 0.16);
+  background-color: transparent;
+  color: hsl(var(--neutral-39));
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ch-chipbtn:hover {
+  border-color: hsl(var(--brand-coral-ch));
+}
+
+/* Steppers passagers / bagages. */
+.ch-stepper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 56px;
+  padding-inline: 8px;
+  border-radius: 14px;
+  border: 1px solid hsl(var(--neutral-15) / 0.16);
+}
+
+.ch-stepper button {
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-15) / 0.16);
+  background-color: transparent;
+  color: hsl(var(--neutral-15));
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ch-stepper output {
+  min-inline-size: 2ch;
+  text-align: center;
+  font-size: 16px;
+}
+
+.ch-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-block-start: 24px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: hsl(var(--neutral-39));
+}
+
+.ch-consent a {
+  color: hsl(var(--neutral-15));
+  text-underline-offset: 3px;
+}
+
+.ch-summary {
+  margin-block-end: 20px;
+  border-radius: 14px;
+  border: 1px solid hsl(var(--brand-red-ch) / 0.4);
+  background-color: hsl(var(--brand-red-ch) / 0.06);
+  padding: 16px;
+  font-size: 14px;
+  color: hsl(var(--neutral-15));
+}
+
+.ch-summary h3 {
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-block-end: 8px;
+}
+
+.ch-recap {
+  margin-block: 24px;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 14.5px;
+}
+
+.ch-recap div {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  padding-block-end: 8px;
+  border-block-end: 1px solid hsl(var(--neutral-15) / 0.1);
+}
+
+.ch-recap dt {
+  color: hsl(var(--neutral-39));
+}
+
+.ch-success {
+  text-align: center;
+}
+
+.ch-success__icon {
+  display: grid;
+  place-items: center;
+  inline-size: 56px;
+  block-size: 56px;
+  margin-inline: auto;
+  border-radius: 999px;
+  background-color: hsl(var(--brand-red-ch) / 0.1);
+  color: hsl(var(--brand-red-ch));
+}
+
+/* ---------- 9. Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-media__frame {
+    clip-path: none;
+    animation: none;
+  }
+  .ch-media__img,
+  .ch-hero__media img {
+    transform: none;
+    animation: none;
+  }
+  .ch-eyebrow__rule,
+  .ch-line__inner,
+  .ch-accent,
+  .ch-route::before,
+  .ch-step,
+  .ch-step__node,
+  .ch-actions {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .ch-cta,
+  .ch-cta__fill,
+  .ch-step__arrow,
+  .ch-sticky,
+  .ch-pill,
+  .ch-pill__fill {
+    transition-duration: 1ms;
+  }
+}
+
+/* ============================================================
+   10. Éléments propres à la composition mobile
+   (neutres sur desktop : masqués par défaut, activés sous 1024 px)
+   ============================================================ */
+
+.ch-banner {
+  display: none;
+}
+
+.ch-step__icon {
+  display: none;
+}
+
+.ch-eyebrow__short {
+  display: none;
+}
+
+/* ============================================================
+   11. MOBILE UNIQUEMENT (< 1024 px) — « conciergerie d'hôtel,
+   la nuit ». Rien au-dessus de ce point de rupture n'est modifié :
+   le desktop garde exactement sa mise en page d'origine.
+   ============================================================ */
+
+@media (max-width: 1023.98px) {
+  .ch-section {
+    /* Palette locale, scopée à la section : aucune modification des
+       tokens globaux du site. */
+    --ch-bg: hsl(20 15.8% 3.7%);
+    --ch-bg-2: hsl(26 21% 6.5%);
+    --ch-gold: hsl(41 67% 54.7%);
+    --ch-gold-hi: hsl(41 75.5% 68%);
+    --ch-gold-lo: hsl(39 59% 45.3%);
+    --ch-text: hsl(40 40% 94.1%);
+    --ch-muted: hsl(34 14% 70%);
+    --ch-line: hsl(41 67% 54.7% / 0.22);
+    --ch-ink-btn: hsl(32 49% 6.9%);
+    background-color: var(--ch-bg);
+    color: var(--ch-muted);
+    /* Écart de 56 px entre la pagination des Témoignages et le bord haut
+       arrondi du bloc sombre (aucun chevauchement). */
+    margin-block-start: 3.5rem;
+    /* Pas de réserve de barre sticky ici : elle est flottante et déjà
+       compensée par le pied de page (body.arc-has-mobile-bar). */
+    padding-block: 0 3.5rem;
+    padding-inline: 16px;
+    /* Section suivante claire (FAQ) : le bloc noir se lit comme un bloc
+       posé — mêmes coins arrondis en bas qu'en haut. */
+    border-end-start-radius: 32px;
+    border-end-end-radius: 32px;
+  }
+
+  /* Halo bordeaux unique, derrière le bas de la bannière. */
+  .ch-section::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 300px;
+    background-image: radial-gradient(
+      120% 55% at 50% 0%,
+      hsl(352 79% 30.4% / 0.32),
+      transparent 62%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ch-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* --- Bannière plein cadre --- */
+
+  .ch-banner {
+    position: relative;
+    display: block;
+    block-size: 220px;
+    inline-size: calc(100% + 32px);
+    margin-inline: -16px;
+    overflow: clip;
+    /* La voiture s'enfonce dans le noir, sans cassure. */
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      hsl(0 0% 0%) 55%,
+      hsl(0 0% 0% / 0) 100%
+    );
+    mask-image: linear-gradient(to bottom, hsl(0 0% 0%) 55%, hsl(0 0% 0% / 0) 100%);
+  }
+
+  .ch-banner__img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    /* Taille native 736 × 589 : jamais agrandie au-delà. */
+    max-inline-size: 736px;
+    object-fit: cover;
+    object-position: center 35%;
+    opacity: 0;
+    transform: scale(1.06);
+  }
+
+  [data-inview="true"] .ch-banner__img {
+    animation: ch-banner-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Reflet doré unique qui traverse la voiture. */
+  .ch-banner__sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background-image: linear-gradient(
+      105deg,
+      hsl(0 0% 100% / 0) 38%,
+      hsl(41 75.5% 68% / 0.16) 50%,
+      hsl(0 0% 100% / 0) 62%
+    );
+    transform: translateX(-120%);
+  }
+
+  [data-inview="true"] .ch-banner__sheen {
+    animation: ch-sheen 1400ms cubic-bezier(0.22, 1, 0.36, 1) 500ms 1 forwards;
+  }
+
+  /* Pastille « Rabat-Salé · Casablanca » */
+  .ch-pin {
+    position: absolute;
+    inset-block-start: 16px;
+    inset-inline-start: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 7px;
+    padding-inline: 12px;
+    border-radius: 999px;
+    background-color: hsl(20 15.8% 3.7% / 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border: 1px solid hsl(41 75.5% 68% / 0.35);
+    color: var(--ch-text);
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  [data-inview="true"] .ch-pin {
+    animation: ch-fade-up 600ms cubic-bezier(0.22, 1, 0.36, 1) 350ms forwards;
+  }
+
+  .ch-pin__icon {
+    inline-size: 14px;
+    block-size: 14px;
+    color: var(--ch-gold);
+  }
+
+  /* --- En-tête centré, qui chevauche le bas de la bannière --- */
+
+  .ch-col-text {
+    position: relative;
+    z-index: 2;
+    margin-block-start: -48px;
+    text-align: center;
+  }
+
+  .ch-eyebrow {
+    justify-content: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--ch-gold-hi);
+    opacity: 0;
+    white-space: nowrap;
+  }
+
+  .ch-eyebrow__long {
+    display: none;
+  }
+
+  .ch-eyebrow__short {
+    display: inline;
+  }
+
+  [data-inview] .ch-eyebrow .ch-eyebrow__rule {
+    inline-size: 24px;
+    block-size: 1px;
+    background-color: hsl(41 67% 54.7% / 0.55);
+    animation: none;
+    transform: none;
+  }
+
+  [data-inview="true"] .ch-eyebrow {
+    animation: ch-fade-in 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .ch-title {
+    margin-block-start: 12px;
+    font-size: clamp(30px, 8vw, 36px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    color: var(--ch-text);
+  }
+
+  .ch-line {
+    display: block;
+    overflow: hidden;
+    padding-block: 0;
+    margin-block-end: 0;
+  }
+
+  .ch-line__inner {
+    transform: translateY(100%);
+    animation: none;
+  }
+
+  [data-inview="true"] .ch-line__inner {
+    animation: ch-mask 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  [data-inview="true"] .ch-line:nth-of-type(2) .ch-line__inner {
+    animation-delay: 90ms;
+  }
+
+  .ch-accent {
+    color: var(--ch-gold);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .ch-accent {
+      background-image: linear-gradient(100deg, hsl(41 75.5% 68%), hsl(39 59% 45.3%));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  /* Le paragraphe d'introduction répète les trois lignes : masqué en mobile. */
+  .ch-intro {
+    display: none;
+  }
+
+  /* --- Panneau des services : un seul conteneur, 3 lignes --- */
+
+  .ch-route {
+    position: relative;
+    margin-block-start: 20px;
+    padding-block: 4px;
+    padding-inline: 16px;
+    border-radius: 22px;
+    background-image: linear-gradient(
+      180deg,
+      hsl(0 0% 100% / 0.035),
+      hsl(0 0% 100% / 0.015)
+    );
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  /* Bordure 1 px en dégradé or → transparent (technique mask, sans ombre). */
+  .ch-route::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 22px;
+    padding: 1px;
+    background-image: linear-gradient(
+      180deg,
+      hsl(41 75.5% 68% / 0.5),
+      hsl(41 67% 54.7% / 0.08) 45%,
+      hsl(0 0% 0% / 0)
+    );
+    -webkit-mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),
+      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));
+    -webkit-mask-clip: content-box, border-box;
+    mask-image: linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%)),
+      linear-gradient(hsl(0 0% 0%), hsl(0 0% 0%));
+    mask-clip: content-box, border-box;
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .ch-route::before {
+    display: none;
+  }
+
+  [data-inview="true"] .ch-route {
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+  }
+
+  .ch-step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    gap: 14px;
+    align-items: center;
+    min-block-size: 72px;
+    padding-block: 8px;
+    padding-inline: 0;
+    border-block-end: 0;
+    text-align: start;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Filet entre les lignes, jamais après la dernière. */
+  .ch-step + .ch-step::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    block-size: 1px;
+    background-image: linear-gradient(
+      90deg,
+      hsl(0 0% 0% / 0),
+      var(--ch-line),
+      hsl(0 0% 0% / 0)
+    );
+  }
+
+  .ch-step__node,
+  .ch-step__index {
+    display: none;
+  }
+
+  .ch-step__icon {
+    display: block;
+    inline-size: 24px;
+    block-size: 24px;
+    color: var(--ch-gold);
+  }
+
+  .ch-step__body {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .ch-step__title {
+    display: block;
+    font-size: clamp(15.5px, 4.3vw, 16.5px);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ch-text);
+  }
+
+  .ch-step__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-block-start: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--ch-muted);
+  }
+
+  .ch-step .ch-step__arrow {
+    inline-size: 18px;
+    block-size: 18px;
+    color: var(--ch-gold-hi);
+    justify-self: end;
+    transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ch-step:active {
+    background-color: hsl(41 67% 54.7% / 0.07);
+  }
+
+  .ch-step:active .ch-step__arrow {
+    transform: translateX(3px);
+  }
+
+  [dir="rtl"] .ch-step:active .ch-step__arrow {
+    transform: translateX(-3px);
+  }
+
+  [data-inview="true"] .ch-step {
+    animation: ch-row 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  [data-inview="true"] .ch-step:nth-of-type(1) {
+    animation-delay: 320ms;
+  }
+
+  [data-inview="true"] .ch-step:nth-of-type(2) {
+    animation-delay: 400ms;
+  }
+
+  [data-inview="true"] .ch-step:nth-of-type(3) {
+    animation-delay: 480ms;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* Icônes : tracé progressif, puis léger remplissage. */
+    [data-inview="true"] .ch-step__icon > * {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      animation: ch-trace 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    [data-inview="true"] .ch-step:nth-of-type(1) .ch-step__icon > * {
+      animation-delay: 300ms;
+    }
+
+    [data-inview="true"] .ch-step:nth-of-type(2) .ch-step__icon > * {
+      animation-delay: 380ms;
+    }
+
+    [data-inview="true"] .ch-step:nth-of-type(3) .ch-step__icon > * {
+      animation-delay: 460ms;
+    }
+  }
+
+  /* --- Action : un seul bouton or, pleine largeur --- */
+
+  .ch-actions {
+    margin-block-start: 18px;
+    gap: 14px;
+    align-items: center;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  [data-inview="true"] .ch-actions {
+    animation: ch-fade-up 700ms cubic-bezier(0.22, 1, 0.36, 1) 560ms forwards;
+  }
+
+  .ch-cta {
+    position: relative;
+    inline-size: 100%;
+    min-block-size: 56px;
+    border-radius: 999px;
+    padding-block: 4px;
+    padding-inline: 6px;
+    background-image: linear-gradient(
+      135deg,
+      hsl(41 75.5% 68%),
+      hsl(41 67% 54.7%) 55%,
+      hsl(39 59% 45.3%)
+    );
+    background-color: var(--ch-gold);
+    color: var(--ch-ink-btn);
+    box-shadow: 0 10px 28px hsl(41 67% 54.7% / 0.22);
+  }
+
+  /* Reflet unique, traversé une seule fois. */
+  .ch-cta::after {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inline-size: 38%;
+    opacity: 0;
+    pointer-events: none;
+    background-image: linear-gradient(
+      105deg,
+      hsl(0 0% 100% / 0) 0%,
+      hsl(0 0% 100% / 0.45) 50%,
+      hsl(0 0% 100% / 0) 100%
+    );
+    transform: translateX(-150%);
+  }
+
+  [data-inview="true"] .ch-cta::after {
+    animation: ch-sheen 1200ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms 1 forwards;
+  }
+
+  .ch-cta__fill {
+    display: none;
+  }
+
+  .ch-cta__label {
+    flex: 1 1 auto;
+    padding-inline-start: 16px;
+    text-align: start;
+  }
+
+  .ch-cta__label strong {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ch-ink-btn);
+  }
+
+  .ch-cta__label span {
+    font-size: 12px;
+    color: hsl(32 49% 6.9% / 0.72);
+  }
+
+  .ch-cta__circle {
+    inline-size: 40px;
+    block-size: 40px;
+    flex: 0 0 40px;
+    background-color: var(--ch-ink-btn);
+    color: var(--ch-gold);
+  }
+
+  .ch-whatsapp {
+    align-self: center;
+    min-block-size: 44px;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ch-gold-hi);
+  }
+
+  .ch-whatsapp__circle {
+    inline-size: 22px;
+    block-size: 22px;
+    border: 0;
+    color: var(--ch-gold-hi);
+  }
+
+  .ch-whatsapp svg {
+    inline-size: 18px;
+    block-size: 18px;
+  }
+
+  .ch-micro {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ch-muted);
+    white-space: nowrap;
+  }
+
+  /* La grande photo Mercedes reste sur la page du formulaire uniquement. */
+  .ch-col-media {
+    display: none;
+  }
+
+  /* Focus visible : or, décalé de 3 px. */
+  .ch-step:focus-visible,
+  .ch-cta:focus-visible,
+  .ch-whatsapp:focus-visible {
+    outline: 2px solid var(--ch-gold-hi);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------- 12. Animations de la composition mobile ---------- */
+
+@keyframes ch-banner-in {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ch-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ch-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ch-mask {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes ch-row {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ch-sheen {
+  from {
+    opacity: 0;
+    transform: translateX(-120%);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(120%);
+  }
+}
+
+@keyframes ch-trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mouvement réduit : tout est visible immédiatement, sans transform,
+   sans reflet ni tracé — le contenu ne dépend jamais d'une animation. */
+@media (prefers-reduced-motion: reduce) {
+  .ch-banner__img,
+  .ch-pin,
+  .ch-banner__sheen,
+  .ch-eyebrow,
+  .ch-line__inner,
+  .ch-route,
+  .ch-step,
+  .ch-step__icon > *,
+  .ch-actions,
+  .ch-cta::after {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .ch-step__icon > * {
+    stroke-dasharray: none !important;
+  }
+}

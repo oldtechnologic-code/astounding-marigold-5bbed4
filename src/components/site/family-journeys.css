@@ -1,1 +1,690 @@
-/* ============================================================\n   « VOTRE VOYAGE, NOTRE PASSION. » — chapitre véhicules de l'accueil.\n   ------------------------------------------------------------\n   RÈGLES DE REFONTE DESKTOP (1200-1280 PX, ESPACEMENT 80-96 PX)\n   ------------------------------------------------------------\n   · Conteneur : 1200-1280 px (max-width, mx-auto). \n   · Espacement : 80-96 px (padding-block, gap). \n   · Hiérarchie : Titre (clamp 44 px, 12-13 px base, 17-18 px balance), \n     Accroche (12-13 px), Sous-titre (17-18 px balance). \n   · Colonnes : 2-4 (grille bento/itinéraire). \n   · Hauteur max : 70 vh (conteneur). \n   · Menu : Sticky/Opaque (hérité). \n   · Alternance fonds : surface sombre (hsl(var(--ink-deep))). \n   ============================================================ */\n\n/* ============================================================\n   SURFACE & STRUCTURE (DESKTOP REFACTOR)\n   ============================================================ */\n\n.family-journeys {\n  position: relative;\n  isolation: isolate;\n  /* Alternance fonds : surface sombre */\n  background-color: hsl(var(--ink-deep));\n  color: hsl(var(--neutral-100) / 0.7);\n  /* Conteneur Desktop : 1200-1280 px */\n  margin-inline: auto;\n  max-inline-size: clamp(1200px, 90vw, 1280px);\n  /* Espacement vertical : 80-96 px */\n  padding-block: clamp(80px, 5vw, 96px);\n  padding-inline: 20px;\n  /* Hauteur max : 70 vh */\n  min-block-size: 70vh;\n  max-block-size: 70vh;\n  overflow: clip;\n  border-start-start-radius: 32px;\n  border-start-end-radius: 32px;\n}\n\n@media (min-width: 1024px) {\n  .family-journeys {\n    margin-block-start: clamp(80px, 5vw, 96px);\n    border-radius: 0;\n    padding-block: clamp(80px, 5vw, 96px);\n    padding-inline: 40px;\n  }\n}\n\n.home-shell {\n  margin-inline: auto;\n  width: 100%;\n  /* Conteneur Desktop */\n  max-inline-size: clamp(1200px, 90vw, 1280px);\n}\n\n/* ============================================================\n   HIÉRARCHIE (TITRE, ACCROCHE, SOUS-TITRE)\n   ============================================================ */\n\n/* L'accroche, le titre et le sous-titre sont gérés par SectionHeading\n   (src/components/ui/section-heading.tsx) qui applique déjà : \n   - Accroche : 12-13 px\n   - Titre : clamp(44px)\n   - Sous-titre : 17-18 px balance\n   \n   On ajuste ici les marges de bloc spécifiques à la section Famille\n   pour respecter l'espacement 80-96 px. */\n\n.family-journeys .arc-section-head {\n  margin-block-end: clamp(80px, 5vw, 96px);\n}\n\n/* ============================================================\n   BANDEAU PHOTO (DESKTOP REFACTOR)\n   ============================================================ */\n\n.family-banner {\n  position: relative;\n  overflow: hidden;\n  /* Conteneur Desktop : 1200-1280 px */\n  inline-size: clamp(1200px, 90vw, 1280px);\n  margin-inline: auto;\n  /* Espacement : 80-96 px */\n  margin-block-start: clamp(80px, 5vw, 96px);\n  /* Hauteur max : 70 vh */\n  max-block-size: 70vh;\n  aspect-ratio: 21 / 9;\n  border-radius: 24px;\n  background: var(--color-surface-muted);\n  isolation: isolate;\n}\n\n.family-banner__photo {\n  position: absolute;\n  inset: 0;\n  display: block;\n  inline-size: 100%;\n  block-size: 100%;\n  object-fit: cover;\n  object-position: center 40%;\n}\n\n.family-banner__veil {\n  position: absolute;\n  inset-inline: 0;\n  inset-block-end: 0;\n  block-size: 33.3333%;\n  pointer-events: none;\n  background: linear-gradient(\n    to bottom,\n    transparent 0%,\n    hsl(var(--neutral-0) / 0.56) 24%,\n    hsl(var(--neutral-0) / 0.63) 55%,\n    hsl(var(--neutral-0) / 0.65) 100%\n  );\n}\n\n.family-banner__copy {\n  position: absolute;\n  inset-inline: 0;\n  inset-block-end: 0;\n  display: flex;\n  flex-direction: column;\n  gap: 4px;\n  padding: clamp(80px, 5vw, 96px) clamp(80px, 5vw, 96px) clamp(80px, 5vw, 96px) clamp(80px, 5vw, 96px);\n  color: var(--title-on-dark);\n  text-align: start;\n}\n\n.family-banner__title {\n  margin: 0;\n  font-family: var(--font-heading);\n  /* Titre : clamp 44 px */\n  font-size: clamp(2.75rem, 1.5vw + 1.5rem, 2.75rem);\n  font-weight: var(--title-weight, 500);\n  line-height: var(--title-leading, 1.04);\n  letter-spacing: var(--title-tracking, 0);\n  color: var(--title-on-dark);\n  text-shadow: 0 1px 4px hsl(var(--neutral-0) / 0.55);\n  text-wrap: balance;\n}\n\n.family-banner__subtitle {\n  margin: 0;\n  /* Sous-titre : 17-18 px balance */\n  font-size: clamp(1.0625rem, 1.1vw + 0.5rem, 1.125rem);\n  font-weight: 400;\n  line-height: 1.4;\n  color: hsl(var(--neutral-100) / 0.85);\n  text-shadow: 0 1px 3px hsl(var(--neutral-0) / 0.55);\n  text-wrap: balance;\n}\n\n/* ============================================================\n   SÉLECTEUR D'INTENTION (GRILLE 2-4 COLONNES)\n   ============================================================ */\n\n.family-picker {\n  display: grid;\n  /* 2-4 colonnes adaptatives */\n  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));\n  /* Espacement : 80-96 px */\n  gap: clamp(80px, 5vw, 96px);\n  margin-block-start: clamp(80px, 5vw, 96px);\n  padding: 0;\n  list-style: none;\n}\n\n.family-picker__cell {\n  display: flex;\n  min-inline-size: 0;\n}\n\n.family-picker__card {\n  display: flex;\n  flex: 1 1 auto;\n  align-items: flex-start;\n  gap: 12px;\n  min-block-size: 100%;\n  padding: clamp(80px, 5vw, 96px);\n  border: 1px solid hsl(var(--neutral-4) / 0.1);\n  border-radius: var(--radius);\n  background: var(--color-surface);\n  color: var(--text-strong);\n  text-align: start;\n  text-decoration: none;\n  box-shadow: none;\n  -webkit-tap-highlight-color: transparent;\n}\n\n.family-picker__card:focus-visible {\n  outline: 2px solid var(--btn-dark-bg);\n  outline-offset: 2px;\n}\n\n.family-picker__icon {\n  display: grid;\n  flex: none;\n  place-items: center;\n  inline-size: 40px;\n  block-size: 40px;\n  border-radius: 50%;\n  background: var(--color-surface-muted);\n  color: var(--color-ink);\n}\n\n.family-picker__body {\n  display: flex;\n  flex: 1 1 auto;\n  flex-direction: column;\n  gap: 2px;\n  min-inline-size: 0;\n}\n\n.family-picker__title {\n  font-family: var(--font-heading);\n  /* Titre : 17-18 px balance */\n  font-size: clamp(1.0625rem, 1.1vw + 0.5rem, 1.125rem);\n  font-weight: var(--title-weight, 500);\n  line-height: var(--title-leading, 1.04);\n  letter-spacing: var(--title-tracking, 0);\n  color: var(--title-on-light);\n}\n\n.family-picker__text {\n  font-size: clamp(0.875rem, 1vw + 0.3rem, 1rem); /* ~14-16 px */\n  line-height: 1.4;\n  color: var(--text-muted-on-light);\n}\n\n.family-picker__arrow {\n  flex: none;\n  align-self: center;\n  color: hsl(var(--neutral-39));\n  transition: transform 200ms ease;\n}\n\n@media (hover: hover) and (pointer: fine) {\n  .family-picker__card:hover {\n    border-color: hsl(var(--neutral-4) / 0.22);\n  }\n  .family-picker__card:hover .family-picker__arrow { transform: translateX(2px); }\n  [dir=\"rtl\"] .family-picker__card:hover .family-picker__arrow {\n    transform: scaleX(-1) translateX(2px);\n  }\n}\n\n.family-picker__cta {\n  display: flex;\n  justify-content: center;\n  margin-block-start: clamp(80px, 5vw, 96px);\n}\n\n.family-picker__button.btn-primary {\n  min-block-size: 48px;\n  padding-inline: 24px;\n  font-size: var(--fs-16);\n  font-weight: var(--btn-weight, 500);\n  gap: 8px;\n}\n\n#showroom {\n  scroll-margin-block-start: calc(var(--header-h) + 1rem);\n}\n\n.family-journeys .family-photos {\n  margin-block-start: clamp(80px, 5vw, 96px);\n  gap: clamp(80px, 5vw, 96px);\n}\n\n/* ============================================================\n   MOBILE (< 1024 PX) — INCHANGÉ (CONSERVE LA LOGIQUE EXISTANTE)\n   ============================================================ */\n\n@media (max-width: 1023.98px) {\n  .family-journeys {\n    margin-block-start: 3.5rem;\n    padding-block: 0 3.5rem;\n    padding-inline: 16px;\n    border-end-start-radius: 32px;\n    border-end-end-radius: 32px;\n  }\n\n  .home-shell {\n    padding-inline: 16px;\n  }\n\n  .family-banner {\n    margin-inline: -16px;\n    inline-size: calc(100% + 32px);\n    aspect-ratio: 4 / 3;\n    border-radius: 0;\n    margin-block-start: 28px;\n  }\n\n  .family-banner__copy {\n    padding: 16px;\n  }\n\n  .family-banner__title {\n    font-size: 1.25rem;\n  }\n\n  .family-banner__subtitle {\n    font-size: 0.8125rem;\n  }\n\n  .family-subhead {\n    margin-block-start: 56px;\n  }\n\n  .family-picker {\n    grid-template-columns: minmax(0, 1fr);\n    gap: 12px;\n    margin-block-start: 28px;\n  }\n\n  .family-picker__card {\n    padding: 16px;\n  }\n\n  .family-picker__cta {\n    margin-block-start: 28px;\n  }\n\n  .family-journeys .family-photos {\n    margin-block-start: 28px;\n    gap: 12px;\n  }\n\n  .family-journeys.home-passion {\n    --fj-mobile-bg: 240 4.8% 4.12%;\n  }\n\n  .family-journeys.home-passion .fj-mosaic {\n    grid-template-columns: minmax(0, 1fr);\n    gap: 1rem;\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell--lead {\n    grid-column: 1 / -1;\n  }\n\n  .family-journeys.home-passion .fj-tile {\n    display: grid;\n    aspect-ratio: auto;\n    background-color: hsl(var(--fj-mobile-bg));\n    touch-action: manipulation;\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell--lead .fj-tile {\n    aspect-ratio: auto;\n    min-block-size: 0;\n    grid-template-rows: minmax(15.5rem, 70fr) minmax(min-content, 30fr);\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile {\n    aspect-ratio: auto;\n    min-block-size: 0;\n    grid-template-rows: minmax(13.25rem, 66fr) minmax(min-content, 34fr);\n  }\n\n  .family-journeys.home-passion .fj-tile:active {\n    transform: scale(0.98);\n  }\n\n  .family-journeys.home-passion .fj-tile__img--desktop,\n  .family-journeys.home-passion .fj-tile__scrim,\n  .family-journeys.home-passion .fj-tile__note,\n  .family-journeys.home-passion .fj-tile__text--desktop {\n    display: none;\n  }\n\n  .family-journeys.home-passion .fj-tile__media {\n    position: absolute;\n    inset-block-start: 0;\n    inset-inline: 0;\n    overflow: hidden;\n    pointer-events: none;\n    -webkit-mask-image: linear-gradient(\n      to bottom,\n      hsl(var(--neutral-0)) 0%,\n      hsl(var(--neutral-0)) 72%,\n      transparent 100%\n    );\n    mask-image: linear-gradient(\n      to bottom,\n      hsl(var(--neutral-0)) 0%,\n      hsl(var(--neutral-0)) 72%,\n      transparent 100%\n    );\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell--lead .fj-tile__media {\n    block-size: 70%;\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile__media {\n    block-size: 66%;\n  }\n\n  .family-journeys.home-passion .fj-tile__img--mobile {\n    display: block;\n    inline-size: 100%;\n    block-size: 100%;\n    object-fit: cover;\n    transition: none;\n  }\n\n  .family-journeys.home-passion .fj-tile[data-card=\"family\"] .fj-tile__img--mobile {\n    object-position: center 32%;\n  }\n\n  .family-journeys.home-passion .fj-tile[data-card=\"elegance\"] .fj-tile__img--mobile {\n    object-position: center 70%;\n  }\n\n  .family-journeys.home-passion .fj-tile[data-card=\"sensations\"] .fj-tile__img--mobile {\n    object-position: center 80%;\n  }\n\n  .family-journeys.home-passion .fj-tile__copy {\n    position: relative;\n    inset: auto;\n    z-index: 1;\n    align-self: end;\n    gap: 0.375rem;\n    padding-block: 0 1rem;\n    padding-inline-start: 1rem;\n    padding-inline-end: 4.5rem;\n  }\n\n  .family-journeys.home-passion .fj-tile__kicker {\n    gap: 0.4rem;\n    font-size: 0.6875rem;\n    line-height: 1rem;\n    letter-spacing: 0.14em;\n    text-transform: uppercase;\n    color: hsl(var(--neutral-100));\n  }\n\n  .family-journeys.home-passion .fj-tile__kicker svg {\n    inline-size: 1rem;\n    block-size: 1rem;\n    flex: 0 0 1rem;\n  }\n\n  [dir=\"rtl\"] .family-journeys.home-passion .fj-tile__kicker {\n    letter-spacing: normal;\n    text-transform: none;\n  }\n\n  .family-journeys.home-passion .fj-tile__title {\n    color: hsl(var(--neutral-100));\n  }\n\n  .family-journeys.home-passion .fj-tile__text {\n    color: hsl(var(--neutral-100) / 0.88);\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile__text {\n    font-size: 0.8125rem;\n    line-height: 1.45;\n    min-block-size: calc(3 * 1em * 1.45);\n  }\n\n  .family-foot {\n    margin-block-start: 18px;\n  }\n\n  .family-offer-pill {\n    font-size: 0.8125rem;\n  }\n\n  .family-link {\n    min-block-size: 48px;\n    padding-inline: 24px;\n    font-size: var(--fs-14);\n  }\n}\n\n/* ============================================================\n   ANIMATIONS (INCHANGÉES) \n   ============================================================ */\n\n@keyframes family-fade { from { opacity: 0; } to { opacity: 1; } }\n@keyframes family-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }\n@keyframes family-rescue { to { opacity: 1; transform: none; } }\n\n@media (scripting: enabled) {\n  .family-banner,\n  .family-picker,\n  .family-subhead,\n  .family-photos,\n  .family-foot {\n    opacity: 0;\n    animation: family-rescue 1ms 2.2s forwards;\n  }\n}\n\n@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {\n  .family-journeys.is-revealed .family-banner { animation: family-fade 500ms both; }\n  .family-journeys.is-revealed .family-picker { animation: family-rise 380ms 40ms both; }\n  .family-journeys.is-revealed .family-subhead { animation: family-rise 380ms 40ms both; }\n  .family-journeys.is-revealed .family-photos { animation: family-rise 380ms 60ms both; }\n  .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }\n}\n\n@media (min-width: 768px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {\n  .family-journeys.home-passion .fj-mosaic__cell {\n    opacity: 0;\n    transform: translateY(1.25rem);\n    transition:\n      opacity 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),\n      transform 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {\n    opacity: 1;\n    transform: none;\n  }\n}\n\n@media (max-width: 767.98px) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {\n  .family-journeys.home-passion .fj-mosaic__cell {\n    opacity: 0;\n    transform: translateY(1.5rem);\n    transition:\n      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms),\n      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {\n    opacity: 1;\n    transform: translateY(0);\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {\n    transform: scale(1.06);\n    transform-origin: center center;\n    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell.is-revealed .fj-tile__img--mobile {\n    transform: scale(1);\n  }\n}\n\n@media (scripting: none) {\n  .family-journeys.home-passion .arc-section-head__eyebrow,\n  .family-journeys.home-passion .arc-section-head__title,\n  .family-journeys.home-passion .arc-section-head__desc,\n  .family-journeys.home-passion .fj-mosaic__cell {\n    opacity: 1 !important;\n    transform: none !important;\n  }\n  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {\n    transform: none !important;\n  }\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .family-journeys .family-banner,\n  .family-journeys .family-picker,\n  .family-journeys .family-picker__cta,\n  .family-journeys .family-subhead,\n  .family-journeys .family-photos,\n  .family-journeys .family-foot,\n  .family-journeys.home-passion .arc-section-head__eyebrow,\n  .family-journeys.home-passion .arc-section-head__title,\n  .family-journeys.home-passion .arc-section-head__desc {\n    opacity: 1;\n    transform: none !important;\n    animation: none;\n    transition: none;\n  }\n  .family-link svg,\n  .family-picker__arrow { transition: none; }\n}\n\n@media (min-width: 768px) and (prefers-reduced-motion: reduce) {\n  .family-journeys.home-passion .fj-mosaic__cell {\n    opacity: 1;\n    transform: none !important;\n    animation: none;\n    transition: none;\n  }\n}\n\n@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {\n  .family-journeys.home-passion .fj-mosaic__cell {\n    opacity: 0;\n    transform: none !important;\n    animation: none !important;\n    transition-property: opacity !important;\n    transition-duration: 300ms !important;\n    transition-timing-function: ease !important;\n    transition-delay: var(--passion-cell-d, 0ms) !important;\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {\n    opacity: 1;\n  }\n\n  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {\n    transform: none !important;\n    transition: none !important;\n  }\n}\n
+/* ============================================================
+   « VOTRE VOYAGE, NOTRE PASSION. » — chapitre véhicules de l'accueil.
+   ------------------------------------------------------------
+   Refonte premium / minimale : plus de carte d'encre, plus de prix
+   doré géant, plus d'encadré promo à contour doré, plus de bouton
+   blanc concurrent (la barre fixe du bas porte déjà « Réserver »).
+
+   De haut en bas :
+     1. surtitre + H2 (styles partagés du site, inchangés) ;
+     2. BANDEAU photo (texte posé sur l'image, dégradé léger) ;
+     3. LISTE de véhicules réels : photo, nom, catégorie, « dès X MAD /
+        jour » — défilement horizontal en téléphone, grille en desktop ;
+     4. pastille promo discrète + UN SEUL lien secondaire.
+
+   Aucune donnée, aucun texte : uniquement la présentation. Les
+   véhicules et leurs tarifs viennent de la flotte (lib/repo).
+   ============================================================ */
+
+/* Fond et espacement viennent désormais de `data-surface` et de
+   `home-layout.css` : ce fichier ne garde que la mise en page interne
+   des anciens blocs (bandeau photo, sélecteur, cartes). */
+.family-journeys {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Colonne de lecture : 16 px de marge en téléphone (comme le reste de
+   la page), 24 px ensuite, plafond à 896 px de contenu sur grand écran. */
+.family-shell {
+  inline-size: 100%;
+  max-inline-size: 59rem; /* 944 px, padding compris → 896 px de contenu */
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+@media (min-width: 768px) {
+  .family-shell { padding-inline: 24px; }
+}
+
+/* ---------- En-tête : composant unique `SectionHeading` ----------
+   Eyebrow encadré de deux filets, titre et sous-titre empilés et centrés.
+   Espace titre → contenu : 28 px (`--block-gap`). */
+
+/* ---------- 1. BANDEAU photo ----------
+   Téléphone : PLEINE LARGEUR bord à bord (marge négative égale à la
+   marge de page), rayon 0, ratio 4/3. Desktop : conteneur élargi à
+   1280 px maximum, rayon 24 px, ratio 21/9. Recadrage `cover` centré
+   à 40 % — les quatre visages restent entiers. Le texte est POSÉ sur
+   l'image, sous un dégradé limité au bas (aucun bloc opaque). */
+.family-banner {
+  position: relative;
+  overflow: hidden;
+  /* Bord à bord : on annule la marge de page du conteneur (16 px). */
+  margin-inline: -16px;
+  inline-size: calc(100% + 32px);
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+  background: var(--color-surface-muted);
+  isolation: isolate;
+}
+.family-banner__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+/* Dégradé noir 0 → 65 % sur le tiers bas de la photo (Règle 6) :
+   courbe amortie garantissant ≥ 5,39:1 WCAG AA sur chaque pixel du titre (--neutral-100)
+   et du sous-titre (blanc 85 %) à 360 / 390 / 768 / 1280 px sans voiler les 2/3 hauts. */
+.family-banner__veil {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 33.3333%;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    hsl(var(--neutral-0) / 0.56) 24%,
+    hsl(var(--neutral-0) / 0.63) 55%,
+    hsl(var(--neutral-0) / 0.65) 100%
+  );
+}
+/* Légende en bas à gauche ; padding-inline = marge de page (16 px) :
+   le texte s'aligne sur les titres de la section. */
+.family-banner__copy {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  padding-inline: 16px;
+  color: var(--title-on-dark);
+  text-align: start;
+}
+.family-banner__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem; /* 20 px — mesure du bandeau, pas un titre de section */
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-dark);
+  text-shadow: 0 1px 4px hsl(var(--neutral-0) / 0.55);
+  text-wrap: balance;
+}
+.family-banner__subtitle {
+  margin: 0;
+  font-size: 0.8125rem; /* 13 px */
+  font-weight: 400;
+  line-height: 1.4;
+  color: hsl(var(--neutral-100) / 0.85);
+  text-shadow: 0 1px 3px hsl(var(--neutral-0) / 0.55);
+  /* Une seule ligne : le texte complet reste dans le DOM. */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (min-width: 768px) {
+  .family-banner {
+    /* Conteneur élargi à 1280 px max, centré sur le conteneur de la
+       section ; rayon 24 px et ratio 21/9. */
+    inline-size: min(80rem, calc(100vw - 48px));
+    margin-inline: calc((100% - min(80rem, calc(100vw - 48px))) / 2);
+    aspect-ratio: 21 / 9;
+    border-radius: 24px;
+  }
+  .family-banner__copy { padding: 24px; padding-inline: 24px; gap: 6px; }
+  .family-banner__title { font-size: 1.5rem; }
+  .family-banner__subtitle { font-size: 0.875rem; }
+}
+
+/* ---------- 2. SOUS-EN-TÊTE « Bientôt de retour » — REWORK ----------
+   EN-TÊTE (priorité haute) :
+   · Eyebrow même style que le catalogue (filet rouge-or via <Eyebrow />)
+     + « 4 VÉHICULES · BIENTÔT DISPONIBLES » — nombre dynamique DANS l'eyebrow,
+     le compteur à droite du titre disparaît ;
+   · Titre « Bientôt de retour » en condensée (Barlow Condensed), même échelle
+     que les autres H2 de l'accueil (var(--fs-h2)), noir (--neutral-4) ;
+   · Sous-titre sur UNE ligne, noir 60 % : « En location ou en entretien, de retour très bientôt. »
+   Fond ivoire (--arrivee-bg) : la section est remarquée sans concurrencer le catalogue blanc.
+   Même stack, aucune dépendance, aucune nouvelle couleur ni police. */
+.family-subhead {
+  margin-block-start: 56px;
+}
+@media (min-width: 768px) {
+  .family-subhead { margin-block-start: 80px; }
+}
+
+/* ---------- 3. GRILLE de cartes ----------
+   Rythme : sous-en-tête → grille 20 px ; gouttière 12 px. Le
+   sélecteur composé bat `.arc-intents` (globals) quel que soit
+   l'ordre de chargement des feuilles. */
+.family-journeys .family-photos {
+  margin-block-start: 28px;
+  gap: 12px;
+}
+/* Espace en-tête → bandeau photo : 28 px, comme partout. */
+.family-journeys .family-banner { margin-block-start: 28px; }
+
+/* ---------- 2 bis. SÉLECTEUR D'INTENTION ----------
+   Trois cartes compactes sous la photo, avant « Bientôt de retour » :
+   une colonne en téléphone, trois en desktop (>= 768 px).
+   Cartes sur fond blanc : contour 1 px encre 10 %, rayon du système,
+   AUCUN relief. Aucune couleur nouvelle : tous les tons sont des canaux
+   HSL déjà déclarés. Marges logiques -> RTL natif. */
+.family-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  margin: var(--block-gap) 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 768px) {
+  .family-picker {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.family-picker__cell {
+  display: flex;
+  min-inline-size: 0;
+}
+.family-picker__card {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-start;
+  gap: 12px;
+  min-block-size: 100%;
+  padding: 16px;
+  border: 1px solid hsl(var(--neutral-4) / 0.1);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--text-strong);
+  text-align: start;
+  text-decoration: none;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.family-picker__card:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+}
+/* Pastille d'icône : gris clair du système, encre pour le trait. */
+.family-picker__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+  color: var(--color-ink);
+}
+.family-picker__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 2px;
+  min-inline-size: 0;
+}
+.family-picker__title {
+  font-family: var(--font-heading);
+  font-size: 1.0625rem; /* 17 px */
+  font-weight: var(--title-weight, 500);
+  line-height: var(--title-leading, 1.04);
+  letter-spacing: var(--title-tracking, 0);
+  color: var(--title-on-light);
+}
+.family-picker__text {
+  font-size: var(--fs-14);
+  line-height: 1.4;
+  color: var(--text-muted-on-light);
+}
+.family-picker__arrow {
+  flex: none;
+  align-self: center;
+  color: hsl(var(--neutral-39));
+  transition: transform 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .family-picker__card:hover {
+    border-color: hsl(var(--neutral-4) / 0.22);
+  }
+  .family-picker__card:hover .family-picker__arrow { transform: translateX(2px); }
+  [dir="rtl"] .family-picker__card:hover .family-picker__arrow {
+    transform: scaleX(-1) translateX(2px);
+  }
+}
+/* Bouton « Voir les véhicules » — style doré du système (.btn-primary),
+   centré, 28 px sous les cartes. Il défile vers la roue de véhicules. */
+.family-picker__cta {
+  display: flex;
+  justify-content: center;
+  margin: var(--block-gap) 0 0;
+}
+.family-picker__button.btn-primary {
+  min-block-size: 48px;
+  padding-inline: 24px;
+  font-size: var(--fs-16);
+  font-weight: var(--btn-weight, 500);
+  gap: 8px;
+}
+/* Cible du défilement : l'en-tête flottante ne doit pas recouvrir le titre
+   de la roue de véhicules (même valeur que les autres ancres du site). */
+#showroom {
+  scroll-margin-block-start: calc(var(--header-h) + 1rem);
+}
+/* Photos ATTIRANTES — pas de désaturation (le catalogue reste blanc, l'ivoire
+   suffit à distinguer la section sans ternir les véhicules). */
+.family-journeys .arc-intent__photo,
+.family-journeys .arc-intent__photo img {
+  filter: none !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+/* Titre de carte limité à DEUX lignes. La flèche reste calée sur le
+   bas du pied (`flex-end`, scopé à cette section) : à la même distance
+   du bas de carte d'une carte à l'autre, même quand un titre passe sur
+   deux lignes. */
+.family-journeys .arc-intent__foot { align-items: flex-end; }
+.family-journeys .family-card__names {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.family-journeys .family-card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* Ligne « Retour prévu : [date] » — blanc 70 %, 13 px, sous le nom.
+   N'apparaît que si la donnée existe (voir TODO dans family-journeys.tsx) ;
+   aucune date inventée. */
+.family-journeys .family-card__return {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: hsl(var(--neutral-100) / 0.7);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (prefers-reduced-motion: reduce) {
+  .family-journeys .family-card__return { transition: none; }
+}
+
+/* Pastille flèche inchangée — hover : avance de 4 px (au lieu de 2 px global).
+   Scopé à .family-journeys pour ne pas toucher les autres sections (« Découvrir »). */
+@media (hover: hover) and (pointer: fine) {
+  .family-journeys .arc-intent:hover .arc-intent__go {
+    transform: translateX(4px);
+  }
+  [dir="rtl"] .family-journeys .arc-intent:hover .arc-intent__go {
+    transform: translateX(-4px);
+  }
+}
+
+/* ---------- 4. Pastille promo + lien secondaire ----------
+   La promo devient une petite pilule teintée (plus d'encadré doré) ;
+   un seul CTA secondaire, en lien texte. */
+.family-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin-block-start: 18px;
+}
+.family-offer-pill {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-red-soft);
+  color: var(--brand-red-strong);
+  font-size: 0.8125rem; /* 13 px — contraste 5,98:1 sur --brand-red-soft (>= 4,5:1) */
+  font-weight: 500;
+  line-height: 1.3;
+}
+.family-link {
+  /* « Voir toute la flotte » — pilule encre pleine (principe 2) :
+     même matière que `.btn-secondary` sur blanc (fond --neutral-4, texte
+     blanc), hauteur 48 px, rayon pilule. Le lien et son libellé sont
+     inchangés ; seul l'habillage change. */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-block-size: 48px;
+  block-size: 48px;
+  padding-inline: 24px;
+  border: 1px solid var(--btn-dark-bg);
+  border-radius: 999px;
+  background-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+  font-size: var(--fs-14);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.family-link svg {
+  inline-size: 15px;
+  block-size: 15px;
+  transition: transform 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .family-link:hover {
+    background-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    border-color: color-mix(in srgb, var(--btn-dark-bg) 92%, var(--btn-dark-text));
+    color: var(--btn-dark-text);
+    text-decoration: none;
+  }
+  .family-link:hover svg { transform: translateX(2px); }
+}
+[dir="rtl"] .family-link:hover svg { transform: translateX(-2px) scaleX(-1); }
+.family-link:active {
+  background-color: var(--btn-dark-bg);
+  border-color: var(--btn-dark-bg);
+  color: var(--btn-dark-text);
+}
+.family-link:focus-visible {
+  outline: 2px solid var(--btn-dark-bg);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* Arabe : ni capitales ni interlettrage sur les libellés latins/arabes. */
+/* ---------- Apparition à l'entrée dans le viewport ----------
+   Même principe que le reste du site : rien n'est masqué sans JS
+   (`scripting: enabled`), secours à 2,2 s si l'observateur ne se
+   déclenche pas. */
+@keyframes family-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes family-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes family-rescue { to { opacity: 1; transform: none; } }
+
+@media (scripting: enabled) {
+  .family-banner,
+  .family-picker,
+  .family-subhead,
+  .family-photos,
+  .family-foot {
+    opacity: 0;
+    animation: family-rescue 1ms 2.2s forwards;
+  }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .family-journeys.is-revealed .family-banner { animation: family-fade 500ms both; }
+  .family-journeys.is-revealed .family-picker { animation: family-rise 380ms 40ms both; }
+  .family-journeys.is-revealed .family-subhead { animation: family-rise 380ms 40ms both; }
+  .family-journeys.is-revealed .family-photos { animation: family-rise 380ms 60ms both; }
+  .family-journeys.is-revealed .family-foot { animation: family-rise 380ms 120ms both; }
+}
+
+@media (min-width: 768px) {
+  .family-journeys.home-passion .fj-tile__media,
+  .family-journeys.home-passion .fj-tile__text--mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .family-journeys.home-passion {
+    --fj-mobile-bg: 240 4.8% 4.12%;
+  }
+
+  .family-journeys.home-passion .fj-mosaic {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell--lead {
+    grid-column: 1 / -1;
+  }
+
+  .family-journeys.home-passion .fj-tile {
+    display: grid;
+    aspect-ratio: auto;
+    background-color: hsl(var(--fj-mobile-bg));
+    touch-action: manipulation;
+  }
+
+  .family-journeys.home-passion .fj-tile::before {
+    content: "";
+    display: block;
+    pointer-events: none;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell--lead .fj-tile {
+    aspect-ratio: auto;
+    min-block-size: 0;
+    grid-template-rows: minmax(15.5rem, 70fr) minmax(min-content, 30fr);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile {
+    aspect-ratio: auto;
+    min-block-size: 0;
+    grid-template-rows: minmax(13.25rem, 66fr) minmax(min-content, 34fr);
+  }
+
+  .family-journeys.home-passion .fj-tile:active {
+    transform: scale(0.98);
+  }
+
+  .family-journeys.home-passion .fj-tile__img--desktop,
+  .family-journeys.home-passion .fj-tile__scrim,
+  .family-journeys.home-passion .fj-tile__note,
+  .family-journeys.home-passion .fj-tile__text--desktop {
+    display: none;
+  }
+
+  .family-journeys.home-passion .fj-tile__media {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    overflow: hidden;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      hsl(var(--neutral-0)) 0%,
+      hsl(var(--neutral-0)) 72%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      hsl(var(--neutral-0)) 0%,
+      hsl(var(--neutral-0)) 72%,
+      transparent 100%
+    );
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell--lead .fj-tile__media {
+    block-size: 70%;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile__media {
+    block-size: 66%;
+  }
+
+  .family-journeys.home-passion .fj-tile__img--mobile {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    transition: none;
+  }
+
+  .family-journeys.home-passion .fj-tile[data-card="family"] .fj-tile__img--mobile {
+    object-position: center 32%;
+  }
+
+  .family-journeys.home-passion .fj-tile[data-card="elegance"] .fj-tile__img--mobile {
+    object-position: center 70%;
+  }
+
+  .family-journeys.home-passion .fj-tile[data-card="sensations"] .fj-tile__img--mobile {
+    object-position: center 80%;
+  }
+
+  .family-journeys.home-passion .fj-tile__copy {
+    position: relative;
+    inset: auto;
+    z-index: 1;
+    align-self: end;
+    gap: 0.375rem;
+    padding-block: 0 1rem;
+    padding-inline-start: 1rem;
+    padding-inline-end: 4.5rem;
+  }
+
+  .family-journeys.home-passion .fj-tile__kicker {
+    gap: 0.4rem;
+    font-size: 0.6875rem;
+    line-height: 1rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: hsl(var(--neutral-100));
+  }
+
+  .family-journeys.home-passion .fj-tile__kicker svg {
+    inline-size: 1rem;
+    block-size: 1rem;
+    flex: 0 0 1rem;
+  }
+
+  [dir="rtl"] .family-journeys.home-passion .fj-tile__kicker {
+    letter-spacing: normal;
+    text-transform: none;
+  }
+
+  .family-journeys.home-passion .fj-tile__title {
+    color: hsl(var(--neutral-100));
+  }
+
+  .family-journeys.home-passion .fj-tile__text {
+    color: hsl(var(--neutral-100) / 0.88);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell:not(.fj-mosaic__cell--lead) .fj-tile__text {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    min-block-size: calc(3 * 1em * 1.45);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Apparition subtile en cascade — « Votre voyage, notre passion. »
+     Chaque groupe (en-tête puis chaque tuile de la mosaïque) se révèle
+     au moment précis où IL entre dans le champ de vision, afin qu'aucune
+     animation ne se joue hors écran sous la ligne de flottaison. */
+  .family-journeys.home-passion .arc-section-head__eyebrow,
+  .family-journeys.home-passion .arc-section-head__title,
+  .family-journeys.home-passion .arc-section-head__desc,
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 0;
+    transform: translateY(1.25rem);
+    transition:
+      opacity 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 700ms var(--ease-soft, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+
+  .family-journeys.home-passion .arc-section-head__eyebrow { transition-delay: 0ms; }
+  .family-journeys.home-passion .arc-section-head__title { transition-delay: 115ms; }
+  .family-journeys.home-passion .arc-section-head__desc { transition-delay: 230ms; }
+  .family-journeys.home-passion .fj-mosaic__cell { transition-delay: var(--passion-cell-d, 0ms); }
+
+  .family-journeys.home-passion .arc-section-head.is-revealed .arc-section-head__eyebrow,
+  .family-journeys.home-passion .arc-section-head.is-revealed .arc-section-head__title,
+  .family-journeys.home-passion .arc-section-head.is-revealed .arc-section-head__desc,
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
+    transform: scale(1.06);
+    transform-origin: center center;
+    transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--passion-cell-d, 0ms);
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed .fj-tile__img--mobile {
+    transform: scale(1);
+  }
+}
+
+@media (scripting: none) {
+  .family-journeys.home-passion .arc-section-head__eyebrow,
+  .family-journeys.home-passion .arc-section-head__title,
+  .family-journeys.home-passion .arc-section-head__desc,
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .family-journeys .family-banner,
+  .family-journeys .family-picker,
+  .family-journeys .family-picker__cta,
+  .family-journeys .family-subhead,
+  .family-journeys .family-photos,
+  .family-journeys .family-foot,
+  .family-journeys.home-passion .arc-section-head__eyebrow,
+  .family-journeys.home-passion .arc-section-head__title,
+  .family-journeys.home-passion .arc-section-head__desc {
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: none;
+  }
+  .family-link svg,
+  .family-picker__arrow { transition: none; }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 1;
+    transform: none !important;
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .family-journeys.home-passion .fj-mosaic__cell {
+    opacity: 0;
+    transform: none !important;
+    animation: none !important;
+    transition-property: opacity !important;
+    transition-duration: 300ms !important;
+    transition-timing-function: ease !important;
+    transition-delay: var(--passion-cell-d, 0ms) !important;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell.is-revealed {
+    opacity: 1;
+  }
+
+  .family-journeys.home-passion .fj-mosaic__cell .fj-tile__img--mobile {
+    transform: none !important;
+    transition: none !important;
+  }
+}
