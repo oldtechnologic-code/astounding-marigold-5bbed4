@@ -84,7 +84,7 @@ export interface HeroSlideLayoutProps {
   chapterTotal?: number;
   image: HeroSlideImage;
   imageAlt: string;
-  /** Position CSS `object-position` (`--pos` / `--hero-obj-pos`, défaut `\"50% 55%\"`). */
+  /** Position CSS `object-position` (`--pos` / `--hero-obj-pos`, défaut `"50% 55%"`). */
   pos?: HeroSlideObjectPosition;
   /** Alias rétrocompatible de `pos`. */
   objectPosition?: HeroSlideObjectPosition;
@@ -185,7 +185,7 @@ function splitAccentWord(raw: string): { prefix: string; accent: string } {
 function isDesktopImageCentered(
   objectPosition: HeroSlideObjectPosition,
 ): boolean {
-  const desktopPos =
+  const desktopPos = (
     typeof objectPosition === "string" ? objectPosition : objectPosition.desktop
   ).trim();
   const firstToken = desktopPos.split(/\s+/)[0]?.toLowerCase() ?? "50%";
@@ -269,7 +269,7 @@ export function HeroSlideLayout({
   // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
   // La slide qui sort garde son <h1> le temps du fondu : le permuter la
   // remonterait et couperait son animation de sortie.
-  const HeadingTag = state === "idle" ? "p" : headingAs ?? "h1";
+  const HeadingTag = state === "idle" ? "p" : (headingAs ?? "h1");
   const motion: HeroMotionSlide =
     HERO_MOTION.slides.find((slide) => slide.id === slideKey) ??
     HERO_MOTION.slides[0];
@@ -287,35 +287,19 @@ export function HeroSlideLayout({
     .map((part) => part.trim())
     .filter(Boolean);
 
-  // Ajustement mobile : décalage de 4 à 8 % vers le bas si le titre agrandi touche le sujet
-  // (déterminé par slideKey et l'échelle du titre mobile)
-  const mobilePos =
-    typeof resolvedPosition === "string"
-      ? resolvedPosition
-      : resolvedPosition.mobile ?? resolvedPosition;
-
-  const mobileObjectPosition =
-    slideKey === "suv-rouge"
-      ? "50% 59%" // +4% (55% -> 59%)
-      : slideKey === "aeroport"
-      ? "50% 53%" // -4% (49% -> 53%) ou ajustement selon le sujet
-      : slideKey === "coming-soon"
-      ? "50% 55%" // +4% (51% -> 55%)
-      : mobilePos;
-
   const mediaVars: Record<string, string> =
     typeof resolvedPosition === "string"
       ? {
-          "--pos": mobileObjectPosition,
+          "--pos": resolvedPosition,
           "--pos-tablet": resolvedPosition,
           "--pos-desktop": resolvedPosition,
-          "--hero-obj-pos": mobileObjectPosition,
+          "--hero-obj-pos": resolvedPosition,
         }
       : {
-          "--pos": mobileObjectPosition,
-          "--pos-tablet": resolvedPosition.tablet ?? mobileObjectPosition,
+          "--pos": resolvedPosition.mobile,
+          "--pos-tablet": resolvedPosition.tablet ?? resolvedPosition.mobile,
           "--pos-desktop": resolvedPosition.desktop,
-          "--hero-obj-pos": mobileObjectPosition,
+          "--hero-obj-pos": resolvedPosition.mobile,
           "--hero-obj-pos-sm": resolvedPosition.desktop,
         };
   if (typeof brightness === "number") {
@@ -360,7 +344,6 @@ export function HeroSlideLayout({
           fetchPriority={fetchPriority}
           decoding="async"
           className="hero-slide__img absolute inset-0 h-full w-full object-cover"
-          style={mediaVars as CSSProperties}
         />
       );
     }
@@ -397,7 +380,6 @@ export function HeroSlideLayout({
             fetchPriority={fetchPriority}
             decoding="async"
             className="hero-slide__img absolute inset-0 h-full w-full object-cover"
-            style={mediaVars as CSSProperties}
           />
         </picture>
       );
@@ -414,7 +396,6 @@ export function HeroSlideLayout({
         fetchPriority={fetchPriority}
         decoding="async"
         className="hero-slide__img absolute inset-0 h-full w-full object-cover"
-        style={mediaVars as CSSProperties}
       />
     );
   };
@@ -571,19 +552,27 @@ export function HeroSlideLayout({
             )}
 
             <div className="hero-slide__secondary-actions">
-              {!mobileBookingSlot && secondaryLink && (
-                <Link
-                  href={secondaryLink.href}
-                  className="hero-slider__link hero-slide__link"
-                >
-                  <span dir="auto">{secondaryLink.label}</span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5"
-                    strokeWidth={2.2}
-                    aria-hidden="true"
-                  />
-                </Link>
-              )}
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hero-slide__whatsapp"
+                aria-label={whatsappLabel}
+              >
+                <WhatsAppGlyph className="h-5 w-5" />
+              </a>
+
+              <Link
+                href={secondaryLink.href}
+                className="hero-slider__link hero-slide__link"
+              >
+                <span dir="auto">{secondaryLink.label}</span>
+                <ArrowRight
+                  className="h-3.5 w-3.5"
+                  strokeWidth={2.2}
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
           </div>
         </div>
