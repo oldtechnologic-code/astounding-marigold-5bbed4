@@ -672,7 +672,7 @@
     --section-y: 6rem; /* 96px — desktop : respiration premium */
     /* H2 de section — même jeton, palier desktop :
        clamp(2.75rem, 1.5rem + 3vw, 4rem) → 54,7 px à 1024, 64 px max. */
-    --h2-size: clamp(2.75rem, 1.5rem + 3vw, 4rem);
+    --h2-size: clamp(1.375rem, 1.5rem + 3vw, 2.75rem); /* max 44px (2.75rem) */
   }
 }
 

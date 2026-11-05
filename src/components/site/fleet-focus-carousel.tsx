@@ -226,6 +226,12 @@ export interface FleetHeadProps {
  * `SectionHeading` : eyebrow encadré de deux filets, titre et sous-titre
  * empilés et centrés. Les commandes du carrousel vivent sous les tuiles.
  */
+/**
+ * En-tête de la section « Notre sélection » — le composant partagé
+ * `SectionHeading` : eyebrow encadré de deux filets, titre et sous-titre
+ * empilés et centrés. Les commandes du carrousel vivent sous les tuiles.
+ * Le titre est limité à 44 px max via clamp dans `SectionHeading`.
+ */
 export function FleetHead({ eyebrow, title, description }: FleetHeadProps & { nav?: ReactNode }) {
   return <SectionHeading eyebrow={eyebrow} title={title} description={description} />;
 }
