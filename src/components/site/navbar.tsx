@@ -78,18 +78,14 @@ export function Navbar({ agency }: { agency?: Agency }) {
       { href: "/services", label: t.nav.services },
       { href: "/aeroport", label: airportTranslations[locale].nav },
       { href: CHAUFFEUR_SLUGS[locale], label: chauffeurCopy[locale].nav },
+      // Lien B2B : ancre de la section « Solutions Mobilité Pro » de la
+      // page d'accueil. Depuis une autre page, Next y ramène ; depuis
+      // l'accueil, le navigateur défile en douceur (scroll-behavior).
+      { href: "/#pro", label: t.nav.pro },
+      { href: "/a-propos", label: t.nav.about },
       { href: "/contact", label: t.nav.contact },
     ],
     [t, locale],
-  // Ancre scroll-margin-top pour les sections (utilisée par le menu)
-  const NAV_ANCHORS = {
-    "/vehicules": "fleet",
-    "/services": "services",
-    "/aeroport": "aeroport",
-    [CHAUFFEUR_SLUGS[locale]]: "pro",
-    "/contact": "contact",
-  };
-
   );
   const navHref = (href: string) =>
     href === "/aeroport" || href === CHAUFFEUR_SLUGS[locale]
@@ -362,7 +358,7 @@ export function Navbar({ agency }: { agency?: Agency }) {
       />
       <div
         className={cn(
-          "arc-header__shell transition-colors duration-300 sticky top-0 z-50",
+          "arc-header__shell transition-colors duration-300",
           solid
             ? "border-b border-white/10 bg-black/80 backdrop-blur-md"
             : "border-b border-transparent bg-transparent",

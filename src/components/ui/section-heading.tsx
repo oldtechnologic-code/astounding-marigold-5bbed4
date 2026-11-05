@@ -7,9 +7,8 @@ import { cn } from "@/lib/utils";
  * Structure unique, empilée et centrée à tous les paliers (mobile → desktop ≥ 1024) :
  *   1. Eyebrow centré entouré d'un filet rouge-or de chaque côté (écart 12 px) ;
  *   2. Titre condensé (Barlow Condensed 500 via `.arc-section-title`),
- *      `text-wrap: balance` ; clamp(..., 44px) max sur PC (1920, 1440, 1366) ;
+ *      `text-wrap: balance` ;
  *   3. Sous-titre centré (`max-width: 36ch`, `margin-inline: auto`, `text-wrap: balance`).
- */
  */
 export function SectionHeading({
   eyebrow,
