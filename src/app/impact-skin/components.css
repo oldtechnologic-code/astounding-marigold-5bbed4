@@ -540,8 +540,33 @@
   color: hsl(var(--neutral-100));
 }
 
-.arc-header nav a span[aria-hidden="true"] .bg-brand-text-on-dark\/65 {
+/* Soulignement d'état : un seul filet rouge de 2 px, qui se déploie
+   au survol et reste posé sur la page active (comme la référence). */
+.arc-header nav a > span[aria-hidden="true"] {
   display: none;
+}
+
+.arc-header nav a {
+  position: relative;
+}
+
+.arc-header nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: -1px;
+  block-size: 2px;
+  border-radius: var(--skin-radius-pill);
+  background-color: var(--brand-fill);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--skin-dur) var(--skin-ease);
+}
+
+.arc-header nav a:hover::after,
+.arc-header nav a:focus-visible::after,
+.arc-header nav a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 /* CTA d'en-tête : hauteur 44 px, pilule. */

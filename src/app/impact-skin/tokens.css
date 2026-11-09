@@ -110,8 +110,9 @@
   --block-gap: var(--skin-block-gap);
   --block-gap-lg: var(--skin-block-gap);
 
-  /* Hauteur d'en-tête : 64 px mobile, 64 px tablette, 72 px desktop. */
-  --header-h: 4rem;
+  /* Hauteur d'en-tête : 64 px mobile (+ zone de sécurité des encoches),
+     64 px tablette, 72 px desktop. C'est aussi le retrait de défilement. */
+  --header-h: calc(env(safe-area-inset-top, 0px) + 4rem);
   --skin-header-h: 4rem;
 
   /* ------------------------------------------------------------------
@@ -179,7 +180,7 @@
     --skin-section-y: 4.5rem; /* 72 px */
     --skin-gutter: 1.5rem;
     --skin-block-gap: 1.75rem;
-    --header-h: 4rem;
+    --header-h: calc(env(safe-area-inset-top, 0px) + 4rem);
   }
 }
 
