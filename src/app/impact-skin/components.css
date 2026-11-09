@@ -324,7 +324,6 @@
   overflow: hidden;
 }
 
-.js-focus-visible :focus-visible,
 :is(
   .fleet-card,
   .fleet-vehicle-card,
