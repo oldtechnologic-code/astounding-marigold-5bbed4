@@ -464,3 +464,211 @@ details.group > summary span.rounded-full {
   letter-spacing: 0;
   text-transform: none;
 }
+
+/* ==================================================================
+   12. SOBRIÉTÉ — la référence n'a ni reflet, ni pulsation, ni zoom lent.
+   On coupe les effets décoratifs (jamais l'information ni les états).
+   ================================================================== */
+.arc-badge-status__dot::after,
+.card-vehicle__sheen,
+.ch-banner__sheen,
+.arc-nav__shine,
+.showroom__shadow {
+  display: none !important;
+}
+
+.hero-slide__kb,
+[class*="ken-burns"] {
+  animation: none !important;
+  transform: none !important;
+}
+
+/* ==================================================================
+   13. BANDE DE PREUVE (avis Google / Trustpilot)
+   La référence : un filet au-dessus, un filet en dessous, des étiquettes
+   capitales et des étoiles pleines.
+   ================================================================== */
+.reassurance-strip {
+  border-block: 1px solid var(--skin-line);
+  background-color: hsl(var(--neutral-100));
+}
+
+.reassurance-strip__desktop {
+  padding-block: 1rem;
+}
+
+.reassurance-strip .hero-review__count,
+.reassurance-strip .hero-review__rating {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+.reassurance-strip .hero-review__name,
+.reassurance-strip .hero-review__meta {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+}
+
+/* ==================================================================
+   14. BARRE DE RÉSERVATION DU HERO (hbb)
+   ================================================================== */
+.hbb-desktop__shell,
+.hbb-section .reservation-widget {
+  border: 1px solid var(--skin-line);
+  border-radius: var(--skin-radius-lg);
+  background-color: hsl(var(--neutral-100));
+  box-shadow: var(--skin-shadow-md);
+}
+
+.hbb-desktop__slot,
+.hbb-desktop__submit {
+  border-radius: var(--skin-radius-md);
+}
+
+.hbb-desktop__submit {
+  border-radius: var(--skin-radius-pill);
+  font-weight: 700;
+}
+
+/* ==================================================================
+   15. CARROUSEL « NOTRE SÉLECTION »
+   Tuiles : rayon 16 px (la référence n'arrondit jamais à 28 px), voile
+   plus bas, étiquette capitale.
+   ================================================================== */
+.fleet-tile,
+.fleet-focus [class*="fleet-tile"] {
+  border-radius: var(--skin-radius-lg);
+  overflow: hidden;
+}
+
+.fleet-tile__cat,
+.fleet-focus [class*="fleet-tile__cat"] {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+}
+
+/* ==================================================================
+   16. SHOWROOM · VOITURE DU MOIS · FRISE · ATOUTS · AVIS
+   ================================================================== */
+.showroom__panel,
+.showroom__media {
+  border-radius: var(--skin-radius-lg);
+}
+
+.atouts-section .atouts-card {
+  border-radius: var(--skin-radius-lg);
+  border: 1px solid var(--skin-line);
+  box-shadow: none;
+}
+
+.atouts-section .atouts-card__title,
+.atouts-card__title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+.atouts-card__pill,
+.atouts-card__photo-pill,
+.atouts-card__caption {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+}
+
+/* Frise « Comment ça marche » : chiffres de titre, étiquettes capitales. */
+.frise-section .arc-step-label,
+.frise-section .arc-step-label--active {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+}
+
+/* Chapitre chauffeur (fond encre) : même échelle de titres que le reste. */
+.ch-section h2,
+.ch-section .arc-section-title {
+  font-family: var(--font-heading);
+  font-weight: var(--skin-weight-heading);
+  font-size: var(--skin-h2);
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+/* Conseiller / configurateur : panneau blanc, filet 1 px, sans ombre. */
+.arc-advisor,
+.arc-config__panel-body,
+.arc-criteria {
+  border-radius: var(--skin-radius-lg);
+  border-color: var(--skin-line);
+  box-shadow: none;
+}
+
+/* ==================================================================
+   17. ESPACE PRO ET CTA FINAL
+   ================================================================== */
+.band-pro h2,
+.band-pro .arc-section-title {
+  font-family: var(--font-heading);
+  font-weight: var(--skin-weight-heading);
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+/* ==================================================================
+   18. PAGE FLOTTE — panneau de filtres et grille
+   ================================================================== */
+.arc-fleet__panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.fleet-grid {
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .fleet-grid {
+    gap: 1.5rem;
+  }
+}
+
+/* ==================================================================
+   19. TUNNEL — étapes, récapitulatif, confirmation
+   ================================================================== */
+.arc-steps__num,
+.arc-step-dot {
+  border-radius: var(--skin-radius-pill);
+}
+
+.arc-steps__label,
+.arc-step-label {
+  font-size: var(--skin-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.booking-summary-card {
+  border: 1px solid var(--skin-line);
+  background-color: hsl(var(--neutral-100));
+}
+
+.booking-summary-card__route,
+.booking-summary-card__dates,
+.booking-summary-card__meta {
+  font-size: var(--skin-fs-base);
+}
+
+/* ==================================================================
+   20. PAGE CONTACT / FORMULAIRES LONGS
+   ================================================================== */
+.contact-section .rounded-2xl,
+.contact-section .rounded-xl {
+  border-radius: var(--skin-radius-lg);
+}
