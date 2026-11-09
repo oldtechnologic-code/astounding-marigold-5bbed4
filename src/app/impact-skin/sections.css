@@ -218,7 +218,7 @@
   font-weight: var(--skin-weight-label);
   letter-spacing: var(--skin-tracking-label);
   text-transform: uppercase;
-  color: hsl(var(--neutral-4) / 0.55);
+  color: hsl(var(--neutral-4) / 0.7);
 }
 
 .fleet-card__spec {
@@ -235,7 +235,7 @@
 .fleet-card__from,
 .fleet-card__per {
   font-size: var(--skin-fs-xs);
-  color: hsl(var(--neutral-4) / 0.55);
+  color: hsl(var(--neutral-4) / 0.7);
 }
 
 .fleet-card__cta.btn-primary {
@@ -282,7 +282,7 @@
   font-weight: var(--skin-weight-label);
   letter-spacing: var(--skin-tracking-label);
   text-transform: uppercase;
-  color: hsl(var(--neutral-4) / 0.55);
+  color: hsl(var(--neutral-4) / 0.7);
 }
 
 .fleet-tools {
@@ -316,7 +316,7 @@
 
 .testimonial-switcher__role {
   font-size: var(--skin-fs-xs);
-  color: hsl(var(--neutral-4) / 0.6);
+  color: hsl(var(--neutral-4) / 0.7);
 }
 
 .testimonial-switcher__avatar {
@@ -348,7 +348,7 @@
   font-size: var(--skin-fs-sm);
   font-weight: 700;
   letter-spacing: 0;
-  color: hsl(var(--neutral-4) / 0.4);
+  color: hsl(var(--neutral-4) / 0.62);
 }
 
 details.group > summary span.rounded-full {
@@ -369,7 +369,7 @@ details.group > summary span.rounded-full {
   font-weight: var(--skin-weight-label);
   letter-spacing: var(--skin-tracking-label);
   text-transform: uppercase;
-  color: hsl(var(--neutral-4) / 0.55);
+  color: hsl(var(--neutral-4) / 0.7);
 }
 
 .contact-section dd {

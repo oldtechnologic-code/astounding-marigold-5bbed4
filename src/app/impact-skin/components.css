@@ -374,7 +374,7 @@
 
 :is(.fleet-card__price, .fleet-card__total, .fleet-card__per, .fleet-card__from) {
   font-family: var(--font-sans);
-  color: hsl(var(--neutral-4) / 0.62);
+  color: hsl(var(--neutral-4) / 0.7);
   font-size: var(--skin-fs-xs);
   letter-spacing: 0;
 }
@@ -445,7 +445,7 @@
   font-weight: var(--skin-weight-label);
   letter-spacing: var(--skin-tracking-label);
   text-transform: uppercase;
-  color: hsl(var(--neutral-4) / 0.6);
+  color: hsl(var(--neutral-4) / 0.7);
 }
 
 /* Segments / onglets (dates, options, filtres) */
@@ -669,7 +669,7 @@
 
 .arcf__copy {
   margin-block-start: 1.5rem;
-  color: hsl(var(--neutral-100) / 0.45);
+  color: hsl(var(--neutral-100) / 0.58);
   font-size: var(--skin-fs-base);
 }
 
