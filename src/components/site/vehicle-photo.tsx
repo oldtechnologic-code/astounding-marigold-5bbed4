@@ -3,6 +3,7 @@
 import { useCallback, useState, type SyntheticEvent } from "react";
 import Image from "next/image";
 import { VehicleImage } from "@/components/site/vehicle-card";
+import { useVehicleImageFallback } from "@/components/site/use-vehicle-image-fallback";
 import {
   buildFleetTileSizes,
   buildShowroomPanelSizes,
@@ -31,7 +32,14 @@ export function VehiclePhoto({
   variant = "tile",
   objectPosition,
 }: VehiclePhotoProps) {
-  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  // Même repli partagé que les cartes : nouvel essai sur la source d'origine
+  // avant de renoncer (quota d'optimisation, `sharp` absent, cache invalide).
+  const {
+    useOriginal,
+    failed: photoFailed,
+    onError: handleImageError,
+    onLoad: handleImageLoad,
+  } = useVehicleImageFallback(vehicle.imageUrl);
   const [measured, setMeasured] = useState<{
     src: string;
     dims: ImageDimensions;
@@ -44,7 +52,7 @@ export function VehiclePhoto({
     (imageUrl.startsWith("http") ||
       imageUrl.startsWith("/") ||
       imageUrl.startsWith("data:"));
-  const hasPhoto = hasValidUrl && failedSrc !== imageUrl;
+  const hasPhoto = hasValidUrl && !photoFailed;
   const measuredDims =
     isPanel && measured && measured.src === imageUrl ? measured.dims : null;
   const photoMeta = resolveVehiclePhotoMeta(vehicle, measuredDims);
@@ -55,7 +63,7 @@ export function VehiclePhoto({
   const isDataUrl =
     typeof photoSrc === "string" && photoSrc.startsWith("data:");
 
-  const handleImageLoad = useCallback(
+  const handleImageLoadMeasured = useCallback(
     (event: SyntheticEvent<HTMLImageElement>) => {
       if (!isPanel || !imageUrl || (photoMeta.width && photoMeta.height)) return;
       const { naturalWidth, naturalHeight } = event.currentTarget;
@@ -69,9 +77,14 @@ export function VehiclePhoto({
     [imageUrl, isPanel, photoMeta.height, photoMeta.width],
   );
 
-  const handleImageError = useCallback(() => {
-    if (imageUrl) setFailedSrc(imageUrl);
-  }, [imageUrl]);
+  /* `onLoad` combiné : mesure (panneau) + remise à zéro du repli. */
+  const handleLoad = useCallback(
+    (event: SyntheticEvent<HTMLImageElement>) => {
+      handleImageLoad();
+      handleImageLoadMeasured(event);
+    },
+    [handleImageLoad, handleImageLoadMeasured],
+  );
 
   if (!isPanel) {
     return (
@@ -86,7 +99,7 @@ export function VehiclePhoto({
             priority={priority}
             loading={priority ? undefined : "lazy"}
             fetchPriority={priority ? "high" : undefined}
-            unoptimized={isDataUrl}
+            unoptimized={isDataUrl || useOriginal}
             className="fleet-tile__img"
             style={objectPosition ? { objectPosition } : undefined}
             onError={handleImageError}
@@ -94,7 +107,7 @@ export function VehiclePhoto({
         ) : (
           <VehicleImage
             vehicle={{ ...vehicle, imageUrl: null }}
-            className="absolute inset-0 h-full w-full"
+            className="absolute inset-0 h-full w-full bg-graphite"
           />
         )}
         <div className="fleet-tile__shade" aria-hidden="true" />
@@ -130,6 +143,7 @@ export function VehiclePhoto({
         <div className="showroom__media showroom__media--landscape">
           <div className="showroom__photo-box" style={maxDimsStyle}>
             <Image
+              key={`${imageUrl}:${useOriginal ? "original" : "optimized"}`}
               src={photoSrc}
               alt={alt}
               fill
@@ -139,9 +153,9 @@ export function VehiclePhoto({
               loading={priority ? undefined : "lazy"}
               fetchPriority={priority ? "high" : undefined}
               draggable={false}
-              unoptimized={isDataUrl}
+              unoptimized={isDataUrl || useOriginal}
               className="showroom__img showroom__img--contain object-contain object-center"
-              onLoad={handleImageLoad}
+              onLoad={handleLoad}
               onError={handleImageError}
             />
           </div>
@@ -164,16 +178,16 @@ export function VehiclePhoto({
             loading={priority ? undefined : "lazy"}
             fetchPriority={priority ? "high" : undefined}
             draggable={false}
-            unoptimized={isDataUrl}
+            unoptimized={isDataUrl || useOriginal}
             className="showroom__img"
-            onLoad={handleImageLoad}
+            onLoad={handleLoad}
             onError={handleImageError}
           />
         </div>
       ) : (
         <VehicleImage
           vehicle={{ ...vehicle, imageUrl: null }}
-          className="absolute inset-0 h-full w-full"
+          className="absolute inset-0 h-full w-full bg-graphite"
         />
       )}
     </div>
