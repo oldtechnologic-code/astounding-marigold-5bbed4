@@ -77,7 +77,6 @@ export interface Dictionary {
       from: string;
       perDay: string;
       noCard: string;
-      whatsappLabel: string;
       trust: string[];
     };
     slide1Alt: string;
@@ -1211,7 +1210,7 @@ export const fr: Dictionary = {
     sliderSub: "Location de voiture à Rabat-Salé. Dès 300 MAD / jour, sans carte de crédit.",
     mobileFirst: {
       location: "Rabat-Salé · Livraison aéroport", from: "Dès", perDay: "/ jour",
-      noCard: "Sans carte de crédit", whatsappLabel: "Écrire sur WhatsApp",
+      noCard: "Sans carte de crédit",
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
     slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
@@ -2525,7 +2524,7 @@ export const ar: Dictionary = {
     sliderSub: "تأجير السيارات في الرباط سلا. ابتداءً من 300 درهم / يوم، بدون بطاقة ائتمان.",
     mobileFirst: {
       location: "الرباط-سلا · توصيل إلى المطار", from: "ابتداءً من", perDay: "/ يوم",
-      noCard: "بدون بطاقة ائتمان", whatsappLabel: "راسلنا عبر واتساب",
+      noCard: "بدون بطاقة ائتمان",
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
     slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",

@@ -1,0 +1,120 @@
+/* ============================================================
+   TRANSITIONS DU HERO (3 SLIDES) — FONDU ENCHAÎNÉ UNIQUEMENT
+   ------------------------------------------------------------
+   · Un seul effet entre deux slides : l'OPACITÉ (400–600 ms,
+     `ease-in-out`). Le visuel, le texte, les puces et les CTA de la
+     slide sont dans la même enveloppe : ils changent donc ensemble,
+     sans effet additionnel.
+   · Aucune autre animation : ni zoom / Ken Burns, ni dérive, ni
+     parallaxe, ni glissement, ni flou de mouvement, ni lame de
+     transition, ni reflet / halo / particules, ni apparition lettre
+     par lettre ou mot par mot, ni décalage (stagger), ni boucle
+     (pichenette de flèche, anneau pulsant, reflet sur le bouton).
+   · Une slide est pilotée par `data-state="idle | active | leaving"`
+     sur son enveloppe : `idle` = masquée, `active` = affichée,
+     `leaving` = en fondu sortant (le temps du croisement).
+   · `prefers-reduced-motion: reduce` : aucune transition, changement
+     de slide instantané (le diaporama est par ailleurs mis en pause
+     par le contrôleur).
+   ============================================================ */
+
+.hero-slider {
+  --hero-fade: 500ms;
+  --hero-fade-ease: ease-in-out;
+}
+
+/* ------------------------------------------------------------
+   1 · ÉTATS DE SLIDE — fondu croisé, rien d'autre
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--hero-fade, 500ms) var(--hero-fade-ease, ease-in-out),
+    visibility 0s linear var(--hero-fade, 500ms);
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"],
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] {
+  visibility: visible;
+  transition:
+    opacity var(--hero-fade, 500ms) var(--hero-fade-ease, ease-in-out),
+    visibility 0s linear 0s;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="active"] {
+  opacity: 1;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] {
+  opacity: 0;
+}
+
+/* ------------------------------------------------------------
+   2 · LE CONTENU NE PORTE PLUS AUCUNE ANIMATION
+   L'image, le voile, le texte et les CTA suivent l'opacité de leur
+   slide : une seule transition, donc aucun désaccord possible.
+   ------------------------------------------------------------ */
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__kb,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__content,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower,
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
+  opacity: 1;
+  visibility: inherit;
+  transform: none;
+  transition: none;
+  animation: none;
+}
+
+/* Le visuel n'est visible que si sa slide l'est : `visibility` est donc
+   héritée de l'enveloppe (jamais forcée à `visible`). */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media {
+  opacity: 1;
+}
+
+/* Enveloppe de la photo : simple boîte pleine, aucun zoom ni dérive. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__kb {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* ------------------------------------------------------------
+   3 · PRÉFÉRENCE « MOUVEMENT RÉDUIT » — aucune transition
+   ------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slider .hero-slide.hero-slide--progressive,
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="active"],
+  .hero-slider .hero-slide.hero-slide--progressive[data-state="leaving"] {
+    transition: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   4 · HORS PÉRIMÈTRE — ENTRÉE DE L'EN-TÊTE
+   L'en-tête n'est pas modifié : son animation d'ouverture (déclenchée
+   uniquement sur les pages qui portent le hero) est conservée telle
+   quelle, et coupée sous `prefers-reduced-motion`.
+   ------------------------------------------------------------ */
+
+@keyframes hero-header-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+body:has(.hero-slider) .arc-header {
+  animation: hero-header-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body:has(.hero-slider) .arc-header {
+    animation: none;
+  }
+}

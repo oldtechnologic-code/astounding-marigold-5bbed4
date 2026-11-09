@@ -3,6 +3,14 @@
 /**
  * Carrousel Hero d'accueil (3 slides) — effet de fond unifié.
  *
+ * Transition entre les slides : un seul fondu enchaîné (opacité, 500 ms,
+ * ease-in-out). Le visuel, le texte et les CTA changent ensemble : aucune
+ * autre animation (ni zoom / Ken Burns, ni parallaxe, ni glissement, ni
+ * flou de mouvement, ni lame de transition, ni reflet / halo / particules,
+ * ni apparition lettre par lettre). Autoplay, indicateurs et barre de
+ * progression restent inchangés ; `prefers-reduced-motion: reduce` coupe
+ * toute transition (le diaporama se met alors en pause).
+ *
  * Réglage visuel par slide (`--bright` et `--pos`) :
  * - `--bright` (prop `brightness`, défaut `0.68`) : ajuste la luminosité du
  *   filtre statique appliqué directement sur chaque `<img>` :
@@ -50,7 +58,6 @@ import {
   type HeroSlideObjectPosition,
   type HeroSlideState,
 } from "./hero-slide-layout";
-import { HERO_MOTION, heroMotionVars } from "./hero-motion";
 import { HeroMobileCompactBar } from "./hero-booking-bar";
 import { HeroScrollCue } from "./hero-scroll-cue";
 import { useBookingSearchOptional } from "./fleet-search";
@@ -136,17 +143,14 @@ const AIRPORT_IMAGE_SRC = "/travel-airport-rabat-sale.jpg";
 const HERO3_MOBILE_SRC = "/hero/slide-3-mobile-736.webp";
 const HERO3_MOBILE_SRCSET = "/hero/slide-3-mobile-736.webp 736w";
 
-/** Même numéro WhatsApp que le bouton flottant du site. */
-const WHATSAPP_NUMBER = (
-  process.env.NEXT_PUBLIC_WHATSAPP || "+212661412759"
-).replace(/[^0-9]/g, "");
-
 const SLIDE_KEYS = [HERO1_KEY, "aeroport", "coming-soon"] as const;
 const SLIDE_COUNT = SLIDE_KEYS.length;
 
-function buildWhatsAppHref(message: string): string {
-  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-}
+/** Durée d'affichage d'une slide (ms) — rythme l'autoplay et la barre rouge. */
+const SLIDE_DURATION_MS = 6500;
+
+/** Durée du fondu enchaîné entre deux slides (ms) — opacité uniquement. */
+const SLIDE_FADE_MS = 500;
 
 /**
  * Diaporama du héros : un hook, une horloge requestAnimationFrame, aucune
@@ -154,16 +158,15 @@ function buildWhatsAppHref(message: string): string {
  */
 /**
  * Chorégraphie du diaporama : une horloge requestAnimationFrame (aucun
- * setInterval), les trois états `idle | active | leaving`, un compteur
- * d'activations par slide (rejeu) et la lame de transition.
+ * setInterval) et les trois états `idle | active | leaving`.
  *
- * Séquence d'un changement de slide (`go`) — calée sur `HERO_MOTION` :
- *   1. la lame balaie l'écran ;
- *   2. `blade.swap` (300 ms) plus tard, `swap` : l'ancienne passe
- *      `leaving` (550 ms, retour à `idle` à 650 ms), la nouvelle passe
- *      `active` et son sous-arbre animé est remonté (clé `run`) ;
- *   3. `DUR` (6 500 ms) après l'échange, `go` suivant.
- * Le premier chargement n'a pas de lame : la slide 1 joue son entrée.
+ * Séquence d'un changement de slide (`go`) :
+ *   1. la slide entrante passe `active`, la sortante passe `leaving` ;
+ *   2. les deux se croisent en opacité sur `SLIDE_FADE_MS` (CSS) : visuel,
+ *      texte et CTA changent ensemble, sans effet additionnel ;
+ *   3. la sortante repasse `idle` (masquée) à la fin du fondu ;
+ *   4. `SLIDE_DURATION_MS` après l'échange, le slide suivant démarre.
+ * Le premier chargement n'a aucune animation d'entrée.
  */
 function useHeroChoreography(
   count: number,
@@ -172,12 +175,6 @@ function useHeroChoreography(
 ) {
   const [active, setActive] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
-  /** Compteur d'activations par slide : sert de clé de remontage. */
-  const [runs, setRuns] = useState<number[]>(() =>
-    Array.from({ length: count }, () => 0),
-  );
-  /** Compteur de lames : chaque incrément remonte la lame (rejeu). */
-  const [bladeRun, setBladeRun] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
@@ -185,7 +182,7 @@ function useHeroChoreography(
   const [mounted, setMounted] = useState<number[]>([0]);
   const activeRef = useRef(0);
   const elapsedRef = useRef(0);
-  const timersRef = useRef<number[]>([]);
+  const fadeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -218,8 +215,10 @@ function useHeroChoreography(
 
   useEffect(() => {
     return () => {
-      timersRef.current.forEach((id) => window.clearTimeout(id));
-      timersRef.current = [];
+      if (fadeTimerRef.current !== null) {
+        window.clearTimeout(fadeTimerRef.current);
+        fadeTimerRef.current = null;
+      }
     };
   }, []);
 
@@ -230,13 +229,8 @@ function useHeroChoreography(
     [sectionRef],
   );
 
-  const clearTimers = useCallback(() => {
-    timersRef.current.forEach((id) => window.clearTimeout(id));
-    timersRef.current = [];
-  }, []);
-
-  /** Échange de slide : états, remontage de la sous-arborescence, horloge. */
-  const swap = useCallback(
+  /** Échange de slide : états (fondu croisé) et remise à zéro de l'horloge. */
+  const go = useCallback(
     (next: number) => {
       const target = ((next % count) + count) % count;
       const previous = activeRef.current;
@@ -245,11 +239,13 @@ function useHeroChoreography(
       setProgress(0);
       if (previous !== target) {
         setLeaving(previous);
-        timersRef.current.push(
-          window.setTimeout(() => {
-            setLeaving((current) => (current === previous ? null : current));
-          }, HERO_MOTION.leaving.idle),
-        );
+        if (fadeTimerRef.current !== null) {
+          window.clearTimeout(fadeTimerRef.current);
+        }
+        fadeTimerRef.current = window.setTimeout(() => {
+          fadeTimerRef.current = null;
+          setLeaving((current) => (current === previous ? null : current));
+        }, SLIDE_FADE_MS);
       }
       setActive(target);
       // Le visuel suivant est monté à l'avance : il a toute la durée de la
@@ -257,25 +253,8 @@ function useHeroChoreography(
       setMounted((current) =>
         Array.from(new Set([...current, target, (target + 1) % count])),
       );
-      setRuns((current) => {
-        const draft = [...current];
-        draft[target] = (current[target] ?? 0) + 1;
-        return draft;
-      });
     },
     [count, setProgress],
-  );
-
-  /** Transition complète : lame, puis échange. */
-  const go = useCallback(
-    (next: number) => {
-      clearTimers();
-      setBladeRun((run) => run + 1);
-      timersRef.current.push(
-        window.setTimeout(() => swap(next), HERO_MOTION.blade.swap),
-      );
-    },
-    [clearTimers, swap],
   );
 
   const running = ready && !reduced && !paused && !externalPaused && !tabHidden && count > 1;
@@ -288,18 +267,18 @@ function useHeroChoreography(
       const dt = now - last;
       last = now;
       elapsedRef.current += dt;
-      if (elapsedRef.current >= HERO_MOTION.DUR) {
+      if (elapsedRef.current >= SLIDE_DURATION_MS) {
         elapsedRef.current = 0;
         go(activeRef.current + 1);
       }
-      setProgress(Math.min(1, elapsedRef.current / HERO_MOTION.DUR));
+      setProgress(Math.min(1, elapsedRef.current / SLIDE_DURATION_MS));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
   }, [running, go, setProgress]);
 
-  /** Montage initial : la slide courante et la suivante, sans lame. */
+  /** Montage initial : la slide courante et la suivante. */
   useEffect(() => {
     if (!ready) return;
     setMounted((current) =>
@@ -316,16 +295,14 @@ function useHeroChoreography(
   return {
     active,
     mounted,
-    runs,
-    bladeRun,
     go,
-    swap,
     stateOf,
     setPaused,
     paused,
     tabHidden,
   };
 }
+
 
 function useHero1Preload() {
   preload(HERO1_MOBILE_SRC, {
@@ -354,17 +331,12 @@ export function HeroSlider() {
   const {
     active: index,
     mounted,
-    runs,
-    bladeRun,
     go,
-    swap,
     stateOf,
     setPaused,
     paused,
     tabHidden,
   } = useHeroChoreography(SLIDE_COUNT, heroRef, overlayPaused);
-  /** Réglages de mouvement (durées, délais) posés sur la section. */
-  const motionVars = useMemo(() => heroMotionVars(), []);
 
   const firstSlide = index === 0;
   const airportSlide = index === 1;
@@ -372,15 +344,6 @@ export function HeroSlider() {
 
   const s3 = t.hero.slide3Mobile;
   const mobile = t.hero.mobileFirst;
-
-  const rentalWaHref = useMemo(
-    () => buildWhatsAppHref(t.common.whatsappMsg),
-    [t.common.whatsappMsg],
-  );
-  const airportWaHref = useMemo(
-    () => buildWhatsAppHref(airportT.form.messageIntro),
-    [airportT.form.messageIntro],
-  );
 
   const fleetPath = useMemo(() => localizedPath("/vehicules", locale), [locale]);
   const airportPath = useMemo(() => localizedPath("/aeroport", locale), [locale]);
@@ -395,6 +358,12 @@ export function HeroSlider() {
     });
   }, [airportSlide]);
 
+  /**
+   * Swipe tactile : on ne fait que MESURER le geste (aucun suivi du doigt à
+   * l'écran, aucune translation du visuel ni du texte) ; au relâchement,
+   * au-delà du seuil, on passe simplement à la slide suivante ou précédente
+   * — le fondu enchaîné CSS fait le reste.
+   */
   useEffect(() => {
     const section = heroRef.current;
     if (!section) return;
@@ -411,52 +380,43 @@ export function HeroSlider() {
       tracking = true;
       horizontal = false;
       decided = false;
-      section.dataset.dragging = "true";
       setPaused(true);
     };
     const onTouchMove = (e: TouchEvent) => {
-      if (!tracking) return;
+      if (!tracking || decided) return;
       const dx = e.touches[0].clientX - startX;
       const dy = e.touches[0].clientY - startY;
-      if (!decided && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
-        horizontal = Math.abs(dx) > Math.abs(dy);
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) {
         decided = true;
+        horizontal = Math.abs(dx) > Math.abs(dy);
         if (!horizontal) {
           tracking = false;
-          delete section.dataset.dragging;
           setPaused(false);
-          return;
         }
       }
-      if (!horizontal) return;
-      if (e.cancelable) e.preventDefault();
-      const contentShift = Math.round(Math.tanh(dx / 160) * 26 * 100) / 100;
-      const mediaShift = Math.round(Math.tanh(dx / 220) * 12 * 100) / 100;
-      section.style.setProperty("--hero-drag-x", `${contentShift}px`);
-      section.style.setProperty("--hero-drag-media-x", `${mediaShift}px`);
     };
     const onTouchEnd = (e: TouchEvent) => {
       if (!tracking) return;
       tracking = false;
-      horizontal = false;
-      delete section.dataset.dragging;
-      section.style.removeProperty("--hero-drag-x");
-      section.style.removeProperty("--hero-drag-media-x");
       setPaused(false);
-      if (!decided) return;
+      if (!decided || !horizontal) {
+        horizontal = false;
+        return;
+      }
+      horizontal = false;
       const endX = e.changedTouches[0]?.clientX ?? startX;
       const dx = endX - startX;
       const rtl = document.documentElement.dir === "rtl";
       const threshold = Math.max(36, section.offsetWidth * SWIPE_THRESHOLD_RATIO);
       if (rtl ? dx > threshold : dx < -threshold) {
-        swap(index + 1);
+        go(index + 1);
       } else if (rtl ? dx < -threshold : dx > threshold) {
-        swap(index - 1 + SLIDE_COUNT);
+        go(index - 1 + SLIDE_COUNT);
       }
     };
 
     section.addEventListener("touchstart", onTouchStart, { passive: true });
-    section.addEventListener("touchmove", onTouchMove, { passive: false });
+    section.addEventListener("touchmove", onTouchMove, { passive: true });
     section.addEventListener("touchend", onTouchEnd, { passive: true });
     section.addEventListener("touchcancel", onTouchEnd, { passive: true });
     return () => {
@@ -465,7 +425,7 @@ export function HeroSlider() {
       section.removeEventListener("touchend", onTouchEnd);
       section.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [swap, setPaused, index]);
+  }, [go, setPaused, index]);
 
   const onKeyDown = (e: ReactKeyboardEvent<HTMLElement>) => {
     const rtl = document.documentElement.dir === "rtl";
@@ -522,8 +482,7 @@ export function HeroSlider() {
       aria-label={t.a11y.heroImages}
       data-active-slide={SLIDE_KEYS[index]}
       data-paused={paused || overlayPaused || tabHidden ? "true" : undefined}
-      data-hero-intro="true"
-      style={motionVars as CSSProperties}
+      style={{ "--hero-fade": `${SLIDE_FADE_MS}ms` } as CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -532,16 +491,6 @@ export function HeroSlider() {
     >
       {/* Voile unique partagé : au-dessus des 3 images (z-index 1) et sous le texte (z-index 20) */}
       <div className="hero-slider__veil" aria-hidden="true" />
-
-      {/* Lame de transition : remontée (clé) à chaque changement de slide.
-          Absente au premier chargement (`bladeRun === 0`). */}
-      {bladeRun > 0 ? (
-        <span
-          key={bladeRun}
-          className="hero-slider__blade"
-          aria-hidden="true"
-        />
-      ) : null}
 
       {/* Slide 1 — SUV rouge (H1 + priorité LCP) */}
       <HeroSlideLayout
@@ -553,7 +502,6 @@ export function HeroSlider() {
         priority
         headingAs="h1"
         state={stateOf(0)}
-        run={runs[0]}
         image={{
           src: HERO1_MOBILE_SRC,
           width: 720,
@@ -581,9 +529,7 @@ export function HeroSlider() {
           href: "#reservation",
           onClick: scrollToBooking,
         }}
-        mobileBookingSlot={<HeroMobileCompactBar isActive={firstSlide} run={runs[0]} />}
-        whatsappHref={rentalWaHref}
-        whatsappLabel={mobile.whatsappLabel}
+        mobileBookingSlot={<HeroMobileCompactBar isActive={firstSlide} />}
         secondaryLink={{
           label: t.hero.ctaSecondary,
           href: fleetPath,
@@ -599,7 +545,6 @@ export function HeroSlider() {
         active={airportSlide}
         mounted={mounted.includes(1)}
         state={stateOf(1)}
-        run={runs[1]}
         image={{
           src: AIRPORT_IMAGE_SRC,
           width: 1200,
@@ -617,8 +562,6 @@ export function HeroSlider() {
           label: airportT.form.title,
           href: `${airportPath}#arrivee`,
         }}
-        whatsappHref={airportWaHref}
-        whatsappLabel={mobile.whatsappLabel}
         secondaryLink={{
           label: airportT.page.seeSteps,
           href: `${airportPath}#parcours`,
@@ -635,7 +578,6 @@ export function HeroSlider() {
         mounted={mounted.includes(2)}
         reserveCarZone
         state={stateOf(2)}
-        run={runs[2]}
         image={{
           src: HERO3_MOBILE_SRC,
           width: 736,
@@ -654,9 +596,7 @@ export function HeroSlider() {
           href: "#reservation",
           onClick: scrollToBooking,
         }}
-        mobileBookingSlot={<HeroMobileCompactBar isActive={referenceSlide} run={runs[2]} />}
-        whatsappHref={rentalWaHref}
-        whatsappLabel={mobile.whatsappLabel}
+        mobileBookingSlot={<HeroMobileCompactBar isActive={referenceSlide} />}
         secondaryLink={{
           label: t.hero.ctaSecondary,
           href: fleetPath,
