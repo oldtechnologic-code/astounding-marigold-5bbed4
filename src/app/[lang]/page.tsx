@@ -88,8 +88,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <ChauffeurSection
         locale={locale}
         phone={agency.phone}
-        hasPhoto={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.portrait.slice(1)))}
-        hasInterior={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.interior.slice(1)))}
+        hasPhoto={existsSync(join(process.cwd(), "public", CHAUFFEUR_MEDIA.homeBanner.slice(1)))}
       />
       {/* 7. FAQ */}
       <FaqSection />

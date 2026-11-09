@@ -1,17 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, MessageCircle } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import type { Locale } from "@/lib/messages";
 import { localizedPath } from "@/lib/i18n-routing";
 import {
   CHAUFFEUR_MEDIA,
   CHAUFFEUR_SERVICES,
   CHAUFFEUR_SLUGS,
-  type ChauffeurServiceId,
   chauffeurCopy,
 } from "@/data/chauffeur";
+import { WhatsAppGlyph } from "./whatsapp-glyph";
 import { ChauffeurReveal } from "./chauffeur-reveal";
 import "./chauffeur.css";
+import "./chauffeur-section.css";
 
 /** Lien de service avec pré-sélection : `?service=…#demande`. */
 function serviceHref(locale: Locale, service: string) {
@@ -25,234 +26,147 @@ function whatsappHref(phone: string, message: string) {
 }
 
 /**
- * Icônes de ligne — trait doré nu, sans pastille (mobile uniquement).
- *
- * Tracés volontairement simples (lisibles à 24 px) et écrits à la main :
- * chaque chemin porte `pathLength="1"`, ce qui permet à la CSS d'animer
- * `stroke-dashoffset` de 1 à 0 — le tracé se termine donc toujours à
- * 100 %, quelle que soit la longueur réelle du chemin. Sans JS ou avec
- * `prefers-reduced-motion`, aucune dash n'est posée : l'icône est
- * entièrement dessinée.
- */
-function ServiceGlyph({ service }: { service: ChauffeurServiceId }) {
-  return (
-    <svg
-      className="ch-step__icon"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable="false"
-    >
-      {service === "transfert" ? (
-        /* Avion (vue de dessus) */
-        <path
-          pathLength={1}
-          d="M12 2.2c.7 0 1.3.6 1.3 1.35v5.05l7.2 4.2c.4.25.65.7.65 1.2v1.2l-2.45-.75v3.2l1.8 1.35v1.2L12 19.1 3.5 20.25v-1.2l1.8-1.35v-3.2l-2.45.75v-1.2c0-.5.25-.95.65-1.2l7.2-4.2V3.55C10.7 2.8 11.3 2.2 12 2.2Z"
-        />
-      ) : null}
-      {service === "dispo" ? (
-        /* Clé — chauffeur à disposition */
-        <>
-          <circle pathLength={1} cx="8" cy="16" r="4.2" />
-          <path pathLength={1} d="M11.1 12.9 20.5 3.5" />
-          <path pathLength={1} d="M16.6 7.4l1.9 1.9M14.1 9.9l1.9 1.9" />
-        </>
-      ) : null}
-      {service === "circuit" ? (
-        /* Boussole — circuits touristiques */
-        <>
-          <circle pathLength={1} cx="12" cy="12" r="9" />
-          <path pathLength={1} d="M15.7 8.3 13 13l-4.7 2.7L11 11l4.7-2.7Z" />
-        </>
-      ) : null}
-    </svg>
-  );
-}
-
-/**
- * SECTION D'ACCUEIL — « Le Maroc, côté passager ».
+ * SECTION D'ACCUEIL — « Installez-vous. Nous conduisons. »
  *
  * Server Component : seul le reveal (attribut `data-inview`) est client.
  * Aucune information inventée : ni tarif, ni délai, ni avis, ni garantie.
  *
- * MOBILE (< 1024 px) : composition « conciergerie d'hôtel de prestige »
- * (bannière plein cadre, en-tête centré, panneau de 3 lignes, une seule
- * action) — voir le bloc `@media (max-width: 1023.98px)` de chauffeur.css.
- * DESKTOP (≥ 1024 px) : mise en page d'origine, strictement inchangée.
+ * PRINCIPE (tous paliers) : un panneau éditorial PLEIN CADRE, bords
+ * droits, aucune carte flottante. La photographie est le décor ; le texte
+ * est aligné à gauche sur une seule colonne.
+ *
+ *   · MOBILE / TABLETTE (< 1024 px) : photo pleine largeur (≈ 520 px),
+ *     eyebrow + titre ancrés en bas de la photo sur le dégradé, puis
+ *     liste à filets, méta, CTA et réassurance dans le flux noir.
+ *   · DESKTOP (≥ 1024 px) : deux colonnes. Photo à gauche, collée au bord
+ *     de l'écran, pleine hauteur de section ; contenu à droite dans une
+ *     colonne de 520 px centrée verticalement. Aucun texte sur la photo.
+ *
+ * Les destinations et libellés existants sont conservés : seuls la
+ * hiérarchie, les surfaces et les ornements changent.
  */
 export function ChauffeurSection({
   locale,
   phone,
   hasPhoto,
-  hasInterior,
 }: {
   locale: Locale;
   phone: string;
   hasPhoto: boolean;
-  hasInterior: boolean;
+  /** Conservé pour compatibilité d'appel (incrustation desktop retirée). */
+  hasInterior?: boolean;
 }) {
   const copy = chauffeurCopy[locale];
   const pageHref = localizedPath(CHAUFFEUR_SLUGS[locale], locale);
+  /* Arabe : l'accent couvre toute la seconde ligne — aucun espace
+     orphelin devant lui. Anglais / français : « Nous » / « We » précède
+     le mot accentué. */
+  const titleLead = copy.home.titleB.replace(copy.home.titleAccent, "").trim();
 
   return (
     <ChauffeurReveal
       as="section"
-      className="ch-section"
+      className="ch-section ch-home"
       id="chauffeur"
       aria-labelledby="chauffeur-title"
     >
-      {/* Bannière mobile : chauffeur tenant la portière devant l'hôtel.
-          Fichier natif 736 × 589, chargé sans redimensionnement ni agrandissement. */}
-      <div className="ch-banner">
-        {/* eslint-disable-next-line @next/next/no-img-element -- image au ratio
-            natif, chargée uniquement en mobile : width/height explicites,
-            loading différé et décodage asynchrone. */}
-        <img
-          className="ch-banner__img"
-          src="/images/chauffeur-banner.webp"
-          alt={copy.home.photoAlt}
-          width={736}
-          height={589}
-          loading="lazy"
-          decoding="async"
-        />
-        <span className="ch-banner__sheen" aria-hidden="true" />
-        <p className="ch-pin">
-          <MapPin className="ch-pin__icon" aria-hidden="true" strokeWidth={1.7} />
-          {copy.home.chip}
-        </p>
-      </div>
+      <div className="ch-panel">
+        {/* Décor : le chauffeur ouvre la portière d'une berline noire.
+            Sous 600 px de large, la photo est recadrée en `cover`
+            (sujet à 62 %) ; au-delà, elle est contenue (`contain`) pour
+            ne jamais être étirée au-delà de sa largeur native de 736 px —
+            l'excédent reste le noir de la section.
+            TODO(owner) : un fichier ≥ 2400 px de large permettrait de
+            couvrir toute la colonne en `cover` sur desktop. */}
+        <div className="ch-panel__media">
+          {hasPhoto ? (
+            <Image
+              className="ch-panel__img"
+              src={CHAUFFEUR_MEDIA.homeBanner}
+              alt={copy.home.photoAlt}
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+              quality={82}
+            />
+          ) : (
+            /* Repli : meilleure photo de flotte existante, sans image
+               distante. TODO(owner) : déposer le visuel définitif. */
+            <Image
+              className="ch-panel__img"
+              src={CHAUFFEUR_MEDIA.fallback}
+              alt={copy.page.altFallback}
+              fill
+              sizes="(min-width: 1024px) 45vw, 100vw"
+            />
+          )}
+          <span className="ch-panel__veil" aria-hidden="true" />
+        </div>
 
-      <div className="ch-shell">
-        <div className="ch-grid">
-          {/* Colonne éditoriale : eyebrow → titre → intro → itinéraire → CTA */}
-          <div className="ch-col-text">
-            <p className="ch-eyebrow">
-              <span className="ch-eyebrow__rule" aria-hidden="true" />
-              <span className="ch-eyebrow__long">{copy.home.eyebrow}</span>
-              {/* Sur-titre court, sur une seule ligne : mobile uniquement. */}
-              <span className="ch-eyebrow__short">{copy.home.eyebrowShort}</span>
-              <span className="ch-eyebrow__rule" aria-hidden="true" />
-            </p>
+        {/* En-tête : ancré en bas de la photo en mobile (sur le
+            dégradé), dans la colonne de texte en desktop. */}
+        <header className="ch-head">
+          <p className="ch-eyebrow">
+            <span className="ch-eyebrow__rule" aria-hidden="true" />
+            {/* Libellé court sur une seule ligne en mobile, libellé
+                complet dès 768 px (la ligne fait 42 caractères :
+                elle ne tient pas à 390 px sans se couper). */}
+            <span className="ch-eyebrow__text ch-eyebrow__text--short">
+              {copy.home.eyebrowShort}
+            </span>
+            <span className="ch-eyebrow__text ch-eyebrow__text--long" aria-hidden="true">
+              {copy.home.eyebrow}
+            </span>
+          </p>
+          <h2 className="ch-title" id="chauffeur-title">
+            <span className="ch-line">{copy.home.titleA}</span>
+            <span className="ch-line">
+              {titleLead ? `${titleLead} ` : null}
+              <span className="ch-accent">{copy.home.titleAccent}</span>
+            </span>
+          </h2>
+        </header>
 
-            <h2 className="ch-title" id="chauffeur-title">
-              <span className="ch-line">
-                <span className="ch-line__inner">{copy.home.titleA}</span>
-              </span>
-              <span className="ch-line">
-                <span className="ch-line__inner">
-                  {copy.home.titleB.replace(copy.home.titleAccent, "").trim()}{" "}
-                  <span className="ch-accent">{copy.home.titleAccent}</span>
+        {/* Corps : liste fine → méta → CTA unique → réassurance → WhatsApp */}
+        <div className="ch-body">
+          <nav className="ch-list" aria-label={copy.home.routeLabel}>
+            {CHAUFFEUR_SERVICES.map((service, i) => (
+              <Link key={service} className="ch-row" href={serviceHref(locale, service)}>
+                <span className="ch-row__index" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-              </span>
-            </h2>
-
-            {/* Intro : masquée en mobile (elle répète les trois lignes). */}
-            <p className="ch-intro">{copy.home.intro}</p>
-
-            {/* Itinéraire : rail pointillé côté desktop, panneau unique en mobile */}
-            <nav className="ch-route" aria-label={copy.home.routeLabel}>
-              {CHAUFFEUR_SERVICES.map((service, i) => {
-                return (
-                  <Link key={service} className="ch-step" href={serviceHref(locale, service)}>
-                    <span className="ch-step__node" aria-hidden="true" />
-                    <ServiceGlyph service={service} />
-                    <span className="ch-step__index" aria-hidden="true">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="ch-step__body">
-                      <span className="ch-step__title">
-                        {copy.page.services[service].title}
-                      </span>
-                      <span className="ch-step__desc">{copy.home.lines[i]}</span>
-                    </span>
-                    <ArrowRight
-                      className="ch-step__arrow h-5 w-5 rtl:-scale-x-100"
-                      aria-hidden="true"
-                      strokeWidth={1.6}
-                    />
-                  </Link>
-                );
-              })}
-            </nav>
-
-            {/* Actions */}
-            <div className="ch-actions">
-              <Link className="ch-cta" href={pageHref}>
-                <span className="ch-cta__fill" aria-hidden="true" />
-                <span className="ch-cta__label">
-                  <strong>{copy.home.cta}</strong>
-                  <span>{copy.home.ctaSub}</span>
+                <span className="ch-row__body">
+                  <span className="ch-row__title">{copy.page.services[service].title}</span>
+                  <span className="ch-row__desc">{copy.home.lines[i]}</span>
                 </span>
-                <span className="ch-cta__circle" aria-hidden="true">
-                  <ArrowRight className="h-4 w-4 rtl:-scale-x-100" strokeWidth={2} />
-                </span>
+                <ArrowRight className="ch-row__arrow" aria-hidden="true" strokeWidth={1.5} />
               </Link>
+            ))}
+          </nav>
 
-              <a
-                className="ch-whatsapp"
-                href={whatsappHref(phone, copy.whatsappMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span className="ch-whatsapp__circle" aria-hidden="true">
-                  <MessageCircle className="h-5 w-5" strokeWidth={1.6} />
-                </span>
-                {copy.home.whatsapp}
-              </a>
+          {/* Le repère géographique reste une information, plus une
+              pastille flottante posée sur la photo. */}
+          <p className="ch-meta">
+            <MapPin className="ch-meta__icon" aria-hidden="true" strokeWidth={1.6} />
+            {copy.home.chip}
+          </p>
 
-              <p className="ch-micro">{copy.home.micro}</p>
-            </div>
-          </div>
+          <div className="ch-actions">
+            <Link className="ch-cta" href={pageHref}>
+              <span className="ch-cta__label">{copy.home.cta}</span>
+              <ArrowRight className="ch-cta__arrow" aria-hidden="true" strokeWidth={1.8} />
+            </Link>
 
-          {/* Colonne visuelle — desktop uniquement (masquée en mobile) */}
-          <div className="ch-col-media">
-            <div className="ch-media">
-              <div className="ch-media__frame">
-                {hasPhoto ? (
-                  <Image
-                    className="ch-media__img"
-                    src={CHAUFFEUR_MEDIA.portrait}
-                    alt={copy.home.photoAlt}
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                ) : (
-                  /* Repli : meilleure photo de flotte existante, sans aucune
-                     image distante. TODO(owner) : déposer le visuel définitif
-                     pour retirer ce repli. */
-                  <Image
-                    className="ch-media__img"
-                    src={CHAUFFEUR_MEDIA.fallback}
-                    alt={copy.page.altFallback}
-                    fill
-                    sizes="(min-width: 1024px) 60vw, 100vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                )}
-              </div>
-              <span className="ch-media__scrim" aria-hidden="true" />
-              <p className="ch-chip">
-                <MapPin className="h-3.5 w-3.5" aria-hidden="true" strokeWidth={1.8} />
-                {copy.home.chip}
-              </p>
-              {hasInterior ? (
-                <div className="ch-media__inset">
-                  <Image
-                    src={CHAUFFEUR_MEDIA.interior}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1024px) 24vw, 0vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                </div>
-              ) : null}
-            </div>
+            <p className="ch-assurance">{copy.home.assurance}</p>
+
+            <a
+              className="ch-wa"
+              href={whatsappHref(phone, copy.whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsAppGlyph className="ch-wa__icon" />
+              <span className="ch-wa__text">{copy.home.whatsapp}</span>
+            </a>
           </div>
         </div>
       </div>
