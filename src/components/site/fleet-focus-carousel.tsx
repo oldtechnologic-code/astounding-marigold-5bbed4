@@ -425,7 +425,13 @@ export function FleetFocusCarousel({
                 vehicle={vehicle}
                 index={index}
                 total={count}
-                priority={index === 0}
+                /* La carte visible ET la suivante : chargement immédiat
+                   (elles sont dans le premier écran du rail). Les autres
+                   restent en lazy — le défilement horizontal déclenche
+                   bien leur chargement, `loading="lazy"` ne bloque pas un
+                   conteneur `scroll-snap` (il est évalué sur la position
+                   dans le viewport, pas sur le défilement du rail). */
+                priority={index < 2}
                 revealed={revealed}
               />
             ))}

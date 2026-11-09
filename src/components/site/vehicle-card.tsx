@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
@@ -15,6 +15,7 @@ import { vehicleSlug } from "@/lib/utils";
 import { isVehicleBookable } from "@/lib/vehicle-status";
 import { BrandEmblem } from "@/components/site/brand-emblem";
 import { FleetVehicleCard } from "@/components/site/fleet-vehicle-card";
+import { useVehicleImageFallback } from "@/components/site/use-vehicle-image-fallback";
 
 /* Libellés EXPORTÉS : ce sont les seuls du site à traduire les valeurs brutes
    de la base (`fuelType`, `transmission`). Toute autre surface qui affiche ces
@@ -53,6 +54,42 @@ export function statusLabelFrom(status: string, t: any): string {
     reserved: t?.vehicleStatus?.reserved ?? "Réservé",
   };
   return map[status] ?? t?.vehicleStatus?.out ?? "Hors service";
+}
+
+/**
+ * REPLI DE PHOTO — la seule version autorisée sur le site.
+ * --------------------------------------------------------
+ * Un aplat sombre, et le NOM du véhicule en petit, discret, en HAUT de la
+ * zone photo : jamais d'initiales géantes, jamais de mot de couleur au
+ * centre, jamais superposé au titre ni aux textes de la carte (il occupe
+ * une bande de 40 px en haut, là où aucun contenu éditorial ne se trouve).
+ *
+ * La hauteur vient du conteneur (ratio réservé en CSS) : ce repli ne
+ * provoque donc aucun décalage de mise en page, qu'il remplace une photo
+ * en cours de chargement ou une photo réellement indisponible.
+ */
+export function VehiclePhotoFallback({
+  name,
+  className,
+}: {
+  name: string;
+  className?: string;
+}) {
+  return (
+    <div
+      className={cn(
+        "relative flex h-full w-full items-start justify-start overflow-hidden bg-graphite",
+        className,
+      )}
+      data-vehicle-photo-fallback=""
+      aria-hidden="true"
+    >
+      <span className="absolute inset-x-0 top-0 h-px bg-white/10" aria-hidden="true" />
+      <span className="mt-4 line-clamp-1 max-w-[calc(100%-2rem)] px-4 text-[0.625rem] font-medium uppercase leading-none tracking-[0.18em] text-ivory/45">
+        {name}
+      </span>
+    </div>
+  );
 }
 
 export function VehicleImage({
@@ -100,15 +137,41 @@ export function VehicleImage({
   // l'URL versionnée change et l'ancienne image ne doit pas rester affichée
   // (l'optimiseur et le navigateur cachent une adresse stable).
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
-  // Les listes ne lisent plus la colonne `imageUrl` (data URL base64) : elles
-  // ne connaissent que la PRÉSENCE d'une photo, pas son contenu. Un véhicule
-  // dont la colonne est renseignée mais vide renvoie donc 404 ; on retombe
-  // alors sur la vignette de repli au lieu d'une image cassée.
-  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  // Échec de l'optimiseur → UNE seconde tentative sur la source d'origine
+  // de la même photo (voir use-vehicle-image-fallback). Sans cela, une seule
+  // erreur d'optimiseur (quota Vercel, `sharp` absent) figeait TOUTES les
+  // cartes sur la plaque « initiales + couleur » alors que la photo était
+  // disponible. Une nouvelle URL de photo repart de zéro.
+  const {
+    useOriginal,
+    failed,
+    onError: handleImageError,
+    onLoad: handleImageLoad,
+  } = useVehicleImageFallback(photoUrl);
   const loaded = loadedUrl === photoUrl;
+
+  // GARDE-FOU (développement uniquement) : une URL vide ou d'un schéma
+  // inattendu ne doit plus passer inaperçue — c'est exactement ce qui
+  // produisait des cartes entièrement en repli sans le moindre message.
+  // Jamais en production : la console du site public reste propre.
+  useEffect(() => {
+    if (process.env.NODE_ENV === "production") return;
+    if (photoUrl == null) return; // véhicule réellement sans photo : normal
+    const looksResolvable =
+      photoUrl.startsWith("http") ||
+      photoUrl.startsWith("/") ||
+      photoUrl.startsWith("data:");
+    if (!looksResolvable) {
+      console.warn(
+        `[photo véhicule] URL inexploitable pour ${vehicle.brand} ${vehicle.model} :`,
+        JSON.stringify(photoUrl),
+      );
+    }
+  }, [photoUrl, vehicle.brand, vehicle.model]);
+
   const hasPhoto =
     !!photoUrl &&
-    failedUrl !== photoUrl &&
+    !failed &&
     (photoUrl.startsWith("http") ||
       photoUrl.startsWith("/") ||
       photoUrl.startsWith("data:"));
@@ -119,7 +182,7 @@ export function VehicleImage({
         <>
           {!loaded && <div className="skeleton absolute inset-0" aria-hidden="true" />}
           <Image
-            key={photoUrl}
+            key={`${photoUrl}:${useOriginal ? "original" : "optimized"}`}
             src={photoUrl!}
             alt={alt ?? vehicleAlt(vehicle, locale)}
             fill
@@ -128,12 +191,13 @@ export function VehicleImage({
             fetchPriority={priority ? "high" : "auto"}
             quality={quality ?? 74}
             sizes={sizes ?? "(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 33vw"}
-            unoptimized={photoUrl!.startsWith("data:")}
+            unoptimized={photoUrl!.startsWith("data:") || useOriginal}
             onLoad={(e) => {
               setLoadedUrl(photoUrl);
+              handleImageLoad();
               onMeasure?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
             }}
-            onError={() => setFailedUrl(photoUrl)}
+            onError={handleImageError}
             className={cn(
               // Le cadrage reste neutre (object-center) pour TOUTES les
               // voitures : c'est ce qui rend la grille homogène. Le
@@ -155,19 +219,9 @@ export function VehicleImage({
       ) : fallback != null ? (
         fallback
       ) : (
-        <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-graphite">
-          <span className="absolute inset-x-8 top-0 h-px bg-white/10" aria-hidden="true" />
-          <div className="relative flex flex-col items-center gap-2">
-            <span className="font-heading text-[1.5rem] font-medium uppercase leading-none tracking-[0.06em] text-ivory/90">
-              {vehicle.brand.charAt(0)}
-              {vehicle.model.charAt(0)}
-            </span>
-            <span className="h-px w-6 bg-ink/70" aria-hidden="true" />
-            <span className="text-xs font-medium uppercase tracking-[0.24em] text-muted-on-dark">
-              {labels.color(vehicle.color) || labels.category(vehicle.category.name)}
-            </span>
-          </div>
-        </div>
+        <VehiclePhotoFallback
+          name={`${vehicle.brand} ${vehicle.model}`.trim()}
+        />
       )}
     </div>
   );
