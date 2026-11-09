@@ -193,9 +193,20 @@ export function VoyageSelector({
                 {car ? (
                   <VehicleImage
                     vehicle={vehicleForImage(car)}
-                    className="size-full"
+                    className="size-full bg-graphite"
                     sizes={PICTURE_SIZES}
-                    quality={78}
+                    /* Même qualité que les cartes de la page flotte : la
+                       valeur doit appartenir à `images.qualities`
+                       (next.config.mjs) — sinon l'optimiseur répond 400 et
+                       l'image retombe sur son état vide. */
+                    quality={74}
+                    /* Les deux premières cartes sont visibles (ou
+                       immédiatement accessibles) : chargement immédiat.
+                       Les suivantes restent en lazy, ce qui fonctionne dans
+                       le carrousel horizontal. */
+                    priority={index < 2}
+                    alt=""
+                    fallback={<span className="vy-photo-fallback">{car.name}</span>}
                   />
                 ) : null}
                 <span className="vy-card__scrim" aria-hidden="true" />
@@ -304,9 +315,11 @@ export function VoyageSelector({
               >
                 <VehicleImage
                   vehicle={vehicleForImage(car)}
-                  className="size-full"
+                  className="size-full bg-graphite"
                   sizes={PICTURE_SIZES}
-                  quality={78}
+                  quality={74}
+                  priority={index === 0}
+                  fallback={<span className="vy-photo-fallback">{car.name}</span>}
                 />
               </div>
             );

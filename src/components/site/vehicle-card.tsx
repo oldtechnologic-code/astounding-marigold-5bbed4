@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Fuel, Settings2, Users, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { formatMAD } from "@/lib/format";
@@ -64,6 +64,7 @@ export function VehicleImage({
   alt,
   quality,
   onMeasure,
+  fallback,
 }: {
   vehicle: {
     brand: string;
@@ -86,6 +87,11 @@ export function VehicleImage({
   // de présentation de la flotte : le cadre adopte le ratio de la photo
   // pour ne jamais rogner les 3 voitures ni le logo).
   onMeasure?: (w: number, h: number) => void;
+  // État vide surchargé (facultatif) : un appelant qui a besoin d'un repli
+  // plus discret que la plaque « initiales + couleur » peut le fournir.
+  // Par défaut, le repli historique est conservé à l'identique — aucune
+  // autre surface n'est modifiée.
+  fallback?: ReactNode;
 }) {
   const { locale } = useI18n();
   const labels = specLabels(locale);
@@ -146,6 +152,8 @@ export function VehicleImage({
             )}
           />
         </>
+      ) : fallback != null ? (
+        fallback
       ) : (
         <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-graphite">
           <span className="absolute inset-x-8 top-0 h-px bg-white/10" aria-hidden="true" />

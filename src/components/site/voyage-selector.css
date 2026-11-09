@@ -329,6 +329,59 @@ section.voyage-section,
   white-space: nowrap;
 }
 
+/* ---------- Placeholder et état vide ------------------------------------
+   Tant que la photo charge (et si elle échoue), la carte reste un aplat
+   sombre : le squelette clair du composant partagé est neutralisé ici,
+   sans animation, pour éviter tout flash clair et tout décalage. */
+.vy-card__media .skeleton,
+.vy-stage .skeleton {
+  background-color: var(--color-graphite);
+}
+.vy-card__media .skeleton::after,
+.vy-stage .skeleton::after {
+  display: none;
+}
+
+/* Repli discret : le nom du véhicule, petit, en haut de la carte — jamais
+   au centre, jamais au-dessus du titre ni des textes. */
+.vy-photo-fallback {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-inline-size: calc(100% - 40px);
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.72);
+  pointer-events: none;
+}
+.vy-photo-fallback::before {
+  content: "";
+  flex: none;
+  inline-size: 16px;
+  block-size: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.vy-card .vy-photo-fallback {
+  inset-block-start: 60px;
+  inset-inline-start: 20px;
+}
+.vy-stage .vy-photo-fallback {
+  inset-block-start: 24px;
+  inset-inline-start: 24px;
+}
+[dir="rtl"] .vy-photo-fallback {
+  font-family: var(--font-arabic);
+  font-size: 0.75rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 /* Cas sans véhicule recommandé : la carte reste un aplat lisible. */
 .vy-card__link--empty {
   background-color: var(--color-charcoal);
