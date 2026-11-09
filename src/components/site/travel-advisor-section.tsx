@@ -1,18 +1,18 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { getBrandEmblem } from "@/components/site/brand-emblem";
 import {
-  TravelAdvisorAccordion,
-  type AdvisorAccordionItem,
+  VoyageSelector,
   type AdvisorRecommendedVehicle,
-} from "@/components/site/travel-advisor-accordion";
-import { SectionHeading } from "@/components/ui/section-heading";
+  type VoyageSelectorItem,
+} from "@/components/site/voyage-selector";
 import { formatMAD } from "@/lib/format";
 import { localizedPath } from "@/lib/i18n-routing";
 import { dictionaries, type Locale } from "@/lib/messages";
 import type { PublicVehicle } from "@/lib/types";
 import { cn, vehicleSlug } from "@/lib/utils";
 
-type IntentId = AdvisorAccordionItem["id"];
+type IntentId = VoyageSelectorItem["id"];
 
 const MARQUEE_BRANDS = [
   "Peugeot",
@@ -111,6 +111,31 @@ function pickRecommendedVehicles(
   return result;
 }
 
+/**
+ * « Une voiture. Une destination. » — deuxième ligne du titre.
+ * Le dernier mot (le premier en arabe) est mis en rouge italique,
+ * exactement comme l'accent du hero. La ponctuation finale reste
+ * hors de l'accent.
+ */
+function splitTitleAccent(line: string, rtl: boolean) {
+  const match = line.match(/^(.*?)([.!?…]+)$/u);
+  const core = (match ? match[1] : line).trim();
+  const punctuation = match ? match[2] : "";
+  const words = core.split(/\s+/).filter(Boolean);
+
+  if (words.length < 2) {
+    return { before: "", accent: core, after: "", punctuation };
+  }
+
+  const accentIndex = rtl ? 0 : words.length - 1;
+  return {
+    before: words.slice(0, accentIndex).join(" "),
+    accent: words[accentIndex],
+    after: words.slice(accentIndex + 1).join(" "),
+    punctuation,
+  };
+}
+
 export function TravelAdvisorSection({
   locale = "fr",
   vehicles = [],
@@ -119,17 +144,21 @@ export function TravelAdvisorSection({
   vehicles?: PublicVehicle[];
 }) {
   const t = dictionaries[locale];
+  const isRtl = locale === "ar";
   const recommended = pickRecommendedVehicles(vehicles, locale);
-  const [titleLine1, ...restTitleLines] = t.travelAdvisor.titleMain
-    .split(/(?<=\.)\s+/)
-    .filter(Boolean);
-  const titleLine2 = restTitleLines.join(" ");
 
-  const items: AdvisorAccordionItem[] = t.travelAdvisor.advisorRows.map((row) => ({
+  const titleLines = t.travelAdvisor.titleMain
+    .split(/(?<=\.)\s+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+  const [firstLine, ...restLines] = titleLines;
+  const secondLine = restLines.join(" ");
+  const accent = secondLine ? splitTitleAccent(secondLine, isRtl) : null;
+
+  const items: VoyageSelectorItem[] = t.travelAdvisor.advisorRows.map((row) => ({
     id: row.id,
     title: row.title,
-    carType: row.carType,
-    criteria: row.criteria,
+    benefit: row.benefit,
     vehicle: recommended[row.id],
   }));
 
@@ -137,61 +166,65 @@ export function TravelAdvisorSection({
     <section
       id="voyage"
       aria-labelledby="travel-advisor-title"
-      data-surface="light"
-      className="group/advisor bg-background py-14 text-ink sm:py-20"
+      data-surface="warm"
+      className="voyage-section"
     >
-      <div className="mx-auto max-w-2xl px-4 sm:px-6">
-        {/* 1. En-tête de section partagé (SectionHeading) */}
-        <div className="motion-safe:transition-[opacity,transform] motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-          <SectionHeading
-            id="travel-advisor-title"
-            eyebrow={t.travelAdvisor.eyebrow}
-            title={
-              <>
-                <span className="block">{titleLine1}</span>
-                {titleLine2 ? (
-                  <>
-                    {" "}
-                    <span className="block">{titleLine2}</span>
-                  </>
-                ) : null}
-              </>
-            }
-            description={t.travelAdvisor.titleAccent}
-          />
-        </div>
+      <div className="voyage-shell">
+        {/* 1. En-tête éditorial : étiquette, titre sur deux lignes avec un
+            mot accentué, promesse concrète (faits déjà publiés sur le site). */}
+        <header className="voyage-head voyage-reveal">
+          <p className="voyage-eyebrow">{t.travelAdvisor.eyebrow}</p>
+          <h2 id="travel-advisor-title" className="voyage-title">
+            <span className="voyage-title__line">{firstLine}</span>
+            {accent ? (
+              <span className="voyage-title__line">
+                {accent.before ? `${accent.before} ` : null}
+                <em className="voyage-title__accent">{accent.accent}</em>
+                {accent.after ? ` ${accent.after}` : null}
+                {accent.punctuation}
+              </span>
+            ) : null}
+          </h2>
+          <p className="voyage-promise">{t.travelAdvisor.promise}</p>
+        </header>
 
-        {/* 2 & 3. Liste accordéon de 4 lignes (1re ouverte par défaut) */}
-        <div className="mt-6 motion-safe:transition-[opacity,transform] motion-safe:delay-75 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-          <TravelAdvisorAccordion
+        {/* 2. Sélecteur : cartes en carrousel (téléphone/tablette) ou liste
+            éditoriale + grande image (desktop). Même véhicule, même lien. */}
+        <div
+          className="voyage-reveal"
+          style={{ "--vy-delay": "80ms" } as CSSProperties}
+        >
+          <VoyageSelector
             items={items}
-            seeVehicleLabel={t.travelAdvisor.seeVehicle}
+            seeVehicle={t.travelAdvisor.seeVehicle}
+            listLabel={t.travelAdvisor.eyebrow}
           />
         </div>
 
-        {/* 4. Bouton noir arrondi « Voir toute la flotte » */}
-        <div className="mt-6 motion-safe:transition-[opacity,transform] motion-safe:delay-150 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-          <Link
-            href={localizedPath("/vehicules", locale)}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-ink px-6 py-3 text-[0.9375rem] font-medium text-white transition-colors hover:bg-ink-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-          >
+        {/* 3. Action unique de la section. */}
+        <div
+          className="voyage-action voyage-reveal"
+          style={{ "--vy-delay": "160ms" } as CSSProperties}
+        >
+          <Link href={localizedPath("/vehicules", locale)} className="voyage-cta">
             {t.travelAdvisor.viewAllFleet}
           </Link>
         </div>
 
-        {/* 5. Bandeau marques défilant continu (CSS pur) + mention courte */}
-        <div className="mt-8 border-t border-ink/10 pt-5 text-start motion-safe:transition-[opacity,transform] motion-safe:delay-200 motion-safe:duration-500 motion-safe:ease-out group-data-[pending=true]/advisor:motion-safe:translate-y-3 group-data-[pending=true]/advisor:motion-safe:opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none">
-          <div className="voyage-marquee overflow-hidden">
-            <div className="voyage-marquee__track flex w-max motion-safe:animate-marquee motion-reduce:w-full">
+        {/* 4. Bandeau des marques : monochrome, filets verticaux, marquee lent
+            (statique et centré sous `prefers-reduced-motion`). */}
+        <div
+          className="voyage-brands voyage-reveal"
+          style={{ "--vy-delay": "220ms" } as CSSProperties}
+        >
+          <div className="voyage-brands__viewport">
+            <div className="voyage-brands__track">
               {[0, 1].map((copy) => (
                 <ul
                   key={copy}
+                  className="voyage-brands__row"
                   aria-label={copy === 0 ? t.atouts.brands.label : undefined}
                   aria-hidden={copy === 1 ? "true" : undefined}
-                  className={cn(
-                    "m-0 flex list-none items-center gap-x-4 gap-y-2.5 p-0 motion-safe:pe-4",
-                    copy === 0 ? "motion-reduce:flex-wrap" : "motion-reduce:hidden",
-                  )}
                 >
                   {MARQUEE_BRANDS.map((brand, index) => {
                     const resolved = getBrandEmblem(brand);
@@ -200,22 +233,17 @@ export function TravelAdvisorSection({
                     const isLast = index === MARQUEE_BRANDS.length - 1;
 
                     return (
-                      <li
-                        key={`${copy}-${brand}`}
-                        className="inline-flex shrink-0 items-center gap-x-4"
-                      >
-                        <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                      <li key={`${copy}-${brand}`} className="voyage-brands__item">
+                        <span className="voyage-brands__badge">
                           {Emblem ? (
-                            <Emblem className="size-[1.125rem] shrink-0 text-ink/70" />
+                            <Emblem className="voyage-brands__logo" aria-hidden="true" />
                           ) : null}
-                          <span className="font-heading text-base font-medium leading-none text-ink">
-                            {label}
-                          </span>
+                          <span className="voyage-brands__name">{label}</span>
                         </span>
                         <span
                           className={cn(
-                            "size-1.5 shrink-0 rounded-full bg-brand-red",
-                            isLast && "motion-reduce:hidden",
+                            "voyage-brands__sep",
+                            isLast && "voyage-brands__sep--last",
                           )}
                           aria-hidden="true"
                         />
@@ -226,9 +254,7 @@ export function TravelAdvisorSection({
               ))}
             </div>
           </div>
-          <p className="mt-2 truncate whitespace-nowrap text-[0.6875rem] leading-tight text-muted-on-light">
-            {t.travelAdvisor.brandsShortNote}
-          </p>
+          <p className="voyage-brands__note">{t.travelAdvisor.brandsShortNote}</p>
         </div>
       </div>
     </section>
