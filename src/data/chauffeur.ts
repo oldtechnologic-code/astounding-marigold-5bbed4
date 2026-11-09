@@ -60,6 +60,15 @@ export const CHAUFFEUR_PICKUPS = [
  * sans aucune image distante ni CLS.
  */
 export const CHAUFFEUR_MEDIA = {
+  /**
+   * VISUEL DE LA SECTION D'ACCUEIL — chauffeur en costume ouvrant la
+   * portière arrière d'une berline noire. Source native 736 × 589.
+   * TODO(owner) : une version ≥ 2400 px de large (16:9 ou 3:2) est
+   * nécessaire pour un rendu net sur écran haute densité en desktop ;
+   * en attendant, l'image n'est jamais étirée au-delà de sa largeur
+   * native par la mise en page.
+   */
+  homeBanner: "/images/chauffeur-banner.webp",
   /** Berline noire, portière arrière ouverte, chauffeur de dos. */
   portrait: "/images/chauffeur/chauffeur-portrait.jpg",
   /** Détail intérieur cuir (incrustation desktop, optionnelle). */
@@ -85,9 +94,15 @@ export type ChauffeurCopy = {
     routeLabel: string;
     lines: [string, string, string];
     cta: string;
+    /** Sous-titre du CTA de la page dédiée (le seul endroit qui l'utilise). */
     ctaSub: string;
+    /**
+     * Réassurance unique, sous le CTA : fusion de « Devis sur demande »
+     * (sous-titre du bouton) et de « Demande sans engagement. ». Une seule
+     * ligne, pour ne plus répéter trois fois la même promesse.
+     */
+    assurance: string;
     whatsapp: string;
-    micro: string;
     photoSlot: string;
   };
   page: {
@@ -197,8 +212,8 @@ const fr: ChauffeurCopy = {
     ],
     cta: "Découvrir le service",
     ctaSub: "Devis sur demande",
+    assurance: "Devis sur demande, sans engagement.",
     whatsapp: "Écrire sur WhatsApp",
-    micro: "Demande sans engagement.",
     photoSlot: "Visuel à fournir — 2400 × 3000, 4:5",
   },
   page: {
@@ -364,8 +379,8 @@ const ar: ChauffeurCopy = {
     ],
     cta: "اكتشفوا الخدمة",
     ctaSub: "عرض سعر عند الطلب",
+    assurance: "عرض سعر عند الطلب، دون أي التزام.",
     whatsapp: "راسلونا على واتساب",
-    micro: "الطلب لا يلزمكم بشيء.",
     photoSlot: "صورة مطلوبة — 2400 × 3000، 4:5",
   },
   page: {
@@ -517,8 +532,8 @@ const en: ChauffeurCopy = {
     ],
     cta: "Discover the service",
     ctaSub: "Quote on request",
+    assurance: "Quote on request, no obligation.",
     whatsapp: "Message us on WhatsApp",
-    micro: "No obligation when enquiring.",
     photoSlot: "Image to supply — 2400 × 3000, 4:5",
   },
   page: {

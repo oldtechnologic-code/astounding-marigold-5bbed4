@@ -81,6 +81,20 @@
      le reste de la palette, donc `hsl(var(--jeton-ch) / alpha)` partout. */
   --brand-red-ch: 357 72% 50%;
   --brand-coral-ch: 3 82% 64%;
+
+  /* --- MARQUE — OR CHAMPAGNE (accent éditorial, source unique) ---
+     Repris tel quel du chapitre « chauffeur », seuls endroits du site où
+     l'or était jusqu'ici défini localement. Il ne sert qu'à cinq choses :
+     eyebrow, mot accentué du titre, numéros de ligne, filet court et
+     remplissage du CTA. Jamais en bordure épaisse, jamais en dégradé. */
+  --brand-gold-ch: 41 67% 54.7%;
+  --brand-gold-hi-ch: 41 75.5% 68%;
+  --brand-gold-lo-ch: 39 59% 45.3%;
+  --brand-gold: hsl(var(--brand-gold-ch));
+  --brand-gold-hi: hsl(var(--brand-gold-hi-ch));
+  --brand-gold-lo: hsl(var(--brand-gold-lo-ch));
+  /* Encre posée SUR l'or (contraste 8,06:1). */
+  --brand-ink-on-gold-ch: 32 49% 6.9%;
   --hero-flare-ch: 30 100% 62%;
   --hero-dust-ch: 34 85% 66%;
   --hero-wa-ring-ch: 142 60% 55%;

@@ -1,0 +1,790 @@
+/* ============================================================
+   SECTION D'ACCUEIL — « Installez-vous. Nous conduisons. »
+   Panneau éditorial plein cadre, bords droits.
+
+   Portée : uniquement la section d'accueil `#chauffeur`
+   (`.ch-section.ch-home`). La page dédiée garde chauffeur.css.
+   Tous les sélecteurs sont préfixés par `.ch-home` : ils gagnent
+   sur les styles historiques du chapitre sans `!important`.
+
+   INTENTION
+     · Un seul bloc, aucune carte flottante, aucun coin arrondi :
+       la section touche ses voisines net (noir → blanc FAQ).
+     · La photo est le décor ; en mobile le titre est ancré en bas
+       de la photo, en desktop le texte quitte la photo.
+     · L'or sert cinq fois, jamais plus : eyebrow, mot accentué,
+       numéros, filet court, remplissage du CTA.
+     · Le rouge de marque n'apparaît pas ici (il reste à la barre
+       fixe « Réserver »).
+
+   GRILLE : 8 px. Paliers 390 / 768 / 1024 / 1280.
+   ============================================================ */
+
+/* ---------- 0. Racine : surface, bords, réserve de barre fixe ---------- */
+
+.ch-section.ch-home {
+  /* Palette locale, scopée à la section. Le noir est celui des autres
+     surfaces sombres du site : --ink-deep. */
+  --chs-bg: hsl(var(--ink-deep));
+  --chs-text: hsl(var(--neutral-100));
+  --chs-muted: hsl(var(--neutral-100) / 0.72); /* ≈ 11:1 sur --chs-bg */
+  --chs-faint: hsl(var(--neutral-100) / 0.58); /* ≈ 8:1  — AA petits corps */
+  --chs-line: hsl(var(--neutral-100) / 0.12);
+  --chs-gold: var(--brand-gold);
+  --chs-gold-hi: var(--brand-gold-hi);
+  --chs-ink: hsl(var(--brand-ink-on-gold-ch));
+  --chs-gutter: 20px;
+  --chs-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  position: relative;
+  isolation: isolate;
+  display: block;
+  /* Aucun rayon, aucune marge : bloc pleine largeur, joints nets. */
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--chs-bg);
+  background-image: none;
+  color: var(--chs-muted);
+  overflow: clip;
+  /* Rien au-dessus de la photo : la section s'ouvre sur l'image.
+     Le padding bas est réécrit plus bas (72–96 px), avec la réserve
+     de barre fixe seulement là où la pilule existe (< 640 px). */
+  padding-block: 0 72px;
+  padding-inline: 0;
+}
+
+/* La pilule flottante (« Réserver ») n'existe que sur téléphone :
+   on ne réserve sa hauteur + 24 px que là, pour que le lien WhatsApp
+   de fin de section ne soit jamais recouvert. */
+@media (max-width: 639.98px) {
+  .ch-section.ch-home {
+    padding-block-end: calc(var(--mbp-clearance, 76px) + 24px);
+  }
+}
+
+/* Le panneau est la seule grille de la section. */
+.ch-home .ch-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "media" "body";
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- 1. Photo ---------- */
+
+.ch-home .ch-panel__media {
+  grid-area: media;
+  position: relative;
+  /* 480–560 px : le cadrage garde la main sur la portière et la
+     voiture. `svh` évite tout saut quand la barre d'URL se replie.
+     À 390 px de large, le ratio natif (589/736) donne 312 px — c'est
+     la borne basse de 480 px qui s'applique, et l'image est alors
+     recadrée en `cover` (voir la requête ci-dessous). */
+  block-size: clamp(480px, 62svh, 560px);
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background-color: hsl(var(--ink-soft));
+}
+
+/* Source native 736 × 589. Elle remplit la colonne sans jamais être
+   étirée au-delà (contain) : les marges éventuelles sont noyées dans le
+   noir de la section par le voile, donc invisibles. */
+.ch-home .ch-panel__img {
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Sous 600 px, la boîte est plus haute que le ratio natif : on recadre
+   (`cover`) plutôt que d'afficher des bandes noires. Le facteur
+   d'agrandissement reste ≤ 1,6× sur la hauteur — acceptable sur ce
+   cadrage, où la texture du pavé et le costume portent le détail. */
+@media (max-width: 599.98px) {
+  .ch-home .ch-panel__img {
+    object-fit: cover;
+    object-position: 62% 55%;
+  }
+}
+
+/* Voile uniforme léger + dégradé de raccord vers le noir de la
+   section. Le fondu se termine exactement sur --chs-bg : aucune
+   couture visible à la jonction avec le contenu. */
+.ch-home .ch-panel__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(
+      to top,
+      var(--chs-bg) 0%,
+      var(--chs-bg) 22%,
+      hsl(var(--ink-deep) / 0.88) 42%,
+      hsl(var(--ink-deep) / 0.34) 70%,
+      hsl(var(--ink-deep) / 0.2) 100%
+    ),
+    linear-gradient(hsl(var(--ink-deep) / 0.14), hsl(var(--ink-deep) / 0.14));
+}
+
+/* ---------- 2. En-tête (eyebrow + titre) ---------- */
+
+/* En mobile l'en-tête partage la cellule de la photo : ancré en bas,
+   posé sur le dégradé, aligné à gauche comme la section voisine
+   « Une voiture. Une destination. ». */
+.ch-home .ch-head {
+  grid-area: media;
+  align-self: end;
+  z-index: 1;
+  margin: 0;
+  padding-inline: var(--chs-gutter);
+  padding-block-end: 32px;
+}
+
+.ch-home .ch-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: normal;
+  color: var(--chs-gold-hi);
+  opacity: 1;
+}
+
+/* Un seul filet court, avant le libellé (les filets latéraux sont
+   supprimés). */
+.ch-home .ch-eyebrow__rule {
+  display: block;
+  flex: none;
+  inline-size: 28px;
+  block-size: 1px;
+  background-color: hsl(var(--brand-gold-ch) / 0.8);
+  transform: none;
+  animation: none;
+}
+
+/* Deux variantes du sur-titre : une seule est rendue visible par
+   palier (l'autre est masquée, jamais lue deux fois). */
+.ch-home .ch-eyebrow__text--long {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .ch-home .ch-eyebrow__text--short {
+    display: none;
+  }
+  .ch-home .ch-eyebrow__text--long {
+    display: block;
+  }
+}
+
+.ch-home .ch-title {
+  margin-block: 12px 0;
+  /* À 200 % de zoom (ou sur un très petit écran) le titre casse au lieu
+     de déborder : aucun mot ne dépasse jamais le cadre. */
+  overflow-wrap: break-word;
+  margin-inline: 0;
+  font-family: var(--font-heading);
+  font-weight: var(--title-weight, 800);
+  /* Même famille, même graisse et même interlignage que les H2 du
+     site ; un cran au-dessus de --h2-size sur téléphone, car ce
+     titre est le point d'entrée du panneau. */
+  font-size: clamp(1.9375rem, 7.8vw, 2.5rem);
+  line-height: 1.06;
+  letter-spacing: var(--title-tracking, -0.022em);
+  text-align: start;
+  color: var(--chs-text);
+  text-wrap: balance;
+}
+
+/* Lignes du titre : le masque et le décalage hérités (page dédiée)
+   sont neutralisés — ici le titre ne « monte » pas lettre à lettre. */
+.ch-home .ch-line {
+  display: block;
+  overflow: visible;
+  padding-block: 0;
+  margin-block-end: 0;
+}
+
+.ch-home .ch-accent {
+  display: inline;
+  color: var(--chs-gold);
+  font-style: italic;
+  background-image: none;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Arabe : jamais d'italique — la couleur et la graisse suffisent. */
+[dir="rtl"] .ch-home .ch-accent {
+  font-style: normal;
+}
+
+/* ---------- 3. Corps : liste fine, méta, CTA ---------- */
+
+.ch-home .ch-body {
+  grid-area: body;
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--chs-gutter);
+  padding-block-start: 8px;
+}
+
+.ch-home .ch-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-image: none;
+  list-style: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Le panneau doré et son rail pointillé disparaissent : il ne reste
+   que des filets de 1 px entre les lignes. */
+.ch-home .ch-list::before,
+.ch-home .ch-list::after {
+  content: none;
+  border: 0;
+  background: none;
+  mask: none;
+}
+
+/* Ligne = lien entier, hauteur ≥ 64 px, filet 1 px au-dessus. */
+.ch-home .ch-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 20px;
+  align-items: center;
+  column-gap: 12px;
+  min-block-size: 88px;
+  margin: 0;
+  padding-block: 16px;
+  padding-inline: 0;
+  border: 0;
+  border-block-start: 1px solid var(--chs-line);
+  background-color: transparent;
+  text-align: start;
+  text-decoration: none;
+  color: inherit;
+  opacity: 1;
+  transform: none;
+}
+
+.ch-home .ch-row:last-of-type {
+  border-block-end: 1px solid var(--chs-line);
+}
+
+.ch-home .ch-row__index {
+  align-self: start;
+  padding-block-start: 4px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  /* Chiffres tabulaires : 01 / 02 / 03 s'alignent au pixel. */
+  font-variant-numeric: tabular-nums;
+  color: var(--chs-gold);
+}
+
+.ch-home .ch-row__body {
+  display: block;
+  min-inline-size: 0;
+}
+
+.ch-home .ch-row__title {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--chs-text);
+  transition: color 160ms var(--chs-ease);
+}
+
+.ch-home .ch-row__desc {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-block-start: 4px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--chs-muted);
+  transition: color 160ms var(--chs-ease);
+}
+
+.ch-home .ch-row__arrow {
+  inline-size: 18px;
+  block-size: 18px;
+  justify-self: end;
+  color: hsl(var(--neutral-100) / 0.45);
+  transition:
+    transform 160ms var(--chs-ease),
+    color 160ms var(--chs-ease);
+}
+
+/* Survol / focus : la flèche avance de 4 px, le texte s'éclaircit.
+   160 ms, aucun autre effet. */
+@media (hover: hover) and (pointer: fine) {
+  .ch-home .ch-row:hover .ch-row__arrow {
+    transform: translateX(4px);
+    color: var(--chs-gold-hi);
+  }
+  .ch-home .ch-row:hover .ch-row__title {
+    color: hsl(var(--neutral-100));
+  }
+  .ch-home .ch-row:hover .ch-row__desc {
+    color: hsl(var(--neutral-100) / 0.86);
+  }
+}
+
+.ch-home .ch-row:focus-visible {
+  outline: 2px solid var(--chs-gold-hi);
+  outline-offset: 2px;
+}
+
+/* Repère géographique : ligne méta discrète, plus de pastille. */
+.ch-home .ch-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-block: 20px 0;
+  margin-inline: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--chs-faint);
+}
+
+.ch-home .ch-meta__icon {
+  inline-size: 14px;
+  block-size: 14px;
+  flex: none;
+  color: hsl(var(--neutral-100) / 0.5);
+}
+
+.ch-home .ch-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin-block-start: 24px;
+  opacity: 1;
+  transform: none;
+  animation: none;
+}
+
+/* ---------- 4. CTA unique : or uni, sans dégradé ni halo ---------- */
+
+.ch-home .ch-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  inline-size: 100%;
+  min-block-size: 56px;
+  padding-block: 0;
+  padding-inline: 24px;
+  border: 0;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--brand-gold);
+  background-image: none;
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: var(--chs-ink);
+  transition: background-color 160ms var(--chs-ease);
+}
+
+/* Aucun reflet qui traverse le bouton. */
+.ch-home .ch-cta::after {
+  content: none;
+  animation: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ch-home .ch-cta:hover {
+    background-color: var(--brand-gold-hi);
+    color: var(--chs-ink);
+  }
+}
+
+.ch-home .ch-cta:active {
+  background-color: var(--brand-gold-lo);
+}
+
+.ch-home .ch-cta:focus-visible {
+  outline: 2px solid var(--chs-gold-hi);
+  outline-offset: 3px;
+  color: var(--chs-ink);
+}
+
+.ch-home .ch-cta__label {
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  color: inherit;
+}
+
+.ch-home .ch-cta__arrow {
+  inline-size: 18px;
+  block-size: 18px;
+  flex: none;
+  color: inherit;
+  transition: transform 160ms var(--chs-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ch-home .ch-cta:hover .ch-cta__arrow {
+    transform: translateX(4px);
+  }
+}
+
+/* ---------- 5. Réassurance unique + WhatsApp tertiaire ---------- */
+
+.ch-home .ch-assurance {
+  margin-block: 12px 0;
+  margin-inline: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--chs-faint);
+}
+
+.ch-home .ch-wa {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  min-block-size: 44px; /* cible tactile */
+  margin-block-start: 8px;
+  padding-block: 8px;
+  padding-inline: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--chs-muted);
+  text-decoration: none;
+  transition: color 160ms var(--chs-ease);
+}
+
+.ch-home .ch-wa__icon {
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  color: currentColor;
+}
+
+/* Soulignement fin, sous le texte seulement (pas sous l'icône). */
+.ch-home .ch-wa__text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: hsl(var(--neutral-100) / 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms var(--chs-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ch-home .ch-wa:hover {
+    color: var(--chs-text);
+  }
+  .ch-home .ch-wa:hover .ch-wa__text {
+    text-decoration-color: hsl(var(--neutral-100) / 0.7);
+  }
+}
+
+.ch-home .ch-wa:focus-visible {
+  outline: 2px solid var(--chs-gold-hi);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 6. Apparition : fondu + translation de 10 px ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ch-home .ch-head,
+  .ch-home .ch-row,
+  .ch-home .ch-meta,
+  .ch-home .ch-actions {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 520ms var(--chs-ease),
+      transform 520ms var(--chs-ease);
+  }
+
+  .ch-home[data-inview="true"] .ch-head,
+  .ch-home[data-inview="true"] .ch-row,
+  .ch-home[data-inview="true"] .ch-meta,
+  .ch-home[data-inview="true"] .ch-actions {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Cascade de 60 ms par ligne — jamais plus. */
+  .ch-home[data-inview="true"] .ch-row:nth-of-type(2) {
+    transition-delay: 60ms;
+  }
+  .ch-home[data-inview="true"] .ch-row:nth-of-type(3) {
+    transition-delay: 120ms;
+  }
+  .ch-home[data-inview="true"] .ch-meta {
+    transition-delay: 160ms;
+  }
+  .ch-home[data-inview="true"] .ch-actions {
+    transition-delay: 200ms;
+  }
+}
+
+/* ============================================================
+   7. TABLETTE (≥ 768 px) — plus d'air, lignes plus larges.
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .ch-section.ch-home {
+    --chs-gutter: 40px;
+  }
+
+  .ch-home .ch-panel__media {
+    block-size: clamp(520px, 58svh, 600px);
+  }
+
+  .ch-section.ch-home {
+    padding-block-end: 96px;
+  }
+
+  .ch-home .ch-head {
+    padding-block-end: 40px;
+  }
+
+  /* Le titre téléphone tient dans 390 px ; à 768 px on remonte d'un
+     demi-cran pour que la hiérarchie ne s'aplatisse pas. */
+  .ch-home .ch-title {
+    font-size: clamp(2.25rem, 4.6vw, 3rem);
+  }
+
+  .ch-home .ch-row {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+    column-gap: 16px;
+    min-block-size: 96px;
+    padding-block: 20px;
+  }
+
+  .ch-home .ch-row__title {
+    font-size: 22px;
+  }
+
+  .ch-home .ch-body {
+    padding-block-start: 16px;
+  }
+
+  .ch-home .ch-cta {
+    min-block-size: 60px;
+  }
+
+  .ch-home .ch-actions {
+    margin-block-start: 32px;
+  }
+}
+
+/* ============================================================
+   8. DESKTOP (≥ 1024 px) — deux colonnes pleine largeur.
+
+   La photo colle au bord de l'écran (gauche en LTR, droite en RTL,
+   la première colonne suivant le sens d'écriture) et occupe toute
+   la hauteur de la section. Le contenu vit dans une colonne de
+   480–560 px, centré verticalement, avec 96–128 px de marge côté
+   photo. Plus aucun texte superposé à la photo.
+   ============================================================ */
+
+@media (min-width: 1024px) {
+  .ch-section.ch-home {
+    --chs-gutter: 96px;
+    /* Pas de barre fixe ici : la réserve basse disparaît. */
+    padding-block: 0;
+  }
+
+  .ch-home .ch-panel {
+    /* Photo | colonne de texte. Les lignes 1 et 4 (1fr) ne servent
+       qu'à centrer verticalement l'ensemble en-tête + corps.
+       La colonne de texte est plus large que strictement nécessaire :
+       l'excédent devient une marge droite généreuse (le contenu est
+       plafonné à 560 px), et la photo reste sous sa largeur source
+       aussi longtemps que possible. */
+    grid-template-columns: minmax(0, 1fr) minmax(576px, 1.35fr);
+    grid-template-rows: minmax(96px, 1fr) auto auto minmax(96px, 1fr);
+    grid-template-areas: none;
+    min-block-size: 680px;
+  }
+
+  .ch-home .ch-panel__media {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    block-size: auto;
+    min-block-size: 680px;
+  }
+
+  .ch-home .ch-head {
+    grid-area: auto;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    z-index: auto;
+    max-inline-size: calc(var(--chs-gutter) + 560px);
+    padding-block: 0;
+    padding-inline: var(--chs-gutter) 32px;
+  }
+
+  .ch-home .ch-body {
+    grid-area: auto;
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    max-inline-size: calc(var(--chs-gutter) + 560px);
+    padding-block: 0;
+    padding-inline: var(--chs-gutter) 32px;
+    margin-block-start: 40px;
+  }
+
+  /* Aucun texte sur la photo : le voile n'est plus qu'une assise. */
+  .ch-home .ch-panel__veil {
+    background-image: linear-gradient(
+      to top,
+      hsl(var(--ink-deep) / 0.4),
+      hsl(var(--ink-deep) / 0.12)
+    );
+  }
+
+  .ch-home .ch-title {
+    font-size: clamp(2.75rem, 1.55rem + 2vw, 3.25rem);
+  }
+
+  .ch-home .ch-row {
+    min-block-size: 88px;
+  }
+
+  .ch-home .ch-actions {
+    margin-block-start: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ch-section.ch-home {
+    --chs-gutter: 128px;
+  }
+
+  .ch-home .ch-panel {
+    min-block-size: 720px;
+  }
+
+  .ch-home .ch-panel__media {
+    min-block-size: 720px;
+  }
+}
+
+/* ============================================================
+   9. RTL — flèches inversées ; l'alignement du texte, les marges
+   et le côté de la photo passent par les propriétés LOGIQUES
+   (première colonne = inline-start, padding-inline-*), donc rien
+   à inverser en dur.
+   ============================================================ */
+
+[dir="rtl"] .ch-home .ch-row__arrow,
+[dir="rtl"] .ch-home .ch-cta__arrow,
+[dir="rtl"] .ch-home .ch-cta:hover .ch-cta__arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .ch-home .ch-head,
+[dir="rtl"] .ch-home .ch-eyebrow {
+  text-align: right;
+}
+
+/* L'arabe ne se dilate pas : l'interlettre des étiquettes capitales
+   latines est ramenée à zéro en RTL. */
+[dir="rtl"] .ch-home .ch-eyebrow,
+[dir="rtl"] .ch-home .ch-row__index {
+  letter-spacing: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [dir="rtl"] .ch-home .ch-row:hover .ch-row__arrow,
+  [dir="rtl"] .ch-home .ch-cta:hover .ch-cta__arrow {
+    /* Miroir puis décalage : `translateX(4px)` appliqué AVANT le
+       miroir se lit comme un recul de 4 px vers la gauche. */
+    transform: scaleX(-1) translateX(4px);
+  }
+}
+
+/* ============================================================
+   9 bis. Contraste élevé (réglage système) : filets et flèches
+   prennent le maximum de lisibilité disponible.
+   ============================================================ */
+
+@media (prefers-contrast: more) {
+  .ch-section.ch-home {
+    --chs-muted: hsl(var(--neutral-100) / 0.9);
+    --chs-faint: hsl(var(--neutral-100) / 0.8);
+    --chs-line: hsl(var(--neutral-100) / 0.35);
+  }
+
+  .ch-home .ch-row__arrow {
+    color: hsl(var(--neutral-100) / 0.85);
+  }
+}
+
+/* ============================================================
+   10. Mouvement réduit — rien ne bouge, rien ne clignote.
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .ch-home .ch-head,
+  .ch-home .ch-row,
+  .ch-home .ch-meta,
+  .ch-home .ch-actions {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ch-home .ch-row__arrow,
+  .ch-home .ch-row__title,
+  .ch-home .ch-row__desc,
+  .ch-home .ch-cta,
+  .ch-home .ch-cta__arrow,
+  .ch-home .ch-wa,
+  .ch-home .ch-wa__text {
+    transition: none !important;
+  }
+
+  .ch-home .ch-row:hover .ch-row__arrow,
+  .ch-home .ch-cta:hover .ch-cta__arrow,
+  [dir="rtl"] .ch-home .ch-row:hover .ch-row__arrow,
+  [dir="rtl"] .ch-home .ch-cta:hover .ch-cta__arrow {
+    transform: none;
+  }
+}
