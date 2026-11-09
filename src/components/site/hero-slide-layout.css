@@ -156,8 +156,11 @@ html[data-hero-font="modern"] {
   z-index: auto;
 }
 
+/* Aucune transition propre au contenu ni au visuel : le fondu enchaîné
+   est porté par l'enveloppe de la slide (`hero-transition.css`), ce qui
+   garantit que texte, image et CTA changent ensemble. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
-  transition: opacity 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none;
   will-change: auto;
 }
 
@@ -168,26 +171,8 @@ html[data-hero-font="modern"] {
   overflow: hidden;
   isolation: isolate;
   contain: paint;
-  transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 680ms;
+  transition: none;
   will-change: auto;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__media[data-active="true"] {
-  transition:
-    opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0s;
-}
-
-.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__media {
-  transition: none;
-  transform: translateX(var(--hero-drag-media-x, 0px));
-}
-
-.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__content[data-active="true"] {
-  transition: none;
-  transform: translateX(var(--hero-drag-x, 0px));
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__media::after {
@@ -201,10 +186,6 @@ html[data-hero-font="modern"] {
   filter: brightness(var(--bright, 0.74)) saturate(0.95) contrast(1.06);
   transition: none;
   will-change: auto;
-}
-
-.hero-slider[data-dragging="true"] .hero-slide.hero-slide--progressive .hero-slide__img {
-  transform: scale(1.035);
 }
 
 @media (min-width: 640px) and (max-width: 1023px) {
@@ -424,17 +405,6 @@ html[data-hero-font="modern"] {
   );
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:hover {
-  transform: translateY(-1px);
-  box-shadow:
-    0 18px 30px -12px hsl(var(--neutral-0) / 0.8),
-    0 0 0 1px hsl(var(--neutral-100) / 0.14);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
-  gap: 0.9rem;
-}
-
 /* ============================================================
    INDICATEURS DE PAGINATION (lisibilité, confort tactile, zéro rebond)
    ============================================================ */
@@ -452,7 +422,7 @@ html[data-hero-font="modern"] {
   block-size: 2rem;
   margin-block: -0.25rem;
   border-radius: var(--radius-pill);
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: none;
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-pill__track {
@@ -460,12 +430,12 @@ html[data-hero-font="modern"] {
   block-size: 0.3125rem;
   background: hsl(var(--neutral-100) / 0.48);
   box-shadow: 0 1px 4px hsl(var(--neutral-0) / 0.55);
-  /* 600 ms : la pastille s'étire au rythme de la chorégraphie
-     (`HERO_MOTION`), pas à celui de l'ancien carrousel. */
+  /* Micro-interaction sobre : la pastille s'étire sur 200 ms, la couleur
+     et l'ombre suivent — aucun rebond, aucune échelle. */
   transition:
-    inline-size 600ms var(--hm-ease-out, cubic-bezier(0.16, 1, 0.3, 1)),
-    background-color 220ms ease,
-    box-shadow 220ms ease;
+    inline-size 200ms ease-in-out,
+    background-color 200ms ease-in-out,
+    box-shadow 200ms ease-in-out;
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-pill[data-active="true"] .hero-pill__track {
@@ -476,13 +446,8 @@ html[data-hero-font="modern"] {
 
 @media (hover: hover) {
   .hero-slider .hero-slide.hero-slide--progressive .hero-pill[data-active="false"]:hover .hero-pill__track {
-    inline-size: 0.875rem;
     background: hsl(var(--neutral-100) / 0.82);
   }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-pill:active {
-  transform: scale(0.94);
 }
 
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-pill__fill {
@@ -587,67 +552,13 @@ html[data-hero-font="modern"] {
   text-shadow: 0 2px 14px hsl(var(--neutral-0) / 0.68);
 }
 
-/* ============================================================
-   CHORÉGRAPHIE DE MOUVEMENT (sobre, rapide, ancrée, reduced-motion)
-   ============================================================ */
-@keyframes hero-editorial-fade {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-editorial-rise {
-  from {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-editorial-settle {
-  from {
-    opacity: 0;
-    transform: translateY(0.375rem);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes hero-camera-settle-a {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-@keyframes hero-camera-settle-b {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
 /* ------------------------------------------------------------
-   CHORÉGRAPHIE — confiée à `hero-motion.css`
+   TRANSITION ENTRE LES SLIDES — `hero-transition.css`
    ------------------------------------------------------------
-   Les animations d'entrée/sortie des slides (visuel, compteur,
-   titre, actions) et le zoom optique ont été remplacés par la
-   chorégraphie complète de `hero-motion.css`, réglée depuis
-   `hero-motion.ts`. Ce bloc est donc volontairement vide : les
-   keyframes `hero-camera-settle-*` et `hero-editorial-*` ne sont
-   plus utilisées.
+   Un seul effet : le fondu enchaîné (opacité, 500 ms, ease-in-out)
+   porté par l'enveloppe de la slide. Aucune autre animation n'est
+   déclarée ici : ni zoom d'entrée, ni dérive, ni masque de ligne,
+   ni soulignement animé, ni boucle sur les boutons.
    ------------------------------------------------------------ */
 
 /* ============================================================
@@ -809,7 +720,7 @@ html[data-hero-font="modern"] {
   color: var(--brand-text-on-dark);
 }
 
-/* Groupe d'actions : CTA primaire pleine présence + WhatsApp & lien secondaire équilibrés. */
+/* Groupe d'actions : CTA primaire, puis le seul lien secondaire centré dessous. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
   display: flex;
   flex-direction: column;
@@ -845,15 +756,11 @@ html[data-hero-font="modern"] {
   letter-spacing: 0.005em;
   text-transform: none;
   box-shadow: 0 8px 24px -6px hsl(var(--neutral-0) / 0.68);
+  /* Micro-interaction sobre : couleur et bordure seulement, 180 ms. */
   transition:
-    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary svg {
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    background-color 180ms ease-in-out,
+    border-color 180ms ease-in-out,
+    color 180ms ease-in-out;
 }
 
 @media (min-width: 640px) {
@@ -871,19 +778,12 @@ html[data-hero-font="modern"] {
     background-color: var(--brand-fill-hover);
     border-color: hsl(var(--neutral-100) / 0.32);
     color: var(--brand-on-fill);
-    transform: translateY(-1px);
-    box-shadow: 0 12px 28px -6px hsl(var(--neutral-0) / 0.72);
-  }
-
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:hover svg {
-    transform: translateX(3px);
   }
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:active {
   background-color: var(--brand-fill-active);
   color: var(--brand-on-fill);
-  transform: translateY(0) scale(0.99);
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:focus-visible {
@@ -891,43 +791,8 @@ html[data-hero-font="modern"] {
   outline-offset: 3px;
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.875rem;
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp {
-  inline-size: 2.75rem;
-  block-size: 2.75rem;
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-  border-color: hsl(var(--neutral-100) / 0.24);
-  background-color: hsl(var(--m3-pill-ink) / 0.78);
-  color: hsl(var(--neutral-100) / 0.92);
-  box-shadow: 0 4px 14px -4px hsl(var(--neutral-0) / 0.5);
-  transition:
-    background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    color 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (hover: hover) {
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:hover {
-    border-color: hsl(var(--brand-text-on-dark-ch) / 0.58);
-    background-color: hsl(var(--m3-pill-ink) / 0.92);
-    color: hsl(var(--neutral-100));
-    transform: translateY(-1px);
-  }
-}
-
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__whatsapp:active {
-  transform: translateY(0) scale(0.96);
-}
-
+/* Lien secondaire (« Voir la flotte » / « Voir le parcours ») : seul
+   élément sous le CTA principal, centré sur mobile comme sur ordinateur. */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
   min-block-size: 2.75rem;
   padding-inline: 0.25rem;
@@ -945,10 +810,6 @@ html[data-hero-font="modern"] {
     text-decoration-color 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link svg {
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 [dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
   font-family: var(--hero-font-body-ar);
 }
@@ -959,9 +820,6 @@ html[data-hero-font="modern"] {
     text-decoration-color: var(--brand-text-on-dark);
   }
 
-  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:hover svg {
-    transform: translateX(3px);
-  }
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link:focus-visible {
@@ -977,7 +835,6 @@ html[data-hero-font="modern"] {
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--secondary,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary,
-.hero-slider .hero-slide.hero-slide--progressive .hero-slide__secondary-actions,
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
   direction: ltr;
 }

@@ -61,7 +61,7 @@ export const en: Dictionary = {
     sliderSub: "Car rental in Rabat-Salé. From 300 MAD / day, no credit card required.",
     mobileFirst: {
       location: "Rabat-Salé · Airport delivery", from: "From", perDay: "/ day",
-      noCard: "No credit card", whatsappLabel: "Write on WhatsApp",
+      noCard: "No credit card",
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
     slide1Alt: "Red Genesis SUV on a desert mountain road",

@@ -371,8 +371,9 @@ footer a:hover { color: var(--color-ink); }
 /* Slide 3 uses its own layered scrims; keep the shared hero overlay off. */
 .hero-slider__overlay { transition: opacity 1000ms ease; }
 .hero-slider[data-coming-soon="true"] .hero-slider__overlay { opacity: 0; }
-.hero-slider__layer { transition: opacity 600ms ease; }
-.hero-slider__layer[data-active="false"] { opacity: 0; pointer-events: none; }
+/* La couche de contenu suit l'opacité de sa slide (`.hero-slide[data-state]`,
+   voir `hero-transition.css`) : elle ne porte aucune transition propre. */
+.hero-slider__layer { transition: none; }
 /* Slide 3 only: match the established red-and-ink treatment — texte de
    l'eyebrow en blanc (comme les autres eyebrows sur photo), seul le petit
    trait garde le rouge de signature (traitement standard des Eyebrow). */

@@ -10,15 +10,8 @@ import {
 } from "react";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
-import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
-import {
-  HERO_MOTION,
-  heroMotionBlobVars,
-  heroMotionSlideVars,
-  type HeroMotionSlide,
-} from "./hero-motion";
 import "./hero-slide-layout.css";
-import "./hero-motion.css";
+import "./hero-transition.css";
 
 export type HeroSlideImage =
   | string
@@ -99,24 +92,20 @@ export interface HeroSlideLayoutProps {
   primaryCta: HeroSlidePrimaryCta;
   /** Barre de recherche compacte mobile (< 1024 px) sur les slides location. */
   mobileBookingSlot?: ReactNode;
-  whatsappHref: string;
   secondaryLink: HeroSlideSecondaryLink;
   active?: boolean;
   mounted?: boolean;
   /** État de la chorégraphie : `idle` (masquée), `active`, `leaving`. */
   state?: HeroSlideState;
-  /** Compteur d'activations : remonte la sous-arborescence animée (rejeu). */
-  run?: number;
   priority?: boolean;
   headingAs?: "h1" | "p";
   titleScale?: number;
   desktopAlign?: "center" | "left";
-  whatsappLabel: string;
   indicators: ReactNode;
   reserveCarZone?: boolean;
 }
 
-/** États de la chorégraphie (voir `hero-motion.css`). */
+/** États de la chorégraphie (voir `hero-transition.css`). */
 export type HeroSlideState = "idle" | "active" | "leaving";
 
 const PROPER_NOUNS: Record<string, string> = {
@@ -252,27 +241,21 @@ export function HeroSlideLayout({
   pills,
   primaryCta,
   mobileBookingSlot,
-  whatsappHref,
   secondaryLink,
   active = false,
   mounted = true,
   state = "idle",
-  run = 0,
   priority = false,
   headingAs,
   titleScale,
   desktopAlign,
-  whatsappLabel,
   indicators,
   reserveCarZone = false,
 }: HeroSlideLayoutProps) {
   // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
-  // La slide qui sort garde son <h1> le temps du fondu : le permuter la
-  // remonterait et couperait son animation de sortie.
+  // La slide qui sort garde son <h1> le temps du fondu enchaîné : le permuter
+  // la remonterait et couperait son fondu de sortie.
   const HeadingTag = state === "idle" ? "p" : (headingAs ?? "h1");
-  const motion: HeroMotionSlide =
-    HERO_MOTION.slides.find((slide) => slide.id === slideKey) ??
-    HERO_MOTION.slides[0];
   const shouldRenderMedia = priority || mounted;
   const resolvedPosition = pos ?? objectPosition ?? "50% 55%";
   const resolvedDesktopAlign =
@@ -407,7 +390,6 @@ export function HeroSlideLayout({
       data-active={active ? "true" : "false"}
       data-state={state}
       data-desktop-align={resolvedDesktopAlign}
-      style={heroMotionSlideVars(motion) as CSSProperties}
       aria-hidden={active ? undefined : "true"}
       inert={!active}
     >
@@ -419,20 +401,7 @@ export function HeroSlideLayout({
           style={mediaVars as CSSProperties}
           aria-hidden="true"
         >
-          {/* Enveloppe du zoom optique : remontée à chaque activation
-              (clé `run`) pour rejouer le mouvement sans reflow forcé. */}
-          <div className="hero-slide__kb" key={run}>
-            {renderSlidePhoto()}
-          </div>
-          <span className="hero-slide__glint" key={`glint-${run}`} aria-hidden="true" />
-          <span className="hero-slide__flare" key={`flare-${run}`} aria-hidden="true" />
-          <span className="hero-slide__dust" key={`dust-${run}`} aria-hidden="true">
-            {motion.effect === "dust"
-              ? HERO_MOTION.dust.blobs.map((blob, index) => (
-                  <i key={index} style={heroMotionBlobVars(blob) as CSSProperties} />
-                ))
-              : null}
-          </span>
+          <div className="hero-slide__kb">{renderSlidePhoto()}</div>
           <span className="hero-slide__blur" aria-hidden="true" />
           <span className="hero-slide__tone" aria-hidden="true" />
         </div>
@@ -443,7 +412,7 @@ export function HeroSlideLayout({
         data-active={active ? "true" : "false"}
         data-state={state}
       >
-        <div className="hero-slide__upper" key={`upper-${run}`}>
+        <div className="hero-slide__upper">
           {formattedChapter ? (
             <div className="hero-slide__chapter" aria-hidden="true">
               <span className="hero-slide__chapter-rule" />
@@ -515,10 +484,7 @@ export function HeroSlideLayout({
             </span>
           </div>
 
-          <div
-            className="hero-slider__actions hero-slide__actions"
-            key={`actions-${run}`}
-          >
+          <div className="hero-slider__actions hero-slide__actions">
             {mobileBookingSlot ? (
               mobileBookingSlot
             ) : isHashPrimary ? (
@@ -551,29 +517,17 @@ export function HeroSlideLayout({
               </Link>
             )}
 
-            <div className="hero-slide__secondary-actions">
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-slide__whatsapp"
-                aria-label={whatsappLabel}
-              >
-                <WhatsAppGlyph className="h-5 w-5" />
-              </a>
-
-              <Link
-                href={secondaryLink.href}
-                className="hero-slider__link hero-slide__link"
-              >
-                <span dir="auto">{secondaryLink.label}</span>
-                <ArrowRight
-                  className="h-3.5 w-3.5"
-                  strokeWidth={2.2}
-                  aria-hidden="true"
-                />
-              </Link>
-            </div>
+            <Link
+              href={secondaryLink.href}
+              className="hero-slider__link hero-slide__link"
+            >
+              <span dir="auto">{secondaryLink.label}</span>
+              <ArrowRight
+                className="h-3.5 w-3.5"
+                strokeWidth={2.2}
+                aria-hidden="true"
+              />
+            </Link>
           </div>
         </div>
       </div>

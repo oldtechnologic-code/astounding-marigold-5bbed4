@@ -196,7 +196,8 @@ export function PickupSelector() {
               titre tient sur une ligne à Rabat, deux à l'Aéroport) ; sans
               ce plancher, la section respire à chaque clic. Le CTA est
               poussé en bas par `mt-auto` : le reste se répartit en air,
-              jamais en décalage. */}\n          <div key={spot?.id} className="pickup-swap flex min-h-[252px] flex-col sm:min-h-[224px]">
+              jamais en décalage. */}
+          <div key={spot?.id} className="pickup-swap flex min-h-[252px] flex-col sm:min-h-[224px]">
             <p className="flex items-center gap-1.5 text-xs font-medium uppercase leading-none tracking-[0.18em] text-ink">
               {Icon && <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={2} aria-hidden="true" />}
               {spot?.name}
@@ -220,10 +221,33 @@ export function PickupSelector() {
                   </span>
                   {b}
                 </li>
-              ))}\n            </ul>\n\n            {/* Action : PLEINE LARGEUR du panneau, dans le même satin
+              ))}
+            </ul>
+
+            {/* Action : PLEINE LARGEUR du panneau, dans le même satin
                 bordeaux qu'avant (`.btn-satin`, coins très arrondis,
                 44 px de haut). Elle conduit au module de réservation et
                 lui transmet le lieu choisi (sans rechargement) : c'est
-                le passage à l'étape 2, dates et véhicule. */}\n            <div className=\"mt-auto flex flex-col gap-1.5 pt-3\">\n              <Link\n                href=\"#reservation\"\n                onClick={() => requestPickupPreset(meta?.bookingIndex ?? -1)}\n                className=\"btn-primary w-full\"\n              >\n                {t.pickupZone.cta}\n                <ArrowRight className=\"rtl-flip h-3.5 w-3.5\" strokeWidth={2.4} aria-hidden=\"true\" />\n              </Link>\n              {/* Ce qui vient ensuite, en petit gris centré — la phrase
+                le passage à l'étape 2, dates et véhicule. */}
+            <div className="mt-auto flex flex-col gap-1.5 pt-3">
+              <Link
+                href="#reservation"
+                onClick={() => requestPickupPreset(meta?.bookingIndex ?? -1)}
+                className="btn-primary w-full"
+              >
+                {t.pickupZone.cta}
+                <ArrowRight className="rtl-flip h-3.5 w-3.5" strokeWidth={2.4} aria-hidden="true" />
+              </Link>
+              {/* Ce qui vient ensuite, en petit gris centré — la phrase
                   « Indiquez simplement votre heure d'arrivée » a disparu :
-                  l'heure se règle à l'étape 2, pas ici. */}\n              <p className=\"text-center text-xs leading-[1.3] text-foreground-faint\">\n                {t.pickupZone.nextStep}\n              </p>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  );\n}
+                  l'heure se règle à l'étape 2, pas ici. */}
+              <p className="text-center text-xs leading-[1.3] text-foreground-faint">
+                {t.pickupZone.nextStep}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
