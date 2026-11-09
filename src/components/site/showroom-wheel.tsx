@@ -42,6 +42,8 @@ import type { PublicVehicle } from "@/lib/types";
 const MIN_VEHICLES = 3;
 const AUTOPLAY_DELAY = 3_000;
 const INTERACTION_DELAY = 5_000;
+/** Durée de la transition CSS des panneaux (`transform 900ms`). */
+const ROTATION_MS = 900;
 
 type Zone = { lean: number; veil: number; opacity: number };
 
@@ -94,6 +96,11 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
   const [touching, setTouching] = useState(false);
   const [keyboardFocus, setKeyboardFocus] = useState(false);
   const [resumeAt, setResumeAt] = useState(0);
+  /* Vrai UNIQUEMENT pendant la rotation : `will-change` est alors posé sur
+     les panneaux, puis retiré (voir showroom.css). Évite de promouvoir N
+     couches en permanence, source d'arêtes qui scintillent. */
+  const [animating, setAnimating] = useState(false);
+  const animationTimer = useRef<number | null>(null);
   const hasVehicles = count >= MIN_VEHICLES;
   const autoplay = hasVehicles && visible && pageVisible && !paused && !reducedMotion
     && !hovered && !touching && !keyboardFocus;
@@ -137,12 +144,32 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
     if (!automatic) resetTimer();
     setPos((p) => p + delta);
     setChanged(true);
+    // Fenêtre de rotation : un SEUL timer, remplacé à chaque pas.
+    if (animationTimer.current !== null) window.clearTimeout(animationTimer.current);
+    setAnimating(true);
+    animationTimer.current = window.setTimeout(() => {
+      animationTimer.current = null;
+      setAnimating(false);
+    }, ROTATION_MS);
     // Mouvement réduit : pas de rotation animée, un simple fondu de 150 ms.
     if (prefersReducedMotion()) {
       wheelRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 150, easing: "linear" });
     }
   }, [resetTimer]);
 
+  /* Un timer de rotation au maximum, toujours nettoyé. */
+  useEffect(
+    () => () => {
+      if (animationTimer.current !== null) window.clearTimeout(animationTimer.current);
+    },
+    [],
+  );
+
+  /* Un SEUL timer d'autoplay, recréé seulement quand l'état de lecture
+     change (`autoplay`, reprise, `count`). `pos` n'est plus une dépendance :
+     elle changeait à chaque pas, ce qui recreate un timer aussitôt — et,
+     combinée aux re-rendus de la roue, faisait clignoter les photos des
+     panneaux. `go` ne dépend que de `resetTimer`, lui-même stable. */
   useEffect(() => {
     if (!autoplay) return;
     const timer = window.setTimeout(
@@ -150,7 +177,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
       Math.max(AUTOPLAY_DELAY, resumeAt - Date.now()),
     );
     return () => window.clearTimeout(timer);
-  }, [autoplay, resumeAt, pos, go]);
+  }, [autoplay, resumeAt, go, count]);
 
   if (!hasVehicles) return null;
 
@@ -230,6 +257,7 @@ export function ShowroomWheel({ vehicles }: { vehicles: PublicVehicle[] }) {
           <div
             className="showroom__stage"
             data-ready={ready}
+            data-animating={animating}
             tabIndex={0}
             onTouchStart={(event) => {
               const touch = event.touches[0];

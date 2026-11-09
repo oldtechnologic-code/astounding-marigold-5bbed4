@@ -19,19 +19,30 @@ import { useCallback, useState } from "react";
  *   · `sharp` indisponible ou installé pour une autre plateforme (400) ;
  *   · cache d'images invalide après un redéploiement.
  * L'image d'origine, elle, reste servie en 200. Sans seconde tentative,
- * CHAQUE carte basculait donc définitivement sur la plaque « initiales +
- * couleur » alors que la photo était parfaitement disponible.
+ * CHAQUE carte basculait définitivement sur la plaque de repli alors que la
+ * photo était parfaitement disponible.
  *
- * COMPORTEMENT
- * ------------
- *   optimisée → en cas d'échec, UNE seule tentative sur la source d'origine
- *   de LA MÊME photo (sans optimiseur) → si elle échoue aussi, `failed`.
+ * RÈGLE ABSOLUE — AUCUNE BOUCLE
+ * ----------------------------
+ * La machine d'état est STRICTEMENT MONOTONE :
+ *
+ *     optimized ──erreur──► original ──erreur──► failed   (état terminal)
+ *
+ *   · un `onLoad` ne remet JAMAIS l'état en arrière ;
+ *   · `failed` est définitif pour une URL donnée ;
+ *   · `loaded` ne repasse jamais à `false`.
+ *
+ * L'ancienne version remettait l'état à `null` dans `onLoad` : quand la
+ * variante optimisée échouait alors que la source d'origine chargeait, le
+ * composant repartait de `optimized`, échouait, retombait sur l'original…
+ * indéfiniment — c'est exactement le clignotement observé (un aller-retour
+ * par aller-retour réseau, sur les deux carrousels à la fois).
  *
  * Aucune photo de substitution n'est jamais utilisée : on ne réessaie que
  * le chemin same-origin `/api/public/vehicles/<id>/image[/version]`.
  * Une nouvelle URL (photo remplacée → `updatedAt` change → nouvelle version)
- * repart de zéro, par l'optimiseur : une ancienne erreur ne colle donc
- * jamais à une nouvelle photo.
+ * repart de `optimized` : une ancienne erreur ne colle jamais à une photo
+ * neuve, et l'URL ne contient aucun paramètre variable.
  */
 
 /** Seul ce chemin est réessayé : jamais une autre photo, jamais un domaine tiers. */
@@ -43,6 +54,8 @@ type ErrorResult = Exclude<ImageAttempt, "optimized">;
 
 /**
  * Décide de l'étape suivante après une erreur de chargement.
+ * Monotone par construction : `failed` et `original` n'avancent que vers
+ * `failed`, jamais vers `optimized`.
  * Exporté pour être testable sans navigateur (voir scripts/test).
  */
 export function nextVehicleImageAttempt(
@@ -55,13 +68,13 @@ export function nextVehicleImageAttempt(
 }
 
 export function useVehicleImageFallback(src: string | null | undefined) {
-  const [fallback, setFallback] = useState<{
+  const [state, setState] = useState<{
     src: string;
     attempt: ErrorResult;
   } | null>(null);
 
   const attempt: ImageAttempt =
-    src && fallback?.src === src ? fallback.attempt : "optimized";
+    src && state?.src === src ? state.attempt : "optimized";
 
   const onError = useCallback(() => {
     if (!src) return;
@@ -70,22 +83,15 @@ export function useVehicleImageFallback(src: string | null | undefined) {
     // plus passer inaperçue. Jamais en production (console propre).
     if (process.env.NODE_ENV !== "production" && next === "failed") {
       console.warn(
-        `[photo véhicule] l'optimiseur ET la source d'origine ont échoué pour ${src} — repli sur la plaque discrète.`,
+        `[photo véhicule] optimiseur ET source d'origine en échec pour ${src} — repli définitif (aucun nouvel essai).`,
       );
     }
-    setFallback({ src, attempt: next });
+    setState({ src, attempt: next });
   }, [src, attempt]);
-
-  const onLoad = useCallback(() => {
-    // Retour à la normale dès qu'un chargement réussit (ex. après un
-    // redéploiement qui rétablit l'optimiseur).
-    setFallback((current) => (current?.src === src ? null : current));
-  }, [src]);
 
   return {
     useOriginal: attempt === "original",
     failed: attempt === "failed",
     onError,
-    onLoad,
   };
 }

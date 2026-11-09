@@ -133,10 +133,6 @@ export function VehicleImage({
   const { locale } = useI18n();
   const labels = specLabels(locale);
   const photoUrl = vehicle.imageUrl;
-  // `loaded` est lié à l'URL : quand l'app de gestion remplace la photo,
-  // l'URL versionnée change et l'ancienne image ne doit pas rester affichée
-  // (l'optimiseur et le navigateur cachent une adresse stable).
-  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   // Échec de l'optimiseur → UNE seconde tentative sur la source d'origine
   // de la même photo (voir use-vehicle-image-fallback). Sans cela, une seule
   // erreur d'optimiseur (quota Vercel, `sharp` absent) figeait TOUTES les
@@ -146,8 +142,11 @@ export function VehicleImage({
     useOriginal,
     failed,
     onError: handleImageError,
-    onLoad: handleImageLoad,
   } = useVehicleImageFallback(photoUrl);
+  // `loaded` est lié à l'URL : quand l'app de gestion remplace la photo,
+  // l'URL versionnée change et l'ancienne image ne doit pas rester affichée.
+  // Le fondu ne se joue qu'une fois par URL et ne repasse jamais à `false`.
+  const [loadedUrl, setLoadedUrl] = useState<string | null>(null);
   const loaded = loadedUrl === photoUrl;
 
   // GARDE-FOU (développement uniquement) : une URL vide ou d'un schéma
@@ -194,7 +193,6 @@ export function VehicleImage({
             unoptimized={photoUrl!.startsWith("data:") || useOriginal}
             onLoad={(e) => {
               setLoadedUrl(photoUrl);
-              handleImageLoad();
               onMeasure?.(e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
             }}
             onError={handleImageError}

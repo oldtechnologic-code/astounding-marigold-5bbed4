@@ -177,6 +177,27 @@
   display: block;
 }
 
+/* FONDU D'APPARITION — une animation, pas un état React.
+   Elle ne se rejoue donc jamais (un rendu ne redémarre pas une animation
+   `forwards` déjà terminée) et ne dépend pas de l'hydratation : le serveur
+   envoie la classe, l'image apparaît en fondu puis reste à l'opacité 1.
+   Le fond sombre de `.fleet-tile__media` est sous l'image : aucun trou
+   blanc, aucun saut de mise en page (ratio 4/3 réservé). */
+.fleet-tile__img {
+  animation: fleet-tile-fade 320ms ease-out both;
+}
+@keyframes fleet-tile-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* `both` + `forwards` : même si l'animation ne démarre pas, l'image finit
+   visible. Mouvement réduit : apparition immédiate, pas de fondu. */
+@media (prefers-reduced-motion: reduce) {
+  .fleet-tile__img {
+    animation: none;
+  }
+}
+
 /* Voile sombre rattaché à la zone photo (4:3) et non à toute la carte :
    débute à 75 % de la photo (= 45 % de la carte, capot et calandre intacts)
    et rejoint `--surface-graphite` en bas de la zone photo sans coupure. */
