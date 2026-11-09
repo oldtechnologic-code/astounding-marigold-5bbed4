@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import type { Locale } from "@/lib/messages";
@@ -10,6 +9,7 @@ import {
   chauffeurCopy,
 } from "@/data/chauffeur";
 import { WhatsAppGlyph } from "./whatsapp-glyph";
+import { ChauffeurPhoto } from "./chauffeur-photo";
 import { ChauffeurReveal } from "./chauffeur-reveal";
 import "./chauffeur.css";
 import "./chauffeur-section.css";
@@ -80,22 +80,20 @@ export function ChauffeurSection({
             couvrir toute la colonne en `cover` sur desktop. */}
         <div className="ch-panel__media">
           {hasPhoto ? (
-            <Image
-              className="ch-panel__img"
+            /* Visuel validé de la section. `ChauffeurPhoto` isole l'échec de
+               chargement : fond sombre uni plutôt qu'une icône cassée et un
+               texte alternatif affiché en grand. */
+            <ChauffeurPhoto
               src={CHAUFFEUR_MEDIA.homeBanner}
               alt={copy.home.photoAlt}
-              fill
               sizes="(min-width: 1024px) 45vw, 100vw"
-              quality={82}
             />
           ) : (
             /* Repli : meilleure photo de flotte existante, sans image
                distante. TODO(owner) : déposer le visuel définitif. */
-            <Image
-              className="ch-panel__img"
+            <ChauffeurPhoto
               src={CHAUFFEUR_MEDIA.fallback}
               alt={copy.page.altFallback}
-              fill
               sizes="(min-width: 1024px) 45vw, 100vw"
             />
           )}

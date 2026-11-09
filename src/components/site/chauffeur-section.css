@@ -109,6 +109,31 @@
   }
 }
 
+/* Repli silencieux : si la photo ne peut pas être chargée (fichier absent,
+   optimiseur indisponible, image illisible), on affiche un fond sombre uni
+   à la place — jamais d'icône cassée, jamais de texte alternatif en grand.
+   La boîte garde EXACTEMENT la même hauteur (elle est portée par
+   `.ch-panel__media`), donc aucun décalage de mise en page. */
+.ch-home .ch-panel__fallback {
+  position: absolute;
+  inset: 0;
+  display: block;
+  background-color: hsl(var(--ink-soft));
+  background-image:
+    radial-gradient(120% 90% at 70% 20%, hsl(var(--ink-warm-2) / 0.55), transparent 70%),
+    linear-gradient(160deg, hsl(var(--ink-soft)), hsl(var(--ink-deep)));
+}
+
+/* Garde-fou : si un rendu dégradé laissait apparaître l'`alt` comme texte
+   (navigateur sans feuille, image remplacée), il ne prendrait ni la taille
+   ni la couleur du corps de texte — la composition validée reste intacte.
+   L'attribut `alt` lui-même est conservé pour les lecteurs d'écran et le
+   référencement. */
+.ch-home .ch-panel__media img {
+  font-size: 0;
+  color: transparent;
+}
+
 /* Voile uniforme léger + dégradé de raccord vers le noir de la
    section. Le fondu se termine exactement sur --chs-bg : aucune
    couture visible à la jonction avec le contenu. */
