@@ -2,13 +2,22 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import {
-  Amiri,
-  Fraunces,
-  Manrope,
-  Readex_Pro,
-  Unbounded,
-} from "next/font/google";
+// ============================================================
+// POLICES — AUTO-HÉBERGÉES (aucune requête vers Google au build ni au runtime).
+// · Inter Variable      → texte, navigation, formulaires, prix, boutons
+// · Manrope Variable    → titres (remplace la famille condensée jamais chargée)
+// · Tajawal             → arabe (texte + titres)
+// Les variables CSS sont posées dans `impact-skin/tokens.css`
+// (`--font-sans`, `--font-heading`, `--font-arabic`).
+// ============================================================
+import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/manrope";
+import "@fontsource/tajawal/arabic-400.css";
+import "@fontsource/tajawal/arabic-500.css";
+import "@fontsource/tajawal/arabic-700.css";
+import "@fontsource/tajawal/latin-400.css";
+import "@fontsource/tajawal/latin-500.css";
+import "@fontsource/tajawal/latin-700.css";
 import "../globals.css";
 import "../refonte.css";
 import "../premium.css";
@@ -72,93 +81,6 @@ import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/sta
 import { dictionaries, type Locale } from "@/lib/messages";
 import { LOCALES, isLocale } from "@/lib/i18n-routing";
 import { languageAlternates, OG_LOCALES } from "@/lib/seo";
-
-// ============================================================
-// TYPOGRAPHIE DU HERO — auto-hébergée via next/font/google (aucune autre police chargée).
-// Variante par défaut : "editorial" (Fraunces + Manrope en latin, Amiri + Readex Pro en arabe).
-// Variante de secours : passer `HERO_FONT_VARIANT` à "modern" (Unbounded + Readex Pro).
-// ============================================================
-type HeroFontVariant = "editorial" | "modern";
-const HERO_FONT_VARIANT: HeroFontVariant = "editorial";
-
-const fraunces = Fraunces({
-  weight: "variable",
-  axes: ["opsz"],
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-  fallback: ["Georgia", "Cambria", "Times New Roman", "Times", "serif"],
-  variable: "--font-fraunces",
-});
-
-const manrope = Manrope({
-  weight: "variable",
-  subsets: ["latin"],
-  display: "swap",
-  fallback: [
-    "ui-sans-serif",
-    "system-ui",
-    "-apple-system",
-    "Segoe UI",
-    "Roboto",
-    "Helvetica Neue",
-    "Arial",
-    "sans-serif",
-  ],
-  variable: "--font-manrope",
-});
-
-const amiri = Amiri({
-  weight: ["400", "700"],
-  style: ["normal"],
-  subsets: ["arabic"],
-  preload: false,
-  display: "swap",
-  fallback: [
-    "Geeza Pro",
-    "Traditional Arabic",
-    "Simplified Arabic",
-    "Times New Roman",
-    "serif",
-  ],
-  variable: "--font-amiri",
-});
-
-const readexPro = Readex_Pro({
-  weight: "variable",
-  subsets: ["arabic"],
-  preload: false,
-  display: "swap",
-  fallback: ["Geeza Pro", "Segoe UI", "Tahoma", "Arial", "sans-serif"],
-  variable: "--font-readex-pro",
-});
-
-// Variante de secours (« modern » : Unbounded + Readex Pro latin/arabe),
-// preload: false pour n'émettre aucun préchargement tant que "editorial" est actif.
-const unbounded = Unbounded({
-  weight: "variable",
-  subsets: ["latin"],
-  preload: false,
-  display: "swap",
-  fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial", "sans-serif"],
-  variable: "--font-unbounded",
-});
-
-const readexProModern = Readex_Pro({
-  weight: "variable",
-  subsets: ["latin", "arabic"],
-  preload: false,
-  display: "swap",
-  fallback: [
-    "ui-sans-serif",
-    "system-ui",
-    "Geeza Pro",
-    "Segoe UI",
-    "Tahoma",
-    "sans-serif",
-  ],
-  variable: "--font-readex-modern",
-});
 
 const siteName = OFFICIAL_BRAND_NAME;
 const siteUrl = SITE_URL;
@@ -252,17 +174,10 @@ export default async function RootLayout({ children, params }: { children: React
   if (!isLocale(lang)) notFound();
   const locale = layoutLocale(lang);
   const agency = await getAgencyForLayout();
-  const fontVariables =
-    HERO_FONT_VARIANT === "modern"
-      ? `${unbounded.variable} ${readexProModern.variable} ${amiri.variable} ${readexPro.variable}`
-      : `${fraunces.variable} ${manrope.variable} ${amiri.variable} ${readexPro.variable}`;
-
   return (
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={fontVariables}
-      data-hero-font={HERO_FONT_VARIANT}
       data-warm={DEFAULT_WARM_VARIANT}
       suppressHydrationWarning
     >
