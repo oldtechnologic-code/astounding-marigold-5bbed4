@@ -92,32 +92,19 @@ section.showroom[data-surface="warm"] {
   backface-visibility: hidden;
   pointer-events: none;
   user-select: none;
-  will-change: transform;
+  /* `will-change: transform` en permanence créait une couche PROMUE par
+     panneau (N couches, N arêtes redessinées). On ne le déclare que le
+     temps de la transition, via `data-animating`. */
+  will-change: auto;
   background: hsl(var(--surface-graphite));
-  box-shadow: 0 18px 40px -18px hsl(var(--neutral-0) / 0.38);
+  /* `box-shadow` sur un élément en rotation 3D est rééchantillonné à chaque
+     image et laisse des arêtes claires sur les panneaux voisins : l'ombre
+     reste, mais détachée du panneau (reportée sur `.showroom__shadow`, sous
+     la roue) — plus aucun trait parasite entre les cartes. */
+  box-shadow: none;
   transition:
     transform 900ms var(--sr-ease),
     opacity 500ms ease;
-}
-/* Fond flou sans filtre CSS blur : miniature ~32 px étirée en cover,
-   assombrie par opacité sur fond noir (équivalent à brightness(0.6)). */
-.showroom__backdrop {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background-color: hsl(var(--neutral-0));
-}
-.showroom__backdrop-img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.6;
-  transform: scale(1.25);
-  transform-origin: center;
-  display: block;
 }
 .showroom__media {
   position: absolute;
@@ -128,9 +115,6 @@ section.showroom[data-surface="warm"] {
   justify-content: center;
   overflow: hidden;
   background: hsl(var(--surface-graphite));
-}
-.showroom__media--landscape {
-  background: transparent;
 }
 .showroom__photo-box {
   position: relative;
@@ -143,11 +127,18 @@ section.showroom[data-surface="warm"] {
   object-fit: cover;
   object-position: center;
   display: block;
+  /* FONDU D'APPARITION — une animation, jamais rejouée par un rendu.
+     Le panneau est en `cover` : la photo remplit la carte, aucune bande. */
+  animation: showroom-img-fade 320ms ease-out both;
 }
-.showroom__media.showroom__media--landscape img,
-.showroom__img.showroom__img--contain {
-  object-fit: contain;
-  object-position: center;
+@keyframes showroom-img-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showroom__img {
+    animation: none;
+  }
 }
 /* Voile de zone (arrière / reflet). */
 .showroom__veil {
@@ -157,6 +148,12 @@ section.showroom[data-surface="warm"] {
   background: hsl(var(--neutral-4));
   opacity: var(--sr-veil, 0);
   transition: opacity 600ms ease;
+}
+
+/* Pendant la rotation uniquement : couche dédiée (pas de repaint de
+   l'ombre, pas de liseré aux arêtes). Retirée dès la fin de la transition. */
+.showroom__stage[data-animating="true"] .showroom__panel {
+  will-change: transform, opacity;
 }
 
 /* Premier rendu : aucune transition. */

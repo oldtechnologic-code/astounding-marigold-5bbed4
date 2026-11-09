@@ -31,7 +31,31 @@ assert.equal(nextVehicleImageAttempt(FOREIGN_URL, "optimized"), "failed");
 assert.equal(nextVehicleImageAttempt(LOCAL_URL, "optimized"), "failed");
 assert.equal(nextVehicleImageAttempt("", "optimized"), "failed");
 
-// 4) Une URL de traversée ne peut pas élargir la portée.
+// 4) MONOTONIE — le point qui causait le clignotement : aucune étape ne
+//    revient vers `optimized`, donc un `onLoad` ne peut plus relancer la
+//    boucle optimized → original → optimized (un aller-retour par requête
+//    réseau, en continu, sur les deux carrousels).
+assert.equal(nextVehicleImageAttempt(OK_URL, "original"), "failed");
+assert.equal(nextVehicleImageAttempt(OK_URL, "failed"), "failed");
+{
+  // Simulation de l'état du hook sur 6 erreurs : il doit se stabiliser.
+  let attempt: "optimized" | "original" | "failed" = "optimized";
+  const trail: string[] = [];
+  for (let i = 0; i < 6; i++) {
+    attempt = nextVehicleImageAttempt(OK_URL, attempt);
+    trail.push(attempt);
+  }
+  assert.deepEqual(trail, [
+    "original",
+    "failed",
+    "failed",
+    "failed",
+    "failed",
+    "failed",
+  ]);
+}
+
+// 5) Une URL de traversée ne peut pas élargir la portée.
 assert.equal(
   nextVehicleImageAttempt("/api/public/vehicles/../../image/x", "optimized"),
   "failed",
@@ -41,4 +65,4 @@ assert.equal(
   "original",
 );
 
-console.log("vehicle-image-fallback : 9/9 assertions OK");
+console.log("vehicle-image-fallback : 10/10 assertions OK (dont monotonie = anti-clignotement)");

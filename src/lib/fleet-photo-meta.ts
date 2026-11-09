@@ -81,17 +81,13 @@ export function buildFleetTileSizes(_isLandscape: boolean, imageWidth: number | 
  * `sizes` adapté au panneau 4:5 du Showroom (`min(78vw, 340px)`),
  * plafonné à `imageWidth` lorsque la source est plus petite (aucun upscaling).
  */
-export function buildShowroomPanelSizes(isLandscape: boolean, imageWidth: number | null): string {
-  if (isLandscape) {
-    if (imageWidth !== null && imageWidth > 0 && imageWidth < 340) {
-      const bp = Math.max(1, Math.round(imageWidth / 0.78));
-      return `(max-width: ${bp}px) 78vw, ${imageWidth}px`;
-    }
-    return "(max-width: 436px) 78vw, 340px";
-  }
-  if (imageWidth !== null && imageWidth > 0 && imageWidth < 488) {
-    const bp = Math.max(1, Math.round(imageWidth / 1.12));
-    return `(max-width: ${bp}px) 112vw, ${imageWidth}px`;
-  }
+export function buildShowroomPanelSizes(_isLandscape: boolean, _imageWidth: number | null): string {
+  /* Le panneau 3D est TOUJOURS rempli en `cover` sur toute sa boîte
+     (`--sr-panel-w`, au plus 488 px). Les anciennes variantes plafonnaient
+     `sizes` à la largeur NATURELLE de la source : dès que la mesure tombait,
+     le navigateur se croyait autorisé à demander une variante plus petite,
+     puis l'image changeait de taille au chargement. `sizes` décrit
+     maintenant la boîte réellement rendue, sans plafond : une seule variante
+     est demandée, et le cadrage ne bouge plus. */
   return "(max-width: 436px) 112vw, 488px";
 }
