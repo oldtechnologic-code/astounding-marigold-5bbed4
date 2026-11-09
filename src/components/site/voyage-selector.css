@@ -125,7 +125,7 @@ section.voyage-section,
 }
 
 .voyage-promise {
-  margin: 18px 0 0;
+  margin: 16px 0 0;
   max-inline-size: 52ch;
   font-size: 0.9375rem;
   font-weight: 400;
@@ -135,14 +135,14 @@ section.voyage-section,
 }
 
 @media (min-width: 768px) {
-  .voyage-promise { font-size: 1rem; margin-block-start: 20px; }
+  .voyage-promise { font-size: 1rem; margin-block-start: 24px; }
 }
 
 /* ============================================================
    2. SÉLECTEUR — socle commun
    ============================================================ */
 .vy {
-  margin-block-start: 36px;
+  margin-block-start: 32px;
   min-inline-size: 0;
 }
 @media (min-width: 1024px) {
@@ -170,15 +170,18 @@ section.voyage-section,
 }
 
 .vy-card {
-  /* 390 px : carte de 328 px, la suivante dépasse de ~30 px. */
-  flex: 0 0 min(84%, 400px);
+  /* Les pourcentages de `flex-basis` se résolvent sur la BOÎTE DE CONTENU
+     du scroller (largeur moins ses deux retraits) : 94 % y donnent une
+     carte de ~329 px à 390 px de viewport, soit ~30 px de la suivante
+     qui dépasse. */
+  flex: 0 0 min(94%, 400px);
   scroll-snap-align: start;
   min-inline-size: 0;
 }
 
 @media (min-width: 768px) {
   .vy-cards { gap: 16px; }
-  .vy-card { flex-basis: min(70%, 560px); }
+  .vy-card { flex-basis: min(76%, 560px); }
 }
 
 .vy-card__link {
@@ -270,11 +273,11 @@ section.voyage-section,
 
 .vy-card__body {
   position: absolute;
-  inset-inline: 18px;
+  inset-inline: 20px;
   inset-block-end: 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
   min-inline-size: 0;
 }
 
@@ -300,7 +303,7 @@ section.voyage-section,
   justify-content: space-between;
   gap: 12px;
   margin-block-start: 8px;
-  padding-block-start: 10px;
+  padding-block-start: 8px;
   border-block-start: 1px solid hsl(var(--neutral-100) / 0.22);
   min-inline-size: 0;
 }
@@ -339,7 +342,7 @@ section.voyage-section,
 .vy-progress {
   display: flex;
   gap: 6px;
-  margin-block-start: 14px;
+  margin-block-start: 16px;
 }
 .vy-progress__seg {
   flex: 1 1 0;
@@ -516,12 +519,12 @@ section.voyage-section,
 
 .vy-stage__info {
   position: absolute;
-  inset-inline: 28px;
+  inset-inline: 24px;
   inset-block-end: 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 8px;
   color: hsl(var(--neutral-100));
 }
 
@@ -559,8 +562,8 @@ section.voyage-section,
   align-items: center;
   gap: 10px;
   margin-block-start: 12px;
-  min-block-size: 46px;
-  padding-inline: 22px;
+  min-block-size: 48px;
+  padding-inline: 24px;
   border-radius: 999px;
   background-color: hsl(var(--neutral-100));
   color: var(--vy-ink);
@@ -588,10 +591,10 @@ section.voyage-section,
 .voyage-action {
   display: flex;
   justify-content: center;
-  margin-block-start: 28px;
+  margin-block-start: 32px;
 }
 @media (min-width: 1024px) {
-  .voyage-action { margin-block-start: 52px; }
+  .voyage-action { margin-block-start: 48px; }
 }
 
 .voyage-cta {
@@ -625,7 +628,7 @@ section.voyage-section,
 
 .voyage-brands {
   margin-block-start: 40px;
-  padding-block-start: 22px;
+  padding-block-start: 24px;
   border-block-start: 1px solid var(--vy-hairline);
 }
 @media (min-width: 1024px) {

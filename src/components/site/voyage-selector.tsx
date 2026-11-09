@@ -53,7 +53,7 @@ export interface VoyageSelectorItem {
    grande image desktop — un seul téléchargement par véhicule, y compris
    au redimensionnement. */
 const PICTURE_SIZES =
-  "(min-width: 1280px) 620px, (min-width: 1024px) 48vw, (min-width: 768px) 70vw, 84vw";
+  "(min-width: 1280px) 640px, (min-width: 1024px) 52vw, (min-width: 768px) 70vw, 84vw";
 
 function vehicleForImage(vehicle: AdvisorRecommendedVehicle) {
   return {
@@ -202,7 +202,9 @@ export function VoyageSelector({
               </div>
 
               <div className="vy-card__top">
-                <span className="vy-card__num">{number}</span>
+                <span className="vy-card__num" aria-hidden="true">
+                  {number}
+                </span>
                 {car ? (
                   <span className="vy-card__go" aria-hidden="true">
                     <ArrowRight strokeWidth={1.7} />
