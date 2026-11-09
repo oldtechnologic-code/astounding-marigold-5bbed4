@@ -283,7 +283,6 @@ export function MobileBookingBar({
     >
       <span className="mbp__wa-ico">
         <WhatsAppGlyph className="mbp__wa-glyph" />
-        <i className="mbp__dot" aria-hidden="true" />
       </span>
       <span className="mbp__seg-label">{t.common.whatsappLabel}</span>
     </a>

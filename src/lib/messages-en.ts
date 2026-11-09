@@ -468,30 +468,36 @@ export const en: Dictionary = {
     viewAllFleet: "View the whole fleet",
     seeVehicle: "View this vehicle",
     brandsShortNote: "Brands listed for reference only",
+    promise:
+      "Airport delivery, no credit card required — from 300 MAD per day, in Rabat-Salé and Casablanca.",
     advisorRows: [
       {
         id: "arrival",
         title: "I'm arriving in Rabat",
         carType: "Comfortable sedan with generous boot",
         criteria: ["Airport", "2–4 ppl", "Comfort"],
+        benefit: "Keys at the airport.",
       },
       {
         id: "discover",
         title: "I'm exploring Rabat",
         carType: "Nimble city car for easy parking",
         criteria: ["City", "1–2 ppl", "Budget"],
+        benefit: "Easy to park.",
       },
       {
         id: "escapade",
         title: "I'm going on a getaway",
         carType: "Versatile compact for coastal drives",
         criteria: ["Coast", "3–4 ppl", "Flexible"],
+        benefit: "Made for the coast.",
       },
       {
         id: "roadtrip",
         title: "I'm going on a road trip",
         carType: "Spacious touring SUV for long distances",
         criteria: ["Highway", "4–5 ppl", "Space"],
+        benefit: "Room for the road.",
       },
     ],
   },

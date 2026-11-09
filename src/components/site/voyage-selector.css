@@ -1,0 +1,836 @@
+/* ============================================================
+   SÉLECTEUR DE VOYAGE — « Une voiture. Une destination. »
+   ------------------------------------------------------------
+   Section d'accueil placée entre « Des atouts qui font la
+   différence » et les avis clients. Surface CHAUDE (le jeton
+   `--surface-warm` du site : gris neutre par défaut, crème avec
+   `data-warm="cream"`), texte encre, un seul accent : le rouge de
+   marque (`--brand-text-on-light`, AA sur fond clair).
+
+   Tout est logique (inline / block) : la version arabe hérite des
+   mêmes règles et se contente de miroiter les flèches et les
+   filets. Aucun `!important`, aucune couleur littérale : les
+   seules valeurs en dur sont des géométries (rayons, tailles).
+
+   REPÈRES
+     · mobile : 4 cartes photo 16:11 en scroll-snap, la suivante
+       dépasse de ~30 px, indicateur de progression de 2 px ;
+     · ≥ 1024 px : liste éditoriale de 4 scénarios + grande image
+       4:3 du scénario actif (fondu enchaîné) ;
+     · rythme vertical : 72 px mobile / 96 px tablette / 128 px
+       desktop ; conteneur 1240 px.
+   ============================================================ */
+
+/* `section.voyage-section` : la surface chaude du site est peinte par un
+   sélecteur d'attribut (`[data-surface="warm"]`) chargé après ce fichier ;
+   cette spécificité garde la nôtre gagnante, où que le bundle place la
+   feuille. */
+section.voyage-section,
+.voyage-section {
+  --vy-ink: var(--color-ink);
+  --vy-muted: var(--text-muted-on-light);
+  --vy-red: var(--brand-text-on-light);
+  --vy-hairline: hsl(var(--scrim-ink) / 0.1);
+  --vy-radius: 24px;
+  --vy-shadow:
+    0 1px 2px hsl(var(--scrim-ink) / 0.04),
+    0 26px 48px -30px hsl(var(--scrim-ink) / 0.4);
+  --vy-gutter: 20px;
+
+  position: relative;
+  background-color: hsl(var(--surface-warm));
+  /* Fondu très doux en haut de section : la surface chaude s'ouvre
+     sans arête sur la section précédente (aucun dégradé de couleur,
+     seulement 3,5 % d'encre sur 180 px). */
+  background-image: linear-gradient(
+    to bottom,
+    hsl(var(--scrim-ink) / 0.035),
+    transparent 180px
+  );
+  padding-block: 72px;
+  color: var(--vy-ink);
+  font-family: var(--font-sans);
+}
+
+@media (min-width: 768px) {
+  .voyage-section { --vy-gutter: 32px; padding-block: 96px; }
+}
+@media (min-width: 1024px) {
+  .voyage-section { --vy-gutter: 40px; padding-block: 128px; }
+}
+
+.voyage-shell {
+  max-inline-size: 1240px;
+  margin-inline: auto;
+  padding-inline: var(--vy-gutter);
+}
+
+/* ---------- Apparition au défilement (≤ 12 px, opacité seule) ---------- */
+.voyage-reveal {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 520ms var(--premium-ease, cubic-bezier(0.22, 0.61, 0.36, 1)),
+    transform 520ms var(--premium-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+  transition-delay: var(--vy-delay, 0ms);
+}
+.voyage-section[data-pending="true"] .voyage-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+/* ============================================================
+   1. EN-TÊTE ÉDITORIAL
+   ============================================================ */
+.voyage-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+
+.voyage-eyebrow {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vy-red);
+}
+
+.voyage-title {
+  margin: 16px 0 0;
+  font-family: var(--font-hero);
+  font-weight: var(--skin-weight-heading, 800);
+  font-size: clamp(2rem, 1.25rem + 3.2vw, 3.25rem);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  color: var(--vy-ink);
+  text-wrap: balance;
+}
+
+.voyage-title__line {
+  display: block;
+}
+
+/* Un seul mot en rouge, en italique — le même geste que le titre du
+   hero. Manrope n'a pas de fichier italique : l'oblique est synthétique
+   (et désactivé en arabe, où il n'a pas de sens). */
+.voyage-title__accent {
+  font-style: italic;
+  font-weight: inherit;
+  color: var(--vy-red);
+}
+
+.voyage-promise {
+  margin: 16px 0 0;
+  max-inline-size: 52ch;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--vy-muted);
+  text-wrap: pretty;
+}
+
+@media (min-width: 768px) {
+  .voyage-promise { font-size: 1rem; margin-block-start: 24px; }
+}
+
+/* ============================================================
+   2. SÉLECTEUR — socle commun
+   ============================================================ */
+.vy {
+  margin-block-start: 32px;
+  min-inline-size: 0;
+}
+@media (min-width: 1024px) {
+  .vy { margin-block-start: 56px; }
+}
+
+/* ============================================================
+   3. TÉLÉPHONE / TABLETTE — CARROUSEL DE CARTES PHOTO
+   ============================================================ */
+.vy-cards {
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(var(--vy-gutter) * -1);
+  padding: 2px var(--vy-gutter) 6px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--vy-gutter);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.vy-cards::-webkit-scrollbar {
+  display: none;
+}
+
+.vy-card {
+  /* Les pourcentages de `flex-basis` se résolvent sur la BOÎTE DE CONTENU
+     du scroller (largeur moins ses deux retraits) : 94 % y donnent une
+     carte de ~329 px à 390 px de viewport, soit ~30 px de la suivante
+     qui dépasse. */
+  flex: 0 0 min(94%, 400px);
+  scroll-snap-align: start;
+  min-inline-size: 0;
+}
+
+@media (min-width: 768px) {
+  .vy-cards { gap: 16px; }
+  .vy-card { flex-basis: min(76%, 560px); }
+}
+
+.vy-card__link {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 11;
+  border-radius: var(--vy-radius);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-graphite);
+  color: hsl(var(--neutral-100));
+  text-decoration: none;
+  box-shadow: var(--vy-shadow);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vy-card__media {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vy-card__media > div {
+    transition: transform 220ms ease;
+  }
+  .vy-card__link:hover .vy-card__media > div {
+    transform: scale(1.02);
+  }
+}
+
+.vy-card__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to bottom, hsl(var(--scrim-ink) / 0.42), transparent 26%),
+    linear-gradient(
+      to top,
+      hsl(var(--scrim-ink) / 0.94),
+      hsl(var(--scrim-ink) / 0.5) 44%,
+      transparent 82%
+    );
+}
+
+.vy-card__top {
+  position: absolute;
+  inset-block-start: 16px;
+  inset-inline: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.vy-card__num {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: hsl(var(--neutral-100) / 0.92);
+  font-variant-numeric: tabular-nums;
+}
+
+.vy-card__go {
+  display: grid;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  border-radius: 999px;
+  border: 1px solid hsl(var(--neutral-100) / 0.28);
+  background: hsl(var(--neutral-100) / 0.12);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: hsl(var(--neutral-100));
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.vy-card__go svg {
+  inline-size: 18px;
+  block-size: 18px;
+}
+.vy-card__link:hover .vy-card__go,
+.vy-card__link:focus-visible .vy-card__go {
+  background: hsl(var(--neutral-100) / 0.22);
+  border-color: hsl(var(--neutral-100) / 0.4);
+}
+
+.vy-card__body {
+  position: absolute;
+  inset-inline: 20px;
+  inset-block-end: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-inline-size: 0;
+}
+
+.vy-card__title {
+  font-family: var(--font-hero);
+  font-weight: 600;
+  font-size: 1.3125rem;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: hsl(var(--neutral-100));
+}
+
+.vy-card__benefit {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.35;
+  color: hsl(var(--neutral-100) / 0.84);
+}
+
+.vy-card__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-start: 8px;
+  padding-block-start: 8px;
+  border-block-start: 1px solid hsl(var(--neutral-100) / 0.22);
+  min-inline-size: 0;
+}
+
+.vy-card__car {
+  min-inline-size: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: hsl(var(--neutral-100));
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vy-card__price {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: hsl(var(--neutral-100) / 0.86);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Cas sans véhicule recommandé : la carte reste un aplat lisible. */
+.vy-card__link--empty {
+  background-color: var(--color-charcoal);
+}
+.vy-card__link--empty .vy-card__scrim {
+  background-image: none;
+  background-color: hsl(var(--scrim-ink) / 0.2);
+}
+
+/* ---------- Indicateur de progression (2 px) ---------- */
+.vy-progress {
+  display: flex;
+  gap: 6px;
+  margin-block-start: 16px;
+}
+.vy-progress__seg {
+  flex: 1 1 0;
+  block-size: 2px;
+  border-radius: 999px;
+  background: hsl(var(--scrim-ink) / 0.16);
+  transition: background-color 200ms ease;
+}
+.vy-progress__seg.is-active {
+  background: var(--vy-red);
+}
+
+/* ============================================================
+   4. DESKTOP — LISTE ÉDITORIALE + GRANDE IMAGE
+   ============================================================ */
+.vy-editorial {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .vy-cards,
+  .vy-progress {
+    display: none;
+  }
+
+  .vy-editorial {
+    display: grid;
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    gap: clamp(36px, 4.5vw, 72px);
+    align-items: center;
+  }
+}
+
+.vy-list {
+  display: flex;
+  flex-direction: column;
+  border-block-start: 1px solid var(--vy-hairline);
+}
+
+.vy-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  inline-size: 100%;
+  margin: 0;
+  padding: 20px 0;
+  border: 0;
+  border-block-end: 1px solid var(--vy-hairline);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Filet rouge de 2 px sous le scénario actif : le seul accent de la
+   colonne de gauche. */
+.vy-item::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline-start: 0;
+  inline-size: 100%;
+  block-size: 2px;
+  background: var(--vy-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms var(--premium-ease, cubic-bezier(0.22, 0.61, 0.36, 1));
+}
+.vy-item.is-active::after {
+  transform: scaleX(1);
+}
+[dir="rtl"] .vy-item::after {
+  transform-origin: right center;
+}
+
+.vy-item__num {
+  flex: none;
+  padding-block-start: 5px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--vy-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color 200ms ease;
+}
+.vy-item.is-active .vy-item__num {
+  color: var(--vy-red);
+}
+
+.vy-item__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.vy-item__title {
+  font-family: var(--font-hero);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--vy-ink);
+}
+
+.vy-item__benefit {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--vy-muted);
+}
+
+.vy-item__arrow {
+  flex: none;
+  align-self: center;
+  margin-inline-start: auto;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--vy-ink);
+  opacity: 0;
+  transform: translateX(-6px);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+.vy-item.is-active .vy-item__arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+[dir="rtl"] .vy-item__arrow {
+  transform: translateX(6px) scaleX(-1);
+}
+[dir="rtl"] .vy-item.is-active .vy-item__arrow {
+  transform: translateX(0) scaleX(-1);
+}
+
+/* ---------- Grande image du scénario actif (4:3) ---------- */
+.vy-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--vy-radius);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: var(--color-graphite);
+  box-shadow: var(--vy-shadow);
+}
+
+.vy-stage__slide {
+  position: absolute;
+  inset: 0;
+  display: block;
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.vy-stage__slide.is-active {
+  opacity: 1;
+}
+
+.vy-stage__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(
+    to top,
+    hsl(var(--scrim-ink) / 0.92),
+    hsl(var(--scrim-ink) / 0.45) 44%,
+    transparent 74%
+  );
+}
+
+.vy-stage__info {
+  position: absolute;
+  inset-inline: 24px;
+  inset-block-end: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: hsl(var(--neutral-100));
+}
+
+.vy-stage__scenario {
+  margin: 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.72);
+}
+
+.vy-stage__car {
+  margin: 0;
+  font-family: var(--font-hero);
+  font-size: clamp(1.5rem, 1rem + 1.2vw, 2rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: hsl(var(--neutral-100));
+}
+
+.vy-stage__price {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: hsl(var(--neutral-100) / 0.84);
+  font-variant-numeric: tabular-nums;
+}
+
+.vy-stage__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-block-start: 12px;
+  min-block-size: 48px;
+  padding-inline: 24px;
+  border-radius: 999px;
+  background-color: hsl(var(--neutral-100));
+  color: var(--vy-ink);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.vy-stage__cta:hover {
+  background-color: hsl(var(--neutral-100));
+  color: var(--brand-text-on-light);
+}
+.vy-stage__cta-arrow {
+  flex: none;
+  inline-size: 16px;
+  block-size: 16px;
+}
+
+/* ============================================================
+   5. ACTION DE SECTION + BANDEAU DES MARQUES
+   ============================================================ */
+.voyage-action {
+  display: flex;
+  justify-content: center;
+  margin-block-start: 32px;
+}
+@media (min-width: 1024px) {
+  .voyage-action { margin-block-start: 48px; }
+}
+
+.voyage-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 100%;
+  max-inline-size: 460px;
+  min-block-size: 52px;
+  padding-inline: 28px;
+  border-radius: 999px;
+  background-color: var(--color-ink);
+  color: hsl(var(--neutral-100));
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 200ms ease;
+}
+.voyage-cta:hover {
+  background-color: var(--color-ink-hover);
+}
+@media (min-width: 1024px) {
+  .voyage-cta {
+    inline-size: auto;
+    max-inline-size: none;
+    padding-inline: 34px;
+  }
+}
+
+.voyage-brands {
+  margin-block-start: 40px;
+  padding-block-start: 24px;
+  border-block-start: 1px solid var(--vy-hairline);
+}
+@media (min-width: 1024px) {
+  .voyage-brands { margin-block-start: 64px; }
+}
+
+.voyage-brands__viewport {
+  overflow: hidden;
+}
+
+/* Marquee très lent : 72 s pour un cycle complet, pause au survol,
+   arrêt total (et disposition centrée sur deux lignes) sous
+   `prefers-reduced-motion`. `direction: ltr` : les marques sont des
+   noms latins, le défilement doit rester identique dans les trois
+   langues. */
+.voyage-brands__track {
+  display: flex;
+  inline-size: max-content;
+  direction: ltr;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .voyage-brands__track {
+    animation: voyage-brands-marquee 72s linear infinite;
+  }
+  .voyage-brands:hover .voyage-brands__track,
+  .voyage-brands:focus-within .voyage-brands__track {
+    animation-play-state: paused;
+  }
+  .voyage-brands__viewport {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+}
+
+@keyframes voyage-brands-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.voyage-brands__row {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.voyage-brands__item {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Marques unifiées : un seul ton (l'encre du site à 55 %), une seule
+   hauteur optique (18 px), des filets verticaux à la place des points. */
+.voyage-brands__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline: 18px;
+  color: hsl(var(--scrim-ink) / 0.62);
+  white-space: nowrap;
+}
+
+.voyage-brands__logo {
+  flex: none;
+  inline-size: 18px;
+  block-size: 18px;
+}
+
+.voyage-brands__name {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+[dir="rtl"] .voyage-brands__name {
+  font-family: var(--font-arabic);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8125rem;
+}
+
+.voyage-brands__sep {
+  flex: none;
+  inline-size: 1px;
+  block-size: 14px;
+  background: hsl(var(--scrim-ink) / 0.16);
+}
+
+.voyage-brands__note {
+  margin: 14px 0 0;
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  color: hsl(var(--scrim-ink) / 0.62);
+}
+
+/* ============================================================
+   6. FOCUS VISIBLE
+   ============================================================ */
+.voyage-section :where(a, button):focus-visible {
+  outline: 2px solid var(--vy-ink);
+  outline-offset: 3px;
+}
+.vy-card__link:focus-visible {
+  outline: 2px solid hsl(var(--neutral-100));
+  outline-offset: 3px;
+}
+.vy-stage__cta:focus-visible {
+  outline-color: hsl(var(--neutral-100));
+}
+.voyage-cta:focus-visible {
+  outline-color: var(--vy-red);
+}
+
+/* ============================================================
+   7. ARABE — familles, interlignes, flèches
+   ============================================================ */
+[dir="rtl"] .voyage-eyebrow {
+  font-family: var(--font-arabic);
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[dir="rtl"] .voyage-title {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: 0;
+}
+[dir="rtl"] .voyage-title__accent {
+  font-style: normal;
+}
+[dir="rtl"] .vy-card__title,
+[dir="rtl"] .vy-item__title,
+[dir="rtl"] .vy-stage__car {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+[dir="rtl"] .vy-stage__scenario {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.75rem;
+}
+[dir="rtl"] .vy-card__go svg,
+[dir="rtl"] .vy-stage__cta-arrow {
+  transform: scaleX(-1);
+}
+
+/* ============================================================
+   8. MOUVEMENT RÉDUIT
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .voyage-reveal,
+  .voyage-section[data-pending="true"] .voyage-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vy-stage__slide,
+  .vy-progress__seg,
+  .vy-item::after,
+  .vy-item__arrow,
+  .vy-card__go {
+    transition: none;
+  }
+  .voyage-brands__track {
+    animation: none;
+    direction: inherit;
+    flex-wrap: wrap;
+    inline-size: 100%;
+    justify-content: center;
+    row-gap: 12px;
+  }
+  .voyage-brands__row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .voyage-brands__row:nth-child(2) {
+    display: none;
+  }
+  .voyage-brands__sep--last {
+    display: none;
+  }
+}

@@ -452,11 +452,16 @@ export interface Dictionary {
     viewAllFleet: string;
     seeVehicle: string;
     brandsShortNote: string;
+    /** Promesse concrète affichée sous le titre d'appel (faits déjà publiés
+     *  sur le site : livraison aéroport, sans carte de crédit, dès 300 MAD). */
+    promise: string;
     advisorRows: {
       id: "arrival" | "discover" | "escapade" | "roadtrip";
       title: string;
       carType: string;
       criteria: [string, string, string];
+      /** Bénéfice d'une ligne, affiché sur la carte du scénario. */
+      benefit: string;
     }[];
   };
   /** Section « Showroom » (accueil, entre « Nos véhicules » et « Réservez
@@ -1628,30 +1633,36 @@ export const fr: Dictionary = {
     viewAllFleet: "Voir toute la flotte",
     seeVehicle: "Voir ce véhicule",
     brandsShortNote: "Marques citées à titre indicatif",
+    promise:
+      "Livraison à l’aéroport, sans carte de crédit — dès 300 MAD / jour, à Rabat-Salé et Casablanca.",
     advisorRows: [
       {
         id: "arrival",
         title: "J’arrive à Rabat",
         carType: "Berline confortable à coffre généreux",
         criteria: ["Aéroport", "2–4 pers.", "Confort"],
+        benefit: "Clés à l’aéroport.",
       },
       {
         id: "discover",
         title: "Je découvre Rabat",
         carType: "Citadine maniable pour circuler en ville",
         criteria: ["Ville", "1–2 pers.", "Économique"],
+        benefit: "Facile à garer.",
       },
       {
         id: "escapade",
         title: "Je pars en escapade",
         carType: "Compacte polyvalente pour la côte",
         criteria: ["Plage", "3–4 pers.", "Souplesse"],
+        benefit: "Pour la côte.",
       },
       {
         id: "roadtrip",
         title: "Je fais un road-trip",
         carType: "SUV routier spacieux pour les grands trajets",
         criteria: ["Route", "4–5 pers.", "Espace"],
+        benefit: "Spacieux pour la route.",
       },
     ],
   },
@@ -2921,30 +2932,36 @@ export const ar: Dictionary = {
     viewAllFleet: "عرض كل الأسطول",
     seeVehicle: "عرض هذه السيارة",
     brandsShortNote: "العلامات مذكورة على سبيل الإشارة فقط",
+    promise:
+      "توصيل في المطار، بدون بطاقة بنكية — ابتداءً من 300 درهم في اليوم، بالرباط-سلا والدار البيضاء.",
     advisorRows: [
       {
         id: "arrival",
         title: "سأصل إلى الرباط",
         carType: "سيدان مريحة بصندوق أمتعة واسع",
         criteria: ["المطار", "2–4 أشخاص", "راحة"],
+        benefit: "المفاتيح في المطار.",
       },
       {
         id: "discover",
         title: "سأستكشف الرباط",
         carType: "سيارة مدينة مرنة للتنقل والركن",
         criteria: ["المدينة", "1–2 أشخاص", "اقتصادية"],
+        benefit: "سهلة الركن.",
       },
       {
         id: "escapade",
         title: "رحلة قصيرة",
         carType: "مدمجة متعددة الاستعمالات للساحل",
         criteria: ["الساحل", "3–4 أشخاص", "مرونة"],
+        benefit: "للساحل.",
       },
       {
         id: "roadtrip",
         title: "رحلة طويلة عبر الطريق",
         carType: "سيارة SUV رحبة للمسافات الطويلة",
         criteria: ["الطريق", "4–5 أشخاص", "مساحة"],
+        benefit: "مساحة للطرق الطويلة.",
       },
     ],
   },
