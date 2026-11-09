@@ -1,0 +1,290 @@
+/* ============================================================
+   PEAU « IMPACT » — 1/3 · JETONS GLOBAUX
+   ------------------------------------------------------------
+   Transposition du système de la référence (histrips.com, thème
+   Shopify de type Maestrooo « Impact ») dans la palette Ahmed Red
+   Cars. Aucune couleur nouvelle : uniquement des RÔLES pointant vers
+   les canaux existants de `globals.css`.
+
+   Ce fichier est chargé EN DERNIER. Il ne peint presque rien : il
+   redéfinit les jetons que tout le reste du site consomme déjà
+   (échelle typographique, rayons, ombres, rythme vertical, conteneur,
+   mouvement). C'est ce qui permet de changer l'apparence sans toucher
+   au code métier.
+
+   Échelle de la référence (mesurée) :
+     · pas d'espacement 4 px (`--spacing-1` → `--spacing-32`)
+     · rayons 4 / 8 / 12 / 16 / 24 / plein — boutons en pilule
+     · breakpoints 700 / 1000 / 1150 (on garde 640 / 768 / 1024 / 1280
+       pour ne pas déplacer les points de rupture historiques)
+     · corps 1.6, titres 1.1, étiquettes capitales 11-12 px interlettre .09em
+     · séparation par filet 1 px, ombres réservées au flottant
+     · transitions 0,15 s (couleur) / 0,2 s (mouvement), ease-in-out
+   ============================================================ */
+
+:root {
+  /* ------------------------------------------------------------------
+     1. FAMILLES
+     Toutes auto-hébergées (voir layout.tsx) : aucune requête Google.
+     · Inter   → texte, navigation, formulaires, prix, boutons
+     · Manrope → titres (graisse 800, interlettre serrée)
+     · Tajawal → arabe (texte + titres)
+     ------------------------------------------------------------------ */
+  --font-sans:
+    "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Manrope Variable", "Manrope", var(--font-sans);
+  --font-display: var(--font-heading);
+  --font-hero: var(--font-heading);
+  --font-arabic: "Tajawal", "Geeza Pro", "Segoe UI", Tahoma, Arial, sans-serif;
+
+  /* Anciennes variables `next/font` : conservées pour ne casser aucune
+     déclaration historique, mais pointées sur les familles chargées. */
+  --font-manrope: "Manrope Variable", "Manrope", sans-serif;
+  --font-inter: "Inter Variable", "Inter", sans-serif;
+  --font-fraunces: var(--font-heading);
+  --font-amiri: var(--font-arabic);
+  --font-readex-pro: var(--font-arabic);
+  --font-readex-modern: var(--font-arabic);
+  --font-unbounded: var(--font-heading);
+  --font-barlow-condensed: var(--font-heading);
+
+  /* ------------------------------------------------------------------
+     2. ÉCHELLE TYPOGRAPHIQUE FLUIDE
+     Mobile 390 px → desktop 1440 px. La référence module par `--text-h*`.
+     ------------------------------------------------------------------ */
+  --skin-fs-2xs: 0.6875rem; /* 11 px — étiquettes capitales */
+  --skin-fs-xs: 0.75rem; /* 12 px */
+  --skin-fs-sm: 0.8125rem; /* 13 px */
+  --skin-fs-base: 0.875rem; /* 14 px — boutons, UI */
+  --skin-fs-md: 0.9375rem; /* 15 px — texte courant */
+  --skin-fs-lg: 1rem; /* 16 px */
+  --skin-fs-xl: 1.125rem; /* 18 px */
+
+  --skin-h6: 0.9375rem;
+  --skin-h5: 1.0625rem;
+  --skin-h4: clamp(1.25rem, 1.12rem + 0.5vw, 1.5rem);
+  --skin-h3: clamp(1.5rem, 1.24rem + 1.05vw, 2rem);
+  --skin-h2: clamp(1.75rem, 1.15rem + 2.1vw, 2.625rem);
+  --skin-h1: clamp(2.125rem, 1.35rem + 3.1vw, 3.5rem);
+  --skin-h0: clamp(2.5rem, 1.25rem + 4.6vw, 4.5rem);
+
+  --skin-lh-tight: 1.04;
+  --skin-lh-heading: 1.12;
+  --skin-lh-body: 1.6;
+  --skin-tracking-tight: -0.022em;
+  --skin-tracking-label: 0.09em;
+  --skin-weight-heading: 800;
+  --skin-weight-label: 700;
+
+  /* --- Remap des jetons historiques (titres) --- */
+  --title-weight: var(--skin-weight-heading);
+  --title-weight-hero: var(--skin-weight-heading);
+  --title-leading: var(--skin-lh-heading);
+  --title-tracking: var(--skin-tracking-tight);
+  --label-tracking: var(--skin-tracking-label);
+  --h2-size: var(--skin-h2);
+  --text-display: var(--skin-h0);
+  --text-display--line-height: var(--skin-lh-tight);
+  --text-display-hero: var(--skin-h0);
+  --text-page-title: var(--skin-h1);
+  --text-page-title--line-height: var(--skin-lh-tight);
+  --text-section: var(--skin-h3);
+  --text-section--line-height: var(--skin-lh-heading);
+  --text-vehicle: var(--skin-h4);
+  --text-vehicle--line-height: var(--skin-lh-heading);
+  --tracking-display: var(--skin-tracking-tight);
+  --tracking-heading: var(--skin-tracking-tight);
+  --fs-h2-legacy: var(--skin-h2);
+
+  /* ------------------------------------------------------------------
+     3. RYTHME VERTICAL ET GRILLE
+     ------------------------------------------------------------------ */
+  --skin-section-y: 3.5rem; /* 56 px — mobile */
+  --skin-block-gap: 1.5rem; /* 24 px — en-tête de section ↔ contenu */
+  --skin-gutter: 1.25rem; /* 20 px — gouttière mobile */
+  --skin-container: 82.5rem; /* 1320 px — largeur maximale */
+
+  --section-y: var(--skin-section-y);
+  --section-y-tight: calc(var(--section-y) * 0.5);
+  --block-gap: var(--skin-block-gap);
+  --block-gap-lg: var(--skin-block-gap);
+
+  /* Hauteur d'en-tête : 64 px mobile, 64 px tablette, 72 px desktop. */
+  --header-h: 4rem;
+  --skin-header-h: 4rem;
+
+  /* ------------------------------------------------------------------
+     4. RAYONS
+     ------------------------------------------------------------------ */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.5rem;
+  --radius-3xl: 1.75rem;
+  --radius: 1rem;
+  --radius-field: 0.75rem;
+  --radius-card: 1rem;
+  --radius-pill: 999px;
+
+  --skin-radius-xs: 0.375rem;
+  --skin-radius-sm: 0.5rem;
+  --skin-radius-md: 0.75rem;
+  --skin-radius-lg: 1rem;
+  --skin-radius-xl: 1.5rem;
+  --skin-radius-media: 0.875rem;
+  --skin-radius-pill: 999px;
+
+  /* ------------------------------------------------------------------
+     5. FILETS, OMBRES, OPACITÉS
+     La référence sépare par filet 1 px ; l'ombre est réservée aux
+     éléments flottants (en-tête collant, menus, panneaux).
+     ------------------------------------------------------------------ */
+  --skin-line: hsl(var(--neutral-4) / 0.1);
+  --skin-line-strong: hsl(var(--neutral-4) / 0.16);
+  --skin-line-on-dark: hsl(var(--neutral-100) / 0.14);
+  --skin-surface-muted: hsl(var(--neutral-4) / 0.04);
+  --skin-surface-muted-strong: hsl(var(--neutral-4) / 0.06);
+
+  --skin-shadow-hairline: 0 1px 0 hsl(var(--neutral-4) / 0.06);
+  --skin-shadow-sm: 0 1px 2px hsl(var(--neutral-4) / 0.06);
+  --skin-shadow-md:
+    0 1px 2px hsl(var(--neutral-4) / 0.05), 0 10px 28px -18px hsl(var(--neutral-4) / 0.18);
+  --skin-shadow-lg:
+    0 2px 6px hsl(var(--neutral-4) / 0.06), 0 24px 48px -28px hsl(var(--neutral-4) / 0.22);
+
+  /* Les jetons historiques d'ombre passent au registre « filet ». */
+  --shadow-soft: var(--skin-shadow-sm);
+  --shadow-lift: var(--skin-shadow-md);
+  --shadow-card: var(--skin-shadow-sm);
+  --shadow-card-hover: var(--skin-shadow-md);
+
+  /* ------------------------------------------------------------------
+     6. MOUVEMENT
+     ------------------------------------------------------------------ */
+  --skin-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --skin-dur-fast: 0.15s;
+  --skin-dur: 0.2s;
+  --ease-soft: var(--skin-ease);
+  --ease-card: var(--skin-ease);
+  --dur-card: var(--skin-dur);
+}
+
+/* ------------------------------------------------------------------
+   PALIERS
+   ------------------------------------------------------------------ */
+@media (min-width: 640px) {
+  :root {
+    --skin-section-y: 4.5rem; /* 72 px */
+    --skin-gutter: 1.5rem;
+    --skin-block-gap: 1.75rem;
+    --header-h: 4rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --skin-section-y: 6rem; /* 96 px */
+    --skin-gutter: 2rem;
+    --skin-block-gap: 2rem;
+    --header-h: 4.5rem; /* 72 px */
+    --skin-header-h: 4.5rem;
+  }
+}
+
+@media (min-width: 1400px) {
+  :root {
+    --skin-gutter: 2.5rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+   ARABE — la même échelle, mais sans interlettre négative (l'arabe
+   se recompose mal quand on serre les lettres) et un cran de graisse
+   en plus pour compenser la finesse des glyphes.
+   ------------------------------------------------------------------ */
+[dir="rtl"],
+html[lang="ar"] {
+  --font-sans: var(--font-arabic);
+  --font-heading: var(--font-arabic);
+  --font-display: var(--font-arabic);
+  --font-hero: var(--font-arabic);
+  --skin-tracking-tight: 0;
+  --skin-tracking-label: 0;
+  --title-tracking: 0;
+  --label-tracking: 0;
+  --skin-weight-heading: 700;
+}
+
+/* ------------------------------------------------------------------
+   BASE — hiérarchie typographique globale
+   ------------------------------------------------------------------ */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-block-start: calc(var(--header-h) + 16px);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-lg);
+  line-height: var(--skin-lh-body);
+  letter-spacing: -0.006em;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--skin-weight-heading);
+  letter-spacing: var(--skin-tracking-tight);
+  line-height: var(--skin-lh-heading);
+  text-wrap: balance;
+}
+
+/* Étiquettes capitales : le seul registre « petite capitale » du site. */
+.skin-label,
+.arc-section-head__eyebrow,
+.arc-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+/* Sélection : rouge de marque, comme les CTA. */
+::selection {
+  background-color: hsl(var(--brand-fill-ch) / 0.22);
+  color: inherit;
+}
+
+/* Focus : anneau net, jamais supprimé. */
+:where(a, button, [role="button"], summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--brand-fill);
+  outline-offset: 2px;
+  border-radius: var(--skin-radius-sm);
+}
+
+/* ------------------------------------------------------------------
+   MOUVEMENT — respect strict de la préférence système
+   ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --skin-dur-fast: 0s;
+    --skin-dur: 0s;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -67,6 +67,18 @@ import "../home-layout.css";
 // Typographie globale hors titres (Manrope + inherit formulaires/boutons)
 // et mise en page éditoriale centrée du Hero — chargé en dernier.
 import "@/components/site/hero-slide-layout.css";
+// ============================================================
+// PEAU « IMPACT » (refonte visuelle, référence histrips.com)
+// Chargée EN DERNIER : c'est la seule source de l'apparence.
+//   1. tokens.css     → échelle typo, rayons, ombres, rythme, conteneur
+//   2. components.css → en-tête, pied de page, boutons, cartes, champs
+//   3. sections.css   → hero, bandeaux, blocs de l'accueil, pages
+// Aucune logique, aucun jeton de marque (rouge, encre) n'y est modifié :
+// les couleurs de la référence sont transposées dans NOTRE palette.
+// ============================================================
+import "../impact-skin/tokens.css";
+import "../impact-skin/components.css";
+import "../impact-skin/sections.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";

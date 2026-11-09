@@ -1,0 +1,466 @@
+/* ============================================================
+   PEAU « IMPACT » — 3/3 · BLOCS ET PAGES
+   ------------------------------------------------------------
+   Hero, bandeaux de page, sections de l'accueil, tunnel de réservation.
+
+   Deux règles de conduite :
+     · on ne réécrit que l'APPARENCE (taille, graisse, couleur, rayon,
+       espacement, mouvement) — jamais la structure ;
+     · les sélecteurs reprennent la spécificité des feuilles historiques
+       pour pouvoir gagner sans `!important` inutile.
+   ============================================================ */
+
+/* ==================================================================
+   0. MOUVEMENT — la référence n'anime pas les entrées au défilement :
+      on neutralise les révélations (le contenu reste lisible même sans JS).
+   ================================================================== */
+.reveal,
+.reveal--card,
+.reveal--line,
+.reveal--lead {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+/* ==================================================================
+   1. HERO
+   La référence : titre très gras, serré, CTA pilule, pastilles en chips,
+   aucune ombre portée sur les boutons.
+   ================================================================== */
+:root {
+  --hero-title-weight: 800;
+  --hero-title-accent-weight: 800;
+  --hero-title-accent-style: normal;
+  --hero-title-tracking: -0.03em;
+}
+
+[dir="rtl"] {
+  --hero-title-weight: 700;
+  --hero-title-accent-weight: 700;
+  --hero-title-tracking: 0;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  max-inline-size: 18ch;
+  font-family: var(--font-heading);
+  font-weight: var(--hero-title-weight);
+  font-size: calc(clamp(2.125rem, 8.6vw, 2.875rem) * var(--hero-slide-title-scale, 1));
+  line-height: var(--skin-lh-tight);
+  letter-spacing: var(--hero-title-tracking);
+  text-shadow: 0 2px 24px hsl(var(--neutral-0) / 0.35);
+}
+
+@media (min-width: 768px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+    font-size: calc(clamp(2.75rem, 4.6vw, 3.5rem) * var(--hero-slide-title-scale, 1));
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+    font-size: calc(clamp(3.25rem, 4.1vw, 4.25rem) * var(--hero-slide-title-scale, 1));
+    line-height: var(--skin-lh-tight);
+  }
+}
+
+[dir="rtl"] .hero-slider .hero-slide.hero-slide--progressive .hero-slide__title {
+  font-family: var(--font-arabic);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+/* Le mot accentué reste rouge de marque, sans italique ni ombre. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__accent {
+  font-style: normal;
+  font-weight: 800;
+  text-shadow: inherit;
+}
+
+/* Chapitre (01 / 03) : étiquette capitale, filet rouge. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__chapter {
+  margin-block-end: 0.875rem;
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-100) / 0.8);
+}
+
+/* Ligne de localisation : texte secondaire, jamais un titre. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__location {
+  font-size: var(--skin-fs-base);
+  letter-spacing: 0;
+  color: hsl(var(--neutral-100) / 0.82);
+}
+
+/* Pastilles du hero — chips translucides, texte 12 px, pas de dégradé. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill {
+  border-radius: var(--skin-radius-pill);
+  border: 1px solid hsl(var(--neutral-100) / 0.22);
+  background: hsl(var(--neutral-4) / 0.45);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: none;
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-xs);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: hsl(var(--neutral-100));
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price {
+  background: hsl(var(--neutral-4) / 0.55);
+  border-color: hsl(var(--neutral-100) / 0.24);
+  box-shadow: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__pill--price strong {
+  font-weight: 700;
+  color: hsl(var(--neutral-100));
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
+  background-image: none;
+  border-radius: var(--skin-radius-pill);
+  box-shadow: none;
+}
+
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__link {
+  font-size: var(--skin-fs-base);
+  font-weight: 500;
+  text-underline-offset: 0.3em;
+}
+
+/* Indicateurs (pastilles de pagination) : barres fines, actif rouge. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-pill {
+  border-radius: var(--skin-radius-pill);
+}
+
+/* ==================================================================
+   2. BANDEAUX DE PAGE (pages intérieures)
+   ================================================================== */
+.page-band__inner {
+  max-inline-size: var(--skin-container);
+  padding-inline: var(--skin-gutter);
+}
+
+.page-band .arc-eyebrow {
+  color: var(--brand-text-on-dark);
+  letter-spacing: var(--skin-tracking-label);
+}
+
+.page-band h1,
+.page-band .arc-hero-title {
+  font-family: var(--font-heading);
+  font-weight: var(--skin-weight-heading);
+  font-size: var(--skin-h1);
+  line-height: var(--skin-lh-tight);
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+.page-band h1 + p {
+  max-inline-size: 46ch;
+  font-size: var(--skin-fs-md);
+  line-height: var(--skin-lh-body);
+  color: hsl(var(--neutral-100) / 0.72);
+}
+
+/* Le bandeau respire comme les sections de la référence. */
+.band-dark {
+  background-color: hsl(var(--neutral-4));
+}
+
+/* ==================================================================
+   3. FLOTTE — grille et cartes
+   ================================================================== */
+.fleet-section .arc-section-head {
+  margin-block-end: var(--skin-block-gap);
+}
+
+.fleet-card {
+  border: 1px solid var(--skin-line);
+  border-radius: var(--skin-radius-lg);
+  box-shadow: none;
+}
+
+.fleet-card__media {
+  aspect-ratio: 4 / 3;
+  background-color: hsl(var(--neutral-4) / 0.04);
+}
+
+.fleet-card__status {
+  inset-block-start: 12px;
+  inset-inline-start: 12px;
+  padding: 0.3125rem 0.625rem;
+  border: 0;
+}
+
+.fleet-card__body {
+  gap: 0.625rem;
+  padding: 1rem;
+}
+
+.fleet-card__name,
+.fleet-card__name-text {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--skin-h6);
+  letter-spacing: var(--skin-tracking-tight);
+  color: hsl(var(--neutral-4));
+}
+
+.fleet-card__cat-overlay,
+.fleet-card__cat {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-4) / 0.55);
+}
+
+.fleet-card__spec {
+  font-size: var(--skin-fs-xs);
+  color: hsl(var(--neutral-4) / 0.66);
+}
+
+.fleet-card__amount {
+  font-size: var(--skin-fs-lg);
+  font-weight: 700;
+  color: hsl(var(--neutral-4));
+}
+
+.fleet-card__from,
+.fleet-card__per {
+  font-size: var(--skin-fs-xs);
+  color: hsl(var(--neutral-4) / 0.55);
+}
+
+.fleet-card__cta.btn-primary {
+  block-size: 44px;
+  min-block-size: 44px;
+  border-radius: var(--skin-radius-pill);
+  font-size: var(--skin-fs-base);
+  font-weight: 700;
+}
+
+/* ==================================================================
+   4. FILTRES ET ONGLETS (page flotte)
+   ================================================================== */
+.arc-option {
+  min-block-size: 36px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--skin-line-strong);
+  border-radius: var(--skin-radius-pill);
+  background-color: transparent;
+  color: hsl(var(--neutral-4) / 0.78);
+  font-size: var(--skin-fs-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  box-shadow: none;
+  transition:
+    background-color var(--skin-dur-fast) var(--skin-ease),
+    border-color var(--skin-dur-fast) var(--skin-ease),
+    color var(--skin-dur-fast) var(--skin-ease);
+}
+
+.arc-option:hover {
+  border-color: hsl(var(--neutral-4) / 0.3);
+}
+
+.arc-option.is-selected,
+.arc-option[aria-pressed="true"] {
+  background-color: hsl(var(--neutral-4));
+  border-color: hsl(var(--neutral-4));
+  color: hsl(var(--neutral-100));
+}
+
+.arc-facet__label {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-4) / 0.55);
+}
+
+.fleet-tools {
+  border-radius: var(--skin-radius-pill);
+}
+
+.fleet-tools__control {
+  border-radius: var(--skin-radius-pill);
+  font-size: var(--skin-fs-xs);
+  font-weight: 600;
+}
+
+/* ==================================================================
+   5. AVIS
+   ================================================================== */
+.testimonial-switcher__quote {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--skin-h4);
+  line-height: 1.35;
+  letter-spacing: var(--skin-tracking-tight);
+  color: hsl(var(--neutral-4));
+}
+
+.testimonial-switcher__name {
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-base);
+  font-weight: 600;
+  color: hsl(var(--neutral-4));
+}
+
+.testimonial-switcher__role {
+  font-size: var(--skin-fs-xs);
+  color: hsl(var(--neutral-4) / 0.6);
+}
+
+.testimonial-switcher__avatar {
+  border-radius: 999px;
+}
+
+.testimonial-switcher__card {
+  border-radius: var(--skin-radius-lg);
+  border-color: var(--skin-line);
+}
+
+/* ==================================================================
+   6. FAQ — filets 1 px, chevron rond
+   ================================================================== */
+.faq-q {
+  min-block-size: 64px;
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-md);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.faq-q:hover {
+  color: hsl(var(--neutral-4));
+}
+
+.faq-num {
+  font-family: var(--font-heading);
+  font-size: var(--skin-fs-sm);
+  font-weight: 700;
+  letter-spacing: 0;
+  color: hsl(var(--neutral-4) / 0.4);
+}
+
+details.group > summary span.rounded-full {
+  inline-size: 28px;
+  block-size: 28px;
+  border-color: var(--skin-line-strong);
+}
+
+/* ==================================================================
+   7. CONTACT
+   ================================================================== */
+.contact-section dl > div {
+  border-color: var(--skin-line);
+}
+
+.contact-section dt {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-4) / 0.55);
+}
+
+.contact-section dd {
+  font-size: var(--skin-fs-md);
+  color: hsl(var(--neutral-4));
+}
+
+/* ==================================================================
+   8. RÉSERVATION — carte, segments, récapitulatif
+   ================================================================== */
+.reservation-widget {
+  border: 1px solid var(--skin-line);
+  border-radius: var(--skin-radius-lg);
+  background-color: hsl(var(--neutral-100));
+  box-shadow: none;
+}
+
+.booking-onboarding {
+  --booking-radius: var(--skin-radius-lg);
+}
+
+.booking-onboarding__chip,
+.booking-onboarding__date-box {
+  border-radius: var(--skin-radius-field);
+}
+
+.booking-onboarding__submit {
+  border-radius: var(--skin-radius-pill);
+  font-weight: 700;
+}
+
+.booking-summary-card,
+.booking-results,
+.reservation-widget__shell {
+  border-radius: var(--skin-radius-lg);
+  border-color: var(--skin-line);
+  box-shadow: none;
+}
+
+/* ==================================================================
+   9. FICHE VÉHICULE
+   ================================================================== */
+.vdm-stage,
+.vdm-stage img {
+  border-radius: var(--skin-radius-lg);
+}
+
+.vdm-price__amount {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+.vdm-cta {
+  border-radius: var(--skin-radius-pill);
+}
+
+.vdm-spec {
+  border-radius: var(--skin-radius-md);
+  border-color: var(--skin-line);
+}
+
+/* ==================================================================
+   10. SHOWROOM, VOITURE DU MOIS, CHAUFFEUR, PRO
+   ================================================================== */
+.showroom__card {
+  border-radius: var(--skin-radius-lg);
+  box-shadow: none;
+}
+
+.vdm-section .arc-section-head__desc,
+.showroom .arc-section-head__desc {
+  max-inline-size: 52ch;
+}
+
+/* ==================================================================
+   11. RTL — miroir et interlignage arabe
+   ================================================================== */
+[dir="rtl"] .arc-section-head__eyebrow,
+[dir="rtl"] .arc-eyebrow,
+[dir="rtl"] .skin-label {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+[dir="rtl"] .arc-header nav a {
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .fleet-card__status,
+[dir="rtl"] .fleet-card__cat {
+  letter-spacing: 0;
+  text-transform: none;
+}
