@@ -1,0 +1,708 @@
+/* ============================================================
+   PEAU « IMPACT » — 2/3 · COMPOSANTS PARTAGÉS
+   ------------------------------------------------------------
+   En-tête, pied de page, boutons, pastilles, cartes, champs, en-têtes
+   de section. Même vocabulaire de classes que le site : aucune classe
+   n'est renommée, aucun nœud n'est supprimé.
+
+   Référence (histrips.com) :
+     · boutons pilule, graisse 700, 14 px, padding 12/24, sans ombre
+     · séparation par filet 1 px (les ombres restent au flottant)
+     · cartes : rayon 12-16 px, média en débord, badge à 12/16 px du bord
+     · survols sobres : 0,15 s couleur, 0,2 s mouvement, jamais translate
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. RYTHME DE SECTION ET CONTENEUR
+   ------------------------------------------------------------------ */
+.section-y {
+  padding-block: var(--skin-section-y);
+}
+
+/* Conteneur commun : les blocs du site utilisent soit `.home-shell`, soit
+   les utilitaires `max-w-7xl`/`max-w-*`. On aligne les deux sur la même
+   largeur maximale et la même gouttière. */
+.home-shell,
+.arc-shell,
+.airport-shell,
+.ch-shell {
+  inline-size: 100%;
+  max-inline-size: var(--skin-container);
+  margin-inline: auto;
+  padding-inline: var(--skin-gutter);
+}
+
+/* ------------------------------------------------------------------
+   2. EN-TÊTES DE SECTION
+   La référence : étiquette capitale discrète, titre très gras serré,
+   sous-titre borné. Les filets décoratifs de part et d'autre de
+   l'étiquette disparaissent (ils n'existent pas dans la référence).
+   ------------------------------------------------------------------ */
+.arc-section-head {
+  display: block;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.arc-section-head__eyebrow {
+  gap: 0;
+  margin: 0 auto 0.75rem;
+  color: var(--brand-text-on-light);
+  letter-spacing: var(--skin-tracking-label);
+}
+
+.arc-section-head--dark .arc-section-head__eyebrow {
+  color: var(--brand-text-on-dark);
+}
+
+.arc-section-head__rule {
+  display: none;
+}
+
+.arc-section-head__eyebrow-text {
+  max-inline-size: 46ch;
+}
+
+.arc-section-title,
+.arc-section-head__title {
+  font-family: var(--font-heading);
+  font-weight: var(--skin-weight-heading);
+  font-size: var(--skin-h2);
+  line-height: var(--skin-lh-heading);
+  letter-spacing: var(--skin-tracking-tight);
+  color: var(--title-on-light);
+  text-wrap: balance;
+}
+
+.arc-section-head--dark .arc-section-head__title {
+  color: var(--title-on-dark);
+}
+
+/* Le titre long garde la même échelle : la référence n'abaisse jamais
+   un titre de section, elle laisse le texte se replier. */
+.arc-section-head--long-title .arc-section-head__title {
+  font-size: var(--skin-h2);
+}
+
+.arc-section-head__desc,
+.arc-lede {
+  max-inline-size: 52ch;
+  margin: 0.75rem auto 0;
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-md);
+  line-height: var(--skin-lh-body);
+  letter-spacing: 0;
+  color: var(--text-muted-on-light);
+  text-align: center;
+  text-wrap: pretty;
+}
+
+.arc-section-head--dark .arc-section-head__desc {
+  color: var(--text-muted-on-dark);
+}
+
+.arc-block-title {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: var(--skin-tracking-tight);
+}
+
+.arc-eyebrow,
+.ch-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  color: var(--brand-text-on-light);
+}
+
+/* ------------------------------------------------------------------
+   3. BOUTONS — une seule géométrie
+   ------------------------------------------------------------------ */
+:root {
+  --btn-h: 48px;
+  --btn-h-card: 48px;
+  --btn-px: 24px;
+  --btn-px-card: 20px;
+  --btn-radius: var(--skin-radius-pill);
+  --btn-font-size: var(--skin-fs-base);
+  --btn-font-size-card: var(--skin-fs-base);
+  --btn-weight: 700;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-pro,
+.btn-main,
+.btn-satin,
+.btn-ink,
+.btn-luxe,
+.btn-outline,
+.btn-ghost {
+  block-size: var(--btn-h);
+  min-block-size: 44px;
+  padding-inline: var(--btn-px);
+  border: 1px solid transparent;
+  border-radius: var(--skin-radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-weight);
+  letter-spacing: 0;
+  line-height: 1;
+  box-shadow: none;
+  transition:
+    background-color var(--skin-dur-fast) var(--skin-ease),
+    border-color var(--skin-dur-fast) var(--skin-ease),
+    color var(--skin-dur-fast) var(--skin-ease);
+}
+
+/* Primaire — le rôle du CTA noir de la référence, tenu par notre rouge. */
+.btn-primary,
+.btn-pro,
+.btn-main,
+.btn-satin,
+.btn-ink,
+.btn-luxe {
+  background-color: var(--brand-fill);
+  border-color: var(--brand-fill);
+  color: var(--brand-on-fill);
+  box-shadow: none;
+}
+
+/* Secondaire — encre pleine (le second niveau de la référence). */
+.btn-secondary,
+.btn-outline,
+.btn-ghost {
+  background-color: hsl(var(--neutral-4));
+  border-color: hsl(var(--neutral-4));
+  color: hsl(var(--neutral-100));
+  box-shadow: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover,
+  .btn-pro:hover,
+  .btn-main:hover,
+  .btn-satin:hover,
+  .btn-ink:hover,
+  .btn-luxe:hover {
+    background-color: var(--brand-fill-hover);
+    border-color: var(--brand-fill-hover);
+    color: var(--brand-on-fill);
+    box-shadow: none;
+    transform: none;
+  }
+
+  .btn-secondary:hover,
+  .btn-outline:hover,
+  .btn-ghost:hover {
+    background-color: hsl(var(--neutral-15));
+    border-color: hsl(var(--neutral-15));
+    color: hsl(var(--neutral-100));
+    box-shadow: none;
+    transform: none;
+  }
+}
+
+.btn-primary:active,
+.btn-secondary:active,
+.btn-pro:active,
+.btn-main:active,
+.btn-satin:active,
+.btn-ink:active,
+.btn-luxe:active {
+  transform: none;
+}
+
+/* Sur encre : primaire rouge, secondaire en contour 1 px. */
+.btn-secondary--on-dark,
+:where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band)
+  .btn-secondary {
+  background-color: transparent;
+  border-color: hsl(var(--neutral-100) / 0.28);
+  color: hsl(var(--neutral-100));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-secondary--on-dark:hover,
+  :where(.band-dark, .band-pro, .atouts-section, .arcf, .arc-header, .arc-menu, .hero-slider, .airport-hero, .page-band)
+    .btn-secondary:hover {
+    background-color: hsl(var(--neutral-100) / 0.08);
+    border-color: hsl(var(--neutral-100) / 0.4);
+    color: hsl(var(--neutral-100));
+    transform: none;
+  }
+}
+
+/* Lien d'action (« Voir tout », « Modifier ») : texte + flèche, 44 px de cible. */
+.btn-link {
+  min-block-size: 44px;
+  font-size: var(--skin-fs-md);
+  font-weight: 600;
+  color: var(--brand-text-on-light);
+}
+
+.btn-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ------------------------------------------------------------------
+   4. PASTILLES, BADGES, CHIPS
+   Référence : pilule, 11 px capitales, graisse 700, fond plein.
+   ------------------------------------------------------------------ */
+.arc-badge-status,
+.fleet-card__status,
+.fleet-card__unavailable-pill,
+.vdm-badge,
+.arc-featured__flag,
+.arc-chip,
+.hero-slide__pill,
+.ch-chip,
+.ch-pill,
+.airport-selector__tab {
+  border-radius: var(--skin-radius-pill);
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+}
+
+/* La pastille « offre » (badge promo de la référence) : fond rouge, texte blanc. */
+.fleet-card__status[data-bookable="true"],
+.arc-featured__flag,
+.vdm-badge {
+  background-color: var(--brand-fill);
+  border-color: transparent;
+  color: var(--brand-on-fill);
+}
+
+.fleet-card__status[data-bookable="false"],
+.fleet-card__unavailable-pill {
+  background-color: hsl(var(--neutral-4) / 0.08);
+  border-color: transparent;
+  color: hsl(var(--neutral-4) / 0.72);
+}
+
+.arc-chip {
+  min-block-size: 32px;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--skin-line-strong);
+  background-color: var(--skin-surface-muted);
+  color: hsl(var(--neutral-4) / 0.78);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--skin-fs-xs);
+  font-weight: 500;
+}
+
+.arc-chip:hover {
+  border-color: hsl(var(--neutral-4) / 0.28);
+}
+
+/* ------------------------------------------------------------------
+   5. CARTES
+   ------------------------------------------------------------------ */
+:is(
+  .fleet-card,
+  .fleet-vehicle-card,
+  .vehicle-card,
+  .card-vehicle,
+  .showroom__card,
+  .atouts-card,
+  .airport-card,
+  .adv-card,
+  .arc-advisor-card,
+  .airport-form,
+  .vdm-info-card
+) {
+  border: 1px solid var(--skin-line);
+  border-radius: var(--skin-radius-lg);
+  background-color: hsl(var(--neutral-100));
+  box-shadow: none;
+  overflow: hidden;
+}
+
+:is(
+  .fleet-card,
+  .fleet-vehicle-card,
+  .vehicle-card,
+  .card-vehicle,
+  .showroom__card,
+  .atouts-card,
+  .airport-card,
+  .adv-card
+):is(:hover, :focus-within) {
+  border-color: var(--skin-line-strong);
+  box-shadow: none;
+}
+
+/* Médias de carte : rayon, débord, zoom sobre au survol. */
+:is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .card-vehicle, .atouts-card) :is(
+    .fleet-card__media,
+    .card-vehicle__media,
+    .atouts-card__media,
+    figure
+  ) {
+  border-radius: 0;
+  overflow: hidden;
+}
+
+:is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .card-vehicle) img {
+  transition: transform var(--skin-dur) var(--skin-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.fleet-card, .fleet-vehicle-card, .vehicle-card, .card-vehicle, .atouts-card):hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Corps de carte */
+:is(.fleet-card__body, .card-vehicle__body) {
+  padding: 1rem 1rem 1.125rem;
+}
+
+:is(.fleet-card__name, .card-vehicle__name, .fleet-card__title) {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--skin-h6);
+  letter-spacing: var(--skin-tracking-tight);
+  color: hsl(var(--neutral-4));
+}
+
+:is(.fleet-card__price, .fleet-card__total, .fleet-card__per, .fleet-card__from) {
+  font-family: var(--font-sans);
+  color: hsl(var(--neutral-4) / 0.7);
+  font-size: var(--skin-fs-xs);
+  letter-spacing: 0;
+}
+
+:is(.fleet-card__amount, .fleet-card__total-strong) {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--skin-fs-lg);
+  color: hsl(var(--neutral-4));
+}
+
+/* CTA de carte : pleine largeur, comme la référence. */
+:is(.fleet-card__cta, .card-vehicle__cta) {
+  inline-size: 100%;
+  justify-content: center;
+  block-size: var(--btn-h-card);
+  padding-inline: var(--btn-px-card);
+  font-size: var(--btn-font-size-card);
+}
+
+/* ------------------------------------------------------------------
+   6. CHAMPS DE FORMULAIRE
+   ------------------------------------------------------------------ */
+:where(
+  .booking-onboarding,
+  .ch-form,
+  .contact-section,
+  .airport-form,
+  .pro-form,
+  form
+):is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  min-block-size: 48px;
+  border: 1px solid var(--skin-line-strong);
+  border-radius: var(--skin-radius-field);
+  background-color: hsl(var(--neutral-100));
+  color: hsl(var(--neutral-4));
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-md);
+  box-shadow: none;
+  transition:
+    border-color var(--skin-dur-fast) var(--skin-ease),
+    box-shadow var(--skin-dur-fast) var(--skin-ease);
+}
+
+:where(
+  .booking-onboarding,
+  .ch-form,
+  .contact-section,
+  .airport-form,
+  .pro-form,
+  form
+):is(input, select, textarea):not([type="checkbox"]):not([type="radio"]):focus-visible {
+  border-color: hsl(var(--neutral-4));
+  outline: none;
+  box-shadow: 0 0 0 3px hsl(var(--neutral-4) / 0.08);
+}
+
+:where(label, .ch-label, .booking-onboarding__label, .airport-form__label, .ch-eyebrow) {
+  font-family: var(--font-sans);
+}
+
+/* Étiquette de champ : 11 px capitales, comme la référence. */
+.booking-onboarding__label,
+.airport-form__label,
+.ch-label,
+.ch-eyebrow {
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+  text-transform: uppercase;
+  color: hsl(var(--neutral-4) / 0.7);
+}
+
+/* Segments / onglets (dates, options, filtres) */
+.booking-onboarding__chip,
+.booking-onboarding__date-box,
+.ch-seg,
+.vdm-seg,
+.fleet-view__btn,
+.fleet-tools__control {
+  border-radius: var(--skin-radius-pill);
+  border: 1px solid var(--skin-line-strong);
+  background-color: transparent;
+  box-shadow: none;
+  font-weight: 600;
+}
+
+.booking-onboarding__chip[aria-checked="true"],
+.booking-onboarding [aria-current="step"],
+.fleet-view__btn[aria-pressed="true"],
+.ch-seg[aria-pressed="true"],
+.vdm-seg__btn[aria-selected="true"] {
+  background-color: hsl(var(--neutral-4));
+  border-color: hsl(var(--neutral-4));
+  color: hsl(var(--neutral-100));
+}
+
+/* ------------------------------------------------------------------
+   7. EN-TÊTE — barre pleine largeur, encre, filet 1 px
+   La référence : logo à gauche, liens au centre, CTA à droite, barre
+   collante opaque. Notre logo est clair sur fond sombre : la barre reste
+   donc d'encre (identité conservée), mais adopte la géométrie de la
+   référence (pleine largeur, hauteur fixe, filet).
+   ------------------------------------------------------------------ */
+.arc-header {
+  inset-inline: 0;
+  top: 0;
+  padding-top: 0;
+}
+
+.arc-header .arc-header__rule {
+  display: none;
+}
+
+.arc-header__veil {
+  display: none;
+}
+
+.arc-header__shell,
+.arc-header.is-scrolled .arc-header__shell {
+  border: 0;
+  border-bottom: 1px solid hsl(var(--neutral-100) / 0.1);
+  border-radius: 0;
+  background-color: hsl(var(--neutral-4) / 0.94);
+  box-shadow: none;
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  backdrop-filter: blur(14px) saturate(120%);
+  transition: background-color var(--skin-dur) var(--skin-ease);
+}
+
+.arc-header.is-scrolled .arc-header__shell {
+  background-color: hsl(var(--neutral-4) / 0.98);
+}
+
+.arc-header__bar,
+.arc-header__bar.mx-auto {
+  inline-size: 100%;
+  max-inline-size: var(--skin-container);
+  block-size: var(--header-h);
+  margin-inline: auto;
+  padding-inline: var(--skin-gutter);
+  gap: 1.5rem;
+}
+
+.arc-header .arc-nav__zellige,
+.arc-header .arc-nav__shine {
+  display: none;
+}
+
+/* Liens de navigation : 14 px, actif souligné de rouge. */
+.arc-header nav a {
+  border-radius: var(--skin-radius-sm);
+  color: hsl(var(--neutral-100) / 0.72);
+  font-family: var(--font-sans);
+  font-size: var(--skin-fs-base);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.arc-header nav a:hover,
+.arc-header nav a[aria-current="page"] {
+  color: hsl(var(--neutral-100));
+}
+
+/* Soulignement d'état : un seul filet rouge de 2 px, qui se déploie
+   au survol et reste posé sur la page active (comme la référence). */
+.arc-header nav a > span[aria-hidden="true"] {
+  display: none;
+}
+
+.arc-header nav a {
+  position: relative;
+}
+
+.arc-header nav a::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0.5rem;
+  inset-block-end: -1px;
+  block-size: 2px;
+  border-radius: var(--skin-radius-pill);
+  background-color: var(--brand-fill);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform var(--skin-dur) var(--skin-ease);
+}
+
+.arc-header nav a:hover::after,
+.arc-header nav a:focus-visible::after,
+.arc-header nav a[aria-current="page"]::after {
+  transform: scaleX(1);
+}
+
+/* CTA d'en-tête : hauteur 44 px, pilule. */
+.arc-header .btn-primary {
+  block-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 1.125rem;
+  font-size: var(--skin-fs-base);
+  border-radius: var(--skin-radius-pill);
+}
+
+/* Plage mobile : la pilule flottante historique devient une barre pleine
+   largeur (même structure, même bouton burger, même menu). */
+@media (max-width: 1023px) {
+  .arc-header {
+    top: 0;
+    inset-inline: 0;
+  }
+
+  .arc-header__shell {
+    block-size: var(--header-h);
+    border: 0;
+    border-bottom: 1px solid hsl(var(--neutral-100) / 0.1);
+    border-radius: 0;
+    background-color: hsl(var(--neutral-4) / 0.96);
+    box-shadow: none;
+  }
+
+  .arc-header__bar {
+    block-size: 100%;
+    padding-inline: var(--skin-gutter);
+  }
+
+  .arc-header__bar .arc-lockup__mark img {
+    block-size: 34px;
+    inline-size: auto;
+  }
+}
+
+/* ------------------------------------------------------------------
+   8. PIED DE PAGE
+   ------------------------------------------------------------------ */
+.arcf {
+  padding: 3.5rem var(--skin-gutter) 2rem;
+  border-top: 1px solid hsl(var(--neutral-100) / 0.1);
+  background: hsl(var(--neutral-4));
+}
+
+.arcf__inner {
+  max-inline-size: var(--skin-container);
+}
+
+.arcf__layout {
+  gap: 2.5rem;
+}
+
+.arcf__links {
+  column-gap: 1.5rem;
+  row-gap: 2rem;
+}
+
+.arcf__title {
+  margin-bottom: 0.75rem;
+  color: hsl(var(--neutral-100) / 0.48);
+  font-size: var(--skin-fs-2xs);
+  font-weight: var(--skin-weight-label);
+  letter-spacing: var(--skin-tracking-label);
+}
+
+.arcf__link {
+  min-block-size: 40px;
+  padding-block: 0.375rem;
+  color: hsl(var(--neutral-100) / 0.72);
+  font-size: var(--skin-fs-md);
+  letter-spacing: 0;
+}
+
+.arcf__link:hover {
+  color: hsl(var(--neutral-100));
+}
+
+.arcf__group--legal .arcf__link {
+  font-size: var(--skin-fs-base);
+  color: hsl(var(--neutral-100) / 0.55);
+}
+
+.arcf__actions {
+  margin-block-start: 2rem;
+  padding-block-start: 1.5rem;
+  border-block-start: 1px solid hsl(var(--neutral-100) / 0.1);
+  gap: 0.75rem;
+}
+
+.arcf__pill {
+  block-size: 48px;
+  border-radius: var(--skin-radius-pill);
+  font-size: var(--skin-fs-base);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.arcf__copy {
+  margin-block-start: 1.5rem;
+  color: hsl(var(--neutral-100) / 0.58);
+  font-size: var(--skin-fs-base);
+}
+
+@media (min-width: 640px) {
+  .arcf {
+    padding: 4rem var(--skin-gutter) 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .arcf {
+    padding: 4.5rem var(--skin-gutter) 2.5rem;
+  }
+
+  .arcf__layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    align-items: start;
+    gap: 3.5rem;
+  }
+
+  .arcf__links {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .arcf__actions {
+    flex-direction: row;
+    align-items: center;
+    margin-block-start: 2.5rem;
+  }
+
+  .arcf__pill {
+    inline-size: auto;
+    min-inline-size: 12rem;
+  }
+}
