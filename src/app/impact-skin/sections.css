@@ -672,3 +672,46 @@ details.group > summary span.rounded-full {
 .contact-section .rounded-xl {
   border-radius: var(--skin-radius-lg);
 }
+
+/* ==================================================================
+   21. HAUTEUR DU HERO ET LARGEUR DE CONTENEUR
+   La référence : bannière haute mais jamais plein écran (le contenu
+   suivant affleure), et un seul conteneur pour tout le site.
+   ================================================================== */
+.hero-slider {
+  --hero-viewport-h: 88svh;
+}
+
+@media (min-width: 1024px) {
+  .hero-slider {
+    --hero-viewport-h: min(86svh, 840px);
+  }
+}
+
+/* Un seul conteneur : les blocs qui utilisaient `max-w-7xl` s'alignent
+   sur la largeur maximale de la peau. */
+.max-w-7xl {
+  max-inline-size: var(--skin-container);
+}
+
+/* ==================================================================
+   22. IMAGES ET MÉDIAS — rayon unique
+   ================================================================== */
+.airport-card,
+.airport-card__slide,
+.airport-hero__photo,
+.travel-card,
+.family-journeys img,
+.showroom__media img,
+.vdm-stage img,
+.testimonial-switcher__card img {
+  border-radius: var(--skin-radius-lg);
+}
+
+/* ==================================================================
+   23. BARRE MOBILE « RÉSERVER »
+   ================================================================== */
+.mbp,
+.arc-res-bottom-bar {
+  border-radius: var(--skin-radius-pill);
+}
