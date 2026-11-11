@@ -4,7 +4,10 @@ import { AIRPORTS, airportFromParam, airportTranslations } from "@/data/airports
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { toRouteLocale } from "@/lib/i18n-routing";
 import { getAgency, getVehicles } from "@/lib/repo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { dictionaries } from "@/lib/messages";
 import { buildMetadata } from "@/lib/seo";
+import { ORGANIZATION_REF, breadcrumbLd, pageUrl } from "@/lib/structured-data";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 
 type Params = Promise<{ lang: string }>;
@@ -33,7 +36,8 @@ export default async function AirportPage({ params, searchParams }: { params: Pa
     "@type": "Service",
     name: copy.eyebrow,
     description: copy.page.heroSubtitle,
-    provider: { "@type": "Organization", name: OFFICIAL_BRAND_NAME },
+    provider: { ...ORGANIZATION_REF, name: OFFICIAL_BRAND_NAME },
+    url: pageUrl("/aeroport", locale),
     areaServed: AIRPORTS.map((airport) => ({
       "@type": "Airport",
       name: copy.names[airport.id].full,
@@ -49,9 +53,11 @@ export default async function AirportPage({ params, searchParams }: { params: Pa
         whatsappNumber={process.env.NEXT_PUBLIC_WHATSAPP || agency.phone || publicAgencyFallback.phone}
         vehicles={vehicles.map(({ id, brand, model }) => ({ id, brand, model }))}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      <JsonLd
+        data={[
+          breadcrumbLd(locale, dictionaries[locale].nav.home, [{ name: copy.nav, path: "/aeroport" }]),
+          structuredData,
+        ]}
       />
     </>
   );

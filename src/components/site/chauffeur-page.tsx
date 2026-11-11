@@ -4,8 +4,11 @@ import type { Metadata } from "next";
 import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
 import { LOCALES, localizedPath, type RouteLocale } from "@/lib/i18n-routing";
 import { getAgency } from "@/lib/repo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { dictionaries } from "@/lib/messages";
 import { buildMetadata } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site-url";
+import { ORGANIZATION_REF, breadcrumbLd, pageUrl } from "@/lib/structured-data";
 import { fallbackOnRepositoryUnavailable, publicAgencyFallback } from "@/lib/static-fallbacks";
 import {
   CHAUFFEUR_MEDIA,
@@ -68,7 +71,8 @@ export async function ChauffeurPageContent({
       .replace(/^\w/, (c) => c.toUpperCase()),
     serviceType: copy.page.waysTitle,
     description: copy.page.heroIntro,
-    provider: { "@type": "Organization", name: OFFICIAL_BRAND_NAME },
+    provider: { ...ORGANIZATION_REF, name: OFFICIAL_BRAND_NAME },
+    url: pageUrl(CHAUFFEUR_SLUGS[locale], locale),
     areaServed: [
       { "@type": "City", name: "Rabat" },
       { "@type": "City", name: "Salé" },
@@ -84,11 +88,11 @@ export async function ChauffeurPageContent({
         initialService={chauffeurServiceFromParam(serviceParam)}
         hasHeroPhoto={hasHeroPhoto}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-        }}
+      <JsonLd
+        data={[
+          breadcrumbLd(locale, dictionaries[locale].nav.home, [{ name: copy.nav, path: CHAUFFEUR_SLUGS[locale] }]),
+          structuredData,
+        ]}
       />
     </>
   );

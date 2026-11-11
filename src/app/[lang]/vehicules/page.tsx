@@ -3,7 +3,9 @@ import { getVehicles, getCategories } from "@/lib/repo";
 import { fallbackOnRepositoryUnavailable } from "@/lib/static-fallbacks";
 import { FleetExplorer } from "@/components/site/fleet-explorer";
 import { ClientPageHeader } from "@/components/site/client-page-header";
+import { JsonLd } from "@/components/seo/json-ld";
 import { buildMetadata } from "@/lib/seo";
+import { breadcrumbLd } from "@/lib/structured-data";
 // Styles propres à la flotte : barre d'outils collante + cartes compactes.
 import "@/app/fleet.css";
 import { dictionaries } from "@/lib/messages";
@@ -20,7 +22,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 // build, les listes restent vides (fail-closed) et seront régénérées ensuite.
 export const revalidate = 60;
 
-export default async function FleetPage() {
+export default async function FleetPage({ params }: { params: Promise<{ lang: string }> }) {
+  const locale = toRouteLocale((await params).lang);
+  const t = dictionaries[locale];
   const [vehicles, categories] = await Promise.all([
     getVehicles({ includeUnavailable: true }).catch(fallbackOnRepositoryUnavailable([], "fleet:vehicles")),
     getCategories().catch(fallbackOnRepositoryUnavailable([], "fleet:categories")),
@@ -28,6 +32,7 @@ export default async function FleetPage() {
 
   return (
     <>
+      <JsonLd data={breadcrumbLd(locale, t.nav.home, [{ name: t.nav.fleet, path: "/vehicules" }])} />
       <ClientPageHeader page="fleet" compact />
       {/* Le bandeau porte déjà son resserrement : pas de section-y ici
           (sa marge haute doublait le vide entre le sous-titre et la
