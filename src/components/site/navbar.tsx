@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { localizedPath, stripLocale } from "@/lib/i18n-routing";
 import { airportTranslations } from "@/data/airports";
 import { CHAUFFEUR_SLUGS, chauffeurCopy } from "@/data/chauffeur";
-import { useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
+import { lazy, Suspense, useState, useEffect, useMemo, useRef, useCallback, type CSSProperties } from "react";
 import { Phone, CalendarCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/components/site/i18n-provider";
@@ -14,7 +14,17 @@ import { fill } from "@/lib/messages";
 import { BrandLockup } from "@/components/ui/brand-lockup";
 import { WhatsAppGlyph } from "@/components/site/whatsapp-glyph";
 import { useHeaderBottom } from "@/components/site/use-header-bottom";
+import { useIdle } from "@/components/motion/motion-engine";
+import { useMotionGate } from "@/components/motion/motion-provider";
 import type { Agency } from "@/lib/types";
+
+// Filet de progression : rendu uniquement dans le navigateur (rien côté
+// serveur). Son code — et le noyau de Framer Motion qu'il embarque — est
+// chargé À PART, et seulement au premier temps mort du navigateur (voir
+// `showProgress` plus bas) : il ne pèse pas sur le premier affichage.
+const ScrollProgress = lazy(() =>
+  import("@/components/motion/scroll-progress").then((mod) => ({ default: mod.ScrollProgress })),
+);
 
 const PHONE = process.env.NEXT_PUBLIC_CONTACT_PHONE || "+212 661 412759";
 
@@ -51,6 +61,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
   const phone = agency?.phone || PHONE;
   // Chemin sans préfixe de langue (/en/vehicules → /vehicules).
   const pathname = stripLocale(usePathname());
+  // Filet de progression : jamais dans le tunnel de réservation ni la
+  // signature (rien ne doit y distraire), jamais en mouvement réduit, et
+  // demandé seulement une fois le navigateur au repos.
+  const idle = useIdle();
+  const { reduced } = useMotionGate();
+  const showProgress =
+    idle && !reduced && !pathname.startsWith("/reservation") && !pathname.startsWith("/signature");
   const [open, setOpen] = useState(false);
   const [menuVisible, setMenuVisible] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -455,6 +472,13 @@ export function Navbar({ agency }: { agency?: Agency }) {
         </div>
       </div>
 
+      {/* Filet de progression de lecture (bord bas de l'en-tête). Absent des
+          parcours de réservation et de signature : rien ne doit y distraire. */}
+      {showProgress ? (
+        <Suspense fallback={null}>
+          <ScrollProgress />
+        </Suspense>
+      ) : null}
     </header>
 
     {/* Voile d'assombrissement (clic = fermer) + carte flottante sous la pilule */}

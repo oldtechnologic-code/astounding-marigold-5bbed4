@@ -66,6 +66,36 @@
   }
 }
 
+/* TRACÉ AU DÉFILEMENT — filet rouge superposé à la ligne de liaison (même
+   géométrie), allongé par `transform: scaleY()` depuis le numéro. Rendu
+   uniquement quand Framer Motion est actif (voir process-stepper.tsx). */
+.frise__fill {
+  position: absolute;
+  inset-inline-start: calc(var(--frise-gutter) / 2 - var(--frise-line) / 2);
+  inset-block-start: calc(1.5rem + 3.4rem);
+  inset-block-end: -0.1rem;
+  inline-size: var(--frise-line);
+  background: var(--brand-fill);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+@media (min-width: 768px) {
+  .frise__fill {
+    inset-block-start: calc(2rem + 4.6rem);
+  }
+}
+/* Numéro « allumé » : la même inscription, en rouge de marque, fondue
+   par-dessus le numéro à l'encre (opacité seule). */
+.frise__num-on {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  color: var(--brand-text-on-light);
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Le très grand numéro : typographie de titre, encre, aligné à droite
    sur la ligne de liaison. */
 .frise__num {

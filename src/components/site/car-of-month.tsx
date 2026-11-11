@@ -14,6 +14,7 @@ import {
 import Image from "next/image";
 import { ArrowRight, Fuel, Luggage, Settings2, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { ScrollTilt } from "@/components/motion/scroll-tilt";
 import { useI18n } from "@/components/site/i18n-provider";
 import { PriceTag } from "@/components/site/price-tag";
 import { useLiveVehicles } from "@/components/site/use-live-vehicles";
@@ -318,7 +319,12 @@ export function CarOfMonthSection({
         />
 
         {/* 3. Image pleine largeur mobile (4/5, max 62svh, sans arrondi) / 16:9 arrondie desktop (max 1100 px) */}
-        <div className="mt-6 -mx-4 sm:-mx-6 md:mx-0">
+        {/* « Dépliage » 3D lié au défilement (Framer Motion) : la scène arrive
+            couchée en arrière et se redresse en montant dans l'écran, charnière
+            au bord bas — le sélecteur Extérieur / Intérieur posé dessus ne bouge
+            pas. À plat (donc nette et manipulable) avant le centre de l'écran.
+            Même boîte, mêmes classes : sans moteur, c'est le <div> d'origine. */}
+        <ScrollTilt className="mt-6 -mx-4 sm:-mx-6 md:mx-0">
           <div
             ref={stageRef}
             dir="ltr"
@@ -435,7 +441,7 @@ export function CarOfMonthSection({
               </div>
             </div>
           </div>
-        </div>
+        </ScrollTilt>
 
         {/* 4. Sélecteur Extérieur / Intérieur (hors image, centré, -mt-6, 2 segments égaux, h 44 px) */}
         <div className="relative z-10 -mt-6 flex justify-center">

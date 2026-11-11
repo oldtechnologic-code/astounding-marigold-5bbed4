@@ -1,0 +1,116 @@
+/* ============================================================
+   COUCHE DE MOUVEMENT — styles d'accompagnement de Framer Motion.
+   ------------------------------------------------------------
+   Chargée APRÈS la peau « Impact » (voir `[lang]/layout.tsx`).
+
+   Framer Motion écrit ses valeurs animées (`transform`, `opacity`) en
+   style en ligne : cette feuille ne porte donc QUE ce qu'une feuille de
+   style sait mieux faire — la géométrie des calques ajoutés (reflet,
+   filet de progression), les réglages par palier, l'impression.
+
+   Aucune couleur nouvelle : tout pointe vers les jetons existants
+   (`--brand-fill`, canaux `--neutral-*`).
+
+   Rappel des garanties (détail dans `src/components/motion/`) :
+     · le HTML servi est l'état final — rien de masqué sans JavaScript ;
+     · seuls `transform` et `opacity` bougent — aucun décalage de mise
+       en page (CLS), aucun effet sur le LCP ;
+     · `prefers-reduced-motion: reduce` — aucun effet n'est armé.
+   ============================================================ */
+
+/* ------------------------------------------------------------------
+   1. REVEAL — apparition au défilement (`reveal.tsx`)
+   ------------------------------------------------------------------ */
+
+/* Couche graphique dédiée le temps de l'entrée seulement : posée quand la
+   phase passe à `shown`, retirée dès que l'élément est au repos (`done`). */
+[data-reveal-phase="shown"] {
+  will-change: transform, opacity;
+}
+
+/* Sections qui pilotent elles-mêmes leur entrée sur un palier : le bloc
+   n'est jamais armé (`--reveal: off` est lu par `Reveal`).
+   · « Des atouts… » en téléphone : le titre a sa propre apparition,
+     rejouable (atouts-mobile.css).
+   · Conseiller de voyage historique (`.arc-advisor`, sections.tsx — non
+     monté aujourd'hui) : son apparition mobile est pilotée par la section ;
+     équivalent de la règle `.arc-advisor > div > .reveal` de home-layout.css.
+
+   Les règles CSS `.reveal*` de globals.css / impact-skin restent en place :
+   les tuiles du carrousel « Notre flotte » (fleet-focus-carousel.tsx)
+   portent encore ces classes, avec leur propre `data-visible`. */
+@media (max-width: 767.98px) {
+  .atouts-section .atouts-head-reveal,
+  .arc-advisor > div > [data-reveal] {
+    --reveal: off;
+  }
+}
+
+/* Impression : un bloc encore armé (jamais défilé jusqu'à lui) s'imprime. */
+@media print {
+  [data-reveal],
+  [data-reveal] :is(.arc-section-head__eyebrow, .arc-section-head__title, .arc-section-head__desc) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------
+   2. FILET DE PROGRESSION DE LECTURE (`scroll-progress.tsx`)
+   Bord bas de l'en-tête fixe : 2 px, rouge de marque, s'allonge depuis le
+   début de ligne (gauche en LTR, droite en arabe).
+   ------------------------------------------------------------------ */
+.arc-scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -1px;
+  z-index: 2;
+  block-size: 2px;
+  background-color: var(--brand-fill);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+[dir="rtl"] .arc-scroll-progress {
+  transform-origin: 100% 50%;
+}
+@media print {
+  .arc-scroll-progress {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------------
+   3. INCLINAISON 3D AU POINTEUR (`tilt.tsx`)
+   ------------------------------------------------------------------ */
+
+/* Framer écrit `transform` à chaque image : la transition CSS d'origine sur
+   `transform` (survol historique de la carte) doublerait le lissage. On ne
+   garde que les transitions de couleur — celles de la peau. */
+[data-tilt="on"] {
+  transition-property: color, background-color, border-color, box-shadow, opacity !important;
+}
+
+/* Reflet : une tache de taille fixe, centrée sur la carte, déplacée par
+   `transform` uniquement (aucun dégradé repeint pendant le mouvement).
+   La carte hôte est `position: relative` + `overflow: hidden`. */
+.tilt-glare {
+  --tilt-glare-size: 30rem;
+  --tilt-glare-color: hsl(var(--neutral-100) / 0.2);
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  z-index: 3;
+  inline-size: var(--tilt-glare-size);
+  block-size: var(--tilt-glare-size);
+  margin-block-start: calc(var(--tilt-glare-size) / -2);
+  margin-inline-start: calc(var(--tilt-glare-size) / -2);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--tilt-glare-color), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+/* Cartes claires : un reflet blanc ne se verrait pas — halo rouge discret. */
+.tilt-glare--ink {
+  --tilt-glare-color: color-mix(in srgb, var(--brand-fill) 9%, transparent);
+}
