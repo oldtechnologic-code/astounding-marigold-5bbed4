@@ -73,68 +73,86 @@ téléphone pour le titre des atouts, qui a sa propre apparition).
 
 ## Mesures
 
-Chromium sans interface (rendu logiciel). Deux séries, à ne pas mélanger :
+Chromium sans interface, en rendu logiciel ; fenêtres 1440 × 900 et 390 × 844.
+« Avant » désigne le commit de départ (`5e21bca`), construit et servi de la
+même façon.
 
-### A. Build de production, avant / après
+### A. Build de production du commit final
 
-`next build` + `next start`, sans base de données ; « avant » = le commit de
-départ construit de la même façon.
+`npm ci` puis `next build` depuis un export propre du commit, servi par
+`next start`, sans base de données.
 
 | Critère | Mesuré |
 | --- | --- |
-| Accueil 1440 px | 19 blocs armés, aucun à l'écran → tous au repos ; CLS 0,0065 |
-| Accueil 390 px | 15 armés → tous au repos ; CLS 0 |
-| Accueil `/ar`, 1440 et 390 px | aucun bloc armé à l'écran, aucun resté armé ; CLS 0,0043 et 0,00002 |
-| Mouvement réduit | 20 blocs statiques ; aucun effet ; moteur non téléchargé |
+| Accueil 1440 × 900 (`/`, `/ar`) | 19 blocs armés, aucun à l'écran → 19 au repos, `transform: none` |
+| Accueil 390 × 844 (`/`, `/ar`) | 15 armés → 15 au repos ; aucun débordement horizontal |
+| Mouvement réduit | 20 blocs statiques ; ni filet, ni frise, ni dépliage ; moteur non téléchargé |
 | Souris, 1440 px | filet, 6 inclinaisons et 6 reflets, frise, dépliage |
-| Tactile, 390 px (`/` et `/ar`) | aucune inclinaison ; frise, dépliage et filet actifs ; aucun débordement horizontal |
-| `/faq`, `/services`, `/a-propos`, `/contact`, `/vehicules` (1440 et 390 px) | aucun bloc armé à l'écran, aucun resté armé ; CLS de `/faq` à 1440 px ≈ 0,03, identique avant |
-| Coût d'un défilement de page entière | temps de script : 87–122 ms avant, 101–166 ms après ; cadence d'images dans le bruit |
+| Tactile, 390 px | aucune inclinaison ; frise, dépliage et filet actifs |
+| Filet | 2 px ; `scaleX(0,5)` à mi-page ; origine à gauche, à droite en arabe |
+| Saut au milieu de la page | aucun bloc passé resté armé ; ceux sous l'écran le restent (12 à 1440, 11 à 390) |
+| Saut en bas de page | tous les blocs au repos en ≈ 1,1 s ; en remontant écran par écran, aucun bloc masqué |
+| Délai « ligne franchie → début d'apparition », défilement rapide | médiane 17–18 ms (une image) ; maximum 36 ms à 1440 px, 27 ms à 390 px |
+| `/faq`, `/services`, `/a-propos`, `/contact`, `/vehicules` | aucun bloc armé à l'écran, aucun resté armé |
 | SEO, 9 pages (dont `/ar/faq`, `/en/faq`) | 200, un seul `h1`, canonique et hreflang corrects, JSON-LD valide |
+| `/robots.txt`, `/sitemap.xml` | `Sitemap: https://ahmed-red-cars.ma/sitemap.xml` quand `NEXT_PUBLIC_SITE_URL` est renseignée ; 27 URL, sans `lastmod` |
+| Console | rien de propre à cette passe : scripts de mesure Vercel absents en local (404) et `/api/public/vehicles` sans base (503) |
 
-Les décomptes et les CLS de l'accueil (quatre premières lignes) ont été relevés
-sur le build qui précède la dernière retouche — le moteur attend désormais que
-le mouvement soit autorisé avant d'être demandé ; les autres lignes, sur le
-build final. Le code final a été revérifié dans la série B.
+**Avant / après, mêmes sondes sur les deux builds**
 
-### B. Serveur de développement (mode démo), code final
+| Mesure | Avant | Après |
+| --- | --- | --- |
+| CLS `/`, 1440 × 900 | 0,003 ; 0,026 | 0,003 ; 0,003 |
+| CLS `/ar`, 1440 × 900 | 0,005 ; 0,021 ; 0,021 | 0,021 ; 0,021 ; 0,023 |
+| CLS `/faq`, 1440 × 900 | 0,002 | 0,002 |
+| CLS `/mentions-legales`, 1440 × 900 | 0,046 | 0,046 |
+| CLS `/` et `/ar`, 390 × 844 | 0 ; 0,00002 | 0 ; 0,00006 |
+| Défilement scripté, 1440 × 900, souris (3 passages) | 57–60 images/s ; pire image 47–172 ms | 56–58 images/s ; pire image 174–302 ms |
+| Défilement scripté, 390 × 844 (3 passages) | 58–59 images/s ; pire image 39–67 ms | 58 images/s ; pire image 56–71 ms |
+| Temps de script pour un défilement de page entière | 87–122 ms | 101–166 ms |
+| « Votre voyage » : titre ou tuile non révélés après un défilement rapide (390 × 844) | 0 passage sur 38 | 0 sur 40 |
 
-Fenêtres 1440 × 900 et 390 × 844. Le mode démo ajoute un bandeau en haut de
-page : les décomptes ne sont pas comparables à ceux de la série A.
+- **Décalages de mise en page : mêmes valeurs avant et après.** Leurs sources
+  sont le titre du hero, qui se recompose dans les 0,6 s suivant le chargement
+  (surtout en arabe), et le bandeau de titre des pages intérieures. Aucun bloc
+  animé n'en fait partie ; ils sont aussi présents en mouvement réduit.
+- **Cadence : un à deux points de moins**, et une image longue (0,17 à 0,30 s)
+  à l'arrivée en bas de page à 1440 px, vue une fois sur trois avant. Aucune
+  tâche JavaScript longue à 1440 px ; à 390 px, une de 56 à 65 ms dans deux
+  passages sur trois.
+- **« Votre voyage »** garde son propre observateur, inchangé. Vitesses réelles
+  de ≈ 1 900 à ≈ 4 900 px/s (mesurées sur la moitié des passages ; ≈ 3 100 px/s
+  demandés sur les autres). Une série précédente, sur le même code, avait
+  relevé des manques à ≈ 3 100 px/s (titre : 2 passages sur 8 ; au moins une
+  tuile : 5 sur 8 ; aucun avant) : non reproduit ici. Dans tous les cas, un
+  élément manqué se révèle dès qu'il revient à l'écran.
+
+### B. Serveur de développement (mode démo)
+
+Pour les pages qui exigent des données, et pour compter les requêtes vers le
+moteur. Le mode démo ajoute un bandeau en haut de page.
 
 | Critère | Mesuré |
 | --- | --- |
-| Accueil 1440 × 900 (`/`, `/ar`) | 20 blocs armés, aucun à l'écran → 20 au repos, `transform: none` |
-| Accueil 390 × 844 (`/`, `/ar`, `/en`) | 15 armés → 15 au repos ; CLS 0 ; aucun débordement horizontal |
-| Mouvement réduit (les deux fenêtres) | 20 statiques ; aucune requête vers le moteur ; ni filet, ni frise, ni dépliage |
-| Saut au milieu de la page | aucun bloc passé resté armé ; ceux sous l'écran le restent (14 à 1440, 12 à 390) |
-| Saut en bas de page | tous les blocs au repos en ≈ 1,2 s ; en remontant écran par écran, aucun bloc masqué |
-| Délai « ligne franchie → début d'apparition », défilement à ≈ 3 200 px/s | médiane 17–26 ms (une image). Maximum 32 et 100 ms à 390 px ; à 1440 px, 76 ms sur un passage, 1,2 s pour deux blocs sur l'autre (voir ci-dessous) |
-| `/vehicules` (avec véhicules), `/services`, `/aeroport`, `/contact` | blocs armés → au repos : 11 et 12, 3 et 3, 6 et 6, 0 et 1 (1440 puis 390) |
+| `/vehicules` avec véhicules | 11 blocs armés à 1440, 12 à 390 → tous au repos |
+| `/aeroport` | 6 et 6 → au repos ; CLS 0,027 et 0,040, identiques avant (voir « Constat hors périmètre ») |
+| `/services`, `/contact` | 3 et 3 ; 0 et 1 → au repos |
 | `/faq` | rien d'armé : les six lignes tiennent dans le premier écran |
 | Fiche véhicule, page chauffeur (fr, en), `/a-propos`, `/mentions-legales` | pas de bloc `Reveal` ; filet présent |
 | `/reservation/<slug>` | ni filet, ni requête vers le moteur |
-| Toutes les pages ci-dessus | aucune erreur console ; aucun débordement horizontal |
-| Contrôles du dépôt | `tsc` ; clés i18n (0 manquante) ; contraste (88/88 AA) ; `test:pricing` ; `test:vehicle-image-fallback` (10/10) |
+| Accueil, mouvement réduit | aucune requête vers le moteur |
+| Accueil `/`, `/ar`, `/en` | comme en A : tous les blocs armés finissent au repos (20 à 1440, 15 à 390) |
+| Toutes ces pages | aucune erreur console ; aucun débordement horizontal |
 
-**Images longues à 1440 px.** Pendant le défilement scripté, 2 à 3 images par
-passage durent plus de 500 ms (la pire : 1,2 à 1,4 s), sans tâche JavaScript
-longue : c'est le rendu, pas le script. Le commit de départ fait de même dans
-les mêmes conditions (1 à 4 par passage, la pire : 1,1 à 1,5 s). Un bloc qui
-franchit la ligne pendant une telle image attend qu'elle se termine.
+Sur ce serveur, le défilement scripté à 1440 px produit des images de plus
+d'une seconde, avant comme après (1 à 4 par passage). Elles n'apparaissent pas
+sur le build de production.
 
-**Décalages de mise en page.** Les sources ont été relevées sur l'accueil,
-`/faq`, `/services`, `/mentions-legales` et `/aeroport` : aucune n'est un bloc
-animé.
+### Contrôles du dépôt
 
-- Accueil, 1440 px : 0,001 à 0,016 selon les passages — le titre du hero se
-  déplace d'un pixel, y compris en mouvement réduit (couche inerte).
-- Pages intérieures, 1440 px : 0,03 à 0,04 sur certains passages, au plus
-  0,001 à 390 px — le bandeau de titre se recompose environ 0,5 s après le
-  chargement. Intermittent ; relevé aussi en mouvement réduit sur `/faq`, et
-  déjà mesuré sur `/faq` avant cette passe (série A).
-- `/aeroport` : 0,027 (1440) et 0,040 (390), valeurs identiques sur le commit
-  de départ et en mouvement réduit — voir « Constat hors périmètre ».
+`tsc --noEmit` ; clés i18n (0 manquante) ; contraste (88/88 AA) ;
+`test:pricing` ; `test:vehicle-image-fallback` (10/10) ; `next build`
+(« Compiled successfully »). Le commit `feat(motion)` passe aussi `tsc` seul.
 
 ### Poids JavaScript (gzip, build de production)
 
@@ -166,17 +184,17 @@ n'est pas traité ici.
 - **Aucun appareil réel.** Tout est mesuré dans Chromium sans interface, en
   rendu logiciel : la fluidité sur téléphone reste à vérifier à la main. Ni
   Lighthouse ni mesure de LCP.
+- **Aucune intégration continue n'a construit cette branche** : les contrôles
+  Netlify de la PR échouent en 30 s, comme sur les PR précédentes ; le
+  déploiement Vercel n'a lieu qu'à la fusion. Le build a été fait en local.
 - **Sans base de données**, `/aeroport`, la page chauffeur et les fiches
   véhicule répondent 500 en production locale (avant comme après) : elles
   n'ont été vérifiées qu'en mode démo, sur le serveur de développement.
 - **Données structurées** : JSON valide et types attendus, mais non passées
   dans l'outil de test de Google (pas d'accès réseau).
-- **Section « Votre voyage ».** Elle garde sa propre apparition, inchangée.
-  Sur le build de production, à 390 px, sous un défilement scripté de
-  ≈ 3 100 px/s, le titre n'était pas encore révélé en fin de course dans
-  2 passages sur 8 et au moins une tuile dans 5 sur 8, contre 0 sur 8 avant.
-  Rien de tel à ≈ 1 800 px/s ni à 1440 px. L'élément se révèle dès qu'il
-  revient à l'écran, comme avant. Sensible au minutage ; cause non isolée.
+- **Section « Votre voyage ».** Des manques sous défilement très rapide ont été
+  relevés une fois, puis non reproduits sur 40 passages (voir « Mesures »). À
+  surveiller sur un vrai téléphone.
 - Les anciennes règles CSS `.reveal*` restent en place : le carrousel de la
   flotte s'en sert encore.
 - `npm run lint` n'est pas configuré dans le dépôt : non exécuté.
