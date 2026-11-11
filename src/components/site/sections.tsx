@@ -87,6 +87,7 @@ import {
 } from "@/components/site/hero-booking-bar";
 import { PhotoCard } from "@/components/site/photo-card";
 import { Reveal, stagger } from "@/components/site/reveal";
+import { TiltLink } from "@/components/motion/tilt";
 // Stepper horizontal interactif de la section « Réservez en 3 étapes ».
 import { ProcessStepper } from "@/components/site/process-stepper";
 import { Eyebrow } from "@/components/site/eyebrow";
@@ -1911,6 +1912,9 @@ export function ProcessSection() {
 // ============================================================
 const ATOUTS_WHATSAPP_FALLBACK = "+212661412759";
 
+/** Inclinaison 3D des trois cartes au pointeur (souris uniquement — voir `motion/tilt.tsx`). */
+const ATOUTS_TILT = { max: 5, lift: 1.012 } as const;
+
 /**
  * PREUVE SOCIALE — en tête de la section « Des atouts qui font la différence ».
  *
@@ -2590,7 +2594,11 @@ export function AtoutsSection({
         ) : null}
 
         <div ref={titleTriggerRef}>
-          <Reveal variant="lead" className="atouts-head-reveal">
+          {/* `cascade={false}` : en téléphone, le titre a sa propre apparition
+              rejouable (atouts-mobile.css) — ses balises restent donc de simples
+              balises, sans style en ligne. `--reveal: off` y coupe aussi le bloc
+              (motion.css) ; à partir de 768 px, le chapeau monte d'un seul tenant. */}
+          <Reveal variant="lead" cascade={false} className="atouts-head-reveal">
             <SectionHeading
               id="atouts-title"
               title={t.atouts.title}
@@ -2603,10 +2611,11 @@ export function AtoutsSection({
         <div className="atouts-grid section-gap">
           {/* Carte 1 — photo de flotte → page flotte */}
           <Reveal variant="none" delay={stagger(0, 80)} className="atouts-reveal min-w-0">
-            <Link
+            <TiltLink
               href="/vehicules"
               aria-label={t.atouts.cardFleet.aria}
               className="atouts-card atouts-card--photo"
+              options={ATOUTS_TILT}
             >
               <span className="atouts-card__pill atouts-card__photo-pill" aria-hidden="true">
                 <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
@@ -2628,14 +2637,16 @@ export function AtoutsSection({
               <div className="atouts-card__band">
                 <span className="atouts-card__caption">{t.atouts.cardFleet.text}</span>
               </div>
-            </Link>
+            </TiltLink>
           </Reveal>
 
           <Reveal variant="none" delay={stagger(1, 80)} className="atouts-reveal min-w-0">
-            <a
+            <TiltLink
               href="#reservation"
               aria-label={t.atouts.cardBooking.aria}
               className="atouts-card atouts-card--booking"
+              options={ATOUTS_TILT}
+              glare="ink"
             >
               <span className="atouts-card__body">
                 <h3 className="atouts-card__title">{t.atouts.cardBooking.title}</h3>
@@ -2644,16 +2655,18 @@ export function AtoutsSection({
               <span className="atouts-card__cta" aria-hidden="true">
                 <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
               </span>
-            </a>
+            </TiltLink>
           </Reveal>
 
           <Reveal variant="none" delay={stagger(2, 80)} className="atouts-reveal min-w-0">
-            <a
+            <TiltLink
               href={waHref}
               target="_blank"
               rel="noreferrer"
               aria-label={t.atouts.cardWhatsapp.aria}
               className="atouts-card atouts-card--whatsapp"
+              options={ATOUTS_TILT}
+              glare="ink"
             >
               <span className="atouts-card__body">
                 <h3 className="atouts-card__title">{t.atouts.cardWhatsapp.title}</h3>
@@ -2662,7 +2675,7 @@ export function AtoutsSection({
               <span className="atouts-card__cta" aria-hidden="true">
                 <AtoutsArrowIcon className="atouts-card__arrow h-[18px] w-[18px]" />
               </span>
-            </a>
+            </TiltLink>
           </Reveal>
         </div>
 

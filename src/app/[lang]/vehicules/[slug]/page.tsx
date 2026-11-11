@@ -7,7 +7,8 @@ import { toRouteLocale } from "@/lib/i18n-routing";
 import { specLabels } from "@/lib/vehicle-labels";
 import { formatMAD } from "@/lib/format";
 import { vehicleSlug } from "@/lib/utils";
-import { SITE_URL } from "@/lib/site-url";
+import { ORGANIZATION_REF, absoluteUrl, breadcrumbLd, pageUrl } from "@/lib/structured-data";
+import { JsonLd } from "@/components/seo/json-ld";
 import { ClientPageHeader } from "@/components/site/client-page-header";
 import { VehicleDetailClient } from "@/components/site/vehicle-detail-client";
 
@@ -87,31 +88,52 @@ export default async function VehicleDetailPage({ params }: { params: Params }) 
   const vehicle = await getVehicleForDetail(slug);
   if (!vehicle) notFound();
 
+  const t = dictionaries[locale];
+  const name = `${vehicle.brand} ${vehicle.model}`;
+  const path = `/vehicules/${slug}`;
+  const url = pageUrl(path, locale);
+  const price = vehicle.category.basePriceDay;
+
+  // Fiche produit : uniquement ce que la page affiche (nom, photo, marque,
+  // tarif journalier de la catégorie, disponibilité). Le tarif est un prix
+  // PAR JOUR : `priceSpecification` le précise (unité « DAY »). Aucune note,
+  // aucun avis.
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${vehicle.brand} ${vehicle.model}`,
-    description: fill(dictionaries[locale].seo.vehicle.jsonLdDescription, { category: specLabels(locale).category(vehicle.category.name), year: vehicle.year }),
-    image: vehicle.imageUrl
-      ? [vehicle.imageUrl.startsWith("/") ? `${SITE_URL}${vehicle.imageUrl}` : vehicle.imageUrl]
-      : undefined,
+    name,
+    description: fill(t.seo.vehicle.jsonLdDescription, { category: specLabels(locale).category(vehicle.category.name), year: vehicle.year }),
+    image: vehicle.imageUrl ? [absoluteUrl(vehicle.imageUrl)] : undefined,
     brand: { "@type": "Brand", name: vehicle.brand },
+    url,
     offers: {
       "@type": "Offer",
+      url,
       priceCurrency: "MAD",
-      price: vehicle.category.basePriceDay,
+      price,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price,
+        priceCurrency: "MAD",
+        unitCode: "DAY",
+      },
       availability: vehicle.status === "available" ? "https://schema.org/InStock" : "https://schema.org/LimitedAvailability",
+      seller: ORGANIZATION_REF,
     },
   };
+  const breadcrumb = breadcrumbLd(locale, t.nav.home, [
+    { name: t.nav.fleet, path: "/vehicules" },
+    { name, path },
+  ]);
 
   return (
     <>
       <ClientPageHeader
         page="detail"
-        title={`${vehicle.brand} ${vehicle.model}`}
+        title={name}
         vehicle={{ categoryName: vehicle.category.name, year: vehicle.year, transmission: vehicle.transmission }}
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={[breadcrumb, jsonLd]} />
       <VehicleDetailClient vehicle={vehicle} />
     </>
   );

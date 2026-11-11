@@ -1,13 +1,64 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import * as m from "framer-motion/m";
 import { ArrowRight, Briefcase, Gauge, Users } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { useI18n } from "@/components/site/i18n-provider";
+import { MotionBoundary } from "@/components/motion/motion-boundary";
+import { TiltGlare, TiltLayer, useTilt } from "@/components/motion/tilt";
 import type { PublicVehicle } from "@/lib/types";
 import "./family-journeys.css";
+
+/** `next/link` rendu par Framer Motion : même lien, même balise `<a>`, capable de s'incliner. */
+const MotionLink = m.create(Link);
+
+/**
+ * TUILE DE VOYAGE — le lien entier, incliné en 3D sous le pointeur.
+ *
+ * Souris uniquement (voir `useTilt`) : la tuile pivote vers le pointeur, un
+ * reflet glisse sur la photo et le texte se décale de quelques pixels — il
+ * semble posé au-dessus de l'image. Sur téléphone, en mouvement réduit ou
+ * sans JavaScript, c'est exactement le lien d'origine (mêmes classes, aucun
+ * style en ligne) : la mise en page mobile et l'apparition existante de la
+ * mosaïque ne changent pas.
+ *
+ * La grande tuile est très large : son angle est réduit de moitié, sinon ses
+ * bords se déplaceraient deux fois plus que ceux des petites.
+ */
+function JourneyTile({
+  href,
+  card,
+  lead,
+  media,
+  copy,
+}: {
+  href: string;
+  card: string;
+  lead: boolean;
+  /** Photos (bureau + mobile) et voile : restent solidaires de la tuile. */
+  media: ReactNode;
+  /** Bloc de texte : calque en relief. */
+  copy: ReactNode;
+}) {
+  const tilt = useTilt({ max: lead ? 2.2 : 4, lift: lead ? 1.004 : 1.01 });
+  return (
+    <MotionBoundary>
+      <MotionLink href={href} className="fj-tile" data-card={card} {...tilt.bind}>
+        {media}
+        <TiltLayer tilt={tilt} depth={lead ? 10 : 7} className="fj-tile__copy">
+          {copy}
+        </TiltLayer>
+        <span className="fj-tile__arrow" aria-hidden="true">
+          <ArrowRight className="rtl-flip" size={18} strokeWidth={1.8} />
+        </span>
+        <TiltGlare tilt={tilt} />
+      </MotionLink>
+    </MotionBoundary>
+  );
+}
 
 /**
  * SÉLECTEUR D'INTENTION — trois cartes compactes sous la photo du chapitre
@@ -167,53 +218,59 @@ export function FamilyJourneys({
             const isLead = index === 0;
             return (
               <li key={key} className={isLead ? "fj-mosaic__cell fj-mosaic__cell--lead" : "fj-mosaic__cell"}>
-                <Link href={href} className="fj-tile" data-card={key}>
-                  <Image
-                    src={MOSAIC_PHOTO[key]}
-                    alt=""
-                    fill
-                    sizes={isLead ? "(min-width: 1024px) 780px, 100vw" : "(min-width: 1024px) 380px, 50vw"}
-                    quality={74}
-                    loading="lazy"
-                    className="fj-tile__img fj-tile__img--desktop"
-                  />
-                  <span className="fj-tile__media" aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={mobilePhoto.src}
-                      alt=""
-                      width={mobilePhoto.width}
-                      height={mobilePhoto.height}
-                      loading="lazy"
-                      decoding="async"
-                      className="fj-tile__img fj-tile__img--mobile"
-                    />
-                  </span>
-                  <span className="fj-tile__scrim" aria-hidden="true" />
-                  <span className="fj-tile__copy">
-                    <span className="fj-tile__kicker">
-                      <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
-                      {card.title}
-                    </span>
-                    {isLead ? (
-                      <>
-                        <span className="fj-tile__title">{t.home.familyFleetTitle}</span>
+                <JourneyTile
+                  href={href}
+                  card={key}
+                  lead={isLead}
+                  media={
+                    <>
+                      <Image
+                        src={MOSAIC_PHOTO[key]}
+                        alt=""
+                        fill
+                        sizes={isLead ? "(min-width: 1024px) 780px, 100vw" : "(min-width: 1024px) 380px, 50vw"}
+                        quality={74}
+                        loading="lazy"
+                        className="fj-tile__img fj-tile__img--desktop"
+                      />
+                      <span className="fj-tile__media" aria-hidden="true">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={mobilePhoto.src}
+                          alt=""
+                          width={mobilePhoto.width}
+                          height={mobilePhoto.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="fj-tile__img fj-tile__img--mobile"
+                        />
+                      </span>
+                      <span className="fj-tile__scrim" aria-hidden="true" />
+                    </>
+                  }
+                  copy={
+                    <>
+                      <span className="fj-tile__kicker">
+                        <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                        {card.title}
+                      </span>
+                      {isLead ? (
+                        <>
+                          <span className="fj-tile__title">{t.home.familyFleetTitle}</span>
+                          <span className="fj-tile__text">{card.text}</span>
+                          <span className="fj-tile__note">{t.home.vehiclesSubtitle}</span>
+                        </>
+                      ) : desktopText ? (
+                        <>
+                          <span className="fj-tile__text fj-tile__text--mobile">{card.text}</span>
+                          <span className="fj-tile__text fj-tile__text--desktop">{desktopText}</span>
+                        </>
+                      ) : (
                         <span className="fj-tile__text">{card.text}</span>
-                        <span className="fj-tile__note">{t.home.vehiclesSubtitle}</span>
-                      </>
-                    ) : desktopText ? (
-                      <>
-                        <span className="fj-tile__text fj-tile__text--mobile">{card.text}</span>
-                        <span className="fj-tile__text fj-tile__text--desktop">{desktopText}</span>
-                      </>
-                    ) : (
-                      <span className="fj-tile__text">{card.text}</span>
-                    )}
-                  </span>
-                  <span className="fj-tile__arrow" aria-hidden="true">
-                    <ArrowRight className="rtl-flip" size={18} strokeWidth={1.8} />
-                  </span>
-                </Link>
+                      )}
+                    </>
+                  }
+                />
               </li>
             );
           })}

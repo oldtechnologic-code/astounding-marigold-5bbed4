@@ -395,6 +395,16 @@
   font-size: var(--btn-font-size-card);
 }
 
+/* Un CTA pleine largeur demande un pied EMPILÉ. Resté en ligne (fleet.css),
+   le bouton prenait toute la largeur et réduisait le prix à une largeur
+   nulle : « dès 250 MAD / jour » disparaissait SOUS le bouton, sur la page
+   flotte, en bureau comme en téléphone. Prix au-dessus, bouton dessous —
+   la disposition qu'ont déjà les résultats de réservation (.fleet-card--results). */
+.fleet-card:not(.fleet-card--results, .fleet-card--grid) .fleet-card__foot {
+  flex-direction: column;
+  align-items: stretch;
+}
+
 /* ------------------------------------------------------------------
    6. CHAMPS DE FORMULAIRE
    ------------------------------------------------------------------ */

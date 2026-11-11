@@ -79,12 +79,18 @@ import "@/components/site/hero-slide-layout.css";
 import "../impact-skin/tokens.css";
 import "../impact-skin/components.css";
 import "../impact-skin/sections.css";
+// COUCHE DE MOUVEMENT (Framer Motion) — après la peau : géométrie des calques
+// ajoutés (reflet 3D, filet de progression), réglages par palier, impression.
+import "../motion.css";
 import { Navbar } from "@/components/site/navbar";
 import { Footer } from "@/components/site/footer";
 import { I18nProvider } from "@/components/site/i18n-provider";
 import { RouteTransition } from "@/components/site/route-transition";
 import { DemoBanner } from "@/components/site/demo-banner";
-import { OFFICIAL_BRAND_NAME, PUBLIC_LOGO_URL } from "@/lib/brand";
+import { MotionProvider } from "@/components/motion/motion-provider";
+import { JsonLd } from "@/components/seo/json-ld";
+import { OFFICIAL_BRAND_NAME } from "@/lib/brand";
+import { siteGraph } from "@/lib/structured-data";
 import { SITE_URL, OG_IMAGE } from "@/lib/site-url";
 import { isDemoMode } from "@/lib/demo-mode";
 import { WARM_OVERRIDE_ENABLED, warmOverrideScript, type WarmVariant } from "@/lib/warm-surface";
@@ -158,6 +164,7 @@ export async function generateMetadata({ params }: { params: LayoutParams }): Pr
     twitter: {
       card: "summary_large_image",
       title,
+      description: seo.ogDescription,
       images: [OG_IMAGE.url],
     },
     // MODE DÉMO : noindex strict (meta robots noindex, nofollow) — le site
@@ -205,33 +212,22 @@ export default async function RootLayout({ children, params }: { children: React
           />
         ) : null}
         <I18nProvider initialLocale={locale}>
-          <div className="flex min-h-screen flex-col">
-            {demoMode ? <DemoBanner /> : null}
-            <RouteTransition />
-            <Navbar agency={agency} />
-            <main className="flex-1">{children}</main>
-            <Footer agency={agency} />
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "AutoRental",
-                  name: agency.name,
-                  url: siteUrl,
-                  logo: PUBLIC_LOGO_URL,
-                  telephone: agency.phone,
-                  email: agency.email,
-                  address: {
-                    "@type": "PostalAddress",
-                    streetAddress: agency.address,
-                    addressLocality: agency.city,
-                    addressCountry: "MA",
-                  },
-                }),
-              }}
-            />
-          </div>
+          {/* Couche de mouvement : état partagé (moteur chargé, mouvement
+              réduit, souris). Aucun code de Framer Motion ici — le moteur est
+              fourni par `MotionBoundary`, au plus près des composants animés
+              (voir `components/motion/`). Rendu serveur inchangé. */}
+          <MotionProvider>
+            <div className="flex min-h-screen flex-col">
+              {demoMode ? <DemoBanner /> : null}
+              <RouteTransition />
+              <Navbar agency={agency} />
+              <main className="flex-1">{children}</main>
+              <Footer agency={agency} />
+              {/* Données structurées du site : l'agence (AutoRental) et le site
+                  (WebSite), reliés par @id — voir `lib/structured-data.ts`. */}
+              <JsonLd data={siteGraph(agency)} />
+            </div>
+          </MotionProvider>
         </I18nProvider>
         {/* Statistiques de visites — étape 5 : @vercel/analytics et
             @vercel/speed-insights ne posent aucun cookie. Jamais chargés en

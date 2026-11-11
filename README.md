@@ -258,7 +258,7 @@ jamais alourdir le JavaScript envoyé au client.
 (pas de version, pas de variables d'environnement, pas de message d'erreur). Vérifie la base avec
 un `SELECT 1` et un timeout de 2 secondes : `200` si elle répond, `503` sinon. Jamais mis en cache
 (`dynamic = "force-dynamic"`). Exclu de l'indexation via `Disallow: /api/health` dans
-`public/robots.txt`.
+`src/app/robots.ts` (qui génère `/robots.txt` ; l'adresse du sitemap y suit `NEXT_PUBLIC_SITE_URL`).
 
 ---
 
