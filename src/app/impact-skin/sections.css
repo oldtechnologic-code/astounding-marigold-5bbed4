@@ -566,6 +566,22 @@ details.group > summary span.rounded-full {
   box-shadow: none;
 }
 
+/* Cartes texte « Réserver » et « Confort » : la peau les pose en BLANC
+   (components.css §5), mais leur texte était resté celui de l'ancienne carte
+   d'encre (globals.css) — blanc sur blanc, donc illisible en bureau. Encre
+   sur blanc, gris de référence pour la ligne secondaire, et un anneau de
+   focus visible sur fond clair (l'ancien était blanc). */
+.atouts-section :is(.atouts-card--booking, .atouts-card--whatsapp),
+.atouts-section :is(.atouts-card--booking, .atouts-card--whatsapp) .atouts-card__title {
+  color: hsl(var(--neutral-4));
+}
+.atouts-section :is(.atouts-card--booking, .atouts-card--whatsapp) .atouts-card__text {
+  color: hsl(var(--neutral-4) / 0.62);
+}
+.atouts-section :is(.atouts-card--booking, .atouts-card--whatsapp):focus-visible {
+  outline-color: hsl(var(--neutral-4));
+}
+
 .atouts-section .atouts-card__title,
 .atouts-card__title {
   font-family: var(--font-heading);
