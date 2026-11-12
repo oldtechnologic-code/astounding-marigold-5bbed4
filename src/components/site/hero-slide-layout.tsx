@@ -87,6 +87,8 @@ export interface HeroSlideLayoutProps {
   blur?: HeroSlideBlurConfig;
   titleLine1: string;
   titleLine2: string;
+  /** Surtitre de la slide (un par slide, textes existants ou validés). */
+  eyebrow?: string;
   locationLine: string;
   pills: readonly [ReactNode, ReactNode];
   primaryCta: HeroSlidePrimaryCta;
@@ -102,6 +104,8 @@ export interface HeroSlideLayoutProps {
   titleScale?: number;
   desktopAlign?: "center" | "left";
   indicators: ReactNode;
+  /** Contrôle pause/lecture rendu à côté des indicateurs (même nœud partagé). */
+  pauseControl?: ReactNode;
   reserveCarZone?: boolean;
 }
 
@@ -153,7 +157,7 @@ function formatEditorialSentence(raw: string): string {
 
 /**
  * Isole le dernier mot de la seconde phrase pour l'accent éditorial
- * (« Prenez la *route.* » en latin, mot final doré gras en arabe).
+ * (« Prenez la *route.* » en latin, mot final rouge gras en arabe).
  */
 function splitAccentWord(raw: string): { prefix: string; accent: string } {
   const sentence = formatEditorialSentence(raw);
@@ -237,6 +241,7 @@ export function HeroSlideLayout({
   blur,
   titleLine1,
   titleLine2,
+  eyebrow,
   locationLine,
   pills,
   primaryCta,
@@ -250,6 +255,7 @@ export function HeroSlideLayout({
   titleScale,
   desktopAlign,
   indicators,
+  pauseControl,
   reserveCarZone = false,
 }: HeroSlideLayoutProps) {
   // Un seul <h1> actif dans le Hero, fusionnant les deux phrases à taille identique.
@@ -425,10 +431,16 @@ export function HeroSlideLayout({
             </div>
           ) : null}
 
+          {eyebrow ? (
+            <p className="hero-slide__eyebrow" dir="auto">
+              {eyebrow}
+            </p>
+          ) : null}
+
           <HeadingTag
             dir="auto"
             style={titleVars}
-            className="hero-slider__title hero-slide__title font-display tracking-display"
+            className="hero-slider__title hero-slide__title"
           >
             <span className="hero-slide__phrase hero-slide__phrase--1">
               <span className="hero-slide__phrase-inner">
@@ -449,54 +461,61 @@ export function HeroSlideLayout({
         <div className="hero-slide__car-zone" aria-hidden="true" />
 
         <div className="hero-slider__lower hero-slide__lower">
-          {indicators}
+          <div className="hero-slide__indicators">
+            {indicators}
+            {pauseControl}
+          </div>
 
-          <p className="hero-slide__location">
+          {/* Ligne de preuves unique : les mêmes faits que l'ancienne ligne
+              de lieux + les deux pastilles, sans boîte, séparés par de fines
+              barres verticales. Le tarif garde un léger accent (chiffres
+              rouges, tabular-nums) sans encadré. */}
+          <p className="hero-slide__proof" dir="auto">
+            <span className="hero-slide__proof-item">
+              <MapPin size={13} aria-hidden="true" />
+              <span dir="auto">
+                {locationParts.length >= 3
+                  ? locationParts.slice(0, -1).join(" · ")
+                  : locationLine}
+              </span>
+            </span>
             {locationParts.length >= 3 ? (
               <>
-                <span className="hero-slide__loc-primary">
-                  <MapPin size={13} aria-hidden="true" />
-                  <span dir="auto">
-                    {locationParts.slice(0, -1).join(" · ")}
-                  </span>
-                </span>
-                <span className="hero-slide__loc-sep" aria-hidden="true">
-                  ·
-                </span>
-                <span className="hero-slide__loc-tag" dir="auto">
+                <span className="hero-slide__proof-sep" aria-hidden="true" />
+                <span className="hero-slide__proof-item" dir="auto">
                   {locationParts[locationParts.length - 1]}
                 </span>
               </>
-            ) : (
-              <>
-                <MapPin size={13} aria-hidden="true" />
-                <span dir="auto">{locationLine}</span>
-              </>
-            )}
-          </p>
-
-          <div className="hero-slide__pills">
-            <span className="hero-slide__pill hero-slide__pill--price" dir="auto">
+            ) : null}
+            <span className="hero-slide__proof-sep" aria-hidden="true" />
+            <span
+              className="hero-slide__proof-item hero-slide__proof-item--price"
+              dir="auto"
+            >
               {highlightPriceDigits(pills[0])}
             </span>
-            <span className="hero-slide__pill hero-slide__pill--secondary">
-              {pills[1]}
-            </span>
-          </div>
+            <span className="hero-slide__proof-sep" aria-hidden="true" />
+            <span className="hero-slide__proof-item">{pills[1]}</span>
+          </p>
 
           <div className="hero-slider__actions hero-slide__actions">
-            {mobileBookingSlot ? (
-              mobileBookingSlot
-            ) : isHashPrimary ? (
+            {/* La barre compacte mobile et le bouton primaire occupent le
+                même emplacement : la barre (< 1024 px, masquée ensuite par
+                `.hbb-mobile`), le bouton (≥ 1024 px uniquement quand une
+                barre existe — `.hero-slide__cta--desktop-only`). Même
+                hauteur (54 px), même position, aucune bascule au changement
+                de slide. */}
+            {mobileBookingSlot}
+            {isHashPrimary ? (
               <a
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}
                 data-hero-cta=""
-                className="btn-primary hero-slider__cta hero-slide__cta"
+                className={`btn-primary hero-slider__cta hero-slide__cta${mobileBookingSlot ? " hero-slide__cta--desktop-only" : ""}`}
               >
                 <span dir="auto">{primaryCta.label}</span>
                 <ArrowRight
-                  className="h-4 w-4"
+                  className="h-4 w-4 rtl-flip"
                   strokeWidth={2.4}
                   aria-hidden="true"
                 />
@@ -506,11 +525,11 @@ export function HeroSlideLayout({
                 href={primaryCta.href}
                 onClick={primaryCta.onClick}
                 data-hero-cta=""
-                className="btn-primary hero-slider__cta hero-slide__cta"
+                className={`btn-primary hero-slider__cta hero-slide__cta${mobileBookingSlot ? " hero-slide__cta--desktop-only" : ""}`}
               >
                 <span dir="auto">{primaryCta.label}</span>
                 <ArrowRight
-                  className="h-4 w-4"
+                  className="h-4 w-4 rtl-flip"
                   strokeWidth={2.4}
                   aria-hidden="true"
                 />
@@ -523,7 +542,7 @@ export function HeroSlideLayout({
             >
               <span dir="auto">{secondaryLink.label}</span>
               <ArrowRight
-                className="h-3.5 w-3.5"
+                className="h-3.5 w-3.5 rtl-flip"
                 strokeWidth={2.2}
                 aria-hidden="true"
               />

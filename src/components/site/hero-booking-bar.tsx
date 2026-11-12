@@ -114,6 +114,46 @@ export function HeroMobileCompactBar({
 }
 
 /**
+ * Barre compacte lien (< 1024 px) pour la slide aéroport : exactement la
+ * même forme, la même taille et la même position que la barre de
+ * réservation des slides location (mêmes classes `.hbb-mobile`), mais
+ * c'est un lien vers la page aéroport — la destination et le libellé
+ * actuels de la slide 2 sont conservés, seule la présentation est unifiée.
+ * Masquée ≥ 1024 px comme la barre de réservation : le bouton primaire
+ * de la slide prend alors le relais (voir `hero-slide-layout.tsx`).
+ */
+export function HeroAirportLinkBar({
+  href,
+  title,
+  subtitle,
+}: {
+  href: string;
+  title: string;
+  subtitle: string;
+}) {
+  return (
+    <a
+      href={href}
+      data-hero-cta=""
+      data-hero-booking-bar=""
+      className="hbb-mobile"
+      aria-label={`${title} — ${subtitle}`}
+    >
+      <span className="hbb-mobile__pin" aria-hidden="true">
+        <MapPin size={18} strokeWidth={2.15} />
+      </span>
+      <span className="hbb-mobile__texts">
+        <span className="hbb-mobile__location">{title}</span>
+        <span className="hbb-mobile__dates tnum">{subtitle}</span>
+      </span>
+      <span className="hbb-mobile__cta-disc" aria-hidden="true">
+        <ArrowRight className="rtl-flip" size={18} strokeWidth={2.3} />
+      </span>
+    </a>
+  );
+}
+
+/**
  * Panneau inférieur mobile (< 1024 px) s'ouvrant du bas vers le haut et
  * réutilisant <BookingCard /> tel quel (zéro code dupliqué, zéro dépendance).
  */
