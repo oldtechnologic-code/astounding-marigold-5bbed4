@@ -314,6 +314,15 @@ html[data-hero-font="modern"] {
    CONTENEUR ALIGNÉ À GAUCHE, ESPACEMENT SOUS NAVBAR & PARITÉ RTL
    ============================================================ */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__content {
+  /* Colonne flex : la zone voiture (`.hero-slide__car-zone`, `flex: 1`)
+     absorbe l'espace libre, donc le bloc bas (indicateurs, preuves, CTA)
+     est ancré en bas quelle que soit la hauteur du bloc haut — la barre
+     d'action ne bouge pas d'un pixel au changement de slide. `gap: 0`
+     neutralise le `gap: 20px` de `.hero-slider__content` (premium-v2) :
+     les espacements restent ceux des blocs eux-mêmes. */
+  display: flex;
+  flex-direction: column;
+  gap: 0;
   padding-block-start: calc(var(--header-h) - 0.75rem);
   padding-block-end: calc(5.25rem + env(safe-area-inset-bottom, 0px));
   padding-inline: 1rem;
@@ -407,6 +416,35 @@ html[data-hero-font="modern"] {
   inline-size: 100%;
   gap: clamp(0.4375rem, 1.05svh, 0.6875rem);
   text-align: start;
+}
+
+/* Téléphone : le bloc bas est ancré en bas du contenu quand la hauteur
+   le permet (`min-height: 660px`). À 360 px de large, le contenu déborde
+   encore (~43 px) malgré la zone voiture réduite : sans ancrage, la barre
+   dérivait de 35 px entre les slides. L'ancrage est structurel — la
+   position ne dépend plus de la hauteur du bloc haut — et les décalages
+   reprennent exactement les paddings du contenu par palier. Sous 660 px
+   de haut, on retombe sur le flux (comportement actuel) pour éviter tout
+   chevauchement titre/CTA sur les très petits écrans. */
+@media (max-width: 767px) and (min-height: 660px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
+    position: absolute;
+    /* Sans cela, `inline-size: 100%` (règle de base) + `inset-inline`
+       sur-contraignent la boîte : l'inset de fin est ignoré, le bloc
+       garde la largeur du contenu et déborde de 16/20 px — le bouton
+       pause (dernier élément de la rangée) était coupé au bord droit.
+       Avec `auto`, ce sont les deux insets qui fixent la largeur. */
+    inline-size: auto;
+    inset-inline: 1rem;
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+@media (min-width: 390px) and (max-width: 767px) and (min-height: 660px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
+    inset-inline: 1.25rem;
+    bottom: calc(5.375rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* Hero premium : respiration, contraste et présence visuelle plus forte. */
@@ -672,7 +710,11 @@ html[data-hero-font="modern"] {
 
 /* Quand une barre compacte mobile occupe l'emplacement (< 1024 px), le
    bouton primaire ne s'affiche que sur ordinateur — même emplacement,
-   même hauteur (54 px), aucune bascule au changement de slide. */
+   même hauteur (54 px), aucune bascule au changement de slide.
+   Attention spécificité : la règle de style `.hero-slide__cta.btn-primary`
+   (5 classes) ne doit PAS fixer `display`, sinon elle écrase ce
+   `display: none` (4 classes) sur mobile — le bouton apparaissait sous
+   la barre et chevauchait « Découvrir ». */
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta--desktop-only {
   display: none;
 }
@@ -683,6 +725,11 @@ html[data-hero-font="modern"] {
   }
 }
 
+/* CTA sans barre mobile (aucune slide actuelle) : visible partout. */
+.hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary:not(.hero-slide__cta--desktop-only) {
+  display: inline-flex;
+}
+
 @media (min-width: 390px) {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
     gap: clamp(0.4375rem, 1svh, 0.625rem);
@@ -690,7 +737,6 @@ html[data-hero-font="modern"] {
 }
 
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__cta.btn-primary {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -873,6 +919,17 @@ html[data-hero-font="modern"] {
 @media (max-width: 767px) {
   .hero-slider .hero-slide.hero-slide--progressive .hero-slide__upper {
     margin-block-start: clamp(3.125rem, 8svh, 4.375rem);
+  }
+
+  /* Téléphone : la zone voiture idéale passe de 24svh à 16svh. À 390 px,
+     le contenu débordait de ~51 px (surtitre 2 lignes + titre 3 lignes
+     sur la slide 1) : sans espace libre, la zone voiture (`flex: 1`) ne
+     pouvait rien absorber et le bloc bas suivait le bloc haut — la barre
+     d'action dérivait jusqu'à 35 px entre les slides. Avec ~16 px
+     d'espace libre, le bloc bas est ancré en bas et la barre ne bouge
+     plus d'un pixel. Le titre ne bouge pas (bloc haut inchangé). */
+  .hero-slider {
+    --hero-car-ideal-h: 16svh;
   }
 }
 

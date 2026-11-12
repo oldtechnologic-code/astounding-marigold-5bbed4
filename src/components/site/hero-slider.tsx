@@ -186,6 +186,11 @@ function useHeroChoreography(
   const activeRef = useRef(0);
   const elapsedRef = useRef(0);
   const fadeTimerRef = useRef<number | null>(null);
+  /** Le focus était-il dans le hero au moment du changement de slide ?
+      Si oui, il faut le replacer ensuite (voir l'effet sous `go`) : la
+      slide sortante devient `inert` et le focus tomberait sinon sur
+      `<body>`, ce qui couperait la navigation clavier (flèches). */
+  const heroFocusRef = useRef(false);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -204,16 +209,13 @@ function useHeroChoreography(
   }, []);
 
   useEffect(() => {
-    let timer = 0;
-    const arm = () => {
-      timer = window.setTimeout(() => setReady(true), 300);
-    };
-    if (document.readyState === "complete") arm();
-    else window.addEventListener("load", arm, { once: true });
-    return () => {
-      window.removeEventListener("load", arm);
-      window.clearTimeout(timer);
-    };
+    // L'autoplay ne dépend plus du `load` de toute la page : une ressource
+    // lente hors hero (image eager sous le pli, transcodage à froid)
+    // retardait — voire bloquait — le démarrage du diaporama sur
+    // ordinateur. 300 ms après le montage, la première slide
+    // (prioritaire) est en place : le décompte peut démarrer.
+    const timer = window.setTimeout(() => setReady(true), 300);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -237,6 +239,8 @@ function useHeroChoreography(
     (next: number) => {
       const target = ((next % count) + count) % count;
       const previous = activeRef.current;
+      heroFocusRef.current =
+        sectionRef.current?.contains(document.activeElement) ?? false;
       activeRef.current = target;
       elapsedRef.current = 0;
       setProgress(0);
@@ -259,6 +263,21 @@ function useHeroChoreography(
     },
     [count, setProgress],
   );
+
+  /** Après un changement de slide, si le focus était dans le hero, on le
+      replace sur le bouton pause/lecture de la nouvelle slide active :
+      sans cela, la slide sortante devenant `inert`, le focus est perdu
+      (`<body>`) et les flèches clavier ne répondent plus. Le bouton est
+      le même sur les 3 slides, la navigation reprend immédiatement. */
+  useEffect(() => {
+    if (!heroFocusRef.current) return;
+    heroFocusRef.current = false;
+    sectionRef.current
+      ?.querySelector<HTMLElement>(
+        '.hero-slide[data-state="active"] .hero-slide__pause',
+      )
+      ?.focus({ preventScroll: true });
+  }, [active, sectionRef]);
 
   const running =
     ready &&

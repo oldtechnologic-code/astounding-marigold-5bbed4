@@ -89,7 +89,7 @@ export function HeroMobileCompactBar({
       aria-haspopup="dialog"
       aria-expanded={Boolean(ctx?.sheetOpen)}
       aria-controls="hero-booking-sheet"
-      aria-label={`${locationLine} — ${datesLine}`}
+      aria-label={`${locationLine} ${datesLine}`}
       onClick={(event) => {
         ctx?.openSheet(event.currentTarget);
       }}
@@ -137,7 +137,7 @@ export function HeroAirportLinkBar({
       data-hero-cta=""
       data-hero-booking-bar=""
       className="hbb-mobile"
-      aria-label={`${title} — ${subtitle}`}
+      aria-label={`${title} ${subtitle}`}
     >
       <span className="hbb-mobile__pin" aria-hidden="true">
         <MapPin size={18} strokeWidth={2.15} />
