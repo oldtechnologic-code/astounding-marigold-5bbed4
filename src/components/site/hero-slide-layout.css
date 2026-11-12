@@ -418,6 +418,28 @@ html[data-hero-font="modern"] {
   text-align: start;
 }
 
+/* Ordinateur : le bloc bas est ancré en bas du contenu, comme sur
+   téléphone. À 1440 px de large, le titre tient sur 3 lignes (59 px) :
+   le contenu débordait et le lien secondaire passait sous la barre de
+   réservation (jusqu'à ~104 px masqués à 1440×800). L'ancrage est
+   structurel : le lien finit 90 px au-dessus de la barre, quelle que
+   soit la hauteur du bloc haut. Les décalages reprennent les paddings
+   du contenu (5,5 rem, 9,125 rem quand la barre de réservation suit
+   le hero) et la largeur reste plafonnée à 600 px par la règle
+   `.hero-slide__content > *` existante. */
+@media (min-width: 1024px) {
+  .hero-slider .hero-slide.hero-slide--progressive .hero-slide__lower {
+    position: absolute;
+    inline-size: auto;
+    inset-inline: 2.5rem;
+    bottom: 5.5rem;
+  }
+
+  .hero-slider:has(+ .hbb-section) .hero-slide.hero-slide--progressive .hero-slide__lower {
+    bottom: 9.125rem;
+  }
+}
+
 /* Téléphone : le bloc bas est ancré en bas du contenu quand la hauteur
    le permet (`min-height: 660px`). À 360 px de large, le contenu déborde
    encore (~43 px) malgré la zone voiture réduite : sans ancrage, la barre
