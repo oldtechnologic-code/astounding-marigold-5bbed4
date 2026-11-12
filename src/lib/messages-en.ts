@@ -65,7 +65,7 @@ export const en: Dictionary = {
       trust: ["Free cancellation 24h", "WhatsApp 7 days/week", "Tax included"],
     },
     slide1Alt: "Red Genesis SUV on a desert mountain road",
-    slide2Alt: "A family loading luggage into a red car beside the sea at sunset",
+    slide2Alt: "Aircraft over an airport runway at sunset",
     reviews: {
       label: "Customer reviews",
       recommendedBy: "They recommend us",
@@ -91,6 +91,7 @@ export const en: Dictionary = {
     airportSlide: {
       title1: "LAND.",
       title2: "TAKE THE KEYS.",
+      eyebrow: "Airport arrival · Rabat-Salé / Casablanca",
     },
     rentalSlide: {
       title1: "RENT WITH EASE.",
@@ -1101,6 +1102,10 @@ export const en: Dictionary = {
     slideN: "{n} of {total}",
     heroImages: "Hero images",
     heroImageN: "Image {n} of {total}",
+    pauseAutoplay: "Pause the slideshow",
+    playAutoplay: "Resume the slideshow",
+    previousSlide: "Previous image",
+    nextSlide: "Next image",
     mainNav: "Main navigation",
     closeMenu: "Close menu",
     callAgency: "Call the agency",

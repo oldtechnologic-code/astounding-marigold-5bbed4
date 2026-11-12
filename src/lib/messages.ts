@@ -119,6 +119,8 @@ export interface Dictionary {
     airportSlide: {
       title1: string;
       title2: string;
+      /** Surtitre de la slide aéroport (FR/AR/EN). */
+      eyebrow: string;
     };
     rentalSlide: {
       title1: string;
@@ -1013,6 +1015,11 @@ export interface Dictionary {
     slideN: string;
     heroImages: string;
     heroImageN: string;
+    /** Libellés du contrôle du diaporama du héros (pause/lecture, navigation). */
+    pauseAutoplay: string;
+    playAutoplay: string;
+    previousSlide: string;
+    nextSlide: string;
     mainNav: string;
     closeMenu: string;
     callAgency: string;
@@ -1219,7 +1226,7 @@ export const fr: Dictionary = {
       trust: ["Annulation gratuite 24 h", "WhatsApp 7j/7", "Prix TTC"],
     },
     slide1Alt: "SUV Genesis rouge sur une route de montagne désertique",
-    slide2Alt: "Une famille charge ses bagages dans une voiture rouge au bord de la mer, au coucher du soleil",
+    slide2Alt: "Avion au-dessus d'une piste d'aéroport au coucher du soleil",
     reviews: {
       label: "Avis clients",
       recommendedBy: "Ils nous recommandent",
@@ -1245,6 +1252,7 @@ export const fr: Dictionary = {
     airportSlide: {
       title1: "ATTERRISSEZ.",
       title2: "PRENEZ LES CLÉS.",
+      eyebrow: "Arrivée aéroport · Rabat-Salé / Casablanca",
     },
     rentalSlide: {
       title1: "LOUEZ SIMPLEMENT.",
@@ -2266,6 +2274,10 @@ export const fr: Dictionary = {
     slideN: "{n} sur {total}",
     heroImages: "Visuels du héros",
     heroImageN: "Visuel {n} sur {total}",
+    pauseAutoplay: "Mettre le diaporama en pause",
+    playAutoplay: "Reprendre le diaporama",
+    previousSlide: "Visuel précédent",
+    nextSlide: "Visuel suivant",
     mainNav: "Navigation principale",
     closeMenu: "Fermer le menu",
     callAgency: "Appeler l'agence",
@@ -2539,7 +2551,7 @@ export const ar: Dictionary = {
       trust: ["إلغاء مجاني قبل 24 ساعة", "واتساب طوال الأسبوع", "الأسعار شاملة الضريبة"],
     },
     slide1Alt: "سيارة SUV جينيسيس حمراء على طريق جبلي صحراوي",
-    slide2Alt: "عائلة تضع أمتعتها في سيارة حمراء على ساحل البحر وقت الغروب",
+    slide2Alt: "طائرة فوق مدرج مطار عند غروب الشمس",
     reviews: {
       label: "تقييمات العملاء",
       recommendedBy: "يوصون بنا",
@@ -2565,6 +2577,7 @@ export const ar: Dictionary = {
     airportSlide: {
       title1: "اهبط.",
       title2: "استلم المفاتيح.",
+      eyebrow: "الوصول إلى المطار · الرباط-سلا / الدار البيضاء",
     },
     rentalSlide: {
       title1: "استأجر بسهولة.",
@@ -3565,6 +3578,10 @@ export const ar: Dictionary = {
     slideN: "{n} من {total}",
     heroImages: "صور الواجهة",
     heroImageN: "الصورة {n} من {total}",
+    pauseAutoplay: "إيقاف عرض الشرائح مؤقتًا",
+    playAutoplay: "استئناف عرض الشرائح",
+    previousSlide: "الصورة السابقة",
+    nextSlide: "الصورة التالية",
     mainNav: "التنقل الرئيسي",
     closeMenu: "إغلاق القائمة",
     callAgency: "اتصل بالوكالة",

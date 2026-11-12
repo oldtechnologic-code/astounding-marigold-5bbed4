@@ -47,7 +47,7 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
 } from "react";
-import { Check } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useI18n } from "@/components/site/i18n-provider";
 import { localizedPath } from "@/lib/i18n-routing";
 import { airportTranslations } from "@/data/airports";
@@ -58,7 +58,7 @@ import {
   type HeroSlideObjectPosition,
   type HeroSlideState,
 } from "./hero-slide-layout";
-import { HeroMobileCompactBar } from "./hero-booking-bar";
+import { HeroAirportLinkBar, HeroMobileCompactBar } from "./hero-booking-bar";
 import { HeroScrollCue } from "./hero-scroll-cue";
 import { useBookingSearchOptional } from "./fleet-search";
 
@@ -176,6 +176,9 @@ function useHeroChoreography(
   const [active, setActive] = useState(0);
   const [leaving, setLeaving] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
+  /** Pause décidée par l'utilisateur (bouton pause/lecture) : elle prime
+      sur le survol / le focus, qui ne font que suspendre temporairement. */
+  const [userPaused, setUserPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [tabHidden, setTabHidden] = useState(false);
   const [ready, setReady] = useState(false);
@@ -183,6 +186,11 @@ function useHeroChoreography(
   const activeRef = useRef(0);
   const elapsedRef = useRef(0);
   const fadeTimerRef = useRef<number | null>(null);
+  /** Le focus était-il dans le hero au moment du changement de slide ?
+      Si oui, il faut le replacer ensuite (voir l'effet sous `go`) : la
+      slide sortante devient `inert` et le focus tomberait sinon sur
+      `<body>`, ce qui couperait la navigation clavier (flèches). */
+  const heroFocusRef = useRef(false);
 
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
@@ -201,16 +209,13 @@ function useHeroChoreography(
   }, []);
 
   useEffect(() => {
-    let timer = 0;
-    const arm = () => {
-      timer = window.setTimeout(() => setReady(true), 300);
-    };
-    if (document.readyState === "complete") arm();
-    else window.addEventListener("load", arm, { once: true });
-    return () => {
-      window.removeEventListener("load", arm);
-      window.clearTimeout(timer);
-    };
+    // L'autoplay ne dépend plus du `load` de toute la page : une ressource
+    // lente hors hero (image eager sous le pli, transcodage à froid)
+    // retardait — voire bloquait — le démarrage du diaporama sur
+    // ordinateur. 300 ms après le montage, la première slide
+    // (prioritaire) est en place : le décompte peut démarrer.
+    const timer = window.setTimeout(() => setReady(true), 300);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -234,6 +239,8 @@ function useHeroChoreography(
     (next: number) => {
       const target = ((next % count) + count) % count;
       const previous = activeRef.current;
+      heroFocusRef.current =
+        sectionRef.current?.contains(document.activeElement) ?? false;
       activeRef.current = target;
       elapsedRef.current = 0;
       setProgress(0);
@@ -257,7 +264,29 @@ function useHeroChoreography(
     [count, setProgress],
   );
 
-  const running = ready && !reduced && !paused && !externalPaused && !tabHidden && count > 1;
+  /** Après un changement de slide, si le focus était dans le hero, on le
+      replace sur le bouton pause/lecture de la nouvelle slide active :
+      sans cela, la slide sortante devenant `inert`, le focus est perdu
+      (`<body>`) et les flèches clavier ne répondent plus. Le bouton est
+      le même sur les 3 slides, la navigation reprend immédiatement. */
+  useEffect(() => {
+    if (!heroFocusRef.current) return;
+    heroFocusRef.current = false;
+    sectionRef.current
+      ?.querySelector<HTMLElement>(
+        '.hero-slide[data-state="active"] .hero-slide__pause',
+      )
+      ?.focus({ preventScroll: true });
+  }, [active, sectionRef]);
+
+  const running =
+    ready &&
+    !reduced &&
+    !paused &&
+    !userPaused &&
+    !externalPaused &&
+    !tabHidden &&
+    count > 1;
 
   useEffect(() => {
     if (!running) return;
@@ -299,6 +328,8 @@ function useHeroChoreography(
     stateOf,
     setPaused,
     paused,
+    userPaused,
+    toggleUserPaused: useCallback(() => setUserPaused((v) => !v), []),
     tabHidden,
   };
 }
@@ -335,6 +366,8 @@ export function HeroSlider() {
     stateOf,
     setPaused,
     paused,
+    userPaused,
+    toggleUserPaused,
     tabHidden,
   } = useHeroChoreography(SLIDE_COUNT, heroRef, overlayPaused);
 
@@ -473,6 +506,38 @@ export function HeroSlider() {
     <HeroPills index={index} count={SLIDE_COUNT} select={go} />
   );
 
+  /** Bouton pause/lecture : le même nœud sur les 3 slides, dans la rangée
+      des indicateurs. Il ne suspend l'autoplay que sur décision de
+      l'utilisateur (le survol / le focus ne le réactivent pas). */
+  const pauseControl = (
+    <button
+      type="button"
+      className="hero-slide__pause"
+      onClick={toggleUserPaused}
+      aria-pressed={userPaused}
+      aria-label={userPaused ? t.a11y.playAutoplay : t.a11y.pauseAutoplay}
+    >
+      {userPaused ? (
+        <Play size={16} strokeWidth={2.4} aria-hidden="true" />
+      ) : (
+        <Pause size={16} strokeWidth={2.4} aria-hidden="true" />
+      )}
+    </button>
+  );
+
+  /** Villes de la ligne de lieux, réutilisées comme sous-titre de la barre
+      lien de la slide aéroport (« Rabat-Salé · Casablanca »). */
+  const airportCities = useMemo(
+    () =>
+      s3.location
+        .split("·")
+        .slice(0, 2)
+        .map((part) => part.trim())
+        .filter(Boolean)
+        .join(" · "),
+    [s3.location],
+  );
+
   return (
     <section
       ref={heroRef}
@@ -481,7 +546,7 @@ export function HeroSlider() {
       aria-roledescription={t.a11y.carousel}
       aria-label={t.a11y.heroImages}
       data-active-slide={SLIDE_KEYS[index]}
-      data-paused={paused || overlayPaused || tabHidden ? "true" : undefined}
+      data-paused={paused || userPaused || overlayPaused || tabHidden ? "true" : undefined}
       style={{ "--hero-fade": `${SLIDE_FADE_MS}ms` } as CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -522,6 +587,8 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING["suv-rouge"].blur}
         titleLine1={t.hero.rentalSlide.title1}
         titleLine2={t.hero.rentalSlide.title2}
+        eyebrow={t.hero.eyebrow}
+        desktopAlign="left"
         locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
@@ -535,6 +602,7 @@ export function HeroSlider() {
           href: fleetPath,
         }}
         indicators={indicators}
+        pauseControl={pauseControl}
       />
 
       {/* Slide 2 — Aéroport */}
@@ -556,17 +624,27 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING.aeroport.blur}
         titleLine1={t.hero.airportSlide.title1}
         titleLine2={t.hero.airportSlide.title2}
+        eyebrow={t.hero.airportSlide.eyebrow}
+        desktopAlign="left"
         locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
           label: airportT.form.title,
           href: `${airportPath}#arrivee`,
         }}
+        mobileBookingSlot={
+          <HeroAirportLinkBar
+            href={`${airportPath}#arrivee`}
+            title={airportT.form.title}
+            subtitle={airportCities}
+          />
+        }
         secondaryLink={{
           label: airportT.page.seeSteps,
           href: `${airportPath}#parcours`,
         }}
         indicators={indicators}
+        pauseControl={pauseControl}
       />
 
       {/* Slide 3 — SUV noir désert */}
@@ -589,6 +667,8 @@ export function HeroSlider() {
         blur={SLIDE_VISUAL_TUNING["coming-soon"].blur}
         titleLine1={s3.title1}
         titleLine2={s3.title2}
+        eyebrow={t.hero.tagline}
+        desktopAlign="left"
         locationLine={s3.location}
         pills={commonPills}
         primaryCta={{
@@ -602,7 +682,30 @@ export function HeroSlider() {
           href: fleetPath,
         }}
         indicators={indicators}
+        pauseControl={pauseControl}
       />
+
+      {/* Flèches prev/next — ordinateur uniquement (CSS), discrètes, en bas
+          à droite au-dessus de la barre de réservation. En RTL, les icônes
+          s'inversent (`rtl-flip`) et les touches clavier sont déjà inversées. */}
+      <div className="hero-slider__nav" role="group" aria-label={t.a11y.heroImages}>
+        <button
+          type="button"
+          className="hero-slider__nav-btn"
+          onClick={() => go(index - 1 + SLIDE_COUNT)}
+          aria-label={t.a11y.previousSlide}
+        >
+          <ChevronLeft className="rtl-flip" size={20} strokeWidth={2.2} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="hero-slider__nav-btn"
+          onClick={() => go(index + 1)}
+          aria-label={t.a11y.nextSlide}
+        >
+          <ChevronRight className="rtl-flip" size={20} strokeWidth={2.2} aria-hidden="true" />
+        </button>
+      </div>
 
       {/* Indicateur de défilement indépendant des slides (zéro ré-animation au changement de slide) */}
       <HeroScrollCue />
