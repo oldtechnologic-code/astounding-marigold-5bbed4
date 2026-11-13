@@ -16,6 +16,7 @@ import {
   ContactSection,
 } from "@/components/site/sections";
 import { TravelAdvisorSection } from "@/components/site/travel-advisor-section";
+import { RoadtripHome } from "@/components/site/roadtrip-guides";
 import { ProSection } from "@/components/site/pro-section";
 import { ReassuranceStrip } from "@/components/site/reassurance-strip";
 import { AirportHomeSection } from "@/components/site/airport-home-section";
@@ -80,6 +81,8 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       <AtoutsSection agency={agency} vehicles={vehicles} />
       {/* 5c. « Une voiture. Une destination. Nous préparons le reste. » + Marques */}
       <TravelAdvisorSection locale={locale} vehicles={vehicles} />
+      {/* Guides éditoriaux : brouillon isolé sur la branche de travail. */}
+      <RoadtripHome locale={locale} />
       {/* 6. Avis clients */}
       <TestimonialsSection />
       {/* 6b. « Le Maroc, côté passager » — chapitre premium sur fond ink,
