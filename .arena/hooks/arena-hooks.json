@@ -1,0 +1,71 @@
+{
+  "version": "1.0.0",
+  "description": "Définitions des hooks Arena (simulés). Arena n'émet pas d'événements d'outils : ces hooks sont des disciplines permanentes + des scripts invocables manuellement. Ils n'ont PAS d'exécution automatique.",
+  "mode": "simulated-manual",
+  "hooks": [
+    {
+      "id": "arena:pre-tool",
+      "arenaEvent": "before bash/write_file/edit_file (manuel)",
+      "eccEquivalent": "PreToolUse (Claude Code)",
+      "script": ".arena/hooks/pre-tool.js",
+      "eccScripts": [
+        ".claude/scripts/hooks/pre-bash-dispatcher.js",
+        ".claude/scripts/hooks/gateguard-fact-force.js",
+        ".claude/scripts/hooks/config-protection.js"
+      ],
+      "purpose": "Bloquer commandes dangereuses, protéger config sensible, forcer la vérification des faits avant écriture.",
+      "blocking": true
+    },
+    {
+      "id": "arena:post-tool",
+      "arenaEvent": "after bash/write_file/edit_file (manuel)",
+      "eccEquivalent": "PostToolUse / PostToolUseFailure (Claude Code)",
+      "script": ".arena/hooks/post-tool.js",
+      "eccScripts": [
+        ".claude/scripts/hooks/post-bash-dispatcher.js",
+        ".claude/scripts/hooks/post-edit-console-warn.js",
+        ".claude/scripts/hooks/post-edit-format.js",
+        ".claude/scripts/hooks/post-edit-typecheck.js"
+      ],
+      "purpose": "Avertir sur console.log, formater, typechecker, analyser les builds.",
+      "blocking": false
+    },
+    {
+      "id": "arena:session-start",
+      "arenaEvent": "début de session Arena (manuel)",
+      "eccEquivalent": "SessionStart (Claude Code)",
+      "script": ".arena/hooks/session-start.js",
+      "eccScripts": [
+        ".claude/scripts/hooks/session-start.js",
+        ".claude/scripts/hooks/session-start-bootstrap.js"
+      ],
+      "purpose": "Charger contexte borné (ARENA.md + mémoire), détecter état projet (git status, branche).",
+      "blocking": false
+    },
+    {
+      "id": "arena:session-end",
+      "arenaEvent": "fin de session Arena (manuel)",
+      "eccEquivalent": "SessionEnd (Claude Code)",
+      "script": ".arena/hooks/session-end.js",
+      "eccScripts": [
+        ".claude/scripts/hooks/session-end.js",
+        ".claude/scripts/hooks/session-end-marker.js"
+      ],
+      "purpose": "Persister résumé de session et décisions dans le memory vault.",
+      "blocking": false
+    },
+    {
+      "id": "arena:quality-gate",
+      "arenaEvent": "avant de déclarer une tâche terminée (manuel)",
+      "eccEquivalent": "Stop (Claude Code)",
+      "script": ".arena/hooks/pre-tool.js --tool Stop",
+      "eccScripts": [
+        ".claude/scripts/hooks/quality-gate.js",
+        ".claude/scripts/hooks/stop-format-typecheck.js",
+        ".claude/scripts/hooks/check-console-log.js"
+      ],
+      "purpose": "Gate qualité : format, typecheck, tests, pas de console.log. Bloque la déclaration de fin si échec.",
+      "blocking": true
+    }
+  ]
+}
