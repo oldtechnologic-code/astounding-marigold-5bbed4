@@ -173,6 +173,12 @@ for (const suite of ['hooks.test.js', 'git-hooks.test.js', 'persistence.test.js'
   record(`test-${suite.replace('.test.js', '')}`, `Suite ${suite}`, r.status === 0, `exit=${r.status}`);
 }
 
+// 15i-bis. Suites LYRA (phase 3)
+for (const suite of ['continuity.test.js', 'council.test.js', 'procedural.test.js', 'security.test.js']) {
+  const r = run(process.execPath, ['--test', path.join(ROOT, '.arena', 'lyra', 'tests', suite)], { timeout: 300000 });
+  record(`lyra-${suite.replace('.test.js', '')}`, `Suite LYRA ${suite}`, r.status === 0, `exit=${r.status}`);
+}
+
 // 15j. Mémoire autonome (sans /tmp)
 const standalone = run(process.execPath, [path.join(ROOT, '.arena', 'scripts', 'memory-cli.js'), 'doctor']);
 record('memory-standalone', 'Memory Vault autonome (sans /tmp/ECC)', standalone.status === 0, `exit=${standalone.status}`);

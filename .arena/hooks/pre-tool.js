@@ -19,6 +19,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..', '..');
+const secretPatterns = require(path.join(ROOT, '.arena', 'lib', 'secret-patterns.js'));
 const HOOKS_DIR = path.join(ROOT, '.claude', 'scripts', 'hooks');
 
 const args = process.argv.slice(2);
@@ -52,21 +53,24 @@ if (tool === 'Bash' && cmd) {
       blocked = true;
     }
   }
-  // Détection de secrets : motifs ANCRÉS par frontière de mot et longueur réaliste.
-  // Correctif run_20261113230005_367b — l'ancien motif /sk-/ nu bloquait à tort
-  // `risk-assessment`, `task-list`, `risk-models.ts` (sous-chaînes de mots ordinaires).
-  const SECRET_PATTERNS = [
-    { re: /(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{16,}/, label: 'clé API sk-*' },
-    { re: /(^|[^A-Za-z0-9_])(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/, label: 'token GitHub' },
-    { re: /(^|[^A-Za-z0-9])AKIA[0-9A-Z]{16}([^A-Za-z0-9]|$)/, label: 'clé AWS' },
-    { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, label: 'clé privée PEM' },
-    { re: /(^|[^A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{10,}/, label: 'token Slack' },
-    { re: /postgres(ql)?:\/\/[^\s"']*:[^\s"'@]+@/i, label: 'URL de base avec mot de passe' },
-  ];
-  const secretHits = SECRET_PATTERNS.filter(p => p.re.test(cmd));
-  if (secretHits.length > 0) {
-    console.log(`⛔ BLOCK: secret potentiel dans la commande (${secretHits.map(s => s.label).join(', ')}). Ne jamais afficher de secret.`);
+  // Détection de secrets — SOURCE UNIQUE : .arena/lib/secret-patterns.js
+  // (corrige S4 : un seul seuil partagé avec git-check.js ; étend S3 aux URL à identifiants)
+  const secret = secretPatterns.scan(cmd, { scope: 'command' });
+  if (secret.blocked) {
+    console.log(secretPatterns.blockMessage(secret.hits));
     blocked = true;
+  }
+
+  // S1 / S2 : SIGNALÉS, NON TRAITÉS (décision de périmètre 2026-11-13).
+  // On informe sans bloquer — prétendre les couvrir serait mensonger.
+  const obf = secretPatterns.detectObfuscation(cmd);
+  if (obf.length > 0) {
+    console.log(`⚠️  INFO (non bloquant) : primitive(s) de reconstruction détectée(s) — ${obf.map(o => o.label).join(', ')}.`);
+    console.log(`   Un secret construit à l'exécution n'est PAS détectable par ce garde-fou.`);
+  }
+  const sens = secretPatterns.detectSensitivePaths(cmd);
+  if (sens.length > 0) {
+    console.log(`⚠️  INFO (non bloquant) : chemin sensible référencé (${sens.join(', ')}) — l'exfiltration n'est pas couverte.`);
   }
 }
 if ((tool === 'Write' || tool === 'Edit') && file) {

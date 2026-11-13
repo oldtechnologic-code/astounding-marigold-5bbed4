@@ -35,16 +35,11 @@ const opt = name => {
 const event = opt('--event') || 'pre-commit';
 const log = msg => process.stdout.write(`[arena:git:${event}] ${msg}\n`);
 
-const SECRET_PATTERNS = [
-  { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, label: 'clé privée PEM' },
-  { re: /\b(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/, label: 'token GitHub' },
-  { re: /\bsk-[A-Za-z0-9]{20,}/, label: 'clé API sk-*' },
-  { re: /\bAKIA[0-9A-Z]{16}\b/, label: 'clé AWS' },
-  { re: /\bxox[baprs]-[A-Za-z0-9-]{10,}/, label: 'token Slack' },
-  { re: /postgres(ql)?:\/\/[^\s"']*:[^\s"'@]+@/i, label: 'URL de base avec mot de passe' },
-];
-/* Fichiers exemptés du scan de secrets : documentation et fixtures de test uniquement.
-   Volontairement étroit — une exemption large rendrait le scan inutile. */
+// Motifs de secrets — SOURCE UNIQUE partagée avec pre-tool.js (.arena/lib/secret-patterns.js).
+// Correction de S4 : auparavant git-check utilisait un seuil de 20 caractères contre 16
+// dans pre-tool.js, laissant passer les clés de 16 à 19 caractères.
+const secretPatterns = require(path.join(ROOT, '.arena', 'lib', 'secret-patterns.js'));
+
 const ALLOWED_SECRET_FILES = /(^|\/)(\.env\.example|.*\.md|\.arena\/tests\/.*|\.arena\/data\/.*|scripts\/test\/.*)$/i;
 
 function stagedFiles() {
@@ -60,9 +55,8 @@ function scanSecrets(files) {
     try {
       content = spawnSync('git', ['show', `:${f}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 }).stdout || '';
     } catch { continue; }
-    for (const p of SECRET_PATTERNS) {
-      if (p.re.test(content)) hits.push({ file: f, kind: p.label });
-    }
+    const res = secretPatterns.scan(content, { scope: 'file' });
+    for (const h of res.hits) hits.push({ file: f, kind: h.label });
   }
   return hits;
 }

@@ -138,18 +138,55 @@ existants en `<hook>.ecc-preexisting` et installe un wrapper qui appelle **les d
 
 ## 6. Limites structurelles (à ne pas masquer)
 
-1. **Contournement de la détection de secrets** : `$(echo … | base64 -d)` reconstruit un
-   secret à l'exécution. Aucune regex de surface ne peut couvrir cela.
-2. **Exfiltration** : `curl -d @~/.aws/credentials` n'est pas bloqué. Angle mort identifié
-   (S2, HAUTE) et **non corrigé** en phase 2.
-3. **Divergence de seuil** : `pre-tool.js` bloque à partir de 16 caractères après `sk-`,
-   `git-check.js` à partir de 20. Fenêtre de trou 16–19 (S4).
-4. **Faux négatif assumé** : `task-sk-<16+>` n'est pas détecté (le `-` précédent est exclu
-   pour éviter les faux positifs). Arbitrage documenté.
-5. **Pas de parallélisme** : gains de temps nuls par rapport à un agent seul, mais
+1. **Contournement de la détection de secrets (S1)** : `$(echo … | base64 -d)` reconstruit
+   un secret à l'exécution. Aucune regex de surface ne peut couvrir cela. **Non traitable**
+   — signalé en `⚠️ INFO (non bloquant)`, jamais présenté comme couvert. Mesuré : 1/8.
+2. **Exfiltration (S2)** : `curl -d @~/.aws/credentials` n'est pas bloqué. **Non traitable**
+   par ce garde-fou. Mesuré : 0/6. Signalé en INFO.
+3. ~~**Divergence de seuil**~~ — **CORRIGÉ en phase 3 (S4)** : les deux hooks importent
+   désormais le même module (`.arena/lib/secret-patterns.js`), seuil unique à 16 caractères
+   après `sk-`. Mesure identique vérifiée sur 15/16/19/20.
+4. ~~**Identifiants dans une URL**~~ — **CORRIGÉ en phase 3 (S3)** : motif
+   `scheme://user:pass@` ajouté. Mesuré : 4/4.
+5. **Faux négatif assumé** : `task-sk-<16+>` n'est pas détecté (le `-` précédent est exclu
+   pour éviter les faux positifs). Arbitrage documenté, inchangé.
+6. **`pre-tool.js --tool Write` ne lit pas le contenu du fichier** : il ne contrôle que le
+   nom. Un secret écrit dans un fichier au nom anodin passe ce hook ; `git-check` le bloque
+   à l'indexation. Verrouillé par un test (`security.test.js`).
+7. **Pas de parallélisme** : gains de temps nuls par rapport à un agent seul, mais
    traçabilité et discipline supérieures.
-6. **Pas d'apprentissage** : aucune modification de poids, aucun fine-tuning. La mémoire
+8. **Pas d'apprentissage** : aucune modification de poids, aucun fine-tuning. La mémoire
    est un journal de contexte relu, pas un entraînement.
+
+## 6 bis. LYRA — couche cognitive (phase 3)
+
+LYRA est une couche de **fichiers et de vérifications**, pas un modèle. Elle
+ajoute à ECC : journal chaîné, mémoire à 5 catégories avec provenance et
+confiance, conseil contradictoire à garde-fous bloquants, cycle
+évaluation → promotion humaine → rollback.
+
+| Élément | Emplacement |
+|---|---|
+| Journal hash-chaîné | `.arena/lyra/data/ledger.jsonl` |
+| Fiches de confiance | `.arena/lyra/memory/<id>.json` (liées par `id` au vault ECC) |
+| Missions | `.arena/lyra/data/missions.json` |
+| Décisions | `.arena/lyra/data/decisions.json` |
+| Conseils | `.arena/lyra/data/councils/<id>.json` |
+| Procédures | `.arena/lyra/procedures/<nom>/vN.md` |
+| CLI | `.arena/scripts/lyra.js` |
+| Documentation complète | `.arena/lyra/README.md` |
+
+**Le schéma du vault ECC n'est pas modifié** : il n'accepte que `trust:
+unreviewed`, donc la confiance est stockée en sidecar.
+
+**Ce que LYRA ne fait pas** : aucun apprentissage de poids, aucune conscience,
+aucune inférence par un second modèle. Le conseil à 5 rôles est joué par **un
+seul** modèle : `independence: "procedural"` est inscrit dans chaque conseil et
+répété dans chaque verdict. Une proposition peut être **RÉFUTÉE** sur la base
+d'un fait vérifié par exécution — c'est arrivé sur une vraie question du dépôt.
+
+**Isolation** : `LYRA_DATA_DIR` déplace tout l'état (tests). Aucune protection
+n'est désactivée par cette variable.
 
 ## 7. Fichiers de référence
 
@@ -164,3 +201,5 @@ existants en `<hook>.ecc-preexisting` et installe un wrapper qui appelle **les d
 | `.arena/runs/<id>/REPORT.md` | Rapport d'exécution d'un run |
 | `.arena/hooks/README.md` | Traduction des événements hooks |
 | `.arena/tests/` | Tests : hooks, git-hooks, persistance, chargement, installation |
+| `.arena/lyra/` | Couche cognitive (phase 3) — voir `.arena/lyra/README.md` |
+| `.arena/lib/secret-patterns.js` | Référentiel unique des motifs de secrets (S3/S4) |

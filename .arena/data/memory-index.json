@@ -1,11 +1,11 @@
 {
-  "builtAt": "2026-11-13T23:05:45.181Z",
+  "builtAt": "2026-11-13T23:22:40.394Z",
   "scopes": [
     "project",
     "team"
   ],
-  "count": 17,
-  "avgLength": 20.529411764705884,
+  "count": 28,
+  "avgLength": 16.607142857142858,
   "df": {
     "16": 1,
     "5432": 1,
@@ -16,6 +16,12 @@
     "30005": 1,
     "30332": 1,
     "34739": 1,
+    "43022": 1,
+    "47170": 1,
+    "51337": 1,
+    "54885": 1,
+    "59087": 1,
+    "63920": 1,
     "orchestration": 2,
     "docs": 1,
     "tache": 1,
@@ -39,7 +45,7 @@
     "ignorees": 2,
     "echec": 2,
     "rapport": 2,
-    "arena": 9,
+    "arena": 13,
     "runs": 2,
     "report.md": 2,
     "agents": 3,
@@ -71,7 +77,7 @@
     "security-reviewer": 1,
     "a-corriger": 1,
     "installation": 1,
-    "ecc": 7,
+    "ecc": 11,
     "v2.2.3": 1,
     "adaptation": 1,
     "officielle": 1,
@@ -93,25 +99,29 @@
     "memory": 1,
     "vault": 1,
     "initialise": 1,
-    "validation": 5,
+    "validation": 9,
     "aucun": 1,
     "fichier": 1,
     "existant": 1,
     "supprime": 1,
     "session": 1,
-    "persistance": 10,
+    "persistance": 20,
     "1794611085268": 1,
-    "connaissance": 6,
-    "doit": 7,
-    "etre": 7,
-    "retrouvee": 6,
-    "processus": 6,
-    "distinct": 6,
-    "fact": 11,
+    "connaissance": 12,
+    "doit": 13,
+    "etre": 13,
+    "retrouvee": 12,
+    "processus": 12,
+    "distinct": 12,
+    "fact": 22,
     "1794610970406": 1,
-    "memoire": 4,
-    "testee": 4,
-    "2026-11-13": 4,
+    "memoire": 8,
+    "testee": 8,
+    "2026-11-13": 8,
+    "1794612069065": 1,
+    "1794611881474": 1,
+    "1794611928324": 1,
+    "1794612089450": 1,
     "supabase": 2,
     "pooler": 1,
     "ports": 1,
@@ -123,6 +133,9 @@
     "1794611145123": 1,
     "1794610976180": 1,
     "1794611083702": 1,
+    "p2": 1,
+    "1794611902754": 1,
+    "1794612160333": 1,
     "1794611042013": 1,
     "handoff": 1,
     "claude": 1,
@@ -423,6 +436,31 @@
       "length": 12,
       "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
     },
+    "mem_20261113_15128253cf184af89658": {
+      "id": "mem_20261113_15128253cf184af89658",
+      "title": "ECC Arena validation",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "validation"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:21:10.142Z",
+      "tokens": {
+        "ecc": 2,
+        "arena": 2,
+        "validation": 3,
+        "memoire": 1,
+        "persistance": 1,
+        "testee": 1,
+        "2026-11-13": 1,
+        "fact": 1
+      },
+      "length": 12,
+      "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
+    },
     "mem_20261113_270ee8f2e44144688f39": {
       "id": "mem_20261113_270ee8f2e44144688f39",
       "title": "ECC Arena validation",
@@ -447,6 +485,114 @@
       },
       "length": 12,
       "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
+    },
+    "mem_20261113_2ea67a0697894633acf4": {
+      "id": "mem_20261113_2ea67a0697894633acf4",
+      "title": "Persistance 54885 1794612069065",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "persistance"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:21:09.101Z",
+      "tokens": {
+        "54885": 1,
+        "persistance": 2,
+        "1794612069065": 1,
+        "connaissance": 1,
+        "doit": 1,
+        "etre": 1,
+        "retrouvee": 1,
+        "processus": 1,
+        "distinct": 1,
+        "fact": 1
+      },
+      "length": 11,
+      "body": "Cette connaissance doit être retrouvée par un processus distinct."
+    },
+    "mem_20261113_312fd14d7e094bcb909d": {
+      "id": "mem_20261113_312fd14d7e094bcb909d",
+      "title": "Persistance 43022 1794611881474",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "persistance"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:18:01.506Z",
+      "tokens": {
+        "43022": 1,
+        "persistance": 2,
+        "1794611881474": 1,
+        "connaissance": 1,
+        "doit": 1,
+        "etre": 1,
+        "retrouvee": 1,
+        "processus": 1,
+        "distinct": 1,
+        "fact": 1
+      },
+      "length": 11,
+      "body": "Cette connaissance doit être retrouvée par un processus distinct."
+    },
+    "mem_20261113_34c74b6c562a4e6b9bbc": {
+      "id": "mem_20261113_34c74b6c562a4e6b9bbc",
+      "title": "Persistance 51337 1794611928324",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "persistance"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:18:48.355Z",
+      "tokens": {
+        "51337": 1,
+        "persistance": 2,
+        "1794611928324": 1,
+        "connaissance": 1,
+        "doit": 1,
+        "etre": 1,
+        "retrouvee": 1,
+        "processus": 1,
+        "distinct": 1,
+        "fact": 1
+      },
+      "length": 11,
+      "body": "Cette connaissance doit être retrouvée par un processus distinct."
+    },
+    "mem_20261113_39559c24eb224ade8a4f": {
+      "id": "mem_20261113_39559c24eb224ade8a4f",
+      "title": "Persistance 59087 1794612089450",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "persistance"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:21:29.480Z",
+      "tokens": {
+        "59087": 1,
+        "persistance": 2,
+        "1794612089450": 1,
+        "connaissance": 1,
+        "doit": 1,
+        "etre": 1,
+        "retrouvee": 1,
+        "processus": 1,
+        "distinct": 1,
+        "fact": 1
+      },
+      "length": 11,
+      "body": "Cette connaissance doit être retrouvée par un processus distinct."
     },
     "mem_20261113_3bbc75ad53684ee987b3": {
       "id": "mem_20261113_3bbc75ad53684ee987b3",
@@ -475,6 +621,31 @@
       },
       "length": 14,
       "body": "Le pooler Supabase utilise le port 6543 pour les requêtes et 5432 pour les migrations directes."
+    },
+    "mem_20261113_673a3b3bc20a4a2e8367": {
+      "id": "mem_20261113_673a3b3bc20a4a2e8367",
+      "title": "ECC Arena validation",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "validation"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:18:29.502Z",
+      "tokens": {
+        "ecc": 2,
+        "arena": 2,
+        "validation": 3,
+        "memoire": 1,
+        "persistance": 1,
+        "testee": 1,
+        "2026-11-13": 1,
+        "fact": 1
+      },
+      "length": 12,
+      "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
     },
     "mem_20261113_6b21996cbe8348ccae65": {
       "id": "mem_20261113_6b21996cbe8348ccae65",
@@ -582,6 +753,56 @@
       "length": 12,
       "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
     },
+    "mem_20261113_b3e1461fcc0a4e30b8a4": {
+      "id": "mem_20261113_b3e1461fcc0a4e30b8a4",
+      "title": "ECC Arena validation",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "validation"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:22:20.949Z",
+      "tokens": {
+        "ecc": 2,
+        "arena": 2,
+        "validation": 3,
+        "memoire": 1,
+        "persistance": 1,
+        "testee": 1,
+        "2026-11-13": 1,
+        "fact": 1
+      },
+      "length": 12,
+      "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
+    },
+    "mem_20261113_b4686d8d13a0483a93bf": {
+      "id": "mem_20261113_b4686d8d13a0483a93bf",
+      "title": "ECC Arena validation",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "validation"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:18:04.149Z",
+      "tokens": {
+        "ecc": 2,
+        "arena": 2,
+        "validation": 3,
+        "memoire": 1,
+        "persistance": 1,
+        "testee": 1,
+        "2026-11-13": 1,
+        "fact": 1
+      },
+      "length": 12,
+      "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
+    },
     "mem_20261113_cfd5bc64e910412bb74e": {
       "id": "mem_20261113_cfd5bc64e910412bb74e",
       "title": "ECC Arena validation",
@@ -606,6 +827,77 @@
       },
       "length": 12,
       "body": "Mémoire de validation ECC Arena — persistance testée le 2026-11-13."
+    },
+    "mem_20261113_d2a5897178b64e43897e": {
+      "id": "mem_20261113_d2a5897178b64e43897e",
+      "title": "__p2",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [],
+      "links": [],
+      "createdAt": "2026-11-13T23:08:00.089Z",
+      "tokens": {
+        "p2": 1,
+        "fact": 1
+      },
+      "length": 2,
+      "body": "x"
+    },
+    "mem_20261113_ee5303a0f6db4dc4a7bb": {
+      "id": "mem_20261113_ee5303a0f6db4dc4a7bb",
+      "title": "Persistance 47170 1794611902754",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "persistance"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:18:22.783Z",
+      "tokens": {
+        "47170": 1,
+        "persistance": 2,
+        "1794611902754": 1,
+        "connaissance": 1,
+        "doit": 1,
+        "etre": 1,
+        "retrouvee": 1,
+        "processus": 1,
+        "distinct": 1,
+        "fact": 1
+      },
+      "length": 11,
+      "body": "Cette connaissance doit être retrouvée par un processus distinct."
+    },
+    "mem_20261113_f1f7a862b34c4cd2985e": {
+      "id": "mem_20261113_f1f7a862b34c4cd2985e",
+      "title": "Persistance 63920 1794612160333",
+      "kind": "fact",
+      "scope": "project",
+      "trust": "unreviewed",
+      "status": "active",
+      "tags": [
+        "persistance"
+      ],
+      "links": [],
+      "createdAt": "2026-11-13T23:22:40.369Z",
+      "tokens": {
+        "63920": 1,
+        "persistance": 2,
+        "1794612160333": 1,
+        "connaissance": 1,
+        "doit": 1,
+        "etre": 1,
+        "retrouvee": 1,
+        "processus": 1,
+        "distinct": 1,
+        "fact": 1
+      },
+      "length": 11,
+      "body": "Cette connaissance doit être retrouvée par un processus distinct."
     },
     "mem_20261113_f2607d31f02442a6ae03": {
       "id": "mem_20261113_f2607d31f02442a6ae03",

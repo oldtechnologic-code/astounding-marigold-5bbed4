@@ -1,0 +1,115 @@
+{
+  "updatedAt": "2026-11-13T23:21:53.098Z",
+  "missions": [
+    {
+      "id": "mission_20261113231322_apix",
+      "goal": "Auditer la couverture de tests du calcul de prix",
+      "acceptance": [
+        "tests existants listés",
+        "lacunes identifiées"
+      ],
+      "owner": "arena",
+      "notes": "sonde de lecture seule de la phase 3 (aucun code livré) ; remplacée par la mission LYRA",
+      "createdAt": "2026-11-13T23:13:22.538Z",
+      "updatedAt": "2026-11-13T23:13:22.541Z",
+      "status": "abandoned",
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "tests existants listés",
+          "state": "doing",
+          "updatedAt": "2026-11-13T23:13:22.541Z",
+          "evidence": null
+        },
+        {
+          "id": "t2",
+          "label": "lacunes identifiées",
+          "state": "todo",
+          "updatedAt": "2026-11-13T23:13:22.538Z",
+          "evidence": null
+        }
+      ],
+      "runs": [],
+      "decisions": [],
+      "sessions": []
+    },
+    {
+      "id": "mission_20261113232044_kcyz",
+      "goal": "Livrer la couche cognitive LYRA (phase 3) au-dessus d'ECC et d'Arena",
+      "acceptance": [
+        "journal hash-chaîné vérifiable",
+        "mémoire 5 catégories avec provenance et confiance",
+        "conseil 5 rôles avec garde-fous bloquants",
+        "amélioration par A/B + promotion humaine + rollback",
+        "S3/S4 traités, S1/S2 documentés comme non traitables",
+        "continuité démontrée sur processus séparés"
+      ],
+      "owner": "arena",
+      "notes": "",
+      "createdAt": "2026-11-13T23:20:44.462Z",
+      "updatedAt": "2026-11-13T23:21:53.098Z",
+      "status": "closed",
+      "tasks": [
+        {
+          "id": "t1",
+          "label": "journal hash-chaîné vérifiable",
+          "state": "verified",
+          "updatedAt": "2026-11-13T23:20:52.494Z",
+          "evidence": [
+            "validate-install 31/31 + ledger.verify ok"
+          ]
+        },
+        {
+          "id": "t2",
+          "label": "mémoire 5 catégories avec provenance et confiance",
+          "state": "verified",
+          "updatedAt": "2026-11-13T23:20:52.598Z",
+          "evidence": [
+            "doctor: 23/23 fiches, 0 orpheline, index à jour"
+          ]
+        },
+        {
+          "id": "t3",
+          "label": "conseil 5 rôles avec garde-fous bloquants",
+          "state": "verified",
+          "updatedAt": "2026-11-13T23:20:52.711Z",
+          "evidence": [
+            "10/10 répété 2x"
+          ]
+        },
+        {
+          "id": "t4",
+          "label": "amélioration par A/B + promotion humaine + rollback",
+          "state": "verified",
+          "updatedAt": "2026-11-13T23:20:52.845Z",
+          "evidence": [
+            "13/13 répété 2x"
+          ]
+        },
+        {
+          "id": "t5",
+          "label": "S3/S4 traités, S1/S2 documentés comme non traitables",
+          "state": "verified",
+          "updatedAt": "2026-11-13T23:20:52.983Z",
+          "evidence": [
+            "11/11 répété 2x"
+          ]
+        },
+        {
+          "id": "t6",
+          "label": "continuité démontrée sur processus séparés",
+          "state": "verified",
+          "updatedAt": "2026-11-13T23:20:53.102Z",
+          "evidence": [
+            "5/5 répété 2x, aucun résidu"
+          ]
+        }
+      ],
+      "runs": [
+        "run_20261113230005_367b"
+      ],
+      "decisions": [],
+      "sessions": []
+    }
+  ]
+}
