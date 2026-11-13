@@ -1,0 +1,1308 @@
+[
+  {
+    "name": "aside",
+    "description": "Answer a quick side question without interrupting or losing context from the current task. Resume work automatically after answering.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/aside.md"
+  },
+  {
+    "name": "astra-review",
+    "description": "Send Claude-written code to GPT-6-Astra (ChatGPT, via Codex CLI) for an independent cross-provider review, then fix what it finds.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/astra-review.md"
+  },
+  {
+    "name": "auto-update",
+    "description": "Pull the latest ECC repo changes and reinstall the current managed targets.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/auto-update.md"
+  },
+  {
+    "name": "build-fix",
+    "description": "Detect the project build system and incrementally fix build/type errors with minimal safe changes.",
+    "official": {
+      "type": "refactoring",
+      "primaryAgents": [
+        "build-error-resolver"
+      ],
+      "allAgents": [
+        "build-error-resolver"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/build-fix.md"
+  },
+  {
+    "name": "checkpoint",
+    "description": "Create, verify, or list workflow checkpoints after running verification checks.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/checkpoint.md"
+  },
+  {
+    "name": "code-review",
+    "description": "Code review — local uncommitted changes or GitHub PR (pass PR number/URL for PR mode). Use for a step-by-step PRP-style checklist review; for a multi-agent pass use /review-pr, and for the adversarially-verified Workflow pass use /orch-review.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "code-reviewer"
+      ],
+      "allAgents": [
+        "code-reviewer"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/code-review.md"
+  },
+  {
+    "name": "cost-report",
+    "description": "Generate a local Claude Code cost report from the ECC cost-tracker metrics log. Use for a terminal summary or CSV export of tracked spend; the cost-tracking skill covers the same metrics log for on-demand cost/budget questions asked in conversation.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/cost-report.md"
+  },
+  {
+    "name": "cpp-build",
+    "description": "Fix C++ build errors, CMake issues, and linker problems incrementally. Invokes the cpp-build-resolver agent for minimal, surgical fixes.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "cpp-build-resolver"
+      ],
+      "allAgents": [
+        "cpp-build-resolver"
+      ],
+      "skills": [
+        "cpp-coding-standards"
+      ]
+    },
+    "relPath": ".claude/commands/cpp-build.md"
+  },
+  {
+    "name": "cpp-review",
+    "description": "Comprehensive C++ code review for memory safety, modern C++ idioms, concurrency, and security. Invokes the cpp-reviewer agent.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "cpp-reviewer"
+      ],
+      "allAgents": [
+        "cpp-reviewer"
+      ],
+      "skills": [
+        "cpp-coding-standards",
+        "cpp-testing"
+      ]
+    },
+    "relPath": ".claude/commands/cpp-review.md"
+  },
+  {
+    "name": "cpp-test",
+    "description": "Enforce TDD workflow for C++. Write GoogleTest tests first, then implement. Verify coverage with gcov/lcov.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "cpp-testing",
+        "tdd-workflow"
+      ]
+    },
+    "relPath": ".claude/commands/cpp-test.md"
+  },
+  {
+    "name": "ecc-guide",
+    "description": "Navigate ECC's current agents, skills, commands, hooks, install profiles, and docs from the live repository surface. This is the slash-command entrypoint for that navigation; the ecc-guide skill covers the same map for on-demand use in conversation.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "ecc-guide",
+        "security-scan"
+      ]
+    },
+    "relPath": ".claude/commands/ecc-guide.md"
+  },
+  {
+    "name": "epic-claim",
+    "description": "Claim an epic issue, stamp coordination state, and sync local ownership.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "orch-add-feature",
+        "orch-change-feature"
+      ]
+    },
+    "relPath": ".claude/commands/epic-claim.md"
+  },
+  {
+    "name": "epic-decompose",
+    "description": "Break an epic into task children without creating task branches.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/epic-decompose.md"
+  },
+  {
+    "name": "epic-publish",
+    "description": "Publish a validated epic update back to the issue and local cache.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/epic-publish.md"
+  },
+  {
+    "name": "epic-review",
+    "description": "Mark epic review requested, approved, or changes requested.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/epic-review.md"
+  },
+  {
+    "name": "epic-sync",
+    "description": "Sync epic issue bodies, labels, and local coordination snapshots from GitHub.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/epic-sync.md"
+  },
+  {
+    "name": "epic-unblock",
+    "description": "Sweep blocked epic issues and reopen anything whose dependencies are closed.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/epic-unblock.md"
+  },
+  {
+    "name": "epic-validate",
+    "description": "Validate epic readiness, dependencies, and coordination policy.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/epic-validate.md"
+  },
+  {
+    "name": "evolve",
+    "description": "Analyze instincts and suggest or generate evolved structures",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "continuous-learning-v2"
+      ]
+    },
+    "relPath": ".claude/commands/evolve.md"
+  },
+  {
+    "name": "fastapi-review",
+    "description": "Review a FastAPI application for architecture, async correctness, dependency injection, Pydantic schemas, security, performance, and testability.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/fastapi-review.md"
+  },
+  {
+    "name": "feature-dev",
+    "description": "Guided feature development with codebase understanding and architecture focus",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/feature-dev.md"
+  },
+  {
+    "name": "flutter-build",
+    "description": "Fix Dart analyzer errors and Flutter build failures incrementally. Invokes the dart-build-resolver agent for minimal, surgical fixes.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "dart-build-resolver"
+      ],
+      "allAgents": [
+        "dart-build-resolver"
+      ],
+      "skills": [
+        "flutter-dart-code-review"
+      ]
+    },
+    "relPath": ".claude/commands/flutter-build.md"
+  },
+  {
+    "name": "flutter-review",
+    "description": "Review Flutter/Dart code for idiomatic patterns, widget best practices, state management, performance, accessibility, and security. Invokes the flutter-reviewer agent.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "flutter-reviewer"
+      ],
+      "allAgents": [
+        "flutter-reviewer"
+      ],
+      "skills": [
+        "flutter-dart-code-review"
+      ]
+    },
+    "relPath": ".claude/commands/flutter-review.md"
+  },
+  {
+    "name": "flutter-test",
+    "description": "Run Flutter/Dart tests, report failures, and incrementally fix test issues. Covers unit, widget, golden, and integration tests.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "dart-build-resolver",
+        "flutter-reviewer"
+      ],
+      "allAgents": [
+        "dart-build-resolver",
+        "flutter-reviewer"
+      ],
+      "skills": [
+        "flutter-dart-code-review"
+      ]
+    },
+    "relPath": ".claude/commands/flutter-test.md"
+  },
+  {
+    "name": "gan-build",
+    "description": "Run a generator/evaluator build loop for implementation tasks with bounded iterations and scoring.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/gan-build.md"
+  },
+  {
+    "name": "gan-design",
+    "description": "Run a generator/evaluator design loop for frontend or visual work with bounded iterations and scoring.",
+    "official": {
+      "type": "planning",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/gan-design.md"
+  },
+  {
+    "name": "go-build",
+    "description": "Fix Go build errors, go vet warnings, and linter issues incrementally. Invokes the go-build-resolver agent for minimal, surgical fixes.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "go-build-resolver"
+      ],
+      "allAgents": [
+        "go-build-resolver"
+      ],
+      "skills": [
+        "golang-patterns"
+      ]
+    },
+    "relPath": ".claude/commands/go-build.md"
+  },
+  {
+    "name": "go-review",
+    "description": "Comprehensive Go code review for idiomatic patterns, concurrency safety, error handling, and security. Invokes the go-reviewer agent.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "go-reviewer"
+      ],
+      "allAgents": [
+        "go-reviewer"
+      ],
+      "skills": [
+        "golang-patterns",
+        "golang-testing"
+      ]
+    },
+    "relPath": ".claude/commands/go-review.md"
+  },
+  {
+    "name": "go-test",
+    "description": "Enforce TDD workflow for Go. Write table-driven tests first, then implement. Verify 80%+ coverage with go test -cover.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "tdd-guide"
+      ],
+      "allAgents": [
+        "tdd-guide"
+      ],
+      "skills": [
+        "golang-testing",
+        "tdd-workflow"
+      ]
+    },
+    "relPath": ".claude/commands/go-test.md"
+  },
+  {
+    "name": "gradle-build",
+    "description": "Fix Gradle build errors for Android and KMP projects",
+    "official": {
+      "type": "build",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/gradle-build.md"
+  },
+  {
+    "name": "harness-audit",
+    "description": "Run a deterministic repository harness audit and return a prioritized scorecard. Use for a deterministic overall repo-readiness scorecard; for a security-specific audit use the security-scan command.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/harness-audit.md"
+  },
+  {
+    "name": "hookify-configure",
+    "description": "Enable or disable hookify rules interactively",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/hookify-configure.md"
+  },
+  {
+    "name": "hookify-help",
+    "description": "Get help with the hookify system",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/hookify-help.md"
+  },
+  {
+    "name": "hookify-list",
+    "description": "List all configured hookify rules",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/hookify-list.md"
+  },
+  {
+    "name": "hookify",
+    "description": "Create hooks to prevent unwanted behaviors from conversation analysis or explicit instructions. Use to generate a new hook rule file from conversation analysis or a described behavior; the hookify-rules skill covers hookify rule syntax and patterns for authoring or editing rules directly.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/hookify.md"
+  },
+  {
+    "name": "instinct-export",
+    "description": "Export instincts from project/global scope to a file",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/instinct-export.md"
+  },
+  {
+    "name": "instinct-import",
+    "description": "Import instincts from file or URL into project/global scope",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "continuous-learning-v2"
+      ]
+    },
+    "relPath": ".claude/commands/instinct-import.md"
+  },
+  {
+    "name": "instinct-status",
+    "description": "Show learned instincts (project + global) with confidence",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "continuous-learning-v2"
+      ]
+    },
+    "relPath": ".claude/commands/instinct-status.md"
+  },
+  {
+    "name": "issue-review",
+    "description": "Review a GitHub issue the way /code-review reviews a PR — verify the report against the codebase, find duplicates and prior fixes, score completeness, assign severity, and draft a reply. Posting is opt-in. Pass an issue number, URL, or owner/repo#N.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "github-ops",
+        "issue-review"
+      ]
+    },
+    "relPath": ".claude/commands/issue-review.md"
+  },
+  {
+    "name": "jira",
+    "description": "Retrieve a Jira ticket, analyze requirements, update status, or add comments. Uses the jira-integration skill and MCP or REST API.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "jira-integration"
+      ]
+    },
+    "relPath": ".claude/commands/jira.md"
+  },
+  {
+    "name": "kotlin-build",
+    "description": "Fix Kotlin/Gradle build errors, compiler warnings, and dependency issues incrementally. Invokes the kotlin-build-resolver agent for minimal, surgical fixes.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "kotlin-build-resolver"
+      ],
+      "allAgents": [
+        "kotlin-build-resolver"
+      ],
+      "skills": [
+        "kotlin-patterns"
+      ]
+    },
+    "relPath": ".claude/commands/kotlin-build.md"
+  },
+  {
+    "name": "kotlin-review",
+    "description": "Comprehensive Kotlin code review for idiomatic patterns, null safety, coroutine safety, and security. Invokes the kotlin-reviewer agent.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "kotlin-reviewer"
+      ],
+      "allAgents": [
+        "kotlin-reviewer"
+      ],
+      "skills": [
+        "kotlin-patterns",
+        "kotlin-testing"
+      ]
+    },
+    "relPath": ".claude/commands/kotlin-review.md"
+  },
+  {
+    "name": "kotlin-test",
+    "description": "Enforce TDD workflow for Kotlin. Write Kotest tests first, then implement. Verify 80%+ coverage with Kover.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "kotlin-testing",
+        "tdd-workflow"
+      ]
+    },
+    "relPath": ".claude/commands/kotlin-test.md"
+  },
+  {
+    "name": "learn-eval",
+    "description": "Extract reusable patterns from the session, self-evaluate quality before saving, and determine the right save location (Global vs Project).",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/learn-eval.md"
+  },
+  {
+    "name": "learn",
+    "description": "Extract reusable patterns from the current session and save them as candidate skills or guidance. Use to review a session on demand and persist an approved skill file; continuous-learning-v2 is a separate, configurable Stop/PreToolUse/PostToolUse hook-observation and instinct-evolution system (background observer disabled by default) and is not an automatic equivalent of this command.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/learn.md"
+  },
+  {
+    "name": "loop-start",
+    "description": "Prepare a managed autonomous loop pattern with safety defaults and explicit stop conditions, then print the commands to launch and monitor it. Use to set up sequential, continuous-pr, rfc-dag, or infinite loop patterns with safety gates before starting one; the continuous-agent-loop skill covers the same pattern selection and quality-gate guidance for in-conversation use (supersedes the deprecated autonomous-loops skill).",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "loop-operator"
+      ],
+      "allAgents": [
+        "loop-operator"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/loop-start.md"
+  },
+  {
+    "name": "loop-status",
+    "description": "Inspect active loop state, progress, failure signals, and recommended intervention.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [
+        "loop-operator"
+      ],
+      "allAgents": [
+        "loop-operator"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/loop-status.md"
+  },
+  {
+    "name": "marketing-campaign",
+    "description": "Plan and execute a full marketing campaign. Accepts a product brief and returns positioning, landing page copy, email sequence, social posts, ad variants, video scripts, and a content calendar. Can also review existing copy for conversion quality. This is the slash-command entrypoint that delegates to the marketing-agent; prefer the marketing-campaign skill for the same end-to-end workflow in conversation.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "marketing-campaign"
+      ]
+    },
+    "relPath": ".claude/commands/marketing-campaign.md"
+  },
+  {
+    "name": "model-route",
+    "description": "Recommend the best model tier for the current task based on complexity, risk, and budget.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/model-route.md"
+  },
+  {
+    "name": "multi-backend",
+    "description": "Run a backend-focused multi-model workflow for APIs, algorithms, data, and business logic.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [
+        "architect"
+      ],
+      "allAgents": [
+        "architect"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/multi-backend.md"
+  },
+  {
+    "name": "multi-execute",
+    "description": "Execute a multi-model implementation plan while preserving Claude as the only filesystem writer.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/multi-execute.md"
+  },
+  {
+    "name": "multi-frontend",
+    "description": "Run a frontend-focused multi-model workflow for components, layouts, animation, and UI polish.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [
+        "architect"
+      ],
+      "allAgents": [
+        "architect"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/multi-frontend.md"
+  },
+  {
+    "name": "multi-plan",
+    "description": "Create a multi-model (Codex + Antigravity) implementation plan without modifying production code. Requires the external ccg-workflow runtime, not part of the base ECC install (see Prerequisite below). Use when the user explicitly wants dual-model plan drafts; for a single-model plan with no extra runtime use /plan.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "accessibility"
+      ]
+    },
+    "relPath": ".claude/commands/multi-plan.md"
+  },
+  {
+    "name": "multi-workflow",
+    "description": "Run a full multi-model development workflow with research, planning, execution, optimization, and review.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [
+        "architect"
+      ],
+      "allAgents": [
+        "architect"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/multi-workflow.md"
+  },
+  {
+    "name": "orch-add-feature",
+    "description": "Orchestrate building a brand-new feature end to end — research, plan, TDD, review, gated commit. Wrapper that kicks off the orch-add-feature skill.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "orch-add-feature"
+      ]
+    },
+    "relPath": ".claude/commands/orch-add-feature.md"
+  },
+  {
+    "name": "orch-build-mvp",
+    "description": "Orchestrate bootstrapping a working MVP from a design/spec doc — ingest, slice, scaffold, TDD, review, gated commit (reuses the GAN harness). Wrapper for the orch-build-mvp skill.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "orch-build-mvp"
+      ]
+    },
+    "relPath": ".claude/commands/orch-build-mvp.md"
+  },
+  {
+    "name": "orch-change-feature",
+    "description": "Orchestrate altering an existing, working feature to new desired behavior — update tests to the new spec, change impl, review, gated commit. Wrapper for the orch-change-feature skill.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "orch-add-feature",
+        "orch-change-feature",
+        "orch-fix-defect"
+      ]
+    },
+    "relPath": ".claude/commands/orch-change-feature.md"
+  },
+  {
+    "name": "orch-fix-defect",
+    "description": "Orchestrate fixing a bug — reproduce it as a failing regression test, fix to green, review, gated commit. Wrapper for the orch-fix-defect skill.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "orch-add-feature",
+        "orch-change-feature",
+        "orch-fix-defect"
+      ]
+    },
+    "relPath": ".claude/commands/orch-fix-defect.md"
+  },
+  {
+    "name": "orch-refine-code",
+    "description": "Orchestrate a behavior-preserving refactor — confirm tests green, restructure without changing behavior, keep green, review, gated commit. Wrapper for the orch-refine-code skill.",
+    "official": {
+      "type": "orchestration",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "orch-change-feature",
+        "orch-fix-defect",
+        "orch-refine-code"
+      ]
+    },
+    "relPath": ".claude/commands/orch-refine-code.md"
+  },
+  {
+    "name": "orch-review",
+    "description": "Run the orch-review native Workflow over a diff (local changes or a GitHub PR) and report blocking vs advisory findings. Surface for the orch-review workflow. Use for a native-Workflow, adversarially-verified multi-dimension review with fan-out and dedup; for the step-by-step checklist pass use /code-review, and for the multi-agent pass use /review-pr.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/orch-review.md"
+  },
+  {
+    "name": "plan-canvas",
+    "description": "Open a plan or HTML artifact in the browser Plan Canvas for annotate-and-approve review. This is a thin slash-command entrypoint over the plan-canvas skill, which covers the full workflow and rules.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "plan-canvas"
+      ]
+    },
+    "relPath": ".claude/commands/plan-canvas.md"
+  },
+  {
+    "name": "plan-prd",
+    "description": "Generate a lean, problem-first PRD and hand off to /plan for implementation planning.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/plan-prd.md"
+  },
+  {
+    "name": "plan",
+    "description": "Restate requirements, assess risks, and create step-by-step implementation plan. WAIT for user CONFIRM before touching any code. Use for a single-model inline or PRD-driven implementation plan; for a dual-model (Codex/Antigravity) plan use /multi-plan, and for visual annotate-and-approve review of the resulting plan use /plan-canvas.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "planner"
+      ],
+      "allAgents": [
+        "planner"
+      ],
+      "skills": [
+        "plan-canvas"
+      ]
+    },
+    "relPath": ".claude/commands/plan.md"
+  },
+  {
+    "name": "pm2",
+    "description": "Analyze a project and generate PM2 service commands for detected frontend, backend, or database services.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/pm2.md"
+  },
+  {
+    "name": "pr",
+    "description": "Create a GitHub PR from current branch with unpushed commits — discovers templates, analyzes changes, pushes",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/pr.md"
+  },
+  {
+    "name": "project-init",
+    "description": "Detect a project's stack and produce a dry-run ECC onboarding plan using the repository's install manifests and stack mappings. Use to onboard ECC into a target project via a reviewable dry-run plan; for general feature discovery and navigation use the ecc-guide skill or /ecc-guide command instead.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "ecc-guide"
+      ]
+    },
+    "relPath": ".claude/commands/project-init.md"
+  },
+  {
+    "name": "projects",
+    "description": "List known projects and their instinct statistics",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "continuous-learning-v2"
+      ]
+    },
+    "relPath": ".claude/commands/projects.md"
+  },
+  {
+    "name": "promote",
+    "description": "Promote project-scoped instincts to global scope",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "continuous-learning-v2"
+      ]
+    },
+    "relPath": ".claude/commands/promote.md"
+  },
+  {
+    "name": "prp-commit",
+    "description": "Quick commit with natural language file targeting — describe what to commit in plain English",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/prp-commit.md"
+  },
+  {
+    "name": "prp-implement",
+    "description": "Execute an implementation plan with rigorous validation loops",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/prp-implement.md"
+  },
+  {
+    "name": "prp-plan",
+    "description": "Create comprehensive feature implementation plan with codebase analysis and pattern extraction",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/prp-plan.md"
+  },
+  {
+    "name": "prp-pr",
+    "description": "Alias of /pr for the PRP workflow series. Use when creating a pull request mid-PRP workflow; otherwise use /pr.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/prp-pr.md"
+  },
+  {
+    "name": "prp-prd",
+    "description": "Interactive PRD generator - problem-first, hypothesis-driven product spec with back-and-forth questioning",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/prp-prd.md"
+  },
+  {
+    "name": "prune",
+    "description": "Delete pending instincts older than 30 days that were never promoted. Thin CLI wrapper for continuous-learning-v2's instinct-cli.py prune command; use to clean up stale pending instincts that were never reviewed or promoted.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "continuous-learning-v2"
+      ]
+    },
+    "relPath": ".claude/commands/prune.md"
+  },
+  {
+    "name": "python-review",
+    "description": "Comprehensive Python code review for PEP 8 compliance, type hints, security, and Pythonic idioms. Invokes the python-reviewer agent.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "python-reviewer"
+      ],
+      "allAgents": [
+        "python-reviewer"
+      ],
+      "skills": [
+        "python-patterns",
+        "python-testing"
+      ]
+    },
+    "relPath": ".claude/commands/python-review.md"
+  },
+  {
+    "name": "quality-gate",
+    "description": "Run the ECC formatter quality gate for a single file and report remediation steps.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/quality-gate.md"
+  },
+  {
+    "name": "react-build",
+    "description": "Fix React build failures (Vite, webpack, Next.js, CRA, Parcel, esbuild, Bun) incrementally — JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types. Invokes the react-build-resolver agent for minimal, surgical fixes.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "react-build-resolver"
+      ],
+      "allAgents": [
+        "react-build-resolver"
+      ],
+      "skills": [
+        "frontend-patterns",
+        "react-patterns"
+      ]
+    },
+    "relPath": ".claude/commands/react-build.md"
+  },
+  {
+    "name": "react-review",
+    "description": "Comprehensive React/JSX code review for hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Invokes the react-reviewer agent (and typescript-reviewer alongside on TSX/JSX changes).",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "react-reviewer",
+        "typescript-reviewer"
+      ],
+      "allAgents": [
+        "react-reviewer",
+        "typescript-reviewer"
+      ],
+      "skills": [
+        "accessibility",
+        "react-patterns",
+        "react-testing"
+      ]
+    },
+    "relPath": ".claude/commands/react-review.md"
+  },
+  {
+    "name": "react-test",
+    "description": "Enforce TDD workflow for React. Write React Testing Library tests first (behavior-focused, accessibility-first), then implement components. Detects Vitest or Jest and verifies coverage targets.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "accessibility",
+        "e2e-testing",
+        "react-testing",
+        "tdd-workflow"
+      ]
+    },
+    "relPath": ".claude/commands/react-test.md"
+  },
+  {
+    "name": "refactor-clean",
+    "description": "Safely identify and remove dead code with verification after each change.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "refactor-cleaner"
+      ],
+      "allAgents": [
+        "refactor-cleaner"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/refactor-clean.md"
+  },
+  {
+    "name": "resume-session",
+    "description": "Load the most recent session file from ~/.claude/session-data/ and resume work with full context from where the last session ended.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/resume-session.md"
+  },
+  {
+    "name": "review-pr",
+    "description": "Comprehensive PR review using specialized agents (code-reviewer, comment-analyzer, pr-test-analyzer, silent-failure-hunter, type-design-analyzer, code-simplifier). Use for a multi-agent PR review pass; for the adversarially-verified Workflow pass use /orch-review, and for the standalone step-by-step checklist review use /code-review.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/review-pr.md"
+  },
+  {
+    "name": "rust-build",
+    "description": "Fix Rust build errors, borrow checker issues, and dependency problems incrementally. Invokes the rust-build-resolver agent for minimal, surgical fixes.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "rust-build-resolver"
+      ],
+      "allAgents": [
+        "rust-build-resolver"
+      ],
+      "skills": [
+        "rust-patterns"
+      ]
+    },
+    "relPath": ".claude/commands/rust-build.md"
+  },
+  {
+    "name": "rust-review",
+    "description": "Comprehensive Rust code review for ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns. Invokes the rust-reviewer agent.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "rust-reviewer"
+      ],
+      "allAgents": [
+        "rust-reviewer"
+      ],
+      "skills": [
+        "rust-patterns",
+        "rust-testing"
+      ]
+    },
+    "relPath": ".claude/commands/rust-review.md"
+  },
+  {
+    "name": "rust-test",
+    "description": "Enforce TDD workflow for Rust. Write tests first, then implement. Verify 80%+ coverage with cargo-llvm-cov.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "rust-patterns",
+        "rust-testing"
+      ]
+    },
+    "relPath": ".claude/commands/rust-test.md"
+  },
+  {
+    "name": "santa-loop",
+    "description": "Adversarial dual-review convergence loop — two independent model reviewers must both approve before code ships. Use for the CLI-driven version of this loop; wraps the santa-method skill.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/santa-loop.md"
+  },
+  {
+    "name": "save-session",
+    "description": "Save current session state to a dated file in ~/.claude/session-data/ so work can be resumed in a future session with full context.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/save-session.md"
+  },
+  {
+    "name": "security-scan",
+    "description": "Run AgentShield against agent, hook, MCP, permission, and secret surfaces. This is the slash-command entrypoint for that audit; prefer the security-scan skill for the same AgentShield audit in conversation.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [
+        "security-reviewer"
+      ],
+      "allAgents": [
+        "security-reviewer"
+      ],
+      "skills": [
+        "security-scan"
+      ]
+    },
+    "relPath": ".claude/commands/security-scan.md"
+  },
+  {
+    "name": "sessions",
+    "description": "Manage Claude Code session history, aliases, and session metadata.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/sessions.md"
+  },
+  {
+    "name": "setup-pm",
+    "description": "Configure your preferred package manager (npm/pnpm/yarn/bun)",
+    "official": {
+      "type": "build",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/setup-pm.md"
+  },
+  {
+    "name": "skill-create",
+    "description": "Analyze local git history to extract coding patterns and generate SKILL.md files. Local version of the Skill Creator GitHub App. Use to generate new skills from local git history on demand; check the skill-scout skill first to avoid duplicating an existing local, marketplace, or GitHub skill.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/skill-create.md"
+  },
+  {
+    "name": "skill-health",
+    "description": "Show skill portfolio health dashboard with charts and analytics. Use for the quantitative usage/success-rate dashboard; for a qualitative compliance or quality audit use the skill-stocktake skill.",
+    "official": {
+      "type": "review",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/skill-health.md"
+  },
+  {
+    "name": "skill-host-compat",
+    "description": "Lint ECC skills for Codex/Cursor-safe frontmatter and Claude-only substitutions before a skill PR.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "skill-host-compat"
+      ]
+    },
+    "relPath": ".claude/commands/skill-host-compat.md"
+  },
+  {
+    "name": "test-coverage",
+    "description": "Analyze coverage, identify gaps, and generate missing tests toward the target threshold.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": []
+    },
+    "relPath": ".claude/commands/test-coverage.md"
+  },
+  {
+    "name": "token-card",
+    "description": "Render a token-usage stat card from local agent session logs and commit it to the repo. Invokes the token-card skill.",
+    "official": {
+      "type": "general",
+      "primaryAgents": [],
+      "allAgents": [],
+      "skills": [
+        "token-card"
+      ]
+    },
+    "relPath": ".claude/commands/token-card.md"
+  },
+  {
+    "name": "update-codemaps",
+    "description": "Scan project structure and generate token-lean architecture codemaps.",
+    "official": {
+      "type": "planning",
+      "primaryAgents": [
+        "doc-updater"
+      ],
+      "allAgents": [
+        "doc-updater"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/update-codemaps.md"
+  },
+  {
+    "name": "update-docs",
+    "description": "Sync documentation from source-of-truth files such as scripts, schemas, routes, and exports.",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "doc-updater"
+      ],
+      "allAgents": [
+        "doc-updater"
+      ],
+      "skills": []
+    },
+    "relPath": ".claude/commands/update-docs.md"
+  },
+  {
+    "name": "vue-review",
+    "description": "Comprehensive Vue.js code review for Composition API correctness, reactivity, composable patterns, template security, accessibility, and Vue-specific performance. Invokes the vue-reviewer agent (and typescript-reviewer alongside on .vue/.ts changes).",
+    "official": {
+      "type": "testing",
+      "primaryAgents": [
+        "typescript-reviewer",
+        "vue-reviewer"
+      ],
+      "allAgents": [
+        "typescript-reviewer",
+        "vue-reviewer"
+      ],
+      "skills": [
+        "vue-patterns"
+      ]
+    },
+    "relPath": ".claude/commands/vue-review.md"
+  }
+]

@@ -1,0 +1,1115 @@
+{
+  "generatedAt": "2026-11-13T23:00:02.358Z",
+  "total": 71,
+  "operational": 69,
+  "degraded": 2,
+  "agents": [
+    {
+      "name": "a11y-architect",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11024,
+      "prompt": ".arena/agents/prompts/a11y-architect.md"
+    },
+    {
+      "name": "agent-evaluator",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11164,
+      "prompt": ".arena/agents/prompts/agent-evaluator.md"
+    },
+    {
+      "name": "architect",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "opus",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9655,
+      "prompt": ".arena/agents/prompts/architect.md"
+    },
+    {
+      "name": "bengali-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9781,
+      "prompt": ".arena/agents/prompts/bengali-reviewer.md"
+    },
+    {
+      "name": "build-error-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 8210,
+      "prompt": ".arena/agents/prompts/build-error-resolver.md"
+    },
+    {
+      "name": "chief-of-staff",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit",
+        "Write"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9884,
+      "prompt": ".arena/agents/prompts/chief-of-staff.md"
+    },
+    {
+      "name": "code-architect",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 7306,
+      "prompt": ".arena/agents/prompts/code-architect.md"
+    },
+    {
+      "name": "code-explorer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5978,
+      "prompt": ".arena/agents/prompts/code-explorer.md"
+    },
+    {
+      "name": "code-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9683,
+      "prompt": ".arena/agents/prompts/code-reviewer.md"
+    },
+    {
+      "name": "code-simplifier",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5711,
+      "prompt": ".arena/agents/prompts/code-simplifier.md"
+    },
+    {
+      "name": "comment-analyzer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "haiku",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5436,
+      "prompt": ".arena/agents/prompts/comment-analyzer.md"
+    },
+    {
+      "name": "commit-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7896,
+      "prompt": ".arena/agents/prompts/commit-reviewer.md"
+    },
+    {
+      "name": "conversation-analyzer",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "model": "haiku",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5828,
+      "prompt": ".arena/agents/prompts/conversation-analyzer.md"
+    },
+    {
+      "name": "cpp-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 8693,
+      "prompt": ".arena/agents/prompts/cpp-build-resolver.md"
+    },
+    {
+      "name": "cpp-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 8504,
+      "prompt": ".arena/agents/prompts/cpp-reviewer.md"
+    },
+    {
+      "name": "csharp-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 11498,
+      "prompt": ".arena/agents/prompts/csharp-reviewer.md"
+    },
+    {
+      "name": "dart-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11105,
+      "prompt": ".arena/agents/prompts/dart-build-resolver.md"
+    },
+    {
+      "name": "database-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 11294,
+      "prompt": ".arena/agents/prompts/database-reviewer.md"
+    },
+    {
+      "name": "django-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12304,
+      "prompt": ".arena/agents/prompts/django-build-resolver.md"
+    },
+    {
+      "name": "django-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 3,
+      "promptBytes": 13447,
+      "prompt": ".arena/agents/prompts/django-reviewer.md"
+    },
+    {
+      "name": "doc-updater",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "haiku",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7810,
+      "prompt": ".arena/agents/prompts/doc-updater.md"
+    },
+    {
+      "name": "docs-lookup",
+      "tools": [
+        "Read",
+        "Grep",
+        "mcp__context7__resolve-library-id",
+        "mcp__context7__query-docs"
+      ],
+      "model": "haiku",
+      "status": "degraded",
+      "reason": "dépend de mcp__context7__*",
+      "skills": 1,
+      "promptBytes": 9348,
+      "prompt": ".arena/agents/prompts/docs-lookup.md"
+    },
+    {
+      "name": "e2e-runner",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 9807,
+      "prompt": ".arena/agents/prompts/e2e-runner.md"
+    },
+    {
+      "name": "fastapi-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 6928,
+      "prompt": ".arena/agents/prompts/fastapi-reviewer.md"
+    },
+    {
+      "name": "flutter-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12431,
+      "prompt": ".arena/agents/prompts/flutter-reviewer.md"
+    },
+    {
+      "name": "fsharp-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 11409,
+      "prompt": ".arena/agents/prompts/fsharp-reviewer.md"
+    },
+    {
+      "name": "gan-evaluator",
+      "tools": [
+        "Read",
+        "Write",
+        "Bash",
+        "Grep",
+        "Glob",
+        "mcp__playwright__browser_navigate",
+        "mcp__playwright__browser_click",
+        "mcp__playwright__browser_take_screenshot",
+        "mcp__playwright__browser_snapshot",
+        "mcp__playwright__browser_type",
+        "mcp__playwright__browser_fill_form",
+        "mcp__playwright__browser_resize",
+        "mcp__playwright__browser_press_key"
+      ],
+      "model": "sonnet",
+      "status": "degraded",
+      "reason": "dépend de mcp__playwright__* (navigateur MCP)",
+      "skills": 0,
+      "promptBytes": 10220,
+      "prompt": ".arena/agents/prompts/gan-evaluator.md"
+    },
+    {
+      "name": "gan-generator",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9316,
+      "prompt": ".arena/agents/prompts/gan-generator.md"
+    },
+    {
+      "name": "gan-planner",
+      "tools": [
+        "Read",
+        "Write",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7891,
+      "prompt": ".arena/agents/prompts/gan-planner.md"
+    },
+    {
+      "name": "go-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 8860,
+      "prompt": ".arena/agents/prompts/go-build-resolver.md"
+    },
+    {
+      "name": "go-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 8333,
+      "prompt": ".arena/agents/prompts/go-reviewer.md"
+    },
+    {
+      "name": "harmonyos-app-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9808,
+      "prompt": ".arena/agents/prompts/harmonyos-app-resolver.md"
+    },
+    {
+      "name": "harness-optimizer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 9692,
+      "prompt": ".arena/agents/prompts/harness-optimizer.md"
+    },
+    {
+      "name": "healthcare-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "opus",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7715,
+      "prompt": ".arena/agents/prompts/healthcare-reviewer.md"
+    },
+    {
+      "name": "homelab-architect",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 4,
+      "promptBytes": 13008,
+      "prompt": ".arena/agents/prompts/homelab-architect.md"
+    },
+    {
+      "name": "java-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12403,
+      "prompt": ".arena/agents/prompts/java-build-resolver.md"
+    },
+    {
+      "name": "java-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12335,
+      "prompt": ".arena/agents/prompts/java-reviewer.md"
+    },
+    {
+      "name": "kotlin-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 9888,
+      "prompt": ".arena/agents/prompts/kotlin-build-resolver.md"
+    },
+    {
+      "name": "kotlin-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9751,
+      "prompt": ".arena/agents/prompts/kotlin-reviewer.md"
+    },
+    {
+      "name": "loop-operator",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Edit"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5311,
+      "prompt": ".arena/agents/prompts/loop-operator.md"
+    },
+    {
+      "name": "marketing-agent",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 5,
+      "promptBytes": 14882,
+      "prompt": ".arena/agents/prompts/marketing-agent.md"
+    },
+    {
+      "name": "mle-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12138,
+      "prompt": ".arena/agents/prompts/mle-reviewer.md"
+    },
+    {
+      "name": "network-architect",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 5,
+      "promptBytes": 13217,
+      "prompt": ".arena/agents/prompts/network-architect.md"
+    },
+    {
+      "name": "network-config-reviewer",
+      "tools": [
+        "Read",
+        "Grep"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7750,
+      "prompt": ".arena/agents/prompts/network-config-reviewer.md"
+    },
+    {
+      "name": "network-troubleshooter",
+      "tools": [
+        "Read",
+        "Bash",
+        "Grep"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7700,
+      "prompt": ".arena/agents/prompts/network-troubleshooter.md"
+    },
+    {
+      "name": "opensource-forker",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "haiku",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11089,
+      "prompt": ".arena/agents/prompts/opensource-forker.md"
+    },
+    {
+      "name": "opensource-packager",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "haiku",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11122,
+      "prompt": ".arena/agents/prompts/opensource-packager.md"
+    },
+    {
+      "name": "opensource-sanitizer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11120,
+      "prompt": ".arena/agents/prompts/opensource-sanitizer.md"
+    },
+    {
+      "name": "performance-optimizer",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9836,
+      "prompt": ".arena/agents/prompts/performance-optimizer.md"
+    },
+    {
+      "name": "php-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 3,
+      "promptBytes": 12792,
+      "prompt": ".arena/agents/prompts/php-reviewer.md"
+    },
+    {
+      "name": "planner",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "opus",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9672,
+      "prompt": ".arena/agents/prompts/planner.md"
+    },
+    {
+      "name": "pr-test-analyzer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5351,
+      "prompt": ".arena/agents/prompts/pr-test-analyzer.md"
+    },
+    {
+      "name": "python-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 8985,
+      "prompt": ".arena/agents/prompts/python-reviewer.md"
+    },
+    {
+      "name": "pytorch-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9821,
+      "prompt": ".arena/agents/prompts/pytorch-build-resolver.md"
+    },
+    {
+      "name": "rag-pipeline-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 9678,
+      "prompt": ".arena/agents/prompts/rag-pipeline-reviewer.md"
+    },
+    {
+      "name": "react-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12301,
+      "prompt": ".arena/agents/prompts/react-build-resolver.md"
+    },
+    {
+      "name": "react-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 3,
+      "promptBytes": 13581,
+      "prompt": ".arena/agents/prompts/react-reviewer.md"
+    },
+    {
+      "name": "refactor-cleaner",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 7135,
+      "prompt": ".arena/agents/prompts/refactor-cleaner.md"
+    },
+    {
+      "name": "ruby-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11051,
+      "prompt": ".arena/agents/prompts/ruby-reviewer.md"
+    },
+    {
+      "name": "rust-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 10952,
+      "prompt": ".arena/agents/prompts/rust-build-resolver.md"
+    },
+    {
+      "name": "rust-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 10253,
+      "prompt": ".arena/agents/prompts/rust-reviewer.md"
+    },
+    {
+      "name": "security-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 10021,
+      "prompt": ".arena/agents/prompts/security-reviewer.md"
+    },
+    {
+      "name": "seo-specialist",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "WebSearch",
+        "WebFetch"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 7481,
+      "prompt": ".arena/agents/prompts/seo-specialist.md"
+    },
+    {
+      "name": "silent-failure-hunter",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5418,
+      "prompt": ".arena/agents/prompts/silent-failure-hunter.md"
+    },
+    {
+      "name": "spec-miner",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash",
+        "Write"
+      ],
+      "model": "opus",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 11065,
+      "prompt": ".arena/agents/prompts/spec-miner.md"
+    },
+    {
+      "name": "swift-build-resolver",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 2,
+      "promptBytes": 12241,
+      "prompt": ".arena/agents/prompts/swift-build-resolver.md"
+    },
+    {
+      "name": "swift-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 3,
+      "promptBytes": 13434,
+      "prompt": ".arena/agents/prompts/swift-reviewer.md"
+    },
+    {
+      "name": "tdd-guide",
+      "tools": [
+        "Read",
+        "Write",
+        "Edit",
+        "Bash",
+        "Grep"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 1,
+      "promptBytes": 8509,
+      "prompt": ".arena/agents/prompts/tdd-guide.md"
+    },
+    {
+      "name": "type-design-analyzer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 0,
+      "promptBytes": 5295,
+      "prompt": ".arena/agents/prompts/type-design-analyzer.md"
+    },
+    {
+      "name": "typescript-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 5,
+      "promptBytes": 14751,
+      "prompt": ".arena/agents/prompts/typescript-reviewer.md"
+    },
+    {
+      "name": "vue-reviewer",
+      "tools": [
+        "Read",
+        "Grep",
+        "Glob",
+        "Bash"
+      ],
+      "model": "sonnet",
+      "status": "operational",
+      "reason": null,
+      "skills": 3,
+      "promptBytes": 13654,
+      "prompt": ".arena/agents/prompts/vue-reviewer.md"
+    }
+  ]
+}

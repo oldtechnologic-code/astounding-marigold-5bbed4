@@ -1,0 +1,71 @@
+{
+  "at": "2026-11-13T23:03:16.225Z",
+  "commands": [
+    {
+      "id": "pricing-tests",
+      "cmd": "npm run test:pricing",
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 176,
+      "tail": "\nPASS computeBookingPrice: 1/2/6/7/8 jours à 300 MAD, remise TTC dès 7 jours et entrées invalides\n(node:21464) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/user/astounding-marigold-5bbed4/src/lib/booking-pricing.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/user/astounding-marigold-5bbed4/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "image-fallback-tests",
+      "cmd": "npm run test:vehicle-image-fallback",
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 172,
+      "tail": "\nvehicle-image-fallback : 10/10 assertions OK (dont monotonie = anti-clignotement)\n(node:21483) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/user/astounding-marigold-5bbed4/src/components/site/use-vehicle-image-fallback.ts is not specified and it doesn't parse as CommonJS.\nReparsing as ES module because module syntax was detected. This incurs a performance overhead.\nTo eliminate this warning, add \"type\": \"module\" to /home/user/astounding-marigold-5bbed4/package.json.\n(Use `node --trace-warnings ...` to show where the warning was created)"
+    },
+    {
+      "id": "arena-tests",
+      "cmd": "node --test .arena/tests/hooks.test.js",
+      "status": "pass",
+      "exitCode": 0,
+      "durationMs": 843,
+      "tail": "# pass 12\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 814.374011"
+    },
+    {
+      "id": "probe-fail",
+      "cmd": "node -e process.exit(3)",
+      "status": "fail",
+      "exitCode": 3,
+      "durationMs": 20,
+      "tail": ""
+    },
+    {
+      "id": "probe-missing",
+      "cmd": "commande-inexistante-xyz ",
+      "status": "skipped",
+      "exitCode": null,
+      "durationMs": 1,
+      "tail": ""
+    }
+  ],
+  "staticChecks": [
+    {
+      "check": "secrets",
+      "status": "pass",
+      "detail": ""
+    },
+    {
+      "check": "console-log",
+      "status": "warn",
+      "detail": "14 occurrence(s)",
+      "samples": [
+        "src/app/api/public/quote-pro/route.ts:172:    console.log(`[quote-pro] Email non envoyé (voir lib/email.ts) — référence ${reference}`);",
+        "src/lib/email.ts:105:    console.log(`[email] mode démo — envoi ignoré → ${opts.subject}`);",
+        "src/lib/email.ts:113:    console.log(`[email] NON CONFIGURÉ (RESEND_API_KEY manquant) → ${subject}`);",
+        "src/lib/email.ts:228:    console.log(`[email] Confirmation ${res.reference} : pas d'email client, envoi ignoré.`);",
+        "src/lib/email.ts:342:    console.log(`[email] Signature ${res.reference} : pas d'email client, envoi ignoré.`);"
+      ]
+    },
+    {
+      "check": "missing-skill-md",
+      "status": "pass",
+      "detail": "0 skill(s) sans SKILL.md",
+      "samples": []
+    }
+  ],
+  "verdict": "FAIL"
+}

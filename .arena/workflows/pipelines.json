@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "note": "Pipelines d'orchestration. mode=mechanical : exécuté par le moteur (commandes réelles). mode=agentic : paquet d'instructions produit par le moteur, exécuté par l'agent Arena qui enregistre son résultat (aucun résultat n'est inventé).",
+  "pipelines": {
+    "feature": {
+      "description": "Nouvelle fonctionnalité : plan → tests → implémentation → revue → sécurité → vérification",
+      "steps": [
+        {
+          "id": "plan",
+          "agent": "planner",
+          "skills": [
+            "plan-canvas"
+          ],
+          "mode": "agentic",
+          "produces": "plan.md",
+          "gate": true,
+          "judgment": false
+        },
+        {
+          "id": "tests",
+          "agent": "tdd-guide",
+          "skills": [
+            "tdd-workflow"
+          ],
+          "mode": "agentic",
+          "produces": "tests-red.md",
+          "judgment": false
+        },
+        {
+          "id": "implement",
+          "agent": "code-architect",
+          "skills": [
+            "typescript-patterns"
+          ],
+          "mode": "agentic",
+          "produces": "implementation.md",
+          "judgment": false
+        },
+        {
+          "id": "review",
+          "agent": "code-reviewer",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "review.md",
+          "judgment": true
+        },
+        {
+          "id": "security",
+          "agent": "security-reviewer",
+          "skills": [
+            "security-review"
+          ],
+          "mode": "agentic",
+          "produces": "security.md",
+          "optionalUnless": "securitySensitive",
+          "judgment": true
+        },
+        {
+          "id": "cross-check",
+          "agent": "agent-evaluator",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "cross-check.md",
+          "independentOf": [
+            "review"
+          ],
+          "judgment": true
+        },
+        {
+          "id": "verify",
+          "agent": null,
+          "mode": "mechanical",
+          "produces": "verification.json",
+          "judgment": false
+        }
+      ]
+    },
+    "bugfix": {
+      "description": "Correction de bug : diagnostic → correctif → revue → vérification",
+      "steps": [
+        {
+          "id": "diagnose",
+          "agent": "silent-failure-hunter",
+          "skills": [
+            "agent-introspection-debugging"
+          ],
+          "mode": "agentic",
+          "produces": "diagnosis.md",
+          "judgment": true
+        },
+        {
+          "id": "fix",
+          "agent": "build-error-resolver",
+          "skills": [
+            "tdd-workflow"
+          ],
+          "mode": "agentic",
+          "produces": "fix.md",
+          "gate": true,
+          "judgment": false
+        },
+        {
+          "id": "review",
+          "agent": "code-reviewer",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "review.md",
+          "judgment": true
+        },
+        {
+          "id": "cross-check",
+          "agent": "agent-evaluator",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "cross-check.md",
+          "independentOf": [
+            "review"
+          ],
+          "judgment": true
+        },
+        {
+          "id": "verify",
+          "agent": null,
+          "mode": "mechanical",
+          "produces": "verification.json",
+          "judgment": false
+        }
+      ]
+    },
+    "review": {
+      "description": "Revue indépendante d'un diff ou d'un module",
+      "steps": [
+        {
+          "id": "review",
+          "agent": "code-reviewer",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "review.md",
+          "judgment": true
+        },
+        {
+          "id": "security",
+          "agent": "security-reviewer",
+          "skills": [
+            "security-review"
+          ],
+          "mode": "agentic",
+          "produces": "security.md",
+          "optionalUnless": "securitySensitive",
+          "judgment": true
+        },
+        {
+          "id": "cross-check",
+          "agent": "agent-evaluator",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "cross-check.md",
+          "independentOf": [
+            "review",
+            "security"
+          ],
+          "judgment": true
+        },
+        {
+          "id": "verify",
+          "agent": null,
+          "mode": "mechanical",
+          "produces": "verification.json",
+          "judgment": false
+        }
+      ]
+    },
+    "security": {
+      "description": "Audit de sécurité : revue sécurité → revue code → vérification",
+      "steps": [
+        {
+          "id": "security",
+          "agent": "security-reviewer",
+          "skills": [
+            "security-review",
+            "security-scan"
+          ],
+          "mode": "agentic",
+          "produces": "security.md",
+          "judgment": true
+        },
+        {
+          "id": "review",
+          "agent": "code-reviewer",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "review.md",
+          "judgment": true
+        },
+        {
+          "id": "cross-check",
+          "agent": "agent-evaluator",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "cross-check.md",
+          "independentOf": [
+            "security",
+            "review"
+          ],
+          "judgment": true
+        },
+        {
+          "id": "verify",
+          "agent": null,
+          "mode": "mechanical",
+          "produces": "verification.json",
+          "judgment": false
+        }
+      ]
+    },
+    "docs": {
+      "description": "Documentation : exploration → rédaction → revue → vérification",
+      "steps": [
+        {
+          "id": "explore",
+          "agent": "code-explorer",
+          "skills": [
+            "code-tour"
+          ],
+          "mode": "agentic",
+          "produces": "exploration.md",
+          "judgment": false
+        },
+        {
+          "id": "write",
+          "agent": "doc-updater",
+          "skills": [
+            "context-and-decisions"
+          ],
+          "mode": "agentic",
+          "produces": "docs.md",
+          "gate": true,
+          "judgment": false
+        },
+        {
+          "id": "review",
+          "agent": "code-reviewer",
+          "skills": [
+            "verification-loop"
+          ],
+          "mode": "agentic",
+          "produces": "review.md",
+          "judgment": true
+        },
+        {
+          "id": "verify",
+          "agent": null,
+          "mode": "mechanical",
+          "produces": "verification.json",
+          "judgment": false
+        }
+      ]
+    }
+  },
+  "verification": {
+    "note": "Commandes réellement exécutées par l'étape verify. Une commande indisponible est rapportée comme 'skipped', jamais comme succès.",
+    "commands": [
+      {
+        "id": "pricing-tests",
+        "cmd": "npm",
+        "args": [
+          "run",
+          "test:pricing"
+        ],
+        "timeoutMs": 120000
+      },
+      {
+        "id": "image-fallback-tests",
+        "cmd": "npm",
+        "args": [
+          "run",
+          "test:vehicle-image-fallback"
+        ],
+        "timeoutMs": 120000
+      },
+      {
+        "id": "arena-tests",
+        "cmd": "node",
+        "args": [
+          "--test",
+          ".arena/tests/hooks.test.js"
+        ],
+        "timeoutMs": 120000
+      }
+    ],
+    "staticChecks": [
+      "secrets",
+      "console-log",
+      "todo",
+      "large-files",
+      "missing-skill-md"
+    ]
+  }
+}

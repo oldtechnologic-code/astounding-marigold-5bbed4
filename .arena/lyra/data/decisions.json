@@ -1,0 +1,85 @@
+{
+  "updatedAt": "2026-11-13T23:21:56.628Z",
+  "decisions": [
+    {
+      "id": "dec_20261113231322_rvba",
+      "topic": "Migration Prisma pour la lecture",
+      "choice": "garder pg",
+      "rationale": "pg est deja en place et teste, Prisma imposerait un schema duplique",
+      "rejected": [
+        "Prisma en lecture",
+        "Supabase client direct"
+      ],
+      "confidence": 0.7,
+      "provenance": {
+        "source": "agent:architect",
+        "run": "run_x"
+      },
+      "status": "active",
+      "createdAt": "2026-11-13T23:13:22.571Z",
+      "supersedes": null,
+      "reversedAt": null,
+      "reversalReason": null
+    },
+    {
+      "id": "dec_20261113232156_1799",
+      "topic": "LYRA : magasin de confiance séparé du vault ECC",
+      "choice": "sidecar .arena/lyra/memory/<id>.json lié par id",
+      "rationale": "le vault ECC refuse tout trust != unreviewed ; étendre son schéma l'aurait cassé",
+      "rejected": [
+        "ajouter un champ trust au schéma ECC",
+        "dupliquer la mémoire hors du vault"
+      ],
+      "confidence": 0.9,
+      "provenance": {
+        "source": "agent:arena-session",
+        "run": null
+      },
+      "status": "active",
+      "createdAt": "2026-11-13T23:21:56.543Z",
+      "supersedes": null,
+      "reversedAt": null,
+      "reversalReason": null
+    },
+    {
+      "id": "dec_20261113232156_nr3n",
+      "topic": "LYRA : périmètre sécurité limité à S3/S4",
+      "choice": "corriger S3 et S4, signaler S1/S2 en INFO non bloquant",
+      "rationale": "S1 et S2 ne sont pas traitables par un scanner de surface ; prétendre le contraire serait mensonger",
+      "rejected": [
+        "bloquer sur une heuristique d'obfuscation",
+        "présenter le scanner comme une garantie"
+      ],
+      "confidence": 0.9,
+      "provenance": {
+        "source": "agent:arena-session",
+        "run": null
+      },
+      "status": "active",
+      "createdAt": "2026-11-13T23:21:56.588Z",
+      "supersedes": null,
+      "reversedAt": null,
+      "reversalReason": null
+    },
+    {
+      "id": "dec_20261113232156_5zwr",
+      "topic": "LYRA : promotion de procédure humaine uniquement",
+      "choice": "promote() exige --by et refuse toute régression",
+      "rationale": "aucune modification automatique des instructions centrales sans validation humaine",
+      "rejected": [
+        "auto-promotion si l'A/B est vert",
+        "promotion sans évaluation exécutée"
+      ],
+      "confidence": 0.9,
+      "provenance": {
+        "source": "agent:arena-session",
+        "run": null
+      },
+      "status": "active",
+      "createdAt": "2026-11-13T23:21:56.628Z",
+      "supersedes": null,
+      "reversedAt": null,
+      "reversalReason": null
+    }
+  ]
+}

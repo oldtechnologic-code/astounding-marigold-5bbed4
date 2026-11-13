@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "description": "Mapping des outils ECC (Claude Code) vers les outils Arena AI. Les agents ECC déclarent leurs outils en frontmatter (ex: tools: Read, Grep, Glob). Arena les exécute via ses propres outils.",
+  "mapping": {
+    "Read": {
+      "arena": "read_file",
+      "notes": "Lire un fichier. Chemins relatifs à la racine du repo."
+    },
+    "Grep": {
+      "arena": "bash (rg / grep)",
+      "notes": "Recherche de contenu. Utiliser rg si disponible, sinon grep -rn."
+    },
+    "Glob": {
+      "arena": "bash (find / ls)",
+      "notes": "Lister les fichiers. Utiliser find <dir> -name '<pattern>'."
+    },
+    "Bash": {
+      "arena": "bash",
+      "notes": "Exécuter une commande shell dans le sandbox Linux (Node 22, Python 3.11, git)."
+    },
+    "Write": {
+      "arena": "write_file",
+      "notes": "Créer ou écraser un fichier. Sauvegarder avant toute modification destructive."
+    },
+    "Edit": {
+      "arena": "edit_file",
+      "notes": "Modifier un fichier existant (remplacement exact d'un bloc)."
+    },
+    "MultiEdit": {
+      "arena": "edit_file (appels successifs)",
+      "notes": "Arena n'a pas MultiEdit : enchaîner plusieurs edit_file."
+    },
+    "NotebookEdit": {
+      "arena": "bash (python3 / jupyter)",
+      "notes": "Non natif. Passer par bash + python3 si nécessaire."
+    },
+    "Task": {
+      "arena": "AUCUN — exécution séquentielle dans la même session",
+      "notes": "Arena n'a pas d'outil Task/subagent_type. L'agent ECC est chargé via `node .arena/scripts/ecc-arena.js agent <nom>` et ses instructions sont suivies par l'agent Arena principal, étape par étape (voir workflows/orch-pipeline.md). Aucun agent ECC n'utilise Task (vérifié : 0/71)."
+    },
+    "WebFetch": {
+      "arena": "fetch_page",
+      "notes": "Récupérer le contenu d'une page web en markdown."
+    },
+    "WebSearch": {
+      "arena": "web_search",
+      "notes": "Recherche web. Citer les sources [id](url)."
+    },
+    "TodoWrite": {
+      "arena": "plan explicite dans la réponse + fichiers de suivi",
+      "notes": "Arena n'a pas de TodoWrite. Le plan est présenté en texte et suivi via les workflows."
+    },
+    "mcp__*": {
+      "arena": "AUCUN (pas de client MCP)",
+      "notes": "Arena expose des connecteurs (call_connector_tool) et non des serveurs MCP stdio. Les outils mcp__context7__* et mcp__playwright__* sont indisponibles ; 2 agents sur 71 sont concernés (docs-lookup, gan-evaluator) → remplacer par fetch_page/web_search ou par un test Playwright local."
+    }
+  },
+  "modelMapping": {
+    "opus": "Modèle Arena principal (le plus capable disponible dans la session)",
+    "sonnet": "Modèle Arena principal (même session — pas de sélection de modèle par agent)",
+    "haiku": "Modèle Arena principal (même session)",
+    "notes": "Arena ne permet pas de choisir un modèle par agent. Le champ model: des agents ECC est conservé à titre informatif uniquement."
+  },
+  "coverage": {
+    "agentsTotal": 71,
+    "agentsFullyMapped": 69,
+    "agentsNeedingMcp": 2,
+    "agentsNeedingMcpList": [
+      "docs-lookup",
+      "gan-evaluator"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "lyra.trust.v1",
+  "id": "mem_20261113_ee5303a0f6db4dc4a7bb",
+  "category": "semantic",
+  "provenance": {
+    "source": "agent:arena",
+    "run": null,
+    "evidence": []
+  },
+  "createdAt": "2026-11-13T23:19:49.708Z",
+  "verifiedAt": null,
+  "confidence": 0.4,
+  "confidenceBasis": "fiche rétroactive : héritée d’une mémoire antérieure à LYRA, non réévaluée",
+  "validation": "unverified",
+  "corroborations": [],
+  "supersedes": [],
+  "contradicts": [],
+  "expiresAt": null
+}
