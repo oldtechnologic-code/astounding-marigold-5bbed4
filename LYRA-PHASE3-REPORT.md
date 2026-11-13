@@ -1,7 +1,7 @@
 # LYRA — rapport de phase 3
 
 **Branche** : `arena/bbf23da7-astounding-marigold-5bbed4`
-**Commit** : `bd68c53` (précédent : `3b06572`)
+**Commits** : `bd68c53` (implémentation), `054d63f` (rapport), `420c370` (index) — précédent : `3b06572`
 **Date** : 2026-11-13
 **Portée** : couche cognitive au-dessus d'ECC (phase 1) et de la couche Arena (phase 2).
 Aucune réinstallation d'ECC, aucun composant supprimé, aucun `git push`.
@@ -20,7 +20,7 @@ modèle entraîné, ni une conscience, ni un second système intelligent.
 
 | Décision | Effet dans le code | Vérifié par |
 |---|---|---|
-| Magasin de confiance **séparé** | `.arena/lyra/memory/<id>.json` lié par `id` au vault ECC ; le schéma ECC n'est pas modifié | 28 fiches pour 28 mémoires, `doctor ok:true` |
+| Magasin de confiance **séparé** | `.arena/lyra/memory/<id>.json` lié par `id` au vault ECC ; le schéma ECC n'est pas modifié | 30 fiches pour 30 mémoires, `doctor ok:true` |
 | Sécurité **S3+S4 seulement** | référentiel unique + motif DSN ; S1/S2 en INFO non bloquant | S3 4/4, S4 aligné, S1 1/8, S2 0/6 |
 | Promotion **humaine uniquement** | `promote()` lève une exception sans `--by`, et refuse toute régression | 4 tests de refus dédiés |
 
@@ -33,7 +33,7 @@ modèle entraîné, ni une conscience, ni un second système intelligent.
 | # | Capacité | Preuve (commande / mesure) |
 |---|---|---|
 | 1 | Journal hash-chaîné | `lyra ledger verify` → `ok:true` ; test négatif : une entrée modifiée est détectée |
-| 2 | Mémoire structurée, schéma 5 catégories | 28 fiches (semantic 22 / episodic 5 / procedural 1), `doctor` 28/28 |
+| 2 | Mémoire structurée, schéma 5 catégories | 30 fiches, `doctor` 30/30 |
 | 3 | Continuité inter-sessions | 4 processus `node` distincts, état retrouvé mot pour mot |
 | 4 | Missions + suivi de tâches | mission livrée avec 6/6 tâches `verified` et preuves par tâche |
 | 5 | Conseil contradictoire | conseil réel sur Zod → **RÉFUTÉE** sur un fait vérifié par `grep` |
@@ -133,7 +133,7 @@ Hooks Git : 4 wrappers intacts, sauvegardes `.ecc-preexisting` conservées,
 Les quatre suites LYRA sont branchées sur `validate-install.js` (27 → 31 tests).
 Elles ont été exécutées **deux fois de suite** sans échec ni résidu.
 
-État : `doctor ok:true`, 28/28 fiches, index à jour, journal `ok:true`.
+État : `doctor ok:true`, 30/30 fiches, index à jour, journal `ok:true`.
 
 ---
 
