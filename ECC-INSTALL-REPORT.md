@@ -1,6 +1,6 @@
 # Rapport d'installation — Everything Claude Code (ECC) v2.2.3 dans Arena AI
 
-**Date :** 2026-11-13
+**Date :** 2026-11-13 · **Phase 2 (architecture) : voir `ECC-PHASE2-REPORT.md`**
 **Dépôt source :** https://github.com/affaan-m/ECC (licence MIT) — version `2.2.3`, commit `d2ef268`
 **Projet hôte :** `ahmed-red-cars-website` (Next.js 15 / React 19 / TypeScript / Supabase)
 **Branche :** `arena/bbf23da7-astounding-marigold-5bbed4`
@@ -81,7 +81,7 @@ Dossier **`.arena/`** (224 Ko, 25 fichiers) — point d'entrée : `.arena/ARENA.
 | `workflows/tdd-cycle.md` | RED → GREEN → REFACTOR avec checkpoints |
 | `workflows/review-cycle.md` | Revue adversariale review → dedup → verify (fail-closed) |
 | `scripts/ecc-arena.js` | CLI unifiée : `list-*`, `agent`, `skill`, `command`, `doctor`, `memory` |
-| `tests/validate-install.js` | **18 contrôles** d'installation |
+| `tests/validate-install.js` | **27 contrôles** d'installation (18 en phase 1, 9 ajoutés en phase 2) |
 | `tests/load-all.js` | Chargement réel de 100 % des composants |
 | `tests/hooks.test.js` | 7 tests unitaires (`node:test`) des simulateurs |
 | `memory/README.md` | Mode d'emploi du Memory Vault ECC |
@@ -204,7 +204,7 @@ Mémoire → planner → TDD (tests RED) → implémentation (GREEN) → refacto
 
 ---
 
-## 8. Tests et validation — 18/18
+## 8. Tests et validation — 27/27
 
 ```
 node .arena/tests/validate-install.js
@@ -217,7 +217,7 @@ node .arena/tests/validate-install.js
 ✅ [preserve] tmp-fleet-fetch.yml                        ✅ [hooks-tests] 7/7
 ✅ [load-all] 71+314+98 chargés réellement              ✅ [incompat] documentées
 
-18/18 — INSTALLATION VALIDÉE
+27/27 — INSTALLATION VALIDÉE
 ```
 
 Tests du projet hôte exécutés avec la chaîne ECC :
@@ -323,7 +323,7 @@ de plus à Arena que `.claude/` (source unique de la CLI d'adaptation).
 | Adaptation Arena non fictive | ✅ CLI, simulateurs, workflows, registres, tests — tout exécuté |
 | Architecture multi-agents + mémoire | ✅ pipeline séquentiel à gates + vault mémoire testé (7 entrées) |
 | Sécurité | ✅ 0 suppression, sauvegarde préalable, 0 secret, 0 push |
-| Tests de validation | ✅ 18/18 contrôles, 71/71 agents, 314/314 skills, 98/98 commandes |
+| Tests de validation | ✅ 27/27 contrôles, 71/71 agents, 314/314 skills, 98/98 commandes |
 | Rapport | ✅ ce document |
 
 **Ce qui reste volontairement non revendiqué :** l'exécution automatique des hooks,

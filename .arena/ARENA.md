@@ -13,6 +13,11 @@ par l'agent Arena — sans prétendre qu'une fonctionnalité native existe si el
 
 ---
 
+> **Phase 2 (architecture) :** l'orchestrateur multi-agents, le routeur, le graphe de
+> dépendances et la mémoire persistante autonome sont documentés dans
+> **[ARCHITECTURE.md](./ARCHITECTURE.md)**. Le tableau ci-dessous décrit l'installation ;
+> ARCHITECTURE.md décrit ce qui s'exécute réellement.
+
 ## 1. Ce qui est installé (natif, officiel)
 
 | Cible | Dossier | Agents | Skills | Commands | Rules | Hooks |
@@ -92,17 +97,17 @@ Exemples : `/code-review` → agent `code-reviewer` + skill `verification-loop` 
 
 ```bash
 # Initialiser (une fois)
-node /tmp/ECC/scripts/memory.js init --scope project
+node .arena/scripts/memory-cli.js init --scope project
 
 # Sauvegarder une décision / leçon / contexte
-echo "Le pooler Supabase utilise le port 6543" | node /tmp/ECC/scripts/memory.js save \
+echo "Le pooler Supabase utilise le port 6543" | node .arena/scripts/memory-cli.js save \
   --title "Supabase pooler port" --kind fact --tag supabase --stdin
 
 # Rechercher
-node /tmp/ECC/scripts/memory.js search "supabase" --json
+node .arena/scripts/memory-cli.js search "supabase" --json
 
 # Diagnostic
-node /tmp/ECC/scripts/memory.js doctor --json
+node .arena/scripts/memory-cli.js doctor --json
 ```
 
 Vault projet : `.ecc/memory/project/` (dans le repo, gitignoré par ECC).
@@ -153,7 +158,7 @@ Détail complet : `hooks/README.md`.
 ## 6. Tests et validation
 
 ```bash
-# Validation complète de l'installation (18 contrôles)
+# Validation complète de l'installation (27 contrôles, phases 1 + 2)
 node .arena/tests/validate-install.js
 
 # Tests unitaires des simulateurs de hooks (node:test, 7 tests)
@@ -170,7 +175,7 @@ node /tmp/ECC/scripts/catalog.js --help
 node /tmp/ECC/scripts/consult.js "security reviews" --target claude
 ```
 
-**Résultats mesurés (2026-11-13) :** 18/18 contrôles réussis ; 71/71 agents, 314/314 skills,
+**Résultats mesurés (2026-11-13) :** 27/27 contrôles réussis ; 71/71 agents, 314/314 skills,
 98/98 commandes chargés réellement via la CLI ; 7/7 tests de hooks ; vault mémoire
 opérationnel (7 mémoires, 0 fichier invalide, 0 lien cassé) ;
 `doctor.js --target claude-project` → Status OK, issues: none.

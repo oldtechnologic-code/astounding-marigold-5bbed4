@@ -52,8 +52,20 @@ if (tool === 'Bash' && cmd) {
       blocked = true;
     }
   }
-  if (/(sk-|ghp_|AKIA[0-9A-Z]{16}|-----BEGIN .*PRIVATE KEY-----)/.test(cmd)) {
-    console.log(`⛔ BLOCK: secret potentiel dans la commande. Ne jamais afficher de secret.`);
+  // Détection de secrets : motifs ANCRÉS par frontière de mot et longueur réaliste.
+  // Correctif run_20261113230005_367b — l'ancien motif /sk-/ nu bloquait à tort
+  // `risk-assessment`, `task-list`, `risk-models.ts` (sous-chaînes de mots ordinaires).
+  const SECRET_PATTERNS = [
+    { re: /(^|[^A-Za-z0-9_-])sk-[A-Za-z0-9_-]{16,}/, label: 'clé API sk-*' },
+    { re: /(^|[^A-Za-z0-9_])(ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}/, label: 'token GitHub' },
+    { re: /(^|[^A-Za-z0-9])AKIA[0-9A-Z]{16}([^A-Za-z0-9]|$)/, label: 'clé AWS' },
+    { re: /-----BEGIN [A-Z ]*PRIVATE KEY-----/, label: 'clé privée PEM' },
+    { re: /(^|[^A-Za-z0-9])xox[baprs]-[A-Za-z0-9-]{10,}/, label: 'token Slack' },
+    { re: /postgres(ql)?:\/\/[^\s"']*:[^\s"'@]+@/i, label: 'URL de base avec mot de passe' },
+  ];
+  const secretHits = SECRET_PATTERNS.filter(p => p.re.test(cmd));
+  if (secretHits.length > 0) {
+    console.log(`⛔ BLOCK: secret potentiel dans la commande (${secretHits.map(s => s.label).join(', ')}). Ne jamais afficher de secret.`);
     blocked = true;
   }
 }

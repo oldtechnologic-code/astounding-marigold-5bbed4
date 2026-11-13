@@ -99,14 +99,14 @@ try { docOk = JSON.parse(doc.stdout).ok === true; } catch {}
 record('cli-doctor', 'CLI Arena doctor', docOk, `exit=${doc.status}`);
 
 // 12. Mémoire vault : doctor
-const memDoctor = run(process.execPath, ['/tmp/ECC/scripts/memory.js', 'doctor', '--json']);
+const memDoctor = run(process.execPath, [path.join(ROOT, '.arena', 'scripts', 'memory-cli.js'), 'doctor', '--json']);
 record('memory-doctor', 'Memory vault doctor', memDoctor.status === 0, `exit=${memDoctor.status}`);
 
 // 13. Mémoire vault : save + search (persistance réelle)
-const save = run(process.execPath, ['/tmp/ECC/scripts/memory.js', 'save', '--title', 'ECC Arena validation', '--kind', 'fact', '--tag', 'validation', '--stdin'], { input: 'Mémoire de validation ECC Arena — persistance testée le 2026-11-13.' });
+const save = run(process.execPath, [path.join(ROOT, '.arena', 'scripts', 'memory-cli.js'), 'save', '--title', 'ECC Arena validation', '--kind', 'fact', '--tag', 'validation', '--stdin'], { input: 'Mémoire de validation ECC Arena — persistance testée le 2026-11-13.' });
 let persistOk = false;
 if (save.status === 0) {
-  const search = run(process.execPath, ['/tmp/ECC/scripts/memory.js', 'search', 'ECC Arena validation', '--json']);
+  const search = run(process.execPath, [path.join(ROOT, '.arena', 'scripts', 'memory-cli.js'), 'search', 'ECC Arena validation', '--json']);
   persistOk = search.status === 0 && (search.stdout || '').includes('ECC Arena validation');
 }
 record('memory-persist', 'Mémoire vault save+search (persistance réelle)', persistOk, `save exit=${save.status}`);
@@ -129,6 +129,53 @@ const loadAll = run(process.execPath, [path.join(ROOT, '.arena', 'tests', 'load-
 let loadAllOk = false;
 try { loadAllOk = JSON.parse(loadAll.stdout).ok === true; } catch {}
 record('load-all', 'Chargement réel de 100% des agents/skills/commandes', loadAllOk, `exit=${loadAll.status}`);
+
+// 15d. Phase 2 : orchestrateur, routeur, graphe, agents activés
+const phase2 = [
+  { id: 'lib-orchestrator', file: '.arena/lib/orchestrator.js' },
+  { id: 'lib-router', file: '.arena/lib/router.js' },
+  { id: 'lib-registry', file: '.arena/lib/registry.js' },
+  { id: 'lib-memory', file: '.arena/lib/memory.js' },
+  { id: 'cli-orch', file: '.arena/scripts/arena-orch.js' },
+  { id: 'cli-agents', file: '.arena/scripts/arena-agents.js' },
+  { id: 'cli-memory', file: '.arena/scripts/arena-memory.js' },
+  { id: 'cli-memory-standalone', file: '.arena/scripts/memory-cli.js' },
+  { id: 'git-hooks-installer', file: '.arena/hooks/install-git-hooks.js' },
+  { id: 'git-gateway', file: '.arena/hooks/git-check.js' },
+  { id: 'pipelines', file: '.arena/workflows/pipelines.json' },
+  { id: 'architecture-doc', file: '.arena/ARCHITECTURE.md' },
+];
+const missingP2 = phase2.filter(f => !fs.existsSync(path.join(ROOT, f.file))).map(f => f.file);
+record('phase2-files', 'Composants phase 2 présents', missingP2.length === 0, missingP2.length ? `manquants: ${missingP2.join(', ')}` : `${phase2.length} fichiers`);
+
+// 15e. Graphe de dépendances
+const graph = JSON.parse(fs.readFileSync(path.join(ROOT, '.arena', 'data', 'dependency-graph.json'), 'utf8'));
+record('dependency-graph', 'Graphe de dépendances construit', graph.edges > 200, `${graph.edges} arêtes (${graph.byKind.invokes} invokes, ${graph.byKind['uses-skill']} uses-skill, ${graph.byKind['references-skill']} references-skill)`);
+
+// 15f. Prompts des 71 agents
+const promptsDir = path.join(ROOT, '.arena', 'agents', 'prompts');
+const prompts = fs.existsSync(promptsDir) ? fs.readdirSync(promptsDir).filter(f => f.endsWith('.md')) : [];
+record('agent-prompts', 'Prompts d’activation des 71 agents', prompts.length === 71, `${prompts.length}/71`);
+
+// 15g. Hooks git installés
+const gitHooks = ['pre-commit', 'commit-msg', 'pre-push', 'post-merge']
+  .filter(h => fs.existsSync(path.join(ROOT, '.git', 'hooks', h))
+    && fs.readFileSync(path.join(ROOT, '.git', 'hooks', h), 'utf8').includes('Wrapper Arena'));
+record('git-hooks', 'Passerelles git -> Arena installées', gitHooks.length === 4, `${gitHooks.length}/4 wrappers`);
+
+// 15h. pre-push bloque par défaut
+const pushProbe = run(process.execPath, [path.join(ROOT, '.arena', 'hooks', 'git-check.js'), '--event', 'pre-push']);
+record('push-guard', 'pre-push bloque une publication non autorisée', pushProbe.status === 1, `exit=${pushProbe.status}`);
+
+// 15i. Suites de tests phase 2
+for (const suite of ['hooks.test.js', 'git-hooks.test.js', 'persistence.test.js']) {
+  const r = run(process.execPath, ['--test', path.join(ROOT, '.arena', 'tests', suite)], { timeout: 180000 });
+  record(`test-${suite.replace('.test.js', '')}`, `Suite ${suite}`, r.status === 0, `exit=${r.status}`);
+}
+
+// 15j. Mémoire autonome (sans /tmp)
+const standalone = run(process.execPath, [path.join(ROOT, '.arena', 'scripts', 'memory-cli.js'), 'doctor']);
+record('memory-standalone', 'Memory Vault autonome (sans /tmp/ECC)', standalone.status === 0, `exit=${standalone.status}`);
 
 // 16. Incompatibilités connues (documentées, pas des échecs)
 record('incompat', 'Incompatibilités connues documentées', true, 'Hooks auto / MCP / plugin Claude / Workflow tool : non natifs, adaptés manuellement (voir ARENA.md §2)');

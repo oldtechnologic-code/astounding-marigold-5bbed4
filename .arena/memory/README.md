@@ -22,28 +22,28 @@ ECC les gitignore automatiquement (`ensureProjectScopeIgnored`).
 
 ```bash
 # Initialiser (une fois par scope)
-node /tmp/ECC/scripts/memory.js init --scope project
-node /tmp/ECC/scripts/memory.js init --scope team
+node .arena/scripts/memory-cli.js init --scope project
+node .arena/scripts/memory-cli.js init --scope team
 
 # Sauvegarder (create-only, rejette les secrets connus)
-echo "corps de la mémoire" | node /tmp/ECC/scripts/memory.js save \
+echo "corps de la mémoire" | node .arena/scripts/memory-cli.js save \
   --title "Titre" --kind decision --tag projet --stdin
 
 # Kinds : context, decision, fact, handoff, lesson, note, preference, runbook
 
 # Rechercher (project+team par défaut ; user sur demande explicite)
-node /tmp/ECC/scripts/memory.js search "mot-clé" --json
-node /tmp/ECC/scripts/memory.js search --scope user "préférence" --json
+node .arena/scripts/memory-cli.js search "mot-clé" --json
+node .arena/scripts/memory-cli.js search --scope user "préférence" --json
 
 # Lire une mémoire par ID
-node /tmp/ECC/scripts/memory.js read mem_YYYYMMDD_xxx --json
+node .arena/scripts/memory-cli.js read mem_YYYYMMDD_xxx --json
 
 # Handoff entre harnesses (ex. Claude → Arena)
-node /tmp/ECC/scripts/memory.js handoff --from claude --target arena \
+node .arena/scripts/memory-cli.js handoff --from claude --target arena \
   --title "Handoff" --stdin < corps.txt
 
 # Diagnostic
-node /tmp/ECC/scripts/memory.js doctor --json
+node .arena/scripts/memory-cli.js doctor --json
 ```
 
 ## Discipline Arena

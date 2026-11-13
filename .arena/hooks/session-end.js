@@ -28,7 +28,7 @@ console.log('');
 console.log('--- État git final ---');
 console.log((git.stdout || '').trim() || '(arbre propre)');
 
-const eccMemory = '/tmp/ECC/scripts/memory.js';
+const eccMemory = path.join(ROOT, '.arena', 'scripts', 'memory-cli.js');
 if (!fs.existsSync(eccMemory)) {
   console.log('');
   console.log('(memory.js ECC introuvable — résumé non persisté)');

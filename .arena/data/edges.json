@@ -1,0 +1,1379 @@
+{
+  "builtAt": "2026-11-13T22:58:15.744Z",
+  "edges": [
+    {
+      "from": "command:build-fix",
+      "to": "agent:build-error-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:code-review",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:code-review",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:cost-report",
+      "to": "skill:cost-tracking",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:cpp-build",
+      "to": "agent:cpp-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:cpp-build",
+      "to": "skill:cpp-coding-standards",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:cpp-review",
+      "to": "agent:cpp-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:cpp-review",
+      "to": "skill:cpp-coding-standards",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:cpp-review",
+      "to": "skill:cpp-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:cpp-test",
+      "to": "skill:cpp-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:cpp-test",
+      "to": "skill:tdd-workflow",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:ecc-guide",
+      "to": "skill:ecc-guide",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:ecc-guide",
+      "to": "skill:security-scan",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:epic-claim",
+      "to": "skill:orch-add-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:epic-claim",
+      "to": "skill:orch-change-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:evolve",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:fastapi-review",
+      "to": "agent:fastapi-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:fastapi-review",
+      "to": "skill:fastapi-patterns",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:fastapi-review",
+      "to": "skill:security-scan",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:feature-dev",
+      "to": "agent:code-architect",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:feature-dev",
+      "to": "agent:code-explorer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:feature-dev",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:feature-dev",
+      "to": "skill:blueprint",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:flutter-build",
+      "to": "agent:dart-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:flutter-build",
+      "to": "skill:flutter-dart-code-review",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:flutter-review",
+      "to": "agent:flutter-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:flutter-review",
+      "to": "skill:flutter-dart-code-review",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:flutter-test",
+      "to": "agent:dart-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:flutter-test",
+      "to": "agent:flutter-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:flutter-test",
+      "to": "skill:flutter-dart-code-review",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:gan-build",
+      "to": "agent:gan-evaluator",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:gan-build",
+      "to": "agent:gan-generator",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:gan-build",
+      "to": "agent:gan-planner",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:gan-build",
+      "to": "agent:planner",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:gan-design",
+      "to": "agent:planner",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:go-build",
+      "to": "agent:go-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:go-build",
+      "to": "skill:golang-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:go-review",
+      "to": "agent:go-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:go-review",
+      "to": "skill:golang-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:go-review",
+      "to": "skill:golang-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:go-test",
+      "to": "agent:tdd-guide",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:go-test",
+      "to": "skill:golang-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:go-test",
+      "to": "skill:tdd-workflow",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:harness-audit",
+      "to": "skill:security-scan",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:hookify",
+      "to": "agent:conversation-analyzer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:hookify",
+      "to": "skill:hookify-rules",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:instinct-import",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:instinct-status",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:issue-review",
+      "to": "skill:github-ops",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:issue-review",
+      "to": "skill:issue-review",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:jira",
+      "to": "skill:jira-integration",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-build",
+      "to": "agent:kotlin-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-build",
+      "to": "skill:kotlin-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-review",
+      "to": "agent:kotlin-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-review",
+      "to": "skill:kotlin-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-review",
+      "to": "skill:kotlin-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-test",
+      "to": "skill:kotlin-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:kotlin-test",
+      "to": "skill:tdd-workflow",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:learn",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:loop-start",
+      "to": "agent:loop-operator",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:loop-start",
+      "to": "skill:autonomous-loops",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:loop-start",
+      "to": "skill:continuous-agent-loop",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:loop-status",
+      "to": "agent:loop-operator",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:marketing-campaign",
+      "to": "agent:marketing-agent",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:marketing-campaign",
+      "to": "skill:marketing-campaign",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:multi-backend",
+      "to": "agent:architect",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:multi-execute",
+      "to": "agent:architect",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:multi-execute",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:multi-frontend",
+      "to": "agent:architect",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:multi-frontend",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:multi-plan",
+      "to": "agent:architect",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:multi-plan",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:multi-workflow",
+      "to": "agent:architect",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:multi-workflow",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-add-feature",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-add-feature",
+      "to": "agent:security-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-add-feature",
+      "to": "skill:orch-add-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-build-mvp",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-build-mvp",
+      "to": "agent:security-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-build-mvp",
+      "to": "skill:orch-build-mvp",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-change-feature",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-change-feature",
+      "to": "agent:security-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-change-feature",
+      "to": "skill:orch-add-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-change-feature",
+      "to": "skill:orch-change-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-change-feature",
+      "to": "skill:orch-fix-defect",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-fix-defect",
+      "to": "agent:code-explorer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-fix-defect",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-fix-defect",
+      "to": "agent:security-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-fix-defect",
+      "to": "skill:orch-add-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-fix-defect",
+      "to": "skill:orch-change-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-fix-defect",
+      "to": "skill:orch-fix-defect",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-refine-code",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-refine-code",
+      "to": "agent:refactor-cleaner",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:orch-refine-code",
+      "to": "skill:orch-change-feature",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-refine-code",
+      "to": "skill:orch-fix-defect",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-refine-code",
+      "to": "skill:orch-refine-code",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:orch-review",
+      "to": "skill:orch-pipeline",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:plan-canvas",
+      "to": "skill:plan-canvas",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:plan-prd",
+      "to": "skill:tdd-workflow",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:plan",
+      "to": "agent:planner",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:plan",
+      "to": "skill:plan-canvas",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:project-init",
+      "to": "skill:ecc-guide",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:projects",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:promote",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:prp-plan",
+      "to": "agent:architect",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:prune",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:python-review",
+      "to": "agent:python-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:python-review",
+      "to": "skill:python-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:python-review",
+      "to": "skill:python-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:quality-gate",
+      "to": "skill:verification-loop",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:react-build",
+      "to": "agent:react-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:react-build",
+      "to": "skill:frontend-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-build",
+      "to": "skill:react-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-review",
+      "to": "agent:react-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:react-review",
+      "to": "agent:typescript-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:react-review",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-review",
+      "to": "skill:react-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-review",
+      "to": "skill:react-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-test",
+      "to": "agent:react-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:react-test",
+      "to": "agent:tdd-guide",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:react-test",
+      "to": "skill:accessibility",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-test",
+      "to": "skill:e2e-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-test",
+      "to": "skill:react-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:react-test",
+      "to": "skill:tdd-workflow",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:refactor-clean",
+      "to": "agent:refactor-cleaner",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:review-pr",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:review-pr",
+      "to": "agent:code-simplifier",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:review-pr",
+      "to": "agent:comment-analyzer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:review-pr",
+      "to": "agent:pr-test-analyzer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:review-pr",
+      "to": "agent:silent-failure-hunter",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:review-pr",
+      "to": "agent:type-design-analyzer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:rust-build",
+      "to": "agent:rust-build-resolver",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:rust-build",
+      "to": "skill:rust-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:rust-review",
+      "to": "agent:rust-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:rust-review",
+      "to": "skill:rust-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:rust-review",
+      "to": "skill:rust-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:rust-test",
+      "to": "skill:rust-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:rust-test",
+      "to": "skill:rust-testing",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:santa-loop",
+      "to": "agent:code-reviewer",
+      "kind": "invokes",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:santa-loop",
+      "to": "skill:santa-method",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:security-scan",
+      "to": "agent:security-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:security-scan",
+      "to": "skill:security-scan",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:skill-create",
+      "to": "skill:continuous-learning-v2",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:skill-create",
+      "to": "skill:skill-scout",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:skill-health",
+      "to": "skill:skill-stocktake",
+      "kind": "uses-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "command:skill-host-compat",
+      "to": "skill:skill-host-compat",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:token-card",
+      "to": "skill:token-card",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "command:update-codemaps",
+      "to": "agent:doc-updater",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:update-docs",
+      "to": "agent:doc-updater",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:vue-review",
+      "to": "agent:typescript-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:vue-review",
+      "to": "agent:vue-reviewer",
+      "kind": "invokes",
+      "source": "official"
+    },
+    {
+      "from": "command:vue-review",
+      "to": "skill:vue-patterns",
+      "kind": "uses-skill",
+      "source": "official"
+    },
+    {
+      "from": "agent:a11y-architect",
+      "to": "skill:accessibility",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:agent-evaluator",
+      "to": "skill:agent-self-evaluation",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:code-architect",
+      "to": "skill:blueprint",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:cpp-build-resolver",
+      "to": "skill:cpp-coding-standards",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:cpp-reviewer",
+      "to": "skill:cpp-coding-standards",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:csharp-reviewer",
+      "to": "skill:csharp-testing",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:csharp-reviewer",
+      "to": "skill:dotnet-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:dart-build-resolver",
+      "to": "skill:flutter-dart-code-review",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:database-reviewer",
+      "to": "skill:database-migrations",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:database-reviewer",
+      "to": "skill:postgres-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:django-build-resolver",
+      "to": "skill:django-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:django-build-resolver",
+      "to": "skill:django-security",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:django-reviewer",
+      "to": "skill:django-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:django-reviewer",
+      "to": "skill:django-security",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:django-reviewer",
+      "to": "skill:django-tdd",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:docs-lookup",
+      "to": "skill:benchmark",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:e2e-runner",
+      "to": "skill:e2e-testing",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:flutter-reviewer",
+      "to": "skill:accessibility",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:flutter-reviewer",
+      "to": "skill:flutter-dart-code-review",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:fsharp-reviewer",
+      "to": "skill:dotnet-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:fsharp-reviewer",
+      "to": "skill:fsharp-testing",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:go-build-resolver",
+      "to": "skill:golang-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:go-reviewer",
+      "to": "skill:golang-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:harness-optimizer",
+      "to": "skill:eval-harness",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:homelab-architect",
+      "to": "skill:homelab-network-readiness",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:homelab-architect",
+      "to": "skill:homelab-network-setup",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:homelab-architect",
+      "to": "skill:network-config-validation",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:homelab-architect",
+      "to": "skill:network-interface-health",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:java-build-resolver",
+      "to": "skill:quarkus-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:java-build-resolver",
+      "to": "skill:springboot-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:java-reviewer",
+      "to": "skill:quarkus-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:java-reviewer",
+      "to": "skill:springboot-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:kotlin-build-resolver",
+      "to": "skill:kotlin-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:marketing-agent",
+      "to": "skill:brand-voice",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:marketing-agent",
+      "to": "skill:content-engine",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:marketing-agent",
+      "to": "skill:crosspost",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:marketing-agent",
+      "to": "skill:market-research",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:marketing-agent",
+      "to": "skill:marketing-campaign",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:mle-reviewer",
+      "to": "skill:documentation-lookup",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:mle-reviewer",
+      "to": "skill:mle-workflow",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:network-architect",
+      "to": "skill:cisco-ios-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:network-architect",
+      "to": "skill:netmiko-ssh-automation",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:network-architect",
+      "to": "skill:network-bgp-diagnostics",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:network-architect",
+      "to": "skill:network-config-validation",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:network-architect",
+      "to": "skill:network-interface-health",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:opensource-forker",
+      "to": "skill:opensource-pipeline",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:opensource-packager",
+      "to": "skill:opensource-pipeline",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:opensource-sanitizer",
+      "to": "skill:opensource-pipeline",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:php-reviewer",
+      "to": "skill:laravel-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:php-reviewer",
+      "to": "skill:laravel-security",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:php-reviewer",
+      "to": "skill:laravel-tdd",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:python-reviewer",
+      "to": "skill:python-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:react-build-resolver",
+      "to": "skill:frontend-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:react-build-resolver",
+      "to": "skill:react-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:react-reviewer",
+      "to": "skill:accessibility",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:react-reviewer",
+      "to": "skill:react-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:react-reviewer",
+      "to": "skill:react-testing",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:ruby-reviewer",
+      "to": "skill:rails-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:rust-build-resolver",
+      "to": "skill:rust-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:rust-reviewer",
+      "to": "skill:rust-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:security-reviewer",
+      "to": "skill:security-review",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:seo-specialist",
+      "to": "skill:seo",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:spec-miner",
+      "to": "skill:codebase-onboarding",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:swift-build-resolver",
+      "to": "skill:swift-actor-persistence",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:swift-build-resolver",
+      "to": "skill:swift-concurrency-6-2",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:swift-reviewer",
+      "to": "skill:swift-concurrency-6-2",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:swift-reviewer",
+      "to": "skill:swift-protocol-di-testing",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:swift-reviewer",
+      "to": "skill:swiftui-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:tdd-guide",
+      "to": "skill:tdd-workflow",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:typescript-reviewer",
+      "to": "skill:accessibility",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:typescript-reviewer",
+      "to": "skill:backend-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:typescript-reviewer",
+      "to": "skill:coding-standards",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:typescript-reviewer",
+      "to": "skill:frontend-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:typescript-reviewer",
+      "to": "skill:typescript-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:vue-reviewer",
+      "to": "skill:accessibility",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:vue-reviewer",
+      "to": "skill:seo",
+      "kind": "references-skill",
+      "source": "text-scan"
+    },
+    {
+      "from": "agent:vue-reviewer",
+      "to": "skill:vue-patterns",
+      "kind": "references-skill",
+      "source": "text-scan"
+    }
+  ]
+}

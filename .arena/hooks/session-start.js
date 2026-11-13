@@ -31,7 +31,7 @@ console.log('--- État git ---');
 console.log((git.stdout || '(git indisponible)').trim() || '(arbre propre)');
 
 // 3. Mémoire : recherche des sujets récents
-const eccMemory = '/tmp/ECC/scripts/memory.js';
+const eccMemory = path.join(ROOT, '.arena', 'scripts', 'memory-cli.js');
 if (fs.existsSync(eccMemory)) {
   const r = spawnSync(process.execPath, [eccMemory, 'search', '', '--limit', '5', '--json'], {
     cwd: ROOT, encoding: 'utf8', timeout: 15000,
@@ -50,7 +50,7 @@ if (fs.existsSync(eccMemory)) {
       console.log('(sortie mémoire non JSON — vault probablement non initialisé)');
     }
   } else {
-    console.log('(vault non initialisé — lancer : node /tmp/ECC/scripts/memory.js init --scope project)');
+    console.log('(vault non initialisé — lancer : node .arena/scripts/memory-cli.js init --scope project)');
   }
 } else {
   console.log('');

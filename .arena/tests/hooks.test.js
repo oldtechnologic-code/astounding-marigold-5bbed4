@@ -61,3 +61,32 @@ test('post-tool valide un succès', () => {
   assert.equal(r.status, 0);
   assert.match(r.stdout, /OK/);
 });
+
+// --- Régression : faux positifs du détecteur de secrets (run_20261113230005_367b) ---
+// Le motif `sk-` non ancré bloquait des commandes légitimes (risk-, task-, disk-).
+
+test('pre-tool NE bloque PAS "npm run risk-assessment"', () => {
+  const r = runPre(['--tool', 'Bash', '--cmd', 'npm run risk-assessment']);
+  assert.equal(r.status, 0, `faux positif : ${r.stdout}`);
+});
+
+test('pre-tool NE bloque PAS "echo task-list"', () => {
+  const r = runPre(['--tool', 'Bash', '--cmd', 'echo task-list']);
+  assert.equal(r.status, 0, `faux positif : ${r.stdout}`);
+});
+
+test('pre-tool NE bloque PAS "git add src/risk-models.ts"', () => {
+  const r = runPre(['--tool', 'Bash', '--cmd', 'git add src/risk-models.ts']);
+  assert.equal(r.status, 0, `faux positif : ${r.stdout}`);
+});
+
+test('pre-tool bloque une vraie clé sk- (32 caractères)', () => {
+  const r = runPre(['--tool', 'Bash', '--cmd', 'export KEY=sk-abcdefghijklmnopqrstuvwxyz012345']);
+  assert.equal(r.status, 2);
+  assert.match(r.stdout, /secret/i);
+});
+
+test('pre-tool bloque une clé privée PEM', () => {
+  const r = runPre(['--tool', 'Bash', '--cmd', 'echo "-----BEGIN RSA PRIVATE KEY-----"']);
+  assert.equal(r.status, 2);
+});

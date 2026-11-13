@@ -234,7 +234,7 @@ switch (cmd) {
     cmdDoctor(asJson);
     break;
   case 'memory': {
-    const eccMemory = '/tmp/ECC/scripts/memory.js';
+    const eccMemory = path.join(ROOT, '.arena', 'scripts', 'memory-cli.js');
     const script = fs.existsSync(eccMemory) ? eccMemory : path.join(CLAUDE_DIR, 'scripts', 'memory.js');
     if (!fs.existsSync(script)) {
       console.error('memory.js introuvable (ni /tmp/ECC ni .claude/scripts). Réinstaller ECC.');

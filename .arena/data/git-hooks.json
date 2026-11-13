@@ -1,0 +1,25 @@
+{
+  "uninstalledAt": "2026-11-13T23:04:45.155Z",
+  "hooks": {
+    "pre-commit": {
+      "installed": true,
+      "installedAt": "2026-11-13T23:04:45.185Z"
+    },
+    "commit-msg": {
+      "preexistingBackedUp": true,
+      "preexistingPath": ".git/hooks/commit-msg.ecc-preexisting",
+      "installed": true,
+      "installedAt": "2026-11-13T23:04:45.187Z"
+    },
+    "pre-push": {
+      "installed": true,
+      "installedAt": "2026-11-13T23:04:45.187Z"
+    },
+    "post-merge": {
+      "installed": true,
+      "installedAt": "2026-11-13T23:04:45.187Z"
+    }
+  },
+  "installedAt": "2026-11-13T23:04:45.187Z",
+  "hooksDir": ".git/hooks"
+}

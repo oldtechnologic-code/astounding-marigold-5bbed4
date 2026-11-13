@@ -1,0 +1,242 @@
+{
+  "builtAt": "2026-11-13T22:58:15.744Z",
+  "nodes": {
+    "agents": 71,
+    "skills": 314,
+    "commands": 98,
+    "rules": 122
+  },
+  "edges": 229,
+  "byKind": {
+    "invokes": 65,
+    "uses-skill": 87,
+    "references-skill": 77
+  },
+  "bySource": {
+    "official": 98,
+    "text-scan": 131
+  },
+  "coverage": {
+    "agentsReachableFromCommands": 37,
+    "agentsNeverReferencedByCommand": [
+      "a11y-architect",
+      "agent-evaluator",
+      "bengali-reviewer",
+      "chief-of-staff",
+      "commit-reviewer",
+      "csharp-reviewer",
+      "database-reviewer",
+      "django-build-resolver",
+      "django-reviewer",
+      "docs-lookup",
+      "e2e-runner",
+      "fsharp-reviewer",
+      "harmonyos-app-resolver",
+      "harness-optimizer",
+      "healthcare-reviewer",
+      "homelab-architect",
+      "java-build-resolver",
+      "java-reviewer",
+      "mle-reviewer",
+      "network-architect",
+      "network-config-reviewer",
+      "network-troubleshooter",
+      "opensource-forker",
+      "opensource-packager",
+      "opensource-sanitizer",
+      "performance-optimizer",
+      "php-reviewer",
+      "pytorch-build-resolver",
+      "rag-pipeline-reviewer",
+      "ruby-reviewer",
+      "seo-specialist",
+      "spec-miner",
+      "swift-build-resolver",
+      "swift-reviewer"
+    ],
+    "skillsReachableFromCommands": 44,
+    "skillsReferencedByAgents": 56,
+    "commandsWithAtLeastOneAgent": 45,
+    "commandsWithoutAgent": [
+      "aside",
+      "astra-review",
+      "auto-update",
+      "checkpoint",
+      "cost-report",
+      "cpp-test",
+      "ecc-guide",
+      "epic-claim",
+      "epic-decompose",
+      "epic-publish",
+      "epic-review",
+      "epic-sync",
+      "epic-unblock",
+      "epic-validate",
+      "evolve",
+      "gradle-build",
+      "harness-audit",
+      "hookify-configure",
+      "hookify-help",
+      "hookify-list",
+      "instinct-export",
+      "instinct-import",
+      "instinct-status",
+      "issue-review",
+      "jira",
+      "kotlin-test",
+      "learn-eval",
+      "learn",
+      "model-route",
+      "orch-review",
+      "plan-canvas",
+      "plan-prd",
+      "pm2",
+      "pr",
+      "project-init",
+      "projects",
+      "promote",
+      "prp-commit",
+      "prp-implement",
+      "prp-pr",
+      "prp-prd",
+      "prune",
+      "quality-gate",
+      "resume-session",
+      "rust-test",
+      "save-session",
+      "sessions",
+      "setup-pm",
+      "skill-create",
+      "skill-health",
+      "skill-host-compat",
+      "test-coverage",
+      "token-card"
+    ]
+  },
+  "topAgentsByInDegree": [
+    {
+      "agent": "code-reviewer",
+      "incoming": 9
+    },
+    {
+      "agent": "architect",
+      "incoming": 6
+    },
+    {
+      "agent": "security-reviewer",
+      "incoming": 5
+    },
+    {
+      "agent": "planner",
+      "incoming": 3
+    },
+    {
+      "agent": "code-explorer",
+      "incoming": 2
+    },
+    {
+      "agent": "dart-build-resolver",
+      "incoming": 2
+    },
+    {
+      "agent": "flutter-reviewer",
+      "incoming": 2
+    },
+    {
+      "agent": "tdd-guide",
+      "incoming": 2
+    },
+    {
+      "agent": "loop-operator",
+      "incoming": 2
+    },
+    {
+      "agent": "refactor-cleaner",
+      "incoming": 2
+    },
+    {
+      "agent": "react-reviewer",
+      "incoming": 2
+    },
+    {
+      "agent": "typescript-reviewer",
+      "incoming": 2
+    },
+    {
+      "agent": "doc-updater",
+      "incoming": 2
+    },
+    {
+      "agent": "build-error-resolver",
+      "incoming": 1
+    },
+    {
+      "agent": "cpp-build-resolver",
+      "incoming": 1
+    }
+  ],
+  "topSkillsByInDegree": [
+    {
+      "skill": "accessibility",
+      "incoming": 12
+    },
+    {
+      "skill": "continuous-learning-v2",
+      "incoming": 8
+    },
+    {
+      "skill": "tdd-workflow",
+      "incoming": 6
+    },
+    {
+      "skill": "flutter-dart-code-review",
+      "incoming": 5
+    },
+    {
+      "skill": "rust-patterns",
+      "incoming": 5
+    },
+    {
+      "skill": "cpp-coding-standards",
+      "incoming": 4
+    },
+    {
+      "skill": "security-scan",
+      "incoming": 4
+    },
+    {
+      "skill": "orch-add-feature",
+      "incoming": 4
+    },
+    {
+      "skill": "orch-change-feature",
+      "incoming": 4
+    },
+    {
+      "skill": "golang-patterns",
+      "incoming": 4
+    },
+    {
+      "skill": "react-patterns",
+      "incoming": 4
+    },
+    {
+      "skill": "kotlin-patterns",
+      "incoming": 3
+    },
+    {
+      "skill": "orch-fix-defect",
+      "incoming": 3
+    },
+    {
+      "skill": "frontend-patterns",
+      "incoming": 3
+    },
+    {
+      "skill": "react-testing",
+      "incoming": 3
+    }
+  ],
+  "unresolvedCommandRefs": [],
+  "officialRegistryAvailable": true
+}
