@@ -1,0 +1,353 @@
+/* ============================================================
+   ARRIVÉE AÉROPORT — raffinement mobile de la carte
+   ============================================================
+   Périmètre STRICT : `@media (max-width: 1023px)`. Au-delà, aucune de ces
+   règles ne s'applique et le rendu desktop reste celui d'avant, à l'octet.
+
+   Une seule scène, quatre plans :
+   — la photo respire (Ken Burns ancré sur le point focal de CHAQUE photo) ;
+   — la bascule est un fondu enchaîné, jamais une coupe ;
+   — le texte sort/entre pendant que le bloc, lui, ne bouge pas.
+
+   Tout n'anime que transform / opacity (composité, pas de reflow).
+   ============================================================ */
+
+/* Un seul élan : vers le haut et la droite, puis retour au repos. Réutilisé
+   tel quel en RTL — la flèche y est déjà en miroir via `rtl-flip`, la
+   transformation se compose donc correctement toute seule. */
+@keyframes airport-arrow-launch {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(3px, -3px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (max-width: 1023px) {
+  .airport-home__body {
+    /* Le bloc photo + texte + CTA : `contain` borne le repaint et le layout,
+       et `aspect-ratio` fixe (porté par la carte) garantit un CLS de 0. */
+    contain: layout paint;
+  }
+
+  /* --- LA SCÈNE ---------------------------------------------------------- */
+
+  /* Deux nœuds, deux rôles, JAMAIS la même propriété :
+     — `.airport-card__slide` (wrapper) porte le FONDU : opacity seule ;
+     — `.airport-card__zoom` (image) porte le KEN BURNS : transform seul.
+     Le `transform-origin` du zoom est le point focal de la photo. */
+  .airport-card__slide {
+    opacity: 0;
+    z-index: 0;
+    transition: none;
+  }
+
+  .airport-card__slide[data-state="leaving"] {
+    opacity: 1;
+    z-index: 1;
+    transition: opacity 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .airport-card__slide[data-state="active"] {
+    opacity: 1;
+    z-index: 2;
+    transition: opacity 700ms cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: opacity;
+  }
+
+  /* La sortante ne zoome pas : seul le Ken Burns de l'image doit bouger. */
+  .airport-card__slide[data-state="leaving"] .airport-card__zoom {
+    animation-play-state: paused;
+  }
+
+  /* Le zoom s'ancre sur le point focal de SA photo (variable posée en ligne
+     par le composant), d'où une dérive alternée gauche/droite naturelle. */
+  .airport-card__zoom[data-zoom="a"],
+  .airport-card__zoom[data-zoom="b"] {
+    transform-origin: var(--airport-focus, 50% 50%);
+    animation-duration: var(--airport-step-ms, 4500ms);
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  .airport-card__slide[data-state="active"] .airport-card__zoom[data-zoom] {
+    will-change: transform;
+  }
+
+  /* Étallonage commun, en CSS, fichiers intacts. Le contraste est relevé
+     très légèrement pour que le voile noir du bas ne fasse pas un texte
+     « plat », la saturation baissée pour un rendu moins criard. */
+  .airport-card__slide img {
+    filter: contrast(1.04) saturate(0.95);
+  }
+
+  /* Dégradé noir du bas : transparent → 0.88 sur 55 % de la hauteur.
+     Le voile supérieur reste (repère de lecture des onglets). */
+  .airport-card__scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        hsl(var(--neutral-0) / 0.32) 0%,
+        transparent 22%
+      ),
+      linear-gradient(
+        to top,
+        hsl(var(--neutral-0) / 0.88) 0%,
+        hsl(var(--neutral-0) / 0.88) 14%,
+        hsl(var(--neutral-0) / 0.6) 32%,
+        hsl(var(--neutral-0) / 0.24) 45%,
+        transparent 55%
+      );
+  }
+
+  /* Parallax du glissement : porté par la carte, jamais par la mise en page.
+     `translate3d` seul, donc zéro reflow pendant le geste. */
+  .airport-card[data-swiping="true"] .airport-card__zoom {
+    transform: translate3d(var(--airport-swipe-dx, 0), 0, 0);
+  }
+
+  /* --- LES ONGLETS : verre + pouce qui glisse -------------------------- */
+
+  /* Fond de verre : `blur(14px)` quand le navigateur sait le faire, repli
+     OPAQUE sinon (jamais de texte sur une photo non filtrée). Le liseré
+     intérieur blanc 10 % est déjà porté par la bordure existante. */
+  .airport-tabs {
+    backdrop-filter: blur(14px) saturate(1.08);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    background-color: hsl(var(--neutral-4) / 0.38);
+  }
+
+  @supports not ((backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))) {
+    .airport-tabs {
+      background-color: hsl(var(--neutral-4) / 0.9);
+    }
+  }
+
+  /* Le pouce glisse en 380 ms avec un très léger ressort : `transform` seul.
+     Les deux positions restent celles de globals.css (0 / ±100 % en RTL). */
+  .airport-tabs__thumb {
+    transition: transform 380ms cubic-bezier(0.34, 1.24, 0.64, 1);
+  }
+
+  /* --- ENTRÉE DE SECTION (une seule fois) ------------------------------- */
+
+  /* La photo arrive de 1.12 à 1 pendant que la carte se pose. Le wrapper
+     `Reveal` fournit déjà la montée et le fondu ; ici, c'est la photo qui
+     achève le mouvement, d'où le léger retard qui la fait « se déposer ». */
+  .airport-home__body [data-reveal="card"] .airport-card__stage {
+    transform: scale(1.12);
+    transform-origin: 50% 46%;
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .airport-home__body [data-reveal="card"][data-reveal-phase="armed"] .airport-card__stage {
+    transform: scale(1.12);
+  }
+
+  .airport-home__body [data-reveal="card"]:not([data-reveal-phase="armed"]) .airport-card__stage {
+    transform: scale(1);
+  }
+
+  /* L'icône ↗ : UN élan de 400 ms quand l'étape 04 apparaît, jamais rejoué. */
+  .airport-card[data-arrow-launch="true"] .airport-home__button-arrow {
+    animation: airport-arrow-launch 400ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+  }
+
+  /* Le bouton noir s'enfonce de 2 % sous le doigt : 120 ms, pas davantage. */
+  .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary {
+    transition:
+      transform 120ms ease-out,
+      background-color 200ms ease;
+  }
+
+  .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Focus clavier : anneau rouge 2 px, jamais supprimé. */
+  .airport-card :is(button, a):focus-visible {
+    outline: 2px solid var(--brand-ring);
+    outline-offset: 2px;
+  }
+
+  /* Le parallax est un geste : inutile (et coûteux) au-delà du tactile. */
+  .airport-card {
+    touch-action: pan-y;
+  }
+
+  /* 44 px de zone de tape pour les segments, trait de 3 px exactement : le
+     contrôle se vise au pouce, pas au pixel. */
+  .airport-card [role="group"] button {
+    min-block-size: 44px;
+  }
+
+  .airport-card [role="group"] button > span {
+    block-size: 3px;
+  }
+
+  /* --- LE TEXTE ---------------------------------------------------------- */
+
+  /* Une seule cellule, quatre contenus : les quatre textes sont TOUJOURS dans
+     le flux, donc la hauteur de la cellule est, par construction, celle du
+     texte le plus long — et elle ne bouge plus d'une étape à l'autre. Aucune
+     hauteur devinée, donc aucun rognage possible en arabe ou à 130 %. */
+  .airport-card__stack {
+    display: grid;
+    grid-template-areas: "step";
+    align-items: start;
+  }
+
+  .airport-card__stack > .airport-card__step {
+    grid-area: step;
+  }
+
+  /* Sortie 0–220 ms vers le haut, entrée dès 280 ms (600 ms à l'arrivée). */
+  .airport-card__step {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+    transition:
+      opacity 220ms ease-in,
+      transform 220ms ease-in;
+    will-change: opacity, transform;
+  }
+
+  .airport-card__step[data-state="active"] {
+    opacity: 1;
+    /* 600 ms, courbe d'arrivée : le texte se pose, il ne claque pas. */
+    transition:
+      opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) 280ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 280ms;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* Le numéro roule dans un masque : le cadre coupe, le chiffre glisse. */
+  /* Seule la GÉOMÉTRIE du masque est mobile : le cadre coupe, le chiffre glisse.
+     La typographie vient de globals.css, commune aux deux paliers. */
+  .airport-card__num-mask {
+    block-size: 1em;
+    inline-size: 1.9ch;
+    overflow: hidden;
+    align-self: baseline;
+    clip-path: inset(0);
+  }
+
+  .airport-card__num {
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .airport-card__step[data-state="idle"] .airport-card__num {
+    transform: translate3d(0, 110%, 0);
+    transition-duration: 200ms;
+    transition-delay: 0ms;
+  }
+
+  /* Titre : remonte de 14 px pendant que son opacité arrive. */
+  .airport-card__title {
+    transition:
+      opacity 400ms ease-out,
+      transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .airport-card__step[data-state="idle"] .airport-card__title {
+    opacity: 0;
+    transform: translate3d(0, 0.875rem, 0);
+  }
+
+  /* La description suit de 80 ms : deux plans, pas un bloc qui bascule. */
+  .airport-card__step[data-state="active"] .airport-card__desc {
+    transition:
+      opacity 600ms cubic-bezier(0.16, 1, 0.3, 1) 360ms,
+      transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 360ms;
+  }
+
+  .airport-card__step[data-state="idle"] .airport-card__desc {
+    opacity: 0;
+    transform: translate3d(0, 0.5rem, 0);
+    transition:
+      opacity 200ms ease-in,
+      transform 200ms ease-in;
+  }
+
+  /* Le texte se coupe proprement : pas de veuve de trois lettres. */
+  .airport-card__title,
+  .airport-card__desc {
+    text-wrap: balance;
+  }
+
+  /* L'appui maintenu ne doit jamais tomber sur l'image : le geste appartient
+     à la carte (pause / reprise, swipe), pas au navigateur. */
+  .airport-card__slide,
+  .airport-card__slide img {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* --- MOUVEMENT RÉDUIT ----------------------------------------------------
+   Fondus de 200 ms seulement, aucun Ken Burns, aucun déplacement. */
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .airport-card__slide[data-state="active"],
+  .airport-card__slide[data-state="leaving"] {
+    transition: opacity 200ms linear;
+  }
+
+  .airport-card__slide[data-state="active"] {
+    will-change: auto;
+  }
+
+  .airport-card__zoom[data-zoom="a"],
+  .airport-card__zoom[data-zoom="b"] {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+
+  /* Aucun déplacement : les quatre textes se contentent d'apparaître. */
+  .airport-card__step,
+  .airport-card__step[data-state="active"],
+  .airport-card__title,
+  .airport-card__num,
+  .airport-card__step[data-state="idle"] .airport-card__title,
+  .airport-card__step[data-state="idle"] .airport-card__desc,
+  .airport-card__step[data-state="active"] .airport-card__desc {
+    transform: none;
+    will-change: auto;
+  }
+
+  .airport-card__step,
+  .airport-card__step[data-state="active"] {
+    transition: opacity 200ms linear;
+  }
+
+  .airport-card__title,
+  .airport-card__desc,
+  .airport-card__step[data-state="active"] .airport-card__desc {
+    transition: opacity 200ms linear;
+  }
+
+  .airport-card[data-swiping="true"] .airport-card__zoom {
+    transform: none;
+  }
+
+  /* Ni élan de flèche, ni enfoncement de bouton : les fondus restent seuls. */
+  .airport-card[data-arrow-launch="true"] .airport-home__button-arrow {
+    animation: none;
+  }
+
+  .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary:active {
+    transform: none;
+  }
+
+  .airport-home__body [data-reveal="card"] .airport-card__stage,
+  .airport-home__body [data-reveal="card"][data-reveal-phase="armed"] .airport-card__stage {
+    transform: none;
+  }
+}
