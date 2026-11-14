@@ -28,6 +28,27 @@ export type HeroSlideImage =
       desktopWidth?: number;
       desktopHeight?: number;
       sizes?: string;
+      /**
+       * Sources optionnelles par format, servies AVANT les `srcset` ci-dessus
+       * (ordre décroissant de préférence : AVIF, puis WebP, puis `src`).
+       * Le navigateur retient la première qu'il sait décoder ; les autres ne
+       * sont jamais téléchargées. Sans effet sur le comportement existant
+       * quand la propriété est absente.
+       */
+      formats?: ReadonlyArray<{
+        type: string;
+        srcSet: string;
+        media?: string;
+        width?: number;
+        height?: number;
+      }>;
+      /**
+       * Couleur dominante de la photo, posée en fond du cadre : l'emplacement
+       * est peint avant que l'image n'arrive (jamais de trou blanc, LCP plus
+       * tôt). Facultatif — les slides qui ne la fournissent pas ne changent
+       * pas d'un pixel.
+       */
+      background?: string;
     };
 
 export type HeroSlideObjectPosition =
@@ -340,6 +361,17 @@ export function HeroSlideLayout({
     if (image.mobileSrcSet || image.desktopSrcSet) {
       return (
         <picture>
+          {image.formats?.map((format) => (
+            <source
+              key={format.type}
+              type={format.type}
+              media={format.media}
+              srcSet={format.srcSet}
+              sizes={image.sizes ?? "100vw"}
+              width={format.width ?? image.mobileWidth}
+              height={format.height ?? image.mobileHeight}
+            />
+          ))}
           {image.mobileSrcSet ? (
             <source
               media={image.mobileMedia ?? "not all and (min-width: 640px)"}
@@ -404,7 +436,12 @@ export function HeroSlideLayout({
           className="hero-slider__slide hero-slide__media"
           data-active={active ? "true" : "false"}
           data-state={state}
-          style={mediaVars as CSSProperties}
+          style={
+            typeof image === "object" && image.background
+              ? ({ ...mediaVars, backgroundColor: image.background } as CSSProperties)
+              : (mediaVars as CSSProperties)
+          }
+          data-has-dominant={typeof image === "object" && image.background ? "true" : undefined}
           aria-hidden="true"
         >
           <div className="hero-slide__kb">{renderSlidePhoto()}</div>

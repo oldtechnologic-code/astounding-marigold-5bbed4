@@ -11,7 +11,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 // (`--font-sans`, `--font-heading`, `--font-arabic`).
 // ============================================================
 import "@fontsource-variable/inter/wght.css";
-import "@fontsource-variable/manrope";
+// Manrope : SEUL le sous-ensemble latin de la graisse variable est importé
+// (`@fontsource-variable/manrope` chargeait cyrillique, grec, vietnamien et
+// latin-ext — quatre fichiers inutilisés par ce site). La fonte est servie
+// depuis notre origine (`public/fonts/`), donc pas de requête tierce, et une
+// seule famille de titrage à précharger : le H1 du hero est peint plus tôt.
+import "../manrope-latin.css";
 import "@fontsource/tajawal/arabic-400.css";
 import "@fontsource/tajawal/arabic-500.css";
 import "@fontsource/tajawal/arabic-700.css";

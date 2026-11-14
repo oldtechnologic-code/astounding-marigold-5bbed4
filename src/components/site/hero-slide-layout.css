@@ -966,3 +966,17 @@ html[data-hero-font="modern"] {
 .hero-slider .hero-slide.hero-slide--progressive .hero-slide__actions {
   margin-block-start: 0.25rem;
 }
+
+/* ============================================================
+   COULEUR DOMINANTE DU CADRE (slide 1)
+   ------------------------------------------------------------
+   Le cadre de la photo porte la couleur dominante mesurée de
+   l'image (variable posée en ligne par le composant). L'emplacement
+   est donc peint avant même que le fichier n'arrive : aucun trou
+   blanc, et la peinture du LCP ne dépend plus du réseau. Aucune
+   opacité animée : l'image se contente de recouvrir son cadre.
+   ============================================================ */
+.hero-slider .hero-slide.hero-slide--progressive
+  .hero-slide__media[data-has-dominant="true"] {
+  background-color: var(--hero-dominant, #454a4f);
+}
