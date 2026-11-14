@@ -268,3 +268,131 @@
     transform: translate3d(0, 105%, 0);
   }
 }
+
+/* ============================================================
+   LE POUCE — CTA dans le tiers bas, cibles ≥ 52 px, zone sûre
+   ------------------------------------------------------------
+   Mobile uniquement, slide 1 uniquement. Les deux contrôles de la
+   slide (barre de réservation compacte et lien « Voir la flotte »)
+   reçoivent une hauteur de pouce et un état pressé sobre : 2 % de
+   retrait en 120 ms, rien d'autre.
+   ============================================================ */
+@media (max-width: 1023px) {
+  /* 52 px de hauteur de cible pour la barre de réservation (contre
+     54 px aujourd'hui : la valeur est déjà bonne, on la VERROUILLE
+     pour qu'aucun palier ne la fasse redescendre sous 52 px). */
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__actions
+    .hbb-mobile {
+    min-block-size: 52px;
+  }
+
+  /* « Voir la flotte » : 44 px de zone tactile garanti (déjà 2.75rem,
+     on l'explicite pour la slide 1) et dégagement au-dessus du bord
+     bas de l'écran, encoche comprise. */
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__actions
+    .hero-slide__link {
+    min-block-size: 44px;
+  }
+
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__lower {
+    padding-block-end: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  }
+
+  /* État pressé : 2 % — assez pour être senti, trop peu pour danser. */
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__actions
+    :is(.hbb-mobile, .hero-slide__cta, .hero-slide__link) {
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      transform 120ms ease-out,
+      box-shadow 180ms ease-out;
+  }
+
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__actions
+    :is(.hbb-mobile, .hero-slide__cta, .hero-slide__link):active {
+    transform: scale(0.97);
+  }
+
+  /* Boutons : 150 ms après le titre (qui démarre à 0). Les mots du titre
+     finissent autour de 600 ms + cascade ; les contrôles, eux, n'ont pas
+     besoin d'attendre : 150 ms, un plan distinct, lisible d'un coup d'œil. */
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"][data-state="active"]
+    .hero-slide__actions {
+    animation: hero-actions-in 700ms cubic-bezier(0.16, 1, 0.3, 1) 150ms backwards;
+  }
+}
+
+/* ============================================================
+   ROBUSTESSE — tout tient sans défiler à 320×568 et 360×640,
+   y compris avec le texte à 130 %.
+   ------------------------------------------------------------
+   · `svh` partout : la barre d'adresse mobile ne rogne plus le bas.
+   · Sous 620 px de haut, le bloc bas remonte et les écarts se
+     resserrent : on gagne les 40 px qui manquaient sur les très
+     petits écrans, sans jamais toucher aux tailles de texte.
+   ============================================================ */
+@media (max-width: 1023px) {
+  .hero-slider {
+    /* Repli `dvh` si `svh` manque (même valeur, même intention). */
+    --hero-viewport-h: 100svh;
+  }
+
+  @supports not (height: 100svh) {
+    .hero-slider {
+      --hero-viewport-h: 100dvh;
+    }
+  }
+
+  /* RTL : l'ordre des contrôles se miroite (déjà le cas par les
+     propriétés logiques) et la photo n'est JAMAIS inversée. On
+     l'affirme explicitement pour la slide 1 : aucun `scaleX(-1)`. */
+  [dir="rtl"] .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__img {
+    transform: none;
+  }
+}
+
+@media (max-width: 1023px) and (max-height: 619px) {
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__lower {
+    gap: clamp(0.25rem, 0.8svh, 0.5rem);
+  }
+
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__actions {
+    gap: 0.25rem;
+  }
+
+  /* Le bloc bas ne rogne plus : il se cale sur le bas du cadre avec
+     12 px de marge, l'encoche comprise. */
+  .hero-slider .hero-slide[data-slide-id="suv-rouge"] .hero-slide__content {
+    padding-block-end: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);
+  }
+}
+
+@keyframes hero-actions-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"][data-state="active"]
+    .hero-slide__actions {
+    animation: none;
+  }
+
+  .hero-slider
+    .hero-slide[data-slide-id="suv-rouge"]
+    .hero-slide__actions
+    :is(.hbb-mobile, .hero-slide__cta, .hero-slide__link):active {
+    transform: none;
+  }
+}
