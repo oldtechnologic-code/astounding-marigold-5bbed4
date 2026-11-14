@@ -139,6 +139,12 @@ export function AirportCarousel({
   const holdTimerRef = useRef<number | null>(null);
 
   const currentSlideId = slideId(activeAirport, activeStep);
+  /**
+   * L'icône ↗ du bouton noir n'a droit qu'à UN élan, quand l'étape 04 arrive :
+   * c'est le point d'orgue de la carte, pas une animation de plus. Un drapeau
+   * suffit, il n'est jamais remis à zéro.
+   */
+  const [arrowLaunched, setArrowLaunched] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -423,6 +429,13 @@ export function AirportCarousel({
     swipeStartRef.current = null;
   }, []);
 
+  useEffect(() => {
+    if (arrowLaunched) return;
+    if (activeStep !== totalSteps - 1) return;
+    if (reducedMotion) return;
+    setArrowLaunched(true);
+  }, [activeStep, arrowLaunched, reducedMotion, totalSteps]);
+
   const stepDurationMs =
     activeStep === 0 ? FIRST_STEP_DURATION_MS : NEXT_STEP_DURATION_MS;
   const activeAirportIndex = activeAirport === airports[1].key ? 1 : 0;
@@ -439,11 +452,13 @@ export function AirportCarousel({
     <div className="airport-home__body grid gap-4">
       <div
         ref={cardRef}
+        role="group"
         className="airport-card relative mx-auto flex aspect-[4/5] w-full max-w-[28rem] flex-col justify-between overflow-hidden rounded-[1.375rem] bg-[hsl(var(--ink-photo))] select-none touch-pan-y md:rounded-[1.75rem]"
         data-paused={isPaused ? "true" : "false"}
         data-nudge={nudging ? "true" : undefined}
         data-press={heldDown ? "true" : undefined}
         data-swiping={swipeDx === 0 ? undefined : "true"}
+        data-arrow-launch={arrowLaunched ? "true" : undefined}
         style={
           swipeDx === 0
             ? timingStyle
@@ -502,7 +517,7 @@ export function AirportCarousel({
         }}
       >
         {/* 4 étapes × 2 aéroports empilés dans le DOM (alternance A, B, A, B) : zéro requête réseau au changement */}
-        <div className="pointer-events-none absolute inset-0 z-0">
+        <div className="airport-card__stage pointer-events-none absolute inset-0 z-0">
           {airports.map((airportOption) =>
             steps.map((_, stepIndex) => {
               const id = slideId(airportOption.key, stepIndex);

@@ -6580,9 +6580,42 @@ textarea.pro-field {
   transform: translate3d(-100%, 0, 0);
 }
 
-/* L'animation d'entrée par parité ne vaut QUE sur grand écran : sous 1024 px,
-   la séquence d'empilement (airport-arrival-mobile.css) la remplace. */
+/* Typographie du numéro d'étape : IDENTIQUE sur les deux paliers. Sous
+   1024 px, seul le masque (hauteur, largeur, débordement coupé) est ajouté
+   par airport-arrival-mobile.css — le glyphe, lui, ne change pas. */
+.airport-card__num-mask {
+  display: inline-block;
+  flex-shrink: 0;
+  font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  font-size: 2rem;
+  line-height: 0.95;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--brand-text-on-dark);
+}
+
+.airport-card__num {
+  display: block;
+}
+
 @media (min-width: 1024px) {
+  /* Grand écran : un seul texte à l'écran, exactement comme avant. Les quatre
+     contenus empilés sont réservés au mobile. */
+  .airport-card__stack {
+    display: block;
+  }
+
+  .airport-card__step {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+
+  .airport-card__step[data-state="idle"] {
+    display: none;
+  }
+
   .airport-card__step[data-anim="a"] {
     animation: airport-step-in-a 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }

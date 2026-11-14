@@ -12,6 +12,7 @@ import {
   type AirportSlidePhoto,
 } from "./airport-carousel";
 import "./airport-arrival.css";
+import { Reveal } from "@/components/site/reveal";
 import "./airport-arrival-mobile.css";
 
 interface LocalizedAirportPhoto {
@@ -132,13 +133,20 @@ export function AirportHomeSection({ locale = "fr" }: AirportHomeSectionProps) {
       aria-labelledby="airport-home-title"
     >
       <div className="home-shell airport-home__inner">
-        <SectionHeading
-          id="airport-home-title"
-          eyebrow={copy.eyebrow}
-          title={copy.home.title}
-          description={copy.home.subtitle}
-        />
+        {/* Entrée de section, UNE seule fois : le chapeau se pose en cascade
+            (eyebrow → titre → sous-titre, 90 ms d'écart) et la carte suit en
+            montant. `Reveal` sert l'état final en HTML : si JavaScript ne
+            charge pas, tout est déjà visible. */}
+        <Reveal variant="lead">
+          <SectionHeading
+            id="airport-home-title"
+            eyebrow={copy.eyebrow}
+            title={copy.home.title}
+            description={copy.home.subtitle}
+          />
+        </Reveal>
 
+        <Reveal variant="card" delay={90}>
         <AirportCarousel
           isRtl={locale === "ar"}
           images={{
@@ -169,6 +177,7 @@ export function AirportHomeSection({ locale = "fr" }: AirportHomeSectionProps) {
             cta: copy.form.title,
           }}
         />
+        </Reveal>
       </div>
     </section>
   );

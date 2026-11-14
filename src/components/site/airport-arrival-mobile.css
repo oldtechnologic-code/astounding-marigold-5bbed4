@@ -12,6 +12,21 @@
    Tout n'anime que transform / opacity (composité, pas de reflow).
    ============================================================ */
 
+/* Un seul élan : vers le haut et la droite, puis retour au repos. Réutilisé
+   tel quel en RTL — la flèche y est déjà en miroir via `rtl-flip`, la
+   transformation se compose donc correctement toute seule. */
+@keyframes airport-arrow-launch {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(3px, -3px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @media (max-width: 1023px) {
   .airport-home__body {
     /* Le bloc photo + texte + CTA : `contain` borne le repaint et le layout,
@@ -95,15 +110,95 @@
     transform: translate3d(var(--airport-swipe-dx, 0), 0, 0);
   }
 
+  /* --- LES ONGLETS : verre + pouce qui glisse -------------------------- */
+
+  /* Fond de verre : `blur(14px)` quand le navigateur sait le faire, repli
+     OPAQUE sinon (jamais de texte sur une photo non filtrée). Le liseré
+     intérieur blanc 10 % est déjà porté par la bordure existante. */
+  .airport-tabs {
+    backdrop-filter: blur(14px) saturate(1.08);
+    -webkit-backdrop-filter: blur(14px) saturate(1.08);
+    background-color: hsl(var(--neutral-4) / 0.38);
+  }
+
+  @supports not ((backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))) {
+    .airport-tabs {
+      background-color: hsl(var(--neutral-4) / 0.9);
+    }
+  }
+
+  /* Le pouce glisse en 380 ms avec un très léger ressort : `transform` seul.
+     Les deux positions restent celles de globals.css (0 / ±100 % en RTL). */
+  .airport-tabs__thumb {
+    transition: transform 380ms cubic-bezier(0.34, 1.24, 0.64, 1);
+  }
+
+  /* --- ENTRÉE DE SECTION (une seule fois) ------------------------------- */
+
+  /* La photo arrive de 1.12 à 1 pendant que la carte se pose. Le wrapper
+     `Reveal` fournit déjà la montée et le fondu ; ici, c'est la photo qui
+     achève le mouvement, d'où le léger retard qui la fait « se déposer ». */
+  .airport-home__body [data-reveal="card"] .airport-card__stage {
+    transform: scale(1.12);
+    transform-origin: 50% 46%;
+    transition: transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .airport-home__body [data-reveal="card"][data-reveal-phase="armed"] .airport-card__stage {
+    transform: scale(1.12);
+  }
+
+  .airport-home__body [data-reveal="card"]:not([data-reveal-phase="armed"]) .airport-card__stage {
+    transform: scale(1);
+  }
+
+  /* L'icône ↗ : UN élan de 400 ms quand l'étape 04 apparaît, jamais rejoué. */
+  .airport-card[data-arrow-launch="true"] .airport-home__button-arrow {
+    animation: airport-arrow-launch 400ms cubic-bezier(0.16, 1, 0.3, 1) 1;
+  }
+
+  /* Le bouton noir s'enfonce de 2 % sous le doigt : 120 ms, pas davantage. */
+  .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary {
+    transition:
+      transform 120ms ease-out,
+      background-color 200ms ease;
+  }
+
+  .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Focus clavier : anneau rouge 2 px, jamais supprimé. */
+  .airport-card :is(button, a):focus-visible {
+    outline: 2px solid var(--brand-ring);
+    outline-offset: 2px;
+  }
+
+  /* Le parallax est un geste : inutile (et coûteux) au-delà du tactile. */
+  .airport-card {
+    touch-action: pan-y;
+  }
+
+  /* 44 px de zone de tape pour les segments, trait de 3 px exactement : le
+     contrôle se vise au pouce, pas au pixel. */
+  .airport-card [role="group"] button {
+    min-block-size: 44px;
+  }
+
+  .airport-card [role="group"] button > span {
+    block-size: 3px;
+  }
+
   /* --- LE TEXTE ---------------------------------------------------------- */
 
-  /* Une seule cellule, quatre contenus : la hauteur est celle du texte le plus
-     long et ne bouge donc plus jamais. `130 %` de marge au-dessus pour que le
-     plus long respire sans rogner. */
+  /* Une seule cellule, quatre contenus : les quatre textes sont TOUJOURS dans
+     le flux, donc la hauteur de la cellule est, par construction, celle du
+     texte le plus long — et elle ne bouge plus d'une étape à l'autre. Aucune
+     hauteur devinée, donc aucun rognage possible en arabe ou à 130 %. */
   .airport-card__stack {
     display: grid;
     grid-template-areas: "step";
-    min-block-size: calc(var(--airport-stack-lines, 4) * 1.3em);
+    align-items: start;
   }
 
   .airport-card__stack > .airport-card__step {
@@ -130,23 +225,17 @@
   }
 
   /* Le numéro roule dans un masque : le cadre coupe, le chiffre glisse. */
+  /* Seule la GÉOMÉTRIE du masque est mobile : le cadre coupe, le chiffre glisse.
+     La typographie vient de globals.css, commune aux deux paliers. */
   .airport-card__num-mask {
-    display: block;
     block-size: 1em;
     inline-size: 1.9ch;
     overflow: hidden;
-    flex-shrink: 0;
-    font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
-    font-size: 2rem;
-    line-height: 0.95;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    color: var(--brand-text-on-dark);
     align-self: baseline;
+    clip-path: inset(0);
   }
 
   .airport-card__num {
-    display: block;
     transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
     transform: translate3d(0, 0, 0);
   }
@@ -245,6 +334,20 @@
   }
 
   .airport-card[data-swiping="true"] .airport-card__zoom {
+    transform: none;
+  }
+
+  /* Ni élan de flèche, ni enfoncement de bouton : les fondus restent seuls. */
+  .airport-card[data-arrow-launch="true"] .airport-home__button-arrow {
+    animation: none;
+  }
+
+  .airport-home.home-airport .airport-home__action .airport-home__button.btn-primary:active {
+    transform: none;
+  }
+
+  .airport-home__body [data-reveal="card"] .airport-card__stage,
+  .airport-home__body [data-reveal="card"][data-reveal-phase="armed"] .airport-card__stage {
     transform: none;
   }
 }
