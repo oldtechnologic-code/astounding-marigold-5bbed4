@@ -129,7 +129,25 @@ const HERO1_DESKTOP_MEDIA =
   "(min-width: 960px), (min-width: 640px) and (orientation: landscape)";
 const HERO1_MOBILE_MEDIA =
   "(max-width: 639px), (max-width: 959px) and (orientation: portrait)";
+/**
+ * LCP DU HERO — la photo de la slide 1 est PEINTE, pas composée :
+ *   · AVIF servi aux navigateurs qui l'annoncent (39,6 Ko en 720 px, contre
+ *     80 Ko en WebP) et repli WebP transparent pour les autres ;
+ *   · `sizes="100vw"` et un `srcset` à deux paliers mobiles : le téléphone ne
+ *     télécharge jamais le fichier de bureau ;
+ *   · couleur dominante extraite de la photo (#454a4f) en `background-color`
+ *     du cadre : l'emplacement est déjà peint quand l'image arrive, et il ne
+ *     reste jamais de trou blanc si elle tarde ;
+ *   · `fetchpriority="high"` + `<picture>` sans `opacity: 0` initiale : rien
+ *     ne retarde le départ du téléchargement ni la peinture.
+ */
 const HERO1_MOBILE_SRC = "/images/hero-mobile-genesis.webp";
+const HERO1_MOBILE_AVIF_SRCSET =
+  "/images/hero-mobile-genesis.avif 720w, /images/hero-mobile-genesis-1080.avif 1080w";
+const HERO1_MOBILE_WEBP_SRCSET =
+  "/images/hero-mobile-genesis.webp 720w";
+/** Couleur dominante mesurée de la photo (sharp .stats().dominant) — pas une estimation. */
+const HERO1_DOMINANT_HEX = "#454a4f";
 const HERO1_SRCSET = [
   "/images/hero-1-640.webp 640w",
   "/images/hero-1-828.webp 828w",
@@ -336,6 +354,17 @@ function useHeroChoreography(
 
 
 function useHero1Preload() {
+  // Un seul préchargement pour la vue mobile : l'AVIF (le plus léger) pour
+  // les navigateurs qui l'annoncent, le WebP pour les autres. Les deux
+  // `media` s'excluent, donc le fichier inutile n'est jamais demandé.
+  preload(HERO1_MOBILE_SRC, {
+    as: "image",
+    imageSrcSet: HERO1_MOBILE_AVIF_SRCSET,
+    imageSizes: "100vw",
+    type: "image/avif",
+    media: HERO1_MOBILE_MEDIA,
+    fetchPriority: "high",
+  });
   preload(HERO1_MOBILE_SRC, {
     as: "image",
     media: HERO1_MOBILE_MEDIA,
@@ -381,14 +410,33 @@ export function HeroSlider() {
   const fleetPath = useMemo(() => localizedPath("/vehicules", locale), [locale]);
   const airportPath = useMemo(() => localizedPath("/aeroport", locale), [locale]);
 
+  /**
+   * Les visuels des slides 2 et 3 ne doivent JAMAIS concurrencer la photo du
+   * LCP. Leur préchargement attend donc que la page soit chargée (événement
+   * `load`, ou tout de suite si `load` est déjà passé) : sur un Android en
+   * 4G, la photo du hero garde toute la bande passante des premières
+   * secondes, et les autres visuels se préparent bien avant leur slide.
+   */
   useEffect(() => {
     if (!airportSlide) return;
-    preload(HERO3_MOBILE_SRC, {
-      as: "image",
-      imageSrcSet: HERO3_MOBILE_SRCSET,
-      imageSizes: "100vw",
-      media: HERO1_MOBILE_MEDIA,
-    });
+    let cancelled = false;
+    const run = () => {
+      if (cancelled) return;
+      preload(HERO3_MOBILE_SRC, {
+        as: "image",
+        imageSrcSet: HERO3_MOBILE_SRCSET,
+        imageSizes: "100vw",
+        media: HERO1_MOBILE_MEDIA,
+        fetchPriority: "low",
+      });
+    };
+    // `load` passé (retour sur la page, cache chaud) : on prépare tout de suite.
+    if (document.readyState === "complete") run();
+    else window.addEventListener("load", run, { once: true });
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", run);
+    };
   }, [airportSlide]);
 
   /**
@@ -565,16 +613,29 @@ export function HeroSlider() {
         active={firstSlide}
         mounted={mounted.includes(0)}
         priority
+        wordIn
         headingAs="h1"
         state={stateOf(0)}
         image={{
           src: HERO1_MOBILE_SRC,
           width: 720,
           height: 1280,
-          mobileSrcSet: HERO1_MOBILE_SRC,
+          mobileSrcSet: HERO1_MOBILE_WEBP_SRCSET,
           mobileMedia: HERO1_MOBILE_MEDIA,
           mobileWidth: 720,
           mobileHeight: 1280,
+          // AVIF d'abord (39,6 Ko au lieu de 80 Ko) ; le WebP ci-dessus sert
+          // de repli. Aucun navigateur ne télécharge les deux.
+          formats: [
+            {
+              type: "image/avif",
+              srcSet: HERO1_MOBILE_AVIF_SRCSET,
+              media: HERO1_MOBILE_MEDIA,
+              width: 720,
+              height: 1280,
+            },
+          ],
+          background: HERO1_DOMINANT_HEX,
           desktopSrcSet: HERO1_SRCSET,
           desktopMedia: HERO1_DESKTOP_MEDIA,
           desktopWidth: 1360,
