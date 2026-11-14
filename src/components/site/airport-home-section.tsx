@@ -12,12 +12,19 @@ import {
   type AirportSlidePhoto,
 } from "./airport-carousel";
 import "./airport-arrival.css";
+import "./airport-arrival-mobile.css";
 
 interface LocalizedAirportPhoto {
   src: string;
   objectPosition: string;
   blurDataURL: string;
   alt: Record<Locale, string>;
+  /**
+   * Point focal du Ken Burns (`transform-origin`), propre à CHAQUE photo.
+   * La dérive alternée gauche/droite vient de ces valeurs : inutile de la
+   * simuler, elle suit le sujet réellement cadré.
+   */
+  focus: string;
 }
 
 /**
@@ -32,6 +39,7 @@ const AIRPORT_IMAGES: Record<
     {
       src: "/airport/rba-1.webp",
       objectPosition: "50% 44%",
+      focus: "42% 46%",
       blurDataURL:
         "data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAACQBQCdASoUAB4APtFWpU2oJCOiMBgIAQAaCWgAnS+hk6Of/APP795pKkgYyebBLTUJQJKyAAD+5eIKzGWuztNoKrXtmOAhyHJ2//vo6wOELiuzG2mc6XRucWDf0alD86BbJrH1XiXrJ6rvZV2pWQPbajnvhrP+stZ4Nn9Q/C8upNrjQE4OMEz+rYtga909udw1bphrFKqH8E3ZBj+oYUrKlWant//4qhRoTL3QYrLd8nDkwqMKNE5nyAAAAA==",
       alt: {
@@ -43,6 +51,7 @@ const AIRPORT_IMAGES: Record<
     {
       src: "/airport/rba-2.webp",
       objectPosition: "70% 50%",
+      focus: "64% 52%",
       blurDataURL:
         "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAABwBACdASoUABQAPtFgqU+oJSOiKAgBABoJZQC3uYxOQ99S4XOJd8aO1q44aAD+72QuXWyz6qU0zvy+U8caY33hKPfq+LG7e7+MHGB5k2a2w2TEPAVTWEX6Loviz5ElRVhl6f62B37N3r/CVf25Kc0jn2+h5isJdxzCm0gz8kv7pGnKRlxiPYLlT3t5upoRZpypeeDdJr+V5WT0GbqR+KhE0TfCE8Gn9BDyOI9vm+dysgmhSYAAAA==",
       alt: {
@@ -56,6 +65,7 @@ const AIRPORT_IMAGES: Record<
     {
       src: "/airport/cmn-1.webp",
       objectPosition: "50% 50%",
+      focus: "46% 44%",
       blurDataURL:
         "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAADwBACdASoUABkAPtFgqE+oJSOiKAgBABoJQBfnAe0M4MeDDX9fGwwg1CKR+3YKMAAA/u8TtI6mxTsCe/VQF5CUwonQxtV6Jecc5pXl6rp/UG0kKgyQw3idrZ/RSruerD/YclDxquh2bF00Ymn+/CX3llelEwRej6QpeFTNRIOK3RgLpQahaa2BrZq8oozArzpOwhE7Uqmm9/DzHfNgMzebNw3szKvNQOlWYAAA",
       alt: {
@@ -67,6 +77,7 @@ const AIRPORT_IMAGES: Record<
     {
       src: "/airport/cmn-2.webp",
       objectPosition: "60% 50%",
+      focus: "58% 54%",
       blurDataURL:
         "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAwBQCdASoUABQAPtFgqU+oJaOiKAgBABoJZQDKtYzQS/9SPFpXza0nnFDYETs/G03zQAD+hdp7I8drv0WMZw688DUPJmjQ+tXMBHvM98AtdlZzBSYmrVMBn/cK5V+8/w3/xXuVHEawMBYrZ7Vn2/iID36IwA+DgxbycZUMwg+WKD4glyVW6pex9ZHNL8L8gRrhl9xtY3iZeu4dJjzV2/PUgPL9L16MgAJDAhNy4AA=",
       alt: {
@@ -88,12 +99,14 @@ function resolveLocalePhotos(
       alt: pair[0].alt[locale],
       objectPosition: pair[0].objectPosition,
       blurDataURL: pair[0].blurDataURL,
+      focus: pair[0].focus,
     },
     {
       src: pair[1].src,
       alt: pair[1].alt[locale],
       objectPosition: pair[1].objectPosition,
       blurDataURL: pair[1].blurDataURL,
+      focus: pair[1].focus,
     },
   ];
 }

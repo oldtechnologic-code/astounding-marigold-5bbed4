@@ -16,15 +16,8 @@ import {
 
 export const FIRST_STEP_DURATION_MS = 3000;
 export const NEXT_STEP_DURATION_MS = 4500;
-export const SLIDE_CROSSFADE_MS = 400;
+export const SLIDE_CROSSFADE_MS = 700;
 const SWIPE_THRESHOLD_PX = 36;
-
-const STEP_TRANSFORM_ORIGINS = [
-  "50% 42%",
-  "68% 48%",
-  "38% 58%",
-  "58% 36%",
-] as const;
 
 export type AirportKey = "rba" | "cmn";
 
@@ -33,6 +26,8 @@ export interface AirportSlidePhoto {
   alt: string;
   objectPosition: string;
   blurDataURL: string;
+  /** Point focal du Ken Burns, propre à la photo (voir airport-home-section). */
+  focus?: string;
 }
 
 export interface AirportOption {
@@ -170,6 +165,42 @@ export function AirportCarousel({
     }, SLIDE_CROSSFADE_MS);
     return () => window.clearTimeout(timeoutId);
   }, [leavingId, timerCycle]);
+
+  /**
+   * Préchargement borné à l'étape SUIVANTE — jamais au-delà. Pendant que
+   * l'étape n s'affiche, l'image n+1 est chargée puis DÉCODÉE : le fondu
+   * enchaîné ne montre donc ni écran vide, ni image qui « pop ». On passe par
+   * un `Image()` détaché plutôt qu'un `<link rel="preload">`, qui entrerait en
+   * concurrence avec la photo visible. Tout est annulé au démontage.
+   */
+  useEffect(() => {
+    const nextStep = (activeStep + 1) % totalSteps;
+    const nextAirport =
+      mode === "tour"
+        ? airportForTourStep(nextStep, airports)
+        : activeAirport;
+    const photo = images[nextAirport]?.[nextStep % 2];
+    if (!photo) return;
+
+    let cancelled = false;
+    const img = document.createElement("img");
+    img.decoding = "async";
+    const decode = () => {
+      if (cancelled) return;
+      const ready =
+        typeof img.decode === "function" ? img.decode() : Promise.resolve();
+      void ready.catch(() => undefined);
+    };
+    img.addEventListener("load", decode, { once: true });
+    img.src = photo.src;
+    if (img.complete) decode();
+
+    return () => {
+      cancelled = true;
+      img.removeEventListener("load", decode);
+      img.src = "";
+    };
+  }, [activeAirport, activeStep, airports, images, mode, totalSteps]);
 
   const canAutoplay = !reducedMotion && totalSteps > 1;
   const autoplay =
@@ -345,10 +376,10 @@ export function AirportCarousel({
               const isLeaving = id === leavingId && !isActive;
               const isPriority =
                 airportOption.key === "rba" && stepIndex === 0;
-              const origin =
-                STEP_TRANSFORM_ORIGINS[
-                  stepIndex % STEP_TRANSFORM_ORIGINS.length
-                ];
+              // Point focal propre à la photo affichée (et non à l'index de
+              // l'étape) : la dérive du Ken Burns suit le sujet réellement
+              // cadré, elle est donc déjà alternée gauche/droite.
+              const focus = photo.focus;
 
               const slideDurationMs =
                 stepIndex === 0 ? FIRST_STEP_DURATION_MS : NEXT_STEP_DURATION_MS;
@@ -377,8 +408,9 @@ export function AirportCarousel({
                     }
                     style={
                       {
-                        transformOrigin: origin,
+                        transformOrigin: focus,
                         "--airport-step-ms": `${slideDurationMs}ms`,
+                        "--airport-focus": focus,
                       } as CSSProperties
                     }
                   >

@@ -1,0 +1,122 @@
+/* ============================================================
+   ARRIVÉE AÉROPORT — raffinement mobile de la carte
+   ============================================================
+   Périmètre STRICT : `@media (max-width: 1023px)`. Au-delà, aucune de ces
+   règles ne s'applique et le rendu desktop reste celui d'avant, à l'octet.
+
+   Une seule scène, quatre plans :
+   — la photo respire (Ken Burns ancré sur le point focal de CHAQUE photo) ;
+   — la bascule est un fondu enchaîné, jamais une coupe ;
+   — le texte sort/entre pendant que le bloc, lui, ne bouge pas.
+
+   Tout n'anime que transform / opacity (composité, pas de reflow).
+   ============================================================ */
+
+@media (max-width: 1023px) {
+  .airport-home__body {
+    /* Le bloc photo + texte + CTA : `contain` borne le repaint et le layout,
+       et `aspect-ratio` fixe (porté par la carte) garantit un CLS de 0. */
+    contain: layout paint;
+  }
+
+  /* --- LA SCÈNE ---------------------------------------------------------- */
+
+  /* Deux nœuds, deux rôles, JAMAIS la même propriété :
+     — `.airport-card__slide` (wrapper) porte le FONDU : opacity seule ;
+     — `.airport-card__zoom` (image) porte le KEN BURNS : transform seul.
+     Le `transform-origin` du zoom est le point focal de la photo. */
+  .airport-card__slide {
+    opacity: 0;
+    z-index: 0;
+    transition: none;
+  }
+
+  .airport-card__slide[data-state="leaving"] {
+    opacity: 1;
+    z-index: 1;
+    transition: opacity 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .airport-card__slide[data-state="active"] {
+    opacity: 1;
+    z-index: 2;
+    transition: opacity 700ms cubic-bezier(0.65, 0, 0.35, 1);
+    will-change: opacity;
+  }
+
+  /* La sortante ne zoome pas : seul le Ken Burns de l'image doit bouger. */
+  .airport-card__slide[data-state="leaving"] .airport-card__zoom {
+    animation-play-state: paused;
+  }
+
+  /* Le zoom s'ancre sur le point focal de SA photo (variable posée en ligne
+     par le composant), d'où une dérive alternée gauche/droite naturelle. */
+  .airport-card__zoom[data-zoom="a"],
+  .airport-card__zoom[data-zoom="b"] {
+    transform-origin: var(--airport-focus, 50% 50%);
+    animation-duration: var(--airport-step-ms, 4500ms);
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+
+  .airport-card__slide[data-state="active"] .airport-card__zoom[data-zoom] {
+    will-change: transform;
+  }
+
+  /* Étallonage commun, en CSS, fichiers intacts. Le contraste est relevé
+     très légèrement pour que le voile noir du bas ne fasse pas un texte
+     « plat », la saturation baissée pour un rendu moins criard. */
+  .airport-card__slide img {
+    filter: contrast(1.04) saturate(0.95);
+  }
+
+  /* Dégradé noir du bas : transparent → 0.88 sur 55 % de la hauteur.
+     Le voile supérieur reste (repère de lecture des onglets). */
+  .airport-card__scrim {
+    background:
+      linear-gradient(
+        to bottom,
+        hsl(var(--neutral-0) / 0.32) 0%,
+        transparent 22%
+      ),
+      linear-gradient(
+        to top,
+        hsl(var(--neutral-0) / 0.88) 0%,
+        hsl(var(--neutral-0) / 0.88) 14%,
+        hsl(var(--neutral-0) / 0.6) 32%,
+        hsl(var(--neutral-0) / 0.24) 45%,
+        transparent 55%
+      );
+  }
+
+  /* L'appui maintenu ne doit jamais tomber sur l'image : le geste appartient
+     à la carte (pause / reprise, swipe), pas au navigateur. */
+  .airport-card__slide,
+  .airport-card__slide img {
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+  }
+}
+
+/* --- MOUVEMENT RÉDUIT ----------------------------------------------------
+   Fondus de 200 ms seulement, aucun Ken Burns, aucun déplacement. */
+
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) {
+  .airport-card__slide[data-state="active"],
+  .airport-card__slide[data-state="leaving"] {
+    transition: opacity 200ms linear;
+  }
+
+  .airport-card__slide[data-state="active"] {
+    will-change: auto;
+  }
+
+  .airport-card__zoom[data-zoom="a"],
+  .airport-card__zoom[data-zoom="b"] {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
